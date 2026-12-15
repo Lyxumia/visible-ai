@@ -186,7 +186,15 @@ def _piper_model(lang: str) -> Path | None:
     if not models:
         return None
     if lang == "de":
-        pref = ["thorsten-high", "thorsten-medium", "thorsten", "karlsson", "pavoque"]
+        if platform.system() == "Darwin":
+            pref = ["thorsten-high", "thorsten-medium", "thorsten", "karlsson", "pavoque"]
+        else:
+            # On CPU-only hosts (Windows/Linux, e.g. Celeron N5105 without AVX2) thorsten-high is far too slow;
+            # thorsten-medium sounds nearly as good but runs in (near) real time.
+            pref = ["thorsten-medium", "thorsten-high", "thorsten", "karlsson", "pavoque"]
+        override = os.environ.get("VISIBLE_PIPER_DE_MODEL", "").strip().lower()
+        if override:
+            pref = [override, *pref]
     else:
         pref = ["davefx", "sharvard", "carlfm", "ald"]
     for p in pref:

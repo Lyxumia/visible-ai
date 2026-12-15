@@ -31,6 +31,11 @@
   <env name="PYTHONUTF8" value="1"/>
   <env name="HF_HOME" value="{{HF_HOME}}"/>
   <env name="PATH" value="{{PATH_WITH_BIN}}"/>
+  <!-- faster-whisper: tiny (nicht small) ist auf CPU-only (Celeron N5105) die einzige realzeitfähige Größe;
+       4 Threads entlasten den Einzelkern, der Prompt hält die deutschen Transkripte stabil. -->
+  <env name="VISIBLE_FW_MODEL" value="tiny"/>
+  <env name="VISIBLE_FW_THREADS" value="4"/>
+  <env name="VISIBLE_FW_PROMPT" value="Mateo. Hey, wie geht es dir heute? Spanisch."/>
 
   <!-- Automatic restart after crashes (5 seconds delay); failure counter resets after 1 hour -->
   <onfailure action="restart" delay="5 sec"/>

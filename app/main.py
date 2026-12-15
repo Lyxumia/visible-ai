@@ -36,7 +36,7 @@ from . import __version__, config, db, emotions, security, spanish, tts, video, 
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
-from .orchestrator import Connection, Session, manager
+from .orchestrator import Connection, Session, build_static_system_prompt, manager
 
 ROOT = config.ROOT
 WEB = config.WEB_DIR
@@ -111,6 +111,18 @@ async def lifespan(app: FastAPI):
             await tts.precompute_wake_greetings()
         except Exception as exc:
             LOG.warning("greeting precompute: %s", exc)
+        try:
+            llm_cfg = config.load_config()["llm"]
+            if llm_cfg.get("provider") in ("lmstudio", "ollama") and llm_client._is_local(llm_cfg.get("base_url", "")):
+                warmup_task = llm_client.kick_warmup_cache(build_static_system_prompt())
+                if warmup_task is not None:
+                    ms = await warmup_task
+                    LOG.info("LLM prompt cache primed in %.0f ms", ms * 1000)
+        except asyncio.CancelledError:
+            # A real turn cancelled the warmup; nothing left to do in _boot.
+            pass
+        except Exception as exc:
+            LOG.warning("llm prompt cache warmup: %s", exc)
 
     _background_tasks.append(asyncio.create_task(_boot()))
     _background_tasks.append(asyncio.create_task(_maintenance_loop()))
@@ -193,7 +205,7 @@ async def _llm_keep_warm_loop() -> None:
         try:
             await asyncio.sleep(1.5)
             cfg = config.load_config()["llm"]
-            if cfg.get("provider") != "lmstudio" or not llm_client._is_local(cfg.get("base_url", "")):
+            if cfg.get("provider") not in ("lmstudio", "ollama") or not llm_client._is_local(cfg.get("base_url", "")):
                 continue
             if not getattr(llm_client, "_seen_ok", False) or not getattr(llm_client, "_needs_warm", False):
                 continue

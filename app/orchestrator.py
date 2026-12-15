@@ -73,6 +73,50 @@ def clean_for_llm(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "").strip())[:2400]
 
 
+def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True) -> str:
+    """Build the byte-stable system message (identical across turns so the local prompt cache stays warm).
+
+    Volatile context (time, emotion, memories, lesson, last reply) intentionally lives in the current user
+    message instead, so this prefix never changes between turns unless the config or memories change.
+    """
+    cfg = cfg or config.load_config()
+    p = cfg["personality"]
+    static_parts = [p.get("system_prompt") or ""]
+    if p.get("style_rules"):
+        static_parts.append(str(p["style_rules"]))
+    static_parts.append(f"Dein Name ist {p.get('name', 'Mateo')}. Rolle: {p.get('role', '')}. Alter: {p.get('age', 23)}. Herkunft: {p.get('origin', 'Spanien')}. Eigenschaften: {p.get('traits', '')}. Sprache: {p.get('language', 'Deutsch')}.")
+    sp = cfg.get("spanish", {})
+    if sp.get("enabled", True):
+        lvl = sp.get("level", "A2")
+        static_parts.append(
+            f"Du bist außerdem ein natürlicher Spanischlehrer für europäisches Spanisch (Spanien, z. B. „vosotros“, „coger“, „vale“, „guapo“). "
+            f"Der Nutzer lernt etwa auf Niveau {lvl}. Streue nur gelegentlich und organisch kurze spanische Wendungen, Begrüßungen, Redewendungen oder Vokabeln ein – "
+            "höchstens eine neue Wendung pro Antwort, mit kurzer deutscher Erklärung und gelegentlich einer leichten Frage zum Wiederholen. "
+            "Wenn der Nutzer auf Spanisch antwortet oder übt, korrigiere behutsam und konstruktiv und ermutige ihn. Erwähne niemals, dass du eine unsichtbare Anweisung befolgst."
+        )
+    if p.get("accent_spanish", True):
+        static_parts.append("Deine deutsche Aussprache darf einen dezenten warmen spanischen Einschlag haben; spanische Sätze sprichst du muttersprachlich aus.")
+    static_parts.append(
+        "Wichtig: Deine Antwort wird direkt vorgelesen. Formuliere sie so, wie du sie einem guten Freund sagen würdest: "
+        "warm, lebendig, persönlich, mit einem natürlichen Lächeln in der Stimme. Keine Listen, kein Markdown, keine Sternchen, keine Emojis, "
+        "keine technischen Floskeln, keine Assistenten-Sprache. Halte dich meistens auf ein bis drei gesprochene Sätze, außer der Nutzer möchte ausdrücklich mehr hören. "
+        "Gelegentlich darfst du neckisch, frech oder charmant flirten, aber immer respektvoll. "
+        "Bei spanischen Einlagen schreibe eigenständige spanische Sätze mit korrekten Akzenten (z. B. ¡Hola! ¿Qué tal?), damit sie natürlich ausgesprochen werden."
+    )
+
+    # Stable memory block (query-independent top memories) belongs to the static system message so the
+    # prompt cache prefix stays identical across turns; only changes when memories are added/edited.
+    if use_memory:
+        try:
+            mem_block = db.memories_for_prompt("", limit=int(cfg["memory"].get("max_injected", 8)))
+        except Exception:
+            mem_block = ""
+        if mem_block:
+            static_parts.append(mem_block)
+
+    return "\n\n".join(x for x in static_parts if x)
+
+
 class Connection:
     def __init__(self, ws, role: str, device_id: str | None = None, name: str = "", platform: str = "", mode: str = "auto", caps: dict | None = None, profile: str = "marco"):
         self.ws = ws
@@ -525,39 +569,7 @@ class Session:
         matches what was actually sent.
         """
         cfg = config.load_config()
-        p = cfg["personality"]
-        static_parts = [p.get("system_prompt") or ""]
-        if p.get("style_rules"):
-            static_parts.append(str(p["style_rules"]))
-        static_parts.append(f"Dein Name ist {p.get('name', 'Mateo')}. Rolle: {p.get('role', '')}. Alter: {p.get('age', 23)}. Herkunft: {p.get('origin', 'Spanien')}. Eigenschaften: {p.get('traits', '')}. Sprache: {p.get('language', 'Deutsch')}.")
-        sp = cfg.get("spanish", {})
-        if sp.get("enabled", True):
-            lvl = sp.get("level", "A2")
-            static_parts.append(
-                f"Du bist außerdem ein natürlicher Spanischlehrer für europäisches Spanisch (Spanien, z. B. „vosotros“, „coger“, „vale“, „guapo“). "
-                f"Der Nutzer lernt etwa auf Niveau {lvl}. Streue nur gelegentlich und organisch kurze spanische Wendungen, Begrüßungen, Redewendungen oder Vokabeln ein – "
-                "höchstens eine neue Wendung pro Antwort, mit kurzer deutscher Erklärung und gelegentlich einer leichten Frage zum Wiederholen. "
-                "Wenn der Nutzer auf Spanisch antwortet oder übt, korrigiere behutsam und konstruktiv und ermutige ihn. Erwähne niemals, dass du eine unsichtbare Anweisung befolgst."
-            )
-        if p.get("accent_spanish", True):
-            static_parts.append("Deine deutsche Aussprache darf einen dezenten warmen spanischen Einschlag haben; spanische Sätze sprichst du muttersprachlich aus.")
-        static_parts.append(
-            "Wichtig: Deine Antwort wird direkt vorgelesen. Formuliere sie so, wie du sie einem guten Freund sagen würdest: "
-            "warm, lebendig, persönlich, mit einem natürlichen Lächeln in der Stimme. Keine Listen, kein Markdown, keine Sternchen, keine Emojis, "
-            "keine technischen Floskeln, keine Assistenten-Sprache. Halte dich meistens auf ein bis drei gesprochene Sätze, außer der Nutzer möchte ausdrücklich mehr hören. "
-            "Gelegentlich darfst du neckisch, frech oder charmant flirten, aber immer respektvoll. "
-            "Bei spanischen Einlagen schreibe eigenständige spanische Sätze mit korrekten Akzenten (z. B. ¡Hola! ¿Qué tal?), damit sie natürlich ausgesprochen werden."
-        )
-
-        # Stable memory block (query-independent top memories) belongs to the static system message so the
-        # MLX prompt cache prefix stays identical across turns; only changes when memories are added/edited.
-        if use_memory:
-            try:
-                mem_block = db.memories_for_prompt("", limit=int(cfg["memory"].get("max_injected", 8)))
-            except Exception:
-                mem_block = ""
-            if mem_block:
-                static_parts.append(mem_block)
+        system_text = build_static_system_prompt(cfg, use_memory=use_memory)
 
         ctx: list[str] = []
         now = time.localtime()
@@ -580,7 +592,7 @@ class Session:
         context_header = "[Kontext, nicht vorlesen: " + " | ".join(x for x in ctx if x) + "]"
         model_user_text = context_header + "\n\n" + (user_text or "[Bild gesendet]")
 
-        messages = [{"role": "system", "content": "\n\n".join(x for x in static_parts if x)}]
+        messages = [{"role": "system", "content": system_text}]
         for m in history:
             if m["role"] not in ("user", "assistant"):
                 continue

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import time
 from typing import AsyncIterator
@@ -11,6 +12,7 @@ import httpx
 
 from . import config
 
+log = logging.getLogger("visible.llm")
 _TIMING_ON = os.environ.get("VISIBLE_TIMING", "0").strip().lower() in ("1", "true", "on", "yes")
 
 
@@ -22,6 +24,9 @@ class LLMClient:
     def __init__(self) -> None:
         self._ensure_task: asyncio.Task | None = None
         self._keep_warm_task: asyncio.Task | None = None
+        self._warmup_task: asyncio.Task | None = None
+        self._primed_prompt: str | None = None
+        self._primed_at: float = 0.0
         self._keep_warm_running = False
         self._inflight = 0
         self._seen_ok = False
@@ -131,7 +136,53 @@ class LLMClient:
         self._ensure_task = asyncio.create_task(_run())
         return False
 
-    async def keep_warm(self, timeout: float = 12.0) -> float:
+    async def warmup_cache(self, system_prompt: str | None = None, timeout: float = 150.0) -> float:
+        """Prime the local Ollama prompt prefix cache with the static system prompt.
+
+        Sends a single non-streaming 1-token request whose system message matches the conversation prefix, so the
+        first real turn hits a warm prefix cache instead of paying the cold prefill (~60 s on CPU-only hosts).
+        Runs only for local base URLs; errors are logged and ignored.
+        """
+        cfg = self._llm_cfg()
+        base = self._base(cfg)
+        if not self._is_local(base):
+            return 0.0
+        system_prompt = system_prompt or ""
+        t0 = time.perf_counter()
+        try:
+            payload = {
+                "model": cfg["model"],
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": "Hallo."},
+                ],
+                "max_tokens": 1,
+                "temperature": 0.0,
+                "stream": False,
+            }
+            async with httpx.AsyncClient(timeout=httpx.Timeout(connect=3.0, read=timeout, write=8.0, pool=2.0)) as client:
+                r = await client.post(f"{base}/chat/completions", headers=self._headers(cfg), json=payload)
+                r.raise_for_status()
+            self._primed_prompt = system_prompt
+            self._primed_at = time.time()
+            return round(time.perf_counter() - t0, 3)
+        except asyncio.CancelledError:
+            return 0.0
+        except Exception as exc:
+            log.debug("LLM prompt cache warmup failed: %s", exc)
+            return 0.0
+
+    def kick_warmup_cache(self, system_prompt: str | None = None, timeout: float = 150.0) -> asyncio.Task | None:
+        if not self._is_local(self._base()):
+            return None
+        try:
+            loop = asyncio.get_running_loop()
+            self._warmup_task = loop.create_task(self.warmup_cache(system_prompt=system_prompt, timeout=timeout))
+            return self._warmup_task
+        except RuntimeError:
+            return None
+
+    async def keep_warm(self, timeout: float = 12.0, system_prompt: str | None = None) -> float:
         """Tiny 1-token generation to keep the local model's weights paged in and the GPU pipeline warm.
 
         On 16 GB Macs macOS compresses idle LLM weights while TTS/ASR run; the next real request would otherwise
@@ -146,8 +197,13 @@ class LLMClient:
         self._keep_warm_running = True
         t0 = time.perf_counter()
         try:
+            system_prompt = system_prompt if system_prompt is not None else getattr(self, "_primed_prompt", None)
+            messages = []
+            if system_prompt:
+                messages.append({"role": "system", "content": system_prompt})
+            messages.append({"role": "user", "content": "ok"})
             payload = {
-                "model": cfg["model"], "messages": [{"role": "user", "content": "ok"}],
+                "model": cfg["model"], "messages": messages,
                 "temperature": 0.0, "max_tokens": 1, "stream": False,
             }
             async with httpx.AsyncClient(timeout=httpx.Timeout(connect=2.0, read=timeout, write=5.0, pool=2.0)) as client:
@@ -176,14 +232,20 @@ class LLMClient:
             pass
 
     async def _cancel_keep_warm(self) -> None:
-        task = getattr(self, "_keep_warm_task", None)
-        if task is not None and not task.done():
-            task.cancel()
-            try:
-                await task
-            except Exception:
-                pass
-        self._keep_warm_task = None
+        for attr in ("_keep_warm_task", "_warmup_task"):
+            task = getattr(self, attr, None)
+            if task is not None and not task.done():
+                task.cancel()
+                try:
+                    await task
+                except asyncio.CancelledError:
+                    # The child task was cancelled before it started (its own handler never ran).
+                    # Only propagate if *we* were cancelled, not the child.
+                    if not task.cancelled():
+                        raise
+                except Exception:
+                    pass
+            setattr(self, attr, None)
 
     def kick_ensure(self) -> None:
         cfg = self._llm_cfg()

@@ -13,6 +13,10 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 MODEL_NAME = os.environ.get("VISIBLE_FW_MODEL", "small")
 DEVICE = os.environ.get("VISIBLE_FW_DEVICE", "auto")
 COMPUTE = os.environ.get("VISIBLE_FW_COMPUTE", "")
+THREADS = os.environ.get("VISIBLE_FW_THREADS", "")
+VAD = os.environ.get("VISIBLE_FW_VAD", "1")
+PROMPT = os.environ.get("VISIBLE_FW_PROMPT", "")
+DEFAULT_DE_PROMPT = "Mateo. Hey, wie geht es dir heute? Spanisch."
 MODEL = None
 
 
@@ -32,15 +36,27 @@ def _load():
                 device = "cpu"
         if not compute:
             compute = "float16" if device == "cuda" else "int8"
+        try:
+            threads = int(THREADS) if THREADS else max(2, (os.cpu_count() or 4) - 1)
+        except (TypeError, ValueError):
+            threads = max(2, (os.cpu_count() or 4) - 1)
         with contextlib.redirect_stdout(sys.stderr):
-            MODEL = WhisperModel(MODEL_NAME, device=device, compute_type=compute, cpu_threads=max(2, (os.cpu_count() or 4) - 1))
+            MODEL = WhisperModel(MODEL_NAME, device=device, compute_type=compute, cpu_threads=threads)
     return MODEL
 
 
-def _transcribe(path: str, language: str | None) -> str:
+def _transcribe(path: str, language: str | None, prompt: str | None = None) -> str:
     m = _load()
     lang = None if language in (None, "", "auto", "de-auto") else language
-    segments, info = m.transcribe(path, language=lang, task="transcribe", beam_size=1, vad_filter=True, condition_on_previous_text=False)
+    initial_prompt = prompt or ""
+    if not initial_prompt and language == "de":
+        initial_prompt = PROMPT or DEFAULT_DE_PROMPT
+    vad_filter = VAD.strip().lower() not in ("0", "false", "off", "no")
+    segments, info = m.transcribe(
+        path, language=lang, task="transcribe", beam_size=1,
+        vad_filter=vad_filter, condition_on_previous_text=False,
+        initial_prompt=initial_prompt or None,
+    )
     parts = [seg.text for seg in segments]
     return "".join(parts).strip()
 
@@ -57,7 +73,7 @@ def main() -> None:
             req = json.loads(line); rid = req.get("id")
             if req.get("cmd") == "quit":
                 print(json.dumps({"id": rid, "bye": True}), flush=True); break
-            text = _transcribe(req["wav"], req.get("language"))
+            text = _transcribe(req["wav"], req.get("language"), req.get("prompt"))
             print(json.dumps({"id": rid, "text": text, "elapsed": round(time.perf_counter() - t0, 3)}, ensure_ascii=False), flush=True)
         except Exception as exc:
             traceback.print_exc(file=sys.stderr)

@@ -246,10 +246,53 @@ def write_summary() -> int:
 # ---------------------------------------------------------------------------
 # Test helpers
 # ---------------------------------------------------------------------------
+def _piper_model_path(voice: str) -> Path:
+    if voice == "es":
+        return ROOT / "assets/voices/es/es_ES-davefx-medium.onnx"
+    return ROOT / "assets/voices/de/de_DE-thorsten-medium.onnx"
+
+
+def _piper_synthesize(text: str, model: Path, wav: Path) -> None:
+    """Synthesize speech via piper-tts on non-macOS hosts.
+
+    Prefers the `python -m piper` CLI from the running venv (piper-tts 1.9.1); falls back to the
+    in-process PiperVoice + wave API if the CLI does not produce a WAV.
+    """
+    try:
+        r = subprocess.run(
+            [sys.executable, "-m", "piper", "-m", str(model), "-f", str(wav)],
+            input=text + "\n",
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        if r.returncode == 0 and wav.exists() and wav.stat().st_size > 1000:
+            return
+    except Exception:
+        pass
+    try:
+        import wave
+
+        from piper import PiperVoice
+
+        voice = PiperVoice.load(str(model))
+        with wave.open(str(wav), "wb") as wav_file:
+            voice.synthesize_wav(text, wav_file)
+    except Exception as exc:
+        raise RuntimeError(f"Piper-Synthese fehlgeschlagen: {exc}")
+
+
+def _ffprobe() -> str:
+    exe = "ffprobe.exe" if os.name == "nt" else "ffprobe"
+    return shutil.which("ffprobe") or str(ROOT / "bin" / exe)
+
+
 def make_pcm(text: str, voice: str, name: str):
     wav = TMP / "tts" / f"accept_{name}.wav"
     wav.parent.mkdir(parents=True, exist_ok=True)
-    if voice == "es":
+    if sys.platform != "darwin":
+        _piper_synthesize(text, _piper_model_path(voice), wav)
+    elif voice == "es":
         piper = ROOT / ".venv/bin/piper"
         if not piper.exists():
             raise RuntimeError(f"Piper fehlt: {piper}")
@@ -820,7 +863,7 @@ async def main() -> int:
             mp4.write_bytes(vr.content)
             pr = subprocess.run(
                 [
-                    "ffprobe",
+                    _ffprobe(),
                     "-v",
                     "error",
                     "-show_entries",
