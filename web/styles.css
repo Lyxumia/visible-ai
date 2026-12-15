@@ -216,6 +216,7 @@ p { margin: 0; }
 .stage[data-persp="leaning"] #rig, .stage[data-persp="leaning"] .hero-video, .stage[data-persp="leaning"] .hero-poster { object-position: 50% 24%; }
 .stage[data-persp="side"] #rig, .stage[data-persp="side"] .hero-video, .stage[data-persp="side"] .hero-poster { object-position: 50% 24%; }
 .stage[data-persp="shirtless"] #rig, .stage[data-persp="shirtless"] .hero-video, .stage[data-persp="shirtless"] .hero-poster,
+.stage[data-persp="relaxed"] #rig, .stage[data-persp="relaxed"] .hero-video, .stage[data-persp="relaxed"] .hero-poster,
 .stage[data-persp="boxers"] #rig, .stage[data-persp="boxers"] .hero-video, .stage[data-persp="boxers"] .hero-poster,
 .stage[data-persp="swim"] #rig, .stage[data-persp="swim"] .hero-video, .stage[data-persp="swim"] .hero-poster,
 .stage[data-persp="sleep"] #rig, .stage[data-persp="sleep"] .hero-video, .stage[data-persp="sleep"] .hero-poster,
@@ -770,7 +771,7 @@ p { margin: 0; }
 @media (orientation: portrait) {
   .stage[data-persp="seated"] .hero, .stage[data-persp="standing"] .hero,
   .stage[data-persp="leaning"] .hero, .stage[data-persp="side"] .hero,
-  .stage[data-persp="shirtless"] .hero, .stage[data-persp="boxers"] .hero, .stage[data-persp="swim"] .hero,
+  .stage[data-persp="shirtless"] .hero, .stage[data-persp="relaxed"] .hero, .stage[data-persp="boxers"] .hero, .stage[data-persp="swim"] .hero,
   .stage[data-persp="sleep"] .hero, .stage[data-persp="artistic"] .hero {
     top: calc(var(--sat) + 44px) !important; bottom: auto !important; left: 50% !important; right: auto !important;
     height: min(calc(100% - var(--sat) - var(--sab) - 246px), calc(100vw * 1.5)) !important;
@@ -782,11 +783,11 @@ p { margin: 0; }
     -webkit-mask-size: 100% 100% !important; mask-size: 100% 100% !important;
   }
   .stage[data-persp="seated"] #rig, .stage[data-persp="standing"] #rig, .stage[data-persp="leaning"] #rig, .stage[data-persp="side"] #rig,
-  .stage[data-persp="shirtless"] #rig, .stage[data-persp="boxers"] #rig, .stage[data-persp="swim"] #rig, .stage[data-persp="sleep"] #rig, .stage[data-persp="artistic"] #rig,
+  .stage[data-persp="shirtless"] #rig, .stage[data-persp="relaxed"] #rig, .stage[data-persp="boxers"] #rig, .stage[data-persp="swim"] #rig, .stage[data-persp="sleep"] #rig, .stage[data-persp="artistic"] #rig,
   .stage[data-persp="seated"] .hero-video, .stage[data-persp="standing"] .hero-video, .stage[data-persp="leaning"] .hero-video, .stage[data-persp="side"] .hero-video,
-  .stage[data-persp="shirtless"] .hero-video, .stage[data-persp="boxers"] .hero-video, .stage[data-persp="swim"] .hero-video, .stage[data-persp="sleep"] .hero-video, .stage[data-persp="artistic"] .hero-video,
+  .stage[data-persp="shirtless"] .hero-video, .stage[data-persp="relaxed"] .hero-video, .stage[data-persp="boxers"] .hero-video, .stage[data-persp="swim"] .hero-video, .stage[data-persp="sleep"] .hero-video, .stage[data-persp="artistic"] .hero-video,
   .stage[data-persp="seated"] .hero-poster, .stage[data-persp="standing"] .hero-poster, .stage[data-persp="leaning"] .hero-poster, .stage[data-persp="side"] .hero-poster,
-  .stage[data-persp="shirtless"] .hero-poster, .stage[data-persp="boxers"] .hero-poster, .stage[data-persp="swim"] .hero-poster, .stage[data-persp="sleep"] .hero-poster, .stage[data-persp="artistic"] .hero-poster {
+  .stage[data-persp="shirtless"] .hero-poster, .stage[data-persp="relaxed"] .hero-poster, .stage[data-persp="boxers"] .hero-poster, .stage[data-persp="swim"] .hero-poster, .stage[data-persp="sleep"] .hero-poster, .stage[data-persp="artistic"] .hero-poster {
     object-fit: cover !important; object-position: 50% 50% !important;
   }
 }
@@ -835,7 +836,7 @@ p { margin: 0; }
   }
   .stage[data-persp="upper"] .hero { width: min(66.667vh, 100vw) !important; }
   .stage[data-persp="seated"] .hero, .stage[data-persp="standing"] .hero, .stage[data-persp="leaning"] .hero, .stage[data-persp="side"] .hero,
-  .stage[data-persp="shirtless"] .hero, .stage[data-persp="boxers"] .hero, .stage[data-persp="swim"] .hero, .stage[data-persp="sleep"] .hero, .stage[data-persp="artistic"] .hero {
+  .stage[data-persp="shirtless"] .hero, .stage[data-persp="relaxed"] .hero, .stage[data-persp="boxers"] .hero, .stage[data-persp="swim"] .hero, .stage[data-persp="sleep"] .hero, .stage[data-persp="artistic"] .hero {
     top: 0 !important; bottom: auto !important;
     height: min(calc(100% - 84px), calc(100vw * 1.5)) !important;
     width: auto !important; aspect-ratio: 2 / 3 !important;

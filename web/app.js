@@ -1433,7 +1433,18 @@
       if (purl && els.posterImg.getAttribute('src') !== purl) els.posterImg.setAttribute('src', purl);
     }
     // Die Hauptansicht wechselt direkt in das Vollbild-Atlas dieser Perspektive (kein PiP).
-    if (rig && rigReady) rig.setPerspective(resolved, atlasUrlFor(resolved));
+    // Fehlt der Atlas (z. B. veralteter Cache/Offline), nicht still auf dem alten Gesichtsbild stehen bleiben,
+    // sondern sichtbar melden; ein erneuter Wechsel versucht den Laden erneut (Fehler werden nicht gecacht).
+    if (rig && rigReady) {
+      var rigSwap = rig.setPerspective(resolved, atlasUrlFor(resolved));
+      if (rigSwap && typeof rigSwap.then === 'function') {
+        rigSwap.then(function (state) {
+          if (state === null && resolved !== 'face' && State.persp.current === resolved) {
+            showToast('Die Darstellung „' + perspLabel(resolved) + '“ konnte nicht geladen werden. Bitte Verbindung prüfen und erneut wählen.', { ms: 4200 });
+          }
+        }, function () {});
+      }
+    }
     if (wsOpen() && State.ready) sockSend({ type: 'view', persp: resolved });
     // Sanfte Perspektivwechsel im Auto-Modus nicht bei jeder Kleinigkeit neu starten
     var heroVis = els.hero ? els.hero.offsetWidth > 0 : true;
@@ -2761,6 +2772,11 @@
       return false;
     }
     var display = item.display || (id === 'freizeit' ? 'standing' : id);
+    var knownDisplay = display === 'auto' || display === 'face' || DISPLAY_MODES.indexOf(display) >= 0 || LOOK_PERSPECTIVES.indexOf(display) >= 0;
+    if (!knownDisplay) {
+      if (!opts.silent) showToast('Die Darstellung für „' + item.name + '“ wird von dieser App-Version noch nicht unterstützt. Bitte Seite neu laden.', { ms: 4200 });
+      return false;
+    }
     if (LOOK_PERSPECTIVES.indexOf(display) >= 0 && !sceneAvailable(display)) {
       if (!opts.silent) showToast('Das Bild für „' + item.name + '“ ist noch nicht verfügbar.', { ms: 3600 });
       return false;
@@ -3772,6 +3788,8 @@
         rec: State.rec ? { kind: State.rec.kind, via: State.rec.via, ageMs: Math.round(nowMs() - State.rec.startedAt), samples: State.rec.samples } : null,
         sessionState: State.sessionState, turnActive: isTurnActive(), playback: { startedAt: State.playback.startedAt, endedAt: State.playback.endedAt, videoPlaying: State.playback.videoPlaying },
         vad: { speechSince: State.vad.speechSince, silenceSince: State.vad.silenceSince, bargeSince: State.vad.bargeSince, noiseFloor: State.vad.noiseFloor },
+        persp: State.persp.current, outfit: settings.outfit, displayMode: settings.displayMode, isPrivate: State.isPrivate,
+        rigPersp: rig ? rig.persp : null, rigBaseUrl: rig ? rig.baseUrl : null, rigSprites: rig && rig.sprites ? Object.keys(rig.sprites).length : 0, rigLoaded: !!(rig && rig.loaded), rigAtlasUrl: rig ? rig.atlasUrl : null,
         level: State.mic.level, unlocked: State.unlocked, hidden: document.hidden, bargeIn: settings.bargeIn, transcribing: State.transcribing,
         micReady: !!State.mic.processor, noiseFloor: State.vad.noiseFloor, wakeCooldownLeftMs: Math.round(State.wakeCooldownUntil - nowMs()),
         micCtxState: audioCtx ? audioCtx.state : 'none', micMode: State.mic.captureMode, analyserRms: (function(){try{return readAnalyserRms();}catch(e){return -1;}})(), micTracks: State.mic.stream && State.mic.stream.getAudioTracks ? State.mic.stream.getAudioTracks().map(function(t){return t.readyState + ':' + t.enabled + ':' + t.muted;}) : null, micSmooth: State.mic.smoothLevel, wakeEnabled: !!State.wake.enabled, wakeAuto: !!settings.wakeAuto, handsFree: !!settings.handsFree

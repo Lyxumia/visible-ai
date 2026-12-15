@@ -1,5 +1,7 @@
 import asyncio
+import json
 import unittest
+from pathlib import Path
 
 import numpy as np
 
@@ -65,6 +67,36 @@ class WardrobeTests(unittest.TestCase):
             sess, res = self._run(text, False)
             self.assertTrue(res.handled, text)
             self.assertEqual([m for m in sess.sent if m.get("key") == "outfit"][-1]["value"], oid, text)
+
+    def test_all_wardrobe_looks_map_to_existing_atlas_base_and_css(self):
+        root = Path(__file__).resolve().parent.parent
+        outfits = config.load_config()["wardrobe"]["outfits"]
+        css = (root / "web/static/styles.css").read_text(encoding="utf-8")
+        appjs = (root / "web/static/app.js").read_text(encoding="utf-8")
+        index = (root / "web/index.html").read_text(encoding="utf-8")
+        sw = (root / "web/sw.js").read_text(encoding="utf-8")
+        # copies and cache-busted entrypoints stay in sync so no stale app.js/styles can map a look to the face
+        self.assertEqual((root / "web/styles.css").read_text(encoding="utf-8"), css)
+        self.assertEqual((root / "web/app.js").read_text(encoding="utf-8"), appjs)
+        self.assertEqual((root / "web/static/index.html").read_text(encoding="utf-8"), index)
+        for asset in ("app.js", "rig.js", "styles.css"):
+            q = f"/static/{asset}?v="
+            self.assertIn(q, index, asset)
+            self.assertIn(q, sw, asset)
+        for item in outfits:
+            disp = item["display"]
+            self.assertIn(f'data-persp="{disp}"', css, f"CSS-Sichtbarkeit/Layout fehlt für {disp}")
+            self.assertIn(f"'{disp}'", appjs, f"Client-Perspektive fehlt für {disp}")
+            atlas_path = root / ("web/static/rig/atlas.json" if disp == "face" else f"web/static/rig/{disp}/atlas.json")
+            self.assertTrue(atlas_path.exists(), atlas_path)
+            atlas = json.loads(atlas_path.read_text(encoding="utf-8"))
+            self.assertEqual(atlas.get("perspective"), disp, atlas_path)
+            base = str(atlas.get("base") or "")
+            self.assertTrue(base.startswith("/static/avatar/"), base)
+            self.assertTrue((root / "web" / base.lstrip("/")).exists(), f"Basisbild fehlt: {base}")
+            outfit_img = str(item.get("image") or "")
+            self.assertTrue(outfit_img.startswith("/static/avatar/outfits/"), outfit_img)
+            self.assertTrue((root / "web" / outfit_img.lstrip("/")).exists(), f"Vorschaubild fehlt: {outfit_img}")
 
     def test_normal_sentence_does_not_change_clothes(self):
         sess, res = self._run("Was kochst du heute Abend?", True)

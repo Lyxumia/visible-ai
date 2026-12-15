@@ -181,7 +181,7 @@
       var defs = [];
       var spr = atlas.sprites || {};
       for (var k in spr) { if (has(spr, k) && spr[k] && spr[k].file) defs.push({ name: k, info: spr[k] }); }
-      ['blink', 'gaze_left', 'gaze_right'].forEach(function (k) { if (atlas[k] && atlas[k].file) defs.push({ name: k, info: atlas[k] }); });
+      ['blink', 'gaze_left', 'gaze_right', 'brow_up'].forEach(function (k) { if (atlas[k] && atlas[k].file) defs.push({ name: k, info: atlas[k] }); });
 
       var loadSprite = function (def) {
         var file = normalizeUrl(def.info.file);

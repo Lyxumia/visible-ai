@@ -1,0 +1,548 @@
+{
+ "base": "https://127.0.0.1:9443",
+ "data": "/private/tmp/mateo_qa_looks_data",
+ "looks": {
+  "freizeit": {
+   "ok": true,
+   "debug": {
+    "voiceMode": "active",
+    "activeDeadlineLeftMs": 19067,
+    "rec": null,
+    "sessionState": "speaking",
+    "turnActive": true,
+    "playback": {
+     "startedAt": 1797368999284,
+     "endedAt": 0,
+     "videoPlaying": false
+    },
+    "vad": {
+     "speechSince": 0,
+     "silenceSince": 0,
+     "bargeSince": 0,
+     "noiseFloor": 0.008
+    },
+    "persp": "standing",
+    "outfit": "freizeit",
+    "displayMode": "standing",
+    "isPrivate": true,
+    "rigPersp": "standing",
+    "rigBaseUrl": "/static/avatar/mateo-standing.jpg",
+    "rigSprites": 18,
+    "rigLoaded": true,
+    "rigAtlasUrl": "/static/rig/standing/atlas.json",
+    "level": 0,
+    "unlocked": true,
+    "hidden": false,
+    "bargeIn": true,
+    "transcribing": false,
+    "micReady": true,
+    "noiseFloor": 0.008,
+    "wakeCooldownLeftMs": -1797369005157,
+    "micCtxState": "running",
+    "micMode": "idle",
+    "analyserRms": 0,
+    "micTracks": [
+     "live:true:false"
+    ],
+    "micSmooth": 0,
+    "wakeEnabled": true,
+    "wakeAuto": true,
+    "handsFree": false
+   },
+   "stage": {
+    "persp": "standing",
+    "view": "rig",
+    "hero": {
+     "w": 390,
+     "h": 585
+    },
+    "status": "Mateo spricht",
+    "poster": "rig"
+   },
+   "spriteCount": 18
+  },
+  "shirtless": {
+   "ok": true,
+   "debug": {
+    "voiceMode": "active",
+    "activeDeadlineLeftMs": 23335,
+    "rec": null,
+    "sessionState": "idle",
+    "turnActive": false,
+    "playback": {
+     "startedAt": 0,
+     "endedAt": 1797369006003,
+     "videoPlaying": false
+    },
+    "vad": {
+     "speechSince": 0,
+     "silenceSince": 0,
+     "bargeSince": 0,
+     "noiseFloor": 0.00399669446143851
+    },
+    "persp": "shirtless",
+    "outfit": "shirtless",
+    "displayMode": "shirtless",
+    "isPrivate": true,
+    "rigPersp": "shirtless",
+    "rigBaseUrl": "/static/avatar/mateo-shirtless.jpg",
+    "rigSprites": 18,
+    "rigLoaded": true,
+    "rigAtlasUrl": "/static/rig/shirtless/atlas.json",
+    "level": 0,
+    "unlocked": true,
+    "hidden": false,
+    "bargeIn": true,
+    "transcribing": false,
+    "micReady": true,
+    "noiseFloor": 0.00399669446143851,
+    "wakeCooldownLeftMs": -1797369007668,
+    "micCtxState": "running",
+    "micMode": "idle",
+    "analyserRms": 0,
+    "micTracks": [
+     "live:true:false"
+    ],
+    "micSmooth": 0,
+    "wakeEnabled": true,
+    "wakeAuto": true,
+    "handsFree": false
+   },
+   "stage": {
+    "persp": "shirtless",
+    "view": "rig",
+    "hero": {
+     "w": 390,
+     "h": 585
+    },
+    "status": "Ich höre zu",
+    "poster": "rig"
+   },
+   "spriteCount": 18
+  },
+  "relaxed": {
+   "ok": true,
+   "debug": {
+    "voiceMode": "active",
+    "activeDeadlineLeftMs": 20885,
+    "rec": null,
+    "sessionState": "idle",
+    "turnActive": false,
+    "playback": {
+     "startedAt": 0,
+     "endedAt": 1797369006003,
+     "videoPlaying": false
+    },
+    "vad": {
+     "speechSince": 0,
+     "silenceSince": 0,
+     "bargeSince": 0,
+     "noiseFloor": 0.002
+    },
+    "persp": "relaxed",
+    "outfit": "relaxed",
+    "displayMode": "relaxed",
+    "isPrivate": true,
+    "rigPersp": "relaxed",
+    "rigBaseUrl": "/static/avatar/mateo-relaxed.jpg",
+    "rigSprites": 18,
+    "rigLoaded": true,
+    "rigAtlasUrl": "/static/rig/relaxed/atlas.json",
+    "level": 0,
+    "unlocked": true,
+    "hidden": false,
+    "bargeIn": true,
+    "transcribing": false,
+    "micReady": true,
+    "noiseFloor": 0.002,
+    "wakeCooldownLeftMs": -1797369010118,
+    "micCtxState": "running",
+    "micMode": "idle",
+    "analyserRms": 0,
+    "micTracks": [
+     "live:true:false"
+    ],
+    "micSmooth": 0,
+    "wakeEnabled": true,
+    "wakeAuto": true,
+    "handsFree": false
+   },
+   "stage": {
+    "persp": "relaxed",
+    "view": "rig",
+    "hero": {
+     "w": 390,
+     "h": 585
+    },
+    "status": "Ich höre zu",
+    "poster": "rig"
+   },
+   "spriteCount": 18
+  },
+  "boxers": {
+   "ok": true,
+   "debug": {
+    "voiceMode": "active",
+    "activeDeadlineLeftMs": 18438,
+    "rec": null,
+    "sessionState": "idle",
+    "turnActive": false,
+    "playback": {
+     "startedAt": 0,
+     "endedAt": 1797369006003,
+     "videoPlaying": false
+    },
+    "vad": {
+     "speechSince": 0,
+     "silenceSince": 0,
+     "bargeSince": 0,
+     "noiseFloor": 0.002
+    },
+    "persp": "boxers",
+    "outfit": "boxers",
+    "displayMode": "boxers",
+    "isPrivate": true,
+    "rigPersp": "boxers",
+    "rigBaseUrl": "/static/avatar/mateo-boxers.jpg",
+    "rigSprites": 18,
+    "rigLoaded": true,
+    "rigAtlasUrl": "/static/rig/boxers/atlas.json",
+    "level": 0,
+    "unlocked": true,
+    "hidden": false,
+    "bargeIn": true,
+    "transcribing": false,
+    "micReady": true,
+    "noiseFloor": 0.002,
+    "wakeCooldownLeftMs": -1797369012565,
+    "micCtxState": "running",
+    "micMode": "idle",
+    "analyserRms": 0,
+    "micTracks": [
+     "live:true:false"
+    ],
+    "micSmooth": 0,
+    "wakeEnabled": true,
+    "wakeAuto": true,
+    "handsFree": false
+   },
+   "stage": {
+    "persp": "boxers",
+    "view": "rig",
+    "hero": {
+     "w": 390,
+     "h": 585
+    },
+    "status": "Ich höre zu",
+    "poster": "rig"
+   },
+   "spriteCount": 18
+  },
+  "swim": {
+   "ok": true,
+   "debug": {
+    "voiceMode": "active",
+    "activeDeadlineLeftMs": 15985,
+    "rec": null,
+    "sessionState": "idle",
+    "turnActive": false,
+    "playback": {
+     "startedAt": 0,
+     "endedAt": 1797369006003,
+     "videoPlaying": false
+    },
+    "vad": {
+     "speechSince": 0,
+     "silenceSince": 0,
+     "bargeSince": 0,
+     "noiseFloor": 0.002
+    },
+    "persp": "swim",
+    "outfit": "swim",
+    "displayMode": "swim",
+    "isPrivate": true,
+    "rigPersp": "swim",
+    "rigBaseUrl": "/static/avatar/mateo-swim.jpg",
+    "rigSprites": 18,
+    "rigLoaded": true,
+    "rigAtlasUrl": "/static/rig/swim/atlas.json",
+    "level": 0,
+    "unlocked": true,
+    "hidden": false,
+    "bargeIn": true,
+    "transcribing": false,
+    "micReady": true,
+    "noiseFloor": 0.002,
+    "wakeCooldownLeftMs": -1797369015018,
+    "micCtxState": "running",
+    "micMode": "idle",
+    "analyserRms": 0,
+    "micTracks": [
+     "live:true:false"
+    ],
+    "micSmooth": 0,
+    "wakeEnabled": true,
+    "wakeAuto": true,
+    "handsFree": false
+   },
+   "stage": {
+    "persp": "swim",
+    "view": "rig",
+    "hero": {
+     "w": 390,
+     "h": 585
+    },
+    "status": "Ich höre zu",
+    "poster": "rig"
+   },
+   "spriteCount": 18
+  },
+  "sleep": {
+   "ok": true,
+   "debug": {
+    "voiceMode": "active",
+    "activeDeadlineLeftMs": 13537,
+    "rec": null,
+    "sessionState": "idle",
+    "turnActive": false,
+    "playback": {
+     "startedAt": 0,
+     "endedAt": 1797369006003,
+     "videoPlaying": false
+    },
+    "vad": {
+     "speechSince": 0,
+     "silenceSince": 0,
+     "bargeSince": 0,
+     "noiseFloor": 0.002
+    },
+    "persp": "sleep",
+    "outfit": "sleep",
+    "displayMode": "sleep",
+    "isPrivate": true,
+    "rigPersp": "sleep",
+    "rigBaseUrl": "/static/avatar/mateo-sleep.jpg",
+    "rigSprites": 18,
+    "rigLoaded": true,
+    "rigAtlasUrl": "/static/rig/sleep/atlas.json",
+    "level": 0,
+    "unlocked": true,
+    "hidden": false,
+    "bargeIn": true,
+    "transcribing": false,
+    "micReady": true,
+    "noiseFloor": 0.002,
+    "wakeCooldownLeftMs": -1797369017466,
+    "micCtxState": "running",
+    "micMode": "idle",
+    "analyserRms": 0,
+    "micTracks": [
+     "live:true:false"
+    ],
+    "micSmooth": 0,
+    "wakeEnabled": true,
+    "wakeAuto": true,
+    "handsFree": false
+   },
+   "stage": {
+    "persp": "sleep",
+    "view": "rig",
+    "hero": {
+     "w": 390,
+     "h": 585
+    },
+    "status": "Ich höre zu",
+    "poster": "rig"
+   },
+   "spriteCount": 18
+  },
+  "artistic": {
+   "ok": true,
+   "debug": {
+    "voiceMode": "active",
+    "activeDeadlineLeftMs": 11087,
+    "rec": null,
+    "sessionState": "idle",
+    "turnActive": false,
+    "playback": {
+     "startedAt": 0,
+     "endedAt": 1797369006003,
+     "videoPlaying": false
+    },
+    "vad": {
+     "speechSince": 0,
+     "silenceSince": 0,
+     "bargeSince": 0,
+     "noiseFloor": 0.002
+    },
+    "persp": "artistic",
+    "outfit": "artistic",
+    "displayMode": "artistic",
+    "isPrivate": true,
+    "rigPersp": "artistic",
+    "rigBaseUrl": "/static/avatar/mateo-artistic.jpg",
+    "rigSprites": 18,
+    "rigLoaded": true,
+    "rigAtlasUrl": "/static/rig/artistic/atlas.json",
+    "level": 0,
+    "unlocked": true,
+    "hidden": false,
+    "bargeIn": true,
+    "transcribing": false,
+    "micReady": true,
+    "noiseFloor": 0.002,
+    "wakeCooldownLeftMs": -1797369019916,
+    "micCtxState": "running",
+    "micMode": "idle",
+    "analyserRms": 0,
+    "micTracks": [
+     "live:true:false"
+    ],
+    "micSmooth": 0,
+    "wakeEnabled": true,
+    "wakeAuto": true,
+    "handsFree": false
+   },
+   "stage": {
+    "persp": "artistic",
+    "view": "rig",
+    "hero": {
+     "w": 390,
+     "h": 585
+    },
+    "status": "Ich höre zu",
+    "poster": "rig"
+   },
+   "spriteCount": 18
+  }
+ },
+ "voice": {
+  "freizeit": {
+   "command": "Wechsle zum Standard-Look",
+   "ok": true,
+   "debug": {
+    "persp": "standing",
+    "rigPersp": "standing",
+    "rigBaseUrl": "/static/avatar/mateo-standing.jpg",
+    "rigLoaded": true,
+    "outfit": "freizeit",
+    "displayMode": "standing"
+   }
+  },
+  "shirtless": {
+   "command": "Zeig mir den Look ohne Shirt",
+   "ok": true,
+   "debug": {
+    "persp": "shirtless",
+    "rigPersp": "shirtless",
+    "rigBaseUrl": "/static/avatar/mateo-shirtless.jpg",
+    "rigLoaded": true,
+    "outfit": "shirtless",
+    "displayMode": "shirtless"
+   }
+  },
+  "relaxed": {
+   "command": "Zeig mir die entspannte Sitzpose",
+   "ok": true,
+   "debug": {
+    "persp": "relaxed",
+    "rigPersp": "relaxed",
+    "rigBaseUrl": "/static/avatar/mateo-relaxed.jpg",
+    "rigLoaded": true,
+    "outfit": "relaxed",
+    "displayMode": "relaxed"
+   }
+  },
+  "boxers": {
+   "command": "Zieh die Boxershorts an",
+   "ok": true,
+   "debug": {
+    "persp": "boxers",
+    "rigPersp": "boxers",
+    "rigBaseUrl": "/static/avatar/mateo-boxers.jpg",
+    "rigLoaded": true,
+    "outfit": "boxers",
+    "displayMode": "boxers"
+   }
+  },
+  "swim": {
+   "command": "Zieh die Badehose an",
+   "ok": true,
+   "debug": {
+    "persp": "swim",
+    "rigPersp": "swim",
+    "rigBaseUrl": "/static/avatar/mateo-swim.jpg",
+    "rigLoaded": true,
+    "outfit": "swim",
+    "displayMode": "swim"
+   }
+  },
+  "sleep": {
+   "command": "Zieh dir den Schlafanzug an",
+   "ok": true,
+   "debug": {
+    "persp": "sleep",
+    "rigPersp": "sleep",
+    "rigBaseUrl": "/static/avatar/mateo-sleep.jpg",
+    "rigLoaded": true,
+    "outfit": "sleep",
+    "displayMode": "sleep"
+   }
+  },
+  "artistic": {
+   "command": "Zeig mir die Aktstudie",
+   "ok": true,
+   "debug": {
+    "persp": "artistic",
+    "rigPersp": "artistic",
+    "rigBaseUrl": "/static/avatar/mateo-artistic.jpg",
+    "rigLoaded": true,
+    "outfit": "artistic",
+    "displayMode": "artistic"
+   }
+  }
+ },
+ "checks": {
+  "versioned_assets": true,
+  "wardrobe_cards": 7,
+  "locked_without_private": 5,
+  "relaxed_preview_loaded": true,
+  "locked_click_rejected": true,
+  "locked_toast": [
+   "„Entspannt“ ist nur im ausgewählten Privatmodus verfügbar – aktiviere oben den privaten Modus."
+  ],
+  "voice_blocked_without_private": true,
+  "voice_blocked_reply": [
+   "Diesen Look zeige ich nur im Privatmodus. Aktiviere zuerst den privaten Modus – dann ziehe ich ihn dir gern an.Mateo · 22:09",
+   "Diesen Look zeige ich nur im Privatmodus. Aktiviere zuerst den privaten Modus – dann ziehe ich ihn dir gern an."
+  ],
+  "locked_in_private": 0,
+  "private_off_reverts_to_standard": true,
+  "private_off_debug": {
+   "persp": "standing",
+   "rigPersp": "standing",
+   "rigBaseUrl": "/static/avatar/mateo-standing.jpg",
+   "outfit": "freizeit",
+   "displayMode": "standing",
+   "isPrivate": false
+  },
+  "token_persisted_after_reload": true,
+  "sw": {
+   "controller": false,
+   "keys": [],
+   "hasVersionedApp": false
+  },
+  "relaxed_after_sw_reload": {
+   "ok": true,
+   "debug": {
+    "persp": "relaxed",
+    "rigPersp": "relaxed",
+    "rigBaseUrl": "/static/avatar/mateo-relaxed.jpg",
+    "rigSprites": 18,
+    "rigLoaded": true
+   }
+  }
+ },
+ "errors": [],
+ "ok": true
+}
