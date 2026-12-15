@@ -93,7 +93,9 @@ $Stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 $ZipName = "visible-ai-$Stamp.zip"
 $LocalZip = Join-Path $BackupDir $ZipName
 $Stage = Join-Path $BackupDir ("_staging-" + $Stamp + "-" + $PID)
-$TmpZip = $LocalZip + ".part"
+# Compress-Archive in Windows PowerShell 5.1 only accepts a .zip destination extension, so the atomic
+# temp file must end in .part.zip (a plain .part destination fails with "not a supported archive file format").
+$TmpZip = Join-Path $BackupDir ("visible-ai-" + $Stamp + ".part.zip")
 $exitCode = 0
 
 Write-BLog "Backup gestartet (Daten: $DataDir, Ziel: $LocalZip)"

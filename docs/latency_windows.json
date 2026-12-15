@@ -1,0 +1,817 @@
+{
+ "mode": "client",
+ "vad_ms_assumed": 480.0,
+ "client_decode_ms_assumed": 70.0,
+ "eos_to_first_audible_s": {
+  "n": 8,
+  "median": 25.949,
+  "p95": 44.998,
+  "min": 23.515,
+  "max": 44.998,
+  "mean": 31.119
+ },
+ "eos_to_first_chunk_s": {
+  "n": 8,
+  "median": 25.879,
+  "p95": 44.928,
+  "min": 23.445,
+  "max": 44.928,
+  "mean": 31.049
+ },
+ "server_send_to_first_chunk_ms": {
+  "n": 8,
+  "median": 20494.0,
+  "p95": 39841,
+  "min": 18030,
+  "max": 39841,
+  "mean": 25765
+ },
+ "asr_ms": {
+  "n": 8,
+  "median": 4809.5,
+  "p95": 4929,
+  "min": 4605,
+  "max": 4929,
+  "mean": 4797.75
+ },
+ "asr_worker_elapsed_ms": {
+  "n": 8,
+  "median": 4679.5,
+  "p95": 4781,
+  "min": 4455,
+  "max": 4781,
+  "mean": 4650.5
+ },
+ "turns": [
+  {
+   "clip": "de1.wav",
+   "hint": "Hey, wie geht es dir heute?",
+   "asr_text": "Hey, wie geht es dir heute?",
+   "asr_ms": 4666,
+   "asr_elapsed_ms": 4531,
+   "vad_wait_ms": 483,
+   "send_to_thinking_ms": 169,
+   "server_send_to_first_chunk_ms": 30982,
+   "eos_to_first_chunk_s": 36.132,
+   "eos_to_first_audible_s": 36.202,
+   "turn_total_s": 43.815,
+   "chunks": [
+    {
+     "dt": 30.982,
+     "index": 0,
+     "text": "¡Hola!",
+     "duration": 0.789,
+     "tts_ms": 1751,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 34.283,
+     "index": 1,
+     "text": "¿Cómo te sientes?",
+     "duration": 1.37,
+     "tts_ms": 2842,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 36.807,
+     "index": 2,
+     "text": "¡Buenas noches!",
+     "duration": 1.312,
+     "tts_ms": 2498,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 43.41,
+     "index": 3,
+     "text": "Por cierto, ¿te gusta la película \"La Guerra del Infierno\"?",
+     "duration": 2.786,
+     "tts_ms": 2812,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 43.804,
+     "index": 4,
+     "text": "¡Es increíble!",
+     "duration": 1.358,
+     "tts_ms": 386,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": false,
+     "part": null
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 3,
+    "chunks": 5,
+    "total_duration": 7.62,
+    "latency_ms": 43797
+   }
+  },
+  {
+   "clip": "de2.wav",
+   "hint": "Erzähl mir kurz, was du heute Schönes erlebt hast.",
+   "asr_text": "Erzähl mir kurz, was du heute schönes erlebt hast.",
+   "asr_ms": 4765,
+   "asr_elapsed_ms": 4633,
+   "vad_wait_ms": 486,
+   "send_to_thinking_ms": 65,
+   "server_send_to_first_chunk_ms": 18303,
+   "eos_to_first_chunk_s": 23.554,
+   "eos_to_first_audible_s": 23.624,
+   "turn_total_s": 29.15,
+   "chunks": [
+    {
+     "dt": 18.303,
+     "index": 0,
+     "text": "¡Oh, bueno!",
+     "duration": 1.057,
+     "tts_ms": 2500,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 27.368,
+     "index": 1,
+     "text": "Hoy he estado viendo una película de películas sobre el universo.",
+     "duration": 3.32,
+     "tts_ms": 5908,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 28.43,
+     "index": 2,
+     "text": "¡Qué emocionante!",
+     "duration": 1.277,
+     "tts_ms": 1056,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 28.727,
+     "index": 3,
+     "text": "¿Y tú?",
+     "duration": 0.824,
+     "tts_ms": 291,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 29.138,
+     "index": 4,
+     "text": "¿Qué estás leyendo?",
+     "duration": 1.219,
+     "tts_ms": 401,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": false,
+     "part": null
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 4,
+    "chunks": 5,
+    "total_duration": 7.7,
+    "latency_ms": 29133
+   }
+  },
+  {
+   "clip": "de3.wav",
+   "hint": "Was hältst du von einem entspannten Abend zu Hause?",
+   "asr_text": "Was hältst du von einem entspannten Abend zu Hause?",
+   "asr_ms": 4929,
+   "asr_elapsed_ms": 4717,
+   "vad_wait_ms": 486,
+   "send_to_thinking_ms": 64,
+   "server_send_to_first_chunk_ms": 18030,
+   "eos_to_first_chunk_s": 23.445,
+   "eos_to_first_audible_s": 23.515,
+   "turn_total_s": 30.096,
+   "chunks": [
+    {
+     "dt": 18.03,
+     "index": 0,
+     "text": "¡Qué buena idea!",
+     "duration": 1.335,
+     "tts_ms": 2940,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 22.516,
+     "index": 1,
+     "text": "¿Te gustaría hacer algo relajante?",
+     "duration": 1.846,
+     "tts_ms": 3453,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 30.087,
+     "index": 2,
+     "text": "¡Podemos pasar un rato viendo una película o simplemente charlando sobre cosas que nos apasionan!",
+     "duration": 5.77,
+     "tts_ms": 1612,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": false,
+     "part": null
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 5,
+    "chunks": 3,
+    "total_duration": 8.95,
+    "latency_ms": 30079
+   }
+  },
+  {
+   "clip": "de4.wav",
+   "hint": "Kannst du mir ein paar Wörter auf Spanisch beibringen?",
+   "asr_text": "Kannst du mir ein paar Wörter auf Spanisch beibringen?",
+   "asr_ms": 4771,
+   "asr_elapsed_ms": 4642,
+   "vad_wait_ms": 492,
+   "send_to_thinking_ms": 144,
+   "server_send_to_first_chunk_ms": 38391,
+   "eos_to_first_chunk_s": 43.654,
+   "eos_to_first_audible_s": 43.724,
+   "turn_total_s": 59.46,
+   "chunks": [
+    {
+     "dt": 38.391,
+     "index": 0,
+     "text": "¡Claro!",
+     "duration": 0.824,
+     "tts_ms": 3973,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 50.271,
+     "index": 1,
+     "text": "No hay nada más interesante que aprender un idioma nuevo.",
+     "duration": 3.181,
+     "tts_ms": 9862,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 54.099,
+     "index": 2,
+     "text": "¿Cuáles prefieres?",
+     "duration": 1.416,
+     "tts_ms": 3813,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 57.251,
+     "index": 3,
+     "text": "¡Buenos días!",
+     "duration": 1.382,
+     "tts_ms": 3141,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 57.851,
+     "index": 4,
+     "text": "¿Buenas noches?",
+     "duration": 1.324,
+     "tts_ms": 589,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 58.55,
+     "index": 5,
+     "text": "¡Qué lindo día para un buen chisme!",
+     "duration": 2.078,
+     "tts_ms": 682,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 59.448,
+     "index": 6,
+     "text": "¡Que tengas una noche tranquila!",
+     "duration": 2.136,
+     "tts_ms": 882,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": false,
+     "part": null
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 6,
+    "chunks": 7,
+    "total_duration": 12.34,
+    "latency_ms": 59445
+   }
+  },
+  {
+   "clip": "es1.wav",
+   "hint": "Hola, ¿qué tal tu día?",
+   "asr_text": "Hola, qué tal tu día.",
+   "asr_ms": 4848,
+   "asr_elapsed_ms": 4725,
+   "vad_wait_ms": 489,
+   "send_to_thinking_ms": 66,
+   "server_send_to_first_chunk_ms": 19585,
+   "eos_to_first_chunk_s": 24.923,
+   "eos_to_first_audible_s": 24.993,
+   "turn_total_s": 21.766,
+   "chunks": [
+    {
+     "dt": 19.585,
+     "index": 0,
+     "text": "¡Hola, qué tal tu día!",
+     "duration": 1.707,
+     "tts_ms": 3424,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 21.317,
+     "index": 1,
+     "text": "¿Cómo has estado?",
+     "duration": 1.312,
+     "tts_ms": 1724,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 21.754,
+     "index": 2,
+     "text": "¿Qué estás haciendo?",
+     "duration": 1.231,
+     "tts_ms": 427,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": false,
+     "part": null
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 7,
+    "chunks": 3,
+    "total_duration": 4.25,
+    "latency_ms": 21748
+   }
+  },
+  {
+   "clip": "de5.wav",
+   "hint": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+   "asr_text": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+   "asr_ms": 4883,
+   "asr_elapsed_ms": 4720,
+   "vad_wait_ms": 483,
+   "send_to_thinking_ms": 57,
+   "server_send_to_first_chunk_ms": 20106,
+   "eos_to_first_chunk_s": 25.472,
+   "eos_to_first_audible_s": 25.542,
+   "turn_total_s": 38.069,
+   "chunks": [
+    {
+     "dt": 20.106,
+     "index": 0,
+     "text": "¡Oh, verstehe!",
+     "duration": 1.242,
+     "tts_ms": 2829,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 30.045,
+     "index": 1,
+     "text": "Ehrlich gesagt, habe ich auch gestern Stress gehabt.",
+     "duration": 3.019,
+     "tts_ms": 5634,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 37.047,
+     "index": 2,
+     "text": "Wir sollten gemeinsam ein bisschen Spaß machen und uns beruhigen können.",
+     "duration": 3.796,
+     "tts_ms": 4970,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 38.058,
+     "index": 3,
+     "text": "¿Te gustaría tan sólo un chisme?",
+     "duration": 1.892,
+     "tts_ms": 1000,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": false,
+     "part": null
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 8,
+    "chunks": 4,
+    "total_duration": 9.95,
+    "latency_ms": 38052
+   }
+  },
+  {
+   "clip": "de6.wav",
+   "hint": "Was kochst du heute Abend?",
+   "asr_text": "Was kochst du heute Abend?",
+   "asr_ms": 4605,
+   "asr_elapsed_ms": 4455,
+   "vad_wait_ms": 482,
+   "send_to_thinking_ms": 170,
+   "server_send_to_first_chunk_ms": 39841,
+   "eos_to_first_chunk_s": 44.928,
+   "eos_to_first_audible_s": 44.998,
+   "turn_total_s": 43.757,
+   "chunks": [
+    {
+     "dt": 39.841,
+     "index": 0,
+     "text": "¡Buenas tardes!",
+     "duration": 1.533,
+     "tts_ms": 3332,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 42.574,
+     "index": 1,
+     "text": "¿Tomamos un café?",
+     "duration": 1.219,
+     "tts_ms": 2722,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 43.745,
+     "index": 2,
+     "text": "¿Qué te gustaría hacer hoy?",
+     "duration": 1.533,
+     "tts_ms": 577,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": false,
+     "part": null
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 9,
+    "chunks": 3,
+    "total_duration": 4.29,
+    "latency_ms": 43740
+   }
+  },
+  {
+   "clip": "de7.wav",
+   "hint": "Glaubst du, wir sollten morgen früh laufen gehen?",
+   "asr_text": "Glaubst du, wir sollten morgen früh laufen gehen?",
+   "asr_ms": 4915,
+   "asr_elapsed_ms": 4781,
+   "vad_wait_ms": 487,
+   "send_to_thinking_ms": 66,
+   "server_send_to_first_chunk_ms": 20882,
+   "eos_to_first_chunk_s": 26.285,
+   "eos_to_first_audible_s": 26.355,
+   "turn_total_s": 25.226,
+   "chunks": [
+    {
+     "dt": 20.882,
+     "index": 0,
+     "text": "¡Buenas tardes!",
+     "duration": 1.428,
+     "tts_ms": 3223,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 23.734,
+     "index": 1,
+     "text": "¿Tomamos un café?",
+     "duration": 1.289,
+     "tts_ms": 2772,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 25.215,
+     "index": 2,
+     "text": "¿Qué te gustaría hacer hoy?",
+     "duration": 1.544,
+     "tts_ms": 664,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "piper"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": false,
+     "part": null
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 10,
+    "chunks": 3,
+    "total_duration": 4.26,
+    "latency_ms": 25210
+   }
+  }
+ ]
+}

@@ -353,7 +353,7 @@ async def drain_ws(ws):
     return stale
 
 
-async def send_turn(ws, text, source="text", image=None, label=""):
+async def send_turn(ws, text, source="text", image=None, label="", timeout=90):
     await drain_ws(ws)
     t0 = time.time()
     payload = {"type": "user_text", "text": text, "source": source}
@@ -364,7 +364,7 @@ async def send_turn(ws, text, source="text", image=None, label=""):
     events = []
     while True:
         try:
-            msg = json.loads(await asyncio.wait_for(ws.recv(), timeout=90))
+            msg = json.loads(await asyncio.wait_for(ws.recv(), timeout=timeout))
         except asyncio.TimeoutError:
             break
         events.append(msg)
@@ -805,6 +805,16 @@ async def main() -> int:
                         got_neg.append(m)
             except asyncio.TimeoutError:
                 pass
+        # CPU-only Whisper verification can finish after the (faster than real-time) audio feed: keep listening
+        # briefly so a late wake_detected would still be caught, and so the next step starts from a quiet stream.
+        neg_deadline = time.time() + 8.0
+        while time.time() < neg_deadline:
+            try:
+                m = json.loads(await asyncio.wait_for(ws.recv(), timeout=0.5))
+            except asyncio.TimeoutError:
+                continue
+            if m.get("type") == "wake_detected":
+                got_neg.append(m)
         check("Wake Word: Negativsatz löst nicht aus", not got_neg, got_neg[:1])
         await asyncio.sleep(1.0)
         _, pos_pcm = make_pcm("Hola Mateo, ¿qué tal?", "es", "wake_pos")
@@ -825,6 +835,16 @@ async def main() -> int:
                 pass
             if wake_det:
                 break
+        # Wait for the local Whisper verification on slower (CPU-only) hosts.
+        if not wake_det:
+            wake_deadline = time.time() + 20.0
+            while time.time() < wake_deadline and not wake_det:
+                try:
+                    m = json.loads(await asyncio.wait_for(ws.recv(), timeout=0.5))
+                except asyncio.TimeoutError:
+                    continue
+                if m.get("type") == "wake_detected":
+                    wake_det = m
         greet = []
         if wake_det:
             t0 = time.time()
@@ -849,7 +869,18 @@ async def main() -> int:
             admin,
             {"name": "Admin-Test", "platform": "admin", "mode": "server", "caps": {}},
         )
-        ev, chunks, dt = await send_turn(ws2, "Sag bitte kurz Hallo.")
+        # Use an empty private history so this check does not inherit the long acceptance-test conversation
+        # (on CPU-only hosts a trimmed/large history prefill alone can exceed the turn timeout).
+        await ws2.send(json.dumps({"type": "set_private", "enabled": True}))
+        priv_deadline = time.time() + 8.0
+        while time.time() < priv_deadline:
+            try:
+                pm = json.loads(await asyncio.wait_for(ws2.recv(), timeout=1.0))
+            except asyncio.TimeoutError:
+                break
+            if pm.get("type") == "private":
+                break
+        ev, chunks, dt = await send_turn(ws2, "Sag bitte kurz Hallo.", timeout=180)
         vchunk = next((c for c in chunks if c.get("video")), None)
         check(
             "Server-Rendering: Hardware-H.264-Video für schwache Geräte",

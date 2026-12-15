@@ -2,7 +2,7 @@
 
 Lokaler, sichtbarer KI-Companion nach dem funktionalen Vorbild von **Napster Visible AI / Napster View** – mit fotorealistischem Avatar, natürlicher deutscher Sprachinteraktion, europäischem Spanischunterricht, Langzeitgedächtnis, lokaler Wake-Word-Erkennung und installierbarer PWA für iPhone, iPad und Android.
 
-> **Kurzstatus:** Mateo läuft als Mac-Dienst. Ein früherer Mac-Abnahmelauf meldete 43/43 technische Prüfungen; das ist keine visuelle oder mobile Endabnahme. Das Windows-Paket liegt auf dem Seagate-Share. Installation auf **Spooky** und der Zugriff vom echten iPhone 13 über Tailscale sind nicht bestätigt. Siehe [Testbericht](docs/TESTBERICHT.md) und [Windows-Deployment](docs/WINDOWS_SPOOKY.md).
+> **Kurzstatus:** Mateo läuft weiterhin als Mac-Dienst **und** seit 15.12.2026 als eigenständiger 24/7-Dienst auf dem **MATEO SERVER** (Windows 11, Celeron N5105, 16 GB, Ollama + faster-whisper + Piper). Zugang: `https://win-v6vfs34g5f3.tail3f381d.ts.net:8443/` (Tailscale Serve, vertrauenswürdiges HTTPS). Auf dem Server wurden **43/43 technische Prüfungen** bestanden; Latenz, Ressourcen, Grenzen und die offene echte iPhone-Abnahme stehen in [MATEO SERVER](docs/WINDOWS_SERVER.md). Siehe auch [Testbericht](docs/TESTBERICHT.md) und [Windows-Deployment](docs/WINDOWS_SPOOKY.md).
 
 ---
 
@@ -70,6 +70,7 @@ Lokaler, sichtbarer KI-Companion nach dem funktionalen Vorbild von **Napster Vis
 ### Geräte & Betrieb
 - **Mac**: LaunchAgent mit `KeepAlive`/`RunAtLoad`, Watchdog-Loop im Server, Admin-App (WKWebView, Zertifikats-Pinning), Desktop-Verknüpfung; `tools/reset_state.sh` für sauberen Neustart.
 - **Windows (Spooky-PC)**: `deploy/windows/` enthält Installer (PowerShell, UAC), WinSW-Dienst, Watchdog- und Backup-Task (täglich, 14 Tage, optional Seagate), Restore-Skript, Uninstaller, Firewall-Regel nur privat/Domain, Konfiguration für Ollama + faster-whisper + Piper + Vosk, Hardware-Protokollierung. Staging kopiert inzwischen die kompletten Laufzeit-Atlanten `assets/rig/` (alle Perspektiven/Looks) sowie Web-/App-Code mit Audio-, Augen-, Mund- und Latenz-Korrekturen. Paket liegt unter `\\<SPOOKY-LAN-IP>\Seagate\VISIBLE_AI\SpookyPC`; Installation auf Spooky weiterhin offen.
+- **MATEO SERVER (Windows 11, seit 15.12.2026)**: eigenständiger 24/7-Server `WIN-V6VFS34G5F3` (Tailscale `100.69.82.56`), Dienste `VisibleAI` und `OllamaMateo` (WinSW, Automatic, LocalSystem), Watchdog-/Backup-Tasks, SSH nur vom Entwicklungs-Mac, Tailscale unattended, Standby deaktiviert, Monitor-Aus nach 10 min erlaubt, vertrauenswürdiges HTTPS über Tailscale Serve. Backends: Ollama `qwen2.5:1.5b-instruct-q8_0`, faster-whisper `tiny`, Piper `de_DE-thorsten-medium` + `es_ES-davefx-medium`. Vollständige Doku, Messwerte und Grenzen: [docs/WINDOWS_SERVER.md](docs/WINDOWS_SERVER.md).
 - **Plattformportierung**: TLS-Erzeugung jetzt reines Python (`cryptography`), ASR wählt MLX (macOS arm64) oder faster-whisper (Windows/Linux), Video erkennt VideoToolbox/NVENC/QSV/AMF und fällt auf libx264 zurück, TTS nutzt AVSpeech (macOS) oder Piper (überall).
 - **Grenzen:** Der Windows-Laufzeitbetrieb (Dienst, Watchdog, Hardware-Encoder, Ollama, faster-whisper auf dem Spooky-PC) ist **nicht praktisch getestet**, da kein Admin-/Remote-Zugang zum Spooky-PC besteht. Einmalige Installation durch Admin auf dem Spooky-PC (z. B. per Chrome Remote Desktop) nötig.
 

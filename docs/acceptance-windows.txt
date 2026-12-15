@@ -1,0 +1,58 @@
+Ziel: https://127.0.0.1:9443
+WebSocket: wss://127.0.0.1:9443/ws
+Datenverzeichnis: C:\Temp\mateo-acc\data
+PASS HTTPS-Health mit vertrauenswürdigem CA-Zertifikat – {'status': 'ok', 'name': 'Mateo', 'version': '1.0.0', 'platform': 'Windows', 'lan_ips': ['192.168.2.127'], 'lan_url': 'https://192.168.2.127:9443', 'base_url': 'https://127.0.0.1:9443', 'tailscale': {
+PASS Unverschlüsseltes HTTP wird nicht bedient – curl_http_code=000
+PASS Admin-API ohne Token abgewiesen – 401
+PASS Falscher Pairing-Code abgewiesen – 403
+PASS Pairing-Code mit QR erzeugt – code_len=8, qr=ok
+PASS Gerät gekoppelt – dev_8bae350cc9c942de
+PASS Pairing-Code ist einmalig – 403
+PASS WS mit ungültigem Token abgewiesen – auth_error
+PASS Device-Ready enthält Profil, Emotion, Wake, Display – {'mode': 'client', 'emotion': {'id': 'playful', 'label': 'Verspielt', 'emoji': '😊', 'motion': {'tilt': 1.0, 'sway': 1.0, 'nod': 0.9, 'blink_ms': 2800, 'gaze': 0.9, 'energy': 1.0, 'lean': 0.45, 'smile'
+PASS WS Ping/Pong – {'type': 'pong', 'ts': 123, 'server_ts': 1797365280.8327234}
+PASS Client-Modus: Antwort mit Timeline, Emotion und Audio – 5 Chunks, 22.90s, Emo=playful, Text=¡Hola!
+PASS Signierte Audio-URL liefert WAV – 200, 35372 Bytes
+PASS Manipulierte Medien-Signatur abgewiesen – 403
+PASS Barge-in: laufende Ausgabe unterbrechbar – chunk=True, interrupted=True
+PASS Gespräch nach Unterbrechung funktioniert – ¡Hola, Mateo!
+PASS Kamera-/Bildpfad antwortet ehrlich (Vision deaktiviert) – Die Bildanalyse ist momentan deaktiviert. Du kannst sie im Adminbereich unter KI-Modelle einschalten, wenn du möchtest.
+PASS Spanischlehrer: Lektion + spanische Stimme (Piper es_ES) – lesson=¡Buenos días!, spans=['es', 'es', 'es', 'es', 'es', 'es', 'es', 'es', 'es']
+PASS Spaced Repetition: Wiederholung wird erfasst – {'id': 2, 'spanish': '¡Buenos días!', 'german': 'Guten Morgen!', 'strength': 1.0, 'due_at': '2026-12-16T20:11:44', 'status': 'learning'}
+PASS Einkaufsliste: hinzufügen und vorlesen – Auf die Einkaufsliste gesetzt: Hafermilch, Tomaten.
+PASS Aufgabe anlegen und abhaken – Erledigt – ich habe „Steuerunterlagen sortieren“ abgehakt.
+PASS Timer: Push-Nachricht + gesprochene Erinnerung – Timer gestellt: 2 Sekunden. Ich melde mi | {'type': 'notification', 'title': 'Timer abgelaufen', 'body': 'Timer', 'kind': 'timer', 'item_id': 4}; Dein Timer ist abgelaufen.
+PASS Wetter (Open-Meteo, lokal orchestriert) – In Esslingen am Neckar ist es morgen neblig mit 1 bis 8 Grad. Die Regenwahrscheinlichkeit liegt bei etwa 0 Prozent.
+PASS Internetrecherche mit Quellenangaben – 2 Quellen: ['https://news.google.com/rss/articles/CBMixwFB', 'https://news.google.com/rss/articles/CBMimgFB']
+PASS Sprachgesteuerter Darstellungswechsel (set_client) – {'type': 'set_client', 'key': 'display_mode', 'value': 'seated'}
+PASS Szenenwechsel per Sprache (Balkon) – {'type': 'set_client', 'key': 'scene', 'value': 'balcony'}
+PASS Profilwechsel zu Niels – {'id': 'niels', 'name': 'Niels'}
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+PASS Strikte Gedächtnistrennung Marco / Niels – marco=1, niels=1
+PASS Privatmodus: keine dauerhafte Speicherung – 1 Erinnerungen, 9988 gespeichert=False
+PASS Wake Word: Negativsatz löst nicht aus – []
+PASS Wake Word lokal: „Hola Mateo“ löst Begrüßung aus – Hola Mateo / Da bist du ja wieder.
+PASS Server-Rendering: Hardware-H.264-Video für schwache Geräte – encoder=h264_qsv, render=8510ms, 30.56s
+PASS Server-Video ist gültiges H.264/AAC-MP4 – {'codec_name': 'h264', 'profile': 'Main', 'width': 1024, 'height': 1024, 'r_frame_rate': '25/1'} dur=0.777868
+PASS Wake Word simuliert (Admin-Teststudio) – wake_detected empfangen
+PASS Automatische Wiederverbindung mit gespeichertem Token – ready
+PASS Gerät widerrufen – 200
+PASS Widerrufenes Gerät abgewiesen – auth_error
+PASS Admin-Endpunkt /api/admin/config – 200
+PASS Admin-Endpunkt /api/admin/spanish – 200
+PASS Admin-Endpunkt /api/admin/conversations – 200
+PASS Admin-Endpunkt /api/admin/events – 200
+PASS Dienst-Neustart (isolierter Launcher/LaunchAgent) – mode=cmd, rc=0, uptime 586.7 -> 2.4, server restarted
+PASS Gedächtnis überlebt Neustart (Marco/Niels getrennt) – marco=1, niels=1
+PASS Spanisch-Lernfortschritt überlebt Neustart – {'learned': 3, 'reviews': 1, 'correct': 1, 'due_now': 0}
+
+SUMMARY: 43/43 passed, 0 failed, 0 skipped
+Ergebnis geschrieben: C:\Temp\mateo-acc\acceptance-windows.json
+EXITCODE=0
