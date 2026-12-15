@@ -61,7 +61,13 @@ models/
 /assets/rig/**/frames/
 /assets/rig/**/audio/
 /assets/rig/**/audio_extra/
-/web/static/avatar/outfits/
+/web/static/avatar/outfits/*
+!/web/static/avatar/outfits/freizeit.jpg
+!/web/static/avatar/outfits/shirtless.jpg
+!/web/static/avatar/outfits/boxers.jpg
+!/web/static/avatar/outfits/swim.jpg
+!/web/static/avatar/outfits/sleep.jpg
+!/web/static/avatar/outfits/artistic.jpg
 
 # --- Screenshots, Medien, Audio-Nachweise, temporäre Entwicklungsartefakte ---
 /docs/screenshots/

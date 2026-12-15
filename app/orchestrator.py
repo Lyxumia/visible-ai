@@ -962,7 +962,7 @@ class Session:
                     if tid != self.turn_id:
                         return
                     streamed = False
-                    if idx == 0 and self.conn.effective_mode() == "client" and tts._qwen_enabled(cfg) and len(val) >= 3:
+                    if self.conn.effective_mode() == "client" and tts._qwen_enabled(cfg) and len(val.strip()) >= 14 and len(val.split()) >= 3:
                         try:
                             streamed = await self._emit_chunk_streaming(tid, idx, val, state, lesson=self.current_lesson)
                         except asyncio.CancelledError:

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-15 15:20:38",
+  "timestamp": "2026-12-15 17:20:09",
   "passed": 43,
   "failed": 0,
   "skipped": 0,
@@ -7,7 +7,7 @@
     {
       "name": "HTTPS-Health mit vertrauenswürdigem CA-Zertifikat",
       "ok": true,
-      "detail": "{'status': 'ok', 'name': 'Mateo', 'version': '1.0.0', 'platform': 'Darwin', 'lan_ips': ['192.0.2.10'], 'lan_url': 'https://192.0.2.10:49756', 'base_url': 'https://127.0.0.1:49756', 'tailscale': {'installed': True, 'running': True, 'serve_url': ''}, 'tls': True, 'uptime_s': 0.5, 'pairing_requir"
+      "detail": "{'status': 'ok', 'name': 'Mateo', 'version': '1.0.0', 'platform': 'Darwin', 'lan_ips': ['192.0.2.10'], 'lan_url': 'https://192.0.2.10:54257', 'base_url': 'https://127.0.0.1:54257', 'tailscale': {'installed': True, 'running': True, 'serve_url': ''}, 'tls': True, 'uptime_s': 1.1, 'pairing_requir"
     },
     {
       "name": "Unverschlüsseltes HTTP wird nicht bedient",
@@ -32,7 +32,7 @@
     {
       "name": "Gerät gekoppelt",
       "ok": true,
-      "detail": "dev_a6ad860a3a534a6d"
+      "detail": "dev_1be9c1e3dd4046e2"
     },
     {
       "name": "Pairing-Code ist einmalig",
@@ -52,12 +52,12 @@
     {
       "name": "WS Ping/Pong",
       "ok": true,
-      "detail": "{'type': 'pong', 'ts': 123, 'server_ts': 1797344361.269105}"
+      "detail": "{'type': 'pong', 'ts': 123, 'server_ts': 1797351434.2281759}"
     },
     {
       "name": "Client-Modus: Antwort mit Timeline, Emotion und Audio",
       "ok": true,
-      "detail": "4 Chunks, 5.82s, Emo=calm, Text=Mir geht es gut"
+      "detail": "4 Chunks, 9.52s, Emo=calm, Text=Mir geht es gut"
     },
     {
       "name": "Signierte Audio-URL liefert WAV",
@@ -77,7 +77,7 @@
     {
       "name": "Gespräch nach Unterbrechung funktioniert",
       "ok": true,
-      "detail": "¡Hola!"
+      "detail": "Das Meer ist ein"
     },
     {
       "name": "Kamera-/Bildpfad antwortet ehrlich (Vision deaktiviert)",
@@ -92,7 +92,7 @@
     {
       "name": "Spaced Repetition: Wiederholung wird erfasst",
       "ok": true,
-      "detail": "{'id': 2, 'spanish': '¡Buenos días!', 'german': 'Guten Morgen!', 'strength': 1.0, 'due_at': '2026-12-16T14:19:40', 'status': 'learning'}"
+      "detail": "{'id': 2, 'spanish': '¡Buenos días!', 'german': 'Guten Morgen!', 'strength': 1.0, 'due_at': '2026-12-16T16:18:11', 'status': 'learning'}"
     },
     {
       "name": "Einkaufsliste: hinzufügen und vorlesen",
@@ -112,7 +112,7 @@
     {
       "name": "Wetter (Open-Meteo, lokal orchestriert)",
       "ok": true,
-      "detail": "In Esslingen am Neckar ist es morgen neblig mit 2 bis 8 Grad. Die Regenwahrscheinlichkeit liegt bei etwa 0 Prozent."
+      "detail": "In Esslingen am Neckar ist es morgen neblig mit 1 bis 9 Grad. Die Regenwahrscheinlichkeit liegt bei etwa 0 Prozent."
     },
     {
       "name": "Internetrecherche mit Quellenangaben",
@@ -152,12 +152,12 @@
     {
       "name": "Wake Word lokal: „Hola Mateo“ löst Begrüßung aus",
       "ok": true,
-      "detail": "Hey Mateo / Ich bin ganz Ohr."
+      "detail": "Hey Mateo / ¡Hola! Da bist du ja."
     },
     {
       "name": "Server-Rendering: Hardware-H.264-Video für schwache Geräte",
       "ok": true,
-      "detail": "encoder=h264_videotoolbox, render=390ms, 7.31s"
+      "detail": "encoder=h264_videotoolbox, render=490ms, 10.52s"
     },
     {
       "name": "Server-Video ist gültiges H.264/AAC-MP4",
@@ -207,7 +207,7 @@
     {
       "name": "Dienst-Neustart (isolierter Launcher/LaunchAgent)",
       "ok": true,
-      "detail": "mode=cmd, rc=0, uptime 76.4 -> 0.5, server restarted"
+      "detail": "mode=cmd, rc=0, uptime 174.6 -> 1.2, server restarted"
     },
     {
       "name": "Gedächtnis überlebt Neustart (Marco/Niels getrennt)",

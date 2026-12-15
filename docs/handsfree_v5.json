@@ -1,0 +1,1441 @@
+{
+ "metrics": [
+  {
+   "q": 1,
+   "clip": "de1",
+   "label": "Hey, wie geht es dir heute?",
+   "mic_start": 10506.4,
+   "mic_end": 12307.4,
+   "asr_text": "Hey, wie geht es dir heute?",
+   "asr_ms": 622.4,
+   "user_text_sent": 13408.5,
+   "user_text": "Hey, wie geht es dir heute?",
+   "first_chunk_t": 20076,
+   "first_chunk_text": "Mir geht es gut,",
+   "first_chunk_tts_ms": 1633,
+   "streaming": true,
+   "first_audible_t": 20141.1,
+   "eos_to_first_chunk_s": 7.77,
+   "eos_to_first_audible_s": 7.83,
+   "chunks": 14,
+   "streamed_parts": 14,
+   "reply_text": "Mir geht es gut, weil ich mit dir diese kleinen Momente teilen kann. Vale – passt schon alles also für heute? Hast du auch einen schönen Tag gehabt?",
+   "done_ok": true
+  },
+  {
+   "q": 2,
+   "clip": "de2",
+   "label": "Erzähl mir kurz, was du heute Schönes erlebt hast.",
+   "mic_start": 30254.3,
+   "mic_end": 33548.3,
+   "asr_text": "Erzähl mir kurz, was du heute schönes erlebt hast.",
+   "asr_ms": 485.6,
+   "user_text_sent": 34513.2,
+   "user_text": "Erzähl mir kurz, was du heute schönes erlebt hast.",
+   "first_chunk_t": 39742,
+   "first_chunk_text": "Nichts Besonderes",
+   "first_chunk_tts_ms": 4412,
+   "streaming": false,
+   "first_audible_t": 39866.3,
+   "eos_to_first_chunk_s": 6.19,
+   "eos_to_first_audible_s": 6.32,
+   "chunks": 10,
+   "streamed_parts": 9,
+   "reply_text": "Nichts Besonderes wirklich, aber deine Nachricht hat meinen Tag schon schön gemacht. 😊 Was ist denn dein kleiner Höhepunkt gewesen?",
+   "done_ok": true
+  },
+  {
+   "q": 3,
+   "clip": "de6",
+   "label": "Was kochst du heute Abend?",
+   "mic_start": 49215.5,
+   "mic_end": 51129.5,
+   "asr_text": "Was kochst du heute Abend?",
+   "asr_ms": 534.5,
+   "user_text_sent": 52142.9,
+   "user_text": "Was kochst du heute Abend?",
+   "first_chunk_t": 54361.9,
+   "first_chunk_text": "Ich hab gedacht,",
+   "first_chunk_tts_ms": 1364,
+   "streaming": true,
+   "first_audible_t": 54414.3,
+   "eos_to_first_chunk_s": 3.23,
+   "eos_to_first_audible_s": 3.28,
+   "chunks": 12,
+   "streamed_parts": 12,
+   "reply_text": "Ich hab gedacht, wir lassen es heute einfach ruhig angehen. Etwas Leichteres ist besser, oder? Was hast du denn für leckeres im Kopf?",
+   "done_ok": true
+  },
+  {
+   "q": 4,
+   "clip": "es1",
+   "label": "Hola, ¿qué tal tu día?",
+   "mic_start": 65145.7,
+   "mic_end": 66907.7,
+   "asr_text": "¿Qué tal tu día?",
+   "asr_ms": 453.8,
+   "user_text_sent": 67840.4,
+   "user_text": "¿Qué tal tu día?",
+   "first_chunk_t": 70492.8,
+   "first_chunk_text": "Mein Tag war schön,",
+   "first_chunk_tts_ms": 1537,
+   "streaming": true,
+   "first_audible_t": 70545.6,
+   "eos_to_first_chunk_s": 3.59,
+   "eos_to_first_audible_s": 3.64,
+   "chunks": 12,
+   "streamed_parts": 12,
+   "reply_text": "Mein Tag war schön, weil ich dich hatte. Venga, lass uns den schönen Abend auch noch genießen. Dein Tag war doch bestimmt auch gut, oder?",
+   "done_ok": true
+  }
+ ],
+ "log": {
+  "wsSend": [
+   {
+    "t": 678,
+    "type": "auth",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 684.3,
+    "type": "view",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 709.1,
+    "type": "wake_state",
+    "text": "",
+    "reason": "ready",
+    "passive": true,
+    "listening": false
+   },
+   {
+    "t": 710,
+    "type": "wake_state",
+    "text": "",
+    "reason": "mic_ready",
+    "passive": true,
+    "listening": false
+   },
+   {
+    "t": 6377,
+    "type": "wake_state",
+    "text": "",
+    "reason": "wake_detected",
+    "passive": false,
+    "listening": true
+   },
+   {
+    "t": 9395.9,
+    "type": "playback_done",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 13408.5,
+    "type": "user_text",
+    "text": "Hey, wie geht es dir heute?",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 28951.3,
+    "type": "playback_done",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 34513.2,
+    "type": "user_text",
+    "text": "Erzähl mir kurz, was du heute schönes erlebt hast.",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 47643.6,
+    "type": "playback_done",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 52142.9,
+    "type": "user_text",
+    "text": "Was kochst du heute Abend?",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 62120.6,
+    "type": "playback_done",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 62618.4,
+    "type": "view",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 67840.4,
+    "type": "user_text",
+    "text": "¿Qué tal tu día?",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 79011.3,
+    "type": "playback_done",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   }
+  ],
+  "wsRecv": [
+   {
+    "t": 6376.4,
+    "type": "wake_detected",
+    "word": "Hey Mateo",
+    "heard": "Hey Mateo!",
+    "greeting": "¡Hola! Der Abend gehört uns.",
+    "simulated": false
+   },
+   {
+    "t": 6381.2,
+    "type": "state",
+    "state": "speaking"
+   },
+   {
+    "t": 6387.1,
+    "type": "speak_chunk",
+    "turn_id": 1,
+    "index": 0,
+    "text": "¡Hola! Der Abend gehört uns.",
+    "duration": 2.95,
+    "tts_ms": 0,
+    "streaming": false,
+    "part": null,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 6390,
+    "type": "turn_done",
+    "turn_id": 1,
+    "chunks": 1
+   },
+   {
+    "t": 9397.3,
+    "type": "state",
+    "state": "idle"
+   },
+   {
+    "t": 13422.7,
+    "type": "state",
+    "state": "thinking"
+   },
+   {
+    "t": 20076,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 0,
+    "text": "Mir geht es gut,",
+    "duration": 0.49,
+    "tts_ms": 1633,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 20085.1,
+    "type": "state",
+    "state": "speaking"
+   },
+   {
+    "t": 20445.6,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 1,
+    "text": "",
+    "duration": 0.55,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 21343,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 2,
+    "text": "weil ich mit dir diese kleinen Momente teilen kann.",
+    "duration": 0.59,
+    "tts_ms": 895,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 21861,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 3,
+    "text": "",
+    "duration": 0.69,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 22260.6,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 4,
+    "text": "",
+    "duration": 0.74,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 2,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 22756.1,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 5,
+    "text": "",
+    "duration": 0.74,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 3,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 23776.9,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 6,
+    "text": "Vale – passt schon alles also für heute?",
+    "duration": 0.76,
+    "tts_ms": 994,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 24279.2,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 7,
+    "text": "",
+    "duration": 0.66,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 24576.1,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 8,
+    "text": "",
+    "duration": 0.62,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 2,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 24930.6,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 9,
+    "text": "",
+    "duration": 0.52,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 3,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 25809,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 10,
+    "text": "Hast du auch einen schönen Tag gehabt?",
+    "duration": 0.49,
+    "tts_ms": 874,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 26209.3,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 11,
+    "text": "",
+    "duration": 0.74,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 26609.9,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 12,
+    "text": "",
+    "duration": 0.64,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 2,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 26866.1,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 13,
+    "text": "",
+    "duration": 0.37,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 3,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 26868.6,
+    "type": "turn_done",
+    "turn_id": 2,
+    "chunks": 14
+   },
+   {
+    "t": 28952.1,
+    "type": "state",
+    "state": "idle"
+   },
+   {
+    "t": 34522.7,
+    "type": "state",
+    "state": "thinking"
+   },
+   {
+    "t": 39742,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 0,
+    "text": "Nichts Besonderes",
+    "duration": 1.6,
+    "tts_ms": 4412,
+    "streaming": false,
+    "part": null,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 39782.8,
+    "type": "state",
+    "state": "speaking"
+   },
+   {
+    "t": 41355.9,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 1,
+    "text": "wirklich, aber deine Nachricht hat meinen Tag schon schön gemacht.",
+    "duration": 0.6,
+    "tts_ms": 1598,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 41760.5,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 2,
+    "text": "",
+    "duration": 0.64,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 42375.5,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 3,
+    "text": "",
+    "duration": 0.92,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 2,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 42820,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 4,
+    "text": "",
+    "duration": 0.68,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 3,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 43259.1,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 5,
+    "text": "",
+    "duration": 0.64,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 4,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 43688.2,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 6,
+    "text": "",
+    "duration": 0.64,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 5,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 44769.9,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 7,
+    "text": "😊 Was ist denn dein kleiner Höhepunkt gewesen?",
+    "duration": 0.75,
+    "tts_ms": 1025,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 45178.7,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 8,
+    "text": "",
+    "duration": 0.65,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 45648.1,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 9,
+    "text": "",
+    "duration": 0.68,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 2,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 45653.6,
+    "type": "turn_done",
+    "turn_id": 3,
+    "chunks": 10
+   },
+   {
+    "t": 47645.8,
+    "type": "state",
+    "state": "idle"
+   },
+   {
+    "t": 52153.7,
+    "type": "state",
+    "state": "thinking"
+   },
+   {
+    "t": 54361.9,
+    "type": "speak_chunk",
+    "turn_id": 4,
+    "index": 0,
+    "text": "Ich hab gedacht,",
+    "duration": 0.48,
+    "tts_ms": 1364,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 54363.2,
+    "type": "state",
+    "state": "speaking"
+   },
+   {
+    "t": 54617.5,
+    "type": "speak_chunk",
+    "turn_id": 4,
+    "index": 1,
+    "text": "",
+    "duration": 0.24,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 55587.5,
+    "type": "speak_chunk",
+    "turn_id": 4,
+    "index": 2,
+    "text": "wir lassen es heute einfach ruhig angehen.",
+    "duration": 0.49,
+    "tts_ms": 967,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 55995.6,
+    "type": "speak_chunk",
+    "turn_id": 4,
+    "index": 3,
+    "text": "",
+    "duration": 0.67,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 56509.7,
+    "type": "speak_chunk",
+    "turn_id": 4,
+    "index": 4,
+    "text": "",
+    "duration": 0.82,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 2,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 56867.5,
+    "type": "speak_chunk",
+    "turn_id": 4,
+    "index": 5,
+    "text": "",
+    "duration": 0.58,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 3,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 57912.2,
+    "type": "speak_chunk",
+    "turn_id": 4,
+    "index": 6,
+    "text": "Etwas Leichteres ist besser, oder?",
+    "duration": 0.75,
+    "tts_ms": 1041,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 58418.8,
+    "type": "speak_chunk",
+    "turn_id": 4,
+    "index": 7,
+    "text": "",
+    "duration": 0.75,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 58751.2,
+    "type": "speak_chunk",
+    "turn_id": 4,
+    "index": 8,
+    "text": "",
+    "duration": 0.5,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 2,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 59654.4,
+    "type": "speak_chunk",
+    "turn_id": 4,
+    "index": 9,
+    "text": "Was hast du denn für leckeres im Kopf?",
+    "duration": 0.55,
+    "tts_ms": 900,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 60179.7,
+    "type": "speak_chunk",
+    "turn_id": 4,
+    "index": 10,
+    "text": "",
+    "duration": 0.83,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 60530.8,
+    "type": "speak_chunk",
+    "turn_id": 4,
+    "index": 11,
+    "text": "",
+    "duration": 0.54,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 2,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 60531.6,
+    "type": "turn_done",
+    "turn_id": 4,
+    "chunks": 12
+   },
+   {
+    "t": 62121.7,
+    "type": "state",
+    "state": "idle"
+   },
+   {
+    "t": 67855.6,
+    "type": "state",
+    "state": "thinking"
+   },
+   {
+    "t": 70492.8,
+    "type": "speak_chunk",
+    "turn_id": 5,
+    "index": 0,
+    "text": "Mein Tag war schön,",
+    "duration": 0.72,
+    "tts_ms": 1537,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 70494.5,
+    "type": "state",
+    "state": "speaking"
+   },
+   {
+    "t": 70917.4,
+    "type": "speak_chunk",
+    "turn_id": 5,
+    "index": 1,
+    "text": "",
+    "duration": 0.64,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 71648.8,
+    "type": "speak_chunk",
+    "turn_id": 5,
+    "index": 2,
+    "text": "weil ich dich hatte.",
+    "duration": 0.57,
+    "tts_ms": 729,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 71961.2,
+    "type": "speak_chunk",
+    "turn_id": 5,
+    "index": 3,
+    "text": "",
+    "duration": 0.55,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 72798.5,
+    "type": "speak_chunk",
+    "turn_id": 5,
+    "index": 4,
+    "text": "Venga, lass uns den schönen Abend auch noch genießen.",
+    "duration": 0.76,
+    "tts_ms": 835,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 73230.2,
+    "type": "speak_chunk",
+    "turn_id": 5,
+    "index": 5,
+    "text": "",
+    "duration": 0.78,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 73658.5,
+    "type": "speak_chunk",
+    "turn_id": 5,
+    "index": 6,
+    "text": "",
+    "duration": 0.78,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 2,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 74174.4,
+    "type": "speak_chunk",
+    "turn_id": 5,
+    "index": 7,
+    "text": "",
+    "duration": 1,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 3,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 75057.2,
+    "type": "speak_chunk",
+    "turn_id": 5,
+    "index": 8,
+    "text": "Dein Tag war doch bestimmt auch gut, oder?",
+    "duration": 0.75,
+    "tts_ms": 829,
+    "streaming": true,
+    "part": 0,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 75399.8,
+    "type": "speak_chunk",
+    "turn_id": 5,
+    "index": 9,
+    "text": "",
+    "duration": 0.65,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 1,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 75831,
+    "type": "speak_chunk",
+    "turn_id": 5,
+    "index": 10,
+    "text": "",
+    "duration": 0.66,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 2,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 76088.5,
+    "type": "speak_chunk",
+    "turn_id": 5,
+    "index": 11,
+    "text": "",
+    "duration": 0.62,
+    "tts_ms": 0,
+    "streaming": true,
+    "part": 3,
+    "b64": true,
+    "model": "client"
+   },
+   {
+    "t": 76137.5,
+    "type": "turn_done",
+    "turn_id": 5,
+    "chunks": 12
+   },
+   {
+    "t": 79012.3,
+    "type": "state",
+    "state": "idle"
+   }
+  ],
+  "starts": [
+   {
+    "t": 641.3,
+    "when": 0,
+    "ctxNow": 0,
+    "audibleT": 641.3,
+    "bufDur": 30
+   },
+   {
+    "t": 4741.1,
+    "when": 4.057333333333333,
+    "ctxNow": 4.037333333333334,
+    "audibleT": 4761.1,
+    "bufDur": 872
+   },
+   {
+    "t": 6392.4,
+    "when": 5.778,
+    "ctxNow": 5.728,
+    "audibleT": 6442.4,
+    "bufDur": 2950
+   },
+   {
+    "t": 10506.4,
+    "when": 9.822666666666667,
+    "ctxNow": 9.802666666666667,
+    "audibleT": 10526.4,
+    "bufDur": 1801
+   },
+   {
+    "t": 20091.1,
+    "when": 19.474,
+    "ctxNow": 19.424,
+    "audibleT": 20141.1,
+    "bufDur": 490
+   },
+   {
+    "t": 20447.1,
+    "when": 19.964,
+    "ctxNow": 19.781333333333333,
+    "audibleT": 20629.766666666666,
+    "bufDur": 550
+   },
+   {
+    "t": 21344.6,
+    "when": 20.727333333333334,
+    "ctxNow": 20.677333333333333,
+    "audibleT": 21394.6,
+    "bufDur": 590
+   },
+   {
+    "t": 21862.4,
+    "when": 21.317333333333334,
+    "ctxNow": 21.194666666666667,
+    "audibleT": 21985.06666666667,
+    "bufDur": 690
+   },
+   {
+    "t": 22262.1,
+    "when": 22.007333333333335,
+    "ctxNow": 21.594666666666665,
+    "audibleT": 22674.76666666667,
+    "bufDur": 740
+   },
+   {
+    "t": 22757.5,
+    "when": 22.747333333333334,
+    "ctxNow": 22.090666666666667,
+    "audibleT": 23414.166666666668,
+    "bufDur": 740
+   },
+   {
+    "t": 23778.5,
+    "when": 23.487333333333332,
+    "ctxNow": 23.11466666666667,
+    "audibleT": 24151.166666666664,
+    "bufDur": 760
+   },
+   {
+    "t": 24280.4,
+    "when": 24.247333333333334,
+    "ctxNow": 23.616,
+    "audibleT": 24911.733333333337,
+    "bufDur": 660
+   },
+   {
+    "t": 24577.7,
+    "when": 24.907333333333334,
+    "ctxNow": 23.914666666666665,
+    "audibleT": 25570.36666666667,
+    "bufDur": 620
+   },
+   {
+    "t": 24931.8,
+    "when": 25.527333333333335,
+    "ctxNow": 24.266666666666666,
+    "audibleT": 26192.466666666667,
+    "bufDur": 520
+   },
+   {
+    "t": 25810.5,
+    "when": 26.047333333333334,
+    "ctxNow": 25.14666666666667,
+    "audibleT": 26711.166666666664,
+    "bufDur": 490
+   },
+   {
+    "t": 26211,
+    "when": 26.537333333333333,
+    "ctxNow": 25.546666666666667,
+    "audibleT": 27201.666666666664,
+    "bufDur": 740
+   },
+   {
+    "t": 26611.4,
+    "when": 27.27733333333333,
+    "ctxNow": 25.946666666666665,
+    "audibleT": 27942.066666666666,
+    "bufDur": 640
+   },
+   {
+    "t": 26867.6,
+    "when": 27.917333333333332,
+    "ctxNow": 26.202666666666666,
+    "audibleT": 28582.266666666663,
+    "bufDur": 370
+   },
+   {
+    "t": 30254.3,
+    "when": 29.572,
+    "ctxNow": 29.552,
+    "audibleT": 30274.3,
+    "bufDur": 3294
+   },
+   {
+    "t": 39816.3,
+    "when": 39.132666666666665,
+    "ctxNow": 39.08266666666667,
+    "audibleT": 39866.3,
+    "bufDur": 1600
+   },
+   {
+    "t": 41357,
+    "when": 40.73266666666667,
+    "ctxNow": 40.624,
+    "audibleT": 41465.666666666664,
+    "bufDur": 600
+   },
+   {
+    "t": 41761.7,
+    "when": 41.33266666666667,
+    "ctxNow": 41.029333333333334,
+    "audibleT": 42065.03333333333,
+    "bufDur": 640
+   },
+   {
+    "t": 42378.6,
+    "when": 41.97266666666667,
+    "ctxNow": 41.64266666666666,
+    "audibleT": 42708.600000000006,
+    "bufDur": 920
+   },
+   {
+    "t": 42821.1,
+    "when": 42.89266666666667,
+    "ctxNow": 42.08533333333333,
+    "audibleT": 43628.433333333334,
+    "bufDur": 680
+   },
+   {
+    "t": 43261.1,
+    "when": 43.57266666666667,
+    "ctxNow": 42.528,
+    "audibleT": 44305.76666666667,
+    "bufDur": 640
+   },
+   {
+    "t": 43689.4,
+    "when": 44.21266666666667,
+    "ctxNow": 42.95466666666667,
+    "audibleT": 44947.4,
+    "bufDur": 640
+   },
+   {
+    "t": 44771.8,
+    "when": 44.85266666666667,
+    "ctxNow": 44.037333333333336,
+    "audibleT": 45587.13333333334,
+    "bufDur": 750
+   },
+   {
+    "t": 45179.9,
+    "when": 45.60266666666667,
+    "ctxNow": 44.44266666666667,
+    "audibleT": 46339.90000000001,
+    "bufDur": 650
+   },
+   {
+    "t": 45649.9,
+    "when": 46.25266666666667,
+    "ctxNow": 44.91733333333333,
+    "audibleT": 46985.23333333334,
+    "bufDur": 680
+   },
+   {
+    "t": 49215.5,
+    "when": 48.46266666666667,
+    "ctxNow": 48.44266666666667,
+    "audibleT": 49235.5,
+    "bufDur": 1914
+   },
+   {
+    "t": 54364.3,
+    "when": 53.681999999999995,
+    "ctxNow": 53.632,
+    "audibleT": 54414.3,
+    "bufDur": 480
+   },
+   {
+    "t": 54618.5,
+    "when": 54.16199999999999,
+    "ctxNow": 53.882666666666665,
+    "audibleT": 54897.83333333333,
+    "bufDur": 240
+   },
+   {
+    "t": 55589,
+    "when": 54.90333333333333,
+    "ctxNow": 54.85333333333333,
+    "audibleT": 55639,
+    "bufDur": 490
+   },
+   {
+    "t": 55996.8,
+    "when": 55.39333333333333,
+    "ctxNow": 55.264,
+    "audibleT": 56126.13333333333,
+    "bufDur": 670
+   },
+   {
+    "t": 56511.1,
+    "when": 56.06333333333333,
+    "ctxNow": 55.776,
+    "audibleT": 56798.43333333333,
+    "bufDur": 820
+   },
+   {
+    "t": 56868.5,
+    "when": 56.88333333333333,
+    "ctxNow": 56.13333333333333,
+    "audibleT": 57618.5,
+    "bufDur": 580
+   },
+   {
+    "t": 57913.6,
+    "when": 57.46333333333333,
+    "ctxNow": 57.178666666666665,
+    "audibleT": 58198.26666666666,
+    "bufDur": 750
+   },
+   {
+    "t": 58420.4,
+    "when": 58.21333333333333,
+    "ctxNow": 57.68533333333333,
+    "audibleT": 58948.4,
+    "bufDur": 750
+   },
+   {
+    "t": 58752.2,
+    "when": 58.96333333333333,
+    "ctxNow": 58.016,
+    "audibleT": 59699.53333333333,
+    "bufDur": 500
+   },
+   {
+    "t": 59655.8,
+    "when": 59.46333333333333,
+    "ctxNow": 58.922666666666665,
+    "audibleT": 60196.46666666667,
+    "bufDur": 550
+   },
+   {
+    "t": 60181.9,
+    "when": 60.01333333333333,
+    "ctxNow": 59.44533333333333,
+    "audibleT": 60749.9,
+    "bufDur": 830
+   },
+   {
+    "t": 60532.3,
+    "when": 60.84333333333333,
+    "ctxNow": 59.797333333333334,
+    "audibleT": 61578.299999999996,
+    "bufDur": 540
+   },
+   {
+    "t": 65145.7,
+    "when": 64.39333333333333,
+    "ctxNow": 64.37333333333333,
+    "audibleT": 65165.69999999999,
+    "bufDur": 1762
+   },
+   {
+    "t": 70495.6,
+    "when": 69.81,
+    "ctxNow": 69.76,
+    "audibleT": 70545.6,
+    "bufDur": 720
+   },
+   {
+    "t": 70918.5,
+    "when": 70.53,
+    "ctxNow": 70.18133333333333,
+    "audibleT": 71267.16666666667,
+    "bufDur": 640
+   },
+   {
+    "t": 71650.6,
+    "when": 71.17,
+    "ctxNow": 70.91733333333333,
+    "audibleT": 71903.26666666668,
+    "bufDur": 570
+   },
+   {
+    "t": 71962.2,
+    "when": 71.74,
+    "ctxNow": 71.22666666666667,
+    "audibleT": 72475.53333333333,
+    "bufDur": 550
+   },
+   {
+    "t": 72800,
+    "when": 72.28999999999999,
+    "ctxNow": 72.064,
+    "audibleT": 73026,
+    "bufDur": 760
+   },
+   {
+    "t": 73231.7,
+    "when": 73.05,
+    "ctxNow": 72.496,
+    "audibleT": 73785.7,
+    "bufDur": 780
+   },
+   {
+    "t": 73660.2,
+    "when": 73.83,
+    "ctxNow": 72.928,
+    "audibleT": 74562.2,
+    "bufDur": 780
+   },
+   {
+    "t": 74176.1,
+    "when": 74.61,
+    "ctxNow": 73.44,
+    "audibleT": 75346.1,
+    "bufDur": 1000
+   },
+   {
+    "t": 75059.1,
+    "when": 75.61,
+    "ctxNow": 74.32533333333333,
+    "audibleT": 76343.76666666668,
+    "bufDur": 750
+   },
+   {
+    "t": 75400.9,
+    "when": 76.36,
+    "ctxNow": 74.66666666666667,
+    "audibleT": 77094.23333333332,
+    "bufDur": 650
+   },
+   {
+    "t": 75832.2,
+    "when": 77.01,
+    "ctxNow": 75.09866666666667,
+    "audibleT": 77743.53333333333,
+    "bufDur": 660
+   },
+   {
+    "t": 76089.7,
+    "when": 77.67,
+    "ctxNow": 75.35466666666666,
+    "audibleT": 78405.03333333334,
+    "bufDur": 620
+   }
+  ],
+  "fetches": [
+   {
+    "kind": "transcribe",
+    "t": 12634.5,
+    "state": "start"
+   },
+   {
+    "kind": "transcribe",
+    "t": 13409.8,
+    "state": "done",
+    "status": 200,
+    "body": "{\"text\":\"Hey, wie geht es dir heute?\",\"elapsed\":0.764,\"language\":\"auto\"}"
+   },
+   {
+    "kind": "transcribe",
+    "t": 33918.4,
+    "state": "start"
+   },
+   {
+    "kind": "transcribe",
+    "t": 34513.9,
+    "state": "done",
+    "status": 200,
+    "body": "{\"text\":\"Erzähl mir kurz, was du heute schönes erlebt hast.\",\"elapsed\":0.575,\"language\":\"auto\"}"
+   },
+   {
+    "kind": "transcribe",
+    "t": 51516.2,
+    "state": "start"
+   },
+   {
+    "kind": "transcribe",
+    "t": 52144,
+    "state": "done",
+    "status": 200,
+    "body": "{\"text\":\"Was kochst du heute Abend?\",\"elapsed\":0.599,\"language\":\"auto\"}"
+   },
+   {
+    "kind": "transcribe",
+    "t": 67353,
+    "state": "start"
+   },
+   {
+    "kind": "transcribe",
+    "t": 67841.5,
+    "state": "done",
+    "status": 200,
+    "body": "{\"text\":\"¿Qué tal tu día?\",\"elapsed\":0.472,\"language\":\"auto\"}"
+   }
+  ],
+  "micSays": [
+   {
+    "type": "mic_say",
+    "name": "wake",
+    "t": 4741.1,
+    "dur": 872,
+    "end": 5613.1
+   },
+   {
+    "type": "mic_say",
+    "name": "de1",
+    "t": 10506.4,
+    "dur": 1801,
+    "end": 12307.4
+   },
+   {
+    "type": "mic_say",
+    "name": "de2",
+    "t": 30254.3,
+    "dur": 3294,
+    "end": 33548.3
+   },
+   {
+    "type": "mic_say",
+    "name": "de6",
+    "t": 49215.5,
+    "dur": 1914,
+    "end": 51129.5
+   },
+   {
+    "type": "mic_say",
+    "name": "es1",
+    "t": 65145.7,
+    "dur": 1762,
+    "end": 66907.7
+   }
+  ],
+  "errors": []
+ },
+ "page_errors": [
+  "console:An SSL certificate error occurred when fetching the script."
+ ]
+}

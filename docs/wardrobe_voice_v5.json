@@ -1,0 +1,102 @@
+{
+ "checks": {
+  "swim blocked outside private": true,
+  "swim allowed in private": true,
+  "artistic allowed in private": true,
+  "standard sent": true,
+  "sleep public allowed": true,
+  "boxers blocked after private off": true
+ },
+ "results": [
+  {
+   "step": "swim_public_blocked",
+   "text": "Zieh die Badehose an.",
+   "set_client": [],
+   "speech": [
+    "Diesen Look zeige ich nur im Privatmodus. Aktiviere zuerst den privaten Modus – dann ziehe ich ihn dir gern an."
+   ],
+   "chunks": 1,
+   "done": "turn_done",
+   "ms": 7706
+  },
+  {
+   "step": "swim_private_allowed",
+   "text": "Zieh die Badehose an.",
+   "set_client": [
+    {
+     "type": "set_client",
+     "key": "outfit",
+     "value": "swim"
+    }
+   ],
+   "speech": [
+    "Gerne, ich wechsle in Badehose. Wie gefällt es dir?"
+   ],
+   "chunks": 1,
+   "done": "turn_done",
+   "ms": 3139
+  },
+  {
+   "step": "artistic_private_allowed",
+   "text": "Zeig mir die Aktstudie.",
+   "set_client": [
+    {
+     "type": "set_client",
+     "key": "outfit",
+     "value": "artistic"
+    }
+   ],
+   "speech": [
+    "Gut – ich wechsle in die ästhetische Aktstudie. Der Intimbereich bleibt dabei dezent mit einem Leinentuch verdeckt."
+   ],
+   "chunks": 1,
+   "done": "turn_done",
+   "ms": 5517
+  },
+  {
+   "step": "freizeit_allowed",
+   "text": "Wechsle zurück zum Standard-Look.",
+   "set_client": [
+    {
+     "type": "set_client",
+     "key": "outfit",
+     "value": "freizeit"
+    }
+   ],
+   "speech": [
+    "Alles klar, ich wechsle zurück in meinen Standard-Look mit weißem Muskelshirt und Sommershorts."
+   ],
+   "chunks": 1,
+   "done": "turn_done",
+   "ms": 4121
+  },
+  {
+   "step": "sleep_public_allowed",
+   "text": "Zieh dir den Schlafanzug an.",
+   "set_client": [
+    {
+     "type": "set_client",
+     "key": "outfit",
+     "value": "sleep"
+    }
+   ],
+   "speech": [
+    "Gerne, ich wechsle in Schlafbekleidung. Wie gefällt es dir?"
+   ],
+   "chunks": 1,
+   "done": "turn_done",
+   "ms": 3044
+  },
+  {
+   "step": "boxers_after_private_off_blocked",
+   "text": "Zeig mir die Boxershorts.",
+   "set_client": [],
+   "speech": [
+    "Diesen Look zeige ich nur im Privatmodus. Aktiviere zuerst den privaten Modus – dann ziehe ich ihn dir gern an."
+   ],
+   "chunks": 1,
+   "done": "turn_done",
+   "ms": 6257
+  }
+ ]
+}

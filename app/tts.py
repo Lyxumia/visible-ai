@@ -808,7 +808,7 @@ async def synthesize_streaming(
     """Async generator yielding ready-to-play WAV parts of a single-language Qwen3 phrase.
 
     The Qwen worker is driven with stream=True; the first part is flushed at the first quiet gap after
-    ~0.52 s, later parts follow at natural pauses, and the last part closes the phrase. Parts are cut at
+    ~0.46 s, later parts follow at natural pauses, and the last part closes the phrase. Parts are cut at
     low-energy boundaries (no clicks) and carry a proportional viseme timeline so playback and lip sync
     start long before the full phrase has finished generating.
     """
@@ -926,16 +926,17 @@ async def synthesize_streaming(
                 yield part
                 if buf_len == 0:
                     break
-        # final remainder
+        # final remainder (skip an inaudibly tiny tail rather than shipping a 30-70 ms fragment)
         if buf_len > 0:
             full = np.concatenate(buf_parts)
-            part = make_part(full, True)
-            if not emitted_any:
-                part["tts_ms"] = round((time.perf_counter() - t0) * 1000)
-                part["first_ms"] = part["tts_ms"]
-            part["ms"] = round((time.perf_counter() - t0) * 1000)
-            yield part
-            emitted_any = True
+            if not emitted_any or len(full) / float(sr) >= 0.085:
+                part = make_part(full, True)
+                if not emitted_any:
+                    part["tts_ms"] = round((time.perf_counter() - t0) * 1000)
+                    part["first_ms"] = part["tts_ms"]
+                part["ms"] = round((time.perf_counter() - t0) * 1000)
+                yield part
+                emitted_any = True
         if not emitted_any:
             raise RuntimeError("streaming TTS produced no audio")
     finally:

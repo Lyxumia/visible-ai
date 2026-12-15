@@ -109,6 +109,7 @@
 
   var PRIVATE_LOOK_IDS = ['shirtless', 'boxers', 'swim', 'artistic'];
   var ALL_OUTFIT_IDS = ['freizeit', 'shirtless', 'boxers', 'swim', 'sleep', 'artistic'];
+  var runtimePrivate = false;
 
   function sanitizeSettings() {
     if (OUTPUT_MODES.indexOf(settings.outputMode) < 0) settings.outputMode = 'auto';
@@ -121,12 +122,24 @@
     if (typeof settings.outfit !== 'string') settings.outfit = '';
     if (settings.outfit && ALL_OUTFIT_IDS.indexOf(settings.outfit) < 0) settings.outfit = 'freizeit';
     // Freizügige Looks werden nie aus dem Speicher wiederhergestellt – sie erfordern immer den explizit
-    // aktivierten Privatmodus der laufenden Sitzung.
-    if (PRIVATE_LOOK_IDS.indexOf(settings.displayMode) >= 0) {
-      settings.displayMode = 'standing';
+    // aktivierten Privatmodus der laufenden Sitzung. Innerhalb einer laufenden Privatmodus-Sitzung bleiben
+    // sie als aktive Laufzeit-Einstellung erhalten (nur der Speicher-Stand wird bereinigt).
+    if (!runtimePrivate) {
+      if (PRIVATE_LOOK_IDS.indexOf(settings.displayMode) >= 0) {
+        settings.displayMode = 'standing';
+        if (PRIVATE_LOOK_IDS.indexOf(settings.outfit) >= 0) settings.outfit = 'freizeit';
+      }
       if (PRIVATE_LOOK_IDS.indexOf(settings.outfit) >= 0) settings.outfit = 'freizeit';
     }
-    if (PRIVATE_LOOK_IDS.indexOf(settings.outfit) >= 0) settings.outfit = 'freizeit';
+  }
+  function settingsForStorage() {
+    var out = Object.assign({}, settings);
+    if (PRIVATE_LOOK_IDS.indexOf(out.displayMode) >= 0) {
+      out.displayMode = 'standing';
+      if (PRIVATE_LOOK_IDS.indexOf(out.outfit) >= 0) out.outfit = 'freizeit';
+    }
+    if (PRIVATE_LOOK_IDS.indexOf(out.outfit) >= 0) out.outfit = 'freizeit';
+    return out;
   }
   sanitizeSettings();
 
@@ -183,7 +196,7 @@
   function saveSettings() {
     sanitizeSettings();
     State.hadSavedSettings = true;
-    storeSetJSON(SETTINGS_KEY, settings);
+    storeSetJSON(SETTINGS_KEY, settingsForStorage());
   }
 
   /* =====================================================================
@@ -1525,6 +1538,16 @@
       sink.connect(ctx.destination);
       source.connect(analyser);
       proc.onaudioprocess = onAudioProcess;
+      try {
+        var tracks = stream.getAudioTracks ? stream.getAudioTracks() : [];
+        for (var ti = 0; ti < tracks.length; ti++) {
+          tracks[ti].onended = function () {
+            if (State.mic.stream !== stream) return;
+            releaseCapture();
+            if (voiceWantsCapture()) setTimeout(function () { if (voiceWantsCapture()) syncVoiceRuntime(); }, 300);
+          };
+        }
+      } catch (e) {}
       m.stream = stream; m.source = source; m.processor = proc; m.analyser = analyser; m.sink = sink;
       m.analyserBuf = new Uint8Array(analyser.fftSize);
       m.captureMode = 'idle';
@@ -1539,14 +1562,16 @@
 
   function releaseCapture() {
     var m = State.mic;
+    var oldStream = m.stream;
+    m.stream = null; // mark intentional release first so track.onended does not schedule recovery
     stopVadPolling();
     if (State.rec) { State.rec = null; }
     if (m.processor) { try { m.processor.onaudioprocess = null; } catch (e) {} try { m.processor.disconnect(); } catch (e) {} }
     if (m.source) { try { m.source.disconnect(); } catch (e) {} }
     if (m.analyser) { try { m.analyser.disconnect(); } catch (e) {} }
     if (m.sink) { try { m.sink.disconnect(); } catch (e) {} }
-    if (m.stream) { try { m.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {} }
-    m.stream = null; m.source = null; m.processor = null; m.analyser = null; m.sink = null; m.analyserBuf = null;
+    if (oldStream) { try { oldStream.getTracks().forEach(function (t) { try { t.onended = null; t.stop(); } catch (e) {} }); } catch (e) {} }
+    m.source = null; m.processor = null; m.analyser = null; m.sink = null; m.analyserBuf = null;
     m.captureMode = 'idle'; m.level = 0; m.smoothLevel = 0;
     m.pre = []; m.preSamples = 0;
     State.vad.speechSince = 0; State.vad.silenceSince = 0; State.vad.bargeSince = 0;
@@ -1626,7 +1651,7 @@
     var mode = m.captureMode;
     // Rolling ~0.9 s pre-roll ONLY while truly idle and listening, so VAD-triggered recordings include
     // the word onset without ever prepending Mateo's own TTS echo to a follow-up question.
-    if (!State.rec && State.voice.mode === 'active' && State.sessionState === 'idle' && !isTurnActive() && !assistantAudible() && !State.transcribing) {
+    if (!State.rec && State.voice.mode === 'active' && State.sessionState === 'idle' && !isTurnActive() && !assistantAudible() && !State.transcribing && !(State.playback.endedAt && (nowMs() - State.playback.endedAt) < 300)) {
       var pre = m.pre || (m.pre = []);
       pre.push(new Float32Array(input));
       m.preSamples = (m.preSamples || 0) + input.length;
@@ -1778,7 +1803,9 @@
     var fd = new FormData();
     fd.append('audio', blob, 'audio.wav');
     fd.append('language', 'auto');
-    fetch('/api/transcribe', { method: 'POST', headers: { 'Authorization': 'Bearer ' + State.token }, body: fd })
+    var ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var abortTimer = ac ? setTimeout(function () { try { ac.abort(); } catch (e) {} }, 25000) : 0;
+    fetch('/api/transcribe', { method: 'POST', headers: { 'Authorization': 'Bearer ' + State.token }, body: fd, signal: ac ? ac.signal : undefined })
       .then(function (res) {
         if (res.status === 401 || res.status === 403) { handleAuthFailure('Deine Sitzung ist abgelaufen. Bitte koppel das Gerät erneut.'); return null; }
         if (!res.ok) throw new Error('http ' + res.status);
@@ -1795,6 +1822,7 @@
         showToast('Sprache konnte nicht übertragen werden. Bitte versuche es noch einmal.');
       })
       .then(function () {
+        if (abortTimer) { clearTimeout(abortTimer); abortTimer = 0; }
         State.transcribing = false;
         State.voice.lastActivityAt = nowMs();
         if (State.sessionState === 'idle') resetTurnDeadline();
@@ -2328,10 +2356,13 @@
     var enabled = !!msg.enabled;
     var changed = enabled !== State.isPrivate;
     State.isPrivate = enabled;
+    runtimePrivate = enabled;
+    var reverted = false;
     if (!enabled) {
       var act = activeLookId();
       var item = wardrobeById(act);
       if (item && item.private_only) {
+        reverted = true;
         settings.outfit = 'freizeit'; settings.displayMode = 'standing'; saveSettings();
         State.display.outfit = 'freizeit';
         stopPerspTimer(); applyPerspective('standing'); applyScene(); updateStageView();
@@ -2340,7 +2371,7 @@
     }
     renderPrivate();
     renderSettings();
-    if (changed) showToast(enabled ? 'Privatmodus an – nichts wird gespeichert.' : 'Privatmodus aus – Gespräche werden wieder gespeichert.', { kind: enabled ? 'private' : 'ok' });
+    if (changed && !reverted) showToast(enabled ? 'Privatmodus an – nichts wird gespeichert.' : 'Privatmodus aus – Gespräche werden wieder gespeichert.', { kind: enabled ? 'private' : 'ok' });
   }
 
   function togglePrivate() {
@@ -2751,7 +2782,7 @@
       var sub = document.createElement('span'); sub.className = 'wo-sub'; sub.textContent = locked ? 'Nur im Privatmodus' : item.description; btn.appendChild(sub);
       btn.addEventListener('click', function () {
         if (locked) { showToast('„' + item.name + '“ ist nur im ausgewählten Privatmodus verfügbar – aktiviere oben den privaten Modus.', { ms: 4400 }); return; }
-        applyWardrobeOutfit(item.id);
+        applyWardrobeOutfit(item.id, { noToast: true });
       });
       host.appendChild(btn);
     });
@@ -3723,7 +3754,8 @@
         sessionState: State.sessionState, turnActive: isTurnActive(), playback: { startedAt: State.playback.startedAt, endedAt: State.playback.endedAt, videoPlaying: State.playback.videoPlaying },
         vad: { speechSince: State.vad.speechSince, silenceSince: State.vad.silenceSince, bargeSince: State.vad.bargeSince, noiseFloor: State.vad.noiseFloor },
         level: State.mic.level, unlocked: State.unlocked, hidden: document.hidden, bargeIn: settings.bargeIn, transcribing: State.transcribing,
-        micReady: !!State.mic.processor, noiseFloor: State.vad.noiseFloor, wakeCooldownLeftMs: Math.round(State.wakeCooldownUntil - nowMs())
+        micReady: !!State.mic.processor, noiseFloor: State.vad.noiseFloor, wakeCooldownLeftMs: Math.round(State.wakeCooldownUntil - nowMs()),
+        micCtxState: audioCtx ? audioCtx.state : 'none', micMode: State.mic.captureMode, analyserRms: (function(){try{return readAnalyserRms();}catch(e){return -1;}})(), micTracks: State.mic.stream && State.mic.stream.getAudioTracks ? State.mic.stream.getAudioTracks().map(function(t){return t.readyState + ':' + t.enabled + ':' + t.muted;}) : null, micSmooth: State.mic.smoothLevel, wakeEnabled: !!State.wake.enabled, wakeAuto: !!settings.wakeAuto, handsFree: !!settings.handsFree
 
       };
     };
