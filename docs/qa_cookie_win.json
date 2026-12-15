@@ -1,0 +1,41 @@
+{
+ "checks": {
+  "pair_set_cookie_flags": true,
+  "cookie_stored_in_client": true,
+  "config_with_cookie_only": true,
+  "session_with_cookie_only": true,
+  "session_without_credentials_false": true,
+  "config_without_credentials_401": true,
+  "logout_clears_cookie": true,
+  "logout_cookie_remaining_in_client": null,
+  "session_after_logout_false": true,
+  "session_upgrades_bearer_to_cookie": true,
+  "browser_cookie_httponly_secure": true,
+  "browser_token_stored": true,
+  "browser_initial_online": true,
+  "restore_without_localstorage_no_token_prompt": true,
+  "restore_online_cookie_auth": true,
+  "restore_timing": {
+   "domcontentloaded_s": 0.043,
+   "unlock_or_ready_s": 0.141
+  },
+  "pending_auth_no_token_overlay": true,
+  "pending_auth_shell_visible": true,
+  "pending_auth_state": {
+   "ms": 740,
+   "aborted": 2,
+   "debug": {
+    "ws": "reconnecting",
+    "ready": false,
+    "authPending": true,
+    "cookieAuth": false,
+    "paired": false,
+    "authChecked": false
+   }
+  },
+  "auto_retry_after_server_available": true,
+  "unpaired_shows_pairing": true
+ },
+ "errors": [],
+ "ok": true
+}

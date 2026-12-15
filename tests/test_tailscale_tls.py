@@ -17,6 +17,28 @@ class TailscaleTlsTests(unittest.TestCase):
             self.assertIn("localhost", config.get_local_hostnames())
             run.assert_not_called()
 
+    def test_system_info_snapshot_is_cached_and_never_blocks_health_readers(self):
+        import copy
+        from unittest.mock import patch as _patch
+        saved = copy.deepcopy(config._SYS_INFO)
+        try:
+            config._SYS_INFO.update({"at": 0.0, "lan_ips": [], "tailscale": None})
+            self.assertIsNone(config.system_info_cached())
+            with _patch.object(config, "get_lan_ips", return_value=["192.0.2.50"]) as lan, \
+                    _patch.object(config, "tailscale_status", return_value={"installed": True, "running": True, "dns_name": "host.tailnet.ts.net", "serve_url": "https://host.tailnet.ts.net:8443", "serve_active": True}) as ts:
+                snap = config.refresh_system_info()
+                lan.assert_called_once(); ts.assert_called_once()
+            self.assertEqual(snap["lan_ips"], ["192.0.2.50"])
+            self.assertEqual(snap["tailscale"]["dns_name"], "host.tailnet.ts.net")
+            # Subsequent readers use only the in-memory snapshot: no subprocess/socket work is allowed here.
+            with _patch.object(config, "get_lan_ips", side_effect=AssertionError("blocking lan probe")), \
+                    _patch.object(config, "tailscale_status", side_effect=AssertionError("blocking tailscale probe")):
+                cached = config.system_info_cached()
+            self.assertEqual(cached["lan_ips"], ["192.0.2.50"])
+            self.assertTrue(cached["tailscale"]["serve_active"])
+        finally:
+            config._SYS_INFO.clear(); config._SYS_INFO.update(saved)
+
     @patch.object(config.shutil, "which", return_value="/test/tailscale")
     @patch.object(config.subprocess, "run")
     def test_running_tailnet_yields_only_local_addresses(self, run, _which):

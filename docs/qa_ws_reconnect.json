@@ -1,0 +1,30 @@
+{
+ "checks": {
+  "initial_start_s": 1.451,
+  "cookie_reload_s": {
+   "dcl": 0.037,
+   "ready_online": 1.045
+  },
+  "no_token_prompt_on_cookie_reload": true,
+  "outage_ui": {
+   "detected_offline_s": 0.002,
+   "pairing_visible": false,
+   "shell_visible": true
+  },
+  "reconnect_after_restart": {
+   "ok": true,
+   "server_restart_to_http_s": 2.468,
+   "stop_to_online_s": 5.228,
+   "online_after_http_s": 0.543,
+   "pairing_visible": false,
+   "debug": {
+    "ws": "online",
+    "ready": true,
+    "cookieAuth": true,
+    "persp": "face"
+   }
+  }
+ },
+ "errors": [],
+ "ok": true
+}

@@ -20,6 +20,7 @@ import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 import psutil
@@ -41,6 +42,8 @@ from .orchestrator import Connection, Session, build_static_system_prompt, manag
 ROOT = config.ROOT
 WEB = config.WEB_DIR
 LOG = logging.getLogger("visible.main")
+DEVICE_COOKIE = "mateo_device"
+DEVICE_COOKIE_MAX_AGE = 365 * 24 * 3600
 
 # ---------------------------------------------------------------------------
 # Logging
@@ -82,35 +85,35 @@ async def lifespan(app: FastAPI):
     db.log_event("server_started", {"version": __version__, "platform": platform.platform()})
     LOG.info("VISIBLE AI %s starting on %s", __version__, platform.platform())
 
-    async def _boot() -> None:
+    async def _refresh_net() -> None:
         try:
-            await asyncio.to_thread(wake.wake_models.load)
+            await asyncio.to_thread(config.refresh_system_info)
         except Exception as exc:
-            LOG.warning("wake models: %s", exc)
-        try:
-            await asyncio.sleep(0.5)
-            if config.load_config()["llm"].get("auto_start_lmstudio"):
-                await llm_client.ensure_ready()
-        except Exception as exc:
-            LOG.warning("llm ensure: %s", exc)
+            LOG.debug("system info refresh: %s", exc)
+
+    async def _warm_asr() -> None:
         try:
             await asr_service.warmup()
+        except asyncio.CancelledError:
+            raise
         except Exception as exc:
             LOG.warning("asr warmup: %s", exc)
-        try:
-            ts_info = await asyncio.to_thread(config.ensure_tailscale_serve)
-            if ts_info.get("serve_active"):
-                LOG.info("Tailscale Serve aktiv: %s", ts_info.get("serve_url"))
-        except Exception as exc:
-            LOG.warning("tailscale serve: %s", exc)
+
+    async def _warm_tts() -> None:
         try:
             await tts.warmup()
+        except asyncio.CancelledError:
+            raise
         except Exception as exc:
             LOG.warning("tts warmup: %s", exc)
         try:
             await tts.precompute_wake_greetings()
+        except asyncio.CancelledError:
+            raise
         except Exception as exc:
             LOG.warning("greeting precompute: %s", exc)
+
+    async def _warm_llm() -> None:
         try:
             llm_cfg = config.load_config()["llm"]
             if llm_cfg.get("provider") in ("lmstudio", "ollama") and llm_client._is_local(llm_cfg.get("base_url", "")):
@@ -119,10 +122,35 @@ async def lifespan(app: FastAPI):
                     ms = await warmup_task
                     LOG.info("LLM prompt cache primed in %.0f ms", ms * 1000)
         except asyncio.CancelledError:
-            # A real turn cancelled the warmup; nothing left to do in _boot.
-            pass
+            # Shutdown cancelled the warmup; nothing left to do.
+            return
         except Exception as exc:
             LOG.warning("llm prompt cache warmup: %s", exc)
+
+    async def _warm_tailscale() -> None:
+        await _refresh_net()
+        try:
+            ts_info = await asyncio.to_thread(config.ensure_tailscale_serve)
+            if ts_info.get("serve_active"):
+                LOG.info("Tailscale Serve aktiv: %s", ts_info.get("serve_url"))
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            LOG.warning("tailscale serve: %s", exc)
+        await _refresh_net()
+
+    async def _boot() -> None:
+        # The HTTP server/UI is already accepting requests before _boot runs. All network metadata probes and model
+        # preloads now run off the event loop and CONCURRENTLY: no blocking subprocess on /api/health, and LLM/ASR/TTS
+        # models are requested at startup without waiting for each other.
+        ts_task = asyncio.create_task(_warm_tailscale())
+        warm_tasks = [asyncio.create_task(_warm_asr()), asyncio.create_task(_warm_tts()), asyncio.create_task(_warm_llm())]
+        try:
+            await asyncio.gather(ts_task, *warm_tasks, return_exceptions=True)
+        except asyncio.CancelledError:
+            for t in [ts_task, *warm_tasks]:
+                t.cancel()
+            raise
 
     _background_tasks.append(asyncio.create_task(_boot()))
     _background_tasks.append(asyncio.create_task(_maintenance_loop()))
@@ -174,9 +202,15 @@ async def security_headers(request: Request, call_next):
 
 async def _maintenance_loop() -> None:
     """Push due reminders/timers and clean stale temp media."""
+    last_net_refresh = time.time()
+    net_refresh_task: asyncio.Task | None = None
     while True:
         try:
             await asyncio.sleep(2.0)
+            if time.time() - last_net_refresh > 25.0:
+                last_net_refresh = time.time()
+                if net_refresh_task is None or net_refresh_task.done():
+                    net_refresh_task = asyncio.create_task(asyncio.to_thread(config.refresh_system_info))
             for ws, conn in list(manager.connections.items()):
                 if conn.role not in ("device", "admin_test") or not conn.session:
                     continue
@@ -306,18 +340,34 @@ def _admin_profile(request: Request) -> str:
     return db.set_active_profile(request.query_params.get("profile") or "marco")
 
 
-def _device_auth(request: Request) -> dict | None:
-    tok = _bearer(request)
-    if not tok:
+def _cookie_token(request: Request) -> str | None:
+    try:
+        tok = request.cookies.get(DEVICE_COOKIE)
+        return tok.strip() if tok and tok.strip() else None
+    except Exception:
         return None
-    if security.verify_admin_token(tok):
-        return {"role": "admin", "device_id": None, "profile": "marco"}
-    dev = db.get_device_by_token_hash(security.sha256_hex(tok))
+
+
+def _device_auth(request: Request) -> dict | None:
+    """Authorization bearer token OR HttpOnly device session cookie (durable iOS/iPad/Mac login)."""
+    tok = _bearer(request)
+    dev = None
+    via = None
+    if tok:
+        if security.verify_admin_token(tok):
+            return {"role": "admin", "device_id": None, "profile": "marco", "via": "admin"}
+        dev = db.get_device_by_token_hash(security.sha256_hex(tok))
+        via = "bearer" if dev else None
+    if not dev:
+        ctok = _cookie_token(request)
+        if ctok:
+            dev = db.get_device_by_token_hash(security.sha256_hex(ctok))
+            via = "cookie" if dev else None
     if not dev:
         return None
     db.touch_device(dev["id"])
     db.set_active_profile(dev.get("profile") or "marco")
-    return {"role": "device", "device_id": dev["id"], "profile": dev.get("profile") or "marco", "device": dev}
+    return {"role": "device", "device_id": dev["id"], "profile": dev.get("profile") or "marco", "device": dev, "via": via}
 
 
 def require_device_or_admin(request: Request) -> dict:
@@ -339,22 +389,48 @@ def _write_pairing_artifacts(payload: dict) -> None:
         LOG.debug("pairing artifacts: %s", exc)
 
 
+def _network_snapshot(cfg: dict | None = None) -> tuple[dict, list[str], str, str]:
+    """Non-blocking network summary from the background-maintained snapshot (never runs subprocesses)."""
+    cfg = cfg or config.load_config()
+    snap = config.system_info_cached()
+    ts = dict((snap or {}).get("tailscale") or {})
+    lan_ips = list((snap or {}).get("lan_ips") or [])
+    port = int((cfg.get("server") or {}).get("port", 8443))
+    explicit = str((cfg.get("server") or {}).get("public_base") or "").strip().rstrip("/")
+    ts_cfg = str((cfg.get("server") or {}).get("tailscale_serve_url") or "").strip().rstrip("/")
+    if not ts:
+        ts = {"installed": False, "running": False, "dns_name": "", "ips": [], "serve_url": "", "serve_active": False,
+              "https_port": config.TAILSCALE_SERVE_PORT, "message": "Netzwerkinformationen werden im Hintergrund geladen."}
+        if ts_cfg.startswith("https://") and ".ts.net" in ts_cfg:
+            dns = ts_cfg.split("://", 1)[1].split(":", 1)[0]
+            ts.update({"installed": True, "running": True, "dns_name": dns, "serve_url": ts_cfg, "serve_active": True,
+                       "message": "Tailscale Serve aktiv"})
+    lan_url = f"https://{lan_ips[0]}:{port}" if lan_ips else f"https://127.0.0.1:{port}"
+    ts_url = str(ts.get("serve_url") or "").rstrip("/") if ts.get("serve_active") else ""
+    dns = str(ts.get("dns_name") or "")
+    if explicit:
+        base = explicit
+    elif ts_url and (not dns or ts_url.startswith(f"https://{dns}")) and (not lan_ips or ts_url != lan_url):
+        base = ts_url
+    else:
+        base = lan_url
+    return ts, lan_ips, lan_url, base
+
+
 def _pairing_payload() -> dict | None:
     cur = security.current_pairing()
     if not cur:
         return None
-    base = config.primary_base_url()
+    ts, lan_ips, lan_url, base = _network_snapshot()
     url = f"{base}/#p={cur['code']}"
     qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=8, border=2)
     qr.add_data(url); qr.make(fit=True)
     img = qr.make_image(fill_color="black", back_color="white")
     buf = io.BytesIO(); img.save(buf, format="PNG")
     data_url = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
-    lan_url = config.lan_base_url()
-    ts = config.tailscale_status()
     payload = {
         **cur, "url": url, "qr_data_url": data_url, "base_url": base,
-        "lan_url": lan_url, "lan_ips": config.get_lan_ips(),
+        "lan_url": lan_url, "lan_ips": lan_ips,
         "tailscale_url": ts.get("serve_url") if ts.get("serve_active") else "",
         "trusted": bool(base != lan_url and base.startswith("https://") and ".ts.net" in base),
         "delivery": "tailscale" if ".ts.net" in base else "lan",
@@ -364,11 +440,10 @@ def _pairing_payload() -> dict | None:
 
 
 def _network_payload() -> dict:
-    ts = config.tailscale_status()
-    base = config.primary_base_url()
+    ts, lan_ips, lan_url, base = _network_snapshot()
     return {
-        "lan_ips": config.get_lan_ips(),
-        "lan_url": config.lan_base_url(),
+        "lan_ips": lan_ips,
+        "lan_url": lan_url,
         "primary_url": base,
         "trusted_url": bool(".ts.net" in base),
         "hostnames": config.get_local_hostnames(),
@@ -484,17 +559,20 @@ async def setup_page():
 # ---------------------------------------------------------------------------
 @app.get("/api/health")
 async def api_health():
+    # Latency-critical endpoint: never run tailscale/ipconfig subprocesses or socket probes on the event loop.
+    # Uses the background-maintained snapshot (started in lifespan before heavy model warmups).
     cfg = config.load_config()
-    ts = config.tailscale_status()
+    ts, lan_ips, lan_url, base_url = _network_snapshot(cfg)
     return {
         "status": "ok",
         "name": cfg["personality"].get("name", "Mateo"),
         "version": __version__,
         "platform": platform.system(),
-        "lan_ips": config.get_lan_ips(),
-        "lan_url": config.lan_base_url(),
-        "base_url": config.primary_base_url(),
-        "tailscale": {"installed": ts.get("installed"), "running": ts.get("running"), "serve_url": ts.get("serve_url") if ts.get("serve_active") else ""},
+        "lan_ips": lan_ips,
+        "lan_url": lan_url,
+        "base_url": base_url,
+        "tailscale": {"installed": bool(ts.get("installed")), "running": bool(ts.get("running")),
+                      "serve_url": ts.get("serve_url") if ts.get("serve_active") else ""},
         "tls": True,
         "uptime_s": round(time.time() - STARTED_AT, 1),
         "pairing_required": True,
@@ -502,7 +580,7 @@ async def api_health():
 
 
 @app.post("/api/pair")
-async def api_pair(request: Request, payload: dict):
+async def api_pair(request: Request, payload: dict, response: Response):
     ip = _client_ip(request)
     if not security.limiter.allow(f"pair:{ip}", limit=12, window_s=600):
         raise HTTPException(status_code=429, detail="Zu viele Pairing-Versuche. Bitte warte einen Moment.")
@@ -520,7 +598,49 @@ async def api_pair(request: Request, payload: dict):
     db.touch_device(dev["id"])
     db.log_event("device_paired", {"device_id": dev["id"], "name": name, "platform": platform_name, "profile": profile})
     await manager.broadcast_admins({"type": "device_paired", "device_id": dev["id"], "name": name, "platform": platform_name})
+    # Durable secure login: HttpOnly/Secure/SameSite=Lax cookie survives iOS Safari storage eviction and page reloads.
+    response.set_cookie(key=DEVICE_COOKIE, value=token, max_age=DEVICE_COOKIE_MAX_AGE, httponly=True, secure=True, samesite="lax", path="/")
+    response.headers["Cache-Control"] = "no-store"
     return {"device_id": dev["id"], "token": token, "name": name, "mode_default": "auto", "profile": {"id": profile, "name": profile.capitalize()}}
+
+
+@app.get("/api/auth/session")
+async def api_auth_session(request: Request, response: Response):
+    """Restore/verify a device session via HttpOnly cookie or Bearer token; refreshes the cookie transparently."""
+    tok = _bearer(request)
+    if tok and security.verify_admin_token(tok):
+        return {"authenticated": True, "role": "admin"}
+    cookie_tok = _cookie_token(request)
+    dev = None
+    raw_token = None
+    if tok:
+        dev = db.get_device_by_token_hash(security.sha256_hex(tok))
+        if dev:
+            raw_token = tok
+    if not dev and cookie_tok:
+        dev = db.get_device_by_token_hash(security.sha256_hex(cookie_tok))
+        if dev:
+            raw_token = cookie_tok
+    if not dev or not raw_token:
+        return {"authenticated": False}
+    db.touch_device(dev["id"])
+    pid = str(dev.get("profile") or "marco")
+    db.set_active_profile(pid)
+    profs = db.list_profiles()
+    pname = next((p["name"] for p in profs if p["id"] == pid), pid.capitalize())
+    response.set_cookie(key=DEVICE_COOKIE, value=raw_token, max_age=DEVICE_COOKIE_MAX_AGE, httponly=True, secure=True, samesite="lax", path="/")
+    response.headers["Cache-Control"] = "no-store"
+    return {
+        "authenticated": True, "role": "device",
+        "device": {"id": dev["id"], "name": dev.get("name"), "platform": dev.get("platform"), "profile": pid},
+        "profile": {"id": pid, "name": pname}, "profiles": profs,
+    }
+
+
+@app.post("/api/auth/logout")
+async def api_auth_logout(response: Response):
+    response.delete_cookie(key=DEVICE_COOKIE, path="/", secure=True, httponly=True, samesite="lax")
+    return {"ok": True}
 
 
 @app.get("/api/client/config")
@@ -1094,7 +1214,48 @@ async def _ws_auth(ws: WebSocket, first: dict) -> Connection | None:
         profile = "niels" if str(hello.get("profile") or first.get("profile") or "").lower() == "niels" else "marco"
         return Connection(ws, "admin_test", name="Admin-Test", platform="admin", mode=mode, caps=hello.get("caps") or {"prefer_server": False}, profile=profile)
     if role == "device":
-        dev = db.get_device_by_token_hash(security.sha256_hex(token))
+        dev = db.get_device_by_token_hash(security.sha256_hex(token)) if token else None
+        if not dev:
+            ctok = None
+            try:
+                ctok = ws.cookies.get(DEVICE_COOKIE)
+            except Exception:
+                ctok = None
+            if ctok:
+                # Cookie-authenticated browser WebSockets must be same-origin (CSWSH protection). Some reverse
+                # proxies (Tailscale Serve) forward a rewritten Host header, so also accept origins whose hostname is
+                # this node's configured Tailscale/MagicDNS or LAN identity on the configured port.
+                origin = (ws.headers.get("origin") or "").strip()
+                host = (ws.headers.get("host") or "").strip().lower()
+                origin_ok = not origin
+                if origin and host:
+                    try:
+                        o = urlsplit(origin)
+                        if o.netloc.lower() == host:
+                            origin_ok = True
+                        else:
+                            snap = config.system_info_cached() or {}
+                            ts_info = snap.get("tailscale") or {}
+                            cfg_now = config.load_config()
+                            srv_port = int((cfg_now.get("server") or {}).get("port", 8443))
+                            allowed = {"localhost", "127.0.0.1", host.split(":", 1)[0]}
+                            if ts_info.get("dns_name"):
+                                allowed.add(str(ts_info["dns_name"]).lower())
+                            for ip in list(snap.get("lan_ips") or []) + list(ts_info.get("ips") or []):
+                                allowed.add(str(ip).lower())
+                            public_base = str((cfg_now.get("server") or {}).get("public_base") or "")
+                            if public_base:
+                                try:
+                                    allowed.add(urlsplit(public_base).hostname or "")
+                                except Exception:
+                                    pass
+                            hostname = (o.hostname or "").lower()
+                            oport = o.port or (443 if o.scheme == "https" else 80)
+                            origin_ok = bool(o.scheme in ("http", "https") and hostname in allowed and oport == srv_port)
+                    except Exception:
+                        origin_ok = False
+                if origin_ok:
+                    dev = db.get_device_by_token_hash(security.sha256_hex(ctok))
         if not dev:
             return None
         db.touch_device(dev["id"])

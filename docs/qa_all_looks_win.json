@@ -1,5 +1,5 @@
 {
- "base": "https://192.168.2.127:9443",
+ "base": "https://<win-lan-ip>:9443",
  "data": "/private/tmp/mateo_win_looks_data",
  "looks": {
   "freizeit": {

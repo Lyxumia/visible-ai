@@ -149,6 +149,10 @@
     deviceName: storeGet(NAME_KEY, '') || defaultDeviceName(),
     hadSavedSettings: !!savedSettings,
     paired: false,
+    cookieAuth: false,
+    authPending: false,
+    authChecked: false,
+    appStarted: false,
     configLoaded: false,
     ws: 'offline',                 // offline | connecting | online | reconnecting
     ready: false,
@@ -436,7 +440,7 @@
         if (State.unlockMode === 'resume' || State.unlockMode === 'video') hideUnlockOverlay();
         syncVoiceRuntime();
       }
-    } else if (State.unlocked && State.token && (State.voice.mode === 'passive' || State.voice.mode === 'active' || isTurnActive() || State.playback.videoPlaying)) {
+    } else if (State.unlocked && hasAuth() && (State.voice.mode === 'passive' || State.voice.mode === 'active' || isTurnActive() || State.playback.videoPlaying)) {
       showUnlockOverlay('resume');
       syncCaptureMode();
     }
@@ -444,7 +448,7 @@
   }
 
   function showUnlockOverlay(mode) {
-    if (!State.token) return;
+    if (!hasAuth()) return;
     if (els.pairingOverlay && !els.pairingOverlay.hasAttribute('hidden')) return;
     if (State.unlockMode === 'start' && mode !== 'start') return;
     if (State.unlockMode === mode && els.unlockOverlay && !els.unlockOverlay.hasAttribute('hidden')) return;
@@ -499,13 +503,22 @@
    * 5. WebSocket-Verbindung
    * ===================================================================== */
   var WS = {
-    sock: null, manual: false, backoffIdx: 0, timer: 0, pingTimer: 0, lastMsgAt: 0,
+    sock: null, manual: false, backoffIdx: 0, timer: 0, pingTimer: 0, connectTimer: 0, lastMsgAt: 0,
     sockReady: false, everOpened: false, generation: 0, offlineEvent: false
   };
-  var BACKOFF_MS = [800, 1600, 3200, 5000, 8000];
+  var AUTH = { checking: false, retryTimer: 0 };
+  var PREFETCH = { started: false };
+  var BACKOFF_MS = [250, 500, 800, 1200, 1800, 2000];
 
   function wsOpen() { return !!(WS.sock && WS.sock.readyState === 1); }
   function wsUrl() { return (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws'; }
+  function hasAuth() { return !!(State.token || State.cookieAuth); }
+  function authHeaders(extra) {
+    var h = Object.assign({}, extra || {});
+    if (State.token) h['Authorization'] = 'Bearer ' + State.token;
+    return h;
+  }
+  function clearConnectTimer() { if (WS.connectTimer) { clearTimeout(WS.connectTimer); WS.connectTimer = 0; } }
   function sockSend(obj) {
     if (!wsOpen()) return false;
     try { WS.sock.send(JSON.stringify(obj)); return true; } catch (e) { logErr('ws send', e); return false; }
@@ -527,11 +540,13 @@
       caps: helloCaps()
     };
     if (State.profile.id) hello.profile = State.profile.id;
-    sockSend({ type: 'auth', role: 'device', token: State.token, hello: hello });
+    var authMsg = { type: 'auth', role: 'device', hello: hello };
+    if (State.token) authMsg.token = State.token;
+    sockSend(authMsg);
   }
 
   function wsConnect() {
-    if (!State.token) return;
+    if (!hasAuth()) { if (State.authPending) tryRestoreSession({}); return; }
     if (WS.sock && (WS.sock.readyState === 0 || WS.sock.readyState === 1)) return;
     if (WS.timer) { clearTimeout(WS.timer); WS.timer = 0; }
     if (WS.offlineEvent) { setConn('offline'); return; }
@@ -542,6 +557,11 @@
     try { sock = new WebSocket(wsUrl()); } catch (e) { wsScheduleReconnect(); return; }
     WS.sock = sock;
     WS.sockReady = false;
+    clearConnectTimer();
+    // Never leave the UI hanging on a half-open WebSocket (e.g. during server restart or CPU-heavy warmup).
+    WS.connectTimer = setTimeout(function () {
+      if (WS.sock === sock && !WS.sockReady) { try { sock.close(); } catch (e) {} }
+    }, 6000);
     sock.onopen = function () {
       if (WS.sock !== sock) return;
       WS.lastMsgAt = Date.now();
@@ -557,14 +577,15 @@
     sock.onclose = function (ev) {
       if (WS.sock !== sock) return;
       WS.sock = null;
-      stopPing();
+      stopPing(); clearConnectTimer();
       onSocketClosed(ev || {});
     };
     sock.onerror = function () { /* onclose folgt */ };
   }
 
   function wsScheduleReconnect() {
-    if (WS.manual || !State.token || WS.offlineEvent) return;
+    if (WS.manual || !hasAuth() || WS.offlineEvent) return;
+    if (State.authPending) { tryRestoreSession({}); return; }
     if (WS.timer) clearTimeout(WS.timer);
     var base = BACKOFF_MS[Math.min(WS.backoffIdx, BACKOFF_MS.length - 1)];
     WS.backoffIdx++;
@@ -580,7 +601,7 @@
     // Laufende Wiedergabe sauber beenden (Server setzt Turn nach Disconnect zurück)
     if (State.turn || State.playback.videoPlaying) stopPlaybackLocal();
     State.sessionState = 'idle';
-    if (WS.manual || !State.token) { updateAll(); return; }
+    if (WS.manual || !hasAuth()) { if (State.authPending) tryRestoreSession({}); updateAll(); return; }
     // Auth-Fehler erkennen (Session abgelaufen / Token ungültig)
     var code = ev && ev.code;
     if (code === 4401 || code === 4403 || code === 4001 || code === 4003 || (code === 1008 && !wasReady)) {
@@ -603,7 +624,8 @@
     stopPing();
     if (State.turn || State.playback.videoPlaying) stopPlaybackLocal();
     State.sessionState = 'idle';
-    if (!State.token || WS.manual) return;
+    if (!hasAuth()) { if (State.authPending) tryRestoreSession({}); return; }
+    if (WS.manual) return;
     if (WS.offlineEvent) { setConn('offline'); return; }
     setConn('reconnecting');
     if (!WS.timer) { WS.backoffIdx = 0; wsScheduleReconnect(); }
@@ -658,6 +680,8 @@
     State.ready = true;
     WS.sockReady = true;
     WS.backoffIdx = 0;
+    State.authPending = false;
+    clearConnectTimer();
     WS.lastMsgAt = Date.now();
     State.ws = 'online';
     if (msg.name) setPersonalityName(msg.name);
@@ -687,6 +711,8 @@
     }
     writeSr('Verbunden mit Mateo.');
     updateAll();
+    if (State.token && !State.cookieAuth) syncSessionCookie();
+    scheduleAssetPrefetch();
     if (State.voice.mode === 'passive' || State.voice.mode === 'active') { syncVoiceRuntime(); sendWakeState('ready'); }
     else reconcileVoice('ready');
   }
@@ -1237,10 +1263,8 @@
       // Falls beim Start bereits eine Szenen-Perspektive aktiv ist, deren Vollbild-Atlas laden.
       var curPersp = State.persp.current;
       if (curPersp && curPersp !== 'face') rig.setPerspective(curPersp, atlasUrlFor(curPersp));
-      // Weitere Perspektiven im Hintergrund vorladen, damit der Wechsel ohne Warten blendet.
-      SCENE_PERSPECTIVES.forEach(function (pp) {
-        if (pp !== curPersp && typeof rig.prefetch === 'function') rig.prefetch(pp, atlasUrlFor(pp));
-      });
+      // Weitere Perspektiven/Atlanten werden erst nach der ersten Verbindung gedrosselt im Hintergrund
+      // geladen und lokal gecacht (scheduleAssetPrefetch) – der Erststart bleibt dadurch schlank.
       applyPoster();
       applyScene();
       updateStageView();
@@ -1301,34 +1325,23 @@
   }
 
   function probeAssets() {
-    if (State.probing) return State.probing;
-    var gen = State.probeGen || 0;
+    // Configured URLs are authoritative. The previous implementation downloaded all 12 base images (~4 MB) on
+    // every cold start just to probe availability, delaying connection on mobile/Tailscale links. Assets are now
+    // loaded on demand via the versioned client atlas (cache-first through the service worker); if an atlas really
+    // fails, applyPerspective reports it visibly and does not silently stick on the face view.
     var urls = State.assetUrls;
-    State.probing = Promise.all([probeImage(urls.mateo), probeImage(urls.seated), probeImage(urls.standing), probeImage(urls.upper), probeImage(urls.leaning), probeImage(urls.side), probeImage(urls.shirtless), probeImage(urls.boxers), probeImage(urls.swim), probeImage(urls.sleep), probeImage(urls.artistic), probeImage(urls.relaxed)]).then(function (res) {
-      if (gen !== (State.probeGen || 0)) return null;     // durch neuere Avatar-Konfiguration ersetzt
-      State.probing = null;
-      State.probeDone = true;
-      State.assets.seated = res[1] ? urls.seated : null;
-      State.assets.standing = res[2] ? urls.standing : null;
-      State.assets.upper = res[3] ? urls.upper : null;
-      State.assets.leaning = res[4] ? urls.leaning : null;
-      State.assets.side = res[5] ? urls.side : null;
-      State.assets.shirtless = res[6] ? urls.shirtless : null;
-      State.assets.boxers = res[7] ? urls.boxers : null;
-      State.assets.swim = res[8] ? urls.swim : null;
-      State.assets.sleep = res[9] ? urls.sleep : null;
-      State.assets.artistic = res[10] ? urls.artistic : null;
-      State.assets.relaxed = res[11] ? urls.relaxed : null;
-      if (res[0]) { State.assets.poster = urls.mateo; State.assets.posterSet = true; }
-      else if (!State.assets.posterSet) { State.assets.poster = (rig && rig.baseUrl) ? rig.baseUrl : State.assets.rigBase; }
-      applyPoster();
-      // Falls eine Szene gewählt/geplant ist, die es nicht gibt: sauber auf Gesicht zurückfallen
-      applyDisplaySettings(false);
-      updateStageView();
-      renderSettings();
-      return true;
-    });
-    return State.probing;
+    State.probeGen = (State.probeGen || 0) + 1;
+    State.probing = null;
+    State.probeDone = true;
+    var map = ['seated','standing','upper','leaning','side','shirtless','boxers','swim','sleep','artistic','relaxed'];
+    for (var i = 0; i < map.length; i++) State.assets[map[i]] = urls[map[i]];
+    State.assets.poster = urls.mateo || State.assets.poster || State.assets.rigBase;
+    State.assets.posterSet = true;
+    applyPoster();
+    applyDisplaySettings(false);
+    updateStageView();
+    renderSettings();
+    return Promise.resolve(true);
   }
 
   function applyPoster() {
@@ -1824,7 +1837,7 @@
   }
 
   function sendUtterance(blob) {
-    if (!State.token) return;
+    if (!hasAuth()) return;
     if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo – bitte warte einen Moment.'); return; }
     State.transcribing = true;
     touchVoiceActivity();
@@ -1834,7 +1847,7 @@
     fd.append('language', 'auto');
     var ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var abortTimer = ac ? setTimeout(function () { try { ac.abort(); } catch (e) {} }, 25000) : 0;
-    fetch('/api/transcribe', { method: 'POST', headers: { 'Authorization': 'Bearer ' + State.token }, body: fd, signal: ac ? ac.signal : undefined })
+    fetch('/api/transcribe', { method: 'POST', headers: authHeaders(), body: fd, signal: ac ? ac.signal : undefined, credentials: 'same-origin' })
       .then(function (res) {
         if (res.status === 401 || res.status === 403) { handleAuthFailure('Deine Sitzung ist abgelaufen. Bitte koppel das Gerät erneut.'); return null; }
         if (!res.ok) throw new Error('http ' + res.status);
@@ -2245,7 +2258,7 @@
     }
   }
   function applyWakeLock() {
-    var want = !!settings.wakeLock && !document.hidden && !!State.token && State.unlocked;
+    var want = !!settings.wakeLock && !document.hidden && hasAuth() && State.unlocked;
     if (!want) { releaseWakeLock(); pauseWakeVideo(); return; }
     if (navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
       if (State.wakeLock.sentinel) { tryPlayWakeVideo(); return; }
@@ -2715,6 +2728,7 @@
       if (data.mode_default && OUTPUT_MODES.indexOf(data.mode_default) >= 0) { settings.outputMode = data.mode_default; }
       if (data.profile && data.profile.id) { State.profile = { id: String(data.profile.id), name: String(data.profile.name || data.profile.id) }; storeSet(PROFILE_KEY, State.profile.id); }
       State.paired = true;
+      State.cookieAuth = true; State.authPending = false; State.authChecked = true; State.appStarted = true;
       State.messages = [];
       renderChat();
       hidePairing();
@@ -2805,7 +2819,8 @@
       btn.setAttribute('aria-pressed', active === item.id ? 'true' : 'false');
       btn.setAttribute('aria-label', item.name + (locked ? ' – nur im Privatmodus verfügbar' : '') + (active === item.id ? ' – aktiv' : ''));
       var thumb = document.createElement('span'); thumb.className = 'wo-thumb';
-      var img = document.createElement('img'); img.src = item.image; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      var img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      if (State.ui.settingsOpen) img.src = item.image; else img.setAttribute('data-src', item.image);
       thumb.appendChild(img);
       if (locked) {
         var lock = document.createElement('span'); lock.className = 'wo-lock'; lock.textContent = 'Privat';
@@ -2828,8 +2843,8 @@
   }
 
   function fetchConfig() {
-    if (!State.token) return Promise.resolve(false);
-    return fetch('/api/client/config', { headers: { 'Authorization': 'Bearer ' + State.token }, cache: 'no-store' }).then(function (res) {
+    if (!hasAuth()) return Promise.resolve(false);
+    return fetch('/api/client/config', { headers: authHeaders(), cache: 'no-store', credentials: 'same-origin' }).then(function (res) {
       if (res.status === 401 || res.status === 403) { handleAuthFailure('Deine Sitzung ist abgelaufen. Bitte koppel das Gerät erneut.'); throw new Error('auth'); }
       if (!res.ok) return null;
       return res.json();
@@ -2929,10 +2944,13 @@
   function handleAuthFailure(message) {
     WS.manual = true;
     if (WS.timer) { clearTimeout(WS.timer); WS.timer = 0; }
+    if (AUTH.retryTimer) { clearTimeout(AUTH.retryTimer); AUTH.retryTimer = 0; }
     if (WS.sock) { var s = WS.sock; WS.sock = null; try { s.onclose = null; s.onmessage = null; s.close(); } catch (e) {} }
-    stopPing();
+    stopPing(); clearConnectTimer();
     State.token = '';
     storeDel(TOKEN_KEY);
+    State.cookieAuth = false; State.authPending = false; State.authChecked = true;
+    try { fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', cache: 'no-store' }).catch(function () {}); } catch (e) {}
     State.paired = false;
     clearSession();
     State.ws = 'offline';
@@ -2941,12 +2959,15 @@
   }
 
   function logout() {
+    try { fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', cache: 'no-store' }).catch(function () {}); } catch (e) {}
     storeDel(TOKEN_KEY);
     WS.manual = true;
     if (WS.timer) { clearTimeout(WS.timer); WS.timer = 0; }
+    if (AUTH.retryTimer) { clearTimeout(AUTH.retryTimer); AUTH.retryTimer = 0; }
     if (WS.sock) { var s = WS.sock; WS.sock = null; try { s.onclose = null; s.onmessage = null; s.close(); } catch (e) {} }
-    stopPing();
+    stopPing(); clearConnectTimer();
     State.token = '';
+    State.cookieAuth = false; State.authPending = false; State.authChecked = true;
     State.paired = false;
     clearSession();
     State.ws = 'offline';
@@ -3020,7 +3041,10 @@
   }
 
   function computeStatus() {
-    if (!State.token) return { text: 'Nicht gekoppelt', tone: 'off', meter: false };
+    if (!hasAuth()) {
+      if (State.authPending) return { text: 'Verbinde…', tone: 'warm', meter: false };
+      return { text: 'Nicht gekoppelt', tone: 'off', meter: false };
+    }
     if (State.ws === 'offline') return { text: 'Offline', tone: 'err', meter: false };
     if (State.ws === 'connecting') return { text: 'Verbinde…', tone: 'warm', meter: false };
     if (State.ws === 'reconnecting') return { text: 'Verbinde…', tone: 'warm', meter: false };
@@ -3347,7 +3371,7 @@
   function onMicTap(via) {
     if (State.rec) { stopRecording(true); return; }
     if (State.transcribing) return;
-    if (!State.token) return;
+    if (!hasAuth()) return;
     if (!State.unlocked || !audioCtx) { showUnlockOverlay(State.unlocked ? 'resume' : 'start'); return; }
     ensureAudioRunning();
     var interrupting = isTurnActive() || State.playback.videoPlaying || State.sessionState === 'thinking' || State.sessionState === 'speaking';
@@ -3581,7 +3605,7 @@
 
   function onAppVisible() {
     if (rig) rig.setPaused(false);
-    if (!State.token) return;
+    if (!hasAuth()) { if (State.authPending) tryRestoreSession({}); return; }
     if (audioCtx && audioCtx.state !== 'running') {
       try { var p = audioCtx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
     }
@@ -3600,7 +3624,11 @@
 
   function onOnline() {
     WS.offlineEvent = false;
-    if (!State.token) return;
+    if (!hasAuth()) {
+      if (State.authPending) tryRestoreSession({});
+      updateAll();
+      return;
+    }
     WS.backoffIdx = 0;
     if (WS.timer) { clearTimeout(WS.timer); WS.timer = 0; }
     wsConnect();
@@ -3709,7 +3737,7 @@
     on(window, 'online', onOnline);
     on(window, 'offline', onOffline);
     on(window, 'hashchange', function () {
-      if (!State.token) {
+      if (!hasAuth()) {
         var c = parseHashCode();
         if (c && els.pairCode) { els.pairCode.value = c; showPairing(''); }
       }
@@ -3760,18 +3788,116 @@
     var hashCode = parseHashCode();
     if (hashCode && els.pairCode) els.pairCode.value = hashCode;
 
-    if (!State.token) {
-      showPairing('');
-    } else {
+    if (State.token) {
       State.paired = true;
+      State.appStarted = true;
       showUnlockOverlay('start');
       probeAssets();
       fetchConfig();
       wsConnect();
+      syncSessionCookie();   // upgrade existing paired devices to the durable HttpOnly session cookie
+    } else {
+      // No localStorage token (new device or iOS storage eviction): try the HttpOnly session cookie.
+      // If the server is temporarily unreachable, show the cached UI with "Verbinde…" instead of asking for a token.
+      State.authPending = true;
+      tryRestoreSession({});
     }
     registerSW();
     updateAll();
     onFsChange();
+  }
+
+  function scheduleAssetPrefetch() {
+    if (PREFETCH.started) return;
+    PREFETCH.started = true;
+    if (navigator.onLine === false) { PREFETCH.started = false; return; }
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && conn.saveData) return;
+    var queue = LOOK_PERSPECTIVES.concat(SCENE_PERSPECTIVES).filter(function (pp) { return pp !== State.persp.current; });
+    var run = function () {
+      if (!queue.length || !rig || typeof rig.prefetch !== 'function' || !hasAuth() || navigator.onLine === false) return;
+      var pp = queue.shift();
+      Promise.resolve(rig.prefetch(pp, atlasUrlFor(pp))).catch(function () {}).then(function () { setTimeout(run, 450); });
+    };
+    setTimeout(run, 3000);
+  }
+
+  function startAuthorizedUI() {
+    hidePairing();
+    State.paired = true;
+    if (!State.appStarted) {
+      State.appStarted = true;
+      showUnlockOverlay('start');
+      probeAssets();
+      fetchConfig();
+      wsConnect();
+      updateAll();
+    } else {
+      fetchConfig();
+      if (!WS.sock || WS.sock.readyState > 1) { WS.backoffIdx = 0; wsConnect(); }
+    }
+  }
+
+  function scheduleAuthRetry() {
+    if (AUTH.retryTimer || !State.authPending) return;
+    AUTH.retryTimer = setTimeout(function () {
+      AUTH.retryTimer = 0;
+      if (!hasAuth() && State.authPending) tryRestoreSession({});
+    }, 1200);
+  }
+
+  function tryRestoreSession(opts) {
+    opts = opts || {};
+    if (AUTH.checking) return Promise.resolve(false);
+    AUTH.checking = true;
+    if (AUTH.retryTimer) { clearTimeout(AUTH.retryTimer); AUTH.retryTimer = 0; }
+    var headers = {};
+    if (State.token) headers['Authorization'] = 'Bearer ' + State.token;
+    return fetch('/api/auth/session', { headers: headers, cache: 'no-store', credentials: 'same-origin' })
+      .then(function (res) {
+        if (res.status === 401 || res.status === 403) return { authenticated: false };
+        if (!res.ok) throw new Error('http ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        AUTH.checking = false;
+        if (data && data.authenticated && data.role === 'device') {
+          State.cookieAuth = true; State.paired = true; State.authPending = false; State.authChecked = true;
+          WS.manual = false;
+          startAuthorizedUI();
+          return true;
+        }
+        if (data && data.authenticated && data.role === 'admin') return false;
+        // The server explicitly answered: no valid token and no valid cookie -> pairing/token overlay is correct.
+        State.cookieAuth = false; State.paired = false; State.authPending = false; State.authChecked = true;
+        if (State.token) { State.token = ''; storeDel(TOKEN_KEY); }
+        clearSession(); State.ws = 'offline'; WS.manual = true;
+        updateAll();
+        if (!opts.silent) showPairing(opts.message || '');
+        return false;
+      })
+      .catch(function () {
+        AUTH.checking = false;
+        // Server starting/unreachable: keep cached app shell visible, never ask for a token here; retry quietly.
+        State.authPending = true; State.paired = false;
+        if (!State.appStarted) probeAssets();
+        setConn('reconnecting');
+        updateAll();
+        scheduleAuthRetry();
+        return false;
+      });
+  }
+
+  function syncSessionCookie() {
+    if (!State.token) return;
+    fetch('/api/auth/session', { headers: { 'Authorization': 'Bearer ' + State.token }, cache: 'no-store', credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && data.authenticated === true) { State.cookieAuth = true; return; }
+        if (data && data.authenticated === false && !State.cookieAuth) {
+          handleAuthFailure('Deine Sitzung ist abgelaufen oder das Gerät wurde widerrufen. Bitte koppel das Gerät erneut.');
+        }
+      }).catch(function () {});
   }
 
   function bindMeterInitial() {
@@ -3788,6 +3914,7 @@
         rec: State.rec ? { kind: State.rec.kind, via: State.rec.via, ageMs: Math.round(nowMs() - State.rec.startedAt), samples: State.rec.samples } : null,
         sessionState: State.sessionState, turnActive: isTurnActive(), playback: { startedAt: State.playback.startedAt, endedAt: State.playback.endedAt, videoPlaying: State.playback.videoPlaying },
         vad: { speechSince: State.vad.speechSince, silenceSince: State.vad.silenceSince, bargeSince: State.vad.bargeSince, noiseFloor: State.vad.noiseFloor },
+        ws: State.ws, ready: State.ready, cookieAuth: State.cookieAuth, authPending: State.authPending, authChecked: State.authChecked, paired: State.paired,
         persp: State.persp.current, outfit: settings.outfit, displayMode: settings.displayMode, isPrivate: State.isPrivate,
         rigPersp: rig ? rig.persp : null, rigBaseUrl: rig ? rig.baseUrl : null, rigSprites: rig && rig.sprites ? Object.keys(rig.sprites).length : 0, rigLoaded: !!(rig && rig.loaded), rigAtlasUrl: rig ? rig.atlasUrl : null,
         level: State.mic.level, unlocked: State.unlocked, hidden: document.hidden, bargeIn: settings.bargeIn, transcribing: State.transcribing,

@@ -301,6 +301,38 @@ def ensure_bootstrapped() -> None:
         load_secrets()
 
 
+# Non-blocking system info snapshot for latency-critical HTTP endpoints (/api/health, pairing payloads).
+# tailscale/ipconfig subprocess calls and socket probes run only in background threads (startup + periodic refresh),
+# never on the asyncio event loop: on a cold CPU-only host (Ollama prefill) those subprocesses can stall for >8 s.
+_SYS_INFO_LOCK = threading.Lock()
+_SYS_INFO: dict = {"at": 0.0, "lan_ips": [], "tailscale": None}
+
+
+def refresh_system_info() -> dict:
+    """Blocking refresh of LAN/Tailscale snapshot; call from a worker thread only."""
+    try:
+        lan = get_lan_ips()
+    except Exception:
+        lan = []
+    try:
+        ts = tailscale_status()
+    except Exception:
+        ts = None
+    snap = {"at": time.time(), "lan_ips": list(lan or []), "tailscale": copy.deepcopy(ts) if isinstance(ts, dict) else None}
+    with _SYS_INFO_LOCK:
+        _SYS_INFO.update(snap)
+    return copy.deepcopy(snap)
+
+
+def system_info_cached() -> dict | None:
+    """Return the last background snapshot without any blocking I/O/subprocess calls (None until warmed)."""
+    with _SYS_INFO_LOCK:
+        if _SYS_INFO.get("tailscale") is None and _SYS_INFO.get("at", 0.0) == 0.0:
+            return None
+        return {"at": _SYS_INFO.get("at", 0.0), "lan_ips": list(_SYS_INFO.get("lan_ips") or []),
+                "tailscale": copy.deepcopy(_SYS_INFO.get("tailscale"))}
+
+
 def get_lan_ips() -> list[str]:
     ips: list[str] = []
     # Primary route IP (works without sending a packet)
@@ -393,9 +425,7 @@ def _tailscale_status_raw(timeout: float = 3.0) -> dict | None:
         return None
 
 
-def get_tailscale_identity() -> tuple[list[str], str]:
-    """Return this node's Tailnet IPs and MagicDNS hostname, never peer addresses."""
-    status = _tailscale_status_raw()
+def _identity_from_raw(status: dict | None) -> tuple[list[str], str]:
     if not status or status.get("BackendState") != "Running":
         return [], ""
     try:
@@ -413,6 +443,11 @@ def get_tailscale_identity() -> tuple[list[str], str]:
         return sorted(ips), dns if dns.endswith(".ts.net") else ""
     except (OSError, ValueError, TypeError, KeyError, AttributeError, subprocess.SubprocessError):
         return [], ""
+
+
+def get_tailscale_identity() -> tuple[list[str], str]:
+    """Return this node's Tailnet IPs and MagicDNS hostname, never peer addresses."""
+    return _identity_from_raw(_tailscale_status_raw())
 
 
 TAILSCALE_SERVE_PORT = 8443
@@ -445,7 +480,7 @@ def tailscale_status() -> dict:
     if dns.endswith(".ts.net"):
         info["dns_name"] = dns
         info["tailnet"] = dns.split(".", 1)[1]
-    info["ips"], _ = get_tailscale_identity()
+    info["ips"], _ = _identity_from_raw(raw)
     magic = raw.get("CurrentTailnet") or {}
     info["magic_dns"] = bool(magic.get("MagicDNSEnabled", True))
     if not info["dns_name"]:

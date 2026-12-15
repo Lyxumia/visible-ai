@@ -1,0 +1,80 @@
+{
+ "first_load": {
+  "t_dcl_s": 0.559,
+  "t_ui_visible_s": 0.598,
+  "health_fetch": {
+   "ms": 19,
+   "ok": true,
+   "platform": "Windows"
+  },
+  "perf": {
+   "responseEnd": 132,
+   "domContentLoaded": 553,
+   "paints": {
+    "first-paint": 596,
+    "first-contentful-paint": 596
+   },
+   "pairingVisible": true,
+   "status": "Nicht gekoppelt",
+   "reqCount": 27,
+   "transferBytes": 1005299,
+   "slowest": [
+    {
+     "n": "rig/brow_up.webp",
+     "d": 432,
+     "s": 18174
+    },
+    {
+     "n": "rig/gaze_left.webp",
+     "d": 431,
+     "s": 7812
+    },
+    {
+     "n": "rig/gaze_right.webp",
+     "d": 431,
+     "s": 7768
+    },
+    {
+     "n": "rig/blink.webp",
+     "d": 413,
+     "s": 11922
+    },
+    {
+     "n": "rig/viseme_D.webp",
+     "d": 410,
+     "s": 26548
+    }
+   ]
+  },
+  "errors": []
+ },
+ "cached_reload": {
+  "t_dcl_s": 0.024,
+  "t_ui_visible_s": 0.06,
+  "health_fetch": {
+   "ms": 18,
+   "ok": true
+  },
+  "perf": {
+   "responseEnd": 4,
+   "domContentLoaded": 20,
+   "pairingVisible": true,
+   "reqCount": 27,
+   "transferBytes": 978
+  },
+  "sw": {
+   "active": true,
+   "controller": true,
+   "keys": [
+    "mateo-static-mateo-v16",
+    "mateo-pages-mateo-v16"
+   ],
+   "staticEntries": 11,
+   "pageEntries": 1
+  }
+ },
+ "errors": [],
+ "url": "https://<win-host>.<tailnet>.ts.net:8443/",
+ "label": "after_idle",
+ "trusted_tls": true
+}

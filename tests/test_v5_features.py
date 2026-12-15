@@ -98,6 +98,33 @@ class WardrobeTests(unittest.TestCase):
             self.assertTrue(outfit_img.startswith("/static/avatar/outfits/"), outfit_img)
             self.assertTrue((root / "web" / outfit_img.lstrip("/")).exists(), f"Vorschaubild fehlt: {outfit_img}")
 
+    def test_durable_device_session_and_progressive_ui_cache_wiring(self):
+        root = Path(__file__).resolve().parent.parent
+        main_src = (root / "app/main.py").read_text(encoding="utf-8")
+        appjs = (root / "web/static/app.js").read_text(encoding="utf-8")
+        sw = (root / "web/sw.js").read_text(encoding="utf-8")
+        css = (root / "web/static/styles.css").read_text(encoding="utf-8")
+        # HttpOnly/Secure/SameSite=Lax device cookie + restore/logout endpoints
+        self.assertIn('DEVICE_COOKIE = "mateo_device"', main_src)
+        self.assertIn("httponly=True, secure=True, samesite=\"lax\"", main_src)
+        self.assertIn('@app.get("/api/auth/session")', main_src)
+        self.assertIn('@app.post("/api/auth/logout")', main_src)
+        # Health/pairing endpoints must use the cached non-blocking network snapshot
+        self.assertIn("_network_snapshot", main_src)
+        # Client restores cookie sessions silently and does not prompt for a token while server is starting
+        self.assertIn("/api/auth/session", appjs)
+        self.assertIn("tryRestoreSession", appjs)
+        self.assertIn("cookieAuth", appjs)
+        self.assertIn("/api/auth/logout", appjs)
+        # Service worker: cache-first app shell/assets, no modal wait on network, no blocking optional prefetch
+        self.assertIn("handleNavigation", sw)
+        self.assertIn("if (cached) {", sw)
+        self.assertIn("ignoreSearch: false", sw)
+        self.assertNotIn("precache(cache, OPTIONAL)", sw)
+        # Relaxed pose layout rules are present for look perspectives (same CSS contract as other looks)
+        for persp in ("relaxed", "shirtless", "boxers", "swim", "sleep", "artistic"):
+            self.assertGreaterEqual(css.count(f'data-persp="{persp}"'), 5, persp)
+
     def test_normal_sentence_does_not_change_clothes(self):
         sess, res = self._run("Was kochst du heute Abend?", True)
         self.assertFalse(res.handled)
