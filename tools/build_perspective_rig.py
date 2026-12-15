@@ -52,6 +52,7 @@ PERSPECTIVES = {
     "leaning": {"motion": {"gain": 0.74, "breath": 0.0045, "pivot_x": 0.5, "pivot_y": 0.78}},
     "side": {"motion": {"gain": 0.74, "breath": 0.0045, "pivot_x": 0.5, "pivot_y": 0.78}},
     "shirtless": {"motion": {"gain": 0.72, "breath": 0.0045, "pivot_x": 0.5, "pivot_y": 0.78}},
+    "relaxed": {"motion": {"gain": 0.8, "breath": 0.0045, "pivot_x": 0.5, "pivot_y": 0.62}},
     "boxers": {"motion": {"gain": 0.72, "breath": 0.0045, "pivot_x": 0.5, "pivot_y": 0.78}},
     "swim": {"motion": {"gain": 0.72, "breath": 0.0045, "pivot_x": 0.5, "pivot_y": 0.78}},
     "sleep": {"motion": {"gain": 0.72, "breath": 0.0045, "pivot_x": 0.5, "pivot_y": 0.78}},

@@ -662,11 +662,12 @@ async def handle_scene_outfit(session, text: str, low: str) -> ToolResult:
         ("boxers", r"\b(boxershorts?|boxer|unterhose|unterhosen|unterwäsche|unterwaesche)\b", "die körperbetonten Boxershorts"),
         ("swim", r"\b(badehose|badekleidung|schwimmhose|badeshorts|bañador|banador)\b", "die Badehose"),
         ("shirtless", r"\b(oberkörperfrei|oberkoerperfrei|oben ohne|ohne shirt|ohne t-shirt|ohne hemd|shirtless|nackte brust|nackter oberkörper|sin camiseta)\b", "den Look ohne Shirt"),
+        ("relaxed", r"\b(entspannte sitzpose|sitzpose|arme hinter dem kopf|hände hinter dem kopf|haende hinter dem kopf|hinter dem kopf verschränkt|achseln|achselhaare|relaxed)\b", "die entspannte Sitzpose"),
         ("sleep", r"\b(schlafanzug|schlafbekleidung|schlafkleidung|nachtwäsche|nachtwaesche|pyjama|pajama|schlafshirt|nachtgewand)\b", "die bequeme Schlafbekleidung"),
         ("freizeit", r"\b(standard.?look|standard.?outfit|freizeit.?look|muskelshirt|tanktop|standard.?kleidung)\b", "wieder den Standard-Look mit Muskelshirt und Shorts"),
     ]
-    private_only = {"shirtless", "boxers", "swim", "artistic"}
-    look_names = {"shirtless": "ohne Shirt", "boxers": "Boxershorts", "swim": "Badehose", "sleep": "Schlafbekleidung", "artistic": "Aktstudie", "freizeit": "Standard-Look"}
+    private_only = {"shirtless", "relaxed", "boxers", "swim", "artistic"}
+    look_names = {"shirtless": "ohne Shirt", "relaxed": "die entspannte Sitzpose", "boxers": "Boxershorts", "swim": "Badehose", "sleep": "Schlafbekleidung", "artistic": "Aktstudie", "freizeit": "Standard-Look"}
     change_intent = re.search(r"\b(zieh|anzieh|anziehen|ausziehen|wechsel|wechsle|wechseln|nimm|trag|trage|zeig|zeige|will|möchte|moechte|bitte|garderobe|outfit|look|kleidung|umziehen|probier|probieren|sieh|sehen)\b", low)
     wardrobe_word = re.search(r"\b(garderobe|outfit|look|kleidung|kleider|anziehen|umziehen)\b", low)
     for lid, pat, label in looks:

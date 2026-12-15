@@ -20,10 +20,10 @@ class WardrobeTests(unittest.TestCase):
         c = config.load_config()
         return {o["id"]: o for o in c["wardrobe"]["outfits"]}
 
-    def test_six_outfits_and_privacy_flags(self):
+    def test_seven_outfits_and_privacy_flags(self):
         outfits = self.cfg_outfits()
-        self.assertEqual(set(outfits), {"freizeit", "shirtless", "boxers", "swim", "sleep", "artistic"})
-        for oid in ("shirtless", "boxers", "swim", "artistic"):
+        self.assertEqual(set(outfits), {"freizeit", "shirtless", "relaxed", "boxers", "swim", "sleep", "artistic"})
+        for oid in ("shirtless", "relaxed", "boxers", "swim", "artistic"):
             self.assertTrue(outfits[oid]["private_only"], oid)
         for oid in ("freizeit", "sleep"):
             self.assertFalse(outfits[oid]["private_only"], oid)
@@ -39,6 +39,7 @@ class WardrobeTests(unittest.TestCase):
             ("Zieh die Badehose an", "swim"),
             ("Zeig mir die Boxershorts", "boxers"),
             ("Ich will dich oben ohne sehen", "shirtless"),
+            ("Zeig mir die entspannte Sitzpose", "relaxed"),
             ("Zeig mir die Aktstudie", "artistic"),
         ]:
             sess, res = self._run(text, False)
@@ -50,6 +51,7 @@ class WardrobeTests(unittest.TestCase):
         for text, oid in [
             ("Zieh die Badehose an", "swim"),
             ("Wechsle zu den Boxershorts", "boxers"),
+            ("Zeig mir die entspannte Sitzpose", "relaxed"),
             ("Zeig mir die Aktstudie", "artistic"),
             ("Zieh dir ein Muskelshirt an", "freizeit"),
         ]:

@@ -32,7 +32,7 @@ log = logging.getLogger("visible.video")
 
 
 HW_ENCODERS = ["h264_videotoolbox", "h264_nvenc", "h264_qsv", "h264_amf"]
-PERSPECTIVES = ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "boxers", "swim", "sleep", "artistic")
+PERSPECTIVES = ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "relaxed", "boxers", "swim", "sleep", "artistic")
 
 
 def _ffmpeg() -> str:

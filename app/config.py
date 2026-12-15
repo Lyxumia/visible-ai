@@ -116,6 +116,7 @@ DEFAULT_CONFIG: dict = {
             {"id": "swim", "name": "Badehose", "description": "Sommerliche Badehose", "image": "/static/avatar/outfits/swim.jpg", "available": True, "private_only": True, "display": "swim"},
             {"id": "sleep", "name": "Schlafbekleidung", "description": "Bequeme Leinen-Schlafkleidung", "image": "/static/avatar/outfits/sleep.jpg", "available": True, "private_only": False, "display": "sleep"},
             {"id": "artistic", "name": "Aktstudie", "description": "Ästhetische Aktdarstellung, Intimbereich verdeckt", "image": "/static/avatar/outfits/artistic.jpg", "available": True, "private_only": True, "display": "artistic"},
+            {"id": "relaxed", "name": "Entspannt", "description": "Sitzend, Oberkörper frei, Arme hinter dem Kopf", "image": "/static/avatar/outfits/relaxed.jpg", "available": True, "private_only": True, "display": "relaxed"},
         ],
     },    "display": {"default_mode": "face", "auto_perspective": True, "default_output_mode": "auto", "scene": "living", "time_mood": "auto"},
     "wake": {
@@ -146,6 +147,7 @@ DEFAULT_CONFIG: dict = {
         "leaning": "/static/avatar/mateo-leaning.jpg",
         "side": "/static/avatar/mateo-side.jpg",
         "shirtless": "/static/avatar/mateo-shirtless.jpg",
+        "relaxed": "/static/avatar/mateo-relaxed.jpg",
         "boxers": "/static/avatar/mateo-boxers.jpg",
         "swim": "/static/avatar/mateo-swim.jpg",
         "sleep": "/static/avatar/mateo-sleep.jpg",
@@ -187,6 +189,35 @@ def _deep_merge(base: dict, extra: dict) -> dict:
     return out
 
 
+def _merge_wardrobe_and_avatar_defaults(cfg: dict) -> dict:
+    """Add newly introduced default outfits/avatar assets to configs written by older versions.
+
+    Existing data/config.json files carry a full copy of the wardrobe list and avatar URL map. Without this merge,
+    a new default look (e.g. V5.2 'relaxed' / 'Entspannt') would only appear on fresh installations and existing
+    Mac/Windows configs would stay on the old six looks. Existing entries and user customisations are preserved;
+    only missing default entries are appended/filled.
+    """
+    w = cfg.get("wardrobe")
+    if not isinstance(w, dict):
+        w = cfg["wardrobe"] = copy.deepcopy(DEFAULT_CONFIG["wardrobe"])
+    outfits = w.get("outfits")
+    if not isinstance(outfits, list):
+        w["outfits"] = copy.deepcopy(DEFAULT_CONFIG["wardrobe"]["outfits"])
+    else:
+        have = {str(o.get("id")) for o in outfits if isinstance(o, dict)}
+        for item in DEFAULT_CONFIG["wardrobe"]["outfits"]:
+            if item["id"] not in have:
+                outfits.append(copy.deepcopy(item))
+    av = cfg.get("avatar")
+    if not isinstance(av, dict):
+        cfg["avatar"] = copy.deepcopy(DEFAULT_CONFIG["avatar"])
+    else:
+        for key, val in DEFAULT_CONFIG["avatar"].items():
+            if key not in av:
+                av[key] = val
+    return cfg
+
+
 def load_config() -> dict:
     with _lock:
         raw = {}
@@ -196,6 +227,7 @@ def load_config() -> dict:
             except Exception:
                 raw = {}
         cfg = _deep_merge(DEFAULT_CONFIG, raw)
+        _merge_wardrobe_and_avatar_defaults(cfg)
         return cfg
 
 

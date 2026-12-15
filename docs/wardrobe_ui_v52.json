@@ -1,0 +1,66 @@
+{
+ "outfits": 7,
+ "locked_before": 5,
+ "locked_in_private": 0,
+ "swim_click_rejected_persp": "face",
+ "toasts_before": [
+  "„Entspannt“ ist nur im ausgewählten Privatmodus verfügbar – aktiviere oben den privaten Modus."
+ ],
+ "freizeit": {
+  "persp_after": "standing",
+  "active": "true",
+  "layer": null,
+  "voiceMode": "passive",
+  "toasts": []
+ },
+ "shirtless": {
+  "persp_after": "shirtless",
+  "active": "true",
+  "layer": null,
+  "voiceMode": "passive",
+  "toasts": []
+ },
+ "relaxed": {
+  "persp_after": "relaxed",
+  "active": "true",
+  "layer": null,
+  "voiceMode": "passive",
+  "toasts": []
+ },
+ "boxers": {
+  "persp_after": "boxers",
+  "active": "true",
+  "layer": null,
+  "voiceMode": "passive",
+  "toasts": []
+ },
+ "swim": {
+  "persp_after": "swim",
+  "active": "true",
+  "layer": null,
+  "voiceMode": "passive",
+  "toasts": []
+ },
+ "sleep": {
+  "persp_after": "sleep",
+  "active": "true",
+  "layer": null,
+  "voiceMode": "passive",
+  "toasts": []
+ },
+ "artistic": {
+  "persp_after": "artistic",
+  "active": "true",
+  "layer": null,
+  "voiceMode": "passive",
+  "toasts": []
+ },
+ "after_private_off": {
+  "persp": "standing",
+  "status": "Bereit · sag Mateo",
+  "toasts": [
+   "Privatmodus aus – freizügiger Look wird ausgeblendet, zurück zum Standard-Look."
+  ]
+ },
+ "page_errors": []
+}

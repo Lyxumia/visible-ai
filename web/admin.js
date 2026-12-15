@@ -2036,7 +2036,8 @@
       { key: 'boxers', label: 'Boxershorts', fallback: AVATAR_FALLBACK },
       { key: 'swim', label: 'Badehose', fallback: AVATAR_FALLBACK },
       { key: 'sleep', label: 'Schlafbekleidung', fallback: AVATAR_FALLBACK },
-      { key: 'artistic', label: 'Aktstudie', fallback: AVATAR_FALLBACK }
+      { key: 'artistic', label: 'Aktstudie', fallback: AVATAR_FALLBACK },
+      { key: 'relaxed', label: 'Entspannt', fallback: AVATAR_FALLBACK }
     ];
     clearNode(host);
     defs.forEach(function (d) {

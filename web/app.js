@@ -71,7 +71,7 @@
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
   var SCENE_PERSPECTIVES = ['upper', 'seated', 'standing', 'leaning', 'side'];
-  var LOOK_PERSPECTIVES = ['shirtless', 'boxers', 'swim', 'sleep', 'artistic'];
+  var LOOK_PERSPECTIVES = ['shirtless', 'relaxed', 'boxers', 'swim', 'sleep', 'artistic'];
   var ALL_PERSPECTIVES = SCENE_PERSPECTIVES.concat(LOOK_PERSPECTIVES);
   var DISPLAY_MODES = ['auto', 'face', 'upper', 'seated', 'standing', 'leaning', 'side'];
   var DEFAULT_WARDROBE = [
@@ -80,7 +80,8 @@
     { id: 'boxers', name: 'Boxershorts', description: 'Körperbetonte Boxershorts', image: '/static/avatar/outfits/boxers.jpg', available: true, private_only: true, display: 'boxers' },
     { id: 'swim', name: 'Badehose', description: 'Sommerliche Badehose', image: '/static/avatar/outfits/swim.jpg', available: true, private_only: true, display: 'swim' },
     { id: 'sleep', name: 'Schlafbekleidung', description: 'Bequeme Leinen-Schlafkleidung', image: '/static/avatar/outfits/sleep.jpg', available: true, private_only: false, display: 'sleep' },
-    { id: 'artistic', name: 'Aktstudie', description: 'Ästhetische Aktdarstellung, Intimbereich verdeckt', image: '/static/avatar/outfits/artistic.jpg', available: true, private_only: true, display: 'artistic' }
+    { id: 'artistic', name: 'Aktstudie', description: 'Ästhetische Aktdarstellung, Intimbereich verdeckt', image: '/static/avatar/outfits/artistic.jpg', available: true, private_only: true, display: 'artistic' },
+    { id: 'relaxed', name: 'Entspannt', description: 'Sitzend, Oberkörper frei, Arme hinter dem Kopf', image: '/static/avatar/outfits/relaxed.jpg', available: true, private_only: true, display: 'relaxed' }
   ];
   var SCENES = ['living', 'sofa', 'balcony', 'kitchen'];
   var MOODS = ['auto', 'day', 'evening'];
@@ -107,8 +108,8 @@
   var savedSettings = storeGetJSON(SETTINGS_KEY, null);
   var settings = Object.assign({}, DEFAULT_SETTINGS, savedSettings || {});
 
-  var PRIVATE_LOOK_IDS = ['shirtless', 'boxers', 'swim', 'artistic'];
-  var ALL_OUTFIT_IDS = ['freizeit', 'shirtless', 'boxers', 'swim', 'sleep', 'artistic'];
+  var PRIVATE_LOOK_IDS = ['shirtless', 'relaxed', 'boxers', 'swim', 'artistic'];
+  var ALL_OUTFIT_IDS = ['freizeit', 'shirtless', 'relaxed', 'boxers', 'swim', 'sleep', 'artistic'];
   var runtimePrivate = false;
 
   function sanitizeSettings() {
@@ -182,8 +183,8 @@
     captions: { user: '', assistant: '' },
     ui: { settingsOpen: false, chatOpen: false, perm: null, returnFocus: null, confirmLogoutUntil: 0 },
     wardrobe: DEFAULT_WARDROBE.map(function (x) { return Object.assign({}, x); }),
-    assets: { rigBase: '/static/avatar/mateo.jpg', poster: '/static/avatar/mateo.jpg', seated: null, standing: null, upper: null, leaning: null, side: null, shirtless: null, boxers: null, swim: null, sleep: null, artistic: null, posterSet: false },
-    assetUrls: { mateo: '/static/avatar/mateo.jpg', seated: '/static/avatar/mateo-seated.jpg', standing: '/static/avatar/mateo-standing.jpg', upper: '/static/avatar/mateo-upper.jpg', leaning: '/static/avatar/mateo-leaning.jpg', side: '/static/avatar/mateo-side.jpg', shirtless: '/static/avatar/mateo-shirtless.jpg', boxers: '/static/avatar/mateo-boxers.jpg', swim: '/static/avatar/mateo-swim.jpg', sleep: '/static/avatar/mateo-sleep.jpg', artistic: '/static/avatar/mateo-artistic.jpg' },
+    assets: { rigBase: '/static/avatar/mateo.jpg', poster: '/static/avatar/mateo.jpg', seated: null, standing: null, upper: null, leaning: null, side: null, shirtless: null, relaxed: null, boxers: null, swim: null, sleep: null, artistic: null, posterSet: false },
+    assetUrls: { mateo: '/static/avatar/mateo.jpg', seated: '/static/avatar/mateo-seated.jpg', standing: '/static/avatar/mateo-standing.jpg', upper: '/static/avatar/mateo-upper.jpg', leaning: '/static/avatar/mateo-leaning.jpg', side: '/static/avatar/mateo-side.jpg', shirtless: '/static/avatar/mateo-shirtless.jpg', relaxed: '/static/avatar/mateo-relaxed.jpg', boxers: '/static/avatar/mateo-boxers.jpg', swim: '/static/avatar/mateo-swim.jpg', sleep: '/static/avatar/mateo-sleep.jpg', artistic: '/static/avatar/mateo-artistic.jpg' },
     probeGen: 0, probing: null,
     probeDone: false,
     persp: { current: 'face', timer: 0 },
@@ -1282,13 +1283,14 @@
       leaning: av.leaning || '/static/avatar/mateo-leaning.jpg',
       side: av.side || '/static/avatar/mateo-side.jpg',
       shirtless: av.shirtless || '/static/avatar/mateo-shirtless.jpg',
+      relaxed: av.relaxed || '/static/avatar/mateo-relaxed.jpg',
       boxers: av.boxers || '/static/avatar/mateo-boxers.jpg',
       swim: av.swim || '/static/avatar/mateo-swim.jpg',
       sleep: av.sleep || '/static/avatar/mateo-sleep.jpg',
       artistic: av.artistic || '/static/avatar/mateo-artistic.jpg'
     };
     var cur = State.assetUrls;
-    if (cur.mateo === urls.mateo && cur.seated === urls.seated && cur.standing === urls.standing && cur.upper === urls.upper && cur.leaning === urls.leaning && cur.side === urls.side && cur.shirtless === urls.shirtless && cur.boxers === urls.boxers && cur.swim === urls.swim && cur.sleep === urls.sleep && cur.artistic === urls.artistic) {
+    if (cur.mateo === urls.mateo && cur.seated === urls.seated && cur.standing === urls.standing && cur.upper === urls.upper && cur.leaning === urls.leaning && cur.side === urls.side && cur.shirtless === urls.shirtless && cur.relaxed === urls.relaxed && cur.boxers === urls.boxers && cur.swim === urls.swim && cur.sleep === urls.sleep && cur.artistic === urls.artistic) {
       if (autoChanged) applyDisplaySettings(false);
       return;
     }
@@ -1302,7 +1304,7 @@
     if (State.probing) return State.probing;
     var gen = State.probeGen || 0;
     var urls = State.assetUrls;
-    State.probing = Promise.all([probeImage(urls.mateo), probeImage(urls.seated), probeImage(urls.standing), probeImage(urls.upper), probeImage(urls.leaning), probeImage(urls.side), probeImage(urls.shirtless), probeImage(urls.boxers), probeImage(urls.swim), probeImage(urls.sleep), probeImage(urls.artistic)]).then(function (res) {
+    State.probing = Promise.all([probeImage(urls.mateo), probeImage(urls.seated), probeImage(urls.standing), probeImage(urls.upper), probeImage(urls.leaning), probeImage(urls.side), probeImage(urls.shirtless), probeImage(urls.boxers), probeImage(urls.swim), probeImage(urls.sleep), probeImage(urls.artistic), probeImage(urls.relaxed)]).then(function (res) {
       if (gen !== (State.probeGen || 0)) return null;     // durch neuere Avatar-Konfiguration ersetzt
       State.probing = null;
       State.probeDone = true;
@@ -1316,6 +1318,7 @@
       State.assets.swim = res[8] ? urls.swim : null;
       State.assets.sleep = res[9] ? urls.sleep : null;
       State.assets.artistic = res[10] ? urls.artistic : null;
+      State.assets.relaxed = res[11] ? urls.relaxed : null;
       if (res[0]) { State.assets.poster = urls.mateo; State.assets.posterSet = true; }
       else if (!State.assets.posterSet) { State.assets.poster = (rig && rig.baseUrl) ? rig.baseUrl : State.assets.rigBase; }
       applyPoster();
@@ -2450,7 +2453,7 @@
    */
   var SCENE_NAMES = { living: 'Wohnzimmer', sofa: 'Sofa-Ecke', balcony: 'Balkon', kitchen: 'Küche' };
   var MOOD_NAMES = { day: 'Tag', evening: 'Abend' };
-  var OUTFIT_NAMES = { freizeit: 'Standard', shirtless: 'Oberkörperfrei', boxers: 'Boxershorts', swim: 'Badehose', sleep: 'Schlafbekleidung', artistic: 'Aktstudie' };
+  var OUTFIT_NAMES = { freizeit: 'Standard', shirtless: 'Oberkörperfrei', relaxed: 'Entspannt', boxers: 'Boxershorts', swim: 'Badehose', sleep: 'Schlafbekleidung', artistic: 'Aktstudie' };
 
   function onSetClient(msg) {
     if (!msg || typeof msg !== 'object') return;
@@ -2804,7 +2807,7 @@
     if (els.wardrobeHint) {
       els.wardrobeHint.textContent = State.isPrivate
         ? 'Privatmodus aktiv: Alle Looks einschließlich freizügiger Varianten sind wählbar; Gespräche werden nicht gespeichert.'
-        : 'Freizügige Looks (ohne Shirt, Boxershorts, Badehose, Aktstudie) erscheinen nur im ausdrücklich aktivierten Privatmodus.';
+        : 'Freizügige Looks (Oberkörperfrei, Entspannt, Boxershorts, Badehose, Aktstudie) erscheinen nur im ausdrücklich aktivierten Privatmodus.';
     }
   }
 
@@ -3141,6 +3144,7 @@
     if (p === 'leaning') return 'Lässig';
     if (p === 'side') return 'Seitlich';
     if (p === 'shirtless') return 'Oberkörperfrei';
+    if (p === 'relaxed') return 'Entspannt';
     if (p === 'boxers') return 'Boxershorts';
     if (p === 'swim') return 'Badehose';
     if (p === 'sleep') return 'Schlafbekleidung';

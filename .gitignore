@@ -68,6 +68,7 @@ models/
 !/web/static/avatar/outfits/swim.jpg
 !/web/static/avatar/outfits/sleep.jpg
 !/web/static/avatar/outfits/artistic.jpg
+!/web/static/avatar/outfits/relaxed.jpg
 
 # --- Screenshots, Medien, Audio-Nachweise, temporäre Entwicklungsartefakte ---
 /docs/screenshots/

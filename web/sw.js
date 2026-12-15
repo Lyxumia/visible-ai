@@ -6,7 +6,7 @@
  */
 'use strict';
 
-var VERSION = 'mateo-v13';
+var VERSION = 'mateo-v14';
 var CACHE_STATIC = 'mateo-static-' + VERSION;
 var CACHE_PAGES = 'mateo-pages-' + VERSION;
 
@@ -33,8 +33,8 @@ var OPTIONAL = [
   '/static/rig/viseme_S.webp', '/static/rig/viseme_SCH.webp', '/static/rig/viseme_W.webp', '/static/rig/viseme_K.webp',
   '/static/rig/viseme_N.webp', '/static/rig/viseme_D.webp', '/static/rig/blink.webp', '/static/rig/gaze_left.webp',
   '/static/rig/gaze_right.webp',
-  '/static/avatar/mateo.jpg', '/static/avatar/mateo-upper.jpg', '/static/avatar/mateo-seated.jpg', '/static/avatar/mateo-standing.jpg', '/static/avatar/mateo-leaning.jpg', '/static/avatar/mateo-side.jpg', '/static/avatar/mateo-shirtless.jpg', '/static/avatar/mateo-boxers.jpg', '/static/avatar/mateo-swim.jpg', '/static/avatar/mateo-sleep.jpg', '/static/avatar/mateo-artistic.jpg',
-  '/static/avatar/outfits/freizeit.jpg', '/static/avatar/outfits/shirtless.jpg', '/static/avatar/outfits/boxers.jpg', '/static/avatar/outfits/swim.jpg', '/static/avatar/outfits/sleep.jpg', '/static/avatar/outfits/artistic.jpg'
+  '/static/avatar/mateo.jpg', '/static/avatar/mateo-upper.jpg', '/static/avatar/mateo-seated.jpg', '/static/avatar/mateo-standing.jpg', '/static/avatar/mateo-leaning.jpg', '/static/avatar/mateo-side.jpg', '/static/avatar/mateo-shirtless.jpg', '/static/avatar/mateo-relaxed.jpg', '/static/avatar/mateo-boxers.jpg', '/static/avatar/mateo-swim.jpg', '/static/avatar/mateo-sleep.jpg', '/static/avatar/mateo-artistic.jpg',
+  '/static/avatar/outfits/freizeit.jpg', '/static/avatar/outfits/shirtless.jpg', '/static/avatar/outfits/relaxed.jpg', '/static/avatar/outfits/boxers.jpg', '/static/avatar/outfits/swim.jpg', '/static/avatar/outfits/sleep.jpg', '/static/avatar/outfits/artistic.jpg'
 ];
 
 function cacheOne(cache, url) {

@@ -1167,12 +1167,12 @@ async def websocket_endpoint(ws: WebSocket):
                 source = str(msg.get("source") or "text")
                 image = msg.get("image") if isinstance(msg.get("image"), str) and len(msg.get("image")) < 8_000_000 else None
                 persp = str(msg.get("persp") or "").lower()
-                if persp in ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "boxers", "swim", "sleep", "artistic"):
+                if persp in ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "relaxed", "boxers", "swim", "sleep", "artistic"):
                     conn.perspective = persp
                 await session.on_user_text(text, source, image)
             elif mtype == "view":
                 persp = str(msg.get("persp") or "").lower()
-                if persp in ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "boxers", "swim", "sleep", "artistic"):
+                if persp in ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "relaxed", "boxers", "swim", "sleep", "artistic"):
                     conn.perspective = persp
             elif mtype == "interrupt":
                 await session.interrupt("user")
@@ -1194,7 +1194,7 @@ async def websocket_endpoint(ws: WebSocket):
                 await session._trigger_wake(str(msg.get("word") or "Mateo"), heard="(simuliert)", simulated=True)
             elif mtype == "spanish_practice":
                 persp = str(msg.get("persp") or "").lower()
-                if persp in ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "boxers", "swim", "sleep", "artistic"):
+                if persp in ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "relaxed", "boxers", "swim", "sleep", "artistic"):
                     conn.perspective = persp
                 await session.on_user_text("Lass uns eine kurze Spanisch-Übung machen. Frag mich eine spanische Wendung ab.", "text")
             elif mtype == "new_conversation":

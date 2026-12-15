@@ -13,7 +13,7 @@ class PerspectiveRigTests(unittest.TestCase):
         return (ROOT / "web/static/rig/atlas.json") if persp == "face" else (ROOT / f"web/static/rig/{persp}/atlas.json")
 
     def test_all_perspectives_have_complete_atlases(self):
-        for persp in ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "boxers", "swim", "sleep", "artistic"):
+        for persp in ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "relaxed", "boxers", "swim", "sleep", "artistic"):
             path = self._atlas_path(persp)
             self.assertTrue(path.exists(), f"missing atlas: {path}")
             atlas = json.loads(path.read_text(encoding="utf-8"))
@@ -47,7 +47,7 @@ class PerspectiveRigTests(unittest.TestCase):
             "amp": [0.0] * 20,
             "visemes": [{"v": "A", "t0": 0.0, "t1": 0.2}, {"v": "O", "t0": 0.2, "t1": 0.4}],
         }
-        for persp in ("face", "standing", "leaning", "side", "shirtless", "boxers", "swim", "sleep", "artistic"):
+        for persp in ("face", "standing", "leaning", "side", "shirtless", "relaxed", "boxers", "swim", "sleep", "artistic"):
             frames = list(rig_renderer.render_frames(timeline, fps=5, perspective=persp, size=384))
             self.assertEqual(len(frames), 2)
             self.assertEqual(frames[0][1].shape[2], 3)
