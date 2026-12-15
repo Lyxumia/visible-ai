@@ -1,0 +1,28 @@
+#!/bin/sh
+# Lokale Schutzschicht: verhindert versehentliches Committen von Secrets,
+# Laufzeitdaten, Modellen, Rohassets oder großen Artefakten.
+set -eu
+
+bad=0
+files="$(git diff --cached --name-only --diff-filter=ACMR)"
+for f in $files; do
+  case "$f" in
+    data/*|tmp/*|dist/*|.venv/*|tools/img-venv/*|tools/tts-venv/*|tools/talkinghead-src/*|\
+    assets/avatar/*|assets/voices/*|assets/rig_mateo/*|docs/screenshots/*|docs/media/*|docs/audio/*|\
+    *.key|*.pem|*.p12|*.pfx|secrets.json|pairing*.json|qr*.png|*.db|*.db-wal|*.db-shm|\
+    *.sqlite|*.sqlite3|*.pid|*.log|*.wav|*.aiff|*.mp4|*.mov|*.webm|*.mkv|\
+    *.onnx|*.safetensors|*.gguf|*.pt|*.pth|*.ckpt|*.zip|*.tar.gz|*.tgz|\
+    tools/visible-tts|tools/vision_cutout|tools/vision_facebox|deploy/windows/bin/*.exe)
+      echo "pre-commit: verbotenes Artefakt/Secret im Index: $f" >&2
+      bad=1
+      ;;
+  esac
+done
+[ "$bad" -eq 0 ] || exit 1
+
+if git diff --cached -U0 --no-color | grep -E '^\+' | grep -vE '^\+\+\+' | \
+   grep -qE '(-----BEGIN ([A-Z ]+ )?PRIVATE KEY-----|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16})'; then
+  echo "pre-commit: mögliches Secret (Private Key/Token) im Diff gefunden." >&2
+  exit 1
+fi
+exit 0

@@ -1,0 +1,78 @@
+#!/bin/bash
+# VISIBLE AI – Mateo server control script (macOS). Usage: visible-ai-server start|stop|restart|status|logs|urls
+set -u
+ROOT="${VISIBLE_ROOT:-$HOME/Visible AI}"
+cd "$ROOT" || exit 1
+UID_NUM="$(id -u)"
+LABEL="de.visibleai.server"
+PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+PY="$ROOT/.venv/bin/python"
+HEALTH_URL="https://127.0.0.1:8443/api/health"
+
+health() { /usr/bin/curl -sk --max-time 3 "$HEALTH_URL" 2>/dev/null | grep -q '"status":"ok"'; }
+service_loaded() { /bin/launchctl print "gui/$UID_NUM/$LABEL" >/dev/null 2>&1; }
+
+wait_ready() {
+  for i in $(seq 1 60); do
+    if health; then return 0; fi
+    sleep 0.5
+  done
+  return 1
+}
+
+case "${1:-status}" in
+  start)
+    if health; then echo "Mateo läuft bereits."; exit 0; fi
+    if service_loaded; then
+      /bin/launchctl kickstart -k "gui/$UID_NUM/$LABEL" >/dev/null 2>&1
+    else
+      nohup "$PY" -m app.main >> "$ROOT/data/logs/server.out" 2>&1 &
+      echo $! > "$ROOT/data/server.pid"
+    fi
+    if wait_ready; then echo "Mateo ist bereit: https://127.0.0.1:8443"; exit 0
+    else echo "Mateo konnte nicht gestartet werden. Siehe data/logs/server.out" >&2; exit 1; fi
+    ;;
+  stop)
+    if service_loaded; then /bin/launchctl bootout "gui/$UID_NUM/$LABEL" >/dev/null 2>&1 || true; sleep 1; fi
+    pkill -f "$ROOT/.venv/bin/python -m app.main" >/dev/null 2>&1 || true
+    pkill -f "app.main" >/dev/null 2>&1 || true
+    sleep 1; echo "Mateo gestoppt."
+    ;;
+  restart)
+    if service_loaded; then
+      /bin/launchctl kickstart -k "gui/$UID_NUM/$LABEL" >/dev/null 2>&1 || true
+      if wait_ready; then echo "Mateo wurde neu gestartet (LaunchAgent)."; exit 0; fi
+    fi
+    "$0" stop >/dev/null 2>&1 || true
+    sleep 1
+    exec "$0" start
+    ;;
+  status)
+    if health; then
+      echo "Mateo läuft."
+      /usr/bin/curl -sk --max-time 3 "$HEALTH_URL"; echo
+      service_loaded && echo "LaunchAgent: geladen (Autostart aktiv)" || echo "LaunchAgent: nicht geladen (manueller Start)"
+      exit 0
+    else
+      echo "Mateo läuft nicht."; exit 1
+    fi
+    ;;
+  logs)
+    tail -n 80 "$ROOT/data/logs/server.out"
+    ;;
+  urls)
+    "$PY" - <<'PY'
+from app import config, security
+import json, os
+cfg=config.load_config(); sec=config.load_secrets()
+print("Admin (lokal):  https://127.0.0.1:8443/admin")
+print("Anzeige (LAN):  " + config.primary_base_url(cfg) + "/")
+print("Pairing-Code:   In der Admin-Oberfläche unter Übersicht erzeugen (15 Min. gültig).")
+print("CA-Zertifikat:  https://127.0.0.1:8443/ca.crt")
+print("Admin-Token:    " + str(config.DATA_DIR / 'secrets.json'))
+PY
+    ;;
+  *)
+    echo "Usage: visible-ai-server start|stop|restart|status|logs|urls"; exit 2
+    ;;
+esac

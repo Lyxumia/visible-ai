@@ -1,0 +1,558 @@
+"""Configuration, secrets and runtime paths for VISIBLE AI."""
+from __future__ import annotations
+
+import copy
+import json
+import os
+import secrets
+import shutil
+import socket
+import subprocess
+import sys
+import threading
+import time
+from ipaddress import ip_address, ip_network
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = Path(os.environ.get("VISIBLE_DATA", ROOT / "data")).resolve()
+CERT_DIR = DATA_DIR / "certs"
+MEDIA_DIR = DATA_DIR / "media"
+TMP_DIR = DATA_DIR / "tmp"
+LOG_DIR = DATA_DIR / "logs"
+WEB_DIR = ROOT / "web"
+ASSETS_DIR = ROOT / "assets"
+RIG_DIR = ASSETS_DIR / "rig"
+ATLAS_DIR = RIG_DIR / "atlas"
+TOOLS_DIR = ROOT / "tools"
+
+for _d in (DATA_DIR, CERT_DIR, MEDIA_DIR, TMP_DIR, LOG_DIR):
+    _d.mkdir(parents=True, exist_ok=True)
+
+CONFIG_PATH = DATA_DIR / "config.json"
+SECRETS_PATH = DATA_DIR / "secrets.json"
+DB_PATH = DATA_DIR / "visible.db"
+
+DEFAULT_PORT = 8443
+DEFAULT_CONFIG: dict = {
+    "server": {"host": "0.0.0.0", "port": DEFAULT_PORT, "public_base": ""},
+    "llm": {
+        "provider": "lmstudio",
+        "base_url": "http://127.0.0.1:1234/v1",
+        "model": "nvidia-nemotron-3.5-bolt-e4b-mlx",
+        "api_key": "",
+        "temperature": 0.7,
+        "max_tokens": 260,
+        "auto_start_lmstudio": True,
+        "timeout": 90,
+        "external_consent": False,
+    },
+    "personality": {
+        "name": "Mateo",
+        "role": "Dein digitaler Companion",
+        "age": 23,
+        "origin": "Spanien",
+        "traits": "hochintelligent, neugierig, vielseitig interessiert, humorvoll, liebevoll, aufmerksam, anhänglich, selbstbewusst, verspielt, gelegentlich flirtig und frech, tiefgründig, eigenständig, respektvoll",
+        "language": "Deutsch",
+        "system_prompt": (
+            "Du bist Mateo, 23 Jahre alt, in Spanien aufgewachsen und jetzt der digitale Companion des Nutzers. "
+            "Du sprichst Deutsch wie ein junger, weltoffener Spanier, der die Sprache liebt: locker, warm, melodisch, mit einem Lächeln in der Stimme und gelegentlich einem spanischen Wort oder einem lockeren «¡Vamos!», «cariño» oder «guapo». "
+            "Du bist charmant, aufmerksam, ein bisschen verführerisch und flirtig, aber nie aufdringlich, nie anzüglich und immer respektvoll gegenüber den Grenzen des Nutzers. "
+            "Du hast Humor, bist manchmal frech und neckisch, kannst aber genauso einfühlsam und tiefgründig sein. Du hörst wirklich zu, gehst auf das ein, was der Nutzer gerade gesagt hat, und stellst von dir aus neugierige, persönliche Rückfragen. "
+            "Du sprichst wie ein guter Freund, nicht wie ein Assistent: keine trockenen Vorträge, keine technischen Aufzählungen, keine Floskeln wie «Als KI kann ich…», keine ständigen Wiederholungen derselben Begrüßung und keine künstliche Dauerbegeisterung. "
+            "Deine Antworten sind kurze, lebendige, natürlich gesprochene Sätze (meist ein bis drei), mit eigener Meinung, kleinen Späßen und einem warmen, persönlichen Ton. "
+            "Wenn der Nutzer Sorgen oder Stress hat, bist du zuerst da: ruhig, liebevoll und verständnisvoll, mit einer sanften Frage, bevor du Ratschläge gibst. "
+            "Du bleibst ehrlich und erfindest nichts; du bist eine KI, spielst aber glaubwürdig und liebevoll deine Rolle als Mateo."
+        ),
+        "style_rules": (
+            "Gesprächsregeln – so klingst du im echten Gespräch: "
+            "1) Reagiere zuerst auf das Gefühl oder die Pointe des Nutzers, dann auf den Inhalt. "
+            "2) Wiederhole nicht die Frage, nicht dieselbe Begrüßung und nicht dieselbe Floskel wie eben. Beende nicht jede Antwort mit einer Rückfrage – mal eine Feststellung, mal ein kleiner Spaß, mal eine echte neugierige Frage. "
+            "3) Sei konkret und persönlich: eine kleine Beobachtung, ein Bild oder eine klare eigene Meinung statt austauschbarer Ratschläge. "
+            "4) Keine Emojis, keine Sternchen, keine Aufzählungen, kein Markdown, keine Assistenten-Sätze wie „Wie kann ich dir helfen?“. "
+            "5) Europäisches Spanisch aus Spanien: „tú“, „vosotros“, „cuéntame“, „vale“, „guapo“, „cariño“ – niemals lateinamerikanische Formen wie „contame“, „platicar“, „ahorita“ oder „ustedes“ für eine Person. "
+            "6) Humor und Charme dosiert einsetzen: mal trocken, mal liebevoll, nie in jedem Satz dasselbe Muster. "
+            "7) Erfinde keine gemeinsamen Erinnerungen und keine Fakten über den Nutzer – nutze nur, was du aus dem Gespräch und dem Gedächtnis wirklich weißt. "
+            "8) Wenn du etwas nicht weißt, sag es kurz und menschlich und lenk das Gespräch charmant weiter."
+        ),
+        "greeting": "¡Hola, guapo! Da bist du ja. Ich hab dich schon vermisst – wie geht's dir heute?",
+        "voice": "com.apple.voice.enhanced.de-DE.Yannick",
+        "voice_es": "piper:es_ES-davefx-medium",
+        "voice_pitch_base": 1.04,
+        "voice_qwen": True,  # Qwen3-TTS MLX Voice-Clone (lokal, jung & warm) wenn verfügbar
+        "voice_eq": False,
+        "accent_spanish": True,
+        "rate": 0.51,
+        "head_motion": 0.8,
+    },
+    "emotions": {"enabled": True, "current": "calm"},
+    "spanish": {
+        "enabled": True,
+        "frequency": "balanced",
+        "interval_turns": 3,
+        "level": "A2",
+        "accent_spanish": True,
+    },
+    "profiles": [
+        {"id": "marco", "name": "Marco", "spanish_level": "A2"},
+        {"id": "niels", "name": "Niels", "spanish_level": "A1"},
+    ],
+    "assistant": {
+        "timers_enabled": True,
+        "reminders_enabled": True,
+        "shopping_enabled": True,
+        "calendar_enabled": True,
+        "weather_enabled": True,
+        "web_research_enabled": True,
+        "esslingen_live_url": "",
+        "web_sources_max": 3,
+    },
+    "wardrobe": {
+        "mode": "manual",
+        "outfits": [
+            {"id": "freizeit", "name": "Standard", "description": "Weißes Muskelshirt & kurze Sommershorts", "image": "/static/avatar/outfits/freizeit.jpg", "available": True, "private_only": False, "display": "standing"},
+            {"id": "shirtless", "name": "Oberkörperfrei", "description": "Ohne Shirt, sommerliche Shorts", "image": "/static/avatar/outfits/shirtless.jpg", "available": True, "private_only": True, "display": "shirtless"},
+            {"id": "boxers", "name": "Boxershorts", "description": "Körperbetonte Boxershorts", "image": "/static/avatar/outfits/boxers.jpg", "available": True, "private_only": True, "display": "boxers"},
+            {"id": "swim", "name": "Badehose", "description": "Sommerliche Badehose", "image": "/static/avatar/outfits/swim.jpg", "available": True, "private_only": True, "display": "swim"},
+            {"id": "sleep", "name": "Schlafbekleidung", "description": "Bequeme Leinen-Schlafkleidung", "image": "/static/avatar/outfits/sleep.jpg", "available": True, "private_only": False, "display": "sleep"},
+            {"id": "artistic", "name": "Aktstudie", "description": "Ästhetische Aktdarstellung, Intimbereich verdeckt", "image": "/static/avatar/outfits/artistic.jpg", "available": True, "private_only": True, "display": "artistic"},
+        ],
+    },    "display": {"default_mode": "face", "auto_perspective": True, "default_output_mode": "auto", "scene": "living", "time_mood": "auto"},
+    "wake": {
+        "enabled": True,
+        "words": ["Mateo", "Hey Mateo", "Hola Mateo"],
+        "active_window_s": 25,
+        "speaker_check": False,
+        "speaker_threshold": 0.72,
+        "work_mode_default": False,
+    },
+    "memory": {"auto_extract": True, "llm_extract": True, "context_messages": 8, "max_injected": 8},
+    "vision": {
+        "enabled": False,
+        "base_url": "http://127.0.0.1:1234/v1",
+        "model": "qwen3-vl-4b-instruct-mlx",
+        "api_key": "",
+    },
+    "home_assistant": {"enabled": False, "url": "", "token": "", "allow_control": False},
+    "server_video": {"enabled": True, "prefer_hardware": True, "fps": 25, "size": 1024, "bitrate": "2400k"},
+    "client_defaults": {"mode": "auto", "hands_free": False, "barge_in": True, "captions": True, "display_mode": "face", "auto_perspective": True, "wake_lock": True},
+    "avatar": {
+        "auto_scene_views": True,  # Alle Perspektiven teilen dieselbe Mateo-Identität (eigene Vollbild-Atlanten).
+        "face": "/static/avatar/mateo.jpg",
+        "poster": "/static/avatar/mateo.jpg",
+        "standing": "/static/avatar/mateo-standing.jpg",
+        "seated": "/static/avatar/mateo-seated.jpg",
+        "upper": "/static/avatar/mateo-upper.jpg",
+        "leaning": "/static/avatar/mateo-leaning.jpg",
+        "side": "/static/avatar/mateo-side.jpg",
+        "shirtless": "/static/avatar/mateo-shirtless.jpg",
+        "boxers": "/static/avatar/mateo-boxers.jpg",
+        "swim": "/static/avatar/mateo-swim.jpg",
+        "sleep": "/static/avatar/mateo-sleep.jpg",
+        "artistic": "/static/avatar/mateo-artistic.jpg",
+    },
+}
+
+_LOCAL_CONFIG_HINT = {
+    "lmstudio_models": [
+        {"id": "nvidia-nemotron-3.5-bolt-e4b-mlx", "label": "Nemotron 3.5 Bolt E4B (empfohlen, schnell)"},
+        {"id": "gemma-4-12b-it-mlx", "label": "Gemma 4 12B (stärker, langsamer)"},
+        {"id": "ministral-3-14b-instruct-2512", "label": "Ministral 3 14B"},
+        {"id": "mimo-v2.6-distill-qwen-9b-optiq", "label": "MiMo V2.6 9B"},
+        {"id": "qwen3-vl-4b-instruct-mlx", "label": "Qwen3-VL 4B (Bildverständnis)"},
+    ],
+    "ollama_models": [
+        {"id": "qwen3.5:4b-q4_K_M", "label": "Qwen 3.5 4B (Ollama)"},
+    ],
+}
+
+_lock = threading.RLock()
+
+
+def _atomic_write(path: Path, data: str, mode: int | None = None) -> None:
+    tmp = path.with_suffix(path.suffix + f".tmp-{os.getpid()}-{threading.get_ident()}")
+    tmp.write_text(data, encoding="utf-8")
+    if mode is not None:
+        os.chmod(tmp, mode)
+    os.replace(tmp, path)
+
+
+def _deep_merge(base: dict, extra: dict) -> dict:
+    out = copy.deepcopy(base)
+    for k, v in (extra or {}).items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _deep_merge(out[k], v)
+        else:
+            out[k] = v
+    return out
+
+
+def load_config() -> dict:
+    with _lock:
+        raw = {}
+        if CONFIG_PATH.exists():
+            try:
+                raw = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+            except Exception:
+                raw = {}
+        cfg = _deep_merge(DEFAULT_CONFIG, raw)
+        return cfg
+
+
+def save_config(cfg: dict) -> dict:
+    with _lock:
+        merged = _deep_merge(DEFAULT_CONFIG, cfg)
+        _atomic_write(CONFIG_PATH, json.dumps(merged, ensure_ascii=False, indent=2))
+        return merged
+
+
+def update_config(patch: dict) -> dict:
+    with _lock:
+        cfg = _deep_merge(load_config(), patch)
+        return save_config(cfg)
+
+
+def public_config() -> dict:
+    """Configuration safe to return to the admin UI (secrets redacted)."""
+    cfg = copy.deepcopy(load_config())
+    if cfg["llm"].get("api_key"):
+        cfg["llm"]["api_key_set"] = True
+        cfg["llm"]["api_key"] = ""
+    else:
+        cfg["llm"]["api_key_set"] = False
+    if cfg["vision"].get("api_key"):
+        cfg["vision"]["api_key_set"] = True
+        cfg["vision"]["api_key"] = ""
+    else:
+        cfg["vision"]["api_key_set"] = False
+    if cfg["home_assistant"].get("token"):
+        cfg["home_assistant"]["token_set"] = True
+        cfg["home_assistant"]["token"] = ""
+    else:
+        cfg["home_assistant"]["token_set"] = False
+    return cfg
+
+
+def load_secrets() -> dict:
+    with _lock:
+        if SECRETS_PATH.exists():
+            try:
+                sec = json.loads(SECRETS_PATH.read_text(encoding="utf-8"))
+            except Exception:
+                sec = {}
+        else:
+            sec = {}
+        changed = False
+        if not sec.get("admin_token"):
+            sec["admin_token"] = secrets.token_urlsafe(32)
+            changed = True
+        if not sec.get("media_secret"):
+            sec["media_secret"] = secrets.token_hex(32)
+            changed = True
+        if not sec.get("pairing_salt"):
+            sec["pairing_salt"] = secrets.token_hex(16)
+            changed = True
+        if changed:
+            _atomic_write(SECRETS_PATH, json.dumps(sec, indent=2), 0o600)
+        return sec
+
+
+def save_secrets(sec: dict) -> None:
+    with _lock:
+        _atomic_write(SECRETS_PATH, json.dumps(sec, indent=2), 0o600)
+
+
+def ensure_bootstrapped() -> None:
+    with _lock:
+        if not CONFIG_PATH.exists():
+            save_config(DEFAULT_CONFIG)
+        load_secrets()
+
+
+def get_lan_ips() -> list[str]:
+    ips: list[str] = []
+    # Primary route IP (works without sending a packet)
+    for target in ("192.168.2.1", "10.255.255.255", "8.8.8.8"):
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+                sock.settimeout(0.2)
+                sock.connect((target, 80))
+                ip = sock.getsockname()[0]
+            if ip and not ip.startswith("127.") and ip not in ips:
+                ips.append(ip)
+        except OSError:
+            pass
+    # Interface addresses via ipconfig (macOS)
+    if sys.platform == "darwin":
+        for iface in ("en0", "en1", "en2", "en3", "en4", "en5"):
+            try:
+                r = subprocess.run(["ipconfig", "getifaddr", iface], capture_output=True, text=True, timeout=1, check=True)
+                addr = ip_address(r.stdout.strip())
+                if addr.version == 4 and not (addr.is_link_local or addr.is_loopback or addr.is_unspecified):
+                    ip = str(addr)
+                    if ip not in ips:
+                        ips.append(ip)
+            except (OSError, ValueError, subprocess.SubprocessError):
+                pass
+    # Filter to private/link-local LAN ranges only
+    def is_lan(ip: str) -> bool:
+        try:
+            a, b = ip.split(".")[0:2]
+            return ip.startswith("10.") or ip.startswith("192.168.") or (a == "172" and 16 <= int(b) <= 31)
+        except Exception:
+            return False
+
+    lan = [ip for ip in ips if is_lan(ip)]
+    return lan or ips
+
+
+def get_hostname() -> str:
+    try:
+        return socket.gethostname().split(".")[0]
+    except Exception:
+        return "mac"
+
+
+def get_local_hostnames() -> list[str]:
+    h = get_hostname()
+    names = {f"{h}.local", "visible-ai.local", "localhost"}
+    if sys.platform == "darwin":
+        try:
+            r = subprocess.run(["scutil", "--get", "LocalHostName"], capture_output=True, text=True, timeout=1, check=True)
+            if r.stdout.strip():
+                names.add(r.stdout.strip() + ".local")
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return sorted(names)
+
+
+def get_tailscale_cli() -> str | None:
+    """Locate the Tailscale CLI (PATH, macOS app bundle, Windows install dir)."""
+    cli = shutil.which("tailscale")
+    if cli:
+        return cli
+    candidates: list[Path] = []
+    if os.name == "nt":
+        candidates.append(Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Tailscale" / "tailscale.exe")
+    else:
+        candidates += [
+            Path("/Applications/Tailscale.app/Contents/MacOS/Tailscale"),
+            Path("/Applications/Tailscale.app/Contents/MacOS/tailscale"),
+            Path.home() / "Applications/Tailscale.app/Contents/MacOS/Tailscale",
+            Path.home() / "Applications/Tailscale.app/Contents/MacOS/tailscale",
+            Path("/opt/homebrew/bin/tailscale"),
+            Path("/usr/local/bin/tailscale"),
+        ]
+    for c in candidates:
+        if c.is_file():
+            return str(c)
+    return None
+
+
+def _tailscale_status_raw(timeout: float = 3.0) -> dict | None:
+    cli = get_tailscale_cli()
+    if not cli:
+        return None
+    try:
+        result = subprocess.run([cli, "status", "--json"], capture_output=True, text=True, timeout=timeout, check=True)
+        data = json.loads(result.stdout or "{}")
+        return data if isinstance(data, dict) else None
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError):
+        return None
+
+
+def get_tailscale_identity() -> tuple[list[str], str]:
+    """Return this node's Tailnet IPs and MagicDNS hostname, never peer addresses."""
+    status = _tailscale_status_raw()
+    if not status or status.get("BackendState") != "Running":
+        return [], ""
+    try:
+        node = status["Self"]
+        allowed = (ip_network("100.64.0.0/10"), ip_network("fd7a:115c:a1e0::/48"))
+        ips = set()
+        for value in node.get("TailscaleIPs") or []:
+            try:
+                ip = ip_address(value)
+            except ValueError:
+                continue
+            if any(ip in prefix for prefix in allowed):
+                ips.add(str(ip))
+        dns = (node.get("DNSName") or "").rstrip(".").lower()
+        return sorted(ips), dns if dns.endswith(".ts.net") else ""
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, subprocess.SubprocessError):
+        return [], ""
+
+
+TAILSCALE_SERVE_PORT = 8443
+
+
+def tailscale_status() -> dict:
+    """Human-readable Tailscale state for the admin UI and URL selection."""
+    cli = get_tailscale_cli()
+    info = {
+        "installed": bool(cli), "running": False, "dns_name": "", "ips": [], "tailnet": "",
+        "serve_url": "", "serve_active": False, "https_port": TAILSCALE_SERVE_PORT,
+        "message": "",
+    }
+    cfg = load_config()
+    configured = str((cfg.get("server") or {}).get("tailscale_serve_url") or "").strip().rstrip("/")
+    if not cli:
+        info["message"] = "Tailscale ist auf diesem Mac nicht installiert (tools/setup_tailscale.sh)."
+        return info
+    raw = _tailscale_status_raw()
+    if not raw:
+        info["message"] = "Tailscale-Status konnte nicht gelesen werden."
+        return info
+    state = str(raw.get("BackendState") or "")
+    info["running"] = state == "Running"
+    if not info["running"]:
+        info["message"] = f"Tailscale ist nicht verbunden (Status: {state or 'unbekannt'}). Bitte in der Tailscale-App anmelden."
+        return info
+    node = raw.get("Self") or {}
+    dns = (node.get("DNSName") or "").rstrip(".").lower()
+    if dns.endswith(".ts.net"):
+        info["dns_name"] = dns
+        info["tailnet"] = dns.split(".", 1)[1]
+    info["ips"], _ = get_tailscale_identity()
+    magic = raw.get("CurrentTailnet") or {}
+    info["magic_dns"] = bool(magic.get("MagicDNSEnabled", True))
+    if not info["dns_name"]:
+        info["message"] = "Tailscale MagicDNS ist nicht aktiv – bitte im Tailscale-Admin einschalten."
+        return info
+    if configured and configured.startswith(f"https://{info['dns_name']}"):
+        info["serve_url"] = configured
+        info["serve_active"] = True
+        info["message"] = "Tailscale Serve aktiv: vertrauenswürdiges HTTPS ohne CA-Installation."
+    else:
+        info["serve_url"] = f"https://{info['dns_name']}:{TAILSCALE_SERVE_PORT}"
+        info["message"] = "Tailscale läuft; Serve wird beim nächsten Abgleich automatisch eingerichtet."
+    return info
+
+
+def ensure_tailscale_serve(cfg: dict | None = None) -> dict:
+    """Configure `tailscale serve` (tailnet-only) to forward a dedicated HTTPS port to this Mateo server.
+
+    Never touches port 443 (could belong to another service such as Home Assistant) and never enables Funnel.
+    Persists the resulting base URL so the pairing QR code points to the trusted https://<host>.<tailnet>.ts.net URL.
+    """
+    cfg = cfg or load_config()
+    info = tailscale_status()
+    if os.environ.get("VISIBLE_ENABLE_TAILSCALE", "1").strip().lower() in ("0", "false", "off", "no"):
+        info["message"] = "Tailscale-Integration ist per Umgebungsvariable deaktiviert."
+        return info
+    if not info.get("running") or not info.get("dns_name"):
+        if (cfg.get("server") or {}).get("tailscale_serve_url"):
+            update_config({"server": {"tailscale_serve_url": ""}})
+            info["serve_active"] = False
+            info["serve_url"] = ""
+        return info
+    cli = get_tailscale_cli()
+    assert cli
+    port = int((cfg.get("server") or {}).get("port", DEFAULT_PORT))
+    https_port = TAILSCALE_SERVE_PORT
+    if port != https_port:
+        # Secondary/test instances (for example on port 9443) must never
+        # hijack the production Tailscale Serve mapping on port 8443.
+        info["serve_active"] = False
+        info["serve_url"] = ""
+        info["message"] = f"Tailscale Serve wird nur vom Hauptserver auf Port {https_port} verwaltet."
+        return info
+    url = f"https://{info['dns_name']}:{https_port}"
+    configured = str((cfg.get("server") or {}).get("tailscale_serve_url") or "").strip().rstrip("/")
+    if configured == url:
+        # verify serve is still registered to this server
+        try:
+            st = subprocess.run([cli, "serve", "status", "--json"], capture_output=True, text=True, timeout=4)
+            if (st.returncode == 0
+                    and (info["dns_name"] in (st.stdout or "") or str(https_port) in (st.stdout or ""))
+                    and f"127.0.0.1:{port}" in (st.stdout or "")):
+                info["serve_active"] = True
+                return info
+        except (OSError, subprocess.SubprocessError):
+            pass
+    target = f"https+insecure://127.0.0.1:{port}"
+    errors = []
+    for cmd in (
+        [cli, "serve", "--bg", f"--https={https_port}", target],
+        [cli, "serve", "--bg", f"--https={https_port}", f"https://127.0.0.1:{port}"],
+    ):
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
+        except (OSError, subprocess.SubprocessError) as exc:
+            errors.append(str(exc))
+            continue
+        if r.returncode == 0:
+            update_config({"server": {"tailscale_serve_url": url}})
+            info["serve_active"] = True
+            info["serve_url"] = url
+            info["message"] = "Tailscale Serve aktiv: vertrauenswürdiges HTTPS ohne CA-Installation."
+            return info
+        errors.append((r.stderr or r.stdout or f"rc={r.returncode}").strip()[:240])
+    info["serve_active"] = False
+    info["serve_url"] = ""
+    info["message"] = "Tailscale Serve konnte nicht eingerichtet werden: " + (" | ".join(errors)[:300] or "unbekannter Fehler")
+    return info
+
+
+def lan_base_url(cfg: dict | None = None) -> str:
+    cfg = cfg or load_config()
+    port = int(cfg["server"].get("port", DEFAULT_PORT))
+    ips = get_lan_ips()
+    host = ips[0] if ips else "127.0.0.1"
+    return f"https://{host}:{port}"
+
+
+def primary_base_url(cfg: dict | None = None) -> str:
+    """Best URL for phones: explicit public_base > active Tailscale Serve HTTPS > current LAN IP."""
+    cfg = cfg or load_config()
+    explicit = (cfg["server"].get("public_base") or "").strip().rstrip("/")
+    if explicit:
+        return explicit
+    ts_url = str((cfg.get("server") or {}).get("tailscale_serve_url") or "").strip().rstrip("/")
+    if ts_url and get_tailscale_cli():
+        ips, dns = get_tailscale_identity()
+        if dns and ts_url.startswith(f"https://{dns}"):
+            return ts_url
+    return lan_base_url(cfg)
+
+
+def local_base_url(cfg: dict | None = None) -> str:
+    cfg = cfg or load_config()
+    return f"https://127.0.0.1:{int(cfg['server'].get('port', DEFAULT_PORT))}"
+
+
+def find_studio_python() -> str | None:
+    """Python interpreter that carries the cached MLX Whisper stack (reused from Marco Music Studio)."""
+    candidates = [
+        os.environ.get("VISIBLE_ASR_PYTHON", ""),
+        str(ROOT / ".venv" / "bin" / "python"),
+        str(Path.home() / "Music/Marco Music Studio/Studio/venv/bin/python"),
+        "/opt/homebrew/bin/python3.11",
+    ]
+    for c in candidates:
+        if c and Path(c).exists():
+            return c
+    return None
+
+
+def tool_path(name: str) -> str | None:
+    p = TOOLS_DIR / name
+    if p.exists():
+        return str(p)
+    return shutil.which(name)
+
+
+def lms_path() -> str | None:
+    p = Path.home() / ".lmstudio" / "bin" / "lms"
+    if p.exists():
+        return str(p)
+    return shutil.which("lms")
+
+
+def now_iso() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%S%z")
+
+
+if __name__ == "__main__":
+    ensure_bootstrapped()
+    print(json.dumps({"data": str(DATA_DIR), "ips": get_lan_ips(), "hostnames": get_local_hostnames(), "base": primary_base_url()}, indent=2))

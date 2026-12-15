@@ -1,0 +1,304 @@
+{
+ "m": {
+  "wsSend": [
+   {
+    "t": 626,
+    "type": "auth",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 631,
+    "type": "view",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 643,
+    "type": "wake_state",
+    "text": "",
+    "reason": "ready",
+    "passive": true,
+    "listening": false
+   },
+   {
+    "t": 663,
+    "type": "wake_state",
+    "text": "",
+    "reason": "mic_ready",
+    "passive": true,
+    "listening": false
+   },
+   {
+    "t": 7299,
+    "type": "wake_state",
+    "text": "",
+    "reason": "wake_detected",
+    "passive": false,
+    "listening": true
+   },
+   {
+    "t": 12005,
+    "type": "playback_done",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 19559,
+    "type": "user_text",
+    "text": "Wie geht es dir heute?",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 34803,
+    "type": "playback_done",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 38496,
+    "type": "view",
+    "text": "",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   },
+   {
+    "t": 44530,
+    "type": "user_text",
+    "text": "Was machst du heute noch?",
+    "reason": "",
+    "passive": null,
+    "listening": null
+   }
+  ],
+  "wsRecv": [
+   {
+    "t": 7299,
+    "type": "wake_detected",
+    "word": "Hey Mateo",
+    "heard": "Hey, Matthew!",
+    "greeting": "¡Hola! Da bist du ja. Was machen wir?",
+    "simulated": false
+   },
+   {
+    "t": 7300,
+    "type": "state",
+    "state": "speaking"
+   },
+   {
+    "t": 7315,
+    "type": "speak_chunk",
+    "turn_id": 1,
+    "index": 0,
+    "text": "¡Hola! Da bist du ja. Was machen wir?",
+    "duration": 4.63,
+    "tts_ms": 0,
+    "b64": true
+   },
+   {
+    "t": 7319,
+    "type": "turn_done",
+    "turn_id": 1
+   },
+   {
+    "t": 12007,
+    "type": "state",
+    "state": "idle"
+   },
+   {
+    "t": 19569,
+    "type": "state",
+    "state": "thinking"
+   },
+   {
+    "t": 25608,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 0,
+    "text": "Mir ist alles gut",
+    "duration": 1.28,
+    "tts_ms": 3232,
+    "b64": true
+   },
+   {
+    "t": 25700,
+    "type": "state",
+    "state": "speaking"
+   },
+   {
+    "t": 28821,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 1,
+    "text": "weil ich hier mit dir quatschen kann.",
+    "duration": 2.16,
+    "tts_ms": 3317,
+    "b64": true
+   },
+   {
+    "t": 31783,
+    "type": "speak_chunk",
+    "turn_id": 2,
+    "index": 2,
+    "text": "Und du, wie läufts bei dir heute?",
+    "duration": 2.96,
+    "tts_ms": 2942,
+    "b64": true
+   },
+   {
+    "t": 31798,
+    "type": "turn_done",
+    "turn_id": 2
+   },
+   {
+    "t": 34806,
+    "type": "state",
+    "state": "idle"
+   },
+   {
+    "t": 44546,
+    "type": "state",
+    "state": "thinking"
+   },
+   {
+    "t": 49335,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 0,
+    "text": "Ich bin ganz entspannt",
+    "duration": 1.52,
+    "tts_ms": 3435,
+    "b64": true
+   },
+   {
+    "t": 49369,
+    "type": "state",
+    "state": "speaking"
+   },
+   {
+    "t": 52055,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 1,
+    "text": "weil ich einfach bei dir sein kann.",
+    "duration": 1.76,
+    "tts_ms": 2722,
+    "b64": true
+   },
+   {
+    "t": 54959,
+    "type": "speak_chunk",
+    "turn_id": 3,
+    "index": 2,
+    "text": "Du musst mir aber erzählen, was dein Tag noch bringt, ja?",
+    "duration": 3.36,
+    "tts_ms": 2857,
+    "b64": true
+   },
+   {
+    "t": 55007,
+    "type": "turn_done",
+    "turn_id": 3
+   }
+  ],
+  "starts": [
+   {
+    "t": 586,
+    "perf": 600.5999999977648,
+    "when": 0,
+    "ctxNow": 0,
+    "base": 0.005333333333333333
+   },
+   {
+    "t": 7322,
+    "perf": 7336,
+    "when": 6.748666666666667,
+    "ctxNow": 6.698666666666667,
+    "base": 0.005333333333333333
+   },
+   {
+    "t": 25776,
+    "perf": 25789.800000000745,
+    "when": 25.111333333333334,
+    "ctxNow": 25.072,
+    "base": 0.005333333333333333
+   },
+   {
+    "t": 28831,
+    "perf": 28844.800000000745,
+    "when": 28.167333333333335,
+    "ctxNow": 28.117333333333335,
+    "base": 0.005333333333333333
+   },
+   {
+    "t": 31793,
+    "perf": 31806.800000000745,
+    "when": 31.138,
+    "ctxNow": 31.088,
+    "base": 0.005333333333333333
+   },
+   {
+    "t": 49403,
+    "perf": 49417.5,
+    "when": 48.70066666666666,
+    "ctxNow": 48.66133333333333,
+    "base": 0.005333333333333333
+   },
+   {
+    "t": 52093,
+    "perf": 52107.300000000745,
+    "when": 51.39933333333333,
+    "ctxNow": 51.349333333333334,
+    "base": 0.005333333333333333
+   },
+   {
+    "t": 55028,
+    "perf": 55041.89999999851,
+    "when": 54.32733333333333,
+    "ctxNow": 54.27733333333333,
+    "base": 0.005333333333333333
+   }
+  ],
+  "errors": [],
+  "ready": true,
+  "fetches": [
+   {
+    "kind": "transcribe",
+    "t": 18911,
+    "state": "start"
+   },
+   {
+    "kind": "transcribe",
+    "t": 19560,
+    "state": "done",
+    "status": 200,
+    "body": "{\"text\":\"Wie geht es dir heute?\",\"elapsed\":0.627,\"language\":\"auto\"}"
+   },
+   {
+    "kind": "transcribe",
+    "t": 43069,
+    "state": "start"
+   },
+   {
+    "kind": "transcribe",
+    "t": 44530,
+    "state": "done",
+    "status": 200,
+    "body": "{\"text\":\"Was machst du heute noch?\",\"elapsed\":1.418,\"language\":\"auto\"}"
+   }
+  ]
+ },
+ "status": "Mateo spricht",
+ "cap": "Du musst mir aber erzählen, was dein Tag noch bringt, ja?"
+}

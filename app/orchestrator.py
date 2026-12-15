@@ -1,0 +1,1068 @@
+"""Conversation orchestration: WebSocket sessions, streaming LLM → TTS → rig timeline / server video, barge-in, memory."""
+from __future__ import annotations
+
+import asyncio
+import base64
+import contextlib
+import json
+import logging
+import os
+import re
+import tempfile
+import time
+import uuid
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+from . import config, db, emotions, memory, security, spanish, tools as assistant_tools, tts, video, wake
+from .asr import asr_service
+from .homeassistant import home_assistant
+from .llm import LLMError, llm_client
+from .tts import sanitize_for_speech
+
+log = logging.getLogger("visible.orchestrator")
+
+SENTENCE_RE = re.compile(r"[.!?…]+[\"“”')\]]*\s+")
+CLAUSE_RE = re.compile(r"[,;:](?:\s+)|[–—]\s+|\s-\s+")
+
+
+def cut_point(buf: str, first: bool) -> int | None:
+    """Return index at which to cut a speakable chunk from the streamed buffer (None = wait for more).
+
+    The first chunk is deliberately short (sentence, early clause or first few words) so speech synthesis and
+    rendering can start as early as possible; later chunks may be longer because they are generated while the
+    previous chunk is already playing.
+    """
+    m = SENTENCE_RE.search(buf)
+    if m and m.end() >= 2:
+        return m.end()
+    if first:
+        if len(buf) >= 7:
+            for cm in CLAUSE_RE.finditer(buf):
+                if 6 <= cm.start() <= 64:
+                    return cm.end()
+        if len(buf) >= 26:
+            # no punctuation yet: cut after a few words so the first sound is not delayed by a long sentence
+            sp = buf.rfind(" ", 12, 30)
+            if sp > 0:
+                return sp + 1
+    if len(buf) >= 190:
+        # cut at a clause boundary before 190 chars, else at the last space
+        best = None
+        for cm in CLAUSE_RE.finditer(buf[:190]):
+            if cm.start() >= 40:
+                best = cm.end()
+        if best:
+            return best
+        sp = buf.rfind(" ", 80, 200)
+        if sp > 0:
+            return sp + 1
+        return 180
+    return None
+
+
+def _timing(msg: str, *args) -> None:
+    if os.environ.get("VISIBLE_TIMING", "0").strip().lower() in ("1", "true", "on", "yes"):
+        log.info("TIMING " + msg, *args)
+
+
+def clean_for_llm(text: str) -> str:
+    return re.sub(r"\s+", " ", (text or "").strip())[:2400]
+
+
+class Connection:
+    def __init__(self, ws, role: str, device_id: str | None = None, name: str = "", platform: str = "", mode: str = "auto", caps: dict | None = None, profile: str = "marco"):
+        self.ws = ws
+        self.role = role  # device | admin | admin_test
+        self.device_id = device_id or ("admin_test_" + uuid.uuid4().hex[:8])
+        self.name = name or ("Admin-Test" if role == "admin_test" else "Gerät")
+        self.platform = platform or ""
+        self.mode = mode if mode in ("auto", "client", "server") else "auto"
+        self.caps = caps or {}
+        self.profile = "niels" if (profile or "").lower() == "niels" else "marco"
+        self.perspective = "face"
+        self.connected_at = time.time()
+        self.session: "Session | None" = None
+
+    def effective_mode(self) -> str:
+        if self.mode in ("client", "server"):
+            return self.mode
+        # auto: the client rig + progressive WAV chunks start speaking immediately (no MP4 render wait);
+        # server-rendered video stays available as an explicit mode or via caps.prefer_server.
+        caps = self.caps or {}
+        sv = config.load_config().get("server_video", {})
+        if not sv.get("enabled", True):
+            return "client"
+        if caps.get("prefer_server"):
+            return "server"
+        return "client"
+
+
+class Manager:
+    def __init__(self) -> None:
+        self.connections: dict = {}  # ws -> Connection
+        self.admin_ws: set = set()
+        self.device_ws: set = set()
+        self.lock = asyncio.Lock()
+        self.started_at = time.time()
+
+    def count_devices(self) -> int:
+        return sum(1 for ws, c in self.connections.items() if c.role == "device")
+
+    async def send(self, ws, payload: dict) -> bool:
+        try:
+            await ws.send_text(json.dumps(payload, ensure_ascii=False))
+            return True
+        except Exception:
+            return False
+
+    async def broadcast_admins(self, payload: dict) -> None:
+        for ws in list(self.admin_ws):
+            await self.send(ws, payload)
+
+    async def broadcast_devices(self, payload: dict) -> None:
+        for ws in list(self.device_ws):
+            await self.send(ws, payload)
+
+    async def register(self, conn: Connection) -> None:
+        async with self.lock:
+            self.connections[conn.ws] = conn
+            if conn.role == "device":
+                self.device_ws.add(conn.ws)
+            elif conn.role == "admin":
+                self.admin_ws.add(conn.ws)
+            elif conn.role == "admin_test":
+                # admin test studio receives admin live events as well
+                self.admin_ws.add(conn.ws)
+
+    async def unregister(self, ws) -> None:
+        async with self.lock:
+            conn = self.connections.pop(ws, None)
+            self.device_ws.discard(ws)
+            self.admin_ws.discard(ws)
+        if conn and conn.role == "device":
+            await self.broadcast_admins({"type": "device_disconnected", "device_id": conn.device_id, "name": conn.name})
+
+    def device_list(self) -> list[dict]:
+        return [
+            {
+                "device_id": c.device_id, "name": c.name, "platform": c.platform, "mode": c.effective_mode(),
+                "mode_pref": c.mode, "state": c.session.state if c.session else "idle", "connected": True,
+                "since": c.connected_at, "profile": c.profile,
+                "private": bool(c.session.private_mode) if c.session else False,
+                "wake_passive": bool((c.caps or {}).get("wake_passive")), "wake_listening": bool((c.caps or {}).get("wake_listening")),
+            }
+            for c in self.connections.values() if c.role == "device"
+        ]
+
+
+manager = Manager()
+
+
+class Session:
+    def __init__(self, conn: Connection) -> None:
+        self.conn = conn
+        self.manager = manager
+        self.state = "idle"
+        self.turn_id = 0
+        self.task: asyncio.Task | None = None
+        self.turn_dir: Path | None = None
+        self.last_activity = time.time()
+        self.last_chunks_total_duration = 0.0
+        self._idle_handle: asyncio.TimerHandle | None = None
+        self.current_emotion = config.load_config().get("emotions", {}).get("current", "calm")
+        self.current_lesson: dict | None = None
+        self.last_interaction = 0.0
+        self.wake_cooldown_until = 0.0
+        self.private_mode = False
+        self.private_history: list[dict] = []
+        self.wake_stream = None
+        self._wake_pending: dict | None = None
+        self._wake_task: asyncio.Task | None = None
+        self._hist_anchor_id = 0
+        self._hist_conv_id = ""
+        try:
+            self.wake_stream = wake.WakeStream()
+        except Exception as exc:
+            log.warning("wake stream init failed: %s", exc)
+
+    def _use_profile(self) -> str:
+        return db.set_active_profile(self.conn.profile)
+
+    async def set_profile(self, profile: str) -> None:
+        pid = "niels" if (profile or "").lower() == "niels" else "marco"
+        self.conn.profile = pid
+        if self.conn.role == "device":
+            db.set_device_profile(self.conn.device_id, pid)
+        self._use_profile()
+        self.private_history = []
+        profs = db.list_profiles()
+        pname = next((p["name"] for p in profs if p["id"] == pid), pid.capitalize())
+        await self.send({"type": "profile", "profile": {"id": pid, "name": pname}, "profiles": profs, "private": self.private_mode})
+        await self.manager.broadcast_admins({"type": "device_profile", "device_id": self.conn.device_id, "profile": {"id": pid, "name": pname}})
+
+    async def set_private(self, enabled: bool) -> None:
+        self.private_mode = bool(enabled)
+        if self.private_mode:
+            self.private_history = []
+        await self.send({"type": "private", "enabled": self.private_mode})
+        await self.manager.broadcast_admins({"type": "device_private", "device_id": self.conn.device_id, "name": self.conn.name, "private": self.private_mode})
+
+    # ------------------------------------------------------------------ messaging helpers
+    async def send(self, payload: dict) -> None:
+        await self.manager.send(self.conn.ws, payload)
+
+    async def set_state(self, state: str, **extra) -> None:
+        self.state = state
+        self.last_activity = time.time()
+        await self.send({"type": "state", "state": state, "mode": self.conn.effective_mode(), "emotion": emotions.payload(self.current_emotion), **extra})
+        await self.manager.broadcast_admins({
+            "type": "session_state", "device_id": self.conn.device_id, "name": self.conn.name, "state": state,
+            "role": self.conn.role, "emotion": emotions.payload(self.current_emotion), **extra,
+        })
+
+    async def ready_payload(self) -> dict:
+        cfg = config.load_config()
+        self._use_profile()
+        conv = db.active_conversation()
+        wcfg = cfg.get("wake", {})
+        profs = db.list_profiles()
+        pname = next((p["name"] for p in profs if p["id"] == self.conn.profile), self.conn.profile.capitalize())
+        return {
+            "profile": {"id": self.conn.profile, "name": pname},
+            "profiles": profs,
+            "private": self.private_mode,
+            "type": "ready",
+            "session_id": self.conn.device_id,
+            "name": cfg["personality"]["name"],
+            "role": cfg["personality"]["role"],
+            "greeting": cfg["personality"]["greeting"],
+            "mode": self.conn.effective_mode(),
+            "mode_pref": self.conn.mode,
+            "state": self.state,
+            "emotion": emotions.payload(self.current_emotion),
+            "capabilities": {"server_video": bool(cfg["server_video"].get("enabled", True)), "vision": bool(cfg["vision"].get("enabled")), "home_assistant": bool(cfg["home_assistant"].get("enabled")), "spanish": bool(cfg.get("spanish", {}).get("enabled", True))},
+            "display": cfg.get("display", {}),
+            "avatar": cfg.get("avatar", {}),
+            "wardrobe": cfg.get("wardrobe", {}),
+            "wake": {
+                "enabled": bool(wcfg.get("enabled", True)) and wake.wake_models.load(),
+                "words": list(wcfg.get("words") or wake.DEFAULT_WORDS),
+                "active_window_s": int(wcfg.get("active_window_s", 25)),
+                "work_mode_default": bool(wcfg.get("work_mode_default", False)),
+            },
+            "spanish": {"enabled": bool(cfg.get("spanish", {}).get("enabled", True)), "level": cfg.get("spanish", {}).get("level", "A2")},
+            "conversation_id": conv["id"],
+            "recent": [{"role": m["role"], "content": m["content"], "ts": m["created_at"]} for m in db.get_messages(conv["id"], limit=24, ascending=True)],
+            "client_defaults": cfg.get("client_defaults", {}),
+        }
+
+    # ------------------------------------------------------------------ control
+    async def interrupt(self, reason: str = "user") -> bool:
+        active = self.task is not None and not self.task.done()
+        if active:
+            self.turn_id += 1
+            self.task.cancel()
+        if self._idle_handle:
+            self._idle_handle.cancel(); self._idle_handle = None
+        await self.send({"type": "interrupted", "reason": reason, "turn_id": self.turn_id})
+        await self.set_state("idle")
+        return active
+
+    async def set_mode(self, mode: str) -> None:
+        if mode not in ("auto", "client", "server"):
+            return
+        self.conn.mode = mode
+        if self.conn.role == "device":
+            db.set_device_mode(self.conn.device_id, mode)
+        await self.send({"type": "mode", "mode": self.conn.effective_mode(), "mode_pref": mode})
+        await self.manager.broadcast_admins({"type": "device_mode", "device_id": self.conn.device_id, "mode": self.conn.effective_mode(), "mode_pref": mode})
+
+    # ------------------------------------------------------------------ wake word
+    async def on_wake_audio(self, pcm_b64: str) -> None:
+        self._use_profile()
+        if not pcm_b64 or self.state != "idle" or self.wake_stream is None:
+            return
+        if self.task is not None and not self.task.done():
+            return
+        cfg = config.load_config().get("wake", {})
+        if not cfg.get("enabled", True) or time.time() < self.wake_cooldown_until:
+            return
+        try:
+            pcm = base64.b64decode(pcm_b64, validate=False)
+        except Exception:
+            return
+        if not pcm or len(pcm) > 65536:
+            return
+        try:
+            candidate = self.wake_stream.feed(pcm, cfg)
+        except Exception as exc:
+            log.warning("wake feed error: %s", exc)
+            return
+        if not candidate:
+            return
+        log.info("wake candidate dur=%.2fs final=%s", candidate.get("duration", 0), candidate.get("final"))
+        candidate["t"] = time.time()
+        self._wake_pending = candidate
+        if self._wake_task is None or self._wake_task.done():
+            self._wake_task = asyncio.create_task(self._drain_wake_candidates())
+
+    async def _transcribe_wake_audio(self, audio: np.ndarray) -> str:
+        fd, path = tempfile.mkstemp(suffix=".wav", dir=str(config.TMP_DIR))
+        os.close(fd)
+        try:
+            await asyncio.to_thread(sf.write, path, audio.astype(np.float32), 16000, subtype="PCM_16")
+            res = await asr_service.transcribe(path, language="de", prompt=None, timeout=25.0)
+            return str(res.get("text") or "").strip()
+        finally:
+            with contextlib.suppress(OSError):
+                os.unlink(path)
+
+    async def _drain_wake_candidates(self) -> None:
+        """Verify VAD-segmented wake candidates with local Whisper (serialized through the ASR worker)."""
+        try:
+            while self._wake_pending is not None:
+                if self.state != "idle" or (self.task is not None and not self.task.done()):
+                    self._wake_pending = None
+                    return
+                cfg = config.load_config().get("wake", {})
+                if not cfg.get("enabled", True) or time.time() < self.wake_cooldown_until:
+                    self._wake_pending = None
+                    return
+                cand = self._wake_pending
+                self._wake_pending = None
+                audio = cand.get("audio")
+                if audio is None or len(audio) < 3200:
+                    continue
+                t0 = time.perf_counter()
+                try:
+                    text = await self._transcribe_wake_audio(audio)
+                except asyncio.CancelledError:
+                    raise
+                except Exception as exc:
+                    log.warning("wake verification failed: %s", exc)
+                    continue
+                took_ms = round((time.perf_counter() - t0) * 1000)
+                log.info("wake check heard=%r ms=%s", text, took_ms)
+                word = wake.match_spoken_wake(text, cfg.get("words") or wake.DEFAULT_WORDS)
+                if not word:
+                    await self.manager.broadcast_admins({"type": "wake_candidate", "device_id": self.conn.device_id, "heard": text, "word": None, "ms": took_ms, "final": bool(cand.get("final"))})
+                    continue
+                if self.state != "idle" or (self.task is not None and not self.task.done()):
+                    return
+                if self.wake_stream is not None:
+                    try:
+                        self.wake_stream.reset_text()
+                    except Exception:
+                        pass
+                self._wake_pending = None
+                check = wake.verify_speaker(self.wake_stream, cfg, audio=audio)
+                await self.manager.broadcast_admins({"type": "wake_candidate", "device_id": self.conn.device_id, "heard": text, "word": word, "speaker": check, "ms": took_ms})
+                if check.get("checked") and not check.get("accepted"):
+                    self.wake_cooldown_until = time.time() + 1.5
+                    await self.send({"type": "wake_rejected", "reason": "speaker", "score": check.get("score")})
+                    return
+                await self._trigger_wake(word, heard=text)
+                self._wake_pending = None
+                return
+        except asyncio.CancelledError:
+            raise
+
+    async def on_wake_state(self, passive: bool | None, listening: bool | None, reason: str | None = None) -> None:
+        self.conn.caps["wake_passive"] = bool(passive)
+        self.conn.caps["wake_listening"] = bool(listening)
+        await self.manager.broadcast_admins({"type": "wake_state", "device_id": self.conn.device_id, "name": self.conn.name, "passive": passive, "listening": listening, "reason": reason})
+
+    async def _trigger_wake(self, word: str, heard: str = "", simulated: bool = False) -> None:
+        self._use_profile()
+        if not simulated and (self.state != "idle" or time.time() < self.wake_cooldown_until):
+            return
+        cfg = config.load_config()
+        if self.task is not None and not self.task.done():
+            self.turn_id += 1
+            self.task.cancel()
+            await self.send({"type": "interrupted", "reason": "wake", "turn_id": self.turn_id})
+        if self._idle_handle:
+            self._idle_handle.cancel(); self._idle_handle = None
+        self.wake_cooldown_until = time.time() + 2.5
+        greet, emo = wake.choose_greeting(cfg["personality"].get("name", "Mateo"), self.last_interaction, cfg)
+        self.current_emotion = emo
+        self.turn_id += 1
+        tid = self.turn_id
+        self.turn_dir = config.MEDIA_DIR / f"wake_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
+        self.turn_dir.mkdir(parents=True, exist_ok=True)
+        await self.send({"type": "wake_detected", "word": word, "heard": heard, "turn_id": tid, "greeting_text": greet, "emotion": emotions.payload(emo), "simulated": simulated})
+        await self.manager.broadcast_admins({"type": "wake_detected", "device_id": self.conn.device_id, "name": self.conn.name, "word": word, "heard": heard, "greeting": greet, "emotion": emo, "simulated": simulated})
+        self.task = asyncio.create_task(self._run_wake_turn(tid, greet))
+
+    async def announce_item(self, item: dict) -> None:
+        """Push a due reminder/timer/calendar item and (if idle) announce it aloud."""
+        self._use_profile()
+        kind = item.get("kind", "reminder")
+        title = {"timer": "Timer abgelaufen", "reminder": "Erinnerung", "calendar": "Termin"}.get(kind, "Hinweis")
+        body = str(item.get("title") or "")
+        await self.send({"type": "notification", "title": title, "body": body, "kind": kind, "item_id": item.get("id")})
+        await self.manager.broadcast_admins({"type": "notification_sent", "device_id": self.conn.device_id, "kind": kind, "title": title, "body": body})
+        if self.state != "idle" or (self.task is not None and not self.task.done()):
+            return
+        self.current_emotion = "playful" if kind == "timer" else "sweet"
+        self.turn_id += 1
+        tid = self.turn_id
+        self.turn_dir = config.MEDIA_DIR / f"notice_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
+        self.turn_dir.mkdir(parents=True, exist_ok=True)
+        if kind == "timer":
+            speech = f"Der Timer ist abgelaufen: {body}." if body and body.lower() != "timer" else "Dein Timer ist abgelaufen."
+        elif kind == "calendar":
+            speech = f"Kleine Erinnerung an deinen Termin: {body}."
+        else:
+            speech = f"Kleine Erinnerung: {body}."
+        self.task = asyncio.create_task(self._run_wake_turn(tid, speech, is_wake=False))
+
+    async def _run_wake_turn(self, tid: int, greet: str, is_wake: bool = True) -> None:
+        self._use_profile()
+        cfg = config.load_config()
+        state = {"chunks": 0, "total_duration": 0.0}
+        try:
+            await self.set_state("speaking", turn_id=tid, **({"wake": True} if is_wake else {"notice": True}))
+            self.last_interaction = time.time()
+            cached = tts.cached_greeting(greet, self.current_emotion)
+            if cached is None:
+                await tts.precompute_greeting(greet, self.current_emotion)
+                cached = tts.cached_greeting(greet, self.current_emotion)
+            if cached is not None:
+                wav_path = Path(cached["wav"])
+                rel = wav_path.relative_to(config.MEDIA_DIR).as_posix()
+                signed = security.sign_media(rel, ttl=7200)
+                cached["audio"] = None
+                wmode = self.conn.effective_mode()
+                payload = {
+                    "type": "speak_chunk", "turn_id": tid, "index": 0, "text": cached["text"],
+                    "audio": signed["url"], "timeline": cached["timeline"], "video": None,
+                    "mode": wmode, "duration": cached["duration"],
+                    "sample_rate": cached["sampleRate"], "emotion": emotions.payload(self.current_emotion),
+                    "lesson": None, "tts_ms": 0, "spans": cached.get("spans"),
+                }
+                if wmode == "client":
+                    try:
+                        payload["audio_b64"] = base64.b64encode(wav_path.read_bytes()).decode("ascii")
+                    except Exception:
+                        pass
+                state["total_duration"] = state.get("total_duration", 0.0) + float(cached["duration"])
+                state["chunks"] = 1
+                await self.send(payload)
+                await self.manager.broadcast_admins({
+                    "type": "admin_speak_chunk", "device_id": self.conn.device_id, "name": self.conn.name,
+                    "turn_id": tid, "index": 0, "text": cached["text"], "mode": wmode,
+                    "video": False, "video_encoder": None, "tts_ms": 0, "server_video_ms": 0,
+                    "duration": cached["duration"], "emotion": payload.get("emotion"),
+                })
+                ok = True
+            else:
+                ok = await self._emit_chunk(tid, 0, greet, state, lesson=None)
+            if tid != self.turn_id:
+                return
+            if ok and not self.private_mode:
+                conv = db.active_conversation()
+                db.add_message(conv["id"], "assistant", greet, {"turn_id": tid, **({"wake": True} if is_wake else {"notice": True}), "tts": True})
+            done_payload = {"type": "turn_done", "turn_id": tid, "chunks": state["chunks"], "total_duration": round(state["total_duration"], 2)}
+            if is_wake:
+                done_payload["wake"] = True
+            await self.send(done_payload)
+            if self._idle_handle:
+                self._idle_handle.cancel()
+            loop = asyncio.get_running_loop()
+
+            def _idle():
+                if self.turn_id == tid and self.state == "speaking":
+                    self.state = "idle"
+                    asyncio.create_task(self.send({"type": "state", "state": "idle", "mode": self.conn.effective_mode(), "emotion": emotions.payload(self.current_emotion)}))
+
+            self._idle_handle = loop.call_later(max(4.0, state["total_duration"] + 3.0), _idle)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            log.exception("wake turn failed: %s", exc)
+            if tid == self.turn_id:
+                await self.send({"type": "error", "code": "wake_failed", "message": "Begrüßung fehlgeschlagen."})
+                await self.set_state("idle")
+
+    async def on_user_text(self, text: str, source: str = "text", image: str | None = None) -> None:
+        self._use_profile()
+        text = clean_for_llm(text)
+        if not text and not image:
+            return
+        if self.task is not None and not self.task.done():
+            self.turn_id += 1
+            self.task.cancel()
+            await self.send({"type": "interrupted", "reason": "barge_in", "turn_id": self.turn_id})
+        if self._idle_handle:
+            self._idle_handle.cancel(); self._idle_handle = None
+        self.last_interaction = time.time()
+        if config.load_config().get("emotions", {}).get("enabled", True):
+            self.current_emotion, _ = emotions.choose_emotion(text, self.current_emotion)
+        self.turn_id += 1
+        tid = self.turn_id
+        self.task = asyncio.create_task(self._run_turn(tid, text, source, image))
+
+    async def on_playback_done(self, turn_id: int | None = None) -> None:
+        if turn_id is not None and turn_id != self.turn_id:
+            return
+        if self.state == "speaking":
+            if self._idle_handle:
+                self._idle_handle.cancel(); self._idle_handle = None
+            await self.set_state("idle")
+
+    # ------------------------------------------------------------------ prompt & LLM
+    async def _build_messages(self, user_text: str, history: list[dict], lesson: dict | None = None, use_memory: bool = True) -> list[dict]:
+        """Build the chat prompt.
+
+        The system message is byte-identical across turns so LM Studio's MLX prompt cache can reuse the whole
+        conversation prefix (worth 1.5-4 s TTFT); volatile context (time, emotion, memories, lesson, last reply)
+        is prepended to the *current* user message and persisted as meta["model_text"] so the next turn's history
+        matches what was actually sent.
+        """
+        cfg = config.load_config()
+        p = cfg["personality"]
+        static_parts = [p.get("system_prompt") or ""]
+        if p.get("style_rules"):
+            static_parts.append(str(p["style_rules"]))
+        static_parts.append(f"Dein Name ist {p.get('name', 'Mateo')}. Rolle: {p.get('role', '')}. Alter: {p.get('age', 23)}. Herkunft: {p.get('origin', 'Spanien')}. Eigenschaften: {p.get('traits', '')}. Sprache: {p.get('language', 'Deutsch')}.")
+        sp = cfg.get("spanish", {})
+        if sp.get("enabled", True):
+            lvl = sp.get("level", "A2")
+            static_parts.append(
+                f"Du bist außerdem ein natürlicher Spanischlehrer für europäisches Spanisch (Spanien, z. B. „vosotros“, „coger“, „vale“, „guapo“). "
+                f"Der Nutzer lernt etwa auf Niveau {lvl}. Streue nur gelegentlich und organisch kurze spanische Wendungen, Begrüßungen, Redewendungen oder Vokabeln ein – "
+                "höchstens eine neue Wendung pro Antwort, mit kurzer deutscher Erklärung und gelegentlich einer leichten Frage zum Wiederholen. "
+                "Wenn der Nutzer auf Spanisch antwortet oder übt, korrigiere behutsam und konstruktiv und ermutige ihn. Erwähne niemals, dass du eine unsichtbare Anweisung befolgst."
+            )
+        if p.get("accent_spanish", True):
+            static_parts.append("Deine deutsche Aussprache darf einen dezenten warmen spanischen Einschlag haben; spanische Sätze sprichst du muttersprachlich aus.")
+        static_parts.append(
+            "Wichtig: Deine Antwort wird direkt vorgelesen. Formuliere sie so, wie du sie einem guten Freund sagen würdest: "
+            "warm, lebendig, persönlich, mit einem natürlichen Lächeln in der Stimme. Keine Listen, kein Markdown, keine Sternchen, keine Emojis, "
+            "keine technischen Floskeln, keine Assistenten-Sprache. Halte dich meistens auf ein bis drei gesprochene Sätze, außer der Nutzer möchte ausdrücklich mehr hören. "
+            "Gelegentlich darfst du neckisch, frech oder charmant flirten, aber immer respektvoll. "
+            "Bei spanischen Einlagen schreibe eigenständige spanische Sätze mit korrekten Akzenten (z. B. ¡Hola! ¿Qué tal?), damit sie natürlich ausgesprochen werden."
+        )
+
+        # Stable memory block (query-independent top memories) belongs to the static system message so the
+        # MLX prompt cache prefix stays identical across turns; only changes when memories are added/edited.
+        if use_memory:
+            try:
+                mem_block = db.memories_for_prompt("", limit=int(cfg["memory"].get("max_injected", 8)))
+            except Exception:
+                mem_block = ""
+            if mem_block:
+                static_parts.append(mem_block)
+
+        ctx: list[str] = []
+        now = time.localtime()
+        ctx.append(f"{time.strftime('%a, %d.%m., %H:%M')} Uhr")
+        if cfg.get("emotions", {}).get("enabled", True):
+            emo = emotions.EMOTIONS.get(self.current_emotion, emotions.EMOTIONS["calm"])
+            ctx.append(f"Stimmung: {emo['label']} ({self.current_emotion}) – {emo['hint']}")
+        recent_own = [m.get("content", "").strip() for m in history if m.get("role") == "assistant" and m.get("content")]
+        if recent_own:
+            last_own = recent_own[-1][:140]
+            ctx.append(f"Letzte Antwort nicht wiederholen: „{last_own}“")
+        if lesson:
+            ctx.append(spanish.lesson_prompt(lesson))
+        try:
+            ha_block = await home_assistant.context_for_query(user_text)
+            if ha_block:
+                ctx.append(ha_block)
+        except Exception:
+            pass
+        context_header = "[Kontext, nicht vorlesen: " + " | ".join(x for x in ctx if x) + "]"
+        model_user_text = context_header + "\n\n" + (user_text or "[Bild gesendet]")
+
+        messages = [{"role": "system", "content": "\n\n".join(x for x in static_parts if x)}]
+        for m in history:
+            if m["role"] not in ("user", "assistant"):
+                continue
+            if m["role"] == "user":
+                meta = m.get("meta") if isinstance(m.get("meta"), dict) else {}
+                content = meta.get("model_text") or m.get("model_text") or m["content"]
+            else:
+                content = m["content"]
+            messages.append({"role": m["role"], "content": content})
+        messages.append({"role": "user", "content": model_user_text})
+        return messages
+
+    async def _answer_from_image(self, image_b64: str, prompt: str) -> str:
+        cfg = config.load_config()
+        v = cfg["vision"]
+        if not v.get("enabled"):
+            return "Die Bildanalyse ist momentan deaktiviert. Du kannst sie im Adminbereich unter KI-Modelle einschalten, wenn du möchtest."
+        if "," in image_b64[:80]:
+            image_b64 = image_b64.split(",", 1)[1]
+        data_url = "data:image/jpeg;base64," + image_b64
+        p = cfg["personality"]
+        messages = [
+            {"role": "system", "content": f"Du bist {p['name']}, ein warmer deutscher Gesprächspartner. Beschreibe das Bild kurz, hilfreich und auf Deutsch in ein bis drei Sätzen, ohne Markdown."},
+            {"role": "user", "content": [
+                {"type": "text", "text": prompt or "Was siehst du auf diesem Bild? Beschreibe es kurz auf Deutsch."},
+                {"type": "image_url", "image_url": {"url": data_url}},
+            ]},
+        ]
+        try:
+            text = await llm_client.complete_chat(
+                messages, temperature=0.4, max_tokens=220,
+                cfg_override={"base_url": v.get("base_url") or cfg["llm"]["base_url"], "model": v.get("model"), "api_key": v.get("api_key") or cfg["llm"].get("api_key", ""), "timeout": 60},
+                timeout=70,
+            )
+            text = sanitize_for_speech(text)
+            return text or "Ich konnte auf dem Bild gerade nichts Genaueres erkennen."
+        except Exception as exc:
+            log.warning("vision error: %s", exc)
+            return "Ich konnte das Bild gerade nicht analysieren. Ist das Bildmodell im Adminbereich erreichbar?"
+
+    # ------------------------------------------------------------------ turn execution
+    async def _produce(self, tid: int, messages: list[dict], queue: asyncio.Queue, result: dict) -> None:
+        buf = ""
+        first = True
+        parts: list[str] = []
+        try:
+            _first_delta = False
+            async for delta in llm_client.stream_chat(messages):
+                if tid != self.turn_id:
+                    return
+                if not delta:
+                    continue
+                if not _first_delta:
+                    _first_delta = True
+                    _timing("turn=%s first_llm_delta at %.2fs", tid, time.perf_counter() - getattr(self, "_turn_t0", time.perf_counter()))
+                parts.append(delta)
+                buf += delta
+                while True:
+                    cp = cut_point(buf, first)
+                    if cp is None:
+                        break
+                    chunk, buf = buf[:cp].strip(), buf[cp:].lstrip()
+                    if sanitize_for_speech(chunk):
+                        await queue.put(("chunk", chunk))
+                        first = False
+                    else:
+                        first = False
+            if buf.strip() and sanitize_for_speech(buf):
+                await queue.put(("chunk", buf.strip()))
+            result["text"] = "".join(parts).strip()
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            log.warning("LLM stream failed: %s", exc)
+            result["error"] = str(exc)
+            await queue.put(("error", str(exc)))
+        finally:
+            await queue.put(("end", None))
+
+    async def _emit_chunk(self, tid: int, idx: int, chunk: str, state: dict | None = None, lesson: dict | None = None, syn_override: dict | None = None) -> bool:
+        if tid != self.turn_id:
+            return False
+        cfg = config.load_config()
+        assert self.turn_dir is not None
+        wav = self.turn_dir / f"{idx}.wav"
+        t_start = time.perf_counter()
+        _timing("turn=%s chunk=%s emit_start at %.2fs text=%r", tid, idx, t_start - getattr(self, "_turn_t0", t_start), chunk[:40])
+        if syn_override is not None:
+            syn = dict(syn_override)
+            wav = Path(syn["wav"])
+        else:
+            try:
+                syn = await tts.synthesize(chunk, wav, emotion=self.current_emotion)
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                log.warning("TTS failed: %s", exc)
+                await self.send({"type": "error", "code": "tts_failed", "message": "Die Sprachausgabe ist fehlgeschlagen."})
+                return False
+        if tid != self.turn_id:
+            return False
+        t_tts = time.perf_counter()
+        wire_idx = int(state.get("chunks", idx)) if state is not None else idx
+        rel_wav = wav.relative_to(config.MEDIA_DIR).as_posix()
+        signed_audio = security.sign_media(rel_wav, ttl=7200)
+        mode = self.conn.effective_mode()
+        lesson_summary = None
+        if lesson and lesson.get("item"):
+            it = lesson["item"]
+            lesson_summary = {"mode": lesson.get("mode", "teach"), "item": {"id": it.get("id"), "spanish": it.get("spanish"), "german": it.get("german"), "example_es": it.get("example_es"), "example_de": it.get("example_de"), "topic": it.get("topic"), "level": it.get("level")}}
+        payload = {
+            "type": "speak_chunk",
+            "turn_id": tid,
+            "index": wire_idx,
+            "text": syn["text"],
+            "audio": signed_audio["url"],
+            "timeline": syn["timeline"],
+            "video": None,
+            "mode": mode,
+            "duration": syn["duration"],
+            "sample_rate": syn["sampleRate"],
+            "emotion": emotions.payload(self.current_emotion),
+            "lesson": lesson_summary,
+            "tts_ms": syn.get("tts_ms"),
+            "spans": syn.get("spans"),
+        }
+        video_ms = 0.0
+        if mode == "server" and cfg["server_video"].get("enabled", True):
+            persp = getattr(self.conn, "perspective", "face") or "face"
+            payload["perspective"] = persp
+            mp4 = self.turn_dir / f"{idx}.mp4"
+            try:
+                vres = await video.rig_renderer.render_mp4(wav, syn["timeline"], mp4, size=int(cfg["server_video"].get("size", 1024)), fps=int(cfg["server_video"].get("fps", 25)), bitrate=cfg["server_video"].get("bitrate", "2400k"), perspective=persp)
+                if tid != self.turn_id:
+                    return False
+                rel_mp4 = mp4.relative_to(config.MEDIA_DIR).as_posix()
+                payload["video"] = security.sign_media(rel_mp4, ttl=7200)["url"]
+                payload["video_encoder"] = vres.get("encoder")
+                payload["video_width"] = vres.get("width")
+                payload["video_height"] = vres.get("height")
+                payload["render_ms"] = round(vres.get("elapsed", 0) * 1000)
+                video_ms = time.perf_counter() - t_tts
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                log.warning("server video render failed, falling back to client rig: %s", exc)
+                payload["mode"] = "client"
+                payload["video_fallback"] = True
+        if payload.get("mode") == "client" and not payload.get("audio_b64"):
+            # Inline PCM lets the client start playback without an extra HTTPS round trip (also on video fallback).
+            try:
+                wav_path = Path(syn["wav"])
+                if wav_path.exists() and wav_path.stat().st_size <= 900_000:
+                    payload["audio_b64"] = base64.b64encode(wav_path.read_bytes()).decode("ascii")
+            except Exception:
+                pass
+        payload["tts_ms"] = round((t_tts - t_start) * 1000)
+        payload["server_video_ms"] = round(video_ms * 1000)
+        _timing("turn=%s chunk=%s ready at %.2fs (tts=%sms render=%sms)", tid, idx, time.perf_counter() - getattr(self, "_turn_t0", t_start), payload.get("tts_ms"), payload.get("server_video_ms"))
+        if state is not None:
+            state["total_duration"] = state.get("total_duration", 0.0) + float(syn["duration"])
+            state["chunks"] = wire_idx + 1
+        await self.send(payload)
+        await self.manager.broadcast_admins({
+            "type": "admin_speak_chunk", "device_id": self.conn.device_id, "name": self.conn.name,
+            "turn_id": tid, "index": idx, "text": syn["text"], "mode": payload["mode"],
+            "video": bool(payload.get("video")), "video_encoder": payload.get("video_encoder"),
+            "tts_ms": payload["tts_ms"], "server_video_ms": payload["server_video_ms"], "duration": syn["duration"],
+            "emotion": payload.get("emotion"),
+        })
+        return True
+
+    async def _emit_chunk_streaming(self, tid: int, idx: int, chunk: str, state: dict, lesson: dict | None = None) -> bool:
+        """Stream the first phrase as incremental WAV parts (Qwen streaming TTS, client mode only).
+
+        Returns True if at least one part was sent, False if streaming was unsupported or failed before
+        anything was emitted (caller then falls back to the classic full-chunk synthesis).
+        """
+        if tid != self.turn_id:
+            return False
+        cfg = config.load_config()
+        assert self.turn_dir is not None
+        wav = self.turn_dir / f"{idx}.wav"
+        t_start = time.perf_counter()
+        _timing("turn=%s chunk=%s stream_start at %.2fs text=%r", tid, idx, t_start - getattr(self, "_turn_t0", t_start), chunk[:40])
+        lesson_summary = None
+        if lesson and lesson.get("item"):
+            it = lesson["item"]
+            lesson_summary = {"mode": lesson.get("mode", "teach"), "item": {"id": it.get("id"), "spanish": it.get("spanish"), "german": it.get("german"), "example_es": it.get("example_es"), "example_de": it.get("example_de"), "topic": it.get("topic"), "level": it.get("level")}}
+        emitted = 0
+        part_no = 0
+        gen = None
+        try:
+            gen = tts.synthesize_streaming(chunk, wav, emotion=self.current_emotion)
+            async for part in gen:
+                if tid != self.turn_id:
+                    return True
+                part_wav = Path(part["wav"])
+                rel_wav = part_wav.relative_to(config.MEDIA_DIR).as_posix()
+                signed = security.sign_media(rel_wav, ttl=7200)
+                wire_idx = int(state.get("chunks", idx))
+                payload = {
+                    "type": "speak_chunk", "turn_id": tid, "index": wire_idx,
+                    "text": chunk if part_no == 0 else "",
+                    "audio": signed["url"], "timeline": part["timeline"], "video": None,
+                    "mode": "client", "duration": part["duration"], "sample_rate": part["sampleRate"],
+                    "emotion": emotions.payload(self.current_emotion), "lesson": lesson_summary,
+                    "tts_ms": part.get("tts_ms") or 0, "spans": part.get("spans"),
+                    "streaming": True, "part": part_no,
+                }
+                try:
+                    if part_wav.exists() and part_wav.stat().st_size <= 1_200_000:
+                        payload["audio_b64"] = base64.b64encode(part_wav.read_bytes()).decode("ascii")
+                except Exception:
+                    pass
+                state["total_duration"] = state.get("total_duration", 0.0) + float(part["duration"])
+                state["chunks"] = wire_idx + 1
+                await self.send(payload)
+                if part_no == 0:
+                    _timing("turn=%s chunk=%s stream_first at %.2fs (tts=%sms dur=%.2fs)", tid, idx, time.perf_counter() - getattr(self, "_turn_t0", t_start), payload.get("tts_ms"), part["duration"])
+                    await self.manager.broadcast_admins({
+                        "type": "admin_speak_chunk", "device_id": self.conn.device_id, "name": self.conn.name,
+                        "turn_id": tid, "index": wire_idx, "text": chunk, "mode": "client",
+                        "video": False, "video_encoder": None, "tts_ms": payload.get("tts_ms"),
+                        "server_video_ms": 0, "duration": part["duration"], "emotion": payload.get("emotion"),
+                    })
+                    if self.state != "speaking":
+                        await self.set_state("speaking", turn_id=tid)
+                emitted += 1
+                part_no += 1
+            if emitted == 0:
+                return False
+            _timing("turn=%s chunk=%s stream_done at %.2fs parts=%s", tid, idx, time.perf_counter() - getattr(self, "_turn_t0", t_start), emitted)
+            return True
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            log.warning("streaming TTS failed (emitted=%s): %s", emitted, exc)
+            return emitted > 0
+        finally:
+            if gen is not None:
+                try:
+                    await gen.aclose()
+                except Exception:
+                    pass
+
+    async def _run_turn(self, tid: int, text: str, source: str, image: str | None) -> None:
+        self._use_profile()
+        cfg = config.load_config()
+        conv = db.active_conversation()
+        history_limit = int(cfg["memory"].get("context_messages", 14))
+        if self.private_mode:
+            history = [dict(m) for m in self.private_history[-history_limit:]]
+        else:
+            if self._hist_conv_id != conv["id"]:
+                self._hist_conv_id = conv["id"]
+                self._hist_anchor_id = 0
+            all_msgs = db.get_messages(conv["id"], limit=120, ascending=True)
+            msgs = [m for m in all_msgs if m["id"] > self._hist_anchor_id] if self._hist_anchor_id else list(all_msgs)
+            def _hist_chars(items: list[dict]) -> int:
+                tot = 0
+                for m in items:
+                    if m.get("role") == "user":
+                        meta = m.get("meta") if isinstance(m.get("meta"), dict) else {}
+                        tot += len(str(meta.get("model_text") or m.get("content") or ""))
+                    else:
+                        tot += len(str(m.get("content") or ""))
+                return tot
+            # Append-only conversation block keeps LM Studio's prompt cache hot turn after turn; when the block
+            # grows too large for a 4096-token context, trim once to the last context_messages messages (one miss)
+            # instead of sliding the window every single turn (which would miss the cache on every turn).
+            if len(msgs) > max(history_limit * 4, 40) or _hist_chars(msgs) > 6200:
+                keep = msgs[-history_limit:] if len(msgs) > history_limit else msgs
+                self._hist_anchor_id = keep[0]["id"] - 1 if keep else 0
+                msgs = keep
+            history = msgs
+        self.turn_dir = config.MEDIA_DIR / f"turn_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
+        self.turn_dir.mkdir(parents=True, exist_ok=True)
+        started = time.perf_counter()
+        self._turn_t0 = started
+        state = {"chunks": 0, "total_duration": 0.0}
+        producer: asyncio.Task | None = None
+        assistant_text = ""
+        saved = False
+        try:
+            self.turn_dir.mkdir(parents=True, exist_ok=True)
+            tool_result = None
+            if text and not image:
+                tool_result = await assistant_tools.maybe_handle(self, text)
+                if tool_result.handled:
+                    if tool_result.emotion:
+                        self.current_emotion = tool_result.emotion
+                    if tool_result.data.get("tool") in ("profile", "private"):
+                        self._use_profile()
+                        conv = db.active_conversation()
+                        if self.private_mode:
+                            history = []
+            lesson = None
+            if text and not image and not self.private_mode and not (tool_result and tool_result.handled):
+                try:
+                    review = spanish.note_user_reply(text)
+                    if review and review.get("reviewed"):
+                        it = review.get("item") or {}
+                        await self.send({"type": "spanish_reviewed", "item": {"id": it.get("id"), "spanish": it.get("spanish"), "german": it.get("german"), "strength": it.get("strength"), "due_at": it.get("due_at"), "status": it.get("status")}})
+                        await self.manager.broadcast_admins({"type": "spanish_reviewed", "device_id": self.conn.device_id, "item": {"spanish": it.get("spanish"), "german": it.get("german")}})
+                except Exception as exc:
+                    log.debug("spanish review failed: %s", exc)
+                try:
+                    lesson = spanish.pick_lesson(text)
+                except Exception as exc:
+                    log.debug("spanish lesson pick failed: %s", exc)
+                self.current_lesson = lesson
+                if lesson and lesson.get("item"):
+                    it = lesson["item"]
+                    payload_lesson = {"type": "lesson", "mode": lesson.get("mode", "teach"), "item": {"id": it.get("id"), "spanish": it.get("spanish"), "german": it.get("german"), "example_es": it.get("example_es"), "example_de": it.get("example_de"), "topic": it.get("topic"), "level": it.get("level")}}
+                    await self.send(payload_lesson)
+                    await self.manager.broadcast_admins({"type": "lesson", "device_id": self.conn.device_id, **{k: v for k, v in payload_lesson.items() if k != "type"}})
+            else:
+                self.current_lesson = None
+            await self.set_state("thinking", turn_id=tid, private=self.private_mode)
+            user_msg_text = text if text else "[Bild gesendet]"
+            user_msg_id = None
+            user_msg_meta = {"source": source, "turn_id": tid, "image": bool(image)}
+            if self.private_mode:
+                self.private_history.append({"role": "user", "content": user_msg_text, "meta": dict(user_msg_meta)})
+            else:
+                if text:
+                    user_msg_id = db.add_message(conv["id"], "user", text, dict(user_msg_meta))
+                else:
+                    user_msg_id = db.add_message(conv["id"], "user", "[Bild gesendet]", dict(user_msg_meta))
+            await self.manager.broadcast_admins({"type": "user_message", "device_id": self.conn.device_id, "name": self.conn.name, "role": self.conn.role, "text": text or "[Bild]", "source": source, "turn_id": tid, "emotion": self.current_emotion, "private": self.private_mode})
+
+            direct_text: str | None = None
+            if image:
+                self.current_lesson = None
+                direct_text = await self._answer_from_image(image, text)
+            elif tool_result and tool_result.handled:
+                self.current_lesson = None
+                direct_text = tool_result.text or ""
+                if tool_result.sources:
+                    await self.send({"type": "sources", "sources": tool_result.sources, "turn_id": tid})
+                if tool_result.notify:
+                    await self.send({"type": "notification", **tool_result.notify})
+            if direct_text is not None:
+                assistant_text = direct_text
+                chunks = tts.split_for_speech(direct_text, first_max=140, max_chars=260) or [direct_text]
+                for ci, ch in enumerate(chunks):
+                    if tid != self.turn_id:
+                        return
+                    ok = await self._emit_chunk(tid, ci, ch, state, lesson=None)
+                    if ci == 0 and ok:
+                        await self.set_state("speaking", turn_id=tid)
+            else:
+                messages = await self._build_messages(text, history, lesson=lesson, use_memory=not self.private_mode)
+                # Remember the exact user content sent to the LLM (with context header) so the next prompt's
+                # conversation prefix matches byte-for-byte and the prompt cache can be reused.
+                try:
+                    model_user_text = messages[-1].get("content", "") if messages and messages[-1].get("role") == "user" else ""
+                    if model_user_text:
+                        if self.private_mode and self.private_history:
+                            self.private_history[-1].setdefault("meta", {})["model_text"] = model_user_text
+                        elif user_msg_id is not None:
+                            db.set_message_meta(user_msg_id, {**user_msg_meta, "model_text": model_user_text})
+                except Exception as exc:
+                    log.debug("model_text persist failed: %s", exc)
+                _timing("turn=%s messages_built at %.2fs", tid, time.perf_counter() - started)
+                queue: asyncio.Queue = asyncio.Queue()
+                result: dict = {}
+                producer = asyncio.create_task(self._produce(tid, messages, queue, result))
+                idx = 0
+                error_msg: str | None = None
+                while True:
+                    kind, val = await queue.get()
+                    if kind == "end":
+                        break
+                    if kind == "error":
+                        error_msg = val
+                        break
+                    if tid != self.turn_id:
+                        return
+                    streamed = False
+                    if idx == 0 and self.conn.effective_mode() == "client" and tts._qwen_enabled(cfg) and len(val) >= 3:
+                        try:
+                            streamed = await self._emit_chunk_streaming(tid, idx, val, state, lesson=self.current_lesson)
+                        except asyncio.CancelledError:
+                            raise
+                        except Exception as exc:
+                            log.warning("streaming first chunk failed, falling back: %s", exc)
+                            streamed = False
+                    if streamed:
+                        ok = True
+                    else:
+                        ok = await self._emit_chunk(tid, idx, val, state, lesson=self.current_lesson)
+                    if not ok and tid == self.turn_id:
+                        continue
+                    idx += 1
+                    if self.state != "speaking":
+                        await self.set_state("speaking", turn_id=tid)
+                assistant_text = (result.get("text") or "").strip()
+                if idx == 0 and tid == self.turn_id:
+                    await self.manager.broadcast_admins({"type": "llm_error", "device_id": self.conn.device_id, "message": error_msg or "Leere Antwort"})
+                    fallback = "Entschuldige, mein Sprachmodell antwortet gerade nicht. Bitte prüfe im Adminbereich, ob das lokale Modell geladen ist."
+                    if "Kein lokales Sprachmodell" not in (error_msg or "") and "HTTP" not in (error_msg or ""):
+                        fallback = "Entschuldige, dabei ist mir gerade ein Fehler passiert. Magst du es noch einmal versuchen?"
+                    await self._emit_chunk(tid, 0, fallback, state, lesson=None)
+                    assistant_text = ""
+
+            if tid != self.turn_id:
+                return
+            if assistant_text:
+                if self.private_mode:
+                    self.private_history.append({"role": "assistant", "content": assistant_text})
+                else:
+                    db.add_message(conv["id"], "assistant", assistant_text, {"turn_id": tid, "tts": True, "total_tts_s": round(state["total_duration"], 2), "latency_ms": round((time.perf_counter() - started) * 1000)})
+                    saved = True
+                await self.manager.broadcast_admins({"type": "assistant_message", "device_id": self.conn.device_id, "name": self.conn.name, "text": assistant_text, "turn_id": tid, "chunks": state["chunks"], "total_tts_s": round(state["total_duration"], 2), "role": self.conn.role, "private": self.private_mode})
+            await self.send({"type": "turn_done", "turn_id": tid, "chunks": state["chunks"], "total_duration": round(state["total_duration"], 2), "latency_ms": round((time.perf_counter() - started) * 1000)})
+            # safety net: if the client never reports playback_done, return to idle after the audio would have finished
+            if self._idle_handle:
+                self._idle_handle.cancel()
+            delay = max(4.0, state["total_duration"] + 3.0)
+            loop = asyncio.get_running_loop()
+
+            def _idle():
+                if self.turn_id == tid and self.state == "speaking":
+                    self.state = "idle"
+                    asyncio.create_task(self.send({"type": "state", "state": "idle", "mode": self.conn.effective_mode(), "emotion": emotions.payload(self.current_emotion)}))
+
+            self._idle_handle = loop.call_later(delay, _idle)
+            try:
+                from .llm import llm_client as _llmc
+                _llmc._needs_warm = True
+            except Exception:
+                pass
+            if assistant_text and text and not self.private_mode:
+                asyncio.create_task(self._post_turn_memory(tid, text, assistant_text))
+        except asyncio.CancelledError:
+            if producer and not producer.done():
+                producer.cancel()
+            raise
+        except Exception as exc:
+            log.exception("turn failed: %s", exc)
+            if tid == self.turn_id:
+                await self.send({"type": "error", "code": "turn_failed", "message": "Bei der Verarbeitung ist ein Fehler aufgetreten."})
+                await self.set_state("idle")
+        finally:
+            if producer and not producer.done():
+                try:
+                    producer.cancel()
+                except Exception:
+                    pass
+
+    async def _post_turn_memory(self, tid: int, user_text: str, assistant_text: str) -> None:
+        self._use_profile()
+        if self.private_mode:
+            return
+        cfg = config.load_config()["memory"]
+        if not cfg.get("auto_extract", True):
+            return
+        try:
+            stored: list[dict] = []
+            existing = db.list_memories(limit=100000)
+            facts = memory.extract_explicit_facts(user_text)
+            stored.extend(memory.store_new_facts(facts, existing=existing))
+            if memory.should_llm_extract(user_text):
+                try:
+                    # never compete with an active spoken turn: wait briefly for idle
+                    await asyncio.sleep(0.8)
+                    for _ in range(12):
+                        if self.state == "idle":
+                            break
+                        await asyncio.sleep(0.7)
+                    else:
+                        return
+                    facts_llm = await memory.extract_with_llm(user_text, assistant_text)
+                    stored.extend(memory.store_new_facts(facts_llm, existing=existing))
+                except Exception:
+                    pass
+            for m in stored:
+                await self.send({"type": "memory_added", "memory": {"id": m["id"], "content": m["content"], "category": m["category"]}})
+                await self.manager.broadcast_admins({"type": "memory_added", "memory": m, "device_id": self.conn.device_id})
+            if stored:
+                db.log_event("memory_added", {"count": len(stored), "ids": [m["id"] for m in stored]})
+        except Exception as exc:
+            log.debug("memory extraction failed: %s", exc)

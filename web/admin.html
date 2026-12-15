@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#12100e">
+  <meta name="robots" content="noindex, nofollow">
+  <title>VISIBLE AI · Admin</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+
+  <div id="boot-screen" class="boot-screen" role="status" aria-live="polite">
+    <div class="boot-card">
+      <div class="brand-mark brand-mark-lg" aria-hidden="true">M</div>
+      <div class="spinner spinner-lg" aria-hidden="true"></div>
+      <p class="muted">Admin-Oberfläche wird geladen …</p>
+    </div>
+  </div>
+
+  <!-- ============================== Login ============================== -->
+  <section id="login-screen" class="login-screen hidden" aria-labelledby="login-title">
+    <div class="login-ambient" aria-hidden="true"></div>
+    <div class="login-card">
+      <div class="brand brand-lg">
+        <div class="brand-mark brand-mark-lg" aria-hidden="true">M</div>
+        <div class="brand-copy">
+          <div class="brand-title">VISIBLE AI</div>
+          <div class="brand-sub">Admin-Bereich</div>
+        </div>
+      </div>
+      <div class="login-head">
+        <p class="eyebrow">Geschützter Zugang</p>
+        <h1 id="login-title">Willkommen zurück</h1>
+        <p class="page-sub">Melde dich mit deinem Admin-Schlüssel an, um Mateo zu verwalten.</p>
+      </div>
+      <form id="login-form" class="login-form" novalidate>
+        <div class="field">
+          <label for="login-token">Admin-Schlüssel</label>
+          <div class="password-wrap">
+            <input id="login-token" class="input" type="password" name="token" autocomplete="current-password" placeholder="Schlüssel eingeben" spellcheck="false" autocapitalize="off" required>
+            <button type="button" id="login-toggle" class="password-toggle" aria-label="Schlüssel anzeigen">Anzeigen</button>
+          </div>
+        </div>
+        <p id="login-error" class="form-error hidden" role="alert"></p>
+        <button type="submit" id="login-submit" class="btn btn-primary btn-block btn-lg">Anmelden</button>
+      </form>
+      <p class="login-hint">
+        Den Schlüssel findest du auf dem Server in <code>data/secrets.json</code> im Feld <code>admin_token</code>.
+        Wenn du die Admin-Ansicht über die Mac-App öffnest, wirst du automatisch angemeldet.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================== App ============================== -->
+  <div id="app" class="app hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Seitennavigation">
+      <div class="sidebar-head">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">M</div>
+          <div class="brand-copy">
+            <div class="brand-title">VISIBLE AI</div>
+            <div class="brand-sub" id="brand-sub">Mateo · Admin</div>
+          </div>
+        </div>
+        <button type="button" id="sidebar-close" class="icon-btn sidebar-close" aria-label="Menü schließen">✕</button>
+      </div>
+
+      <div class="profile-switcher-box">
+        <span class="profile-switcher-label">Aktives Profil</span>
+        <div id="profile-switcher" class="profile-switcher" role="group" aria-label="Profil wählen">
+          <button type="button" class="profile-btn active" data-profile="marco" aria-pressed="true">Marco</button>
+          <button type="button" class="profile-btn" data-profile="niels" aria-pressed="false">Niels</button>
+        </div>
+      </div>
+
+      <nav id="main-nav" class="nav" aria-label="Hauptnavigation">
+        <button type="button" class="nav-item" data-view="overview">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+          <span>Übersicht</span>
+        </button>
+        <button type="button" class="nav-item" data-view="character">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v3a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4Z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8.5 21h7"/></svg>
+          <span>Charakter &amp; Stimme</span>
+        </button>
+        <button type="button" class="nav-item" data-view="emotions">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3c0 5.5-7.5 10.1-7.5 10.1Z"/><path d="M9 12.2c.8.9 1.8 1.3 3 1.3s2.2-.4 3-1.3"/></svg>
+          <span>Emotionen &amp; Spanisch</span>
+        </button>
+        <button type="button" class="nav-item" data-view="wake">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6.5v11M12 3.5v17M16 6.5v11M20 10v4"/></svg>
+          <span>Wake Word</span>
+        </button>
+        <button type="button" class="nav-item" data-view="memory">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-2.2 0-3.7 1.2-4.3 2.5-1.6.2-2.9 1.5-2.9 3.2 0 .8.3 1.5.7 2-.5.6-.8 1.4-.8 2.2 0 1.7 1.2 3 2.9 3.3.3 1.7 1.7 3 3.4 3.1V3.2Z"/><path d="M12 3.2c2.2 0 3.7 1.2 4.3 2.5 1.6.2 2.9 1.5 2.9 3.2 0 .8-.3 1.5-.7 2 .5.6.8 1.4.8 2.2 0 1.7-1.2 3-2.9 3.3-.3 1.7-1.7 3-3.4 3.1V3.2Z"/><path d="M9.3 8.2c.8.2 1.6.6 2.2 1.2"/><path d="M8.7 13.1c.9-.1 1.8 0 2.6.4"/></svg>
+          <span>Gedächtnis</span>
+        </button>
+        <button type="button" class="nav-item" data-view="conversations">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8.5L7 20.5v-4H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z"/><path d="M8 9.5h8"/><path d="M8 12.8h5"/></svg>
+          <span>Gespräche</span>
+        </button>
+        <button type="button" class="nav-item" data-view="models">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2.8v4.2M14 2.8v4.2M10 17v4.2M14 17v4.2M2.8 10H7M2.8 14H7M17 10h4.2M17 14h4.2"/></svg>
+          <span>KI-Modelle</span>
+        </button>
+        <button type="button" class="nav-item" data-view="home">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.6V20h13V9.6"/><path d="M9.8 20v-5.4h4.4V20"/></svg>
+          <span>Home Assistant</span>
+        </button>
+        <button type="button" class="nav-item" data-view="devices">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.4 2.9 8.1 7 9.5 4.1-1.4 7-5.1 7-9.5V6l-7-3Z"/><path d="m9.2 12.1 2 2 3.7-4"/></svg>
+          <span>Geräte &amp; Sicherheit</span>
+        </button>
+        <button type="button" class="nav-item" data-view="studio">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M4 12v4a1 1 0 0 0 1 1h2v-5H5a1 1 0 0 0-1 1Z"/><path d="M20 12v4a1 1 0 0 1-1 1h-2v-5h2a1 1 0 0 1 1 1Z"/><path d="M9 12v3M12 10v7M15 12v3"/></svg>
+          <span>Teststudio</span>
+        </button>
+        <button type="button" class="nav-item" data-view="logs">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l4 4V20a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 20V4a.5.5 0 0 1 .5-.5Z"/><path d="M14.5 3.5V8H19"/><path d="M9 12h6M9 15.5h6M9 8.8h2.5"/></svg>
+          <span>Protokolle</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-status">
+          <span id="sidebar-status-dot" class="status-dot" aria-hidden="true"></span>
+          <span id="sidebar-status-text" class="sidebar-status-text">Server wird geprüft …</span>
+        </div>
+        <div class="sidebar-foot-row">
+          <span id="sidebar-version" class="sidebar-version">VISIBLE AI</span>
+          <button type="button" id="logout-btn" class="logout-btn">Abmelden</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="mobile-topbar">
+        <button type="button" id="menu-toggle" class="icon-btn" aria-label="Menü öffnen">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <span class="mobile-topbar-title">VISIBLE AI <span class="muted">· Admin</span></span>
+        <select id="profile-select-mobile" class="input profile-mobile-select" aria-label="Profil wählen">
+          <option value="marco">Marco</option>
+          <option value="niels">Niels</option>
+        </select>
+        <span id="topbar-status-dot" class="status-dot" aria-hidden="true"></span>
+      </header>
+
+      <main id="main" class="main" tabindex="-1">
+
+        <!-- ============================== Übersicht ============================== -->
+        <section id="view-overview" class="view" data-view="overview" hidden>
+          <div id="hero-content"></div>
+          <div class="overview-grid">
+            <article class="card" id="ov-connection" aria-labelledby="ov-connection-title"></article>
+            <article class="card" id="ov-pairing" aria-labelledby="ov-pairing-title"></article>
+            <article class="card" id="ov-system" aria-labelledby="ov-system-title"></article>
+            <article class="card" id="ov-live-devices" aria-labelledby="ov-devices-title"></article>
+            <article class="card span-2" id="ov-events" aria-labelledby="ov-events-title"></article>
+          </div>
+        </section>
+
+        <!-- ============================== Charakter & Stimme ============================== -->
+        <section id="view-character" class="view" data-view="character" hidden>
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Persönlichkeit</p>
+              <h1>Charakter &amp; Stimme</h1>
+              <p class="page-sub">Gestalte, wer Mateo ist, wie er klingt und wie er sich bewegt. Änderungen werden erst mit „Speichern“ übernommen.</p>
+            </div>
+            <div class="page-actions">
+              <span id="char-dirty" class="dirty-flag hidden">Ungespeicherte Änderungen</span>
+              <button type="button" class="btn btn-ghost js-char-reset">Verwerfen</button>
+              <button type="button" class="btn btn-primary js-char-save">Speichern</button>
+            </div>
+          </header>
+
+          <div class="split-grid split-wide">
+            <form id="char-form" class="card form-card" novalidate>
+              <div class="card-head">
+                <div>
+                  <h2>Identität</h2>
+                  <p class="card-sub">Name, Rolle und Wesen von Mateo.</p>
+                </div>
+              </div>
+              <div class="form-grid two">
+                <div class="field">
+                  <label for="char-name">Name</label>
+                  <input id="char-name" class="input" type="text" maxlength="60" autocomplete="off" required>
+                  <p class="hint">Frei wählbar – der Name erscheint überall in der App.</p>
+                </div>
+                <div class="field">
+                  <label for="char-role">Rolle</label>
+                  <input id="char-role" class="input" type="text" maxlength="120" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="char-age">Alter</label>
+                  <input id="char-age" class="input" type="number" min="1" max="200" step="1" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="char-origin">Herkunft</label>
+                  <input id="char-origin" class="input" type="text" maxlength="80" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="char-language">Sprache</label>
+                  <input id="char-language" class="input" type="text" maxlength="60" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="char-traits">Eigenschaften</label>
+                  <input id="char-traits" class="input" type="text" maxlength="400" autocomplete="off" placeholder="z. B. humorvoll, neugierig, liebevoll">
+                </div>
+              </div>
+              <div class="form-grid one field-gap">
+                <div class="field">
+                  <label for="char-greeting">Begrüßung</label>
+                  <textarea id="char-greeting" class="input" rows="2" maxlength="600"></textarea>
+                  <p class="hint">Erster Satz beim Verbinden eines Geräts oder im Teststudio.</p>
+                </div>
+                <div class="field">
+                  <label for="char-system-prompt">System-Prompt</label>
+                  <textarea id="char-system-prompt" class="input textarea-lg" rows="9" maxlength="6000" spellcheck="false"></textarea>
+                  <p class="hint">Die grundlegende Charakteranweisung für das Sprachmodell. Je klarer und konsistenter, desto stabiler bleibt Mateos Persönlichkeit.</p>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="card-head compact">
+                  <div>
+                    <h2>Stimme &amp; Bewegung</h2>
+                    <p class="card-sub">Klang, Tempo und Körpersprache.</p>
+                  </div>
+                </div>
+                <div class="form-grid two">
+                  <div class="field range-field">
+                    <div class="range-head">
+                      <label for="char-rate">Sprechtempo</label>
+                      <output id="char-rate-out" for="char-rate" class="range-value">0,50</output>
+                    </div>
+                    <input id="char-rate" type="range" min="0.35" max="0.65" step="0.01">
+                    <div class="range-scale"><span>Ruhiger</span><span>Lebhafter</span></div>
+                  </div>
+                  <div class="field range-field">
+                    <div class="range-head">
+                      <label for="char-head-motion">Kopf-/Körperbewegung</label>
+                      <output id="char-head-motion-out" for="char-head-motion" class="range-value">0,80</output>
+                    </div>
+                    <input id="char-head-motion" type="range" min="0" max="1" step="0.05">
+                    <div class="range-scale"><span>Dezent</span><span>Ausdrucksstark</span></div>
+                  </div>
+                </div>
+                <div class="toggle-list">
+                  <label class="toggle-row" for="char-accent-spanish">
+                    <span class="toggle-copy">
+                      <span class="toggle-title">Spanischer Akzent</span>
+                      <span class="hint">Ein warmer spanischer Einschlag in der deutschen Stimme.</span>
+                    </span>
+                    <span class="switch"><input id="char-accent-spanish" type="checkbox"><span class="switch-track"></span></span>
+                  </label>
+                  <label class="toggle-row" for="char-auto-perspective">
+                    <span class="toggle-copy">
+                      <span class="toggle-title">Automatischer Perspektivwechsel</span>
+                      <span class="hint">Die Darstellung wechselt je nach Gesprächssituation zwischen Nahaufnahme und Ganzkörper.</span>
+                    </span>
+                    <span class="switch"><input id="char-auto-perspective" type="checkbox"><span class="switch-track"></span></span>
+                  </label>
+                </div>
+                <div class="form-grid two field-gap">
+                  <div class="field">
+                    <label for="char-display-mode">Standard-Darstellungsmodus</label>
+                    <select id="char-display-mode" class="input">
+                      <option value="face">Gesicht – Nahaufnahme</option>
+                      <option value="upper">Oberkörper – Halbnah</option>
+                      <option value="full">Ganzkörper – Stehend/sitzend</option>
+                    </select>
+                    <p class="hint">Startansicht auf Geräten, sofern kein anderer Modus gewählt ist.</p>
+                  </div>
+                  <div class="field">
+                    <label for="char-scene">Standardszene</label>
+                    <select id="char-scene" class="input">
+                      <option value="living">Wohnzimmer</option>
+                      <option value="sofa">Sofa</option>
+                      <option value="balcony">Balkon</option>
+                      <option value="kitchen">Küche</option>
+                    </select>
+                    <p class="hint">Umgebung, in der Mateo standardmäßig erscheint.</p>
+                  </div>
+                </div>
+                <div class="form-grid two field-gap">
+                  <div class="field">
+                    <label for="char-time-mood">Zeitstimmung</label>
+                    <select id="char-time-mood" class="input">
+                      <option value="auto">Automatisch nach Tageszeit</option>
+                      <option value="day">Tag – hell und wach</option>
+                      <option value="evening">Abend – warm und ruhig</option>
+                    </select>
+                    <p class="hint">Beeinflusst Lichtstimmung und Atmosphäre der Darstellung.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-ghost js-char-reset">Verwerfen</button>
+                <button type="button" class="btn btn-primary js-char-save">Speichern</button>
+              </div>
+            </form>
+
+            <div class="stack">
+              <section class="card voice-test-card" aria-labelledby="voice-test-title">
+                <div class="card-head">
+                  <div>
+                    <h2 id="voice-test-title">Stimmtests</h2>
+                    <p class="card-sub">Höre direkt, wie Mateo auf Deutsch und Spanisch klingt.</p>
+                  </div>
+                  <span class="badge">TTS</span>
+                </div>
+                <div class="field">
+                  <label for="voice-test-text">Testtext</label>
+                  <textarea id="voice-test-text" class="input" rows="3" maxlength="400">Hola, ich bin Mateo. Schön, dass du da bist – wie geht es dir heute?</textarea>
+                </div>
+                <div class="button-row">
+                  <button type="button" id="voice-test-de" class="btn btn-primary">Deutsch testen</button>
+                  <button type="button" id="voice-test-es" class="btn">Spanisch testen</button>
+                </div>
+                <p id="voice-test-empty" class="hint">Noch kein Stimmtest durchgeführt.</p>
+                <div id="voice-test-result" class="voice-result hidden">
+                  <div class="voice-result-head">
+                    <span id="voice-result-lang" class="badge amber">Deutsch</span>
+                    <span id="voice-result-metrics" class="voice-metrics"></span>
+                  </div>
+                  <audio id="voice-test-audio" controls preload="none"></audio>
+                  <p id="voice-result-text" class="hint"></p>
+                </div>
+              </section>
+
+              <section class="card voice-info-card" aria-labelledby="voice-info-title">
+                <div class="card-head">
+                  <div>
+                    <h2 id="voice-info-title">Stimmen</h2>
+                    <p class="card-sub">Lokal erzeugte Sprachausgabe.</p>
+                  </div>
+                </div>
+                <dl class="meta-list">
+                  <div class="meta-row">
+                    <dt>Stimme Deutsch</dt>
+                    <dd id="char-voice-de" class="mono-sm">–</dd>
+                  </div>
+                  <div class="meta-row">
+                    <dt>Stimme Spanisch</dt>
+                    <dd id="char-voice-es" class="mono-sm">–</dd>
+                  </div>
+                  <div class="meta-row">
+                    <dt>TTS-Engine</dt>
+                    <dd id="char-tts-info">–</dd>
+                  </div>
+                </dl>
+                <p class="hint">Die Stimmen werden vom Server bereitgestellt und für Tests mit der gespeicherten Konfiguration verwendet. Speichere Änderungen zuerst, bevor du einen Stimmtest startest.</p>
+              </section>
+            </div>
+          </div>
+
+          <div class="split-grid assistant-profile-grid">
+            <form id="assistant-form" class="card form-card" novalidate>
+              <div class="card-head">
+                <div>
+                  <h2>Alltagsassistent</h2>
+                  <p class="card-sub">Welche Helfer Mateo im Alltag zur Verfügung stehen.</p>
+                </div>
+                <span class="dirty-flag hidden js-dirty-flag">Ungespeichert</span>
+              </div>
+              <div class="toggle-grid">
+                <label class="toggle-row" for="assistant-timers">
+                  <span class="toggle-copy"><span class="toggle-title">Timer</span><span class="hint">Kurzzeit-Wecker und Küchentimer stellen.</span></span>
+                  <span class="switch"><input id="assistant-timers" type="checkbox"><span class="switch-track"></span></span>
+                </label>
+                <label class="toggle-row" for="assistant-reminders">
+                  <span class="toggle-copy"><span class="toggle-title">Erinnerungen</span><span class="hint">Termine und Aufgaben im Blick behalten.</span></span>
+                  <span class="switch"><input id="assistant-reminders" type="checkbox"><span class="switch-track"></span></span>
+                </label>
+                <label class="toggle-row" for="assistant-shopping">
+                  <span class="toggle-copy"><span class="toggle-title">Einkaufslisten</span><span class="hint">Gemeinsam Listen führen und abhaken.</span></span>
+                  <span class="switch"><input id="assistant-shopping" type="checkbox"><span class="switch-track"></span></span>
+                </label>
+                <label class="toggle-row" for="assistant-calendar">
+                  <span class="toggle-copy"><span class="toggle-title">Kalender</span><span class="hint">Termine lesen und anstehende Dinge nennen.</span></span>
+                  <span class="switch"><input id="assistant-calendar" type="checkbox"><span class="switch-track"></span></span>
+                </label>
+                <label class="toggle-row" for="assistant-weather">
+                  <span class="toggle-copy"><span class="toggle-title">Wetter</span><span class="hint">Wetterlage und Vorhersage abfragen.</span></span>
+                  <span class="switch"><input id="assistant-weather" type="checkbox"><span class="switch-track"></span></span>
+                </label>
+                <label class="toggle-row" for="assistant-web-research">
+                  <span class="toggle-copy"><span class="toggle-title">Internetrecherche</span><span class="hint">Aktuelle Informationen aus dem Web zusammenfassen.</span></span>
+                  <span class="switch"><input id="assistant-web-research" type="checkbox"><span class="switch-track"></span></span>
+                </label>
+              </div>
+              <div class="form-grid two field-gap">
+                <div class="field">
+                  <label for="assistant-esslingen-url">Esslingen-Live-URL</label>
+                  <input id="assistant-esslingen-url" class="input" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://… (optional)">
+                  <p class="hint">Optionale Quelle für lokale Live-Infos aus Esslingen, z. B. Veranstaltungen, Wetter oder Verkehr. Leer lassen, um sie nicht zu nutzen.</p>
+                </div>
+                <div class="field">
+                  <label for="assistant-web-sources">Max. Web-Quellen</label>
+                  <input id="assistant-web-sources" class="input" type="number" min="1" max="10" step="1" inputmode="numeric">
+                  <p class="hint">Wie viele Web-Quellen Mateo bei einer Recherche höchstens auswertet (1–10).</p>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-ghost js-assistant-reset">Verwerfen</button>
+                <button type="submit" class="btn btn-primary">Speichern</button>
+              </div>
+            </form>
+
+            <form id="profile-form" class="card form-card" novalidate>
+              <div class="card-head">
+                <div>
+                  <h2>Profile</h2>
+                  <p class="card-sub">Namen und Spanisch-Niveau pro Profil. Die Profil-IDs bleiben fest.</p>
+                </div>
+                <span class="dirty-flag hidden js-dirty-flag">Ungespeichert</span>
+              </div>
+              <div id="profile-settings" class="profile-settings"></div>
+              <p class="hint field-gap">Jedes Profil hat strikt getrennte Erinnerungen, Gespräche und Spanisch-Fortschritte. Der aktive Profilwechsel erfolgt oben in der Seitenleiste bzw. in der mobilen Kopfzeile.</p>
+              <div class="form-actions">
+                <button type="button" class="btn btn-ghost js-profile-reset">Verwerfen</button>
+                <button type="submit" class="btn btn-primary">Speichern</button>
+              </div>
+            </form>
+          </div>
+
+          <section class="card wardrobe-card" aria-labelledby="wardrobe-title">
+            <div class="card-head">
+              <div>
+                <h2 id="wardrobe-title">Garderobe</h2>
+                <p class="card-sub">Outfits werden serverseitig bereitgestellt und hier nur angezeigt. Die Auswahl steuert Mateo automatisch oder du wählst sie in der App.</p>
+              </div>
+              <span id="wardrobe-mode" class="badge">–</span>
+            </div>
+            <div id="wardrobe-outfits" class="wardrobe-grid"></div>
+          </section>
+
+          <section class="card gallery-card" aria-labelledby="avatar-gallery-title">
+            <div class="card-head">
+              <div>
+                <h2 id="avatar-gallery-title">Avatar-Assets</h2>
+                <p class="card-sub">Gesicht, Oberkörper, sitzend und stehend – direkt vom Server, kein Upload nötig.</p>
+              </div>
+            </div>
+            <div id="avatar-gallery" class="avatar-gallery"></div>
+          </section>
+        </section>
+
+        <!-- ============================== Emotionen & Spanisch ============================== -->
+        <section id="view-emotions" class="view" data-view="emotions" hidden>
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Gefühl &amp; Sprache</p>
+              <h1>Emotionen &amp; Spanisch</h1>
+              <p class="page-sub">Neun fein abgestufte emotionale Zustände und der integrierte spanische Sprachcoach mit verteilter Wiederholung.</p>
+            </div>
+            <span id="emo-current-badge" class="badge amber badge-lg">Aktuell: –</span>
+          </header>
+
+          <div class="profile-note">
+            <span class="profile-note-dot" aria-hidden="true"></span>
+            <span class="js-profile-note">Profil: Marco – strikt getrennte Erinnerungen und Gespräche.</span>
+          </div>
+
+          <section class="card emotion-control-card" aria-label="Emotionssteuerung">
+            <div class="control-row">
+              <div class="control-copy">
+                <h2>Emotionssteuerung</h2>
+                <p class="hint">Mateo passt Wortwahl, Stimme und Körpersprache automatisch an die Situation an. Der aktuelle Zustand wird hier hervorgehoben.</p>
+              </div>
+              <label class="switch switch-labeled">
+                <span id="emotions-status-text" class="switch-text">Aktiv</span>
+                <input id="emotions-enabled" type="checkbox" aria-label="Emotionssteuerung global aktivieren">
+                <span class="switch-track"></span>
+              </label>
+            </div>
+          </section>
+
+          <div id="emotion-grid" class="emotion-grid" aria-live="polite"></div>
+
+          <div class="split-grid spanish-top">
+            <form id="spanish-settings-form" class="card form-card" novalidate>
+              <div class="card-head">
+                <div>
+                  <h2>Spanischlehrer</h2>
+                  <p class="card-sub">Beiläufiges Lernen im Gespräch, abgestimmt auf dein Niveau.</p>
+                </div>
+                <label class="switch" title="Spanischlehrer aktiv">
+                  <input id="sp-enabled" type="checkbox" aria-label="Spanischlehrer aktiv">
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+              <div class="form-grid two">
+                <div class="field">
+                  <label for="sp-frequency">Häufigkeit</label>
+                  <select id="sp-frequency" class="input">
+                    <option value="off">Aus – nur auf Zuruf</option>
+                    <option value="rare">Selten</option>
+                    <option value="balanced">Ausgewogen</option>
+                    <option value="intensive">Intensiv</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sp-interval">Alle … Gesprächsrunden</label>
+                  <input id="sp-interval" class="input" type="number" min="1" max="30" step="1" inputmode="numeric">
+                  <p class="hint">Nur wirksam, wenn die Häufigkeit nicht auf „Aus“ steht.</p>
+                </div>
+                <div class="field">
+                  <label for="sp-level">Niveau</label>
+                  <select id="sp-level" class="input">
+                    <option value="A1">A1 – Erste Schritte</option>
+                    <option value="A2">A2 – Grundlagen</option>
+                    <option value="B1">B1 – Fortgeschritten</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <span class="field-label">Aussprache</span>
+                  <label class="toggle-inline" for="sp-accent">
+                    <span class="switch"><input id="sp-accent" type="checkbox"><span class="switch-track"></span></span>
+                    <span>Spanischer Akzent</span>
+                  </label>
+                  <p class="hint">Spanische Passagen werden mit spanischer Stimme gesprochen.</p>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" id="sp-settings-reset" class="btn btn-ghost">Verwerfen</button>
+                <button type="submit" id="sp-settings-save" class="btn btn-primary">Einstellungen speichern</button>
+              </div>
+            </form>
+
+            <div class="card stats-card" aria-labelledby="spanish-stats-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="spanish-stats-title">Lernfortschritt</h2>
+                  <p class="card-sub">Verteilte Wiederholung – was sitzt, kommt später wieder.</p>
+                </div>
+              </div>
+              <div id="spanish-stats" class="stats-grid"></div>
+              <div id="spanish-counts" class="counts-row"></div>
+              <div class="stats-foot">
+                <p class="hint">Setzt alle Vokabeln auf „Neu“ und löscht den Lernfortschritt. Die Vokabelliste bleibt erhalten.</p>
+                <button type="button" id="spanish-reset-btn" class="btn btn-danger btn-sm">Fortschritt zurücksetzen</button>
+              </div>
+            </div>
+          </div>
+
+          <section class="card vocab-card" aria-labelledby="vocab-title">
+            <div class="card-head row">
+              <div>
+                <h2 id="vocab-title">Vokabelliste</h2>
+                <p class="card-sub" id="vocab-count">–</p>
+              </div>
+              <div class="toolbar-inline">
+                <div class="search-wrap">
+                  <span class="search-icon" aria-hidden="true">⌕</span>
+                  <input id="vocab-search" class="input search-input" type="search" placeholder="Spanisch oder Deutsch suchen …" autocomplete="off" aria-label="Vokabeln durchsuchen">
+                </div>
+                <button type="button" id="vocab-add-btn" class="btn btn-primary">＋ Vokabel hinzufügen</button>
+              </div>
+            </div>
+            <div id="vocab-filters" class="filter-row" role="tablist" aria-label="Nach Status filtern"></div>
+            <div id="vocab-list" class="vocab-list"></div>
+          </section>
+        </section>
+
+        <!-- ============================== Aktivierung & Wake Word ============================== -->
+        <section id="view-wake" class="view" data-view="wake" hidden>
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Aktivierung</p>
+              <h1>Aktivierung &amp; Wake Word</h1>
+              <p class="page-sub">Lege fest, mit welchen Worten du Mateo im Passivmodus weckst – erkannt wird ausschließlich lokal auf deinem eigenen Server.</p>
+            </div>
+            <div class="page-actions">
+              <span id="wake-dirty" class="dirty-flag hidden">Ungespeicherte Änderungen</span>
+              <button type="button" class="btn btn-ghost js-wake-reset">Verwerfen</button>
+              <button type="button" class="btn btn-primary js-wake-save">Speichern</button>
+            </div>
+          </header>
+
+          <div class="split-grid wake-grid">
+            <form id="wake-form" class="card form-card" novalidate>
+              <div class="card-head">
+                <div>
+                  <h2>Aktivierungswörter</h2>
+                  <p class="card-sub">Diese Worte wecken Mateo aus dem Passivmodus.</p>
+                </div>
+                <label class="switch switch-labeled" title="Lokale Aktivierungswörter aktiv">
+                  <span class="switch-text">Aktiv</span>
+                  <input id="wake-enabled" type="checkbox" aria-label="Lokale Aktivierungswörter aktiv">
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="form-grid one">
+                <div class="field">
+                  <label for="wake-words">Aktivierungswörter (kommagetrennt)</label>
+                  <input id="wake-words" class="input" type="text" autocomplete="off" spellcheck="false" placeholder="Mateo, Hey Mateo, Hola Mateo">
+                  <div id="wake-words-preview" class="chips-preview" aria-live="polite"></div>
+                  <p class="hint" id="wake-words-hint">Kommagetrennt eingeben, z. B. „Mateo, Hey Mateo, Hola Mateo“. Leere Einträge und Duplikate werden ignoriert, maximal 12 Wörter.</p>
+                </div>
+                <div class="field">
+                  <label for="wake-window">Gesprächsfenster (Sekunden)</label>
+                  <input id="wake-window" class="input" type="number" min="10" max="90" step="1" inputmode="numeric">
+                  <p class="hint">So lange bleibt Mateo nach einem Aktivierungswort ohne erneutes Weckwort aufmerksam (10–90 Sekunden).</p>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="toggle-list">
+                  <label class="toggle-row" for="wake-work-mode">
+                    <span class="toggle-copy">
+                      <span class="toggle-title">Arbeitsmodus standardmäßig (Namenserkennung aus)</span>
+                      <span class="hint">Geräte starten dann im Arbeitsmodus: Die Passiv-Erkennung ist vollständig aus, Mateo hört erst nach aktivem Start zu. Ideal für konzentriertes Arbeiten oder Meetings.</span>
+                    </span>
+                    <span class="switch"><input id="wake-work-mode" type="checkbox"><span class="switch-track"></span></span>
+                  </label>
+                  <label class="toggle-row" for="wake-speaker-check">
+                    <span class="toggle-copy">
+                      <span class="toggle-title">Optionale Sprecherprüfung (Stimmähnlichkeit)</span>
+                      <span class="hint">Einfache lokale Stimmähnlichkeitsprüfung – kein sicherer biometrischer Schutz.</span>
+                    </span>
+                    <span class="switch"><input id="wake-speaker-check" type="checkbox"><span class="switch-track"></span></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-ghost js-wake-reset">Verwerfen</button>
+                <button type="button" class="btn btn-primary js-wake-save">Speichern</button>
+              </div>
+            </form>
+
+            <div class="stack">
+              <section class="card" aria-labelledby="wake-status-title">
+                <div class="card-head">
+                  <div>
+                    <h2 id="wake-status-title">Status der lokalen Erkennung</h2>
+                    <p class="card-sub">Modelle und Engine auf dem Server.</p>
+                  </div>
+                  <span id="wake-page-chip" class="badge">–</span>
+                </div>
+                <div id="wake-status-box" class="status-box"></div>
+              </section>
+
+              <section class="card wake-info-card" aria-labelledby="wake-info-title">
+                <div class="card-head compact">
+                  <div>
+                    <h2 id="wake-info-title">So funktioniert die Aktivierung</h2>
+                  </div>
+                </div>
+                <p class="wake-privacy-note">Im Passivmodus streamt dein Gerät Audio verschlüsselt an deinen eigenen Mateo-Server; dort wird ausschließlich lokal nach den Aktivierungswörtern gesucht. Nichts verlässt dein Netzwerk. Im Arbeitsmodus ist die Erkennung vollständig aus.</p>
+                <ul class="info-list">
+                  <li><strong>Passivmodus:</strong> Das Gerät überträgt Audio verschlüsselt an deinen Server. Dort prüft die lokale Engine (VAD + Whisper-small) nur auf die hier festgelegten Wörter.</li>
+                  <li><strong>Gesprächsfenster:</strong> Nach einem Treffer bleibt Mateo für die eingestellte Zeit aktiv, ohne dass du erneut ein Weckwort sagen musst.</li>
+                  <li><strong>Arbeitsmodus:</strong> Keine Hintergrundübertragung, keine Namenserkennung – Mateo reagiert erst, wenn du ein Gespräch aktiv startest.</li>
+                  <li><strong>Spanisch &amp; Deutsch:</strong> Die Erkennung ist auf deutsche und spanische Aktivierungswörter ausgelegt, z. B. „Mateo“ oder „Hola Mateo“.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== Gedächtnis ============================== -->
+        <section id="view-memory" class="view" data-view="memory" hidden>
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Langzeitgedächtnis</p>
+              <h1>Gedächtnis</h1>
+              <p class="page-sub">Was Mateo sich über dich merkt – jederzeit einsehbar, bearbeitbar und exportierbar.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" id="memory-export-btn" class="btn btn-ghost">Exportieren</button>
+              <button type="button" id="memory-import-btn" class="btn btn-ghost">Importieren</button>
+              <button type="button" id="memory-new-btn" class="btn btn-primary">＋ Neu</button>
+            </div>
+          </header>
+
+          <div class="profile-note">
+            <span class="profile-note-dot" aria-hidden="true"></span>
+            <span class="js-profile-note">Profil: Marco – strikt getrennte Erinnerungen und Gespräche.</span>
+          </div>
+
+          <div class="memory-banner card">
+            <div class="memory-banner-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3.2c-2.2 0-3.7 1.2-4.3 2.5-1.6.2-2.9 1.5-2.9 3.2 0 .8.3 1.5.7 2-.5.6-.8 1.4-.8 2.2 0 1.7 1.2 3 2.9 3.3.3 1.7 1.7 3 3.4 3.1V3.2Z"/><path d="M12 3.2c2.2 0 3.7 1.2 4.3 2.5 1.6.2 2.9 1.5 2.9 3.2 0 .8-.3 1.5-.7 2 .5.6.8 1.4.8 2.2 0 1.7-1.2 3-2.9 3.3-.3 1.7-1.7 3-3.4 3.1V3.2Z"/></svg>
+            </div>
+            <div class="memory-banner-copy">
+              <h2>Mateo erinnert sich über Neustarts hinweg.</h2>
+              <p>Wichtige Fakten, Vorlieben und Absprachen werden dauerhaft in einer lokalen Datenbank gespeichert und bei passenden Gesprächen behutsam eingebunden. Gepinnte Erinnerungen haben dabei Vorrang.</p>
+            </div>
+            <button type="button" id="memory-clear-btn" class="btn btn-danger btn-sm">Alles löschen</button>
+          </div>
+
+          <div class="card memory-toolbar">
+            <div class="search-wrap grow">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="memory-search" class="input search-input" type="search" placeholder="Erinnerungen durchsuchen …" autocomplete="off" aria-label="Erinnerungen durchsuchen">
+            </div>
+            <span id="memory-count" class="muted small">–</span>
+          </div>
+
+          <div id="memory-list" class="memory-list" aria-live="polite"></div>
+        </section>
+
+        <!-- ============================== Gespräche ============================== -->
+        <section id="view-conversations" class="view" data-view="conversations" hidden>
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Gesprächsarchiv</p>
+              <h1>Gespräche</h1>
+              <p class="page-sub">Alle Unterhaltungen mit Mateo – lesen, exportieren oder aufräumen.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" id="conv-new-btn" class="btn btn-primary">＋ Neues Gespräch</button>
+            </div>
+          </header>
+
+          <div class="profile-note">
+            <span class="profile-note-dot" aria-hidden="true"></span>
+            <span class="js-profile-note">Profil: Marco – strikt getrennte Erinnerungen und Gespräche.</span>
+          </div>
+
+          <div class="conv-layout">
+            <aside class="card conv-sidebar" aria-label="Konversationsliste">
+              <div class="card-head compact">
+                <div>
+                  <h2>Verlauf</h2>
+                  <p class="card-sub" id="conv-count">–</p>
+                </div>
+              </div>
+              <div id="conv-list" class="conv-list"></div>
+            </aside>
+            <section class="card conv-detail" aria-label="Nachrichtenverlauf">
+              <div id="conv-detail-head" class="conv-detail-head"></div>
+              <div id="conv-messages" class="conv-messages"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============================== KI-Modelle ============================== -->
+        <section id="view-models" class="view" data-view="models" hidden>
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Modelle &amp; Dienste</p>
+              <h1>KI-Modelle</h1>
+              <p class="page-sub">Sprachmodell, Bildverständnis und Spracherkennung – lokal betrieben, mit klarer Kontrolle über externe Endpunkte.</p>
+            </div>
+            <div class="page-actions">
+              <span id="models-dirty" class="dirty-flag hidden">Ungespeicherte Änderungen</span>
+              <button type="button" class="btn btn-ghost js-models-reset">Verwerfen</button>
+              <button type="button" class="btn btn-primary js-models-save">Speichern</button>
+            </div>
+          </header>
+
+          <form id="models-form" class="stack" novalidate>
+            <div class="split-grid models-grid">
+              <section class="card form-card" aria-labelledby="llm-card-title">
+                <div class="card-head">
+                  <div>
+                    <h2 id="llm-card-title">Sprachmodell (LLM)</h2>
+                    <p class="card-sub">Lokale oder selbst betriebene OpenAI-kompatible Endpunkte.</p>
+                  </div>
+                  <span id="llm-status-chip" class="badge">–</span>
+                </div>
+                <div class="form-grid two">
+                  <div class="field">
+                    <label for="llm-provider">Provider</label>
+                    <select id="llm-provider" class="input">
+                      <option value="lmstudio">LM Studio (lokal)</option>
+                      <option value="ollama">Ollama (lokal)</option>
+                      <option value="openai_compatible">OpenAI-kompatibel</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="llm-base-url">Base-URL</label>
+                    <input id="llm-base-url" class="input" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="http://127.0.0.1:1234/v1">
+                  </div>
+                  <div class="field span-2">
+                    <label for="llm-model">Modell</label>
+                    <div class="input-with-btn">
+                      <input id="llm-model" class="input" type="text" list="llm-model-list" spellcheck="false" autocomplete="off" placeholder="Modellname wählen oder eingeben">
+                      <datalist id="llm-model-list"></datalist>
+                      <button type="button" id="llm-models-refresh" class="btn btn-ghost" title="Verfügbare Modelle vom Endpunkt abrufen">Liste aktualisieren</button>
+                    </div>
+                    <p class="hint">Wähle ein verfügbares Modell aus der Liste oder gib den Modellnamen frei ein.</p>
+                  </div>
+                  <div class="field span-2">
+                    <label for="llm-api-key">API-Schlüssel</label>
+                    <div class="password-wrap">
+                      <input id="llm-api-key" class="input" type="password" autocomplete="new-password" spellcheck="false" placeholder="Nicht gesetzt">
+                      <button type="button" id="llm-clear-key-btn" class="password-toggle hidden">Entfernen</button>
+                    </div>
+                    <p id="llm-key-state" class="hint">Für lokale Endpunkte ist kein Schlüssel nötig.</p>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <div class="toggle-list">
+                    <label class="toggle-row" for="llm-external-consent">
+                      <span class="toggle-copy">
+                        <span class="toggle-title">Ausdrückliche Freigabe für externe KI-Endpunkte</span>
+                        <span class="hint">Standardmäßig aus. Gesprächsinhalte werden nur dann an einen Endpunkt außerhalb deines lokalen Netzes gesendet, wenn du dies hier bewusst erlaubst. Bitte nutze ausschließlich lokale oder selbst betriebene Endpunkte – keine kostenpflichtigen Dienste.</span>
+                      </span>
+                      <span class="switch"><input id="llm-external-consent" type="checkbox"><span class="switch-track"></span></span>
+                    </label>
+                    <label class="toggle-row" for="llm-auto-start">
+                      <span class="toggle-copy">
+                        <span class="toggle-title">LM Studio automatisch starten</span>
+                        <span class="hint">Der Server versucht LM Studio samt gewähltem Modell bei Bedarf selbstständig zu starten.</span>
+                      </span>
+                      <span class="switch"><input id="llm-auto-start" type="checkbox"><span class="switch-track"></span></span>
+                    </label>
+                  </div>
+                  <div class="form-grid two field-gap">
+                    <div class="field">
+                      <label for="llm-temperature">Temperatur</label>
+                      <input id="llm-temperature" class="input" type="number" min="0" max="1.5" step="0.05" inputmode="decimal">
+                      <p class="hint">0 = sachlich und deterministisch, 1 = kreativer (Bereich 0–1,5). Empfohlen: 0,6–0,8.</p>
+                    </div>
+                    <div class="field">
+                      <label for="llm-max-tokens">Max. Tokens</label>
+                      <input id="llm-max-tokens" class="input" type="number" min="40" max="1200" step="1" inputmode="numeric">
+                      <p class="hint">Obergrenze für die Antwortlänge (40–1200). Kurze, gesprochene Antworten bleiben natürlicher.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="llm-status-box" class="status-box"></div>
+
+                <div class="button-row wrap">
+                  <button type="button" id="llm-test-btn" class="btn">Verbindung testen</button>
+                  <button type="button" id="llm-load-btn" class="btn">Modell laden</button>
+                </div>
+                <div id="llm-test-result" class="inline-result hidden" role="status"></div>
+                <p class="hint">Tests und das Laden des Modells nutzen die gespeicherte Konfiguration. Speichere Änderungen vorher.</p>
+              </section>
+
+              <div class="stack">
+                <section class="card form-card" aria-labelledby="vision-card-title">
+                  <div class="card-head">
+                    <div>
+                      <h2 id="vision-card-title">Bildverständnis (Vision)</h2>
+                      <p class="card-sub">Optional: Mateo kann Bilder von Gerätekameras beschreiben.</p>
+                    </div>
+                    <label class="switch" title="Vision aktiv">
+                      <input id="vision-enabled" type="checkbox" aria-label="Bildverständnis aktiv">
+                      <span class="switch-track"></span>
+                    </label>
+                  </div>
+                  <div class="form-grid one">
+                    <div class="field">
+                      <label for="vision-base-url">Base-URL</label>
+                      <input id="vision-base-url" class="input" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="http://127.0.0.1:1234/v1">
+                    </div>
+                    <div class="field">
+                      <label for="vision-model">Modell</label>
+                      <input id="vision-model" class="input" type="text" spellcheck="false" autocomplete="off" placeholder="z. B. qwen3-vl-4b-instruct-mlx">
+                    </div>
+                    <div class="field">
+                      <label for="vision-api-key">API-Schlüssel</label>
+                      <div class="password-wrap">
+                        <input id="vision-api-key" class="input" type="password" autocomplete="new-password" spellcheck="false" placeholder="Nicht gesetzt">
+                        <button type="button" id="vision-clear-key-btn" class="password-toggle hidden">Entfernen</button>
+                      </div>
+                      <p id="vision-key-state" class="hint">Meist genügt ein lokales Vision-Modell in LM Studio.</p>
+                    </div>
+                  </div>
+                  <p class="hint">Vision ist optional. Lass es deaktiviert, wenn Mateo keine Kamerabilder analysieren soll.</p>
+                </section>
+
+                <section class="card form-card" aria-labelledby="sv-card-title">
+                  <div class="card-head">
+                    <div>
+                      <h2 id="sv-card-title">Server-Video</h2>
+                      <p class="card-sub">Avatar-Video für leistungsschwache Geräte serverseitig rendern.</p>
+                    </div>
+                  </div>
+                  <div class="toggle-list">
+                    <label class="toggle-row" for="sv-enabled">
+                      <span class="toggle-copy">
+                        <span class="toggle-title">Server-Video aktivieren</span>
+                        <span class="hint">iPhone, iPad und Geräte mit wenig Speicher erhalten gerenderte Videosequenzen statt lokaler Animation.</span>
+                      </span>
+                      <span class="switch"><input id="sv-enabled" type="checkbox"><span class="switch-track"></span></span>
+                    </label>
+                    <label class="toggle-row" for="sv-prefer-hw">
+                      <span class="toggle-copy">
+                        <span class="toggle-title">Hardwarebeschleunigung bevorzugen</span>
+                        <span class="hint">Nutzt den H.264-VideoToolbox-Encoder auf dem Mac und fällt bei Bedarf auf Software-Encoding zurück.</span>
+                      </span>
+                      <span class="switch"><input id="sv-prefer-hw" type="checkbox"><span class="switch-track"></span></span>
+                    </label>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </form>
+
+          <section class="card asr-card" aria-labelledby="asr-card-title">
+            <div class="split-grid asr-grid">
+              <div>
+                <div class="card-head compact">
+                  <div>
+                    <h2 id="asr-card-title">Spracherkennung (ASR)</h2>
+                    <p class="card-sub">Lokales MLX Whisper – Transkription direkt auf dem Mac.</p>
+                  </div>
+                  <span id="asr-chip" class="badge">–</span>
+                </div>
+                <div id="asr-status" class="status-box"></div>
+              </div>
+              <div class="asr-test-box">
+                <span class="field-label">Test-Upload</span>
+                <p class="hint">Wähle eine Audiodatei (WAV, M4A, MP3 …), um die Transkription mit dem aktuell konfigurierten Whisper-Modell zu prüfen.</p>
+                <div class="asr-test-controls">
+                  <input id="asr-test-file" class="input file-input" type="file" accept="audio/*,.wav,.m4a,.mp3,.ogg,.webm,.flac">
+                  <button type="button" id="asr-test-btn" class="btn btn-primary">Transkription testen</button>
+                </div>
+                <div id="asr-test-result" class="inline-result hidden" role="status"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ============================== Home Assistant ============================== -->
+        <section id="view-home" class="view" data-view="home" hidden>
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Smart Home · optional</p>
+              <h1>Home Assistant</h1>
+              <p class="page-sub">Mateo kann Hauszustände wie Temperatur, Licht oder Fenster lesen, wenn du diese Option bewusst aktivierst.</p>
+            </div>
+            <span id="ha-page-chip" class="badge">Deaktiviert</span>
+          </header>
+
+          <div class="split-grid ha-grid">
+            <form id="ha-form" class="card form-card" novalidate>
+              <div class="card-head">
+                <div>
+                  <h2>Verbindung</h2>
+                  <p class="card-sub">Standardmäßig deaktiviert – nur lesender Zugriff.</p>
+                </div>
+                <label class="switch" title="Home Assistant aktiv">
+                  <input id="ha-enabled" type="checkbox" aria-label="Home Assistant aktiv">
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div id="ha-access-note" class="ha-readonly-note">
+                <span id="ha-note-icon" class="ha-note-icon" aria-hidden="true">🛡</span>
+                <p id="ha-access-note-text"><strong>Nur lesender Zugriff – bestehende Automatisierungen werden nicht verändert.</strong> Diese Oberfläche sendet keine Steuerungsbefehle und schaltet keine Geräte. Mateo fragt Zustände ausschließlich dann ab, wenn sie für ein Gespräch relevant sind.</p>
+              </div>
+
+              <div class="form-grid one">
+                <div class="field">
+                  <label for="ha-url">URL der Home-Assistant-Instanz</label>
+                  <input id="ha-url" class="input" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="http://homeassistant.local:8123">
+                  <p class="hint">Die Adresse deines lokalen Home-Assistant-Servers, z. B. <code>http://192.168.2.50:8123</code>.</p>
+                </div>
+                <div class="field">
+                  <label for="ha-token">Long-Lived Access Token</label>
+                  <div class="password-wrap">
+                    <input id="ha-token" class="input" type="password" autocomplete="new-password" spellcheck="false" placeholder="Nicht gesetzt">
+                    <button type="button" id="ha-clear-token-btn" class="password-toggle hidden">Entfernen</button>
+                  </div>
+                  <p id="ha-token-state" class="hint">Erstelle den Token in Home Assistant unter „Profil → Sicherheit → Long-Lived Access Tokens“.</p>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="toggle-list">
+                  <label class="toggle-row" for="ha-allow-control">
+                    <span class="toggle-copy">
+                      <span class="toggle-title">Gerätesteuerung erlauben (optional)</span>
+                      <span class="hint">Standardmäßig aus – nur lesen. Wenn aktiviert, darf Mateo freigegebene Geräte ausschließlich nach deiner ausdrücklichen Bestätigung schalten. Bestehende Automatisierungen werden nicht verändert.</span>
+                    </span>
+                    <span class="switch"><input id="ha-allow-control" type="checkbox"><span class="switch-track"></span></span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="ha-test-result" class="inline-result hidden" role="status"></div>
+
+              <div class="form-actions">
+                <button type="button" id="ha-test-btn" class="btn">Verbindung testen</button>
+                <button type="button" id="ha-reset-btn" class="btn btn-ghost">Verwerfen</button>
+                <button type="submit" id="ha-save-btn" class="btn btn-primary">Speichern</button>
+              </div>
+              <p class="hint">Der Test verwendet die Werte aus den Feldern (ein leerer Token nutzt den gespeicherten). Gespeichert wird erst mit „Speichern“.</p>
+            </form>
+
+            <div class="stack">
+              <section class="card" aria-labelledby="ha-status-title">
+                <div class="card-head">
+                  <div>
+                    <h2 id="ha-status-title">Status</h2>
+                    <p class="card-sub">Aktueller Stand der Anbindung.</p>
+                  </div>
+                </div>
+                <div id="ha-status-box" class="status-box"></div>
+                <dl class="meta-list field-gap">
+                  <div class="meta-row"><dt>Zugriffsart</dt><dd id="ha-access-mode">Nur lesend</dd></div>
+                  <div class="meta-row"><dt>Steuerungsbefehle</dt><dd id="ha-control-mode">Nicht Teil dieser Oberfläche</dd></div>
+                  <div class="meta-row"><dt>Datenhaltung</dt><dd>Lokal auf deinem Mac</dd></div>
+                </dl>
+              </section>
+              <section class="card" aria-labelledby="ha-privacy-title">
+                <div class="card-head compact">
+                  <div>
+                    <h2 id="ha-privacy-title">Gut zu wissen</h2>
+                  </div>
+                </div>
+                <ul class="info-list">
+                  <li>Home Assistant bleibt vollständig optional; ohne Aktivierung entsteht keine Verbindung.</li>
+                  <li>Der Token wird auf dem Server gespeichert und hier niemals im Klartext angezeigt.</li>
+                  <li>Mateo liest Zustände ausgewählter Entitätsarten wie Sensoren, Klima, Wetter, Licht oder Personen.</li>
+                  <li>Ohne aktivierte Gerätesteuerung bleiben Automationen, Skripte und Geräte unangetastet. Auch mit Freigabe wird nie ohne ausdrückliche Bestätigung geschaltet.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <section class="card entities-card" aria-labelledby="ha-entities-title">
+            <div class="card-head row">
+              <div>
+                <h2 id="ha-entities-title">Entitäten</h2>
+                <p class="card-sub" id="ha-entity-count">–</p>
+              </div>
+              <div class="search-wrap">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="ha-entity-search" class="input search-input" type="search" placeholder="Entitäten filtern …" autocomplete="off" aria-label="Entitäten filtern">
+              </div>
+            </div>
+            <div id="ha-entities" class="entities-list"></div>
+          </section>
+        </section>
+
+        <!-- ============================== Geräte & Sicherheit ============================== -->
+        <section id="view-devices" class="view" data-view="devices" hidden>
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Vertrauen &amp; Zugriff</p>
+              <h1>Geräte &amp; Sicherheit</h1>
+              <p class="page-sub">TLS-Zertifikate, Pairing und verbundene Geräte verwalten. Alles bleibt in deinem lokalen Netz.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" id="dev-refresh-btn" class="btn btn-ghost">Aktualisieren</button>
+            </div>
+          </header>
+
+          <div class="tls-grid">
+            <section class="card" id="tls-details" aria-labelledby="tls-title"></section>
+            <section class="card" id="tls-ca" aria-labelledby="tls-ca-title"></section>
+          </div>
+
+          <div class="pairing-admin-grid">
+            <section class="card" id="dev-pairing" aria-labelledby="dev-pairing-title"></section>
+            <section class="card admin-token-card" aria-labelledby="admin-token-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="admin-token-title">Admin-Schlüssel</h2>
+                  <p class="card-sub">Zugang zu dieser Oberfläche.</p>
+                </div>
+                <span class="badge amber">Geschützt</span>
+              </div>
+              <div class="token-note">
+                <div class="token-icon" aria-hidden="true">🔒</div>
+                <p>Der Admin-Schlüssel liegt ausschließlich auf dem Server in <code>data/secrets.json</code> im Feld <code>admin_token</code>. Er wird hier niemals angezeigt und nicht an Dritte gesendet.</p>
+              </div>
+              <ul class="info-list">
+                <li>Die Mac-App übergibt den Schlüssel beim Öffnen einmalig über den URL-Hash und entfernt ihn danach aus der Adresszeile.</li>
+                <li>Bei ungültigem oder fehlendem Schlüssel werden keine Admin-Daten geladen.</li>
+                <li>Teile den Schlüssel nicht in Chats oder Screenshots.</li>
+              </ul>
+            </section>
+          </div>
+
+          <section class="card guides-card" aria-labelledby="guides-title">
+            <div class="card-head">
+              <div>
+                <h2 id="guides-title">CA-Zertifikat installieren</h2>
+                <p class="card-sub">Damit iPhone, iPad oder Android dem lokalen HTTPS-Server vertrauen, muss das CA-Zertifikat einmalig installiert und als vertrauenswürdig eingestuft werden.</p>
+              </div>
+              <a class="btn btn-primary" href="/ca.crt" download="visible-ai-ca.crt">CA-Zertifikat herunterladen</a>
+            </div>
+            <div class="guides-grid">
+              <div class="guide-block">
+                <div class="guide-head"><span class="guide-os">iOS / iPadOS</span><h3>iPhone &amp; iPad</h3></div>
+                <ol class="steps-list">
+                  <li>Öffne die Server-Adresse in <strong>Safari</strong> und lade <code>/ca.crt</code> herunter. Erlaube das Laden des Konfigurationsprofils.</li>
+                  <li>Öffne <strong>Einstellungen → Allgemein → VPN &amp; Geräteverwaltung</strong> und installiere das Profil „Visible AI Local CA“.</li>
+                  <li>Aktiviere unter <strong>Einstellungen → Allgemein → Info → Zertifikatssignatur</strong> die vollständige Vertrauensstellung für „Visible AI Local CA“.</li>
+                  <li>Öffne die Admin- oder Companion-Seite erneut in Safari und wähle <strong>Teilen → Zum Home-Bildschirm</strong>, um die PWA zu installieren.</li>
+                </ol>
+              </div>
+              <div class="guide-block">
+                <div class="guide-head"><span class="guide-os">Android</span><h3>Android</h3></div>
+                <ol class="steps-list">
+                  <li>Lade das CA-Zertifikat über den Link oben oder <code>/ca.crt</code> herunter und speichere die Datei auf dem Gerät.</li>
+                  <li>Öffne <strong>Einstellungen → Sicherheit → Verschlüsselung &amp; Anmeldedaten → Zertifikat installieren → CA-Zertifikat</strong> (Bezeichnungen können je nach Hersteller leicht abweichen).</li>
+                  <li>Wähle die heruntergeladene Datei aus und bestätige die Installation.</li>
+                  <li>Öffne die Server-Adresse in Chrome und wähle <strong>Menü → App installieren</strong> bzw. <strong>Zum Home-Bildschirm hinzufügen</strong>.</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <section class="card devices-card" aria-labelledby="devices-title">
+            <div class="card-head row">
+              <div>
+                <h2 id="devices-title">Geräte</h2>
+                <p class="card-sub" id="device-count">–</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="device-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Plattform</th>
+                    <th>Modus</th>
+                    <th>Status</th>
+                    <th>Zuletzt gesehen</th>
+                    <th class="th-actions">Aktionen</th>
+                  </tr>
+                </thead>
+                <tbody id="device-table-body"></tbody>
+              </table>
+            </div>
+            <div id="device-empty" class="empty-state hidden"></div>
+          </section>
+        </section>
+
+        <!-- ============================== Teststudio ============================== -->
+        <section id="view-studio" class="view" data-view="studio" hidden>
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Live ausprobieren</p>
+              <h1>Teststudio</h1>
+              <p class="page-sub">Sprich direkt mit Mateo – über Text, mit echter Stimme, Emotionen und Spanischlehrer. Der Verlauf wird im aktiven Gespräch gespeichert.</p>
+            </div>
+          </header>
+
+          <div class="studio-layout">
+            <section class="card studio-card" aria-label="Teststudio Chat">
+              <div class="studio-head">
+                <div class="studio-identity">
+                  <div class="studio-avatar">
+                    <img id="studio-avatar" alt="Avatar des Companions" width="56" height="56">
+                    <span class="avatar-fallback" aria-hidden="true">M</span>
+                  </div>
+                  <div>
+                    <h2 id="studio-name">Mateo</h2>
+                    <p class="card-sub" id="studio-sub">Testverbindung als Gerät</p>
+                  </div>
+                </div>
+                <button type="button" id="studio-reconnect" class="btn btn-ghost btn-sm">Neu verbinden</button>
+              </div>
+
+              <div id="studio-chips" class="chip-row studio-chips"></div>
+              <div id="studio-lesson-banner" class="lesson-banner hidden" role="status"></div>
+
+              <div id="studio-chat" class="studio-chat" aria-live="polite"></div>
+
+              <div id="studio-audio-bar" class="audio-bar hidden">
+                <div class="audio-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                <span id="studio-audio-label" class="audio-label">Mateo spricht …</span>
+                <button type="button" id="studio-resume-audio" class="btn btn-primary btn-sm hidden">Wiedergabe fortsetzen</button>
+              </div>
+
+              <div class="studio-composer">
+                <label class="sr-only" for="studio-input">Nachricht an Mateo</label>
+                <textarea id="studio-input" class="input studio-input" rows="2" maxlength="2400" placeholder="Schreibe eine Nachricht an Mateo … (Enter senden, Umschalt+Enter für neue Zeile)"></textarea>
+                <div class="composer-row">
+                  <div class="composer-tools">
+                    <button type="button" id="studio-spanish-btn" class="btn btn-ghost btn-sm">Spanisch üben</button>
+                    <button type="button" id="studio-wake-btn" class="btn btn-ghost btn-sm">Wake Word testen (simulieren)</button>
+                    <button type="button" id="studio-interrupt-btn" class="btn btn-ghost btn-sm">Unterbrechen</button>
+                  </div>
+                  <span class="composer-hint">Test läuft im aktiven Gespräch. Ein neues Gespräch startest du im Bereich <button type="button" class="link-btn" data-nav="conversations">Gespräche</button>.</span>
+                  <button type="button" id="studio-send-btn" class="btn btn-primary">Senden</button>
+                </div>
+              </div>
+            </section>
+
+            <aside class="card studio-feed-card" aria-labelledby="studio-feed-title">
+              <div class="card-head row compact">
+                <div>
+                  <h2 id="studio-feed-title">Live-Ereignisse</h2>
+                  <p class="card-sub">Was gerade im System passiert.</p>
+                </div>
+                <span id="studio-feed-status" class="badge"><span class="status-dot"></span>Live</span>
+              </div>
+              <div id="studio-feed" class="live-feed" aria-live="polite"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============================== Protokolle ============================== -->
+        <section id="view-logs" class="view" data-view="logs" hidden>
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">Nachvollziehbar</p>
+              <h1>Protokolle</h1>
+              <p class="page-sub">Die letzten Ereignisse des Servers – Pairing, Geräte, Konfiguration, Erinnerungen und Fehler.</p>
+            </div>
+            <div class="page-actions">
+              <label class="switch switch-labeled" for="logs-auto">
+                <span class="switch-text">Auto-Aktualisierung</span>
+                <input id="logs-auto" type="checkbox" checked>
+                <span class="switch-track"></span>
+              </label>
+              <button type="button" id="logs-refresh-btn" class="btn btn-primary">Aktualisieren</button>
+            </div>
+          </header>
+
+          <section class="card logs-card" aria-label="Ereignisprotokoll">
+            <div class="logs-toolbar">
+              <div class="search-wrap grow">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="logs-search" class="input search-input" type="search" placeholder="Ereignisse oder Details durchsuchen …" autocomplete="off" aria-label="Protokolle durchsuchen">
+              </div>
+              <select id="logs-kind" class="input logs-kind-select" aria-label="Nach Ereignisart filtern">
+                <option value="">Alle Ereignisarten</option>
+              </select>
+              <span id="logs-meta" class="muted small"></span>
+            </div>
+            <div id="logs-list" class="logs-list" aria-live="polite"></div>
+          </section>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+</body>
+</html>

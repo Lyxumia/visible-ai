@@ -1,0 +1,3735 @@
+/* Visible AI – Mateo Mobile PWA (Vanilla JS, ES2017-kompatibel, keine Build-Tools)
+ *
+ * Aufbau:
+ *   1. Helfer, Plattform, Storage
+ *   2. Zustand & Einstellungen
+ *   3. DOM-Referenzen & UI-Bausteine (Toasts, Overlays, Sheets, Fokus)
+ *   4. AudioContext & Unlock
+ *   5. WebSocket-Verbindung (Reconnect/Backoff, Ping/Heartbeat, Protokoll-Handler)
+ *   6. Wiedergabe: WebAudio-Scheduler (Client-Modus) + Server-Video (sequenziell)
+ *   7. Rig, Bühne, Perspektiven, Szenen
+ *   8. Spracheingabe: geteilter Mikrofon-Stream (Wake-Streaming + VAD + Aufnahme)
+ *   9. Sprachmodi: passiv (Wake) / aktiv (VAD) / Arbeitsmodus
+ *  10. Kamera, Wake Lock, Vollbild, Service Worker
+ *  11. Profile, Privatmodus, Benachrichtigungen, Settings, Chat
+ *  12. Pairing, Config, Logout, Boot
+ *
+ * Hinweis: Bewusst kein optional chaining, kein nullish coalescing, keine class fields.
+ */
+(function () {
+  'use strict';
+
+  /* =====================================================================
+   * 1. Helfer, Plattform, Storage
+   * ===================================================================== */
+  function $(id) { return document.getElementById(id); }
+  function on(el, ev, fn, opt) { if (el) el.addEventListener(ev, fn, opt || false); }
+  function hasClass(el, c) { return !!(el && (' ' + el.className + ' ').indexOf(' ' + c + ' ') > -1); }
+  function addClass(el, c) { if (el && !hasClass(el, c)) el.className = (el.className ? el.className + ' ' : '') + c; }
+  function removeClass(el, c) { if (el) el.className = (' ' + el.className + ' ').replace(' ' + c + ' ', ' ').replace(/^\s+|\s+$/g, ''); }
+  function toggleClass(el, c, flag) { if (flag) addClass(el, c); else removeClass(el, c); }
+  function setText(el, t) { if (el && el.textContent !== t) el.textContent = t; }
+  function setAttr(el, name, val) { if (el && el.getAttribute(name) !== val) el.setAttribute(name, val); }
+  function show(el, flag) { if (!el) return; if (flag) el.removeAttribute('hidden'); else el.setAttribute('hidden', ''); }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function nowMs() { return Date.now(); }
+  function nowSec() { return Math.floor(Date.now() / 1000); }
+  function perfSec() { return (window.performance && window.performance.now) ? window.performance.now() / 1000 : Date.now() / 1000; }
+  function logErr(where, err) { try { if (window.console && console.warn) console.warn('[Mateo] ' + where, err || ''); } catch (e) {} }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+  function storeGet(key, fb) {
+    try { var v = window.localStorage.getItem(key); return v === null ? fb : v; } catch (e) { return fb; }
+  }
+  function storeSet(key, val) { try { window.localStorage.setItem(key, String(val)); } catch (e) {} }
+  function storeDel(key) { try { window.localStorage.removeItem(key); } catch (e) {} }
+  function storeGetJSON(key, fb) {
+    try { var raw = window.localStorage.getItem(key); if (!raw) return fb; var val = JSON.parse(raw); return (val && typeof val === 'object') ? val : fb; } catch (e) { return fb; }
+  }
+  function storeSetJSON(key, val) { try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+
+  function escapeReg(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  var UA = navigator.userAgent || '';
+  var IS_IPAD = /iPad/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var IS_IPHONE = /iPhone|iPod/.test(UA);
+  var IS_IOS = IS_IPAD || IS_IPHONE;
+  var IS_ANDROID = /Android/i.test(UA);
+  var IS_STANDALONE = (navigator.standalone === true) || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  var MEM_GB = (typeof navigator.deviceMemory === 'number') ? navigator.deviceMemory : undefined;
+  var LOW_POWER = IS_IOS || (MEM_GB !== undefined && MEM_GB <= 4);
+  var PLATFORM_NAME = IS_IPAD ? 'ipad-ios' : (IS_IPHONE ? 'iphone-ios' : (IS_ANDROID ? 'android' : (/Mac/i.test(UA) ? 'macos' : (/Win/i.test(UA) ? 'windows' : 'linux'))));
+  var IS_SECURE = (window.isSecureContext !== false);
+
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var TOKEN_KEY = 'visible_device_token';
+  var NAME_KEY = 'visible_device_name';
+  var SETTINGS_KEY = 'visible_settings_v1';
+  var PROFILE_KEY = 'visible_profile';
+  var CLIENT_VERSION = '1.0.0';
+
+  var OUTPUT_MODES = ['auto', 'client', 'server'];
+  var SCENE_PERSPECTIVES = ['upper', 'seated', 'standing', 'leaning', 'side'];
+  var LOOK_PERSPECTIVES = ['shirtless', 'boxers', 'swim', 'sleep', 'artistic'];
+  var ALL_PERSPECTIVES = SCENE_PERSPECTIVES.concat(LOOK_PERSPECTIVES);
+  var DISPLAY_MODES = ['auto', 'face', 'upper', 'seated', 'standing', 'leaning', 'side'];
+  var DEFAULT_WARDROBE = [
+    { id: 'freizeit', name: 'Standard', description: 'Weißes Muskelshirt & kurze Sommershorts', image: '/static/avatar/outfits/freizeit.jpg', available: true, private_only: false, display: 'standing' },
+    { id: 'shirtless', name: 'Oberkörperfrei', description: 'Ohne Shirt, sommerliche Shorts', image: '/static/avatar/outfits/shirtless.jpg', available: true, private_only: true, display: 'shirtless' },
+    { id: 'boxers', name: 'Boxershorts', description: 'Körperbetonte Boxershorts', image: '/static/avatar/outfits/boxers.jpg', available: true, private_only: true, display: 'boxers' },
+    { id: 'swim', name: 'Badehose', description: 'Sommerliche Badehose', image: '/static/avatar/outfits/swim.jpg', available: true, private_only: true, display: 'swim' },
+    { id: 'sleep', name: 'Schlafbekleidung', description: 'Bequeme Leinen-Schlafkleidung', image: '/static/avatar/outfits/sleep.jpg', available: true, private_only: false, display: 'sleep' },
+    { id: 'artistic', name: 'Aktstudie', description: 'Ästhetische Aktdarstellung, Intimbereich verdeckt', image: '/static/avatar/outfits/artistic.jpg', available: true, private_only: true, display: 'artistic' }
+  ];
+  var SCENES = ['living', 'sofa', 'balcony', 'kitchen'];
+  var MOODS = ['auto', 'day', 'evening'];
+  var DEFAULT_SETTINGS = {
+    handsFree: false, bargeIn: true, captions: true,
+    micEnabled: true, cameraEnabled: false,
+    outputMode: 'auto', displayMode: 'auto', autoPerspective: true,
+    wakeLock: true, wakeAuto: true, workMode: false,
+    scene: 'living', timeMood: 'auto', outfit: ''
+  };
+  var DEFAULT_MOTION = { tilt: 0.35, sway: 0.30, nod: 0.25, blink_ms: 4200, gaze: 0.30, energy: 0.35, lean: 0.15, smile: 0.45 };
+
+  function defaultDeviceName() {
+    if (IS_IPAD) return 'iPad';
+    if (IS_IPHONE) return 'iPhone';
+    if (IS_ANDROID) return 'Android-Gerät';
+    if (/Mac/i.test(UA)) return 'Mac';
+    return 'Browser';
+  }
+
+  /* =====================================================================
+   * 2. Zustand & Einstellungen
+   * ===================================================================== */
+  var savedSettings = storeGetJSON(SETTINGS_KEY, null);
+  var settings = Object.assign({}, DEFAULT_SETTINGS, savedSettings || {});
+
+  var PRIVATE_LOOK_IDS = ['shirtless', 'boxers', 'swim', 'artistic'];
+  var ALL_OUTFIT_IDS = ['freizeit', 'shirtless', 'boxers', 'swim', 'sleep', 'artistic'];
+
+  function sanitizeSettings() {
+    if (OUTPUT_MODES.indexOf(settings.outputMode) < 0) settings.outputMode = 'auto';
+    if (DISPLAY_MODES.indexOf(settings.displayMode) < 0 && LOOK_PERSPECTIVES.indexOf(settings.displayMode) < 0) settings.displayMode = 'auto';
+    if (SCENES.indexOf(settings.scene) < 0) settings.scene = 'living';
+    if (MOODS.indexOf(settings.timeMood) < 0) settings.timeMood = 'auto';
+    ['handsFree', 'bargeIn', 'captions', 'micEnabled', 'cameraEnabled', 'autoPerspective', 'wakeLock', 'wakeAuto', 'workMode'].forEach(function (k) {
+      settings[k] = !!settings[k];
+    });
+    if (typeof settings.outfit !== 'string') settings.outfit = '';
+    if (settings.outfit && ALL_OUTFIT_IDS.indexOf(settings.outfit) < 0) settings.outfit = 'freizeit';
+    // Freizügige Looks werden nie aus dem Speicher wiederhergestellt – sie erfordern immer den explizit
+    // aktivierten Privatmodus der laufenden Sitzung.
+    if (PRIVATE_LOOK_IDS.indexOf(settings.displayMode) >= 0) {
+      settings.displayMode = 'standing';
+      if (PRIVATE_LOOK_IDS.indexOf(settings.outfit) >= 0) settings.outfit = 'freizeit';
+    }
+    if (PRIVATE_LOOK_IDS.indexOf(settings.outfit) >= 0) settings.outfit = 'freizeit';
+  }
+  sanitizeSettings();
+
+  var State = {
+    token: storeGet(TOKEN_KEY, '') || '',
+    deviceName: storeGet(NAME_KEY, '') || defaultDeviceName(),
+    hadSavedSettings: !!savedSettings,
+    paired: false,
+    configLoaded: false,
+    ws: 'offline',                 // offline | connecting | online | reconnecting
+    ready: false,
+    server: { name: 'Mateo', mode: '', modePref: '', state: 'idle', capabilities: {} },
+    personality: { name: 'Mateo', greeting: '', language: 'Deutsch' },
+    sessionState: 'idle',          // idle | thinking | speaking
+    emotion: null,
+    lesson: null, lessonTimer: 0,
+    wake: { enabled: false, words: ['Mateo'], active_window_s: 25, work_mode: false },
+    turn: null,
+    messages: [],
+    latencyMs: null,
+    profile: { id: storeGet(PROFILE_KEY, '') || '', name: '' },
+    profiles: [],
+    isPrivate: false,
+    display: { scene: settings.scene, timeMood: settings.timeMood, outfit: settings.outfit },
+
+    voice: { mode: 'off', activeDeadline: 0, lastActivityAt: 0, override: null, overrideUntil: 0, overrideTimer: 0 },
+    mic: {
+      stream: null, source: null, processor: null, analyser: null, sink: null, analyserBuf: null,
+      granted: false, blocked: false, error: null, acquiring: null, persist: false,
+      captureMode: 'idle', level: 0, smoothLevel: 0
+    },
+    rec: null,
+    transcribing: false,
+    vad: { speechSince: 0, silenceSince: 0, bargeSince: 0, noiseFloor: 0.008, timer: 0 },
+    wakeCooldownUntil: 0,
+    unlocked: false,
+    unlockMode: '',
+    pendingVideoPlay: null,
+    playback: { videoPlaying: false, videoReady: false, startedAt: 0, endedAt: 0 },
+    captions: { user: '', assistant: '' },
+    ui: { settingsOpen: false, chatOpen: false, perm: null, returnFocus: null, confirmLogoutUntil: 0 },
+    wardrobe: DEFAULT_WARDROBE.map(function (x) { return Object.assign({}, x); }),
+    assets: { rigBase: '/static/avatar/mateo.jpg', poster: '/static/avatar/mateo.jpg', seated: null, standing: null, upper: null, leaning: null, side: null, shirtless: null, boxers: null, swim: null, sleep: null, artistic: null, posterSet: false },
+    assetUrls: { mateo: '/static/avatar/mateo.jpg', seated: '/static/avatar/mateo-seated.jpg', standing: '/static/avatar/mateo-standing.jpg', upper: '/static/avatar/mateo-upper.jpg', leaning: '/static/avatar/mateo-leaning.jpg', side: '/static/avatar/mateo-side.jpg', shirtless: '/static/avatar/mateo-shirtless.jpg', boxers: '/static/avatar/mateo-boxers.jpg', swim: '/static/avatar/mateo-swim.jpg', sleep: '/static/avatar/mateo-sleep.jpg', artistic: '/static/avatar/mateo-artistic.jpg' },
+    probeGen: 0, probing: null,
+    probeDone: false,
+    persp: { current: 'face', timer: 0 },
+    camera: { stream: null, active: false, busy: false },
+    wakeLock: { sentinel: null, videoOk: false, videoChecked: false, videoChecking: false },
+    lastAmbient: null,
+    logoutTimer: 0
+  };
+
+  function saveSettings() {
+    sanitizeSettings();
+    State.hadSavedSettings = true;
+    storeSetJSON(SETTINGS_KEY, settings);
+  }
+
+  /* =====================================================================
+   * 3. DOM-Referenzen & UI-Bausteine
+   * ===================================================================== */
+  var els = {};
+  function cacheEls() {
+    ['stage', 'stageAmbient', 'sceneLayer', 'sceneImg', 'hero', 'rig', 'posterImg', 'serverVideo', 'wakeFlash',
+      'brandName', 'statusPill', 'statusText', 'voiceMeter', 'emotionChip', 'emotionEmoji', 'emotionLabel', 'modeChip',
+      'privateBadge', 'cameraPip', 'cameraVideo', 'cameraClose', 'snapBtn', 'bottomStack', 'lessonChip', 'lessonText',
+      'captions', 'capUser', 'capAssistant', 'controls', 'btnChat', 'btnSpanish', 'btnMic', 'micIconIdle', 'micIconRec',
+      'micSpinner', 'btnInterrupt', 'btnSettings', 'btnFullscreen', 'fsIconExpand', 'fsIconCompress', 'srStatus',
+      'pairingOverlay', 'pairStatus', 'pairStatusText', 'pairForm', 'pairCode', 'pairName', 'pairError', 'pairSubmit',
+      'unlockOverlay', 'unlockTitle', 'unlockNote', 'unlockBtn', 'permSheet', 'permIconUse', 'permTitle', 'permBody',
+      'permCancel', 'permOk', 'settingsBackdrop', 'settingsSheet', 'settingsClose', 'profileChips', 'btnNotifPerm',
+      'notifStatus', 'modeSeg', 'modeHint', 'displayOpts', 'wardrobeOpts', 'wardrobeHint', 'sceneLabel', 'moodLabel', 'openChatBtn', 'btnFullscreen2',
+      'stConn', 'stMode', 'stWake', 'stPersp', 'stEmotion', 'stLatency', 'stDevice', 'btnLogout', 'chatBackdrop',
+      'chatPanel', 'chatClose', 'chatLog', 'chatSpanish', 'chatForm', 'chatInput', 'chatSend', 'toast', 'wakeVideo',
+      'wakeNotice', 'wakeNoticeDot', 'wakeWords', 'wakeHint'].forEach(function (id) { els[id] = $(id); });
+    State.meterBars = els.voiceMeter ? els.voiceMeter.getElementsByTagName('i') : [];
+  }
+
+  /* Toasts / freundliche Banner-Cards */
+  function showToast(text, opts) {
+    if (!text || !els.toast) return;
+    opts = opts || {};
+    var item = document.createElement('div');
+    item.className = 'toast-item' + (opts.kind ? ' toast-' + opts.kind : '');
+    if (opts.title) {
+      var t = document.createElement('strong');
+      t.className = 'toast-title';
+      t.textContent = opts.title;
+      item.appendChild(t);
+    }
+    var b = document.createElement('span');
+    b.textContent = text;
+    item.appendChild(b);
+    els.toast.appendChild(item);
+    while (els.toast.children.length > 2) els.toast.removeChild(els.toast.firstChild);
+    var ms = opts.ms || 3600;
+    setTimeout(function () {
+      addClass(item, 'is-leaving');
+      setTimeout(function () { if (item.parentNode) item.parentNode.removeChild(item); }, 320);
+    }, ms);
+  }
+
+  function writeSr(text) { if (els.srStatus) els.srStatus.textContent = text; }
+
+  function transientStatus(text, ms, announce) {
+    State.voice.override = text;
+    State.voice.overrideUntil = nowMs() + (ms || 2200);
+    if (State.voice.overrideTimer) clearTimeout(State.voice.overrideTimer);
+    State.voice.overrideTimer = setTimeout(function () {
+      State.voice.override = null; State.voice.overrideUntil = 0;
+      updateStatusPill(); renderSettingsStatus();
+    }, (ms || 2200) + 30);
+    if (announce) writeSr(text);
+    updateStatusPill(); renderSettingsStatus();
+  }
+
+  /* Panels (Settings-Sheet, Chat-Slide-over) */
+  function openPanel(panel, backdrop, focusEl) {
+    if (!panel) return;
+    State.ui.returnFocus = document.activeElement;
+    if (backdrop) backdrop.removeAttribute('hidden');
+    panel.removeAttribute('hidden');
+    void panel.offsetWidth;
+    addClass(panel, 'is-open');
+    if (backdrop) addClass(backdrop, 'is-open');
+    if (focusEl) setTimeout(function () { try { focusEl.focus({ preventScroll: true }); } catch (e) { try { focusEl.focus(); } catch (e2) {} } }, 90);
+  }
+  function closePanel(panel, backdrop) {
+    if (!panel) return;
+    removeClass(panel, 'is-open');
+    if (backdrop) removeClass(backdrop, 'is-open');
+    setTimeout(function () {
+      if (!hasClass(panel, 'is-open')) {
+        panel.setAttribute('hidden', '');
+        if (backdrop) backdrop.setAttribute('hidden', '');
+      }
+    }, 430);
+    var rf = State.ui.returnFocus;
+    State.ui.returnFocus = null;
+    if (rf && rf.focus) { try { rf.focus({ preventScroll: true }); } catch (e) { try { rf.focus(); } catch (e2) {} } }
+  }
+
+  function syncPanelClass() {
+    toggleClass(document.body, 'panel-open', !!(State.ui.settingsOpen || State.ui.chatOpen));
+  }
+  function openSettings() {
+    if (State.ui.settingsOpen) return;
+    State.ui.settingsOpen = true;
+    syncPanelClass();
+    renderSettings();
+    openPanel(els.settingsSheet, els.settingsBackdrop, els.settingsClose);
+  }
+  function closeSettings() {
+    if (!State.ui.settingsOpen) return;
+    State.ui.settingsOpen = false;
+    syncPanelClass();
+    closePanel(els.settingsSheet, els.settingsBackdrop);
+  }
+  function openChat() {
+    if (State.ui.chatOpen) return;
+    State.ui.chatOpen = true;
+    syncPanelClass();
+    renderChat(true);
+    openPanel(els.chatPanel, els.chatBackdrop, els.chatInput);
+  }
+  function closeChat() {
+    if (!State.ui.chatOpen) return;
+    State.ui.chatOpen = false;
+    syncPanelClass();
+    closePanel(els.chatPanel, els.chatBackdrop);
+  }
+  function anyOverlayOpen() {
+    if (els.pairingOverlay && !els.pairingOverlay.hasAttribute('hidden')) return true;
+    if (els.unlockOverlay && !els.unlockOverlay.hasAttribute('hidden')) return true;
+    if (els.permSheet && !els.permSheet.hasAttribute('hidden')) return true;
+    if (State.ui.settingsOpen || State.ui.chatOpen) return true;
+    return false;
+  }
+
+  /* Eigener transparenter Berechtigungs-Dialog (Mikrofon / Kamera) */
+  var PERM_COPY = {
+    mic: {
+      icon: '#i-mic', title: 'Mikrofon erlauben', ok: 'Mikrofon aktivieren',
+      body: 'Mateo hört nur zu, wenn du es möchtest: beim Sprechen, im Freisprechen oder – wenn eingeschaltet – auf seinen Namen „Mateo“. Die Sprache wird ausschließlich an deinen Mateo-Server gesendet und dort in Text umgewandelt. Du kannst das Mikrofon jederzeit in den Einstellungen abschalten.'
+    },
+    camera: {
+      icon: '#i-camera', title: 'Kamera erlauben', ok: 'Kamera aktivieren',
+      body: 'Die Kamera bleibt aus, bis du sie einschaltest. Du siehst nur eine kleine Vorschau auf deinem Gerät und entscheidest mit „Foto senden“, ob Mateo ein Bild bekommt. Das Bild wird nur auf deinem Mateo-Server verarbeitet.'
+    }
+  };
+  function askPermission(kind) {
+    return new Promise(function (resolve) {
+      var copy = PERM_COPY[kind] || PERM_COPY.mic;
+      if (State.ui.perm) { try { State.ui.perm.resolve(false); } catch (e) {} State.ui.perm = null; }
+      State.ui.perm = { kind: kind, resolve: resolve };
+      setAttr(els.permIconUse, 'xlink:href', copy.icon);
+      setAttr(els.permIconUse, 'href', copy.icon);
+      setText(els.permTitle, copy.title);
+      setText(els.permBody, copy.body);
+      setText(els.permOk, copy.ok);
+      show(els.permSheet, true);
+      setTimeout(function () { try { els.permCancel.focus(); } catch (e) {} }, 60);
+    });
+  }
+  function resolvePermission(granted) {
+    var p = State.ui.perm;
+    if (!p) return;
+    State.ui.perm = null;
+    show(els.permSheet, false);
+    try { p.resolve(!!granted); } catch (e) {}
+  }
+
+  /* =====================================================================
+   * 4. AudioContext & Unlock
+   * ===================================================================== */
+  var audioCtx = null;
+  var masterGain = null;
+
+  function audioNow() { return audioCtx ? audioCtx.currentTime : 0; }
+
+  function ensureAudioContext() {
+    if (audioCtx) return audioCtx;
+    if (!AC) return null;
+    try { audioCtx = new AC({ latencyHint: 'interactive' }); }
+    catch (e) { try { audioCtx = new AC(); } catch (e2) { audioCtx = null; return null; } }
+    try {
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 1;
+      masterGain.connect(audioCtx.destination);
+      on(audioCtx, 'statechange', onAudioCtxState);
+      audioCtx.onstatechange = onAudioCtxState;
+    } catch (e3) { logErr('audio graph', e3); }
+    return audioCtx;
+  }
+
+  function silentKick(ctx) {
+    try {
+      var len = Math.max(1, Math.floor(ctx.sampleRate * 0.03));
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch (e) {}
+  }
+
+  function primeAudioOnGesture() {
+    var ctx = ensureAudioContext();
+    if (!ctx) return null;
+    if (ctx.state !== 'running') {
+      try { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }
+    silentKick(ctx);
+    return ctx;
+  }
+
+  function unlockAudio() {
+    return new Promise(function (resolve) {
+      var ctx = ensureAudioContext();
+      if (!ctx) { resolve(false); return; }
+      var finish = function () {
+        silentKick(ctx);
+        resolve(ctx.state === 'running');
+      };
+      if (ctx.state === 'running') { finish(); return; }
+      var p = null;
+      try { p = ctx.resume(); } catch (e) { p = null; }
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          setTimeout(function () {
+            if (ctx.state !== 'running') { try { var p2 = ctx.resume(); if (p2 && p2.catch) p2.catch(function () {}); } catch (e) {} }
+            setTimeout(finish, 80);
+          }, 40);
+        }, function () { setTimeout(finish, 120); });
+      } else {
+        setTimeout(finish, 160);
+      }
+    });
+  }
+
+  function ensureAudioRunning() {
+    if (!audioCtx) return;
+    if (audioCtx.state !== 'running') {
+      try { var p = audioCtx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }
+  }
+
+  function onAudioCtxState() {
+    if (!audioCtx) return;
+    if (audioCtx.state === 'running') {
+      if (State.unlocked) {
+        if (State.unlockMode === 'resume' || State.unlockMode === 'video') hideUnlockOverlay();
+        syncVoiceRuntime();
+      }
+    } else if (State.unlocked && State.token && (State.voice.mode === 'passive' || State.voice.mode === 'active' || isTurnActive() || State.playback.videoPlaying)) {
+      showUnlockOverlay('resume');
+      syncCaptureMode();
+    }
+    updateAll();
+  }
+
+  function showUnlockOverlay(mode) {
+    if (!State.token) return;
+    if (els.pairingOverlay && !els.pairingOverlay.hasAttribute('hidden')) return;
+    if (State.unlockMode === 'start' && mode !== 'start') return;
+    if (State.unlockMode === mode && els.unlockOverlay && !els.unlockOverlay.hasAttribute('hidden')) return;
+    State.unlockMode = mode || 'start';
+    if (mode === 'resume') {
+      setText(els.unlockTitle, 'Tippen zum Fortsetzen');
+      setText(els.unlockNote, 'Mateo wartet auf dich. Tippe, um Ton und Mikrofon wieder zu aktivieren.');
+      setText(els.unlockBtn, 'Fortsetzen');
+    } else if (mode === 'video') {
+      setText(els.unlockTitle, 'Tippen, um Mateo zu hören');
+      setText(els.unlockNote, 'Die Wiedergabe wartet auf deine Freigabe.');
+      setText(els.unlockBtn, 'Weiter');
+    } else {
+      setText(els.unlockTitle, 'Tippen, um das Gespräch zu starten');
+      setText(els.unlockNote, 'Aktiviere Audio & Mikrofon für Mateo. Er hört nur zu, wenn du es möchtest – du kannst alles in den Einstellungen abschalten.');
+      setText(els.unlockBtn, 'Gespräch starten');
+    }
+    show(els.unlockOverlay, true);
+  }
+  function hideUnlockOverlay() {
+    State.unlockMode = '';
+    show(els.unlockOverlay, false);
+  }
+
+  function onAudioUnlocked() {
+    State.unlocked = true;
+    hideUnlockOverlay();
+    ensureAudioContext();
+    reconcileVoice('unlock');
+    applyWakeLock();
+    tryPlayWakeVideo();
+    updateAll();
+  }
+
+  function onUnlockTap() {
+    // Direkt im Gesten-Kontext: ggf. wartendes Server-Video starten und Context wecken
+    if (State.pendingVideoPlay) {
+      var f = State.pendingVideoPlay; State.pendingVideoPlay = null;
+      try { f(); } catch (e) {}
+    }
+    setText(els.unlockNote, 'Einen Moment …');
+    unlockAudio().then(function (ok) {
+      if (ok) onAudioUnlocked();
+      else {
+        setText(els.unlockNote, 'Audio konnte nicht gestartet werden. Bitte tippe erneut.');
+        updateAll();
+      }
+    });
+  }
+
+  /* =====================================================================
+   * 5. WebSocket-Verbindung
+   * ===================================================================== */
+  var WS = {
+    sock: null, manual: false, backoffIdx: 0, timer: 0, pingTimer: 0, lastMsgAt: 0,
+    sockReady: false, everOpened: false, generation: 0, offlineEvent: false
+  };
+  var BACKOFF_MS = [800, 1600, 3200, 5000, 8000];
+
+  function wsOpen() { return !!(WS.sock && WS.sock.readyState === 1); }
+  function wsUrl() { return (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws'; }
+  function sockSend(obj) {
+    if (!wsOpen()) return false;
+    try { WS.sock.send(JSON.stringify(obj)); return true; } catch (e) { logErr('ws send', e); return false; }
+  }
+
+  function helloCaps() {
+    var preferServer = IS_IOS || LOW_POWER;
+    if (settings.outputMode === 'auto' && (IS_IOS || LOW_POWER)) preferServer = true;
+    var caps = { prefer_server: !!preferServer, low_power: LOW_POWER };
+    if (MEM_GB !== undefined) caps.memory_gb = MEM_GB;
+    return caps;
+  }
+
+  function sendAuth() {
+    var hello = {
+      name: State.deviceName,
+      platform: PLATFORM_NAME,
+      mode: settings.outputMode,
+      caps: helloCaps()
+    };
+    if (State.profile.id) hello.profile = State.profile.id;
+    sockSend({ type: 'auth', role: 'device', token: State.token, hello: hello });
+  }
+
+  function wsConnect() {
+    if (!State.token) return;
+    if (WS.sock && (WS.sock.readyState === 0 || WS.sock.readyState === 1)) return;
+    if (WS.timer) { clearTimeout(WS.timer); WS.timer = 0; }
+    if (WS.offlineEvent) { setConn('offline'); return; }
+    WS.manual = false;
+    WS.generation++;
+    setConn(WS.backoffIdx > 0 ? 'reconnecting' : 'connecting');
+    var sock;
+    try { sock = new WebSocket(wsUrl()); } catch (e) { wsScheduleReconnect(); return; }
+    WS.sock = sock;
+    WS.sockReady = false;
+    sock.onopen = function () {
+      if (WS.sock !== sock) return;
+      WS.lastMsgAt = Date.now();
+      WS.everOpened = true;
+      sendAuth();
+      startPing();
+    };
+    sock.onmessage = function (ev) {
+      if (WS.sock !== sock) return;
+      WS.lastMsgAt = Date.now();
+      handleMessage(ev.data);
+    };
+    sock.onclose = function (ev) {
+      if (WS.sock !== sock) return;
+      WS.sock = null;
+      stopPing();
+      onSocketClosed(ev || {});
+    };
+    sock.onerror = function () { /* onclose folgt */ };
+  }
+
+  function wsScheduleReconnect() {
+    if (WS.manual || !State.token || WS.offlineEvent) return;
+    if (WS.timer) clearTimeout(WS.timer);
+    var base = BACKOFF_MS[Math.min(WS.backoffIdx, BACKOFF_MS.length - 1)];
+    WS.backoffIdx++;
+    var delay = base + Math.round(Math.random() * 350);
+    WS.timer = setTimeout(function () { WS.timer = 0; wsConnect(); }, delay);
+  }
+
+  function onSocketClosed(ev) {
+    var wasReady = WS.sockReady;
+    WS.sockReady = false;
+    State.ready = false;
+    stopPing();
+    // Laufende Wiedergabe sauber beenden (Server setzt Turn nach Disconnect zurück)
+    if (State.turn || State.playback.videoPlaying) stopPlaybackLocal();
+    State.sessionState = 'idle';
+    if (WS.manual || !State.token) { updateAll(); return; }
+    // Auth-Fehler erkennen (Session abgelaufen / Token ungültig)
+    var code = ev && ev.code;
+    if (code === 4401 || code === 4403 || code === 4001 || code === 4003 || (code === 1008 && !wasReady)) {
+      handleAuthFailure('Deine Sitzung ist abgelaufen. Bitte koppel das Gerät erneut.');
+      return;
+    }
+    if (WS.offlineEvent) { setConn('offline'); return; }
+    setConn('reconnecting');
+    wsScheduleReconnect();
+  }
+
+  function forceReconnect() {
+    var s = WS.sock;
+    if (s) {
+      WS.sock = null;
+      try { s.onopen = null; s.onmessage = null; s.onclose = null; s.onerror = null; s.close(); } catch (e) {}
+    }
+    WS.sockReady = false;
+    State.ready = false;
+    stopPing();
+    if (State.turn || State.playback.videoPlaying) stopPlaybackLocal();
+    State.sessionState = 'idle';
+    if (!State.token || WS.manual) return;
+    if (WS.offlineEvent) { setConn('offline'); return; }
+    setConn('reconnecting');
+    if (!WS.timer) { WS.backoffIdx = 0; wsScheduleReconnect(); }
+  }
+
+  function startPing() {
+    stopPing();
+    WS.pingTimer = setInterval(function () {
+      if (!wsOpen()) return;
+      if (Date.now() - WS.lastMsgAt > 45000) { forceReconnect(); return; }   // Heartbeat-Timeout
+      sockSend({ type: 'ping' });
+    }, 20000);
+  }
+  function stopPing() { if (WS.pingTimer) { clearInterval(WS.pingTimer); WS.pingTimer = 0; } }
+
+  function setConn(state) {
+    if (State.ws === state) return;
+    State.ws = state;
+    updateAll();
+  }
+
+  /* ---- Protokoll-Handler ---- */
+  function handleMessage(raw) {
+    var msg;
+    try { msg = JSON.parse(raw); } catch (e) { return; }
+    if (!msg || typeof msg !== 'object' || !msg.type) return;
+    switch (msg.type) {
+      case 'ready': onReady(msg); break;
+      case 'state': onState(msg); break;
+      case 'lesson': onLesson(msg); break;
+      case 'speak_chunk': onSpeakChunk(msg); break;
+      case 'turn_done': onTurnDone(msg); break;
+      case 'interrupted': onInterrupted(msg); break;
+      case 'memory_added': break;
+      case 'error': onServerError(msg); break;
+      case 'mode': onMode(msg); break;
+      case 'pong': break;
+      case 'wake_detected': onWakeDetected(msg); break;
+      case 'wake_state': break;
+      case 'wake_rejected': break;
+      case 'conversation': break;
+      case 'auth_error': handleAuthFailure('Deine Sitzung ist abgelaufen oder das Gerät wurde widerrufen. Bitte koppel das Gerät erneut.'); break;
+      case 'notification': onNotification(msg); break;
+      case 'profile': onProfile(msg); break;
+      case 'private': onPrivate(msg); break;
+      case 'set_client': onSetClient(msg); break;
+      default: break;
+    }
+  }
+
+  function onReady(msg) {
+    State.ready = true;
+    WS.sockReady = true;
+    WS.backoffIdx = 0;
+    WS.lastMsgAt = Date.now();
+    State.ws = 'online';
+    if (msg.name) setPersonalityName(msg.name);
+    if (msg.greeting) State.personality.greeting = String(msg.greeting);
+    if (msg.mode) State.server.mode = msg.mode;
+    if (msg.mode_pref) {
+      var pref = OUTPUT_MODES.indexOf(msg.mode_pref) >= 0 ? msg.mode_pref : 'auto';
+      State.server.modePref = pref;
+      if (settings.outputMode !== pref) { settings.outputMode = pref; saveSettings(); }
+    }
+    State.server.capabilities = msg.capabilities || {};
+    if (msg.display) State.server.display = msg.display;
+    if (msg.avatar) { State.avatarCfg = msg.avatar; applyAvatarConfig(msg.avatar); }
+    if (msg.emotion) applyEmotion(msg.emotion);
+    if (msg.wake) applyWakeInfo(msg.wake, true);
+    if (msg.client_defaults) applyServerDefaults(msg.client_defaults, true);
+    if (!State.hadSavedSettings && ((msg.wake && msg.wake.work_mode === true) || State.wake.work_mode_default === true)) settings.workMode = true;
+    if (typeof msg.private === 'boolean') { State.isPrivate = msg.private; renderPrivate(); }
+    if (msg.wardrobe) applyWardrobeInfo(msg.wardrobe);
+    if (msg.profiles || msg.profile) applyProfiles(msg.profiles, msg.profile);
+    if (msg.recent && msg.recent.length && State.messages.length === 0) loadHistory(msg.recent);
+    State.sessionState = msg.state || 'idle';
+    if (msg.state === 'idle' && State.turn && State.turn.received === 0) finishTurnQuick(State.turn);
+    // Begrüßung dezent als Untertitel, wenn noch kein Verlauf existiert
+    if (!State.messages.length && State.personality.greeting && !State.captions.assistant) {
+      setAssistantCaption(State.personality.greeting);
+    }
+    writeSr('Verbunden mit Mateo.');
+    updateAll();
+    if (State.voice.mode === 'passive' || State.voice.mode === 'active') { syncVoiceRuntime(); sendWakeState('ready'); }
+    else reconcileVoice('ready');
+  }
+
+  function onState(msg) {
+    if (msg.mode) State.server.mode = msg.mode;
+    if (msg.emotion) applyEmotion(msg.emotion);
+    if (msg.wake) { applyWakeInfo(msg.wake, false); }
+    if (typeof msg.private === 'boolean' && msg.private !== State.isPrivate) { State.isPrivate = msg.private; renderPrivate(); }
+    var st = msg.state;
+    if (st === 'thinking') {
+      State.sessionState = 'thinking';
+      setRigActivity('thinking');
+    } else if (st === 'speaking') {
+      State.sessionState = 'speaking';
+      setRigActivity('speaking');
+    } else if (st === 'idle') {
+      var T = State.turn;
+      if (T && T.active) {
+        // Server ist idle (z. B. nach Fehler, Timeout oder ohne playback_done): Turn sauber abschließen,
+        // sobald die noch laufende Wiedergabe vorbei ist – sonst bliebe der Folgemodus blockiert.
+        T.done = true;
+        if (T.expected == null) T.expected = T.received;
+        checkTurnComplete(T);
+      } else {
+        var wasBusy = State.sessionState !== 'idle';
+        State.sessionState = 'idle';
+        if (wasBusy) onTurnFinished('state_idle');
+      }
+    }
+    updateAll();
+  }
+
+  function applyEmotion(e) {
+    if (!e || !e.id) return;
+    State.emotion = {
+      id: e.id, label: e.label || e.id, emoji: e.emoji || '🙂',
+      motion: Object.assign({}, DEFAULT_MOTION, e.motion || {})
+    };
+    if (rig) rig.setEmotion(State.emotion.motion);
+    renderEmotion();
+  }
+
+  function onLesson(msg) {
+    State.lesson = msg && msg.item ? msg : null;
+    if (State.lessonTimer) { clearTimeout(State.lessonTimer); State.lessonTimer = 0; }
+    if (State.lesson) {
+      State.lessonTimer = setTimeout(function () { State.lesson = null; renderLesson(); }, 90000);
+    }
+    renderLesson();
+  }
+
+  function onServerError(msg) {
+    var code = String(msg.code || '');
+    if (code === 'auth' || code === 'unauthorized' || code === 'invalid_token' || code === 'pairing_required' || code === 'forbidden') {
+      handleAuthFailure('Deine Sitzung ist abgelaufen. Bitte koppel das Gerät erneut.');
+      return;
+    }
+    showToast(msg.message || 'Bei Mateo ist ein Fehler aufgetreten.');
+  }
+
+  function onMode(msg) {
+    if (msg.mode) State.server.mode = msg.mode;
+    if (msg.mode_pref) {
+      State.server.modePref = msg.mode_pref;
+      if (OUTPUT_MODES.indexOf(msg.mode_pref) >= 0 && settings.outputMode !== msg.mode_pref) { settings.outputMode = msg.mode_pref; saveSettings(); }
+    }
+    updateAll();
+  }
+
+  /* =====================================================================
+   * 6. Wiedergabe: Client-Modus (WebAudio) + Server-Video
+   * ===================================================================== */
+  var videoJobSeq = 0;
+
+  function makeTurn(id) {
+    var T = {
+      id: (id === undefined) ? null : id,
+      synthetic: (id === undefined || id === null),
+      active: true, epoch: 0,
+      chain: Promise.resolve(), busyChain: 0,
+      done: false, expected: null, received: 0,
+      lastEnd: 0, sources: [], cancelers: [], texts: [],
+      persisted: false, finished: false, createdAt: nowMs(),
+      videoJob: null, localScheduled: 0, checkTimer: 0, watchdog: 0
+    };
+    return T;
+  }
+
+  function isTurnActive() { return !!(State.turn && State.turn.active); }
+
+  function ensureTurn(turnId) {
+    var T = State.turn;
+    if (T && T.active && (T.id === turnId || (T.synthetic && T.received === 0))) {
+      if (T.synthetic && turnId !== undefined && turnId !== null) { T.id = turnId; T.synthetic = false; }
+      return T;
+    }
+    if (T && T.active) stopPlaybackLocal();
+    T = makeTurn(turnId === undefined ? null : turnId);
+    State.turn = T;
+    if (T.synthetic) {
+      T.watchdog = setTimeout(function () {
+        if (State.turn === T && T.received === 0 && T.busyChain === 0) { T.done = true; T.expected = 0; checkTurnComplete(T); }
+      }, 8000);
+    }
+    return T;
+  }
+
+  function registerCanceler(T, fn) { if (T && fn) T.cancelers.push(fn); }
+  function removeCanceler(T, fn) {
+    if (!T) return;
+    var i = T.cancelers.indexOf(fn);
+    if (i >= 0) T.cancelers.splice(i, 1);
+  }
+
+  function onSpeakChunk(msg) {
+    if (msg.turn_id === undefined || msg.turn_id === null) return;
+    var T = ensureTurn(msg.turn_id);
+    T.received++;
+    if (msg.emotion) applyEmotion(msg.emotion);
+    if (msg.text) T.texts.push(String(msg.text));
+    var kind = (msg.mode === 'server' && msg.video) ? 'video' : 'local';
+    enqueueJob(T, { kind: kind, chunk: msg });
+    if (State.sessionState === 'idle') State.sessionState = 'speaking';
+    clearPreRoll();
+    touchVoiceActivity();
+    setRigActivity('speaking');
+    updateAll();
+  }
+
+  function enqueueJob(T, job) {
+    job.epoch = T.epoch;
+    T.busyChain++;
+    T.chain = T.chain.then(function () {
+      if (State.turn !== T || T.epoch !== job.epoch) return null;
+      return (job.kind === 'video') ? runVideoJob(T, job) : runLocalJob(T, job);
+    }).catch(function (err) {
+      logErr('chunk job', err);
+      return null;
+    }).then(function () {
+      T.busyChain = Math.max(0, T.busyChain - 1);
+      if (State.turn === T) { checkTurnComplete(T); updateStageView(); updateAll(); }
+    });
+  }
+
+  /* ---- Audio-Dekodierung mit Callback/Promise-Kompatibilität (altes Safari) ---- */
+  function decodeAudioCompat(arrayBuffer) {
+    return new Promise(function (resolve, reject) {
+      var ctx = ensureAudioContext();
+      if (!ctx) { reject(new Error('kein AudioContext')); return; }
+      var settled = false;
+      var ok = function (buf) { if (settled) return; settled = true; resolve(buf); };
+      var fail = function (err) { if (settled) return; settled = true; reject(err || new Error('decode')); };
+      var p = null;
+      try { p = ctx.decodeAudioData(arrayBuffer, ok, fail); } catch (e) { fail(e); return; }
+      if (p && typeof p.then === 'function') p.then(ok, fail);
+    });
+  }
+
+  function fetchDecodeAudio(url) {
+    if (!url) return Promise.resolve(null);
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('audio http ' + res.status);
+      return res.arrayBuffer();
+    }).then(function (ab) {
+      return decodeAudioCompat(ab);
+    }).catch(function (err) {
+      logErr('audio chunk', err);
+      showToast('Ein Sprachteil konnte nicht geladen werden.');
+      return null;
+    });
+  }
+
+  function scheduleAtCtx(T, target, fn) {
+    var cancelled = false, timer = 0;
+    var cancel = function () { cancelled = true; if (timer) { clearTimeout(timer); timer = 0; } removeCanceler(T, cancel); };
+    registerCanceler(T, cancel);
+    var check = function () {
+      timer = 0;
+      if (cancelled || State.turn !== T || T.epoch !== 0 && false) return;
+      if (!audioCtx || audioCtx.currentTime >= target - 0.012) {
+        removeCanceler(T, cancel);
+        if (!cancelled && State.turn === T) { try { fn(); } catch (e) { logErr('sched fn', e); } }
+        return;
+      }
+      timer = setTimeout(check, 50);
+    };
+    timer = setTimeout(check, 12);
+  }
+
+  function ctxDelay(T, seconds) {
+    return new Promise(function (resolve) {
+      if (!(seconds > 0.005) || !audioCtx) { resolve(); return; }
+      var target = audioCtx.currentTime + seconds;
+      var done = false, timer = 0;
+      var finish = function () { if (done) return; done = true; if (timer) clearTimeout(timer); removeCanceler(T, cancel); resolve(); };
+      var cancel = function () { finish(); };
+      registerCanceler(T, cancel);
+      var check = function () {
+        if (done) return;
+        if (State.turn !== T || !audioCtx || audioCtx.currentTime >= target - 0.01) { finish(); return; }
+        timer = setTimeout(check, 60);
+      };
+      timer = setTimeout(check, 60);
+    });
+  }
+
+  function base64ToArrayBuffer(b64) {
+    var bin = atob(b64), len = bin.length, bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+
+  /* ---- Lokaler Chunk: sofort holen/dekodieren, in AudioContext-Zeit einplanen ---- */
+  function runLocalJob(T, job) {
+    var msg = job.chunk;
+    if (!msg.audio && !msg.audio_b64) return Promise.resolve(null);
+    var bufPromise;
+    if (msg.audio_b64) {
+      try { bufPromise = decodeAudioCompat(base64ToArrayBuffer(msg.audio_b64)); }
+      catch (e) { logErr('audio inline', e); bufPromise = Promise.resolve(null); }
+      bufPromise = bufPromise.catch(function (err) {
+        logErr('audio inline decode', err);
+        return msg.audio ? fetchDecodeAudio(msg.audio) : null;
+      });
+    } else {
+      bufPromise = fetchDecodeAudio(msg.audio);
+    }
+    return bufPromise.then(function (buffer) {
+      if (!buffer) return null;
+      if (State.turn !== T || T.epoch !== job.epoch || !audioCtx) return null;
+      var ctxNow = audioCtx.currentTime;
+      var startAt = Math.max(ctxNow + 0.05, T.lastEnd || 0);
+      var dur = (buffer.duration && isFinite(buffer.duration)) ? buffer.duration : (Number(msg.duration) || 1);
+      var src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(masterGain || audioCtx.destination);
+      T.sources.push(src);
+      T.lastEnd = startAt + dur;
+      if (!State.playback.startedAt) State.playback.startedAt = nowMs() + Math.max(0, startAt - ctxNow) * 1000;
+      T.localScheduled++;
+      if (rig) rig.addTimeline(msg.timeline || null, startAt, dur, audioNow);
+      src.onended = function () {
+        var idx = T.sources.indexOf(src);
+        if (idx >= 0) T.sources.splice(idx, 1);
+        T.localScheduled = Math.max(0, T.localScheduled - 1);
+        if (State.turn === T) { updateStageView(); updateAll(); }
+      };
+      scheduleAtCtx(T, startAt, function () {
+        if (State.turn !== T) return;
+        T.currentChunk = msg;
+        if (msg.text) setAssistantCaption(msg.text);
+        updateStageView(); updateAll();
+      });
+      try { src.start(startAt); } catch (e) { try { src.start(0); } catch (e2) { logErr('start source', e2); } }
+      updateStageView();
+      return null;
+    });
+  }
+
+  /* ---- Server-Video-Chunk: sequenziell, Audio ist im MP4 ---- */
+  function runVideoJob(T, job) {
+    var wait = (T.lastEnd || 0) - audioNow();
+    var pre = wait > 0.02 ? ctxDelay(T, wait) : Promise.resolve();
+    return pre.then(function () {
+      if (State.turn !== T || T.epoch !== job.epoch) return null;
+      return playVideoChunk(T, job);
+    });
+  }
+
+  function playVideoChunk(T, job) {
+    return new Promise(function (resolve) {
+      var msg = job.chunk;
+      var el = els.serverVideo;
+      var finished = false, safety = 0, jobId = ++videoJobSeq;
+      function cleanup() {
+        el.removeEventListener('ended', onEnded);
+        el.removeEventListener('error', onError);
+        if (safety) { clearTimeout(safety); safety = 0; }
+        removeCanceler(T, cancel);
+      }
+      function finish(cancelled) {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        if (T.videoJob && T.videoJob.id === jobId) T.videoJob = null;
+        if (!cancelled) {
+          try { el.pause(); } catch (e) {}
+          try { el.removeAttribute('src'); el.load(); } catch (e) {}
+        }
+        State.playback.videoPlaying = false;
+        State.playback.videoReady = false;
+        State.playback.startedAt = 0;
+        State.playback.endedAt = nowMs();
+        if (State.turn === T) { updateStageView(); updateAll(); }
+        resolve();
+      }
+      function onEnded() { finish(false); }
+      function onError() {
+        if (finished) return;
+        showToast('Die Videowiedergabe ist fehlgeschlagen.');
+        finish(false);
+      }
+      function cancel() { try { el.pause(); } catch (e) {} finish(true); }
+      T.videoJob = { id: jobId, cancel: cancel };
+      registerCanceler(T, cancel);
+      el.addEventListener('ended', onEnded);
+      el.addEventListener('error', onError);
+      State.playback.videoPlaying = true;
+      State.playback.videoReady = false;
+      State.playback.startedAt = nowMs();
+      setAssistantCaption(msg.text || '');
+      try { el.muted = false; el.volume = 1; } catch (e) {}
+      try { el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', ''); } catch (e) {}
+      el.src = msg.video;
+      updateStageView();
+      updateAll();
+      var onPlayBlocked = function () {
+        State.pendingVideoPlay = function () { State.pendingVideoPlay = null; tryPlay(true); };
+        showUnlockOverlay('video');
+      };
+      var tryPlay = function (isRetry) {
+        if (finished) return;
+        var p = null;
+        try { p = el.play(); } catch (e) { p = null; if (!isRetry) onPlayBlocked(); }
+        if (p && typeof p.then === 'function') {
+          p.then(function () {
+            if (finished) return;
+            State.playback.videoReady = true;
+            updateStageView();
+          }, function () {
+            if (finished) return;
+            if (!isRetry) onPlayBlocked();
+            else { showToast('Video konnte nicht gestartet werden.'); finish(false); }
+          });
+        } else if (!p) {
+          State.playback.videoReady = true;
+          updateStageView();
+        }
+      };
+      tryPlay(false);
+      var limit = Math.max(6, (Number(msg.duration) || 3) + 10);
+      safety = setTimeout(function () {
+        if (finished) return;
+        showToast('Wiedergabe dauert zu lange – es geht weiter.');
+        finish(false);
+      }, limit * 1000);
+    });
+  }
+
+  function checkTurnComplete(T) {
+    if (!T || State.turn !== T || T.finished) return;
+    if (!T.done) {
+      // Sicherheitsnetz: turn_done fehlt, Audio ist längst vorbei
+      if (T.lastEnd > 0 && !T.videoJob && T.busyChain === 0 && audioCtx && audioCtx.currentTime > T.lastEnd + 15) {
+        T.done = true; if (T.expected == null) T.expected = T.received;
+      } else { return; }
+    }
+    if (T.expected != null && T.received < T.expected) return;
+    if (T.busyChain > 0 || T.videoJob) return;
+    var remaining = (T.lastEnd || 0) - audioNow();
+    if (remaining > 0.03) {
+      if (T.checkTimer) clearTimeout(T.checkTimer);
+      T.checkTimer = setTimeout(function () { T.checkTimer = 0; checkTurnComplete(T); }, Math.min(220, Math.max(40, remaining * 1000)));
+      return;
+    }
+    finishTurn(T);
+  }
+
+  function finishTurn(T) {
+    if (!T || State.turn !== T || T.finished) return;
+    T.finished = true;
+    if (T.checkTimer) { clearTimeout(T.checkTimer); T.checkTimer = 0; }
+    if (T.watchdog) { clearTimeout(T.watchdog); T.watchdog = 0; }
+    persistAssistant(T);
+    State.turn = null;
+    if (rig) { rig.clearTimelines(); }
+    State.playback.videoPlaying = false;
+    State.playback.videoReady = false;
+    State.playback.startedAt = 0;
+    State.playback.endedAt = nowMs();
+    clearPreRoll();
+    touchVoiceActivity();
+    if (!T.synthetic && T.id !== null && T.id !== undefined) sockSend({ type: 'playback_done', turn_id: T.id });
+    State.sessionState = 'idle';
+    onTurnFinished('turn_done');
+    updateStageView();
+  }
+
+  function finishTurnQuick(T) {
+    if (!T || State.turn !== T) return;
+    T.received = 0;
+    T.done = true;
+    if (T.expected == null) T.expected = 0;
+    if (!T.synthetic) sockSend({ type: 'playback_done', turn_id: T.id });
+    State.turn = null;
+    if (rig) rig.clearTimelines();
+    clearPreRoll();
+    State.sessionState = 'idle';
+    onTurnFinished('empty_turn');
+    updateStageView();
+  }
+
+  function persistAssistant(T) {
+    if (!T || T.persisted) return;
+    T.persisted = true;
+    var text = (T.texts || []).join(' ').replace(/\s+/g, ' ').trim();
+    if (!text) return;
+    pushMessage('assistant', text, nowSec());
+    if (!State.captions.assistant) setAssistantCaption(text);
+  }
+
+  /** Stoppt die lokale Wiedergabe sofort (Barge-in, interrupt, Disconnect). Sendet selbst kein interrupt. */
+  function stopPlaybackLocal() {
+    var T = State.turn;
+    if (T) {
+      T.epoch++;
+      T.finished = true;
+      if (T.checkTimer) { clearTimeout(T.checkTimer); T.checkTimer = 0; }
+      if (T.watchdog) { clearTimeout(T.watchdog); T.watchdog = 0; }
+      var sources = T.sources.slice();
+      T.sources = [];
+      for (var i = 0; i < sources.length; i++) {
+        try { sources[i].onended = null; sources[i].stop(0); } catch (e) {}
+        try { sources[i].disconnect(); } catch (e) {}
+      }
+      var cancelers = T.cancelers.slice();
+      T.cancelers = [];
+      for (var j = 0; j < cancelers.length; j++) { try { cancelers[j](); } catch (e) {} }
+      if (T.videoJob) { var vj = T.videoJob; T.videoJob = null; try { vj.cancel(); } catch (e) {} }
+      persistAssistant(T);
+      State.turn = null;
+    }
+    State.pendingVideoPlay = null;
+    var el = els.serverVideo;
+    State.playback.videoPlaying = false;
+    State.playback.videoReady = false;
+    State.playback.startedAt = 0;
+    State.playback.endedAt = nowMs();
+    if (el) { try { el.pause(); } catch (e) {} try { el.removeAttribute('src'); el.load(); } catch (e) {} }
+    if (rig) rig.clearTimelines();
+    clearPreRoll();
+    updateStageView();
+  }
+
+  function onInterrupted() {
+    stopPlaybackLocal();
+    State.sessionState = 'idle';
+    afterInterruptSettled();
+    updateAll();
+  }
+
+  function afterInterruptSettled() {
+    if (State.voice.mode === 'active' && !State.rec && !State.transcribing) {
+      if (continuousListening()) resetTurnDeadline();
+    } else if (State.voice.mode === 'passive') {
+      State.wakeCooldownUntil = nowMs() + 1200;
+      setTimeout(function () { syncCaptureMode(); updateAll(); }, 1260);
+    }
+    syncCaptureMode();
+    updateAll();
+  }
+
+  function onTurnDone(msg) {
+    var T = State.turn;
+    if (!T || T.id !== msg.turn_id) {
+      if (T && T.active) {
+        // turn_done für einen alten/fremden Turn: quittieren, aktuellen Turn nicht anfassen
+        if (!T.synthetic && msg.turn_id !== null && msg.turn_id !== undefined && T.id !== msg.turn_id) {
+          sockSend({ type: 'playback_done', turn_id: msg.turn_id });
+        }
+        return;
+      }
+      if (msg.turn_id !== null && msg.turn_id !== undefined) sockSend({ type: 'playback_done', turn_id: msg.turn_id });
+      State.sessionState = 'idle';
+      onTurnFinished('turn_done_empty');
+      return;
+    }
+    T.done = true;
+    T.expected = (typeof msg.chunks === 'number') ? msg.chunks : T.received;
+    if (typeof msg.latency_ms === 'number') State.latencyMs = msg.latency_ms;
+    persistAssistant(T);
+    checkTurnComplete(T);
+    updateAll();
+  }
+
+  /* Wird aufgerufen, wenn ein Turn vollständig abgespielt/beendet ist (oder Server idle meldet). */
+  function onTurnFinished(reason) {
+    State.sessionState = 'idle';
+    clearPreRoll();
+    touchVoiceActivity();
+    setRigActivity(State.voice.mode === 'active' ? 'listening' : 'idle');
+    if (State.voice.mode === 'active') {
+      if (continuousListening()) {
+        State.voice.activeDeadline = nowMs() + activeWindowMs();
+      } else {
+        State.voice.mode = 'off';
+        State.voice.activeDeadline = 0;
+        sendWakeState('idle_' + (reason || ''));
+      }
+    } else if (State.voice.mode === 'passive') {
+      State.wakeCooldownUntil = nowMs() + 1200;   // 1,2 s Cooldown vor erneutem Passiv-Wake-Streaming
+      setTimeout(function () { syncCaptureMode(); updateAll(); }, 1260);
+    }
+    syncCaptureMode();
+    updateStageView();
+    updateAll();
+  }
+
+  /* =====================================================================
+   * 7. Rig, Bühne, Perspektiven, Szenen
+   * ===================================================================== */
+  var rig = null;
+  var rigReady = false;
+
+  function setRigActivity(a) { if (rig && rig.setActivity) { try { rig.setActivity(a); } catch (e) {} } }
+
+  function atlasUrlFor(p) {
+    return (p === 'face') ? '/static/rig/atlas.json' : ('/static/rig/' + p + '/atlas.json');
+  }
+
+  function buildRig() {
+    if (!window.AvatarRig || !els.rig) return;
+    rig = new window.AvatarRig(els.rig, { lowPower: LOW_POWER });
+    rig.setEmotion(DEFAULT_MOTION);
+    rig.setDetail(1);
+    rig.load('/static/rig/atlas.json').then(function (info) {
+      rigReady = true;
+      if (info && info.baseUrl) State.assets.rigBase = info.baseUrl;
+      if (!State.probeDone || !State.assets.posterSet) {
+        State.assets.poster = State.assets.posterSet ? State.assets.poster : State.assets.rigBase;
+      }
+      // Falls beim Start bereits eine Szenen-Perspektive aktiv ist, deren Vollbild-Atlas laden.
+      var curPersp = State.persp.current;
+      if (curPersp && curPersp !== 'face') rig.setPerspective(curPersp, atlasUrlFor(curPersp));
+      // Weitere Perspektiven im Hintergrund vorladen, damit der Wechsel ohne Warten blendet.
+      SCENE_PERSPECTIVES.forEach(function (pp) {
+        if (pp !== curPersp && typeof rig.prefetch === 'function') rig.prefetch(pp, atlasUrlFor(pp));
+      });
+      applyPoster();
+      applyScene();
+      updateStageView();
+      updateAll();
+    }, function (err) {
+      logErr('rig load', err);
+      rigReady = false;
+      rig.failed = true;
+      State.assets.posterSet = true;
+      applyPoster();
+      updateStageView();
+    });
+    if (els.serverVideo) {
+      on(els.serverVideo, 'playing', function () {
+        State.playback.videoReady = true; updateStageView();
+      });
+    }
+  }
+
+  function probeImage(url) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () { resolve(true); };
+      img.onerror = function () { resolve(false); };
+      img.src = url;
+    });
+  }
+
+  /** Avatar-/Szenen-URLs aus ready.avatar bzw. client/config übernehmen (falls der Server sie ändert). */
+  function applyAvatarConfig(av) {
+    if (!av || typeof av !== 'object') return;
+    var autoScenes = av.auto_scene_views === true;
+    var autoChanged = State.autoSceneViews !== autoScenes;
+    State.autoSceneViews = autoScenes;
+    var urls = {
+      mateo: av.poster || av.face || '/static/avatar/mateo.jpg',
+      seated: av.seated || '/static/avatar/mateo-seated.jpg',
+      standing: av.standing || '/static/avatar/mateo-standing.jpg',
+      upper: av.upper || '/static/avatar/mateo-upper.jpg',
+      leaning: av.leaning || '/static/avatar/mateo-leaning.jpg',
+      side: av.side || '/static/avatar/mateo-side.jpg',
+      shirtless: av.shirtless || '/static/avatar/mateo-shirtless.jpg',
+      boxers: av.boxers || '/static/avatar/mateo-boxers.jpg',
+      swim: av.swim || '/static/avatar/mateo-swim.jpg',
+      sleep: av.sleep || '/static/avatar/mateo-sleep.jpg',
+      artistic: av.artistic || '/static/avatar/mateo-artistic.jpg'
+    };
+    var cur = State.assetUrls;
+    if (cur.mateo === urls.mateo && cur.seated === urls.seated && cur.standing === urls.standing && cur.upper === urls.upper && cur.leaning === urls.leaning && cur.side === urls.side && cur.shirtless === urls.shirtless && cur.boxers === urls.boxers && cur.swim === urls.swim && cur.sleep === urls.sleep && cur.artistic === urls.artistic) {
+      if (autoChanged) applyDisplaySettings(false);
+      return;
+    }
+    State.assetUrls = urls;
+    State.probeGen = (State.probeGen || 0) + 1;
+    State.probing = null;
+    probeAssets();
+  }
+
+  function probeAssets() {
+    if (State.probing) return State.probing;
+    var gen = State.probeGen || 0;
+    var urls = State.assetUrls;
+    State.probing = Promise.all([probeImage(urls.mateo), probeImage(urls.seated), probeImage(urls.standing), probeImage(urls.upper), probeImage(urls.leaning), probeImage(urls.side), probeImage(urls.shirtless), probeImage(urls.boxers), probeImage(urls.swim), probeImage(urls.sleep), probeImage(urls.artistic)]).then(function (res) {
+      if (gen !== (State.probeGen || 0)) return null;     // durch neuere Avatar-Konfiguration ersetzt
+      State.probing = null;
+      State.probeDone = true;
+      State.assets.seated = res[1] ? urls.seated : null;
+      State.assets.standing = res[2] ? urls.standing : null;
+      State.assets.upper = res[3] ? urls.upper : null;
+      State.assets.leaning = res[4] ? urls.leaning : null;
+      State.assets.side = res[5] ? urls.side : null;
+      State.assets.shirtless = res[6] ? urls.shirtless : null;
+      State.assets.boxers = res[7] ? urls.boxers : null;
+      State.assets.swim = res[8] ? urls.swim : null;
+      State.assets.sleep = res[9] ? urls.sleep : null;
+      State.assets.artistic = res[10] ? urls.artistic : null;
+      if (res[0]) { State.assets.poster = urls.mateo; State.assets.posterSet = true; }
+      else if (!State.assets.posterSet) { State.assets.poster = (rig && rig.baseUrl) ? rig.baseUrl : State.assets.rigBase; }
+      applyPoster();
+      // Falls eine Szene gewählt/geplant ist, die es nicht gibt: sauber auf Gesicht zurückfallen
+      applyDisplaySettings(false);
+      updateStageView();
+      renderSettings();
+      return true;
+    });
+    return State.probing;
+  }
+
+  function applyPoster() {
+    if (!els.posterImg) return;
+    var url = State.assets.poster || State.assets.rigBase;
+    if (els.posterImg.getAttribute('src') !== url) els.posterImg.setAttribute('src', url);
+  }
+
+  function setAmbient(url) {
+    if (State.lastAmbient === url) return;
+    State.lastAmbient = url;
+    if (els.stageAmbient) els.stageAmbient.style.backgroundImage = url ? 'url("' + url + '")' : 'none';
+  }
+
+  function isScenePersp(p) { return ALL_PERSPECTIVES.indexOf(p) >= 0; }
+  function sceneAvailable(p) { return isScenePersp(p) ? !!State.assets[p] : false; }
+  function sceneModeNow() { var p = State.persp.current; return isScenePersp(p) && sceneAvailable(p); }
+  function rigHasTimelines() { return !!(rig && rig.hasTimelines()); }
+
+  function effectiveMode() {
+    var m = State.server.mode;
+    if (m === 'client' || m === 'server') return m;
+    var pref = State.server.modePref || settings.outputMode;
+    if (pref === 'client' || pref === 'server') return pref;
+    return 'client';
+  }
+
+  function updateStageView() {
+    if (!els.stage) return;
+    var vid = State.playback.videoPlaying;
+    var sceneOn = sceneModeNow();
+    // Kein separates Sprechfenster/PiP mehr: Die gewählte Hauptansicht selbst spricht, hört zu und bewegt sich.
+    var heroKind;
+    if (vid) heroKind = 'video';
+    else if (rigReady) heroKind = 'rig';
+    else if (sceneOn || effectiveMode() === 'server') heroKind = 'poster';
+    else heroKind = 'rig';
+    var st = els.stage;
+    setAttr(st, 'data-view', heroKind);
+    setAttr(st, 'data-hero', 'shown');
+    setAttr(st, 'data-pip', '0');
+    toggleClass(st, 'video-ready', vid && State.playback.videoReady);
+    toggleClass(st, 'rig-pending', !rigReady);
+
+    var amb;
+    if (rig && rigReady) amb = rig.baseUrl;
+    else if (sceneOn) amb = State.assets[State.persp.current];
+    else amb = State.assets.poster || State.assets.rigBase;
+    if (!amb) amb = State.assets.poster;
+    setAmbient(amb);
+
+    if (rig) {
+      rig.setClock(audioCtx ? audioNow : null);
+      if (rigReady) {
+        var persp = State.persp.current || 'face';
+        rig.setDetail(persp === 'face' ? 1 : (LOW_POWER ? 0.72 : 0.9));
+      }
+      var wantLoop = rigReady && State.unlocked && !document.hidden && heroKind === 'rig';
+      rig.setPaused(!!document.hidden);
+      rig.setActive(wantLoop);
+    }
+  }
+
+  function applyScene() {
+    var scene = SCENES.indexOf(settings.scene) >= 0 ? settings.scene : 'living';
+    var pref = MOODS.indexOf(settings.timeMood) >= 0 ? settings.timeMood : 'auto';
+    var hour = new Date().getHours();
+    var mood = (pref === 'auto') ? ((hour >= 7 && hour < 19) ? 'day' : 'evening') : pref;
+    State.display.scene = scene;
+    State.display.timeMood = pref;
+    State.display.outfit = settings.outfit || '';
+    var st = els.stage;
+    if (!st) return;
+    for (var i = 0; i < SCENES.length; i++) removeClass(st, 'scene-' + SCENES[i]);
+    addClass(st, 'scene-' + scene);
+    setAttr(st, 'data-scene', scene);
+    setAttr(st, 'data-mood', mood);
+    setAttr(st, 'data-mood-pref', pref);
+    setAttr(st, 'data-outfit', State.display.outfit || '');
+    var sceneNames = { living: 'Wohnzimmer', sofa: 'Sofa-Ecke', balcony: 'Balkon', kitchen: 'Küche' };
+    var moodNames = { day: 'Tag', evening: 'Abend' };
+    setText(els.sceneLabel, sceneNames[scene] + (pref === 'auto' ? ' (' + moodNames[mood] + ')' : ''));
+    setText(els.moodLabel, pref === 'auto' ? 'Automatisch' : moodNames[pref]);
+  }
+
+  function applyPerspective(p) {
+    var resolved = p;
+    if (isScenePersp(p) && !sceneAvailable(p)) resolved = 'face';
+    if (['face'].concat(ALL_PERSPECTIVES).indexOf(resolved) < 0) resolved = 'face';
+    var prev = State.persp.current;
+    State.persp.current = resolved;
+    setAttr(els.stage, 'data-persp', resolved);
+    var isScene = isScenePersp(resolved) && sceneAvailable(resolved);
+    toggleClass(els.stage, 'has-scene', isScene);
+    if (isScene) {
+      var url = State.assets[resolved];
+      if (els.sceneImg && els.sceneImg.getAttribute('src') !== url) els.sceneImg.setAttribute('src', url);
+    }
+    // Poster der Perspektive (Fallback während des Atlas-Ladens)
+    if (els.posterImg) {
+      var purl = (isScene ? State.assets[resolved] : null) || State.assets.poster || State.assets.rigBase;
+      if (purl && els.posterImg.getAttribute('src') !== purl) els.posterImg.setAttribute('src', purl);
+    }
+    // Die Hauptansicht wechselt direkt in das Vollbild-Atlas dieser Perspektive (kein PiP).
+    if (rig && rigReady) rig.setPerspective(resolved, atlasUrlFor(resolved));
+    if (wsOpen() && State.ready) sockSend({ type: 'view', persp: resolved });
+    // Sanfte Perspektivwechsel im Auto-Modus nicht bei jeder Kleinigkeit neu starten
+    var heroVis = els.hero ? els.hero.offsetWidth > 0 : true;
+    if (heroVis && prev !== resolved) {
+      // kurzer, dezenter Perspektiv-Blend (CSS-Animation auf der Bühne)
+      removeClass(els.stage, 'persp-swap');
+      void els.stage.offsetWidth;
+      addClass(els.stage, 'persp-swap');
+    }
+    updateStageView();
+    renderSettings();
+  }
+
+  function stopPerspTimer() {
+    if (State.persp.timer) { clearTimeout(State.persp.timer); State.persp.timer = 0; }
+  }
+  function scheduleNextPersp() {
+    stopPerspTimer();
+    State.persp.timer = setTimeout(perspTick, Math.round(rand(25000, 45000)));
+  }
+  function perspTick() {
+    State.persp.timer = 0;
+    if (settings.displayMode !== 'auto' || !settings.autoPerspective || State.autoSceneViews !== true) return;
+    if (document.hidden) { scheduleNextPersp(); return; }
+    var busy = !!State.rec || State.transcribing || State.sessionState !== 'idle' || isTurnActive() || State.playback.videoPlaying;
+    if (busy) { State.persp.timer = setTimeout(perspTick, 9000); return; }
+    var cur = State.persp.current;
+    var weighted = ['face', 'face'];
+    SCENE_PERSPECTIVES.forEach(function (pp) { if (sceneAvailable(pp)) weighted.push(pp); });
+    var options = weighted.filter(function (p) { return p !== cur; });
+    if (!options.length) { scheduleNextPersp(); return; }
+    var next = options[Math.floor(Math.random() * options.length)];
+    applyPerspective(next);
+    scheduleNextPersp();
+  }
+
+  function applyDisplaySettings(announce) {
+    stopPerspTimer();
+    var mode = settings.displayMode;
+    if (mode === 'auto' && settings.autoPerspective && State.autoSceneViews === true) {
+      var cur = State.persp.current;
+      if (!(cur === 'face' || sceneAvailable(cur))) cur = 'face';
+      applyPerspective(cur);
+      scheduleNextPersp();
+    } else {
+      applyPerspective(mode === 'auto' ? 'face' : mode);
+    }
+    if (announce === true) updateAll();
+  }
+
+  /* =====================================================================
+   * 8. Spracheingabe: geteilter Mikrofon-Stream (Wake + VAD + Aufnahme)
+   * ===================================================================== */
+  function micErrorInfo(err) {
+    var name = (err && err.name) ? String(err.name) : '';
+    var msg = (err && err.message) ? String(err.message) : '';
+    if (!IS_SECURE) return { blocked: true, text: 'Mikrofon benötigt eine sichere Verbindung (HTTPS). Bitte öffne Mateo über HTTPS.' };
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError' || /denied|permission/i.test(msg)) {
+      return { blocked: true, text: 'Mikrofonzugriff wurde abgelehnt. Du kannst ihn in den Browser-Einstellungen (Safari: „Website-Einstellungen“) erlauben.' };
+    }
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') return { blocked: false, text: 'Kein Mikrofon gefunden. Bitte prüfe, ob ein Mikrofon angeschlossen ist.' };
+    if (name === 'NotReadableError' || name === 'TrackStartError') return { blocked: false, text: 'Das Mikrofon wird gerade von einer anderen App verwendet.' };
+    if (name === 'OverconstrainedError' || name === 'ConstraintNotSatisfiedError') return { blocked: false, text: 'Das Mikrofon unterstützt die benötigten Einstellungen nicht.' };
+    if (name === 'unsupported' || msg === 'unsupported') return { blocked: false, text: 'Dieser Browser unterstützt keine Mikrofonaufnahme.' };
+    return { blocked: false, text: 'Das Mikrofon konnte nicht gestartet werden. Bitte versuche es erneut.' };
+  }
+
+  function cameraErrorInfo(err) {
+    var name = (err && err.name) ? String(err.name) : '';
+    if (!IS_SECURE) return 'Die Kamera benötigt eine sichere Verbindung (HTTPS).';
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') return 'Kamerazugriff wurde abgelehnt. Du kannst ihn in den Browser-Einstellungen erlauben.';
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') return 'Keine Kamera gefunden.';
+    if (name === 'NotReadableError' || name === 'TrackStartError') return 'Die Kamera wird gerade von einer anderen App verwendet.';
+    return 'Die Kamera konnte nicht gestartet werden.';
+  }
+
+  function getMicStream() {
+    return new Promise(function (resolve, reject) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        var legacy = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia;
+        if (!legacy) { var e = new Error('unsupported'); e.name = 'unsupported'; reject(e); return; }
+        try { legacy.call(navigator, { audio: true, video: false }, resolve, reject); } catch (err) { reject(err); }
+        return;
+      }
+      var constraints = {
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
+        video: false
+      };
+      navigator.mediaDevices.getUserMedia(constraints).then(resolve, function (err) {
+        // Manche Geräte lehnen einzelne Constraints ab → schlichter erneut versuchen
+        if (err && (err.name === 'OverconstrainedError' || err.name === 'TypeError' || err.name === 'ConstraintNotSatisfiedError')) {
+          navigator.mediaDevices.getUserMedia({ audio: true, video: false }).then(resolve, reject);
+        } else reject(err);
+      });
+    });
+  }
+
+  function shouldHoldMic() {
+    if (State.rec) return true;
+    if (State.mic.persist) return true;
+    if (State.voice.mode !== 'passive' && State.voice.mode !== 'active') return false;
+    if (!settings.micEnabled || settings.workMode) return false;
+    return true;
+  }
+
+  function attachCapture(stream) {
+    var m = State.mic;
+    var ctx = ensureAudioContext();
+    if (!ctx) return false;
+    try {
+      var source = ctx.createMediaStreamSource(stream);
+      var proc = ctx.createScriptProcessor ? ctx.createScriptProcessor(4096, 1, 1) : ctx.createJavaScriptNode(4096, 1, 1);
+      var analyser = ctx.createAnalyser();
+      analyser.fftSize = 1024;
+      analyser.smoothingTimeConstant = 0.25;
+      var sink = ctx.createGain();
+      sink.gain.value = 0;
+      source.connect(proc);
+      proc.connect(sink);
+      sink.connect(ctx.destination);
+      source.connect(analyser);
+      proc.onaudioprocess = onAudioProcess;
+      m.stream = stream; m.source = source; m.processor = proc; m.analyser = analyser; m.sink = sink;
+      m.analyserBuf = new Uint8Array(analyser.fftSize);
+      m.captureMode = 'idle';
+      m.level = 0; m.smoothLevel = 0;
+      startVadPolling();
+      return true;
+    } catch (e) {
+      logErr('attach capture', e);
+      return false;
+    }
+  }
+
+  function releaseCapture() {
+    var m = State.mic;
+    stopVadPolling();
+    if (State.rec) { State.rec = null; }
+    if (m.processor) { try { m.processor.onaudioprocess = null; } catch (e) {} try { m.processor.disconnect(); } catch (e) {} }
+    if (m.source) { try { m.source.disconnect(); } catch (e) {} }
+    if (m.analyser) { try { m.analyser.disconnect(); } catch (e) {} }
+    if (m.sink) { try { m.sink.disconnect(); } catch (e) {} }
+    if (m.stream) { try { m.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {} }
+    m.stream = null; m.source = null; m.processor = null; m.analyser = null; m.sink = null; m.analyserBuf = null;
+    m.captureMode = 'idle'; m.level = 0; m.smoothLevel = 0;
+    m.pre = []; m.preSamples = 0;
+    State.vad.speechSince = 0; State.vad.silenceSince = 0; State.vad.bargeSince = 0;
+    updateAll();
+  }
+
+  function voiceWantsCapture() { return shouldHoldMic(); }
+
+  function requestCapture() {
+    var m = State.mic;
+    if (m.stream && m.processor) return Promise.resolve(true);
+    if (m.acquiring) return m.acquiring;
+    if (!audioCtx) return Promise.resolve(false);
+    if (!IS_SECURE) { onCaptureFailed({ name: 'SecurityError', message: 'insecure' }); return Promise.resolve(false); }
+    var p = getMicStream().then(function (stream) {
+      m.acquiring = null;
+      if (!voiceWantsCapture()) {
+        try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        return false;
+      }
+      var ok = attachCapture(stream);
+      if (!ok) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} onCaptureFailed(null); return false; }
+      m.granted = true; m.blocked = false; m.error = null;
+      syncVoiceRuntime();
+      sendWakeState('mic_ready');
+      updateAll();
+      return true;
+    }, function (err) {
+      m.acquiring = null;
+      onCaptureFailed(err);
+      return false;
+    });
+    m.acquiring = p;
+    return p;
+  }
+
+  function onCaptureFailed(err) {
+    var info = micErrorInfo(err);
+    State.mic.error = info.text;
+    if (info.blocked) {
+      State.mic.blocked = true;
+      State.mic.persist = false;
+      if (State.rec) State.rec = null;
+      if (State.voice.mode !== 'work') { State.voice.mode = 'off'; State.voice.activeDeadline = 0; sendWakeState('mic_blocked'); }
+      if (settings.micEnabled) { settings.micEnabled = false; saveSettings(); }
+      syncCaptureMode();
+    } else if (State.rec) {
+      State.rec = null;
+    }
+    showToast(info.text, { ms: 5200 });
+    updateAll();
+  }
+
+  function syncVoiceRuntime() {
+    syncCaptureMode();
+    if (!State.unlocked || document.hidden) return;
+    if (shouldHoldMic()) {
+      if (!State.mic.stream && !State.mic.acquiring && audioCtx) requestCapture();
+    } else if (State.mic.stream) {
+      releaseCapture();
+    }
+  }
+
+  function syncCaptureMode() {
+    var m = State.mic;
+    if (!m.processor) { m.captureMode = 'idle'; return; }
+    if (State.rec) m.captureMode = 'record';
+    else if (State.voice.mode === 'passive') m.captureMode = 'wake';
+    else m.captureMode = 'idle';
+  }
+
+  /* ---- geteilter onaudioprocess: Wake-Streaming ODER Aufnahme ---- */
+  function onAudioProcess(ev) {
+    var m = State.mic;
+    var input = ev && ev.inputBuffer ? ev.inputBuffer.getChannelData(0) : null;
+    if (!input || !input.length) return;
+    var mode = m.captureMode;
+    // Rolling ~0.9 s pre-roll ONLY while truly idle and listening, so VAD-triggered recordings include
+    // the word onset without ever prepending Mateo's own TTS echo to a follow-up question.
+    if (!State.rec && State.voice.mode === 'active' && State.sessionState === 'idle' && !isTurnActive() && !assistantAudible() && !State.transcribing) {
+      var pre = m.pre || (m.pre = []);
+      pre.push(new Float32Array(input));
+      m.preSamples = (m.preSamples || 0) + input.length;
+      var maxPre = Math.round((audioCtx ? audioCtx.sampleRate : 48000) * 0.9);
+      while (pre.length > 1 && m.preSamples - pre[0].length >= maxPre) { m.preSamples -= pre.shift().length; }
+    }
+    if (mode === 'wake') {
+      if (!canSendWake()) return;
+      var pcm = downsampleToInt16(input, audioCtx.sampleRate);
+      if (!pcm.length) return;
+      var b64 = int16ToBase64(pcm);
+      if (!sockSend({ type: 'wake_audio', pcm: b64 })) return;
+      var sum = 0;
+      for (var i = 0; i < input.length; i += 8) sum += input[i] * input[i];
+      var rms = Math.sqrt(sum / Math.ceil(input.length / 8));
+      m.level = m.level * 0.55 + rms * 0.45;
+      updateVoiceMeter();
+    } else if (mode === 'record') {
+      var rec = State.rec;
+      if (!rec) return;
+      rec.chunks.push(new Float32Array(input));
+      rec.samples += input.length;
+      var s2 = 0;
+      for (var k = 0; k < input.length; k += 8) s2 += input[k] * input[k];
+      var rms2 = Math.sqrt(s2 / Math.ceil(input.length / 8));
+      m.level = m.level * 0.5 + rms2 * 0.5;
+    }
+  }
+
+  /* ---- Base64 / Downsampling / WAV ---- */
+  function downsampleToInt16(input, inRate) {
+    var ratio = inRate / 16000;
+    var outLen = Math.floor(input.length / ratio);
+    if (outLen <= 0) outLen = 1;
+    var out = new Int16Array(outLen);
+    for (var i = 0; i < outLen; i++) {
+      var a = Math.floor(i * ratio);
+      var b = Math.min(input.length, Math.floor((i + 1) * ratio));
+      if (b <= a) b = a + 1;
+      var sum = 0;
+      for (var j = a; j < b; j++) sum += input[j];
+      var s = clamp(sum / (b - a), -1, 1);
+      out[i] = s < 0 ? Math.round(s * 32768) : Math.round(s * 32767);
+    }
+    return out;
+  }
+
+  function int16ToBase64(int16) {
+    var bytes = new Uint8Array(int16.buffer, int16.byteOffset, int16.byteLength);
+    var chunks = [];
+    var step = 0x6000;
+    for (var i = 0; i < bytes.length; i += step) {
+      chunks.push(String.fromCharCode.apply(null, bytes.subarray(i, Math.min(bytes.length, i + step))));
+    }
+    return btoa(chunks.join(''));
+  }
+
+  function buildWavFromRecord(chunks, inRate) {
+    var total = 0, i;
+    for (i = 0; i < chunks.length; i++) total += chunks[i].length;
+    var all = new Float32Array(total), off = 0;
+    for (i = 0; i < chunks.length; i++) { all.set(chunks[i], off); off += chunks[i].length; }
+    // Downsample auf 16 kHz (Box-Filter über alle Samples)
+    var ratio = inRate / 16000;
+    var outLen = Math.floor(total / ratio);
+    if (outLen < 1) outLen = 1;
+    var pcm = new Int16Array(outLen);
+    for (i = 0; i < outLen; i++) {
+      var a = Math.floor(i * ratio);
+      var b = Math.min(total, Math.floor((i + 1) * ratio));
+      if (b <= a) b = a + 1;
+      var sum = 0;
+      for (var j = a; j < b; j++) sum += all[j];
+      var s = clamp(sum / (b - a), -1, 1);
+      pcm[i] = s < 0 ? Math.round(s * 32768) : Math.round(s * 32767);
+    }
+    var dataBytes = pcm.length * 2;
+    var ab = new ArrayBuffer(44 + dataBytes);
+    var dv = new DataView(ab);
+    function wr(off, str) { for (var n = 0; n < str.length; n++) dv.setUint8(off + n, str.charCodeAt(n)); }
+    wr(0, 'RIFF'); dv.setUint32(4, 36 + dataBytes, true); wr(8, 'WAVE'); wr(12, 'fmt ');
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, 16000, true); dv.setUint32(28, 32000, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+    wr(36, 'data'); dv.setUint32(40, dataBytes, true);
+    var view = new Int16Array(ab, 44, pcm.length);
+    view.set(pcm);
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+
+  /* ---- Aufnahme (PTT / VAD / Barge-in) ---- */
+  function startRecording(kind, via) {
+    if (State.rec || State.transcribing) return false;
+    var m = State.mic;
+    if (!m.processor || !audioCtx) return false;
+    ensureAudioRunning();
+    var preChunks = [];
+    var preSamples = 0;
+    if (kind === 'auto' && m.pre && m.pre.length) {
+      preChunks = m.pre.slice();
+      preSamples = m.preSamples || 0;
+    }
+    m.pre = []; m.preSamples = 0;
+    State.rec = { kind: kind || 'ptt', via: via || 'button', startedAt: nowMs(), chunks: preChunks, samples: preSamples, sampleRate: audioCtx.sampleRate || 48000 };
+    State.vad.speechSince = 0; State.vad.silenceSince = 0; State.vad.bargeSince = 0;
+    resetTurnDeadline();
+    touchVoiceActivity();
+    syncCaptureMode();
+    updateStatusPill(); updateMicUI(); renderSettingsStatus(); updateStageMeter();
+    return true;
+  }
+
+  function stopRecording(send) {
+    var rec = State.rec;
+    if (!rec) return;
+    State.rec = null;
+    var durMs = nowMs() - rec.startedAt;
+    var tooShort = durMs < 250 || rec.samples < Math.floor((rec.sampleRate || 48000) * 0.25);
+    var chunks = rec.chunks;
+    var rate = rec.sampleRate || 48000;
+    syncCaptureMode();
+    resetTurnDeadline();
+    if (!send || tooShort) {
+      if (send && tooShort && durMs < 250) showToast('Zu kurz – bitte sprich etwas länger.');
+      afterRecordingEnded();
+      updateAll();
+      return;
+    }
+    var blob = null;
+    try { blob = buildWavFromRecord(chunks, rate); } catch (e) { logErr('wav', e); }
+    afterRecordingEnded();
+    if (blob) sendUtterance(blob);
+    else updateAll();
+  }
+
+  function afterRecordingEnded() {
+    State.mic.persist = false;
+    State.vad.speechSince = 0; State.vad.silenceSince = 0; State.vad.bargeSince = 0;
+    syncVoiceRuntime();
+    resetTurnDeadline();
+    updateAll();
+  }
+
+  function sendUtterance(blob) {
+    if (!State.token) return;
+    if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo – bitte warte einen Moment.'); return; }
+    State.transcribing = true;
+    touchVoiceActivity();
+    updateAll();
+    var fd = new FormData();
+    fd.append('audio', blob, 'audio.wav');
+    fd.append('language', 'auto');
+    fetch('/api/transcribe', { method: 'POST', headers: { 'Authorization': 'Bearer ' + State.token }, body: fd })
+      .then(function (res) {
+        if (res.status === 401 || res.status === 403) { handleAuthFailure('Deine Sitzung ist abgelaufen. Bitte koppel das Gerät erneut.'); return null; }
+        if (!res.ok) throw new Error('http ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data) return;
+        var text = String(data.text || '').trim();
+        if (!text) { transientStatus('Ich habe dich nicht verstanden.', 2200, true); return; }
+        sendUserText(text, 'voice');
+      })
+      .catch(function (err) {
+        logErr('transcribe', err);
+        showToast('Sprache konnte nicht übertragen werden. Bitte versuche es noch einmal.');
+      })
+      .then(function () {
+        State.transcribing = false;
+        State.voice.lastActivityAt = nowMs();
+        if (State.sessionState === 'idle') resetTurnDeadline();
+        updateAll();
+      });
+  }
+
+  /* ---- VAD (AnalyserNode) ---- */
+  function startVadPolling() {
+    stopVadPolling();
+    State.vad.timer = setInterval(vadTick, 80);
+  }
+  function stopVadPolling() { if (State.vad.timer) { clearInterval(State.vad.timer); State.vad.timer = 0; } }
+
+  function readAnalyserRms() {
+    var m = State.mic;
+    if (!m.analyser || !m.analyserBuf) return 0;
+    try { m.analyser.getByteTimeDomainData(m.analyserBuf); } catch (e) { return 0; }
+    var buf = m.analyserBuf, sum = 0, n = buf.length;
+    for (var i = 0; i < n; i++) { var v = (buf[i] - 128) / 128; sum += v * v; }
+    return Math.sqrt(sum / n);
+  }
+
+  function vadThreshold() { return Math.max(0.014, State.vad.noiseFloor * 2.6 + 0.004); }
+
+  function adaptNoiseFloor(rms) {
+    var nf = State.vad.noiseFloor;
+    if (rms < 0.085) nf += (rms - nf) * 0.04;
+    State.vad.noiseFloor = clamp(nf, 0.002, 0.045);
+  }
+
+  function assistantAudible() {
+    if (State.playback.videoPlaying) return true;
+    if (State.sessionState === 'speaking') return true;
+    var T = State.turn;
+    if (T && T.active && (rigHasTimelines() || (T.lastEnd || 0) > audioNow() + 0.01)) return true;
+    return false;
+  }
+
+  function sessionBusy() {
+    return State.sessionState !== 'idle' || isTurnActive() || State.playback.videoPlaying || State.transcribing;
+  }
+
+  function vadListeningNow() {
+    var windowOpen = State.voice.activeDeadline > nowMs() || assistantAudible() || sessionBusy();
+    return State.voice.mode === 'active' && !!State.mic.processor && !!audioCtx && audioCtx.state === 'running' &&
+      !document.hidden && wsOpen() && State.ready && State.unlocked && settings.micEnabled && !settings.workMode &&
+      !State.rec && !State.transcribing && windowOpen;
+  }
+
+  function vadTick() {
+    var m = State.mic;
+    if (!m.analyser) return;
+    if (!audioCtx || audioCtx.state !== 'running' || document.hidden) {
+      State.vad.speechSince = 0; State.vad.silenceSince = 0; State.vad.bargeSince = 0;
+      return;
+    }
+    var rms = readAnalyserRms();
+    m.level = m.level * 0.55 + rms * 0.45;
+    m.smoothLevel = m.smoothLevel * 0.7 + rms * 0.3;
+    updateVoiceMeter();
+    var now = nowMs();
+    var th = vadThreshold();
+
+    // Aufnahme läuft (VAD-gesteuert): Stille-Erkennung + Maximaldauer
+    if (State.rec) {
+      if (now - State.rec.startedAt > 60000) { stopRecording(true); return; }
+      if (State.rec.kind !== 'ptt') {
+        if (rms < th * 0.72) {
+          if (!State.vad.silenceSince) State.vad.silenceSince = now;
+          else {
+            // Adaptive End-of-Speech: very quiet tail ends the turn faster, noisy rooms get more patience
+            var needMs = (rms < th * 0.45) ? 480 : 640;
+            if (now - State.vad.silenceSince >= needMs) { stopRecording(true); }
+          }
+        } else {
+          State.vad.silenceSince = 0;
+        }
+      }
+      return;
+    }
+    State.vad.silenceSince = 0;
+
+    if (!vadListeningNow()) {
+      State.vad.speechSince = 0; State.vad.bargeSince = 0;
+      if (!sessionBusy() && State.voice.mode !== 'passive') adaptNoiseFloor(rms);
+      return;
+    }
+    if (assistantAudible()) {
+      // Barge-in: erhöhte Schwelle + kurze Einschwing-/Echo-Schonzeit, 300 ms anhaltend
+      State.vad.speechSince = 0;
+      if (!settings.bargeIn) { State.vad.bargeSince = 0; return; }
+      var pStart = State.playback.startedAt || 0;
+      if (!pStart || (now - pStart) < 280) { State.vad.bargeSince = 0; return; }
+      var bth = Math.max(th * 2.0, 0.055);
+      if (rms > bth) {
+        if (!State.vad.bargeSince) State.vad.bargeSince = now;
+        else if (now - State.vad.bargeSince >= 260) { State.vad.bargeSince = 0; triggerBargeIn(); }
+      } else State.vad.bargeSince = 0;
+      return;
+    }
+    State.vad.bargeSince = 0;
+    if (sessionBusy()) { State.vad.speechSince = 0; return; }
+    // Nachhall-Schutz: direkt nach dem Ende der Wiedergabe nicht sofort neu aufnehmen
+    if (State.playback.endedAt && (now - State.playback.endedAt) < 300) { State.vad.speechSince = 0; return; }
+    adaptNoiseFloor(rms);
+    if (rms > th) {
+      if (!State.vad.speechSince) State.vad.speechSince = now;
+      else if (now - State.vad.speechSince >= 250) {
+        State.vad.speechSince = 0;
+        startRecording('auto', 'vad');
+      }
+    } else {
+      State.vad.speechSince = 0;
+    }
+  }
+
+  function triggerBargeIn() {
+    if (State.rec || State.transcribing) return;
+    sockSend({ type: 'interrupt' });
+    stopPlaybackLocal();
+    State.sessionState = 'idle';
+    if (State.voice.mode !== 'active') { State.voice.mode = 'active'; sendWakeState('barge_in'); }
+    clearPreRoll();
+    resetTurnDeadline();
+    startRecording('barge', 'vad');
+    updateAll();
+  }
+
+  /* =====================================================================
+   * 9. Sprachmodi: passiv (Wake) / aktiv (VAD) / Arbeitsmodus
+   * ===================================================================== */
+  function wakeEligible() {
+    return !!State.wake.enabled && !!settings.wakeAuto && !!settings.micEnabled && !settings.workMode;
+  }
+  function activeWindowMs() {
+    var s = Number(State.wake.active_window_s);
+    if (!(s > 3)) s = 25;
+    return s * 1000;
+  }
+  function continuousListening() {
+    return !!settings.micEnabled && !settings.workMode && (wakeEligible() || !!settings.handsFree);
+  }
+  function wakeWordLabel() {
+    var w = (State.wake.words && State.wake.words.length) ? String(State.wake.words[0]) : 'Mateo';
+    return w.charAt(0).toUpperCase() + w.slice(1);
+  }
+
+  /** Zentrale Gate: darf gerade ein Wake-Audio-Chunk an den eigenen Server gesendet werden? */
+  function canSendWake() {
+    return State.voice.mode === 'passive' && wsOpen() && State.ready && State.unlocked && !!audioCtx && audioCtx.state === 'running' &&
+      !document.hidden && !!State.mic.processor && State.mic.captureMode === 'wake' && !State.rec && !State.transcribing &&
+      !isTurnActive() && State.sessionState === 'idle' && !State.playback.videoPlaying &&
+      nowMs() >= State.wakeCooldownUntil && !!State.wake.enabled && !!settings.wakeAuto && !!settings.micEnabled && !settings.workMode;
+  }
+
+  function sendWakeState(reason) {
+    if (!wsOpen() || !State.ready) return;
+    var passive = State.voice.mode === 'passive';
+    var listening = State.voice.mode === 'active';
+    sockSend({ type: 'wake_state', passive: passive, listening: listening, reason: reason || 'sync' });
+  }
+
+  function setVoiceMode(mode, reason) {
+    if (State.voice.mode === mode) { syncVoiceRuntime(); updateAll(); return; }
+    State.voice.mode = mode;
+    if (mode !== 'active') State.voice.activeDeadline = 0;
+    syncVoiceRuntime();
+    sendWakeState(reason || mode);
+    updateAll();
+    renderSettingsStatus();
+  }
+
+  /** Nach Unlock / Ready / Settings-Änderungen den passenden Modus herstellen. */
+  function reconcileVoice(reason) {
+    if (settings.workMode) {
+      if (State.voice.mode !== 'work') { State.voice.mode = 'work'; State.voice.activeDeadline = 0; State.mic.persist = false; syncVoiceRuntime(); sendWakeState(reason || 'work'); updateAll(); }
+      return;
+    }
+    if (!settings.micEnabled) {
+      if (State.voice.mode !== 'off') { State.voice.mode = 'off'; State.voice.activeDeadline = 0; syncVoiceRuntime(); sendWakeState(reason || 'mic_off'); updateAll(); }
+      return;
+    }
+    var cur = State.voice.mode;
+    if (cur === 'work') {
+      if (wakeEligible()) { State.voice.mode = 'passive'; }
+      else if (continuousListening()) { State.voice.mode = 'active'; State.voice.activeDeadline = nowMs() + activeWindowMs(); }
+      else { State.voice.mode = 'off'; }
+      syncVoiceRuntime(); sendWakeState(reason || 'work_off'); updateAll(); return;
+    }
+    if (cur === 'off') {
+      if (wakeEligible()) { State.voice.mode = 'passive'; State.voice.activeDeadline = 0; syncVoiceRuntime(); sendWakeState(reason || 'passive'); }
+      else if (continuousListening()) { State.voice.mode = 'active'; State.voice.activeDeadline = nowMs() + activeWindowMs(); syncVoiceRuntime(); sendWakeState(reason || 'hands_free'); }
+      else syncVoiceRuntime();
+      updateAll(); return;
+    }
+    if (cur === 'passive') {
+      if (!wakeEligible()) {
+        if (continuousListening()) { State.voice.mode = 'active'; State.voice.activeDeadline = nowMs() + activeWindowMs(); }
+        else { State.voice.mode = 'off'; State.voice.activeDeadline = 0; }
+        syncVoiceRuntime(); sendWakeState(reason || 'reconcile'); updateAll();
+      } else syncVoiceRuntime();
+      return;
+    }
+    if (cur === 'active') {
+      if (!continuousListening()) {
+        State.voice.mode = 'off'; State.voice.activeDeadline = 0;
+        syncVoiceRuntime(); sendWakeState(reason || 'reconcile'); updateAll();
+        return;
+      }
+      syncVoiceRuntime(); updateAll();
+    }
+  }
+
+  function clearPreRoll() {
+    try { State.mic.pre = []; State.mic.preSamples = 0; } catch (e) {}
+  }
+
+  /** Every user/assistant activity inside an active conversation restarts the follow-up window. */
+  function touchVoiceActivity() {
+    var now = nowMs();
+    State.voice.lastActivityAt = now;
+    if (State.voice.mode === 'active' && continuousListening()) {
+      State.voice.activeDeadline = now + activeWindowMs();
+    }
+  }
+
+  function resetTurnDeadline() {
+    State.voice.lastActivityAt = nowMs();
+    if (State.voice.mode === 'active' && continuousListening()) {
+      State.voice.activeDeadline = nowMs() + activeWindowMs();
+    }
+  }
+
+  /** Manuelle Interaktion (Mikrofon-Tap, Text, Foto, Spanisch-Üben, Wake): in den aktiven Modus wechseln. */
+  function enterActiveForUser(reason) {
+    if (settings.workMode) { updateAll(); return; }
+    if (!settings.micEnabled) { updateAll(); return; }
+    var modeChanged = State.voice.mode !== 'active';
+    if (modeChanged) { State.voice.mode = 'active'; }
+    State.voice.lastActivityAt = nowMs();
+    State.voice.activeDeadline = continuousListening() ? (nowMs() + activeWindowMs()) : 0;
+    syncVoiceRuntime();
+    if (modeChanged) sendWakeState(reason || 'active');
+    if (!sessionBusy()) setRigActivity('listening');
+    updateAll();
+  }
+
+  function activeWindowTick() {
+    var v = State.voice;
+    if (v.mode !== 'active' || !settings.micEnabled || settings.workMode) return;
+    if (!State.unlocked || document.hidden) return;
+    if (State.rec || State.transcribing || sessionBusy()) return;
+    if (v.activeDeadline <= 0 || nowMs() < v.activeDeadline) return;
+    // Hard safety: the follow-up window restarts after every activity; never time out right after a turn
+    var idleFor = nowMs() - (v.lastActivityAt || 0);
+    if (idleFor < activeWindowMs()) { v.activeDeadline = (v.lastActivityAt || nowMs()) + activeWindowMs(); return; }
+    if (!continuousListening()) {
+      State.voice.mode = 'off'; State.voice.activeDeadline = 0;
+      syncVoiceRuntime(); sendWakeState('active_timeout'); updateAll();
+      return;
+    }
+    if (wakeEligible()) {
+      // Stille > active_window_s: freundlicher Hinweis, zurück in den Passivmodus (Wake-Streaming nach kurzem Cooldown)
+      State.voice.mode = 'passive';
+      State.voice.activeDeadline = 0;
+      State.wakeCooldownUntil = nowMs() + 1200;
+      transientStatus('Ich bin dann mal still – sag einfach ' + wakeWordLabel() + '.', 3400, true);
+      syncVoiceRuntime();
+      sendWakeState('active_timeout');
+      setTimeout(function () { syncCaptureMode(); updateAll(); }, 1260);
+      updateAll();
+      return;
+    }
+    // Freisprechen ohne Wake: dauerhaft zuhören
+    State.voice.activeDeadline = nowMs() + activeWindowMs();
+  }
+
+  function onWakeDetected(msg) {
+    if (State.voice.mode === 'work') return; // im Arbeitsmodus wird nicht passiv gestreamt
+    // Sofortige visuelle Reaktion
+    triggerWakeAnimation();
+    if (rig) rig.wakeReaction();
+    transientStatus('Ich bin da', 2600, true);
+    stopPlaybackLocal();
+    var T = ensureTurn(msg && msg.turn_id !== undefined ? msg.turn_id : null);
+    // Falls ensureTurn wegen alter synthetic-ID einen neuen Turn anlegte, ist T der aktuelle
+    State.sessionState = 'thinking';
+    if (msg && msg.greeting_text) setAssistantCaption(String(msg.greeting_text));
+    else if (State.personality.greeting && !State.captions.assistant) setAssistantCaption(State.personality.greeting);
+    State.voice.mode = 'active';
+    State.voice.lastActivityAt = nowMs();
+    State.voice.activeDeadline = nowMs() + activeWindowMs();
+    State.wakeCooldownUntil = 0;
+    setRigActivity('listening');
+    syncVoiceRuntime();
+    sendWakeState('wake_detected');
+    writeSr('Mateo ist da.');
+    updateAll();
+  }
+
+  function triggerWakeAnimation() {
+    if (!els.stage) return;
+    removeClass(els.stage, 'wake-pulse');
+    void els.stage.offsetWidth;
+    addClass(els.stage, 'wake-pulse');
+    setTimeout(function () { removeClass(els.stage, 'wake-pulse'); }, 1300);
+  }
+
+  /* =====================================================================
+   * 10. Kamera, Wake Lock, Vollbild, Service Worker
+   * ===================================================================== */
+  function startCamera(silent) {
+    if (State.camera.active || State.camera.busy) return;
+    if (!IS_SECURE || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (!silent) showToast(IS_SECURE ? 'Die Kamera wird von diesem Browser nicht unterstützt.' : 'Die Kamera benötigt eine sichere Verbindung (HTTPS).');
+      settings.cameraEnabled = false; saveSettings(); renderSettings(); return;
+    }
+    State.camera.busy = true;
+    var constraints = { video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } }, audio: false };
+    navigator.mediaDevices.getUserMedia(constraints).then(function (stream) {
+      State.camera.busy = false;
+      State.camera.stream = stream;
+      State.camera.active = true;
+      settings.cameraEnabled = true; saveSettings();
+      var v = els.cameraVideo;
+      try { v.srcObject = stream; } catch (e) { try { v.src = (window.URL || window.webkitURL).createObjectURL(stream); } catch (e2) {} }
+      try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e3) {}
+      show(els.cameraPip, true);
+      if (State.server.capabilities && State.server.capabilities.vision === false) {
+        showToast('Hinweis: Die Bildanalyse ist auf dem Server deaktiviert – Mateo sagt dir das, wenn du ein Foto sendest.', { ms: 4600 });
+      }
+      renderSettings(); updateAll();
+    }, function (err) {
+      State.camera.busy = false;
+      if (err && (err.name === 'OverconstrainedError' || err.name === 'TypeError')) {
+        navigator.mediaDevices.getUserMedia({ video: true, audio: false }).then(function (stream2) {
+          State.camera.busy = false; State.camera.stream = stream2; State.camera.active = true;
+          settings.cameraEnabled = true; saveSettings();
+          try { els.cameraVideo.srcObject = stream2; var pp = els.cameraVideo.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {}
+          show(els.cameraPip, true); renderSettings(); updateAll();
+        }, function (err2) { cameraFailed(err2, silent); });
+      } else cameraFailed(err, silent);
+    });
+  }
+  function cameraFailed(err, silent) {
+    State.camera.busy = false; State.camera.active = false;
+    settings.cameraEnabled = false; saveSettings();
+    show(els.cameraPip, false);
+    if (!silent) showToast(cameraErrorInfo(err), { ms: 4800 });
+    renderSettings(); updateAll();
+  }
+  function stopCamera(silent) {
+    State.camera.busy = false; State.camera.active = false;
+    if (State.camera.stream) { try { State.camera.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {} State.camera.stream = null; }
+    var v = els.cameraVideo;
+    if (v) { try { v.pause(); } catch (e) {} try { v.srcObject = null; } catch (e) {} }
+    show(els.cameraPip, false);
+    if (!silent) { settings.cameraEnabled = false; saveSettings(); }
+    renderSettings(); updateAll();
+  }
+  function pauseCamera() {
+    if (State.camera.active) stopCamera(true);
+  }
+  function resumeCameraIfNeeded() {
+    if (settings.cameraEnabled && !State.camera.active && !document.hidden) startCamera(true);
+  }
+  function snapPhoto() {
+    var v = els.cameraVideo;
+    if (!State.camera.active || !v || !v.videoWidth) { showToast('Die Kamera ist noch nicht bereit.'); return; }
+    if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo.'); return; }
+    var w = v.videoWidth, h = v.videoHeight;
+    var scale = Math.min(1, 1024 / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+    var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    var cx = c.getContext('2d');
+    if (!cx) { showToast('Foto konnte nicht erstellt werden.'); return; }
+    try { cx.drawImage(v, 0, 0, cw, ch); } catch (e) { showToast('Foto konnte nicht erstellt werden.'); return; }
+    var dataUrl = '';
+    try { dataUrl = c.toDataURL('image/jpeg', 0.8); } catch (e2) { showToast('Foto konnte nicht erstellt werden.'); return; }
+    var b64 = dataUrl.indexOf(',') >= 0 ? dataUrl.split(',')[1] : '';
+    if (!b64) { showToast('Foto konnte nicht erstellt werden.'); return; }
+    sendUserText('Was siehst du auf diesem Bild?', 'image', b64);
+  }
+
+  /* ---- Wake Lock ---- */
+  function releaseWakeLock() {
+    if (State.wakeLock.sentinel) {
+      var s = State.wakeLock.sentinel; State.wakeLock.sentinel = null;
+      try { s.release(); } catch (e) {}
+    }
+  }
+  function applyWakeLock() {
+    var want = !!settings.wakeLock && !document.hidden && !!State.token && State.unlocked;
+    if (!want) { releaseWakeLock(); pauseWakeVideo(); return; }
+    if (navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
+      if (State.wakeLock.sentinel) { tryPlayWakeVideo(); return; }
+      try {
+        navigator.wakeLock.request('screen').then(function (sentinel) {
+          if (!settings.wakeLock || document.hidden) { try { sentinel.release(); } catch (e) {} return; }
+          State.wakeLock.sentinel = sentinel;
+          try {
+            sentinel.addEventListener('release', function () {
+              if (State.wakeLock.sentinel === sentinel) State.wakeLock.sentinel = null;
+            });
+          } catch (e) {}
+          pauseWakeVideo();
+        }).catch(function () { wakeVideoFallback(); });
+      } catch (e) { wakeVideoFallback(); }
+    } else {
+      wakeVideoFallback();
+    }
+  }
+  function wakeVideoFallback() {
+    // iOS Safari: kein Wake Lock API → optionales stummes Loop-Video, falls /static/wakelock.mp4 existiert
+    if (!settings.wakeLock || document.hidden) return;
+    if (State.wakeLock.videoOk) { tryPlayWakeVideo(); return; }
+    if (State.wakeLock.videoChecked || State.wakeLock.videoChecking) return;
+    State.wakeLock.videoChecking = true;
+    fetch('/static/wakelock.mp4', { method: 'HEAD' }).then(function (res) {
+      State.wakeLock.videoChecking = false; State.wakeLock.videoChecked = true;
+      if (res && res.ok) {
+        State.wakeLock.videoOk = true;
+        var v = els.wakeVideo;
+        if (v) {
+          v.muted = true; v.loop = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+          v.src = '/static/wakelock.mp4';
+          tryPlayWakeVideo();
+        }
+      }
+    }).catch(function () { State.wakeLock.videoChecking = false; State.wakeLock.videoChecked = true; });
+  }
+  function tryPlayWakeVideo() {
+    if (!settings.wakeLock || document.hidden) return;
+    var v = els.wakeVideo;
+    if (!v || !State.wakeLock.videoOk || State.wakeLock.sentinel) return;
+    try { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  function pauseWakeVideo() {
+    var v = els.wakeVideo;
+    if (v) { try { v.pause(); } catch (e) {} }
+  }
+
+  /* ---- Vollbild ---- */
+  function isFullscreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function onFsChange() {
+    var fs = isFullscreen();
+    show(els.fsIconExpand, !fs);
+    show(els.fsIconCompress, fs);
+    var b1 = els.btnFullscreen, b2 = els.btnFullscreen2;
+    if (b1) { b1.setAttribute('aria-label', fs ? 'Vollbild beenden' : 'Vollbild'); var l = b1.querySelector('.ctl-label'); if (l) l.textContent = fs ? 'Vollbild aus' : 'Vollbild'; }
+    if (b2) b2.textContent = fs ? 'Vollbild beenden' : 'Vollbild';
+  }
+  function toggleFullscreen() {
+    var d = document, el = d.documentElement;
+    if (isFullscreen()) {
+      var exit = d.exitFullscreen || d.webkitExitFullscreen;
+      if (exit) { try { var pe = exit.call(d); if (pe && pe.catch) pe.catch(function () {}); } catch (e) {} }
+      return;
+    }
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req) {
+      showToast('Vollbild wird auf dem iPhone nicht direkt unterstützt. Tipp: In Safari „Teilen“ → „Zum Home-Bildschirm“ – dann startet Mateo im Vollbild.', { ms: 5200 });
+      return;
+    }
+    try {
+      var p = req.call(el);
+      if (p && p.catch) p.catch(function () { showToast('Vollbild konnte nicht geöffnet werden.'); });
+    } catch (e2) { showToast('Vollbild konnte nicht geöffnet werden.'); }
+  }
+
+  /* ---- Service Worker ---- */
+  function registerSW() {
+    if (!('serviceWorker' in navigator)) return;
+    if (!IS_SECURE) return;
+    var doReg = function () {
+      try {
+        var p = navigator.serviceWorker.register('/sw.js', { scope: '/' });
+        if (p && p.catch) p.catch(function (err) { logErr('sw register', err); });
+      } catch (e) { logErr('sw register', e); }
+    };
+    if (document.readyState === 'complete') doReg();
+    else on(window, 'load', doReg);
+  }
+
+  /* =====================================================================
+   * 11. Profile, Privatmodus, Benachrichtigungen, set_client, Chat
+   * ===================================================================== */
+  function applyProfiles(profiles, current) {
+    if (profiles && profiles.length) {
+      State.profiles = profiles.map(function (p) {
+        return { id: String(p.id), name: String(p.name || p.id) };
+      });
+    }
+    if (!State.profiles.length) {
+      State.profiles = [{ id: 'marco', name: 'Marco' }, { id: 'niels', name: 'Niels' }];
+    }
+    if (current && current.id) {
+      State.profile = { id: String(current.id), name: String(current.name || current.id) };
+      storeSet(PROFILE_KEY, State.profile.id);
+    } else if (!State.profile.id) {
+      // noch kein Profil bekannt: ersten Eintrag nur anzeigen, nicht speichern
+      State.profile = { id: State.profiles[0].id, name: State.profiles[0].name };
+    }
+    renderProfiles();
+    renderSettings();
+  }
+
+  function selectProfile(id) {
+    id = String(id || '');
+    if (!id || id === State.profile.id) return;
+    if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo – Profil kann gerade nicht gewechselt werden.'); return; }
+    sockSend({ type: 'set_profile', profile: id });
+  }
+
+  function onProfile(msg) {
+    var prev = State.profile.id;
+    applyProfiles(msg.profiles, msg.profile);
+    if (prev && State.profile.id !== prev) {
+      // Verlauf & Untertitel gehören zum alten Profil und werden nicht vermischt
+      State.messages = [];
+      renderChat();
+      setUserCaption('');
+      setAssistantCaption('');
+      State.lesson = null; renderLesson();
+    }
+    showToast('Profil aktiv: ' + (State.profile.name || State.profile.id), { kind: 'ok' });
+  }
+
+  function onPrivate(msg) {
+    var enabled = !!msg.enabled;
+    var changed = enabled !== State.isPrivate;
+    State.isPrivate = enabled;
+    if (!enabled) {
+      var act = activeLookId();
+      var item = wardrobeById(act);
+      if (item && item.private_only) {
+        settings.outfit = 'freizeit'; settings.displayMode = 'standing'; saveSettings();
+        State.display.outfit = 'freizeit';
+        stopPerspTimer(); applyPerspective('standing'); applyScene(); updateStageView();
+        showToast('Privatmodus aus – freizügiger Look wird ausgeblendet, zurück zum Standard-Look.', { kind: 'ok', ms: 3400 });
+      }
+    }
+    renderPrivate();
+    renderSettings();
+    if (changed) showToast(enabled ? 'Privatmodus an – nichts wird gespeichert.' : 'Privatmodus aus – Gespräche werden wieder gespeichert.', { kind: enabled ? 'private' : 'ok' });
+  }
+
+  function togglePrivate() {
+    if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo.'); renderSettings(); return; }
+    sockSend({ type: 'set_private', enabled: !State.isPrivate });
+  }
+
+  function renderPrivate() {
+    show(els.privateBadge, !!State.isPrivate);
+    var sw = els.settingsSheet ? els.settingsSheet.querySelector('[data-setting="privateMode"]') : null;
+    if (sw) sw.setAttribute('aria-checked', State.isPrivate ? 'true' : 'false');
+    addClass(document.body, State.isPrivate ? 'is-private' : 'is-not-private');
+    removeClass(document.body, State.isPrivate ? 'is-not-private' : 'is-private');
+  }
+
+  function onNotification(msg) {
+    var title = msg.title ? String(msg.title) : 'Mateo';
+    var body = msg.body ? String(msg.body) : '';
+    showToast(body || title, { title: title, ms: 5000, kind: 'notify' });
+    writeSr(title + ': ' + body);
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        var n = new Notification(title, { body: body, icon: '/static/icons/icon-192.png', badge: '/static/icons/icon-192.png', tag: 'mateo-notification' });
+        setTimeout(function () { try { n.close(); } catch (e) {} }, 9000);
+      } catch (e) { logErr('notification', e); }
+    }
+  }
+
+  function renderNotifStatus() {
+    if (!els.notifStatus) return;
+    if (!('Notification' in window)) {
+      setText(els.notifStatus, 'Dieser Browser unterstützt keine Benachrichtigungen.');
+      show(els.btnNotifPerm, false);
+      return;
+    }
+    show(els.btnNotifPerm, true);
+    var p = Notification.permission;
+    if (p === 'granted') { setText(els.notifStatus, 'Benachrichtigungen sind erlaubt.'); els.btnNotifPerm.disabled = true; setText(els.btnNotifPerm, 'Erlaubt'); }
+    else if (p === 'denied') { setText(els.notifStatus, 'Benachrichtigungen sind blockiert – bitte in den Browser-/Systemeinstellungen erlauben.'); els.btnNotifPerm.disabled = true; setText(els.btnNotifPerm, 'Blockiert'); }
+    else { setText(els.notifStatus, 'Für Erinnerungen & Timer von Mateo (nur auf deinen Tap hin).'); els.btnNotifPerm.disabled = false; setText(els.btnNotifPerm, 'Erlauben'); }
+  }
+  function requestNotifications() {
+    if (!('Notification' in window)) { showToast('Dieser Browser unterstützt keine Benachrichtigungen.'); renderNotifStatus(); return; }
+    if (Notification.permission === 'granted') { renderNotifStatus(); return; }
+    if (Notification.permission === 'denied') { showToast('Benachrichtigungen sind blockiert. Bitte erlaube sie in den Browser-/Systemeinstellungen.'); renderNotifStatus(); return; }
+    var done = function (res) {
+      renderNotifStatus();
+      if (res === 'granted') showToast('Benachrichtigungen sind aktiviert.', { kind: 'ok' });
+      else if (res === 'denied') showToast('Benachrichtigungen wurden nicht erlaubt.');
+    };
+    try {
+      var p = Notification.requestPermission(done);
+      if (p && typeof p.then === 'function') p.then(done);
+    } catch (e) { showToast('Benachrichtigungen konnten nicht angefragt werden.'); }
+  }
+
+  /* ---- set_client (Server/KI steuert Darstellung, Szene, Outfit, Lichtstimmung) ----
+   * Unterstützt beide Formate:
+   *   {type:"set_client", key:"display_mode"|"scene"|"time_mood"|"outfit", value:...}
+   *   {type:"set_client", display_mode:"seated", scene:"balcony", time_mood:"evening", outfit:"sommer"}
+   */
+  var SCENE_NAMES = { living: 'Wohnzimmer', sofa: 'Sofa-Ecke', balcony: 'Balkon', kitchen: 'Küche' };
+  var MOOD_NAMES = { day: 'Tag', evening: 'Abend' };
+  var OUTFIT_NAMES = { freizeit: 'Standard', shirtless: 'Oberkörperfrei', boxers: 'Boxershorts', swim: 'Badehose', sleep: 'Schlafbekleidung', artistic: 'Aktstudie' };
+
+  function onSetClient(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    var pairs = [];
+    if (msg.key !== undefined) pairs.push([String(msg.key), msg.value]);
+    if (msg.display_mode !== undefined) pairs.push(['display_mode', msg.display_mode]);
+    if (msg.scene !== undefined) pairs.push(['scene', msg.scene]);
+    if (msg.time_mood !== undefined) pairs.push(['time_mood', msg.time_mood]);
+    if (msg.outfit !== undefined) pairs.push(['outfit', msg.outfit]);
+    if (!pairs.length) return;
+
+    var displayChanged = false, sceneChanged = false, labels = [];
+    for (var i = 0; i < pairs.length; i++) {
+      var key = pairs[i][0], val = pairs[i][1];
+      if (val === undefined || val === null) continue;
+      if (key === 'display_mode' || key === 'displayMode') {
+        var dm = String(val);
+        if (DISPLAY_MODES.indexOf(dm) >= 0) {
+          settings.displayMode = dm;
+          if (dm === 'standing') settings.outfit = 'freizeit';
+          else if (dm !== 'auto') settings.outfit = 'freizeit';
+          State.display.outfit = settings.outfit;
+          saveSettings(); displayChanged = true;
+          labels.push('Darstellung: ' + perspLabel(dm));
+        } else if (LOOK_PERSPECTIVES.indexOf(dm) >= 0) {
+          applyWardrobeOutfit(dm, { fromServer: true, silent: true, noToast: true });
+          labels.push('Garderobe: ' + perspLabel(dm));
+        }
+      } else if (key === 'scene') {
+        var sc = String(val);
+        if (SCENES.indexOf(sc) >= 0) {
+          settings.scene = sc; State.display.scene = sc; saveSettings(); sceneChanged = true;
+          labels.push('Szene: ' + (SCENE_NAMES[sc] || sc));
+        }
+      } else if (key === 'time_mood' || key === 'timeMood') {
+        var tm = String(val);
+        if (MOODS.indexOf(tm) >= 0) {
+          settings.timeMood = tm; State.display.timeMood = tm; saveSettings(); sceneChanged = true;
+          labels.push('Lichtstimmung: ' + (tm === 'auto' ? 'Automatisch' : (MOOD_NAMES[tm] || tm)));
+        }
+      } else if (key === 'outfit') {
+        var of = String(val);
+        if (of.length <= 40) {
+          var applied = applyWardrobeOutfit(of, { fromServer: true, silent: true, noToast: true });
+          if (applied) labels.push('Garderobe: ' + (OUTFIT_NAMES[of] || of));
+        }
+      }
+    }
+    if (displayChanged) { applyDisplaySettings(true); updateStageView(); }
+    if (sceneChanged) applyScene();
+    if (labels.length) {
+      renderSettings(); updateAll();
+      showToast('Mateo hat angepasst – ' + labels.join(', ') + '.', { ms: 2800, kind: 'ok' });
+    }
+  }
+
+  /* ---- Chat / Nachrichten ---- */
+  function fmtClock(ts) {
+    var d;
+    if (!ts) d = new Date();
+    else if (ts > 1e12) d = new Date(ts);
+    else d = new Date(ts * 1000);
+    if (isNaN(d.getTime())) d = new Date();
+    var h = d.getHours(), m = d.getMinutes();
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+
+  function loadHistory(recent) {
+    State.messages = [];
+    for (var i = 0; i < recent.length; i++) {
+      var r = recent[i];
+      if (!r || (r.role !== 'user' && r.role !== 'assistant')) continue;
+      State.messages.push({ role: r.role, text: String(r.content || ''), ts: r.ts || nowSec() });
+    }
+    if (State.messages.length > 150) State.messages = State.messages.slice(State.messages.length - 150);
+    renderChat();
+  }
+
+  function pushMessage(role, text, ts) {
+    var m = { role: role, text: String(text || ''), ts: ts || nowSec() };
+    State.messages.push(m);
+    if (State.messages.length > 200) State.messages.shift();
+    appendChatMessage(m);
+  }
+
+  function scrollChatToBottom() {
+    if (!els.chatLog) return;
+    els.chatLog.scrollTop = els.chatLog.scrollHeight;
+  }
+
+  function chatBubble(m) {
+    var wrap = document.createElement('div');
+    wrap.className = 'chat-msg chat-' + m.role;
+    var bubble = document.createElement('div');
+    bubble.className = 'chat-bubble';
+    bubble.textContent = m.text;
+    var meta = document.createElement('div');
+    meta.className = 'chat-meta';
+    meta.textContent = (m.role === 'user' ? 'Du' : State.personality.name || 'Mateo') + ' · ' + fmtClock(m.ts);
+    wrap.appendChild(bubble);
+    wrap.appendChild(meta);
+    return wrap;
+  }
+
+  function appendChatMessage(m) {
+    if (!els.chatLog) return;
+    var empty = els.chatLog.querySelector('.chat-empty');
+    if (empty) els.chatLog.removeChild(empty);
+    var nearBottom = (els.chatLog.scrollHeight - els.chatLog.scrollTop - els.chatLog.clientHeight) < 160;
+    els.chatLog.appendChild(chatBubble(m));
+    while (els.chatLog.children.length > 220) els.chatLog.removeChild(els.chatLog.firstChild);
+    if (State.ui.chatOpen || nearBottom) scrollChatToBottom();
+  }
+
+  function renderChat(forceScroll) {
+    if (!els.chatLog) return;
+    els.chatLog.innerHTML = '';
+    if (!State.messages.length) {
+      var e = document.createElement('div');
+      e.className = 'chat-empty';
+      e.textContent = 'Noch keine Nachrichten. Schreib Mateo etwas – er antwortet dir hier und im Gespräch.';
+      els.chatLog.appendChild(e);
+    } else {
+      for (var i = 0; i < State.messages.length; i++) els.chatLog.appendChild(chatBubble(State.messages[i]));
+    }
+    if (forceScroll) setTimeout(scrollChatToBottom, 30);
+    setText(els.chatSub, State.isPrivate ? 'Privatmodus aktiv – nichts wird gespeichert.' : 'Text & Sprache teilen sich denselben Verlauf.');
+  }
+
+  /* =====================================================================
+   * 12. Pairing, Config, Logout, Benutzereingaben senden
+   * ===================================================================== */
+  function parseHashCode() {
+    var m = /(?:^|[#&])p=([^&]+)/.exec(location.hash || '');
+    if (!m) return '';
+    try { return decodeURIComponent(m[1]).replace(/\+/g, ' ').trim(); } catch (e) { return m[1].trim(); }
+  }
+  function clearHash() {
+    try {
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      else location.hash = '';
+    } catch (e) { try { location.hash = ''; } catch (e2) {} }
+  }
+
+  function pairError(text) {
+    if (!els.pairError) return;
+    if (text) { setText(els.pairError, text); show(els.pairError, true); }
+    else { setText(els.pairError, ''); show(els.pairError, false); }
+  }
+
+  function fetchHealth() {
+    if (!els.pairStatusText) return;
+    setAttr(els.pairStatus, 'data-tone', 'idle');
+    setText(els.pairStatusText, 'Server wird geprüft …');
+    fetch('/api/health', { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('http ' + res.status);
+      return res.json();
+    }).then(function (info) {
+      if (els.pairingOverlay.hasAttribute('hidden')) return;
+      setAttr(els.pairStatus, 'data-tone', 'ok');
+      var txt = 'Server erreichbar';
+      if (info && info.version) txt += ' · Version ' + info.version;
+      var lan = (info && info.lan_ips && info.lan_ips.length) ? String(info.lan_ips[0]) : '';
+      var tsInfo = (info && info.tailscale) || {};
+      if (tsInfo.serve_url) txt += ' · Tailscale HTTPS aktiv';
+      else if (lan && /^(localhost|127\.|\[::1\])/.test(location.hostname)) {
+        var port = location.port ? ':' + location.port : '';
+        txt += ' · im WLAN: https://' + lan + port;
+      }
+      setText(els.pairStatusText, txt);
+    }).catch(function () {
+      if (els.pairingOverlay.hasAttribute('hidden')) return;
+      setAttr(els.pairStatus, 'data-tone', 'warn');
+      setText(els.pairStatusText, 'Server nicht erreichbar – bitte WLAN und Server prüfen.');
+    });
+  }
+
+  function defaultDeviceName() {
+    var ua = navigator.userAgent || '';
+    if (/iPhone/i.test(ua)) return 'iPhone';
+    if (/iPad/i.test(ua)) return 'iPad';
+    if (/Android/i.test(ua)) return 'Android';
+    return '';
+  }
+
+  function showPairing(message) {
+    hideUnlockOverlay();
+    closeSettings(); closeChat();
+    show(els.permSheet, false);
+    var code = parseHashCode();
+    if (code && els.pairCode && !els.pairCode.value) els.pairCode.value = code;
+    if (els.pairName && !els.pairName.value) els.pairName.value = storeGet(NAME_KEY, '') || defaultDeviceName();
+    pairError(message || '');
+    show(els.pairingOverlay, true);
+    setText(els.pairStatusText, 'Server wird geprüft …');
+    fetchHealth();
+    // Ein-Scan-Kopplung: QR-Code (…/#p=CODE) öffnet die Seite und koppelt das Gerät automatisch.
+    if (code && !message && !State.autoPairTried) {
+      State.autoPairTried = true;
+      setTimeout(function () {
+        if (els.pairingOverlay && !els.pairingOverlay.hasAttribute('hidden') && els.pairCode && String(els.pairCode.value || '').trim()) {
+          doPair();
+        }
+      }, 420);
+    }
+    setTimeout(function () { try { (els.pairCode && els.pairCode.value ? els.pairName : els.pairCode).focus({ preventScroll: true }); } catch (e) {} }, 140);
+  }
+
+  function showInstallHintOnce() {
+    var key = 'visible_install_hint_shown';
+    try {
+      if (IS_STANDALONE || storeGet(key, '')) return;
+      storeSet(key, '1');
+    } catch (e) { return; }
+    if (IS_IOS) setTimeout(function () { showToast('Tipp: In Safari auf „Teilen“ → „Zum Home-Bildschirm“ tippen, dann Mateo als App öffnen.'); }, 2600);
+  }
+  function hidePairing() { show(els.pairingOverlay, false); pairError(''); }
+
+  function setPairBusy(busy) {
+    if (!els.pairSubmit) return;
+    els.pairSubmit.disabled = !!busy;
+    setText(els.pairSubmit, busy ? 'Verbinde …' : 'Verbinden');
+  }
+
+  function doPair(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var code = els.pairCode ? String(els.pairCode.value || '').trim() : '';
+    var name = els.pairName ? String(els.pairName.value || '').trim() : '';
+    if (!code) { pairError('Bitte gib den Kopplungscode ein.'); try { els.pairCode.focus(); } catch (e) {} return; }
+    pairError('');
+    setPairBusy(true);
+    // AudioContext schon im Klick-Kontext anlegen/wecken (iOS-Gestenkontext)
+    var primed = primeAudioOnGesture();
+    fetch('/api/pair', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+      body: JSON.stringify({ code: code, name: name || undefined, platform: PLATFORM_NAME })
+    }).then(function (res) {
+      if (res.status === 401 || res.status === 403) { var e1 = new Error('invalid'); e1.userText = 'Code ungültig oder abgelaufen. Bitte prüfe den Code im Adminbereich.'; throw e1; }
+      if (res.status === 429) { var e2 = new Error('rate'); e2.userText = 'Zu viele Versuche – bitte warte einen kurzen Moment.'; throw e2; }
+      if (!res.ok) { var e3 = new Error('http ' + res.status); e3.userText = 'Kopplung fehlgeschlagen. Bitte versuche es erneut.'; throw e3; }
+      return res.json();
+    }).then(function (data) {
+      if (!data || !data.token) throw new Error('bad response');
+      State.token = String(data.token);
+      storeSet(TOKEN_KEY, State.token);
+      if (data.name) { State.deviceName = String(data.name); storeSet(NAME_KEY, State.deviceName); }
+      else if (name) { State.deviceName = name; storeSet(NAME_KEY, name); }
+      if (data.mode_default && OUTPUT_MODES.indexOf(data.mode_default) >= 0) { settings.outputMode = data.mode_default; }
+      if (data.profile && data.profile.id) { State.profile = { id: String(data.profile.id), name: String(data.profile.name || data.profile.id) }; storeSet(PROFILE_KEY, State.profile.id); }
+      State.paired = true;
+      State.messages = [];
+      renderChat();
+      hidePairing();
+      clearHash();
+      setPairBusy(false);
+      fetchConfig();
+      probeAssets();
+      wsConnect();
+      if (primed && primed.state === 'running') { State.unlocked = true; hideUnlockOverlay(); }
+      else { showUnlockOverlay('start'); }
+      showInstallHintOnce();
+      updateAll();
+    }).catch(function (err) {
+      setPairBusy(false);
+      var text = (err && err.userText) ? err.userText : 'Server nicht erreichbar. Bitte prüfe die Verbindung und versuche es erneut.';
+      pairError(text);
+      if (err && err.message === 'invalid') fetchHealth();
+    });
+  }
+
+  /* ---- Virtueller Kleiderschrank (Looks/Outfits) ---- */
+  function applyWardrobeInfo(w) {
+    var src = (w && Array.isArray(w.outfits) && w.outfits.length) ? w.outfits : DEFAULT_WARDROBE;
+    State.wardrobe = src.map(function (x) {
+      var id = String(x.id || '');
+      return {
+        id: id, name: String(x.name || id), description: String(x.description || ''),
+        image: String(x.image || '/static/avatar/outfits/' + id + '.jpg'),
+        available: x.available !== false, private_only: !!x.private_only,
+        display: String(x.display || (id === 'freizeit' ? 'standing' : id))
+      };
+    }).filter(function (x) { return !!x.id; });
+    renderWardrobe();
+  }
+  function wardrobeById(id) {
+    for (var i = 0; i < State.wardrobe.length; i++) if (State.wardrobe[i].id === id) return State.wardrobe[i];
+    return null;
+  }
+  function activeLookId() {
+    var cur = State.persp.current || 'face';
+    if (LOOK_PERSPECTIVES.indexOf(cur) >= 0) return cur;
+    if (cur === 'standing') return 'freizeit';
+    return '';
+  }
+  function applyWardrobeOutfit(id, opts) {
+    opts = opts || {};
+    var item = wardrobeById(id);
+    if (!item) return false;
+    if (item.private_only && !State.isPrivate) {
+      if (!opts.silent) showToast('„' + item.name + '“ ist nur im ausdrücklich aktivierten Privatmodus verfügbar.', { ms: 4200 });
+      return false;
+    }
+    if (!item.available) {
+      if (!opts.silent) showToast('Dieser Look ist noch nicht verfügbar.', { ms: 3200 });
+      return false;
+    }
+    var display = item.display || (id === 'freizeit' ? 'standing' : id);
+    if (LOOK_PERSPECTIVES.indexOf(display) >= 0 && !sceneAvailable(display)) {
+      if (!opts.silent) showToast('Das Bild für „' + item.name + '“ ist noch nicht verfügbar.', { ms: 3600 });
+      return false;
+    }
+    settings.outfit = id; State.display.outfit = id; saveSettings();
+    settings.displayMode = display; saveSettings();
+    stopPerspTimer();
+    applyPerspective(display);
+    applyScene();
+    updateStageView();
+    renderSettings();
+    if (!opts.silent && !opts.noToast) showToast((opts.fromServer ? 'Mateo hat angepasst – ' : 'Garderobe: ') + item.name, { kind: 'ok', ms: 2600 });
+    return true;
+  }
+  function renderWardrobe() {
+    var host = els.wardrobeOpts;
+    if (!host) return;
+    var active = activeLookId();
+    host.innerHTML = '';
+    State.wardrobe.forEach(function (item) {
+      var locked = !!item.private_only && !State.isPrivate;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wardrobe-opt' + (active === item.id ? ' is-active' : '') + (locked ? ' is-locked' : '') + (item.available ? '' : ' is-missing');
+      btn.setAttribute('data-outfit', item.id);
+      btn.setAttribute('aria-pressed', active === item.id ? 'true' : 'false');
+      btn.setAttribute('aria-label', item.name + (locked ? ' – nur im Privatmodus verfügbar' : '') + (active === item.id ? ' – aktiv' : ''));
+      var thumb = document.createElement('span'); thumb.className = 'wo-thumb';
+      var img = document.createElement('img'); img.src = item.image; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      thumb.appendChild(img);
+      if (locked) {
+        var lock = document.createElement('span'); lock.className = 'wo-lock'; lock.textContent = 'Privat';
+        thumb.appendChild(lock);
+      }
+      btn.appendChild(thumb);
+      var name = document.createElement('span'); name.className = 'wo-name'; name.textContent = item.name; btn.appendChild(name);
+      var sub = document.createElement('span'); sub.className = 'wo-sub'; sub.textContent = locked ? 'Nur im Privatmodus' : item.description; btn.appendChild(sub);
+      btn.addEventListener('click', function () {
+        if (locked) { showToast('„' + item.name + '“ ist nur im ausgewählten Privatmodus verfügbar – aktiviere oben den privaten Modus.', { ms: 4400 }); return; }
+        applyWardrobeOutfit(item.id);
+      });
+      host.appendChild(btn);
+    });
+    if (els.wardrobeHint) {
+      els.wardrobeHint.textContent = State.isPrivate
+        ? 'Privatmodus aktiv: Alle Looks einschließlich freizügiger Varianten sind wählbar; Gespräche werden nicht gespeichert.'
+        : 'Freizügige Looks (ohne Shirt, Boxershorts, Badehose, Aktstudie) erscheinen nur im ausdrücklich aktivierten Privatmodus.';
+    }
+  }
+
+  function fetchConfig() {
+    if (!State.token) return Promise.resolve(false);
+    return fetch('/api/client/config', { headers: { 'Authorization': 'Bearer ' + State.token }, cache: 'no-store' }).then(function (res) {
+      if (res.status === 401 || res.status === 403) { handleAuthFailure('Deine Sitzung ist abgelaufen. Bitte koppel das Gerät erneut.'); throw new Error('auth'); }
+      if (!res.ok) return null;
+      return res.json();
+    }).then(function (cfg) {
+      if (!cfg) return false;
+      State.configLoaded = true;
+      var pers = cfg.personality || cfg;   // Server liefert flach {name, greeting, ...} oder verschachtelt {personality:{...}}
+      if (pers && pers.name) setPersonalityName(pers.name);
+      if (pers && pers.greeting) State.personality.greeting = String(pers.greeting);
+      if (pers && pers.language) State.personality.language = String(pers.language);
+      if (cfg.display) State.server.display = cfg.display;
+      if (cfg.avatar) { State.avatarCfg = cfg.avatar; applyAvatarConfig(cfg.avatar); }
+      if (cfg.wardrobe) applyWardrobeInfo(cfg.wardrobe);
+      if (cfg.wake) applyWakeInfo(cfg.wake, false);
+      if (cfg.profiles || cfg.profile) applyProfiles(cfg.profiles, cfg.profile);
+      if (cfg.client_defaults) applyServerDefaults(cfg.client_defaults, false);
+      applyDisplaySettings(false);
+      updateAll();
+      return true;
+    }).catch(function () { return false; });
+  }
+
+  function applyServerDefaults(d, fromReady) {
+    if (!d || typeof d !== 'object') return;
+    if (State.hadSavedSettings) return;
+    var map = {
+      hands_free: 'handsFree', barge_in: 'bargeIn', captions: 'captions', display_mode: 'displayMode',
+      auto_perspective: 'autoPerspective', wake_lock: 'wakeLock', wake_auto: 'wakeAuto', work_mode: 'workMode'
+    };
+    for (var k in map) {
+      if (has(map, k) && d[k] !== undefined) settings[map[k]] = !!d[k];
+    }
+    if (d.mode && OUTPUT_MODES.indexOf(d.mode) >= 0) settings.outputMode = d.mode;
+    if (d.mode && d.mode !== 'auto' && !fromReady) { /* ready.mode_pref hat Vorrang */ }
+    sanitizeSettings();
+    if (d.scene && SCENES.indexOf(d.scene) >= 0) settings.scene = d.scene;
+    if (d.time_mood && MOODS.indexOf(d.time_mood) >= 0) settings.timeMood = d.time_mood;
+    if (typeof d.outfit === 'string') settings.outfit = d.outfit;
+    applyScene();
+    applyDisplaySettings(false);
+    renderSettings();
+    updateAll();
+  }
+
+  function applyWakeInfo(w, fromReady) {
+    if (!w || typeof w !== 'object') return;
+    if (typeof w.enabled === 'boolean') State.wake.enabled = w.enabled;
+    if (w.words && w.words.length) {
+      State.wake.words = w.words.map(function (x) { return String(x); }).filter(function (x) { return !!x; });
+      if (!State.wake.words.length) State.wake.words = ['Mateo'];
+    }
+    if (typeof w.active_window_s === 'number' && w.active_window_s > 0) State.wake.active_window_s = w.active_window_s;
+    if (typeof w.work_mode === 'boolean') State.wake.work_mode = w.work_mode;
+    renderWakeWords();
+    renderSettingsStatus();
+  }
+
+  function setPersonalityName(name) {
+    State.personality.name = String(name || 'Mateo');
+    if (els.brandName) {
+      setText(els.brandName, State.personality.name);
+      // Statuspill & Begrüßungstexte nennen den Namen ebenfalls
+    }
+    if (els.chatTitle) setText(els.chatTitle, 'Chat mit ' + State.personality.name);
+    var wakeTitle = document.querySelector('[data-setting="wakeAuto"]');
+    if (wakeTitle && wakeTitle.closest) {
+      var row = wakeTitle.closest('.row');
+      var rt = row ? row.querySelector('.row-title') : null;
+      if (rt) setText(rt, 'Auf „' + State.personality.name + '“ hören');
+      if (wakeTitle.setAttribute) wakeTitle.setAttribute('aria-label', 'Auf ' + State.personality.name + ' hören');
+    }
+    var sectionTitles = document.querySelectorAll('.section-title');
+    for (var i = 0; i < sectionTitles.length; i++) {
+      if (sectionTitles[i].textContent && sectionTitles[i].textContent.indexOf('hören') >= 0) setText(sectionTitles[i], 'Auf „' + State.personality.name + '“ hören');
+    }
+    // Standard-Untertitel-Anrede im Chat
+  }
+
+  /* ---- Abmelden ---- */
+  function clearSession() {
+    stopPlaybackLocal();
+    State.voice.mode = 'off'; State.voice.activeDeadline = 0;
+    if (State.rec) State.rec = null;
+    State.mic.persist = false;
+    releaseCapture();
+    stopCamera(true);
+    State.camera.active = false;
+    State.ready = false; State.unlocked = false; State.unlockMode = '';
+    State.sessionState = 'idle'; State.emotion = null; State.lesson = null;
+    State.messages = []; State.latencyMs = null; State.isPrivate = false;
+    if (State.lessonTimer) { clearTimeout(State.lessonTimer); State.lessonTimer = 0; }
+    State.profile = { id: '', name: '' };
+    State.profiles = [];
+    renderChat(); renderLesson(); renderEmotion(); renderPrivate(); renderProfiles();
+  }
+
+  function handleAuthFailure(message) {
+    WS.manual = true;
+    if (WS.timer) { clearTimeout(WS.timer); WS.timer = 0; }
+    if (WS.sock) { var s = WS.sock; WS.sock = null; try { s.onclose = null; s.onmessage = null; s.close(); } catch (e) {} }
+    stopPing();
+    State.token = '';
+    storeDel(TOKEN_KEY);
+    State.paired = false;
+    clearSession();
+    State.ws = 'offline';
+    updateAll();
+    showPairing(message || 'Deine Sitzung ist abgelaufen. Bitte koppel das Gerät erneut.');
+  }
+
+  function logout() {
+    storeDel(TOKEN_KEY);
+    WS.manual = true;
+    if (WS.timer) { clearTimeout(WS.timer); WS.timer = 0; }
+    if (WS.sock) { var s = WS.sock; WS.sock = null; try { s.onclose = null; s.onmessage = null; s.close(); } catch (e) {} }
+    stopPing();
+    State.token = '';
+    State.paired = false;
+    clearSession();
+    State.ws = 'offline';
+    closeSettings(); closeChat();
+    updateAll();
+    showPairing('Du wurdest abgemeldet.');
+  }
+
+  /* ---- Texteingaben / Aktionen senden ---- */
+  function setUserCaption(text) {
+    State.captions.user = text || '';
+    renderCaptions();
+  }
+  function setAssistantCaption(text) {
+    State.captions.assistant = text || '';
+    renderCaptions();
+  }
+
+  function sendUserText(text, source, image) {
+    text = String(text || '').trim();
+    if (!text && !image) return false;
+    if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo – bitte warte einen Moment.'); return false; }
+    if (State.rec) stopRecording(false);
+    if (State.turn && State.turn.active) stopPlaybackLocal();
+    State.sessionState = 'thinking';
+    State.captions.assistant = '';
+    var shown = image ? ('📷 ' + (text || 'Bild gesendet')) : text;
+    setUserCaption(shown);
+    renderCaptions();
+    pushMessage('user', text || '[Bild gesendet]', nowSec());
+    var payload = { type: 'user_text', text: text, source: source || 'text', persp: State.persp.current || 'face' };
+    if (image) payload.image = image;
+    sockSend(payload);
+    enterActiveForUser('user_' + (source || 'text'));
+    updateAll();
+    return true;
+  }
+
+  function spanishPractice() {
+    if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo – bitte warte einen Moment.'); return; }
+    if (State.rec) stopRecording(false);
+    if (State.turn && State.turn.active) stopPlaybackLocal();
+    State.sessionState = 'thinking';
+    sockSend({ type: 'spanish_practice', persp: State.persp.current || 'face' });
+    enterActiveForUser('spanish');
+    updateAll();
+  }
+
+  function interruptNow() {
+    if (State.rec) { stopRecording(true); return; }
+    sockSend({ type: 'interrupt' });
+    stopPlaybackLocal();
+    State.sessionState = 'idle';
+    transientStatus('Gestoppt', 1400, false);
+    afterInterruptSettled();
+    updateAll();
+  }
+
+  /* =====================================================================
+   * 13. Rendering / UI-Aktualisierung
+   * ===================================================================== */
+  /* VAD lauscht gerade sichtbar (nicht während Mateo denkt/spricht oder eine Aufnahme läuft) */
+  function vadIdleListening() {
+    return vadListeningNow() && State.sessionState === 'idle' && !isTurnActive() && !assistantAudible() && !State.transcribing && !State.rec;
+  }
+
+  function voiceMeterActive() {
+    if (State.voice.mode === 'passive') return canSendWake();
+    if (State.voice.mode === 'active') return !!State.rec || vadIdleListening();
+    return false;
+  }
+
+  function computeStatus() {
+    if (!State.token) return { text: 'Nicht gekoppelt', tone: 'off', meter: false };
+    if (State.ws === 'offline') return { text: 'Offline', tone: 'err', meter: false };
+    if (State.ws === 'connecting') return { text: 'Verbinde…', tone: 'warm', meter: false };
+    if (State.ws === 'reconnecting') return { text: 'Verbinde…', tone: 'warm', meter: false };
+    if (State.ws !== 'online' || !State.ready) return { text: 'Verbinde…', tone: 'warm', meter: false };
+    if (State.voice.override && nowMs() < State.voice.overrideUntil) return { text: State.voice.override, tone: 'live', meter: voiceMeterActive() };
+    var meter = voiceMeterActive();
+    if (State.rec) return { text: 'Ich höre dich', tone: 'rec', meter: true };
+    if (State.transcribing) return { text: 'Verstehe …', tone: 'warm', meter: false };
+    if (State.sessionState === 'speaking' || State.playback.videoPlaying || assistantAudible()) return { text: 'Mateo spricht', tone: 'warm', meter: false };
+    if (State.sessionState === 'thinking' || (State.turn && State.turn.active)) return { text: 'Mateo denkt nach …', tone: 'warm', meter: false };
+    var mode = State.voice.mode;
+    if (mode === 'work') return { text: 'Arbeitsmodus', tone: 'off', meter: false };
+    if (mode === 'passive') return { text: 'Bereit · sag ' + wakeWordLabel(), tone: meter ? 'live' : 'warm', meter: meter };
+    if (mode === 'active') {
+      if (vadIdleListening()) return { text: 'Ich höre zu', tone: 'live', meter: true };
+      return { text: 'Ich höre zu', tone: 'warm', meter: false };
+    }
+    if (!settings.micEnabled) return { text: 'Mikrofon aus', tone: 'off', meter: false };
+    return { text: 'Tippe zum Sprechen', tone: 'warm', meter: false };
+  }
+
+  function updateStatusPill() {
+    if (!els.statusPill) return;
+    var st = computeStatus();
+    setText(els.statusText, st.text);
+    setAttr(els.statusPill, 'data-tone', st.tone);
+    toggleClass(els.statusPill, 'meter-on', !!st.meter);
+    var aria = 'Status: ' + st.text + (st.meter ? ' · Hört zu: Mateo' : '');
+    setAttr(els.statusPill, 'aria-label', aria);
+    setAttr(els.statusPill, 'title', aria + ' – tippen für Einstellungen');
+  }
+
+  function updateMicUI() {
+    if (!els.btnMic) return;
+    var rec = !!State.rec;
+    show(els.micIconRec, rec);
+    show(els.micIconIdle, !rec);
+    show(els.micSpinner, !!State.transcribing);
+    toggleClass(els.btnMic, 'recording', rec);
+    toggleClass(els.btnMic, 'transcribing', !!State.transcribing);
+    var wakeArmed = State.voice.mode === 'passive' && !!State.mic.processor && State.wake.enabled && settings.wakeAuto && !settings.workMode && settings.micEnabled && State.unlocked;
+    toggleClass(els.btnMic, 'wake-armed', wakeArmed && !rec);
+    toggleClass(els.btnMic, 'listening', State.voice.mode === 'active' && !rec && vadIdleListening());
+    setAttr(els.btnMic, 'aria-pressed', rec ? 'true' : 'false');
+    var label = rec ? 'Aufnahme beenden und senden' : (State.transcribing ? 'Sprache wird verarbeitet' : (wakeArmed ? 'Mikrofon – aktiv, reagiert auf ' + wakeWordLabel() : 'Mikrofon – zum Sprechen tippen'));
+    setAttr(els.btnMic, 'aria-label', label);
+    setAttr(els.btnMic, 'title', label);
+  }
+
+  function updateVoiceMeter() {
+    var bars = State.meterBars;
+    if (!bars || !bars.length) return;
+    if (!voiceMeterActive() && !State.rec) return;
+    var t = perfSec();
+    var lvl = clamp(State.mic.level * 7.5, 0.06, 1);
+    for (var i = 0; i < bars.length; i++) {
+      var wave = 0.55 + 0.45 * Math.abs(Math.sin(t * (5.0 + i * 1.9) + i * 1.4));
+      var sc = clamp(0.16 + lvl * wave, 0.12, 1);
+      bars[i].style.transform = 'scaleY(' + sc.toFixed(2) + ')';
+    }
+    if (State.rec) {
+      var ring = els.btnMic;
+      if (ring) ring.style.setProperty('--lvl', clamp(State.mic.level * 6, 0, 1).toFixed(2));
+    }
+  }
+  function updateStageMeter() { updateVoiceMeter(); }
+
+  function updateControls() {
+    if (!els.controls) return;
+    var online = wsOpen() && State.ready;
+    var busyTurn = isTurnActive() || State.sessionState === 'thinking' || State.sessionState === 'speaking' || State.playback.videoPlaying;
+    show(els.btnInterrupt, busyTurn && !State.rec);
+    if (els.btnSpanish) els.btnSpanish.disabled = !online;
+    if (els.btnChat) els.btnChat.disabled = false;
+  }
+
+  function updateCaptionsVisibility() {
+    if (!els.captions) return;
+    var showCard = !!settings.captions && !!(State.captions.user || State.captions.assistant);
+    show(els.captions, showCard);
+    var userOn = !!State.captions.user;
+    var assistantOn = !!State.captions.assistant;
+    setAttr(els.captions, 'data-both', (userOn && assistantOn) ? '1' : '0');
+    setAttr(els.captions, 'data-user', userOn ? '1' : '0');
+    setAttr(els.captions, 'data-assistant', assistantOn ? '1' : '0');
+    var dim = (State.sessionState === 'speaking' || State.playback.videoPlaying || assistantAudible()) ? '1' : '0';
+    setAttr(els.captions, 'data-user-dim', dim);
+  }
+
+  function renderCaptions() {
+    if (!els.captions) return;
+    setText(els.capUser, State.captions.user ? ('Du: ' + State.captions.user) : '');
+    setText(els.capAssistant, State.captions.assistant || '');
+    updateCaptionsVisibility();
+  }
+
+  function renderLesson() {
+    if (!els.lessonChip) return;
+    var L = State.lesson;
+    if (!L || !L.item) { show(els.lessonChip, false); return; }
+    var it = L.item;
+    var text = '';
+    if (L.mode === 'practice') {
+      text = 'Spanisch üben: ' + (it.german || it.spanish || '');
+    } else {
+      text = 'Spanisch: ' + (it.spanish || it.german || '');
+    }
+    if (L.mode === 'practice' && it.german && it.spanish) els.lessonChip.setAttribute('title', 'Gesucht: ' + it.spanish);
+    else if (it.example_de) els.lessonChip.setAttribute('title', it.example_de + (it.example_es ? ' · ' + it.example_es : ''));
+    setText(els.lessonText, text);
+    show(els.lessonChip, true);
+  }
+
+  function renderEmotion() {
+    if (!els.emotionChip) return;
+    var e = State.emotion;
+    if (!e) { show(els.emotionChip, false); return; }
+    setText(els.emotionEmoji, e.emoji || '');
+    setText(els.emotionLabel, e.label || e.id || '');
+    show(els.emotionChip, true);
+  }
+
+  function modeLabel(m) {
+    if (m === 'client') return 'Lokal';
+    if (m === 'server') return 'Server-Video';
+    return 'Automatisch';
+  }
+  function modeShort(m) {
+    if (m === 'client') return 'Lokal';
+    if (m === 'server') return 'Video';
+    return 'Auto';
+  }
+  function perspLabel(p) {
+    if (p === 'upper') return 'Oberkörper';
+    if (p === 'seated') return 'Sitzend';
+    if (p === 'standing') return 'Ganzkörper stehend';
+    if (p === 'leaning') return 'Lässig';
+    if (p === 'side') return 'Seitlich';
+    if (p === 'shirtless') return 'Oberkörperfrei';
+    if (p === 'boxers') return 'Boxershorts';
+    if (p === 'swim') return 'Badehose';
+    if (p === 'sleep') return 'Schlafbekleidung';
+    if (p === 'artistic') return 'Aktstudie';
+    if (p === 'face') return 'Gesicht & Schultern';
+    return 'Automatisch';
+  }
+
+  function updateModeChip() {
+    if (!els.modeChip) return;
+    var eff = effectiveMode();
+    var m = State.server.mode || '';
+    var text = modeShort(m || eff);
+    if (settings.outputMode === 'auto' && !m) text = 'Auto';
+    setText(els.modeChip, text);
+    show(els.modeChip, !!State.ready);
+    var title = 'Wiedergabe: ' + (m ? modeLabel(m) : 'Auto') + ' · Einstellung: ' + modeLabel(settings.outputMode);
+    setAttr(els.modeChip, 'title', title);
+    setAttr(els.modeChip, 'aria-label', title);
+  }
+
+  function updateBrand() {
+    setText(els.brandName, State.personality.name || 'Mateo');
+  }
+
+  function updateAll() {
+    updateBrand();
+    updateStatusPill();
+    updateMicUI();
+    updateControls();
+    updateModeChip();
+    renderNotifStatus();
+    renderSettings();
+  }
+
+  /* ---- Profile/Wake-Chips im Settings-Sheet ---- */
+  function renderProfiles() {
+    if (!els.profileChips) return;
+    var list = State.profiles.length ? State.profiles : [{ id: 'marco', name: 'Marco' }, { id: 'niels', name: 'Niels' }];
+    var sig = list.map(function (p) { return p.id + '=' + p.name; }).join('|');
+    if (els.profileChips.getAttribute('data-sig') !== sig) {
+      els.profileChips.setAttribute('data-sig', sig);
+      els.profileChips.innerHTML = '';
+      list.forEach(function (p) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'profile-chip';
+        b.setAttribute('data-profile', p.id);
+        b.setAttribute('aria-pressed', 'false');
+        b.textContent = p.name;
+        on(b, 'click', function () { selectProfile(p.id); });
+        els.profileChips.appendChild(b);
+      });
+    }
+    var btns = els.profileChips.querySelectorAll('.profile-chip');
+    for (var i = 0; i < btns.length; i++) {
+      var active = btns[i].getAttribute('data-profile') === State.profile.id;
+      btns[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+      toggleClass(btns[i], 'is-active', active);
+    }
+  }
+
+  function renderWakeWords() {
+    if (!els.wakeWords) return;
+    var words = State.wake.words && State.wake.words.length ? State.wake.words : ['Mateo'];
+    var sig = words.join('|') + '|' + State.personality.name;
+    if (els.wakeWords.getAttribute('data-sig') !== sig) {
+      els.wakeWords.setAttribute('data-sig', sig);
+      els.wakeWords.innerHTML = '';
+      words.forEach(function (w) {
+        var s = document.createElement('span');
+        s.className = 'word-chip';
+        s.textContent = String(w).charAt(0).toUpperCase() + String(w).slice(1);
+        els.wakeWords.appendChild(s);
+      });
+    }
+  }
+
+  function renderSettingsStatus() {
+    // Status-Liste
+    var conn = State.ws === 'online' && State.ready ? 'Online' : (State.ws === 'offline' ? 'Offline' : 'Verbinde …');
+    setText(els.stConn, conn + ' · ' + PLATFORM_NAME + (IS_STANDALONE ? ' (App)' : ''));
+    var eff = State.server.mode || effectiveMode();
+    setText(els.stMode, modeLabel(eff) + (settings.outputMode === 'auto' ? ' (Auto)' : ' (Einstellung: ' + modeLabel(settings.outputMode) + ')'));
+    var st = computeStatus();
+    setText(els.stWake, st.text);
+    setText(els.stPersp, perspLabel(State.persp.current) + (settings.displayMode === 'auto' ? ' (Auto)' : ''));
+    setText(els.stEmotion, State.emotion ? ((State.emotion.emoji || '') + ' ' + (State.emotion.label || State.emotion.id)) : '–');
+    setText(els.stLatency, (State.latencyMs != null) ? (Math.round(State.latencyMs) + ' ms') : '–');
+    setText(els.stDevice, State.deviceName + (State.profile.id ? ' · Profil ' + (State.profile.name || State.profile.id) : ''));
+
+    // Aufnahme-Transparenz
+    var notice = '', tone = 'off';
+    if (!State.wake.enabled) notice = 'Namenserkennung ist auf deinem Server deaktiviert.';
+    else if (settings.workMode) notice = 'Arbeitsmodus – Mikrofon aus, keine Aufnahme.';
+    else if (!settings.micEnabled) notice = 'Mikrofon aus – keine Aufnahme.';
+    else if (!State.unlocked) { notice = 'Noch nicht gestartet – tippe auf „Gespräch starten“.'; tone = 'idle'; }
+    else if (State.voice.mode === 'passive') {
+      if (canSendWake()) { notice = 'Aufnahme aktiv – ' + State.personality.name + ' hört auf seinen Namen.'; tone = 'live'; }
+      else if (document.hidden) { notice = 'Pausiert, während die App im Hintergrund ist.'; tone = 'idle'; }
+      else if (!wsOpen() || !State.ready) { notice = 'Pausiert – keine Serververbindung.'; tone = 'idle'; }
+      else if (State.wakeCooldownUntil > nowMs()) { notice = 'Kurze Pause – Aufnahme startet gleich wieder.'; tone = 'idle'; }
+      else if (State.mic.acquiring) { notice = 'Mikrofon wird vorbereitet …'; tone = 'idle'; }
+      else if (!State.mic.processor) { notice = 'Mikrofon pausiert – tippe auf „Gespräch starten“ oder ins Mikrofon.'; tone = 'idle'; }
+      else { notice = 'Bereit – Aufnahme startet automatisch.'; tone = 'idle'; }
+    } else if (State.voice.mode === 'active') {
+      if (State.rec) { notice = 'Aufnahme läuft – deine Sprache wird aufgenommen.'; tone = 'live'; }
+      else if (vadIdleListening()) { notice = 'Gespräch aktiv – ' + State.personality.name + ' hört zu.'; tone = 'live'; }
+      else if (sessionBusy()) { notice = 'Gespräch aktiv – Antwort läuft, danach hört ' + State.personality.name + ' wieder zu.'; tone = 'idle'; }
+      else { notice = 'Gespräch aktiv.'; tone = 'idle'; }
+    } else { notice = 'Mikrofon bereit – keine Aufnahme.'; tone = 'idle'; }
+    setText(els.wakeNotice, notice);
+    if (els.wakeNoticeDot) setAttr(els.wakeNoticeDot, 'data-tone', tone);
+    setText(els.wakeHint, 'Die lokale Namenserkennung läuft auf deinem ' + State.personality.name + '-Server. In Safari muss die Seite aktiv bleiben; bei gesperrtem iPhone pausiert die Erkennung.');
+
+    // Aufnahme-Transparenz im Chat-Untertitel
+    setText(els.chatSub, State.isPrivate ? 'Privatmodus aktiv – nichts wird gespeichert.' : 'Text & Sprache teilen sich denselben Verlauf.');
+  }
+
+  function renderSettings() {
+    if (!els.settingsSheet) return;
+    var switches = els.settingsSheet.querySelectorAll('[data-setting]');
+    for (var i = 0; i < switches.length; i++) {
+      var sw = switches[i];
+      var key = sw.getAttribute('data-setting');
+      var val;
+      if (key === 'privateMode') val = !!State.isPrivate;
+      else val = !!settings[key];
+      sw.setAttribute('aria-checked', val ? 'true' : 'false');
+    }
+    if (els.modeSeg) {
+      var mb = els.modeSeg.querySelectorAll('button');
+      for (var m = 0; m < mb.length; m++) mb[m].setAttribute('aria-pressed', mb[m].getAttribute('data-mode') === settings.outputMode ? 'true' : 'false');
+    }
+    if (els.displayOpts) {
+      var db = els.displayOpts.querySelectorAll('button');
+      for (var d = 0; d < db.length; d++) {
+        var v = db[d].getAttribute('data-display');
+        db[d].setAttribute('aria-pressed', v === settings.displayMode ? 'true' : 'false');
+      }
+      var flags = els.displayOpts.querySelectorAll('.opt-flag');
+      for (var f = 0; f < flags.length; f++) {
+        var fp = flags[f].getAttribute('data-flag');
+        show(flags[f], State.probeDone && !sceneAvailable(fp));
+      }
+    }
+    var eff = State.server.mode || effectiveMode();
+    var hint = '';
+    if (eff === 'server') hint = 'Aktiv: Server-Video. Mateo spricht als fertiges Video – schont Akku und eignet sich für iPhone & ältere Geräte.';
+    else hint = 'Aktiv: Lokal. Mateo spricht live auf diesem Gerät (WebAudio + Rig) – volle Lippensynchronität ohne Videoladen.';
+    if (settings.outputMode === 'auto') hint += ' Im Auto-Modus wählt der Server automatisch (iPhone/iPad & wenig RAM → Server-Video, sonst lokal).';
+    setText(els.modeHint, hint);
+
+    // Verbindung / Profil / Privatsphäre
+    renderProfiles();
+    renderWakeWords();
+    renderSettingsStatus();
+    renderNotifStatus();
+    renderPrivate();
+    renderWardrobe();
+  }
+
+  /* =====================================================================
+   * 14. Aktionen: Mikrofon-Tap, PTT, Settings-Toggles, Modus, Darstellung
+   * ===================================================================== */
+  function acquireMicForPtt() {
+    // Mikrofon für einen PTT-Vorgang holen (auch im Arbeitsmodus / bei ausgeschaltetem Mikro)
+    State.mic.persist = true;
+    return requestCapture();
+  }
+
+  function beginPttWithInterrupt(interrupting) {
+    if (interrupting) {
+      sockSend({ type: 'interrupt' });
+      stopPlaybackLocal();
+      State.sessionState = 'idle';
+    }
+    enterActiveForUser(interrupting ? 'barge_ptt' : 'ptt');
+    var ok = startRecording('ptt', 'button');
+    if (!ok) { State.mic.persist = false; afterRecordingEnded(); }
+    return ok;
+  }
+
+  function onMicTap(via) {
+    if (State.rec) { stopRecording(true); return; }
+    if (State.transcribing) return;
+    if (!State.token) return;
+    if (!State.unlocked || !audioCtx) { showUnlockOverlay(State.unlocked ? 'resume' : 'start'); return; }
+    ensureAudioRunning();
+    var interrupting = isTurnActive() || State.playback.videoPlaying || State.sessionState === 'thinking' || State.sessionState === 'speaking';
+    if (State.mic.processor) {
+      beginPttWithInterrupt(interrupting);
+      if (State.rec && via) State.rec.via = via;
+      return;
+    }
+    // Mikrofon noch nicht freigegeben: erst eigener transparenter Dialog, dann Systemabfrage
+    var needSheet = !State.mic.granted && !settings.micEnabled || State.mic.blocked || !State.mic.granted;
+    if (!needSheet) {
+      acquireMicForPtt().then(function (ok) {
+        if (ok) { beginPttWithInterrupt(interrupting); if (State.rec && via) State.rec.via = via; }
+        else showToast(State.mic.error || 'Mikrofon nicht verfügbar.');
+      });
+      return;
+    }
+    askPermission('mic').then(function (granted) {
+      if (!granted) return;
+      State.mic.blocked = false;
+      settings.micEnabled = true; saveSettings(); renderSettings();
+      acquireMicForPtt().then(function (ok) {
+        if (ok) {
+          if (State.voice.mode === 'off' || State.voice.mode === 'work') { State.voice.mode = 'active'; State.voice.activeDeadline = nowMs() + activeWindowMs(); sendWakeState('ptt'); }
+          beginPttWithInterrupt(interrupting);
+          if (State.rec && via) State.rec.via = via;
+        } else showToast(State.mic.error || 'Mikrofon nicht verfügbar.');
+      });
+    });
+  }
+
+  function enableMicFlow(then) {
+    var finish = function (ok) {
+      settings.micEnabled = true; State.mic.blocked = false; saveSettings();
+      if (!State.mic.persist) { /* Mikro bleibt für passive/aktive Modi erhalten */ }
+      reconcileVoice('mic_on');
+      if (ok) requestCapture();
+      updateAll();
+      if (typeof then === 'function') then();
+    };
+    askPermission('mic').then(function (granted) {
+      if (!granted) { settings.micEnabled = false; saveSettings(); renderSettings(); updateAll(); return; }
+      // direkt im selben Tick (Gestenkontext) anfordern
+      settings.micEnabled = true; saveSettings();
+      reconcileVoice('mic_on');
+      requestCapture().then(function (ok) { finish(ok); });
+    });
+  }
+
+  function toggleSetting(key) {
+    if (key === 'privateMode') { togglePrivate(); return; }
+    if (key === 'bargeIn' || key === 'captions' || key === 'autoPerspective') {
+      settings[key] = !settings[key]; saveSettings();
+      if (key === 'autoPerspective') applyDisplaySettings(true);
+      renderSettings(); updateAll(); renderCaptions();
+      return;
+    }
+    if (key === 'handsFree') {
+      var nextHF = !settings.handsFree;
+      if (nextHF) {
+        if (!settings.micEnabled || !State.mic.granted) {
+          enableMicFlow(function () { settings.handsFree = true; saveSettings(); if (!settings.workMode) enterActiveForUser('hands_free'); renderSettings(); updateAll(); });
+        } else {
+          settings.handsFree = true; saveSettings();
+          if (!settings.workMode && State.voice.mode === 'off') enterActiveForUser('hands_free');
+          reconcileVoice('hands_free_on'); updateAll();
+        }
+      } else {
+        settings.handsFree = false; saveSettings();
+        reconcileVoice('hands_free_off'); updateAll();
+      }
+      return;
+    }
+    if (key === 'wakeAuto') {
+      var nextWake = !settings.wakeAuto;
+      if (nextWake) {
+        if (!State.wake.enabled) showToast('Die Namenserkennung ist auf deinem Server deaktiviert. Der Schalter wird trotzdem gespeichert.', { ms: 3800 });
+        if (!settings.micEnabled || !State.mic.granted) {
+          enableMicFlow(function () { settings.wakeAuto = true; saveSettings(); reconcileVoice('wake_on'); updateAll(); });
+        } else {
+          settings.wakeAuto = true; saveSettings();
+          State.wakeCooldownUntil = 0;
+          reconcileVoice('wake_on'); updateAll();
+        }
+      } else {
+        settings.wakeAuto = false; saveSettings();
+        State.wakeCooldownUntil = 0;
+        reconcileVoice('wake_off'); updateAll();
+        if (settings.handsFree && State.voice.mode === 'off') enterActiveForUser('hands_free');
+      }
+      return;
+    }
+    if (key === 'workMode') {
+      var nextWork = !settings.workMode;
+      if (nextWork) {
+        if (State.rec) stopRecording(false);
+        settings.workMode = true; saveSettings();
+        State.mic.persist = false;
+        State.voice.mode = 'work'; State.voice.activeDeadline = 0;
+        syncVoiceRuntime();
+        sendWakeState('work');
+        transientStatus('Arbeitsmodus · Mikrofon aus', 2400, true);
+        updateAll(); renderSettings();
+      } else {
+        settings.workMode = false; saveSettings();
+        State.wakeCooldownUntil = 0;
+        if (!settings.micEnabled) { settings.micEnabled = true; saveSettings(); }
+        reconcileVoice('work_off');
+        if (State.unlocked) requestCapture();
+        updateAll(); renderSettings();
+      }
+      return;
+    }
+    if (key === 'micEnabled') {
+      var nextMic = !settings.micEnabled;
+      if (nextMic) { enableMicFlow(null); return; }
+      // Mikro aus: laufende Aufnahme verwerfen, Streams freigeben
+      if (State.rec) stopRecording(false);
+      settings.micEnabled = false; State.mic.persist = false;
+      saveSettings();
+      if (State.voice.mode !== 'work') { State.voice.mode = 'off'; State.voice.activeDeadline = 0; sendWakeState('mic_off'); }
+      syncVoiceRuntime();
+      updateAll(); renderSettings();
+      return;
+    }
+    if (key === 'cameraEnabled') {
+      if (settings.cameraEnabled || State.camera.active) { stopCamera(false); return; }
+      askPermission('camera').then(function (granted) {
+        if (!granted) { settings.cameraEnabled = false; saveSettings(); renderSettings(); return; }
+        settings.cameraEnabled = true;
+        startCamera(false);
+      });
+      return;
+    }
+    if (key === 'wakeLock') {
+      settings.wakeLock = !settings.wakeLock; saveSettings();
+      applyWakeLock();
+      renderSettings(); updateAll();
+      return;
+    }
+  }
+
+  function setOutputMode(mode) {
+    if (OUTPUT_MODES.indexOf(mode) < 0) return;
+    if (settings.outputMode === mode) return;
+    settings.outputMode = mode; saveSettings();
+    State.server.modePref = mode;
+    var sent = sockSend({ type: 'set_mode', mode: mode });
+    renderSettings(); updateAll();
+    if (mode === 'auto') showToast('Wiedergabe: Automatisch – der Server wählt den passenden Modus.', { ms: 2600 });
+    else if (mode === 'client') showToast('Wiedergabe: Lokal – Mateo spricht live auf diesem Gerät.', { ms: 2600 });
+    else showToast('Wiedergabe: Server-Video – schont Akku, ideal für iPhone.', { ms: 2600 });
+    if (!sent) showToast('Gespeichert – wird bei der nächsten Verbindung übernommen.', { ms: 3200 });
+    if (!State.ready && sent) return;
+  }
+
+  function setDisplayMode(mode) {
+    if (DISPLAY_MODES.indexOf(mode) < 0) return;
+    var prevLook = activeLookId();
+    settings.displayMode = mode;
+    if (prevLook && prevLook !== 'freizeit') {
+      // Darstellungs-Grid enthält Posen/Ansichten; der Look wechselt dabei auf den Standard zurück.
+      settings.outfit = 'freizeit'; State.display.outfit = 'freizeit'; applyScene();
+    }
+    saveSettings();
+    applyDisplaySettings(true);
+    if (isScenePersp(mode) && !sceneAvailable(mode)) {
+      showToast('Das Foto für „' + perspLabel(mode) + '“ ist noch nicht verfügbar – Mateo zeigt stattdessen sein Gesicht.', { ms: 3600 });
+    }
+    updateAll();
+  }
+
+  function setScene(scene) {
+    if (SCENES.indexOf(scene) < 0) return;
+    settings.scene = scene; saveSettings(); applyScene(); updateAll();
+  }
+  function setMood(mood) {
+    if (MOODS.indexOf(mood) < 0) return;
+    settings.timeMood = mood; saveSettings(); applyScene(); updateAll();
+  }
+
+  /* ---- Logout mit Zwei-Tap-Bestätigung ---- */
+  function onLogoutTap() {
+    var btn = els.btnLogout;
+    if (!btn) return;
+    if (nowMs() < State.ui.confirmLogoutUntil) {
+      State.ui.confirmLogoutUntil = 0;
+      if (State.logoutTimer) { clearTimeout(State.logoutTimer); State.logoutTimer = 0; }
+      btn.classList.remove('is-confirm');
+      setText(btn, 'Abmelden');
+      logout();
+      return;
+    }
+    State.ui.confirmLogoutUntil = nowMs() + 3500;
+    btn.classList.add('is-confirm');
+    setText(btn, 'Wirklich abmelden? Erneut tippen');
+    if (State.logoutTimer) clearTimeout(State.logoutTimer);
+    State.logoutTimer = setTimeout(function () {
+      State.ui.confirmLogoutUntil = 0;
+      btn.classList.remove('is-confirm');
+      setText(btn, 'Abmelden');
+    }, 3600);
+  }
+
+  /* ---- Chat senden ---- */
+  function sendChatInput() {
+    if (!els.chatInput) return;
+    var text = String(els.chatInput.value || '').trim();
+    if (!text) return;
+    if (sendUserText(text, 'text')) els.chatInput.value = '';
+  }
+
+  /* =====================================================================
+   * 15. Sichtbarkeit / Netzwerk / Timer
+   * ===================================================================== */
+  function onAppHidden() {
+    if (State.rec) stopRecording(false);       // laufende Aufnahme verwerfen (kein Senden im Hintergrund)
+    State.mic.persist = false;
+    if (State.voice.mode === 'work' || !shouldHoldMic()) {
+      // nichts
+    }
+    // Mikrofon & Wake-Streaming sauber pausieren: Stream freigeben, Modus bleibt erhalten
+    releaseCapture();
+    pauseCamera();
+    releaseWakeLock();
+    pauseWakeVideo();
+    if (rig) rig.setPaused(true);
+    syncCaptureMode();
+    updateAll();
+  }
+
+  function onAppVisible() {
+    if (rig) rig.setPaused(false);
+    if (!State.token) return;
+    if (audioCtx && audioCtx.state !== 'running') {
+      try { var p = audioCtx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }
+    if (WS.offlineEvent) { updateAll(); return; }
+    if (!WS.sock || Date.now() - WS.lastMsgAt > 20000) {
+      WS.backoffIdx = 0;
+      forceReconnect();
+    } else if (wsOpen()) {
+      sockSend({ type: 'ping' });
+    }
+    resumeCameraIfNeeded();
+    applyWakeLock();
+    if (State.unlocked) { syncVoiceRuntime(); }
+    updateAll();
+  }
+
+  function onOnline() {
+    WS.offlineEvent = false;
+    if (!State.token) return;
+    WS.backoffIdx = 0;
+    if (WS.timer) { clearTimeout(WS.timer); WS.timer = 0; }
+    wsConnect();
+    updateAll();
+  }
+  function onOffline() {
+    WS.offlineEvent = true;
+    if (WS.timer) { clearTimeout(WS.timer); WS.timer = 0; }
+    var s = WS.sock; WS.sock = null; WS.sockReady = false; State.ready = false;
+    if (s) { try { s.onclose = null; s.onmessage = null; s.close(); } catch (e) {} }
+    stopPing();
+    if (State.turn || State.playback.videoPlaying) stopPlaybackLocal();
+    State.sessionState = 'idle';
+    // Mikrofon im Offline-Zustand freigeben; nach Reconnect wird es automatisch wieder aufgebaut
+    if (State.rec) State.rec = null;
+    releaseCapture();
+    State.ws = 'offline';
+    updateAll();
+  }
+
+  function bindUI() {
+    /* Pairing */
+    on(els.pairForm, 'submit', doPair);
+    on(els.pairCode, 'input', function () { if (!els.pairError.hasAttribute('hidden')) pairError(''); });
+
+    /* Unlock */
+    on(els.unlockBtn, 'click', onUnlockTap);
+
+    /* Permission-Sheet */
+    on(els.permCancel, 'click', function () { resolvePermission(false); });
+    on(els.permOk, 'click', function () { resolvePermission(true); });
+    on(els.permSheet, 'click', function (ev) { if (ev.target === els.permSheet) resolvePermission(false); });
+
+    /* Steuerleiste */
+    on(els.btnMic, 'click', function () { onMicTap('button'); });
+    on(els.btnChat, 'click', function () { openChat(); });
+    on(els.btnSpanish, 'click', function () { spanishPractice(); });
+    on(els.btnInterrupt, 'click', interruptNow);
+    on(els.btnSettings, 'click', openSettings);
+    on(els.btnFullscreen, 'click', toggleFullscreen);
+    on(els.btnFullscreen2, 'click', toggleFullscreen);
+    on(els.statusPill, 'click', openSettings);
+
+    /* Settings-Sheet */
+    on(els.settingsBackdrop, 'click', closeSettings);
+    on(els.settingsClose, 'click', closeSettings);
+    on(els.settingsSheet, 'click', function (ev) {
+      var t = ev.target;
+      // Schalter
+      while (t && t !== els.settingsSheet) {
+        if (t.getAttribute && t.getAttribute('data-setting')) { toggleSetting(t.getAttribute('data-setting')); return; }
+        if (t.getAttribute && t.getAttribute('data-mode')) { setOutputMode(t.getAttribute('data-mode')); return; }
+        if (t.getAttribute && t.getAttribute('data-display')) { setDisplayMode(t.getAttribute('data-display')); return; }
+        t = t.parentNode;
+      }
+    });
+    on(els.btnNotifPerm, 'click', requestNotifications);
+    on(els.openChatBtn, 'click', function () { closeSettings(); openChat(); });
+    on(els.btnLogout, 'click', onLogoutTap);
+
+    /* Chat */
+    on(els.chatBackdrop, 'click', closeChat);
+    on(els.chatClose, 'click', closeChat);
+    on(els.chatForm, 'submit', function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); sendChatInput(); });
+    on(els.chatSpanish, 'click', spanishPractice);
+
+    /* Kamera */
+    on(els.cameraClose, 'click', function () { stopCamera(false); });
+    on(els.snapBtn, 'click', snapPhoto);
+
+    /* Tastatur: Leertaste = Push-to-Talk, Escape schließt Overlays */
+    on(document, 'keydown', function (ev) {
+      var key = ev.key || '', code = ev.code || '';
+      if (key === 'Escape' || key === 'Esc' || code === 'Escape') {
+        if (els.permSheet && !els.permSheet.hasAttribute('hidden')) { resolvePermission(false); return; }
+        if (State.ui.settingsOpen) { closeSettings(); return; }
+        if (State.ui.chatOpen) { closeChat(); return; }
+        return;
+      }
+      if (code === 'Space' || key === ' ' || key === 'Spacebar') {
+        var t = ev.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        if (anyOverlayOpen()) return;
+        ev.preventDefault();
+        if (ev.repeat) return;
+        if (State.rec) { stopRecording(true); return; }
+        onMicTap('space');
+      }
+    });
+    on(document, 'keyup', function (ev) {
+      var key = ev.key || '', code = ev.code || '';
+      if (code === 'Space' || key === ' ' || key === 'Spacebar') {
+        if (State.rec && State.rec.via === 'space') stopRecording(true);
+      }
+    });
+
+    /* Sichtbarkeit / Netz / Lifecycle */
+    on(document, 'visibilitychange', function () {
+      if (document.hidden) onAppHidden(); else onAppVisible();
+    });
+    on(window, 'pageshow', function () { if (!document.hidden) onAppVisible(); });
+    on(window, 'pagehide', function () {
+      if (State.rec) State.rec = null;
+      releaseCapture(); pauseCamera(); releaseWakeLock(); pauseWakeVideo();
+    });
+    on(window, 'online', onOnline);
+    on(window, 'offline', onOffline);
+    on(window, 'hashchange', function () {
+      if (!State.token) {
+        var c = parseHashCode();
+        if (c && els.pairCode) { els.pairCode.value = c; showPairing(''); }
+      }
+    });
+
+    /* Vollbild */
+    on(document, 'fullscreenchange', onFsChange);
+    on(document, 'webkitfullscreenchange', onFsChange);
+
+    /* Erste Nutzer-Geste: AudioContext wecken, Wake-Lock-Video ggf. starten */
+    var gestureHandler = function () {
+      if (State.unlocked && audioCtx && audioCtx.state !== 'running') { ensureAudioRunning(); }
+      if (State.unlocked) { applyWakeLock(); tryPlayWakeVideo(); }
+    };
+    on(document, 'pointerdown', gestureHandler, true);
+    on(document, 'touchstart', gestureHandler, true);
+
+    /* Orientierungswechsel: Layout rein per CSS; Auto-Perspektive-Timer bleibt, nur Neuzeichnen anstoßen */
+    on(window, 'orientationchange', function () { setTimeout(function () { updateStageView(); }, 220); });
+  }
+
+  /* =====================================================================
+   * 16. Boot
+   * ===================================================================== */
+  function boot() {
+    cacheEls();
+    bindUI();
+    renderPrivate();
+    applyScene();
+    renderEmotion();
+    renderProfiles();
+    renderWakeWords();
+    buildRig();
+    applyDisplaySettings(false);
+    applyPoster();
+    bindMeterInitial();
+
+    // Timer: active_window-Überwachung + stündliche Lichtstimmungs-Aktualisierung
+    setInterval(activeWindowTick, 1000);
+    setInterval(function () { if (settings.timeMood === 'auto') applyScene(); }, 600000);
+
+    // UI-Zustand periodisch nachziehen (leichte Timer für relative Statusanzeigen)
+    setInterval(function () {
+      if (!State.token) return;
+      updateStatusPill(); renderSettingsStatus(); updateMicUI();
+    }, 1500);
+
+    var hashCode = parseHashCode();
+    if (hashCode && els.pairCode) els.pairCode.value = hashCode;
+
+    if (!State.token) {
+      showPairing('');
+    } else {
+      State.paired = true;
+      showUnlockOverlay('start');
+      probeAssets();
+      fetchConfig();
+      wsConnect();
+    }
+    registerSW();
+    updateAll();
+    onFsChange();
+  }
+
+  function bindMeterInitial() {
+    if (!els.voiceMeter) return;
+    var bars = els.voiceMeter.getElementsByTagName('i');
+    for (var i = 0; i < bars.length; i++) bars[i].style.transform = 'scaleY(0.2)';
+  }
+
+  // Read-only diagnostics hook for automated UI tests (no mutation surface).
+  try {
+    window.__mateoDebug = function () {
+      return {
+        voiceMode: State.voice.mode, activeDeadlineLeftMs: Math.round(State.voice.activeDeadline - nowMs()),
+        rec: State.rec ? { kind: State.rec.kind, via: State.rec.via, ageMs: Math.round(nowMs() - State.rec.startedAt), samples: State.rec.samples } : null,
+        sessionState: State.sessionState, turnActive: isTurnActive(), playback: { startedAt: State.playback.startedAt, endedAt: State.playback.endedAt, videoPlaying: State.playback.videoPlaying },
+        vad: { speechSince: State.vad.speechSince, silenceSince: State.vad.silenceSince, bargeSince: State.vad.bargeSince, noiseFloor: State.vad.noiseFloor },
+        level: State.mic.level, unlocked: State.unlocked, hidden: document.hidden, bargeIn: settings.bargeIn, transcribing: State.transcribing,
+        micReady: !!State.mic.processor, noiseFloor: State.vad.noiseFloor, wakeCooldownLeftMs: Math.round(State.wakeCooldownUntil - nowMs())
+
+      };
+    };
+  } catch (e) {}
+
+  if (document.readyState === 'loading') on(document, 'DOMContentLoaded', boot);
+  else boot();
+
+})();

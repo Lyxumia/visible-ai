@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Visible AI (Mateo) - WinSW service configuration TEMPLATE (WinSW 2.15.0, MIT License).
+
+  The installer (Install-VisibleAI.ps1) replaces the {{...}} tokens, writes the result to
+  C:\Program Files\VisibleAI\visible-ai-service.xml and links/copies it to
+  C:\Program Files\VisibleAI\WinSW.xml (WinSW looks up its configuration by the name of
+  the executable, so WinSW.exe requires WinSW.xml next to it).
+
+  Do not edit the token names. If you edit the generated visible-ai-service.xml later,
+  run the installer again (or keep WinSW.xml in sync) and restart the service.
+-->
+<service>
+  <id>VisibleAI</id>
+  <name>VisibleAI</name>
+  <description>Visible AI (Mateo) - lokaler Companion-Server (FastAPI/HTTPS)</description>
+
+  <!-- Python interpreter from the dedicated virtual environment -->
+  <executable>{{VENV_PYTHON}}</executable>
+  <!-- uvicorn is started by app.main (TLS on 0.0.0.0:8443 unless data\config.json says otherwise) -->
+  <arguments>-m app.main</arguments>
+  <workingdirectory>{{INSTALL_DIR}}</workingdirectory>
+
+  <startmode>Automatic</startmode>
+  <stoptimeout>15 sec</stoptimeout>
+
+  <!-- Runtime environment -->
+  <env name="VISIBLE_DATA" value="{{DATA_DIR}}"/>
+  <env name="VISIBLE_ASR_BACKEND" value="faster-whisper"/>
+  <env name="PYTHONUNBUFFERED" value="1"/>
+  <env name="PYTHONUTF8" value="1"/>
+  <env name="HF_HOME" value="{{HF_HOME}}"/>
+  <env name="PATH" value="{{PATH_WITH_BIN}}"/>
+
+  <!-- Automatic restart after crashes (5 seconds delay); failure counter resets after 1 hour -->
+  <onfailure action="restart" delay="5 sec"/>
+  <resetfailure>1 hour</resetfailure>
+
+  <!-- Service logs: C:\ProgramData\VisibleAI\Logs\WinSW.out.log / WinSW.err.log, rolled at 10 MB, 5 files kept -->
+  <logpath>{{LOG_DIR}}</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>5</keepFiles>
+  </log>
+</service>

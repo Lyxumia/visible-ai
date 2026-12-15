@@ -1,0 +1,33 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openai/gpt-6.2-sol",
+  "agents": {
+    "mateo-implementation": {
+      "description": "Implementiert komplexe Änderungen und behebt reproduzierte Fehler; nur für klar abgegrenzte Aufgaben",
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4-pro",
+    },
+    "mateo-routine": {
+      "description": "Erledigt klar abgegrenzte Routineänderungen und Regressionstests ohne Go-Kontingent",
+      "mode": "subagent",
+      "model": "opencode/deepseek-v4.1-flash-free",
+    },
+    "mateo-visual": {
+      "description": "Prüft tatsächliche Renderings unabhängig; nur mit Bildinput und konkretem Prüfauftrag",
+      "mode": "subagent",
+      "model": "opencode-go/gemini-4-argon",
+      "permissions": [{ "action": "edit", "resource": "*", "effect": "deny" }],
+    },
+    "mateo-review": {
+      "description": "Prüft konkrete Änderungen unabhängig auf Fehler und Regressionen; keine Änderungen",
+      "mode": "subagent",
+      "model": "opencode-go/claude-haiku-5-5",
+      "permissions": [{ "action": "edit", "resource": "*", "effect": "deny" }],
+    },
+    "mateo-alternatives": {
+      "description": "Bewertet alternative technische Lösungsansätze bei hartnäckigen Problemen; keine Doppelimplementierung",
+      "mode": "subagent",
+      "model": "opencode-go/glm-5.4",
+    },
+  },
+}

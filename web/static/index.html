@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mateo – Visible AI</title>
+  <meta name="description" content="Mateo – dein persönlicher KI-Begleiter von Visible AI.">
+  <meta name="theme-color" content="#0f0d0c">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mateo">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/static/icons/icon-512.png">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<!-- ============ Inline-SVG-Sprite (keine externen Requests) ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="8.5" y1="21" x2="15.5" y2="21"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.3" y="6.3" width="11.4" height="11.4" rx="2.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.4-.7L3 21l1.7-4.6A8.2 8.2 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3c3 2.6 4.4 5.6 4.4 9s-1.4 6.4-4.4 9c-3-2.6-4.4-5.6-4.4-9S8.9 5.6 12 3z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></symbol>
+  <symbol id="i-compress" viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="11" width="15" height="10" rx="2.4"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+</svg>
+
+<!-- ============ App ============ -->
+<div id="app" class="app">
+
+  <!-- Bühne: Umgebung, Szene, Hero (Rig/Poster/Server-Video) -->
+  <section id="stage" class="stage rig-pending scene-living" data-persp="face" data-scene="living" data-mood="auto" data-view="rig" data-hero="shown" data-pip="0" aria-label="Mateo">
+    <div id="stageAmbient" class="stage-ambient" aria-hidden="true"></div>
+    <div id="stageAtmo" class="stage-atmo" aria-hidden="true"></div>
+    <div id="sceneLayer" class="stage-scene" aria-hidden="true"><img id="sceneImg" alt="" decoding="async"></div>
+    <div id="hero" class="hero">
+      <canvas id="rig" width="1024" height="1024" aria-hidden="true"></canvas>
+      <img id="posterImg" class="hero-poster" alt="" decoding="async">
+      <video id="serverVideo" class="hero-video" playsinline webkit-playsinline x5-playsinline preload="auto" muted="false"></video>
+      <div class="hero-ring" aria-hidden="true"></div>
+    </div>
+    <div class="stage-shade" aria-hidden="true"></div>
+    <div id="wakeFlash" class="wake-flash" aria-hidden="true"></div>
+  </section>
+
+  <!-- UI-Overlay -->
+  <div id="ui" class="ui">
+
+    <header id="topbar" class="topbar">
+      <div class="brand">
+        <span id="brandName" class="brand-name">Mateo</span>
+      </div>
+      <button id="statusPill" class="status-pill" type="button" data-tone="warm" aria-label="Status" title="Status &amp; Einstellungen">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText" class="status-text">Verbinde…</span>
+        <span id="voiceMeter" class="voice-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div class="top-spacer"></div>
+      <div class="top-chips">
+        <span id="privateBadge" class="chip chip-private" hidden><svg class="ic ic-xs" aria-hidden="true"><use xlink:href="#i-lock"></use></svg>Privat · nicht gespeichert</span>
+        <span id="emotionChip" class="chip chip-emotion" hidden><span id="emotionEmoji" class="chip-emoji"></span><span id="emotionLabel" class="chip-label"></span></span>
+        <span id="modeChip" class="chip chip-mode" hidden>Auto</span>
+      </div>
+    </header>
+
+    <!-- Kamera-PiP -->
+    <div id="cameraPip" class="camera-pip" hidden>
+      <div class="cam-frame">
+        <video id="cameraVideo" playsinline webkit-playsinline muted autoplay></video>
+        <button id="cameraClose" class="cam-close" type="button" aria-label="Kamera ausschalten"><svg class="ic" aria-hidden="true"><use xlink:href="#i-close"></use></svg></button>
+      </div>
+      <button id="snapBtn" class="cam-snap" type="button"><svg class="ic ic-sm" aria-hidden="true"><use xlink:href="#i-camera"></use></svg>Foto senden</button>
+    </div>
+
+    <!-- Untertitel & Spanisch-Chip -->
+    <div id="bottomStack" class="bottom-stack">
+      <div id="lessonChip" class="lesson-chip" hidden role="status">
+        <svg class="ic ic-sm" aria-hidden="true"><use xlink:href="#i-globe"></use></svg>
+        <span id="lessonText" class="lesson-text"></span>
+      </div>
+      <div id="captions" class="captions" hidden role="status" aria-live="polite" aria-atomic="true">
+        <p id="capUser" class="cap-line cap-user"></p>
+        <p id="capAssistant" class="cap-line cap-assistant"></p>
+      </div>
+    </div>
+
+    <!-- Steuerleiste -->
+    <div id="controls" class="controls" role="toolbar" aria-label="Steuerung">
+      <button id="btnChat" class="ctl icon-btn" type="button" aria-label="Text-Chat öffnen" title="Text">
+        <svg class="ic" aria-hidden="true"><use xlink:href="#i-chat"></use></svg><span class="ctl-label">Text</span>
+      </button>
+      <button id="btnSpanish" class="ctl icon-btn" type="button" aria-label="Spanisch üben" title="Spanisch üben">
+        <svg class="ic" aria-hidden="true"><use xlink:href="#i-globe"></use></svg><span class="ctl-label">Spanisch</span>
+      </button>
+      <button id="btnMic" class="mic-btn" type="button" aria-label="Mikrofon" aria-pressed="false" title="Mikrofon">
+        <span class="mic-ring" aria-hidden="true"></span>
+        <svg id="micIconIdle" class="ic ic-mic" aria-hidden="true"><use xlink:href="#i-mic"></use></svg>
+        <svg id="micIconRec" class="ic ic-mic" aria-hidden="true" hidden><use xlink:href="#i-stop"></use></svg>
+        <span id="micSpinner" class="mic-spinner" aria-hidden="true" hidden></span>
+      </button>
+      <button id="btnInterrupt" class="ctl icon-btn ctl-interrupt" type="button" aria-label="Unterbrechen" title="Unterbrechen" hidden>
+        <svg class="ic" aria-hidden="true"><use xlink:href="#i-stop"></use></svg><span class="ctl-label">Stopp</span>
+      </button>
+      <button id="btnSettings" class="ctl icon-btn" type="button" aria-label="Einstellungen öffnen" title="Einstellungen">
+        <svg class="ic" aria-hidden="true"><use xlink:href="#i-gear"></use></svg><span class="ctl-label">Einstellungen</span>
+      </button>
+      <button id="btnFullscreen" class="ctl icon-btn" type="button" aria-label="Vollbild" title="Vollbild">
+        <svg id="fsIconExpand" class="ic" aria-hidden="true"><use xlink:href="#i-expand"></use></svg>
+        <svg id="fsIconCompress" class="ic" aria-hidden="true" hidden><use xlink:href="#i-compress"></use></svg>
+        <span class="ctl-label">Vollbild</span>
+      </button>
+    </div>
+
+    <div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- ============ Pairing-Overlay ============ -->
+  <div id="pairingOverlay" class="overlay" hidden>
+    <div class="card pair-card">
+      <div class="brand-mark"><img src="/static/icons/icon-192.png" alt="" width="72" height="72"></div>
+      <p class="eyebrow">Visible AI</p>
+      <h1 class="display-title">Mateo</h1>
+      <p class="lead">Kopple dieses Gerät mit deinem Mateo-Server.</p>
+      <div id="pairStatus" class="pair-status" data-tone="idle"><span class="dot" aria-hidden="true"></span><span id="pairStatusText">Server wird geprüft …</span></div>
+      <form id="pairForm" class="form" novalidate>
+        <label class="field">
+          <span class="field-label">Kopplungscode</span>
+          <input id="pairCode" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="32" placeholder="z. B. K7M4-Q9PX" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Gerätename <em>(optional)</em></span>
+          <input id="pairName" name="name" type="text" autocomplete="off" maxlength="40" placeholder="z. B. iPhone">
+        </label>
+        <p id="pairError" class="form-error" role="alert" hidden></p>
+        <button id="pairSubmit" class="btn btn-primary" type="submit">Verbinden</button>
+      </form>
+      <p class="fine">Den Code findest du im Adminbereich unter „Geräte“. Dein Gerät merkt sich die Verbindung.</p>
+    </div>
+  </div>
+
+  <!-- ============ Audio-Unlock-Overlay ============ -->
+  <div id="unlockOverlay" class="overlay" hidden>
+    <div class="card unlock-card">
+      <div class="tap-orbit" aria-hidden="true">
+        <span class="orbit o1"></span><span class="orbit o2"></span><span class="orbit o3"></span>
+        <div class="brand-mark brand-mark-lg"><img src="/static/icons/icon-192.png" alt="" width="96" height="96"></div>
+      </div>
+      <h2 id="unlockTitle" class="unlock-title">Tippen, um das Gespräch zu starten</h2>
+      <p id="unlockNote" class="unlock-note">Aktiviere Audio &amp; Mikrofon für Mateo. Er hört nur zu, wenn du es möchtest – du kannst alles in den Einstellungen abschalten.</p>
+      <button id="unlockBtn" class="btn btn-primary btn-big" type="button">Gespräch starten</button>
+    </div>
+  </div>
+
+  <!-- ============ Eigener Berechtigungs-Dialog ============ -->
+  <div id="permSheet" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="permTitle" aria-describedby="permBody">
+    <div class="modal-card">
+      <div class="perm-icon"><svg class="ic ic-lg" aria-hidden="true"><use id="permIconUse" xlink:href="#i-shield"></use></svg></div>
+      <h2 id="permTitle" class="modal-title">Mikrofon erlauben</h2>
+      <p id="permBody" class="modal-body"></p>
+      <div class="modal-actions">
+        <button id="permCancel" class="btn btn-ghost" type="button">Nicht jetzt</button>
+        <button id="permOk" class="btn btn-primary" type="button">Erlauben</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Einstellungen (Bottom-Sheet) ============ -->
+  <div id="settingsBackdrop" class="backdrop" hidden></div>
+  <aside id="settingsSheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <h2 id="settingsTitle" class="sheet-title">Einstellungen</h2>
+      <button id="settingsClose" class="icon-btn" type="button" aria-label="Einstellungen schließen"><svg class="ic" aria-hidden="true"><use xlink:href="#i-close"></use></svg></button>
+    </header>
+    <div class="sheet-body">
+
+      <section class="sheet-section">
+        <h3 class="section-title">Gespräch</h3>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Freisprechen</span><span class="row-sub">Automatisch sprechen – ohne Mikrofon-Knopf</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" data-setting="handsFree" aria-label="Freisprechen"></button>
+        </div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Barge-in</span><span class="row-sub">Unterbrechen, wenn du dazwischenredest</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" data-setting="bargeIn" aria-label="Barge-in"></button>
+        </div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Untertitel</span><span class="row-sub">Gesprochenes als Text einblenden</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" data-setting="captions" aria-label="Untertitel"></button>
+        </div>
+      </section>
+
+      <section class="sheet-section">
+        <h3 class="section-title">Auf „Mateo“ hören</h3>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Auf „Mateo“ hören</span><span class="row-sub">Begrüßung per Namen – natürlich &amp; freihändig</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" data-setting="wakeAuto" aria-label="Auf Mateo hören"></button>
+        </div>
+        <div class="wake-box">
+          <div class="wake-status"><span id="wakeNoticeDot" class="dot" aria-hidden="true"></span><span id="wakeNotice">–</span></div>
+          <div class="wake-words-row"><span class="row-sub">Aktivierungswörter</span><span id="wakeWords" class="chips-inline"></span></div>
+          <p class="hint" id="wakeHint">Die lokale Namenserkennung läuft auf deinem Mateo-Server. In Safari muss die Seite aktiv bleiben; bei gesperrtem iPhone pausiert die Erkennung.</p>
+        </div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Arbeitsmodus (nur auf Tippen)</span><span class="row-sub">Kein Zuhören im Hintergrund – Mikrofon wird freigegeben</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" data-setting="workMode" aria-label="Arbeitsmodus"></button>
+        </div>
+      </section>
+
+      <section class="sheet-section">
+        <h3 class="section-title">Profil &amp; Privatsphäre</h3>
+        <div id="profileChips" class="profile-row" role="group" aria-label="Profil wählen"></div>
+        <p class="hint">Jedes Profil hat sein eigenes Gedächtnis und eigene Gespräche.</p>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Privater Modus (nichts wird gespeichert)</span><span class="row-sub">Gespräche werden nicht dauerhaft gespeichert, keine Erinnerungen</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" data-setting="privateMode" aria-label="Privater Modus"></button>
+        </div>
+      </section>
+
+      <section class="sheet-section">
+        <h3 class="section-title">Gerät &amp; Berechtigungen</h3>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Mikrofon erlauben</span><span class="row-sub">Sprechen, Freisprechen &amp; Namenserkennung</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" data-setting="micEnabled" aria-label="Mikrofon erlauben"></button>
+        </div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Kamera erlauben</span><span class="row-sub">Nur für „Foto senden“ – standardmäßig aus</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" data-setting="cameraEnabled" aria-label="Kamera erlauben"></button>
+        </div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Benachrichtigungen</span><span class="row-sub" id="notifStatus">Für Erinnerungen &amp; Timer von Mateo</span></div>
+          <button id="btnNotifPerm" class="btn btn-ghost btn-small" type="button">Erlauben</button>
+        </div>
+      </section>
+
+      <section class="sheet-section">
+        <h3 class="section-title">Wiedergabe</h3>
+        <div class="seg" id="modeSeg" role="group" aria-label="Wiedergabemodus">
+          <button type="button" data-mode="auto">Auto</button>
+          <button type="button" data-mode="client">Lokal</button>
+          <button type="button" data-mode="server">Server-Video</button>
+        </div>
+        <p class="hint" id="modeHint">–</p>
+      </section>
+
+      <section class="sheet-section">
+        <h3 class="section-title">Darstellung</h3>
+        <div class="opt-grid" id="displayOpts" role="group" aria-label="Darstellungsmodus">
+          <button type="button" class="opt" data-display="auto"><span class="opt-title">Automatisch</span><span class="opt-sub">Nur freigegebene Ansichten</span></button>
+          <button type="button" class="opt" data-display="face"><span class="opt-title">Gesicht &amp; Schultern</span><span class="opt-sub">Nahaufnahme</span></button>
+          <button type="button" class="opt" data-display="upper"><span class="opt-title">Oberkörper</span><span class="opt-sub">Brustbild</span></button>
+          <button type="button" class="opt" data-display="seated"><span class="opt-title">Sitzend</span><span class="opt-sub">Auf dem Hocker</span><span class="opt-flag" data-flag="seated" hidden>Bild fehlt</span></button>
+          <button type="button" class="opt" data-display="standing"><span class="opt-title">Ganzkörper stehend</span><span class="opt-sub">Hand in der Hose</span><span class="opt-flag" data-flag="standing" hidden>Bild fehlt</span></button>
+          <button type="button" class="opt" data-display="leaning"><span class="opt-title">Lässig</span><span class="opt-sub">Hand in der Tasche</span><span class="opt-flag" data-flag="leaning" hidden>Bild fehlt</span></button>
+          <button type="button" class="opt" data-display="side"><span class="opt-title">Seitlich</span><span class="opt-sub">Dreiviertel-Pose</span><span class="opt-flag" data-flag="side" hidden>Bild fehlt</span></button>
+        </div>
+        <p class="hint" id="sceneHint">Szene: <span id="sceneLabel">Wohnzimmer</span> · Lichtstimmung: <span id="moodLabel">Automatisch</span></p>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Bildschirm wach halten</span><span class="row-sub">Bildschirm bleibt wach, solange Mateo aktiv ist (iOS unterstützt dies je nach Version; sonst Standby-Automatik beachten).</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" data-setting="wakeLock" aria-label="Bildschirm wach halten"></button>
+        </div>
+        <div class="row-actions">
+          <button id="openChatBtn" class="btn btn-ghost btn-small" type="button">Textpanel öffnen</button>
+          <button id="btnFullscreen2" class="btn btn-ghost btn-small" type="button">Vollbild</button>
+        </div>
+      </section>
+
+      <section class="sheet-section">
+        <h3 class="section-title">Garderobe</h3>
+        <div class="wardrobe-grid" id="wardrobeOpts" role="group" aria-label="Garderobe und Looks"></div>
+        <p class="hint" id="wardrobeHint">Freizügige Looks sind nur im ausdrücklich aktivierten Privatmodus verfügbar.</p>
+      </section>
+
+      <section class="sheet-section status-section">
+        <h3 class="section-title">Status</h3>
+        <dl class="status-list">
+          <div><dt>Verbindung</dt><dd id="stConn">–</dd></div>
+          <div><dt>Wiedergabe</dt><dd id="stMode">–</dd></div>
+          <div><dt>Zuhören</dt><dd id="stWake">–</dd></div>
+          <div><dt>Darstellung</dt><dd id="stPersp">–</dd></div>
+          <div><dt>Emotion</dt><dd id="stEmotion">–</dd></div>
+          <div><dt>Latenz</dt><dd id="stLatency">–</dd></div>
+          <div><dt>Gerät</dt><dd id="stDevice">–</dd></div>
+        </dl>
+        <button id="btnLogout" class="btn btn-danger" type="button">Abmelden</button>
+      </section>
+
+    </div>
+  </aside>
+
+  <!-- ============ Text-Chat (Slide-over) ============ -->
+  <div id="chatBackdrop" class="backdrop" hidden></div>
+  <aside id="chatPanel" class="chat-panel" hidden role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+    <header class="chat-head">
+      <div>
+        <h2 id="chatTitle" class="sheet-title">Chat mit Mateo</h2>
+        <p id="chatSub" class="chat-sub">Text &amp; Sprache teilen sich denselben Verlauf.</p>
+      </div>
+      <button id="chatClose" class="icon-btn" type="button" aria-label="Chat schließen"><svg class="ic" aria-hidden="true"><use xlink:href="#i-close"></use></svg></button>
+    </header>
+    <div id="chatLog" class="chat-log" role="log"></div>
+    <div class="chat-foot">
+      <button id="chatSpanish" class="btn btn-ghost btn-small btn-spanish" type="button"><svg class="ic ic-sm" aria-hidden="true"><use xlink:href="#i-globe"></use></svg>Spanisch üben</button>
+      <form id="chatForm" class="chat-form" autocomplete="off">
+        <input id="chatInput" class="chat-input" type="text" name="message" placeholder="Schreib Mateo …" maxlength="800" enterkeyhint="send" autocomplete="off" autocorrect="on" aria-label="Nachricht an Mateo">
+        <button id="chatSend" class="icon-btn chat-send" type="submit" aria-label="Nachricht senden"><svg class="ic" aria-hidden="true"><use xlink:href="#i-send"></use></svg></button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Toasts / Benachrichtigungen -->
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="false"></div>
+</div>
+
+<!-- Stiller Loop für Wake-Lock-Fallback (iOS); wird nur nach User-Gesture gestartet, falls /static/wakelock.mp4 existiert -->
+<video id="wakeVideo" class="wake-video" playsinline webkit-playsinline muted loop preload="none" aria-hidden="true" tabindex="-1"></video>
+
+<script src="/static/rig.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

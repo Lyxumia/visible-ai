@@ -1,0 +1,422 @@
+{
+ "mobile": {
+  "face": {
+   "idle": {
+    "view": "rig",
+    "persp": "face",
+    "status": "Mikrofon aus",
+    "rig": [
+     0,
+     0,
+     390,
+     664
+    ],
+    "hero": {
+     "x": 0,
+     "y": 0,
+     "width": 390,
+     "height": 664,
+     "top": 0,
+     "right": 390,
+     "bottom": 664,
+     "left": 0
+    },
+    "btn": ""
+   }
+  },
+  "upper": {
+   "idle": {
+    "view": "rig",
+    "persp": "upper",
+    "status": "Mikrofon aus",
+    "rig": [
+     0,
+     0,
+     390,
+     664
+    ],
+    "hero": {
+     "x": 0,
+     "y": 0,
+     "width": 390,
+     "height": 664,
+     "top": 0,
+     "right": 390,
+     "bottom": 664,
+     "left": 0
+    },
+    "btn": ""
+   }
+  },
+  "seated": {
+   "idle": {
+    "view": "rig",
+    "persp": "seated",
+    "status": "Mikrofon aus",
+    "rig": [
+     55.66667175292969,
+     44,
+     278.65625,
+     418
+    ],
+    "hero": {
+     "x": 55.66667175292969,
+     "y": 44,
+     "width": 278.65625,
+     "height": 418,
+     "top": 44,
+     "right": 334.3229217529297,
+     "bottom": 462,
+     "left": 55.66667175292969
+    },
+    "btn": ""
+   },
+   "speaking": {
+    "ok": true,
+    "state": {
+     "view": "rig",
+     "persp": "seated",
+     "status": "Mateo spricht",
+     "rig": [
+      55.66667175292969,
+      44,
+      278.65625,
+      418
+     ],
+     "hero": {
+      "x": 55.66667175292969,
+      "y": 44,
+      "width": 278.65625,
+      "height": 418,
+      "top": 44,
+      "right": 334.3229217529297,
+      "bottom": 462,
+      "left": 55.66667175292969
+     },
+     "btn": ""
+    }
+   }
+  },
+  "standing": {
+   "idle": {
+    "view": "rig",
+    "persp": "standing",
+    "status": "Mikrofon aus",
+    "rig": [
+     55.66667175292969,
+     44,
+     278.65625,
+     418
+    ],
+    "hero": {
+     "x": 55.66667175292969,
+     "y": 44,
+     "width": 278.65625,
+     "height": 418,
+     "top": 44,
+     "right": 334.3229217529297,
+     "bottom": 462,
+     "left": 55.66667175292969
+    },
+    "btn": ""
+   },
+   "speaking": {
+    "ok": true,
+    "state": {
+     "view": "rig",
+     "persp": "standing",
+     "status": "Mateo spricht",
+     "rig": [
+      55.66667175292969,
+      44,
+      278.65625,
+      418
+     ],
+     "hero": {
+      "x": 55.66667175292969,
+      "y": 44,
+      "width": 278.65625,
+      "height": 418,
+      "top": 44,
+      "right": 334.3229217529297,
+      "bottom": 462,
+      "left": 55.66667175292969
+     },
+     "btn": ""
+    }
+   }
+  },
+  "leaning": {
+   "idle": {
+    "view": "rig",
+    "persp": "leaning",
+    "status": "Mikrofon aus",
+    "rig": [
+     55.66667175292969,
+     44,
+     278.65625,
+     418
+    ],
+    "hero": {
+     "x": 55.66667175292969,
+     "y": 44,
+     "width": 278.65625,
+     "height": 418,
+     "top": 44,
+     "right": 334.3229217529297,
+     "bottom": 462,
+     "left": 55.66667175292969
+    },
+    "btn": ""
+   },
+   "speaking": {
+    "ok": true,
+    "state": {
+     "view": "rig",
+     "persp": "leaning",
+     "status": "Mateo spricht",
+     "rig": [
+      55.66667175292969,
+      44,
+      278.65625,
+      418
+     ],
+     "hero": {
+      "x": 55.66667175292969,
+      "y": 44,
+      "width": 278.65625,
+      "height": 418,
+      "top": 44,
+      "right": 334.3229217529297,
+      "bottom": 462,
+      "left": 55.66667175292969
+     },
+     "btn": ""
+    }
+   }
+  },
+  "side": {
+   "idle": {
+    "view": "rig",
+    "persp": "side",
+    "status": "Mikrofon aus",
+    "rig": [
+     55.66667175292969,
+     44,
+     278.65625,
+     418
+    ],
+    "hero": {
+     "x": 55.66667175292969,
+     "y": 44,
+     "width": 278.65625,
+     "height": 418,
+     "top": 44,
+     "right": 334.3229217529297,
+     "bottom": 462,
+     "left": 55.66667175292969
+    },
+    "btn": ""
+   },
+   "speaking": {
+    "ok": true,
+    "state": {
+     "view": "rig",
+     "persp": "side",
+     "status": "Mateo spricht",
+     "rig": [
+      55.66667175292969,
+      44,
+      278.65625,
+      418
+     ],
+     "hero": {
+      "x": 55.66667175292969,
+      "y": 44,
+      "width": 278.65625,
+      "height": 418,
+      "top": 44,
+      "right": 334.3229217529297,
+      "bottom": 462,
+      "left": 55.66667175292969
+     },
+     "btn": ""
+    }
+   }
+  }
+ },
+ "desktop": {
+  "standing": {
+   "idle": {
+    "view": "rig",
+    "persp": "standing",
+    "status": "Mikrofon aus",
+    "rig": [
+     404,
+     0,
+     544,
+     816
+    ],
+    "hero": {
+     "x": 404,
+     "y": 0,
+     "width": 544,
+     "height": 816,
+     "top": 0,
+     "right": 948,
+     "bottom": 816,
+     "left": 404
+    },
+    "btn": ""
+   },
+   "speaking": {
+    "ok": true,
+    "state": {
+     "view": "rig",
+     "persp": "standing",
+     "status": "Mateo spricht",
+     "rig": [
+      404,
+      0,
+      544,
+      816
+     ],
+     "hero": {
+      "x": 404,
+      "y": 0,
+      "width": 544,
+      "height": 816,
+      "top": 0,
+      "right": 948,
+      "bottom": 816,
+      "left": 404
+     },
+     "btn": ""
+    }
+   }
+  },
+  "side": {
+   "idle": {
+    "view": "rig",
+    "persp": "side",
+    "status": "Mikrofon aus",
+    "rig": [
+     404,
+     0,
+     544,
+     816
+    ],
+    "hero": {
+     "x": 404,
+     "y": 0,
+     "width": 544,
+     "height": 816,
+     "top": 0,
+     "right": 948,
+     "bottom": 816,
+     "left": 404
+    },
+    "btn": ""
+   }
+  },
+  "leaning": {
+   "idle": {
+    "view": "rig",
+    "persp": "leaning",
+    "status": "Mikrofon aus",
+    "rig": [
+     404,
+     0,
+     544,
+     816
+    ],
+    "hero": {
+     "x": 404,
+     "y": 0,
+     "width": 544,
+     "height": 816,
+     "top": 0,
+     "right": 948,
+     "bottom": 816,
+     "left": 404
+    },
+    "btn": ""
+   }
+  },
+  "seated": {
+   "idle": {
+    "view": "rig",
+    "persp": "seated",
+    "status": "Mikrofon aus",
+    "rig": [
+     404,
+     0,
+     544,
+     816
+    ],
+    "hero": {
+     "x": 404,
+     "y": 0,
+     "width": 544,
+     "height": 816,
+     "top": 0,
+     "right": 948,
+     "bottom": 816,
+     "left": 404
+    },
+    "btn": ""
+   }
+  }
+ },
+ "landscape": {
+  "standing": {
+   "view": "rig",
+   "persp": "standing",
+   "status": "Mikrofon aus",
+   "rig": [
+    276,
+    0,
+    204,
+    306
+   ],
+   "hero": {
+    "x": 276,
+    "y": 0,
+    "width": 204,
+    "height": 306,
+    "top": 0,
+    "right": 480,
+    "bottom": 306,
+    "left": 276
+   },
+   "btn": ""
+  },
+  "standing_speaking": {
+   "ok": true,
+   "state": {
+    "view": "rig",
+    "persp": "standing",
+    "status": "Mateo spricht",
+    "rig": [
+     276,
+     0,
+     204,
+     306
+    ],
+    "hero": {
+     "x": 276,
+     "y": 0,
+     "width": 204,
+     "height": 306,
+     "top": 0,
+     "right": 480,
+     "bottom": 306,
+     "left": 276
+    },
+    "btn": ""
+   }
+  }
+ },
+ "mobile_errors": [],
+ "desktop_errors": []
+}

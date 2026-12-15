@@ -1,0 +1,23 @@
+{
+  "voice": "com.apple.voice.enhanced.de-DE.Markus",
+  "rate": 0.48,
+  "emotion": "happy",
+  "head_motion": 0.55,
+  "seed": 7,
+  "clips": [
+    {"id": "A",   "text": "Aal, Aal.",        "pick": "vowel_max", "word": 2, "offset": 0.50},
+    {"id": "E",   "text": "See, See.",        "pick": "vowel_max", "word": 2, "offset": 0.55},
+    {"id": "I",   "text": "Knie, Knie.",      "pick": "vowel_max", "word": 2, "offset": 0.55},
+    {"id": "O",   "text": "Sohn, Sohn.",      "pick": "vowel_max", "word": 2, "offset": 0.50},
+    {"id": "U",   "text": "Uhu, Uhu.",        "pick": "vowel_max", "word": 2, "offset": 0.30},
+    {"id": "M",   "text": "Mama, Mama.",      "pick": "closed_min", "word": 2, "offset": 0.04},
+    {"id": "F",   "text": "Fahne, Fahne.",    "pick": "time", "word": 2, "offset": 0.06},
+    {"id": "L",   "text": "Lama, Lama.",      "pick": "time", "word": 2, "offset": 0.07},
+    {"id": "S",   "text": "Sonne, Sonne.",    "pick": "time", "word": 2, "offset": 0.07},
+    {"id": "SCH", "text": "Schale, Schale.",  "pick": "time", "word": 2, "offset": 0.08},
+    {"id": "W",   "text": "Wasser, Wasser.",  "pick": "time", "word": 2, "offset": 0.05},
+    {"id": "K",   "text": "Kanne, Kanne.",    "pick": "time", "word": 2, "offset": 0.05},
+    {"id": "N",   "text": "Nase, Nase.",      "pick": "time", "word": 2, "offset": 0.06},
+    {"id": "D",   "text": "Danke, Danke.",    "pick": "time", "word": 2, "offset": 0.05}
+  ]
+}

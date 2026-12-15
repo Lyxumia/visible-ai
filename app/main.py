@@ -1,0 +1,1225 @@
+"""VISIBLE AI – Mateo server (FastAPI, HTTPS, WebSocket sessions, admin API, media, wake word, notifications)."""
+from __future__ import annotations
+
+import asyncio
+import base64
+import contextlib
+import io
+import json
+import logging
+import os
+import platform
+import re
+import shutil
+import ssl
+import subprocess
+import sys
+import tempfile
+import time
+import uuid
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Any
+
+import httpx
+import psutil
+import qrcode
+import soundfile as sf
+import uvicorn
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
+from starlette.datastructures import UploadFile as StarletteUploadFile
+
+from . import __version__, config, db, emotions, security, spanish, tts, video, wake
+from .asr import asr_service
+from .homeassistant import home_assistant
+from .llm import LLMError, llm_client
+from .orchestrator import Connection, Session, manager
+
+ROOT = config.ROOT
+WEB = config.WEB_DIR
+LOG = logging.getLogger("visible.main")
+
+# ---------------------------------------------------------------------------
+# Logging
+# ---------------------------------------------------------------------------
+def setup_logging() -> None:
+    if getattr(setup_logging, "_done", False):
+        return
+    setup_logging._done = True  # type: ignore[attr-defined]
+    fmt = logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
+    root = logging.getLogger()
+    root.setLevel(logging.INFO)
+    sh = logging.StreamHandler(sys.stderr)
+    sh.setFormatter(fmt)
+    root.addHandler(sh)
+    try:
+        from logging.handlers import RotatingFileHandler
+        fh = RotatingFileHandler(config.LOG_DIR / "visible.log", maxBytes=3_000_000, backupCount=4, encoding="utf-8")
+        fh.setFormatter(fmt)
+        root.addHandler(fh)
+    except Exception:
+        pass
+    for noisy in ("httpx", "httpcore", "uvicorn.access", "python_multipart"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
+
+
+setup_logging()
+STARTED_AT = time.time()
+_background_tasks: list[asyncio.Task] = []
+
+
+# ---------------------------------------------------------------------------
+# App lifecycle
+# ---------------------------------------------------------------------------
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    config.ensure_bootstrapped()
+    db.init_db()
+    security.ensure_tls()
+    db.log_event("server_started", {"version": __version__, "platform": platform.platform()})
+    LOG.info("VISIBLE AI %s starting on %s", __version__, platform.platform())
+
+    async def _boot() -> None:
+        try:
+            await asyncio.to_thread(wake.wake_models.load)
+        except Exception as exc:
+            LOG.warning("wake models: %s", exc)
+        try:
+            await asyncio.sleep(0.5)
+            if config.load_config()["llm"].get("auto_start_lmstudio"):
+                await llm_client.ensure_ready()
+        except Exception as exc:
+            LOG.warning("llm ensure: %s", exc)
+        try:
+            await asr_service.warmup()
+        except Exception as exc:
+            LOG.warning("asr warmup: %s", exc)
+        try:
+            ts_info = await asyncio.to_thread(config.ensure_tailscale_serve)
+            if ts_info.get("serve_active"):
+                LOG.info("Tailscale Serve aktiv: %s", ts_info.get("serve_url"))
+        except Exception as exc:
+            LOG.warning("tailscale serve: %s", exc)
+        try:
+            await tts.warmup()
+        except Exception as exc:
+            LOG.warning("tts warmup: %s", exc)
+        try:
+            await tts.precompute_wake_greetings()
+        except Exception as exc:
+            LOG.warning("greeting precompute: %s", exc)
+
+    _background_tasks.append(asyncio.create_task(_boot()))
+    _background_tasks.append(asyncio.create_task(_maintenance_loop()))
+    _background_tasks.append(asyncio.create_task(_llm_keep_warm_loop()))
+    _background_tasks.append(asyncio.create_task(_llm_monitor_loop()))
+    try:
+        yield
+    finally:
+        for t in _background_tasks:
+            t.cancel()
+        for ws, conn in list(manager.connections.items()):
+            if conn.session and conn.session.task and not conn.session.task.done():
+                conn.session.task.cancel()
+        with contextlib.suppress(Exception):
+            await asr_service.stop()
+        with contextlib.suppress(Exception):
+            await tts.shutdown_tts()
+        db.log_event("server_stopped", {})
+
+
+app = FastAPI(title="Visible AI – Mateo", version=__version__, lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None, default_response_class=JSONResponse)
+
+# Static assets & PWA files
+app.mount("/static", StaticFiles(directory=str(WEB / "static"), check_dir=False), name="static")
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    headers = response.headers
+    headers.setdefault("X-Content-Type-Options", "nosniff")
+    headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    headers.setdefault("Referrer-Policy", "no-referrer")
+    headers.setdefault("Permissions-Policy", "camera=(self), microphone=(self), fullscreen=(self), geolocation=()")
+    headers.setdefault("Cross-Origin-Opener-Policy", "same-origin")
+    headers.setdefault("Strict-Transport-Security", "max-age=31536000")
+    path = request.url.path
+    if not path.startswith("/static/") and path not in ("/media",) and not path.startswith("/media/"):
+        headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; "
+            "connect-src 'self' ws: wss:; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+            "font-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'",
+        )
+    if path in ("/", "/admin", "/app.js", "/rig.js", "/styles.css", "/admin.js", "/admin.css", "/sw.js", "/manifest.webmanifest") and not path.startswith("/static/"):
+        headers.setdefault("Cache-Control", "no-cache")
+    return response
+
+
+async def _maintenance_loop() -> None:
+    """Push due reminders/timers and clean stale temp media."""
+    while True:
+        try:
+            await asyncio.sleep(2.0)
+            for ws, conn in list(manager.connections.items()):
+                if conn.role not in ("device", "admin_test") or not conn.session:
+                    continue
+                session = conn.session
+                if session.state != "idle":
+                    continue
+                db.set_active_profile(conn.profile)
+                due = db.due_notifications()
+                for it in due:
+                    db.mark_notified(int(it["id"]))
+                    await session.announce_item(it)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            LOG.debug("maintenance loop: %s", exc)
+
+
+async def _llm_keep_warm_loop() -> None:
+    """Keep the local LM Studio model's GPU state hot while Mateo is idle.
+
+    On 16 GB Macs the Qwen TTS / Whisper MLX workers evict the LLM weights from the GPU working set during every
+    spoken answer, so the next request would stall several seconds while paging back in. A tiny 1-token ping during
+    idle / playback windows absorbs that switch in the background; real turns cancel it immediately.
+    """
+    while True:
+        try:
+            await asyncio.sleep(1.5)
+            cfg = config.load_config()["llm"]
+            if cfg.get("provider") != "lmstudio" or not llm_client._is_local(cfg.get("base_url", "")):
+                continue
+            if not getattr(llm_client, "_seen_ok", False) or not getattr(llm_client, "_needs_warm", False):
+                continue
+            if getattr(llm_client, "_inflight", 0) > 0 or getattr(llm_client, "_keep_warm_running", False):
+                continue
+            if asr_service.loading or tts_worker_busy():
+                continue
+            busy = False
+            for c in list(manager.connections.values()):
+                sess = getattr(c, "session", None)
+                if sess is not None and sess.task is not None and not sess.task.done():
+                    busy = True
+                    break
+            if busy:
+                continue
+            if time.time() - getattr(llm_client, "_last_request_end", 0.0) < 0.8:
+                continue
+            llm_client.kick_keep_warm()
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            pass
+
+
+def tts_worker_busy() -> bool:
+    try:
+        w = tts._workers.get("qwen")
+        return bool(w is not None and getattr(w, "lock", None) is not None and w.lock.locked())
+    except Exception:
+        return False
+
+
+async def _llm_monitor_loop() -> None:
+    last = 0.0
+    tick = 0
+    while True:
+        try:
+            await asyncio.sleep(6)
+            tick += 1
+            cfg = config.load_config()["llm"]
+            if time.time() - last < 12:
+                continue
+            if cfg.get("provider") == "lmstudio" and cfg.get("auto_start_lmstudio") and llm_client._is_local(cfg.get("base_url", "")):
+                st = llm_client.ensure_state()
+                if not st.get("loading"):
+                    h = await llm_client.health()
+                    if not h.get("ok"):
+                        last = time.time()
+                        await llm_client.ensure_ready()
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            pass
+
+
+# ---------------------------------------------------------------------------
+# Small helpers
+# ---------------------------------------------------------------------------
+def _web_file(name: str, media_type: str | None = None) -> FileResponse:
+    p = WEB / name
+    if not p.exists():
+        raise HTTPException(status_code=404, detail=f"{name} not found")
+    return FileResponse(str(p), media_type=media_type)
+
+
+def _deep_merge(base: dict, extra: dict) -> dict:
+    out = dict(base)
+    for k, v in (extra or {}).items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _deep_merge(out[k], v)
+        else:
+            out[k] = v
+    return out
+
+
+def _bearer(request: Request) -> str | None:
+    h = request.headers.get("authorization") or ""
+    if h.lower().startswith("bearer "):
+        return h[7:].strip()
+    return request.headers.get("x-admin-token") or None
+
+
+def _client_ip(request: Request) -> str:
+    return request.client.host if request.client else "unknown"
+
+
+def require_admin(request: Request) -> str:
+    tok = _bearer(request)
+    if not security.verify_admin_token(tok):
+        raise HTTPException(status_code=401, detail="Admin-Authentifizierung erforderlich")
+    return tok or ""
+
+
+def _admin_profile(request: Request) -> str:
+    return db.set_active_profile(request.query_params.get("profile") or "marco")
+
+
+def _device_auth(request: Request) -> dict | None:
+    tok = _bearer(request)
+    if not tok:
+        return None
+    if security.verify_admin_token(tok):
+        return {"role": "admin", "device_id": None, "profile": "marco"}
+    dev = db.get_device_by_token_hash(security.sha256_hex(tok))
+    if not dev:
+        return None
+    db.touch_device(dev["id"])
+    db.set_active_profile(dev.get("profile") or "marco")
+    return {"role": "device", "device_id": dev["id"], "profile": dev.get("profile") or "marco", "device": dev}
+
+
+def require_device_or_admin(request: Request) -> dict:
+    auth = _device_auth(request)
+    if not auth:
+        raise HTTPException(status_code=401, detail="Authentifizierung erforderlich")
+    return auth
+
+
+def _write_pairing_artifacts(payload: dict) -> None:
+    """Keep data/pairing_final.json and data/qr_final.png automatically in sync with the current QR code."""
+    try:
+        info = {k: v for k, v in payload.items() if k != "qr_data_url"}
+        (config.DATA_DIR / "pairing_final.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+        qr_b64 = str(payload.get("qr_data_url") or "").split(",", 1)[-1]
+        if qr_b64:
+            (config.DATA_DIR / "qr_final.png").write_bytes(base64.b64decode(qr_b64))
+    except Exception as exc:
+        LOG.debug("pairing artifacts: %s", exc)
+
+
+def _pairing_payload() -> dict | None:
+    cur = security.current_pairing()
+    if not cur:
+        return None
+    base = config.primary_base_url()
+    url = f"{base}/#p={cur['code']}"
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=8, border=2)
+    qr.add_data(url); qr.make(fit=True)
+    img = qr.make_image(fill_color="black", back_color="white")
+    buf = io.BytesIO(); img.save(buf, format="PNG")
+    data_url = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+    lan_url = config.lan_base_url()
+    ts = config.tailscale_status()
+    payload = {
+        **cur, "url": url, "qr_data_url": data_url, "base_url": base,
+        "lan_url": lan_url, "lan_ips": config.get_lan_ips(),
+        "tailscale_url": ts.get("serve_url") if ts.get("serve_active") else "",
+        "trusted": bool(base != lan_url and base.startswith("https://") and ".ts.net" in base),
+        "delivery": "tailscale" if ".ts.net" in base else "lan",
+    }
+    _write_pairing_artifacts(payload)
+    return payload
+
+
+def _network_payload() -> dict:
+    ts = config.tailscale_status()
+    base = config.primary_base_url()
+    return {
+        "lan_ips": config.get_lan_ips(),
+        "lan_url": config.lan_base_url(),
+        "primary_url": base,
+        "trusted_url": bool(".ts.net" in base),
+        "hostnames": config.get_local_hostnames(),
+        "tailscale": ts,
+        "recommended_steps": [
+            "QR-Code mit der iPhone-Kamera scannen – die Seite öffnet sich in Safari und koppelt das Gerät automatisch.",
+            "In Safari auf „Teilen“ → „Zum Home-Bildschirm“ tippen.",
+            "Mateo vom Home-Bildschirm öffnen – die Kopplung bleibt dauerhaft gespeichert.",
+        ] if ".ts.net" in base else [
+            "Tailscale auf dem Mac starten und anmelden (tools/setup_tailscale.sh) – dann gilt der QR-Code automatisch als vertrauenswürdig.",
+            "Ohne Tailscale: CA-Zertifikat einmalig installieren oder im QR-Ziel die Zertifikatswarnung bestätigen.",
+            "QR-Code mit der iPhone-Kamera scannen und in Safari „Zum Home-Bildschirm“ wählen.",
+        ],
+    }
+
+
+def _safe_int(v: Any, default: int, lo: int, hi: int) -> int:
+    try:
+        return max(lo, min(hi, int(v)))
+    except Exception:
+        return default
+
+
+# ---------------------------------------------------------------------------
+# Public pages, PWA files, certificate
+# ---------------------------------------------------------------------------
+@app.get("/")
+async def index_page():
+    return _web_file("index.html", "text/html; charset=utf-8")
+
+
+@app.get("/admin")
+async def admin_page():
+    return _web_file("admin.html", "text/html; charset=utf-8")
+
+
+@app.get("/manifest.webmanifest")
+async def manifest():
+    return _web_file("manifest.webmanifest", "application/manifest+json")
+
+
+@app.get("/sw.js")
+async def service_worker():
+    r = _web_file("sw.js", "application/javascript")
+    r.headers["Service-Worker-Allowed"] = "/"
+    return r
+
+
+@app.get("/app.js")
+async def app_js():
+    return _web_file("app.js", "application/javascript")
+
+
+@app.get("/rig.js")
+async def rig_js():
+    return _web_file("rig.js", "application/javascript")
+
+
+@app.get("/styles.css")
+async def styles_css():
+    return _web_file("styles.css", "text/css")
+
+
+@app.get("/admin.js")
+async def admin_js():
+    return _web_file("admin.js", "application/javascript")
+
+
+@app.get("/admin.css")
+async def admin_css():
+    return _web_file("admin.css", "text/css")
+
+
+@app.get("/favicon.ico")
+async def favicon():
+    for n in ("icons/icon-192.png", "icons/icon-192.jpg", "icons/icon-192.webp", "icons/icon-180.png"):
+        p = WEB / "static" / n
+        if p.exists():
+            return FileResponse(str(p))
+    return Response(status_code=204)
+
+
+@app.get("/ca.crt")
+async def ca_cert():
+    p = config.CERT_DIR / "ca.crt"
+    if not p.exists():
+        security.ensure_tls()
+    return FileResponse(str(p), media_type="application/x-x509-ca-cert", filename="visible-ai-ca.crt")
+
+
+@app.get("/setup")
+async def setup_page():
+    ips = config.get_lan_ips()
+    base = config.primary_base_url()
+    html = f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mateo verbinden</title><style>body{{font-family:-apple-system,system-ui,sans-serif;background:#0f0d0c;color:#f4ede4;margin:0;padding:28px;line-height:1.55}}main{{max-width:720px;margin:0 auto}}h1{{color:#f2b880}}code,a.btn{{background:#221d19;padding:2px 7px;border-radius:6px;color:#ffd9b0}}a.btn{{display:inline-block;padding:10px 16px;margin:8px 0;text-decoration:none}}li{{margin:8px 0}}small{{color:#b9aaa0}}</style></head><body><main>
+<h1>Mateo auf iPhone, iPad oder Android verbinden</h1>
+<p>Server: <code>{base}</code> · LAN: {', '.join(ips) or '–'}</p>
+<ol>
+<li><b>Zertifikat installieren:</b> <a class="btn" href="/ca.crt">Visible-AI-CA-Zertifikat herunterladen</a></li>
+<li><b>iPhone/iPad:</b> Profil installieren (Einstellungen → Allgemein → VPN &amp; Geräteverwaltung) und danach unter <i>Einstellungen → Allgemein → Info → Zertifikatsvertrauen</i> vollständig vertrauen. <b>Android:</b> unter Einstellungen → Sicherheit → Verschlüsselung &amp; Anmeldedaten → Zertifikat installieren → CA-Zertifikat.</li>
+<li><b>Mateo öffnen:</b> <code>{base}/#p=&lt;Pairing-Code&gt;</code> – den Code und QR-Code findest du in der Admin-Oberfläche.</li>
+<li><b>Zum Home-Bildschirm:</b> In Safari „Teilen → Zum Home-Bildschirm“, in Chrome „App installieren“. Danach startet Mateo im Vollbild.</li>
+<li><b>Mikrofon &amp; Wake Word:</b> Beim ersten Tippen freigeben. Die Namenserkennung läuft lokal auf deinem Mateo-Server; im Arbeitsmodus ist sie vollständig aus.</li>
+</ol>
+<p><small>Alle Verbindungen sind TLS-verschlüsselt. Keine Cloud, keine kostenpflichtigen Dienste.</small></p>
+</main></body></html>"""
+    return HTMLResponse(html)
+
+
+# ---------------------------------------------------------------------------
+# Public & device API
+# ---------------------------------------------------------------------------
+@app.get("/api/health")
+async def api_health():
+    cfg = config.load_config()
+    ts = config.tailscale_status()
+    return {
+        "status": "ok",
+        "name": cfg["personality"].get("name", "Mateo"),
+        "version": __version__,
+        "platform": platform.system(),
+        "lan_ips": config.get_lan_ips(),
+        "lan_url": config.lan_base_url(),
+        "base_url": config.primary_base_url(),
+        "tailscale": {"installed": ts.get("installed"), "running": ts.get("running"), "serve_url": ts.get("serve_url") if ts.get("serve_active") else ""},
+        "tls": True,
+        "uptime_s": round(time.time() - STARTED_AT, 1),
+        "pairing_required": True,
+    }
+
+
+@app.post("/api/pair")
+async def api_pair(request: Request, payload: dict):
+    ip = _client_ip(request)
+    if not security.limiter.allow(f"pair:{ip}", limit=12, window_s=600):
+        raise HTTPException(status_code=429, detail="Zu viele Pairing-Versuche. Bitte warte einen Moment.")
+    code = str(payload.get("code") or "")
+    if not security.verify_and_consume_pairing(code):
+        db.log_event("pair_failed", {"ip": ip})
+        await asyncio.sleep(0.4)
+        raise HTTPException(status_code=403, detail="Pairing-Code ungültig oder abgelaufen.")
+    token = security.new_device_token()
+    name = str(payload.get("name") or "Mobilgerät").strip()[:80] or "Mobilgerät"
+    platform_name = str(payload.get("platform") or request.headers.get("user-agent", ""))[:120]
+    profile = "niels" if str(payload.get("profile") or "").lower() == "niels" else "marco"
+    db.set_active_profile(profile)
+    dev = db.create_device(name, platform_name, security.sha256_hex(token), "auto")
+    db.touch_device(dev["id"])
+    db.log_event("device_paired", {"device_id": dev["id"], "name": name, "platform": platform_name, "profile": profile})
+    await manager.broadcast_admins({"type": "device_paired", "device_id": dev["id"], "name": name, "platform": platform_name})
+    return {"device_id": dev["id"], "token": token, "name": name, "mode_default": "auto", "profile": {"id": profile, "name": profile.capitalize()}}
+
+
+@app.get("/api/client/config")
+async def api_client_config(auth: dict = Depends(require_device_or_admin)):
+    cfg = config.load_config()
+    profs = db.list_profiles()
+    return {
+        "name": cfg["personality"].get("name", "Mateo"),
+        "greeting": cfg["personality"].get("greeting", ""),
+        "profile": {"id": auth.get("profile", "marco"), "name": next((p["name"] for p in profs if p["id"] == auth.get("profile", "marco")), "Marco")},
+        "profiles": profs,
+        "display": cfg.get("display", {}),
+        "avatar": cfg.get("avatar", {}),
+        "wardrobe": cfg.get("wardrobe", {}),
+        "client_defaults": cfg.get("client_defaults", {}),
+        "wake": {**cfg.get("wake", {}), "enabled": bool(cfg.get("wake", {}).get("enabled", True)) and wake.wake_models.load()},
+        "spanish": {"enabled": bool(cfg.get("spanish", {}).get("enabled", True))},
+    }
+
+
+async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", language: str = "auto") -> dict:
+    if not file_bytes:
+        raise HTTPException(status_code=400, detail="Keine Audiodaten empfangen")
+    if len(file_bytes) > 20_000_000:
+        raise HTTPException(status_code=413, detail="Audiodatei zu groß")
+    suffix = Path(filename or "audio.wav").suffix.lower()
+    if suffix not in (".wav", ".webm", ".ogg", ".mp3", ".m4a", ".mp4", ".aac", ".caf", ".aiff", ".flac"):
+        suffix = ".wav"
+    fd_in, tmp_in = tempfile.mkstemp(suffix=suffix, dir=str(config.TMP_DIR)); os.close(fd_in)
+    fd_out, tmp_out = tempfile.mkstemp(suffix=".wav", dir=str(config.TMP_DIR)); os.close(fd_out)
+    try:
+        Path(tmp_in).write_bytes(file_bytes)
+        # Normalise to 16 kHz mono PCM16 WAV (robust for all browser recording formats)
+        src = tmp_in
+        try:
+            info = sf.info(tmp_in)
+            if not (info.samplerate == 16000 and info.channels == 1 and info.format == "WAV"):
+                raise RuntimeError("needs conversion")
+            shutil.copyfile(tmp_in, tmp_out)
+            src = tmp_out
+        except Exception:
+            ff = video._ffmpeg()
+            r = await asyncio.create_subprocess_exec(ff, "-y", "-loglevel", "error", "-i", tmp_in, "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", tmp_out, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+            _o, err = await asyncio.wait_for(r.communicate(), timeout=30)
+            if r.returncode != 0 or not Path(tmp_out).exists():
+                raise HTTPException(status_code=400, detail="Audioformat konnte nicht gelesen werden: " + err.decode("utf-8", "ignore")[-200:])
+        lang = "auto" if (language or "auto") in ("auto", "", "de-auto") else language
+        res = await asr_service.transcribe(tmp_out, language=lang)
+        return {"text": (res.get("text") or "").strip(), "elapsed": res.get("elapsed"), "language": lang}
+    finally:
+        for p in (tmp_in, tmp_out):
+            with contextlib.suppress(OSError):
+                os.unlink(p)
+
+
+@app.post("/api/transcribe")
+async def api_transcribe(auth: dict = Depends(require_device_or_admin), audio: UploadFile = File(...), language: str = Form("auto")):
+    data = await audio.read()
+    return await _transcribe_upload(data, audio.filename or "audio.wav", language)
+
+
+@app.get("/media/{path:path}")
+async def get_media(path: str, request: Request, exp: str | None = None, sig: str | None = None):
+    rel = path.lstrip("/")
+    if not security.verify_media_signature(rel, exp, sig):
+        raise HTTPException(status_code=403, detail="Signierter Medienlink ungültig oder abgelaufen")
+    base = config.MEDIA_DIR.resolve()
+    target = (base / rel).resolve()
+    if not str(target).startswith(str(base) + os.sep) or not target.is_file():
+        raise HTTPException(status_code=404, detail="Medium nicht gefunden")
+    return FileResponse(str(target), media_type="video/mp4" if target.suffix == ".mp4" else "audio/wav")
+
+
+# ---------------------------------------------------------------------------
+# Admin API
+# ---------------------------------------------------------------------------
+def _services_overview() -> dict:
+    wake_st = wake.wake_status()
+    wake_st["speaker_enrolled"] = wake.load_speaker_profile() is not None
+    enc = video.rig_renderer.encoders()
+    return {
+        "tts": tts.tts_info(),
+        "asr": asr_service.status(),
+        "video": {**enc, "last_encoder": video.rig_renderer.last_encoder_used, "available_encoders": [e for e in video.HW_ENCODERS if enc.get(e)]},
+        "wake": wake_st,
+        "assistant_tools": [name for name, _ in __import__("app.tools", fromlist=["TOOL_REGISTRY"]).TOOL_REGISTRY],
+    }
+
+
+@app.get("/api/admin/overview")
+async def admin_overview(request: Request, _: str = Depends(require_admin)):
+    pid = _admin_profile(request)
+    cfg = config.load_config()
+    llm_h = await llm_client.health()
+    svc = _services_overview()
+    services = {
+        "llm": llm_h,
+        "asr": svc["asr"],
+        "tts": svc["tts"],
+        "video": svc["video"],
+        "wake": svc["wake"],
+        "home_assistant": {"enabled": bool(cfg["home_assistant"].get("enabled")), "url_set": bool(cfg["home_assistant"].get("url")), "allow_control": bool(cfg["home_assistant"].get("allow_control")), "token_set": bool(cfg["home_assistant"].get("token"))},
+    }
+    vm = psutil.virtual_memory()
+    try:
+        disk = psutil.disk_usage(str(ROOT))
+        disk_free = round(disk.free / (1024 ** 3), 1)
+    except Exception:
+        disk_free = None
+    try:
+        load = list(os.getloadavg())
+    except Exception:
+        load = []
+    online = {d["device_id"]: d for d in manager.device_list()}
+    devices = []
+    for d in db.list_devices(include_revoked=True):
+        o = online.get(d["id"])
+        devices.append({
+            "id": d["id"], "name": d["name"], "platform": d["platform"], "mode": d["mode"], "profile": d.get("profile", "marco"),
+            "created_at": d["created_at"], "last_seen": d["last_seen"], "revoked": bool(d["revoked"]),
+            "online": bool(o), "state": o["state"] if o else "offline", "session_mode": o["mode"] if o else None,
+            "private": bool(o.get("private")) if o else False, "wake_passive": bool(o.get("wake_passive")) if o else False,
+            "wake_listening": bool(o.get("wake_listening")) if o else False, "connected_at": o["since"] if o else None,
+        })
+    return {
+        "name": cfg["personality"].get("name", "Mateo"),
+        "version": __version__,
+        "platform": f"{platform.system()} {platform.release()} ({platform.machine()})",
+        "uptime_s": round(time.time() - STARTED_AT, 1),
+        "data_dir": str(config.DATA_DIR),
+        "urls": {"local": config.local_base_url(cfg), "primary": config.primary_base_url(cfg), "lan": config.lan_base_url(cfg)},
+        "lan_ips": config.get_lan_ips(),
+        "network": _network_payload(),
+        "services": services,
+        "metrics": {
+            "cpu_percent": psutil.cpu_percent(interval=None), "memory_percent": vm.percent,
+            "memory_used_gb": round(vm.used / (1024 ** 3), 1), "memory_total_gb": round(vm.total / (1024 ** 3), 1),
+            "disk_free_gb": disk_free, "load_avg": load, "process_rss_mb": round(psutil.Process().memory_info().rss / (1024 ** 2), 1),
+        },
+        "pairing": _pairing_payload(),
+        "devices": devices,
+        "events": db.recent_events(40),
+        "tls": security.tls_info(),
+        "profiles": db.list_profiles(),
+        "active_profile": pid,
+    }
+
+
+@app.get("/api/admin/config")
+async def admin_get_config(_: str = Depends(require_admin)):
+    cfg = config.public_config()
+    profs = db.list_profiles()
+    by_id = {p["id"]: p["name"] for p in profs}
+    for p in cfg.get("profiles", []):
+        if p.get("id") in by_id:
+            p["name"] = by_id[p["id"]]
+    return cfg
+
+
+def _sanitize_incoming_config(incoming: dict, current: dict) -> dict:
+    inc = json.loads(json.dumps(incoming or {}))
+    # secrets: empty string means "keep existing" unless explicit clear flag
+    for sec, key, clear in (("llm", "api_key", "clear_api_key"), ("vision", "api_key", "clear_api_key"), ("home_assistant", "token", "clear_token")):
+        part = inc.get(sec)
+        if isinstance(part, dict):
+            if part.get(clear):
+                part[key] = ""
+                part.pop(clear, None)
+            elif not part.get(key):
+                part.pop(key, None)
+            else:
+                part.pop(clear, None)
+    # wake words normalisation
+    w = inc.get("wake")
+    if isinstance(w, dict):
+        if "words" in w:
+            words = w.get("words") or []
+            if isinstance(words, str):
+                words = [x.strip() for x in re.split(r"[,;\n]", words)]
+            cleaned, seen = [], set()
+            for x in words:
+                if isinstance(x, dict):
+                    x = x.get("word") or x.get("text") or ""
+                x = re.sub(r"\s+", " ", str(x)).strip()[:60]
+                if x and x.lower() not in seen:
+                    seen.add(x.lower()); cleaned.append(x)
+                if len(cleaned) >= 12:
+                    break
+            w["words"] = cleaned or wake.DEFAULT_WORDS
+        if "active_window_s" in w:
+            w["active_window_s"] = _safe_int(w["active_window_s"], 25, 8, 120)
+        if "speaker_threshold" in w:
+            try:
+                w["speaker_threshold"] = max(0.4, min(0.98, float(w["speaker_threshold"])))
+            except Exception:
+                w.pop("speaker_threshold", None)
+    if isinstance(inc.get("profiles"), list):
+        cleaned = []
+        levels = {"A1", "A2", "B1", "B2"}
+        for pid in ("marco", "niels"):
+            src = next((p for p in inc["profiles"] if isinstance(p, dict) and p.get("id") == pid), {})
+            curp = next((p for p in current.get("profiles", []) if p.get("id") == pid), {})
+            name = str(src.get("name") or curp.get("name") or pid.capitalize()).strip()[:40] or pid.capitalize()
+            lvl = str(src.get("spanish_level") or curp.get("spanish_level") or "A2").upper()
+            cleaned.append({"id": pid, "name": name, "spanish_level": lvl if levels.__contains__(lvl) else "A2"})
+        inc["profiles"] = cleaned
+    if isinstance(inc.get("spanish"), dict) and "level" in inc["spanish"]:
+        if str(inc["spanish"]["level"]).upper() not in ("A1", "A2", "B1", "B2"):
+            inc["spanish"]["level"] = "A2"
+    if isinstance(inc.get("llm"), dict):
+        if "external_consent" in inc["llm"]:
+            inc["llm"]["external_consent"] = bool(inc["llm"]["external_consent"])
+        for k, lo, hi in (("temperature", 0.0, 1.5), ("max_tokens", 40, 1200), ("timeout", 10, 300)):
+            if k in inc["llm"]:
+                try:
+                    inc["llm"][k] = max(lo, min(hi, float(inc["llm"][k]) if k != "max_tokens" and k != "timeout" else int(inc["llm"][k])))
+                except Exception:
+                    inc["llm"].pop(k, None)
+    return inc
+
+
+@app.put("/api/admin/config")
+async def admin_put_config(request: Request, payload: dict, _: str = Depends(require_admin)):
+    current = config.load_config()
+    inc = _sanitize_incoming_config(payload, current)
+    cfg = _deep_merge(current, inc)
+    cfg = config.save_config(cfg)
+    # profile display names are persisted in DB
+    for p in cfg.get("profiles", []):
+        if p.get("id") in ("marco", "niels") and p.get("name"):
+            db.rename_profile(p["id"], p["name"])
+    # persist current emotion if set
+    changed = sorted((inc or {}).keys())
+    db.log_event("config_updated", {"sections": changed})
+    await manager.broadcast_admins({"type": "config_updated", "sections": changed})
+    if "llm" in (inc or {}):
+        llm_client.kick_ensure()
+    if "wake" in (inc or {}):
+        await asyncio.to_thread(wake.wake_models.load)
+    out = config.public_config()
+    profs = db.list_profiles()
+    by_id = {p["id"]: p["name"] for p in profs}
+    for p in out.get("profiles", []):
+        if p.get("id") in by_id:
+            p["name"] = by_id[p["id"]]
+    return out
+
+
+@app.post("/api/admin/llm/test")
+async def admin_llm_test(_: str = Depends(require_admin)):
+    t0 = time.perf_counter()
+    try:
+        models = await llm_client.list_models()
+        reply = await llm_client.complete_chat([{"role": "user", "content": "Antworte nur mit dem Wort: Bereit."}], temperature=0.0, max_tokens=12, timeout=30)
+        return {"ok": True, "latency_ms": round((time.perf_counter() - t0) * 1000), "reply": reply.strip()[:200], "models": models}
+    except Exception as exc:
+        return {"ok": False, "latency_ms": round((time.perf_counter() - t0) * 1000), "error": str(exc)[:400]}
+
+
+@app.post("/api/admin/llm/load")
+async def admin_llm_load(_: str = Depends(require_admin)):
+    await llm_client.ensure_ready()
+    return {"ok": True, "ensure": llm_client.ensure_state()}
+
+
+@app.get("/api/admin/llm/models")
+async def admin_llm_models(base_url: str | None = None, _: str = Depends(require_admin)):
+    try:
+        models = await llm_client.list_models(base_url=base_url)
+        return {"ok": True, "models": models}
+    except Exception as exc:
+        return {"ok": False, "models": [], "error": str(exc)[:300]}
+
+
+@app.post("/api/admin/voice/test")
+async def admin_voice_test(payload: dict, _: str = Depends(require_admin)):
+    text = str(payload.get("text") or "Hola, ich bin Mateo. Schön, dass du da bist.")[:400]
+    voice = str(payload.get("voice") or "de")
+    out = config.MEDIA_DIR / f"test_{uuid.uuid4().hex[:10]}.wav"
+    try:
+        syn = await tts.synthesize(text, out, force_spanish=(voice == "es"), engine=("es" if voice == "es" else None))
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Sprachsynthese fehlgeschlagen: {exc}")
+    rel = out.relative_to(config.MEDIA_DIR).as_posix()
+    signed = security.sign_media(rel, ttl=900)
+    return {"ok": True, "url": signed["url"], "text": syn["text"], "duration": syn["duration"], "timeline": syn["timeline"], "tts_ms": syn["tts_ms"], "spans": syn["spans"], "rate": syn["rate"], "pitch": syn["pitch"]}
+
+
+@app.post("/api/admin/asr/test")
+async def admin_asr_test(audio: UploadFile = File(...), _: str = Depends(require_admin)):
+    data = await audio.read()
+    return await _transcribe_upload(data, audio.filename or "audio.wav", "auto")
+
+
+@app.post("/api/admin/network/refresh")
+async def admin_network_refresh(_: str = Depends(require_admin)):
+    await asyncio.to_thread(config.ensure_tailscale_serve)
+    return {"ok": True, "network": _network_payload()}
+
+
+@app.post("/api/admin/pairing/new")
+async def admin_pairing_new(_: str = Depends(require_admin)):
+    await asyncio.to_thread(config.ensure_tailscale_serve)
+    security.create_pairing_code()
+    db.log_event("pairing_created", {})
+    return {"ok": True, "pairing": _pairing_payload(), "network": _network_payload()}
+
+
+@app.delete("/api/admin/pairing")
+async def admin_pairing_delete(_: str = Depends(require_admin)):
+    security.revoke_pairing()
+    return {"ok": True}
+
+
+@app.patch("/api/admin/devices/{did}")
+async def admin_device_patch(did: str, payload: dict, _: str = Depends(require_admin)):
+    dev = db.get_device(did)
+    if not dev:
+        raise HTTPException(status_code=404, detail="Gerät nicht gefunden")
+    if payload.get("name"):
+        db.set_device_name(did, str(payload["name"]))
+    if payload.get("mode") in ("auto", "client", "server"):
+        db.set_device_mode(did, payload["mode"])
+    if payload.get("profile") in ("marco", "niels"):
+        db.set_device_profile(did, payload["profile"])
+    await manager.broadcast_admins({"type": "device_updated", "device_id": did})
+    return {"ok": True, "device": db.get_device(did)}
+
+
+@app.post("/api/admin/devices/{did}/revoke")
+async def admin_device_revoke(did: str, _: str = Depends(require_admin)):
+    ok = db.revoke_device(did)
+    for ws, conn in list(manager.connections.items()):
+        if conn.role == "device" and conn.device_id == did:
+            with contextlib.suppress(Exception):
+                await ws.close(code=4401)
+    db.log_event("device_revoked", {"device_id": did})
+    return {"ok": ok}
+
+
+@app.delete("/api/admin/devices/{did}")
+async def admin_device_delete(did: str, _: str = Depends(require_admin)):
+    for ws, conn in list(manager.connections.items()):
+        if conn.role == "device" and conn.device_id == did:
+            with contextlib.suppress(Exception):
+                await ws.close(code=4401)
+    ok = db.delete_device(did)
+    return {"ok": ok}
+
+
+# --- memories
+@app.get("/api/admin/memories")
+async def admin_memories(request: Request, q: str = "", _: str = Depends(require_admin)):
+    pid = _admin_profile(request)
+    mems = db.list_memories(q, limit=1000, profile=pid)
+    return {"memories": mems, "total": len(mems), "profile": pid}
+
+
+@app.post("/api/admin/memories")
+async def admin_memory_add(request: Request, payload: dict, _: str = Depends(require_admin)):
+    _admin_profile(request)
+    content = str(payload.get("content") or "").strip()
+    if len(content) < 2:
+        raise HTTPException(status_code=400, detail="Inhalt fehlt")
+    m = db.add_memory(content, str(payload.get("category") or "fakt"), int(payload.get("importance") or 3), bool(payload.get("pinned")), "admin")
+    db.log_event("memory_added_admin", {"id": m["id"] if m else None, "profile": db.get_active_profile()})
+    return {"memory": m}
+
+
+@app.put("/api/admin/memories/{mid}")
+async def admin_memory_update(request: Request, mid: int, payload: dict, _: str = Depends(require_admin)):
+    _admin_profile(request)
+    m = db.update_memory(mid, payload)
+    if not m:
+        raise HTTPException(status_code=404, detail="Erinnerung nicht gefunden")
+    return {"memory": m}
+
+
+@app.delete("/api/admin/memories/{mid}")
+async def admin_memory_delete(request: Request, mid: int, _: str = Depends(require_admin)):
+    _admin_profile(request)
+    if not db.delete_memory(mid):
+        raise HTTPException(status_code=404, detail="Erinnerung nicht gefunden")
+    return {"ok": True}
+
+
+@app.delete("/api/admin/memories")
+async def admin_memories_clear(request: Request, _: str = Depends(require_admin)):
+    _admin_profile(request)
+    n = db.clear_memories()
+    db.log_event("memories_cleared", {"count": n, "profile": db.get_active_profile()})
+    return {"ok": True, "deleted": n}
+
+
+@app.get("/api/admin/memories/export")
+async def admin_memories_export(request: Request, _: str = Depends(require_admin)):
+    _admin_profile(request)
+    data = db.export_memories()
+    return Response(content=json.dumps(data, ensure_ascii=False, indent=2), media_type="application/json", headers={"Content-Disposition": f'attachment; filename="mateo-gedaechtnis-{data["profile"]}.json"'})
+
+
+@app.post("/api/admin/memories/import")
+async def admin_memories_import(request: Request, payload: dict, _: str = Depends(require_admin)):
+    pid = _admin_profile(request)
+    items = payload.get("items") if isinstance(payload, dict) else payload
+    if not isinstance(items, list):
+        raise HTTPException(status_code=400, detail="items muss eine Liste sein")
+    n = db.import_memories(items, replace=bool(payload.get("replace")), profile=pid)
+    return {"ok": True, "imported": n}
+
+
+# --- conversations
+@app.get("/api/admin/conversations")
+async def admin_conversations(request: Request, _: str = Depends(require_admin)):
+    pid = _admin_profile(request)
+    items = db.list_conversations(include_archived=True, limit=80, profile=pid)
+    active = db.active_conversation()["id"]
+    for it in items:
+        it["active"] = it["id"] == active
+    return {"conversations": items, "profile": pid}
+
+
+@app.get("/api/admin/conversations/{cid}/messages")
+async def admin_conversation_messages(cid: str, request: Request, _: str = Depends(require_admin)):
+    _admin_profile(request)
+    return {"messages": db.get_messages(cid, limit=500, ascending=True)}
+
+
+@app.post("/api/admin/conversations/new")
+async def admin_conversation_new(request: Request, payload: dict | None = None, _: str = Depends(require_admin)):
+    pid = _admin_profile(request)
+    title = str((payload or {}).get("title") or "Gespräch mit Mateo")
+    conv = db.new_conversation(title=title, profile=pid)
+    return {"conversation": conv}
+
+
+@app.delete("/api/admin/conversations/{cid}")
+async def admin_conversation_delete(cid: str, request: Request, _: str = Depends(require_admin)):
+    _admin_profile(request)
+    db.delete_conversation(cid)
+    db.active_conversation()
+    return {"ok": True}
+
+
+# --- Spanish coach
+@app.get("/api/admin/spanish")
+async def admin_spanish(request: Request, _: str = Depends(require_admin)):
+    pid = _admin_profile(request)
+    cfg = config.load_config()
+    return {"settings": cfg.get("spanish", {}), "profile": pid, "stats": spanish.stats()}
+
+
+@app.post("/api/admin/spanish/items")
+async def admin_spanish_add(request: Request, payload: dict, _: str = Depends(require_admin)):
+    _admin_profile(request)
+    es = str(payload.get("spanish") or "").strip(); de = str(payload.get("german") or "").strip()
+    if not es or not de:
+        raise HTTPException(status_code=400, detail="spanish und german sind erforderlich")
+    item = db.add_vocab(es, de, str(payload.get("example_es") or ""), str(payload.get("example_de") or ""), str(payload.get("topic") or "alltag"), str(payload.get("level") or "A1"), str(payload.get("notes") or ""), "manual")
+    if not item:
+        raise HTTPException(status_code=409, detail="Diese Vokabel existiert im Profil bereits")
+    return {"item": item}
+
+
+@app.put("/api/admin/spanish/items/{vid}")
+async def admin_spanish_update(request: Request, vid: int, payload: dict, _: str = Depends(require_admin)):
+    _admin_profile(request)
+    item = db.update_vocab(vid, payload)
+    if not item:
+        raise HTTPException(status_code=404, detail="Vokabel nicht gefunden")
+    return {"item": item}
+
+
+@app.delete("/api/admin/spanish/items/{vid}")
+async def admin_spanish_delete(request: Request, vid: int, _: str = Depends(require_admin)):
+    _admin_profile(request)
+    if not db.delete_vocab(vid):
+        raise HTTPException(status_code=404, detail="Vokabel nicht gefunden")
+    return {"ok": True}
+
+
+@app.post("/api/admin/spanish/items/{vid}/review")
+async def admin_spanish_review(request: Request, vid: int, payload: dict, _: str = Depends(require_admin)):
+    _admin_profile(request)
+    item = spanish.review_item(vid, bool(payload.get("correct")))
+    if not item:
+        raise HTTPException(status_code=404, detail="Vokabel nicht gefunden")
+    return {"item": item}
+
+
+@app.post("/api/admin/spanish/reset")
+async def admin_spanish_reset(request: Request, _: str = Depends(require_admin)):
+    _admin_profile(request)
+    db.reset_vocab_progress()
+    return {"ok": True}
+
+
+# --- Home Assistant
+@app.post("/api/admin/ha/test")
+async def admin_ha_test(payload: dict | None = None, _: str = Depends(require_admin)):
+    payload = payload or {}
+    cur = config.load_config().get("home_assistant", {})
+    url = payload.get("url") if payload.get("url") else (cur.get("url") if cur.get("url_set", True) else None)
+    token = payload.get("token") if payload.get("token") else cur.get("token")
+    res = await home_assistant.test(url=url, token=token)
+    if res.get("ok") and payload.get("url") and payload.get("token"):
+        # do not auto-enable; merely report
+        pass
+    return res
+
+
+@app.get("/api/admin/ha/entities")
+async def admin_ha_entities(_: str = Depends(require_admin)):
+    states = await home_assistant.states(force=True)
+    if not states:
+        return {"entities": [], "error": "Home Assistant ist nicht aktiviert oder nicht erreichbar."}
+    out = []
+    for s in states[:300]:
+        attr = s.get("attributes") or {}
+        out.append({"entity_id": s.get("entity_id"), "name": attr.get("friendly_name") or s.get("entity_id"), "state": s.get("state"), "unit": attr.get("unit_of_measurement") or "", "domain": (s.get("entity_id") or "").split(".")[0]})
+    return {"entities": out}
+
+
+@app.get("/api/admin/events")
+async def admin_events(limit: int = 100, _: str = Depends(require_admin)):
+    return {"events": db.recent_events(_safe_int(limit, 100, 1, 500))}
+
+
+# --- Wake word speaker profile (optional)
+@app.post("/api/admin/wake/enroll")
+async def admin_wake_enroll(audio: UploadFile = File(...), _: str = Depends(require_admin)):
+    data = await audio.read()
+    if len(data) > 20_000_000:
+        raise HTTPException(status_code=413, detail="Audiodatei zu groß")
+    suffix = Path(audio.filename or "voice.wav").suffix.lower() or ".wav"
+    fd, tmp = tempfile.mkstemp(suffix=suffix, dir=str(config.TMP_DIR)); os.close(fd)
+    try:
+        Path(tmp).write_bytes(data)
+        x, sr = sf.read(tmp, dtype="float32", always_2d=True)
+        res = wake.save_speaker_profile(x[:, 0], sr)
+        db.log_event("wake_speaker_enrolled", {})
+        return res
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Stimmprofil konnte nicht erstellt werden: {exc}")
+    finally:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
+
+
+@app.delete("/api/admin/wake/enroll")
+async def admin_wake_enroll_delete(_: str = Depends(require_admin)):
+    wake.delete_speaker_profile()
+    return {"ok": True}
+
+
+# ---------------------------------------------------------------------------
+# WebSocket
+# ---------------------------------------------------------------------------
+async def _ws_auth(ws: WebSocket, first: dict) -> Connection | None:
+    role = str(first.get("role") or "device")
+    token = str(first.get("token") or "")
+    hello = first.get("hello") or {}
+    if role == "admin":
+        if not security.verify_admin_token(token):
+            return None
+        return Connection(ws, "admin", name="Admin")
+    if role == "admin_test":
+        if not security.verify_admin_token(token):
+            return None
+        mode = hello.get("mode") if hello.get("mode") in ("auto", "client", "server") else "client"
+        profile = "niels" if str(hello.get("profile") or first.get("profile") or "").lower() == "niels" else "marco"
+        return Connection(ws, "admin_test", name="Admin-Test", platform="admin", mode=mode, caps=hello.get("caps") or {"prefer_server": False}, profile=profile)
+    if role == "device":
+        dev = db.get_device_by_token_hash(security.sha256_hex(token))
+        if not dev:
+            return None
+        db.touch_device(dev["id"])
+        name = str(hello.get("name") or dev["name"])[:80] or dev["name"]
+        mode_pref = str(hello.get("mode") or dev.get("mode") or "auto")
+        profile = str(hello.get("profile") or dev.get("profile") or "marco").lower()
+        return Connection(ws, "device", device_id=dev["id"], name=name, platform=str(hello.get("platform") or dev["platform"] or ""), mode=mode_pref if mode_pref in ("auto", "client", "server") else "auto", caps=hello.get("caps") or {}, profile="niels" if profile == "niels" else "marco")
+    return None
+
+
+async def _ws_send(ws: WebSocket, payload: dict) -> bool:
+    try:
+        await ws.send_text(json.dumps(payload, ensure_ascii=False))
+        return True
+    except Exception:
+        return False
+
+
+@app.websocket("/ws")
+async def websocket_endpoint(ws: WebSocket):
+    await ws.accept()
+    conn: Connection | None = None
+    try:
+        try:
+            raw = await asyncio.wait_for(ws.receive_text(), timeout=12)
+            first = json.loads(raw)
+        except Exception:
+            await _ws_send(ws, {"type": "auth_error", "message": "Authentifizierung erforderlich"})
+            await ws.close(code=4401)
+            return
+        if first.get("type") != "auth":
+            await _ws_send(ws, {"type": "auth_error", "message": "Erste Nachricht muss auth sein"})
+            await ws.close(code=4401)
+            return
+        conn = await _ws_auth(ws, first)
+        if conn is None:
+            await _ws_send(ws, {"type": "auth_error", "message": "Token ungültig oder Gerät widerrufen"})
+            await ws.close(code=4401)
+            return
+        await manager.register(conn)
+        if conn.role == "admin":
+            await _ws_send(ws, {"type": "admin_ready", "devices": manager.device_list()})
+        else:
+            conn.session = Session(conn)
+            db.set_active_profile(conn.profile)
+            await _ws_send(ws, await conn.session.ready_payload())
+            if conn.role == "device":
+                db.log_event("device_connected", {"device_id": conn.device_id, "name": conn.name, "platform": conn.platform, "mode": conn.effective_mode(), "profile": conn.profile})
+                await manager.broadcast_admins({"type": "device_connected", **{k: v for k, v in manager.device_list()[-1].items()}} if False else {"type": "device_connected", "device_id": conn.device_id, "name": conn.name, "platform": conn.platform, "mode": conn.effective_mode(), "profile": conn.profile})
+        while True:
+            raw = await ws.receive_text()
+            try:
+                msg = json.loads(raw)
+            except Exception:
+                continue
+            mtype = msg.get("type")
+            if mtype == "ping":
+                await _ws_send(ws, {"type": "pong", "ts": msg.get("ts"), "server_ts": time.time()})
+                continue
+            if conn.role == "admin":
+                continue
+            session = conn.session
+            if not session:
+                continue
+            db.set_active_profile(conn.profile)
+            if mtype == "user_text":
+                text = str(msg.get("text") or "")
+                if len(text) > 2400:
+                    text = text[:2400]
+                source = str(msg.get("source") or "text")
+                image = msg.get("image") if isinstance(msg.get("image"), str) and len(msg.get("image")) < 8_000_000 else None
+                persp = str(msg.get("persp") or "").lower()
+                if persp in ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "boxers", "swim", "sleep", "artistic"):
+                    conn.perspective = persp
+                await session.on_user_text(text, source, image)
+            elif mtype == "view":
+                persp = str(msg.get("persp") or "").lower()
+                if persp in ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "boxers", "swim", "sleep", "artistic"):
+                    conn.perspective = persp
+            elif mtype == "interrupt":
+                await session.interrupt("user")
+            elif mtype == "playback_done":
+                await session.on_playback_done(msg.get("turn_id"))
+            elif mtype == "set_mode":
+                await session.set_mode(str(msg.get("mode") or "auto"))
+            elif mtype == "set_profile":
+                await session.set_profile(str(msg.get("profile") or "marco"))
+            elif mtype == "set_private":
+                await session.set_private(bool(msg.get("enabled")))
+            elif mtype == "wake_audio":
+                pcm = msg.get("pcm")
+                if isinstance(pcm, str):
+                    await session.on_wake_audio(pcm)
+            elif mtype == "wake_state":
+                await session.on_wake_state(msg.get("passive"), msg.get("listening"), msg.get("reason"))
+            elif mtype == "simulate_wake" and conn.role == "admin_test":
+                await session._trigger_wake(str(msg.get("word") or "Mateo"), heard="(simuliert)", simulated=True)
+            elif mtype == "spanish_practice":
+                persp = str(msg.get("persp") or "").lower()
+                if persp in ("face", "upper", "seated", "standing", "leaning", "side", "shirtless", "boxers", "swim", "sleep", "artistic"):
+                    conn.perspective = persp
+                await session.on_user_text("Lass uns eine kurze Spanisch-Übung machen. Frag mich eine spanische Wendung ab.", "text")
+            elif mtype == "new_conversation":
+                if not session.private_mode:
+                    db.set_active_profile(conn.profile)
+                    conv = db.new_conversation("Gespräch mit Mateo", profile=conn.profile)
+                    await _ws_send(ws, {"type": "conversation", "conversation": conv})
+    except WebSocketDisconnect:
+        pass
+    except Exception as exc:
+        LOG.debug("websocket error: %s", exc)
+    finally:
+        if conn is not None:
+            session = conn.session
+            if session and session.task and not session.task.done():
+                session.task.cancel()
+                with contextlib.suppress(Exception):
+                    await asyncio.wait_for(session.task, timeout=1.5)
+            await manager.unregister(ws)
+            if conn.role == "device":
+                db.log_event("device_disconnected", {"device_id": conn.device_id, "name": conn.name})
+
+
+# ---------------------------------------------------------------------------
+# Entrypoint
+# ---------------------------------------------------------------------------
+def run() -> None:
+    config.ensure_bootstrapped()
+    db.init_db()
+    info = security.ensure_tls()
+    cfg = config.load_config()
+    host = cfg["server"].get("host") or "0.0.0.0"
+    port = int(cfg["server"].get("port") or config.DEFAULT_PORT)
+    LOG.info("HTTPS server on https://%s:%s (LAN: %s)", host, port, config.get_lan_ips())
+    uvicorn.run(
+        "app.main:app", host=host, port=port, log_level="info", access_log=False,
+        ssl_certfile=info["server_cert"], ssl_keyfile=info["server_key"],
+        proxy_headers=False, server_header=False, timeout_keep_alive=20, ws_ping_interval=20, ws_ping_timeout=20,
+    )
+
+
+if __name__ == "__main__":
+    run()

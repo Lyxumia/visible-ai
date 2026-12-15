@@ -1,0 +1,311 @@
+"""OpenAI-compatible local LLM client (LM Studio / Ollama) with optional external endpoint support."""
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+import time
+from typing import AsyncIterator
+
+import httpx
+
+from . import config
+
+_TIMING_ON = os.environ.get("VISIBLE_TIMING", "0").strip().lower() in ("1", "true", "on", "yes")
+
+
+class LLMError(RuntimeError):
+    pass
+
+
+class LLMClient:
+    def __init__(self) -> None:
+        self._ensure_task: asyncio.Task | None = None
+        self._keep_warm_task: asyncio.Task | None = None
+        self._keep_warm_running = False
+        self._inflight = 0
+        self._seen_ok = False
+        self._last_request_end = 0.0
+        self._needs_warm = False
+        self._ensure_state = {"loading": False, "last_error": None, "last_ok": 0.0, "loaded_model": None}
+        self._lock = asyncio.Lock()
+
+    # ---------------------------------------------------------------- config helpers
+    def _llm_cfg(self) -> dict:
+        return config.load_config()["llm"]
+
+    def _headers(self, cfg: dict | None = None) -> dict:
+        cfg = cfg or self._llm_cfg()
+        h = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+        if cfg.get("api_key"):
+            h["Authorization"] = f"Bearer {cfg['api_key']}"
+        return h
+
+    def _base(self, cfg: dict | None = None) -> str:
+        cfg = cfg or self._llm_cfg()
+        return (cfg.get("base_url") or "http://127.0.0.1:1234/v1").rstrip("/")
+
+    def _is_local(self, base_url: str) -> bool:
+        return any(x in base_url for x in ("127.0.0.1", "localhost", "::1"))
+
+    def ensure_state(self) -> dict:
+        return dict(self._ensure_state)
+
+    # ---------------------------------------------------------------- model management
+    async def list_models(self, base_url: str | None = None, api_key: str | None = None) -> list[str]:
+        cfg = self._llm_cfg()
+        base = (base_url or cfg["base_url"]).rstrip("/")
+        headers = self._headers({**cfg, "api_key": api_key if api_key is not None else cfg.get("api_key", "")})
+        async with httpx.AsyncClient(timeout=8) as client:
+            r = await client.get(f"{base}/models", headers=headers)
+            r.raise_for_status()
+            data = r.json()
+            return [m.get("id") for m in data.get("data", []) if m.get("id")]
+
+    async def health(self) -> dict:
+        cfg = self._llm_cfg()
+        base, model = self._base(cfg), cfg["model"]
+        try:
+            models = await asyncio.wait_for(self.list_models(), timeout=5)
+            return {
+                "ok": model in models or any(model in m for m in models),
+                "reachable": True,
+                "model": model,
+                "provider": cfg.get("provider"),
+                "base_url": base,
+                "is_local": self._is_local(base),
+                "available": models,
+                "ensure": self.ensure_state(),
+            }
+        except Exception as exc:
+            return {
+                "ok": False, "reachable": False, "model": model, "provider": cfg.get("provider"),
+                "base_url": base, "is_local": self._is_local(base), "available": [],
+                "error": str(exc), "ensure": self.ensure_state(),
+            }
+
+    async def ensure_ready(self) -> bool:
+        """For the local LM Studio provider: start the server / load the chosen model if needed."""
+        cfg = self._llm_cfg()
+        base = self._base(cfg)
+        if not self._is_local(base) or not cfg.get("auto_start_lmstudio"):
+            return False
+        lms = config.lms_path()
+        if not lms:
+            return False
+        async with self._lock:
+            if self._ensure_state["loading"]:
+                return False
+            try:
+                models = await self.list_models()
+                if cfg["model"] in models or any(cfg["model"] in m for m in models):
+                    self._ensure_state.update(loading=False, last_error=None, last_ok=time.time())
+                    return True
+            except Exception:
+                pass
+            self._ensure_state.update(loading=True, last_error=None)
+
+        async def _run() -> None:
+            try:
+                env = {**os.environ, "PATH": f"{os.path.expanduser('~/.lmstudio/bin')}:{os.environ.get('PATH', '')}"}
+                # Start server (idempotent)
+                p = await asyncio.create_subprocess_exec(lms, "server", "start", stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT, env=env)
+                await asyncio.wait_for(p.communicate(), timeout=25)
+                # If an old model is loaded, unload to avoid memory pressure; then load our model.
+                p = await asyncio.create_subprocess_exec(
+                    lms, "load", cfg["model"], "--identifier", cfg["model"], "--context-length", "4096", "--parallel", "1", "--gpu", "max", "--ttl", "86400", "-y",
+                    stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT, env=env,
+                )
+                out, _ = await asyncio.wait_for(p.communicate(), timeout=240)
+                if p.returncode != 0:
+                    raise RuntimeError(out.decode("utf-8", "ignore")[-400:])
+                self._ensure_state.update(loading=False, last_error=None, last_ok=time.time(), loaded_model=cfg["model"])
+            except Exception as exc:
+                self._ensure_state.update(loading=False, last_error=str(exc))
+                try:
+                    from . import db
+                    db.log_event("llm_ensure_error", {"error": str(exc)[:400], "model": cfg["model"]})
+                except Exception:
+                    pass
+
+        self._ensure_task = asyncio.create_task(_run())
+        return False
+
+    async def keep_warm(self, timeout: float = 12.0) -> float:
+        """Tiny 1-token generation to keep the local model's weights paged in and the GPU pipeline warm.
+
+        On 16 GB Macs macOS compresses idle LLM weights while TTS/ASR run; the next real request would otherwise
+        stall several seconds while the model is paged back in. This ping does that work in the background.
+        """
+        cfg = self._llm_cfg()
+        base = self._base(cfg)
+        if not self._is_local(base):
+            return 0.0
+        if getattr(self, "_keep_warm_running", False) or getattr(self, "_inflight", 0) > 0 or not getattr(self, "_seen_ok", False):
+            return 0.0
+        self._keep_warm_running = True
+        t0 = time.perf_counter()
+        try:
+            payload = {
+                "model": cfg["model"], "messages": [{"role": "user", "content": "ok"}],
+                "temperature": 0.0, "max_tokens": 1, "stream": False,
+            }
+            async with httpx.AsyncClient(timeout=httpx.Timeout(connect=2.0, read=timeout, write=5.0, pool=2.0)) as client:
+                r = await client.post(f"{base}/chat/completions", headers=self._headers(cfg), json=payload)
+                ok = r.status_code < 400
+            if _TIMING_ON:
+                import logging as _logging
+                _logging.getLogger("visible.llm").info("LLMDBG keep_warm %.2fs ok=%s", time.perf_counter() - t0, ok)
+            return round(time.perf_counter() - t0, 3)
+        except asyncio.CancelledError:
+            return 0.0
+        except Exception:
+            return 0.0
+        finally:
+            self._keep_warm_running = False
+            self._keep_warm_task = None
+
+    def kick_keep_warm(self) -> None:
+        if getattr(self, "_keep_warm_running", False) or getattr(self, "_inflight", 0) > 0:
+            return
+        self._needs_warm = False
+        try:
+            loop = asyncio.get_running_loop()
+            self._keep_warm_task = loop.create_task(self.keep_warm())
+        except RuntimeError:
+            pass
+
+    async def _cancel_keep_warm(self) -> None:
+        task = getattr(self, "_keep_warm_task", None)
+        if task is not None and not task.done():
+            task.cancel()
+            try:
+                await task
+            except Exception:
+                pass
+        self._keep_warm_task = None
+
+    def kick_ensure(self) -> None:
+        cfg = self._llm_cfg()
+        if cfg.get("auto_start_lmstudio") and self._is_local(self._base(cfg)):
+            try:
+                loop = asyncio.get_running_loop()
+                loop.create_task(self.ensure_ready())
+            except RuntimeError:
+                pass
+
+    # ---------------------------------------------------------------- chat
+    async def stream_chat(
+        self,
+        messages: list[dict],
+        temperature: float | None = None,
+        max_tokens: int | None = None,
+        cfg_override: dict | None = None,
+    ) -> AsyncIterator[str]:
+        cfg = {**self._llm_cfg(), **(cfg_override or {})}
+        base = self._base(cfg)
+        if not self._is_local(base) and not cfg.get("external_consent"):
+            raise LLMError("Externe KI-Endpunkte sind deaktiviert, bis die ausdrückliche Freigabe im Adminbereich erteilt wurde.")
+        payload = {
+            "model": cfg["model"],
+            "messages": messages,
+            "temperature": float(cfg.get("temperature", 0.7) if temperature is None else temperature),
+            "max_tokens": int(cfg.get("max_tokens", 260) if max_tokens is None else max_tokens),
+            "stream": True,
+        }
+        if cfg.get("presence_penalty"):
+            payload["presence_penalty"] = float(cfg["presence_penalty"])
+        if cfg.get("frequency_penalty"):
+            payload["frequency_penalty"] = float(cfg["frequency_penalty"])
+        timeout = float(cfg.get("timeout", 90))
+        to = httpx.Timeout(connect=5.0, read=timeout, write=15.0, pool=5.0)
+        await self._cancel_keep_warm()
+        _t0 = time.perf_counter()
+        _dbg = os.environ.get("VISIBLE_TIMING", "0").strip().lower() in ("1", "true", "on", "yes")
+        if _dbg:
+            import logging as _logging
+            _logging.getLogger("visible.llm").info("LLMDBG start msgs=%d total_chars=%d", len(messages), sum(len(str(m.get("content") or "")) for m in messages))
+        self._inflight = getattr(self, "_inflight", 0) + 1
+        try:
+            async with httpx.AsyncClient(timeout=to) as client:
+                async with client.stream("POST", f"{base}/chat/completions", headers=self._headers(cfg), json=payload) as r:
+                    if _dbg:
+                        import logging as _logging
+                        _logging.getLogger("visible.llm").info("LLMDBG headers at %.2fs status=%s", time.perf_counter() - _t0, r.status_code)
+                    if r.status_code >= 400:
+                        body = (await r.aread()).decode("utf-8", "ignore")[:600]
+                        raise LLMError(f"LLM HTTP {r.status_code}: {body}")
+                    ctype = r.headers.get("content-type", "")
+                    if "text/event-stream" not in ctype:
+                        # Some servers ignore stream=true
+                        data = json.loads((await r.aread()).decode("utf-8", "ignore"))
+                        try:
+                            text = data["choices"][0]["message"].get("content") or ""
+                        except Exception:
+                            text = ""
+                        if text:
+                            yield text
+                        return
+                    _first = True
+                    async for line in r.aiter_lines():
+                        if not line:
+                            continue
+                        if line.startswith(":"):
+                            continue
+                        if not line.startswith("data:"):
+                            continue
+                        data_s = line[5:].strip()
+                        if data_s == "[DONE]":
+                            break
+                        try:
+                            obj = json.loads(data_s)
+                        except Exception:
+                            continue
+                        choices = obj.get("choices") or []
+                        if not choices:
+                            continue
+                        ch = choices[0]
+                        delta = ch.get("delta") or {}
+                        text = delta.get("content")
+                        if text is None:
+                            text = (ch.get("message") or {}).get("content")
+                        if text:
+                            if _dbg and _first:
+                                import logging as _logging
+                                _logging.getLogger("visible.llm").info("LLMDBG first_delta at %.2fs", time.perf_counter() - _t0)
+                            _first = False
+                            self._seen_ok = True
+                            yield text
+        except httpx.ConnectError as exc:
+            raise LLMError(f"Kein lokales Sprachmodell erreichbar unter {base}.") from exc
+        except httpx.ReadTimeout as exc:
+            raise LLMError("Das Sprachmodell hat zu lange nicht geantwortet.") from exc
+        finally:
+            self._inflight = max(0, getattr(self, "_inflight", 1) - 1)
+            self._last_request_end = time.time()
+
+    async def complete_chat(
+        self,
+        messages: list[dict],
+        temperature: float = 0.2,
+        max_tokens: int = 300,
+        cfg_override: dict | None = None,
+        timeout: float | None = None,
+    ) -> str:
+        await self._cancel_keep_warm()
+        cfg = {**self._llm_cfg(), **(cfg_override or {})}
+        base = self._base(cfg)
+        payload = {
+            "model": cfg["model"], "messages": messages,
+            "temperature": temperature, "max_tokens": max_tokens, "stream": False,
+        }
+        to = httpx.Timeout(connect=5.0, read=timeout or 45.0, write=15.0, pool=5.0)
+        async with httpx.AsyncClient(timeout=to) as client:
+            r = await client.post(f"{base}/chat/completions", headers=self._headers(cfg), json=payload)
+            if r.status_code >= 400:
+                raise LLMError(f"LLM HTTP {r.status_code}: {r.text[:400]}")
+            data = r.json()
+            return ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+
+
+llm_client = LLMClient()

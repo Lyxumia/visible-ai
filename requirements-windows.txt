@@ -1,0 +1,51 @@
+# Visible AI (Mateo) - Windows runtime requirements
+# Target: Windows 11 x64, Python 3.11 (64-bit), installed into C:\Program Files\VisibleAI\.venv
+# Installed by: deploy\windows\Install-VisibleAI.ps1
+#
+# This file deliberately contains NO mlx-whisper (Apple MLX is macOS-only) and NO torch
+# (inference uses faster-whisper/ctranslate2 + piper-tts/onnxruntime + vosk; torch is not required).
+# The wake-word models for vosk live in assets/voices/vosk (copied by the staging script).
+
+# --- Web / API server ---
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
+python-multipart==0.0.34
+httpx==0.29.0
+
+# --- TLS / certificates / auth helpers ---
+cryptography==51.0.1
+
+# --- Images, audio, system helpers ---
+pillow==13.0.0
+numpy==2.4.6
+qrcode==8.2
+psutil==7.2.2
+soundfile==0.14.0
+
+# --- Local TTS (Piper), ASR (faster-whisper / CTranslate2) and wake word (Vosk) ---
+piper-tts==1.9.1
+faster-whisper==1.2.1
+vosk==0.3.45
+
+# FFmpeg is intentionally NOT a pip package here:
+#   ffmpeg-python is not needed because the app calls the ffmpeg CLI directly.
+#   The installer provides ffmpeg.exe + ffprobe.exe (Gyan.FFmpeg via winget, copied to
+#   C:\Program Files\VisibleAI\bin) and checks the encoders h264_nvenc, h264_qsv,
+#   h264_amf and libx264.
+#
+# ---------------------------------------------------------------------------
+# OPTIONAL GPU packages - commented out on purpose, CPU wheels are the default
+# ---------------------------------------------------------------------------
+# NVIDIA GPU for faster-whisper (CUDA 12 + cuDNN 9; requires a current NVIDIA driver).
+# Uncomment both lines, re-run the installer, and make sure the DLL directories of
+# the installed nvidia packages are on PATH (or copy cublas64_12.dll / cudnn*.dll
+# next to the venv, e.g. into C:\Program Files\VisibleAI\bin).
+# nvidia-cublas-cu12
+# nvidia-cudnn-cu12
+#
+# GPU inference for Piper (onnxruntime-gpu): install INSTEAD of the CPU onnxruntime
+# that piper-tts pulls in (do not install both side by side):
+# onnxruntime-gpu<2
+#
+# Optional PyTorch (only for experiments/training; NOT needed for Visible AI):
+# torch --index-url https://download.pytorch.org/whl/cu126

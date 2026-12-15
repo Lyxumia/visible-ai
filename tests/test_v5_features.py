@@ -1,0 +1,125 @@
+import asyncio
+import unittest
+
+import numpy as np
+
+from app import config, rig, tts, tools
+
+
+class FakeSession:
+    def __init__(self, private_mode=False):
+        self.private_mode = private_mode
+        self.sent = []
+
+    async def send(self, payload):
+        self.sent.append(payload)
+
+
+class WardrobeTests(unittest.TestCase):
+    def cfg_outfits(self):
+        c = config.load_config()
+        return {o["id"]: o for o in c["wardrobe"]["outfits"]}
+
+    def test_six_outfits_and_privacy_flags(self):
+        outfits = self.cfg_outfits()
+        self.assertEqual(set(outfits), {"freizeit", "shirtless", "boxers", "swim", "sleep", "artistic"})
+        for oid in ("shirtless", "boxers", "swim", "artistic"):
+            self.assertTrue(outfits[oid]["private_only"], oid)
+        for oid in ("freizeit", "sleep"):
+            self.assertFalse(outfits[oid]["private_only"], oid)
+        self.assertEqual(outfits["freizeit"]["display"], "standing")
+
+    def _run(self, text, private_mode=False):
+        sess = FakeSession(private_mode)
+        res = asyncio.run(tools.handle_scene_outfit(sess, text, text.lower()))
+        return sess, res
+
+    def test_private_only_outfit_requires_private_mode(self):
+        for text, oid in [
+            ("Zieh die Badehose an", "swim"),
+            ("Zeig mir die Boxershorts", "boxers"),
+            ("Ich will dich oben ohne sehen", "shirtless"),
+            ("Zeig mir die Aktstudie", "artistic"),
+        ]:
+            sess, res = self._run(text, False)
+            self.assertTrue(res.handled, text)
+            self.assertIn("Privatmodus", res.text, text)
+            self.assertFalse(any(m.get("key") == "outfit" for m in sess.sent), text)
+
+    def test_private_outfits_allowed_in_private_mode(self):
+        for text, oid in [
+            ("Zieh die Badehose an", "swim"),
+            ("Wechsle zu den Boxershorts", "boxers"),
+            ("Zeig mir die Aktstudie", "artistic"),
+            ("Zieh dir ein Muskelshirt an", "freizeit"),
+        ]:
+            sess, res = self._run(text, True)
+            self.assertTrue(res.handled, text)
+            sent = [m for m in sess.sent if m.get("key") == "outfit"]
+            self.assertEqual(sent[-1]["value"], oid, text)
+
+    def test_public_outfits_work_without_private(self):
+        for text, oid in [("Zieh dir den Schlafanzug an", "sleep"), ("Wechsle zum Standard-Look", "freizeit")]:
+            sess, res = self._run(text, False)
+            self.assertTrue(res.handled, text)
+            self.assertEqual([m for m in sess.sent if m.get("key") == "outfit"][-1]["value"], oid, text)
+
+    def test_normal_sentence_does_not_change_clothes(self):
+        sess, res = self._run("Was kochst du heute Abend?", True)
+        self.assertFalse(res.handled)
+        self.assertEqual(sess.sent, [])
+
+
+class MouthMorphTests(unittest.TestCase):
+    def test_viseme_track_opaque_crossfade(self):
+        tl = {"duration": 0.3, "visemes": [
+            {"v": "A", "t0": 0.0, "t1": 0.10},
+            {"v": "O", "t0": 0.10, "t1": 0.20},
+        ]}
+        plans = rig.viseme_track(tl, fps=100)
+        # frame 12 (0.12 s + 0.022 s lead): within crossfade A -> O
+        p = plans[12]
+        self.assertEqual(p["under"], "A")
+        self.assertEqual(p["top"], "O")
+        self.assertGreater(p["top_a"], 0.3)
+        self.assertLess(p["top_a"], 1.0)
+        # steady O frame
+        p2 = plans[16]
+        self.assertEqual(p2["top"], "O")
+        self.assertIsNone(p2["under"])
+        self.assertAlmostEqual(p2["top_a"], 1.0, places=2)
+        # fade-out after phrase end
+        p3 = plans[20]
+        self.assertEqual(p3["top"], "O")
+        self.assertGreater(p3["top_a"], 0.0)
+        self.assertLess(p3["top_a"], 1.0)
+        # silent afterwards
+        p4 = plans[26]
+        self.assertIsNone(p4["top"])
+
+    def test_streaming_helpers_slice_and_cut(self):
+        sr = 24000
+        toks = tts._stream_visemes("Hallo, wie geht es dir?", "de")
+        self.assertGreater(len(toks), 5)
+        total = sum(w for _, w in toks)
+        part1 = tts._slice_visemes(toks, 0.0, total * 0.4)
+        part2 = tts._slice_visemes(toks, total * 0.4, total)
+        self.assertTrue(part1 and part2)
+        self.assertAlmostEqual(sum(w for _, w in part1) + sum(w for _, w in part2), total, places=2)
+        tl = tts._timeline_from_weights(part1, 0.6, sr, [0.5, 1.0, 0.4])
+        self.assertEqual(tl["sampleRate"], sr)
+        self.assertAlmostEqual(tl["visemes"][-1]["t1"], 0.6, places=2)
+        self.assertTrue(tl["streaming"])
+        # quiet gap detection: 0.8 s tone + 60 ms silence + tone
+        t = np.arange(int(sr * 0.8)) / sr
+        tone = 0.3 * np.sin(2 * np.pi * 160 * t).astype(np.float32)
+        gap = np.zeros(int(sr * 0.06), dtype=np.float32)
+        pcm = np.concatenate([tone, gap, tone])
+        cut = tts._find_quiet_cut(pcm, sr, 0.52, 1.15)
+        self.assertIsNotNone(cut)
+        self.assertGreaterEqual(cut, int(sr * 0.75))
+        self.assertLessEqual(cut, int(sr * 0.87))
+
+
+if __name__ == "__main__":
+    unittest.main()

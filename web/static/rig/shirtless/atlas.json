@@ -1,0 +1,205 @@
+{
+ "version": 2,
+ "perspective": "shirtless",
+ "width": 1024,
+ "height": 1536,
+ "base": "/static/avatar/mateo-shirtless.jpg",
+ "env": "/static/rig/shirtless/env.webp",
+ "char": "/static/rig/shirtless/char.webp",
+ "motion": {
+  "gain": 0.72,
+  "breath": 0.0045,
+  "pivot_x": 0.5,
+  "pivot_y": 0.78
+ },
+ "face_box": {
+  "x": 284,
+  "y": 148,
+  "side": 328
+ },
+ "sprites": {
+  "A": {
+   "file": "/static/rig/shirtless/viseme_A.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.72,
+   "frame": 18,
+   "text": "Aal, Aal.",
+   "inliers": 37
+  },
+  "E": {
+   "file": "/static/rig/shirtless/viseme_E.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.76,
+   "frame": 19,
+   "text": "See, See.",
+   "inliers": 41
+  },
+  "I": {
+   "file": "/static/rig/shirtless/viseme_I.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.8,
+   "frame": 20,
+   "text": "Knie, Knie.",
+   "inliers": 40
+  },
+  "O": {
+   "file": "/static/rig/shirtless/viseme_O.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.72,
+   "frame": 18,
+   "text": "Sohn, Sohn.",
+   "inliers": 39
+  },
+  "U": {
+   "file": "/static/rig/shirtless/viseme_U.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.72,
+   "frame": 18,
+   "text": "Uhu, Uhu.",
+   "inliers": 40
+  },
+  "M": {
+   "file": "/static/rig/shirtless/viseme_M.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.56,
+   "frame": 14,
+   "text": "Mama, Mama.",
+   "inliers": 40
+  },
+  "F": {
+   "file": "/static/rig/shirtless/viseme_F.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.64,
+   "frame": 16,
+   "text": "Fahne, Fahne.",
+   "inliers": 40
+  },
+  "L": {
+   "file": "/static/rig/shirtless/viseme_L.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.76,
+   "frame": 19,
+   "text": "Lama, Lama.",
+   "inliers": 43
+  },
+  "S": {
+   "file": "/static/rig/shirtless/viseme_S.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.64,
+   "frame": 16,
+   "text": "Sonne, Sonne.",
+   "inliers": 42
+  },
+  "SCH": {
+   "file": "/static/rig/shirtless/viseme_SCH.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.76,
+   "frame": 19,
+   "text": "Schale, Schale.",
+   "inliers": 41
+  },
+  "W": {
+   "file": "/static/rig/shirtless/viseme_W.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.68,
+   "frame": 17,
+   "text": "Wasser, Wasser.",
+   "inliers": 39
+  },
+  "K": {
+   "file": "/static/rig/shirtless/viseme_K.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.68,
+   "frame": 17,
+   "text": "Kanne, Kanne.",
+   "inliers": 40
+  },
+  "N": {
+   "file": "/static/rig/shirtless/viseme_N.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.64,
+   "frame": 16,
+   "text": "Nase, Nase.",
+   "inliers": 43
+  },
+  "D": {
+   "file": "/static/rig/shirtless/viseme_D.webp",
+   "x": 376,
+   "y": 278,
+   "w": 152,
+   "h": 105,
+   "t": 0.72,
+   "frame": 18,
+   "text": "Danke, Danke.",
+   "inliers": 43
+  }
+ },
+ "blink": {
+  "file": "/static/rig/shirtless/blink.webp",
+  "x": 403,
+  "y": 254,
+  "w": 80,
+  "h": 38
+ },
+ "gaze_left": {
+  "file": "/static/rig/shirtless/gaze_left.webp",
+  "x": 406,
+  "y": 257,
+  "w": 73,
+  "h": 31
+ },
+ "gaze_right": {
+  "file": "/static/rig/shirtless/gaze_right.webp",
+  "x": 406,
+  "y": 257,
+  "w": 73,
+  "h": 31
+ },
+ "brow_up": {
+  "file": "/static/rig/shirtless/brow_up.webp",
+  "x": 391,
+  "y": 239,
+  "w": 100,
+  "h": 47
+ },
+ "generated_by": "Ampixa TalkingHead offline + VISIBLE AI perspective rig v2"
+}
