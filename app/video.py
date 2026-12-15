@@ -213,9 +213,16 @@ class RigRenderer:
         out = roi * (1.0 - a) + sprite["rgb"][sy0:sy1, sx0:sx1] * a
         img[y0:y1, x0:x1] = np.clip(out + 0.5, 0, 255).astype(np.uint8)
 
+    # Deterministic gaze glances for server-rendered clips; each entry switches on the first fully closed blink
+    # frame at/after its timestamp (matches the client's "gaze changes only behind closed lids" contract).
+    _GAZE_PLAN = [
+        (3.0, "l"), (5.4, "none"), (10.6, "r"), (16.2, "none"), (21.5, "l"), (24.2, "none"),
+        (30.2, "r"), (36.0, "none"), (41.0, "l"), (44.2, "none"), (46.8, "r"),
+    ]
+
     @staticmethod
-    def _blink_alpha(t: float) -> float:
-        # Irregular Poisson-like blink schedule with asymmetric close/open, occasional double & long blinks
+    def _blink_alpha_key(t: float):
+        """Return (blink_alpha, event_key). Longer closed plateau (30-62 %) hides gaze switches behind the lids."""
         centers = [
             (0.95, 0.19, False), (3.60, 0.17, False), (5.92, 0.27, False), (8.40, 0.16, True),
             (11.25, 0.20, False), (13.70, 0.18, False), (16.95, 0.29, False), (19.60, 0.17, False),
@@ -231,17 +238,28 @@ class RigRenderer:
             if p < 0.30:
                 q = p / 0.30
                 return q * q * (3 - 2 * q)
-            if p < 0.44:
+            if p < 0.62:
                 return 1.0
-            q = (p - 0.44) / 0.56
+            q = (p - 0.62) / 0.38
             return 1.0 - q * q * (3 - 2 * q)
 
         best = 0.0
-        for c, dur, dbl in centers:
-            best = max(best, pulse(t - c, dur))
+        key = None
+        for idx, (c, dur, dbl) in enumerate(centers):
+            a = pulse(t - c, dur)
+            if a > best:
+                best = a
+                key = (idx, 0)
             if dbl:
-                best = max(best, pulse(t - (c + dur + 0.11), 0.13))
-        return max(0.0, min(1.0, best))
+                a2 = pulse(t - (c + dur + 0.11), 0.15)
+                if a2 > best:
+                    best = a2
+                    key = (idx, 1)
+        return max(0.0, min(1.0, best)), key
+
+    @classmethod
+    def _blink_alpha(cls, t: float) -> float:
+        return cls._blink_alpha_key(t)[0]
 
     @staticmethod
     def _brow_weight(t: float, amp: float, speaking: bool, amp_arr=None) -> float:
@@ -264,24 +282,6 @@ class RigRenderer:
                     env = sum(vals) / len(vals)
             brow = max(brow, min(0.78, 0.10 + 0.44 * max(0.0, min(1.0, env))))
         return brow
-
-    @staticmethod
-    def _gaze_state(t: float) -> tuple[float, float]:
-        # Calm camera fixation with rare quick saccades (40 ms in, short hold, 55 ms back)
-        left = right = 0.0
-        for c, side, hold in [(2.20, "l", 0.55), (7.80, "r", 0.45), (14.30, "l", 0.70), (21.40, "r", 0.50), (29.10, "l", 0.60), (37.20, "r", 0.55), (44.60, "l", 0.50)]:
-            d = t - c
-            if 0 <= d < hold:
-                a = min(1.0, d / 0.04)
-            elif hold <= d < hold + 0.055:
-                a = 1.0 - (d - hold) / 0.055
-            else:
-                a = 0.0
-            if side == "l":
-                left = max(left, a)
-            else:
-                right = max(right, a)
-        return max(0.0, left), max(0.0, right)
 
     # ------------------------------------------------------------------ motion (same model as web/rig.js)
     def _transform(self, entry: dict, t: float, amp: float, tl: float, speaking: bool) -> tuple[float, float, float, float]:
@@ -376,13 +376,27 @@ class RigRenderer:
         n_frames = max(1, int(math.ceil(dur * fps)))
         track = viseme_track(timeline, fps=fps)
         amp_arr = timeline.get("amp") if isinstance(timeline, dict) else None
+        # Eye sprites are photos, not blendshapes: switch gaze direction (opaque sprite) only on a fully closed
+        # blink frame, exactly like web/rig.js. This prevents two iris/pupil positions showing at once.
+        gaze_dir = 0
+        last_closed_blink = None
+        plan_idx = 0
         for i in range(n_frames):
             t = i / fps
+            ba, bkey = self._blink_alpha_key(t)
+            if ba >= 0.999 and bkey is not None and bkey != last_closed_blink:
+                last_closed_blink = bkey
+                if plan_idx < len(self._GAZE_PLAN) and t >= self._GAZE_PLAN[plan_idx][0]:
+                    _, side = self._GAZE_PLAN[plan_idx]
+                    plan_idx += 1
+                    gaze_dir = -1 if side == "l" else (1 if side == "r" else 0)
+                    if gaze_dir and ("gaze_left" if gaze_dir < 0 else "gaze_right") not in prep["sprites"]:
+                        gaze_dir = 0
             plan = track[i] if i < len(track) else {"under": None, "top": None, "top_a": 0.0}
-            img = self._render_one(prep, t, amp_arr, fps, plan)
+            img = self._render_one(prep, t, amp_arr, fps, plan, gaze_dir)
             yield i, img
 
-    def _render_one(self, prep: dict, t: float, amp_arr, fps: int, plan: dict) -> np.ndarray:
+    def _render_one(self, prep: dict, t: float, amp_arr, fps: int, plan: dict, gaze_dir: int = 0) -> np.ndarray:
         from PIL import Image
 
         W, H = prep["W"], prep["H"]
@@ -412,11 +426,11 @@ class RigRenderer:
         blend_fn = self._blend_u8 if cv2 is not None else self._blend
 
         def draw_sprites(canvas):
-            gl, gr = self._gaze_state(t)
-            if gl > 0.01 and "gaze_left" in sprites:
-                blend_fn(canvas, sprites["gaze_left"], gl)
-            if gr > 0.01 and "gaze_right" in sprites:
-                blend_fn(canvas, sprites["gaze_right"], gr)
+            # Opaque gaze sprite only (switched behind closed lids in render_frames); never fade two eye positions.
+            if gaze_dir < 0 and "gaze_left" in sprites:
+                blend_fn(canvas, sprites["gaze_left"], 1.0)
+            elif gaze_dir > 0 and "gaze_right" in sprites:
+                blend_fn(canvas, sprites["gaze_right"], 1.0)
             if plan:
                 under = plan.get("under")
                 top = plan.get("top")

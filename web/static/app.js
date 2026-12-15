@@ -918,11 +918,26 @@
       if (!buffer) return null;
       if (State.turn !== T || T.epoch !== job.epoch || !audioCtx) return null;
       var ctxNow = audioCtx.currentTime;
-      var startAt = Math.max(ctxNow + 0.05, T.lastEnd || 0);
+      var prevEnd = T.lastEnd || 0;
+      var startAt = Math.max(ctxNow + 0.05, prevEnd);
       var dur = (buffer.duration && isFinite(buffer.duration)) ? buffer.duration : (Number(msg.duration) || 1);
       var src = audioCtx.createBufferSource();
       src.buffer = buffer;
-      src.connect(masterGain || audioCtx.destination);
+      var sink = masterGain || audioCtx.destination;
+      if (prevEnd > 0 && startAt - prevEnd > 0.0015) {
+        /* Buffer-Underrun: der vorige Teil ist bereits verklungen/abgebrochen, dieser Teil setzt hart bei einem
+           Sample ungleich 0 ein -> hörbares Knacken. 5 ms Einblendung nur in diesem Fall; nahtlose Teile bleiben
+           unverändert (keine Kerbe an den Übergängen). */
+        try {
+          var fadeG = audioCtx.createGain();
+          fadeG.gain.setValueAtTime(0, startAt);
+          fadeG.gain.linearRampToValueAtTime(1, startAt + 0.005);
+          fadeG.connect(sink);
+          src.connect(fadeG);
+          sink = null;
+        } catch (eFade) { sink = masterGain || audioCtx.destination; }
+      }
+      if (sink) src.connect(sink);
       T.sources.push(src);
       T.lastEnd = startAt + dur;
       if (!State.playback.startedAt) State.playback.startedAt = nowMs() + Math.max(0, startAt - ctxNow) * 1000;

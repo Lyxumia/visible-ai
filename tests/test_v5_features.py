@@ -71,31 +71,39 @@ class WardrobeTests(unittest.TestCase):
 
 
 class MouthMorphTests(unittest.TestCase):
-    def test_viseme_track_opaque_crossfade(self):
+    def test_viseme_track_single_sprite_no_double_contours(self):
         tl = {"duration": 0.3, "visemes": [
             {"v": "A", "t0": 0.0, "t1": 0.10},
             {"v": "O", "t0": 0.10, "t1": 0.20},
         ]}
         plans = rig.viseme_track(tl, fps=100)
-        # frame 12 (0.12 s + 0.022 s lead): within crossfade A -> O
-        p = plans[12]
-        self.assertEqual(p["under"], "A")
-        self.assertEqual(p["top"], "O")
-        self.assertGreater(p["top_a"], 0.3)
-        self.assertLess(p["top_a"], 1.0)
-        # steady O frame
-        p2 = plans[16]
-        self.assertEqual(p2["top"], "O")
-        self.assertIsNone(p2["under"])
-        self.assertAlmostEqual(p2["top_a"], 1.0, places=2)
-        # fade-out after phrase end
-        p3 = plans[20]
-        self.assertEqual(p3["top"], "O")
-        self.assertGreater(p3["top_a"], 0.0)
-        self.assertLess(p3["top_a"], 1.0)
-        # silent afterwards
-        p4 = plans[26]
-        self.assertIsNone(p4["top"])
+        self.assertEqual(plans[7], {"under": None, "top": "A", "top_a": 1.0})
+        # open-to-open change: opaque previous OPEN shape underneath, next open shape blends smoothly (no hard pop)
+        self.assertEqual(plans[8]["under"], "A")
+        self.assertEqual(plans[8]["top"], "O")
+        self.assertGreater(plans[8]["top_a"], 0.0)
+        self.assertLess(plans[8]["top_a"], 1.0)
+        # after the short blend only one opaque sprite remains
+        self.assertEqual(plans[13], {"under": None, "top": "O", "top_a": 1.0})
+        # phrase end: single sprite fades softly into the base face (no second mouth sprite, no hard pop)
+        self.assertEqual(plans[19]["under"], None)
+        self.assertEqual(plans[19]["top"], "O")
+        self.assertGreater(plans[19]["top_a"], 0.0)
+        self.assertLess(plans[19]["top_a"], 1.0)
+        self.assertEqual(plans[25], {"under": None, "top": None, "top_a": 0.0})
+        self.assertTrue(all(0.0 <= p["top_a"] <= 1.0 for p in plans))
+        self.assertEqual(plans[0]["top"], "A")  # phrase onset starts from the base face, single sprite
+        self.assertLess(plans[0]["top_a"], 1.0)
+        # closed transitions never double-expose: M/F/W switch as a single opaque sprite (no ghost teeth)
+        tl2 = {"duration": 0.3, "visemes": [
+            {"v": "A", "t0": 0.0, "t1": 0.10},
+            {"v": "M", "t0": 0.10, "t1": 0.20},
+            {"v": "O", "t0": 0.20, "t1": 0.30},
+        ]}
+        for p in rig.viseme_track(tl2, fps=100):
+            if p["under"] is not None:
+                self.assertNotIn(p["under"], ("M", "F", "W"))
+                self.assertNotIn(p["top"], ("M", "F", "W"))
 
     def test_streaming_helpers_slice_and_cut(self):
         sr = 24000

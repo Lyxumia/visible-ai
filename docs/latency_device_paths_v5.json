@@ -1,0 +1,59 @@
+{
+ "measured_at": "2026-12-15T19:47+01:00",
+ "mac": {
+  "status": "measured_actual_runtime",
+  "method": "Isolated local HTTPS/WSS Mateo instance (VISIBLE_DATA temp, real LM Studio LLM, real Qwen3-TTS 1.7B 4-bit streaming, real whisper-small-mlx ASR), tools/bench_latency.py (8 DE/ES turns, 2 warmups, 480 ms VAD + 70 ms client decode), plus real Chromium E2E chat playback.",
+  "eos_to_first_audible_s": {
+   "n": 8,
+   "median": 3.264,
+   "p95": 6.818,
+   "min": 2.886,
+   "max": 6.818,
+   "mean": 3.695
+  },
+  "server_text_to_first_chunk_ms": {
+   "median": 1974.5,
+   "p95": 5666,
+   "min": 1643
+  },
+  "asr_ms": {
+   "median": 555.5,
+   "p95": 1593
+  },
+  "browser_text_to_first_audible_ms_warm": [
+   2250.0,
+   2704.8
+  ],
+  "browser_full_transcript_send_to_first_audible_ms": [
+   10587.0,
+   6495.4,
+   2250.0,
+   2704.8
+  ],
+  "evidence": [
+   "docs/latency_v5_audiofix_mac.json",
+   "docs/audio_clicks_browser_v5.json"
+  ]
+ },
+ "iphone": {
+  "device": "<IPHONE-NAME> (iOS, Tailscale online)",
+  "status": "not_measurable_in_this_environment",
+  "network_rtt_tailscale_ping_ms": [
+   1105
+  ],
+  "app_latency_measured": false,
+  "reason": "Kein automatisierter Browser/WebDriver-Zugriff auf das echte iPhone; Tailscale-Ping misst nur den Netz-RTT (WLAN-Powersave). Die App-Latenz (VAD/ASR/Qwen/Client-Dekodierung) muss auf dem echten Gerät über die PWA gemessen werden; Emulation wird nicht als Geräteabnahme gewertet."
+ },
+ "windows_server": {
+  "device": "<SPOOKY-HOSTNAME> (Windows, Tailscale aktiv, LAN-Host der Seagate-Freigabe)",
+  "status": "not_measurable_service_unreachable",
+  "network_rtt_tailscale_ping_ms": [
+   8,
+   47
+  ],
+  "https_8443_probe": "Verbindung fehlgeschlagen (curl code 000 in 0.06-0.08 s; auch Port 443/80/11434 nicht erreichbar) - Windows-Dienst VisibleAI ist auf dem Host nicht installiert/gestartet.",
+  "app_latency_measured": false,
+  "reason": "Der Windows-Dienst ist auf Spooky nicht eingerichtet; ohne Admin-Zugang/Remote-Ausführung kann kein Server auf Windows gestartet und gemessen werden. Das aktualisierte Windows-Paket wurde auf dem Seagate-Share gestaged; nach der Admin-Installation kann tools/bench_latency.py gegen https://<SPOOKY-HOST>:8443 mit isolierten Testdaten gemessen werden.",
+  "windows_fallback_audio_tested_locally": "Piper/AVSpeech-Pfad (Windows nutzt Piper): docs/audio_piper_windows_path_v5.json"
+ }
+}

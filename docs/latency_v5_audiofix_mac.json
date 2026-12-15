@@ -1,0 +1,1977 @@
+{
+ "mode": "client",
+ "vad_ms_assumed": 480.0,
+ "client_decode_ms_assumed": 70.0,
+ "eos_to_first_audible_s": {
+  "n": 8,
+  "median": 3.264,
+  "p95": 6.818,
+  "min": 2.886,
+  "max": 6.818,
+  "mean": 3.695
+ },
+ "eos_to_first_chunk_s": {
+  "n": 8,
+  "median": 3.194,
+  "p95": 6.748,
+  "min": 2.816,
+  "max": 6.748,
+  "mean": 3.625
+ },
+ "server_send_to_first_chunk_ms": {
+  "n": 8,
+  "median": 1974.5,
+  "p95": 5666,
+  "min": 1643,
+  "max": 5666,
+  "mean": 2458.125
+ },
+ "asr_ms": {
+  "n": 8,
+  "median": 555.5,
+  "p95": 1593,
+  "min": 529,
+  "max": 1593,
+  "mean": 684.625
+ },
+ "asr_worker_elapsed_ms": {
+  "n": 8,
+  "median": 485.0,
+  "p95": 1480,
+  "min": 461,
+  "max": 1480,
+  "mean": 609.25
+ },
+ "turns": [
+  {
+   "clip": "de1.wav",
+   "hint": "Hey, wie geht es dir heute?",
+   "asr_text": "Hey, wie geht es dir heute?",
+   "asr_ms": 533,
+   "asr_elapsed_ms": 466,
+   "vad_wait_ms": 482,
+   "send_to_thinking_ms": 15,
+   "server_send_to_first_chunk_ms": 2313,
+   "eos_to_first_chunk_s": 3.328,
+   "eos_to_first_audible_s": 3.398,
+   "turn_total_s": 8.847,
+   "chunks": [
+    {
+     "dt": 2.313,
+     "index": 0,
+     "text": "Mir geht es gut,",
+     "duration": 0.601,
+     "tts_ms": 1269,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 3.015,
+     "index": 1,
+     "text": "",
+     "duration": 0.801,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 3.116,
+     "index": 2,
+     "text": "",
+     "duration": 0.118,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 3.751,
+     "index": 3,
+     "text": "weil ich dich höre.",
+     "duration": 0.42,
+     "tts_ms": 632,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 4.085,
+     "index": 4,
+     "text": "",
+     "duration": 0.66,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 4.123,
+     "index": 5,
+     "text": "",
+     "duration": 0.04,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 4.73,
+     "index": 6,
+     "text": "Sag mal, ¿Qué tal?",
+     "duration": 0.438,
+     "tts_ms": 605,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 5.226,
+     "index": 7,
+     "text": "",
+     "duration": 0.959,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 5.724,
+     "index": 8,
+     "text": "",
+     "duration": 0.961,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 5.826,
+     "index": 9,
+     "text": "",
+     "duration": 0.122,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 3
+    },
+    {
+     "dt": 6.438,
+     "index": 10,
+     "text": "Das bedeutet einfach \"Wie geht's?\"",
+     "duration": 0.41,
+     "tts_ms": 609,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 6.769,
+     "index": 11,
+     "text": "",
+     "duration": 0.67,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 7.099,
+     "index": 12,
+     "text": "",
+     "duration": 0.64,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 7.425,
+     "index": 13,
+     "text": "",
+     "duration": 0.643,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 3
+    },
+    {
+     "dt": 7.52,
+     "index": 14,
+     "text": "",
+     "duration": 0.117,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 4
+    },
+    {
+     "dt": 8.323,
+     "index": 15,
+     "text": "Auf Spanisch probierst du es doch mal.",
+     "duration": 0.76,
+     "tts_ms": 800,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 8.729,
+     "index": 16,
+     "text": "",
+     "duration": 0.708,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 8.846,
+     "index": 17,
+     "text": "",
+     "duration": 0.292,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 3,
+     "streaming": true,
+     "part": 2
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 3,
+    "chunks": 18,
+    "total_duration": 9.36,
+    "latency_ms": 8843
+   }
+  },
+  {
+   "clip": "de2.wav",
+   "hint": "Erzähl mir kurz, was du heute Schönes erlebt hast.",
+   "asr_text": "Erzähl mir kurz, was du heute schönes erlebt hast.",
+   "asr_ms": 568,
+   "asr_elapsed_ms": 492,
+   "vad_wait_ms": 481,
+   "send_to_thinking_ms": 9,
+   "server_send_to_first_chunk_ms": 1865,
+   "eos_to_first_chunk_s": 2.914,
+   "eos_to_first_audible_s": 2.984,
+   "turn_total_s": 5.807,
+   "chunks": [
+    {
+     "dt": 1.865,
+     "index": 0,
+     "text": "Heute ist einfach dein",
+     "duration": 0.402,
+     "tts_ms": 1115,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 2.24,
+     "index": 1,
+     "text": "",
+     "duration": 0.64,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 2.37,
+     "index": 2,
+     "text": "",
+     "duration": 0.238,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 3.072,
+     "index": 3,
+     "text": "Besuch das Schönste für mich.",
+     "duration": 0.601,
+     "tts_ms": 699,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 3.402,
+     "index": 4,
+     "text": "",
+     "duration": 0.62,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 3.67,
+     "index": 5,
+     "text": "",
+     "duration": 0.459,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 4.473,
+     "index": 6,
+     "text": "Und du, hast du heute etwas kurzes und Schönes erlebt?",
+     "duration": 0.76,
+     "tts_ms": 800,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 4.801,
+     "index": 7,
+     "text": "",
+     "duration": 0.64,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 5.129,
+     "index": 8,
+     "text": "",
+     "duration": 0.62,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 5.539,
+     "index": 9,
+     "text": "",
+     "duration": 0.82,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": true,
+     "part": 3
+    },
+    {
+     "dt": 5.806,
+     "index": 10,
+     "text": "",
+     "duration": 0.44,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 4,
+     "streaming": true,
+     "part": 4
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 4,
+    "chunks": 11,
+    "total_duration": 6.24,
+    "latency_ms": 5804
+   }
+  },
+  {
+   "clip": "de3.wav",
+   "hint": "Was hältst du von einem entspannten Abend zu Hause?",
+   "asr_text": "Was hältst du von einem entspannten Abend zu Hause?",
+   "asr_ms": 562,
+   "asr_elapsed_ms": 493,
+   "vad_wait_ms": 481,
+   "send_to_thinking_ms": 9,
+   "server_send_to_first_chunk_ms": 1772,
+   "eos_to_first_chunk_s": 2.816,
+   "eos_to_first_audible_s": 2.886,
+   "turn_total_s": 5.629,
+   "chunks": [
+    {
+     "dt": 1.772,
+     "index": 0,
+     "text": "Ein ruhiger Abend klingt",
+     "duration": 0.361,
+     "tts_ms": 944,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 2.183,
+     "index": 1,
+     "text": "",
+     "duration": 0.79,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 2.476,
+     "index": 2,
+     "text": "",
+     "duration": 0.609,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 3.163,
+     "index": 3,
+     "text": "perfekt, ganz ohne Hetze.",
+     "duration": 0.601,
+     "tts_ms": 685,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 3.57,
+     "index": 4,
+     "text": "",
+     "duration": 0.79,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 3.895,
+     "index": 5,
+     "text": "",
+     "duration": 0.64,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 4.078,
+     "index": 6,
+     "text": "",
+     "duration": 0.289,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": true,
+     "part": 3
+    },
+    {
+     "dt": 4.762,
+     "index": 7,
+     "text": "Was macht für dich so entspannt?",
+     "duration": 0.51,
+     "tts_ms": 683,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 5.171,
+     "index": 8,
+     "text": "",
+     "duration": 0.839,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 5.497,
+     "index": 9,
+     "text": "",
+     "duration": 0.69,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 5.628,
+     "index": 10,
+     "text": "",
+     "duration": 0.201,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 5,
+     "streaming": true,
+     "part": 3
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 5,
+    "chunks": 11,
+    "total_duration": 6.32,
+    "latency_ms": 5625
+   }
+  },
+  {
+   "clip": "de4.wav",
+   "hint": "Kannst du mir ein paar Wörter auf Spanisch beibringen?",
+   "asr_text": "Kannst du mir ein paar Wörter auf Spanisch beibringen?",
+   "asr_ms": 600,
+   "asr_elapsed_ms": 529,
+   "vad_wait_ms": 482,
+   "send_to_thinking_ms": 15,
+   "server_send_to_first_chunk_ms": 5666,
+   "eos_to_first_chunk_s": 6.748,
+   "eos_to_first_audible_s": 6.818,
+   "turn_total_s": 12.877,
+   "chunks": [
+    {
+     "dt": 5.666,
+     "index": 0,
+     "text": "Gerne.",
+     "duration": 0.43,
+     "tts_ms": 1092,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 5.873,
+     "index": 1,
+     "text": "",
+     "duration": 0.37,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 11.779,
+     "index": 2,
+     "text": "Versuch doch mal „Hasta luego“ – heißt das \"Bis später\".",
+     "duration": 4.38,
+     "tts_ms": 5863,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ],
+      [
+       "es",
+       "qwen3"
+      ],
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": false,
+     "part": null
+    },
+    {
+     "dt": 12.466,
+     "index": 3,
+     "text": "Wie klingt das für dich?",
+     "duration": 0.59,
+     "tts_ms": 694,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 12.792,
+     "index": 4,
+     "text": "",
+     "duration": 0.65,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 12.875,
+     "index": 5,
+     "text": "",
+     "duration": 0.12,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 6,
+     "streaming": true,
+     "part": 2
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 6,
+    "chunks": 6,
+    "total_duration": 6.54,
+    "latency_ms": 12874
+   }
+  },
+  {
+   "clip": "es1.wav",
+   "hint": "Hola, ¿qué tal tu día?",
+   "asr_text": "Hola, ¿qué tal tu día?",
+   "asr_ms": 1593,
+   "asr_elapsed_ms": 1480,
+   "vad_wait_ms": 481,
+   "send_to_thinking_ms": 8,
+   "server_send_to_first_chunk_ms": 1643,
+   "eos_to_first_chunk_s": 3.717,
+   "eos_to_first_audible_s": 3.787,
+   "turn_total_s": 5.389,
+   "chunks": [
+    {
+     "dt": 1.643,
+     "index": 0,
+     "text": "Muy bien,",
+     "duration": 0.36,
+     "tts_ms": 910,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 2.054,
+     "index": 1,
+     "text": "",
+     "duration": 0.884,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 2.14,
+     "index": 2,
+     "text": "",
+     "duration": 0.117,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 2.994,
+     "index": 3,
+     "text": "gracias por preguntar.",
+     "duration": 0.79,
+     "tts_ms": 851,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 3.318,
+     "index": 4,
+     "text": "",
+     "duration": 0.771,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 3.653,
+     "index": 5,
+     "text": "",
+     "duration": 0.64,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 3.83,
+     "index": 6,
+     "text": "",
+     "duration": 0.279,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "es",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": true,
+     "part": 3
+    },
+    {
+     "dt": 4.473,
+     "index": 7,
+     "text": "Dein Tag klingt entspannt, oder?",
+     "duration": 0.441,
+     "tts_ms": 640,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 4.804,
+     "index": 8,
+     "text": "",
+     "duration": 0.638,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 5.218,
+     "index": 9,
+     "text": "",
+     "duration": 0.7,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 5.388,
+     "index": 10,
+     "text": "",
+     "duration": 0.38,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 7,
+     "streaming": true,
+     "part": 3
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 7,
+    "chunks": 11,
+    "total_duration": 6.0,
+    "latency_ms": 5387
+   }
+  },
+  {
+   "clip": "de5.wav",
+   "hint": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+   "asr_text": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+   "asr_ms": 549,
+   "asr_elapsed_ms": 478,
+   "vad_wait_ms": 481,
+   "send_to_thinking_ms": 9,
+   "server_send_to_first_chunk_ms": 2030,
+   "eos_to_first_chunk_s": 3.061,
+   "eos_to_first_audible_s": 3.131,
+   "turn_total_s": 6.134,
+   "chunks": [
+    {
+     "dt": 2.03,
+     "index": 0,
+     "text": "Das tut mir leid,",
+     "duration": 0.53,
+     "tts_ms": 1253,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 2.354,
+     "index": 1,
+     "text": "",
+     "duration": 0.63,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 2.375,
+     "index": 2,
+     "text": "",
+     "duration": 0.04,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 3.064,
+     "index": 3,
+     "text": "wenn es stressig war.",
+     "duration": 0.6,
+     "tts_ms": 686,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 3.392,
+     "index": 4,
+     "text": "",
+     "duration": 0.62,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 3.658,
+     "index": 5,
+     "text": "",
+     "duration": 0.46,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 4.3,
+     "index": 6,
+     "text": "Was hilft dir jetzt am meisten, um den Kopf freizubekommen?",
+     "duration": 0.44,
+     "tts_ms": 640,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 4.706,
+     "index": 7,
+     "text": "",
+     "duration": 0.68,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 5.275,
+     "index": 8,
+     "text": "",
+     "duration": 1.2,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 5.682,
+     "index": 9,
+     "text": "",
+     "duration": 0.73,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": true,
+     "part": 3
+    },
+    {
+     "dt": 6.133,
+     "index": 10,
+     "text": "",
+     "duration": 0.95,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 8,
+     "streaming": true,
+     "part": 4
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 8,
+    "chunks": 11,
+    "total_duration": 6.88,
+    "latency_ms": 6130
+   }
+  },
+  {
+   "clip": "de6.wav",
+   "hint": "Was kochst du heute Abend?",
+   "asr_text": "Was kochst du heute Abend?",
+   "asr_ms": 529,
+   "asr_elapsed_ms": 461,
+   "vad_wait_ms": 481,
+   "send_to_thinking_ms": 13,
+   "server_send_to_first_chunk_ms": 2457,
+   "eos_to_first_chunk_s": 3.467,
+   "eos_to_first_audible_s": 3.537,
+   "turn_total_s": 7.359,
+   "chunks": [
+    {
+     "dt": 2.457,
+     "index": 0,
+     "text": "Ich glaube,",
+     "duration": 0.72,
+     "tts_ms": 1496,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 3.156,
+     "index": 1,
+     "text": "ein guter Film oder einfach Musik hilft am besten.",
+     "duration": 0.441,
+     "tts_ms": 697,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 3.895,
+     "index": 2,
+     "text": "",
+     "duration": 1.36,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 4.218,
+     "index": 3,
+     "text": "",
+     "duration": 0.69,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 4.544,
+     "index": 4,
+     "text": "",
+     "duration": 0.67,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 3
+    },
+    {
+     "dt": 4.669,
+     "index": 5,
+     "text": "",
+     "duration": 0.2,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 4
+    },
+    {
+     "dt": 5.469,
+     "index": 6,
+     "text": "Spanisch für \"Freut mich\" ist mucho gusto – probierst du es doch mal?",
+     "duration": 0.76,
+     "tts_ms": 797,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 5.874,
+     "index": 7,
+     "text": "",
+     "duration": 0.8,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 6.203,
+     "index": 8,
+     "text": "",
+     "duration": 0.63,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 6.529,
+     "index": 9,
+     "text": "",
+     "duration": 0.649,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 3
+    },
+    {
+     "dt": 6.938,
+     "index": 10,
+     "text": "",
+     "duration": 0.74,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 4
+    },
+    {
+     "dt": 7.338,
+     "index": 11,
+     "text": "",
+     "duration": 0.78,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 5
+    },
+    {
+     "dt": 7.358,
+     "index": 12,
+     "text": "",
+     "duration": 0.04,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 9,
+     "streaming": true,
+     "part": 6
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 9,
+    "chunks": 13,
+    "total_duration": 8.48,
+    "latency_ms": 7356
+   }
+  },
+  {
+   "clip": "de7.wav",
+   "hint": "Glaubst du, wir sollten morgen früh laufen gehen?",
+   "asr_text": "Glaubst du, wir sollten morgen früh laufen gehen?",
+   "asr_ms": 543,
+   "asr_elapsed_ms": 475,
+   "vad_wait_ms": 484,
+   "send_to_thinking_ms": 10,
+   "server_send_to_first_chunk_ms": 1919,
+   "eos_to_first_chunk_s": 2.946,
+   "eos_to_first_audible_s": 3.016,
+   "turn_total_s": 7.929,
+   "chunks": [
+    {
+     "dt": 1.919,
+     "index": 0,
+     "text": "Das klingt nach einem",
+     "duration": 0.442,
+     "tts_ms": 1142,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 2.777,
+     "index": 1,
+     "text": "",
+     "duration": 0.871,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 2.793,
+     "index": 2,
+     "text": "",
+     "duration": 0.048,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 3.572,
+     "index": 3,
+     "text": "schönen Plan für frische Luft.",
+     "duration": 0.75,
+     "tts_ms": 776,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 3.901,
+     "index": 4,
+     "text": "",
+     "duration": 0.65,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 4.226,
+     "index": 5,
+     "text": "",
+     "duration": 0.64,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 4.35,
+     "index": 6,
+     "text": "",
+     "duration": 0.2,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 3
+    },
+    {
+     "dt": 4.986,
+     "index": 7,
+     "text": "Aber pass auf, ich bin virtuell, aber wir können das nächste Gespräch echt nach einem Spaziergang machen, ja?",
+     "duration": 0.37,
+     "tts_ms": 633,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 0
+    },
+    {
+     "dt": 5.313,
+     "index": 8,
+     "text": "",
+     "duration": 0.711,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 1
+    },
+    {
+     "dt": 5.72,
+     "index": 9,
+     "text": "",
+     "duration": 0.801,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 2
+    },
+    {
+     "dt": 6.126,
+     "index": 10,
+     "text": "",
+     "duration": 0.702,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 3
+    },
+    {
+     "dt": 6.45,
+     "index": 11,
+     "text": "",
+     "duration": 0.72,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 4
+    },
+    {
+     "dt": 6.777,
+     "index": 12,
+     "text": "",
+     "duration": 0.66,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 5
+    },
+    {
+     "dt": 7.184,
+     "index": 13,
+     "text": "",
+     "duration": 0.71,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 6
+    },
+    {
+     "dt": 7.511,
+     "index": 14,
+     "text": "",
+     "duration": 0.728,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 7
+    },
+    {
+     "dt": 7.928,
+     "index": 15,
+     "text": "",
+     "duration": 0.759,
+     "tts_ms": 0,
+     "mode": "client",
+     "spans": [
+      [
+       "de",
+       "qwen3"
+      ]
+     ],
+     "b64": true,
+     "tid": 10,
+     "streaming": true,
+     "part": 8
+    }
+   ],
+   "turn_done": {
+    "type": "turn_done",
+    "turn_id": 10,
+    "chunks": 16,
+    "total_duration": 9.76,
+    "latency_ms": 7926
+   }
+  }
+ ]
+}

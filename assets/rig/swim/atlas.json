@@ -175,10 +175,10 @@
  },
  "blink": {
   "file": "/static/rig/swim/blink.webp",
-  "x": 399,
-  "y": 257,
-  "w": 77,
-  "h": 36
+  "x": 395,
+  "y": 253,
+  "w": 86,
+  "h": 44
  },
  "gaze_left": {
   "file": "/static/rig/swim/gaze_left.webp",

@@ -1,0 +1,75 @@
+import ast
+import asyncio
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+class LatencyPatchTests(unittest.TestCase):
+    def test_defaults_and_no_duplicate_stream_output(self):
+        tree = ast.parse((ROOT / 'app/tts.py').read_text())
+        fn = next(n for n in tree.body if isinstance(n, ast.AsyncFunctionDef) and n.name == 'synthesize_streaming')
+        defaults = {arg.arg: ast.literal_eval(val) for arg, val in zip(fn.args.args[-len(fn.args.defaults):], fn.args.defaults)}
+        self.assertEqual(defaults['min_first_s'], .36)
+        self.assertEqual(defaults['max_first_s'], .85)
+        request = next(n for n in ast.walk(fn) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == 'request_stream')
+        self.assertNotIn('out', [k.value for k in request.args[0].keys if isinstance(k, ast.Constant)])
+
+    def test_worker_both_output_modes_and_empty(self):
+        # Execute the actual worker streaming block with deterministic sample chunks.
+        import base64, contextlib, io, json, numpy as np
+        code = (ROOT / 'app/workers/qwen_tts_worker.py').read_text()
+        start = code.index('                    # True incremental synthesis:')
+        end = code.index('\n                    continue', start)
+        import textwrap
+        block = textwrap.dedent(code[start:end])
+        # The audio-click fix wraps every streamed PCM chunk in the worker's static soft limiter; load the real
+        # helper from the worker source so this test exercises the integrated block unchanged.
+        hs = code.index('_KNEE = 0.89')
+        he = code.index('def _declick_edges', hs)
+        helper_env = {'np': np}
+        exec(textwrap.dedent(code[hs:he]), helper_env)
+        class Model:
+            def __init__(self, chunks): self.chunks = chunks
+            def generate(self, **kwargs):
+                for a in self.chunks:
+                    yield type('Part', (), {'audio': np.array(a, dtype=np.float32), 'sample_rate': 4})()
+        class SF:
+            def __init__(self): self.writes = []
+            def write(self, path, data, sr, subtype): self.writes.append((path, data.tolist(), sr, subtype))
+        for output in (None, 'full.wav'):
+            out = io.StringIO(); sf = SF()
+            env = dict(req={'out': output}, kwargs={}, model=Model([[.1,.2],[.3]]), np=np, sf=sf, sys=type('S',(),{'stdout':out,'stderr':io.StringIO()})(), contextlib=contextlib, json=json, base64=base64, time=__import__('time'), t0=0, rid=7, _soft_limit=helper_env['_soft_limit'])
+            exec(block, env)
+            messages = [json.loads(line) for line in out.getvalue().splitlines()]
+            self.assertEqual([m.get('seq') for m in messages[:-1]], [0,1])
+            self.assertEqual(messages[-1]['samples'], 3)
+            self.assertEqual(len(sf.writes), int(bool(output)))
+            if output: self.assertEqual(len(sf.writes[0][1]), 3)
+        env.update(model=Model([]), req={'out': None}, kwargs={})  # _soft_limit remains available from the loop above
+        with self.assertRaisesRegex(RuntimeError, 'no audio'): exec(block, env)
+
+    def test_direct_reply_stream_and_fallback(self):
+        source = (ROOT/'app/orchestrator.py').read_text()
+        tree = ast.parse(source)
+        node = next(n for n in ast.walk(tree) if isinstance(n, ast.If) and isinstance(n.test, ast.Compare) and ast.unparse(n.test) == 'direct_text is not None')
+        # Compile the actual branch unchanged as an async function.
+        func = ast.AsyncFunctionDef(name='exercise', args=ast.arguments(posonlyargs=[],args=[ast.arg(arg='self'),ast.arg(arg='tid'),ast.arg(arg='direct_text'),ast.arg(arg='cfg'),ast.arg(arg='state')],kwonlyargs=[],kw_defaults=[],defaults=[],vararg=None,kwarg=None), body=node.body+[ast.Return(value=ast.Name(id='assistant_text',ctx=ast.Load()))], decorator_list=[])
+        module = ast.fix_missing_locations(ast.Module(body=[func],type_ignores=[]))
+        class TTS:
+            @staticmethod
+            def split_for_speech(*args, **kw): return ['Hallo zusammen', 'zweiter Satz']
+            @staticmethod
+            def _qwen_enabled(cfg): return cfg['qwen']
+        class Session:
+            turn_id=1
+            def __init__(self, streaming): self.streaming=streaming; self.calls=[]; self.conn=type('Conn',(),{'effective_mode':lambda s:'client'})()
+            async def _emit_chunk_streaming(self, *args, **kw): self.calls.append('stream'); return self.streaming
+            async def _emit_chunk(self, *args, **kw): self.calls.append('classic'); return True
+            async def set_state(self,*args,**kw): self.calls.append('state')
+        import logging
+        ns={'tts':TTS,'asyncio':asyncio,'log':logging.getLogger('test')};exec(compile(module,'orchestrator-direct','exec'),ns)
+        for stream, qwen, expected in [(True,True,['stream','state','classic']), (False,True,['stream','classic','state','classic']), (False,False,['classic','state','classic'])]:
+            session=Session(stream); result=asyncio.run(ns['exercise'](session,1,'reply',{'qwen':qwen},{})); self.assertEqual(result,'reply'); self.assertEqual(session.calls,expected)
+
+if __name__ == '__main__': unittest.main()

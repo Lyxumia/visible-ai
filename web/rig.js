@@ -59,21 +59,15 @@
     if (!dur || t < start || t > start + dur) return 0;
     var p = (t - start) / dur;
     if (p < 0.30) return smooth(p / 0.30);
-    if (p < 0.44) return 1;
-    return 1 - smooth((p - 0.44) / 0.56);
+    // Mehrere Bildframes geschlossen: Blickwechsel bleiben hinter den Lidern verborgen.
+    if (p < 0.62) return 1;
+    return 1 - smooth((p - 0.62) / 0.38);
   }
 
-  /** Blick-Sakkade: schneller Sprung (40 ms), Fixation, schnelle Rückkehr (55 ms). */
-  function gazeAlpha(t, g) {
-    if (!g.dir) return 0;
-    var d = t - g.start;
-    if (d < 0) return 0;
-    var outS = 0.055;
-    if (d < 0.040) return smooth(d / 0.040);
-    if (d < g.holdS) return 1;
-    if (d < g.holdS + outS) return 1 - smooth((d - g.holdS) / outS);
-    return 0;
-  }
+  // Augen-Sprites sind Fotos, keine Blendshapes. Ein Alpha-Übergang zeigt
+  // gleichzeitig zwei Iris-/Pupillenpositionen. Nur während komplettem
+  // Lidschluss wechseln; beide Augen liegen im selben Atlas-Sprite.
+  function gazeAlpha(t, g) { return g.dir ? 1 : 0; }
 
   /* ------------------------------------------------------------------ Konstruktor */
   function AvatarRig(canvas, options) {
@@ -130,7 +124,7 @@
 
     // Blinzeln / Blick / Brauen / Reaktion
     this.blink = { start: -10, dur: 0.18, secondAt: 0, nextAt: 0 };
-    this.gaze = { start: -10, dir: 0, holdS: 0.6, nextAt: 0 };
+    this.gaze = { start: -10, dir: 0, holdS: 0.6, nextAt: 0, lastBlink: null };
     this.brow = { start: -10, dur: 0.5, nextAt: 0 };
     this.browWeight = 0;
     this.reactionStart = -10;
@@ -155,7 +149,7 @@
   AvatarRig.prototype.resetTimers = function (t) {
     this.blink.start = -10; this.blink.secondAt = 0;
     this.blink.nextAt = t + rand(1.0, 2.8);                 // erster Blink etwas früher, dann variabel
-    this.gaze.start = -10; this.gaze.dir = 0;
+    this.gaze.start = -10; this.gaze.dir = 0; this.gaze.lastBlink = null;
     this.gaze.nextAt = t + rand(2.6, 5.0);
     this.brow.start = -10; this.browWeight = 0;
     this.brow.nextAt = t + rand(3.2, 6.2);
@@ -408,14 +402,10 @@
     if (activity !== 'idle' && activity !== 'listening' && activity !== 'thinking' && activity !== 'speaking') return;
     if (this.activity === activity) return;
     this.activity = activity;
-    if (activity === 'thinking') {
-      // Blick kurz weg vom Gegenüber, leicht nachdenkliche Haltung – überbrückt Wartezeit natürlich
-      var t = perfNow();
-      this.gaze.start = t; this.gaze.dir = Math.random() < 0.5 ? -1 : 1; this.gaze.holdS = rand(0.9, 1.6); this.gaze.nextAt = t + this.gaze.holdS + rand(0.4, 1.0);
-      this.blink.nextAt = Math.min(this.blink.nextAt, t + rand(0.4, 1.2));
-    } else if (activity === 'speaking' || activity === 'listening') {
-      // beim Sprechen/Zuhören wieder zur Kamera schauen
-      if (this.gaze.dir !== 0 && activity === 'speaking') { this.gaze.holdS = Math.min(this.gaze.holdS, Math.max(0, perfNow() - this.gaze.start + 0.04)); }
+    // Blickrichtung nie bei offenen Augen abrupt ändern; der nächste Lidschluss
+    // übernimmt einen neuen Blick, falls die gewählte Phase ihn nahelegt.
+    if (activity === 'thinking' || activity === 'speaking' || activity === 'listening') {
+      this.gaze.nextAt = Math.min(this.gaze.nextAt, perfNow());
     }
     this.kick();
   };
@@ -427,9 +417,8 @@
     var t = perfNow();
     this.reactionStart = t;
     this.reactionUntil = t + 1.2;
-    this.gaze.dir = 0;
-    this.gaze.start = -10;
-    this.gaze.nextAt = t + rand(2.4, 3.8);
+    // Die Reaktion kehrt beim folgenden vollständigen Lidschluss zum Blick nach vorn zurück.
+    this.gaze.nextAt = t;
     this.blink.start = t + 0.04;
     this.blink.dur = 0.17;
     this.blink.secondAt = t + 0.34;
@@ -520,10 +509,23 @@
 
     // ---- 1. Aktives Audio-Segment suchen
     while (this.segments.length && this.segments[0].end <= an - 0.06) this.segments.shift();
-    var seg = null;
+    var seg = null, segIdx = -1, prevSeg = null;
+    // Bevorzuge das Segment, dessen Audio gerade wirklich spielt. Das alte
+    // +40-ms-Fenster hielt sonst beim Streaming das vorige Mundbild fest.
     for (var si = 0; si < this.segments.length; si++) {
       var s = this.segments[si];
-      if (an >= s.start - 0.03 && an < s.end + 0.04) { seg = s; break; }
+      if (an >= s.start && an < s.end) { seg = s; segIdx = si; break; }
+    }
+    if (segIdx > 0) {
+      var ps = this.segments[segIdx - 1];
+      // Direkt anschließender Streaming-Teil: Mund nicht zur Basisläche zufallen lassen (kein Chunk-Flackern).
+      if (Math.abs(ps.end - seg.start) < 0.045 && ps.visemes && ps.visemes.length) prevSeg = ps;
+    }
+    if (!seg) {
+      for (var sj = 0; sj < this.segments.length; sj++) {
+        var next = this.segments[sj];
+        if (an >= next.start - 0.022 && an < next.start) { seg = next; break; }
+      }
     }
     var tl = seg ? (an - seg.start) : -1;
     var speaking = !!seg && tl >= -0.02 && tl <= seg.duration + 0.03;
@@ -543,42 +545,71 @@
       }
     }
 
-    // ---- 2. Visem-Morph aus der Timeline: opaker Crossfade statt transparenter Doppel-Layer.
-    // Die vorherige Mundform bleibt deckend liegen, die nächste blendet weich darüber; so scheint die
-    // Basisläche (geschlossenes Lächeln) nie durch beide Patches und es entstehen keine Doppelkonturen.
-    var VIS_LEAD_S = 0.022;
-    var vtl = tl + VIS_LEAD_S;
+    // Mundanimation: hoechstens zwei Ebenen und nie zwei OFFENE Zaehne-/Lippenkonturen gegenueber einer
+    // geschlossenen Form. Geschlossene Viseme (M/F/W) wechseln diskret (wie ein natuerlicher Plosiv); offene
+    // Viseme blenden kurz (44 ms, ca. 1-3 Frames bei 60 fps) ueber die noch deckende vorherige Mundform, damit
+    // grosse Oeffnungsspruenge weich wirken, ohne Zaehne gegen Lippen durchscheinen zu lassen. Mikro-Segmente
+    // (< 38 ms) werden in die vorherige Form integriert; Wortanfang/-ende blenden nur gegen die Basislaeche.
+    var VIS_CLOSED = { M: 1, F: 1, W: 1 };
+    var VIS_OPEN_BLEND_S = 0.044;
+    var vtl = Math.min(tl + 0.022, Math.max(0, seg ? seg.duration - 0.000001 : 0));
     var layers = [];
     if (seg && seg.visemes.length && tl >= -0.025 && vtl <= seg.duration + 0.14) {
-      var cur = null, prev = null;
       var list = seg.visemes;
-      for (var i = 0; i < list.length; i++) {
-        var v = list[i];
-        if (vtl >= v.t0 && vtl < v.t1) cur = v;
-        else if (v.t1 <= vtl) { if (!prev || v.t1 > prev.t1) prev = v; }
-      }
-      if (cur && has(this.sprites, cur.v)) {
-        var contiguousPrev = prev && prev.v !== cur.v && has(this.sprites, prev.v) && Math.abs(cur.t0 - prev.t1) < 0.012;
-        if (contiguousPrev) {
-          var closedNext = (cur.v === 'M' || cur.v === 'F' || cur.v === 'W');
-          var crossDur = closedNext ? 0.032 : 0.050;
-          var p = clamp((vtl - cur.t0) / crossDur, 0, 1);
-          var psm = 0.5 - 0.5 * Math.cos(Math.PI * p);
-          if (psm < 0.975) layers.push({ name: prev.v, w: 1, alpha: 1 });
-          layers.push({ name: cur.v, w: psm, alpha: psm });
+      var runs = [];
+      for (var ri = 0; ri < list.length; ri++) {
+        var rv = list[ri];
+        if (!has(this.sprites, rv.v)) continue;
+        var r0 = rv.t0, r1 = rv.t1;
+        if (r1 <= r0) continue;
+        if ((r1 - r0) < 0.038 && runs.length && runs[runs.length - 1].v !== rv.v && Math.abs(r0 - runs[runs.length - 1].t1) < 0.012) {
+          runs[runs.length - 1].t1 = r1;
         } else {
-          // Wortanfang nach einer Pause: weich aus der Basisläche einblenden
-          var pin = clamp((vtl - cur.t0) / 0.030, 0, 1);
-          var pinS = pin * pin * (3 - 2 * pin);
-          layers.push({ name: cur.v, w: pinS, alpha: pinS });
+          runs.push({ v: rv.v, t0: r0, t1: r1 });
         }
-      } else if (prev && has(this.sprites, prev.v)) {
-        // Wortende: Mundform kurz weich in die geschlossene Basisläche ausklingen lassen
-        var gap = vtl - prev.t1;
+      }
+      var curRun = null, prevRun = null;
+      for (var k = 0; k < runs.length; k++) {
+        var r = runs[k];
+        if (vtl >= r.t0 && vtl < r.t1) { curRun = r; break; }
+        if (r.t1 <= vtl) prevRun = r;
+      }
+      var transPrev = prevRun;
+      if (curRun && !transPrev && prevSeg && curRun === runs[0] && curRun.t0 < 0.02) {
+        // Direkt anschliessender Streaming-Teil: Mund spricht aus der letzten Mundform des Vorteils weiter.
+        var pl = prevSeg.visemes;
+        for (var pi = pl.length - 1; pi >= 0; pi--) {
+          if (has(this.sprites, pl[pi].v)) { transPrev = { v: pl[pi].v, t0: pl[pi].t0, t1: 0 }; break; }
+        }
+      }
+      if (curRun) {
+        var alpha = 1;
+        if (!transPrev || (curRun.t0 - transPrev.t1) > 0.012) {
+          var pin = clamp((vtl - curRun.t0) / 0.032, 0, 1);
+          alpha = pin * pin * (3 - 2 * pin);
+        }
+        if (alpha > 0.004) {
+          var contiguous = !!transPrev && transPrev.v !== curRun.v && (curRun.t0 - transPrev.t1) <= 0.012;
+          var openPair = contiguous && !VIS_CLOSED[transPrev.v] && !VIS_CLOSED[curRun.v] && alpha >= 0.999;
+          if (openPair) {
+            var pOpen = clamp((vtl - curRun.t0) / VIS_OPEN_BLEND_S, 0, 1);
+            var psm = pOpen * pOpen * (3 - 2 * pOpen);
+            if (psm < 0.985) {
+              layers.push({ name: transPrev.v, w: 1, alpha: 1 });
+              layers.push({ name: curRun.v, w: psm, alpha: psm });
+            } else {
+              layers.push({ name: curRun.v, w: 1, alpha: 1 });
+            }
+          } else {
+            layers.push({ name: curRun.v, w: alpha, alpha: alpha });
+          }
+        }
+      } else if (prevRun) {
+        var gap = vtl - prevRun.t1;
         if (gap >= 0 && gap < 0.060) {
           var q = gap / 0.060;
           var outA = 1 - q * q * (3 - 2 * q);
-          if (outA > 0.02) layers.push({ name: prev.v, w: outA, alpha: outA });
+          if (outA > 0.02) layers.push({ name: prevRun.v, w: outA, alpha: outA });
         }
       }
     }
@@ -609,18 +640,6 @@
         this.blink.secondAt = (!longBlink && Math.random() < 0.18) ? t + this.blink.dur + rand(0.08, 0.16) : 0;
         this.blink.nextAt = t + clamp(baseMs * Math.exp(rand(-0.42, 0.42)) / 1000, 1.6, 8.5);
       }
-      // Blick: überwiegend Kamera-Fixation; gelegentlich kurze Sakkade weg und zurück; beim Denken eher weg
-      if (t >= this.gaze.nextAt && reactEnv <= 0.01) {
-        var gAmt = clamp(motion.gaze, 0, 1);
-        var thinking = activity === 'thinking';
-        var awayP = thinking ? 0.85 : (0.16 + 0.34 * gAmt);
-        var away = Math.random() < awayP;
-        this.gaze.start = t;
-        this.gaze.dir = away ? (Math.random() < 0.5 ? -1 : 1) : 0;
-        this.gaze.holdS = thinking ? rand(0.9, 1.6) : rand(0.35, 0.85);
-        if (away) this.gaze.nextAt = t + this.gaze.holdS + 0.06 + (thinking ? rand(0.5, 1.2) : rand(1.8, 4.6) * (1.25 - 0.35 * gAmt));
-        else this.gaze.nextAt = t + rand(2.2, 5.0) * (1.25 - 0.35 * gAmt);
-      }
       if (t >= this.brow.nextAt) {
         this.brow.start = t;
         this.brow.dur = rand(0.42, 0.72);
@@ -635,8 +654,23 @@
     }
     var blinkA = Math.max(blinkPulse(t, this.blink.start, this.blink.dur), this.blink.secondAt ? blinkPulse(t, this.blink.secondAt, 0.13) : 0);
     var browA = blinkPulse(t, this.brow.start, this.brow.dur);
+    // Nur an einem tatsächlich gezeichneten vollständig geschlossenen Frame
+    // umschalten. Ohne Blink-Sprite bleibt der zuletzt sichere Blick bestehen.
+    var primaryClosed = blinkPulse(t, this.blink.start, this.blink.dur) >= 0.999;
+    var secondaryClosed = this.blink.secondAt && blinkPulse(t, this.blink.secondAt, 0.13) >= 0.999;
+    var blinkKey = primaryClosed ? this.blink.start : (secondaryClosed ? this.blink.secondAt : null);
+    if (simulate && blinkKey !== null && this.sprites.blink &&
+        this.gaze.lastBlink !== blinkKey && t >= this.gaze.nextAt) {
+      var amount = clamp(motion.gaze, 0, 1);
+      var awayChance = activity === 'thinking' ? 0.55 : 0.12 + 0.18 * amount;
+      var nextDir = (reactEnv > 0.01 || Math.random() >= awayChance) ? 0 : (Math.random() < 0.5 ? -1 : 1);
+      // Nie zu einem fehlenden Sprite umschalten.
+      if (nextDir && !this.sprites[nextDir < 0 ? 'gaze_left' : 'gaze_right']) nextDir = 0;
+      this.gaze.dir = nextDir;
+      this.gaze.lastBlink = blinkKey;
+      this.gaze.nextAt = t + (activity === 'thinking' ? rand(1.2, 2.4) : rand(2.5, 5.0));
+    }
     var gazeA = gazeAlpha(t, this.gaze);
-    if (reactEnv > 0.001) gazeA *= (1 - reactEnv);
 
     // ---- 6. Mimik: Brauen dezent, beim Sprechen betonungsgeführt, beim Denken leicht angehoben
     var smileAmt = clamp(motion.smile, 0, 1);
@@ -765,7 +799,7 @@
       var gs = this.sprites[gName];
       if (gs) { ctx.globalAlpha = gazeA; ctx.drawImage(gs.img, gs.x, gs.y, gs.w, gs.h); }
     }
-    // Visem-Layer (max. 2, stärkster zuletzt)
+    // Ein Visem-Layer; transparente Atlasränder bleiben unverändert.
     for (var li = 0; li < layers.length; li++) {
       var ly = layers[li];
       var sp = this.sprites[ly.name];

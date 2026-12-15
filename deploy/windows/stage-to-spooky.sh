@@ -8,7 +8,7 @@
 #   app/                    (ohne __pycache__)
 #   web/
 #   assets/avatar/          (Charakter-Assets)
-#   assets/rig/atlas/       (Avatar-Rig-Sprites + atlas.json)
+#   assets/rig/             (komplette Laufzeit-Atlanten aller Perspektiven/Looks + atlas.json)
 #   assets/voices/          (Piper-Stimmen de/ + es/)
 #   tools/*.py, tools/*.swift, tools/rig_spec.json   (keine Mac-Binaerdateien, kein talkinghead-src)
 #   requirements-windows.txt
@@ -98,8 +98,8 @@ sync_dir "$ROOT/web/" "$DEST/web/"
 echo "[3/7] assets/avatar/"
 sync_dir "$ROOT/assets/avatar/" "$DEST/assets/avatar/"
 
-echo "[4/7] assets/rig/atlas/"
-sync_dir "$ROOT/assets/rig/atlas/" "$DEST/assets/rig/atlas/"
+echo "[4/7] assets/rig/ (Laufzeit-Atlanten aller Perspektiven inkl. Looks)"
+sync_dir "$ROOT/assets/rig/" "$DEST/assets/rig/"
 
 echo "[5/7] assets/voices/"
 sync_dir "$ROOT/assets/voices/" "$DEST/assets/voices/"

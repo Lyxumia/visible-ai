@@ -772,8 +772,75 @@ def _amp_from_pcm(mono, sr: int) -> list[float]:
     return amp
 
 
+# ---------------------------------------------------------------------------
+# Click protection (V5 audio fix)
+# ---------------------------------------------------------------------------
+_LIMIT_KNEE = 0.89
+
+
+def _soft_limit(x):
+    """Sample-wise static soft limiter: identity below the knee, smooth saturation above, never > 1.0.
+
+    float32 -> PCM_16 via libsndfile WRAPS around on overflow (1.05 becomes about -0.95): a loud, broadband click.
+    A static (gain-free) mapping keeps streamed parts consistent, because no gain step appears between parts.
+    """
+    import numpy as np
+    x = np.asarray(x, dtype=np.float32)
+    a = np.abs(x)
+    if a.size == 0 or float(a.max()) <= _LIMIT_KNEE:
+        return x
+    over = a > _LIMIT_KNEE
+    y = x.copy()
+    room = 1.0 - _LIMIT_KNEE
+    y[over] = np.sign(x[over]) * (_LIMIT_KNEE + room * np.tanh((a[over] - _LIMIT_KNEE) / room))
+    return np.clip(y, -0.999, 0.999).astype(np.float32)
+
+
+def _edge_fades(pcm, sr: int, head: bool, tail: bool, head_s: float = 0.003, tail_s: float = 0.008):
+    """Raised-cosine fades only where the phrase REALLY starts/ends (not at internal cut points)."""
+    import numpy as np
+    data = np.array(pcm, dtype=np.float32, copy=True)
+    n = len(data)
+    if head:
+        k = min(n // 3, int(sr * head_s))
+        if k > 8:
+            data[:k] *= (0.5 - 0.5 * np.cos(np.linspace(0.0, np.pi, k, dtype=np.float32)))
+    if tail:
+        k = min(n // 3, int(sr * tail_s))
+        if k > 8:
+            data[-k:] *= (0.5 + 0.5 * np.cos(np.linspace(0.0, np.pi, k, dtype=np.float32)))
+    return data
+
+
+def _finish_part_pcm(pcm, sr: int, first: bool, final: bool):
+    """Final per-part processing: limiter + fades ONLY at phrase edges. Parts concatenate bit-continuously."""
+    return _edge_fades(_soft_limit(pcm), sr, head=first, tail=final)
+
+
+def _snap_cut(pcm, idx: int, sr: int, radius_s: float = 0.004) -> int:
+    """Move a cut to the nearest zero crossing (else the smallest |sample|) within +-radius_s."""
+    import numpy as np
+    n = len(pcm)
+    r = int(sr * radius_s)
+    a = max(1, idx - r)
+    b = min(n - 1, idx + r)
+    if b <= a:
+        return idx
+    seg = np.asarray(pcm[a - 1: b + 1], dtype=np.float32)
+    neg = np.signbit(seg)
+    cross = np.nonzero(neg[1:] != neg[:-1])[0] + a
+    if len(cross):
+        return int(cross[np.argmin(np.abs(cross - idx))])
+    return int(a + np.argmin(np.abs(seg[1:])))
+
+
+
 def _find_quiet_cut(pcm, sr: int, min_s: float, max_s: float) -> int | None:
-    """Pick a low-energy sample position between min_s and max_s (10 ms frames), else None until max_s."""
+    """Pick a cut between min_s and max_s in a low-energy 10 ms frame (else None until max_s).
+
+    The result is snapped to a zero crossing. If no quiet frame exists by max_s + 120 ms, the QUIETEST frame of
+    the last 250 ms before max_s is used (never a blind mid-vowel cut at an arbitrary sample).
+    """
     import numpy as np
     n = len(pcm)
     dur = n / float(sr)
@@ -790,9 +857,12 @@ def _find_quiet_cut(pcm, sr: int, min_s: float, max_s: float) -> int | None:
     thresh = max(0.006, peak * 0.11)
     for f in range(f_end, f_start - 1, -1):
         if rms[f] <= thresh:
-            return f * frame
+            return _snap_cut(pcm, f * frame, sr)
     if dur >= max_s + 0.12:
-        return min(n - frame, int(max_s * sr))
+        lo = max(f_start, int((max_s - 0.25) / 0.01))
+        hi = min(m - 1, max(lo, int(max_s / 0.01)))
+        f = lo + int(np.argmin(rms[lo: hi + 1]))
+        return _snap_cut(pcm, min(n - frame, f * frame), sr)
     return None
 
 
@@ -800,15 +870,15 @@ async def synthesize_streaming(
     text: str,
     out_wav: Path,
     emotion: str | None = None,
-    min_first_s: float = 0.46,
-    max_first_s: float = 1.00,
+    min_first_s: float = 0.36,
+    max_first_s: float = 0.85,
     min_next_s: float = 0.62,
     streaming_interval: float = 0.20,
 ):
     """Async generator yielding ready-to-play WAV parts of a single-language Qwen3 phrase.
 
     The Qwen worker is driven with stream=True; the first part is flushed at the first quiet gap after
-    ~0.46 s, later parts follow at natural pauses, and the last part closes the phrase. Parts are cut at
+    ~0.36 s, later parts follow at natural pauses, and the last part closes the phrase. Parts are cut at
     low-energy boundaries (no clicks) and carry a proportional viseme timeline so playback and lip sync
     start long before the full phrase has finished generating.
     """
@@ -869,14 +939,9 @@ async def synthesize_streaming(
             items = _slice_visemes(tokens, cursor_w, total_w)
         cursor_w = target
         part_wav = out_wav.with_name(f"{out_wav.stem}.p{part_idx}.wav")
-        # tiny 4 ms edge decimation-free fades avoid clicks if a cut ever lands slightly off silence
-        data = _np.asarray(full, dtype=_np.float32)
-        fade = min(len(data) // 4, int(sr * 0.004))
-        if fade > 8:
-            ramp = _np.linspace(0.0, 1.0, fade, dtype=_np.float32)
-            data = data.copy()
-            data[:fade] *= ramp
-            data[-fade:] *= ramp[::-1]
+        # Fades ONLY at the real phrase start (first part) and end (final part). Internal cut points stay untouched:
+        # the former 4 ms fade-out + fade-in pair carved an amplitude notch into the continuous signal at every join.
+        data = _finish_part_pcm(full, sr, first=(part_idx == 0), final=is_final)
         sf.write(str(part_wav), data, sr, subtype="PCM_16")
         amp = _amp_from_pcm(data, sr)
         tl = _timeline_from_weights(items, dur, sr, amp)
@@ -889,7 +954,8 @@ async def synthesize_streaming(
         }
 
     stream = w.request_stream({
-        "cmd": "stream", "model": QWEN_MODEL, "out": str(out_wav), "text": stext,
+        # Only the emitted part WAVs are used. Do not also build a complete duplicate WAV.
+        "cmd": "stream", "model": QWEN_MODEL, "text": stext,
         "ref_audio": str(ref_wav), "ref_text": ref_text,
         "lang": "german" if lang == "de" else "spanish",
         "speed": max(0.86, min(1.12, float(speed))),
@@ -926,17 +992,16 @@ async def synthesize_streaming(
                 yield part
                 if buf_len == 0:
                     break
-        # final remainder (skip an inaudibly tiny tail rather than shipping a 30-70 ms fragment)
+        # final remainder (always emitted with the final tail fade so no speech tail is lost)
         if buf_len > 0:
             full = np.concatenate(buf_parts)
-            if not emitted_any or len(full) / float(sr) >= 0.085:
-                part = make_part(full, True)
-                if not emitted_any:
-                    part["tts_ms"] = round((time.perf_counter() - t0) * 1000)
-                    part["first_ms"] = part["tts_ms"]
-                part["ms"] = round((time.perf_counter() - t0) * 1000)
-                yield part
-                emitted_any = True
+            part = make_part(full, True)
+            if not emitted_any:
+                part["tts_ms"] = round((time.perf_counter() - t0) * 1000)
+                part["first_ms"] = part["tts_ms"]
+            part["ms"] = round((time.perf_counter() - t0) * 1000)
+            yield part
+            emitted_any = True
         if not emitted_any:
             raise RuntimeError("streaming TTS produced no audio")
     finally:
@@ -975,7 +1040,7 @@ def _concat_wavs(parts: list[dict], out_wav: Path, gap_s: float = 0.07) -> tuple
     peak = float(np.abs(audio).max()) if len(audio) else 0.0
     if peak > 0.98:
         audio = audio * (0.97 / peak)
-    sf.write(str(out_wav), audio.astype(np.float32), TARGET_SR, subtype="PCM_16")
+    sf.write(str(out_wav), _soft_limit(audio), TARGET_SR, subtype="PCM_16")
     return all_words, len(audio) / float(TARGET_SR), TARGET_SR
 
 
@@ -1189,7 +1254,7 @@ async def synthesize(
                 import numpy as np
                 n_out = int(round(len(mono) * TARGET_SR / float(sr)))
                 mono = np.interp(np.linspace(0, len(mono) - 1, n_out), np.arange(len(mono)), mono).astype(np.float32)
-            sf.write(str(out_wav), mono, TARGET_SR, subtype="PCM_16")
+            sf.write(str(out_wav), _soft_limit(mono), TARGET_SR, subtype="PCM_16")
             words, duration, final_sr = parts[0]["words"], len(mono) / float(TARGET_SR), TARGET_SR
             w0.unlink(missing_ok=True)
         else:

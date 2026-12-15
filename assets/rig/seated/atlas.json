@@ -175,10 +175,10 @@
  },
  "blink": {
   "file": "/static/rig/seated/blink.webp",
-  "x": 397,
-  "y": 302,
-  "w": 93,
-  "h": 35
+  "x": 393,
+  "y": 298,
+  "w": 102,
+  "h": 43
  },
  "gaze_left": {
   "file": "/static/rig/seated/gaze_left.webp",

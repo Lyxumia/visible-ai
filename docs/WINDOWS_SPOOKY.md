@@ -167,7 +167,10 @@ deploy/windows/stage-to-spooky.sh
 # Ziel: /Volumes/Seagate/VISIBLE_AI/SpookyPC
 ```
 
-Kopiert werden `app/`, `web/`, `assets/avatar/`, `assets/rig/atlas/`,
+
+
+> **Stand 15.12.2026 (V5-Nachzug):** Das Staging enthält jetzt die ChatXPR-Korrekturen für Audio-Knacken, Augen- und Mundanimation sowie Latenz (u. a. `app/tts.py`, `app/workers/qwen_tts_worker.py`, `app/orchestrator.py`, `app/rig.py`, `app/video.py`, `web/rig.js`, `web/app.js`, `web/sw.js` mit Cache `mateo-v12`) und die vollständigen Laufzeit-Atlanten unter `assets/rig/` (auch für den Server-Video-Pfad). Auf dem Spooky-PC selbst wurde weiterhin nichts installiert oder ausgeführt; die reale Windows-Inbetriebnahme steht aus.
+Kopiert werden `app/`, `web/`, `assets/avatar/`, `assets/rig/` (komplette Laufzeit-Atlanten aller Perspektiven inkl. Garderoben-Looks für Client und Server-Video; nicht der 460-MB-Arbeitsordner `assets/rig_mateo/`),
 `assets/voices/` (inkl. `de/`, `es/` und `vosk/` mit den Wake-Word-Modellen),
 `tools/*.py`, `tools/*.swift`, `tools/rig_spec.json`,
 `requirements-windows.txt`, `deploy/windows/` und `docs/WINDOWS_SPOOKY.md`.
@@ -743,7 +746,7 @@ curl.exe -s http://127.0.0.1:11434/api/tags
    cd "$HOME/Visible AI"
    deploy/windows/stage-to-spooky.sh
    ```
-   Kopiert `app/`, `web/`, `assets/avatar/`, `assets/rig/atlas/`,
+   Kopiert `app/`, `web/`, `assets/avatar/`, `assets/rig/`,
    `assets/voices/` (inkl. `vosk/`), `tools/*.py|*.swift|rig_spec.json`,
    `requirements-windows.txt`, `deploy/windows/`, `docs/WINDOWS_SPOOKY.md`; prüft
    `app/main.py`, Stimmen und dass keine Secrets im Ziel liegen.

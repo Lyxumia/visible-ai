@@ -418,57 +418,76 @@ def weights_track(timeline: dict, fps: int = 25, tau_ms: float = 34.0) -> list[d
     return track[:n_frames]
 
 def viseme_track(timeline: dict, fps: int = 25) -> list[dict]:
-    """Opaque viseme morph plan per video frame (mirrors web/rig.js).
+    """Mouth animation plan per frame: never two different CLOSED/OPEN contours, soft open-to-open blends.
 
-    Each entry: {"under": prev_viseme|None, "top": viseme|None, "top_a": 0..1}.
-    The previous mouth shape stays fully opaque underneath while the next shape cross-fades on top, so the
-    neutral closed-smile base never bleeds through two translucent patches (no double contours / ghosting).
+    - Always at most one *closed* mouth state blended with the base face (phrase edges) — closed M/F/W sprites
+      switch discretely, which reads like a natural bilabial plosive and never shows ghost teeth against lips.
+    - Open-to-open viseme changes (A/E/I/O/U/D/S/L/K/N/SCH) blend briefly over the still-opaque previous shape
+      (44 ms, <= 2 frames at 60 fps) so jaw/lip jumps are smooth without ever double-exposing teeth against lips.
+    - Sub-38-ms micro segments are merged into the previous contiguous shape (coarticulation hold).
+    Mirrors web/rig.js.
     """
-    dur = float(timeline.get("duration", 0.0))
-    n_frames = max(1, int(math.ceil(dur * fps)))
-    vis = timeline.get("visemes") or []
-    lead = 0.022
+    duration = float(timeline.get("duration", 0.0))
+    count = max(1, int(math.ceil(duration * fps)))
+    segs = timeline.get("visemes") or []
+    closed = ("M", "F", "W")
+    cross_open = 0.044
 
-    def contains(seg: dict, t: float) -> bool:
-        return seg["t0"] <= t < seg["t1"]
+    runs: list[dict] = []
+    for seg in segs:
+        name = seg.get("v")
+        if name not in VISEMES:
+            continue
+        t0 = float(seg.get("t0", 0.0))
+        t1 = float(seg.get("t1", 0.0))
+        if t1 <= t0:
+            continue
+        if (t1 - t0) < 0.038 and runs and runs[-1]["v"] != name and abs(t0 - runs[-1]["t1"]) < 0.012:
+            runs[-1]["t1"] = t1
+            continue
+        runs.append({"v": name, "t0": t0, "t1": t1})
 
-    out: list[dict] = []
-    for i in range(n_frames):
-        t = i / fps + lead
-        cur = prev = None
-        for seg in vis:
-            if contains(seg, t):
-                cur = seg
-            elif seg["t1"] <= t and (prev is None or seg["t1"] > prev["t1"]):
-                prev = seg
-        plan: dict = {"under": None, "top": None, "top_a": 0.0}
-        if cur is not None and cur["v"] in VISEMES:
-            contiguous = (
-                prev is not None and prev["v"] != cur["v"] and prev["v"] in VISEMES
-                and abs(cur["t0"] - prev["t1"]) < 0.012
-            )
-            if contiguous:
-                closed = cur["v"] in ("M", "F", "W")
-                cross_dur = 0.032 if closed else 0.050
-                p = max(0.0, min(1.0, (t - cur["t0"]) / cross_dur))
-                psm = 0.5 - 0.5 * math.cos(math.pi * p)
-                if psm < 0.975:
-                    plan["under"] = prev["v"]
-                plan["top"] = cur["v"]
-                plan["top_a"] = psm
-            else:
-                pin = max(0.0, min(1.0, (t - cur["t0"]) / 0.030))
-                pin_s = pin * pin * (3 - 2 * pin)
-                plan["top"] = cur["v"]
-                plan["top_a"] = pin_s
-        elif prev is not None and prev["v"] in VISEMES:
+    out = []
+    for i in range(count):
+        t = min(i / fps + 0.022, max(0.0, duration - 0.000001))
+        cur = None
+        prev = None
+        for r in runs:
+            if r["t0"] <= t < r["t1"]:
+                cur = r
+                break
+            if r["t1"] <= t:
+                prev = r
+        plan = {"under": None, "top": None, "top_a": 0.0}
+        if cur is not None:
+            alpha = 1.0
+            if prev is None or (cur["t0"] - prev["t1"]) > 0.012:
+                # phrase / word onset after a gap: open softly from the resting base mouth (single sprite only)
+                p_in = max(0.0, min(1.0, (t - cur["t0"]) / 0.032))
+                alpha = p_in * p_in * (3.0 - 2.0 * p_in)
+            if alpha > 0.004:
+                contiguous = prev is not None and (cur["t0"] - prev["t1"]) <= 0.012 and prev["v"] != cur["v"]
+                open_pair = contiguous and prev["v"] not in closed and cur["v"] not in closed
+                if open_pair and alpha >= 0.999:
+                    p = max(0.0, min(1.0, (t - cur["t0"]) / cross_open))
+                    psm = p * p * (3.0 - 2.0 * p)   # smoothstep, same as JS smooth()
+                    if psm < 0.985:
+                        plan["under"] = prev["v"]   # opaque previous OPEN shape underneath
+                        plan["top"] = cur["v"]
+                        plan["top_a"] = round(psm, 4)
+                    else:
+                        plan["top"] = cur["v"]
+                        plan["top_a"] = 1.0
+                else:
+                    plan["top"] = cur["v"]
+                    plan["top_a"] = round(alpha, 4)
+        elif prev is not None:
             gap = t - prev["t1"]
             if 0.0 <= gap < 0.060:
                 q = gap / 0.060
-                out_a = 1.0 - q * q * (3 - 2 * q)
-                if out_a > 0.02:
+                alpha = 1.0 - q * q * (3.0 - 2.0 * q)
+                if alpha > 0.02:
                     plan["top"] = prev["v"]
-                    plan["top_a"] = out_a
+                    plan["top_a"] = round(alpha, 4)
         out.append(plan)
     return out
-

@@ -34,6 +34,35 @@ ALIGNER_MODEL = os.environ.get("VISIBLE_QWEN_ALIGNER_MODEL", "mlx-community/Qwen
 _ALIGN_LANGS = {"german": "German", "spanish": "Spanish", "english": "English", "auto": "English"}
 
 
+_KNEE = 0.89
+
+
+def _soft_limit(x: np.ndarray) -> np.ndarray:
+    """Static soft limiter (identity below 0.89). Prevents libsndfile's integer wrap-around on float->PCM_16 overflow."""
+    x = np.asarray(x, dtype=np.float32)
+    a = np.abs(x)
+    if a.size == 0 or float(a.max()) <= _KNEE:
+        return x
+    over = a > _KNEE
+    y = x.copy()
+    room = 1.0 - _KNEE
+    y[over] = np.sign(x[over]) * (_KNEE + room * np.tanh((a[over] - _KNEE) / room))
+    return np.clip(y, -0.999, 0.999).astype(np.float32)
+
+
+def _declick_edges(x: np.ndarray, sr: int, head_s: float = 0.003, tail_s: float = 0.008) -> np.ndarray:
+    """Raised-cosine edge fades for a COMPLETE phrase (never for streamed parts)."""
+    x = np.array(x, dtype=np.float32, copy=True)
+    n = len(x)
+    k = min(n // 3, int(sr * head_s))
+    if k > 8:
+        x[:k] *= 0.5 - 0.5 * np.cos(np.linspace(0.0, np.pi, k, dtype=np.float32))
+    k = min(n // 3, int(sr * tail_s))
+    if k > 8:
+        x[-k:] *= 0.5 + 0.5 * np.cos(np.linspace(0.0, np.pi, k, dtype=np.float32))
+    return x
+
+
 def _load_aligner():
     from mlx_audio.stt.utils import load_model as load_stt_model
     return load_stt_model(ALIGNER_MODEL)
@@ -121,37 +150,39 @@ def main() -> None:
                     kwargs["stream"] = True
                     kwargs["streaming_interval"] = max(0.12, float(req.get("streaming_interval") or 0.28))
                     kwargs["streaming_context_size"] = int(req.get("streaming_context_size") or 25)
-                    pieces = []
+                    # Retain PCM only when a caller explicitly requests the complete WAV.
+                    out = req.get("out")
+                    pieces = [] if out else None
+                    total_samples = 0
                     sr = 24000
                     seq = 0
                     proto_out = sys.stdout  # real protocol stdout (redirect keeps model logs off the JSON stream)
                     with contextlib.redirect_stdout(sys.stderr):
                         for r in model.generate(**kwargs):
-                            a = np.asarray(r.audio, dtype=np.float32).reshape(-1)
+                            a = _soft_limit(np.asarray(r.audio, dtype=np.float32).reshape(-1))
                             if len(a) == 0:
                                 continue
                             sr = int(getattr(r, "sample_rate", sr))
-                            pieces.append(a)
+                            total_samples += len(a)
+                            if pieces is not None:
+                                pieces.append(a)
                             print(json.dumps({
                                 "id": rid, "stream": True, "seq": seq,
                                 "audio_b64": base64.b64encode(a.tobytes()).decode("ascii"),
                                 "sample_rate": sr, "samples": int(len(a)), "dur": round(len(a) / float(sr), 3),
                             }), file=proto_out, flush=True)
                             seq += 1
-                    if not pieces:
+                    if not total_samples:
                         raise RuntimeError("model returned no audio")
-                    audio = np.concatenate(pieces)
-                    if len(audio) == 0:
-                        raise RuntimeError("empty audio")
-                    out = req.get("out")
                     if out:
+                        audio = np.concatenate(pieces)
                         sf.write(out, audio, sr, subtype="PCM_16")
                     try:
                         import mlx.core as mx
                         mx.clear_cache()
                     except Exception:
                         pass
-                    print(json.dumps({"id": rid, "ok": True, "done": True, "stream": False, "sample_rate": sr, "samples": int(len(audio)), "duration": round(len(audio) / float(sr), 3), "chunks": seq, "ms": round((time.perf_counter() - t0) * 1000)}), flush=True)
+                    print(json.dumps({"id": rid, "ok": True, "done": True, "stream": False, "sample_rate": sr, "samples": int(total_samples), "duration": round(total_samples / float(sr), 3), "chunks": seq, "ms": round((time.perf_counter() - t0) * 1000)}), file=proto_out, flush=True)
                     continue
                 with contextlib.redirect_stdout(sys.stderr):
                     results = list(model.generate(**kwargs))
@@ -162,6 +193,7 @@ def main() -> None:
                     raise RuntimeError("empty audio")
                 sr = int(getattr(results[0], "sample_rate", 24000))
                 out = req["out"]
+                audio = _declick_edges(_soft_limit(audio), sr)
                 sf.write(out, audio, sr, subtype="PCM_16")
                 t_tts = time.perf_counter()
                 gen_ms = round((t_tts - t0) * 1000)

@@ -93,7 +93,7 @@ async def main() -> None:
                     elif typ == "speak_chunk":
                         if first_chunk is None:
                             first_chunk = now
-                        chunks.append({"dt": round(now - t_send0, 3), "index": m.get("index"), "text": m.get("text"), "duration": m.get("duration"), "tts_ms": m.get("tts_ms"), "mode": m.get("mode"), "spans": [(s.get("lang"), s.get("engine")) for s in (m.get("spans") or [])], "b64": bool(m.get("audio_b64")), "tid": m.get("turn_id")})
+                        chunks.append({"dt": round(now - t_send0, 3), "index": m.get("index"), "text": m.get("text"), "duration": m.get("duration"), "tts_ms": m.get("tts_ms"), "mode": m.get("mode"), "spans": [(s.get("lang"), s.get("engine")) for s in (m.get("spans") or [])], "b64": bool(m.get("audio_b64")), "tid": m.get("turn_id"), "streaming": bool(m.get("streaming")), "part": m.get("part")})
                     elif typ == "turn_done":
                         turn_done = (now, m)
                         break

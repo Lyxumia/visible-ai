@@ -6,7 +6,7 @@
  */
 'use strict';
 
-var VERSION = 'mateo-v11';
+var VERSION = 'mateo-v12';
 var CACHE_STATIC = 'mateo-static-' + VERSION;
 var CACHE_PAGES = 'mateo-pages-' + VERSION;
 

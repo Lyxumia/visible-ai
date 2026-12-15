@@ -930,7 +930,17 @@ class Session:
                 for ci, ch in enumerate(chunks):
                     if tid != self.turn_id:
                         return
-                    ok = await self._emit_chunk(tid, ci, ch, state, lesson=None)
+                    # Direct replies can use the same incremental Qwen path as LLM replies.
+                    # Preserve the classic fallback for unsupported/mixed-language voices.
+                    streamed = False
+                    if ci == 0 and self.conn.effective_mode() == "client" and tts._qwen_enabled(cfg) and len(ch) >= 3:
+                        try:
+                            streamed = await self._emit_chunk_streaming(tid, ci, ch, state, lesson=None)
+                        except asyncio.CancelledError:
+                            raise
+                        except Exception as exc:
+                            log.warning("streaming direct reply failed, falling back: %s", exc)
+                    ok = streamed or await self._emit_chunk(tid, ci, ch, state, lesson=None)
                     if ci == 0 and ok:
                         await self.set_state("speaking", turn_id=tid)
             else:
@@ -962,7 +972,7 @@ class Session:
                     if tid != self.turn_id:
                         return
                     streamed = False
-                    if self.conn.effective_mode() == "client" and tts._qwen_enabled(cfg) and len(val.strip()) >= 14 and len(val.split()) >= 3:
+                    if self.conn.effective_mode() == "client" and tts._qwen_enabled(cfg) and bool(val.strip()):
                         try:
                             streamed = await self._emit_chunk_streaming(tid, idx, val, state, lesson=self.current_lesson)
                         except asyncio.CancelledError:

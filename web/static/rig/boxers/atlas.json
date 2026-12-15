@@ -175,10 +175,10 @@
  },
  "blink": {
   "file": "/static/rig/boxers/blink.webp",
-  "x": 399,
-  "y": 253,
-  "w": 78,
-  "h": 36
+  "x": 395,
+  "y": 250,
+  "w": 86,
+  "h": 44
  },
  "gaze_left": {
   "file": "/static/rig/boxers/gaze_left.webp",

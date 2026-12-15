@@ -1,0 +1,51 @@
+[
+ {
+  "slug": "de",
+  "engine_spans": [
+   [
+    "de",
+    "av"
+   ]
+  ],
+  "duration": 2.46,
+  "peak": 0.7541,
+  "rms": 0.1258,
+  "head2ms_max": 0.0029,
+  "tail4ms_max": 0.0,
+  "wav_bytes": 108418
+ },
+ {
+  "slug": "mixed",
+  "engine_spans": [
+   [
+    "de",
+    "av"
+   ],
+   [
+    "es",
+    "piper"
+   ]
+  ],
+  "duration": 3.43,
+  "peak": 0.9583,
+  "rms": 0.1498,
+  "head2ms_max": 0.0023,
+  "tail4ms_max": 0.0005,
+  "wav_bytes": 151176
+ },
+ {
+  "slug": "de_forced",
+  "engine_spans": [
+   [
+    "de",
+    "piper"
+   ]
+  ],
+  "duration": 1.4,
+  "peak": 0.9738,
+  "rms": 0.1463,
+  "head2ms_max": 0.0001,
+  "tail4ms_max": 0.0003,
+  "wav_bytes": 61996
+ }
+]
