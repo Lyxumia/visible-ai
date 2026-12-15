@@ -13,59 +13,59 @@
   "pivot_y": 0.78
  },
  "face_box": {
-  "x": 279,
-  "y": 147,
-  "side": 327
+  "x": 276,
+  "y": 146,
+  "side": 330
  },
  "sprites": {
   "A": {
    "file": "/static/rig/boxers/viseme_A.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.72,
    "frame": 18,
    "text": "Aal, Aal.",
-   "inliers": 42
+   "inliers": 41
   },
   "E": {
    "file": "/static/rig/boxers/viseme_E.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.76,
    "frame": 19,
    "text": "See, See.",
-   "inliers": 40
+   "inliers": 43
   },
   "I": {
    "file": "/static/rig/boxers/viseme_I.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.8,
    "frame": 20,
    "text": "Knie, Knie.",
-   "inliers": 42
+   "inliers": 43
   },
   "O": {
    "file": "/static/rig/boxers/viseme_O.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.72,
    "frame": 18,
    "text": "Sohn, Sohn.",
-   "inliers": 41
+   "inliers": 43
   },
   "U": {
    "file": "/static/rig/boxers/viseme_U.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.72,
@@ -75,8 +75,8 @@
   },
   "M": {
    "file": "/static/rig/boxers/viseme_M.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.56,
@@ -86,8 +86,8 @@
   },
   "F": {
    "file": "/static/rig/boxers/viseme_F.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.64,
@@ -97,19 +97,19 @@
   },
   "L": {
    "file": "/static/rig/boxers/viseme_L.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.76,
    "frame": 19,
    "text": "Lama, Lama.",
-   "inliers": 40
+   "inliers": 43
   },
   "S": {
    "file": "/static/rig/boxers/viseme_S.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.64,
@@ -119,8 +119,8 @@
   },
   "SCH": {
    "file": "/static/rig/boxers/viseme_SCH.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.76,
@@ -130,8 +130,8 @@
   },
   "W": {
    "file": "/static/rig/boxers/viseme_W.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.68,
@@ -141,19 +141,19 @@
   },
   "K": {
    "file": "/static/rig/boxers/viseme_K.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.68,
    "frame": 17,
    "text": "Kanne, Kanne.",
-   "inliers": 42
+   "inliers": 43
   },
   "N": {
    "file": "/static/rig/boxers/viseme_N.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.64,
@@ -163,40 +163,40 @@
   },
   "D": {
    "file": "/static/rig/boxers/viseme_D.webp",
-   "x": 373,
-   "y": 277,
+   "x": 372,
+   "y": 276,
    "w": 150,
    "h": 106,
    "t": 0.72,
    "frame": 18,
    "text": "Danke, Danke.",
-   "inliers": 42
+   "inliers": 43
   }
  },
  "blink": {
   "file": "/static/rig/boxers/blink.webp",
-  "x": 395,
-  "y": 250,
-  "w": 86,
-  "h": 44
+  "x": 394,
+  "y": 249,
+  "w": 87,
+  "h": 45
  },
  "gaze_left": {
   "file": "/static/rig/boxers/gaze_left.webp",
-  "x": 402,
+  "x": 401,
   "y": 257,
   "w": 72,
-  "h": 30
+  "h": 29
  },
  "gaze_right": {
   "file": "/static/rig/boxers/gaze_right.webp",
-  "x": 402,
+  "x": 401,
   "y": 257,
   "w": 72,
-  "h": 30
+  "h": 29
  },
  "brow_up": {
   "file": "/static/rig/boxers/brow_up.webp",
-  "x": 386,
+  "x": 385,
   "y": 238,
   "w": 100,
   "h": 46

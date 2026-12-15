@@ -1,0 +1,223 @@
+{
+  "timestamp": "2026-12-15 20:56:59",
+  "passed": 43,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "name": "HTTPS-Health mit vertrauenswürdigem CA-Zertifikat",
+      "ok": true,
+      "detail": "{'status': 'ok', 'name': 'Mateo', 'version': '1.0.0', 'platform': 'Darwin', 'lan_ips': ['192.168.2.131'], 'lan_url': 'https://192.168.2.131:64204', 'base_url': 'https://127.0.0.1:64204', 'tailscale': {'installed': True, 'running': True, 'serve_url': ''}, 'tls': True, 'uptime_s': 0.6, 'pairing_requir"
+    },
+    {
+      "name": "Unverschlüsseltes HTTP wird nicht bedient",
+      "ok": true,
+      "detail": "curl_http_code=000"
+    },
+    {
+      "name": "Admin-API ohne Token abgewiesen",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "name": "Falscher Pairing-Code abgewiesen",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "Pairing-Code mit QR erzeugt",
+      "ok": true,
+      "detail": "code_len=8, qr=ok"
+    },
+    {
+      "name": "Gerät gekoppelt",
+      "ok": true,
+      "detail": "dev_31a6bc1aabae4566"
+    },
+    {
+      "name": "Pairing-Code ist einmalig",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "WS mit ungültigem Token abgewiesen",
+      "ok": true,
+      "detail": "auth_error"
+    },
+    {
+      "name": "Device-Ready enthält Profil, Emotion, Wake, Display",
+      "ok": true,
+      "detail": "{'mode': 'client', 'emotion': {'id': 'calm', 'label': 'Ruhig', 'emoji': '🌿', 'motion': {'tilt': 0.35, 'sway': 0.3, 'nod': 0.25, 'blink_ms': 4800, 'gaze': 0.3, 'energy': 0.35, 'lean': 0.15, 'smile': 0.45}}}"
+    },
+    {
+      "name": "WS Ping/Pong",
+      "ok": true,
+      "detail": "{'type': 'pong', 'ts': 123, 'server_ts': 1797364545.357693}"
+    },
+    {
+      "name": "Client-Modus: Antwort mit Timeline, Emotion und Audio",
+      "ok": true,
+      "detail": "4 Chunks, 4.56s, Emo=calm, Text=¡Hola!"
+    },
+    {
+      "name": "Signierte Audio-URL liefert WAV",
+      "ok": true,
+      "detail": "200, 35372 Bytes"
+    },
+    {
+      "name": "Manipulierte Medien-Signatur abgewiesen",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "Barge-in: laufende Ausgabe unterbrechbar",
+      "ok": true,
+      "detail": "chunk=True, interrupted=True"
+    },
+    {
+      "name": "Gespräch nach Unterbrechung funktioniert",
+      "ok": true,
+      "detail": "Das Meer ist so weit und"
+    },
+    {
+      "name": "Kamera-/Bildpfad antwortet ehrlich (Vision deaktiviert)",
+      "ok": true,
+      "detail": "Die Bildanalyse ist momentan deaktiviert. Du kannst sie im Adminbereich unter KI-Modelle einschalten, wenn du möchtest."
+    },
+    {
+      "name": "Spanischlehrer: Lektion + spanische Stimme (Piper es_ES)",
+      "ok": true,
+      "detail": "lesson=¡Buenos días!, spans=['es', 'es', 'de', 'de']"
+    },
+    {
+      "name": "Spaced Repetition: Wiederholung wird erfasst",
+      "ok": true,
+      "detail": "{'id': 2, 'spanish': '¡Buenos días!', 'german': 'Guten Morgen!', 'strength': 1.0, 'due_at': '2026-12-16T19:56:02', 'status': 'learning'}"
+    },
+    {
+      "name": "Einkaufsliste: hinzufügen und vorlesen",
+      "ok": true,
+      "detail": "Auf die Einkaufsliste gesetzt: Hafermilch, Tomaten."
+    },
+    {
+      "name": "Aufgabe anlegen und abhaken",
+      "ok": true,
+      "detail": "Erledigt – ich habe „Steuerunterlagen sortieren“ abgehakt."
+    },
+    {
+      "name": "Timer: Push-Nachricht + gesprochene Erinnerung",
+      "ok": true,
+      "detail": "Timer gestellt: 2 Sekunden. Ich melde mi | {'type': 'notification', 'title': 'Timer abgelaufen', 'body': 'Timer', 'kind': 'timer', 'item_id': 4}; Dein Timer ist abgelaufen."
+    },
+    {
+      "name": "Wetter (Open-Meteo, lokal orchestriert)",
+      "ok": true,
+      "detail": "In Esslingen am Neckar ist es morgen neblig mit 1 bis 8 Grad. Die Regenwahrscheinlichkeit liegt bei etwa 0 Prozent."
+    },
+    {
+      "name": "Internetrecherche mit Quellenangaben",
+      "ok": true,
+      "detail": "2 Quellen: ['https://news.google.com/rss/articles/CBMixwFB', 'https://news.google.com/rss/articles/CBMimgFB']"
+    },
+    {
+      "name": "Sprachgesteuerter Darstellungswechsel (set_client)",
+      "ok": true,
+      "detail": "{'type': 'set_client', 'key': 'display_mode', 'value': 'seated'}"
+    },
+    {
+      "name": "Szenenwechsel per Sprache (Balkon)",
+      "ok": true,
+      "detail": "{'type': 'set_client', 'key': 'scene', 'value': 'balcony'}"
+    },
+    {
+      "name": "Profilwechsel zu Niels",
+      "ok": true,
+      "detail": "{'id': 'niels', 'name': 'Niels'}"
+    },
+    {
+      "name": "Strikte Gedächtnistrennung Marco / Niels",
+      "ok": true,
+      "detail": "marco=2, niels=1"
+    },
+    {
+      "name": "Privatmodus: keine dauerhafte Speicherung",
+      "ok": true,
+      "detail": "2 Erinnerungen, 9988 gespeichert=False"
+    },
+    {
+      "name": "Wake Word: Negativsatz löst nicht aus",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Wake Word lokal: „Hola Mateo“ löst Begrüßung aus",
+      "ok": true,
+      "detail": "Hey Mateo / ¡Hola! Da bist du ja."
+    },
+    {
+      "name": "Server-Rendering: Hardware-H.264-Video für schwache Geräte",
+      "ok": true,
+      "detail": "encoder=h264_videotoolbox, render=400ms, 5.89s"
+    },
+    {
+      "name": "Server-Video ist gültiges H.264/AAC-MP4",
+      "ok": true,
+      "detail": "{'codec_name': 'h264', 'profile': 'Main', 'width': 1024, 'height': 1024, 'r_frame_rate': '25/1'} dur=0.824308"
+    },
+    {
+      "name": "Wake Word simuliert (Admin-Teststudio)",
+      "ok": true,
+      "detail": "wake_detected empfangen"
+    },
+    {
+      "name": "Automatische Wiederverbindung mit gespeichertem Token",
+      "ok": true,
+      "detail": "ready"
+    },
+    {
+      "name": "Gerät widerrufen",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "Widerrufenes Gerät abgewiesen",
+      "ok": true,
+      "detail": "auth_error"
+    },
+    {
+      "name": "Admin-Endpunkt /api/admin/config",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "Admin-Endpunkt /api/admin/spanish",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "Admin-Endpunkt /api/admin/conversations",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "Admin-Endpunkt /api/admin/events",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "Dienst-Neustart (isolierter Launcher/LaunchAgent)",
+      "ok": true,
+      "detail": "mode=cmd, rc=0, uptime 73.4 -> 0.9, server restarted"
+    },
+    {
+      "name": "Gedächtnis überlebt Neustart (Marco/Niels getrennt)",
+      "ok": true,
+      "detail": "marco=2, niels=2"
+    },
+    {
+      "name": "Spanisch-Lernfortschritt überlebt Neustart",
+      "ok": true,
+      "detail": "{'learned': 3, 'reviews': 1, 'correct': 1, 'due_now': 0}"
+    }
+  ]
+}
