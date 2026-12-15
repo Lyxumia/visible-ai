@@ -1,0 +1,728 @@
+{
+ "schema": "visible-ai-playback-layout-v52",
+ "date": "2026-12-15/16",
+ "hosts_placeholder": true,
+ "playback": {
+  "mac_baseline_before": {
+   "env": "macOS, isolated 127.0.0.1:9443, LM Studio nvidia-nemotron-3.5-bolt-e4b-mlx + Qwen3-TTS streaming, real Chromium, no concurrent CineRestore job",
+   "summary": {
+    "chunk_count": 51,
+    "streaming_chunks": 51,
+    "total_audio_s": 34.08,
+    "first_chunk_arrival_ms": 2685.9,
+    "first_chunk_tts_ms": 1254,
+    "first_chunk_duration": 0.36,
+    "gap_count": 5,
+    "gap_total_ms": 3197.3,
+    "gap_max_ms": 1131.9,
+    "rig_gap_count": 5,
+    "rig_gap_max_ms": 1131.9,
+    "gaps": [
+     {
+      "after_text": "Mein Tag war ruhig und",
+      "next_text": "",
+      "gap_ms": 573.2
+     },
+     {
+      "after_text": "",
+      "next_text": "",
+      "gap_ms": 513.5
+     },
+     {
+      "after_text": "",
+      "next_text": "hat sich sehr gut angefühlt, wie ein warmer Wind h",
+      "gap_ms": 1131.9
+     },
+     {
+      "after_text": "hat sich sehr gut angefühlt, wie ein warmer Wind h",
+      "next_text": "",
+      "gap_ms": 660.0
+     },
+     {
+      "after_text": "",
+      "next_text": "",
+      "gap_ms": 318.7
+     }
+    ]
+   }
+  },
+  "mac_after_under_external_load": {
+   "env": "same isolated setup but macOS concurrently running external CineRestore AI ffmpeg (~140% CPU) and LM Studio/Qwen GPU contention + ~5.7 GB swap; TTS-only probe under same load: 12.48 s audio in 13.88 s (1.03x after first part)",
+   "summary": {
+    "chunk_count": 33,
+    "streaming_chunks": 33,
+    "total_audio_s": 23.6,
+    "first_chunk_arrival_ms": 8189.9,
+    "first_chunk_tts_ms": 5838,
+    "first_chunk_duration": 0.509,
+    "gap_count": 18,
+    "gap_total_ms": 14896.6,
+    "gap_max_ms": 2817.8,
+    "rig_gap_count": 17,
+    "rig_gap_max_ms": 2817.8,
+    "turn_done": [
+     {
+      "t": 103268.69999999925,
+      "type": "turn_done",
+      "turn_id": 2,
+      "chunks": 33,
+      "total_duration": 23.6,
+      "latency_ms": 47256
+     }
+    ],
+    "gaps": [
+     {
+      "after_text": "Mein Tag war eher ruhig und diese Ruhe hat mir gut",
+      "next_text": "",
+      "gap_ms": 1880.1,
+      "next_streaming": true
+     },
+     {
+      "after_text": "",
+      "next_text": "",
+      "gap_ms": 406.0,
+      "next_streaming": true
+     },
+     {
+      "after_text": "",
+      "next_text": "",
+      "gap_ms": 0.0,
+      "next_streaming": true
+     },
+     {
+      "after_text": "",
+      "next_text": "wie ein warmer Abend hier in Spanien. Ich habe die",
+      "gap_ms": 2817.8,
+      "next_streaming": true
+     },
+     {
+      "after_text": "",
+      "next_text": "",
+      "gap_ms": 834.2,
+      "next_streaming": true
+     },
+     {
+      "after_text": "",
+      "next_text": "",
+      "gap_ms": 91.5,
+      "next_streaming": true
+     },
+     {
+      "after_text": "",
+      "next_text": "",
+      "gap_ms": 491.4,
+      "next_streaming": true
+     },
+     {
+      "after_text": "",
+      "next_text": "",
+      "gap_ms": 1278.8,
+      "next_streaming": true
+     }
+    ]
+   },
+   "note": "Nicht als saubere Endabnahme wertbar; externe Last drosselt Qwen-TTS im LLM-Beispiellauf. Code: 2 lange Qwen-Streams, 1,5 s Jitter-Puffer, Sprachwechsel-Split."
+  },
+  "windows_before": {
+   "env": "Windows Celeron N5105 isolated port 9443, Ollama qwen2.5:1.5b-instruct-q8_0, Piper thorsten-medium, VOICE_QWEN=0, real Chromium, same long prompt, warmups=1",
+   "summary": {
+    "chunk_count": 9,
+    "streaming_chunks": 0,
+    "total_audio_s": 26.27,
+    "first_chunk_arrival_ms": 28732.4,
+    "first_chunk_tts_ms": 1143,
+    "first_chunk_duration": 1.312,
+    "gap_count": 6,
+    "gap_total_ms": 19100.5,
+    "gap_max_ms": 7250.4,
+    "rig_gap_count": 6,
+    "rig_gap_max_ms": 7250.4,
+    "turn_done": [
+     {
+      "t": 85321.10000000056,
+      "type": "turn_done",
+      "turn_id": 1,
+      "chunks": 9,
+      "total_duration": 26.27,
+      "latency_ms": 68634
+     }
+    ],
+    "gaps": [
+     {
+      "after_text": "¿Qué tal?",
+      "next_text": "¡Es un día maravilloso aquí en Valencia!",
+      "gap_ms": 3621.2,
+      "next_streaming": false
+     },
+     {
+      "after_text": "¡Es un día maravilloso aquí en Valencia!",
+      "next_text": "Habla con los niños y las niñas en las calles y vi",
+      "gap_ms": 7250.4,
+      "next_streaming": false
+     },
+     {
+      "after_text": "Habla con los niños y las niñas en las calles y vi",
+      "next_text": "Los niños bailan al ritmo del sol y los niños jueg",
+      "gap_ms": 1057.1,
+      "next_streaming": false
+     },
+     {
+      "after_text": "Los niños bailan al ritmo del sol y los niños jueg",
+      "next_text": "El aire es fresco y el sol brilla.",
+      "gap_ms": 179.7,
+      "next_streaming": false
+     },
+     {
+      "after_text": "El aire es fresco y el sol brilla.",
+      "next_text": "¡Es un lugar perfecto para disfrutar del sol y la ",
+      "gap_ms": 1927.7,
+      "next_streaming": false
+     },
+     {
+      "after_text": "¿Qué te gustaría hacer hoy en Valencia?",
+      "next_text": "¿Quieres explorar la ciudad, cenar en un restauran",
+      "gap_ms": 5064.4,
+      "next_streaming": false
+     }
+    ]
+   }
+  },
+  "windows_after_run_a": {
+   "env": "same as before, final server/client pipeline (coherent 8-chunk answer)",
+   "summary": {
+    "chunk_count": 8,
+    "streaming_chunks": 0,
+    "total_audio_s": 23.7,
+    "first_chunk_arrival_ms": 13681.9,
+    "first_chunk_tts_ms": 745,
+    "first_chunk_duration": 0.813,
+    "gap_count": 4,
+    "gap_total_ms": 9589.3,
+    "gap_max_ms": 4648.8,
+    "rig_gap_count": 4,
+    "rig_gap_max_ms": 4648.8,
+    "turn_done": [
+     {
+      "t": 75471.39999999944,
+      "type": "turn_done",
+      "turn_id": 2,
+      "chunks": 8,
+      "total_duration": 23.7,
+      "latency_ms": 42390
+     }
+    ],
+    "gaps": [
+     {
+      "after_text": "¡Hola!",
+      "next_text": "Hoy he estado muy contento.",
+      "gap_ms": 323.3,
+      "next_streaming": false
+     },
+     {
+      "after_text": "Hoy he estado muy contento.",
+      "next_text": "He estado trabajando en un proyecto de datos y he ",
+      "gap_ms": 4648.8,
+      "next_streaming": false
+     },
+     {
+      "after_text": "y estoy aprendiendo a ser más eficiente con ella.",
+      "next_text": "He estado leyendo libros sobre IA y me he encontra",
+      "gap_ms": 4327.9,
+      "next_streaming": false
+     },
+     {
+      "after_text": "He estado leyendo libros sobre IA y me he encontra",
+      "next_text": "Me encanta cómo se pueden aplicar las IA para mejo",
+      "gap_ms": 289.3,
+      "next_streaming": false
+     }
+    ]
+   }
+  },
+  "windows_after_run_b_final": {
+   "env": "same as before, final server/client code, warmups=0; model answer varied (5 long sentences, 28.37 s audio)",
+   "summary": {
+    "chunk_count": 5,
+    "streaming_chunks": 0,
+    "total_audio_s": 28.37,
+    "first_chunk_arrival_ms": 11534.9,
+    "first_chunk_tts_ms": 854,
+    "first_chunk_duration": 0.824,
+    "gap_count": 3,
+    "gap_total_ms": 23333.1,
+    "gap_max_ms": 11469.0,
+    "rig_gap_count": 3,
+    "rig_gap_max_ms": 11469.0,
+    "turn_done": [
+     {
+      "t": 72257.5,
+      "type": "turn_done",
+      "turn_id": 1,
+      "chunks": 5,
+      "total_duration": 28.38,
+      "latency_ms": 55384
+     }
+    ],
+    "gaps": [
+     {
+      "after_text": "Gerne!",
+      "next_text": "Heute habe ich mich in einer gemütlichen Bäckerei ",
+      "gap_ms": 11469.0,
+      "next_streaming": false
+     },
+     {
+      "after_text": "Heute habe ich mich in einer gemütlichen Bäckerei ",
+      "next_text": "Ich habe dabei gesehen, wie mein Vater einen Brief",
+      "gap_ms": 7674.3,
+      "next_streaming": false
+     },
+     {
+      "after_text": "Ich habe dabei gesehen, wie mein Vater einen Brief",
+      "next_text": "Die Gerüche, die duesten Gerichte und die freundli",
+      "gap_ms": 4189.8,
+      "next_streaming": false
+     }
+    ]
+   }
+  },
+  "findings": [
+   "Ursache Mac-Baseline: erster Chunk wurde nach 26 Zeichen mitten im Satz geschnitten; danach jede Phrase ein eigener Qwen-Stream mit ~1,2 s Startlatenz; Client ohne Jitter-Puffer (5 Lücken, 3,2 s, max 1,13 s; Audio- und Rig-Timeline deckungsgleich).",
+   "Ursache Windows: LLM auf Celeron erzeugt Text langsamer als Piper spricht (ca. 3,5 tok/s; TTS selbst 18,9 s für 23,7 s Audio = 1,25x Echtzeit). Ohne Warten auf die komplette Antwort sind Satzgrenzen-Pausen auf diesem Host nicht vollständig vermeidbar; Code beseitigt satzinterne Schnitte/TTS-Lücken und puffert Audio+Rig gemeinsam.",
+   "Fix: cut_point satelliten/satzorientiert (streaming: 2 lange Qwen-Streams; classic: ganze Sätze), Sprachwechsel-Split vor Qwen-Streaming, Client-Jitter-Puffer 1,5 s Start / 0,8 s Rebuffer, Audio+Rig gemeinsame AudioContext-Timeline, Prefetch pausiert während aktiver Turns, Auto-Modus nutzt lokalen Client-Rig auch auf iOS."
+  ]
+ },
+ "layout_relaxed": {
+  "image_source": "web/static/avatar/mateo-relaxed.jpg (1024x1536, unchanged; no new generation)",
+  "character_solid_bounds_source": [
+   137,
+   176,
+   887,
+   1465
+  ],
+  "before": {
+   "iphone_portrait": {
+    "viewport": [
+     390,
+     844
+    ],
+    "hero": {
+     "x": 0,
+     "y": 44,
+     "w": 390,
+     "h": 585,
+     "b": 629,
+     "r": 390
+    },
+    "character_bounds_visible": {
+     "left": 52.2,
+     "right": 337.8,
+     "top": 111.0,
+     "bottom": 602.0,
+     "width": 285.6,
+     "height": 491.0
+    },
+    "topbar": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 54,
+     "b": 54,
+     "r": 390
+    },
+    "chip_private": {
+     "x": 14,
+     "y": 52,
+     "w": 183.7,
+     "h": 28,
+     "b": 80,
+     "r": 197.7
+    },
+    "controls": {
+     "x": 45,
+     "y": 754,
+     "w": 300,
+     "h": 80,
+     "b": 834,
+     "r": 345
+    }
+   },
+   "iphone_landscape": {
+    "viewport": [
+     844,
+     390
+    ],
+    "hero": {
+     "x": 276,
+     "y": 0,
+     "w": 204,
+     "h": 306,
+     "b": 306,
+     "r": 480
+    },
+    "character_bounds_visible": {
+     "left": 303.3,
+     "right": 452.7,
+     "top": 35.1,
+     "bottom": 291.9,
+     "width": 149.4,
+     "height": 256.8
+    },
+    "topbar": {
+     "x": 0,
+     "y": 0,
+     "w": 756,
+     "h": 43,
+     "b": 43,
+     "r": 756
+    },
+    "chip_private": {
+     "x": 14,
+     "y": 46,
+     "w": 183.7,
+     "h": 26,
+     "b": 72,
+     "r": 197.7
+    },
+    "controls": {
+     "x": 756,
+     "y": 0,
+     "w": 88,
+     "h": 390,
+     "b": 390,
+     "r": 844
+    }
+   },
+   "mac_portrait": {
+    "viewport": [
+     480,
+     860
+    ],
+    "hero": {
+     "x": 35.3,
+     "y": 44,
+     "w": 409.3,
+     "h": 614,
+     "b": 658,
+     "r": 444.7
+    },
+    "character_bounds_visible": {
+     "left": 90.1,
+     "right": 389.8,
+     "top": 114.4,
+     "bottom": 629.6,
+     "width": 299.7,
+     "height": 515.2
+    },
+    "topbar": {
+     "x": 0,
+     "y": 0,
+     "w": 480,
+     "h": 54,
+     "b": 54,
+     "r": 480
+    },
+    "chip_private": {
+     "x": 14,
+     "y": 52,
+     "w": 183.7,
+     "h": 28,
+     "b": 80,
+     "r": 197.7
+    },
+    "controls": {
+     "x": 90,
+     "y": 770,
+     "w": 300,
+     "h": 80,
+     "b": 850,
+     "r": 390
+    }
+   },
+   "mac_landscape": {
+    "viewport": [
+     1280,
+     800
+    ],
+    "hero": {
+     "x": 357.3,
+     "y": 0,
+     "w": 477.3,
+     "h": 716,
+     "b": 716,
+     "r": 834.7
+    },
+    "character_bounds_visible": {
+     "left": 421.2,
+     "right": 770.7,
+     "top": 82.0,
+     "bottom": 682.9,
+     "width": 349.5,
+     "height": 600.9
+    },
+    "topbar": {
+     "x": 0,
+     "y": 0,
+     "w": 1192,
+     "h": 43,
+     "b": 43,
+     "r": 1192
+    },
+    "chip_private": {
+     "x": 14,
+     "y": 46,
+     "w": 183.7,
+     "h": 26,
+     "b": 72,
+     "r": 197.7
+    },
+    "controls": {
+     "x": 1192,
+     "y": 0,
+     "w": 88,
+     "h": 800,
+     "b": 800,
+     "r": 1280
+    }
+   },
+   "win_landscape": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "hero": {
+     "x": 584,
+     "y": 0,
+     "w": 664,
+     "h": 996,
+     "b": 996,
+     "r": 1248
+    },
+    "character_bounds_visible": {
+     "left": 672.8,
+     "right": 1159.2,
+     "top": 114.1,
+     "bottom": 950.0,
+     "width": 486.4,
+     "height": 835.9
+    },
+    "topbar": {
+     "x": 0,
+     "y": 0,
+     "w": 1832,
+     "h": 43,
+     "b": 43,
+     "r": 1832
+    },
+    "chip_private": {
+     "x": 14,
+     "y": 46,
+     "w": 183.7,
+     "h": 26,
+     "b": 72,
+     "r": 197.7
+    },
+    "controls": {
+     "x": 1832,
+     "y": 0,
+     "w": 88,
+     "h": 1080,
+     "b": 1080,
+     "r": 1920
+    }
+   }
+  },
+  "after_windows_server_delivery": {
+   "iphone_portrait": {
+    "viewport": [
+     390,
+     844
+    ],
+    "hero": {
+     "x": -33.7,
+     "y": 12,
+     "w": 457.3,
+     "h": 686,
+     "b": 698,
+     "r": 423.7
+    },
+    "character_bounds_visible": {
+     "left": 27.5,
+     "right": 362.4,
+     "top": 90.6,
+     "bottom": 666.3,
+     "width": 334.9,
+     "height": 575.7
+    },
+    "topbar": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 54,
+     "b": 54,
+     "r": 390
+    },
+    "chip_private": {
+     "x": 14,
+     "y": 52,
+     "w": 183.7,
+     "h": 28,
+     "b": 80,
+     "r": 197.7
+    },
+    "controls": {
+     "x": 45,
+     "y": 754,
+     "w": 300,
+     "h": 80,
+     "b": 834,
+     "r": 345
+    },
+    "character_growth_pct_vs_before": 17.3
+   },
+   "mac_landscape": {
+    "viewport": [
+     1280,
+     800
+    ],
+    "hero": {
+     "x": 320.3,
+     "y": -79.3,
+     "w": 551.5,
+     "h": 827.3,
+     "b": 748,
+     "r": 871.8
+    },
+    "character_bounds_visible": {
+     "left": 394.1,
+     "right": 798.0,
+     "top": 15.5,
+     "bottom": 709.8,
+     "width": 403.9,
+     "height": 694.3
+    },
+    "topbar": {
+     "x": 0,
+     "y": 0,
+     "w": 1192,
+     "h": 43,
+     "b": 43,
+     "r": 1192
+    },
+    "chip_private": {
+     "x": 14,
+     "y": 46,
+     "w": 183.7,
+     "h": 26,
+     "b": 72,
+     "r": 197.7
+    },
+    "controls": {
+     "x": 1192,
+     "y": 0,
+     "w": 88,
+     "h": 800,
+     "b": 800,
+     "r": 1280
+    },
+    "character_growth_pct_vs_before": 15.5
+   },
+   "win_landscape": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "hero": {
+     "x": 529,
+     "y": -117.5,
+     "w": 773.9,
+     "h": 1160.9,
+     "b": 1043.4,
+     "r": 1303
+    },
+    "character_bounds_visible": {
+     "left": 632.5,
+     "right": 1199.4,
+     "top": 15.5,
+     "bottom": 989.7,
+     "width": 566.9,
+     "height": 974.2
+    },
+    "topbar": {
+     "x": 0,
+     "y": 0,
+     "w": 1832,
+     "h": 43,
+     "b": 43,
+     "r": 1832
+    },
+    "chip_private": {
+     "x": 14,
+     "y": 46,
+     "w": 183.7,
+     "h": 26,
+     "b": 72,
+     "r": 197.7
+    },
+    "controls": {
+     "x": 1832,
+     "y": 0,
+     "w": 88,
+     "h": 1080,
+     "b": 1080,
+     "r": 1920
+    },
+    "character_growth_pct_vs_before": 16.5
+   },
+   "iphone_landscape_mac_measured_intermediate": {
+    "viewport": [
+     844,
+     390
+    ],
+    "character_bounds_visible": {
+     "left": 295.3,
+     "right": 460.7,
+     "top": 15.5,
+     "bottom": 299.7,
+     "width": 165.4,
+     "height": 284.2,
+     "growth_pct_vs_before": {
+      "width": 10.7,
+      "height": 10.7
+     }
+    },
+    "note": "Landscape-CSS unverändert gegenueber Windows-Layoutmessung; Zwischenmessung Mac-isoliert."
+   }
+  },
+  "caption_clearance_measured_with_2line_caption": {
+   "iphone_portrait": {
+    "captions_top": 685,
+    "captions_height": 63,
+    "controls_top": 754,
+    "character_bottom": 666.3,
+    "clearance_char_bottom_to_captions": 18.7
+   },
+   "iphone_landscape": {
+    "captions_top": 325.1,
+    "captions_height": 54.9,
+    "controls_top": 0,
+    "character_bottom": 299.8,
+    "clearance_char_bottom_to_captions": 25.3
+   },
+   "mac_landscape": {
+    "captions_top": 735.1,
+    "captions_height": 54.9,
+    "controls_top": 0,
+    "character_bottom": 709.8,
+    "clearance_char_bottom_to_captions": 25.3
+   },
+   "win_landscape": {
+    "captions_top": 1015.1,
+    "captions_height": 54.9,
+    "controls_top": 0,
+    "character_bottom": 989.7,
+    "clearance_char_bottom_to_captions": 25.4
+   }
+  },
+  "note": "iPhone portrait 390x844, Mac landscape 1280x800, Windows landscape 1920x1080; CSS only, identical CSS in web/ and web/static/."
+ }
+}

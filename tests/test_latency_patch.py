@@ -72,4 +72,62 @@ class LatencyPatchTests(unittest.TestCase):
         for stream, qwen, expected in [(True,True,['stream','state','classic']), (False,True,['stream','classic','state','classic']), (False,False,['classic','state','classic'])]:
             session=Session(stream); result=asyncio.run(ns['exercise'](session,1,'reply',{'qwen':qwen},{})); self.assertEqual(result,'reply'); self.assertEqual(session.calls,expected)
 
-if __name__ == '__main__': unittest.main()
+    def test_cut_point_natural_chunks_for_qwen_and_classic(self):
+        from app.orchestrator import cut_point
+        # A long connected reply must not be cut mid-phrase simply because 26 chars have arrived.
+        self.assertIsNone(cut_point("Mein Tag war ruhig und", True, streaming=True))
+        self.assertIsNone(cut_point("Mein Tag war ruhig und", True, streaming=False))
+        text = (
+            "Mein Tag war ruhig und hat sich sehr gut angefühlt, wie ein warmer Wind hier in Spanien. "
+            "Ich habe die schönsten Facetten des europäischen Spanischen wieder entdeckt, das freut mich sehr. "
+            "Es war schön, die kleinen Nuancen aufzunehmen und nicht nur das Oberflächliche zu sehen. "
+            "Diese Ruhe am Abend passt einfach perfekt, diese entspannte Stimmung ist Gold wert. "
+            "Und diese ruhige Nachtstimmung passt perfekt zu diesem Gefühl jetzt. Wie war dein Tag bisher, ganz ehrlich?"
+        )
+        def collect(profile):
+            buf, first, out = "", True, []
+            for i in range(0, len(text), 4):
+                buf += text[i:i + 4]
+                while True:
+                    cp = cut_point(buf, first, streaming=profile)
+                    if cp is None:
+                        break
+                    out.append(buf[:cp].strip())
+                    buf, first = buf[cp:].lstrip(), False
+            if buf.strip():
+                out.append(buf.strip())
+            return out
+        streamed = collect(True)
+        classic = collect(False)
+        # Qwen streaming coalesces the remainder into one long stream (two TTS requests total).
+        self.assertEqual(len(streamed), 2)
+        self.assertGreaterEqual(len(classic), len(streamed))
+        for chunks in (streamed, classic):
+            for ch in chunks[:-1]:
+                self.assertTrue(ch.endswith((".", ",", "!", "?")), ch)
+        self.assertGreater(len(streamed[1]), 350)
+        # Coalesced chunks split by language span before Qwen streaming (no slow full-synthesis fallback).
+        source = (pathlib.Path(__file__).resolve().parents[1] / "app/orchestrator.py").read_text(encoding="utf-8")
+        self.assertIn("split_language_spans(chunk)", source)
+
+    def test_client_jitter_buffer_and_prefetch_wiring(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        appjs = (root / "web/app.js").read_text(encoding="utf-8")
+        self.assertEqual(appjs, (root / "web/static/app.js").read_text(encoding="utf-8"))
+        for marker in ("PLAY_START_CUSHION_S", "PLAY_REBUFFER_CUSHION_S", "localQueueDur", "function pumpLocal", "function resetLocalPlayback", "localAllReceived"):
+            self.assertIn(marker, appjs)
+        # Auto mode uses the buffered local canvas rig on all devices (server video remains explicit).
+        self.assertIn("prefer_server: false", appjs)
+        # Background atlas prefetch yields to active spoken turns instead of competing with playback.
+        self.assertIn("State.sessionState !== 'idle'", appjs)
+        for f in ("web/index.html", "web/static/index.html"):
+            html = (root / f).read_text(encoding="utf-8")
+            self.assertIn("/static/app.js?v=17", html)
+            self.assertIn("/static/styles.css?v=17", html)
+        sw = (root / "web/sw.js").read_text(encoding="utf-8")
+        self.assertIn("mateo-v17", sw)
+        self.assertIn("/static/app.js?v=17", sw)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -790,6 +790,19 @@ p { margin: 0; }
   .stage[data-persp="shirtless"] .hero-poster, .stage[data-persp="relaxed"] .hero-poster, .stage[data-persp="boxers"] .hero-poster, .stage[data-persp="swim"] .hero-poster, .stage[data-persp="sleep"] .hero-poster, .stage[data-persp="artistic"] .hero-poster {
     object-fit: cover !important; object-position: 50% 50% !important;
   }
+  /* Entspannt: füllt die Portrait-Bühne deutlich größer bis knapp über die Untertitel. Das 2:3-Bild wird
+     dabei seitlich nur an den leeren Raumrändern beschnitten (Charakter-Solid-Bounds bleiben vollständig). */
+  .stage[data-persp="relaxed"] .hero {
+    top: calc(var(--sat) + 12px) !important;
+    height: min(calc(100% - var(--sat) - var(--sab) - 158px), calc(100vw * 1.96)) !important;
+    width: auto !important; aspect-ratio: 2 / 3 !important;
+  }
+  .stage[data-persp="relaxed"] #rig, .stage[data-persp="relaxed"] .hero-video, .stage[data-persp="relaxed"] .hero-poster {
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000 3%, #000 96%, rgba(0, 0, 0, 0) 100%) !important;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000 3%, #000 96%, rgba(0, 0, 0, 0) 100%) !important;
+    -webkit-mask-repeat: no-repeat !important; mask-repeat: no-repeat !important;
+    -webkit-mask-size: 100% 100% !important; mask-size: 100% 100% !important;
+  }
 }
 
 /* ============================================================================
@@ -840,6 +853,20 @@ p { margin: 0; }
     top: 0 !important; bottom: auto !important;
     height: min(calc(100% - 84px), calc(100vw * 1.5)) !important;
     width: auto !important; aspect-ratio: 2 / 3 !important;
+  }
+  /* Entspannt: nutzt die volle Landschaftshöhe zwischen Topbar und Untertiteln; die leeren oberen
+     Bildränder werden dabei hinter der Topbar beschnitten, der Charakter bleibt vollständig sichtbar. */
+  .stage[data-persp="relaxed"] .hero {
+    top: calc(30px - 13.66vh) !important;
+    top: calc(30px - 13.66dvh) !important;
+    height: min(calc(119.16% - 126px), calc(100vw * 1.5)) !important;
+    width: auto !important; aspect-ratio: 2 / 3 !important;
+  }
+  .stage[data-persp="relaxed"] #rig, .stage[data-persp="relaxed"] .hero-video, .stage[data-persp="relaxed"] .hero-poster {
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000 3%, #000 96%, rgba(0, 0, 0, 0) 100%) !important;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000 3%, #000 96%, rgba(0, 0, 0, 0) 100%) !important;
+    -webkit-mask-repeat: no-repeat !important; mask-repeat: no-repeat !important;
+    -webkit-mask-size: 100% 100% !important; mask-size: 100% 100% !important;
   }
   #rig, .hero-video, .hero-poster {
     object-fit: cover !important; object-position: 50% 46% !important;
@@ -905,6 +932,12 @@ p { margin: 0; }
 }
 @media (max-width: 350px) {
   .chip-label { max-width: 70px; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-height: 640px) and (orientation: portrait) {
+  .stage[data-persp="relaxed"] .hero {
+    top: calc(var(--sat) + 42px) !important;
+    height: min(calc(100% - var(--sat) - var(--sab) - 210px), calc(100vw * 1.96)) !important;
+  }
 }
 @media (max-height: 700px) and (orientation: portrait) {
   .bottom-stack { bottom: calc(var(--sab) + 88px); }

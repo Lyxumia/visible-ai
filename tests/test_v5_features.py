@@ -125,6 +125,16 @@ class WardrobeTests(unittest.TestCase):
         for persp in ("relaxed", "shirtless", "boxers", "swim", "sleep", "artistic"):
             self.assertGreaterEqual(css.count(f'data-persp="{persp}"'), 5, persp)
 
+    def test_relaxed_look_enlarged_layout_rules_in_portrait_and_landscape(self):
+        root = Path(__file__).resolve().parent.parent
+        css = (root / "web/static/styles.css").read_text(encoding="utf-8")
+        self.assertGreaterEqual(css.count('.stage[data-persp="relaxed"] .hero'), 4)
+        self.assertIn('calc(100% - var(--sat) - var(--sab) - 158px)', css)
+        self.assertIn('calc(119.16% - 126px)', css)
+        self.assertIn('calc(30px - 13.66dvh)', css)
+        # Character solid bounds of the 2:3 relaxed image [137..887] stay inside the portrait crop window.
+        self.assertIn('calc(100vw * 1.96)', css)
+
     def test_normal_sentence_does_not_change_clothes(self):
         sess, res = self._run("Was kochst du heute Abend?", True)
         self.assertFalse(res.handled)

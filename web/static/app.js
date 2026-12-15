@@ -525,9 +525,9 @@
   }
 
   function helloCaps() {
-    var preferServer = IS_IOS || LOW_POWER;
-    if (settings.outputMode === 'auto' && (IS_IOS || LOW_POWER)) preferServer = true;
-    var caps = { prefer_server: !!preferServer, low_power: LOW_POWER };
+    // Auto output always uses the local Canvas rig + progressive WAV chunks (no MP4 render wait, no video-chunk
+    // gaps). Server-rendered video remains available as an explicit output mode (hello.mode = 'server').
+    var caps = { prefer_server: false, low_power: LOW_POWER };
     if (MEM_GB !== undefined) caps.memory_gb = MEM_GB;
     return caps;
   }
@@ -787,6 +787,12 @@
    * 6. Wiedergabe: Client-Modus (WebAudio) + Server-Video
    * ===================================================================== */
   var videoJobSeq = 0;
+  // Client playback jitter buffer: collect a short cushion before starting so TTS streaming jitter / phrase
+  // startup / network gaps do not reach the speakers; after a real underrun wait briefly and resume continuously.
+  var PLAY_START_CUSHION_S = 1.50;
+  var PLAY_HOLD_MAX_MS = 2000;
+  var PLAY_REBUFFER_CUSHION_S = 0.80;
+  var PLAY_REBUFFER_HOLD_MS = 1100;
 
   function makeTurn(id) {
     var T = {
@@ -797,7 +803,10 @@
       done: false, expected: null, received: 0,
       lastEnd: 0, sources: [], cancelers: [], texts: [],
       persisted: false, finished: false, createdAt: nowMs(),
-      videoJob: null, localScheduled: 0, checkTimer: 0, watchdog: 0
+      videoJob: null, localScheduled: 0, checkTimer: 0, watchdog: 0,
+      localQueue: [], localQueueDur: 0, localStarted: false, localHoldTimer: 0,
+      localRebuffer: false, localRebufferStart: 0, localRebufferTimer: 0,
+      localCursor: 0, localFadeNext: false
     };
     return T;
   }
@@ -854,7 +863,7 @@
       return null;
     }).then(function () {
       T.busyChain = Math.max(0, T.busyChain - 1);
-      if (State.turn === T) { checkTurnComplete(T); updateStageView(); updateAll(); }
+      if (State.turn === T) { pumpLocal(T); checkTurnComplete(T); updateStageView(); updateAll(); }
     });
   }
 
@@ -926,7 +935,21 @@
     return bytes.buffer;
   }
 
-  /* ---- Lokaler Chunk: sofort holen/dekodieren, in AudioContext-Zeit einplanen ---- */
+  /* ---- Lokaler Chunk: dekodieren, in den Jitter-Puffer legen; pumpLocal plant lückenlos in AudioContext-Zeit ---- */
+  function clearLocalTimers(T) {
+    if (!T) return;
+    if (T.localHoldTimer) { clearTimeout(T.localHoldTimer); T.localHoldTimer = 0; }
+    if (T.localRebufferTimer) { clearTimeout(T.localRebufferTimer); T.localRebufferTimer = 0; }
+  }
+  function resetLocalPlayback(T) {
+    if (!T) return;
+    clearLocalTimers(T);
+    T.localQueue = []; T.localQueueDur = 0; T.localStarted = false; T.localRebuffer = false; T.localFadeNext = false;
+  }
+  function localAllReceived(T) {
+    var expected = (T.expected == null) ? T.received : T.expected;
+    return !!(T.done && T.busyChain === 0 && T.received >= expected);
+  }
   function runLocalJob(T, job) {
     var msg = job.chunk;
     if (!msg.audio && !msg.audio_b64) return Promise.resolve(null);
@@ -944,48 +967,104 @@
     return bufPromise.then(function (buffer) {
       if (!buffer) return null;
       if (State.turn !== T || T.epoch !== job.epoch || !audioCtx) return null;
-      var ctxNow = audioCtx.currentTime;
-      var prevEnd = T.lastEnd || 0;
-      var startAt = Math.max(ctxNow + 0.05, prevEnd);
       var dur = (buffer.duration && isFinite(buffer.duration)) ? buffer.duration : (Number(msg.duration) || 1);
-      var src = audioCtx.createBufferSource();
-      src.buffer = buffer;
-      var sink = masterGain || audioCtx.destination;
-      if (prevEnd > 0 && startAt - prevEnd > 0.0015) {
-        /* Buffer-Underrun: der vorige Teil ist bereits verklungen/abgebrochen, dieser Teil setzt hart bei einem
-           Sample ungleich 0 ein -> hörbares Knacken. 5 ms Einblendung nur in diesem Fall; nahtlose Teile bleiben
-           unverändert (keine Kerbe an den Übergängen). */
-        try {
-          var fadeG = audioCtx.createGain();
-          fadeG.gain.setValueAtTime(0, startAt);
-          fadeG.gain.linearRampToValueAtTime(1, startAt + 0.005);
-          fadeG.connect(sink);
-          src.connect(fadeG);
-          sink = null;
-        } catch (eFade) { sink = masterGain || audioCtx.destination; }
-      }
-      if (sink) src.connect(sink);
-      T.sources.push(src);
-      T.lastEnd = startAt + dur;
-      if (!State.playback.startedAt) State.playback.startedAt = nowMs() + Math.max(0, startAt - ctxNow) * 1000;
-      T.localScheduled++;
-      if (rig) rig.addTimeline(msg.timeline || null, startAt, dur, audioNow);
-      src.onended = function () {
-        var idx = T.sources.indexOf(src);
-        if (idx >= 0) T.sources.splice(idx, 1);
-        T.localScheduled = Math.max(0, T.localScheduled - 1);
-        if (State.turn === T) { updateStageView(); updateAll(); }
-      };
-      scheduleAtCtx(T, startAt, function () {
-        if (State.turn !== T) return;
-        T.currentChunk = msg;
-        if (msg.text) setAssistantCaption(msg.text);
-        updateStageView(); updateAll();
-      });
-      try { src.start(startAt); } catch (e) { try { src.start(0); } catch (e2) { logErr('start source', e2); } }
-      updateStageView();
+      T.localQueue.push({ buffer: buffer, msg: msg, dur: dur });
+      T.localQueueDur += dur;
+      pumpLocal(T);
       return null;
     });
+  }
+
+  function scheduleLocalItem(T, item, startAt) {
+    var msg = item.msg, buffer = item.buffer, dur = item.dur;
+    var src = audioCtx.createBufferSource();
+    src.buffer = buffer;
+    var sink = masterGain || audioCtx.destination;
+    if (T.localFadeNext) {
+      /* Nach einer echten Lücke (Rebuffer/Underrun) 5 ms einblenden; nahtlose Teile bleiben unverändert. */
+      try {
+        var fadeG = audioCtx.createGain();
+        fadeG.gain.setValueAtTime(0, startAt);
+        fadeG.gain.linearRampToValueAtTime(1, startAt + 0.005);
+        fadeG.connect(sink);
+        src.connect(fadeG);
+        sink = null;
+      } catch (eFade) { sink = masterGain || audioCtx.destination; }
+      T.localFadeNext = false;
+    }
+    if (sink) src.connect(sink);
+    T.sources.push(src);
+    T.localScheduled++;
+    if (!State.playback.startedAt) State.playback.startedAt = nowMs() + Math.max(0, startAt - audioCtx.currentTime) * 1000;
+    if (rig) rig.addTimeline(msg.timeline || null, startAt, dur, audioNow);
+    src.onended = function () {
+      var idx = T.sources.indexOf(src);
+      if (idx >= 0) T.sources.splice(idx, 1);
+      T.localScheduled = Math.max(0, T.localScheduled - 1);
+      if (State.turn === T) { updateStageView(); updateAll(); }
+    };
+    scheduleAtCtx(T, startAt, function () {
+      if (State.turn !== T) return;
+      T.currentChunk = msg;
+      if (msg.text) setAssistantCaption(msg.text);
+      updateStageView(); updateAll();
+    });
+    try { src.start(startAt); } catch (e) { try { src.start(0); } catch (e2) { logErr('start source', e2); } }
+  }
+
+  function pumpLocal(T) {
+    if (!T || State.turn !== T || !audioCtx) return;
+    var ctxNow = audioCtx.currentTime;
+    if (!T.localStarted) {
+      if (!T.localQueue.length) return;
+      // Start slightly delayed with a cushion; short answers still start as soon as everything has arrived.
+      if (T.localQueueDur >= PLAY_START_CUSHION_S || localAllReceived(T)) {
+        if (T.localHoldTimer) { clearTimeout(T.localHoldTimer); T.localHoldTimer = 0; }
+        T.localStarted = true; T.localRebuffer = false;
+        T.localCursor = ctxNow + 0.06;
+        T.localFadeNext = false;
+      } else {
+        if (!T.localHoldTimer) {
+          T.localHoldTimer = setTimeout(function () {
+            T.localHoldTimer = 0;
+            if (State.turn !== T || T.localStarted || !T.localQueue.length) return;
+            T.localStarted = true; T.localRebuffer = false;
+            T.localCursor = audioCtx.currentTime + 0.06;
+            pumpLocal(T);
+          }, PLAY_HOLD_MAX_MS);
+        }
+        return;
+      }
+    }
+    if (!T.localQueue.length) return;
+    if (!T.localRebuffer && T.localCursor < ctxNow + 0.012) {
+      // Playback caught up while waiting for TTS/network: rebuffer deliberately instead of rapid stop-and-go.
+      T.localRebuffer = true; T.localRebufferStart = ctxNow;
+      if (T.localRebufferTimer) clearTimeout(T.localRebufferTimer);
+      T.localRebufferTimer = setTimeout(function () {
+        T.localRebufferTimer = 0;
+        if (State.turn === T) pumpLocal(T);
+      }, PLAY_REBUFFER_HOLD_MS);
+    }
+    if (T.localRebuffer) {
+      var waitedMs = (ctxNow - T.localRebufferStart) * 1000;
+      if (T.localQueueDur >= PLAY_REBUFFER_CUSHION_S || localAllReceived(T) || waitedMs >= PLAY_REBUFFER_HOLD_MS) {
+        T.localRebuffer = false;
+        if (T.localRebufferTimer) { clearTimeout(T.localRebufferTimer); T.localRebufferTimer = 0; }
+        T.localCursor = ctxNow + 0.06;
+        T.localFadeNext = true;
+      } else {
+        return;
+      }
+    }
+    while (T.localQueue.length && T.localCursor >= ctxNow + 0.012) {
+      var item = T.localQueue.shift();
+      T.localQueueDur = Math.max(0, T.localQueueDur - item.dur);
+      scheduleLocalItem(T, item, T.localCursor);
+      T.localCursor += item.dur;
+    }
+    T.lastEnd = T.localCursor;
+    updateStageView();
   }
 
   /* ---- Server-Video-Chunk: sequenziell, Audio ist im MP4 ---- */
@@ -1102,6 +1181,7 @@
     T.finished = true;
     if (T.checkTimer) { clearTimeout(T.checkTimer); T.checkTimer = 0; }
     if (T.watchdog) { clearTimeout(T.watchdog); T.watchdog = 0; }
+    resetLocalPlayback(T);
     persistAssistant(T);
     State.turn = null;
     if (rig) { rig.clearTimelines(); }
@@ -1148,6 +1228,7 @@
       T.finished = true;
       if (T.checkTimer) { clearTimeout(T.checkTimer); T.checkTimer = 0; }
       if (T.watchdog) { clearTimeout(T.watchdog); T.watchdog = 0; }
+      resetLocalPlayback(T);
       var sources = T.sources.slice();
       T.sources = [];
       for (var i = 0; i < sources.length; i++) {
@@ -1210,6 +1291,7 @@
     T.expected = (typeof msg.chunks === 'number') ? msg.chunks : T.received;
     if (typeof msg.latency_ms === 'number') State.latencyMs = msg.latency_ms;
     persistAssistant(T);
+    pumpLocal(T);
     checkTurnComplete(T);
     updateAll();
   }
@@ -3816,10 +3898,12 @@
     var queue = LOOK_PERSPECTIVES.concat(SCENE_PERSPECTIVES).filter(function (pp) { return pp !== State.persp.current; });
     var run = function () {
       if (!queue.length || !rig || typeof rig.prefetch !== 'function' || !hasAuth() || navigator.onLine === false) return;
+      // Never compete with a live spoken turn (network/decode/main-thread jank); only cache at idle.
+      if ((State.turn && State.turn.active) || State.sessionState !== 'idle' || State.ws !== 'online') { setTimeout(run, 1500); return; }
       var pp = queue.shift();
-      Promise.resolve(rig.prefetch(pp, atlasUrlFor(pp))).catch(function () {}).then(function () { setTimeout(run, 450); });
+      Promise.resolve(rig.prefetch(pp, atlasUrlFor(pp))).catch(function () {}).then(function () { setTimeout(run, 1200); });
     };
-    setTimeout(run, 3000);
+    setTimeout(run, 5000);
   }
 
   function startAuthorizedUI() {

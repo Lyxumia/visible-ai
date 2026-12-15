@@ -29,31 +29,87 @@ SENTENCE_RE = re.compile(r"[.!?…]+[\"“”')\]]*\s+")
 CLAUSE_RE = re.compile(r"[,;:](?:\s+)|[–—]\s+|\s-\s+")
 
 
-def cut_point(buf: str, first: bool) -> int | None:
-    """Return index at which to cut a speakable chunk from the streamed buffer (None = wait for more).
+def cut_point(buf: str, first: bool, streaming: bool = True) -> int | None:
+    """Return index at which to cut a speakable chunk from the streamed LLM buffer (None = wait for more).
 
-    The first chunk is deliberately short (sentence, early clause or first few words) so speech synthesis and
-    rendering can start as early as possible; later chunks may be longer because they are generated while the
-    previous chunk is already playing.
+    ``streaming=True`` is the Qwen streaming-TTS path: every separate TTS request pays startup latency and emits
+    audio near real-time, so later chunks deliberately coalesce several sentences (up to ~360 chars) into few long
+    streams while the first chunk starts at the earliest natural sentence/clause boundary.
+
+    ``streaming=False`` is the classic full-chunk synthesis path (e.g. Piper): chunks are shorter and cut at early
+    sentence/clause boundaries so TTS receives text as soon as possible and synthesizes ahead of playback instead
+    of waiting for a long sentence to be complete. Word-boundary fallbacks only trigger when no punctuation arrives.
     """
-    m = SENTENCE_RE.search(buf)
-    if m and m.end() >= 2:
-        return m.end()
-    if first:
-        if len(buf) >= 7:
-            for cm in CLAUSE_RE.finditer(buf):
-                if 6 <= cm.start() <= 64:
-                    return cm.end()
-        if len(buf) >= 26:
-            # no punctuation yet: cut after a few words so the first sound is not delayed by a long sentence
-            sp = buf.rfind(" ", 12, 30)
+    sentences = list(SENTENCE_RE.finditer(buf))
+    clauses = list(CLAUSE_RE.finditer(buf))
+    if streaming:
+        if first:
+            cands = []
+            if sentences and sentences[0].end() <= 220:
+                cands.append(sentences[0].end())
+            if len(buf) >= 7:
+                for cm in clauses:
+                    if 18 <= cm.start() <= 110:
+                        cands.append(cm.end())
+                        break
+                    if len(buf) >= 64 and cm.start() >= 6:
+                        cands.append(cm.end())
+                        break
+            if cands:
+                return min(cands)
+            if len(buf) >= 130:
+                sp = buf.rfind(" ", 48, 130)
+                if sp > 0:
+                    return sp + 1
+                return 130
+            return None
+        # Coalesce a long run of complete sentences into one Qwen streaming request: every extra phrase
+        # boundary adds ~1.2-1.5 s of startup latency, while Qwen streams audio near real-time. Wait until
+        # the buffer holds a substantial block (~420 chars) so a typical multi-sentence reply becomes two
+        # long streams (fast first phrase + long remainder) instead of many short requests.
+        if sentences:
+            ends = [m.end() for m in sentences if m.end() <= 680]
+            if ends and ends[-1] >= 420:
+                return ends[-1]
+        if len(buf) >= 560:
+            best = None
+            for cm in clauses:
+                if 300 <= cm.start() <= 640:
+                    best = cm.end()
+            if best:
+                return best
+            sp = buf.rfind(" ", 360, 640)
             if sp > 0:
                 return sp + 1
+        if len(buf) >= 760:
+            sp = buf.rfind(" ", 420, 700)
+            if sp > 0:
+                return sp + 1
+            return 680
+        return None
+    # Classic full-chunk synthesis (Piper / AVSpeech fallback): keep natural sentence prosody and only split
+    # at a clause/word boundary when a very long sentence has no punctuation yet.
+    if first:
+        if sentences and sentences[0].end() <= 200:
+            return sentences[0].end()
+        if len(buf) >= 150:
+            best = None
+            for cm in clauses:
+                if 40 <= cm.start() <= 150:
+                    best = cm.end()
+            if best:
+                return best
+            sp = buf.rfind(" ", 80, 150)
+            if sp > 0:
+                return sp + 1
+            return 140
+        return None
+    if sentences and sentences[0].end() <= 360:
+        return sentences[0].end()
     if len(buf) >= 190:
-        # cut at a clause boundary before 190 chars, else at the last space
         best = None
-        for cm in CLAUSE_RE.finditer(buf[:190]):
-            if cm.start() >= 40:
+        for cm in clauses:
+            if 40 <= cm.start() <= 190:
                 best = cm.end()
         if best:
             return best
@@ -644,6 +700,10 @@ class Session:
         first = True
         parts: list[str] = []
         try:
+            try:
+                streaming_tts = self.conn.effective_mode() == "client" and tts._qwen_enabled(config.load_config())
+            except Exception:
+                streaming_tts = False
             _first_delta = False
             async for delta in llm_client.stream_chat(messages):
                 if tid != self.turn_id:
@@ -656,15 +716,22 @@ class Session:
                 parts.append(delta)
                 buf += delta
                 while True:
-                    cp = cut_point(buf, first)
+                    cp = cut_point(buf, first, streaming=streaming_tts)
                     if cp is None:
                         break
                     chunk, buf = buf[:cp].strip(), buf[cp:].lstrip()
-                    if sanitize_for_speech(chunk):
-                        await queue.put(("chunk", chunk))
-                        first = False
-                    else:
-                        first = False
+                    pieces = [chunk]
+                    if streaming_tts:
+                        # Coalesced chunks may span multiple sentences in different languages (e.g. German reply
+                        # ending in a Spanish sentence). Streaming Qwen synthesis supports one language per request,
+                        # so split at span boundaries BEFORE synthesis instead of falling back to slow full synthesis.
+                        spans = tts.split_language_spans(chunk)
+                        if len(spans) > 1:
+                            pieces = [sp["text"].strip() for sp in spans if sp["text"].strip()]
+                    for piece in pieces:
+                        if sanitize_for_speech(piece):
+                            await queue.put(("chunk", piece))
+                    first = False
             if buf.strip() and sanitize_for_speech(buf):
                 await queue.put(("chunk", buf.strip()))
             result["text"] = "".join(parts).strip()
@@ -806,7 +873,7 @@ class Session:
                     "mode": "client", "duration": part["duration"], "sample_rate": part["sampleRate"],
                     "emotion": emotions.payload(self.current_emotion), "lesson": lesson_summary,
                     "tts_ms": part.get("tts_ms") or 0, "spans": part.get("spans"),
-                    "streaming": True, "part": part_no,
+                    "streaming": True, "part": part_no, "final": bool(part.get("final")),
                 }
                 try:
                     if part_wav.exists() and part_wav.stat().st_size <= 1_200_000:
