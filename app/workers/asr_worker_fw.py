@@ -49,7 +49,9 @@ def _transcribe(path: str, language: str | None, prompt: str | None = None) -> s
     m = _load()
     lang = None if language in (None, "", "auto", "de-auto") else language
     initial_prompt = prompt or ""
-    if not initial_prompt and language == "de":
+    if not initial_prompt:
+        # Also used for language="auto": the German prompt fixes common tiny-model slips ("Helge" -> "Hey",
+        # "Spannisch" -> "Spanisch") while auto-detection still recognises Spanish utterances (tested).
         initial_prompt = PROMPT or DEFAULT_DE_PROMPT
     vad_filter = VAD.strip().lower() not in ("0", "false", "off", "no")
     segments, info = m.transcribe(

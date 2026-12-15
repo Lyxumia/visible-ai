@@ -579,7 +579,9 @@ class Session:
             ctx.append(f"Stimmung: {emo['label']} ({self.current_emotion}) – {emo['hint']}")
         recent_own = [m.get("content", "").strip() for m in history if m.get("role") == "assistant" and m.get("content")]
         if recent_own:
-            last_own = recent_own[-1][:140]
+            # 80 chars are enough to identify the previous opening; the old 140-char quote cost ~15 extra prompt
+            # tokens on every turn, which is several seconds of prefill on CPU-only hardware.
+            last_own = recent_own[-1][:80]
             ctx.append(f"Letzte Antwort nicht wiederholen: „{last_own}“")
         if lesson:
             ctx.append(spanish.lesson_prompt(lesson))

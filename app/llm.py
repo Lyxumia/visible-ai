@@ -232,20 +232,21 @@ class LLMClient:
             pass
 
     async def _cancel_keep_warm(self) -> None:
-        for attr in ("_keep_warm_task", "_warmup_task"):
-            task = getattr(self, attr, None)
-            if task is not None and not task.done():
-                task.cancel()
-                try:
-                    await task
-                except asyncio.CancelledError:
-                    # The child task was cancelled before it started (its own handler never ran).
-                    # Only propagate if *we* were cancelled, not the child.
-                    if not task.cancelled():
-                        raise
-                except Exception:
-                    pass
-            setattr(self, attr, None)
+        # Only cancel the tiny idle keep-warm ping. An in-flight startup prompt-cache warmup is deliberately left
+        # running: on CPU-only hosts it prefills the full static system prompt once (~2 min on a Celeron N5105),
+        # and aborting it would discard all progress and force the real turn to pay the same cold prefill again.
+        # With a single Ollama slot the real turn simply queues behind the warmup and then reuses the cached prefix.
+        task = getattr(self, "_keep_warm_task", None)
+        if task is not None and not task.done():
+            task.cancel()
+            try:
+                await task
+            except asyncio.CancelledError:
+                if not task.cancelled():
+                    raise
+            except Exception:
+                pass
+        self._keep_warm_task = None
 
     def kick_ensure(self) -> None:
         cfg = self._llm_cfg()
