@@ -576,12 +576,15 @@ class Session:
         ctx.append(f"{time.strftime('%a, %d.%m., %H:%M')} Uhr")
         if cfg.get("emotions", {}).get("enabled", True):
             emo = emotions.EMOTIONS.get(self.current_emotion, emotions.EMOTIONS["calm"])
-            ctx.append(f"Stimmung: {emo['label']} ({self.current_emotion}) – {emo['hint']}")
+            # Keep the first sentence of the emotion hint: it carries the tone; the trailing elaboration cost
+            # 10-20 extra prompt tokens per turn (several seconds of prefill on CPU-only Windows hosts).
+            hint = re.split(r"(?<=[.!?])\s+", str(emo.get("hint") or "").strip(), maxsplit=1)[0][:90]
+            ctx.append(f"Stimmung: {emo['label']} ({self.current_emotion}) – {hint}")
         recent_own = [m.get("content", "").strip() for m in history if m.get("role") == "assistant" and m.get("content")]
         if recent_own:
-            # 80 chars are enough to identify the previous opening; the old 140-char quote cost ~15 extra prompt
+            # 50 chars are enough to identify the previous opening; the old 140-char quote cost ~25 extra prompt
             # tokens on every turn, which is several seconds of prefill on CPU-only hardware.
-            last_own = recent_own[-1][:80]
+            last_own = recent_own[-1][:50]
             ctx.append(f"Letzte Antwort nicht wiederholen: „{last_own}“")
         if lesson:
             ctx.append(spanish.lesson_prompt(lesson))

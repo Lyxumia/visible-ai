@@ -205,7 +205,10 @@ async def _llm_keep_warm_loop() -> None:
         try:
             await asyncio.sleep(1.5)
             cfg = config.load_config()["llm"]
-            if cfg.get("provider") not in ("lmstudio", "ollama") or not llm_client._is_local(cfg.get("base_url", "")):
+            # The keep-warm ping compensates for macOS GPU working-set paging (LM Studio). Ollama/llama.cpp on
+            # CPU keeps the model loaded via OLLAMA_KEEP_ALIVE=-1 and caches the whole conversation prefix; a
+            # ping with a different suffix would evict that prefix and add ~15-20 s to the next turn.
+            if cfg.get("provider") != "lmstudio" or not llm_client._is_local(cfg.get("base_url", "")):
                 continue
             if not getattr(llm_client, "_seen_ok", False) or not getattr(llm_client, "_needs_warm", False):
                 continue
