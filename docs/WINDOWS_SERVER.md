@@ -1,17 +1,19 @@
 # MATEO SERVER – Windows-Migration und 24/7-Betrieb
 
-Stand: 16.12.2026 (Nachtrag V5.5/Emotionen, v22) · Branch `opencode/dev` · Ausgangs-Commit der Windows-Optimierung: `9c95cfb`
-(aufbauend auf `c76ed35` und `43184e6`). Der Mac-Dienst bleibt parallel unverändert aktiv.
+Stand: 16.12.2026 (Nachtrag V5.5/Emotionen, v22, Tailscale-Hostname-Übernahme) · Branch `opencode/dev` · Ausgangs-Commit der Windows-Optimierung: `9c95cfb`
+(aufbauend auf `c76ed35` und `43184e6`). Der lokale Mac-Dienst ist deaktiviert; der Mac dient nur noch als Admin-App.
+
+> **Wichtiger Hinweis vom 16.12.2026:** Der Windows-Node hat per `tailscale set --hostname=macbook-air-von-marco` den früheren MagicDNS-Namen des Mac-Nodes übernommen; der Mac-Node heißt jetzt `macbook-air-von-marco-mac`. Grund: Die bestehende iPhone-PWA war auf die Mac-Origin `https://macbook-air-von-marco.tail3f381d.ts.net:8443/` installiert. Nach Abschaltung des lokalen Mac-Dienstes lief diese Origin ins Leere (Tailscale Serve auf dem Mac lieferte 502). Mit der Namensübernahme erreicht die unveränderte PWA-Origin jetzt direkt den Windows-Server; Pairing-Cookie und Geräte-Token-Hash bleiben gültig, eine Neuinstallation/Neukopplung ist nicht nötig. Der frühere Windows-Name `win-v6vfs34g5f3.tail3f381d.ts.net` ist nicht mehr aktiv – bitte überall die neue Adresse verwenden. Details: `docs/TESTBERICHT.md` Abschnitt 23.
 
 ## 1. Zugang
 
 | Zugang | Adresse / Befehl |
 |---|---|
-| **Primär-URL (iPhone/iPad/Tailscale, vertrauenswürdiges HTTPS)** | `https://win-v6vfs34g5f3.tail3f381d.ts.net:8443/` |
-| **Admin-Konsole** | `https://win-v6vfs34g5f3.tail3f381d.ts.net:8443/admin` (Admin-Token: `C:\Program Files\VisibleAI\data\secrets.json` → `admin_token`, geheim) |
-| **CA-Zertifikat (nur für LAN/Direktzugriff nötig)** | `https://win-v6vfs34g5f3.tail3f381d.ts.net:8443/ca.crt` (dieselbe Visible-AI-CA wie auf dem Mac) |
-| **LAN (nur im Heimnetz, CA nötig)** | `https://192.168.2.127:8443/` (Serverzertifikat der Visible-AI-CA; SAN enthält LAN-IP, `win-v6vfs34g5f3.tail3f381d.ts.net`, `127.0.0.1`, Tailscale-IP/IPv6) |
-| **Tailscale-IP** | `100.69.82.56` – Port 8443 auf der Tailscale-IP wird von **Tailscale Serve** belegt (vertrauenswürdiges Zertifikat nur mit SNI `win-v6vfs34g5f3.tail3f381d.ts.net`, daher immer die Primär-URL verwenden) |
+| **Primär-URL (iPhone/iPad/Tailscale, vertrauenswürdiges HTTPS)** | `https://macbook-air-von-marco.tail3f381d.ts.net:8443/` |
+| **Admin-Konsole** | `https://macbook-air-von-marco.tail3f381d.ts.net:8443/admin` (Admin-Token: `C:\Program Files\VisibleAI\data\secrets.json` → `admin_token`, geheim) |
+| **CA-Zertifikat (nur für LAN/Direktzugriff nötig)** | `https://macbook-air-von-marco.tail3f381d.ts.net:8443/ca.crt` (dieselbe Visible-AI-CA wie auf dem Mac) |
+| **LAN (nur im Heimnetz, CA nötig)** | `https://192.168.2.127:8443/` (Serverzertifikat der Visible-AI-CA; SAN enthält LAN-IP, `127.0.0.1`, Tailscale-IP/IPv6 und lokale Hostnamen) |
+| **Tailscale-IP** | `100.69.82.56` – Port 8443 auf der Tailscale-IP wird von **Tailscale Serve** belegt (vertrauenswürdiges Zertifikat nur mit SNI `macbook-air-von-marco.tail3f381d.ts.net`, daher immer die Primär-URL verwenden) |
 | **SSH vom Entwicklungs-Mac** | `ssh -i ~/.ssh/mateo_server -o IdentitiesOnly=yes -o BatchMode=yes marco@100.69.82.56` |
 | **Dienste / Logs** | `C:\ProgramData\VisibleAI\Logs\` (`WinSW.out.log`, `WinSW.err.log`, `Watchdog.log`, `Backup.log`) und `C:\Program Files\VisibleAI\data\logs\` |
 
@@ -22,8 +24,9 @@ Tailscale-App – **keine CA-Installation nötig**. Die App richtet Serve beim S
 
 **iPhone/iPad koppeln:** Primär-URL in Safari öffnen → in der Admin-Konsole unter „Übersicht“ einen frischen
 Pairing-Code/QR erzeugen (15 min gültig, einmalig) → QR scannen oder `…:8443/#p=<CODE>` öffnen → „Zum
-Home-Bildschirm“. Bestehende Mac-Geräte-Tokens sind origin-gebunden und gelten für die neue URL nicht; die
-Geräte-/Profilhistorie wurde migriert, eine einmalige Neukopplung des iPhones ist nötig.
+Home-Bildschirm“. Die bestehende iPhone-PWA auf der früheren Mac-Tailscale-Origin bleibt durch die Namensübernahme
+an den Windows-Server gekoppelt (gleicher Origin, migrierter Device-Token-Hash); nur neue Geräte oder ein Wechsel
+auf eine andere Origin benötigen eine Neukopplung.
 
 ## 2. Hardware und Ist-Stand
 
@@ -35,7 +38,7 @@ Geräte-/Profilhistorie wurde migriert, eine einmalige Neukopplung des iPhones i
 | GPU | Intel UHD Graphics Gen11 (Jasper Lake, 24 EU, Treiber 31.0.101.2140) – Vulkan vorhanden, aber für LLM langsamer als CPU |
 | Systemplatte | 512 GB SSD (C:), ~355–390 GB frei |
 | Datenplatte | Seagate Expansion Desk 6 TB (D:), ~5 TB frei |
-| Netzwerk | WLAN Realtek 8821CE (433 Mbit/s), LAN-IP 192.168.2.127; Tailscale 100.69.82.56; MagicDNS `win-v6vfs34g5f3.tail3f381d.ts.net` |
+| Netzwerk | WLAN Realtek 8821CE (433 Mbit/s), LAN-IP 192.168.2.127; Tailscale 100.69.82.56; MagicDNS `macbook-air-von-marco.tail3f381d.ts.net` (Windows-Node, ehemaliger Mac-Name; Mac-Node `macbook-air-von-marco-mac`) |
 | Bestehende Anwendungen | Jellyfin (8096), Spooky2/SMB-Freigabe/Mosquitto/Chrome Remote Desktop u. a. **unangetastet**; Defender aktiv |
 
 **Wichtige Umgebungslast:** Auf dem PC laufen weiterhin bestehende Anwendungen. Der vorhandene
@@ -325,3 +328,11 @@ CPU-Konkurrenz durch bestehende Anwendungen (Spooky2-Wächter startet jede Minut
 - Die native App `/Applications/Visible AI.app` (Version 1.1.0) verbindet sich direkt über die bestehende Tailscale-HTTPS-Adresse (`https://<host>.ts.net:8443`) mit der Windows-Produktion; kein lokaler Mac-Server, kein lokaler Launcher und kein lokaler Proxy mehr erforderlich. Zertifikatsprüfung über System-PKI (Tailscale-Zertifikat), Origin-Allowlist nur `https://<host>.ts.net:8443`, Admin-Schlüssel im macOS-Schlüsselbund, API und `wss://…/ws` direkt gegen Windows.
 - `tools/install_mac.sh` deaktiviert die früheren lokalen Mac-LaunchAgents (`de.visibleai.server`, `de.visibleai.lanproxy`; Plists nach `data/legacy-launchagents/` verschoben, lokale Daten/Logs/Zertifikate erhalten) und installiert die Admin-App mit `VISIBLE_SERVER_URL`.
 - Verifiziert an der produktiven Windows-Instanz: native App bediente Emotionskarten/Modi/Zuneigungsregler für Marco/Niels direkt in der Windows-SQLite; Werte blieben nach App-Neustart erhalten; Live-WebSocket aktualisierte die App ohne Reload. Ein temporäres `iphone-ios`-Gerät an der Windows-Produktion erhielt die Emotions-/Zuneigungsänderung sofort per `emotion_settings` und die nächste Antwort (MATEO SMART/Groq + Piper) mit passender Emotion/Motion/Audio. Testgerät/Pairing aufgeräumt, Ausgangswerte wiederhergestellt. Details: `docs/TESTBERICHT.md` Abschnitt 22.
+
+## 11. Nachtrag 16.12.2026: iPhone-PWA-Verbindungsfehler behoben (Tailscale-Hostname auf Windows übertragen)
+
+- **Symptom:** Die bestehende MATEO-PWA auf dem echten iPhone 13 verband sich nach den Updates nicht mehr; der Windows-Dienst `VisibleAI` war jedoch gesund (`/api/health` 200, Tailscale Serve auf `win-v6vfs34g5f3…` aktiv, Groq/Emotionen/DB intakt).
+- **Tatsächliche Ursache:** Die iPhone-PWA war auf die **Mac-Tailscale-Origin** `https://macbook-air-von-marco.tail3f381d.ts.net:8443/` installiert/gekoppelt (`pairing_final.json` 13:27; Mac-Logs zeigen das echte Gerät `dev_b91afbee27bf491f`/„iPhone“ noch 16:24–16:28 am Mac-Server). `tools/install_mac.sh` hatte am 16.12. um 16:31 die lokalen Mac-LaunchAgents (`de.visibleai.server`/`de.visibleai.lanproxy`) deaktiviert und die Mac-Server-Prozesse beendet; der Tailscale-Serve-Eintrag auf dem Mac blieb zunächst bestehen und lieferte für die alte Origin **HTTP 502**, während der Windows-Server unter seinem eigenen Namen erreichbar war. Die bestehende PWA hatte den Windows-Namen nie verwendet; ein Groq-/Emotions-/Admin-Update oder ein Service-Worker-/Cache-Fehler lag nicht vor (Service Worker v22 cached nur Same-Origin-Shell/Assets, API/WS werden nie gecacht; `wsUrl()` nutzt `location.host`; Windows liefert v22 unverändert).
+- **Fix ohne erneutes Pairing/Neuinstallation und ohne lokalen Mac-Server:** Tailscale-MagicDNS-Namen getauscht – Mac-Node auf `macbook-air-von-marco-mac` umbenannt (`tailscale set --hostname=…`, Tailscale Serve auf dem Mac zurückgesetzt; lokaler Mac-Dienst bleibt aus), Windows-Node auf `macbook-air-von-marco` umbenannt, Tailscale Serve auf Windows neu für Port 8443 eingerichtet (`https://macbook-air-von-marco.tail3f381d.ts.net:8443 → https+insecure://127.0.0.1:8443`). Damit zeigt die bisherige PWA-Origin direkt auf den Windows-Server (Tailscale-IP unverändert `100.69.82.56`); das öffentliche Tailscale-Zertifikat ist gültig. Der Geräte-Token-Hash des iPhones (`dev_b91afbee27bf491f`) stimmt zwischen Mac- und Windows-`visible.db` überein, das Origin-Cookie bleibt also gültig. `server.tailscale_serve_url` wurde auf die neue URL gesetzt; die native Mac-Admin-App 1.1.0 wurde mit `VISIBLE_SERVER_URL=https://macbook-air-von-marco.tail3f381d.ts.net:8443` neu gebaut/installiert (Info.plist geprüft, gleiche Bundle-ID/Keychain).
+- **Verifikation (16.12.2026, ~18:17–18:20):** `curl https://macbook-air-von-marco.tail3f381d.ts.net:8443/api/health` vom Mac → **HTTP 200, TLS verifiziert (`ssl_verify_result=0`), Remote-IP `100.69.82.56`**, `platform=Windows`; `/sw.js`/`/` liefern v22; Admin-Übersicht 200, `primary_url` = neue URL, `tailscale.serve_url` gesetzt; **WebSocket `wss://macbook-air-von-marco.tail3f381d.ts.net:8443/ws` mit System-TLS und Admin-Token → `admin_ready`**; `VisibleAI` Running, Port 8443 lauscht; `VisibleAI`-Neustart 18:17:06. Datenintegrität geprüft: 7 Geräte, 2 Gespräche/50 Nachrichten, Groq `MATEO SMART` aktiv/`api_key_set=true`, Emotionen Marco `preferred/sassy/35` und Niels `auto/playful/35` unverändert. Auf dem Mac weiterhin **kein Listener auf 8443, keine `app.main`-Prozesse, keine `de.visibleai.*`-LaunchAgents, `tailscale serve status` = „No serve config“**.
+- **Grenze:** Das physische iPhone konnte in dieser Umgebung nicht per Fernzugriff bedient werden; die serverseitige Origin-/TLS-/WS-/Cookie-Grundlage ist vollständig wiederhergestellt. Beim nächsten Öffnen der bestehenden PWA (ggf. Tailscale-App kurz aktivieren/Seite neu laden) verbindet sie sich ohne neues Pairing mit dem Windows-Server; der alte Windows-Name `win-v6vfs34g5f3…` ist nicht mehr gültig.
