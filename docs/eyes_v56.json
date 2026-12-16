@@ -229,5 +229,14 @@
     "no new artifacts"
    ]
   }
+ },
+ "pre_change_local_review": {
+  "scope": "old pre-change eye sprites/alpha blink stages 0.25/0.5/0.75 (not current opaque assets)",
+  "findings": [
+   "ghosted double lid shapes and dark skin patches in semi-transparent blink stages",
+   "thick/blurred or missing lash line and hard black line in old intermediates",
+   "gaze sprites acceptable but strong/sharp catchlight; old brow_up overlay looked like a narrow dark strip isolated"
+  ],
+  "resolution": "replaced by four opaque lid stages (blink_30/blink_55/blink_80/blink), subtle +/-2.4 px gaze with textured sclera, warm tapered lash line; brow overlay use sharply reduced to rare subtle accents and brief wake reaction"
  }
 }
