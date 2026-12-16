@@ -124,3 +124,21 @@ Grundlage: echte finale Godot-Renderings (`evidence/godot/face_*.png`, `body_*.p
 - **Kleidung:** Tanktop im Brustbereich leicht beulig/flächig, Shorts schlicht ohne Bund/Nahtdetails; keine Cloth-Simulation.
 - **Zielgerät/APK:** Kein RK3566-/Android-13-Test, kein APK; Desktop-Benchmark 239,4 fps (p95 5,61 ms) belegt nur Desktop-Reserve.
 - **Urteil:** Bester tatsächlich ausführbarer, dokumentierter MPFB2-3D-Prototyp dieser Sitzung; funktional ohne Showstopper, aber **keine visuelle Master-Endabnahme und kein Fotorealismus**.
+
+---
+
+## Runde 4 – Unabhängige visuelle Prüfung der 3D-Überarbeitung (Gesicht, Körper, Texturen, Haare, Shorts)
+
+Agent: `mateo-visual` (unabhängige Sichtprüfung, keine Änderungen; zwei Durchläufe: Erstprüfung und Nachprüfung nach Shorts-/Gesichts-/Haar-Korrektur)  
+Datum: 2026-12-16  
+Grundlage: echte neue Godot-/Blender-Renderings und direkte Master-Vergleiche (`face_compare_master_vs_model.png`, `character_compare_fullbody.png`, `face_front_smile.png`, `face_front_neutral.png`, `face_tq_smile.png`, `face_profile_neutral.png`, `face_expression_sheet.png`, `body_front.png`, `body_side.png`, `body_back.png`, `godot_idle_full.png`) sowie die Referenzen `face_master.png` und `base_standing.jpg`.
+
+### Erstprüfung (Runde 4b)
+- **Verbesserungen:** Gesichtsproportionen (Nase, Augen, Lippen, Kiefer) gegenüber Runde 3 sichtbar verbessert; Bart/Körperhaar klar als Textur erkennbar; 12 Expression-Shapes sauber getrennt und ohne grobe Mesh-Fehler.
+- **Kritik:** Shorts wurden an beiden Oberschenkelaußenseiten von Haut durchbrochen (Clipping); Tanktop-Träger standen an den Schultern leicht ab; Haare wirkten wie eine kompakte Topf-/Fransenkappe mit Undercut; Brauen dünner/flacher/kürzer als Referenz; Schnurrbart mittig fleckig; Shorts-Silhouette insgesamt zu eng/ballonartig; Kopfhaut schimmerte an Nacken/Hinterkopf durch Haar-Lücken; Mundinnenraum bei `jaw_open` dunkel.
+- **Urteil:** **Bestanden mit Einschränkungen** (ehrlicher MPFB2-3D-Prototyp, keine fotorealistische Endabnahme); vor höherer Freigabe insbesondere Shorts-Clipping und Tanktop-Träger nachbessern.
+
+### Nachprüfung (Runde 4c nach Korrektur)
+- **Behoben:** **Shorts-Clipping an den Oberschenkeln vollständig beseitigt** (`body_front.png`, `body_side.png`, `body_back.png`, `character_compare_fullbody.png`); Shorts-Oberfläche geschlossen. Stirn/Pony sitzt höher (mehr freie Stirn), Brauen kräftiger und etwas länger; alle 12 Blendshapes bleiben stabil.
+- **Weiterhin bestehende Mängel:** Shorts wölben sich an den äußeren Oberschenkeln noch ballon-/reithosenartig und liegen im Schritt eng an; Tanktop-Träger stehen an den Schultern leicht ab, feine helle Nahtlinie am hinteren Armausschnitt; Haare im Profil/Hinterkopf weiter kompakte Kappe mit hartem Undercut und kleinen Kopfhaut-Blinkern; Schnurrbart heller/dünner als Referenz; harte diagonale Wangenkante beim Lächeln; Mundinnenraum bei `jaw_open` dunkel.
+- **Urteil Nachprüfung:** **Bestanden mit Einschränkungen** – sauberer, clippingfreier MPFB2-3D-Prototyp; **keine fotorealistische Endabnahme**. Die verbleibenden Punkte sind ehrlich als offene Grenzen dokumentiert und nicht als visuelle Endabnahme zu werten.

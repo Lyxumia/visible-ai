@@ -26,3 +26,9 @@ Abschlussstand: finale Änderungen dieser Runde (Commit-Hash siehe Übergabe)
 - Es wurden **keine Token-Meterstände** von LM Studio oder OpenCode exportiert; die Tabelle zählt Sitzungen, Aufrufe, verwertbare Ergebnisse, Dateien und Prüfläufe, keine geschätzten Tokens.
 - Lokale Läufe waren kostenlos/lokal; es wurden keine kostenpflichtigen Dienste, Cloud-APIs oder zusätzlichen Kontingente genutzt.
 - Die lokalen Agenten waren für kurze, klar begrenzte Bild-/Prüfaufgaben erfolgreich, für mehrdateilige Implementierungen mit den vorhandenen Werkzeugen in dieser Sitzung nicht zuverlässig.
+
+## 4. Nachtrag Runde 4 (3D-Modell, 2026-12-16)
+
+- **Ausführung:** Externer Hauptagent (DeepSeek V4.1 Flash über OpenCode) koordinierte und implementierte die Runde 4 selbst: Targets/Sculpt (`mpfb_targets.json`, `mpfb_identity.py`), Texturen (`prepare_mpfb_textures.py`), Haare (`mpfb_curly_hair.py`), Shorts-Fit (`build_mpfb_mateo.py`), drei komplette lokale Rebuilds (Texturen → Blender/GLB → Godot-QC/Tests → Vergleiche), Benchmark-Wiederholungen sowie Doku-/Testanpassung. **Keine lokalen LM-Studio-Agenten in Runde 4 eingesetzt** (keine parallelen Modellladungen, keine `data/`-/Secret-Zugriffe).
+- **Unabhängige visuelle Prüfung:** `mateo-visual` (Subagent, keine Dateiänderungen) prüfte echte Renderings in zwei Durchläufen (Runde 4b und Nachprüfung 4c). Erstprüfung: „Bestanden mit Einschränkungen“ mit Shorts-Clipping; Nachprüfung: Clipping behoben, weiterhin „Bestanden mit Einschränkungen“ (Shorts-Silhouette, Tanktop-Träger, Haar-/Bartgrenzen, Mundinnenraum; keine fotorealistische Endabnahme).
+- **Tests/Evidenz:** Die 16 `unittest`-Prüfungen, Godot-Autotest, Face-QC, Body-QC, GLB-/Blend-Inspektion und echte Renderings werden für den Stand mit **59.051 Dreiecken / 32.938 Vertices** ausgeführt; Benchmark-Ergebnisse sind wegen schwankender Host-Hintergrundlast (Microsoft Edge/OpenCode) im Testbericht/README gesondert dokumentiert.

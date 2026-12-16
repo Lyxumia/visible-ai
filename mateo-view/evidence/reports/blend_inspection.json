@@ -1,5 +1,5 @@
 {
-  "inspected_utc": "2026-12-16T20:03:47Z",
+  "inspected_utc": "2026-12-16T22:53:12Z",
   "blend": "blender/mateo_view.blend",
   "blender_version": "5.3.0",
   "objects": {
@@ -112,8 +112,8 @@
       "has_armature_binding": true
     },
     "Mateo_Hair": {
-      "verts": 15551,
-      "tris": 25911,
+      "verts": 15479,
+      "tris": 25767,
       "materials": [
         "M_Hair",
         "M_Hair_Base"
@@ -185,8 +185,8 @@
       "has_armature_binding": true
     },
     "Mateo_TankTop": {
-      "verts": 2977,
-      "tris": 4599,
+      "verts": 2971,
+      "tris": 4600,
       "materials": [
         "M_TankTop"
       ],
@@ -459,8 +459,8 @@
   ],
   "mesh_totals": {
     "objects": 7,
-    "verts": 33016,
-    "tris": 59194
+    "verts": 32938,
+    "tris": 59051
   },
   "studio": {
     "cameras": [

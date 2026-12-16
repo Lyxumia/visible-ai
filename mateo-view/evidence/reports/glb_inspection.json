@@ -1,7 +1,7 @@
 {
-  "inspected_utc": "2026-12-16T20:03:45Z",
+  "inspected_utc": "2026-12-16T22:53:11Z",
   "file": "godot/assets/mateo_view.glb",
-  "bytes": 10551484,
+  "bytes": 10481516,
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "meshes": [
     {
@@ -118,8 +118,8 @@
       "primitives": [
         {
           "material": "M_Hair",
-          "tris": 24723,
-          "verts": 24919,
+          "tris": 24579,
+          "verts": 24707,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -147,8 +147,8 @@
           "target_attributes": []
         }
       ],
-      "tris": 25911,
-      "verts": 25565,
+      "tris": 25767,
+      "verts": 25353,
       "morph_targets": [],
       "weights": [],
       "primitive_count": 2
@@ -208,8 +208,8 @@
       "primitives": [
         {
           "material": "M_TankTop",
-          "tris": 4599,
-          "verts": 3124,
+          "tris": 4600,
+          "verts": 3116,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -222,8 +222,8 @@
           "target_attributes": []
         }
       ],
-      "tris": 4599,
-      "verts": 3124,
+      "tris": 4600,
+      "verts": 3116,
       "morph_targets": [],
       "weights": [],
       "primitive_count": 1
@@ -355,7 +355,7 @@
     {
       "name": "skin_tan_hairy",
       "mime": "image/png",
-      "bytes": 1348844
+      "bytes": 1299270
     },
     {
       "name": "skin_roughness",
@@ -365,17 +365,17 @@
     {
       "name": "eyebrow_dark",
       "mime": "image/png",
-      "bytes": 61654
+      "bytes": 63773
     },
     {
       "name": "eyes_brown",
       "mime": "image/png",
-      "bytes": 359166
+      "bytes": 349676
     },
     {
       "name": "hair_strands",
       "mime": "image/png",
-      "bytes": 165712
+      "bytes": 162066
     },
     {
       "name": "mouth_interior",
@@ -400,7 +400,7 @@
     {
       "name": "tank_white",
       "mime": "image/png",
-      "bytes": 810667
+      "bytes": 826460
     }
   ],
   "animations": [
@@ -428,8 +428,8 @@
   "issues": [],
   "totals": {
     "meshes": 7,
-    "verts": 44361,
-    "tris": 59194,
+    "verts": 44141,
+    "tris": 59051,
     "materials": 8,
     "images": 10,
     "joints": 53

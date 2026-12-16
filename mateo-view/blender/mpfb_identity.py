@@ -1,4 +1,4 @@
-"""MATEO identity sculpting v2 (drop-in improvement over blender/mpfb_identity.py).
+"""MATEO identity sculpting v3 (drop-in improvement over the first MPFB identity sculpt).
 
 API / function names stay compatible with the existing build so it can be swapped
 in without touching blender/build_mpfb_mateo.py:
@@ -45,8 +45,8 @@ def _gauss(x: float, sigma: float) -> float:
     return math.exp(-0.5 * (x / sigma) ** 2)
 
 
-def sculpt_identity(body_obj, eye_scale_x: float = 1.12, eye_scale_z: float = 0.78,
-                    canthal_tilt: float = 0.0003):
+def sculpt_identity(body_obj, eye_scale_x: float = 1.08, eye_scale_z: float = 0.84,
+                    canthal_tilt: float = 0.00035):
     """Sculpt the individual MATEO face into the MPFB body vertices (in place).
 
     Same contract as the original: topology, UVs and vertex groups stay identical.
@@ -78,40 +78,43 @@ def sculpt_identity(body_obj, eye_scale_x: float = 1.12, eye_scale_z: float = 0.
             if z > EYE_CENTER_Z:
                 hood = _smoothstep(1.7390, 1.7440, z) * (1.0 - _smoothstep(1.7520, 1.7580, z))
                 hw = math.exp(-0.5 * ((ex / 0.0135) ** 2)) * _smoothstep(0.010, 0.018, ax)
-                dz -= 0.0013 * hood * hw * front
-                dy -= 0.0002 * hood * hw * front
+                dz -= 0.0008 * hood * hw * front
+                dy -= 0.0001 * hood * hw * front
 
         if front > 1e-4 and ax > 0.010:
-            # ---- buccal hollow (softened): lean cheeks, but no gaunt carve ----
+            # ---- buccal hollow (balanced): defined but not gaunt, not round ----
             w = _gauss(ax - 0.053, 0.020) * _gauss(z - 1.677, 0.0160) * front
-            dx += -s * 0.0014 * w
-            dy += 0.0012 * w
+            dx += -s * 0.0009 * w
+            dy += 0.0007 * w
 
             # ---- lower cheek / jowl (softened) ----
             w = _gauss(ax - 0.052, 0.018) * _gauss(z - 1.651, 0.0135) * front
-            dx += -s * 0.0008 * w
-            dy += 0.0010 * w
+            dx += -s * 0.0004 * w
+            dy += 0.0005 * w
 
-            # ---- zygomatic arch: high, defined cheekbones (slightly wider) ----
+            # ---- zygomatic arch: defined cheekbones without a gaunt carved look ----
             w = _gauss(ax - 0.063, 0.018) * _gauss(z - 1.708, 0.0120) * front
-            dx += s * 0.0032 * w
-            dy += -0.0008 * w
+            dx += s * 0.0028 * w
+            dy += -0.0006 * w
             dz += 0.0010 * w
 
-            # ---- mandibular angle (gonion): taper the lower jaw inward, less angular ----
+            # ---- mandibular angle (gonion): gentle taper, slightly wider jaw line ----
             w = _gauss(ax - 0.071, 0.019) * _gauss(z - 1.633, 0.0170) * front
-            dx += -s * 0.0014 * w
-            dz += -0.0003 * w
+            dx += -s * 0.0008 * w
+            dz += -0.0002 * w
+            # gentle bigonial widening for the master's straighter, fuller lower jaw
+            w = _gauss(ax - 0.052, 0.016) * _gauss(z - 1.624, 0.0125) * front
+            dx += s * 0.0006 * w
 
             # ---- chin: slight forward projection and squarer lower corners ----
             w = _gauss(ax - 0.022, 0.018) * _gauss(z - 1.604, 0.0115) * front
-            dx += s * 0.0008 * w
-            dz += -0.0008 * w
-            dy += -0.0012 * _gauss(ax, 0.024) * _gauss(z - 1.606, 0.012) * front
+            dx += s * 0.0010 * w
+            dz += -0.0006 * w
+            dy += -0.0008 * _gauss(ax, 0.024) * _gauss(z - 1.606, 0.012) * front
 
-            # ---- temples: narrower upper face -> diamond silhouette ----
+            # ---- temples: gentle narrower upper face, less extreme diamond ----
             w = _gauss(ax - 0.070, 0.014) * _gauss(z - 1.777, 0.018) * front
-            dx += -s * 0.0026 * w
+            dx += -s * 0.0016 * w
 
             # ---- brow ridge: subtle projection above the eyes (brow shadow) ----
             w = _gauss(ax - 0.034, 0.022) * _gauss(z - 1.7535, 0.0065) * front
@@ -129,20 +132,20 @@ def sculpt_identity(body_obj, eye_scale_x: float = 1.12, eye_scale_z: float = 0.
             nose_x = _gauss(ax, 0.011)
             nw = nose_x * nose_len * front * nose_surf
             if nw > 1e-5:
-                dz += -0.0036 * nw          # tip/lower nose drop -> longer nose
-                dy += -0.0012 * nw          # project the tip forward (definition)
+                dz += -0.0006 * nw          # restrained lower-nose drop (less long/drooping)
+                dy += -0.0002 * nw          # subtle tip projection
 
-            # dorsum sharpening: pull the centre ridge forward and very slightly inward
+            # dorsum sharpening: pull the centre ridge forward and narrow slightly
             dors = _gauss(ax, 0.006) * _smoothstep(1.700, 1.725, z) * (1.0 - _smoothstep(1.753, 1.762, z))
             dw = dors * front
             if dw > 1e-5:
-                dy += -0.0010 * dw
-                dx += -s * 0.0005 * dw
+                dy += -0.0006 * dw
+                dx += -s * 0.0007 * dw
 
-            # alar definition: widen the nostril wings a touch and anchor the base
+            # alar definition: narrow the nostril wings slightly (less bulbous tip)
             alar = _gauss(ax - 0.012, 0.005) * _gauss(z - 1.665, 0.007) * front
             if alar > 1e-5:
-                dx += s * 0.0002 * alar
+                dx += -s * 0.0004 * alar
                 dz += -0.0001 * alar
 
             # lips: thin vertically (compress toward the seam) + de-project the pouty roll.
@@ -152,8 +155,13 @@ def sculpt_identity(body_obj, eye_scale_x: float = 1.12, eye_scale_z: float = 0.
             lip_band = (1.0 - _smoothstep(0.014, 0.020, abs(z - seam))) * _gauss(ax, 0.020)
             lip = lip_band * front * lip_y
             if lip > 1e-5:
-                dz += -(z - seam) * 0.32 * lip     # thin the vermillion toward the seam
-                dy += 0.0014 * lip                  # reduce forward bulge (less "wulstig")
+                dz += -(z - seam) * 0.18 * lip     # natural lip fullness
+                dy += 0.0006 * lip                  # reduce forward bulge slightly
+            # lift the mouth corners a touch for a calmer, friendlier neutral expression
+            corner = _gauss(ax - 0.029, 0.011) * _gauss(z - seam, 0.008) * front
+            if corner > 1e-5:
+                dz += 0.0012 * corner
+                dy += 0.0002 * corner
 
         if dx or dy or dz:
             v.co.x += dx
@@ -192,15 +200,14 @@ def reshape_eyes(eyes_obj, eye_scale_x: float = 1.0, eye_scale_z: float = 1.0,
 
 # --------------------------------------------------------------------------- eyebrows
 BROW_X_INNER = 0.0112
-BROW_X_OUTER = 0.0630
-BROW_HEIGHT = 0.0124      # ribbon height in metres; alpha texture tapers the visible shape
+BROW_X_OUTER = 0.0650
+BROW_HEIGHT = 0.0118      # ribbon height in metres; alpha texture tapers the visible shape
 BROW_SEGMENTS = 30
 
 
 def _brow_center_z(t: float) -> float:
-    # Low, straight, masculine brow (matches the master reference): gentle peak ~55%,
-    # tapered outer tail. Kept low over the eye instead of the high "worried" arch.
-    return 1.7460 + 0.0048 * (math.sin(math.pi * t) ** 1.15) - 0.0018 * (t ** 1.6)
+    # Low, masculine brow with a natural arch (~55%) and tapered outer tail.
+    return 1.7460 + 0.0044 * (math.sin(math.pi * t) ** 1.15) - 0.0020 * (t ** 1.6)
 
 
 def _body_bvh(body_obj):

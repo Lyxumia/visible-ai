@@ -207,7 +207,7 @@ def keep_largest_component(obj, label):
     print(f"[{label}] kept main garment component: {len(obj.data.vertices)} verts, dropped {len(comps) - 1} accessory components ({removed_verts} verts)")
 
 
-def reshape_shorts(obj, length_scale=0.74, radial_grow=0.035, normal_offset=0.006):
+def reshape_shorts(obj, length_scale=0.74, radial_grow=0.035, normal_offset=0.006, hem_taper=0.16):
     """Shorten the swim-shorts asset to mid-thigh; only a gentle uniform ease, no local bulges."""
     zs = [v.co.z for v in obj.data.vertices]
     pivot, zmin = 0.985, min(zs)
@@ -224,14 +224,14 @@ def reshape_shorts(obj, length_scale=0.74, radial_grow=0.035, normal_offset=0.00
         e = sm(t * 2.2)
         grow = 1.0 + radial_grow * e
         # taper the bell-shaped swim-short hem inwards toward a straight casual-shorts cut
-        taper = 1.0 - 0.16 * sm((t - 0.45) / 0.55)
+        taper = 1.0 - hem_taper * sm((t - 0.45) / 0.55)
         p.x *= grow * taper
         p.y = 0.02 + (p.y - 0.02) * grow * (1.0 - 0.04 * sm((t - 0.45) / 0.55))
         if p.z < pivot:
             p.z = pivot - (pivot - p.z) * length_scale
         v.co += normals[i] * (normal_offset * e)
     obj.data.update()
-    print(f"[shorts] reshaped to mid-thigh (len={length_scale}, grow={radial_grow}, normal={normal_offset}, zmin {zmin:.3f} -> {min(v.co.z for v in obj.data.vertices):.3f})")
+    print(f"[shorts] reshaped to mid-thigh (len={length_scale}, grow={radial_grow}, normal={normal_offset}, hem_taper={hem_taper}, zmin {zmin:.3f} -> {min(v.co.z for v in obj.data.vertices):.3f})")
 
 
 def slim_body_under_shorts(body, hem_z, top_z=0.935, factor=0.87):
@@ -596,9 +596,9 @@ def build():
             print(f"[{slot}] removed {removed} non-bone vertex groups")
 
     # 4b2) shorten the swim shorts to mid-thigh and slim the hidden upper-leg volume for a clean fit
-    reshape_shorts(parts["shorts"], length_scale=0.72, radial_grow=0.005, normal_offset=0.004)
+    reshape_shorts(parts["shorts"], length_scale=0.72, radial_grow=0.018, normal_offset=0.008, hem_taper=0.08)
     slim_body_under_shorts(parts["body"], min(v.co.z for v in parts["shorts"].data.vertices),
-                           top_z=0.935, factor=0.87)
+                           top_z=0.935, factor=0.82)
     fit_tank_torso(parts["tank"], parts["body"], parts["shorts"])
 
     # 4b3) individual MATEO identity sculpt on a topology-identical head duplicate
