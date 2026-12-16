@@ -1,0 +1,295 @@
+{
+ "campaign": "V5.4 Windows/Celeron voice pipeline performance, gapless playback and ASR recovery",
+ "date": "2026-12-16",
+ "branch": "opencode/dev",
+ "runtime_commit": "c105ea6d1c1c541e002aec5c492da5b979a9fc8c",
+ "baseline_runtime_commit": "5acde2a",
+ "environment": {
+  "host": "Intel Celeron N5105 (4 cores/4 threads, no AVX2, 16 GB single-channel, Windows 11); isolated test instance port 9443, fresh VISIBLE_DATA per run",
+  "backends": "Ollama qwen2.5:1.5b-instruct-q8_0 (4 threads), faster-whisper tiny, Piper de_DE-thorsten-medium/es_ES-davefx-medium (2 threads)",
+  "browser": "headless Edge/Chromium 390x844, real WebAudio/Canvas rig, synthetic MediaStream with Piper question WAVs",
+  "host_load_note": "CPU total load probe before final run 0-3% (instantaneous); host background load (Tailscale, Defender, other tasks) fluctuates between runs, baseline and final measured on same host minutes apart",
+  "limitations": "NOT acoustic iPhone 13 / Tailscale acceptance. Spanish questions in active mode still use fixed de hint; degenerate repetition is retried with auto detection. 1.5B model quality limitations remain."
+ },
+ "method": {
+  "script": "tests/voice_conversation_bench.py",
+  "scenario": "30 fixed German/Spanish everyday questions, one wake + 30 voice rounds, TTS chunks from real server, client playback + rig timeline measured in browser",
+  "baseline_metric": "EOS -> first scheduled audio buffer start (baseline lead silence median 244.8 ms measured separately in Piper WAV audit)",
+  "final_metrics": "scheduled and audible start (after 20 ms trimmed lead) both recorded"
+ },
+ "baseline_30": {
+  "rounds_ok": 30,
+  "ttfa_scheduled_ms": {
+   "n": 30,
+   "median": 10571.5,
+   "mean": 11428.9,
+   "p95": 14726,
+   "min": 6722,
+   "max": 24913
+  },
+  "ttfa_user_text_to_audio_ms": {
+   "n": 30,
+   "median": 8170.0,
+   "mean": 8992.6,
+   "p95": 12400,
+   "min": 4119,
+   "max": 21297
+  },
+  "turn_done_latency_ms": {
+   "n": 30,
+   "median": 9307.0,
+   "mean": 9526.5,
+   "p95": 17195,
+   "min": 3024,
+   "max": 22022
+  },
+  "answer_audio_s": {
+   "n": 30,
+   "median": 4.6,
+   "mean": 5.0,
+   "p95": 10.6,
+   "min": 2.0,
+   "max": 12.8
+  },
+  "breakdown_medians_ms": {
+   "eos_to_rec_stop_ms": 521,
+   "rec_stop_to_transcribe_start_ms": 2,
+   "asr_ms": 1848.0,
+   "transcribe_end_to_user_text_ms": -1.0,
+   "user_text_to_first_chunk_ms": 7164.5,
+   "first_chunk_to_first_audio_ms": 1007.0
+  },
+  "audio_gaps_total": 1,
+  "audio_gaps_total_ms": 251.0,
+  "audio_gaps_max_ms": 251.0,
+  "turns_with_audio_gaps": 1,
+  "rig_gaps_total": 1,
+  "rig_audio_sync_max_ms": 0,
+  "avg_answer_chars": 75.4,
+  "piper_wav_edge_audit": {
+   "source": "WAVs of the same baseline 30-round run (script /private/tmp/analyze_piper_wavs.py on test media)",
+   "turns": 30,
+   "chunks": 62,
+   "multi_chunk_turns": 19,
+   "lead_ms": {
+    "median": 244.8
+   },
+   "trail_ms": {
+    "median": 208.0
+   },
+   "dead_air_between_chunks_ms": {
+    "count": 32,
+    "median": 429.0,
+    "total_s": 13.24,
+    "max": 544.0
+   }
+  }
+ },
+ "final_30": {
+  "rounds_ok": 30,
+  "ttfa_scheduled_ms": {
+   "n": 30,
+   "median": 10044.5,
+   "mean": 10281.0,
+   "p95": 13036,
+   "min": 7977,
+   "max": 17554.7
+  },
+  "ttfa_audible_ms": {
+   "n": 30,
+   "median": 10064.5,
+   "mean": 10300.9,
+   "p95": 13055.8,
+   "min": 7997,
+   "max": 17574.6
+  },
+  "ttfa_user_text_to_audible_ms": {
+   "n": 30,
+   "median": 7605.9,
+   "mean": 7685.6,
+   "p95": 10299.6,
+   "min": 5330,
+   "max": 10744.8
+  },
+  "turn_done_latency_ms": {
+   "n": 30,
+   "median": 10294.5,
+   "mean": 10735.7,
+   "p95": 17020,
+   "min": 4464,
+   "max": 19211
+  },
+  "answer_audio_s": {
+   "n": 30,
+   "median": 8.0,
+   "mean": 8.4,
+   "p95": 17.5,
+   "min": 1.3,
+   "max": 17.8
+  },
+  "breakdown_medians_ms": {
+   "eos_to_rec_stop_ms": 493.5,
+   "rec_stop_to_transcribe_start_ms": 2.0,
+   "asr_ms": 1922.5,
+   "transcribe_end_to_user_text_ms": -1.0,
+   "user_text_to_first_chunk_ms": 6928.0,
+   "first_chunk_to_first_audio_ms": 656.0,
+   "first_chunk_to_first_audible_ms": 676.0
+  },
+  "audio_gaps_total": 0,
+  "audio_gaps_total_ms": 0,
+  "audio_gaps_max_ms": 0.0,
+  "turns_with_audio_gaps": 0,
+  "audible_boundaries": {
+   "count": 59,
+   "total_ms": 2891.3,
+   "max_ms": 50.0,
+   "turns": 20,
+   "note": "intentional 20 ms lead + 30 ms tail trim margins (~50 ms natural boundary pause); no underrun >54.6 ms"
+  },
+  "rig_gaps_total": 0,
+  "rig_audio_sync_max_ms": 0,
+  "avg_answer_chars": 100.8,
+  "avg_chunks_per_turn": 2.97,
+  "listen_timeouts": 0,
+  "piper_wav_edge_audit": {
+   "turns": 30,
+   "chunks": 89,
+   "multi_chunk_turns": 20,
+   "chunks_in_multi": 79,
+   "lead_ms": {
+    "median": 20.0,
+    "min": 13.4,
+    "max": 20.0
+   },
+   "trail_ms": {
+    "median": 30.0,
+    "min": 21.9,
+    "max": 30.0
+   },
+   "dead_air_between_chunks_ms": {
+    "count": 59,
+    "median": 49.9,
+    "total_s": 2.91,
+    "max": 50.0
+   },
+   "media_audio_total_s": 252.85
+  },
+  "server_llm_timing_ms": {
+   "headers": {
+    "n": 29,
+    "median": 3.57,
+    "mean": 3.61,
+    "p95": 5.31,
+    "min": 2.32,
+    "max": 6.07
+   },
+   "first_delta": {
+    "n": 29,
+    "median": 3.63,
+    "mean": 3.67,
+    "p95": 5.38,
+    "min": 2.38,
+    "max": 6.13
+   },
+   "chunk0_emit": {
+    "n": 29,
+    "median": 5.66,
+    "mean": 5.72,
+    "p95": 7.67,
+    "min": 3.89,
+    "max": 8.55
+   },
+   "chunk0_ready": {
+    "n": 29,
+    "median": 6.92,
+    "mean": 7.07,
+    "p95": 9.48,
+    "min": 4.94,
+    "max": 10.0
+   },
+   "decode0": {
+    "n": 29,
+    "median": 1.79,
+    "mean": 2.05,
+    "p95": 3.49,
+    "min": 1.22,
+    "max": 3.54
+   },
+   "tts0": {
+    "n": 29,
+    "median": 1352,
+    "mean": 1344.62,
+    "p95": 1807,
+    "min": 642,
+    "max": 1883
+   }
+  },
+  "baseline_server_llm_timing_ms": {
+   "headers": {
+    "median": 4260
+   },
+   "first_delta": {
+    "median": 4310
+   },
+   "chunk0_emit": {
+    "median": 6310
+   },
+   "chunk0_ready": {
+    "median": 7120
+   },
+   "decode0": {
+    "median": 2120
+   },
+   "tts0": {
+    "median": 898
+   }
+  }
+ },
+ "final_config": {
+  "tts_tempo": 1.75,
+  "tts_tempo_note": ">1 multiplies Piper length_scale (calmer/slower delivery; same voice/timbre; configurable, reset toward 1.0 on faster hardware)",
+  "local_start_delay_s": 0.65,
+  "local_start_delay_wake_s": 0.1,
+  "trim_lead_ms": 20,
+  "trim_tail_ms": 30,
+  "trim_fade_ms": 5,
+  "piper_threads": 2,
+  "llm_num_thread": 4,
+  "llm_num_batch": 512,
+  "llm_num_ctx": 2048,
+  "keep_alive": "-1 (request omits keep_alive; OLLAMA_KEEP_ALIVE=-1 in OllamaMateo WinSW service)"
+ },
+ "alternatives_evaluated": {
+  "llama_cpp_direct": "Ollama vs direct llama.cpp (build 12977): TTFT 2.310 s vs 2.219 s, decode 5.28 vs 5.46 tok/s, ~1.8 GB WS; only ~4% gain, no second stack",
+  "speculative_decoding": "qwen0.5 q8 draft, n_max 4: 5.19 vs 5.3 tok/s, similar TTFT, quality outliers; rejected",
+  "smaller_models": "qwen3.5:0.8b (~10 tok/s), qwen3:0.6b (~7 tok/s), gemma3:1b faster but language/quality issues; rejected (docs/model_backend_bench_v53.json)",
+  "vosk_asr": "de 0.93 s / es 1.04 s median, dual parallel 1.2-1.8 s, but no punctuation and unstable language confidence; not integrated",
+  "piper_threads": "1/2/4 threads 1.82/1.01/0.67 s for 58 chars; 2 threads chosen for robustness under load",
+  "tempo_pre_roll_experiments": "1.45/0.30: 2 gaps in 3 rounds (max 432 ms); 1.65/0.30: gaps 246-451 ms in partial 30-round run; 1.75/0.30: 0 gaps in 8 rounds; 1.75/0.65: 0 gaps in 10-round precheck and 0 in final 30 rounds",
+  "adaptive_pacing": "existing rate-aware pacing/rebuffer retained; pre-roll reduced from baseline 1.0 s to 0.65 s while eliminating scheduled underruns",
+  "asr_recovery": "degenerate repetition guard (>900 chars or 1-3 word loop >=4x) retries once with auto language inside remaining 20 s budget, caps text at 1200 chars; recovered Spanish Q10 correctly (auto/es)"
+ },
+ "tests": {
+  "unit_suite": "104/104 OK with isolated VISIBLE_DATA",
+  "bench_scenario": "30/30 OK",
+  "isolation": "voice_conversation_bench refuses non-temp data dirs and sanitizes base host",
+  "review": "mateo-review findings addressed: ASR retry budget, degenerate cap, partial-word cut guard, static prompt restored to original (<1700 chars), keep_alive env verified, cache v21 consistent"
+ },
+ "visual_check": {
+  "tool": "mateo-visual with real Chromium screenshots 390x844 (speaking_0..2, idle) from final test build",
+  "verdict": "eingeschränkt bestanden: avatar fully rendered, active mouth opening visible in speaking_2, UI/subtitles intact; speaking_0/1 similar (consonant/pause); idle.png captured before turn reset (still speaking state, not a stuck state). Numeric rig sync: 0 gaps, 0 ms drift."
+ },
+ "deployment": {
+  "target": "Windows production service VisibleAI, runtime commit c105ea6d1c1c541e002aec5c492da5b979a9fc8c",
+  "backup": "C:\\Temp\\backup-voice-v54-vor-v21 (app, web, config.json)",
+  "files": "10 runtime files (5 app: config/llm/main/orchestrator/tts; 5 web: app.js, static/app.js, index.html, static/index.html, sw.js); SHA-256 on production matched local commit",
+  "config_changes": {
+   "llm.keep_alive": "\"30m\" -> \"-1\"",
+   "personality.tts_tempo": "set 1.75"
+  },
+  "verification": "production /api/health ok; index ?v=21 and sw.js mateo-v21; app.js contains localStartDelay return 0.65; /api/transcribe smoke HTTP 200 \"Wie geht es dir heute?\" 2.27 s lang=de; services VisibleAI/OllamaMateo/Tailscale Running/Automatic",
+  "keep_alive_note": "Omitting keep_alive takes effect on model reload: existing loaded model initially kept old 30m expiry; after one reload warmup (41.8 s cold) ollama ps showed CONTEXT 2048 and UNTIL Forever (also verified direct omit request sets Forever)",
+  "cleanup": "test server stopped; port 9443 listeners 0; firewall rule Mateo Isolated Test 9443 removed; isolated test dirs C:\\Temp\\mateo_bench_data / mateo_night_code removed; production data otherwise untouched; no production data/transcripts/secrets exported"
+ }
+}
