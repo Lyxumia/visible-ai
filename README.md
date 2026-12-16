@@ -10,23 +10,23 @@ Lokaler, sichtbarer KI-Companion nach dem funktionalen Vorbild von **Napster Vis
 
 | Was | Wo |
 |---|---|
-| **Admin-App** | `/Applications/Visible AI.app` · Desktop-Verknüpfung `~/Desktop/Visible AI.app` |
-| **Admin im Browser** | `https://127.0.0.1:8443/admin` (Admin-Schlüssel in `data/secrets.json` → `admin_token`) |
-| **Mateo-Anzeige (mobil)** | `https://<MAC-LAN-IP>:8443/` – Pairing-Code + QR in der Admin-Oberfläche unter „Übersicht“ |
+| **Admin-App** | `/Applications/Visible AI.app` · Desktop-Verknüpfung `~/Desktop/Visible AI.app` – native macOS-App für die produktive Windows-Installation über Tailscale HTTPS (Admin-Schlüssel im macOS-Schlüsselbund) |
+| **Admin im Browser** | `https://<WINDOWS-TAILNET-HOST>.ts.net:8443/admin` (Admin-Schlüssel auf dem Windows-Server in `C:\Program Files\VisibleAI\data\secrets.json` → `admin_token`, geheim) |
+| **Mateo-Anzeige (mobil)** | `https://<WINDOWS-TAILNET-HOST>.ts.net:8443/` – Pairing-Code + QR in der Admin-Oberfläche unter „Übersicht“ |
 | **CA-Zertifikat** | `https://<MAC-LAN-IP>:8443/ca.crt` (auf iPhone/iPad/Android installieren und vertrauen) |
-| **Dienststeuerung** | `tools/visible-ai-server status|start|stop|restart|logs|urls` |
-| **Autostart/Watchdog** | LaunchAgent `~/Library/LaunchAgents/de.visibleai.server.plist` (`KeepAlive`, `RunAtLoad`) |
-| **Aktueller Pairing-Stand** | `data/pairing_final.json`, QR: `data/qr_final.png` (Codes sind 15 Minuten gültig und einmalig – in der Admin-App jederzeit neu erzeugbar) |
+| **Dienststeuerung** | Windows-Dienste `VisibleAI`/`OllamaMateo` (WinSW); der lokale Mac-Dienst ist für Mateos Betrieb nicht erforderlich (Legacy-Dev-Server optional `tools/visible-ai-server`, nicht im Autostart) |
+| **Autostart/Watchdog** | Windows-Dienste + Watchdog/Backup; `tools/install_mac.sh` deaktiviert lokale Mac-LaunchAgents (`de.visibleai.server`, `de.visibleai.lanproxy`); lokale Mac-Daten bleiben erhalten |
+| **Aktueller Pairing-Stand** | Windows-Produktion (`data/pairing_final.json`, QR `data/qr_final.png` auf dem Windows-Server; Codes sind 15 Minuten gültig und einmalig – in der Admin-App jederzeit neu erzeugbar) |
 
 ### iPhone 13 verbinden (Safari → PWA)
 
-1. Im WLAN `<LAN-SUBNETZ>` sein (oder Tailscale nutzen, siehe unten).
-2. `https://<MAC-LAN-IP>:8443/ca.crt` in Safari öffnen → Profil installieren (Einstellungen → Allgemein → VPN & Geräteverwaltung) → **Einstellungen → Allgemein → Info → Zertifikatsvertrauen → Visible AI Local CA aktivieren**.
-3. In der Admin-App unter **Übersicht** den QR-Code scannen bzw. `https://<MAC-LAN-IP>:8443/#p=<CODE>` öffnen.
+1. Mit der Tailscale-App im selben Tailnet wie der Windows-Server verbinden (oder im Heimnetz die Windows-LAN-Adresse mit Visible-AI-CA nutzen).
+2. `https://<WINDOWS-TAILNET-HOST>.ts.net:8443/` in Safari öffnen – das Tailscale-Zertifikat ist öffentlich vertrauenswürdig, eine CA-Installation ist für die Tailscale-Adresse nicht nötig (LAN-Fallback nutzt die Visible-AI-CA).
+3. In der Admin-App unter **Übersicht** den QR-Code scannen bzw. `https://<WINDOWS-TAILNET-HOST>.ts.net:8443/#p=<CODE>` öffnen.
 4. In Safari **Teilen → Zum Home-Bildschirm** (öffnet Mateo im Vollbild). Beim ersten Tippen Audio freigeben; Mikrofon/Kamera nur nach ausdrücklicher Freigabe.
 5. Optional in der App unter Einstellungen: **Lokal** (Canvas-Rig, WebAudio) oder **Server-Video** (H.264 hardwarebeschleunigt via VideoToolbox) wählen. „Auto“ nutzt auf allen Geräten inklusive iPhone das **lokale Client-Rig** mit progressiven WAV-Chunks, damit die Antwort ohne Video-Render-Wartezeit sofort hörbar ist; Server-Video bleibt als explizite Option verfügbar.
 
-**Sicherheit:** Alle Verbindungen sind TLS-verschlüsselt (eigene lokale CA, SANs für LAN-IP, Hostname, localhost). Admin-API nutzt Bearer-Token, Geräte werden über Einmal-Pairing-Codes gekoppelt und können einzeln widerrufen werden; Medienlinks sind zeitlich signiert; CSP, HSTS, Permissions-Policy und Security-Header sind aktiv. Keine Cloud, keine kostenpflichtigen Dienste.
+**Sicherheit:** Alle Verbindungen sind TLS-verschlüsselt (Tailscale-öffentliches HTTPS bzw. Visible-AI-CA im LAN). Die native Mac-Admin-App akzeptiert ausschließlich `https://<host>.ts.net:8443` mit System-PKI-Zertifikatsprüfung und speichert den Admin-Schlüssel im macOS-Schlüsselbund; API und WebSocket laufen direkt gegen die Windows-Produktion. Admin-API nutzt Bearer-Token, Geräte werden über Einmal-Pairing-Codes gekoppelt und können einzeln widerrufen werden; Medienlinks sind zeitlich signiert; CSP, HSTS, Permissions-Policy und Security-Header sind aktiv. Keine Cloud, keine kostenpflichtigen Dienste.
 
 ---
 
@@ -73,7 +73,7 @@ Lokaler, sichtbarer KI-Companion nach dem funktionalen Vorbild von **Napster Vis
 - **Grenzen:** Kochunterstützung, Quiz/Sprachspiele und Empfehlungen laufen über den LLM-Prompt (nicht als harte Tools); die Garderobe enthält seit V5.2 sieben echte, animierte Looks (Standard, Oberkörperfrei, Boxershorts, Badehose, Schlafbekleidung, Aktstudie, Entspannt; freizügige Looks nur im Privatmodus), siehe Abschnitte 10–12 des Testberichts. Echte Hintergrund-Web-Push (VAPID) ist nicht implementiert; Benachrichtigungen kommen bei verbundener App an.
 
 ### Geräte & Betrieb
-- **Mac**: LaunchAgent mit `KeepAlive`/`RunAtLoad`, Watchdog-Loop im Server, Admin-App (WKWebView, Zertifikats-Pinning), Desktop-Verknüpfung; `tools/reset_state.sh` für sauberen Neustart.
+- **Mac (nur Admin-App):** Native WKWebView-Admin-App für die produktive Windows-Installation über die bestehende Tailscale-Verbindung (System-PKI-Zertifikatsprüfung, Origin-Allowlist nur `https://<host>.ts.net:8443`, Admin-Schlüssel im macOS-Schlüsselbund, API und `wss://`-WebSocket direkt zum Windows-Server), Desktop-Verknüpfung; `tools/install_mac.sh` deaktiviert die früheren lokalen Mac-Server-LaunchAgents, lokale Daten bleiben erhalten; der Mac ist für Mateos Betrieb nicht erforderlich. Der frühere lokale Mac-Dienst bleibt nur als optionaler Dev-Server (`tools/visible-ai-server`) verfügbar.
 - **Windows (Spooky-PC)**: `deploy/windows/` enthält Installer (PowerShell, UAC), WinSW-Dienst, Watchdog- und Backup-Task (täglich, 14 Tage, optional Seagate), Restore-Skript, Uninstaller, Firewall-Regel nur privat/Domain, Konfiguration für Ollama + faster-whisper + Piper + Vosk, Hardware-Protokollierung. Staging kopiert inzwischen die kompletten Laufzeit-Atlanten `assets/rig/` (alle Perspektiven/Looks) sowie Web-/App-Code mit Audio-, Augen-, Mund- und Latenz-Korrekturen. Paket liegt unter `\\<SPOOKY-LAN-IP>\Seagate\VISIBLE_AI\SpookyPC`; Installation auf Spooky weiterhin offen.
 - **MATEO SERVER (Windows 11, seit 15.12.2026)**: eigenständiger 24/7-Server `WIN-V6VFS34G5F3` (Tailscale `100.69.82.56`), Dienste `VisibleAI` und `OllamaMateo` (WinSW, Automatic, LocalSystem), Watchdog-/Backup-Tasks, SSH nur vom Entwicklungs-Mac, Tailscale unattended, Standby deaktiviert, Monitor-Aus nach 10 min erlaubt, vertrauenswürdiges HTTPS über Tailscale Serve. Backends: Ollama `qwen2.5:1.5b-instruct-q8_0`, faster-whisper `tiny`, Piper `de_DE-thorsten-medium` + `es_ES-davefx-medium`. Vollständige Doku, Messwerte und Grenzen: [docs/WINDOWS_SERVER.md](docs/WINDOWS_SERVER.md).
 - **Plattformportierung**: TLS-Erzeugung jetzt reines Python (`cryptography`), ASR wählt MLX (macOS arm64) oder faster-whisper (Windows/Linux), Video erkennt VideoToolbox/NVENC/QSV/AMF und fällt auf libx264 zurück, TTS nutzt AVSpeech (macOS) oder Piper (überall).
@@ -115,7 +115,7 @@ Verzeichnisse: `app/` Server, `web/` PWA + Admin (Kopien für `/static/` in `web
 - **Pairing neu**: Admin-App → Übersicht → „Neuer Code“; oder `POST /api/admin/pairing/new`.
 - **Gedächtnis**: Admin → Gedächtnis (profilgetrennt, Export/Import/Löschen).
 - **Zurücksetzen**: `tools/reset_state.sh` (löscht Gespräche, Erinnerungen, Geräte, Lernfortschritt, Medien; behält Zertifikate/Admin-Token/Konfiguration).
-- **Admin-App neu bauen**: `tools/build_mac_app.sh`; **Autostart neu installieren**: `tools/install_mac.sh`.
+- **Admin-App neu bauen/installieren (Windows-Produktion über Tailscale):** `VISIBLE_SERVER_URL=https://<WINDOWS-TAILNET-HOST>.ts.net:8443 tools/install_mac.sh` (baut und installiert `/Applications/Visible AI.app`; deaktiviert lokale Mac-Server-LaunchAgents; Admin-Schlüssel wird beim ersten Start abgefragt und im macOS-Schlüsselbund gespeichert).
 - **Backup (Mac)**: `data/` sichern (v. a. `visible.db`, `config.json`, `secrets.json`, `certs/`).
 - **Windows**: siehe `docs/WINDOWS_SPOOKY.md` und `deploy/windows/README.txt`.
 

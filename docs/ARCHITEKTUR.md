@@ -15,7 +15,7 @@
 - **app/security.py** – pure-Python-X.509, Pairing (8 Zeichen, 15 min, einmalig), Token-Hashes, HMAC-signierte Medien-URLs, RateLimiter.
 - **web/** – PWA (index.html, app.js, rig.js, styles.css, sw.js, manifest, icons) + Admin (admin.html, admin.js, admin.css); `/static`-Kopien für die von index.html referenzierten Pfade.
 - **tools/** – Build-/Test-Skripte, `visible-ai-server`, `reset_state.sh`, `install_mac.sh`, Rig-Pipeline (`render_rig_clips.py`, `analyze_rig_clips.py`, `build_rig_atlas.py`, `make_blink_gaze.py`, `apply_mateo_grade.py`).
-- **macapp/** – WKWebView-Admin-App mit Zertifikats-Pinning gegen `data/certs/server.crt`.
+- **macapp/** – native WKWebView-Admin-App für die produktive Windows-Installation: verbindet sich über Tailscale HTTPS (`https://<host>.ts.net:8443`), prüft das öffentlich vertrauenswürdige Tailscale-Zertifikat per System-PKI (kein Leaf-Pinning wegen Zertifikatsrotation), speichert den Windows-Admin-Schlüssel im macOS-Schlüsselbund und erlaubt nur die konfigurierte Origin (API relativ, WebSocket `wss://<host>:8443/ws`); kein lokaler Mac-Server/Launcher mehr erforderlich.
 - **deploy/windows/** – Installer, WinSW-Dienst, Watchdog, Backup/Restore, Uninstall, Staging.
 
 ## WebSocket-Protokoll (`/ws`)
