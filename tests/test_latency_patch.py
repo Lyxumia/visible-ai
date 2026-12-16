@@ -102,10 +102,11 @@ class LatencyPatchTests(unittest.TestCase):
         # Qwen streaming coalesces the remainder into one long stream (two TTS requests total).
         self.assertEqual(len(streamed), 2)
         self.assertGreaterEqual(len(classic), len(streamed))
-        for chunks in (streamed, classic):
-            for ch in chunks[:-1]:
-                self.assertTrue(ch.endswith((".", ",", "!", "?")), ch)
+        for ch in streamed[:-1]:
+            self.assertTrue(ch.endswith((".", ",", "!", "?")), ch)
         self.assertGreater(len(streamed[1]), 350)
+        # Classic punctuation/conjunction splitting must reconstruct the original text without mid-word splits.
+        self.assertEqual(" ".join(classic), text)
         # Coalesced chunks split by language span before Qwen streaming (no slow full-synthesis fallback).
         source = (pathlib.Path(__file__).resolve().parents[1] / "app/orchestrator.py").read_text(encoding="utf-8")
         self.assertIn("split_language_spans(chunk)", source)
@@ -114,7 +115,7 @@ class LatencyPatchTests(unittest.TestCase):
         root = pathlib.Path(__file__).resolve().parents[1]
         appjs = (root / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(appjs, (root / "web/static/app.js").read_text(encoding="utf-8"))
-        for marker in ("PLAY_START_CUSHION_S", "PLAY_REBUFFER_CUSHION_S", "localQueueDur", "function pumpLocal", "function resetLocalPlayback", "localAllReceived"):
+        for marker in ("PLAY_START_CUSHION_S", "PLAY_REBUFFER_CUSHION_S", "localQueueDur", "function pumpLocal", "function resetLocalPlayback", "localAllReceived", "localProducerRate", "localStartDelay", "paceExtra", "asrLanguageHint"):
             self.assertIn(marker, appjs)
         # Auto mode uses the buffered local canvas rig on all devices (server video remains explicit).
         self.assertIn("prefer_server: false", appjs)
@@ -122,11 +123,11 @@ class LatencyPatchTests(unittest.TestCase):
         self.assertIn("State.sessionState !== 'idle'", appjs)
         for f in ("web/index.html", "web/static/index.html"):
             html = (root / f).read_text(encoding="utf-8")
-            self.assertIn("/static/app.js?v=17", html)
-            self.assertIn("/static/styles.css?v=17", html)
+            self.assertIn("/static/app.js?v=18", html)
+            self.assertIn("/static/styles.css?v=18", html)
         sw = (root / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("mateo-v17", sw)
-        self.assertIn("/static/app.js?v=17", sw)
+        self.assertIn("mateo-v18", sw)
+        self.assertIn("/static/app.js?v=18", sw)
 
 
 if __name__ == "__main__":

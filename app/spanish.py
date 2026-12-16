@@ -10,8 +10,8 @@ from . import config, db
 
 INTERVALS_DAYS = [0.0, 1.0, 3.0, 7.0, 16.0, 35.0, 75.0]
 PRACTICE_WORDS = (
-    "spanisch", "español", "espanol", "vokabel", "vokabeln", "üben", "ueben", "aussprache", "wiederhol",
-    "wie sagt man", "was heißt", "was heisst", "lektion", "prueba", "practicar", "sprechen wir", "übung",
+    "vokabel", "vokabeln", "üben", "ueben", "aussprache", "wiederhol", "lektion", "prueba",
+    "practicar", "sprechen wir", "übung", "uebung", "lernen wir", "üben wir", "ueben wir",
 )
 
 
@@ -123,14 +123,30 @@ def profile_level() -> str:
     return str(_cfg().get("level", "A2")).upper()
 
 
+_NEGATIVE_LESSON_RE = re.compile(r"\b(stress|traurig|krank|angst|allein|einsam|müde|schmerz|schmerzen|sorgen|problem|probleme|wütend|deprimiert|hilfe|tod|gestorben|weinen|enttäuscht|verletzt|krise|panic|panik)\b")
+
+
+def auto_lesson_blocked(user_text: str) -> bool:
+    """Do not inject an automatic Spanish micro-lesson into a serious or stressful user turn."""
+    return bool(_NEGATIVE_LESSON_RE.search((user_text or "").lower()))
+
+
 def pick_lesson(user_text: str, force_practice: bool = False) -> dict | None:
     """Decide whether this turn carries a Spanish micro-lesson and return it."""
     cfg = _cfg()
     if not cfg.get("enabled", True):
         return None
-    practice = _practice_requested(user_text, force_practice)
+    low_text = (user_text or "").lower()
+    spanish_ctx = bool(re.search(r"spanisch|español|espanol|vokabel|üben|ueben|übung|uebung|practicar|prueba|lektion|aussprache|wiederhol", low_text))
+    practice = bool(_practice_requested(user_text, force_practice) and spanish_ctx)
     turn_no = int(db.get_state("spanish_turn", "0") or 0) + 1
     db.set_state("spanish_turn", str(turn_no))
+    if not practice:
+        # Freie Spanisch-Fragen ("Wie sagt man ...?") beantwortet das LLM direkt; nur ausdrückliche
+        # Übungs-/Lektionswünsche erhalten die Vokabel-Lektion mit Spaced Repetition.
+        return None
+    if auto_lesson_blocked(user_text):
+        return None
     freq = cfg.get("frequency", "balanced")
     interval = int(cfg.get("interval_turns", 3) or 3)
     if freq == "rare":
@@ -180,11 +196,24 @@ def pick_lesson(user_text: str, force_practice: bool = False) -> dict | None:
     return {"mode": mode, "item": item, "due_count": len(due), "turn": turn_no}
 
 
-def lesson_prompt(lesson: dict | None) -> str:
+def lesson_prompt(lesson: dict | None, compact: bool = False) -> str:
     if not lesson:
         return ""
     it = lesson["item"]
     cfg = _cfg()
+    if compact:
+        if lesson["mode"] == "practice":
+            return (
+                f"Spanisch-Sprechübung (europäisches Spanisch, Niveau {it['level']}): Antworte auf Deutsch. "
+                f"Übe „{it['spanish']}“ (deutsch: {it['german']}), Beispiel: {it['example_es']} – {it['example_de']}. "
+                "Sprich die spanische Wendung langsam aus, erklär kurz auf Deutsch und bitte um Nachsprechen (max. 3 Sätze); "
+                "korrigiere Wiederholungen behutsam."
+            )
+        return (
+            f"Spanischlehrer-Auftrag (europäisches Spanisch, Niveau {it['level']}, Thema {it['topic']}): Antworte auf Deutsch. "
+            f"Baue beiläufig die spanische Wendung „{it['spanish']}“ (deutsch: {it['german']}) mit kurzer deutscher Erklärung ein, "
+            f"z. B. „{it['example_es']}“ – höchstens diese eine neue Wendung, keine Listen."
+        )
     if lesson["mode"] == "practice":
         return (
             f"Spanisch-Sprechübung (europäisches Spanisch, Niveau {it['level']}):\n"
@@ -202,6 +231,26 @@ def lesson_prompt(lesson: dict | None) -> str:
         "Wenn es zur Situation passt, stelle am Ende eine leichte Frage, die zum Wiederholen oder Antworten auf Spanisch einlädt. "
         "Nutze in dieser Antwort höchstens diese eine neue Wendung."
     )
+
+
+def lesson_reply(lesson: dict | None) -> str:
+    """Short deterministic German-first practice reply that includes the Spanish phrase for Piper es_ES."""
+    if not lesson or not lesson.get("item"):
+        return ""
+    it = lesson["item"]
+    es = str(it.get("spanish") or "").strip()
+    de = str(it.get("german") or "").strip()
+    ex_es = str(it.get("example_es") or es).strip()
+    ex_de = str(it.get("example_de") or "").strip()
+    if not es:
+        return ""
+    text = f"Auf Spanisch sagt man „{es}“"
+    if de:
+        text += f" – das heißt „{de}“"
+    text += f". Sprich mir nach: „{ex_es}“."
+    if ex_de:
+        text += f" Das bedeutet: „{ex_de}“."
+    return text
 
 
 def note_user_reply(user_text: str) -> dict | None:

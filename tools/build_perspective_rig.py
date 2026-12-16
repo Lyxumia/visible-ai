@@ -312,6 +312,56 @@ def make_gaze(base: np.ndarray, pts: np.ndarray, dx: float) -> np.ndarray:
 BROWS = {"left": [70, 63, 105, 66, 107, 55, 65, 52, 53, 46], "right": [300, 293, 334, 296, 336, 285, 295, 282, 283, 276]}
 
 
+MOUTH_INNER_UP = [78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308]
+MOUTH_INNER_LO = [78, 95, 88, 178, 87, 14, 317, 402, 318, 324, 308]
+
+
+def make_closed_mouth(base: np.ndarray, pts: np.ndarray) -> np.ndarray:
+    """Synthesise a genuinely closed-lip M sprite by compressing the open tooth gap.
+
+    The offline talking-head model kept the smile open on every "Mama" frame, so no picked clip frame
+    actually closes the lips. This warps the upper/lower inner-lip contours onto a shared seam (smooth
+    vertical compression around the mouth, corners anchored) which removes the teeth strip and produces
+    a natural closed-lip smile for the M viseme.
+    """
+    img = base.copy()
+    H, W = img.shape[:2]
+    def curve(indices: list[int]):
+        pairs = {}
+        for i in indices:
+            x, y = float(pts[i, 0]), float(pts[i, 1])
+            pairs.setdefault(x, []).append(y)
+        xs = sorted(pairs)
+        return np.array(xs, dtype=np.float32), np.array([min(pairs[x]) for x in xs], dtype=np.float32)
+    upx, upy = curve(MOUTH_INNER_UP)
+    lox, loy = curve(MOUTH_INNER_LO)
+    xmin = max(float(upx[0]), float(lox[0]))
+    xmax = min(float(upx[-1]), float(lox[-1]))
+    xs = np.arange(xmin, xmax + 1, dtype=np.float32)
+    yup = np.interp(xs, upx, upy)
+    ylo = np.interp(xs, lox, loy)
+    gap = np.clip(ylo - yup, 0.0, None)
+    seam = (yup + ylo) * 0.5
+    mapx, mapy = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    R = 42.0
+    for x in range(max(0, int(xmin) - 2), min(W, int(xmax) + 3)):
+        xi = min(max(x, int(xmin)), int(xmax))
+        g = float(gap[xi - int(xmin)])
+        S = float(seam[xi - int(xmin)])
+        if g < 0.05:
+            continue
+        y0, y1 = max(0, int(S - R) - 2), min(H, int(S + R) + 3)
+        ys = np.arange(y0, y1, dtype=np.float32)
+        top = ys <= S
+        wt = np.clip((ys - (S - R)) / R, 0.0, 1.0)
+        wb = np.clip(((S + R) - ys) / R, 0.0, 1.0)
+        ws = np.where(top, wt, wb)
+        ws = ws * ws * (3.0 - 2.0 * ws)
+        shift = np.where(top, -1.0, 1.0) * 0.5 * g * ws
+        mapy[y0:y1, x] = ys + shift
+    return cv2.remap(img, mapx, mapy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
 def make_brow(base: np.ndarray, pts: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Synthesise a subtle eyebrow-raise overlay: shift the brow region a few pixels upward with a feathered mask."""
     H, W = base.shape[:2]
@@ -422,6 +472,8 @@ def build(persp: str, force_clips: bool = False) -> None:
     preview_frames = []
     for c in SPEC["clips"]:
         cid = c["id"]
+        if cid == "M":
+            continue  # synthesised closed-lip M sprite below (neural clips never close the lips)
         fi = PICKS[cid]
         fdir = rig_base / "frames" / cid
         files = sorted(fdir.glob("f_*.jpg"))
@@ -442,6 +494,13 @@ def build(persp: str, force_clips: bool = False) -> None:
         sprites[cid] = info
         preview_frames.append((cid, aligned, alpha_mouth))
         print(f"[{persp}] viseme {cid}: frame {fi} -> {info['w']}x{info['h']} at {info['x']},{info['y']} (inliers {info['inliers']})", flush=True)
+
+    closed_mouth = make_closed_mouth(face_bgr, fpts)
+    info = save_sprite("viseme_M", closed_mouth, alpha_mouth)
+    info.update({"t": 0.0, "frame": 0, "text": "closed lips (synthetic)", "inliers": None, "synthetic": "closed_mouth_warp"})
+    sprites["M"] = info
+    preview_frames.append(("M", closed_mouth, alpha_mouth))
+    print(f"[{persp}] viseme M: synthesised closed lips -> {info['w']}x{info['h']} at {info['x']},{info['y']}", flush=True)
 
     # ---- blink / gaze on the face crop, mapped back into full-frame coordinates
     closed = make_closed(face_bgr, fpts)

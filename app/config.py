@@ -42,10 +42,22 @@ DEFAULT_CONFIG: dict = {
         "model": "nvidia-nemotron-3.5-bolt-e4b-mlx",
         "api_key": "",
         "temperature": 0.7,
-        "max_tokens": 260,
+        "max_tokens": 160,
         "auto_start_lmstudio": True,
         "timeout": 90,
         "external_consent": False,
+        # Local inference tuning (Ollama native path). Compact prompt/context keep CPU prefill small and
+        # preserve the byte-stable prompt prefix cache on slow hosts such as the Windows Celeron server.
+        "think": False,
+        "num_ctx": 2048,
+        "num_thread": 4,
+        "num_batch": 512,
+        "top_p": 0.85,
+        "top_k": 30,
+        "repeat_penalty": 1.12,
+        "keep_alive": "30m",
+        "prompt_compact": True,
+        "context_compact": True,
     },
     "personality": {
         "name": "Mateo",
@@ -127,7 +139,7 @@ DEFAULT_CONFIG: dict = {
         "speaker_threshold": 0.72,
         "work_mode_default": False,
     },
-    "memory": {"auto_extract": True, "llm_extract": True, "context_messages": 8, "max_injected": 8},
+    "memory": {"auto_extract": True, "llm_extract": True, "context_messages": 4, "max_injected": 6, "history_max_chars": 1400},
     "vision": {
         "enabled": False,
         "base_url": "http://127.0.0.1:1234/v1",

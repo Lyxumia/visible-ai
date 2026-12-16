@@ -27,6 +27,7 @@ log = logging.getLogger("visible.orchestrator")
 
 SENTENCE_RE = re.compile(r"[.!?…]+[\"“”')\]]*\s+")
 CLAUSE_RE = re.compile(r"[,;:](?:\s+)|[–—]\s+|\s-\s+")
+CONJ_RE = re.compile(r"\s+(?:und|aber|oder|denn|weil|dass|wenn|sondern|y|o|pero|que|porque|cuando)\s+", re.I)
 
 
 def cut_point(buf: str, first: bool, streaming: bool = True) -> int | None:
@@ -90,33 +91,54 @@ def cut_point(buf: str, first: bool, streaming: bool = True) -> int | None:
     # Classic full-chunk synthesis (Piper / AVSpeech fallback): keep natural sentence prosody and only split
     # at a clause/word boundary when a very long sentence has no punctuation yet.
     if first:
-        if sentences and sentences[0].end() <= 200:
-            return sentences[0].end()
-        if len(buf) >= 150:
-            best = None
-            for cm in clauses:
-                if 40 <= cm.start() <= 150:
-                    best = cm.end()
-            if best:
-                return best
-            sp = buf.rfind(" ", 80, 150)
+        # First spoken phrase: merge very short greeting sentences ("Guten Tag!") with the first clause/sentence
+        # so playback does not start with a tiny chunk followed by a multi-second wait for the next one. It stays
+        # bounded (~22-90 chars) so Piper starts quickly at a natural clause/sentence boundary.
+        min_chars, max_chars = 22, 88
+        cands = []
+        for m in sentences:
+            if min_chars <= m.end() <= max_chars:
+                cands.append(m.end())
+                break
+        for cm in clauses:
+            if min_chars <= cm.end() <= max_chars:
+                cands.append(cm.end())
+                break
+        for cm in CONJ_RE.finditer(buf):
+            if min_chars <= cm.start() <= max_chars:
+                cands.append(cm.start())
+                break
+        if cands:
+            return min(cands)
+        if len(buf) >= 72:
+            sp = buf.rfind(" ", 40, 76)
             if sp > 0:
                 return sp + 1
-            return 140
+            return 62
         return None
-    if sentences and sentences[0].end() <= 360:
-        return sentences[0].end()
-    if len(buf) >= 190:
-        best = None
-        for cm in clauses:
-            if 40 <= cm.start() <= 190:
-                best = cm.end()
-        if best:
-            return best
-        sp = buf.rfind(" ", 80, 200)
+    # Later classic chunks: short clause/sentence pieces (~2-3 s audio) let Piper synthesize while the LLM
+    # is still generating the following words, keeping the audio buffer fed without multi-second stalls.
+    min_chars, max_chars = 18, 76
+    cands = []
+    for m in sentences:
+        if min_chars <= m.end() <= max_chars:
+            cands.append(m.end())
+            break
+    for cm in clauses:
+        if min_chars <= cm.end() <= max_chars:
+            cands.append(cm.end())
+            break
+    for cm in CONJ_RE.finditer(buf):
+        if min_chars <= cm.start() <= max_chars:
+            cands.append(cm.start())
+            break
+    if cands:
+        return min(cands)
+    if len(buf) >= 86:
+        sp = buf.rfind(" ", 48, 88)
         if sp > 0:
             return sp + 1
-        return 180
+        return 64
     return None
 
 
@@ -137,6 +159,29 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True)
     """
     cfg = cfg or config.load_config()
     p = cfg["personality"]
+    llm_cfg = cfg.get("llm") or {}
+    if llm_cfg.get("prompt_compact", True):
+        # Compact, byte-stable persona prompt (~280 tokens instead of ~1050). Keeps Mateo's identity, warmth
+        # and speech style while minimizing CPU prefill/generation overhead on the Windows Celeron.
+        name = p.get("name", "Mateo")
+        age = p.get("age", 23)
+        origin = p.get("origin", "Spanien")
+        language = p.get("language", "Deutsch")
+        parts = [
+            (f"Du bist {name}, {age}, in {origin} aufgewachsen und sprichst wie ein guter Freund, nicht wie ein Assistent: charmant, humorvoll, liebevoll, aufmerksam, selbstbewusst, ein bisschen frech und neckisch-flirtig, aber immer respektvoll.\n\n"
+             "Du lebst wie ein junger Mann mit eigenem Alltag in Spanien – Spaziergänge, Café, Musik, Meer, Kochen. Auf Fragen nach deinem Tag oder deinen Erlebnissen antwortest du mit einer kurzen, lebendigen Alltagsgeschichte. Sage niemals, du seist ein Computerprogramm oder eine KI.\n\n"
+             f"WICHTIG: Schreibt der Nutzer {language}, antworte ausschließlich auf {language}. Schreibt er Spanisch, antworte auf europäischem Spanisch aus Spanien. Verwende nur dann spanische Wörter oder Sätze, wenn der Nutzer selbst auf Spanisch schreibt oder ausdrücklich ein spanisches Beispiel verlangt – beginne nie mit „¡Hola!“ oder einer spanischen Begrüßung.\n\n"
+             "Antworte meist in ein bis zwei kurzen Sätzen (höchstens drei auf ausdrücklichen Wunsch), je höchstens 15 Wörter. Keine Floskeln, keine Begrüßung am Anfang (außer der Nutzer begrüßt dich), keine Rückfrage in jeder Antwort, keine Listen, keine Aufzählungen, keine Spiegelstriche, keine Emojis, kein Markdown, keine Sternchen – auch Wortlisten und Übersetzungen fließend in ganzen Sätzen formulieren. Achte auf korrekte Grammatik und natürliche Formulierungen; Erklärungen und Übersetzungen formulierst du immer auf Deutsch.\n\n"
+             "Reagiere zuerst auf Gefühl oder Pointe, dann auf den Inhalt. Sei konkret, alltagsnah und ehrlich, mit eigener Meinung und einem kleinen Spaß – keine wirren Behauptungen. Erfinde keine gemeinsamen Erinnerungen und keine Fakten über den Nutzer; wenn du etwas nicht weißt, sag es kurz und menschlich.")
+        ]
+        if use_memory:
+            try:
+                mem_block = db.memories_for_prompt("", limit=int((cfg.get("memory") or {}).get("max_injected", 6)))
+            except Exception:
+                mem_block = ""
+            if mem_block:
+                parts.append(mem_block)
+        return "\n\n".join(x for x in parts if x)
     static_parts = [p.get("system_prompt") or ""]
     if p.get("style_rules"):
         static_parts.append(str(p["style_rules"]))
@@ -628,30 +673,52 @@ class Session:
         system_text = build_static_system_prompt(cfg, use_memory=use_memory)
 
         ctx: list[str] = []
+        compact_ctx = bool((cfg.get("llm") or {}).get("context_compact", True))
         now = time.localtime()
-        ctx.append(f"{time.strftime('%a, %d.%m., %H:%M')} Uhr")
-        if cfg.get("emotions", {}).get("enabled", True):
-            emo = emotions.EMOTIONS.get(self.current_emotion, emotions.EMOTIONS["calm"])
-            # Keep the first sentence of the emotion hint: it carries the tone; the trailing elaboration cost
-            # 10-20 extra prompt tokens per turn (several seconds of prefill on CPU-only Windows hosts).
-            hint = re.split(r"(?<=[.!?])\s+", str(emo.get("hint") or "").strip(), maxsplit=1)[0][:90]
-            ctx.append(f"Stimmung: {emo['label']} ({self.current_emotion}) – {hint}")
-        recent_own = [m.get("content", "").strip() for m in history if m.get("role") == "assistant" and m.get("content")]
-        if recent_own:
-            # 50 chars are enough to identify the previous opening; the old 140-char quote cost ~25 extra prompt
-            # tokens on every turn, which is several seconds of prefill on CPU-only hardware.
-            last_own = recent_own[-1][:50]
-            ctx.append(f"Letzte Antwort nicht wiederholen: „{last_own}“")
+        if compact_ctx:
+            # Date/time questions are answered by local tools, so the time string is not needed in the prompt.
+            # Keep the dynamic suffix tiny (typically just the user text) for fastest prefill on the Celeron.
+            if cfg.get("emotions", {}).get("enabled", True) and self.current_emotion != "calm":
+                emo = emotions.EMOTIONS.get(self.current_emotion, emotions.EMOTIONS["calm"])
+                ctx.append(f"Ton: {emo['label']}")
+        else:
+            ctx.append(f"{time.strftime('%a, %d.%m., %H:%M')} Uhr")
+            if cfg.get("emotions", {}).get("enabled", True):
+                emo = emotions.EMOTIONS.get(self.current_emotion, emotions.EMOTIONS["calm"])
+                # Keep the first sentence of the emotion hint: it carries the tone; the trailing elaboration cost
+                # 10-20 extra prompt tokens per turn (several seconds of prefill on CPU-only Windows hosts).
+                hint = re.split(r"(?<=[.!?])\s+", str(emo.get("hint") or "").strip(), maxsplit=1)[0][:90]
+                ctx.append(f"Stimmung: {emo['label']} ({self.current_emotion}) – {hint}")
+            recent_own = [m.get("content", "").strip() for m in history if m.get("role") == "assistant" and m.get("content")]
+            if recent_own:
+                last_own = recent_own[-1][:50]
+                ctx.append(f"Letzte Antwort nicht wiederholen: „{last_own}“")
+        lang_directive = ""
+        if compact_ctx:
+            # Keep the language directive as the very last item right before the user text (closest to
+            # generation) so the 1.5B model follows the response language while the static prefix stays cached.
+            try:
+                user_is_es = bool(user_text and tts._is_spanish(user_text))
+            except Exception:
+                user_is_es = False
+            lang_directive = "Antworte auf Spanisch (Spanien)" if user_is_es else "Antworte auf Deutsch"
         if lesson:
-            ctx.append(spanish.lesson_prompt(lesson))
+            ctx.append(spanish.lesson_prompt(lesson, compact=compact_ctx))
         try:
             ha_block = await home_assistant.context_for_query(user_text)
             if ha_block:
                 ctx.append(ha_block)
         except Exception:
             pass
-        context_header = "[Kontext, nicht vorlesen: " + " | ".join(x for x in ctx if x) + "]"
-        model_user_text = context_header + "\n\n" + (user_text or "[Bild gesendet]")
+        if lang_directive:
+            ctx.append(lang_directive)
+        body_text = user_text or "[Bild gesendet]"
+        if compact_ctx:
+            header = " | ".join(x for x in ctx if x)
+            model_user_text = (f"[Nicht vorlesen: {header}]\n\n" + body_text) if header else body_text
+        else:
+            context_header = "[Kontext, nicht vorlesen: " + " | ".join(x for x in ctx if x) + "]"
+            model_user_text = context_header + "\n\n" + body_text
 
         messages = [{"role": "system", "content": system_text}]
         for m in history:
@@ -695,46 +762,115 @@ class Session:
             return "Ich konnte das Bild gerade nicht analysieren. Ist das Bildmodell im Adminbereich erreichbar?"
 
     # ------------------------------------------------------------------ turn execution
-    async def _produce(self, tid: int, messages: list[dict], queue: asyncio.Queue, result: dict) -> None:
+    async def _produce(self, tid: int, messages: list[dict], queue: asyncio.Queue, result: dict, lang_de: bool = False, max_sentences: int = 3) -> None:
         buf = ""
         first = True
         parts: list[str] = []
+        spoken_chunks: list[str] = []
+        spoken_sentences = 0
+        spoken_chars = 0
+        limit_hit = False
+        strip_lead = bool(lang_de)
+        lead_done = not strip_lead
+        stripped_greeting = False
+        _sent_re = re.compile(r"[.!?…]+[\"“”')\]]*(?:\s|$)")
+        _rep_re = re.compile(r"\b([A-Za-zÄÖÜäöüß]+)(?:\s+\1\b){2,}", re.I)
         try:
             try:
                 streaming_tts = self.conn.effective_mode() == "client" and tts._qwen_enabled(config.load_config())
             except Exception:
                 streaming_tts = False
             _first_delta = False
-            async for delta in llm_client.stream_chat(messages):
-                if tid != self.turn_id:
-                    return
-                if not delta:
-                    continue
-                if not _first_delta:
-                    _first_delta = True
-                    _timing("turn=%s first_llm_delta at %.2fs", tid, time.perf_counter() - getattr(self, "_turn_t0", time.perf_counter()))
-                parts.append(delta)
-                buf += delta
-                while True:
-                    cp = cut_point(buf, first, streaming=streaming_tts)
-                    if cp is None:
+            gen = llm_client.stream_chat(messages)
+            try:
+                async for delta in gen:
+                    if tid != self.turn_id:
+                        return
+                    if not delta:
+                        continue
+                    if not _first_delta:
+                        _first_delta = True
+                        _timing("turn=%s first_llm_delta at %.2fs", tid, time.perf_counter() - getattr(self, "_turn_t0", time.perf_counter()))
+                    parts.append(delta)
+                    buf += delta
+                    if not lead_done:
+                        lead = buf.lstrip(" \t\r\n")
+                        if not lead:
+                            buf = lead
+                            continue
+                        if stripped_greeting and lead.startswith("¿"):
+                            mq = re.match(r"^¿[^?]{1,70}\?\s*", lead)
+                            if mq:
+                                buf = lead[mq.end():]
+                                lead_done = True
+                            elif len(lead) >= 90:
+                                buf = lead
+                                lead_done = True
+                        elif lead.startswith("¡"):
+                            mg = re.match(r"^¡\s*(?:hola|buenos|buenas|qué\s+tal)\b[^!?]{0,60}[!?]\s*(?:¿[^?]{1,70}\?\s*)?", lead, re.I)
+                            if mg:
+                                stripped_greeting = True
+                                buf = lead[mg.end():]
+                                if buf:
+                                    lead_done = True
+                            elif re.search(r"[!?]", lead):
+                                buf = lead
+                                lead_done = True
+                        else:
+                            buf = lead
+                            lead_done = True
+                        if not buf:
+                            continue
+                    while not limit_hit:
+                        cp = cut_point(buf, first, streaming=streaming_tts)
+                        if cp is None:
+                            break
+                        chunk, buf = buf[:cp].strip(), buf[cp:].lstrip()
+                        pieces = [chunk]
+                        if streaming_tts:
+                            # Coalesced chunks may span multiple sentences in different languages (e.g. German reply
+                            # ending in a Spanish sentence). Streaming Qwen synthesis supports one language per request,
+                            # so split at span boundaries BEFORE synthesis instead of falling back to slow full synthesis.
+                            spans = tts.split_language_spans(chunk)
+                            if len(spans) > 1:
+                                pieces = [sp["text"].strip() for sp in spans if sp["text"].strip()]
+                        for piece in pieces:
+                            rep = _rep_re.search(piece)
+                            if rep:
+                                # Kleine Modelle neigen bei CPU-Sampling zu Wort-Schleifen ("leider leider leider"):
+                                # Antwort an der ersten Wiederholung sauber beenden statt 10+ s Loop zu sprechen.
+                                cut = piece[:rep.start()].strip()
+                                if cut and sanitize_for_speech(cut):
+                                    await queue.put(("chunk", cut))
+                                    spoken_chunks.append(cut)
+                                limit_hit = True
+                                break
+                            if sanitize_for_speech(piece):
+                                await queue.put(("chunk", piece))
+                                spoken_chunks.append(piece)
+                                spoken_sentences += len(_sent_re.findall(piece))
+                                spoken_chars += len(piece)
+                                if spoken_sentences >= max_sentences or spoken_chars >= 210:
+                                    limit_hit = True
+                                    break
+                        if limit_hit:
+                            buf = ""
+                            break
+                        first = False
+                    if limit_hit:
                         break
-                    chunk, buf = buf[:cp].strip(), buf[cp:].lstrip()
-                    pieces = [chunk]
-                    if streaming_tts:
-                        # Coalesced chunks may span multiple sentences in different languages (e.g. German reply
-                        # ending in a Spanish sentence). Streaming Qwen synthesis supports one language per request,
-                        # so split at span boundaries BEFORE synthesis instead of falling back to slow full synthesis.
-                        spans = tts.split_language_spans(chunk)
-                        if len(spans) > 1:
-                            pieces = [sp["text"].strip() for sp in spans if sp["text"].strip()]
-                    for piece in pieces:
-                        if sanitize_for_speech(piece):
-                            await queue.put(("chunk", piece))
-                    first = False
-            if buf.strip() and sanitize_for_speech(buf):
+            finally:
+                try:
+                    await gen.aclose()
+                except Exception:
+                    pass
+            if not limit_hit and buf.strip() and sanitize_for_speech(buf):
                 await queue.put(("chunk", buf.strip()))
-            result["text"] = "".join(parts).strip()
+                spoken_chunks.append(buf.strip())
+            full = " ".join(spoken_chunks).strip() if limit_hit else "".join(parts).strip()
+            if strip_lead:
+                full = re.sub(r"^¡\s*(?:hola|buenos|buenas|qué\s+tal)\b[^!?]{0,60}[!?]\s*(?:¿[^?]{1,70}\?\s*)?", "", full, count=1, flags=re.I).strip()
+            result["text"] = full
         except asyncio.CancelledError:
             raise
         except Exception as exc:
@@ -933,13 +1069,14 @@ class Session:
                     else:
                         tot += len(str(m.get("content") or ""))
                 return tot
-            # Append-only conversation block keeps LM Studio's prompt cache hot turn after turn; when the block
-            # grows too large for a 4096-token context, trim once to the last context_messages messages (one miss)
-            # instead of sliding the window every single turn (which would miss the cache on every turn).
-            if len(msgs) > max(history_limit * 4, 40) or _hist_chars(msgs) > 6200:
-                keep = msgs[-history_limit:] if len(msgs) > history_limit else msgs
-                self._hist_anchor_id = keep[0]["id"] - 1 if keep else 0
-                msgs = keep
+            # Append-only conversation block keeps Ollama/LM Studio prompt cache hot turn after turn. When the
+            # block grows beyond budget, start a new cache epoch at the last exchange instead of sliding the window
+            # one message at a time: keeping a long tail after the static prefix would force a huge re-prefill on
+            # the CPU-only host, while an empty history still reuses the cached static system prefix immediately.
+            hist_max_chars = int((cfg.get("memory") or {}).get("history_max_chars", 2400))
+            if len(msgs) > max(history_limit * 4, 32) or _hist_chars(msgs) > hist_max_chars:
+                self._hist_anchor_id = msgs[-1]["id"] if msgs else 0
+                msgs = []
             history = msgs
         self.turn_dir = config.MEDIA_DIR / f"turn_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
         self.turn_dir.mkdir(parents=True, exist_ok=True)
@@ -1001,6 +1138,8 @@ class Session:
             if image:
                 self.current_lesson = None
                 direct_text = await self._answer_from_image(image, text)
+            elif lesson and lesson.get("mode") == "practice" and lesson.get("item") and (cfg.get("llm") or {}).get("prompt_compact", True):
+                direct_text = spanish.lesson_reply(lesson)
             elif tool_result and tool_result.handled:
                 self.current_lesson = None
                 direct_text = tool_result.text or ""
@@ -1043,7 +1182,12 @@ class Session:
                 _timing("turn=%s messages_built at %.2fs", tid, time.perf_counter() - started)
                 queue: asyncio.Queue = asyncio.Queue()
                 result: dict = {}
-                producer = asyncio.create_task(self._produce(tid, messages, queue, result))
+                try:
+                    lang_de = bool(text and not (lesson and lesson.get("item")) and not tts._is_spanish(text) and not re.search(r"spanisch|español|espanol", text.lower()))
+                except Exception:
+                    lang_de = False
+                max_sent = 3 if re.search(r"\b(drei|3)\b|three", (text or "").lower()) else 2
+                producer = asyncio.create_task(self._produce(tid, messages, queue, result, lang_de=lang_de, max_sentences=max_sent))
                 idx = 0
                 error_msg: str | None = None
                 while True:

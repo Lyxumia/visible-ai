@@ -59,9 +59,9 @@ class LipSyncTests(unittest.TestCase):
         words, duration, sr = _concat_wavs(parts, out)
         self.assertEqual(words[1], {"text": "qué", "lang": "es", "t": 1.47, "end": 2.07})
         timeline = build_timeline(str(out), words, duration, sr)
-        # Co-articulation intentionally lets the mouth start ~45 ms before the acoustic word marker,
+        # Co-articulation lets the mouth start shortly before the acoustic word marker (Piper lead),
         # so the Spanish /k/ begins just before the second word's marker (1.47 s).
-        self.assertEqual(timeline.get("lead_ms"), 45)
+        self.assertEqual(timeline.get("lead_ms"), 18)
         spanish = [s for s in timeline["visemes"] if s["t0"] >= 1.40]
         self.assertGreaterEqual(len(spanish), 2)
         self.assertEqual([s["v"] for s in spanish[:2]], ["K", "E"])

@@ -79,10 +79,11 @@
    "y": 276,
    "w": 149,
    "h": 103,
-   "t": 0.56,
-   "frame": 14,
-   "text": "Mama, Mama.",
-   "inliers": 42
+   "t": 0.0,
+   "frame": 0,
+   "text": "closed lips (synthetic)",
+   "inliers": null,
+   "synthetic": "closed_mouth_warp"
   },
   "F": {
    "file": "/static/rig/sleep/viseme_F.webp",

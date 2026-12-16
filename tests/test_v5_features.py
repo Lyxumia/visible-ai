@@ -125,6 +125,50 @@ class WardrobeTests(unittest.TestCase):
         for persp in ("relaxed", "shirtless", "boxers", "swim", "sleep", "artistic"):
             self.assertGreaterEqual(css.count(f'data-persp="{persp}"'), 5, persp)
 
+
+    def test_auto_spanish_lesson_skips_stress_and_serious_turns(self):
+        from app import spanish
+        self.assertTrue(spanish.auto_lesson_blocked("Ich hatte heute ziemlich viel Stress, ehrlich gesagt."))
+        self.assertTrue(spanish.auto_lesson_blocked("Mir geht es heute richtig schlecht und ich bin traurig."))
+        self.assertFalse(spanish.auto_lesson_blocked("Hey, wie geht es dir heute?"))
+        self.assertFalse(spanish.auto_lesson_blocked("Was kochst du heute Abend?"))
+        src = (Path(__file__).resolve().parent.parent / "app/spanish.py").read_text(encoding="utf-8")
+        self.assertIn("if not practice:", src)
+        self.assertNotIn('"spanisch", "español"', src)
+        from app import tts
+        reply = spanish.lesson_reply({"mode": "practice", "item": {"spanish": "¡Hola!", "german": "Hallo!", "example_es": "¡Hola, Mateo! ¿Qué tal?", "example_de": "Hallo, Mateo! Wie geht's?"}})
+        self.assertIn("¡Hola!", reply)
+        self.assertIn("Sprich mir nach", reply)
+        spans = tts.split_language_spans(reply)
+        self.assertTrue(any(sp["lang"] == "es" and "Hola" in sp["text"] for sp in spans), spans)
+        self.assertTrue(any(sp["lang"] == "de" for sp in spans), spans)
+
+    def test_compact_prompt_language_directive_and_asr_hint_wiring(self):
+        from app import orchestrator
+        cfg = config.load_config()
+        prompt = orchestrator.build_static_system_prompt(cfg, use_memory=False)
+        self.assertEqual(prompt, orchestrator.build_static_system_prompt(cfg, use_memory=False))
+        self.assertLess(len(prompt), 1700)
+        self.assertIn("ausschließlich auf Deutsch", prompt)
+        self.assertIn("keine Begrüßung am Anfang", prompt)
+        self.assertIn("Sage niemals, du seist ein Computerprogramm", prompt)
+        self.assertNotIn("digitaler Companion", prompt)
+        root = Path(__file__).resolve().parent.parent
+        appjs = (root / "web/static/app.js").read_text(encoding="utf-8")
+        self.assertIn("fd.append('language', asrHint)", appjs)
+        self.assertNotIn("fd.append('language', 'auto')", appjs)
+        worker = (root / "app/workers/asr_worker_fw.py").read_text(encoding="utf-8")
+        self.assertIn("without_timestamps=True", worker)
+        self.assertIn("temperature=0.0", worker)
+        self.assertIn("detected_language", (root / "app/main.py").read_text(encoding="utf-8"))
+        llm_src = (root / "app/llm.py").read_text(encoding="utf-8")
+        self.assertIn('_ollama_root(cfg)}/api/chat', llm_src)
+        self.assertIn('"num_predict"', llm_src)
+        piper_src = (root / "app/workers/piper_worker.py").read_text(encoding="utf-8")
+        self.assertIn("allow_spinning", piper_src)
+        self.assertIn("SetPriorityClass.argtypes", piper_src)
+        self.assertIn("0x00000080", piper_src)
+
     def test_relaxed_look_enlarged_layout_rules_in_portrait_and_landscape(self):
         root = Path(__file__).resolve().parent.parent
         css = (root / "web/static/styles.css").read_text(encoding="utf-8")
@@ -163,9 +207,10 @@ class MouthMorphTests(unittest.TestCase):
         self.assertLess(plans[19]["top_a"], 1.0)
         self.assertEqual(plans[25], {"under": None, "top": None, "top_a": 0.0})
         self.assertTrue(all(0.0 <= p["top_a"] <= 1.0 for p in plans))
-        self.assertEqual(plans[0]["top"], "A")  # phrase onset starts from the base face, single sprite
-        self.assertLess(plans[0]["top_a"], 1.0)
-        # closed transitions never double-expose: M/F/W switch as a single opaque sprite (no ghost teeth)
+        # 20 ms Onset: der erste Abtastpunkt liegt bei +22 ms, also bereits voll offen
+        self.assertEqual(plans[0]["top"], "A")
+        self.assertEqual(plans[0]["top_a"], 1.0)
+        # only M switches as a single opaque sprite (no ghost teeth); F/W are open and blend
         tl2 = {"duration": 0.3, "visemes": [
             {"v": "A", "t0": 0.0, "t1": 0.10},
             {"v": "M", "t0": 0.10, "t1": 0.20},
@@ -173,8 +218,8 @@ class MouthMorphTests(unittest.TestCase):
         ]}
         for p in rig.viseme_track(tl2, fps=100):
             if p["under"] is not None:
-                self.assertNotIn(p["under"], ("M", "F", "W"))
-                self.assertNotIn(p["top"], ("M", "F", "W"))
+                self.assertNotIn(p["under"], ("M",))
+                self.assertNotIn(p["top"], ("M",))
 
     def test_streaming_helpers_slice_and_cut(self):
         sr = 24000

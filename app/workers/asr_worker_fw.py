@@ -45,7 +45,7 @@ def _load():
     return MODEL
 
 
-def _transcribe(path: str, language: str | None, prompt: str | None = None) -> str:
+def _transcribe(path: str, language: str | None, prompt: str | None = None) -> tuple[str, str]:
     m = _load()
     lang = None if language in (None, "", "auto", "de-auto") else language
     initial_prompt = prompt or ""
@@ -58,9 +58,12 @@ def _transcribe(path: str, language: str | None, prompt: str | None = None) -> s
         path, language=lang, task="transcribe", beam_size=1,
         vad_filter=vad_filter, condition_on_previous_text=False,
         initial_prompt=initial_prompt or None,
+        without_timestamps=True,
+        temperature=0.0,
     )
     parts = [seg.text for seg in segments]
-    return "".join(parts).strip()
+    detected = str(getattr(info, "language", "") or lang or "").strip().lower()
+    return "".join(parts).strip(), detected
 
 
 def main() -> None:
@@ -75,8 +78,8 @@ def main() -> None:
             req = json.loads(line); rid = req.get("id")
             if req.get("cmd") == "quit":
                 print(json.dumps({"id": rid, "bye": True}), flush=True); break
-            text = _transcribe(req["wav"], req.get("language"), req.get("prompt"))
-            print(json.dumps({"id": rid, "text": text, "elapsed": round(time.perf_counter() - t0, 3)}, ensure_ascii=False), flush=True)
+            text, lang_detected = _transcribe(req["wav"], req.get("language"), req.get("prompt"))
+            print(json.dumps({"id": rid, "text": text, "language": lang_detected, "elapsed": round(time.perf_counter() - t0, 3)}, ensure_ascii=False), flush=True)
         except Exception as exc:
             traceback.print_exc(file=sys.stderr)
             print(json.dumps({"id": rid, "error": f"{type(exc).__name__}: {exc}"}, ensure_ascii=False), flush=True)

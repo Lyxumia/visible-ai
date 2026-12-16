@@ -1,0 +1,729 @@
+{
+ "campaign": "MATEO Windows Celeron N5105 night optimization (V5.2 Nacht / v18)",
+ "date": "2026-12-16",
+ "branch": "opencode/dev",
+ "base_commit": "158bdf8",
+ "environment": {
+  "host": "Windows 11 Pro, Intel Celeron N5105 4C/4T (SSE4.2, no AVX/AVX2), 16 GB RAM, Intel UHD Gen11 iGPU",
+  "llm": "Ollama 0.40.22 ggml-cpu-sse42.dll, qwen2.5:1.5b-instruct-q8_0, num_thread=4, num_ctx=2048, num_batch=512, temp=0.35, top_p=0.85, top_k=30, repeat_penalty=1.12, max_tokens=120, keep_alive=30m",
+  "prompt": "compact byte-stable German persona prompt, 1671 chars (~418 tokens), language directive last in dynamic user header; history reset at 1400 chars / max 4 context messages; server stops LLM after 2 sentences (3 only on explicit request) or 210 chars at a chunk boundary; consecutive-word repetition guard",
+  "asr": "faster-whisper tiny int8, 4 threads, fixed language hint (de/es) instead of auto, without_timestamps=True, temperature=0.0",
+  "tts": "Piper de_DE-thorsten-medium / es_ES-davefx-medium, ONNX Runtime intra_op=2, inter_op=1, spinning off, Windows process priority HIGH",
+  "client": "real Chromium 390x844 viewport, local WebAudio + client Canvas rig (headless); complete Piper chunks with 1.0 s pre-roll, rate-based micro-pacing only below 0.10 s buffer (cap 0.15 s sentence / 0.08 s clause, producer rate <0.80) and soft rebuffer; text turns after fresh pairing"
+ },
+ "summary": {
+  "turns": 60,
+  "failed": 0,
+  "first_chunk_arrival_ms": {
+   "n": 60,
+   "median": 9743.4,
+   "p95": 13737.4,
+   "min": 3384.1,
+   "max": 16444.5,
+   "mean": 9837.63
+  },
+  "first_audio_ms": {
+   "n": 60,
+   "median": 10752.6,
+   "p95": 14752.3,
+   "min": 4399.6,
+   "max": 17449.3,
+   "mean": 10848.81
+  },
+  "turn_done_latency_ms": {
+   "n": 60,
+   "median": 13808.5,
+   "p95": 22053,
+   "min": 4142,
+   "max": 23676,
+   "mean": 13443.3
+  },
+  "total_audio_s": {
+   "n": 60,
+   "median": 7.23,
+   "p95": 12.14,
+   "min": 1.89,
+   "max": 13.31,
+   "mean": 7.03
+  },
+  "gap_count_total": 28,
+  "gap_total_ms": 30295.8,
+  "gap_max_ms": 3552.5,
+  "turns_with_gaps": 19,
+  "rig_gap_total": 28,
+  "rig_gap_max_ms": 3552.5
+ },
+ "gap_summary": {
+  "gap_count_total": 28,
+  "turns_with_gaps": 19,
+  "gap_total_ms": 30295.8,
+  "gap_max_ms": 3552.5,
+  "gap_median_ms": 752.3,
+  "gaps": {
+   "n": 28,
+   "median": 752.3,
+   "p95": 3401.6,
+   "min": 67.6,
+   "max": 3552.5,
+   "mean": 1081.99
+  },
+  "gaps_gt_1000ms": 9,
+  "gaps_gt_500ms": 20,
+  "rig_gap_count_total": 28,
+  "rig_gap_max_ms": 3552.5
+ },
+ "by_kind": {
+  "de_follow": {
+   "turns": 2,
+   "first_chunk_ms": {
+    "n": 2,
+    "median": 9332.95,
+    "p95": 9663.0,
+    "min": 9002.9,
+    "max": 9663.0,
+    "mean": 9332.95
+   },
+   "first_audio_ms": {
+    "n": 2,
+    "median": 10341.6,
+    "p95": 10674.2,
+    "min": 10009.0,
+    "max": 10674.2,
+    "mean": 10341.6
+   },
+   "total_audio_s": {
+    "n": 2,
+    "median": 9.66,
+    "p95": 10.89,
+    "min": 8.43,
+    "max": 10.89,
+    "mean": 9.66
+   },
+   "gap_count": 2,
+   "gap_total_ms": 3382.4
+  },
+  "de_lesson": {
+   "turns": 2,
+   "first_chunk_ms": {
+    "n": 2,
+    "median": 11805.95,
+    "p95": 13737.4,
+    "min": 9874.5,
+    "max": 13737.4,
+    "mean": 11805.95
+   },
+   "first_audio_ms": {
+    "n": 2,
+    "median": 12819.3,
+    "p95": 14752.3,
+    "min": 10886.3,
+    "max": 14752.3,
+    "mean": 12819.3
+   },
+   "total_audio_s": {
+    "n": 2,
+    "median": 8.0,
+    "p95": 9.43,
+    "min": 6.57,
+    "max": 9.43,
+    "mean": 8.0
+   },
+   "gap_count": 1,
+   "gap_total_ms": 500.1
+  },
+  "de_long": {
+   "turns": 6,
+   "first_chunk_ms": {
+    "n": 6,
+    "median": 10098.55,
+    "p95": 10791.2,
+    "min": 9392.5,
+    "max": 10791.2,
+    "mean": 10134.62
+   },
+   "first_audio_ms": {
+    "n": 6,
+    "median": 11108.2,
+    "p95": 11798.6,
+    "min": 10398.9,
+    "max": 11798.6,
+    "mean": 11143.35
+   },
+   "total_audio_s": {
+    "n": 6,
+    "median": 9.68,
+    "p95": 12.14,
+    "min": 7.7,
+    "max": 12.14,
+    "mean": 9.94
+   },
+   "gap_count": 8,
+   "gap_total_ms": 11186.9
+  },
+  "de_short": {
+   "turns": 32,
+   "first_chunk_ms": {
+    "n": 32,
+    "median": 9725.8,
+    "p95": 14170.7,
+    "min": 5283.3,
+    "max": 16444.5,
+    "mean": 10223.75
+   },
+   "first_audio_ms": {
+    "n": 32,
+    "median": 10733.9,
+    "p95": 15174.9,
+    "min": 6302.5,
+    "max": 17449.3,
+    "mean": 11234.02
+   },
+   "total_audio_s": {
+    "n": 32,
+    "median": 6.69,
+    "p95": 11.46,
+    "min": 1.99,
+    "max": 12.67,
+    "mean": 6.81
+   },
+   "gap_count": 15,
+   "gap_total_ms": 10089.4
+  },
+  "es_short": {
+   "turns": 10,
+   "first_chunk_ms": {
+    "n": 10,
+    "median": 8916.8,
+    "p95": 12007.3,
+    "min": 4789.0,
+    "max": 12007.3,
+    "mean": 8947.83
+   },
+   "first_audio_ms": {
+    "n": 10,
+    "median": 9935.9,
+    "p95": 13017.8,
+    "min": 5813.9,
+    "max": 13017.8,
+    "mean": 9962.11
+   },
+   "total_audio_s": {
+    "n": 10,
+    "median": 4.3,
+    "p95": 10.57,
+    "min": 2.07,
+    "max": 10.57,
+    "mean": 5.57
+   },
+   "gap_count": 1,
+   "gap_total_ms": 2619.5
+  },
+  "mixed_lesson": {
+   "turns": 8,
+   "first_chunk_ms": {
+    "n": 8,
+    "median": 9739.75,
+    "p95": 12522.7,
+    "min": 3384.1,
+    "max": 12522.7,
+    "mean": 8816.75
+   },
+   "first_audio_ms": {
+    "n": 8,
+    "median": 10748.0,
+    "p95": 13535.1,
+    "min": 4399.6,
+    "max": 13535.1,
+    "mean": 9829.6
+   },
+   "total_audio_s": {
+    "n": 8,
+    "median": 4.95,
+    "p95": 13.31,
+    "min": 1.89,
+    "max": 13.31,
+    "mean": 6.66
+   },
+   "gap_count": 1,
+   "gap_total_ms": 2517.5
+  }
+ },
+ "perf": {
+  "samples": 223,
+  "duration_s": 582.9,
+  "cpu_total_pct": {
+   "n": 223,
+   "median": 86.0,
+   "p95": 100.0,
+   "min": 1.0,
+   "max": 100.0,
+   "mean": 72.14
+  },
+  "free_mb_min": 5492.4,
+  "free_mb_median": 6473.4,
+  "app_ws_mb": {
+   "n": 223,
+   "median": 170.5,
+   "p95": 172.7,
+   "min": 164.8,
+   "max": 173.9,
+   "mean": 170.4,
+   "first20_mean": 170.8,
+   "last20_mean": 170.4,
+   "delta_mb": -0.4
+  },
+  "ollama_ws_mb": {
+   "n": 223,
+   "median": 2029.4,
+   "p95": 2057.4,
+   "min": 2027.8,
+   "max": 2057.4,
+   "mean": 2036.7,
+   "first20_mean": 2028.8,
+   "last20_mean": 2057.3,
+   "delta_mb": 28.4
+  },
+  "worker_ws_mb": {
+   "n": 223,
+   "median": 1037.8,
+   "p95": 1044.6,
+   "min": 906.7,
+   "max": 1044.6,
+   "mean": 1011.02,
+   "first20_mean": 945.6,
+   "last20_mean": 1044.4,
+   "delta_mb": 98.9
+  },
+  "note": "app_ws/worker_ws include the running production service plus the isolated test instance; CPU total is whole-machine load."
+ },
+ "asr": [
+  {
+   "name": "baseline_old_auto_t4",
+   "model": "tiny",
+   "threads": 4,
+   "compute": "int8",
+   "lang": "auto",
+   "vad": true,
+   "nots": false,
+   "median_ms": 3778.7,
+   "max_ms": 4900.3,
+   "texts": {
+    "de1.wav": "Hey, wie geht es dir heute?",
+    "de2.wav": "Erzähl mir kurz, was du heute schönes erlebt hast.",
+    "de3.wav": "Was hältst du von einem entspannten Abend zu Hause?",
+    "de4.wav": "Kannst du mir ein paar Wörter auf Spanisch beibringen?",
+    "de5.wav": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+    "de6.wav": "Was kochst du heute Abend?",
+    "de7.wav": "Glaubst du, wir sollten morgen früh laufen gehen?",
+    "es1.wav": "Hola, qué tal tu día.",
+    "mic_hands_free.wav": "Was machst du heute noch?"
+   }
+  },
+  {
+   "name": "fixed_de_t4_oldopts",
+   "model": "tiny",
+   "threads": 4,
+   "compute": "int8",
+   "lang": "de",
+   "vad": true,
+   "nots": false,
+   "median_ms": 2097.6,
+   "max_ms": 3087.3,
+   "texts": {
+    "de1.wav": "Hey, wie geht es dir heute?",
+    "de2.wav": "Erzähl mir kurz, was du heute schönes erlebt hast.",
+    "de3.wav": "Was hältst du von einem entspannten Abend zu Hause?",
+    "de4.wav": "Kannst du mir ein paar Wörter auf Spanisch beibringen?",
+    "de5.wav": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+    "de6.wav": "Was kochst du heute Abend?",
+    "de7.wav": "Glaubst du, wir sollten morgen früh laufen gehen?",
+    "es1.wav": "Hola, geht es all du dir?",
+    "mic_hands_free.wav": "Was machst du heute noch?"
+   }
+  },
+  {
+   "name": "fixed_de_t4_newopts",
+   "model": "tiny",
+   "threads": 4,
+   "compute": "int8",
+   "lang": "de",
+   "vad": true,
+   "nots": true,
+   "median_ms": 2060.5,
+   "max_ms": 2962.4,
+   "texts": {
+    "de1.wav": "Hey, wie geht es dir heute?",
+    "de2.wav": "Erzähl mir kurz, was du heute schönes erlebt hast.",
+    "de3.wav": "Was hältst du von einem entspannten Abend zu Hause?",
+    "de4.wav": "Kannst du mir ein paar Wörter auf Spanisch beibringen?",
+    "de5.wav": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+    "de6.wav": "Was kochst du heute Abend?",
+    "de7.wav": "Glaubst du, wir sollten morgen früh laufen gehen.",
+    "es1.wav": "Hola, geht's all the way",
+    "mic_hands_free.wav": "Was machst du heute noch?"
+   }
+  },
+  {
+   "name": "fixed_de_t3_newopts",
+   "model": "tiny",
+   "threads": 3,
+   "compute": "int8",
+   "lang": "de",
+   "vad": true,
+   "nots": true,
+   "median_ms": 2338.8,
+   "max_ms": 3410.7,
+   "texts": {
+    "de1.wav": "Hey, wie geht es dir heute?",
+    "de2.wav": "Erzähl mir kurz, was du heute schönes erlebt hast.",
+    "de3.wav": "Was hältst du von einem entspannten Abend zu Hause?",
+    "de4.wav": "Kannst du mir ein paar Wörter auf Spanisch beibringen?",
+    "de5.wav": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+    "de6.wav": "Was kochst du heute Abend?",
+    "de7.wav": "Glaubst du, wir sollten morgen früh laufen gehen.",
+    "es1.wav": "Hola, geht's all the way",
+    "mic_hands_free.wav": "Was machst du heute noch?"
+   }
+  },
+  {
+   "name": "fixed_de_t4_novad_newopts",
+   "model": "tiny",
+   "threads": 4,
+   "compute": "int8",
+   "lang": "de",
+   "vad": false,
+   "nots": true,
+   "median_ms": 1985.0,
+   "max_ms": 5592.8,
+   "texts": {
+    "de1.wav": "Hey, wie geht es dir heute?",
+    "de2.wav": "Erzähl mir kurz, was du heute schönes erlebt hast.",
+    "de3.wav": "Was hältst du von einem entspannten Abend zu Hause?",
+    "de4.wav": "Kannst du mir ein paar Wörter auf Spanisch beibringen?",
+    "de5.wav": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+    "de6.wav": "Was kochst du heute Abend?",
+    "de7.wav": "Glaubst du, wir sollten morgen früh laufen gehen.",
+    "es1.wav": "Hola, geht's all the way",
+    "mic_hands_free.wav": "Wie geht es dir heute? Was machst du heute noch?"
+   }
+  },
+  {
+   "name": "fixed_es_t4_newopts",
+   "model": "tiny",
+   "threads": 4,
+   "compute": "int8",
+   "lang": "es",
+   "vad": true,
+   "nots": true,
+   "median_ms": 2035.9,
+   "max_ms": 3711.2,
+   "texts": {
+    "de1.wav": "¿Qué es esto?",
+    "de2.wav": "Ercele mi acords, ¿vás? ¿Dónde estás?",
+    "de3.wav": "¿Qué es el que te haces?",
+    "de4.wav": "¿Canstu Mir e-in parvete a Spanisch?",
+    "de5.wav": "¿Echate?",
+    "de6.wav": "¿Qué es un vascochist? Tú a mi te habens.",
+    "de7.wav": "¿Glaubstú? ¿Vier sollten Morgan fru laufen?",
+    "es1.wav": "Hola, qué tal tu día.",
+    "mic_hands_free.wav": "¿Qué es Mateo?"
+   }
+  }
+ ],
+ "visual_qa": {
+  "perspective": "relaxed",
+  "verdict": "freigabefähig / keine Blocker (mateo-visual Nachprüfung 16.12.2026)",
+  "artifacts": [
+   "tmp/new_pose/qa/relaxed_mouth_sheet.jpg",
+   "tmp/new_pose/qa/relaxed_fw_sheet.jpg",
+   "tmp/new_pose/qa/relaxed_eyes_sheet.jpg",
+   "tmp/new_pose/qa/relaxed_body_sheet.jpg"
+  ],
+  "fixes": "synthetisch geschlossenes M-Sprite in allen 12 Perspektiven-Atlanten (aus Innenlippen-Landmarks), diskreter Wechsel offen<->geschlossen, 22 ms offen->offen, kein Alpha-0-Wegblenden; F/W offen in F/W-Satz belegt"
+ },
+ "unit_tests": {
+  "command": "env -u VISIBLE_ENABLE_TAILSCALE VISIBLE_DATA=<fresh temp> .venv/bin/python -m unittest discover -s tests -p test_*.py",
+  "result": "49/49 grün"
+ },
+ "additional_measurements": {
+  "llm_candidates": {
+   "qwen2.5:1.5b-instruct-q8_0": {
+    "note": "chosen: best German/quality on SSE4.2; clean CPU 4.1-5.2 tok/s at app context"
+   },
+   "qwen2.5:1.5b-instruct-q4_K_M": {
+    "tok_s": 3.89,
+    "note": "slower on SSE4.2 due dequant"
+   },
+   "qwen2.5:3b-instruct-q4_K_M": {
+    "tok_s": 2.06,
+    "note": "too slow"
+   },
+   "qwen3.5:0.8b-q8_0": {
+    "tok_s": 10.21,
+    "note": "fast but unreliable German/emoji/nonsense, rejected"
+   },
+   "qwen3:0.6b-q8_0": {
+    "tok_s": 13.08,
+    "note": "fast but weak German/emoji/wrong language, rejected"
+   },
+   "LFM2-700M-Q8_0": {
+    "tok_s": 14.81,
+    "note": "fast but incoherent German/asterisks, rejected"
+   },
+   "gemma3:1b-it-q8_0": {
+    "tok_s": 8.33,
+    "note": "Spanish drift despite German input, rejected"
+   },
+   "llama3.2:1b-instruct-q8_0": {
+    "tok_s": 7.04,
+    "note": "German quality weak, rejected"
+   }
+  },
+  "igpu_vulkan": {
+   "enabled": "OLLAMA_IGPU_ENABLE=1",
+   "qwen2.5_1.5b_q8": {
+    "tok_s": 4.0,
+    "note": "slower than CPU 5.1-5.5; reverted"
+   }
+  },
+  "speculative_llama_cpp": {
+   "draft_qwen05_q4": {
+    "raw_tok_s": 3.77,
+    "note": "slower than Ollama CPU; discarded"
+   },
+   "draft_qwen05_q8": {
+    "raw_tok_s": 3.05,
+    "note": "slower; discarded"
+   },
+   "no_draft": {
+    "raw_tok_s": 3.84
+   }
+  },
+  "piper_solo": {
+   "threads_1": {
+    "de_long_ms": 2442,
+    "es_short_ms": 1062
+   },
+   "threads_2": {
+    "de_long_ms": 1362,
+    "es_short_ms": 600
+   },
+   "threads_3": {
+    "de_long_ms": 1128,
+    "es_short_ms": 446
+   },
+   "threads_4": {
+    "de_long_ms": 1027,
+    "es_short_ms": 423
+   }
+  },
+  "asr_before_after": {
+   "auto_old_options": {
+    "median_ms": 3778.7,
+    "max_ms": 4900.3
+   },
+   "fixed_de_old_options": {
+    "median_ms": 2097.6
+   },
+   "fixed_de_new_options": {
+    "median_ms": 2060.5,
+    "max_ms": 2962.4
+   },
+   "fixed_de_threads3": {
+    "median_ms": 2338.8,
+    "max_ms": 3410.7
+   },
+   "fixed_de_no_vad": {
+    "median_ms": 1985.0,
+    "max_ms": 5592.8
+   },
+   "fixed_es_new_options": {
+    "median_ms": 2035.9,
+    "max_ms": 3711.2
+   }
+  },
+  "prompt": {
+   "default_static_before_chars": 4224,
+   "compact_after_chars": 1671
+  },
+  "cache": {
+   "note": "Ollama prefix cache reuses system+history; per-turn suffix prefill ~25-45 tokens at ~100-110 ms/token on qwen2.5; history block reset at 2400 chars avoids huge tail re-prefill"
+  }
+ },
+ "notes": [
+  "All measurements on isolated instance (fresh VISIBLE_DATA) on the Windows production server; production data untouched.",
+  "Browser playback gaps measured from scheduled AudioBufferSourceNode start times; gaps >40 ms counted. Very short pacing/underrun pauses remain possible when the 1.5B CPU model generates a long 3-sentence answer slower than real-time speech; see gap_summary.",
+  "Real iPhone 13 device acceptance (PWA/microphone/echo/Tailscale) remains open.",
+  "Celeron SSE4.2 hardware limit: 1-2 s first audible not achievable with acceptable German/Spanish quality; best measured values documented. Small 1.5B model occasionally produces grammatical or content slips (e.g. odd word choices); these are model-quality limits, not playback faults.",
+  "Zwei unabhängige 30-Runden-Sessions (60 Runden gesamt) mit identischem Build/Setup; Session A und B sind einzeln in run_a/run_b dokumentiert. Die CPU/RAM-Zeitreihe (223 Proben, ~4-s-Raster) wurde während Session B aufgezeichnet; Session A hatte keine Ressourcenproben.",
+  "Der Ressourcen-Sampler zählt app.main (Produktion + Testinstanz), ollama.exe + llama-server.exe sowie Worker-Python (Produktion + Test); CPU gesamt und freier RAM sind Systemwerte. Der laufende Produktionsdienst war während der Messung im Leerlauf.",
+  "Get-Counter war in der nicht-interaktiven Windows-SSH-Sitzung nicht verfügbar (CounterApiError); der Sampler nutzt deshalb Win32_PerfFormattedData_PerfOS_Processor/CPU-Load und CIM-Prozessspeicher."
+ ],
+ "run_a": {
+  "summary": {
+   "turns": 30,
+   "failed": 0,
+   "first_chunk_arrival_ms": {
+    "n": 30,
+    "median": 9857.75,
+    "p95": 14170.7,
+    "min": 3514.4,
+    "max": 15759.8,
+    "mean": 9777.77
+   },
+   "first_audio_ms": {
+    "n": 30,
+    "median": 10867.05,
+    "p95": 15174.9,
+    "min": 4530.7,
+    "max": 16771.3,
+    "mean": 10788.2
+   },
+   "turn_done_latency_ms": {
+    "n": 30,
+    "median": 13986.5,
+    "p95": 23216,
+    "min": 4142,
+    "max": 23676,
+    "mean": 13363.83
+   },
+   "total_audio_s": {
+    "n": 30,
+    "median": 7.4,
+    "p95": 11.47,
+    "min": 1.89,
+    "max": 13.31,
+    "mean": 7.07
+   },
+   "gap_count_total": 12,
+   "gap_total_ms": 10967.8,
+   "gap_max_ms": 3552.5,
+   "turns_with_gaps": 8,
+   "rig_gap_total": 12,
+   "rig_gap_max_ms": 3552.5
+  },
+  "gap_summary": {
+   "gap_count_total": 12,
+   "turns_with_gaps": 8,
+   "gap_total_ms": 10967.8,
+   "gap_max_ms": 3552.5,
+   "gap_median_ms": 561.2,
+   "gaps": {
+    "n": 12,
+    "median": 561.2,
+    "p95": 2517.5,
+    "min": 67.6,
+    "max": 3552.5,
+    "mean": 913.98
+   },
+   "gaps_gt_1000ms": 4,
+   "gaps_gt_500ms": 7,
+   "rig_gap_count_total": 12,
+   "rig_gap_max_ms": 3552.5
+  }
+ },
+ "run_b": {
+  "summary": {
+   "turns": 30,
+   "failed": 0,
+   "first_chunk_arrival_ms": {
+    "n": 30,
+    "median": 9677.3,
+    "p95": 13737.4,
+    "min": 3384.1,
+    "max": 16444.5,
+    "mean": 9897.49
+   },
+   "first_audio_ms": {
+    "n": 30,
+    "median": 10686.3,
+    "p95": 14752.3,
+    "min": 4399.6,
+    "max": 17449.3,
+    "mean": 10909.41
+   },
+   "turn_done_latency_ms": {
+    "n": 30,
+    "median": 12986.5,
+    "p95": 22053,
+    "min": 5196,
+    "max": 22174,
+    "mean": 13522.77
+   },
+   "total_audio_s": {
+    "n": 30,
+    "median": 6.77,
+    "p95": 12.67,
+    "min": 1.99,
+    "max": 13.21,
+    "mean": 6.99
+   },
+   "gap_count_total": 16,
+   "gap_total_ms": 19328.0,
+   "gap_max_ms": 3401.6,
+   "turns_with_gaps": 11,
+   "rig_gap_total": 16,
+   "rig_gap_max_ms": 3401.6
+  },
+  "gap_summary": {
+   "gap_count_total": 16,
+   "turns_with_gaps": 11,
+   "gap_total_ms": 19328.0,
+   "gap_max_ms": 3401.6,
+   "gap_median_ms": 811.0,
+   "gaps": {
+    "n": 16,
+    "median": 811.05,
+    "p95": 2805.7,
+    "min": 215.8,
+    "max": 3401.6,
+    "mean": 1208.0
+   },
+   "gaps_gt_1000ms": 5,
+   "gaps_gt_500ms": 13,
+   "rig_gap_count_total": 16,
+   "rig_gap_max_ms": 3401.6
+  }
+ },
+ "acceptance_windows": {
+  "total_checks": 43,
+  "passed": 39,
+  "failed": 2,
+  "skipped": 2,
+  "note": "Windows-isolierte Abnahme auf C:\\Temp\\mateo_night_code (frischer Datenstand, Port 9553, VISIBLE_TTS_QWEN=0, Ollama-Template, HF_HOME, tiny Wake-Modell). Wake Word „Hola Mateo“, Spanisch-Lektion mit Piper es_ES, Spaced Repetition, Tools, Barge-in, Profile, Privatmodus u. a. bestanden. Fehlschläge: (1) Neustart-Helfer des Test-Harness nutzt Unix-ps/os.getpgid und ist auf Windows nicht ausführbar (2 abhängige Persistenz-Checks übersprungen); (2) im letzten Lauf hing ein Ollama-Request bei der Gedächtnisprüfung ~93 s (0/0); im vorherigen Lauf bestand dieselbe Prüfung mit marco=2/niels=1. Der reale Windows-Dienst-Neustart wurde separat per Restart-Computer verifiziert."
+ },
+ "production_rollout": {
+  "backup": "C:\\Temp\\backup-night-perf (+ backup-night-perf.zip)",
+  "files_zip_files": 67,
+  "config": {
+   "provider": "ollama",
+   "temperature": 0.35,
+   "max_tokens": 120,
+   "num_ctx": 2048,
+   "num_thread": 4,
+   "num_batch": 512,
+   "top_p": 0.85,
+   "top_k": 30,
+   "repeat_penalty": 1.12,
+   "prompt_compact": true,
+   "context_compact": true,
+   "keep_alive": "30m",
+   "timeout": 180,
+   "context_messages": 4,
+   "max_injected": 6,
+   "history_max_chars": 1400,
+   "VISIBLE_PIPER_THREADS": 2
+  },
+  "verification": "VisibleAI/OllamaMateo/Tailscale Running/Automatic; health ok after 6s; ?v=18/mateo-v18; relaxed atlas closed_mouth_warp; firewall test rule removed; production data untouched",
+  "reboot": "Restart-Computer -Force 04:15:14; boot 04:15:59; services/health/v18/closed-mouth/config/PIPER_THREADS verified after boot; firewall rules 0",
+  "post_reboot_isolated_smoke": {
+   "turns": 2,
+   "failed": 0,
+   "first_audio_ms": [
+    7629.7,
+    9469.4
+   ],
+   "gap_count_total": 0
+  }
+ }
+}

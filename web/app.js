@@ -161,6 +161,7 @@
     sessionState: 'idle',          // idle | thinking | speaking
     emotion: null,
     lesson: null, lessonTimer: 0,
+    asrLang: 'de', asrLangUntil: 0,
     wake: { enabled: false, words: ['Mateo'], active_window_s: 25, work_mode: false },
     turn: null,
     messages: [],
@@ -365,6 +366,13 @@
   var masterGain = null;
 
   function audioNow() { return audioCtx ? audioCtx.currentTime : 0; }
+  function audioOutputLatency() {
+    if (!audioCtx) return 0;
+    var lat = Number(audioCtx.outputLatency || 0) || Number(audioCtx.baseLatency || 0) || 0;
+    return Math.max(0, Math.min(0.25, isFinite(lat) ? lat : 0));
+  }
+  // Visual mouth/rig clock is compensated by the device output latency so lips align with audible sound.
+  function rigVisualNow() { return audioNow() - audioOutputLatency(); }
 
   function ensureAudioContext() {
     if (audioCtx) return audioCtx;
@@ -758,6 +766,7 @@
 
   function onLesson(msg) {
     State.lesson = msg && msg.item ? msg : null;
+    if (State.lesson) { State.asrLang = 'es'; State.asrLangUntil = nowMs() + 100000; }
     if (State.lessonTimer) { clearTimeout(State.lessonTimer); State.lessonTimer = 0; }
     if (State.lesson) {
       State.lessonTimer = setTimeout(function () { State.lesson = null; renderLesson(); }, 90000);
@@ -789,10 +798,13 @@
   var videoJobSeq = 0;
   // Client playback jitter buffer: collect a short cushion before starting so TTS streaming jitter / phrase
   // startup / network gaps do not reach the speakers; after a real underrun wait briefly and resume continuously.
-  var PLAY_START_CUSHION_S = 1.50;
-  var PLAY_HOLD_MAX_MS = 2000;
-  var PLAY_REBUFFER_CUSHION_S = 0.80;
-  var PLAY_REBUFFER_HOLD_MS = 1100;
+  // Adaptive playback jitter buffer: complete (non-streaming) sentence chunks start immediately because the
+  // chunk duration itself is the cushion; progressive streamed parts use a rate-based cushion derived from the
+  // observed producer speed (audio seconds received per wall second) instead of a fixed large delay.
+  var PLAY_START_CUSHION_S = 0.55;
+  var PLAY_HOLD_MAX_MS = 1400;
+  var PLAY_REBUFFER_CUSHION_S = 0.55;
+  var PLAY_REBUFFER_HOLD_MS = 600;
 
   function makeTurn(id) {
     var T = {
@@ -806,7 +818,8 @@
       videoJob: null, localScheduled: 0, checkTimer: 0, watchdog: 0,
       localQueue: [], localQueueDur: 0, localStarted: false, localHoldTimer: 0,
       localRebuffer: false, localRebufferStart: 0, localRebufferTimer: 0,
-      localCursor: 0, localFadeNext: false
+      localCursor: 0, localFadeNext: false, arrivalLog: [], localStreaming: null,
+      localChunksScheduled: 0, localPrevDur: 0, localPrevEndedSentence: false
     };
     return T;
   }
@@ -945,6 +958,7 @@
     if (!T) return;
     clearLocalTimers(T);
     T.localQueue = []; T.localQueueDur = 0; T.localStarted = false; T.localRebuffer = false; T.localFadeNext = false;
+    T.arrivalLog = []; T.localStreaming = null; T.localChunksScheduled = 0; T.localPrevDur = 0; T.localPrevEndedSentence = false;
   }
   function localAllReceived(T) {
     var expected = (T.expected == null) ? T.received : T.expected;
@@ -968,6 +982,9 @@
       if (!buffer) return null;
       if (State.turn !== T || T.epoch !== job.epoch || !audioCtx) return null;
       var dur = (buffer.duration && isFinite(buffer.duration)) ? buffer.duration : (Number(msg.duration) || 1);
+      if (T.localStreaming === null) T.localStreaming = !!msg.streaming;
+      T.arrivalLog.push({ t: nowMs() / 1000, d: dur });
+      if (T.arrivalLog.length > 10) T.arrivalLog.shift();
       T.localQueue.push({ buffer: buffer, msg: msg, dur: dur });
       T.localQueueDur += dur;
       pumpLocal(T);
@@ -996,7 +1013,7 @@
     T.sources.push(src);
     T.localScheduled++;
     if (!State.playback.startedAt) State.playback.startedAt = nowMs() + Math.max(0, startAt - audioCtx.currentTime) * 1000;
-    if (rig) rig.addTimeline(msg.timeline || null, startAt, dur, audioNow);
+    if (rig) rig.addTimeline(msg.timeline || null, startAt, dur, rigVisualNow);
     src.onended = function () {
       var idx = T.sources.indexOf(src);
       if (idx >= 0) T.sources.splice(idx, 1);
@@ -1012,16 +1029,41 @@
     try { src.start(startAt); } catch (e) { try { src.start(0); } catch (e2) { logErr('start source', e2); } }
   }
 
+  function localProducerRate(T) {
+    var log = T.arrivalLog || [];
+    if (log.length < 2) return null;
+    var first = log[0], last = log[log.length - 1];
+    var span = last.t - first.t;
+    if (span < 0.08) return null;
+    var audio = 0;
+    for (var i = 1; i < log.length; i++) audio += log[i].d;
+    // audio produced since the previous sample over the elapsed wall time
+    return audio / span;
+  }
+  function localStartDelay(T) {
+    // Pre-roll for complete Piper chunks absorbs the LLM/TTS cadence of the first following chunk so short
+    // answers do not underrun at the second chunk; later chunks use rate-based pacing below.
+    return T.localStreaming === false ? 1.0 : 0.06;
+  }
+  function localCushionNeeded(T) {
+    if (T.localStreaming === false) return 0.05; // complete sentence chunk: start immediately
+    var rate = localProducerRate(T);
+    if (rate == null) return PLAY_START_CUSHION_S;
+    if (rate >= 1.10) return PLAY_START_CUSHION_S;
+    // Slower producer: wait proportionally, capped so responsiveness is not sacrificed indefinitely.
+    return Math.max(PLAY_START_CUSHION_S, Math.min(1.8, PLAY_START_CUSHION_S + (1.10 - rate) * 1.25));
+  }
   function pumpLocal(T) {
     if (!T || State.turn !== T || !audioCtx) return;
     var ctxNow = audioCtx.currentTime;
     if (!T.localStarted) {
       if (!T.localQueue.length) return;
       // Start slightly delayed with a cushion; short answers still start as soon as everything has arrived.
-      if (T.localQueueDur >= PLAY_START_CUSHION_S || localAllReceived(T)) {
+      var startCushion = localCushionNeeded(T);
+      if (T.localQueueDur >= startCushion || localAllReceived(T)) {
         if (T.localHoldTimer) { clearTimeout(T.localHoldTimer); T.localHoldTimer = 0; }
         T.localStarted = true; T.localRebuffer = false;
-        T.localCursor = ctxNow + 0.06;
+        T.localCursor = ctxNow + localStartDelay(T);
         T.localFadeNext = false;
       } else {
         if (!T.localHoldTimer) {
@@ -1029,7 +1071,7 @@
             T.localHoldTimer = 0;
             if (State.turn !== T || T.localStarted || !T.localQueue.length) return;
             T.localStarted = true; T.localRebuffer = false;
-            T.localCursor = audioCtx.currentTime + 0.06;
+            T.localCursor = audioCtx.currentTime + localStartDelay(T);
             pumpLocal(T);
           }, PLAY_HOLD_MAX_MS);
         }
@@ -1048,7 +1090,8 @@
     }
     if (T.localRebuffer) {
       var waitedMs = (ctxNow - T.localRebufferStart) * 1000;
-      if (T.localQueueDur >= PLAY_REBUFFER_CUSHION_S || localAllReceived(T) || waitedMs >= PLAY_REBUFFER_HOLD_MS) {
+      var reCushion = Math.max(PLAY_REBUFFER_CUSHION_S, localCushionNeeded(T));
+      if (T.localQueueDur >= reCushion || localAllReceived(T) || waitedMs >= PLAY_REBUFFER_HOLD_MS) {
         T.localRebuffer = false;
         if (T.localRebufferTimer) { clearTimeout(T.localRebufferTimer); T.localRebufferTimer = 0; }
         T.localCursor = ctxNow + 0.06;
@@ -1060,8 +1103,23 @@
     while (T.localQueue.length && T.localCursor >= ctxNow + 0.012) {
       var item = T.localQueue.shift();
       T.localQueueDur = Math.max(0, T.localQueueDur - item.dur);
+      // Rate-aware pacing: when the producer (LLM+TTS) is slightly slower than real-time, spread the small
+      // deficit into a short natural break between sentence chunks instead of letting the buffer drain into a
+      // sudden multi-second underrun. Only applied when the lookahead buffer is low; fast producers stay gapless.
+      if (T.localStreaming === false && T.localChunksScheduled > 0 && !T.localFadeNext) {
+        var prodRate = localProducerRate(T);
+        if (prodRate && prodRate < 0.80 && prodRate > 0.35 && (T.localCursor - ctxNow) < 0.10) {
+          var paceCap = T.localPrevEndedSentence ? 0.15 : 0.08;
+          var paceExtra = T.localPrevDur * (1 / Math.max(0.5, prodRate) - 1);
+          paceExtra = Math.min(paceCap, Math.max(0, paceExtra));
+          if (paceExtra > 0.04) T.localCursor += paceExtra;
+        }
+      }
       scheduleLocalItem(T, item, T.localCursor);
       T.localCursor += item.dur;
+      T.localChunksScheduled++;
+      T.localPrevDur = item.dur;
+      T.localPrevEndedSentence = /[.!?…]["')\]]*$/.test(String((item.msg && item.msg.text) || '').trim());
     }
     T.lastEnd = T.localCursor;
     updateStageView();
@@ -1476,7 +1534,7 @@
     setAmbient(amb);
 
     if (rig) {
-      rig.setClock(audioCtx ? audioNow : null);
+      rig.setClock(audioCtx ? rigVisualNow : null);
       if (rigReady) {
         var persp = State.persp.current || 'face';
         rig.setDetail(persp === 'face' ? 1 : (LOW_POWER ? 0.72 : 0.9));
@@ -1775,7 +1833,7 @@
     var mode = m.captureMode;
     // Rolling ~0.9 s pre-roll ONLY while truly idle and listening, so VAD-triggered recordings include
     // the word onset without ever prepending Mateo's own TTS echo to a follow-up question.
-    if (!State.rec && State.voice.mode === 'active' && State.sessionState === 'idle' && !isTurnActive() && !assistantAudible() && !State.transcribing && !(State.playback.endedAt && (nowMs() - State.playback.endedAt) < 300)) {
+    if (!State.rec && State.voice.mode === 'active' && State.sessionState === 'idle' && !isTurnActive() && !assistantAudible() && !State.transcribing && !(State.playback.endedAt && (nowMs() - State.playback.endedAt) < 170)) {
       var pre = m.pre || (m.pre = []);
       pre.push(new Float32Array(input));
       m.preSamples = (m.preSamples || 0) + input.length;
@@ -1918,6 +1976,14 @@
     updateAll();
   }
 
+  function asrLanguageHint() {
+    // Fast fixed-language ASR saves ~2.4 s per turn vs Whisper auto-detection on the Celeron host.
+    // Default German; Spanish practice, Spanish lessons and the Spanish wake word switch to Spanish.
+    if (State.asrLangUntil && nowMs() < State.asrLangUntil && State.asrLang) return State.asrLang;
+    if (State.lesson && State.lesson.item) return 'es';
+    return 'de';
+  }
+
   function sendUtterance(blob) {
     if (!hasAuth()) return;
     if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo – bitte warte einen Moment.'); return; }
@@ -1926,7 +1992,8 @@
     updateAll();
     var fd = new FormData();
     fd.append('audio', blob, 'audio.wav');
-    fd.append('language', 'auto');
+    var asrHint = asrLanguageHint();
+    fd.append('language', asrHint);
     var ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var abortTimer = ac ? setTimeout(function () { try { ac.abort(); } catch (e) {} }, 25000) : 0;
     fetch('/api/transcribe', { method: 'POST', headers: authHeaders(), body: fd, signal: ac ? ac.signal : undefined, credentials: 'same-origin' })
@@ -1957,7 +2024,7 @@
   /* ---- VAD (AnalyserNode) ---- */
   function startVadPolling() {
     stopVadPolling();
-    State.vad.timer = setInterval(vadTick, 80);
+    State.vad.timer = setInterval(vadTick, 50);
   }
   function stopVadPolling() { if (State.vad.timer) { clearInterval(State.vad.timer); State.vad.timer = 0; } }
 
@@ -2019,7 +2086,7 @@
           if (!State.vad.silenceSince) State.vad.silenceSince = now;
           else {
             // Adaptive End-of-Speech: very quiet tail ends the turn faster, noisy rooms get more patience
-            var needMs = (rms < th * 0.45) ? 480 : 640;
+            var needMs = (rms < th * 0.45) ? 380 : 500;
             if (now - State.vad.silenceSince >= needMs) { stopRecording(true); }
           }
         } else {
@@ -2040,22 +2107,22 @@
       State.vad.speechSince = 0;
       if (!settings.bargeIn) { State.vad.bargeSince = 0; return; }
       var pStart = State.playback.startedAt || 0;
-      if (!pStart || (now - pStart) < 280) { State.vad.bargeSince = 0; return; }
+      if (!pStart || (now - pStart) < 220) { State.vad.bargeSince = 0; return; }
       var bth = Math.max(th * 2.0, 0.055);
       if (rms > bth) {
         if (!State.vad.bargeSince) State.vad.bargeSince = now;
-        else if (now - State.vad.bargeSince >= 260) { State.vad.bargeSince = 0; triggerBargeIn(); }
+        else if (now - State.vad.bargeSince >= 200) { State.vad.bargeSince = 0; triggerBargeIn(); }
       } else State.vad.bargeSince = 0;
       return;
     }
     State.vad.bargeSince = 0;
     if (sessionBusy()) { State.vad.speechSince = 0; return; }
     // Nachhall-Schutz: direkt nach dem Ende der Wiedergabe nicht sofort neu aufnehmen
-    if (State.playback.endedAt && (now - State.playback.endedAt) < 300) { State.vad.speechSince = 0; return; }
+    if (State.playback.endedAt && (now - State.playback.endedAt) < 170) { State.vad.speechSince = 0; return; }
     adaptNoiseFloor(rms);
     if (rms > th) {
       if (!State.vad.speechSince) State.vad.speechSince = now;
-      else if (now - State.vad.speechSince >= 250) {
+      else if (now - State.vad.speechSince >= 160) {
         State.vad.speechSince = 0;
         startRecording('auto', 'vad');
       }
@@ -2227,6 +2294,9 @@
 
   function onWakeDetected(msg) {
     if (State.voice.mode === 'work') return; // im Arbeitsmodus wird nicht passiv gestreamt
+    var wakeHeard = String((msg && (msg.heard || msg.word)) || '').toLowerCase();
+    if (wakeHeard.indexOf('hola') >= 0) { State.asrLang = 'es'; State.asrLangUntil = nowMs() + 120000; }
+    else if (wakeHeard) { State.asrLang = 'de'; State.asrLangUntil = 0; }
     // Sofortige visuelle Reaktion
     triggerWakeAnimation();
     if (rig) rig.wakeReaction();
@@ -3093,6 +3163,7 @@
     if (State.rec) stopRecording(false);
     if (State.turn && State.turn.active) stopPlaybackLocal();
     State.sessionState = 'thinking';
+    State.asrLang = 'es'; State.asrLangUntil = nowMs() + 120000;
     sockSend({ type: 'spanish_practice', persp: State.persp.current || 'face' });
     enterActiveForUser('spanish');
     updateAll();

@@ -129,7 +129,7 @@ class ASRService:
                     raise RuntimeError(res["error"])
                 self.last_elapsed = res.get("elapsed")
                 self.error = None
-                return {"text": (res.get("text") or "").strip(), "elapsed": res.get("elapsed") or round(time.perf_counter() - t0, 3)}
+                return {"text": (res.get("text") or "").strip(), "language": res.get("language") or "", "elapsed": res.get("elapsed") or round(time.perf_counter() - t0, 3)}
             except Exception as exc:
                 self.error = str(exc)
                 raise

@@ -13,8 +13,50 @@ import wave
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 
+def _load_voice(path: str, use_cuda: bool):
+    from piper import PiperVoice, PiperConfig
+    if use_cuda:
+        return PiperVoice.load(path, use_cuda=True)
+    import json
+    import onnxruntime as ort
+    cfg_path = path + ".json"
+    with open(cfg_path, "r", encoding="utf-8") as f:
+        cfg_dict = json.load(f)
+    try:
+        from piper_tts.voice import ESPEAK_DATA_DIR
+    except Exception:
+        from piper.voice import ESPEAK_DATA_DIR
+    so = ort.SessionOptions()
+    so.intra_op_num_threads = max(1, int(os.environ.get("VISIBLE_PIPER_THREADS", "4") or "4"))
+    so.inter_op_num_threads = 1
+    so.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+    so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+    # Avoid busy-waiting ORT worker threads that starve the concurrent Ollama LLM threads on the 4-core Celeron.
+    try:
+        so.add_session_config_entry("session.intra_op.allow_spinning", "0")
+        so.add_session_config_entry("session.inter_op.allow_spinning", "0")
+    except Exception:
+        pass
+    sess = ort.InferenceSession(path, sess_options=so, providers=["CPUExecutionProvider"])
+    return PiperVoice(config=PiperConfig.from_dict(cfg_dict), session=sess,
+                      espeak_data_dir=ESPEAK_DATA_DIR, download_dir=".")
+
+
 def main() -> None:
     from piper import PiperVoice, SynthesisConfig
+    from pathlib import Path
+    if os.name == "nt":
+        try:
+            import ctypes
+            # Give short Piper syntheses HIGH priority over the continuous Ollama generation so audio
+            # chunks are ready in time instead of starving and causing multi-second playback gaps.
+            k32 = ctypes.windll.kernel32
+            k32.GetCurrentProcess.restype = ctypes.c_void_p
+            k32.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+            k32.SetPriorityClass.restype = ctypes.c_int
+            k32.SetPriorityClass(k32.GetCurrentProcess(), 0x00000080)
+        except Exception:
+            pass
 
     voices: dict[str, PiperVoice] = {}
     use_cuda = os.environ.get("VISIBLE_PIPER_CUDA", "0") == "1"
@@ -33,7 +75,7 @@ def main() -> None:
             model_path = req["model"]
             if model_path not in voices:
                 with contextlib.redirect_stdout(sys.stderr):
-                    voices[model_path] = PiperVoice.load(model_path, use_cuda=use_cuda)
+                    voices[model_path] = _load_voice(model_path, use_cuda)
             voice = voices[model_path]
             cfg = SynthesisConfig(
                 length_scale=float(req.get("length_scale") or 1.0),

@@ -53,6 +53,21 @@ class LLMClient:
     def _is_local(self, base_url: str) -> bool:
         return any(x in base_url for x in ("127.0.0.1", "localhost", "::1"))
 
+    def _is_ollama(self, cfg: dict) -> bool:
+        return str(cfg.get("provider") or "").lower() == "ollama"
+
+    def _ollama_root(self, cfg: dict) -> str:
+        base = self._base(cfg)
+        return base[:-3] if base.endswith("/v1") else base
+
+    def _ollama_options(self, cfg: dict, temperature: float, max_tokens: int) -> dict:
+        opts = {"temperature": float(temperature), "num_predict": int(max_tokens)}
+        for key in ("num_ctx", "num_thread", "num_batch", "top_p", "top_k", "repeat_penalty", "repeat_last_n", "seed"):
+            val = cfg.get(key)
+            if val is not None:
+                opts[key] = val
+        return opts
+
     def ensure_state(self) -> dict:
         return dict(self._ensure_state)
 
@@ -150,19 +165,39 @@ class LLMClient:
         system_prompt = system_prompt or ""
         t0 = time.perf_counter()
         try:
-            payload = {
-                "model": cfg["model"],
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": "Hallo."},
-                ],
-                "max_tokens": 1,
-                "temperature": 0.0,
-                "stream": False,
-            }
+            if self._is_ollama(cfg):
+                payload = {
+                    "model": cfg["model"],
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": "Hallo."},
+                    ],
+                    "stream": False,
+                    "think": bool(cfg.get("think", False)),
+                    "options": {**self._ollama_options(cfg, 0.0, 1)},
+                }
+                if cfg.get("keep_alive") is not None:
+                    payload["keep_alive"] = cfg.get("keep_alive")
+                url = f"{self._ollama_root(cfg)}/api/chat"
+            else:
+                payload = {
+                    "model": cfg["model"],
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": "Hallo."},
+                    ],
+                    "max_tokens": 1,
+                    "temperature": 0.0,
+                    "stream": False,
+                }
+                url = f"{base}/chat/completions"
             async with httpx.AsyncClient(timeout=httpx.Timeout(connect=3.0, read=timeout, write=8.0, pool=2.0)) as client:
-                r = await client.post(f"{base}/chat/completions", headers=self._headers(cfg), json=payload)
+                r = await client.post(url, headers=self._headers(cfg), json=payload)
                 r.raise_for_status()
+                if self._is_ollama(cfg):
+                    data = r.json()
+                    if data.get("error"):
+                        raise RuntimeError(str(data.get("error")))
             self._primed_prompt = system_prompt
             self._primed_at = time.time()
             return round(time.perf_counter() - t0, 3)
@@ -269,16 +304,19 @@ class LLMClient:
         base = self._base(cfg)
         if not self._is_local(base) and not cfg.get("external_consent"):
             raise LLMError("Externe KI-Endpunkte sind deaktiviert, bis die ausdrückliche Freigabe im Adminbereich erteilt wurde.")
+        eff_temp = float(cfg.get("temperature", 0.7) if temperature is None else temperature)
+        eff_max = int(cfg.get("max_tokens", 160) if max_tokens is None else max_tokens)
+        native_ollama = self._is_ollama(cfg)
         payload = {
             "model": cfg["model"],
             "messages": messages,
-            "temperature": float(cfg.get("temperature", 0.7) if temperature is None else temperature),
-            "max_tokens": int(cfg.get("max_tokens", 260) if max_tokens is None else max_tokens),
+            "temperature": eff_temp,
+            "max_tokens": eff_max,
             "stream": True,
         }
-        if cfg.get("presence_penalty"):
+        if cfg.get("presence_penalty") and not native_ollama:
             payload["presence_penalty"] = float(cfg["presence_penalty"])
-        if cfg.get("frequency_penalty"):
+        if cfg.get("frequency_penalty") and not native_ollama:
             payload["frequency_penalty"] = float(cfg["frequency_penalty"])
         timeout = float(cfg.get("timeout", 90))
         to = httpx.Timeout(connect=5.0, read=timeout, write=15.0, pool=5.0)
@@ -291,6 +329,45 @@ class LLMClient:
         self._inflight = getattr(self, "_inflight", 0) + 1
         try:
             async with httpx.AsyncClient(timeout=to) as client:
+                if native_ollama:
+                    np_payload = {
+                        "model": cfg["model"],
+                        "messages": messages,
+                        "stream": True,
+                        "think": bool(cfg.get("think", False)),
+                        "options": self._ollama_options(cfg, eff_temp, eff_max),
+                    }
+                    if cfg.get("keep_alive") is not None:
+                        np_payload["keep_alive"] = cfg.get("keep_alive")
+                    async with client.stream("POST", f"{self._ollama_root(cfg)}/api/chat", headers=self._headers(cfg), json=np_payload) as r:
+                        if _dbg:
+                            import logging as _logging
+                            _logging.getLogger("visible.llm").info("LLMDBG headers at %.2fs status=%s", time.perf_counter() - _t0, r.status_code)
+                        if r.status_code >= 400:
+                            body = (await r.aread()).decode("utf-8", "ignore")[:600]
+                            raise LLMError(f"LLM HTTP {r.status_code}: {body}")
+                        _first = True
+                        async for line in r.aiter_lines():
+                            if not line:
+                                continue
+                            try:
+                                obj = json.loads(line)
+                            except Exception:
+                                continue
+                            if obj.get("error"):
+                                raise LLMError(f"LLM: {obj.get('error')}")
+                            msg = obj.get("message") or {}
+                            text = msg.get("content")
+                            if text:
+                                if _dbg and _first:
+                                    import logging as _logging
+                                    _logging.getLogger("visible.llm").info("LLMDBG first_delta at %.2fs", time.perf_counter() - _t0)
+                                _first = False
+                                self._seen_ok = True
+                                yield text
+                            if obj.get("done"):
+                                break
+                    return
                 async with client.stream("POST", f"{base}/chat/completions", headers=self._headers(cfg), json=payload) as r:
                     if _dbg:
                         import logging as _logging
@@ -358,11 +435,27 @@ class LLMClient:
         await self._cancel_keep_warm()
         cfg = {**self._llm_cfg(), **(cfg_override or {})}
         base = self._base(cfg)
+        to = httpx.Timeout(connect=5.0, read=timeout or 45.0, write=15.0, pool=5.0)
+        if self._is_ollama(cfg):
+            payload = {
+                "model": cfg["model"], "messages": messages, "stream": False,
+                "think": bool(cfg.get("think", False)),
+                "options": self._ollama_options(cfg, temperature, max_tokens),
+            }
+            if cfg.get("keep_alive") is not None:
+                payload["keep_alive"] = cfg.get("keep_alive")
+            async with httpx.AsyncClient(timeout=to) as client:
+                r = await client.post(f"{self._ollama_root(cfg)}/api/chat", headers=self._headers(cfg), json=payload)
+                if r.status_code >= 400:
+                    raise LLMError(f"LLM HTTP {r.status_code}: {r.text[:400]}")
+                data = r.json()
+                if data.get("error"):
+                    raise LLMError(f"LLM: {data.get('error')}")
+                return (data.get("message") or {}).get("content") or ""
         payload = {
             "model": cfg["model"], "messages": messages,
             "temperature": temperature, "max_tokens": max_tokens, "stream": False,
         }
-        to = httpx.Timeout(connect=5.0, read=timeout or 45.0, write=15.0, pool=5.0)
         async with httpx.AsyncClient(timeout=to) as client:
             r = await client.post(f"{base}/chat/completions", headers=self._headers(cfg), json=payload)
             if r.status_code >= 400:

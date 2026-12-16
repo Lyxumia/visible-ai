@@ -32,6 +32,17 @@
   var SPRING_K = 42.0;          // rad/s -> ruhige, Settling ~0.6 s
   var SPRING_ZETA = 0.92;       // leicht überdämpft, kein Überschwingen
   var SCALE_SPRING_K = 26.0;
+  // Mund-/Blend-Parameter (benannte Konstanten statt Magics):
+  // nur M ist eine geschlossene Mundform; F und W sind geöffnete Sprites.
+  var VIS_CLOSED = { M: 1 };
+  var VIS_OPEN_BLEND_S = 0.022;  // offen->offen-Überblendung (vorher 0.044)
+  var VIS_ONSET_PIN_S = 0.020;   // Wortanfang weich aus der Basisläche (vorher 0.032)
+  var VIS_FADEOUT_S = 0.035;     // Wortende-Fadeout auf Basisläche (vorher 0.060)
+  var VIS_GAP_FADE_S = 0.100;    // Wortlücke > 100 ms gilt als echte Pause
+  var VIS_QUIET_AMP = 0.08;      // Amplitude darunter: Mund schließen
+  var VIS_MICRO_S = 0.030;       // Mikrosegment-Schwelle (28–32 ms)
+  var MAX_SEGMENTS = 64;         // großzügiges Timeline-Cap (prune räumt Vergangenes ab)
+  var LEAD_FALLBACK_S = 0.022;   // Render-Lead ohne explizites lead_ms
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function rand(a, b) { return a + Math.random() * (b - a); }
@@ -54,14 +65,23 @@
     });
   }
 
-  /** Asymmetrischer Blink: zügiges Schließen (30 %), kurzes Halten, etwas langsameres Öffnen. */
+  /** Asymmetrischer Blink: zügiges Schließen (30 %), kurzes Halten, etwas langsameres Öffnen.
+   *  Das vollständig geschlossene Plateau ist mindestens 60 ms lang, damit auch bei
+   *  30/22 fps (33/45 ms Frameabstand) zuverlässig ein geschlossener Frame entsteht und
+   *  Blickwechsel hinter den Lidern verborgen bleiben. */
   function blinkPulse(t, start, dur) {
     if (!dur || t < start || t > start + dur) return 0;
-    var p = (t - start) / dur;
-    if (p < 0.30) return smooth(p / 0.30);
-    // Mehrere Bildframes geschlossen: Blickwechsel bleiben hinter den Lidern verborgen.
-    if (p < 0.62) return 1;
-    return 1 - smooth((p - 0.62) / 0.38);
+    var el = t - start;
+    var plateauS = Math.max(0.060, dur * 0.32);
+    var remain = dur - plateauS;
+    if (remain <= 0) return 1;
+    var closeS = remain * 0.44;   // ~30 % der Gesamtdauer, anteilig auf Schließen
+    var openS = remain - closeS;
+    if (el < closeS) return smooth(el / closeS);
+    if (el < closeS + plateauS) return 1;
+    var o = (el - closeS - plateauS) / openS;
+    if (o >= 1) return 0;
+    return 1 - smooth(o);
   }
 
   // Augen-Sprites sind Fotos, keine Blendshapes. Ein Alpha-Übergang zeigt
@@ -135,6 +155,11 @@
     this.paused = false;
     this.raf = 0;
     this.lastPerf = 0;
+    this._drawAcc = 0;         // Zeitakkumulator für die fps-Drossel
+    this._drawCount = 0;       // Gesamtzahl gezeichneter Frames (Debug)
+    this._fpsCount = 0;        // Frames im aktuellen 1-s-Fenster
+    this._fpsWindowStart = 0;  // Startzeit des aktuellen 1-s-Fensters
+    this._effectiveFps = 0;    // geglättete tatsächliche Draw-Rate
     this._boundTick = this._tick.bind(this);
 
     this.resetTimers(perfNow());
@@ -320,6 +345,10 @@
     if (this.canvas.width !== w) this.canvas.width = w;
     if (this.canvas.height !== h) this.canvas.height = h;
     this.ctxScale = w / this.srcW;
+    // Bildglättung nur bei Bedarf setzen (Canvas-Resize setzt den Kontextzustand zurück),
+    // nicht in jedem Frame – spart einen teuren Property-Write pro Draw.
+    this.ctx.imageSmoothingEnabled = true;
+    try { this.ctx.imageSmoothingQuality = 'high'; } catch (e) {}
   };
 
   /* ------------------------------------------------------------------ Audio-Clock & Timelines */
@@ -334,7 +363,9 @@
     var vis = (timeline.visemes && timeline.visemes.length) ? timeline.visemes : [];
     var amp = (timeline.amp && timeline.amp.length) ? timeline.amp : null;
     var dur = Number(duration) || Number(timeline.duration) || 0;
-    return { start: start, end: start + dur, duration: dur, visemes: vis, amp: amp };
+    var leadMs = Number(timeline.lead_ms);
+    var lead = isFinite(leadMs) ? leadMs / 1000 : null;
+    return { start: start, end: start + dur, duration: dur, visemes: vis, amp: amp, lead: lead };
   }
 
   AvatarRig.prototype.prune = function () {
@@ -354,7 +385,9 @@
     }
     this.segments.push(seg);
     this.segments.sort(function (a, b) { return a.start - b.start; });
-    if (this.segments.length > 6) this.segments = this.segments.slice(this.segments.length - 6);
+    // Frühe Chunks nicht verwerfen: prune() räumt bereits vergangene Segmente ab,
+    // der Cap ist nur eine Sicherheitsgrenze und muss 8–10 aktive Timelines vollständig abdecken.
+    if (this.segments.length > MAX_SEGMENTS) this.segments = this.segments.slice(this.segments.length - MAX_SEGMENTS);
   };
 
   /** Einzel-Timeline setzen (ersetzt alle bisherigen). */
@@ -436,6 +469,7 @@
     this.active = on;
     if (on) {
       this.lastPerf = perfNow();
+      this.resetIdleTimersIfStale();
       this.kick();
     } else if (this.raf) {
       if (global.cancelAnimationFrame) global.cancelAnimationFrame(this.raf);
@@ -486,12 +520,26 @@
     var dt = clamp(t - (this.lastPerf || t), 0, 0.1);
     this.lastPerf = t;
     this.prune();
-    // fps-Drossel: 60 fps nur mit aktiven Timelines, sonst 30 (lowPower 22)
+    // fps-Drossel über einen Zeitakkumulator: der rAF-Abstand darf nicht selbst die
+    // Draw-Rate bestimmen, sonst zeichnet der Idle-Modus auf 60-Hz-Panels nie und auf
+    // 120/144 Hz auch beim Sprechen fast nie. Ziel: 60 fps busy / 30 idle / 22 lowPower.
     var busy = this.segments.length > 0;
     var fps = busy ? 60 : (this.lowPower ? 22 : 30);
-    if (dt >= (1 / fps) - 0.0025) {
-      this.drawFrame(t, dt, true);
-      this.lastPerf = t;
+    var interval = 1 / fps;
+    this._drawAcc += dt;
+    if (this._drawAcc >= interval - 0.0025) {
+      var drawDt = clamp(this._drawAcc, 0, 0.1);
+      this._drawAcc = 0;
+      this.drawFrame(t, drawDt, true);
+      this._drawCount++;
+      this._fpsCount++;
+      if (!this._fpsWindowStart) this._fpsWindowStart = t;
+      var win = t - this._fpsWindowStart;
+      if (win >= 1.0) {
+        this._effectiveFps = this._fpsCount / win;
+        this._fpsCount = 0;
+        this._fpsWindowStart = t;
+      }
     }
     this.raf = global.requestAnimationFrame(this._boundTick);
   };
@@ -531,28 +579,30 @@
     var speaking = !!seg && tl >= -0.02 && tl <= seg.duration + 0.03;
 
     // Sprach-Envelope früh lesen: steuert Lippenspannung, Mimik und Bewegung natürlicher.
+    // Der Zeitindex wird exakt aus der tatsächlichen Amplituden-Länge abgeleitet (kein festes *50).
     var ampEarly = 0;
     if (seg) {
       if (seg.amp && seg.amp.length) {
-        var fe = clamp(tl, 0, seg.duration) * 50;
-        var ae = Math.floor(fe);
-        if (ae < seg.amp.length) {
+        var ampT = clamp(tl, 0, seg.duration) * seg.amp.length / Math.max(0.000001, seg.duration);
+        var ae = Math.floor(ampT);
+        if (ae >= 0 && ae < seg.amp.length) {
           var avE = seg.amp[ae] || 0, bvE = seg.amp[Math.min(seg.amp.length - 1, ae + 1)] || 0;
-          ampEarly = clamp(avE + (bvE - avE) * (fe - ae), 0, 1);
+          ampEarly = clamp(avE + (bvE - avE) * (ampT - ae), 0, 1);
         }
       } else if (seg.visemes.length) {
         ampEarly = 0.55;
       }
     }
 
-    // Mundanimation: hoechstens zwei Ebenen und nie zwei OFFENE Zaehne-/Lippenkonturen gegenueber einer
-    // geschlossenen Form. Geschlossene Viseme (M/F/W) wechseln diskret (wie ein natuerlicher Plosiv); offene
-    // Viseme blenden kurz (44 ms, ca. 1-3 Frames bei 60 fps) ueber die noch deckende vorherige Mundform, damit
-    // grosse Oeffnungsspruenge weich wirken, ohne Zaehne gegen Lippen durchscheinen zu lassen. Mikro-Segmente
-    // (< 38 ms) werden in die vorherige Form integriert; Wortanfang/-ende blenden nur gegen die Basislaeche.
-    var VIS_CLOSED = { M: 1, F: 1, W: 1 };
-    var VIS_OPEN_BLEND_S = 0.044;
-    var vtl = Math.min(tl + 0.022, Math.max(0, seg ? seg.duration - 0.000001 : 0));
+    // Mundanimation: höchstens zwei Ebenen und nie eine OFFENE Zahn-/Lippenkontur gegenüber einer
+    // geschlossenen Form. Nur M ist eine geschlossene Mundform; F und W sind geöffnete Sprites und blenden
+    // deshalb wie die übrigen offenen Viseme. Offene Viseme blenden kurz über die noch deckende vorherige
+    // Mundform, damit große Öffnungssprünge weich wirken, ohne Zähne gegen Lippen durchscheinen zu lassen.
+    // Mikro-Segmente (unter ~30 ms) werden in die vorherige Form integriert, ein geschlossenes M aber nie
+    // verworfen. Wortlücken blenden nur bei echter Pause (leise Amplitude oder Lücke > 100 ms) auf die
+    // Basisläche zurück; sonst wird direkt überblendet.
+    var leadS = (seg && typeof seg.lead === 'number') ? seg.lead : LEAD_FALLBACK_S;
+    var vtl = Math.min(tl + leadS, Math.max(0, seg ? seg.duration - 0.000001 : 0));
     var layers = [];
     if (seg && seg.visemes.length && tl >= -0.025 && vtl <= seg.duration + 0.14) {
       var list = seg.visemes;
@@ -562,57 +612,73 @@
         if (!has(this.sprites, rv.v)) continue;
         var r0 = rv.t0, r1 = rv.t1;
         if (r1 <= r0) continue;
-        if ((r1 - r0) < 0.038 && runs.length && runs[runs.length - 1].v !== rv.v && Math.abs(r0 - runs[runs.length - 1].t1) < 0.012) {
+        if ((r1 - r0) < VIS_MICRO_S && runs.length && runs[runs.length - 1].v !== rv.v &&
+            Math.abs(r0 - runs[runs.length - 1].t1) < 0.012 && !VIS_CLOSED[rv.v]) {
           runs[runs.length - 1].t1 = r1;
         } else {
           runs.push({ v: rv.v, t0: r0, t1: r1 });
         }
       }
-      var curRun = null, prevRun = null;
+      var curRun = null, prevRun = null, nextRun = null;
       for (var k = 0; k < runs.length; k++) {
         var r = runs[k];
-        if (vtl >= r.t0 && vtl < r.t1) { curRun = r; break; }
+        if (vtl >= r.t0 && vtl < r.t1) { curRun = r; nextRun = runs[k + 1] || null; break; }
         if (r.t1 <= vtl) prevRun = r;
+      }
+      if (!curRun) {
+        for (var k2 = 0; k2 < runs.length; k2++) {
+          if (runs[k2].t0 > vtl) { nextRun = runs[k2]; break; }
+        }
       }
       var transPrev = prevRun;
       if (curRun && !transPrev && prevSeg && curRun === runs[0] && curRun.t0 < 0.02) {
-        // Direkt anschliessender Streaming-Teil: Mund spricht aus der letzten Mundform des Vorteils weiter.
+        // Direkt anschließender Streaming-Teil: Mund spricht aus der letzten Mundform des Vorteils weiter.
         var pl = prevSeg.visemes;
         for (var pi = pl.length - 1; pi >= 0; pi--) {
           if (has(this.sprites, pl[pi].v)) { transPrev = { v: pl[pi].v, t0: pl[pi].t0, t1: 0 }; break; }
         }
       }
       if (curRun) {
-        var alpha = 1;
-        if (!transPrev || (curRun.t0 - transPrev.t1) > 0.012) {
-          var pin = clamp((vtl - curRun.t0) / 0.032, 0, 1);
-          alpha = pin * pin * (3 - 2 * pin);
-        }
-        if (alpha > 0.004) {
-          var contiguous = !!transPrev && transPrev.v !== curRun.v && (curRun.t0 - transPrev.t1) <= 0.012;
-          var openPair = contiguous && !VIS_CLOSED[transPrev.v] && !VIS_CLOSED[curRun.v] && alpha >= 0.999;
-          if (openPair) {
-            var pOpen = clamp((vtl - curRun.t0) / VIS_OPEN_BLEND_S, 0, 1);
-            var psm = pOpen * pOpen * (3 - 2 * pOpen);
-            if (psm < 0.985) {
-              layers.push({ name: transPrev.v, w: 1, alpha: 1 });
-              layers.push({ name: curRun.v, w: psm, alpha: psm });
-            } else {
-              layers.push({ name: curRun.v, w: 1, alpha: 1 });
-            }
+        var gapToPrev = transPrev ? (curRun.t0 - transPrev.t1) : Infinity;
+        var contiguous = !!transPrev && transPrev.v !== curRun.v && gapToPrev <= 0.012;
+        var openPair = contiguous && !VIS_CLOSED[transPrev.v] && !VIS_CLOSED[curRun.v];
+        // Offen->offen blendet kurz über (22 ms). Geschlossenes M und offene Formen wechseln dagegen
+        // diskret als einzelnes opakes Sprite, damit nie Zähne und Lippen doppelt überlagert werden.
+        if (openPair) {
+          var pOpen = clamp((vtl - curRun.t0) / VIS_OPEN_BLEND_S, 0, 1);
+          var psm = pOpen * pOpen * (3 - 2 * pOpen);
+          if (psm < 0.985) {
+            layers.push({ name: transPrev.v, w: 1, alpha: 1 });
+            layers.push({ name: curRun.v, w: psm, alpha: psm });
           } else {
-            layers.push({ name: curRun.v, w: alpha, alpha: alpha });
+            layers.push({ name: curRun.v, w: 1, alpha: 1 });
           }
+        } else {
+          layers.push({ name: curRun.v, w: 1, alpha: 1 });
         }
       } else if (prevRun) {
         var gap = vtl - prevRun.t1;
-        if (gap >= 0 && gap < 0.060) {
-          var q = gap / 0.060;
-          var outA = 1 - q * q * (3 - 2 * q);
-          if (outA > 0.02) layers.push({ name: prevRun.v, w: outA, alpha: outA });
+        var gapToNext = nextRun ? (nextRun.t0 - prevRun.t1) : Infinity;
+        if (gapToNext > VIS_GAP_FADE_S) {
+          if (nextRun) {
+            // Pause innerhalb des Satzes: Lippen natürlich schließen (echtes M-Sprite) statt auf das
+            // zahnzeigende Idle-Lächeln zu fallen.
+            layers.push({ name: 'M', w: 1, alpha: 1 });
+          } else if (gap >= 0 && gap < VIS_FADEOUT_S) {
+            // Ende des Segments: auf die Basisläche ausblenden.
+            var q = gap / VIS_FADEOUT_S;
+            var outA = 1 - q * q * (3 - 2 * q);
+            if (outA > 0.02) layers.push({ name: prevRun.v, w: outA, alpha: outA });
+          }
+        } else {
+          // Kurze Wortlücke ohne echte Pause: Mundform halten, nächster Visem wird direkt überblendet.
+          layers.push({ name: prevRun.v, w: 1, alpha: 1 });
         }
       }
     }
+    // Kein amplitudengesteuertes Wegblenden der Mundform: leise Konsonanten (S, F, Ch) und kurze
+    // Verschlusslaute würden sonst die zahnzeigende Basisläche durchblitzen lassen. Geschlossen wird
+    // ausschließlich über das echte M-Sprite (Bilabale und Pausen), offen über die Visem-Sprites.
     this.layers = layers;
 
     // ---- 4. Emotion-Motion glätten
@@ -689,7 +755,9 @@
     }
     var speakEnv = clamp(this.emphasis.env, 0, 1);
     var browTarget = browA * (0.30 + 0.26 * smileAmt);
-    if (speaking) browTarget = Math.max(browTarget, clamp(0.10 + 0.44 * speakEnv * (0.55 + 0.45 * smileAmt), 0, 0.78));
+    // Beim Sprechen die Brauen nicht dauerhaft amplitudengeführt teiltransparent überblenden
+    // (vermeidet „Doppelbrauen“/Dauerheben) – stattdessen seltene kurze Akzent-/Phrasenstartpulse.
+    if (speaking) browTarget = Math.max(browTarget, clamp(0.10 + 0.44 * this.emphasis.pulse * (0.55 + 0.45 * smileAmt), 0, 0.78));
     if (activity === 'thinking') browTarget = Math.max(browTarget, 0.27 + 0.08 * Math.sin(t * 1.1));
     else if (activity === 'listening') browTarget = Math.max(browTarget, 0.10);
     if (reactEnv > 0.001) browTarget = Math.max(browTarget, 0.95 * reactEnv);
@@ -773,7 +841,6 @@
     ctx.setTransform(k, 0, 0, k, 0, 0);
     ctx.globalAlpha = 1;
     ctx.imageSmoothingEnabled = true;
-    try { ctx.imageSmoothingQuality = 'high'; } catch (e) {}
     ctx.save();
     var px = SW * (typeof prof.pivot_x === 'number' ? prof.pivot_x : 0.5);
     var py = SH * (typeof prof.pivot_y === 'number' ? prof.pivot_y : 0.585);
@@ -829,7 +896,7 @@
       persp: this.persp, layered: !!(this.envImg && this.charImg), width: this.srcW, height: this.srcH,
       segments: this.segments.length, layers: this.layers.map(function (l) { return l.name + ':' + l.w.toFixed(2); }),
       blink: this.blink, gazeDir: this.gaze.dir, brow: this.browWeight, active: this.active, paused: this.paused,
-      activity: this.activity
+      activity: this.activity, drawCount: this._drawCount, effectiveFps: this._effectiveFps
     };
   };
 

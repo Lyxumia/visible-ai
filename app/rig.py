@@ -268,10 +268,12 @@ def _acoustic_word_end(rms: list[float], peak: float, start: float, limit: float
     return max(start + 0.07, min(limit, end))
 
 
-def build_timeline(wav_path: str, words: list[dict], duration: float, sample_rate: int) -> dict:
+def build_timeline(wav_path: str, words: list[dict], duration: float, sample_rate: int, lead_ms: float | None = None) -> dict:
     """Create a viseme timeline from TTS word timings and the actual audio envelope.
 
     words: [{"text": "Hallo", "t": 0.12}, ...] sorted by start time.
+    lead_ms: optional mouth lead (ms). Piper word timings are accurate enough for a short
+    ~18 ms lead; the former 45 ms was tuned for lagging AVSpeech markers.
     """
     rms, peak = _rms_envelope(wav_path)
     clean_words = []
@@ -285,10 +287,10 @@ def build_timeline(wav_path: str, words: list[dict], duration: float, sample_rat
         if math.isfinite(start) and start < duration:
             clean_words.append({**w, "text": txt, "t": max(0.0, start)})
     clean_words.sort(key=lambda w: w["t"])
-    # Natural co-articulation: the mouth starts forming a word slightly before its acoustic onset
-    # (AVSpeech word markers tend to lag the perceived sound onset by ~40–90 ms).
-    LEAD_S = 0.045
-    starts = [max(0.0, w["t"] - LEAD_S) for w in clean_words]
+    # Natural co-articulation: the mouth starts forming a word slightly before its acoustic onset.
+    # Piper word timings are far more accurate than AVSpeech markers, so a short lead suffices.
+    lead_s = (lead_ms if lead_ms is not None else 18.0) / 1000.0
+    starts = [max(0.0, w["t"] - lead_s) for w in clean_words]
     segs: list[dict] = []
     for idx, w in enumerate(clean_words):
         start = starts[idx]
@@ -332,7 +334,7 @@ def build_timeline(wav_path: str, words: list[dict], duration: float, sample_rat
         "fps": 50,
         "visemes": merged,
         "amp": amp,
-        "lead_ms": 45,
+        "lead_ms": int(round(lead_s * 1000)),
     }
 
 
@@ -418,20 +420,26 @@ def weights_track(timeline: dict, fps: int = 25, tau_ms: float = 34.0) -> list[d
     return track[:n_frames]
 
 def viseme_track(timeline: dict, fps: int = 25) -> list[dict]:
-    """Mouth animation plan per frame: never two different CLOSED/OPEN contours, soft open-to-open blends.
+    """Mouth animation plan per frame: never a CLOSED/OPEN contour mix, soft open-to-open blends.
 
-    - Always at most one *closed* mouth state blended with the base face (phrase edges) — closed M/F/W sprites
-      switch discretely, which reads like a natural bilabial plosive and never shows ghost teeth against lips.
-    - Open-to-open viseme changes (A/E/I/O/U/D/S/L/K/N/SCH) blend briefly over the still-opaque previous shape
-      (44 ms, <= 2 frames at 60 fps) so jaw/lip jumps are smooth without ever double-exposing teeth against lips.
-    - Sub-38-ms micro segments are merged into the previous contiguous shape (coarticulation hold).
+    - Only M is a closed mouth shape; F and W are open sprites and blend like the other open visemes.
+    - Open-to-open viseme changes (A/E/I/O/U/D/S/L/K/N/SCH/F/W) blend briefly over the still-opaque
+      previous shape (22 ms, <= 2 frames at 60 fps) so jaw/lip jumps stay smooth without ever
+      double-exposing teeth against lips.
+    - Sub-30-ms micro segments are merged into the previous contiguous shape, but a closed M is never
+      discarded. Word gaps fade to the base face only on a real pause (gap > 100 ms); otherwise the shape
+      is held and the next viseme blends in directly.
     Mirrors web/rig.js.
     """
     duration = float(timeline.get("duration", 0.0))
     count = max(1, int(math.ceil(duration * fps)))
     segs = timeline.get("visemes") or []
-    closed = ("M", "F", "W")
-    cross_open = 0.044
+    closed = ("M",)
+    open_blend_s = 0.022
+    onset_pin_s = 0.020
+    fadeout_s = 0.035
+    gap_fade_s = 0.100
+    micro_s = 0.030
 
     runs: list[dict] = []
     for seg in segs:
@@ -442,7 +450,7 @@ def viseme_track(timeline: dict, fps: int = 25) -> list[dict]:
         t1 = float(seg.get("t1", 0.0))
         if t1 <= t0:
             continue
-        if (t1 - t0) < 0.038 and runs and runs[-1]["v"] != name and abs(t0 - runs[-1]["t1"]) < 0.012:
+        if (t1 - t0) < micro_s and runs and runs[-1]["v"] != name and abs(t0 - runs[-1]["t1"]) < 0.012 and name not in closed:
             runs[-1]["t1"] = t1
             continue
         runs.append({"v": name, "t0": t0, "t1": t1})
@@ -452,24 +460,32 @@ def viseme_track(timeline: dict, fps: int = 25) -> list[dict]:
         t = min(i / fps + 0.022, max(0.0, duration - 0.000001))
         cur = None
         prev = None
-        for r in runs:
+        nxt = None
+        for idx, r in enumerate(runs):
             if r["t0"] <= t < r["t1"]:
                 cur = r
+                nxt = runs[idx + 1] if idx + 1 < len(runs) else None
                 break
             if r["t1"] <= t:
                 prev = r
+        if cur is None:
+            for r in runs:
+                if r["t0"] > t:
+                    nxt = r
+                    break
         plan = {"under": None, "top": None, "top_a": 0.0}
         if cur is not None:
             alpha = 1.0
-            if prev is None or (cur["t0"] - prev["t1"]) > 0.012:
-                # phrase / word onset after a gap: open softly from the resting base mouth (single sprite only)
-                p_in = max(0.0, min(1.0, (t - cur["t0"]) / 0.032))
+            gap_to_prev = (cur["t0"] - prev["t1"]) if prev is not None else float("inf")
+            if prev is None or gap_to_prev > gap_fade_s:
+                # phrase / word onset after a real pause: open softly from the resting base mouth (single sprite)
+                p_in = max(0.0, min(1.0, (t - cur["t0"]) / onset_pin_s))
                 alpha = p_in * p_in * (3.0 - 2.0 * p_in)
             if alpha > 0.004:
-                contiguous = prev is not None and (cur["t0"] - prev["t1"]) <= 0.012 and prev["v"] != cur["v"]
+                contiguous = prev is not None and gap_to_prev <= 0.012 and prev["v"] != cur["v"]
                 open_pair = contiguous and prev["v"] not in closed and cur["v"] not in closed
                 if open_pair and alpha >= 0.999:
-                    p = max(0.0, min(1.0, (t - cur["t0"]) / cross_open))
+                    p = max(0.0, min(1.0, (t - cur["t0"]) / open_blend_s))
                     psm = p * p * (3.0 - 2.0 * p)   # smoothstep, same as JS smooth()
                     if psm < 0.985:
                         plan["under"] = prev["v"]   # opaque previous OPEN shape underneath
@@ -483,11 +499,18 @@ def viseme_track(timeline: dict, fps: int = 25) -> list[dict]:
                     plan["top_a"] = round(alpha, 4)
         elif prev is not None:
             gap = t - prev["t1"]
-            if 0.0 <= gap < 0.060:
-                q = gap / 0.060
-                alpha = 1.0 - q * q * (3.0 - 2.0 * q)
-                if alpha > 0.02:
-                    plan["top"] = prev["v"]
-                    plan["top_a"] = round(alpha, 4)
+            gap_to_next = (nxt["t0"] - prev["t1"]) if nxt is not None else float("inf")
+            if gap_to_next > gap_fade_s:
+                # real pause (or end of timeline): fade the mouth back to the base face
+                if 0.0 <= gap < fadeout_s:
+                    q = gap / fadeout_s
+                    alpha = 1.0 - q * q * (3.0 - 2.0 * q)
+                    if alpha > 0.02:
+                        plan["top"] = prev["v"]
+                        plan["top_a"] = round(alpha, 4)
+            else:
+                # short word gap without a real pause: hold the shape, next viseme blends in directly
+                plan["top"] = prev["v"]
+                plan["top_a"] = 1.0
         out.append(plan)
     return out

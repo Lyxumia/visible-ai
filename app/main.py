@@ -689,7 +689,8 @@ async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", lan
                 raise HTTPException(status_code=400, detail="Audioformat konnte nicht gelesen werden: " + err.decode("utf-8", "ignore")[-200:])
         lang = "auto" if (language or "auto") in ("auto", "", "de-auto") else language
         res = await asr_service.transcribe(tmp_out, language=lang)
-        return {"text": (res.get("text") or "").strip(), "elapsed": res.get("elapsed"), "language": lang}
+        detected = res.get("language") or ("" if lang == "auto" else lang)
+        return {"text": (res.get("text") or "").strip(), "elapsed": res.get("elapsed"), "language": lang, "detected_language": detected}
     finally:
         for p in (tmp_in, tmp_out):
             with contextlib.suppress(OSError):
