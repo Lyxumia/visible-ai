@@ -18,7 +18,7 @@ Abschlussstand: finale Änderungen dieser Runde (Commit-Hash siehe Übergabe)
 
 - **Runden:** 3 visuelle Verbesserungszyklen (Runde 1: Targets/Sculpt/Texturen/Haar/Kleidung/Materialien; Runde 2: Dichte/Weichheit/Brauen/Körperziele/Wave-Amplitude; Runde 3: Haar-Schale/UV, Lächeln/Nase fein).
 - **Läufe:** 3 Texturgenerierungen, 3 Blender-/GLB-Builds, 3 Godot-QC-/Autotest-Serien, 1 vollständige `tools/run_tests.sh`-Runde (Import, Autotest, Bust, Benchmark, Face-QC, Body-QC, GLB-/Blend-Inspektion, Master-Vergleiche, 16/16 Unittests), 1 finaler `render_stills`-Lauf.
-- **Dateiänderungen extern:** 12 Quell-/Konfigurationsdateien (7 Blender-Module/-Daten, 3 Godot-Skripte, 1 Texturskript, 1 Testdatei), 7 generierte Texturen, Blend/GLB, Evidenzbilder und Dokumentation.
+- **Dateiänderungen extern:** 12 Quell-/Konfigurationsdateien (7 Blender-Module/-Daten, 3 Godot-Skripte, 1 Texturskript, 1 Testdatei), 6 generierte Texturen, Blend/GLB, Evidenzbilder und Dokumentation.
 - **Grund für externen Implementierungsanteil:** Die drei lokalen Programmierläufe lieferten trotz vollständiger, dateibezogener Anweisungen keine Änderungen; die Koordination übernahm danach die Umsetzung und ließ die lokalen Agenten für Bilddiagnose und echte Godot-/Blender-Verifikation laufen.
 
 ## 3. Einordnung / Grenzen der Statistik
