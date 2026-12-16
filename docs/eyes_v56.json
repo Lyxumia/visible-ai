@@ -189,9 +189,10 @@
    "docs/media/mateo_v56_blink_after_sheet.png",
    "docs/media/mateo_v56_blink_before.gif",
    "docs/media/mateo_v56_blink_after.gif",
-   "docs/media/mateo_v56_server_eyes_after.png"
+   "docs/media/mateo_v56_server_eyes_after.png",
+   "docs/media/mateo_v56_all_perspectives_after.jpg"
   ],
-  "findings": "Before: alpha-crossfade shows ghosted double pupils/iris edges at 33-133 ms and larger +/-5 px gaze shifts; gaze sprites had clipped iris masks and glassy sclera patches. After: opaque lid stages remove ghosting, gaze shifts subtle, closed lids textured with warm lash line; residual limits see TESTBERICHT section 25."
+  "findings": "Before: alpha-crossfade shows ghosted double pupils/iris edges at 33-133 ms and larger +/-5 px gaze shifts; gaze sprites had clipped iris masks and glassy sclera patches. After: opaque lid stages remove ghosting, gaze shifts subtle, closed lids textured with warm lash line; all 12 perspective bases were also checked open/closed via the server renderer (no broken lid overlays). Residual limits see TESTBERICHT section 25."
  },
  "limits": [
   "No physical iPhone 13 / Windows display acceptance for this eye update; browser-rendered frames and server video frames are technical/visual evidence only.",
