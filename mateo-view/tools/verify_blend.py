@@ -59,10 +59,19 @@ for ob in bpy.data.objects:
         max_infl = max(max_infl, len(ws))
         if abs(sum(ws) - 1.0) > 1e-3:
             bad_sum += 1
+    sk_info = None
+    if me.shape_keys is not None:
+        blocks = me.shape_keys.key_blocks
+        sk_info = {
+            "basis": blocks[0].name if blocks else None,
+            "keys": [kb.name for kb in blocks[1:]],
+            "defaults": {kb.name: round(float(kb.value), 6) for kb in blocks[1:]},
+        }
     info = {
         "verts": len(me.vertices),
         "tris": tris,
         "materials": [m.name if m else None for m in me.materials],
+        "shape_keys": sk_info,
         "vertex_groups": len(vg_names),
         "invalid_vertex_groups": invalid_groups,
         "unweighted_vertices": unweighted,
@@ -120,6 +129,25 @@ report["studio"] = {
     "view_transform": bpy.context.scene.view_settings.view_transform,
     "exposure": bpy.context.scene.view_settings.exposure,
 }
+body = report["objects"].get("Mateo_Body", {})
+brows = report["objects"].get("Mateo_Brows", {})
+body_sk = body.get("shape_keys") or {}
+brow_sk = brows.get("shape_keys") or {}
+expected_body_keys = ["identity_mateo", "blink_L", "blink_R", "smile_L", "smile_R",
+                      "brow_up_L", "brow_up_R", "jaw_open", "mouth_wide", "mouth_round"]
+if body_sk.get("keys") != expected_body_keys:
+    report["issues"].append(f"Mateo_Body shape keys mismatch: {body_sk.get('keys')}")
+if abs((body_sk.get("defaults") or {}).get("identity_mateo", 0.0) - 1.0) > 1e-4:
+    report["issues"].append("identity_mateo default value is not 1.0")
+if any(abs(v) > 1e-4 for k, v in (body_sk.get("defaults") or {}).items() if k != "identity_mateo"):
+    report["issues"].append("expression shape key default is not 0.0")
+if brow_sk.get("keys") != ["brow_up_L", "brow_up_R"]:
+    report["issues"].append(f"Mateo_Brows shape keys mismatch: {brow_sk.get('keys')}")
+if len(report["objects"]) != 7:
+    report["issues"].append(f"expected 7 mesh objects, got {len(report['objects'])}")
+if "M_Mouth" not in [m["name"] for m in report["materials"]] or "M_Hair_Base" not in [m["name"] for m in report["materials"]]:
+    report["issues"].append("M_Mouth or M_Hair_Base material missing")
+
 report["passed"] = len(report["issues"]) == 0 and report.get("bone_count", 0) >= 50 \
     and "Idle" in report["actions"] and "Wave" in report["actions"]
 text = json.dumps(report, indent=2)

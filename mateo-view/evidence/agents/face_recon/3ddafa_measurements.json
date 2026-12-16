@@ -1,0 +1,185 @@
+{
+  "coordinate_system": "image-aligned pixels; x right, y down, z towards camera; neutral = alpha_exp set to 0",
+  "normalization": {
+    "ipd_proxy_px": 178.652,
+    "ipd_proxy_definition": "3D distance between centroids of eye landmark sets 36-41 and 42-47",
+    "note": "norm_ipd = length / ipd_proxy_px; ratios are projection-dependent (frontal view, 3DDFA_V2 BFM)"
+  },
+  "eyes": {
+    "ipd_proxy": {
+      "raw": 178.652
+    },
+    "intercanthal": {
+      "raw": 109.635,
+      "norm_ipd": 0.6137
+    },
+    "eye_width_avg": {
+      "raw": 68.107,
+      "norm_ipd": 0.3812
+    },
+    "eye_opening_avg": {
+      "raw": 19.47,
+      "norm_ipd": 0.109
+    },
+    "eye_opening_over_eye_width": 0.2859,
+    "eye_width_left_right_px": [
+      67.226,
+      68.988
+    ]
+  },
+  "brows": {
+    "arch_height_avg": {
+      "raw": 15.895,
+      "norm_ipd": 0.089
+    },
+    "width_avg": {
+      "raw": 106.651,
+      "norm_ipd": 0.597
+    },
+    "brow_to_eye_gap_avg": {
+      "raw": 18.41,
+      "norm_ipd": 0.103
+    },
+    "group_17_21": {
+      "arch_height_px": 15.4163,
+      "arch_height_over_ipd": 0.0863,
+      "width_px": 106.2281,
+      "width_over_ipd": 0.5946,
+      "tilt_deg": -3.6499
+    },
+    "group_22_26": {
+      "arch_height_px": 16.3734,
+      "arch_height_over_ipd": 0.0916,
+      "width_px": 107.0732,
+      "width_over_ipd": 0.5993,
+      "tilt_deg": 2.3907
+    }
+  },
+  "nose": {
+    "nose_width": {
+      "raw": 68.408,
+      "norm_ipd": 0.3829
+    },
+    "nose_width_3d": {
+      "raw": 68.419,
+      "norm_ipd": 0.383
+    },
+    "nose_length_bridge_to_tip": {
+      "raw": 111.344,
+      "norm_ipd": 0.6232
+    },
+    "nose_length_bridge_to_subnasale": {
+      "raw": 130.14,
+      "norm_ipd": 0.7285
+    },
+    "nose_width_over_length": 0.6144,
+    "nose_projection_tip_vs_eye_plane": {
+      "raw": 87.339,
+      "norm_ipd": 0.4889
+    },
+    "nasion_vs_eye_line_y": {
+      "raw": 8.598,
+      "norm_ipd": 0.0481
+    }
+  },
+  "mouth": {
+    "neutral": {
+      "width_px": 146.8665,
+      "width_over_ipd": 0.8221,
+      "lip_height_outer_px": 47.624,
+      "lip_height_over_ipd": 0.2666,
+      "lip_height_over_mouth_width": 0.3243,
+      "corner_lift_px": 1.2031,
+      "corner_lift_over_ipd": 0.0067,
+      "corner_lift_over_lip_height": 0.0253
+    },
+    "observed_with_expression": {
+      "width_px": 173.4474,
+      "width_over_ipd": 0.9709,
+      "lip_height_outer_px": 56.8935,
+      "lip_height_over_ipd": 0.3185,
+      "lip_height_over_mouth_width": 0.328,
+      "corner_lift_px": 10.5818,
+      "corner_lift_over_ipd": 0.0592,
+      "corner_lift_over_lip_height": 0.186
+    }
+  },
+  "face_and_jaw": {
+    "face_width_contour_0_16": {
+      "raw": 408.439,
+      "norm_ipd": 2.2862
+    },
+    "bizygomatic_proxy_3d_0_16": {
+      "raw": 408.473,
+      "norm_ipd": 2.2864
+    },
+    "bizygomatic_proxy_3d_1_15": {
+      "raw": 398.72,
+      "norm_ipd": 2.2318
+    },
+    "bizygomatic_proxy_3d_2_14": {
+      "raw": 378.59,
+      "norm_ipd": 2.1191
+    },
+    "face_height_glabella_to_chin": {
+      "raw": 314.025,
+      "norm_ipd": 1.7577
+    },
+    "face_height_3d_27_to_8": {
+      "raw": 325.732,
+      "norm_ipd": 1.8233
+    },
+    "face_height_brow_to_chin": {
+      "raw": 385.854,
+      "norm_ipd": 2.1598
+    },
+    "face_height_over_width": 0.7688,
+    "jaw_width_lower_6_10": {
+      "raw": 212.632,
+      "norm_ipd": 1.1902
+    },
+    "jaw_width_gonion_proxy_4_12": {
+      "raw": 329.371,
+      "norm_ipd": 1.8436
+    },
+    "chin_width_7_9": {
+      "raw": 125.423,
+      "norm_ipd": 0.702
+    },
+    "jaw_width_over_face_width": 0.5206,
+    "chin_angle_deg_at_8_between_6_10": 137.93,
+    "jawline_turn_angle_avg_deg_at_5_11": 140.46,
+    "jawline_turn_angle_right_left_deg": [
+      141.31,
+      139.62
+    ]
+  },
+  "dense_geometry": {
+    "vertices": 38365,
+    "x_span_px": 429.681,
+    "x_span_over_ipd": 2.4051266092085046,
+    "y_span_px": 504.86,
+    "y_span_over_ipd": 2.825938090423304,
+    "z_span_px": 318.265,
+    "z_span_over_ipd": 1.7814814662353515
+  },
+  "expression": {
+    "landmark_rms_observed_vs_neutral_px": 11.893,
+    "landmark_rms_over_ipd": 0.06657319172075546,
+    "landmark_max_displacement_px": 31.893,
+    "landmark_max_over_ipd": 0.17851878329293253
+  },
+  "depth_maps": {
+    "observed_z_range_px": [
+      1.654,
+      317.715
+    ],
+    "neutral_z_range_px": [
+      1.926,
+      318.232
+    ],
+    "note": "z larger = closer to camera; PNGs are pure colourised depth, no photo pixels"
+  },
+  "source": "3DDFA_V2 (cleardusk/3DDFA_V2) MobileNet mb1_120x120, PyTorch CPU",
+  "input_image": "<lokale tempor\u00e4re Datei, nicht im Repo>"
+}

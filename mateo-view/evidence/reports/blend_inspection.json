@@ -1,5 +1,5 @@
 {
-  "inspected_utc": "2026-12-16T11:15:15Z",
+  "inspected_utc": "2026-12-16T14:23:50Z",
   "blend": "blender/mateo_view.blend",
   "blender_version": "5.3.0",
   "objects": {
@@ -9,6 +9,33 @@
       "materials": [
         "M_Body_Skin"
       ],
+      "shape_keys": {
+        "basis": "Basis",
+        "keys": [
+          "identity_mateo",
+          "blink_L",
+          "blink_R",
+          "smile_L",
+          "smile_R",
+          "brow_up_L",
+          "brow_up_R",
+          "jaw_open",
+          "mouth_wide",
+          "mouth_round"
+        ],
+        "defaults": {
+          "identity_mateo": 1.0,
+          "blink_L": 0.0,
+          "blink_R": 0.0,
+          "smile_L": 0.0,
+          "smile_R": 0.0,
+          "brow_up_L": 0.0,
+          "brow_up_R": 0.0,
+          "jaw_open": 0.0,
+          "mouth_wide": 0.0,
+          "mouth_round": 0.0
+        }
+      },
       "vertex_groups": 52,
       "invalid_vertex_groups": [],
       "unweighted_vertices": 0,
@@ -27,11 +54,22 @@
       "has_armature_binding": true
     },
     "Mateo_Brows": {
-      "verts": 124,
-      "tris": 192,
+      "verts": 248,
+      "tris": 360,
       "materials": [
         "M_Eyebrows"
       ],
+      "shape_keys": {
+        "basis": "Basis",
+        "keys": [
+          "brow_up_L",
+          "brow_up_R"
+        ],
+        "defaults": {
+          "brow_up_L": 0.0,
+          "brow_up_R": 0.0
+        }
+      },
       "vertex_groups": 1,
       "invalid_vertex_groups": [],
       "unweighted_vertices": 0,
@@ -55,6 +93,7 @@
       "materials": [
         "M_Eyes"
       ],
+      "shape_keys": null,
       "vertex_groups": 1,
       "invalid_vertex_groups": [],
       "unweighted_vertices": 0,
@@ -73,16 +112,42 @@
       "has_armature_binding": true
     },
     "Mateo_Hair": {
-      "verts": 1755,
-      "tris": 3344,
+      "verts": 14633,
+      "tris": 24840,
       "materials": [
-        "M_Hair"
+        "M_Hair",
+        "M_Hair_Base"
       ],
-      "vertex_groups": 5,
+      "shape_keys": null,
+      "vertex_groups": 1,
       "invalid_vertex_groups": [],
       "unweighted_vertices": 0,
       "vertices_with_bad_weight_sum": 0,
-      "max_influences": 4,
+      "max_influences": 1,
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          "Mateo_Rig"
+        ]
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "has_armature_binding": true
+    },
+    "Mateo_Mouth": {
+      "verts": 247,
+      "tris": 432,
+      "materials": [
+        "M_Mouth"
+      ],
+      "shape_keys": null,
+      "vertex_groups": 1,
+      "invalid_vertex_groups": [],
+      "unweighted_vertices": 0,
+      "vertices_with_bad_weight_sum": 0,
+      "max_influences": 1,
       "modifiers": [
         [
           "Armature",
@@ -101,6 +166,7 @@
       "materials": [
         "M_Shorts"
       ],
+      "shape_keys": null,
       "vertex_groups": 8,
       "invalid_vertex_groups": [],
       "unweighted_vertices": 0,
@@ -119,11 +185,12 @@
       "has_armature_binding": true
     },
     "Mateo_TankTop": {
-      "verts": 3604,
+      "verts": 3599,
       "tris": 5600,
       "materials": [
         "M_TankTop"
       ],
+      "shape_keys": null,
       "vertex_groups": 11,
       "invalid_vertex_groups": [],
       "unweighted_vertices": 0,
@@ -225,6 +292,15 @@
       "double_sided": false,
       "textures": [
         {
+          "image": "skin_roughness.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "filepath": "//../assets/mpfb_textures/skin_roughness.png"
+        },
+        {
           "image": "skin_tan_hairy.png",
           "size": [
             1024,
@@ -245,7 +321,7 @@
           "image": "eyebrow_dark.png",
           "size": [
             512,
-            512
+            128
           ],
           "packed": true,
           "filepath": "//../assets/mpfb_textures/eyebrow_dark.png"
@@ -273,16 +349,40 @@
     },
     {
       "name": "M_Hair",
-      "double_sided": true,
+      "double_sided": false,
       "textures": [
         {
-          "image": "hair_dark.png",
+          "image": "hair_strands.png",
           "size": [
-            1024,
-            1024
+            512,
+            512
           ],
           "packed": true,
-          "filepath": "//../assets/mpfb_textures/hair_dark.png"
+          "filepath": "//../assets/mpfb_textures/hair_strands.png"
+        }
+      ],
+      "principled": true,
+      "normal_map": false
+    },
+    {
+      "name": "M_Hair_Base",
+      "double_sided": false,
+      "textures": [],
+      "principled": true,
+      "normal_map": false
+    },
+    {
+      "name": "M_Mouth",
+      "double_sided": false,
+      "textures": [
+        {
+          "image": "mouth_interior.png",
+          "size": [
+            512,
+            256
+          ],
+          "packed": true,
+          "filepath": "//../assets/mpfb_textures/mouth_interior.png"
         }
       ],
       "principled": true,
@@ -348,9 +448,9 @@
     "Root"
   ],
   "mesh_totals": {
-    "objects": 6,
-    "verts": 19476,
-    "tris": 37028
+    "objects": 7,
+    "verts": 32720,
+    "tris": 59124
   },
   "studio": {
     "cameras": [

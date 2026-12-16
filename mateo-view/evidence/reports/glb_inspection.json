@@ -1,7 +1,7 @@
 {
-  "inspected_utc": "2026-12-16T11:15:14Z",
+  "inspected_utc": "2026-12-16T14:23:49Z",
   "file": "godot/assets/mateo_view.glb",
-  "bytes": 8259348,
+  "bytes": 10491756,
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "meshes": [
     {
@@ -18,19 +18,49 @@
             "TANGENT",
             "TEXCOORD_0",
             "WEIGHTS_0"
+          ],
+          "morph_target_count": 10,
+          "target_attributes": [
+            "NORMAL",
+            "POSITION"
           ]
         }
       ],
       "tris": 26756,
-      "verts": 14517
+      "verts": 14517,
+      "morph_targets": [
+        "identity_mateo",
+        "blink_L",
+        "blink_R",
+        "smile_L",
+        "smile_R",
+        "brow_up_L",
+        "brow_up_R",
+        "jaw_open",
+        "mouth_wide",
+        "mouth_round"
+      ],
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "primitive_count": 1
     },
     {
       "name": "Mateo_Brows",
       "primitives": [
         {
           "material": "M_Eyebrows",
-          "tris": 192,
-          "verts": 124,
+          "tris": 360,
+          "verts": 248,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -38,11 +68,25 @@
             "TANGENT",
             "TEXCOORD_0",
             "WEIGHTS_0"
+          ],
+          "morph_target_count": 2,
+          "target_attributes": [
+            "NORMAL",
+            "POSITION"
           ]
         }
       ],
-      "tris": 192,
-      "verts": 124
+      "tris": 360,
+      "verts": 248,
+      "morph_targets": [
+        "brow_up_L",
+        "brow_up_R"
+      ],
+      "weights": [
+        0,
+        0
+      ],
+      "primitive_count": 1
     },
     {
       "name": "Mateo_Eyes",
@@ -58,19 +102,24 @@
             "TANGENT",
             "TEXCOORD_0",
             "WEIGHTS_0"
-          ]
+          ],
+          "morph_target_count": 0,
+          "target_attributes": []
         }
       ],
       "tris": 172,
-      "verts": 96
+      "verts": 96,
+      "morph_targets": [],
+      "weights": [],
+      "primitive_count": 1
     },
     {
       "name": "Mateo_Hair",
       "primitives": [
         {
           "material": "M_Hair",
-          "tris": 3344,
-          "verts": 1794,
+          "tris": 23652,
+          "verts": 23301,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -78,11 +127,56 @@
             "TANGENT",
             "TEXCOORD_0",
             "WEIGHTS_0"
-          ]
+          ],
+          "morph_target_count": 0,
+          "target_attributes": []
+        },
+        {
+          "material": "M_Hair_Base",
+          "tris": 1188,
+          "verts": 692,
+          "attributes": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "morph_target_count": 0,
+          "target_attributes": []
         }
       ],
-      "tris": 3344,
-      "verts": 1794
+      "tris": 24840,
+      "verts": 23993,
+      "morph_targets": [],
+      "weights": [],
+      "primitive_count": 2
+    },
+    {
+      "name": "Mateo_Mouth",
+      "primitives": [
+        {
+          "material": "M_Mouth",
+          "tris": 432,
+          "verts": 247,
+          "attributes": [
+            "JOINTS_0",
+            "NORMAL",
+            "POSITION",
+            "TANGENT",
+            "TEXCOORD_0",
+            "WEIGHTS_0"
+          ],
+          "morph_target_count": 0,
+          "target_attributes": []
+        }
+      ],
+      "tris": 432,
+      "verts": 247,
+      "morph_targets": [],
+      "weights": [],
+      "primitive_count": 1
     },
     {
       "name": "Mateo_Shorts",
@@ -98,11 +192,16 @@
             "TANGENT",
             "TEXCOORD_0",
             "WEIGHTS_0"
-          ]
+          ],
+          "morph_target_count": 0,
+          "target_attributes": []
         }
       ],
       "tris": 964,
-      "verts": 564
+      "verts": 564,
+      "morph_targets": [],
+      "weights": [],
+      "primitive_count": 1
     },
     {
       "name": "Mateo_TankTop",
@@ -110,7 +209,7 @@
         {
           "material": "M_TankTop",
           "tris": 5600,
-          "verts": 3736,
+          "verts": 3740,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -118,11 +217,16 @@
             "TANGENT",
             "TEXCOORD_0",
             "WEIGHTS_0"
-          ]
+          ],
+          "morph_target_count": 0,
+          "target_attributes": []
         }
       ],
       "tris": 5600,
-      "verts": 3736
+      "verts": 3740,
+      "morph_targets": [],
+      "weights": [],
+      "primitive_count": 1
     }
   ],
   "materials": [
@@ -131,11 +235,15 @@
       "double_sided": false,
       "has_base_color_texture": true,
       "base_color_factor": null,
-      "roughness": 0.5600000023841858,
+      "roughness": null,
       "metallic": 0,
+      "has_roughness_texture": true,
       "has_normal_texture": false,
       "normal_scale": null,
-      "alpha_mode": "OPAQUE"
+      "alpha_mode": "OPAQUE",
+      "extensions": [
+        "KHR_materials_specular"
+      ]
     },
     {
       "name": "M_Eyebrows",
@@ -144,9 +252,13 @@
       "base_color_factor": null,
       "roughness": 0.8199999928474426,
       "metallic": 0,
+      "has_roughness_texture": false,
       "has_normal_texture": false,
       "normal_scale": null,
-      "alpha_mode": "BLEND"
+      "alpha_mode": "BLEND",
+      "extensions": [
+        "KHR_materials_specular"
+      ]
     },
     {
       "name": "M_Eyes",
@@ -155,20 +267,63 @@
       "base_color_factor": null,
       "roughness": 0.14000000059604645,
       "metallic": 0,
+      "has_roughness_texture": false,
       "has_normal_texture": false,
       "normal_scale": null,
-      "alpha_mode": "OPAQUE"
+      "alpha_mode": "OPAQUE",
+      "extensions": [
+        "KHR_materials_specular"
+      ]
     },
     {
       "name": "M_Hair",
-      "double_sided": true,
+      "double_sided": false,
       "has_base_color_texture": true,
       "base_color_factor": null,
-      "roughness": 0.47999998927116394,
+      "roughness": 0.6600000262260437,
       "metallic": 0,
+      "has_roughness_texture": false,
       "has_normal_texture": false,
       "normal_scale": null,
-      "alpha_mode": "BLEND"
+      "alpha_mode": "OPAQUE",
+      "extensions": [
+        "KHR_materials_specular"
+      ]
+    },
+    {
+      "name": "M_Hair_Base",
+      "double_sided": false,
+      "has_base_color_texture": false,
+      "base_color_factor": [
+        0.019999999552965164,
+        0.013000000268220901,
+        0.008999999612569809,
+        1
+      ],
+      "roughness": 0.8399999737739563,
+      "metallic": 0,
+      "has_roughness_texture": false,
+      "has_normal_texture": false,
+      "normal_scale": null,
+      "alpha_mode": "OPAQUE",
+      "extensions": [
+        "KHR_materials_specular"
+      ]
+    },
+    {
+      "name": "M_Mouth",
+      "double_sided": false,
+      "has_base_color_texture": true,
+      "base_color_factor": null,
+      "roughness": 0.7400000095367432,
+      "metallic": 0,
+      "has_roughness_texture": false,
+      "has_normal_texture": false,
+      "normal_scale": null,
+      "alpha_mode": "OPAQUE",
+      "extensions": [
+        "KHR_materials_specular"
+      ]
     },
     {
       "name": "M_Shorts",
@@ -177,9 +332,13 @@
       "base_color_factor": null,
       "roughness": 0.8999999761581421,
       "metallic": 0,
+      "has_roughness_texture": false,
       "has_normal_texture": true,
       "normal_scale": 0.550000011920929,
-      "alpha_mode": "OPAQUE"
+      "alpha_mode": "OPAQUE",
+      "extensions": [
+        "KHR_materials_specular"
+      ]
     },
     {
       "name": "M_TankTop",
@@ -188,31 +347,45 @@
       "base_color_factor": null,
       "roughness": 0.9200000166893005,
       "metallic": 0,
+      "has_roughness_texture": false,
       "has_normal_texture": true,
       "normal_scale": 0.550000011920929,
-      "alpha_mode": "OPAQUE"
+      "alpha_mode": "OPAQUE",
+      "extensions": [
+        "KHR_materials_specular"
+      ]
     }
   ],
   "images": [
     {
       "name": "skin_tan_hairy",
       "mime": "image/png",
-      "bytes": 1028244
+      "bytes": 1104285
+    },
+    {
+      "name": "skin_roughness",
+      "mime": "image/png",
+      "bytes": 418264
     },
     {
       "name": "eyebrow_dark",
       "mime": "image/png",
-      "bytes": 32601
+      "bytes": 41788
     },
     {
       "name": "eyes_brown",
       "mime": "image/png",
-      "bytes": 576101
+      "bytes": 346877
     },
     {
-      "name": "hair_dark",
+      "name": "hair_strands",
       "mime": "image/png",
-      "bytes": 766062
+      "bytes": 145756
+    },
+    {
+      "name": "mouth_interior",
+      "mime": "image/png",
+      "bytes": 32791
     },
     {
       "name": "shorts_normal",
@@ -222,7 +395,7 @@
     {
       "name": "shorts_cream",
       "mime": "image/png",
-      "bytes": 736698
+      "bytes": 737243
     },
     {
       "name": "tank_normal",
@@ -232,7 +405,7 @@
     {
       "name": "tank_white",
       "mime": "image/png",
-      "bytes": 798913
+      "bytes": 842172
     }
   ],
   "animations": [
@@ -259,28 +432,34 @@
   ],
   "issues": [],
   "totals": {
-    "meshes": 6,
-    "verts": 20831,
-    "tris": 37028,
-    "materials": 6,
-    "images": 8
+    "meshes": 7,
+    "verts": 43405,
+    "tris": 59124,
+    "materials": 8,
+    "images": 10,
+    "joints": 53
   },
-  "node_names": [
-    "Mateo_Body",
-    "Mateo_Hair",
-    "Mateo_Shorts",
-    "Mateo_TankTop",
-    "Mateo_Rig"
-  ],
   "checks": {
+    "mesh_manifest": true,
+    "material_manifest": true,
+    "images_manifest": true,
+    "no_photo_mask_or_legacy_images": true,
     "has_armature_nodes": true,
     "joint_count_53": true,
-    "animations_idle_wave": true,
+    "animations_exactly_idle_wave": true,
     "idle_8s_wave_3_4s": true,
     "embedded_images": true,
     "no_external_uris": true,
     "low_poly_budget_under_60k_tris": true,
-    "exactly_4_influences_max": true
+    "max_4_influences": true,
+    "body_face_morph_targets": true,
+    "body_identity_default_active": true,
+    "brow_morph_targets": true,
+    "brow_weights_zero": true,
+    "hair_two_opaque_primitives": true,
+    "skin_roughness_texture_no_normal": true,
+    "cloth_normal_maps": true,
+    "no_issues": true
   },
   "passed": true
 }

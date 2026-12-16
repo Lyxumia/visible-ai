@@ -41,11 +41,26 @@
   "cpu_threads": 8,
   "current_initial": "Idle",
   "engine": "4.7.2-stable (official)",
+  "face_meshes": 2,
+  "face_shapes": {
+    "blink_L": true,
+    "blink_R": true,
+    "brow_up_L": true,
+    "brow_up_R": true,
+    "identity_mateo": true,
+    "jaw_open": true,
+    "mouth_round": true,
+    "mouth_wide": true,
+    "smile_L": true,
+    "smile_R": true
+  },
   "materials": [
     "M_Body_Skin",
     "M_Eyebrows",
     "M_Eyes",
     "M_Hair",
+    "M_Hair_Base",
+    "M_Mouth",
     "M_Shorts",
     "M_TankTop"
   ],
@@ -155,7 +170,7 @@
     1280
   ],
   "wave_count_initial": 0,
-  "wave_duration_observed_ms": 1803,
+  "wave_duration_observed_ms": 1769,
   "window_size": [
     800,
     1280

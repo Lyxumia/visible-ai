@@ -1,0 +1,351 @@
+{
+  "label": "model_final_smile",
+  "method": "Apple Vision VNDetectFaceLandmarksRequest (revision 3), on-device",
+  "image_size_wh": [
+    800,
+    800
+  ],
+  "face_bbox_px_topleft": [
+    235.94,
+    205.39,
+    563.27,
+    532.73
+  ],
+  "vision_roll_yaw_pitch": {
+    "roll_rad": 0,
+    "yaw_rad": 0,
+    "pitch_rad": null
+  },
+  "definitions": {
+    "norm": "over_ipd = length / inter-pupillary distance (pupil centre to pupil centre)",
+    "eyes": "width = corner-to-corner; opening_max_vertical = max_y-min_y of the 6-point eyelid contour; opening_between_lids = mean lower-lid y minus mean upper-lid y",
+    "brows": "arch = upper brow chord y at peak x minus peak y (positive = upward); thickness = mean lower edge y minus mean upper edge y; gap = lower brow edge to upper eyelid mean y",
+    "nose": "width = horizontal span of nose region (alar points); bridge-to-tip = nose[0] to noseCrest[3]; bridge-to-subnasale = nose[0] to nose[4]",
+    "mouth": "width = outer-lip corner distance; lip_height = outer-lip vertical extent; smile lift = inner-lip centre y minus mean outer/inner corner y (positive = corners raised in image)",
+    "face": "width = max-min x of 17-point face contour; height = glabella (medianLine[0]) to chin (contour[8]); lower jaw width = contour x span at points 6 and 10; gonion proxy = contour x span at points 4 and 12",
+    "angles": "chin angle = angle at contour[8] between contour[6] and contour[10]; jawline turn = average contour turning angle at [5] and [11]; frontal 2D proxies, not cephalometric gonial angles"
+  },
+  "ipd_px": 137.33,
+  "pupils_px": {
+    "left_pupil": [
+      332.91,
+      288.83
+    ],
+    "right_pupil": [
+      470.24,
+      288.3
+    ]
+  },
+  "eyes": {
+    "image_left": {
+      "left_corner_px": [
+        307.03,
+        292.19
+      ],
+      "right_corner_px": [
+        364.77,
+        297.32
+      ],
+      "center_px": [
+        335.85,
+        292.56
+      ],
+      "width": {
+        "raw_px": 57.964,
+        "over_ipd": 0.4221
+      },
+      "opening_max_vertical": {
+        "raw_px": 15.839,
+        "over_ipd": 0.1153
+      },
+      "opening_between_lids": {
+        "raw_px": 11.356,
+        "over_ipd": 0.0827
+      },
+      "opening_over_width": 0.2733,
+      "tilt_deg_right_corner_minus_left_corner": 5.08
+    },
+    "image_right": {
+      "left_corner_px": [
+        437.68,
+        296.97
+      ],
+      "right_corner_px": [
+        495.55,
+        292.1
+      ],
+      "center_px": [
+        466.61,
+        292.16
+      ],
+      "width": {
+        "raw_px": 58.074,
+        "over_ipd": 0.4229
+      },
+      "opening_max_vertical": {
+        "raw_px": 16.547,
+        "over_ipd": 0.1205
+      },
+      "opening_between_lids": {
+        "raw_px": 11.444,
+        "over_ipd": 0.0833
+      },
+      "opening_over_width": 0.2849,
+      "tilt_deg_right_corner_minus_left_corner": -4.81
+    },
+    "eye_width_avg": {
+      "raw_px": 58.019,
+      "over_ipd": 0.4225
+    },
+    "eye_opening_max_avg": {
+      "raw_px": 16.193,
+      "over_ipd": 0.1179
+    },
+    "eye_opening_over_width_avg": 0.2791,
+    "intercanthal": {
+      "raw_px": 72.911,
+      "over_ipd": 0.5309
+    },
+    "outer_canthal": {
+      "raw_px": 188.52,
+      "over_ipd": 1.3727
+    },
+    "intercanthal_over_ipd": 0.5309
+  },
+  "brows": {
+    "image_left": {
+      "outer_px": [
+        280.66,
+        267.41
+      ],
+      "peak_px": [
+        326.28,
+        253.57
+      ],
+      "inner_px": [
+        373.08,
+        261.93
+      ],
+      "width": {
+        "raw_px": 92.586,
+        "over_ipd": 0.6742
+      },
+      "arch_height": {
+        "raw_px": 11.14,
+        "over_ipd": 0.0811
+      },
+      "thickness": {
+        "raw_px": 13.936,
+        "over_ipd": 0.1015
+      },
+      "tilt_deg": -3.4,
+      "lower_mean_y": 274.90612470345894,
+      "upper_mean_y": 260.9696608835724
+    },
+    "image_right": {
+      "outer_px": [
+        521.74,
+        266.18
+      ],
+      "peak_px": [
+        477.67,
+        252.73
+      ],
+      "inner_px": [
+        432.19,
+        260.87
+      ],
+      "width": {
+        "raw_px": 89.705,
+        "over_ipd": 0.6532
+      },
+      "arch_height": {
+        "raw_px": 10.837,
+        "over_ipd": 0.0789
+      },
+      "thickness": {
+        "raw_px": 13.981,
+        "over_ipd": 0.1018
+      },
+      "tilt_deg": -176.61,
+      "lower_mean_y": 273.9032842634562,
+      "upper_mean_y": 259.92258331704556
+    },
+    "arch_height_avg": {
+      "raw_px": 10.989,
+      "over_ipd": 0.08
+    },
+    "width_avg": {
+      "raw_px": 91.145,
+      "over_ipd": 0.6637
+    },
+    "thickness_avg": {
+      "raw_px": 13.959,
+      "over_ipd": 0.1016
+    },
+    "brow_to_eye_gap_avg": {
+      "raw_px": 12.255,
+      "over_ipd": 0.0892
+    },
+    "brow_to_eye_gap_left_right_px": [
+      11.975,
+      12.535
+    ]
+  },
+  "nose": {
+    "width": {
+      "raw_px": 73.885,
+      "over_ipd": 0.538
+    },
+    "bridge_to_tip": {
+      "raw_px": 57.781,
+      "over_ipd": 0.4207
+    },
+    "bridge_to_subnasale": {
+      "raw_px": 78.841,
+      "over_ipd": 0.5741
+    },
+    "glabella_to_tip": {
+      "raw_px": 86.363,
+      "over_ipd": 0.6289
+    },
+    "width_over_bridge_to_tip": 1.2787,
+    "width_over_mouth_width": 0.5684,
+    "tip_to_subnasale_px": 21.06,
+    "axis_deviation_from_vertical_deg": -0.18,
+    "alar_left_px": [
+      363.97,
+      387.49
+    ],
+    "alar_right_px": [
+      437.86,
+      387.84
+    ],
+    "width_points_px": [
+      [
+        363.97,
+        387.49
+      ],
+      [
+        437.86,
+        387.84
+      ]
+    ]
+  },
+  "mouth": {
+    "width": {
+      "raw_px": 129.989,
+      "over_ipd": 0.9465
+    },
+    "outer_lip_height": {
+      "raw_px": 48.844,
+      "over_ipd": 0.3557
+    },
+    "lip_height_over_mouth_width": 0.3758,
+    "inner_opening_height_px": 4.07,
+    "inner_opening_width_px": 52.295,
+    "inner_opening_height_over_ipd": 0.0296,
+    "smile_lift_outer_corners": {
+      "raw_px": 4.159,
+      "over_ipd": 0.0303
+    },
+    "smile_lift_outer_corners_over_lip_height": 0.0851,
+    "smile_lift_inner_corners": {
+      "raw_px": 0.885,
+      "over_ipd": 0.0064
+    },
+    "corner_y_difference_px": -1.062,
+    "corners_px": {
+      "left": [
+        338.31,
+        433.15
+      ],
+      "right": [
+        468.29,
+        432.09
+      ]
+    }
+  },
+  "face_and_jaw": {
+    "width_contour": {
+      "raw_px": 278.552,
+      "over_ipd": 2.0283
+    },
+    "cheek_width_2_14": {
+      "raw_px": 269.306,
+      "over_ipd": 1.961
+    },
+    "height_glabella_to_chin": {
+      "raw_px": 257.139,
+      "over_ipd": 1.8724
+    },
+    "height_brow_peak_to_chin": {
+      "raw_px": 292.374,
+      "over_ipd": 2.129
+    },
+    "width_over_height_glabella": 1.0833,
+    "jaw_width_lower_6_10": {
+      "raw_px": 142.462,
+      "over_ipd": 1.0374
+    },
+    "jaw_width_mid_4_12": {
+      "raw_px": 233.336,
+      "over_ipd": 1.6991
+    },
+    "chin_width_7_9": {
+      "raw_px": 78.044,
+      "over_ipd": 0.5683
+    },
+    "jaw_width_lower_over_face_width": 0.5114,
+    "jaw_width_mid_over_face_width": 0.8377,
+    "chin_angle_deg_8_between_6_10": 132.64,
+    "jawline_turn_angle_avg_deg": 145.35,
+    "jawline_turn_angle_left_right_deg": [
+      146.28,
+      144.42
+    ],
+    "contour_mid_x_px": 398.04,
+    "contour_left_right_extent_px": [
+      139.28,
+      139.28
+    ],
+    "landmarks_px": {
+      "chin": [
+        404.41,
+        545.52
+      ],
+      "glabella": [
+        402.11,
+        288.39
+      ],
+      "jaw_lower_left_10": [
+        331.85,
+        514.02
+      ],
+      "jaw_lower_right_6": [
+        474.31,
+        514.55
+      ]
+    }
+  },
+  "ratios_vs_ipd": {
+    "face_width": 2.0283,
+    "face_height_glabella_chin": 1.8724,
+    "cheek_width": 1.961,
+    "jaw_width_lower": 1.0374,
+    "jaw_width_mid": 1.6991,
+    "chin_width": 0.5683,
+    "eye_width_avg": 0.4225,
+    "eye_opening_avg": 0.1179,
+    "intercanthal": 0.5309,
+    "brow_arch_avg": 0.08,
+    "brow_width_avg": 0.6637,
+    "brow_thickness_avg": 0.1016,
+    "brow_to_eye_gap_avg": 0.0892,
+    "nose_width": 0.538,
+    "nose_bridge_to_tip": 0.4207,
+    "nose_bridge_to_subnasale": 0.5741,
+    "mouth_width": 0.9465,
+    "outer_lip_height": 0.3557
+  }
+}

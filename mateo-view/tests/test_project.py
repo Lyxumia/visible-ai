@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Verification tests for the MATEO VIEW MPFB2 prototype.
 
-Checks the generated artifacts (MPFB2-based Blender model, derived textures, GLB)
-and the recorded Godot runtime evidence. It never touches the productive Mateo
+Checks generated artifacts (MPFB2 model, derived textures, facial shape keys, GLB),
+the real Godot runtime evidence (black game scene + separate neutral face-QC studio)
+and the documented reference comparisons. It never touches the productive Mateo
 installation or production data.
 """
 from __future__ import annotations
@@ -21,9 +22,14 @@ EVIDENCE = ROOT / "evidence"
 GODOT_EV = EVIDENCE / "godot"
 RENDERS = EVIDENCE / "renders"
 REPORTS = EVIDENCE / "reports"
+AGENTS = EVIDENCE / "agents"
 
-EXPECTED_MATERIALS = {"M_Body_Skin", "M_Eyes", "M_Eyebrows", "M_Hair", "M_TankTop", "M_Shorts"}
-EXPECTED_MESHES = {"Mateo_Body", "Mateo_Eyes", "Mateo_Brows", "Mateo_Hair", "Mateo_TankTop", "Mateo_Shorts"}
+EXPECTED_MATERIALS = {"M_Body_Skin", "M_Eyebrows", "M_Eyes", "M_Hair", "M_Hair_Base",
+                      "M_Mouth", "M_Shorts", "M_TankTop"}
+EXPECTED_MESHES = {"Mateo_Body", "Mateo_Brows", "Mateo_Eyes", "Mateo_Hair", "Mateo_Mouth",
+                   "Mateo_Shorts", "Mateo_TankTop"}
+BODY_TARGETS = ["identity_mateo", "blink_L", "blink_R", "smile_L", "smile_R",
+                "brow_up_L", "brow_up_R", "jaw_open", "mouth_wide", "mouth_round"]
 
 
 def load_json(path: Path):
@@ -40,24 +46,43 @@ class TestArtifacts(unittest.TestCase):
             ROOT / "blender" / "build_mpfb_mateo.py",
             ROOT / "blender" / "mpfb_animations.py",
             ROOT / "blender" / "mpfb_targets.json",
+            ROOT / "blender" / "mpfb_identity.py",
+            ROOT / "blender" / "mpfb_face_shapes.py",
+            ROOT / "blender" / "mpfb_curly_hair.py",
+            ROOT / "blender" / "transfer_identity_shape.py",
             ROOT / "blender" / "render_stills.py",
             ROOT / "godot" / "project.godot",
             ROOT / "godot" / "main.tscn",
+            ROOT / "godot" / "qc_face.tscn",
             ROOT / "godot" / "scripts" / "main.gd",
+            ROOT / "godot" / "scripts" / "qc_face.gd",
             ROOT / "godot" / "assets" / "mateo_view.glb",
             ROOT / "godot" / "export_presets.cfg",
             ROOT / "tools" / "install_mpfb.sh",
             ROOT / "tools" / "prepare_mpfb_textures.py",
-            ROOT / "tools" / "beard_uv_polys.json",
+            ROOT / "tools" / "head_uv_polys.json",
+            ROOT / "tools" / "export_uv_polys.py",
             ROOT / "tools" / "verify_blend.py",
             ROOT / "tools" / "verify_glb.py",
+            ROOT / "tools" / "make_face_compare.py",
             ROOT / "tools" / "rebuild_all.sh",
             ROOT / "tools" / "run_tests.sh",
             ROOT / "tools" / "run_demo.sh",
+            AGENTS / "face_recon" / "README.md",
+            AGENTS / "modeling" / "findings.md",
+            AGENTS / "texturing" / "preview_sheet.png",
+            AGENTS / "rigging" / "report.md",
         ]
         for path in files:
             self.assertTrue(path.is_file(), f"missing {path}")
             self.assertGreater(path.stat().st_size, 100, f"empty {path}")
+        # stale procedural / earlier-round files must stay removed
+        for stale in ("blender/build_mateo.py", "tools/generate_textures.py", "tools/beard_uv_polys.json",
+                      "tools/apply_body_hair.py", "assets/textures/face_master_head.png",
+                      "assets/mpfb_textures/hair_dark.png", "assets/mpfb_textures/hair_curls.png",
+                      "assets/mpfb_textures/skin_normal.png", "assets/mpfb_textures/eyelashes_dark.png",
+                      "assets/mpfb_textures/beard_soft.png"):
+            self.assertFalse((ROOT / stale).exists(), f"stale file present: {stale}")
 
     def test_mpfb_used_and_no_photo_mask(self):
         build_src = (ROOT / "blender" / "build_mpfb_mateo.py").read_text(encoding="utf-8")
@@ -65,14 +90,39 @@ class TestArtifacts(unittest.TestCase):
         self.assertIn("HumanService.create_human", build_src)
         self.assertIn("HumanService.add_mhclo_asset", build_src)
         self.assertIn('"game_engine"', build_src)
-        # the face must be modelled/sculpted + textured - the old photo-projected face mask is gone
         self.assertNotIn("face_master", build_src.lower())
         self.assertNotIn("FACE_SCALE", build_src)
         self.assertFalse((ROOT / "assets" / "textures" / "face_master_head.png").exists())
         targets = load_json(ROOT / "blender" / "mpfb_targets.json")
-        self.assertGreaterEqual(len(targets["targets"]), 30)
+        self.assertGreaterEqual(len(targets["targets"]), 55)
         self.assertEqual(targets["macro"]["gender"], 1.0)
         self.assertIn("race", targets["macro"])
+        # identity/brow/shape modules are real project modules, not just documentation
+        ident = (ROOT / "blender" / "mpfb_identity.py").read_text(encoding="utf-8")
+        for needle in ("sculpt_identity", "build_brows", "EYE_CENTER_X", "cheek", "gonion"):
+            self.assertIn(needle, ident)
+        shapes = (ROOT / "blender" / "mpfb_face_shapes.py").read_text(encoding="utf-8")
+        for needle in ("blink_L", "smile_L", "brow_up_L", "jaw_open", "mouth_wide", "mouth_round",
+                       "build_mouth_interior", "Mateo_Mouth"):
+            self.assertIn(needle, shapes)
+
+    def test_supplied_shape_key_script_adapted_for_mpfb_topology(self):
+        src = (ROOT / "blender" / "transfer_identity_shape.py").read_text(encoding="utf-8")
+        for needle in ("Mateo_Body", "Mateo_Body_EDIT", "identity_mateo",
+                       "len(bm.vertices) != len(em.vertices)",
+                       "len(bm.polygons) != len(em.polygons)",
+                       "len(bm.edges) != len(em.edges)",
+                       "tuple(a.vertices) != tuple(b.vertices)",
+                       "existiert bereits", "matrix_world.inverted() @ edited.matrix_world",
+                       "base.shape_key_add(name=\"Basis\", from_mix=False)"):
+            self.assertIn(needle, src, needle)
+        # actual transfer ran in the final build on 13k+ MPFB vertices
+        meta = load_json(REPORTS / "build_meta.json")
+        tr = meta["identity_transfer"]
+        self.assertEqual(tr["key"], "identity_mateo")
+        self.assertGreater(tr["vertices"], 13000)
+        self.assertGreater(tr["polygons"], 13000)
+        self.assertEqual(tr["basis_created"], True)
 
     def test_derived_texture_set(self):
         tex = ROOT / "assets" / "mpfb_textures"
@@ -80,30 +130,46 @@ class TestArtifacts(unittest.TestCase):
             "skin_tan.png": ((2048, 2048), "RGB"),
             "skin_tan_hairy.png": ((1024, 1024), "RGB"),
             "skin_hair_mask.png": ((2048, 2048), "L"),
-            "hair_dark.png": ((1024, 1024), "RGBA"),
-            "eyebrow_dark.png": ((512, 512), "RGBA"),
+            "skin_roughness.png": ((1024, 1024), "RGB"),
+            "eyebrow_dark.png": ((512, 128), "RGBA"),
             "eyes_brown.png": ((1024, 1024), "RGBA"),
+            "hair_strands.png": ((512, 512), "RGB"),
+            "mouth_interior.png": ((512, 256), "RGB"),
             "tank_white.png": ((1024, 1024), "RGBA"),
-            "tank_normal.png": ((1024, 1024), None),
-            "shorts_cream.png": ((1024, 1024), None),
-            "shorts_normal.png": ((1024, 1024), None),
+            "tank_normal.png": ((1024, 1024), "RGBA"),
+            "shorts_cream.png": ((1024, 1024), "RGBA"),
+            "shorts_normal.png": ((1024, 1024), "RGB"),
         }
+        self.assertEqual({p.name for p in tex.glob("*.png")}, set(expected))
         for name, (size, mode) in expected.items():
             path = tex / name
             self.assertTrue(path.is_file(), name)
             with Image.open(path) as im:
                 self.assertEqual(im.size, size, name)
-                if mode is not None:
-                    self.assertEqual(im.mode, mode, name)
-        # alpha channels required for hair cards and eyebrows
-        for name in ("hair_dark.png", "eyebrow_dark.png"):
-            a = np.asarray(Image.open(tex / name).convert("RGBA"))
-            self.assertLess(float(a[..., 3].min()), 30, name)
-            self.assertGreater(float(a[..., 3].max()), 200, name)
-        # shorts must be plain cream (not colourful swim pattern)
-        s = np.asarray(Image.open(tex / "shorts_cream.png").convert("RGB")).astype(np.float32)
+                self.assertEqual(im.mode, mode, name)
+        # eyebrow alpha is sparse/wispy (not a solid sticker)
+        a = np.asarray(Image.open(tex / "eyebrow_dark.png").convert("RGBA"))
+        self.assertLess(float(a[..., 3].min()), 30)
+        self.assertGreater(float(a[..., 3].max()), 200)
+        self.assertLess(float((a[..., 3] > 128).mean()), 0.48)
+        # iris texture must be warm brown (R > G > B) in the iris region
+        e = np.asarray(Image.open(tex / "eyes_brown.png").convert("RGB")).astype(float)
+        iris = e[180:430, 600:850]
+        self.assertGreater(float(iris[..., 0].mean()), float(iris[..., 1].mean()) + 12)
+        self.assertGreater(float(iris[..., 1].mean()), float(iris[..., 2].mean()) + 8)
+        # dark espresso hair texture (mean luminance well below skin)
+        h = np.asarray(Image.open(tex / "hair_strands.png").convert("RGB")).astype(float)
+        self.assertLess(float(h.mean()), 80.0)
+        self.assertGreater(float(h[..., 0].mean()), float(h[..., 2].mean()) + 8)
+        # shorts plain cream, not a coloured swim print
+        s = np.asarray(Image.open(tex / "shorts_cream.png").convert("RGB")).astype(float)
         self.assertGreater(float(s[..., 0].mean()), float(s[..., 2].mean()) + 15)
         self.assertLess(float((s[..., 0] - s[..., 2]).std()), 25.0)
+        # roughness map is data variation around matte skin (not flat/pure black)
+        r = np.asarray(Image.open(tex / "skin_roughness.png").convert("L")).astype(float)
+        self.assertGreater(float(r.mean()), 100.0)
+        self.assertLess(float(r.mean()), 190.0)
+        self.assertGreater(float(r.std()), 2.0)
 
     def test_project_settings_are_800x1280_mobile_first(self):
         txt = (ROOT / "godot" / "project.godot").read_text(encoding="utf-8")
@@ -124,13 +190,19 @@ class TestArtifacts(unittest.TestCase):
         self.assertIn('gradle_build/min_sdk="33"', preset)
         self.assertIn("architectures/arm64-v8a=true", preset)
 
-    def test_main_script_exposes_wave_controls(self):
+    def test_godot_scripts_expose_wave_face_and_qc_controls(self):
         src = (ROOT / "godot" / "scripts" / "main.gd").read_text(encoding="utf-8")
         for needle in ["KEY_SPACE", "KEY_ENTER", "InputEventScreenTouch", "func trigger_wave",
-                       '"Wave"', '"Idle"', "M_Body_Skin", "M_Hair", "M_TankTop", "M_Shorts",
-                       "TRANSPARENCY_ALPHA_SCISSOR", "alpha_scissor_threshold"]:
-            self.assertIn(needle, src)
+                       '"Wave"', '"Idle"', "M_Body_Skin", "M_Hair", "M_Hair_Base", "M_TankTop",
+                       "M_Shorts", "M_Mouth", "TRANSPARENCY_ALPHA_SCISSOR", "alpha_scissor_threshold",
+                       "find_blend_shape_by_name", "SMILE_IDLE", "smile_L", "blink_L", "identity_mateo"]:
+            self.assertIn(needle, src, needle)
         self.assertRegex(src, re.compile(r"func _unhandled_input\(event: InputEvent\)"))
+        self.assertRegex(src, re.compile(r"func _process\(delta: float\)"))
+        qc = (ROOT / "godot" / "scripts" / "qc_face.gd").read_text(encoding="utf-8")
+        for needle in ["faceqc", "front_neutral", "front_smile", "front_blink", "front_jaw_open",
+                       "tq_smile", "profile_neutral", "find_blend_shape_by_name", "faceqc_report.json"]:
+            self.assertIn(needle, qc, needle)
 
 
 class TestInspections(unittest.TestCase):
@@ -141,7 +213,8 @@ class TestInspections(unittest.TestCase):
         self.assertEqual(rep["actions"]["Idle"]["duration_s_at_scene_fps"], 8.0)
         self.assertAlmostEqual(rep["actions"]["Wave"]["duration_s_at_scene_fps"], 3.4, places=3)
         self.assertEqual(rep["issues"], [])
-        self.assertGreaterEqual(rep["mesh_totals"]["objects"], 6)
+        self.assertEqual(rep["mesh_totals"]["objects"], 7)
+        self.assertEqual(rep["mesh_totals"]["tris"], 59124)
         self.assertLess(rep["mesh_totals"]["tris"], 60000)
         for name, ob in rep["objects"].items():
             self.assertEqual(ob["unweighted_vertices"], 0, name)
@@ -149,29 +222,45 @@ class TestInspections(unittest.TestCase):
             self.assertEqual(ob["vertices_with_bad_weight_sum"], 0, name)
             self.assertLessEqual(ob["max_influences"], 4, name)
             self.assertTrue(ob["has_armature_binding"], name)
-        self.assertTrue(any(m["normal_map"] for m in rep["materials"]))
+        sk = rep["objects"]["Mateo_Body"]["shape_keys"]
+        self.assertEqual(sk["keys"], BODY_TARGETS)
+        self.assertEqual(sk["defaults"]["identity_mateo"], 1.0)
+        self.assertTrue(all(v == 0.0 for k, v in sk["defaults"].items() if k != "identity_mateo"))
+        self.assertEqual(rep["objects"]["Mateo_Brows"]["shape_keys"]["keys"], ["brow_up_L", "brow_up_R"])
+        mat_names = {m["name"] for m in rep["materials"]}
+        self.assertEqual(mat_names, EXPECTED_MATERIALS)
+        self.assertTrue(any(m["normal_map"] for m in rep["materials"] if m["name"] in ("M_TankTop", "M_Shorts")))
+        self.assertFalse(any(m["name"] == "M_Body_Skin" and m["normal_map"] for m in rep["materials"]))
         self.assertTrue(any(m["double_sided"] for m in rep["materials"]))
 
     def test_glb_inspection(self):
         rep = load_json(REPORTS / "glb_inspection.json")
         self.assertTrue(rep["passed"], rep.get("issues"))
         self.assertTrue(all(rep["checks"].values()), rep["checks"])
-        self.assertEqual(rep["totals"]["meshes"], 6)
-        self.assertEqual(rep["totals"]["materials"], 6)
-        self.assertEqual(rep["totals"]["images"], 8)
-        self.assertLess(rep["totals"]["tris"], 60000)
+        self.assertEqual(rep["totals"]["meshes"], 7)
+        self.assertEqual(rep["totals"]["materials"], 8)
+        self.assertEqual(rep["totals"]["images"], 10)
+        self.assertEqual(rep["totals"]["tris"], 59124)
+        self.assertEqual(rep["totals"]["joints"], 53)
         self.assertEqual({m["name"] for m in rep["meshes"]}, EXPECTED_MESHES)
         self.assertEqual({m["name"] for m in rep["materials"]}, EXPECTED_MATERIALS)
         image_names = {i["name"] for i in rep["images"]}
-        self.assertIn("skin_tan_hairy", image_names)
-        self.assertIn("hair_dark", image_names)
-        self.assertFalse(any("face_master" in (n or "") for n in image_names), image_names)
+        self.assertNotIn("face_master", image_names)
+        self.assertNotIn("hair_dark", image_names)
+        self.assertNotIn("skin_normal", image_names)
+        by_mesh = {m["name"]: m for m in rep["meshes"]}
+        self.assertEqual(by_mesh["Mateo_Body"]["morph_targets"], BODY_TARGETS)
+        self.assertEqual(by_mesh["Mateo_Brows"]["morph_targets"], ["brow_up_L", "brow_up_R"])
+        self.assertEqual(by_mesh["Mateo_Hair"]["primitive_count"], 2)
+        by_mat = {m["name"]: m for m in rep["materials"]}
+        self.assertEqual(by_mat["M_Hair"]["alpha_mode"], "OPAQUE")
+        self.assertEqual(by_mat["M_Hair_Base"]["alpha_mode"], "OPAQUE")
+        self.assertTrue(by_mat["M_Body_Skin"]["has_roughness_texture"])
+        self.assertFalse(by_mat["M_Body_Skin"]["has_normal_texture"])
         names = {a["name"]: a for a in rep["animations"]}
-        self.assertIn("Idle", names)
-        self.assertIn("Wave", names)
+        self.assertEqual(sorted(names), ["Idle", "Wave"])
         self.assertAlmostEqual(names["Idle"]["duration_s"], 8.0, places=2)
         self.assertAlmostEqual(names["Wave"]["duration_s"], 3.4, places=2)
-        self.assertEqual(rep["skins"][0]["joints"], 53)
 
 
 class TestGodotEvidence(unittest.TestCase):
@@ -194,6 +283,9 @@ class TestGodotEvidence(unittest.TestCase):
         self.assertEqual(rep["after_enter_wave"]["state"], "idle")
         self.assertGreater(rep["wave_duration_observed_ms"], 1500)
         self.assertLess(rep["wave_duration_observed_ms"], 5000)
+        self.assertGreaterEqual(rep["face_meshes"], 2)
+        for shape in BODY_TARGETS:
+            self.assertTrue(rep["face_shapes"].get(shape), shape)
 
     def test_godot_screenshots_are_800x1280_black_background(self):
         full_shots = [
@@ -228,6 +320,47 @@ class TestGodotEvidence(unittest.TestCase):
         self.assertEqual(rep["shot"]["size"], [800, 1280])
         self.assertEqual(rep["shot"]["corner_tl"], [0, 0, 0])
 
+    def test_face_qc_captures_and_expression_shapes(self):
+        report = load_json(GODOT_EV / "faceqc_report.json")
+        names = report["shape_names"]
+        self.assertEqual(names["Mateo_Body"], ["identity_mateo"] + BODY_TARGETS[1:])
+        self.assertEqual(names["Mateo_Brows"], ["brow_up_L", "brow_up_R"])
+        caps = report["captures"]
+        for required in ["front_neutral", "front_smile", "front_blink", "front_jaw_open",
+                         "front_mouth_wide", "front_mouth_round", "tq_smile", "profile_neutral"]:
+            self.assertIn(required, caps, required)
+            self.assertTrue(caps[required]["ok"], required)
+            self.assertEqual(caps[required]["size"], [800, 800], required)
+        arrs = {}
+        for name in ["front_neutral", "front_smile", "front_blink", "front_jaw_open",
+                     "front_mouth_wide", "front_mouth_round", "tq_smile", "profile_neutral"]:
+            path = GODOT_EV / f"face_{name}.png"
+            self.assertTrue(path.is_file(), name)
+            with Image.open(path) as im:
+                self.assertEqual(im.size, (800, 800), name)
+                arr = np.asarray(im.convert("RGB"))
+            # neutral warm studio background (not the black game scene)
+            self.assertGreater(int(arr[10, 10].sum()), 120, name)
+            self.assertGreater(float(arr.mean()), 40.0, name)
+            arrs[name] = arr
+        neutral = arrs["front_neutral"].astype(np.int16)
+        smile = arrs["front_smile"].astype(np.int16)
+        blink = arrs["front_blink"].astype(np.int16)
+        jaw = arrs["front_jaw_open"].astype(np.int16)
+        face = (slice(250, 620), slice(240, 560))
+        self.assertGreater(int((np.abs(neutral[face] - smile[face]).sum(axis=2) > 25).sum()), 1200,
+                           "smile shape does not visibly change the face")
+        eyes = (slice(270, 350), slice(270, 530))
+        self.assertGreater(int((np.abs(smile[eyes] - blink[eyes]).sum(axis=2) > 25).sum()), 250,
+                           "blink shape does not visibly close the eyes")
+        mouth = (slice(400, 540), slice(300, 500))
+        self.assertGreater(int((np.abs(neutral[mouth] - jaw[mouth]).sum(axis=2) > 25).sum()), 400,
+                           "jaw_open does not visibly open the mouth")
+        self.assertTrue((GODOT_EV / "face_expression_sheet.png").is_file())
+        compare = REPORTS / "face_compare_master_vs_model.png"
+        self.assertTrue(compare.is_file())
+        self.assertGreater(compare.stat().st_size, 100_000)
+
     def test_benchmark_budget_desktop(self):
         rep = load_json(GODOT_EV / "benchmark.json")
         b = rep["benchmark"]
@@ -237,6 +370,7 @@ class TestGodotEvidence(unittest.TestCase):
         self.assertLessEqual(b["draw_calls"], 12)
         self.assertLessEqual(b["primitives"], 60000)
         self.assertLessEqual(b["video_mem_bytes"], 128 * 1024 * 1024)
+        self.assertLessEqual(b["texture_mem_bytes"], 128 * 1024 * 1024)
         self.assertEqual(b["rendering_method"], "gl_compatibility")
         self.assertNotIn("Android", rep.get("os", ""))
         self.assertIn("video_adapter", rep)
@@ -270,6 +404,15 @@ class TestBlenderRenders(unittest.TestCase):
             ys, xs = np.where(diff & (np.arange(1280)[:, None] < 600) & (np.arange(800)[None, :] > 480))
             best = max(best, len(xs))
         self.assertGreater(best, 2500, "no raised waving hand found in wave stills")
+
+    def test_docs_honest_about_open_limits(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for needle in ["MPFB2", "identity_mateo", "DECA", "3DDFA", "RK3566", "Blender",
+                       "Shape Keys", "Blinzeln", "Lippen", "offen"]:
+            self.assertIn(needle, readme, needle)
+        notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+        for needle in ("MPFB2", "GPL-3.0-or-later", "CC0", "CC-BY", "Elvaerwyn", "3DDFA", "DECA"):
+            self.assertIn(needle, notices, needle)
 
 
 if __name__ == "__main__":

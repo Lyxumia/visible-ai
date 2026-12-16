@@ -1,0 +1,202 @@
+{
+  "captures": {
+    "front_blink": {
+      "ok": true,
+      "shapes": {
+        "blink_L": 1.0,
+        "blink_R": 1.0,
+        "smile_L": 0.75,
+        "smile_R": 0.75
+      },
+      "size": [
+        800,
+        800
+      ],
+      "view": "front"
+    },
+    "front_brow_up": {
+      "ok": true,
+      "shapes": {
+        "brow_up_L": 1.0,
+        "brow_up_R": 1.0
+      },
+      "size": [
+        800,
+        800
+      ],
+      "view": "front"
+    },
+    "front_jaw_open": {
+      "ok": true,
+      "shapes": {
+        "jaw_open": 1.0
+      },
+      "size": [
+        800,
+        800
+      ],
+      "view": "front"
+    },
+    "front_jaw_open_smile": {
+      "ok": true,
+      "shapes": {
+        "jaw_open": 0.8,
+        "smile_L": 0.75,
+        "smile_R": 0.75
+      },
+      "size": [
+        800,
+        800
+      ],
+      "view": "front"
+    },
+    "front_jaw_wide": {
+      "ok": true,
+      "shapes": {
+        "jaw_open": 0.75,
+        "mouth_wide": 0.8
+      },
+      "size": [
+        800,
+        800
+      ],
+      "view": "front"
+    },
+    "front_mouth_round": {
+      "ok": true,
+      "shapes": {
+        "mouth_round": 1.0
+      },
+      "size": [
+        800,
+        800
+      ],
+      "view": "front"
+    },
+    "front_mouth_wide": {
+      "ok": true,
+      "shapes": {
+        "mouth_wide": 1.0
+      },
+      "size": [
+        800,
+        800
+      ],
+      "view": "front"
+    },
+    "front_neutral": {
+      "ok": true,
+      "shapes": {},
+      "size": [
+        800,
+        800
+      ],
+      "view": "front"
+    },
+    "front_smile": {
+      "ok": true,
+      "shapes": {
+        "smile_L": 0.75,
+        "smile_R": 0.75
+      },
+      "size": [
+        800,
+        800
+      ],
+      "view": "front"
+    },
+    "front_smile_blink": {
+      "ok": true,
+      "shapes": {
+        "blink_L": 0.7,
+        "blink_R": 0.7,
+        "smile_L": 0.75,
+        "smile_R": 0.75
+      },
+      "size": [
+        800,
+        800
+      ],
+      "view": "front"
+    },
+    "front_smile_full": {
+      "ok": true,
+      "shapes": {
+        "smile_L": 1.0,
+        "smile_R": 1.0
+      },
+      "size": [
+        800,
+        800
+      ],
+      "view": "front"
+    },
+    "front_wink_L": {
+      "ok": true,
+      "shapes": {
+        "blink_L": 1.0,
+        "smile_L": 0.75,
+        "smile_R": 0.75
+      },
+      "size": [
+        800,
+        800
+      ],
+      "view": "front"
+    },
+    "profile_neutral": {
+      "ok": true,
+      "shapes": {},
+      "size": [
+        800,
+        800
+      ],
+      "view": "side"
+    },
+    "tq_neutral": {
+      "ok": true,
+      "shapes": {},
+      "size": [
+        800,
+        800
+      ],
+      "view": "tq"
+    },
+    "tq_smile": {
+      "ok": true,
+      "shapes": {
+        "smile_L": 0.75,
+        "smile_R": 0.75
+      },
+      "size": [
+        800,
+        800
+      ],
+      "view": "tq"
+    }
+  },
+  "engine": "4.7.2-stable (official)",
+  "renderer_method": "gl_compatibility",
+  "shape_names": {
+    "Mateo_Body": [
+      "identity_mateo",
+      "blink_L",
+      "blink_R",
+      "smile_L",
+      "smile_R",
+      "brow_up_L",
+      "brow_up_R",
+      "jaw_open",
+      "mouth_wide",
+      "mouth_round"
+    ],
+    "Mateo_Brows": [
+      "brow_up_L",
+      "brow_up_R"
+    ]
+  },
+  "viewport": [
+    800,
+    800
+  ]
+}

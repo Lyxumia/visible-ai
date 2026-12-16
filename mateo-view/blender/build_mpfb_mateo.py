@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
 """MATEO VIEW – MPFB2 (MakeHuman for Blender) character build.
 
-Replaces the earlier procedural mannequin with an anatomically realistic MPFB2
-human (CC0/CC-BY assets installed locally in the Blender user profile) and
-derives the MATEO VIEW look from the approved local references without any
-photo-mask on the face.
+Builds the MATEO VIEW character on an anatomically realistic MPFB2 human
+(CC0/CC-BY assets installed locally in the Blender user profile), reconstructs
+the individual face proportions as an `identity_mateo` shape key (adapted
+topology-safe transfer script), fits procedural brows/eyes/skin stubble and
+opaque 3D curly strand-lock hair, and exports a 53-bone rig with Idle/Wave
+animations plus facial expression shape keys. No reference pixels are projected
+into the model (no photo-mask).
 
 Run (Blender 5.3 with MPFB2 extension + asset packs installed, NOT --factory-startup):
   /Applications/Blender.app/Contents/MacOS/Blender -b --python mateo-view/blender/build_mpfb_mateo.py
 
 Inputs inside mateo-view/:
   blender/mpfb_targets.json       macro + detailed MPFB shape targets
-  assets/mpfb_textures/*.png      derived skin/hair/beard/eye/cloth textures
+  assets/mpfb_textures/*.png      derived skin/eyes/brows/hair/mouth/cloth textures
   blender/mpfb_animations.py      Idle / Wave actions for the game_engine rig
+  blender/mpfb_identity.py        individual face/eye sculpt + custom brow ribbons
+  blender/mpfb_face_shapes.py     blink/smile/brow/jaw/mouth shape keys + mouth interior
+  blender/mpfb_curly_hair.py      opaque 3D strand-lock hair (no alpha cards)
+  blender/transfer_identity_shape.py  topology-safe duplicate -> shape-key transfer
 
 Outputs:
   blender/mateo_view.blend        editable model, rig, actions, studio (packed textures)
@@ -43,6 +50,10 @@ META_PATH = PROJECT / "evidence" / "reports" / "build_meta.json"
 
 sys.path.insert(0, str(HERE))
 import mpfb_animations as anim  # noqa: E402
+import mpfb_identity as ident  # noqa: E402
+import mpfb_curly_hair as curly  # noqa: E402
+import mpfb_face_shapes as fshapes  # noqa: E402
+import transfer_identity_shape as tshape  # noqa: E402
 
 FPS = 30
 TANK_TARGET_TRIS = 5600
@@ -50,8 +61,6 @@ TANK_TARGET_TRIS = 5600
 # asset selection: (mpfb asset subdir, asset_type for add_mhclo_asset, label in AssetService, our slot name)
 ASSET_PLAN = [
     ("eyes", "Eyes", "Low-poly", "eyes"),
-    ("eyebrows", "Eyebrows", "Eyebrow001", "brows"),
-    ("hair", "Hair", "Short02", "hair"),
     ("clothes", "Clothes", "Elvs male athletic tank1", "tank"),
     ("clothes", "Clothes", "Elvs male swim shorts1", "shorts"),
 ]
@@ -60,17 +69,17 @@ OBJECT_NAMES = {
     "body": ("Mateo_Body", "Mateo_Body"),
     "eyes": ("Mateo_Eyes", "Mateo_Eyes"),
     "brows": ("Mateo_Brows", "Mateo_Brows"),
+    "mouth": ("Mateo_Mouth", "Mateo_Mouth"),
     "hair": ("Mateo_Hair", "Mateo_Hair"),
     "tank": ("Mateo_TankTop", "Mateo_TankTop"),
     "shorts": ("Mateo_Shorts", "Mateo_Shorts"),
 }
 
 SOURCE_NOTES = {
-    "skin": "MPFB: skins/young_caucasian_male/young_lightskinned_male_diffuse.png (derived: skin_tan.png)",
-    "hair": "MPFB: hair/short02/short02_diffuse.png (derived: hair_dark.png)",
-    "brows": "MPFB: eyebrows/eyebrow001/eyebrow001.png (derived: eyebrow_dark.png)",
-    "tank": "MPFB shirts03: clothes/elvs_male_athletic_tank1/wb_tex3.png (derived: tank_white.png)",
-    "shorts": "MPFB pants03: clothes/elvs_male_swim_shorts1/trunktest7.png (derived: shorts_cream.png)",
+    "skin": "MPFB system assets (CC0): skins/young_caucasian_male/young_lightskinned_male_diffuse.png -> skin_tan.png / skin_tan_hairy.png",
+    "eyes": "MPFB system assets (CC0): eyes/materials/brown_eye.png -> eyes_brown.png (iris re-authored)",
+    "tank": "MPFB shirts03 (CC-BY, Elvaerwyn): clothes/elvs_male_athletic_tank1/wb_tex3.png -> tank_white.png + wb_normals.png",
+    "shorts": "MPFB pants03 (CC-BY, Elvaerwyn): clothes/elvs_male_swim_shorts1 -> reshape/cream texture + normal map",
 }
 
 
@@ -251,32 +260,6 @@ def slim_body_under_shorts(body, hem_z, top_z=0.935, factor=0.87):
     print(f"[body] slimmed {moved} hidden vertices under shorts (hem={hem_z:.3f}, factor={factor})")
 
 
-def fluff_hair(obj, volume=1.045, bump=0.0038):
-    """Give the fitted hair asset slightly more volume and soft waviness (less helmet-like silhouette)."""
-    me = obj.data
-    me.update()
-    normals = [v.normal.copy() for v in me.vertices]
-    cz = 1.775
-
-    def sm(t):
-        t = max(0.0, min(1.0, t))
-        return t * t * (3.0 - 2.0 * t)
-
-    for i, v in enumerate(me.vertices):
-        p = v.co
-        amp = sm((p.z - 1.745) / 0.045)
-        if amp <= 0.0:
-            continue
-        k = 1.0 + (volume - 1.0) * amp
-        p.x *= k
-        p.y *= k
-        p.z += 0.006 * amp
-        wave = math.sin(p.x * 105.0 + p.z * 43.0 + 1.1) * math.cos(p.y * 92.0 - p.z * 51.0)
-        v.co += normals[i] * (bump * amp * wave)
-    me.update()
-    print("[hair] fluffed for more volume and soft waves")
-
-
 def limit_normalize_weights(obj, rig, label):
     """Keep the 4 strongest deform weights per vertex and normalise them to 1.0."""
     bone_names = {b.name for b in rig.data.bones}
@@ -320,14 +303,22 @@ def _img(path: Path, colorspace="sRGB"):
 
 
 def make_simple_material(name, tex, *, alpha=False, roughness=0.6, specular=0.25, normal=None,
-                         normal_strength=0.6, double_sided=False):
+                         normal_strength=0.6, double_sided=False, roughness_tex=None):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     mat.use_backface_culling = not double_sided
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
-    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Roughness"].default_value = 1.0 if roughness_tex is not None else roughness
     bsdf.inputs["Metallic"].default_value = 0.0
+    if roughness_tex is not None:
+        rt = nt.nodes.new("ShaderNodeTexImage")
+        rt.image = _img(roughness_tex, "Non-Color")
+        rt.location = (-650, -420)
+        sep = nt.nodes.new("ShaderNodeSeparateColor")
+        sep.location = (-350, -420)
+        nt.links.new(rt.outputs["Color"], sep.inputs["Color"])
+        nt.links.new(sep.outputs["Green"], bsdf.inputs["Roughness"])
     if "Specular IOR Level" in bsdf.inputs:
         bsdf.inputs["Specular IOR Level"].default_value = specular
     t = nt.nodes.new("ShaderNodeTexImage")
@@ -372,14 +363,15 @@ def create_materials():
     if not skin_tex.is_file():
         skin_tex = TEX / "skin_tan.png"
     mats = {
-        "skin": make_simple_material("M_Body_Skin", skin_tex, roughness=0.56, specular=0.25),
+        "skin": make_simple_material("M_Body_Skin", skin_tex, roughness=0.56, specular=0.28,
+                                     roughness_tex=TEX / "skin_roughness.png"),
         "eyes": make_simple_material("M_Eyes", TEX / "eyes_brown.png", roughness=0.14, specular=0.65),
         "brows": make_simple_material("M_Eyebrows", TEX / "eyebrow_dark.png", alpha=True, roughness=0.82, specular=0.10, double_sided=True),
-        "hair": make_simple_material("M_Hair", TEX / "hair_dark.png", alpha=True, roughness=0.48, specular=0.34, double_sided=True),
         "tank": make_simple_material("M_TankTop", TEX / "tank_white.png", roughness=0.92, specular=0.12,
                                      normal=TEX / "tank_normal.png", normal_strength=0.55, double_sided=True),
         "shorts": make_simple_material("M_Shorts", TEX / "shorts_cream.png", roughness=0.90, specular=0.12,
                                        normal=TEX / "shorts_normal.png", normal_strength=0.55, double_sided=True),
+        "mouth": make_simple_material("M_Mouth", TEX / "mouth_interior.png", roughness=0.74, specular=0.20),
     }
     return mats
 
@@ -428,8 +420,9 @@ def build():
     t0 = time.time()
     if not TARGETS_JSON.is_file():
         raise RuntimeError(f"missing {TARGETS_JSON}")
-    for p in ("skin_tan_hairy.png", "hair_dark.png", "eyebrow_dark.png",
-              "tank_white.png", "tank_normal.png", "shorts_cream.png", "shorts_normal.png", "eyes_brown.png"):
+    for p in ("skin_tan_hairy.png", "skin_roughness.png", "hair_strands.png", "eyebrow_dark.png",
+              "tank_white.png", "tank_normal.png", "shorts_cream.png", "shorts_normal.png", "eyes_brown.png",
+              "mouth_interior.png"):
         if not (TEX / p).is_file():
             raise RuntimeError(f"missing derived texture {TEX / p}")
 
@@ -481,7 +474,7 @@ def build():
     # 4) clean geometry: apply helper/delete masks, decimate oversized tank, strip helper modifiers
     apply_mask_modifiers_and_keep_armature(parts["body"], rig, "body")
     decimate_to(parts["tank"], TANK_TARGET_TRIS, "tank")
-    for slot in ("eyes", "brows", "hair", "tank", "shorts"):
+    for slot in ("eyes", "tank", "shorts"):
         apply_mask_modifiers_and_keep_armature(parts[slot], rig, slot)
 
     # 4b) drop helper/joint vertex groups so every group maps to a deform bone
@@ -500,19 +493,38 @@ def build():
     slim_body_under_shorts(parts["body"], min(v.co.z for v in parts["shorts"].data.vertices),
                            top_z=0.935, factor=0.87)
 
-    fluff_hair(parts["hair"])
+    # 4b3) individual MATEO identity sculpt on a topology-identical head duplicate
+    #      (Mateo_Body_EDIT) and validated transfer into the MPFB2 body shape key.
+    ident.reshape_eyes(parts["eyes"])
+    edited = parts["body"].copy()
+    edited.data = parts["body"].data.copy()
+    edited.name = "Mateo_Body_EDIT"
+    edited.data.name = "Mateo_Body_EDIT"
+    scene.collection.objects.link(edited)
+    ident.sculpt_identity(edited)
+    identity_transfer = tshape.transfer_shape_key(parts["body"], edited, "identity_mateo", initial_value=1.0)
+    hair_mat = curly.create_curly_hair_material(TEX / "hair_strands.png", name="M_Hair")
+    parts["hair"] = curly.build_curly_hair(rig, hair_mat, seed=curly.SEED_DEFAULT, body=edited)
 
     # 4c) game-ready skinning: max 4 influences per vertex, weight sum exactly 1.0
-    for slot in ("body", "eyes", "brows", "hair", "tank", "shorts"):
+    for slot in ("body", "eyes", "hair", "tank", "shorts"):
         limit_normalize_weights(parts[slot], rig, slot)
 
     # 5) simplified, export-friendly PBR materials using derived textures
     mats = create_materials()
+    parts["brows"] = ident.build_brows(rig, mats["brows"], edited)
+    limit_normalize_weights(parts["brows"], rig, "brows")
     assign_material(parts["body"], mats["skin"])
-    for slot, mat in mats.items():
-        if slot == "skin":
-            continue
-        assign_material(parts[slot], mat)
+    for slot in ("eyes", "tank", "shorts"):
+        assign_material(parts[slot], mats[slot])
+
+    # 5b) facial expression shape keys (relative to Basis, identity_mateo stays active)
+    neutral_body = [[v.co.x, v.co.y, v.co.z] for v in edited.data.vertices]
+    neutral_brows = [[v.co.x, v.co.y, v.co.z] for v in parts["brows"].data.vertices]
+    shape_info = fshapes.create_face_shapes(parts["body"], parts["brows"], neutral_body, neutral_brows)
+    parts["mouth"] = fshapes.build_mouth_interior(rig, mats["mouth"], edited)
+    limit_normalize_weights(parts["mouth"], rig, "mouth")
+    bpy.data.objects.remove(edited, do_unlink=True)
 
     # 6) rename objects/mesh data for a clean editable + exported hierarchy
     for slot, (oname, mname) in OBJECT_NAMES.items():
@@ -569,7 +581,7 @@ def build():
 
     # 9) export GLB (rig + 8 meshes, Idle + Wave, embedded textures)
     bpy.ops.object.select_all(action="DESELECT")
-    export_objs = [rig] + [parts[s] for s in ("body", "eyes", "brows", "hair", "tank", "shorts")]
+    export_objs = [rig] + [parts[s] for s in ("body", "eyes", "brows", "mouth", "hair", "tank", "shorts")]
     for ob in export_objs:
         ob.select_set(True)
     bpy.context.view_layer.objects.active = rig
@@ -583,6 +595,8 @@ def build():
         export_all_influences=False, export_def_bones=False, export_tangents=True,
         export_materials="EXPORT", export_image_format="AUTO", export_extras=False,
         export_cameras=False, export_lights=False,
+        export_morph=True, export_morph_normal=True, export_morph_tangent=False,
+        export_morph_animation=False,
     )
     props = set(bpy.ops.export_scene.gltf.get_rna_type().properties.keys())
     kwargs = {k: v for k, v in kwargs.items() if k in props}
@@ -591,7 +605,7 @@ def build():
 
     # 10) machine-readable metadata
     mesh_info = {}
-    for s in ("body", "eyes", "brows", "hair", "tank", "shorts"):
+    for s in ("body", "eyes", "brows", "mouth", "hair", "tank", "shorts"):
         ob = parts[s]
         mesh_info[ob.name] = {
             "verts": len(ob.data.vertices),
@@ -611,9 +625,25 @@ def build():
                     "Wave": {"frames": [wave_rng[0], wave_rng[1]], "duration_s": wave_rng[1] / FPS}},
         "macro": macro,
         "targets": applied_targets,
-        "assets": {sub + "/" + label: SOURCE_NOTES.get(slot, "") for sub, at, label, slot in ASSET_PLAN},
+        "assets": {
+            "mpfb": [{"subdir": sub, "type": at, "label": label, "slot": slot,
+                      "source": SOURCE_NOTES.get(slot, "")} for sub, at, label, slot in ASSET_PLAN],
+            "procedural": {
+                "hair": {"module": "blender/mpfb_curly_hair.py", "texture": "assets/mpfb_textures/hair_strands.png", "seed": curly.SEED_DEFAULT},
+                "brows": {"module": "blender/mpfb_identity.py", "texture": "assets/mpfb_textures/eyebrow_dark.png"},
+                "identity": {"module": "blender/mpfb_identity.py", "transfer": "blender/transfer_identity_shape.py"},
+                "face_shapes": {"module": "blender/mpfb_face_shapes.py", "texture": "assets/mpfb_textures/mouth_interior.png"},
+            },
+        },
         "texture_sources": SOURCE_NOTES,
         "meshes": mesh_info,
+        "identity_transfer": identity_transfer,
+        "shape_keys": {
+            "body": [kb.name for kb in body.data.shape_keys.key_blocks] if body.data.shape_keys else [],
+            "brows": [kb.name for kb in parts["brows"].data.shape_keys.key_blocks] if parts["brows"].data.shape_keys else [],
+            "defaults": {kb.name: float(kb.value) for kb in body.data.shape_keys.key_blocks if kb.name != "Basis"} if body.data.shape_keys else {},
+            **shape_info,
+        },
         "totals": {"verts": sum(v["verts"] for v in mesh_info.values()),
                    "tris": sum(v["tris"] for v in mesh_info.values())},
         "glb_bytes": GLB_PATH.stat().st_size,

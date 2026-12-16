@@ -1,12 +1,27 @@
-# Agenten-Beiträge (Evidenz)
+# Agenten-Beiträge und Evidenz
 
-Diese Dateien dokumentieren die Beiträge der spezialisierten Subagenten während der MPFB2-Umstellung. Die temporären Arbeitsdateien der Agenten (`.blend`, `.glb`, Zwischenrenderings) lagen unter `mateo-view/work/agent_*` und wurden nach der Integration entfernt – die finalen, reproduzierbaren Artefakte sind:
-
-- `blender/mateo_view.blend`, `godot/assets/mateo_view.glb`
-- `assets/mpfb_textures/`
-- `blender/mpfb_targets.json`, `tools/prepare_mpfb_textures.py`, `blender/mpfb_animations.py`
+Diese Dateien dokumentieren die Beiträge der spezialisierten Subagenten und die
+daraus abgeleitete finale Integration. Temporäre Arbeitsdateien der Agenten lagen
+unter `mateo-view/work/` (gitignoriert) und wurden nach der Integration entfernt;
+die reproduzierbaren Ergebnisse stehen in `blender/`, `assets/mpfb_textures/`,
+`evidence/` und `tests/`.
 
 ## Ordner
-- `modeling/` – `findings.md`, `targets.json` (identisch mit `blender/mpfb_targets.json`), `portrait_front.png`, `portrait_threequarter.png`, `body_front.png`. Die dort gezeigten Vorschaubilder nutzen Platzhalter-Texturen/Haare aus dem Explorationsstand; das finale Erscheinungsbild steht unter `evidence/godot/` und `evidence/renders/`.
-- `texturing/` – `manifest.json`, `preview_sheet.png`, `render_after_head.png` (erste Ableitungsrunde; die finalen Texturen wurden im Projekt-Skript `tools/prepare_mpfb_textures.py` weiter verfeinert, u. a. Shorts ohne Muster, dunklere Haare, Bart in die Haut gebacken, Körperhaar reduziert).
-- `rigging/` – `report.md`, `contact_rig.png`, `preview_wave_a.png` (unabhängige Solver-/Validierungsrunde; die finale Animation in `blender/mpfb_animations.py` nutzt dieselben Zielwinkel und die ~55°-Supination, jedoch mit Idle-kompatibler Key-Struktur).
+
+- `face_recon/` – Lizenz- und Machbarkeitsprüfung DECA/3DDFA_V2, lokale 3DDFA-
+  Formanalyse (nur Messwerte, keine BFM-Geometrie/Gewichte), Apple-Vision-
+  Proportionen der Referenz und des finalen Modells.
+- `modeling/` – finaler MPFB-Targetsatz (`targets.json`), Zusammenfassung der
+  Morph-Modellierung und spätere Nutzer-Feinschliffe (`findings.md`).
+- `texturing/` – Kontaktbogen der finalen 12 Texturen (`preview_sheet.png`) und
+  Beschreibung der Ableitung (`README.md`).
+- `rigging/` – unabhängige Rig-/Action-Analyse des Rigging-Agenten (`report.md`,
+  `contact_rig.png`, `preview_wave_a.png`); die finalen Actions in
+  `blender/mpfb_animations.py` nutzen dieselben Zielwinkel/Supination, mit
+  angepasster Idle-Key-Struktur und auf 4 Einflüsse begrenzten Gewichten.
+- `hair/` – Dokumentation der verworf­enen Haar-Zwischenstände (MPFB-Kappe,
+  Alpha-Cards, dünne Strang-Kandidaten) und der finalen opaken 3D-Lockengeometrie.
+
+Die unabhängige visuelle Qualitätskontrolle des finalen Stands steht in
+`evidence/reports/visual_review.md`; der direkte Master-Vergleich in
+`evidence/reports/face_compare_master_vs_model.png`.

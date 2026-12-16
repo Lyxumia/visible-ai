@@ -25,12 +25,21 @@ var _state := "idle"
 var _wave_count := 0
 var _last_finished := ""
 var _materials_found: Array[String] = []
+var _face_meshes: Array[MeshInstance3D] = []
+var _blink_rng := RandomNumberGenerator.new()
+var _next_blink := 2.9
+var _blink_t := -1.0
+var _smile_current := 0.82
+const SMILE_IDLE := 0.75
+const SMILE_WAVE := 0.90
+const BLINK_DURATION := 0.19
 
 
 func _ready() -> void:
 	_parse_args()
 	_build_stage()
 	_setup_character()
+	_blink_rng.seed = 1701
 	_setup_animations()
 	_setup_ui()
 	var view := str(_args.get("view", "full"))
@@ -66,8 +75,8 @@ func _build_stage() -> void:
 	_env.background_mode = Environment.BG_COLOR
 	_env.background_color = Color(0.0, 0.0, 0.0, 1.0)
 	_env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	_env.ambient_light_color = Color(0.88, 0.90, 1.0)
-	_env.ambient_light_energy = 0.24
+	_env.ambient_light_color = Color(0.76, 0.80, 0.92)
+	_env.ambient_light_energy = 0.15
 	_env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	_env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	_env.tonemap_exposure = 1.0
@@ -75,16 +84,16 @@ func _build_stage() -> void:
 	we.environment = _env
 	add_child(we)
 
-	# Three cheap, shadowless directional lights: key (camera-left, warm, matching the
-	# master portrait light), soft cool fill, and a warm rim to separate hair from black.
-	_add_light("KeyLight", Vector3(-1.9, 2.6, 3.0), Vector3(0.0, 1.22, 0.0),
-		Color(1.0, 0.87, 0.74), 1.45)
-	_add_light("FillLight", Vector3(2.4, 1.5, 2.4), Vector3(0.0, 1.15, 0.0),
-		Color(0.76, 0.86, 1.0), 0.36)
-	_add_light("RimLightWarm", Vector3(1.5, 2.4, -2.0), Vector3(0.0, 1.40, 0.0),
-		Color(1.0, 0.72, 0.48), 1.05)
-	_add_light("RimLightCool", Vector3(-1.8, 1.9, -1.6), Vector3(0.0, 1.20, 0.0),
-		Color(0.64, 0.78, 1.0), 0.32)
+	# Four cheap, shadowless directional lights. Strong warm key from camera-left/above
+	# (the master portrait's window-light side), soft cool fill, warm/cool rims on black.
+	_add_light("KeyLight", Vector3(-2.25, 2.8, 3.10), Vector3(0.0, 1.30, 0.0),
+		Color(1.0, 0.85, 0.70), 2.05, 0.78)
+	_add_light("FillLight", Vector3(2.6, 1.55, 2.15), Vector3(0.0, 1.15, 0.0),
+		Color(0.72, 0.82, 1.0), 0.26, 0.20)
+	_add_light("RimLightWarm", Vector3(1.6, 2.4, -2.2), Vector3(0.0, 1.42, 0.0),
+		Color(1.0, 0.70, 0.45), 1.35, 0.55)
+	_add_light("RimLightCool", Vector3(-1.9, 1.9, -1.7), Vector3(0.0, 1.20, 0.0),
+		Color(0.62, 0.76, 1.0), 0.38, 0.30)
 
 	_camera = Camera3D.new()
 	_camera.name = "Camera3D"
@@ -94,14 +103,14 @@ func _build_stage() -> void:
 	_camera.current = true
 
 
-func _add_light(node_name: String, from_pos: Vector3, target: Vector3, color: Color, energy: float) -> void:
+func _add_light(node_name: String, from_pos: Vector3, target: Vector3, color: Color, energy: float, specular: float = 0.5) -> void:
 	var light := DirectionalLight3D.new()
 	light.name = node_name
 	add_child(light)
 	light.look_at_from_position(from_pos, target, Vector3.UP)
 	light.light_color = color
 	light.light_energy = energy
-	light.light_specular = 0.5
+	light.light_specular = specular
 	light.shadow_enabled = false
 	light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 
@@ -146,27 +155,34 @@ func _setup_character() -> void:
 			mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 			match mat.resource_name:
 				"M_Body_Skin":
-					mat.roughness = 0.60
-					mat.metallic_specular = 0.22
+					mat.roughness = 1.0 if mat.roughness_texture != null else 0.58
+					mat.metallic_specular = 0.32
 					mat.cull_mode = BaseMaterial3D.CULL_BACK
-					mat.albedo_color = Color(1.0, 0.97, 0.95)
+					mat.albedo_color = Color(1.0, 0.97, 0.94)
 				"M_Eyes":
-					mat.roughness = 0.24
-					mat.metallic_specular = 0.45
+					mat.roughness = 0.13
+					mat.metallic_specular = 0.62
 					mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
-					mat.albedo_color = Color(0.92, 0.92, 0.92)
+					mat.albedo_color = Color(1.0, 0.98, 0.95)
 				"M_Eyebrows":
 					mat.roughness = 0.82
 					mat.metallic_specular = 0.08
 					mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-					mat.alpha_scissor_threshold = 0.12
+					mat.alpha_scissor_threshold = 0.20
 					mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 				"M_Hair":
-					mat.roughness = 0.56
-					mat.metallic_specular = 0.24
-					mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-					mat.alpha_scissor_threshold = 0.06
-					mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+					mat.roughness = 0.62
+					mat.metallic_specular = 0.22
+					mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+					mat.cull_mode = BaseMaterial3D.CULL_BACK
+				"M_Hair_Base":
+					mat.roughness = 0.88
+					mat.metallic_specular = 0.08
+					mat.cull_mode = BaseMaterial3D.CULL_BACK
+				"M_Mouth":
+					mat.roughness = 0.78
+					mat.metallic_specular = 0.16
+					mat.cull_mode = BaseMaterial3D.CULL_BACK
 				"M_TankTop":
 					mat.roughness = 0.93
 					mat.metallic_specular = 0.10
@@ -181,6 +197,64 @@ func _setup_character() -> void:
 						mat.normal_scale = 0.45
 			# albedo is baked in sRGB textures; no vertex colours are used
 			mat.vertex_color_use_as_albedo = false
+	_setup_face_shapes()
+
+
+func _setup_face_shapes() -> void:
+	_face_meshes.clear()
+	for node in _character.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi == null:
+			continue
+		if mi.find_blend_shape_by_name("identity_mateo") >= 0 or mi.find_blend_shape_by_name("blink_L") >= 0 \
+				or mi.find_blend_shape_by_name("smile_L") >= 0 or mi.find_blend_shape_by_name("brow_up_L") >= 0 \
+				or mi.find_blend_shape_by_name("jaw_open") >= 0:
+			_face_meshes.append(mi)
+	# the identity sculpt must always be active; expression keys start at 0
+	_set_face_shape("identity_mateo", 1.0)
+	_smile_current = SMILE_IDLE
+	_apply_smile(_smile_current)
+	_set_face_shape("blink_L", 0.0)
+	_set_face_shape("blink_R", 0.0)
+
+
+func _set_face_shape(shape_name: StringName, value: float) -> void:
+	for mi in _face_meshes:
+		var idx := mi.find_blend_shape_by_name(shape_name)
+		if idx >= 0:
+			mi.set_blend_shape_value(idx, clampf(value, 0.0, 1.0))
+
+
+func _apply_smile(value: float) -> void:
+	_set_face_shape("smile_L", value)
+	_set_face_shape("smile_R", value)
+
+
+func _process(delta: float) -> void:
+	if _smile_current != SMILE_IDLE and _smile_current != SMILE_WAVE:
+		pass
+	var smile_target := SMILE_WAVE if _state == "wave" else SMILE_IDLE
+	_smile_current = move_toward(_smile_current, smile_target, delta * 0.9)
+	_apply_smile(_smile_current)
+	if _state == "idle" and _face_meshes.size() > 0:
+		_next_blink -= delta
+		if _next_blink <= 0.0 and _blink_t < 0.0:
+			_blink_t = 0.0
+			_next_blink = _blink_rng.randf_range(3.0, 5.2)
+		if _blink_t >= 0.0:
+			_blink_t += delta
+			if _blink_t <= BLINK_DURATION:
+				var b := sin(clampf(_blink_t / BLINK_DURATION, 0.0, 1.0) * PI)
+				_set_face_shape("blink_L", b)
+				_set_face_shape("blink_R", b)
+			else:
+				_blink_t = -1.0
+				_set_face_shape("blink_L", 0.0)
+				_set_face_shape("blink_R", 0.0)
+	elif _blink_t >= 0.0:
+		_blink_t = -1.0
+		_set_face_shape("blink_L", 0.0)
+		_set_face_shape("blink_R", 0.0)
 
 
 func _setup_animations() -> void:
@@ -323,6 +397,13 @@ func _run_autotest(out_dir: String) -> void:
 	report["materials"] = _materials_found
 	report["animations"] = []
 	report["animation_lengths"] = {}
+	report["face_meshes"] = _face_meshes.size()
+	report["face_shapes"] = {}
+	for mi in _face_meshes:
+		for sname in ["identity_mateo", "blink_L", "blink_R", "smile_L", "smile_R", "brow_up_L", "brow_up_R", "jaw_open", "mouth_wide", "mouth_round"]:
+			var si := mi.find_blend_shape_by_name(sname)
+			if si >= 0:
+				report["face_shapes"][sname] = true
 	if _anim != null:
 		for a in _anim.get_animation_list():
 			report["animations"].append(str(a))

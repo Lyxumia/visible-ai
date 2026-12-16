@@ -1,38 +1,101 @@
 # Drittanbieter-Hinweise – MATEO VIEW (MPFB2-Ausgabe)
 
-Dieses Verzeichnis enthält **keine** kopierten Fremdprogramme oder Asset-Packs. Die folgenden freien Komponenten werden lokal über Blender bzw. `tools/install_mpfb.sh` installiert und zur Laufzeit der Pipeline verwendet. Die abgeleiteten Texturen und das daraus erzeugte Modell dürfen nach Maßgabe der jeweiligen Lizenzen genutzt werden; die Original-Assets bleiben in ihren Quellen.
+Dieses Repository enthält **keine** kopierten Fremdprogramme, Modellgewichte oder
+Asset-Packs. Die folgenden Komponenten werden lokal installiert bzw. nur zur
+Entwicklung/Prüfung verwendet; die finalen, abgeleiteten Projektdateien liegen
+unter `mateo-view/`. Die produktive Mateo-Installation und `data/` bleiben unberührt.
 
-## Werkzeuge (nicht mitgeliefert)
+## 1. Werkzeuge (nicht mitgeliefert)
 
 | Komponente | Version | Lizenz | Quelle |
 |---|---|---|---|
 | **MPFB2** (MakeHuman Plugin For Blender 2) | 2.0.18 | GPL-3.0-or-later | https://extensions.blender.org/add-ons/mpfb/ · https://github.com/makehumancommunity/mpfb2 |
 | Blender | 5.3.0 | GPL | lokal installiert |
 | Godot Engine | 4.7.2 | MIT | lokal installiert |
+| Python-Entwicklungswerkzeuge (`numpy`, `Pillow`, `opencv-python`) | – | BSD/MIT/HPND u. a. | vorhandene `.venv` |
 
-MPFB2 wird als Blender-Extension im Benutzerprofil installiert (`bl_ext.user_default.mpfb`), nicht in dieses Repository kopiert. Der Quellcode des Add-ons steht unter GPL-3.0-or-later; die mit MPFB erzeugten Charaktere/Assets sind davon nicht betroffen (siehe MPFB-FAQ).
+MPFB2 ist als Blender-Extension `bl_ext.user_default.mpfb` im Benutzerprofil
+installiert und wird nicht in dieses Repository kopiert. Die mit MPFB/MakeHuman
+erzeugten Charaktere und Assets unterliegen den Lizenzen der jeweiligen Assets.
 
-## Installierte Asset-Packs (nur lokal im MPFB-Benutzerprofil)
+## 2. Installierte freie Asset-Packs (nur im MPFB-Benutzerprofil)
 
-| Pack | Inhalt / verwendete Assets | Autor(en) | Lizenz | Quelle |
+Installiert über `tools/install_mpfb.sh` unter
+`~/Library/Application Support/Blender/5.3/extensions/.user/user_default/mpfb/data/`:
+
+| Pack | Verwendete Assets in MATEO VIEW | Autor(en) | Lizenz | Quelle |
 |---|---|---|---|---|
-| **makehuman_system_assets** | `young_caucasian_male` (Haut), `short02` (Haar), `eyebrow001`, `brown_eye`, `low-poly` Augen, Rig-/Basis-Assets | MakeHuman Community | CC0 | https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html |
-| **shirts03** | `elvs_male_athletic_tank1` (Basis für das weiße Tanktop, Textur `wb_tex3.png`/`wb_normals.png`) | Elvaerwyn | CC-BY | https://static.makehumancommunity.org/assets/assetpacks/shirts03.html |
-| **pants03** | `elvs_male_swim_shorts1` (Basismesh für die gekürzte, umgefärbte cremefarbene Shorts) | Elvaerwyn | CC-BY | https://static.makehumancommunity.org/assets/assetpacks/pants03.html |
+| **makehuman_system_assets** | Haut `young_caucasian_male` (`young_lightskinned_male_diffuse.png`), Augen `low-poly` + `brown_eye.png`, Körper-Basismesh/Rig-Ziele | MakeHuman Community | CC0 | https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html |
+| **shirts03** | `elvs_male_athletic_tank1` (Basis-Tanktop, Textur `wb_tex3.png`, Normalmap `wb_normals.png`) | Elvaerwyn | CC-BY | https://static.makehumancommunity.org/assets/assetpacks/shirts03.html |
+| **pants03** | `elvs_male_swim_shorts1` (Basis-Shorts, auf Mid-Thigh gekürzt/verjüngt, eigene Creme-Textur) | Elvaerwyn | CC-BY | https://static.makehumancommunity.org/assets/assetpacks/pants03.html |
 
-CC-BY-Attribution: Die ursprünglichen Tanktop- und Shorts-Meshes/Texturen stammen von **Elvaerwyn** (MakeHuman-Community, Asset-Packs `shirts03` bzw. `pants03`, CC-BY). Für MATEO VIEW wurden sie lokal umgeformt (Shorts gekürzt/verbreitert), neu eingefärbt (Tanktop warmweiß mit Rippstruktur, Shorts creme) und über eigene, vereinfachte PBR-Materialien eingebunden.
+**CC-BY-Attribution:** Die ursprünglichen Tanktop- und Shorts-Meshes/Texturen
+stammen von **Elvaerwyn** (MakeHuman-Community, Packs `shirts03` bzw. `pants03`,
+CC-BY). Für MATEO VIEW wurden sie lokal umgeformt (Shorts gekürzt/verjüngt,
+Körper unter der Hose leicht verschmälert), neu eingefärbt (warmweißes geripptes
+Tanktop, cremefarbene Shorts) und mit eigenen Materialien/Normalmaps eingebunden.
 
-Die installierten Packs enthalten zusätzlich weitere Assets (Skins, Augen, Schuhe, weitere Shirts/Hosen), die von MATEO VIEW **nicht** verwendet werden; die Packs werden als Ganzes aus den offiziellen Archiven installiert. Nicht benötigte Zusatzpacks (Beards, zusätzliche Haar-Packs) wurden nicht installiert bzw. entfernt.
+Die Packs enthalten als Ganzes weitere Assets (weitere Shirts/Hosen/Skins), die
+von MATEO VIEW **nicht** verwendet werden. Nicht mehr benötigte Zusatz-Packs
+(z. B. `hair01`/`hair03`-Testkandidaten, `bodyparts*`) wurden aus dem
+MPFB-Benutzerverzeichnis wieder entfernt. `makehuman_system_assets` enthält
+weiterhin die ungenutzten System-Haare (u. a. `short02`) und `eyebrow001`; das
+finale MATEO-Modell verwendet weder `short02` noch `eyebrow001` (siehe unten).
 
-## Projektinterne Eigenleistungen
+## 3. Nur zur lokalen Analyse verwendete Forschungswerkzeuge (nicht verteilt)
 
-- `blender/mpfb_targets.json`: in 7 Iterationen entwickelte MPFB-Morph-Ziele (Makro + Detail + Expression-Units) für Gesicht/Körper, erstellt mit dem Modellierungs-Subagenten.
-- `tools/prepare_mpfb_textures.py` + `tools/beard_uv_polys.json`: prozedurale Ableitung der finalen Texturen (Teint, Körperhaar, gebackener 3-Tage-Bart/Schnurrbart, dunklere Haare, kräftigere Brauen, dunkelbraune Iris, warmweißes Tanktop, cremefarbene Shorts, Normal Maps) aus den oben genannten Quellen. Die freigegebenen Referenzbilder (`assets/avatar/mateo_v2/face_master.png`, `assets/avatar/mateo_v2/base_standing.jpg`) dienen nur als Farb-/Proportionsvorlage; es werden **keine** Referenz-Pixel als Fotomaske in das Modell übernommen.
-- `blender/build_mpfb_mateo.py`, `blender/mpfb_animations.py`: Aufbau, Rigging-Vorbereitung, Materialvereinfachung, Idle-/Wave-Aktionen und GLB-Export.
-- `godot/`: Godot-Testszene, Laufzeit-Materialabstimmung, Eingabelogik und Test-Hooks.
+Im Rahmen der Gesichtsrekonstruktion wurden Nutzungsbedingungen geprüft und
+3DDFA_V2 lokal als reine Form-/Tiefenreferenz getestet:
 
-## Nicht im Repository / nicht weitergegeben
+- **3DDFA_V2** (https://github.com/cleardusk/3DDFA_V2, Commit `1b6c676…`):
+  Code unter MIT-Lizenz. Die mitgelieferten Gewichte stehen unter der
+  Top-Level-MIT-Lizenz; das verwendete Face-Modell `configs/bfm_noneck_v3.pkl`
+  ist laut `bfm/readme.md` **nur für akademische Nutzung** bestimmt (BFM-Lizenz
+  der Universität Basel, keine Weitergabe, kommerzielle Nutzung nur mit
+  Unitectra-Lizenz). 3DDFA_V2 wurde ausschließlich lokal/nicht-kommerziell im
+  ignorierten `work/`-Ordner für numerische Messungen ausgeführt. **Keine**
+  BFM-Gewichte, kein BFM-Mesh/OBJ, keine Tiefenkarten und keine abgeleiteten
+  Geometriedateien sind in dieses Repository übernommen; im Projekt verbleiben
+  nur die im Manifest `evidence/agents/face_recon/` dokumentierten Messwerte und
+  daraus abgeleitete Formziele.
+- **DECA** (https://github.com/yfeng95/DECA): Code/Modell unter einer
+  nicht-kommerziellen Single-User-Forschungslizenz der Max-Planck-Gesellschaft;
+  benötigt FLAME 2020, das nur nach Registrierung/Login und Annahme der
+  akademischen FLAME-Lizenz erhältlich ist. Zusätzlich ist die alte
+  Abhängigkeitskette (`chumpy`, `torch==1.6`, `pytorch3d`, `face-alignment`) mit
+  der vorhandenen Python-3.11-Umgebung nicht ohne Anpassungen lauffähig. DECA
+  wurde daher **nicht ausgeführt** und ist nicht Teil des Projekts.
+- Beide Verfahren sind **keine** Laufzeitabhängigkeiten. Für eine
+  Veröffentlichung oder kommerzielle Nutzung des Projekts wäre die BFM-/FLAME-
+  Lizenzfrage vorab zu klären (keine Rechtsberatung).
 
-- MPFB2-Erweiterung und Asset-Packs (nur lokale Installation),
-- Blender-/Godot-Binaries, Android-SDK, Exportvorlagen,
-- produktive Mateo-Daten (`data/`, `assets/avatar/`-Rohdaten, Gespräche, Secrets).
+## 4. Projektinterne Eigenleistungen (in `mateo-view/` enthalten)
+
+- `blender/mpfb_targets.json`: aus 7 Iterationen hervorgegangene MPFB-Morph-Ziele
+  (Makro + Detail-Targets), später für Nasen-/Wangen-/Lippen-/Augen-Feinschliff
+  angepasst.
+- `blender/mpfb_identity.py`: individuelles Gesichts-Sculpting auf dem MPFB-Mesh
+  (Augenöffnung, Brauenbogen, Wangenhöhlen, Jochbögen, Kieferwinkel, Kinn,
+  Schläfen) und prozedurale Brauenbänder.
+- `blender/transfer_identity_shape.py`: an die tatsächliche MPFB-Topologie
+  angepasstes, topologiegeprüftes Shape-Key-Transfer-Skript (Basis + `identity_mateo`).
+- `blender/mpfb_face_shapes.py`: 9 Mimik-Shape-Keys (`blink_L/R`, `smile_L/R`,
+  `brow_up_L/R`, `jaw_open`, `mouth_wide`, `mouth_round`) sowie der verborgene
+  Mundinnenraum (`Mateo_Mouth`).
+- `blender/mpfb_curly_hair.py` + `assets/mpfb_textures/hair_strands.png`: rein
+  geometrische, opake 3D-Lockenstränge (kein Alpha) über einer dunklen Kopfhautschale.
+- `tools/prepare_mpfb_textures.py`, `tools/head_uv_polys.json`,
+  `tools/export_uv_polys.py`: prozedurale Ableitung aller finalen Texturen
+  (Teint, Körperhaar, gebackener Bart/Schnurrbart, Brauen, Iris, Haar,
+  Mundinnenraum, Stoffe, Normal-/Roughness-Maps) aus den oben genannten Quellen.
+  Die freigegebenen Referenzen (`assets/avatar/mateo_v2/face_master.png`,
+  `base_standing.jpg`) dienen nur als Vorlage für Farben/Proportionen; es werden
+  **keine** Referenzpixel als Fotomaske in das Modell übernommen.
+- `godot/`: Godot-Szene, Materialabstimmung, Blinzel-/Smile-Laufzeitlogik,
+  Test-Hooks und separate QC-Szene `qc_face.tscn`.
+
+## 5. Nicht im Repository
+
+- MPFB2-Extension und Asset-Packs (nur lokale Installation),
+- Blender-/Godot-Binaries, Android-SDK, Exportvorlagen, Test-Downloads,
+- produktive Mateo-Daten (`data/`, Secrets, Gespräche, Erinnerungen, Medien).

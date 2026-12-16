@@ -2,6 +2,8 @@
 """Build labelled contact sheets from the final evidence stills."""
 from __future__ import annotations
 
+import subprocess
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -11,15 +13,19 @@ EV = ROOT / "evidence"
 
 
 def sheet(items, out_path: Path, cell_w: int, cell_h: int, label_h: int = 30):
+    items = [(p, label) for p, label in items if p.is_file()]
+    if not items:
+        print("WARN: no images for", out_path.name)
+        return
     n = len(items)
-    sheet = Image.new("RGB", (n * cell_w, cell_h + label_h), (10, 10, 10))
-    d = ImageDraw.Draw(sheet)
+    out = Image.new("RGB", (n * cell_w, cell_h + label_h), (10, 10, 10))
+    d = ImageDraw.Draw(out)
     for i, (img_path, label) in enumerate(items):
         im = Image.open(img_path).convert("RGB").resize((cell_w, cell_h), Image.LANCZOS)
-        sheet.paste(im, (i * cell_w, 0))
+        out.paste(im, (i * cell_w, 0))
         d.text((i * cell_w + 8, cell_h + 8), label, fill=(225, 225, 225))
-    sheet.save(out_path, optimize=True)
-    print("wrote", out_path.relative_to(ROOT), sheet.size)
+    out.save(out_path, optimize=True)
+    print("wrote", out_path.relative_to(ROOT), out.size)
 
 
 def main():
@@ -28,21 +34,26 @@ def main():
         (EV / "godot" / "godot_wave_a.png", "Wave - raise / sweep A"),
         (EV / "godot" / "godot_wave_peak.png", "Wave - peak B"),
         (EV / "godot" / "godot_wave_b.png", "Wave - return sweep C"),
-        (EV / "godot" / "godot_bust_idle.png", "Godot bust view"),
+        (EV / "godot" / "godot_bust_idle.png", "Godot bust view (smile + idle)"),
+        (EV / "godot" / "godot_idle_after.png", "Idle after waves"),
     ]
-    if all(p.exists() for p, _ in godot):
-        sheet(godot, EV / "godot" / "contact_godot.png", 300, 480)
+    sheet(godot, EV / "godot" / "contact_godot.png", 260, 416)
 
     blender = [
-        (EV / "renders" / "blender_idle_front.png", "Blender Idle f0"),
+        (EV / "renders" / "blender_idle_front.png", "EEVEE Idle f0"),
         (EV / "renders" / "blender_wave_raise.png", "Wave raise f22"),
         (EV / "renders" / "blender_wave_a.png", "Wave f38"),
         (EV / "renders" / "blender_wave_b.png", "Wave f53"),
         (EV / "renders" / "blender_closeup.png", "Closeup"),
         (EV / "renders" / "blender_idle_back.png", "Back view"),
     ]
-    if all(p.exists() for p, _ in blender):
-        sheet(blender, EV / "renders" / "contact_blender.png", 240, 384)
+    sheet(blender, EV / "renders" / "contact_blender.png", 240, 384)
+
+    # ensure the face comparison / expression evidence is current
+    try:
+        subprocess.run([sys.executable, str(ROOT / "tools" / "make_face_compare.py")], check=True)
+    except Exception as exc:
+        print("WARN: make_face_compare failed:", exc)
 
 
 if __name__ == "__main__":
