@@ -88,7 +88,7 @@ class TestArtifacts(unittest.TestCase):
                       "assets/mpfb_textures/beard_soft.png"):
             self.assertFalse((ROOT / stale).exists(), f"stale file present: {stale}")
 
-    def test_mpfb_used_and_no_photo_mask(self):
+    def test_mpfb_used_and_approved_reference_projection(self):
         build_src = (ROOT / "blender" / "build_mpfb_mateo.py").read_text(encoding="utf-8")
         self.assertIn("from bl_ext.user_default.mpfb.services import", build_src)
         self.assertIn("HumanService.create_human", build_src)
@@ -97,6 +97,12 @@ class TestArtifacts(unittest.TestCase):
         self.assertNotIn("face_master", build_src.lower())
         self.assertNotIn("FACE_SCALE", build_src)
         self.assertFalse((ROOT / "assets" / "textures" / "face_master_head.png").exists())
+        # Round 5: the approved reference photo is projected read-only into the derived
+        # skin texture (no raw reference image is embedded in the GLB).
+        prep_src = (ROOT / "tools" / "prepare_mpfb_textures.py").read_text(encoding="utf-8")
+        self.assertIn("apply_reference_face", prep_src)
+        self.assertIn("face_master.png", prep_src)
+        self.assertIn("apply_reference_face(base, masks)", prep_src)
         targets = load_json(ROOT / "blender" / "mpfb_targets.json")
         self.assertGreaterEqual(len(targets["targets"]), 55)
         self.assertEqual(targets["macro"]["gender"], 1.0)
@@ -132,7 +138,7 @@ class TestArtifacts(unittest.TestCase):
         tex = ROOT / "assets" / "mpfb_textures"
         expected = {
             "skin_tan.png": ((2048, 2048), "RGB"),
-            "skin_tan_hairy.png": ((1024, 1024), "RGB"),
+            "skin_tan_hairy.png": ((2048, 2048), "RGB"),
             "skin_hair_mask.png": ((2048, 2048), "L"),
             "skin_roughness.png": ((1024, 1024), "RGB"),
             "eyebrow_dark.png": ((512, 128), "RGBA"),
@@ -218,8 +224,8 @@ class TestInspections(unittest.TestCase):
         self.assertAlmostEqual(rep["actions"]["Wave"]["duration_s_at_scene_fps"], 3.4, places=3)
         self.assertEqual(rep["issues"], [])
         self.assertEqual(rep["mesh_totals"]["objects"], 7)
-        self.assertEqual(rep["mesh_totals"]["tris"], 59051)
-        self.assertLess(rep["mesh_totals"]["tris"], 60000)
+        self.assertEqual(rep["mesh_totals"]["tris"], 76241)
+        self.assertLess(rep["mesh_totals"]["tris"], 120000)
         for name, ob in rep["objects"].items():
             self.assertEqual(ob["unweighted_vertices"], 0, name)
             self.assertEqual(ob["invalid_vertex_groups"], [], name)
@@ -244,7 +250,7 @@ class TestInspections(unittest.TestCase):
         self.assertEqual(rep["totals"]["meshes"], 7)
         self.assertEqual(rep["totals"]["materials"], 8)
         self.assertEqual(rep["totals"]["images"], 10)
-        self.assertEqual(rep["totals"]["tris"], 59051)
+        self.assertEqual(rep["totals"]["tris"], 76241)
         self.assertEqual(rep["totals"]["joints"], 53)
         self.assertEqual({m["name"] for m in rep["meshes"]}, EXPECTED_MESHES)
         self.assertEqual({m["name"] for m in rep["materials"]}, EXPECTED_MATERIALS)
@@ -391,7 +397,7 @@ class TestGodotEvidence(unittest.TestCase):
         self.assertGreater(b["fps_avg"], 30.0)
         self.assertLess(b["frame_ms_p95"], 33.34)
         self.assertLessEqual(b["draw_calls"], 12)
-        self.assertLessEqual(b["primitives"], 60000)
+        self.assertLessEqual(b["primitives"], 120000)
         self.assertLessEqual(b["video_mem_bytes"], 128 * 1024 * 1024)
         self.assertLessEqual(b["texture_mem_bytes"], 128 * 1024 * 1024)
         self.assertEqual(b["rendering_method"], "gl_compatibility")

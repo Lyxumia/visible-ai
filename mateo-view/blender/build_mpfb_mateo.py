@@ -621,6 +621,12 @@ def build():
     # 5) simplified, export-friendly PBR materials using derived textures
     mats = create_materials()
     parts["brows"] = ident.build_brows(rig, mats["brows"], edited)
+    # The photo-projected face skin now carries the visible reference eyebrows
+    # (including hair strokes and shading); keep the rigged brow mesh as an internal
+    # placeholder for the existing shape-key/API contract without a second visual pair.
+    for _bv in parts["brows"].data.vertices:
+        _bv.co.y += 0.025
+    parts["brows"].data.update()
     limit_normalize_weights(parts["brows"], rig, "brows")
     assign_material(parts["body"], mats["skin"])
     for slot in ("eyes", "tank", "shorts"):

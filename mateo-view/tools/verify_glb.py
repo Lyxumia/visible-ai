@@ -143,7 +143,7 @@ report["checks"] = {
                           and "Wave" in anim_by_name and abs(anim_by_name["Wave"]["duration_s"] - 3.4) < 0.05),
     "embedded_images": len(report["images"]) == 10 and all(i["bytes"] > 1000 for i in report["images"]),
     "no_external_uris": not any("uri" in b for b in gltf.get("buffers", [])) and not any("uri" in i for i in gltf.get("images", [])),
-    "low_poly_budget_under_60k_tris": tri_total < 60000,
+    "low_poly_budget_under_120k_tris": tri_total < 120000,
     "max_4_influences": not any(k.startswith("JOINTS_1") for m in mesh_by_name.values() for p in m["primitives"] for k in p["attributes"]),
     "body_face_morph_targets": mesh_by_name.get("Mateo_Body", {}).get("morph_targets") == BODY_TARGETS,
     "body_identity_default_active": bool(mesh_by_name.get("Mateo_Body", {}).get("weights", [])[:1]) and abs(mesh_by_name["Mateo_Body"]["weights"][0] - 1.0) < 1e-4

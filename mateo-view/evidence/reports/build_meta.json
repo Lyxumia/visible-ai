@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T23:48:02",
+  "generated": "2026-12-17T00:26:10",
   "builder": "MPFB2 2.0.18 (MakeHuman for Blender) + MATEO VIEW derived textures",
   "blender": "5.3.0",
   "mpfb_extension": "bl_ext.user_default.mpfb",
@@ -208,8 +208,8 @@
       ]
     },
     "Mateo_Hair": {
-      "verts": 15479,
-      "tris": 25767,
+      "verts": 25899,
+      "tris": 42957,
       "material": "M_Hair",
       "modifiers": [
         "ARMATURE"
@@ -289,9 +289,9 @@
     "brow_key_count": 2
   },
   "totals": {
-    "verts": 32938,
-    "tris": 59051
+    "verts": 43358,
+    "tris": 76241
   },
-  "glb_bytes": 10481516,
-  "blend_bytes": 7669060
+  "glb_bytes": 15187860,
+  "blend_bytes": 11424442
 }

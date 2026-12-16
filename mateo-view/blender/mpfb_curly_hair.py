@@ -37,12 +37,12 @@ CAP_TUCK = -0.0015
 
 STRAND_SIDES = 3
 STRAND_RINGS = 5                     # 5 ring samples + tapered tip (dense fine curls)
-BASE_LOCK_TARGET = 46
-CROWN_LOCK_TARGET = 42
-TOP_LOCK_TARGET = 48
-FRINGE_LOCK_TARGET = 18
-FRONT_FILL_TARGET = 28
-EDGE_LOCK_TARGET = 120
+BASE_LOCK_TARGET = 74
+CROWN_LOCK_TARGET = 72
+TOP_LOCK_TARGET = 86
+FRINGE_LOCK_TARGET = 30
+FRONT_FILL_TARGET = 44
+EDGE_LOCK_TARGET = 240
 
 CENTER = Vector((0.0, -0.045, 1.755))
 
@@ -92,7 +92,9 @@ def _hairline_z(az):
         base = _lerp(1.655, 1.635, _smoothstep(u, 0.0, 1.0))
     if a < math.radians(100.0):
         front = 1.0 - _smoothstep(a, math.radians(70.0), math.radians(100.0))
-        base += front * (0.0028 * math.cos(az * 6.0 + 0.4) + 0.0016 * math.cos(az * 13.0 - 1.0))
+        base += front * (0.0030 * math.cos(az * 6.0 + 0.4)
+                         + 0.0018 * math.cos(az * 13.0 - 1.0)
+                         + 0.0010 * math.cos(az * 19.0 + 0.7))
     return base
 
 
@@ -104,8 +106,8 @@ def _shell_offset(p, n, az=None):
     extent = z - hl
     if extent < -0.002:
         return CAP_TUCK
-    top = _smoothstep(z, 1.70, 1.79) * 0.009 + _smoothstep(z, 1.775, 1.845) * 0.016
-    front_lift = 0.0050 * _smoothstep(max(0.0, -n.y), 0.25, 0.80) * _smoothstep(extent, 0.0, 0.030)
+    top = _smoothstep(z, 1.70, 1.79) * 0.007 + _smoothstep(z, 1.775, 1.845) * 0.012
+    front_lift = 0.0038 * _smoothstep(max(0.0, -n.y), 0.25, 0.80) * _smoothstep(extent, 0.0, 0.030)
     core = 0.0028 + top + front_lift
     rim = _smoothstep(extent, -0.001, 0.012)
     return _lerp(CAP_TUCK, core, rim)
@@ -388,7 +390,7 @@ def _build_lock_cluster(verts, faces, uvs, tree, rng, p0, n0, params,
         pmix = rng.uniform(0.0, 2.0 * math.pi)
         w_amp = rng.uniform(0.0006, 0.0013)
         w_freq = rng.uniform(0.70, 1.35)
-        base_r = (0.00134 + 0.00048 * topness) * rng.uniform(0.86, 1.15)
+        base_r = (0.00150 + 0.00048 * topness) * rng.uniform(0.86, 1.15)
         base_ns = []
         points = []
         radii = []
@@ -505,7 +507,8 @@ def build_curly_hair(rig, material, seed=SEED_DEFAULT, body=None, base_material=
             bpy.data.meshes.remove(m)
 
     if base_material is None:
-        base_material = create_hair_base_material(_material_texture(material))
+        # dark matte root layer: gaps between curls should read as shadowed roots, not a painted cap
+        base_material = create_hair_base_material(None)
     verts, faces, uvs = [], [], []
     _build_shell(verts, faces, uvs, tree)
     shell_face_count = len(faces)
@@ -535,7 +538,7 @@ def build_curly_hair(rig, material, seed=SEED_DEFAULT, body=None, base_material=
         topness = _smoothstep(p.z, 1.80, 1.845)
         params = (
             rng.uniform(-0.42, 0.42),
-            rng.uniform(0.085, 0.125),
+            rng.uniform(0.070, 0.105),
             True, 0.004,
             rng.uniform(0.0070, 0.0115),
             rng.uniform(0.90, 1.45),
@@ -558,17 +561,17 @@ def build_curly_hair(rig, material, seed=SEED_DEFAULT, body=None, base_material=
             continue
         params = (
             rng.uniform(-0.75, 0.75),
-            rng.uniform(0.026, 0.050),
+            rng.uniform(0.022, 0.042),
             False, 0.0,
-            rng.uniform(0.0060, 0.0105),
-            rng.uniform(0.85, 1.35),
+            rng.uniform(0.0065, 0.0110),
+            rng.uniform(1.05, 1.70),
             rng.uniform(0.0040, 0.0068),
             rng.uniform(0.0055, 0.0105),
             rng.uniform(0.011, 0.018),
             rng.uniform(0.0018, 0.0036),
             4,
             1.0,
-            rng.uniform(-0.005, 0.005),
+            rng.uniform(-0.008, 0.008),
         )
         got = _build_lock_cluster(verts, faces, uvs, tree, rng, p, n, params)
         strands += got
@@ -582,17 +585,17 @@ def build_curly_hair(rig, material, seed=SEED_DEFAULT, body=None, base_material=
         topness = _smoothstep(p.z, 1.78, 1.845)
         params = (
             rng.uniform(-0.68, 0.68),
-            rng.uniform(0.032, 0.062),
+            rng.uniform(0.028, 0.050),
             False, 0.0,
-            rng.uniform(0.0075, 0.0125),
-            rng.uniform(0.85, 1.40),
+            rng.uniform(0.0070, 0.0120),
+            rng.uniform(1.05, 1.75),
             rng.uniform(0.0048, 0.0085),
             rng.uniform(0.0065, 0.0115),
             rng.uniform(0.011, 0.019),
             rng.uniform(0.0022, 0.0048),
             4,
             topness,
-            rng.uniform(-0.005, 0.005),
+            rng.uniform(-0.008, 0.008),
         )
         got = _build_lock_cluster(verts, faces, uvs, tree, rng, p, n, params)
         strands += got
@@ -622,8 +625,8 @@ def build_curly_hair(rig, material, seed=SEED_DEFAULT, body=None, base_material=
         p, n = hit
         params = (
             (1.0 if k % 2 == 0 else -1.0) * rng.uniform(0.35, 0.85),
-            rng.uniform(0.022, 0.036),
-            True, 0.003,
+            rng.uniform(0.020, 0.032),
+            True, 0.004,
             rng.uniform(0.0040, 0.0068),
             rng.uniform(0.90, 1.40),
             rng.uniform(0.0030, 0.0052),
@@ -656,7 +659,7 @@ def build_curly_hair(rig, material, seed=SEED_DEFAULT, body=None, base_material=
         topness = _smoothstep(p.z, 1.78, 1.845)
         params = (
             rng.uniform(-0.36, 0.36),
-            rng.uniform(0.034, 0.062),
+            rng.uniform(0.028, 0.050),
             True, 0.004,
             rng.uniform(0.0042, 0.0076),
             rng.uniform(0.85, 1.40),

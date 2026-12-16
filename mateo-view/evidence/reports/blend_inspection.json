@@ -1,5 +1,5 @@
 {
-  "inspected_utc": "2026-12-16T22:53:12Z",
+  "inspected_utc": "2026-12-16T23:26:51Z",
   "blend": "blender/mateo_view.blend",
   "blender_version": "5.3.0",
   "objects": {
@@ -112,8 +112,8 @@
       "has_armature_binding": true
     },
     "Mateo_Hair": {
-      "verts": 15479,
-      "tris": 25767,
+      "verts": 25899,
+      "tris": 42957,
       "materials": [
         "M_Hair",
         "M_Hair_Base"
@@ -303,8 +303,8 @@
         {
           "image": "skin_tan_hairy.png",
           "size": [
-            1024,
-            1024
+            2048,
+            2048
           ],
           "packed": true,
           "filepath": "//../assets/mpfb_textures/skin_tan_hairy.png"
@@ -367,17 +367,7 @@
     {
       "name": "M_Hair_Base",
       "double_sided": false,
-      "textures": [
-        {
-          "image": "hair_strands.png",
-          "size": [
-            512,
-            512
-          ],
-          "packed": true,
-          "filepath": "//../assets/mpfb_textures/hair_strands.png"
-        }
-      ],
+      "textures": [],
       "principled": true,
       "normal_map": false
     },
@@ -459,8 +449,8 @@
   ],
   "mesh_totals": {
     "objects": 7,
-    "verts": 32938,
-    "tris": 59051
+    "verts": 43358,
+    "tris": 76241
   },
   "studio": {
     "cameras": [

@@ -38,6 +38,7 @@ OUT = Path(os.environ.get("MPFB_TEX_OUT", ROOT / "assets" / "mpfb_textures"))
 DEBUG_DIR = ROOT / "work" / "texture_debug"
 DATA = Path(os.path.expanduser("~/Library/Application Support/Blender/5.3/extensions/.user/user_default/mpfb/data"))
 BODY_HAIR_MAP = Path(os.environ.get("MPFB_BODY_HAIR_MAP", ROOT / "tools" / "body_hair_map.json"))
+REFERENCE_FACE = Path(os.environ.get("MATEO_FACE_REF", ROOT.parent / "assets" / "avatar" / "mateo_v2" / "face_master.png"))
 
 
 def load_rgba(path: Path) -> np.ndarray:
@@ -307,19 +308,103 @@ def paint_face(base_rgba: Image.Image, masks) -> Image.Image:
     return out
 
 
+# --------------------------------------------------------------------------- reference face projection
+def apply_reference_face(base_rgba: Image.Image, masks=None) -> Image.Image:
+    """Project the approved master face photo read-only onto the front head UV island.
+
+    Uses exact per-polygon corner world coordinates from head_uv_polys.json and the
+    Apple-Vision-aligned front reference transform. Only a derived skin texture is
+    written; the reference file itself is never copied into the repository/GLB.
+    """
+    if not REFERENCE_FACE.is_file():
+        print(f"reference face not found ({REFERENCE_FACE}); keeping procedural face")
+        return base_rgba
+    polys_path = ROOT / "tools" / "head_uv_polys.json"
+    if not polys_path.is_file():
+        return base_rgba
+    ref_raw = np.asarray(Image.open(REFERENCE_FACE).convert("RGB")).astype(np.float32)
+    rgb = np.asarray(base_rgba.convert("RGB")).astype(np.float32).copy()
+    # flatten the reference's strong window-light gradient onto the base skin tone; local
+    # feature colours (eyes, brows, lips, stubble, pores) stay preserved in the ratio.
+    ref_low = cv2.GaussianBlur(ref_raw, (0, 0), 140.0)
+    target_skin = np.median(rgb.reshape(-1, 3), axis=0).astype(np.float32)
+    ratio = np.clip(ref_raw / np.maximum(ref_low, 12.0), 0.0, 1.55)
+    ref = np.clip(target_skin[None, None, :] * (0.04 + 0.96 * ratio), 0, 255)
+    H, W = rgb.shape[:2]
+    ref_uv = np.zeros((H, W, 3), np.float32)
+    wmap = np.zeros((H, W), np.float32)
+    polys = json.loads(polys_path.read_text())["polys"]
+    for p in polys:
+        if "v" not in p:
+            continue
+        c, n = p["c"], p["n"]
+        x, y, z = c
+        if y > -0.015 or z < 1.585 or z > 1.797 or abs(x) > 0.102:
+            continue
+        wfront = float(_smoothstep(-n[1], 0.30, 0.70))
+        if wfront < 0.03:
+            continue
+        uv = np.asarray(p["uv"], np.float32)
+        v = np.asarray(p["v"], np.float32)
+        tx = uv[:, 0] * W
+        ty = (1.0 - uv[:, 1]) * H
+        x0 = max(0, int(np.floor(tx.min())))
+        y0 = max(0, int(np.floor(ty.min())))
+        x1 = min(W, int(np.ceil(tx.max())) + 1)
+        y1 = min(H, int(np.ceil(ty.max())) + 1)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        pts = np.round(np.stack([tx - x0, ty - y0], 1) * 8).astype(np.int32)
+        mask = np.zeros((y1 - y0, x1 - x0), np.uint8)
+        cv2.fillPoly(mask, [pts], 1, lineType=cv2.LINE_8, shift=3)
+        if not mask.any():
+            continue
+        A = np.stack([tx, ty, np.ones_like(tx)], 1).astype(np.float64)
+        cx, *_ = np.linalg.lstsq(A, v[:, 0].astype(np.float64), rcond=None)
+        cz, *_ = np.linalg.lstsq(A, v[:, 2].astype(np.float64), rcond=None)
+        yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+        wx = ((xx + 0.5) * cx[0] + (yy + 0.5) * cx[1] + cx[2]).astype(np.float32)
+        wz = ((xx + 0.5) * cz[0] + (yy + 0.5) * cz[1] + cz[2]).astype(np.float32)
+        wside = 1.0 - _smoothstep(np.abs(wx), 0.050, 0.090)
+        wtop = 1.0 - _smoothstep(wz, 1.774, 1.797)
+        wbot = _smoothstep(wz, 1.585, 1.607)
+        wpx = (wfront * wside * wtop * wbot).astype(np.float32)
+        ref_u = (517.07 + wx * 2760.0).astype(np.float32)
+        ref_v = (363.83 - (wz - 1.7365) * 2618.0).astype(np.float32)
+        samp = cv2.remap(ref, ref_u, ref_v, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        m = mask.astype(bool) & (wpx > 0.03)
+        if not m.any():
+            continue
+        dst = ref_uv[y0:y1, x0:x1]
+        dst[m] = samp[m]
+        wdst = wmap[y0:y1, x0:x1]
+        wdst[m] = np.maximum(wdst[m], wpx[m])
+    if float(wmap.max()) <= 0.0:
+        print("reference face projection: no front UV coverage")
+        return base_rgba
+    bw = cv2.GaussianBlur(wmap, (0, 0), 1.2)
+    bc = cv2.GaussianBlur(ref_uv * wmap[..., None], (0, 0), 1.2)
+    smooth = bc / np.maximum(bw[..., None], 1e-4)
+    alpha = np.clip(bw, 0.0, 0.88)[..., None]
+    rgb = rgb * (1.0 - alpha) + smooth * alpha
+    print(f"reference face projection: UV coverage {float((alpha[..., 0] > 0.05).mean() * 100):.1f}%")
+    return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+
+
 # --------------------------------------------------------------------------- body hair map
 REGION_IDS = {"shoulder": 0, "upperarm": 1, "forearm": 2, "armpit": 3, "chest": 4, "thigh": 5, "calf": 6}
 
 # per-region drawing parameters (lengths in 2048-px space)
 REGION_PARAMS = {
-    "shoulder": {"len": (6, 12), "alpha": (0.30, 0.55), "jitter": 0.35, "random": False},
-    "upperarm": {"len": (11, 21), "alpha": (0.42, 0.72), "jitter": 0.16, "random": False},
-    "forearm":  {"len": (12, 23), "alpha": (0.45, 0.78), "jitter": 0.13, "random": False},
-    "armpit":   {"len": (7, 16), "alpha": (0.52, 0.88), "jitter": 1.2, "random": True},
-    "chest":    {"len": (6, 12), "alpha": (0.28, 0.54), "jitter": 0.5, "random": False},
-    "thigh":    {"len": (10, 19), "alpha": (0.37, 0.68), "jitter": 0.17, "random": False},
-    "calf":     {"len": (11, 22), "alpha": (0.40, 0.74), "jitter": 0.15, "random": False},
+    "shoulder": {"len": (5, 10), "alpha": (0.22, 0.42), "jitter": 0.35, "random": False},
+    "upperarm": {"len": (10, 20), "alpha": (0.40, 0.68), "jitter": 0.16, "random": False},
+    "forearm":  {"len": (16, 29), "alpha": (0.64, 0.94), "jitter": 0.13, "random": False},
+    "armpit":   {"len": (12, 24), "alpha": (0.76, 1.00), "jitter": 1.25, "random": True},
+    "chest":    {"len": (8, 14), "alpha": (0.34, 0.60), "jitter": 0.5, "random": False},
+    "thigh":    {"len": (16, 30), "alpha": (0.64, 0.94), "jitter": 0.17, "random": False},
+    "calf":     {"len": (17, 32), "alpha": (0.66, 0.96), "jitter": 0.15, "random": False},
 }
+REGION_DENSITY_BOOST = np.array([0.50, 0.75, 1.15, 1.90, 0.70, 1.75, 1.75], np.float32)
 
 
 def build_body_hair_mask(W: int = 1024, H: int = 1024):
@@ -388,6 +473,8 @@ def make_skin_hairy(masks=None, body_hair=None):
     # persist the regenerated 2048 mask as a standalone asset
     save_l(mask, "skin_hair_mask.png")
 
+    # project the approved reference face read-only onto the front face UVs
+    base = apply_reference_face(base, masks)
     rng = np.random.default_rng(20261216)
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(overlay)
@@ -396,12 +483,15 @@ def make_skin_hairy(masks=None, body_hair=None):
     # seed targets proportional to covered area; sampled by density so sparse zones stay sparse
     covered = mask > 0.25
     ys, xs = np.where(covered)
-    want = 16000
+    want = 26000
     if len(xs) == 0:
         base.resize((1024, 1024), Image.LANCZOS).convert("RGB").save(OUT / "skin_tan_hairy.png", optimize=True)
         print("skin_tan_hairy.png: empty body-hair mask")
         return
-    prob = np.clip(mask[ys, xs], 0.0, 1.0)
+    reg_sel = region[ys, xs]
+    safe_reg = np.clip(reg_sel, 0, len(REGION_DENSITY_BOOST) - 1)
+    boost = np.where(reg_sel >= 0, REGION_DENSITY_BOOST[safe_reg], 1.0).astype(np.float32)
+    prob = np.clip(mask[ys, xs] * boost, 0.0, 2.0)
     prob /= prob.sum()
     idxs = rng.choice(len(xs), size=min(want, len(xs)), replace=False, p=prob)
 
@@ -420,19 +510,19 @@ def make_skin_hairy(masks=None, body_hair=None):
             fu, fv = float(fx[y0, x0]), float(fy[y0, x0])
             base_ang = math.atan2(-fv, fu) if abs(fu) + abs(fv) > 1e-4 else rng.uniform(0, 2 * math.pi)
             ang = base_ang + rng.normal(0, prm["jitter"])
-        # small cluster of 2-4 hairs per follicle for a natural look
-        cluster = rng.integers(1, 3)
+        # small cluster of 1-3 hairs per follicle for a natural, visible look
+        cluster = rng.integers(1, 4)
         for _ in range(cluster):
             ln = rng.uniform(*prm["len"]) * S
             curl = rng.normal(0, 0.35)
             amp = rng.uniform(0.25, 0.8) * S
-            a = int(255 * rng.uniform(*prm["alpha"]) * (0.62 + 0.28 * m))
+            a = int(255 * rng.uniform(*prm["alpha"]) * (0.70 + 0.28 * m))
             if a < 8:
                 continue
             col = (
-                int(np.clip(62 + rng.normal(0, 8), 36, 100)),
-                int(np.clip(42 + rng.normal(0, 6), 24, 78)),
-                int(np.clip(28 + rng.normal(0, 4), 15, 54)),
+                int(np.clip(42 + rng.normal(0, 8), 24, 78)),
+                int(np.clip(28 + rng.normal(0, 6), 15, 58)),
+                int(np.clip(18 + rng.normal(0, 4), 10, 38)),
                 a,
             )
             ox = x0 + rng.normal(0, 1.2) * S
@@ -445,15 +535,14 @@ def make_skin_hairy(masks=None, body_hair=None):
                 px = ox + math.cos(aa2) * ln * t + math.sin(t * math.pi) * amp * math.cos(ang + 1.57)
                 py = oy + math.sin(aa2) * ln * t + math.sin(t * math.pi) * amp * math.sin(ang + 1.57)
                 pts.append((px, py))
-            d.line(pts, fill=col, width=2 if rng.random() < 0.05 else 1)
+            d.line(pts, fill=col, width=3 if rng.random() < 0.22 else 2)
             drawn += 1
 
     ov = np.asarray(overlay).copy()
-    ov[..., 3] = (ov[..., 3].astype(np.float32) * np.clip(mask * 1.1, 0, 1)).astype(np.uint8)
-    out = Image.alpha_composite(base, Image.fromarray(ov, "RGBA"))
-    out = out.resize((1024, 1024), Image.LANCZOS).convert("RGB")
+    ov[..., 3] = (ov[..., 3].astype(np.float32) * np.clip(mask * 1.15, 0, 1)).astype(np.uint8)
+    out = Image.alpha_composite(base, Image.fromarray(ov, "RGBA")).convert("RGB")
     out.save(OUT / "skin_tan_hairy.png", optimize=True)
-    print(f"skin_tan_hairy.png: {drawn} body hair strokes ({len(idxs)} seeds)")
+    print(f"skin_tan_hairy.png: {drawn} body hair strokes ({len(idxs)} seeds), {W}x{H}")
 
 
 def make_skin_maps(masks=None):
@@ -619,11 +708,11 @@ def make_hair_strands():
     s2 = np.sin(u * 2.0 * np.pi * 47.0 + 1.6 * mid + 1.2 * np.sin(v * 2.0 * np.pi * 3.5 + 0.7))
     fibre = 0.5 + 0.5 * (0.62 * s1 + 0.32 * s2 + 0.20 * fine)
     sheen = np.clip(0.42 * fibre + 0.30 * mid + 0.20 * low + 0.14 + 0.10 * (v - 0.5), 0.0, 1.0)
-    base = np.array([28.0, 18.0, 12.0], np.float32)
-    hi = np.array([86.0, 54.0, 34.0], np.float32)
+    base = np.array([25.0, 16.0, 10.0], np.float32)
+    hi = np.array([108.0, 68.0, 41.0], np.float32)
     rgb = base[None, None, :] + (sheen ** 1.35)[..., None] * (hi - base)[None, None, :]
-    glint = np.clip((0.6 * s1 + 0.4 * s2 - 0.68) / 0.32, 0.0, 1.0) ** 2
-    rgb += glint[..., None] * np.array([34.0, 21.0, 13.0], np.float32)[None, None, :]
+    glint = np.clip((0.6 * s1 + 0.4 * s2 - 0.66) / 0.34, 0.0, 1.0) ** 2
+    rgb += glint[..., None] * np.array([42.0, 27.0, 17.0], np.float32)[None, None, :]
     save_rgb(np.clip(rgb, 0, 255), "hair_strands.png")
 
 

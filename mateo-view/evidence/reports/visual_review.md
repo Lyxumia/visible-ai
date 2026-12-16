@@ -142,3 +142,21 @@ Grundlage: echte neue Godot-/Blender-Renderings und direkte Master-Vergleiche (`
 - **Behoben:** **Shorts-Clipping an den Oberschenkeln vollständig beseitigt** (`body_front.png`, `body_side.png`, `body_back.png`, `character_compare_fullbody.png`); Shorts-Oberfläche geschlossen. Stirn/Pony sitzt höher (mehr freie Stirn), Brauen kräftiger und etwas länger; alle 12 Blendshapes bleiben stabil.
 - **Weiterhin bestehende Mängel:** Shorts wölben sich an den äußeren Oberschenkeln noch ballon-/reithosenartig und liegen im Schritt eng an; Tanktop-Träger stehen an den Schultern leicht ab, feine helle Nahtlinie am hinteren Armausschnitt; Haare im Profil/Hinterkopf weiter kompakte Kappe mit hartem Undercut und kleinen Kopfhaut-Blinkern; Schnurrbart heller/dünner als Referenz; harte diagonale Wangenkante beim Lächeln; Mundinnenraum bei `jaw_open` dunkel.
 - **Urteil Nachprüfung:** **Bestanden mit Einschränkungen** – sauberer, clippingfreier MPFB2-3D-Prototyp; **keine fotorealistische Endabnahme**. Die verbleibenden Punkte sind ehrlich als offene Grenzen dokumentiert und nicht als visuelle Endabnahme zu werten.
+
+---
+
+## Runde 5 – Referenzprojektion, mehr Bein-/Achselhaare, lockigere Frisur
+
+Agenten: `local-image-analysis` (LM Studio, read-only; lief nach Start des lokalen Servers, Ergebnis nur eingeschränkt verwertbar und teils widersprüchlich) und `mateo-visual` (unabhängige Prüfung, keine Dateiänderungen; Erstprüfung und kurze Nachprüfung nach finaler Haar-/Bein-Tonung).  
+Datum: 2026-12-17  
+Grundlage: neue echte Godot-/Blender-Renderings (`face_compare_master_vs_model.png`, `character_compare_fullbody.png`, `face_front_smile.png`, `face_front_neutral.png`, `face_profile_neutral.png`, `body_front.png`, `body_side.png`, `body_back.png`, `face_expression_sheet.png`) gegen `face_master.png` und `base_standing.jpg`.
+
+### Umsetzung Runde 5
+- Genehmigtes Referenz-Gesichtsfoto nur lesend als beleuchtungsnormalisierte, abgeleitete Hauttextur auf die Front-UV-Insel projiziert (exakte Polygon-Eckzuordnung über erweitertes `head_uv_polys.json`); kein Rohbild im GLB. `Mateo_Brows` liegt als unsichtbarer Platzhalter im Kopf; sichtbare Brauen kommen aus der projizierten Textur.
+- Körperbehaarung: 52.180 Striche aus 26.000 Seeds, Dichte-Boost für Beine/Achseln/Unterarme, Schultern/Oberarme entlastet.
+- Frisur: 461 Locken / 1.759 Strangröhren (42.957 Dreiecke), dunkle matte Wurzelschicht statt gemalter Kappe, mehr Volumen/Lockenwellen/Glanzvariation, irregulärere Haarlinie; Hauttextur 2048².
+
+### Unabhängige Prüfung (mateo-visual, zwei Durchläufe)
+- **Positiv:** Gesicht wirkt deutlich detaillierter/näher an der Fotoreferenz (Augen, Brauen, Nase, Lippen, Bart); Schultern/Oberarme weniger flächig behaart, Achseln und Unterarme klarer; Beinbehaarung dunkel vorhanden; mehr Lockenbewegung und Glanzvariation.
+- **Kritik:** Gebackener vertikaler Schattenstreifen/harte UV-Projektionskanten in Gesicht/Profil, blasse Textur-Brauen und starre Augen; gebackenes Lächeln im Neutralbild und doppelter Mundwinkel bei Smile; Beinbehaarung wirkt durch dichtes Bake-Muster teils wie fleckige Hautfärbung statt einzelner Haare; Frisur durch dunkle Kopfkappe, harten Undercut-Rand über dem Ohr und ein Loch am Hinterkopf weiterhin leicht perückenartig; Achselpartie in `body_side.png` teils flächig.
+- **Urteil Nachprüfung:** **Bestanden mit Einschränkungen** als technischer MPFB2-3D-Prototyp; **keine fotorealistische oder Geräte-Endabnahme**. Verbleibende Punkte sind offen dokumentiert.

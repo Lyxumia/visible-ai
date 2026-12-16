@@ -31,6 +31,10 @@ for poly in me.polygons:
         "c": [round(float(c.x), 6), round(float(c.y), 6), round(float(c.z), 6)],
         "n": [round(float(n.x), 6), round(float(n.y), 6), round(float(n.z), 6)],
         "uv": [[round(float(uv[li].uv[0]), 6), round(float(uv[li].uv[1]), 6)] for li in poly.loop_indices],
+        "v": [[round(float((mat @ me.vertices[me.loops[li].vertex_index].co).x), 6),
+               round(float((mat @ me.vertices[me.loops[li].vertex_index].co).y), 6),
+               round(float((mat @ me.vertices[me.loops[li].vertex_index].co).z), 6)]
+              for li in poly.loop_indices],
     })
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps({"polys": rows}, separators=(",", ":")))

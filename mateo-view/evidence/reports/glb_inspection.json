@@ -1,7 +1,7 @@
 {
-  "inspected_utc": "2026-12-16T22:53:11Z",
+  "inspected_utc": "2026-12-16T23:26:50Z",
   "file": "godot/assets/mateo_view.glb",
-  "bytes": 10481516,
+  "bytes": 15187860,
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "meshes": [
     {
@@ -118,8 +118,8 @@
       "primitives": [
         {
           "material": "M_Hair",
-          "tris": 24579,
-          "verts": 24707,
+          "tris": 41769,
+          "verts": 42153,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -147,8 +147,8 @@
           "target_attributes": []
         }
       ],
-      "tris": 25767,
-      "verts": 25353,
+      "tris": 42957,
+      "verts": 42799,
       "morph_targets": [],
       "weights": [],
       "primitive_count": 2
@@ -293,8 +293,13 @@
     {
       "name": "M_Hair_Base",
       "double_sided": false,
-      "has_base_color_texture": true,
-      "base_color_factor": null,
+      "has_base_color_texture": false,
+      "base_color_factor": [
+        0.029999999329447746,
+        0.019999999552965164,
+        0.013000000268220901,
+        1
+      ],
       "roughness": 0.8399999737739563,
       "metallic": 0,
       "has_roughness_texture": false,
@@ -355,12 +360,12 @@
     {
       "name": "skin_tan_hairy",
       "mime": "image/png",
-      "bytes": 1299270
+      "bytes": 4692282
     },
     {
       "name": "skin_roughness",
       "mime": "image/png",
-      "bytes": 508226
+      "bytes": 508094
     },
     {
       "name": "eyebrow_dark",
@@ -375,7 +380,7 @@
     {
       "name": "hair_strands",
       "mime": "image/png",
-      "bytes": 162066
+      "bytes": 185879
     },
     {
       "name": "mouth_interior",
@@ -428,8 +433,8 @@
   "issues": [],
   "totals": {
     "meshes": 7,
-    "verts": 44141,
-    "tris": 59051,
+    "verts": 61587,
+    "tris": 76241,
     "materials": 8,
     "images": 10,
     "joints": 53
@@ -445,7 +450,7 @@
     "idle_8s_wave_3_4s": true,
     "embedded_images": true,
     "no_external_uris": true,
-    "low_poly_budget_under_60k_tris": true,
+    "low_poly_budget_under_120k_tris": true,
     "max_4_influences": true,
     "body_face_morph_targets": true,
     "body_identity_default_active": true,
