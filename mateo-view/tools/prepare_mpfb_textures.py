@@ -398,13 +398,13 @@ REGION_IDS = {"shoulder": 0, "upperarm": 1, "forearm": 2, "armpit": 3, "chest": 
 REGION_PARAMS = {
     "shoulder": {"len": (5, 10), "alpha": (0.22, 0.42), "jitter": 0.35, "random": False},
     "upperarm": {"len": (10, 20), "alpha": (0.40, 0.68), "jitter": 0.16, "random": False},
-    "forearm":  {"len": (16, 29), "alpha": (0.64, 0.94), "jitter": 0.13, "random": False},
-    "armpit":   {"len": (12, 24), "alpha": (0.76, 1.00), "jitter": 1.25, "random": True},
+    "forearm":  {"len": (17, 31), "alpha": (0.68, 0.96), "jitter": 0.13, "random": False},
+    "armpit":   {"len": (14, 28), "alpha": (0.82, 1.00), "jitter": 1.25, "random": True},
     "chest":    {"len": (8, 14), "alpha": (0.34, 0.60), "jitter": 0.5, "random": False},
-    "thigh":    {"len": (16, 30), "alpha": (0.64, 0.94), "jitter": 0.17, "random": False},
-    "calf":     {"len": (17, 32), "alpha": (0.66, 0.96), "jitter": 0.15, "random": False},
+    "thigh":    {"len": (18, 34), "alpha": (0.72, 0.99), "jitter": 0.17, "random": False},
+    "calf":     {"len": (20, 36), "alpha": (0.74, 1.00), "jitter": 0.15, "random": False},
 }
-REGION_DENSITY_BOOST = np.array([0.50, 0.75, 1.15, 1.90, 0.70, 1.75, 1.75], np.float32)
+REGION_DENSITY_BOOST = np.array([0.45, 0.72, 1.20, 2.15, 0.65, 1.85, 1.85], np.float32)
 
 
 def build_body_hair_mask(W: int = 1024, H: int = 1024):
@@ -473,6 +473,9 @@ def make_skin_hairy(masks=None, body_hair=None):
     # persist the regenerated 2048 mask as a standalone asset
     save_l(mask, "skin_hair_mask.png")
 
+    # subtle low-frequency density mottling so dense leg/armpit hair does not look uniformly painted
+    mottle = np.clip(0.88 + 0.24 * smooth_noise(W, 18.0, 991), 0.62, 1.18).astype(np.float32)
+    mask = np.clip(mask * mottle, 0.0, 1.0)
     # project the approved reference face read-only onto the front face UVs
     base = apply_reference_face(base, masks)
     rng = np.random.default_rng(20261216)
@@ -483,7 +486,7 @@ def make_skin_hairy(masks=None, body_hair=None):
     # seed targets proportional to covered area; sampled by density so sparse zones stay sparse
     covered = mask > 0.25
     ys, xs = np.where(covered)
-    want = 26000
+    want = 28000
     if len(xs) == 0:
         base.resize((1024, 1024), Image.LANCZOS).convert("RGB").save(OUT / "skin_tan_hairy.png", optimize=True)
         print("skin_tan_hairy.png: empty body-hair mask")
@@ -510,8 +513,8 @@ def make_skin_hairy(masks=None, body_hair=None):
             fu, fv = float(fx[y0, x0]), float(fy[y0, x0])
             base_ang = math.atan2(-fv, fu) if abs(fu) + abs(fv) > 1e-4 else rng.uniform(0, 2 * math.pi)
             ang = base_ang + rng.normal(0, prm["jitter"])
-        # small cluster of 1-3 hairs per follicle for a natural, visible look
-        cluster = rng.integers(1, 4)
+        # small clusters: denser 2-4 hairs per follicle on legs and armpits, 1-3 elsewhere
+        cluster = rng.integers(2, 5) if rname in ("armpit", "thigh", "calf") else rng.integers(1, 4)
         for _ in range(cluster):
             ln = rng.uniform(*prm["len"]) * S
             curl = rng.normal(0, 0.35)
@@ -535,7 +538,7 @@ def make_skin_hairy(masks=None, body_hair=None):
                 px = ox + math.cos(aa2) * ln * t + math.sin(t * math.pi) * amp * math.cos(ang + 1.57)
                 py = oy + math.sin(aa2) * ln * t + math.sin(t * math.pi) * amp * math.sin(ang + 1.57)
                 pts.append((px, py))
-            d.line(pts, fill=col, width=3 if rng.random() < 0.22 else 2)
+            d.line(pts, fill=col, width=3 if rng.random() < 0.45 else 2)
             drawn += 1
 
     ov = np.asarray(overlay).copy()
