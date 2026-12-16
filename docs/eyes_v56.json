@@ -219,6 +219,15 @@
    "reported pupil-interior interruption/gap especially gaze-left",
    "slight jagged edge in upper lid fold of closed right eye"
   ],
-  "counter_check": "iris/pupil core is a rigid shift of the source photo (mean abs diff to shifted base inside iris interior 1.97/255 left, 1.84/255 right, max 8/255), so the reported bright interruption is the original catchlight/photo texture, not a new sprite defect; fine lid-fold edge remains a documented macro-only limitation"
+  "counter_check": "iris/pupil core is a rigid shift of the source photo (mean abs diff to shifted base inside iris interior 1.97/255 left, 1.84/255 right, max 8/255), so the reported bright interruption is the original catchlight/photo texture, not a new sprite defect; fine lid-fold edge remains a documented macro-only limitation",
+  "second_review": {
+   "verdict": "confirmed clear improvement",
+   "positive": "much calmer, no double contours/alpha-crossfade lines or blurry eyes, lash line clearer and anatomically placed, lid fold softer but credible, surface more homogeneous",
+   "residual_notes": [
+    "minor residual asymmetry in lid shape/shading (right slightly more slanted)",
+    "minimal differences in specular highlight points",
+    "no new artifacts"
+   ]
+  }
  }
 }
