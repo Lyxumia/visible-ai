@@ -1,0 +1,28 @@
+# KI-Nutzungsstatistik – MATEO VIEW Runde „Visuelles Finetuning mit lokalen Agenten“
+
+Datum: 2026-12-16  
+Basis-Commit: `afc8d23` (Branch `opencode/dev`)  
+Abschlussstand: finale Änderungen dieser Runde (Commit-Hash siehe Übergabe)
+
+## 1. Lokale Agenten (LM Studio, `lmstudio/qwen/qwen3.5-9b`, 32.768 Kontext, Thinking aus, `127.0.0.1:1234`)
+
+| Agent | Sitzungen | Aufrufe inkl. Follow-ups | Ergebnis | Dateiänderungen |
+|---|---:|---:|---|---:|
+| `local-image-analysis` | 3 | 4 | 1. Lauf nur allgemeine Master-Beschreibung; Follow-up stumm. 2. Kurzprüfung Gesicht: 5 brauchbare Unterschiede (starre Augen, harte Brauen, pyramidale Nase, glatte Lippen, blockige Frisur). 3. Runde-1-Vergleichsbilder: 3 Prioritäten (Haarstruktur, Bart-/Körperhaar dichter als nötig, Arme/Gesichtsproportionen). | 0 (read-only) |
+| `local-programming` | 3 | 5 | Alle drei Implementierungsaufträge (Gesicht/Körper/Kleidung; Texturen; Haare/Godot) endeten ohne Änderung: einer hing ~2 h 20 min, einer schwieg, einer fragte nach Werten. | 0 |
+| `local-blender` | 2 | 2 | Audit-Lauf scheiterte (2 ungültige Auditskripte, keine Antwort). Verifikationslauf `verify_blend.py`: **BLEND_INSPECTION_OK**, 59.194 Dreiecke, 33.016 Vertices. | 1 Evidenz-JSON (Verify-Output) |
+| `local-godot` | 1 | 1 | Echter Godot-Autotest 800×1280: **`passed: true`**. | 0 (Log unter gitignoriertem `work/`) |
+| **Summe lokal** | **9** | **12** | **4 verwertbare Ergebnisse, 5 fehlgeschlagene/leere Läufe** | **1 Evidenz-Output, 0 Codeänderungen** |
+
+## 2. Externe KI (DeepSeek V4.1 Flash über OpenCode – Koordination, Implementierung, Qualitätskontrolle)
+
+- **Runden:** 3 visuelle Verbesserungszyklen (Runde 1: Targets/Sculpt/Texturen/Haar/Kleidung/Materialien; Runde 2: Dichte/Weichheit/Brauen/Körperziele/Wave-Amplitude; Runde 3: Haar-Schale/UV, Lächeln/Nase fein).
+- **Läufe:** 3 Texturgenerierungen, 3 Blender-/GLB-Builds, 3 Godot-QC-/Autotest-Serien, 1 vollständige `tools/run_tests.sh`-Runde (Import, Autotest, Bust, Benchmark, Face-QC, Body-QC, GLB-/Blend-Inspektion, Master-Vergleiche, 16/16 Unittests), 1 finaler `render_stills`-Lauf.
+- **Dateiänderungen extern:** 12 Quell-/Konfigurationsdateien (7 Blender-Module/-Daten, 3 Godot-Skripte, 1 Texturskript, 1 Testdatei), 7 generierte Texturen, Blend/GLB, Evidenzbilder und Dokumentation.
+- **Grund für externen Implementierungsanteil:** Die drei lokalen Programmierläufe lieferten trotz vollständiger, dateibezogener Anweisungen keine Änderungen; die Koordination übernahm danach die Umsetzung und ließ die lokalen Agenten für Bilddiagnose und echte Godot-/Blender-Verifikation laufen.
+
+## 3. Einordnung / Grenzen der Statistik
+
+- Es wurden **keine Token-Meterstände** von LM Studio oder OpenCode exportiert; die Tabelle zählt Sitzungen, Aufrufe, verwertbare Ergebnisse, Dateien und Prüfläufe, keine geschätzten Tokens.
+- Lokale Läufe waren kostenlos/lokal; es wurden keine kostenpflichtigen Dienste, Cloud-APIs oder zusätzlichen Kontingente genutzt.
+- Die lokalen Agenten waren für kurze, klar begrenzte Bild-/Prüfaufgaben erfolgreich, für mehrdateilige Implementierungen mit den vorhandenen Werkzeugen in dieser Sitzung nicht zuverlässig.

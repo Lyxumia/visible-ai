@@ -217,8 +217,8 @@ _U_UP = Vector((0.94, -0.16, -0.30))     # upper arm: ~75 deg abduction, elbow j
 _F_UP = Vector((0.30, -0.10, 0.95))      # forearm: up + slightly out, elbow interior ~91 deg
 _H_UP = Vector((0.10, -0.06, 0.99))      # hand: fingers point up beside the head
 
-_AMP_SWEEP = math.radians(20.0)          # hand sweep around the viewer axis
-_AMP_FORE = math.radians(5.0)            # forearm secondary swing
+_AMP_SWEEP = math.radians(28.0)          # hand sweep around the viewer axis
+_AMP_FORE = math.radians(7.0)            # forearm secondary swing
 _PHASE_LEAD = 0.55                       # hand leads forearm (radians)
 
 

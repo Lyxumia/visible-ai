@@ -76,7 +76,7 @@ func _build_stage() -> void:
 	_env.background_color = Color(0.0, 0.0, 0.0, 1.0)
 	_env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	_env.ambient_light_color = Color(0.76, 0.80, 0.92)
-	_env.ambient_light_energy = 0.15
+	_env.ambient_light_energy = 0.18
 	_env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	_env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	_env.tonemap_exposure = 1.0
@@ -87,9 +87,9 @@ func _build_stage() -> void:
 	# Four cheap, shadowless directional lights. Strong warm key from camera-left/above
 	# (the master portrait's window-light side), soft cool fill, warm/cool rims on black.
 	_add_light("KeyLight", Vector3(-2.25, 2.8, 3.10), Vector3(0.0, 1.30, 0.0),
-		Color(1.0, 0.85, 0.70), 2.05, 0.78)
+		Color(1.0, 0.85, 0.70), 2.15, 0.78)
 	_add_light("FillLight", Vector3(2.6, 1.55, 2.15), Vector3(0.0, 1.15, 0.0),
-		Color(0.72, 0.82, 1.0), 0.26, 0.20)
+		Color(0.72, 0.82, 1.0), 0.32, 0.20)
 	_add_light("RimLightWarm", Vector3(1.6, 2.4, -2.2), Vector3(0.0, 1.42, 0.0),
 		Color(1.0, 0.70, 0.45), 1.35, 0.55)
 	_add_light("RimLightCool", Vector3(-1.9, 1.9, -1.7), Vector3(0.0, 1.20, 0.0),
@@ -156,23 +156,23 @@ func _setup_character() -> void:
 			match mat.resource_name:
 				"M_Body_Skin":
 					mat.roughness = 1.0 if mat.roughness_texture != null else 0.58
-					mat.metallic_specular = 0.32
+					mat.metallic_specular = 0.44
 					mat.cull_mode = BaseMaterial3D.CULL_BACK
-					mat.albedo_color = Color(1.0, 0.97, 0.94)
+					mat.albedo_color = Color(1.0, 0.96, 0.92)
 				"M_Eyes":
-					mat.roughness = 0.13
-					mat.metallic_specular = 0.62
+					mat.roughness = 0.08
+					mat.metallic_specular = 0.86
 					mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 					mat.albedo_color = Color(1.0, 0.98, 0.95)
 				"M_Eyebrows":
-					mat.roughness = 0.82
+					mat.roughness = 0.88
 					mat.metallic_specular = 0.08
 					mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-					mat.alpha_scissor_threshold = 0.20
+					mat.alpha_scissor_threshold = 0.15
 					mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 				"M_Hair":
-					mat.roughness = 0.62
-					mat.metallic_specular = 0.22
+					mat.roughness = 0.48
+					mat.metallic_specular = 0.34
 					mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 					mat.cull_mode = BaseMaterial3D.CULL_BACK
 				"M_Hair_Base":

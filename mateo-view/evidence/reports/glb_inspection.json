@@ -1,7 +1,7 @@
 {
-  "inspected_utc": "2026-12-16T16:17:19Z",
+  "inspected_utc": "2026-12-16T20:03:45Z",
   "file": "godot/assets/mateo_view.glb",
-  "bytes": 10295052,
+  "bytes": 10551484,
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "meshes": [
     {
@@ -118,8 +118,8 @@
       "primitives": [
         {
           "material": "M_Hair",
-          "tris": 22626,
-          "verts": 22768,
+          "tris": 24723,
+          "verts": 24919,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -134,7 +134,7 @@
         {
           "material": "M_Hair_Base",
           "tris": 1188,
-          "verts": 692,
+          "verts": 646,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -147,8 +147,8 @@
           "target_attributes": []
         }
       ],
-      "tris": 23814,
-      "verts": 23460,
+      "tris": 25911,
+      "verts": 25565,
       "morph_targets": [],
       "weights": [],
       "primitive_count": 2
@@ -208,8 +208,8 @@
       "primitives": [
         {
           "material": "M_TankTop",
-          "tris": 5000,
-          "verts": 3378,
+          "tris": 4599,
+          "verts": 3124,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -222,8 +222,8 @@
           "target_attributes": []
         }
       ],
-      "tris": 5000,
-      "verts": 3378,
+      "tris": 4599,
+      "verts": 3124,
       "morph_targets": [],
       "weights": [],
       "primitive_count": 1
@@ -355,7 +355,7 @@
     {
       "name": "skin_tan_hairy",
       "mime": "image/png",
-      "bytes": 1288365
+      "bytes": 1348844
     },
     {
       "name": "skin_roughness",
@@ -365,17 +365,17 @@
     {
       "name": "eyebrow_dark",
       "mime": "image/png",
-      "bytes": 41788
+      "bytes": 61654
     },
     {
       "name": "eyes_brown",
       "mime": "image/png",
-      "bytes": 346877
+      "bytes": 359166
     },
     {
       "name": "hair_strands",
       "mime": "image/png",
-      "bytes": 145756
+      "bytes": 165712
     },
     {
       "name": "mouth_interior",
@@ -428,8 +428,8 @@
   "issues": [],
   "totals": {
     "meshes": 7,
-    "verts": 42510,
-    "tris": 57498,
+    "verts": 44361,
+    "tris": 59194,
     "materials": 8,
     "images": 10,
     "joints": 53

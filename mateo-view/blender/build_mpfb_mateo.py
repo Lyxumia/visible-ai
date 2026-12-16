@@ -56,7 +56,7 @@ import mpfb_face_shapes as fshapes  # noqa: E402
 import transfer_identity_shape as tshape  # noqa: E402
 
 FPS = 30
-TANK_TARGET_TRIS = 5000
+TANK_TARGET_TRIS = 4600
 
 # asset selection: (mpfb asset subdir, asset_type for add_mhclo_asset, label in AssetService, our slot name)
 ASSET_PLAN = [
@@ -224,7 +224,7 @@ def reshape_shorts(obj, length_scale=0.74, radial_grow=0.035, normal_offset=0.00
         e = sm(t * 2.2)
         grow = 1.0 + radial_grow * e
         # taper the bell-shaped swim-short hem inwards toward a straight casual-shorts cut
-        taper = 1.0 - 0.10 * sm((t - 0.45) / 0.55)
+        taper = 1.0 - 0.16 * sm((t - 0.45) / 0.55)
         p.x *= grow * taper
         p.y = 0.02 + (p.y - 0.02) * grow * (1.0 - 0.04 * sm((t - 0.45) / 0.55))
         if p.z < pivot:
@@ -320,7 +320,7 @@ def fit_tank_torso(tank, body, shorts, clearance=0.0085, shorts_clearance=0.0065
             r = r2 if r is None else max(r, r2)
         return r
 
-    ramp = {i: ss(0.955, 0.995, p.z) * (1.0 - ss(1.245, 1.335, p.z)) for i, p in pos.items()}
+    ramp = {i: ss(0.955, 0.990, p.z) * (1.0 - ss(1.285, 1.375, p.z)) for i, p in pos.items()}
     targets = {}
     for i, p in pos.items():
         w = ramp[i]
@@ -338,7 +338,7 @@ def fit_tank_torso(tank, body, shorts, clearance=0.0085, shorts_clearance=0.0065
         q = Vector((axis_x, axis_y, p.z)) + d * (r + ease)
         targets[i] = p.lerp(q, w)
     # Laplacian relaxation in the fitted band, then re-clamp to the shell to avoid clipping.
-    for _ in range(10):
+    for _ in range(16):
         new = {}
         for i, p in pos.items():
             w = ramp[i]
@@ -596,7 +596,7 @@ def build():
             print(f"[{slot}] removed {removed} non-bone vertex groups")
 
     # 4b2) shorten the swim shorts to mid-thigh and slim the hidden upper-leg volume for a clean fit
-    reshape_shorts(parts["shorts"], length_scale=0.74, radial_grow=0.035, normal_offset=0.006)
+    reshape_shorts(parts["shorts"], length_scale=0.72, radial_grow=0.005, normal_offset=0.004)
     slim_body_under_shorts(parts["body"], min(v.co.z for v in parts["shorts"].data.vertices),
                            top_z=0.935, factor=0.87)
     fit_tank_torso(parts["tank"], parts["body"], parts["shorts"])

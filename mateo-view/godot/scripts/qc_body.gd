@@ -76,9 +76,9 @@ func _build_studio() -> void:
 	add_child(backdrop)
 
 	_add_light("QBKey", Vector3(-2.25, 2.75, 3.0), Vector3(0.0, 1.20, 0.0),
-		Color(1.0, 0.89, 0.78), 1.64, 0.66)
+		Color(1.0, 0.89, 0.78), 1.72, 0.66)
 	_add_light("QBFill", Vector3(2.3, 1.55, 1.7), Vector3(0.0, 1.10, 0.0),
-		Color(0.76, 0.84, 1.0), 0.36, 0.22)
+		Color(0.76, 0.84, 1.0), 0.40, 0.22)
 	_add_light("QBRim", Vector3(1.4, 2.1, -2.0), Vector3(0.0, 1.30, 0.0),
 		Color(1.0, 0.76, 0.54), 0.74, 0.40)
 
@@ -133,23 +133,23 @@ func _setup_materials() -> void:
 			match mat.resource_name:
 				"M_Body_Skin":
 					mat.roughness = 1.0 if mat.roughness_texture != null else 0.58
-					mat.metallic_specular = 0.34
+					mat.metallic_specular = 0.44
 					mat.cull_mode = BaseMaterial3D.CULL_BACK
-					mat.albedo_color = Color(1.0, 0.97, 0.94)
+					mat.albedo_color = Color(1.0, 0.96, 0.92)
 				"M_Eyes":
-					mat.roughness = 0.12
-					mat.metallic_specular = 0.66
+					mat.roughness = 0.08
+					mat.metallic_specular = 0.86
 					mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 					mat.albedo_color = Color(1.0, 0.98, 0.95)
 				"M_Eyebrows":
-					mat.roughness = 0.82
+					mat.roughness = 0.88
 					mat.metallic_specular = 0.08
 					mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-					mat.alpha_scissor_threshold = 0.20
+					mat.alpha_scissor_threshold = 0.15
 					mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 				"M_Hair":
-					mat.roughness = 0.62
-					mat.metallic_specular = 0.22
+					mat.roughness = 0.48
+					mat.metallic_specular = 0.34
 					mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 					mat.cull_mode = BaseMaterial3D.CULL_BACK
 				"M_Hair_Base":

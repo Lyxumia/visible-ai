@@ -55,3 +55,15 @@ bzw. verworfen:
 - **Unabhängige visuelle Prüfung:** `evidence/reports/visual_review.md`
   (Runde 2) dokumentiert Übergabefähigkeit als Prototyp ohne Showstopper sowie
   die verbleibenden Identitäts-/Textur-/Shading-Grenzen.
+
+## Dritte Runde – lokale Qwen3.5-9B-Agenten (LM Studio)
+
+Die lokalen Agenten wurden über `subagent` eingesetzt; die vollständige Zählung
+steht in `evidence/reports/ai_usage_stats.md`. Kurzfassung: 9 Sitzungen / 12
+Aufrufe; `local-image-analysis` lieferte zwei verwertbare Bilddiagnosen,
+`local-godot` bestätigte den echten Godot-Autotest (`passed: true`) und
+`local-blender` die Blend-Inspektion (`BLEND_INSPECTION_OK`, 59.194 Dreiecke).
+Drei `local-programming`-Läufe änderten keine Dateien (einer blockierte ~2 h
+20 min). Die drei Integrationszyklen und alle resultierenden Dateiänderungen
+erfolgten daher extern durch DeepSeek/OpenCode; die Verbesserungen wurden an
+echten neuen Godot-/Blender-Renderings geprüft.

@@ -103,3 +103,24 @@ Geprüfte Bilder: `face_compare_master_vs_model.png`, `character_compare_fullbod
 6. **Wink-Animation:** Ein Arm, Ellbogen ~90–110°, Handfläche vorn, Hand im Bild; leichtes Mesh-Pinching am Ellbogen und an der vorderen Achsel; Auslenkung zwischen `wave_a`, `wave_b` und `wave_peak` sehr klein (eher leichtes Kippen als weites Winken). Idle stabil.
 7. **Haut & Shading:** Kein extremer Orange-Stich mehr, aber fahler gelblich-graubrauner, matt-wachsartiger/flacher Eindruck in Godot (kein SSS/Hautglanz); überlagerte Bart-/Körperhaartextur verstärkt den fleckigen Eindruck.
 8. **Zielgerät:** Weiterhin kein RK3566-/Android-13-Lauf und kein APK; Desktop-FPS sind keine Geräteabnahme.
+
+---
+
+## Runde 3 – Abschlussprüfung nach drei lokalen KI-Iterationen (finaler Stand)
+
+Datum: 2026-12-16  
+Grundlage: echte finale Godot-Renderings (`evidence/godot/face_*.png`, `body_*.png`, `godot_idle_full.png`, `godot_wave_a/b/peak.png`, `face_expression_sheet.png`, `contact_godot.png`), Blender-Stills (`evidence/renders/`), direkte Master-Vergleiche (`face_compare_master_vs_model.png`, `character_compare_fullbody.png`) sowie die lokalen Bilddiagnosen (`local-image-analysis`) und echte lokale Godot-/Blender-Prüfläufe (`local-godot`: Autotest passed; `local-blender`: Blend-Inspektion 59.194 Dreiecke / 33.016 Vertices).
+
+### Erkennbare Verbesserungen gegenüber Runde 2
+- **Gesicht:** Augen etwas offener und wacher durch wärmere Amber-Iris, feine gemalte Lichtpunkte und glänzenderes Augenmaterial; Brauen tiefer, weicher, heller und weniger harte schwarze Balken; Nase kürzer/gerader und weniger hängend; Lippen weniger rosa/flächig, Mundwinkel natürlicher; wärmerer mediterraner Teint; Bart an den Wangen entlastet, einzelne Stoppel sichtbarer.
+- **Haare:** Mehr und dünnere Locken (267 Locken / 1.029 Strangröhren), feinere texturierte Trägerschicht ohne grobes Schuppenmuster, tiefere Nackenlinie und dichtere Haaransatz-Locken; die frühere glatte „Stirnband-/Badekappen“-Wirkung ist deutlich reduziert.
+- **Körper/Kleidung:** Kräftigere Arme/Schultern/Rumpf, deutlich ausgeprägtere sichtbare Arm-/Bein-/Achselbehaarung mit weicheren Übergängen, glatteres faltenfreies Tanktop ohne Durchdringungen, geradere und weniger glockige Shorts.
+- **Animation:** Korrigierter einarmiger Wave-Solver beibehalten; Amplitude auf 28° Hand-Sweep / 7° Unterarm-Swing erhöht, Hand bleibt im 800×1280-Bild.
+
+### Weiterhin bestehende sichtbare Grenzen (ehrlich)
+- **Keine fotorealistische Identität:** Nase im Profil weiterhin prominent, Brauen bleiben grafische Bänder, Neutralausdruck etwas ernst, Lächeln zurückhaltend; kein SSS/Hautporen-Detail.
+- **Haare:** Weiterhin geometrische, teils stachelige 3D-Strähnen; in Nahaufnahme/Lücken kann die Trägerschicht durchscheinen; keine weichen fotorealistischen Locken.
+- **Bart/Körperhaar:** Einzelhaare sichtbar, auf Distanz aber körnig/dicht und nicht wie echtes Haar-Shading.
+- **Kleidung:** Tanktop im Brustbereich leicht beulig/flächig, Shorts schlicht ohne Bund/Nahtdetails; keine Cloth-Simulation.
+- **Zielgerät/APK:** Kein RK3566-/Android-13-Test, kein APK; Desktop-Benchmark 239,4 fps (p95 5,61 ms) belegt nur Desktop-Reserve.
+- **Urteil:** Bester tatsächlich ausführbarer, dokumentierter MPFB2-3D-Prototyp dieser Sitzung; funktional ohne Showstopper, aber **keine visuelle Master-Endabnahme und kein Fotorealismus**.

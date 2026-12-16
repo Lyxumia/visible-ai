@@ -77,12 +77,12 @@ def _smile_delta(co, side):
     d = np.zeros_like(co)
     # mouth corner: stronger lift, wider, tuck back into the cheek (natural smile)
     wc = _g(ax - 0.0360, 0.0125) * _g(z - 1.6600, 0.0095) * front * sw
-    d[:, 0] += side * 0.0033 * wc
-    d[:, 2] += 0.0065 * wc
+    d[:, 0] += side * 0.0038 * wc
+    d[:, 2] += 0.0080 * wc
     d[:, 1] += 0.0026 * wc
     # cheek lift (apple of the cheek) + nasolabial softness
     wch = _g(ax - 0.0450, 0.0220) * _g(z - 1.6730, 0.0200) * front * sw
-    d[:, 2] += 0.0030 * wch
+    d[:, 2] += 0.0038 * wch
     d[:, 1] += 0.0016 * wch
     d[:, 0] += side * 0.0010 * wch
     # upper lip elevation and widening
@@ -91,7 +91,7 @@ def _smile_delta(co, side):
     d[:, 0] += side * 0.0008 * wup
     # lower lid / crow's-feet squint
     wl = _g(ax - 0.0340, 0.0135) * _g(z - 1.7290, 0.0052) * front * sw
-    d[:, 2] += 0.0012 * wl
+    d[:, 2] += 0.0015 * wl
     d[:, 1] -= 0.0003 * wl
     return d
 
@@ -134,10 +134,10 @@ def _mouth_wide_delta(co):
     front = _front_weight(y)
     d = np.zeros_like(co)
     wc = _g(ax - 0.0360, 0.0130) * _g(z - 1.6600, 0.0100) * front
-    d[:, 0] += sx * 0.0045 * wc
+    d[:, 0] += sx * 0.0036 * wc
     d[:, 1] += 0.0015 * wc
     wl = _g((z - 1.6600) / 0.0110, 1.0) * _g((ax - 0.0120) / 0.0240, 1.0) * front
-    d[:, 0] += sx * 0.0012 * wl
+    d[:, 0] += sx * 0.0009 * wl
     d[:, 2] += -(z - 1.6600) * 0.12 * wl
     return d
 
