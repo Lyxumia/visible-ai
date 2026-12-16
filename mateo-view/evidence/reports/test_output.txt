@@ -8,6 +8,7 @@ test_blender_renders_exist_and_are_real (test_project.TestBlenderRenders.test_bl
 test_docs_honest_about_open_limits (test_project.TestBlenderRenders.test_docs_honest_about_open_limits) ... ok
 test_autotest_passed (test_project.TestGodotEvidence.test_autotest_passed) ... ok
 test_benchmark_budget_desktop (test_project.TestGodotEvidence.test_benchmark_budget_desktop) ... ok
+test_body_qc_captures_exist (test_project.TestGodotEvidence.test_body_qc_captures_exist) ... ok
 test_bust_capture (test_project.TestGodotEvidence.test_bust_capture) ... ok
 test_face_qc_captures_and_expression_shapes (test_project.TestGodotEvidence.test_face_qc_captures_and_expression_shapes) ... ok
 test_godot_screenshots_are_800x1280_black_background (test_project.TestGodotEvidence.test_godot_screenshots_are_800x1280_black_background) ... ok
@@ -15,6 +16,6 @@ test_blend_inspection (test_project.TestInspections.test_blend_inspection) ... o
 test_glb_inspection (test_project.TestInspections.test_glb_inspection) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.334s
+Ran 16 tests in 0.436s
 
 OK

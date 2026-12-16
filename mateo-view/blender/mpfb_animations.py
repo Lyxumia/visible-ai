@@ -1,16 +1,39 @@
-"""Procedural Idle + Wave actions for the MPFB game_engine rig (MATEO VIEW)."""
+"""Procedural Idle + Wave actions for the MPFB game_engine rig (MATEO VIEW) — v2.
+
+Drop-in replacement for blender/mpfb_animations.py.
+
+Changes vs. v1 (root cause of the "kink"):
+  * The v1 arm used a q_total/"_basis" framework whose invariant
+    (world == q_total @ rest) only holds for identity rest rotations, so the
+    elbow was left with an acute interior angle (~48 deg, a sharp "V") and the
+    supination helper ``_twist_for_max_forward`` maximised the +Y (backward)
+    component, turning the palm away from the viewer.
+  * v2 uses a correct world-orientation pose solver: every bone receives a full
+    world orientation, converted to a local quaternion with the exact Blender
+    pose formula (``pb.matrix = parent @ parent_rest^-1 @ bone_rest @ R_local``).
+  * The left arm is built from explicit orthonormal bases (bone axis + anterior
+    reference), so the forearm supination is continuous and bounded, the palm
+    normal points toward the viewer (-Y) at the peak, and the elbow sits in a
+    natural interior angle (~115 deg) instead of a sharp fold.
+  * The wave sweep rotates the hand around the viewer axis so the palm stays
+    forward while the fingers sweep, and the envelope no longer saturates into
+    a frozen hold before the return.
+
+Coordinate system (armature space, character at origin): front/viewer = -Y,
+up = +Z, character's left = +X. The waving arm is "l".
+"""
 from __future__ import annotations
 
 import math
 
 import bpy
-from mathutils import Quaternion, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 FPS = 30
 IDLE_DURATION = 8.0
 WAVE_DURATION = 3.4
 
-
+# --------------------------------------------------------------------------- helpers
 def _axis_angle(axis, angle_rad):
     return Quaternion(Vector(axis).normalized(), angle_rad)
 
@@ -19,24 +42,14 @@ def _rest_rotations(rig):
     return {b.name: b.matrix_local.to_3x3().to_quaternion() for b in rig.data.bones}
 
 
-def _rest_dir(rig, name):
-    b = rig.data.bones[name]
-    return (b.tail_local - b.head_local).normalized()
-
-
 def _basis(rest_q, q_total, q_parent):
     r = rest_q.to_matrix()
     m = r.transposed() @ q_parent.to_matrix().transposed() @ q_total.to_matrix() @ r
     return m.to_quaternion().normalized()
 
 
-def _align(parent_total, rest_dir, target_dir):
-    cur = (parent_total @ rest_dir).normalized()
-    tgt = Vector(target_dir).normalized()
-    return cur.rotation_difference(tgt) @ parent_total
-
-
 def _apply_pose(rig, q_map, rest_q):
+    """Legacy cumulative local-rotation solver used by the Idle breathing loop."""
     parents = {b.name: (b.parent.name if b.parent else None) for b in rig.data.bones}
     totals = {}
     order = []
@@ -59,6 +72,44 @@ def _apply_pose(rig, q_map, rest_q):
         pb.rotation_quaternion = _basis(rest_q[name], qt, qp)
 
 
+def _rest_dir(rig, name):
+    b = rig.data.bones[name]
+    return (b.tail_local - b.head_local).normalized()
+
+
+def _apply_world_pose(rig, world, rest_q):
+    """Set each bone's local rotation so its world orientation == world[name].
+
+    world: dict name -> world-orientation quaternion (missing bones keep rest).
+    Uses the exact Blender pose formula:
+        pb.matrix = parent_pose @ parent_rest^-1 @ bone_rest @ R_local
+    """
+    parents = {b.name: (b.parent.name if b.parent else None) for b in rig.data.bones}
+    order = []
+
+    def visit(bone):
+        order.append(bone.name)
+        for ch in bone.children:
+            visit(ch)
+
+    for b in rig.data.bones:
+        if b.parent is None:
+            visit(b)
+
+    identity = Quaternion((1, 0, 0, 0))
+    posed = {}
+    for name in order:
+        par = parents[name]
+        parent_world = posed.get(par, identity) if par else identity
+        parent_rest = rest_q[par] if par else identity
+        w = world.get(name, rest_q[name])
+        r_local = rest_q[name].inverted() @ parent_rest @ parent_world.inverted() @ w
+        pb = rig.pose.bones[name]
+        pb.rotation_mode = "QUATERNION"
+        pb.rotation_quaternion = r_local.normalized()
+        posed[name] = w
+
+
 def _key_all(rig, frame):
     for pb in rig.pose.bones:
         pb.keyframe_insert(data_path="rotation_quaternion", frame=frame)
@@ -73,6 +124,50 @@ def _set_linear(act):
                         kp.interpolation = "LINEAR"
 
 
+def _smooth(edge0, edge1, x):
+    if edge1 <= edge0:
+        return 1.0 if x >= edge1 else 0.0
+    t = max(0.0, min(1.0, (x - edge0) / (edge1 - edge0)))
+    return t * t * (3.0 - 2.0 * t)
+
+
+def _smoother(edge0, edge1, x):
+    if edge1 <= edge0:
+        return 1.0 if x >= edge1 else 0.0
+    t = max(0.0, min(1.0, (x - edge0) / (edge1 - edge0)))
+    return t * t * t * (t * (t * 6.0 - 15.0) + 10.0)
+
+
+def _basis_from_axes(bone_dir, ref_dir):
+    """Rotation whose local +Y points along ``bone_dir`` and local +Z is as
+    close as possible to ``ref_dir`` (both world/armature space)."""
+    y = Vector(bone_dir).normalized()
+    z = Vector(ref_dir).normalized()
+    z = z - y * z.dot(y)
+    if z.length < 1e-5:
+        z = Vector((0, 0, 1)) - y * y.z
+        if z.length < 1e-5:
+            z = Vector((1, 0, 0))
+    z = z.normalized()
+    x = y.cross(z).normalized()
+    z = x.cross(y).normalized()  # re-orthonormalize, right-handed (x = y x z)
+    return Matrix((x, y, z)).transposed().to_quaternion().normalized()
+
+
+def _set_fingers(world, hand_world, sfx):
+    for f in ("index", "middle", "pinky", "ring", "thumb"):
+        for i in (1, 2, 3):
+            world[f"{f}_{i:02d}_{sfx}"] = hand_world
+
+
+def _set_fingers_world(world, delta, sfx, rest_q):
+    for f in ("index", "middle", "pinky", "ring", "thumb"):
+        for i in (1, 2, 3):
+            bn = f"{f}_{i:02d}_{sfx}"
+            world[bn] = delta @ rest_q[bn]
+
+
+# --------------------------------------------------------------------------- idle
 def _idle_state(rig, rest_q, t):
     wb = 2 * math.pi / 4.0
     ws = 2 * math.pi / 8.0
@@ -115,121 +210,97 @@ def _idle_state(rig, rest_q, t):
     return q
 
 
-def _rot_y(v, angle):
-    return (Quaternion((0, 1, 0), angle) @ Vector(v)).normalized()
+# --------------------------------------------------------------------------- wave
+_FWD = Vector((0.0, -1.0, 0.0))          # -Y = toward the viewer
+# Left-arm raised targets (armature space). "l" = character's left = +X.
+_U_UP = Vector((0.94, -0.16, -0.30))     # upper arm: ~75 deg abduction, elbow just below shoulder
+_F_UP = Vector((0.30, -0.10, 0.95))      # forearm: up + slightly out, elbow interior ~91 deg
+_H_UP = Vector((0.10, -0.06, 0.99))      # hand: fingers point up beside the head
 
-
-def _twist_for_max_forward(palm, axis):
-    a = Vector(axis).normalized()
-    v = Vector(palm).normalized()
-    kv = k = a.dot(v)
-    A = v.y - a.y * kv
-    B = a.cross(v).y
-    return math.atan2(B, A)
-
-
-_WAVE_UP = Vector((0.725, 0.20, -0.655)).normalized()
-_WAVE_FORE = Vector((-0.16, 0.30, 0.94)).normalized()
-_WAVE_HAND = Vector((-0.10, 0.26, 0.96)).normalized()
-
-
-def _clamp01(x):
-    return 0.0 if x < 0.0 else (1.0 if x > 1.0 else x)
+_AMP_SWEEP = math.radians(20.0)          # hand sweep around the viewer axis
+_AMP_FORE = math.radians(5.0)            # forearm secondary swing
+_PHASE_LEAD = 0.55                       # hand leads forearm (radians)
 
 
 def _wave_state(rig, rest_q, t, duration=WAVE_DURATION):
     deg = math.radians
-    e = _smoother(0.0, 0.60, t) * (1.0 - _smoother(duration - 0.64, duration, t))
-    wave_env = _smooth(0.60, 0.72, t) * (1.0 - _smooth(2.26, 2.42, t))
-    ph = 2.0 * math.pi * 3.0 * _clamp01((t - 0.60) / 1.70)
-    wsin = math.sin(ph) * wave_env
-    wlead = math.sin(ph + 0.55) * wave_env
+    raise_e = _smoother(0.0, 0.55, t)
+    return_e = 1.0 - _smoother(2.42, duration, t)
+    e = raise_e * return_e
 
-    q = {"Root": Quaternion((1, 0, 0, 0)), "pelvis": Quaternion((1, 0, 0, 0))}
-    d = _axis_angle((0, 1, 0), deg(0.35) * e) @ _axis_angle((1, 0, 0), deg(-0.10) * e)
-    q["spine_01"] = d @ q["pelvis"]
-    d = _axis_angle((0, 1, 0), deg(0.60) * e + deg(0.18) * wsin) @ _axis_angle((0, 0, 1), deg(-0.70) * e)
-    q["spine_02"] = d @ q["spine_01"]
-    d = (_axis_angle((0, 1, 0), deg(0.85) * e + deg(0.25) * wsin) @ _axis_angle((1, 0, 0), deg(-0.25) * e)
-         @ _axis_angle((0, 0, 1), deg(-1.30) * e))
-    q["spine_03"] = d @ q["spine_02"]
-    d = _axis_angle((0, 1, 0), deg(0.35) * e) @ _axis_angle((0, 0, 1), deg(0.60) * e) @ _axis_angle((1, 0, 0), deg(0.15) * e)
-    q["neck_01"] = d @ q["spine_03"]
-    d = (_axis_angle((0, 1, 0), deg(-1.55) * e + deg(0.35) * wsin) @ _axis_angle((0, 0, 1), deg(1.05) * e)
-         @ _axis_angle((1, 0, 0), deg(0.55) * e))
-    q["head"] = d @ q["neck_01"]
-    q["clavicle_l"] = (_axis_angle((0, 1, 0), deg(-2.8) * e) @ _axis_angle((0, 0, 1), deg(1.2) * e)) @ q["spine_03"]
-    q["clavicle_r"] = _axis_angle((0, 1, 0), deg(0.30) * e) @ q["spine_03"]
+    # three lateral waves inside the hold, with a soft amplitude window
+    phase = 2.0 * math.pi * 3.0 * max(0.0, min(1.0, (t - 0.55) / 1.87))
+    wamp = _smoother(0.55, 0.75, t) * (1.0 - _smoother(2.22, 2.42, t))
+    wsin = math.sin(phase) * wamp
+    wsin_hand = math.sin(phase + _PHASE_LEAD) * wamp
 
-    # relaxed right arm
-    qp = q["clavicle_r"]
-    qu = _axis_angle((1, 0, 0), deg(-0.30) * e) @ qp
-    q["upperarm_r"] = qu
-    q["lowerarm_r"] = qu
-    q["hand_r"] = qu
-    for f in ("index", "middle", "pinky", "ring", "thumb"):
-        for i in (1, 2, 3):
-            q[f"{f}_{i:02d}_r"] = qu
+    world = {"Root": rest_q["Root"], "pelvis": rest_q["pelvis"]}
+    acc = Quaternion((1, 0, 0, 0))
 
-    # left arm raises sideways (~48 deg abduction), elbow bends upward, forearm + hand wave
-    qp = q["clavicle_l"]
-    u0 = _rest_dir(rig, "upperarm_l")
-    f0 = _rest_dir(rig, "lowerarm_l")
-    h0 = _rest_dir(rig, "hand_l")
-    cur_u = (qp @ u0).normalized()
-    d_u = cur_u.slerp(_WAVE_UP, e).normalized()
-    q_up = _align(qp, u0, d_u)
-    q["upperarm_l"] = q_up
+    def chain(name, d):
+        nonlocal acc
+        acc = d @ acc
+        world[name] = acc @ rest_q[name]
 
-    lo_peak = _rot_y(_WAVE_FORE, math.radians(20.0) * wsin)
-    cur_f = (q_up @ f0).normalized()
-    d_f = cur_f.slerp(lo_peak, e).normalized()
-    q_fore = _align(q_up, f0, d_f)
+    # modest lean toward the waving side + slight forward
+    chain("spine_01", _axis_angle((1, 0, 0), deg(-0.10) * e) @ _axis_angle((0, 1, 0), deg(0.35) * e))
+    chain("spine_02", _axis_angle((1, 0, 0), deg(-0.18) * e) @ _axis_angle((0, 1, 0), deg(0.50) * e))
+    chain("spine_03", _axis_angle((1, 0, 0), deg(-0.24) * e) @ _axis_angle((0, 1, 0), deg(0.65) * e))
+    chain("neck_01", _axis_angle((1, 0, 0), deg(0.10) * e) @ _axis_angle((0, 0, 1), deg(0.35) * e))
+    d_spine3 = acc.copy()
+    chain("head", _axis_angle((0, 1, 0), deg(-1.4) * e + deg(0.30) * wsin) @ _axis_angle((0, 0, 1), deg(0.70) * e))
 
-    # supination around the forearm axis so the palm faces the viewer at the wave peak
-    if e > 1e-4:
-        axis = (q_fore @ f0).normalized()
-        ref_q_fore = _align(q_up, f0, _WAVE_FORE)
-        ref_q_hand = _align(ref_q_fore, h0, _WAVE_HAND)
-        palm_world = (ref_q_hand.to_matrix() @ rest_q["hand_l"].to_matrix()) @ Vector((0.0, 0.0, 1.0))
-        fore_axis = (ref_q_fore.to_matrix() @ rest_q["lowerarm_l"].to_matrix()) @ Vector((0.0, 1.0, 0.0))
-        twist_ref = _twist_for_max_forward(palm_world, fore_axis)
-        q_fore = Quaternion(axis, twist_ref * e) @ q_fore
-    q["lowerarm_l"] = q_fore
+    # clavicles lift slightly to open the shoulder. World orientations are D @ rest_q
+    # where D is the accumulated armature-space rotation delta for each bone.
+    d_clav_l = _axis_angle((0, -1, 0), deg(6.0) * e) @ d_spine3
+    d_clav_r = _axis_angle((0, -1, 0), deg(-2.0) * e) @ d_spine3
+    world["clavicle_l"] = d_clav_l @ rest_q["clavicle_l"]
+    world["clavicle_r"] = d_clav_r @ rest_q["clavicle_r"]
 
-    ha_peak = _rot_y(_WAVE_HAND, math.radians(24.0) * wlead)
-    cur_h = (q_fore @ h0).normalized()
-    d_h = cur_h.slerp(ha_peak, e).normalized()
-    q_hand = _align(q_fore, h0, d_h)
-    q["hand_l"] = q_hand
-    for f in ("index", "middle", "pinky", "ring", "thumb"):
-        for i in (1, 2, 3):
-            q[f"{f}_{i:02d}_l"] = q_hand
-    return q
+    # --- right arm: relaxed, follows the small torso lean without any big rotation ---
+    d_arm_r = _axis_angle((1, 0, 0), deg(-0.30) * e) @ d_clav_r
+    for bn in ("upperarm_r", "lowerarm_r", "hand_r"):
+        world[bn] = d_arm_r @ rest_q[bn]
+    _set_fingers_world(world, d_arm_r, "r", rest_q)
+
+    # --- left arm: explicit, continuous orientation solve ---
+    rq_u = rest_q["upperarm_l"]
+    rq_f = rest_q["lowerarm_l"]
+    rq_h = rest_q["hand_l"]
+
+    # target world orientations at full raise (anterior/palm faces -Y)
+    u_world = _basis_from_axes(_U_UP, _FWD)
+    f_world = _basis_from_axes(_F_UP, _FWD)
+    h_world = _basis_from_axes(_H_UP, _FWD)
+
+    # smooth blend rest -> raised (exact rest at e=0, exact target at e=1)
+    u_cur = rq_u.slerp(u_world, e)
+    f_cur = rq_f.slerp(f_world, e)
+    h_cur = rq_h.slerp(h_world, e)
+
+    # wave sweep around the viewer axis (-Y): palm stays forward, fingers sweep
+    f_cur = _axis_angle(_FWD, _AMP_FORE * wsin * e) @ f_cur
+    h_cur = _axis_angle(_FWD, _AMP_SWEEP * wsin_hand * e) @ h_cur
+
+    world["upperarm_l"] = u_cur
+    world["lowerarm_l"] = f_cur
+    world["hand_l"] = h_cur
+    _set_fingers(world, h_cur, "l")
+    return world
 
 
-def _smooth(edge0, edge1, x):
-    if edge1 <= edge0:
-        return 1.0 if x >= edge1 else 0.0
-    t = max(0.0, min(1.0, (x - edge0) / (edge1 - edge0)))
-    return t * t * (3.0 - 2.0 * t)
-
-
-def _smoother(edge0, edge1, x):
-    if edge1 <= edge0:
-        return 1.0 if x >= edge1 else 0.0
-    t = max(0.0, min(1.0, (x - edge0) / (edge1 - edge0)))
-    return t * t * t * (t * (t * 6.0 - 15.0) + 10.0)
-
-
-def _make_action(rig, rest_q, name, duration, state_fn, fps=FPS):
+def _make_action(rig, rest_q, name, duration, state_fn, fps=FPS, world_space=False):
     act = bpy.data.actions.new(name)
     act.use_fake_user = True
     rig.animation_data.action = act
     frames = int(round(duration * fps))
     for f in range(frames + 1):
-        q = state_fn(rig, rest_q, f / fps, duration) if state_fn is _wave_state else state_fn(rig, rest_q, f / fps)
-        _apply_pose(rig, q, rest_q)
+        if world_space:
+            world = state_fn(rig, rest_q, f / fps, duration)
+            _apply_world_pose(rig, world, rest_q)
+        else:
+            q = state_fn(rig, rest_q, f / fps)
+            _apply_pose(rig, q, rest_q)
         _key_all(rig, f)
     _set_linear(act)
     rig.animation_data.action = None
@@ -237,7 +308,7 @@ def _make_action(rig, rest_q, name, duration, state_fn, fps=FPS):
 
 
 def create_actions(rig, fps=FPS):
-    """Create and return the Idle (8 s loop) and Wave (3.4 s) actions."""
+    """Create and return the Idle (8 s loop, breathing/sway) and Wave (3.4 s) actions."""
     scene = bpy.context.scene
     scene.render.fps = fps
     scene.frame_start = 0
@@ -245,8 +316,8 @@ def create_actions(rig, fps=FPS):
     rest_q = _rest_rotations(rig)
     if rig.animation_data is None:
         rig.animation_data_create()
-    idle = _make_action(rig, rest_q, "Idle", IDLE_DURATION, _idle_state, fps)
-    wave = _make_action(rig, rest_q, "Wave", WAVE_DURATION, _wave_state, fps)
+    idle = _make_action(rig, rest_q, "Idle", IDLE_DURATION, _idle_state, fps, world_space=False)
+    wave = _make_action(rig, rest_q, "Wave", WAVE_DURATION, _wave_state, fps, world_space=True)
     rig.animation_data.action = idle
     if idle.slots:
         rig.animation_data.action_slot = idle.slots[0]

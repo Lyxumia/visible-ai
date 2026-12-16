@@ -56,7 +56,7 @@ import mpfb_face_shapes as fshapes  # noqa: E402
 import transfer_identity_shape as tshape  # noqa: E402
 
 FPS = 30
-TANK_TARGET_TRIS = 5600
+TANK_TARGET_TRIS = 5000
 
 # asset selection: (mpfb asset subdir, asset_type for add_mhclo_asset, label in AssetService, our slot name)
 ASSET_PLAN = [
@@ -258,6 +258,113 @@ def slim_body_under_shorts(body, hem_z, top_z=0.935, factor=0.87):
         moved += 1
     body.data.update()
     print(f"[body] slimmed {moved} hidden vertices under shorts (hem={hem_z:.3f}, factor={factor})")
+
+
+def fit_tank_torso(tank, body, shorts, clearance=0.0085, shorts_clearance=0.0065):
+    """Flatten the oversized navel fold of the tank by radial-fitting its torso band.
+
+    Only vertices in the torso band are moved (the neckline, straps and armholes keep
+    their original cut). Each vertex is projected onto a smooth vertical-cylinder shell
+    just outside the torso (and outside the shorts waistband in the overlap zone), then
+    relaxed and re-clamped so nothing clips through the skin or shorts.
+    """
+    import bmesh
+    from mathutils.bvhtree import BVHTree
+
+    def ss(a, b, x):
+        t = max(0.0, min(1.0, (x - a) / (b - a)))
+        return t * t * (3.0 - 2.0 * t)
+
+    torso_bones = {"Root", "pelvis", "spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r"}
+    gnames = {g.index: g.name for g in body.vertex_groups}
+    dominant = []
+    for v in body.data.vertices:
+        best, bw = "", 0.0
+        for g in v.groups:
+            if g.weight > bw:
+                bw, best = g.weight, gnames.get(g.group, "")
+        dominant.append(best)
+    bm_w = body.matrix_world
+    bverts = [bm_w @ v.co for v in body.data.vertices]
+    torso_polys = [tuple(p.vertices) for p in body.data.polygons if all(dominant[i] in torso_bones for i in p.vertices)]
+    torso_bvh = BVHTree.FromPolygons(bverts, torso_polys)
+    sm_w = shorts.matrix_world
+    sverts = [sm_w @ v.co for v in shorts.data.vertices]
+    shorts_bvh = BVHTree.FromPolygons(sverts, [tuple(p.vertices) for p in shorts.data.polygons])
+
+    axis_x, axis_y = 0.0, -0.015
+    me = tank.data
+    tw = tank.matrix_world
+    pos = {v.index: tw @ v.co for v in me.vertices}
+    nb = {}
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    for v in bm.verts:
+        nb[v.index] = [e.other_vert(v).index for e in v.link_edges]
+    bm.free()
+
+    def surface_radius(p):
+        d = Vector((p.x - axis_x, p.y - axis_y, 0.0))
+        if d.length < 1e-5:
+            return None
+        d.normalize()
+        C = Vector((axis_x, axis_y, p.z))
+        r = None
+        hit = torso_bvh.ray_cast(C + d * 1.2, -d, 1.6)
+        if hit[0] is not None:
+            r = (Vector(hit[0]) - C).dot(d) + clearance
+        h2 = shorts_bvh.ray_cast(C + d * 1.2, -d, 1.6)
+        if h2[0] is not None:
+            r2 = (Vector(h2[0]) - C).dot(d) + shorts_clearance
+            r = r2 if r is None else max(r, r2)
+        return r
+
+    ramp = {i: ss(0.955, 0.995, p.z) * (1.0 - ss(1.245, 1.335, p.z)) for i, p in pos.items()}
+    targets = {}
+    for i, p in pos.items():
+        w = ramp[i]
+        if w <= 1e-4:
+            targets[i] = p.copy()
+            continue
+        r = surface_radius(p)
+        if r is None:
+            targets[i] = p.copy()
+            continue
+        d = Vector((p.x - axis_x, p.y - axis_y, 0.0))
+        d.normalize()
+        # ease grows slightly toward the hem so the tank hangs straight over the shorts
+        ease = 0.0025 * (1.0 - ss(0.960, 1.040, p.z))
+        q = Vector((axis_x, axis_y, p.z)) + d * (r + ease)
+        targets[i] = p.lerp(q, w)
+    # Laplacian relaxation in the fitted band, then re-clamp to the shell to avoid clipping.
+    for _ in range(10):
+        new = {}
+        for i, p in pos.items():
+            w = ramp[i]
+            if w <= 1e-4:
+                new[i] = p
+                continue
+            ns = [pos[j] for j in nb.get(i, [])]
+            if ns:
+                avg = sum(ns, Vector()) / len(ns)
+                p = p.lerp(avg, 0.42 * w)
+            # tangential smoothing drags vertices inward; re-project radially onto the shell
+            r = surface_radius(p)
+            if r is not None:
+                d = Vector((p.x - axis_x, p.y - axis_y, 0.0))
+                if d.length > 1e-5:
+                    d.normalize()
+                    ease = 0.0025 * (1.0 - ss(0.960, 1.040, p.z))
+                    q = Vector((axis_x, axis_y, p.z)) + d * (r + ease)
+                    p = p.lerp(q, w)
+            new[i] = p
+        pos = new
+    inv = tw.inverted()
+    for i, p in pos.items():
+        me.vertices[i].co = inv @ p
+    me.update()
+    print(f"[tank] torso band fitted (clearance={clearance*1000:.1f} mm, shorts={shorts_clearance*1000:.1f} mm)")
 
 
 def limit_normalize_weights(obj, rig, label):
@@ -492,6 +599,7 @@ def build():
     reshape_shorts(parts["shorts"], length_scale=0.74, radial_grow=0.035, normal_offset=0.006)
     slim_body_under_shorts(parts["body"], min(v.co.z for v in parts["shorts"].data.vertices),
                            top_z=0.935, factor=0.87)
+    fit_tank_torso(parts["tank"], parts["body"], parts["shorts"])
 
     # 4b3) individual MATEO identity sculpt on a topology-identical head duplicate
     #      (Mateo_Body_EDIT) and validated transfer into the MPFB2 body shape key.

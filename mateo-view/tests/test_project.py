@@ -54,8 +54,10 @@ class TestArtifacts(unittest.TestCase):
             ROOT / "godot" / "project.godot",
             ROOT / "godot" / "main.tscn",
             ROOT / "godot" / "qc_face.tscn",
+            ROOT / "godot" / "qc_body.tscn",
             ROOT / "godot" / "scripts" / "main.gd",
             ROOT / "godot" / "scripts" / "qc_face.gd",
+            ROOT / "godot" / "scripts" / "qc_body.gd",
             ROOT / "godot" / "assets" / "mateo_view.glb",
             ROOT / "godot" / "export_presets.cfg",
             ROOT / "tools" / "install_mpfb.sh",
@@ -65,6 +67,7 @@ class TestArtifacts(unittest.TestCase):
             ROOT / "tools" / "verify_blend.py",
             ROOT / "tools" / "verify_glb.py",
             ROOT / "tools" / "make_face_compare.py",
+            ROOT / "tools" / "make_fullbody_compare.py",
             ROOT / "tools" / "rebuild_all.sh",
             ROOT / "tools" / "run_tests.sh",
             ROOT / "tools" / "run_demo.sh",
@@ -72,6 +75,7 @@ class TestArtifacts(unittest.TestCase):
             AGENTS / "modeling" / "findings.md",
             AGENTS / "texturing" / "preview_sheet.png",
             AGENTS / "rigging" / "report.md",
+            REPORTS / "character_compare_fullbody.png",
         ]
         for path in files:
             self.assertTrue(path.is_file(), f"missing {path}")
@@ -214,7 +218,7 @@ class TestInspections(unittest.TestCase):
         self.assertAlmostEqual(rep["actions"]["Wave"]["duration_s_at_scene_fps"], 3.4, places=3)
         self.assertEqual(rep["issues"], [])
         self.assertEqual(rep["mesh_totals"]["objects"], 7)
-        self.assertEqual(rep["mesh_totals"]["tris"], 59124)
+        self.assertEqual(rep["mesh_totals"]["tris"], 57498)
         self.assertLess(rep["mesh_totals"]["tris"], 60000)
         for name, ob in rep["objects"].items():
             self.assertEqual(ob["unweighted_vertices"], 0, name)
@@ -240,7 +244,7 @@ class TestInspections(unittest.TestCase):
         self.assertEqual(rep["totals"]["meshes"], 7)
         self.assertEqual(rep["totals"]["materials"], 8)
         self.assertEqual(rep["totals"]["images"], 10)
-        self.assertEqual(rep["totals"]["tris"], 59124)
+        self.assertEqual(rep["totals"]["tris"], 57498)
         self.assertEqual(rep["totals"]["joints"], 53)
         self.assertEqual({m["name"] for m in rep["meshes"]}, EXPECTED_MESHES)
         self.assertEqual({m["name"] for m in rep["materials"]}, EXPECTED_MATERIALS)
@@ -360,6 +364,25 @@ class TestGodotEvidence(unittest.TestCase):
         compare = REPORTS / "face_compare_master_vs_model.png"
         self.assertTrue(compare.is_file())
         self.assertGreater(compare.stat().st_size, 100_000)
+
+    def test_body_qc_captures_exist(self):
+        report = load_json(GODOT_EV / "bodyqc_report.json")
+        for view in ["front", "threequarter", "side", "back"]:
+            self.assertIn(view, report["captures"], view)
+            self.assertTrue(report["captures"][view]["ok"], view)
+            self.assertEqual(report["captures"][view]["size"], [800, 1280], view)
+            path = GODOT_EV / f"body_{view}.png"
+            self.assertTrue(path.is_file(), f"body_{view}.png")
+            with Image.open(path) as im:
+                self.assertEqual(im.size, (800, 1280), view)
+                arr = np.asarray(im.convert("RGB"))
+            # neutral studio background, not the black game scene
+            self.assertGreater(int(arr[8, 8].sum()), 100, view)
+            self.assertGreater(int(arr[40:1200, 200:600].max()), 80, view)
+        # direct fullbody comparison sheet with master must exist
+        sheet = REPORTS / "character_compare_fullbody.png"
+        self.assertTrue(sheet.is_file())
+        self.assertGreater(sheet.stat().st_size, 100_000)
 
     def test_benchmark_budget_desktop(self):
         rep = load_json(GODOT_EV / "benchmark.json")

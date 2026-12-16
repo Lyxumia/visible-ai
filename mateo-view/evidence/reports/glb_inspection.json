@@ -1,7 +1,7 @@
 {
-  "inspected_utc": "2026-12-16T14:23:49Z",
+  "inspected_utc": "2026-12-16T16:17:19Z",
   "file": "godot/assets/mateo_view.glb",
-  "bytes": 10491756,
+  "bytes": 10295052,
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "meshes": [
     {
@@ -118,8 +118,8 @@
       "primitives": [
         {
           "material": "M_Hair",
-          "tris": 23652,
-          "verts": 23301,
+          "tris": 22626,
+          "verts": 22768,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -147,8 +147,8 @@
           "target_attributes": []
         }
       ],
-      "tris": 24840,
-      "verts": 23993,
+      "tris": 23814,
+      "verts": 23460,
       "morph_targets": [],
       "weights": [],
       "primitive_count": 2
@@ -208,8 +208,8 @@
       "primitives": [
         {
           "material": "M_TankTop",
-          "tris": 5600,
-          "verts": 3740,
+          "tris": 5000,
+          "verts": 3378,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -222,8 +222,8 @@
           "target_attributes": []
         }
       ],
-      "tris": 5600,
-      "verts": 3740,
+      "tris": 5000,
+      "verts": 3378,
       "morph_targets": [],
       "weights": [],
       "primitive_count": 1
@@ -293,13 +293,8 @@
     {
       "name": "M_Hair_Base",
       "double_sided": false,
-      "has_base_color_texture": false,
-      "base_color_factor": [
-        0.019999999552965164,
-        0.013000000268220901,
-        0.008999999612569809,
-        1
-      ],
+      "has_base_color_texture": true,
+      "base_color_factor": null,
       "roughness": 0.8399999737739563,
       "metallic": 0,
       "has_roughness_texture": false,
@@ -360,12 +355,12 @@
     {
       "name": "skin_tan_hairy",
       "mime": "image/png",
-      "bytes": 1104285
+      "bytes": 1288365
     },
     {
       "name": "skin_roughness",
       "mime": "image/png",
-      "bytes": 418264
+      "bytes": 508226
     },
     {
       "name": "eyebrow_dark",
@@ -390,12 +385,12 @@
     {
       "name": "shorts_normal",
       "mime": "image/png",
-      "bytes": 1696013
+      "bytes": 1325566
     },
     {
       "name": "shorts_cream",
       "mime": "image/png",
-      "bytes": 737243
+      "bytes": 729103
     },
     {
       "name": "tank_normal",
@@ -405,7 +400,7 @@
     {
       "name": "tank_white",
       "mime": "image/png",
-      "bytes": 842172
+      "bytes": 810667
     }
   ],
   "animations": [
@@ -433,8 +428,8 @@
   "issues": [],
   "totals": {
     "meshes": 7,
-    "verts": 43405,
-    "tris": 59124,
+    "verts": 42510,
+    "tris": 57498,
     "materials": 8,
     "images": 10,
     "joints": 53

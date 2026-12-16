@@ -50,10 +50,11 @@ def main():
     sheet(blender, EV / "renders" / "contact_blender.png", 240, 384)
 
     # ensure the face comparison / expression evidence is current
-    try:
-        subprocess.run([sys.executable, str(ROOT / "tools" / "make_face_compare.py")], check=True)
-    except Exception as exc:
-        print("WARN: make_face_compare failed:", exc)
+    for script in ("make_face_compare.py", "make_fullbody_compare.py"):
+        try:
+            subprocess.run([sys.executable, str(ROOT / "tools" / script)], check=True)
+        except Exception as exc:
+            print(f"WARN: {script} failed:", exc)
 
 
 if __name__ == "__main__":

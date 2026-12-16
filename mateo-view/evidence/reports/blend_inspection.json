@@ -1,5 +1,5 @@
 {
-  "inspected_utc": "2026-12-16T14:23:50Z",
+  "inspected_utc": "2026-12-16T16:17:21Z",
   "blend": "blender/mateo_view.blend",
   "blender_version": "5.3.0",
   "objects": {
@@ -112,8 +112,8 @@
       "has_armature_binding": true
     },
     "Mateo_Hair": {
-      "verts": 14633,
-      "tris": 24840,
+      "verts": 14265,
+      "tris": 23814,
       "materials": [
         "M_Hair",
         "M_Hair_Base"
@@ -185,8 +185,8 @@
       "has_armature_binding": true
     },
     "Mateo_TankTop": {
-      "verts": 3599,
-      "tris": 5600,
+      "verts": 3230,
+      "tris": 5000,
       "materials": [
         "M_TankTop"
       ],
@@ -367,7 +367,17 @@
     {
       "name": "M_Hair_Base",
       "double_sided": false,
-      "textures": [],
+      "textures": [
+        {
+          "image": "hair_strands.png",
+          "size": [
+            512,
+            512
+          ],
+          "packed": true,
+          "filepath": "//../assets/mpfb_textures/hair_strands.png"
+        }
+      ],
       "principled": true,
       "normal_map": false
     },
@@ -449,8 +459,8 @@
   ],
   "mesh_totals": {
     "objects": 7,
-    "verts": 32720,
-    "tris": 59124
+    "verts": 31983,
+    "tris": 57498
   },
   "studio": {
     "cameras": [

@@ -1,16 +1,25 @@
 #!/usr/bin/env python3
-"""Derive the MATEO VIEW texture set from installed MPFB2/MakeHuman assets.
+"""Derive the MATEO VIEW texture set from installed MPFB2/MakeHuman assets (TEX2 revision).
 
-Requires the MPFB2 extension and asset packs installed by tools/install_mpfb.sh.
-Reads the free source assets read-only; writes only into assets/mpfb_textures/.
-The approved reference images are used only conceptually (colours/proportions);
-no reference pixels are copied into any texture or photo-mask.
+Improved over the v1 derivation:
+  * skin tone: warm golden-olive Mediterranean (less saturated / less orange than v1),
+    with subtle multi-scale mottling so the albedo is not flat under the warm key light.
+  * roughness: T-zone (forehead/nose) slightly glossier, cheeks/body matte, driven by
+    the same UV face masks as the colour work (no baked light, mobile-friendly 1024).
+  * stubble: sparse, density-modulated 3-day beard (moustache/chin dense, cheek/sideburn
+    soft, neck/ear clean, lips excluded) built from individual hairs instead of a dark wash.
+  * body hair: direction-aware hairs following limb flow (forearm/upper arm/thigh/calf),
+    a dense armpit tuft and sparse chest hair, rasterized from body_hair_map.json
+    (exported by tools/export_body_hair_map.py) so density/length/tone vary per region.
+  * fabrics: warm-white ribbed tank and cream twill shorts with softer, lower-contrast weave.
 
-Outputs:
-  skin_tan.png (clean 2048 base), skin_tan_hairy.png (1024 final face/body skin),
-  skin_roughness.png, eyebrow_dark.png, eyes_brown.png,
-  hair_strands.png, tank_white.png, tank_normal.png, shorts_cream.png, shorts_normal.png,
-  mouth_interior.png
+Outputs (into OUT, default assets/mpfb_textures/):
+  skin_tan.png (2048 base), skin_tan_hairy.png (1024 final), skin_roughness.png (1024),
+  skin_hair_mask.png (2048, regenerated from body_hair_map.json),
+  eyebrow_dark.png, eyes_brown.png, hair_strands.png, tank_white.png, tank_normal.png,
+  shorts_cream.png, shorts_normal.png, mouth_interior.png.
+
+No reference pixels are copied into any texture or photo-mask.
 """
 from __future__ import annotations
 
@@ -24,10 +33,11 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets" / "mpfb_textures"
+ROOT = Path(os.environ.get("MPFB_ROOT", Path(__file__).resolve().parent.parent))
+OUT = Path(os.environ.get("MPFB_TEX_OUT", ROOT / "assets" / "mpfb_textures"))
 DEBUG_DIR = ROOT / "work" / "texture_debug"
 DATA = Path(os.path.expanduser("~/Library/Application Support/Blender/5.3/extensions/.user/user_default/mpfb/data"))
+BODY_HAIR_MAP = Path(os.environ.get("MPFB_BODY_HAIR_MAP", ROOT / "tools" / "body_hair_map.json"))
 
 
 def load_rgba(path: Path) -> np.ndarray:
@@ -40,6 +50,10 @@ def save_rgb(a: np.ndarray, name: str):
 
 def save_rgba(a: np.ndarray, name: str):
     Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA").save(OUT / name, optimize=True)
+
+
+def save_l(a: np.ndarray, name: str):
+    Image.fromarray(np.clip(a * 255.0, 0, 255).astype(np.uint8), "L").save(OUT / name, optimize=True)
 
 
 def rgb2hsv(rgb):
@@ -88,7 +102,6 @@ def _poly_fill(mask: np.ndarray, uv, value: float, W: int, H: int):
 
 
 def _fill_weight(mask: np.ndarray, uv, value: float, W: int, H: int):
-    # fillPoly overwrites; keep the strongest contribution for overlapping helper islands
     if value <= 0.005:
         return
     tmp = np.zeros_like(mask)
@@ -101,12 +114,23 @@ def make_skin():
     src = load_rgba(DATA / "skins/young_caucasian_male/young_lightskinned_male_diffuse.png")[..., :3]
     H, S, V = rgb2hsv(src)
     mH, mS, mV = np.median(H), np.median(S), np.median(V)
-    # warm golden Mediterranean tan (master reference read conceptually)
-    tH, tS, tV = 28.0, 0.60, 0.67
+    # warm golden-olive Mediterranean tan (master reference read conceptually).
+    # v1 used (28, 0.60, 0.67): too saturated/orange -> reads flat+orange under the
+    # warm key light. Less saturation + a nudge toward olive keeps warmth without grey.
+    tH, tS, tV = 32.0, 0.42, 0.62
     H2 = (H + (tH - mH)) % 360.0
     S2 = np.clip(S * (tS / mS), 0, 1)
     V2 = np.clip(V + (tV - mV), 0, 1)
     rgb = hsv2rgb(H2, S2, V2)
+    # subtle multi-scale mottling (pore/plump-scale) so the albedo is not a flat wash
+    size = rgb.shape[0]
+    n1 = smooth_noise(size, 1.6, 11)
+    n2 = smooth_noise(size, 6.0, 12)
+    n3 = smooth_noise(size, 32.0, 13)
+    Hh, Sh, Vh = rgb2hsv(rgb)
+    Vh = np.clip(Vh + 0.016 * n1 + 0.010 * n2 + 0.006 * n3, 0, 1)
+    Sh = np.clip(Sh + 0.014 * n2 - 0.006 * n3, 0, 1)
+    rgb = hsv2rgb(Hh, Sh, Vh)
     save_rgb(rgb, "skin_tan.png")
 
 
@@ -117,7 +141,7 @@ def build_face_masks(W: int = 2048, H: int = 2048):
         return None
     polys = json.loads(polys_path.read_text())["polys"]
     names = [
-        "lip", "lip_line", "moustache", "chin_jaw", "sideburn",
+        "lip", "lip_line", "moustache", "chin_jaw", "sideburn", "cheek_stubble",
         "lash_upper", "lash_lower", "eye_crease", "under_eye",
         "cheek_warm", "nose_warm", "forehead_soft",
     ]
@@ -135,7 +159,6 @@ def build_face_masks(W: int = 2048, H: int = 2048):
             if y < -0.118 and ax < 0.065 and 1.625 < z < 1.695:
                 wl = 1.0 - float(_smoothstep(d_lip, 0.84, 1.05))
                 _fill_weight(masks["lip"], uv, wl, W, H)
-                # dark mouth closure line, slightly upturned at the corners
                 seam_z = 1.6645 - 0.0030 * (ax / 0.038) ** 2
                 lw = math.exp(-0.5 * ((z - seam_z) / 0.0018) ** 2) * float(1.0 - _smoothstep(ax, 0.036, 0.041)) if y < -0.135 else 0.0
                 _fill_weight(masks["lip_line"], uv, lw, W, H)
@@ -164,7 +187,13 @@ def build_face_masks(W: int = 2048, H: int = 2048):
                 wx = float(_smoothstep(ax, 0.058, 0.067) * (1.0 - _smoothstep(ax, 0.078, 0.090)))
                 wy = float(_smoothstep(y, -0.108, -0.088) * (1.0 - _smoothstep(y, -0.045, -0.026)))
                 _fill_weight(masks["sideburn"], uv, wz * wx * wy * 0.62, W, H)
-            # --- eye rim / lash line / crease / under-eye (original v10 aperture 25.2 x 9 mm)
+            # --- light cheek stubble: soft band between jaw and cheekbone, fading upward
+            #     (connects jaw to sideburn, keeps the 3-day beard from reading as a chin-strap)
+            if 1.655 < z < 1.750 and ax < 0.090 and y < -0.045:
+                wcheek = float(_smoothstep(z, 1.655, 1.680) * (1.0 - _smoothstep(z, 1.694, 1.750)))
+                wcheek *= float(_smoothstep(ax, 0.004, 0.012))  # sparse near the nose fold
+                _fill_weight(masks["cheek_stubble"], uv, wcheek * 0.80, W, H)
+            # --- eye rim / lash line / crease / under-eye
             if 1.708 < z < 1.772 and 0.006 < ax < 0.062 and y < -0.095:
                 dx = ax - ECX
                 dz = z - ECZ
@@ -174,10 +203,8 @@ def build_face_masks(W: int = 2048, H: int = 2048):
                 upper = float(_smoothstep(dz, -0.0004, 0.0014))
                 _fill_weight(masks["lash_upper"], uv, ring * upper * float(_smoothstep(dx, -0.006, 0.002) * 0.4 + 0.6), W, H)
                 _fill_weight(masks["lash_lower"], uv, ring * (1.0 - upper) * 0.7, W, H)
-                # eyelid crease arc above the lid
                 g_crease = math.exp(-0.5 * ((dz - 0.0095) / 0.0018) ** 2) * xfall
                 _fill_weight(masks["eye_crease"], uv, g_crease, W, H)
-                # soft under-eye shadow
                 g_under = math.exp(-0.5 * ((dz + 0.0072) / 0.0030) ** 2) * xfall
                 _fill_weight(masks["under_eye"], uv, g_under, W, H)
             # --- subtle warm colour zones: cheekbones, nose tip, forehead
@@ -187,9 +214,8 @@ def build_face_masks(W: int = 2048, H: int = 2048):
             _fill_weight(masks["nose_warm"], uv, w_nose, W, H)
             w_fore = math.exp(-0.5 * ((ax / 0.040) ** 2 + ((z - 1.775) / 0.020) ** 2))
             _fill_weight(masks["forehead_soft"], uv, w_fore, W, H)
-    # smooth polygon stair-steps into natural zones
     sigmas = {
-        "lip": 2.4, "moustache": 2.2, "chin_jaw": 3.8, "sideburn": 4.0, "lip_line": 1.0,
+        "lip": 2.4, "moustache": 2.2, "chin_jaw": 3.8, "sideburn": 4.0, "cheek_stubble": 5.0, "lip_line": 1.0,
         "lash_upper": 1.1, "lash_lower": 1.1, "eye_crease": 3.2, "under_eye": 5.0,
         "cheek_warm": 7.0, "nose_warm": 5.0, "forehead_soft": 8.0,
     }
@@ -197,10 +223,14 @@ def build_face_masks(W: int = 2048, H: int = 2048):
         masks[n] = cv2.GaussianBlur(masks[n], (0, 0), s)
         mx = float(masks[n].max())
         if mx > 1e-5:
-            masks[n] /= max(1.0, mx)  # keep soft edge, cap at 1
+            masks[n] /= max(1.0, mx)
     masks["beard"] = np.clip(np.maximum.reduce([
-        masks["chin_jaw"], masks["moustache"], masks["sideburn"]
+        masks["chin_jaw"], masks["moustache"], masks["sideburn"], masks["cheek_stubble"] * 0.55
     ]) * (1.0 - np.clip(masks["lip"] * 1.25, 0, 1)), 0.0, 1.0)
+    # density ramp: dense moustache/chin, medium sideburn, light cheek
+    masks["beard_density"] = np.clip(
+        masks["moustache"] * 1.0 + masks["chin_jaw"] * 0.90
+        + masks["sideburn"] * 0.55 + masks["cheek_stubble"] * 0.42, 0.0, 1.0)
     return masks
 
 
@@ -214,7 +244,6 @@ def paint_face(base_rgba: Image.Image, masks) -> Image.Image:
         # --- subtle skin colour variation (cheeks/nose/forehead warming)
         warm = np.clip(masks["cheek_warm"] * 0.10 + masks["nose_warm"] * 0.06, 0.0, 0.14)[..., None]
         rgb = rgb * (1.0 - warm) + np.array([196, 120, 88], np.float32)[None, None, :] * warm
-        # forehead slightly lighter / smoother olive highlight
         fore = np.clip(masks["forehead_soft"] * 0.06, 0.0, 0.08)[..., None]
         rgb = rgb * (1.0 - fore) + np.array([205, 160, 112], np.float32)[None, None, :] * fore
 
@@ -234,7 +263,7 @@ def paint_face(base_rgba: Image.Image, masks) -> Image.Image:
             a = np.clip(masks[name] * strength, 0.0, 0.5)[..., None]
             rgb = rgb * (1.0 - a) + np.array(col, np.float32)[None, None, :] * a
 
-        # --- upper lash line: dense dark warm brown along the lid margin, lighter outer tail
+        # --- upper lash line: dense dark warm brown along the lid margin
         lash_u = np.clip(masks["lash_upper"], 0.0, 1.0) ** 1.35
         a = (lash_u * 0.54)[..., None]
         rgb = rgb * (1.0 - a) + np.array([36, 23, 17], np.float32)[None, None, :] * a
@@ -242,30 +271,34 @@ def paint_face(base_rgba: Image.Image, masks) -> Image.Image:
         a = (lash_l * 0.18)[..., None]
         rgb = rgb * (1.0 - a) + np.array([74, 44, 33], np.float32)[None, None, :] * a
 
-        # --- baked stubble: mixed stipple + fine hairs, strongest on moustache/chin, soft on cheeks
-        beard = masks["beard"]
-        fine = cv2.GaussianBlur(rng.random((H, W)).astype(np.float32), (0, 0), 0.8)
-        fine = (fine - fine.mean()) / (fine.std() + 1e-6)
-        mid = cv2.GaussianBlur(rng.normal(0, 1, (W, H)).astype(np.float32), (0, 0), 9.0)
-        mid = mid / (mid.std() + 1e-6)
-        boost = 1.0 + 0.30 * np.clip(masks["moustache"], 0.0, 1.0) + 0.12 * np.clip(masks["chin_jaw"], 0.0, 1.0)
-        stubble_alpha = np.clip(beard * (0.41 + 0.10 * mid + 0.14 * fine) * boost, 0.0, 0.72)
-        col = np.array([57, 41, 31], np.float32)
-        rgb = rgb * (1.0 - stubble_alpha[..., None]) + col[None, None, :] * stubble_alpha[..., None]
+        # --- baked stubble: individual hairs (no broad dark wash), density-modulated
+        density = masks["beard_density"]
+        # very soft "hair mass" shadow only in the densest zones (chin/moustache), low alpha
+        mass = np.clip((density - 0.5) / 0.5, 0.0, 1.0)
+        tint = (mass * 0.13)[..., None]
+        col_tint = np.array([70, 52, 40], np.float32)
+        rgb = rgb * (1.0 - tint) + col_tint[None, None, :] * tint
 
-        # short stubble hairs following the region
+        # individual short stubble hairs following the region
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
-        ys, xs = np.where(beard > 0.16)
+        ys, xs = np.where(density > 0.10)
         if len(xs):
-            idxs = rng.choice(len(xs), size=min(52000, len(xs)), replace=False)
+            # sample more densely where density is high
+            prob = np.clip(density[ys, xs], 0.0, 1.0)
+            n_keep = min(68000, len(xs))
+            idxs = rng.choice(len(xs), size=n_keep, replace=False, p=prob / prob.sum())
             for idx in idxs:
                 x, y = int(xs[idx]), int(ys[idx])
-                m = float(beard[y, x])
-                ln = rng.uniform(2.2, 6.0) * (W / 2048.0) * (1.0 + 0.5 * (m > 0.7))
-                ang = rng.normal(1.5708, 0.55)  # mostly downward, slight sweep
+                m = float(density[y, x])
+                # short 3-day stubble; slightly longer on the moustache/chin
+                ln = rng.uniform(1.6, 3.6) * (W / 2048.0) * (1.0 + 0.6 * (m > 0.75))
+                ang = rng.normal(1.5708, 0.30)  # mostly downward, gentle sweep
+                a = int(255 * rng.uniform(0.30, 0.70) * min(1.0, m * 1.35 + 0.10))
+                if a < 6:
+                    continue
                 d.line([(x, y), (x + math.cos(ang) * ln, y + math.sin(ang) * ln)],
-                       fill=(30, 21, 15, int(255 * rng.uniform(0.24, 0.62) * min(1.0, m * 1.15))), width=1)
+                       fill=(38, 26, 19, a), width=1)
         ovn = np.asarray(ov).astype(np.float32)
         al = ovn[..., 3:4] / 255.0
         rgb = rgb * (1.0 - al) + ovn[..., :3] * al
@@ -274,87 +307,182 @@ def paint_face(base_rgba: Image.Image, masks) -> Image.Image:
     return out
 
 
-def make_skin_hairy(masks=None):
+# --------------------------------------------------------------------------- body hair map
+REGION_IDS = {"shoulder": 0, "upperarm": 1, "forearm": 2, "armpit": 3, "chest": 4, "thigh": 5, "calf": 6}
+
+# per-region drawing parameters (lengths in 2048-px space)
+REGION_PARAMS = {
+    "shoulder": {"len": (5, 11), "alpha": (0.25, 0.50), "jitter": 0.35, "random": False},
+    "upperarm": {"len": (9, 18), "alpha": (0.36, 0.66), "jitter": 0.16, "random": False},
+    "forearm":  {"len": (10, 20), "alpha": (0.40, 0.74), "jitter": 0.13, "random": False},
+    "armpit":   {"len": (6, 14), "alpha": (0.46, 0.82), "jitter": 1.2, "random": True},
+    "chest":    {"len": (5, 11), "alpha": (0.26, 0.52), "jitter": 0.5, "random": False},
+    "thigh":    {"len": (8, 16), "alpha": (0.32, 0.62), "jitter": 0.17, "random": False},
+    "calf":     {"len": (9, 18), "alpha": (0.36, 0.70), "jitter": 0.15, "random": False},
+}
+
+
+def build_body_hair_mask(W: int = 1024, H: int = 1024):
+    """Rasterise region density + limb-flow direction from body_hair_map.json.
+
+    Returns (mask[0..1], flow_x, flow_y, region_id) at WxH, or None when the map is absent.
+    Flow is stored in UV space (fu, fv); armpit/unknown flow is (0,0) -> random.
+    """
+    if not BODY_HAIR_MAP.is_file():
+        return None
+    polys = json.loads(BODY_HAIR_MAP.read_text())["polys"]
+    mask = np.zeros((H, W), np.float32)
+    fx = np.zeros((H, W), np.float32)
+    fy = np.zeros((H, W), np.float32)
+    region = np.full((H, W), -1, np.int32)
+    # first pass: region weight (max) + region id
+    for p in polys:
+        uv = p["uv"]
+        pts8 = np.round(np.array([[u * W, (1.0 - v) * H] for u, v in uv], np.float32) * 8).astype(np.int32)
+        rid = REGION_IDS.get(p["region"], -1)
+        tmp = np.zeros((H, W), np.float32)
+        cv2.fillPoly(tmp, [pts8], float(p["w"]), lineType=cv2.LINE_AA, shift=3)
+        better = tmp > mask
+        mask[better] = tmp[better]
+        if rid >= 0:
+            region[better] = rid
+    # flow pass (later polygons overwrite; same-region flow is consistent)
+    for p in polys:
+        if p["f"] is None:
+            continue
+        uv = p["uv"]
+        pts8 = np.round(np.array([[u * W, (1.0 - v) * H] for u, v in uv], np.float32) * 8).astype(np.int32)
+        tmp = np.zeros((H, W), np.uint8)
+        cv2.fillPoly(tmp, [pts8], 1, lineType=cv2.LINE_AA, shift=3)
+        fx[tmp > 0] = p["f"][0]
+        fy[tmp > 0] = p["f"][1]
+    # soften density edges; smooth the vector field
+    mask = cv2.GaussianBlur(mask, (0, 0), 2.0)
+    fx = cv2.GaussianBlur(fx, (0, 0), 3.0)
+    fy = cv2.GaussianBlur(fy, (0, 0), 3.0)
+    return mask, fx, fy, region
+
+
+def _upsample(v, W, H):
+    return cv2.resize(v, (W, H), interpolation=cv2.INTER_CUBIC)
+
+
+def make_skin_hairy(masks=None, body_hair=None):
     base_path = OUT / "skin_tan.png"
     base = paint_face(Image.open(base_path).convert("RGBA"), masks)
-    W, H = base.size
-    mask_path = OUT / "skin_hair_mask.png"
-    if not mask_path.is_file():
-        # fallback: no body-hair overlay if checked mask was removed
+    W, H = base.size  # 2048
+
+    if body_hair is None:
+        # fallback: no directional body-hair data (map missing)
         base.resize((1024, 1024), Image.LANCZOS).convert("RGB").save(OUT / "skin_tan_hairy.png", optimize=True)
-        print("skin_tan_hairy.png: no body-hair mask present")
+        print("skin_tan_hairy.png: no body-hair map present (face-only)")
         return
-    mask = np.asarray(Image.open(mask_path).convert("L"), dtype=np.float32) / 255.0
-    if mask.shape != (H, W):
-        mask = cv2.resize(mask, (W, H), interpolation=cv2.INTER_LINEAR)
+
+    mask, fx, fy, region = body_hair
+    # upscale to the 2048 working resolution
+    mask = _upsample(mask, W, H)
+    fx = _upsample(fx, W, H)
+    fy = _upsample(fy, W, H)
+    region = cv2.resize(region, (W, H), interpolation=cv2.INTER_NEAREST)
+
+    # persist the regenerated 2048 mask as a standalone asset
+    save_l(mask, "skin_hair_mask.png")
+
     rng = np.random.default_rng(20261216)
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(overlay)
-    want = 11500
-    attempts = 0
-    drawn = 0
     S = W / 2048.0
-    while drawn < want and attempts < want * 12:
-        attempts += 1
-        x = rng.uniform(0, W)
-        y = rng.uniform(0, H)
-        m = mask[int(y) % H, int(x) % W]
-        if m < 0.62:
-            continue
-        if m < 0.9 and rng.random() > 0.28:
-            continue
-        ln = rng.uniform(5.0, 13.0) * S
-        ang = rng.uniform(0, 2 * math.pi)
-        curl = rng.normal(0, 0.42)
-        amp = rng.uniform(0.4, 0.95) * S
-        a = int(255 * rng.uniform(0.16, 0.42) * (0.7 if m < 0.9 else 1.0))
-        col = (
-            int(np.clip(74 + rng.normal(0, 8), 40, 112)),
-            int(np.clip(51 + rng.normal(0, 6), 26, 88)),
-            int(np.clip(35 + rng.normal(0, 4), 16, 64)),
-            a,
-        )
-        pts = []
-        for i in range(6):
-            t = i / 5.0
-            aa = ang + curl * (t - 0.5)
-            px = x + math.cos(aa) * ln * t + math.sin(t * math.pi) * amp * math.cos(ang + 1.57)
-            py = y + math.sin(aa) * ln * t + math.sin(t * math.pi) * amp * math.sin(ang + 1.57)
-            pts.append((px, py))
-        d.line(pts, fill=col, width=2 if rng.random() < 0.04 * S else 1)
-        drawn += 1
+
+    # seed targets proportional to covered area; sampled by density so sparse zones stay sparse
+    covered = mask > 0.25
+    ys, xs = np.where(covered)
+    want = 32000
+    if len(xs) == 0:
+        base.resize((1024, 1024), Image.LANCZOS).convert("RGB").save(OUT / "skin_tan_hairy.png", optimize=True)
+        print("skin_tan_hairy.png: empty body-hair mask")
+        return
+    prob = np.clip(mask[ys, xs], 0.0, 1.0)
+    prob /= prob.sum()
+    idxs = rng.choice(len(xs), size=min(want, len(xs)), replace=False, p=prob)
+
+    drawn = 0
+    for idx in idxs:
+        x0 = int(xs[idx])
+        y0 = int(ys[idx])
+        m = float(mask[y0, x0])
+        rid = int(region[y0, x0])
+        rname = list(REGION_IDS.keys())[rid] if 0 <= rid < len(REGION_IDS) else "upperarm"
+        prm = REGION_PARAMS.get(rname, REGION_PARAMS["upperarm"])
+        # UV flow -> image direction (v flips)
+        if prm["random"]:
+            ang = rng.uniform(0, 2 * math.pi)
+        else:
+            fu, fv = float(fx[y0, x0]), float(fy[y0, x0])
+            base_ang = math.atan2(-fv, fu) if abs(fu) + abs(fv) > 1e-4 else rng.uniform(0, 2 * math.pi)
+            ang = base_ang + rng.normal(0, prm["jitter"])
+        # small cluster of 2-4 hairs per follicle for a natural look
+        cluster = rng.integers(2, 5)
+        for _ in range(cluster):
+            ln = rng.uniform(*prm["len"]) * S
+            curl = rng.normal(0, 0.35)
+            amp = rng.uniform(0.25, 0.8) * S
+            a = int(255 * rng.uniform(*prm["alpha"]) * (0.72 + 0.28 * m))
+            if a < 8:
+                continue
+            col = (
+                int(np.clip(66 + rng.normal(0, 8), 38, 106)),
+                int(np.clip(45 + rng.normal(0, 6), 24, 82)),
+                int(np.clip(31 + rng.normal(0, 4), 15, 58)),
+                a,
+            )
+            ox = x0 + rng.normal(0, 1.2) * S
+            oy = y0 + rng.normal(0, 1.2) * S
+            aa = ang + curl * 0.5
+            pts = []
+            for i in range(6):
+                t = i / 5.0
+                aa2 = ang + curl * (t - 0.5)
+                px = ox + math.cos(aa2) * ln * t + math.sin(t * math.pi) * amp * math.cos(ang + 1.57)
+                py = oy + math.sin(aa2) * ln * t + math.sin(t * math.pi) * amp * math.sin(ang + 1.57)
+                pts.append((px, py))
+            d.line(pts, fill=col, width=2 if rng.random() < 0.03 else 1)
+            drawn += 1
+
     ov = np.asarray(overlay).copy()
-    ov[..., 3] = (ov[..., 3].astype(np.float32) * np.clip(mask * 1.15, 0, 1)).astype(np.uint8)
+    ov[..., 3] = (ov[..., 3].astype(np.float32) * np.clip(mask * 1.1, 0, 1)).astype(np.uint8)
     out = Image.alpha_composite(base, Image.fromarray(ov, "RGBA"))
     out = out.resize((1024, 1024), Image.LANCZOS).convert("RGB")
     out.save(OUT / "skin_tan_hairy.png", optimize=True)
-    print(f"skin_tan_hairy.png: {drawn} body hair strokes")
+    print(f"skin_tan_hairy.png: {drawn} body hair strokes ({len(idxs)} seeds)")
 
 
-def make_skin_maps():
-    """Mobile-friendly 1024 skin roughness data map (no baked light).
+def make_skin_maps(masks=None):
+    """Mobile-friendly 1024 skin roughness data map (no baked light), T-zone aware.
 
-    A normal map was evaluated and dropped at runtime: in Godot 4.7 Compatibility it
-    produced dark triangle/dot artifacts on the morph-targeted body at UV seams; the
-    roughness map gives matte cheeks / slightly glossier T-zone without tangents.
+    Slightly glossier forehead/nose (oil film), matte cheeks/body; the face zones
+    come from the same UV masks used for the colour work. A normal map stays out of
+    the runtime because it produced dark triangle/dot artifacts on the morph-targeted
+    body at UV seams in Godot 4.7 Compatibility.
     """
     size = 1024
     mid = smooth_noise(size, 3.5, 778)
     low = smooth_noise(size, 45.0, 779)
-    # roughness ~0.46..0.68: slightly glossier cheeks/forehead, matte body
-    rough = 0.57 + 0.055 * mid + 0.035 * low + 0.03 * smooth_noise(size, 110.0, 780)
-    rough = np.clip(rough, 0.44, 0.70)
+    fine = smooth_noise(size, 1.1, 781)
+    rough = 0.58 + 0.05 * mid + 0.035 * low + 0.02 * fine
+    if masks is not None:
+        mz = {k: cv2.resize(masks[k], (size, size), interpolation=cv2.INTER_AREA)
+              for k in ("forehead_soft", "nose_warm", "cheek_warm")}
+        tz = np.clip(mz["forehead_soft"] * 0.65 + mz["nose_warm"] * 0.55, 0.0, 1.0)
+        rough -= 0.10 * tz
+        rough += 0.045 * mz["cheek_warm"]
+    rough = np.clip(rough, 0.42, 0.72)
     g = (rough * 255.0).astype(np.float32)
     save_rgb(np.dstack([g, g, g]), "skin_roughness.png")
 
 
 # --------------------------------------------------------------------------- eyebrow
 def make_brows_lashes():
-    """Procedural dark-brown eyebrow ribbon texture (512x128 RGBA, u inner->outer, v bottom->top).
-
-    Separated wavy hair strokes over a light translucent base so Godot alpha-scissor
-    keeps individual hair gaps/skin showing through instead of a solid painted blob.
-    """
+    """Procedural dark-brown eyebrow ribbon texture (512x128 RGBA, u inner->outer, v bottom->top)."""
     W, H = 512, 128
     rng = np.random.default_rng(20261217)
     u = np.linspace(0.0, 1.0, W, dtype=np.float32)[None, :]
@@ -366,7 +494,6 @@ def make_brows_lashes():
     vc = 0.50 + 0.015 * np.sin(np.pi * u) - 0.025 * u
     dist = np.abs(v - vc) / np.maximum(half, 1e-3)
     band = 1.0 - _smoothstep(dist, 0.70, 0.98)
-    # only a faint under-tone; visible mass comes from individual hair strokes
     base_a = np.clip(band * (0.16 + 0.06 * np.sin(u * 9.0)), 0.0, 0.26)
     core = np.exp(-((v - vc) / 0.075) ** 2) * band
     base_a = np.clip(base_a + 0.10 * core, 0.0, 0.34)
@@ -424,28 +551,21 @@ def make_brows_lashes():
 
 # --------------------------------------------------------------------------- eyes
 def make_eyes():
-    """Custom warm-brown iris texture with limbal ring + dark pupil, natural sclera.
-
-    Keeps the MPFB low-poly eye UV layout; iris discs are generated procedurally
-    (no reference pixels). A subtle sclera toning avoids the bright 'doll' white.
-    """
+    """Custom warm-brown iris texture with limbal ring + dark pupil, natural sclera."""
     src = load_rgba(DATA / "eyes/materials/brown_eye.png")
     H, W = src.shape[:2]
     rgb = src[..., :3].copy()
-    # tone the sclera: gently warm/darken, keep fine veins from the CC0 source
     L = (0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]) / 255.0
     sclera_tint = np.zeros_like(rgb)
     sclera_tint[..., 0] = 205 + 30 * (L - 0.78)
     sclera_tint[..., 1] = 197 + 29 * (L - 0.78)
     sclera_tint[..., 2] = 186 + 27 * (L - 0.78)
-    # preserve source red veins subtly
     redness = np.clip((rgb[..., 0] - 0.5 * (rgb[..., 1] + rgb[..., 2])) / 55.0, 0.0, 1.0)
     rgb = sclera_tint * (1.0 - 0.35 * redness[..., None]) + rgb * (0.35 * redness[..., None])
 
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     R_IRIS = 124.0
     rng = np.random.default_rng(31415)
-    # noise textures for radial fibres
     noise = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 2.0)
     noise2 = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 7.0)
     for cu, cv_ in ((0.7044, 0.7027), (0.2884, 0.2906)):
@@ -454,14 +574,11 @@ def make_eyes():
         r = np.sqrt(dx * dx + dy * dy)
         rn = r / R_IRIS
         ang = np.arctan2(dy, dx)
-        # irregular limbal boundary
         edge = 1.0 + 0.025 * np.sin(ang * 7.0 + 0.4) + 0.018 * np.sin(ang * 13.0)
         mask = 1.0 - _smoothstep(rn / edge, 0.955, 1.025)
-        # radial fibre pattern
         fib = (0.5 + 0.5 * np.sin(ang * 61.0 + 0.7 * np.sin(ang * 5.0) + noise * 1.6))
         fib2 = (0.5 + 0.5 * np.sin(ang * 113.0 + noise2 * 1.2))
         fibre = 0.62 * fib + 0.38 * fib2
-        # base gradient: warm amber near pupil -> chestnut -> dark limbal edge
         c_inner = np.array([104, 62, 29], np.float32)
         c_mid = np.array([71, 42, 20], np.float32)
         c_outer = np.array([36, 21, 12], np.float32)
@@ -470,28 +587,19 @@ def make_eyes():
         iris = c_inner[None, None, :] * (1 - t1) + c_mid[None, None, :] * t1
         iris = iris * (1 - t2) + c_outer[None, None, :] * t2
         iris *= (0.85 + 0.27 * fibre)[..., None]
-        # limbal ring
         limb = np.exp(-0.5 * ((rn - 0.975) / 0.032) ** 2)
         iris = iris * (1.0 - 0.72 * limb[..., None]) + np.array([28, 17, 12], np.float32)[None, None, :] * (0.72 * limb[..., None])
-        # pupil
         pupil = 1.0 - _smoothstep(rn, 0.345, 0.375)
         iris = iris * (1.0 - pupil[..., None]) + np.array([5, 4, 4], np.float32)[None, None, :] * pupil[..., None]
-        # soft dark collarette around pupil
         col_ring = np.exp(-0.5 * ((rn - 0.37) / 0.045) ** 2) * (1.0 - pupil)
         iris *= (1.0 - 0.34 * col_ring[..., None])
         rgb = rgb * (1.0 - mask[..., None]) + np.clip(iris, 0, 255) * mask[..., None]
-    # remove unused calibration dot in texture corner (not sampled by the eye UVs)
     out = np.dstack([np.clip(rgb, 0, 255), np.full((H, W), 255.0, np.float32)])
     save_rgba(out, "eyes_brown.png")
 
 
-
-
 def make_hair_strands():
-    """Opaque dark espresso hair texture for the 3D strand tubes and scalp core (512 RGB).
-
-    Subtle lengthwise strand highlights/warm chestnut variation; no alpha, no photos.
-    """
+    """Opaque dark espresso hair texture for the 3D strand tubes and scalp core (512 RGB)."""
     size = 512
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
     u = xx / size
@@ -499,15 +607,13 @@ def make_hair_strands():
     low = smooth_noise(size, 22.0, 921)
     mid = smooth_noise(size, 5.0, 922)
     fine = smooth_noise(size, 1.1, 923)
-    # lengthwise fibre streaks with gentle wave; darker root, slightly warmer tips
     s1 = np.sin(u * 2.0 * np.pi * 21.0 + 2.2 * np.sin(v * 2.0 * np.pi * 2.0 + low * 2.0) + 0.6 * low)
     s2 = np.sin(u * 2.0 * np.pi * 47.0 + 1.6 * mid + 1.2 * np.sin(v * 2.0 * np.pi * 3.5 + 0.7))
-    fibre = 0.5 + 0.5 * (0.62 * s1 + 32.0 / 100.0 * s2 + 0.20 * fine)
+    fibre = 0.5 + 0.5 * (0.62 * s1 + 0.32 * s2 + 0.20 * fine)
     sheen = np.clip(0.42 * fibre + 0.30 * mid + 0.20 * low + 0.14 + 0.10 * (v - 0.5), 0.0, 1.0)
     base = np.array([31.0, 20.0, 13.0], np.float32)
     hi = np.array([80.0, 49.0, 30.0], np.float32)
     rgb = base[None, None, :] + (sheen ** 1.35)[..., None] * (hi - base)[None, None, :]
-    # faint warm glints on crest fibres
     glint = np.clip((0.6 * s1 + 0.4 * s2 - 0.68) / 0.32, 0.0, 1.0) ** 2
     rgb += glint[..., None] * np.array([26.0, 16.0, 10.0], np.float32)[None, None, :]
     save_rgb(np.clip(rgb, 0, 255), "hair_strands.png")
@@ -525,8 +631,9 @@ def make_tank():
     out = warm_white[None, None, :] * (b / target_mean)[..., None]
     h, w = rgb.shape[:2]
     x = np.arange(w)[None, :]
+    # fine vertical rib; low amplitude so the texture stays subtle (geometry does the folds)
     rib = 0.5 + 0.5 * np.sin(2 * np.pi * x / 3.4)
-    out *= (1 - 0.032 * rib)[..., None]
+    out *= (1 - 0.028 * rib)[..., None]
     out = np.clip(out, 0, 255)
     save_rgba(np.dstack([out, alpha]), "tank_white.png")
     shutil.copyfile(DATA / "clothes/elvs_male_athletic_tank1/wb_normals.png", OUT / "tank_normal.png")
@@ -540,10 +647,11 @@ def make_shorts():
     fine = smooth_noise(size, 1.3, 303)
     twill = np.sin(2 * math.pi * (xx + yy) / 6.0)
     weave = np.sin(2 * math.pi * xx / 3.2) * 0.5 + np.sin(2 * math.pi * yy / 3.2) * 0.5
+    # softer, lower-contrast drape; the geometry supplies the real folds
     fold1 = np.sin(2 * math.pi * (xx * 1.0 + yy * 0.35) / size + 0.9 * low)
     fold2 = np.sin(2 * math.pi * (xx * 2.0 - yy * 0.45) / size + 0.55 * mid + 0.4 * low)
-    shade = (1.0 + 0.045 * low + 0.020 * mid + 0.018 * fold1 + 0.013 * fold2
-             + 0.010 * twill + 0.004 * weave + 0.009 * fine)
+    shade = (1.0 + 0.040 * low + 0.016 * mid + 0.012 * fold1 + 0.008 * fold2
+             + 0.010 * twill + 0.004 * weave + 0.008 * fine)
     base = np.array([224, 208, 182], np.float32)
     rgb = np.clip(base[None, None, :] * shade[..., None], 0, 255)
     rgb[..., 0] += 4.0 * low
@@ -551,41 +659,30 @@ def make_shorts():
     rgb = np.clip(rgb, 0, 255)
     rgba = np.dstack([rgb, np.full((size, size), 255.0, np.float32)])
     save_rgba(rgba, "shorts_cream.png")
-    height = 0.10 * twill + 0.05 * weave + 0.45 * fold1 + 0.30 * fold2 + 0.25 * low
-    save_rgb(normal_from_height(height, strength=1.1), "shorts_normal.png")
-
+    height = 0.10 * twill + 0.05 * weave + 0.32 * fold1 + 0.22 * fold2 + 0.22 * low
+    save_rgb(normal_from_height(height, strength=0.9), "shorts_normal.png")
 
 
 # --------------------------------------------------------------------------- mouth interior
 def make_mouth_interior():
-    """Tiny painted mouth interior for the hidden `Mateo_Mouth` panel (512x256).
-
-    u = left..right across the mouth, v = bottom..top. The closed lip seam sits at
-    v~0.52; when `jaw_open` parts the lips the exposed lens shows a row of ivory
-    upper incisors at its top, dark oral cavity and a muted tongue below.
-    Drawn procedurally, no reference pixels.
-    """
+    """Tiny painted mouth interior for the hidden `Mateo_Mouth` panel (512x256)."""
     W, H = 512, 256
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     u = xx / (W - 1.0)
     v = 1.0 - yy / (H - 1.0)
     rng = np.random.default_rng(551)
-    # deep burgundy oral cavity with darker outer rim
     radial = np.sqrt(((u - 0.5) / 0.50) ** 2 + ((v - 0.46) / 0.42) ** 2)
     shade = np.clip(1.0 - 0.62 * radial, 0.18, 1.0)
     rgb = np.zeros((H, W, 3), np.float32)
     rgb[..., 0] = 54 * shade + 5
     rgb[..., 1] = 13 * shade + 2
     rgb[..., 2] = 15 * shade + 2
-    # tongue in the lower opening
     tongue = np.exp(-0.5 * (((u - 0.50) / 0.21) ** 2 + ((v - 0.17) / 0.080) ** 2))
     tc = np.array([132, 58, 62], np.float32)
     rgb = rgb * (1 - 0.86 * tongue[..., None]) + tc * (0.86 * tongue[..., None])
-    # upper gum (mostly hidden under the upper lip)
     gum = np.exp(-0.5 * ((v - 0.55) / 0.050) ** 2) * (1.0 - _smoothstep(np.abs(u - 0.50), 0.25, 0.33))
     gc = np.array([128, 60, 66], np.float32)
     rgb = rgb * (1 - 0.75 * gum[..., None]) + gc * (0.75 * gum[..., None])
-    # six rounded upper incisors spanning the visible arch (slightly varied widths)
     teeth_edges = [0.255, 0.333, 0.408, 0.5, 0.592, 0.667, 0.745]
     for k in range(6):
         u0, u1 = teeth_edges[k], teeth_edges[k + 1]
@@ -595,10 +692,8 @@ def make_mouth_interior():
         bot = 0.335 + 0.018 * (abs(k - 2.5) > 1.5)
         du = np.abs(u - cx) / hw
         dv = np.abs(v - 0.5 * (top + bot)) / (0.5 * (top - bot))
-        # rounded rectangle (superellipse)
         q = (np.clip(du, 0, 2) ** 6 + np.clip(dv, 0, 2) ** 6) ** (1.0 / 6.0)
         m = 1.0 - _smoothstep(q, 0.86, 1.02)
-        # vertical shading: brighter body, slightly darker incisal edge at bottom
         t = np.clip((v - bot) / max(1e-4, top - bot), 0.0, 1.0)
         tooth = np.zeros((H, W, 3), np.float32)
         tooth[..., 0] = 196 + 30 * t
@@ -606,11 +701,11 @@ def make_mouth_interior():
         tooth[..., 2] = 156 + 24 * t
         tooth += rng.normal(0, 1.8, (H, W, 1)).astype(np.float32)
         rgb = rgb * (1 - 0.97 * m[..., None]) + tooth * (0.97 * m[..., None])
-    # soft focus and warm interior tone near the corners
     edge = 1.0 - _smoothstep(np.sqrt(((u - 0.5) / 0.46) ** 2 + ((v - 0.48) / 0.40) ** 2), 0.84, 1.08)
     rgb *= (0.30 + 0.70 * edge)[..., None]
     rgb = cv2.GaussianBlur(np.clip(rgb, 0, 255).astype(np.float32), (0, 0), 0.8)
     save_rgb(np.clip(rgb, 0, 255), "mouth_interior.png")
+
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
@@ -620,8 +715,9 @@ if __name__ == "__main__":
         DEBUG_DIR.mkdir(parents=True, exist_ok=True)
         for n, m in face_masks.items():
             Image.fromarray(np.clip(m * 255, 0, 255).astype(np.uint8), "L").save(DEBUG_DIR / f"mask_{n}.png")
-    make_skin_hairy(face_masks)
-    make_skin_maps()
+    make_skin_maps(face_masks)
+    body_hair = build_body_hair_mask()
+    make_skin_hairy(face_masks, body_hair)
     make_hair_strands()
     make_brows_lashes()
     make_eyes()

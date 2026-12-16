@@ -52,7 +52,7 @@ func _build_studio() -> void:
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.46, 0.40, 0.32, 1.0)
+	env.background_color = Color(0.56, 0.48, 0.38, 1.0)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.88, 0.84, 0.78)
 	env.ambient_light_energy = 0.30
@@ -68,7 +68,7 @@ func _build_studio() -> void:
 	var quad := QuadMesh.new()
 	quad.size = Vector2(3.2, 3.2)
 	var bmat := StandardMaterial3D.new()
-	bmat.albedo_color = Color(0.44, 0.38, 0.30)
+	bmat.albedo_color = Color(0.54, 0.46, 0.36)
 	bmat.roughness = 0.96
 	bmat.metallic_specular = 0.0
 	quad.material = bmat
@@ -78,11 +78,11 @@ func _build_studio() -> void:
 	add_child(backdrop)
 
 	_add_light("QCKey", Vector3(-2.25, 2.75, 3.0), Vector3(0.0, 1.36, 0.0),
-		Color(1.0, 0.89, 0.78), 1.42, 0.66)
+		Color(1.0, 0.89, 0.78), 1.64, 0.66)
 	_add_light("QCFill", Vector3(2.3, 1.55, 1.7), Vector3(0.0, 1.20, 0.0),
-		Color(0.76, 0.84, 1.0), 0.42, 0.22)
+		Color(0.76, 0.84, 1.0), 0.36, 0.22)
 	_add_light("QCRim", Vector3(1.4, 2.1, -2.0), Vector3(0.0, 1.45, 0.0),
-		Color(1.0, 0.76, 0.54), 0.65, 0.40)
+		Color(1.0, 0.76, 0.54), 0.74, 0.40)
 
 	_cam = Camera3D.new()
 	_cam.near = 0.05

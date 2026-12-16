@@ -81,3 +81,25 @@ Zielgerät. Maßgebliche Laufzeitreferenz sind die Godot-Bilder unter
 `evidence/godot/`; `evidence/reports/face_compare_master_vs_model.png` zeigt den
 direkten Vergleich zum Master, `evidence/godot/face_expression_sheet.png` den
 Mimikbogen.
+
+---
+
+## Runde 2 – Unabhängige visuelle Prüfung nach der zweiten Überarbeitung (finaler Prototyp-Stand)
+
+Agent: `mateo-visual` (unabhängige Sichtprüfung, keine Änderungen)  
+Datum: 2026-12-16  
+Geprüfte Bilder: `face_compare_master_vs_model.png`, `character_compare_fullbody.png`, `face_expression_sheet.png`, `godot_idle_full.png`, `godot_wave_a.png`, `godot_wave_b.png`, `godot_wave_peak.png`, `godot_bust_idle.png`, `body_front.png`, `body_threequarter.png`, `body_side.png`, `body_back.png`, `blender_closeup.png`, `blender_wave_a.png`, `blender_wave_b.png`, `contact_blender.png` sowie die Master-Referenzen `face_master.png` und `base_standing.jpg`.
+
+### Ergebnis der zweiten Runde
+- **Technischer Prototyp-Status:** **Übergabefähig als ehrlicher, funktionaler MPFB2-3D-Prototyp ohne technische Showstopper.** Keine offenen Geometrie-Risse, keine kaputten Animationen, keine groben Kleidungs-Durchdringungen mehr. Alle 12 Mimik-Blendshapes, die Idle-Pose und das einarmige Winken (nur der linke Charakterarm hebt sich; Handfläche vorn; Hand voll im 800×1280-Bild; rechter Arm ruhig) funktionieren reproduzierbar in Blender und Godot.
+- **Visuelle Abnahme:** **Keine visuelle Endabnahme und kein Fotorealismus.** Gegenüber den genehmigten Master-Referenzen bleiben deutliche Identitäts-, Textur- und Shading-Abweichungen eines prozeduralen MPFB2-Prototyps.
+
+### Verbleibende sichtbare Mängel (ehrlich)
+1. **Gesichtsidentität & Ausdruck:** Nase wirkt im Vergleich zum Master zu lang/breit/knollig und im Profil leicht hängend; Augen wirken klein, eng stehend und starr; Brauen sind flache dunkle Balken ohne feine Härchenstruktur; im Neutral hängen die Mundwinkel nach unten, die Lippen wirken wulstig und zu hellrosa; `mouth wide` wirkt überbreit. Deutlicher Uncanny-Effekt, aber keine offenen Risse.
+2. **Bart- & Körperhaartextur:** Bart erscheint als fleckige dunkelgrau-braune Texturschattierung mit harten Wangenkanten statt feiner Stoppeln; Arm-/Bein-/Rückenbehaarung wirkt auf Distanz wie grobe braune Flecken mit harten Kanten an Handgelenken und Schulterblättern/Achseln.
+3. **Frisur:** Der frühere harte Stirnband-/Kappenrand ist durch Pony- und Haaransatz-Strähnen abgemildert, in tiefen Lücken schimmert die dunkle Trägerschicht aber leicht durch. Statt weicher Locken dominieren kurze, flache, spitz zulaufende Polygonsträhnen („Strohdach“); hinten sitzt die Kappe zu hoch mit kahl wirkendem Nacken, am Hinterkopf sind Lücken zwischen den Strähnen sichtbar.
+4. **Mimik:** Alle 12 Blendshapes funktionieren sauber und unterscheidbar; bei `jaw_open`/`jaw_open + smile` ist die obere Zahnreihe sichtbar (etwas flach schattiert, korrekt platziert). `mouth wide` ist zu breit; `neutral` wirkt grimmig/traurig.
+5. **Kleidung:** Tanktop ohne starkes Haut-Clipping, aber im Brustbereich mit beulenartiger/kantiger Vorwölbung und horizontaler Knickfalte statt glattem Rippstoff; Trägerkanten leicht polygon-zackig. Shorts stehen steif/glockenförmig ab, ohne Bund/Taschen/Nahtdetails.
+6. **Wink-Animation:** Ein Arm, Ellbogen ~90–110°, Handfläche vorn, Hand im Bild; leichtes Mesh-Pinching am Ellbogen und an der vorderen Achsel; Auslenkung zwischen `wave_a`, `wave_b` und `wave_peak` sehr klein (eher leichtes Kippen als weites Winken). Idle stabil.
+7. **Haut & Shading:** Kein extremer Orange-Stich mehr, aber fahler gelblich-graubrauner, matt-wachsartiger/flacher Eindruck in Godot (kein SSS/Hautglanz); überlagerte Bart-/Körperhaartextur verstärkt den fleckigen Eindruck.
+8. **Zielgerät:** Weiterhin kein RK3566-/Android-13-Lauf und kein APK; Desktop-FPS sind keine Geräteabnahme.

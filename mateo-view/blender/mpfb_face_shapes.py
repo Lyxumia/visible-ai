@@ -1,14 +1,17 @@
-"""MATEO facial shape keys (blink, smile, brows, jaw/mouth) for MPFB2 topology.
+"""MATEO facial shape keys v2 (natural smile, hooded-eye-compatible blink, jaw/mouth).
 
-All keys are computed as smooth vertex fields on the final individual face:
-  body keys: blink_L/R, smile_L/R, brow_up_L/R, jaw_open, mouth_wide, mouth_round
-  brow keys: brow_up_L/R (custom eyebrow cards follow the brow ridge)
-Expression keys are authored relative to `Basis`, while the active
-`identity_mateo` key adds the individual sculpt (value 1.0):
-  evaluated = Basis + identity_delta + expression_delta.
-A small curved `Mateo_Mouth` interior (teeth/gums/tongue painted in UV, no
-reference pixels) sits hidden behind the closed lips and becomes visible when
-`jaw_open` parts the lips. No reference image is projected anywhere.
+Drop-in replacement for blender/mpfb_face_shapes.py with the same API and key set:
+    create_face_shapes(body, brows, neutral_body_co, neutral_brow_co)
+    build_mouth_interior(rig, material, body_obj)
+    9 body keys (blink_L/R, smile_L/R, brow_up_L/R, jaw_open, mouth_wide, mouth_round)
+    2 brow keys (brow_up_L/R)
+Topology/shape-key structure is unchanged (identity_mateo + 9 + brows).
+
+Changes vs v1:
+  * smile: stronger, more natural mouth-corner lift (measured smile lift was ~0.030 IPD
+    vs master ~0.062), slightly more lateral widen and cheek-apple rise.
+  * blink: unchanged lid mechanics (compatible with the hooded v2 resting eye).
+  * jaw_open / mouth_wide / mouth_round: unchanged seam geometry.
 """
 from __future__ import annotations
 
@@ -38,12 +41,10 @@ def _g(x, sigma):
 
 
 def _side_weight(x, side):
-    """1 on the requested side (side=+1 -> character left = +x), smooth at the centre line."""
     return _ss(-0.006, 0.006, x * side)
 
 
 def _front_weight(y):
-    """Front of the face (y negative is the viewing direction)."""
     return 1.0 - _ss(-0.085, -0.025, y)
 
 
@@ -54,15 +55,13 @@ def _blink_delta(co, side):
     ax = np.abs(x)
     ex = (ax - EYE_CENTER_X) / 0.0145
     dxw = _g(ex, 0.85) * _side_weight(x, side)
-    front = 1.0 - _ss(-0.075, -0.030, y)   # front lid skin only, not back socket wall
+    front = 1.0 - _ss(-0.075, -0.030, y)
     in_x = np.abs(ex) < 1.35
-    # upper eyelid: slides down over the eyeball, slightly forward so it clears the cornea
     up_w = _ss(1.7338, 1.7372, z) * (1.0 - _ss(1.7438, 1.7520, z))
     opening = np.sqrt(np.clip(1.0 - (np.minimum(1.10, np.abs(ex)) / 1.10) ** 2, 0.0, 1.0))
     wu = np.where(in_x, up_w * dxw * front, 0.0)
     d[:, 2] -= (0.0030 + 0.0046 * opening) * wu
     d[:, 1] -= 0.0024 * wu
-    # lower eyelid: small sympathetic rise
     lo_w = _ss(1.7288, 1.7316, z) * (1.0 - _ss(1.7348, 1.7363, z))
     wl = np.where(in_x, lo_w * dxw * front, 0.0)
     d[:, 2] += 0.0011 * wl
@@ -76,19 +75,19 @@ def _smile_delta(co, side):
     sw = _side_weight(x, side)
     front = _front_weight(y)
     d = np.zeros_like(co)
-    # mouth corner: lift, widen slightly, tuck back into the cheek
+    # mouth corner: stronger lift, wider, tuck back into the cheek (natural smile)
     wc = _g(ax - 0.0360, 0.0125) * _g(z - 1.6600, 0.0095) * front * sw
-    d[:, 0] += side * 0.0031 * wc
-    d[:, 2] += 0.0054 * wc
+    d[:, 0] += side * 0.0033 * wc
+    d[:, 2] += 0.0065 * wc
     d[:, 1] += 0.0026 * wc
     # cheek lift (apple of the cheek) + nasolabial softness
     wch = _g(ax - 0.0450, 0.0220) * _g(z - 1.6730, 0.0200) * front * sw
-    d[:, 2] += 0.0024 * wch
-    d[:, 1] += 0.0014 * wch
-    d[:, 0] += side * 0.0009 * wch
+    d[:, 2] += 0.0030 * wch
+    d[:, 1] += 0.0016 * wch
+    d[:, 0] += side * 0.0010 * wch
     # upper lip elevation and widening
     wup = _g(ax - 0.0180, 0.0160) * _g(z - 1.6720, 0.0070) * front * sw
-    d[:, 2] += 0.0012 * wup
+    d[:, 2] += 0.0014 * wup
     d[:, 0] += side * 0.0008 * wup
     # lower lid / crow's-feet squint
     wl = _g(ax - 0.0340, 0.0135) * _g(z - 1.7290, 0.0052) * front * sw
@@ -113,21 +112,15 @@ def _jaw_open_delta(co):
     x, y, z = co[:, 0], co[:, 1], co[:, 2]
     ax = np.abs(x)
     sx = np.where(x >= 0.0, 1.0, -1.0)
-    # front lower face below the mouth seam; fades toward the neck underside and jaw sides
     front = 1.0 - _ss(-0.100, -0.055, y)
-    # actual final neutral mouth closure valley (ray profile x=0): lower-lip bulge below,
-    # upper-lip bulge above; seam sits at z ~ 1.6645 (was 1.6568 before the last lip/nose pass)
     seam_z = 1.6645
-    # lower lip + jaw move as a block from the seam down; upper lip stays closed
     below = 1.0 - _ss(seam_z + 0.0002, seam_z + 0.0040, z)
     bottom = 0.42 + 0.58 * _ss(1.6060, 1.6250, z)
     jaw_x = 1.0 - _ss(0.040, 0.074, ax)
-    open_x = 1.0 - _ss(0.008, 0.030, ax)   # lens/oval opening: centre drops, corners barely part
+    open_x = 1.0 - _ss(0.008, 0.030, ax)
     base_w = below * bottom * front * jaw_x
     d = np.zeros_like(co)
     d[:, 2] -= (0.0004 + 0.0070 * open_x) * base_w
-    # strong local retraction right at the seam recesses the stretched membrane
-    # behind the hidden interior panel; the lower lip/chin only rotates back slightly.
     seam_band = np.exp(-0.5 * ((z - seam_z) / 0.0022) ** 2)
     d[:, 1] += (0.0006 + 0.0115 * seam_band * open_x) * base_w * (0.5 + 0.5 * open_x)
     d[:, 0] -= sx * 0.0007 * open_x * base_w
@@ -143,7 +136,6 @@ def _mouth_wide_delta(co):
     wc = _g(ax - 0.0360, 0.0130) * _g(z - 1.6600, 0.0100) * front
     d[:, 0] += sx * 0.0045 * wc
     d[:, 1] += 0.0015 * wc
-    # centred lips: stretch horizontally, slightly thin vertically
     wl = _g((z - 1.6600) / 0.0110, 1.0) * _g((ax - 0.0120) / 0.0240, 1.0) * front
     d[:, 0] += sx * 0.0012 * wl
     d[:, 2] += -(z - 1.6600) * 0.12 * wl
@@ -156,7 +148,6 @@ def _mouth_round_delta(co):
     sx = np.where(x >= 0.0, 1.0, -1.0)
     front = _front_weight(y)
     d = np.zeros_like(co)
-    # corners pull toward the centre; lips pucker slightly forward (never back into the interior panel)
     wc = _g(ax - 0.0330, 0.0135) * _g(z - 1.6600, 0.0105) * front
     d[:, 0] += -sx * 0.0032 * wc
     d[:, 1] -= 0.0004 * wc
@@ -199,7 +190,6 @@ def _add_relative_key(obj, name, basis_co, delta):
     if name in kb:
         raise RuntimeError(f"shape key {name} already exists on {obj.name}")
     key = obj.shape_key_add(name=name, from_mix=False)
-    # shape key data in object-local rest space (all MATEO meshes have identity transforms)
     for i in range(len(basis_co)):
         key.data[i].co = Vector((float(basis_co[i, 0] + delta[i, 0]),
                                  float(basis_co[i, 1] + delta[i, 1]),
@@ -216,13 +206,12 @@ def create_face_shapes(body, brows, neutral_body_co, neutral_brow_co):
     neutral_body = np.asarray(neutral_body_co, dtype=np.float64)
     if neutral_body.shape != basis_body.shape:
         raise RuntimeError(f"neutral_body_co shape mismatch: {neutral_body.shape} vs {basis_body.shape}")
-    if not (body.data.shape_keys.key_blocks.get("identity_mateo") is not None):
+    if body.data.shape_keys.key_blocks.get("identity_mateo") is None:
         raise RuntimeError("identity_mateo key missing on body")
     body.data.shape_keys.key_blocks["identity_mateo"].value = 1.0
 
     for name in BODY_KEYS:
         delta = _BODY_FUNCS[name](neutral_body)
-        # evaluated with identity=1: Basis + (identity - Basis) + (Basis + delta - Basis) = identity + delta
         _add_relative_key(body, name, basis_body, delta)
 
     if brows is not None:
@@ -237,18 +226,13 @@ def create_face_shapes(body, brows, neutral_body_co, neutral_brow_co):
         "body_key_count": len(BODY_KEYS),
         "brow_key_count": len(BROW_KEYS) if brows is not None else 0,
     }
-    print(f"[shapes] created {info['body_key_count']} face keys on body, {info['brow_key_count']} on brows")
+    print(f"[shapes_v2] created {info['body_key_count']} face keys on body, {info['brow_key_count']} on brows")
     return info
 
 
 # --------------------------------------------------------------------------- mouth interior
 def build_mouth_interior(rig, material, body_obj, name="Mateo_Mouth"):
-    """Curved interior panel tucked ~2 mm behind the closed lip seam.
-
-    It follows the rest lip surface via ray casts and stays invisible until the
-    `jaw_open`/lip keys part the lips. UVs map x -> u, z -> v for the painted
-    cavity/teeth/tongue texture (`mouth_interior.png`).
-    """
+    """Curved interior panel tucked ~2 mm behind the closed lip seam (same as v1)."""
     me = body_obj.data
     verts = [body_obj.matrix_world @ v.co for v in me.vertices]
     polys = [tuple(p.vertices) for p in me.polygons]
@@ -262,12 +246,10 @@ def build_mouth_interior(rig, material, body_obj, name="Mateo_Mouth"):
         for x in xs:
             loc, _n, _i, _d = bvh.ray_cast(Vector((float(x), -0.4, float(z))), Vector((0.0, 1.0, 0.0)), 0.7)
             if loc is not None:
-                # 1.6 mm behind the rest skin surface so the closed lips occlude it
                 row.append((float(x), float(loc.y) + 0.0040, float(z)))
             else:
                 row.append(None)
         grid.append(row)
-    # fill any missed sample from valid neighbours (should not happen in front of the mouth)
     for j in range(len(zs)):
         for i in range(len(xs)):
             if grid[j][i] is None:
@@ -306,5 +288,6 @@ def build_mouth_interior(rig, material, body_obj, name="Mateo_Mouth"):
     mod = ob.modifiers.new("Armature", "ARMATURE")
     mod.object = rig
     ob.parent = rig
-    print(f"[shapes] built mouth interior panel: {len(vlist)} verts, {sum(len(p.vertices) - 2 for p in mm.polygons)} tris")
+    print(f"[shapes_v2] built mouth interior panel: {len(vlist)} verts, "
+          f"{sum(len(p.vertices) - 2 for p in mm.polygons)} tris")
     return ob

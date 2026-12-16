@@ -92,7 +92,18 @@ Im Rahmen der Gesichtsrekonstruktion wurden Nutzungsbedingungen geprüft und
   `base_standing.jpg`) dienen nur als Vorlage für Farben/Proportionen; es werden
   **keine** Referenzpixel als Fotomaske in das Modell übernommen.
 - `godot/`: Godot-Szene, Materialabstimmung, Blinzel-/Smile-Laufzeitlogik,
-  Test-Hooks und separate QC-Szene `qc_face.tscn`.
+  Test-Hooks sowie die getrennten QC-Szenen `qc_face.tscn` (800×800) und
+  `qc_body.tscn` (800×1280, front/3/4/seite/back).
+- `tools/export_body_hair_map.py` + `tools/body_hair_map.json`: aus dem eigenen
+  finalen MPFB2-Mesh exportierte Regions-/UV-Flussdaten für die prozedurale
+  Körperhaarmaske (keine Fremddaten, kein Referenzbild); `tools/make_fullbody_compare.py`
+  erzeugt den direkten Ganzkörper-Vergleich zum genehmigten Master (nur lesend).
+- Zweite Überarbeitungsrunde: Gesichts-Sculpt/Shapes v2, nachgeschärfte MPFB-
+  Targets, überarbeitete Haut-/Bart-/Körperhaar- und Stofftexturen, dichtere
+  Lockengeometrie mit texturierter Trägerschicht, radiales Tank-Band-Fit,
+  korrigierter Wave-Solver (rechter Arm) und Ganzkörper-QC. Alle Änderungen sind
+  projektinterne Eigenleistungen; es wurden keine neuen Fremdprogramme,
+  Asset-Packs, Modelle oder kostenpflichtigen Dienste installiert oder verwendet.
 
 ## 5. Nicht im Repository
 

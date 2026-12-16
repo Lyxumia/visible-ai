@@ -1,0 +1,34 @@
+{
+  "captures": {
+    "back": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "front": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "side": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "threequarter": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    }
+  },
+  "engine": "4.7.2-stable (official)",
+  "renderer_method": "gl_compatibility"
+}
