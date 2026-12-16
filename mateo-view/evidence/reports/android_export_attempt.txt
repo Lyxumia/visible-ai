@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Unable to open Android 'build-tools' directory.
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Projektinitialisierung (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Lese Dateistrucktur …[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Globale Klassennamen laden …[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifiziere GDExtensions…[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Autoload-Skripte erzeugen …[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Plugins initialisieren…[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Dateiscan starten …[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+Unable to open Android 'build-tools' directory.
+ERROR: Cannot export project with preset "Android" due to configuration errors:
+Keine Exportvorlage unter dem erwarteten Pfad gefunden:
+~/Library/Application Support/Godot/export_templates/4.7.2.stable/android_debug.apk
+Keine Exportvorlage unter dem erwarteten Pfad gefunden:
+~/Library/Application Support/Godot/export_templates/4.7.2.stable/android_release.apk
+Ein gültiger Java-SDK-Pfad ist in den Editoreinstellungen erforderlich.
+Ungültiger Android-SDK-Pfad in den Editoreinstellungen. ‚platform-tools‘-Verzeichnis fehlt!
+‚adb‘-Anwendung der Android-SDK-Platform-Tools konnte nicht gefunden werden. Schauen Sie im Android-SDK-Verzeichnis das in den Editoreinstellungen angegeben wurde nach.
+Ungültiger Android-SDK-Pfad in den Editoreinstellungen. ‚build-tools‘-Verzeichnis fehlt!
+‚apksigner‘-Anwendung der Android-SDK-Build-Tools konnte nicht gefunden werden. Schauen Sie im Android-SDK-Verzeichnis das in den Editoreinstellungen angegeben wurde nach.
+
+   at: _fs_changed (editor/editor_node.cpp:1401)
+ERROR: Project export for preset "Android" failed.
+   at: _fs_changed (editor/editor_node.cpp:1417)
+exit=1

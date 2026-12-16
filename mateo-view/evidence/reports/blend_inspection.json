@@ -1,0 +1,414 @@
+{
+  "inspected_utc": "2026-12-16T09:55:54Z",
+  "blend": "blender/mateo_view.blend",
+  "blender_version": "5.3.0",
+  "objects": {
+    "Mateo_Body": {
+      "verts": 4898,
+      "tris": 9792,
+      "materials": [
+        "M_Skin_Body",
+        "M_Skin_Limbs"
+      ],
+      "vertex_groups": 20,
+      "invalid_vertex_groups": [],
+      "unweighted_vertices": 0,
+      "vertices_with_bad_weight_sum": 0,
+      "max_influences": 4,
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          "Mateo_Rig"
+        ]
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "has_armature_binding": true
+    },
+    "Mateo_Drawstrings": {
+      "verts": 487,
+      "tris": 954,
+      "materials": [
+        "M_Shorts"
+      ],
+      "vertex_groups": 3,
+      "invalid_vertex_groups": [],
+      "unweighted_vertices": 0,
+      "vertices_with_bad_weight_sum": 0,
+      "max_influences": 2,
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          "Mateo_Rig"
+        ]
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "has_armature_binding": true
+    },
+    "Mateo_Extremities": {
+      "verts": 3466,
+      "tris": 6700,
+      "materials": [
+        "M_Skin_Body",
+        "M_Skin_Limbs",
+        "M_Skin_Hands"
+      ],
+      "vertex_groups": 39,
+      "invalid_vertex_groups": [],
+      "unweighted_vertices": 0,
+      "vertices_with_bad_weight_sum": 0,
+      "max_influences": 2,
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          "Mateo_Rig"
+        ]
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "has_armature_binding": true
+    },
+    "Mateo_Face": {
+      "verts": 1404,
+      "tris": 2660,
+      "materials": [
+        "M_Face_Master"
+      ],
+      "vertex_groups": 1,
+      "invalid_vertex_groups": [],
+      "unweighted_vertices": 0,
+      "vertices_with_bad_weight_sum": 0,
+      "max_influences": 1,
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          "Mateo_Rig"
+        ]
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "has_armature_binding": true
+    },
+    "Mateo_Hair": {
+      "verts": 15676,
+      "tris": 30288,
+      "materials": [
+        "M_Hair_Curls"
+      ],
+      "vertex_groups": 1,
+      "invalid_vertex_groups": [],
+      "unweighted_vertices": 0,
+      "vertices_with_bad_weight_sum": 0,
+      "max_influences": 1,
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          "Mateo_Rig"
+        ]
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "has_armature_binding": true
+    },
+    "Mateo_Shorts": {
+      "verts": 2144,
+      "tris": 4284,
+      "materials": [
+        "M_Shorts"
+      ],
+      "vertex_groups": 4,
+      "invalid_vertex_groups": [],
+      "unweighted_vertices": 0,
+      "vertices_with_bad_weight_sum": 0,
+      "max_influences": 2,
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          "Mateo_Rig"
+        ]
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "has_armature_binding": true
+    },
+    "Mateo_TankTop": {
+      "verts": 2744,
+      "tris": 4802,
+      "materials": [
+        "M_TankTop"
+      ],
+      "vertex_groups": 7,
+      "invalid_vertex_groups": [],
+      "unweighted_vertices": 0,
+      "vertices_with_bad_weight_sum": 0,
+      "max_influences": 3,
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          "Mateo_Rig"
+        ]
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "has_armature_binding": true
+    }
+  },
+  "bones": [
+    "root",
+    "hips",
+    "spine",
+    "spine1",
+    "chest",
+    "neck",
+    "head",
+    "shoulder.L",
+    "upper_arm.L",
+    "forearm.L",
+    "hand.L",
+    "index.01.L",
+    "index.02.L",
+    "index.03.L",
+    "middle.01.L",
+    "middle.02.L",
+    "middle.03.L",
+    "ring.01.L",
+    "ring.02.L",
+    "ring.03.L",
+    "pinky.01.L",
+    "pinky.02.L",
+    "pinky.03.L",
+    "thumb.01.L",
+    "thumb.02.L",
+    "thumb.03.L",
+    "shoulder.R",
+    "upper_arm.R",
+    "forearm.R",
+    "hand.R",
+    "index.01.R",
+    "index.02.R",
+    "index.03.R",
+    "middle.01.R",
+    "middle.02.R",
+    "middle.03.R",
+    "ring.01.R",
+    "ring.02.R",
+    "ring.03.R",
+    "pinky.01.R",
+    "pinky.02.R",
+    "pinky.03.R",
+    "thumb.01.R",
+    "thumb.02.R",
+    "thumb.03.R",
+    "thigh.L",
+    "shin.L",
+    "foot.L",
+    "toe.L",
+    "thigh.R",
+    "shin.R",
+    "foot.R",
+    "toe.R"
+  ],
+  "actions": {
+    "Idle": {
+      "frame_range": [
+        0.0,
+        240.0
+      ],
+      "frame_count": 240,
+      "duration_s_at_scene_fps": 8.0,
+      "slots": 1,
+      "layers": 1
+    },
+    "Wave": {
+      "frame_range": [
+        0.0,
+        102.0
+      ],
+      "frame_count": 102,
+      "duration_s_at_scene_fps": 3.4,
+      "slots": 1,
+      "layers": 1
+    }
+  },
+  "materials": [
+    {
+      "name": "M_Face_Master",
+      "double_sided": false,
+      "textures": [
+        {
+          "image": "face_master_head.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "filepath": "//../assets/textures/face_master_head.png"
+        }
+      ],
+      "principled": true,
+      "normal_map": false
+    },
+    {
+      "name": "M_Hair_Curls",
+      "double_sided": false,
+      "textures": [
+        {
+          "image": "hair_albedo.png",
+          "size": [
+            512,
+            512
+          ],
+          "packed": true,
+          "filepath": "//../assets/textures/hair_albedo.png"
+        }
+      ],
+      "principled": true,
+      "normal_map": false
+    },
+    {
+      "name": "M_Shorts",
+      "double_sided": true,
+      "textures": [
+        {
+          "image": "shorts_albedo.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "filepath": "//../assets/textures/shorts_albedo.png"
+        },
+        {
+          "image": "shorts_normal.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "filepath": "//../assets/textures/shorts_normal.png"
+        }
+      ],
+      "principled": true,
+      "normal_map": true
+    },
+    {
+      "name": "M_Skin_Body",
+      "double_sided": false,
+      "textures": [
+        {
+          "image": "skin_body_albedo.png",
+          "size": [
+            512,
+            512
+          ],
+          "packed": true,
+          "filepath": "//../assets/textures/skin_body_albedo.png"
+        }
+      ],
+      "principled": true,
+      "normal_map": false
+    },
+    {
+      "name": "M_Skin_Hands",
+      "double_sided": false,
+      "textures": [
+        {
+          "image": "skin_hands_albedo.png",
+          "size": [
+            512,
+            512
+          ],
+          "packed": true,
+          "filepath": "//../assets/textures/skin_hands_albedo.png"
+        }
+      ],
+      "principled": true,
+      "normal_map": false
+    },
+    {
+      "name": "M_Skin_Limbs",
+      "double_sided": false,
+      "textures": [
+        {
+          "image": "skin_limbs_albedo.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "filepath": "//../assets/textures/skin_limbs_albedo.png"
+        }
+      ],
+      "principled": true,
+      "normal_map": false
+    },
+    {
+      "name": "M_TankTop",
+      "double_sided": true,
+      "textures": [
+        {
+          "image": "tank_albedo.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "filepath": "//../assets/textures/tank_albedo.png"
+        },
+        {
+          "image": "tank_normal.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "filepath": "//../assets/textures/tank_normal.png"
+        }
+      ],
+      "principled": true,
+      "normal_map": true
+    }
+  ],
+  "issues": [],
+  "bone_count": 53,
+  "deform_bone_count": 53,
+  "root_bones": [
+    "root"
+  ],
+  "mesh_totals": {
+    "objects": 7,
+    "verts": 30819,
+    "tris": 59480
+  },
+  "studio": {
+    "cameras": [
+      "Studio_Camera"
+    ],
+    "lights": [
+      "Studio_Fill",
+      "Studio_Key",
+      "Studio_Rim",
+      "Studio_RimL"
+    ],
+    "world": "Studio_Black",
+    "render_engine": "BLENDER_EEVEE",
+    "view_transform": "AgX",
+    "exposure": -0.8999999761581421
+  },
+  "passed": true
+}

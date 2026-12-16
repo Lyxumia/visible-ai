@@ -1,0 +1,16 @@
+test_main_script_exposes_wave_controls (test_project.TestArtifacts.test_main_script_exposes_wave_controls) ... ok
+test_project_settings_are_800x1280_mobile_first (test_project.TestArtifacts.test_project_settings_are_800x1280_mobile_first) ... ok
+test_required_project_files_exist (test_project.TestArtifacts.test_required_project_files_exist) ... ok
+test_textures_present_and_master_face_preserved (test_project.TestArtifacts.test_textures_present_and_master_face_preserved) ... ok
+test_blender_renders_exist_and_are_real (test_project.TestBlenderRenders.test_blender_renders_exist_and_are_real) ... ok
+test_autotest_passed (test_project.TestGodotEvidence.test_autotest_passed) ... ok
+test_benchmark_budget_desktop (test_project.TestGodotEvidence.test_benchmark_budget_desktop) ... ok
+test_bust_capture (test_project.TestGodotEvidence.test_bust_capture) ... ok
+test_godot_screenshots_are_800x1280_black_background (test_project.TestGodotEvidence.test_godot_screenshots_are_800x1280_black_background) ... ok
+test_blend_inspection (test_project.TestInspections.test_blend_inspection) ... ok
+test_glb_inspection (test_project.TestInspections.test_glb_inspection) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.367s
+
+OK

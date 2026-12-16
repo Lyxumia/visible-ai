@@ -1,0 +1,42 @@
+; Engine configuration file.
+; MATEO VIEW – FYD-09 3D prototype (Godot 4.7, GL Compatibility for Mali-G52).
+
+config_version=5
+
+[application]
+
+config/name="MATEO VIEW"
+config/description="Rigged 3D Mateo prototype for the FYD-09 cylinder (800x1280, black background)."
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0, 0, 0, 1)
+run/max_fps=30
+run/low_processor_mode=false
+
+[display]
+
+window/size/viewport_width=800
+window/size/viewport_height=1280
+window/size/window_width_override=800
+window/size/window_height_override=1280
+window/size/resizable=false
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=1
+window/handheld/orientation=1
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.web="gl_compatibility"
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/screen_space_aa=0
+textures/vram_compression/import_etc2_astc=true
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/default_filters/anisotropic_filtering_level=1
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
+environment/defaults/default_clear_color.a=1.0
+lights_and_shadows/directional_shadow/size=512
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0

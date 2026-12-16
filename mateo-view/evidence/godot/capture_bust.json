@@ -1,0 +1,43 @@
+{
+  "cpu": "Apple M3",
+  "cpu_threads": 8,
+  "engine": "4.7.2-stable (official)",
+  "max_fps_setting": 30,
+  "os": "macOS",
+  "render_size": [
+    800,
+    1280
+  ],
+  "renderer_method": "gl_compatibility",
+  "screen_size": [
+    2560,
+    1656
+  ],
+  "shot": {
+    "corner_tl": [
+      0,
+      0,
+      0
+    ],
+    "corner_tr": [
+      0,
+      0,
+      0
+    ],
+    "ok": true,
+    "size": [
+      800,
+      1280
+    ]
+  },
+  "video_adapter": "Apple M3",
+  "video_api": "4.1 Metal - 91.7",
+  "viewport_visible_rect": [
+    800,
+    1280
+  ],
+  "window_size": [
+    800,
+    1280
+  ]
+}

@@ -1,0 +1,11 @@
+work/
+godot/.godot/
+godot/android/build/
+godot/android/*.apk
+*.log
+.DS_Store
+
+# Godot extracts embedded GLB textures on import; they are regenerated from the GLB
+godot/assets/mateo_view_*.png
+godot/assets/mateo_view_*.png.import
+*.blend1
