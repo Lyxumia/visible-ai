@@ -92,6 +92,7 @@ DEFAULT_CONFIG: dict = {
         "voice_es": "piper:es_ES-davefx-medium",
         "voice_pitch_base": 1.04,
         "voice_qwen": True,  # Qwen3-TTS MLX Voice-Clone (lokal, jung & warm) wenn verfügbar
+        "tts_tempo": 1.75,   # ruhigere, natürliche Piper-Sprechgeschwindigkeit auf CPU-Hosts (gleiche Stimme/Tonhöhe; >1 = langsamer)
         "voice_eq": False,
         "accent_spanish": True,
         "rate": 0.51,

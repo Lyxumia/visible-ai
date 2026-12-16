@@ -672,12 +672,57 @@ async def _synthesize_av(text: str, wav: Path, voice: str, rate: float, pitch: f
     return {"wav": wav, "words": words, "duration": duration, "sample_rate": sr, "ms": round((time.perf_counter() - t0) * 1000), "engine": "av"}
 
 
+def _trim_edge_silence_wav(wav: Path, lead_ms: float = 20.0, tail_ms: float = 30.0, fade_ms: float = 5.0) -> None:
+    """Remove Piper's edge silence so consecutive chunks do not contain repeated dead air.
+
+    Piper's VITS WAVs typically start with 0.17-0.25 s and end with 0.08-0.18 s of silence. Concatenating
+    separately synthesized chunks then inserted 0.25-0.4 s of dead air between every chunk (audible as
+    stuttering/chopped speech even when the client scheduled the buffers gaplessly). Keep a tiny natural
+    margin with short fades to avoid clicks; internal pauses and speech are untouched.
+    """
+    try:
+        import numpy as np
+        import soundfile as sf
+
+        x, sr = sf.read(str(wav), dtype="float32", always_2d=True)
+        if len(x) == 0:
+            return
+        # Piper WAVs are mono; if a stereo file ever arrives keep the first channel (never loudness-sum).
+        mono = x[:, 0]
+        peak = float(np.max(np.abs(mono))) if len(mono) else 0.0
+        if peak <= 1e-4:
+            return
+        thr = max(0.0025, peak * 0.012)
+        nz = np.where(np.abs(mono) > thr)[0]
+        if len(nz) == 0:
+            return
+        lead = int(sr * lead_ms / 1000.0)
+        tail = int(sr * tail_ms / 1000.0)
+        start = max(0, int(nz[0]) - lead)
+        end = min(len(mono), int(nz[-1]) + 1 + tail)
+        if end - start < int(sr * 0.05):
+            return
+        seg = mono[start:end].copy()
+        fade = min(int(sr * fade_ms / 1000.0), len(seg) // 4)
+        if fade > 0:
+            ramp = np.linspace(0.0, 1.0, fade, dtype=np.float32)
+            seg[:fade] *= ramp
+            seg[-fade:] *= ramp[::-1]
+        if len(seg) > 0.9 * len(mono) and start == 0 and end == len(mono):
+            return
+        sf.write(str(wav), seg, sr, subtype="PCM_16")
+    except Exception:
+        # Never fail synthesis because of optional edge trimming.
+        pass
+
+
 async def _synthesize_piper(text: str, wav: Path, model: Path, length_scale: float, lang: str = "de") -> dict:
     t0 = time.perf_counter()
     w = _worker("piper")
-    resp = await w.request({"out": str(wav), "model": str(model), "text": text, "length_scale": max(0.6, min(1.6, float(length_scale)))}, timeout=90)
+    resp = await w.request({"out": str(wav), "model": str(model), "text": text, "length_scale": max(0.6, min(1.75, float(length_scale)))}, timeout=90)
     if not resp.get("ok") or not wav.exists() or wav.stat().st_size < 1000:
         raise RuntimeError(f"Piper failed: {resp.get('error', 'unknown error')}")
+    await asyncio.to_thread(_trim_edge_silence_wav, wav)
     words, duration, sr = _estimate_words(wav, text, lang)
     return {"wav": wav, "words": words, "duration": duration, "sample_rate": sr, "ms": round((time.perf_counter() - t0) * 1000), "engine": "piper", "model": model.stem}
 
@@ -1198,6 +1243,10 @@ async def synthesize(
         # eff_rate > 0.48 means livelier/faster: map emotion to the model's native speaking speed
         # (slightly brisker baseline -> shorter generations & snappier replies without changing the voice)
         qwen_speed = max(0.90, min(1.18, 1.0 + (eff_rate - 0.48) * 1.2))
+    # Speech tempo multiplier for classic Piper voices (1.0 = previous speed). A slightly calmer delivery
+    # keeps the spoken stream continuous on the CPU-bound Windows host without inserting dead air or changing
+    # the voice identity; configurable so the value can be tuned/disabled per installation.
+    piper_tempo = max(0.85, min(1.75, float(p.get("tts_tempo", 1.0) or 1.0)))
 
     if engine == "es" or force_spanish:
         spans = [{"text": text, "lang": "es"}]
@@ -1235,14 +1284,14 @@ async def synthesize(
                 except Exception:
                     if piper_de is None:
                         raise
-                    res = await _synthesize_piper(stext, wav_i, piper_de, 0.98 + (0.5 - eff_rate) * 0.8)
+                    res = await _synthesize_piper(stext, wav_i, piper_de, (0.98 + (0.5 - eff_rate) * 0.8) * piper_tempo)
             elif lang == "de":
                 if piper_de is None:
                     raise RuntimeError("Keine deutsche Stimme verfügbar (weder AVSpeech noch Piper-Modell).")
-                res = await _synthesize_piper(stext, wav_i, piper_de, 0.98 + (0.5 - eff_rate) * 0.8)
+                res = await _synthesize_piper(stext, wav_i, piper_de, (0.98 + (0.5 - eff_rate) * 0.8) * piper_tempo)
             else:
                 if use_piper_es and piper_es is not None:
-                    res = await _synthesize_piper(stext, wav_i, piper_es, 0.95 + (0.5 - eff_rate) * 0.8, lang="es")
+                    res = await _synthesize_piper(stext, wav_i, piper_es, (0.95 + (0.5 - eff_rate) * 0.8) * piper_tempo, lang="es")
                 elif av is not None and engine != "piper":
                     # Fallback if no Spanish Piper model: default Spanish system voice if installed
                     res = await _synthesize_av(stext, wav_i, "auto", eff_rate, pitch)

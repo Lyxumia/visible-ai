@@ -1134,9 +1134,10 @@
   function localStartDelay(T) {
     // Wake greeting is a single cached chunk: start immediately (no 1 s dead zone for a follow-up question).
     if (T && T.isWakeGreeting) return 0.10;
-    // Pre-roll for complete Piper chunks absorbs the LLM/TTS cadence of the first following chunk so short
-    // answers do not underrun at the second chunk; later chunks use rate-based pacing below.
-    return T.localStreaming === false ? 1.0 : 0.06;
+    // Complete Piper chunks already cover at least one spoken phrase and arrive as trimmed WAV
+    // buffers; start 650 ms after decode/scheduling (cushion for a slow next LLM/TTS chunk on the
+    // CPU-bound host) instead of adding a full second before every answer.
+    return 0.65;
   }
   function localCushionNeeded(T) {
     if (T.localStreaming === false) return 0.05; // complete sentence chunk: start immediately

@@ -176,7 +176,7 @@ class LLMClient:
                     "think": bool(cfg.get("think", False)),
                     "options": {**self._ollama_options(cfg, 0.0, 1)},
                 }
-                if cfg.get("keep_alive") is not None:
+                if cfg.get("keep_alive") not in (None, "", -1, "-1"):
                     payload["keep_alive"] = cfg.get("keep_alive")
                 url = f"{self._ollama_root(cfg)}/api/chat"
             else:
@@ -342,7 +342,7 @@ class LLMClient:
                         "think": bool(cfg.get("think", False)),
                         "options": self._ollama_options(cfg, eff_temp, eff_max),
                     }
-                    if cfg.get("keep_alive") is not None:
+                    if cfg.get("keep_alive") not in (None, "", -1, "-1"):
                         np_payload["keep_alive"] = cfg.get("keep_alive")
                     async with client.stream("POST", f"{self._ollama_root(cfg)}/api/chat", headers=self._headers(cfg), json=np_payload) as r:
                         if _dbg:
@@ -451,7 +451,7 @@ class LLMClient:
                 "think": bool(cfg.get("think", False)),
                 "options": self._ollama_options(cfg, temperature, max_tokens),
             }
-            if cfg.get("keep_alive") is not None:
+            if cfg.get("keep_alive") not in (None, "", -1, "-1"):
                 payload["keep_alive"] = cfg.get("keep_alive")
             async with httpx.AsyncClient(timeout=to) as client:
                 r = await client.post(f"{self._ollama_root(cfg)}/api/chat", headers=self._headers(cfg), json=payload)

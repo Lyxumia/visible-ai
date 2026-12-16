@@ -30,7 +30,7 @@ CLAUSE_RE = re.compile(r"[,;:](?:\s+)|[–—]\s+|\s-\s+")
 CONJ_RE = re.compile(r"\s+(?:und|aber|oder|denn|weil|dass|wenn|sondern|y|o|pero|que|porque|cuando)\s+", re.I)
 
 
-def cut_point(buf: str, first: bool, streaming: bool = True) -> int | None:
+def cut_point(buf: str, first: bool, streaming: bool = True, prev_len: int | None = None) -> int | None:
     """Return index at which to cut a speakable chunk from the streamed LLM buffer (None = wait for more).
 
     ``streaming=True`` is the Qwen streaming-TTS path: every separate TTS request pays startup latency and emits
@@ -90,35 +90,16 @@ def cut_point(buf: str, first: bool, streaming: bool = True) -> int | None:
         return None
     # Classic full-chunk synthesis (Piper / AVSpeech fallback): keep natural sentence prosody and only split
     # at a clause/word boundary when a very long sentence has no punctuation yet.
+    # Chunks are kept roughly uniform in size: on the CPU-only Windows host the LLM generates ~16-19
+    # characters/s while calmer Piper speech consumes ~16-17 characters/s. If a short chunk is followed by a
+    # much longer one, the next chunk (LLM + Piper) arrives after the short audio ended and playback gaps.
+    # A balanced window prevents those size jumps and keeps the spoken stream gapless without a large pre-roll.
     if first:
-        # First spoken phrase: merge very short greeting sentences ("Guten Tag!") with the first clause/sentence
-        # so playback does not start with a tiny chunk followed by a multi-second wait for the next one. It stays
-        # bounded (~22-90 chars) so Piper starts quickly at a natural clause/sentence boundary.
-        min_chars, max_chars = 22, 88
-        cands = []
-        for m in sentences:
-            if min_chars <= m.end() <= max_chars:
-                cands.append(m.end())
-                break
-        for cm in clauses:
-            if min_chars <= cm.end() <= max_chars:
-                cands.append(cm.end())
-                break
-        for cm in CONJ_RE.finditer(buf):
-            if min_chars <= cm.start() <= max_chars:
-                cands.append(cm.start())
-                break
-        if cands:
-            return min(cands)
-        if len(buf) >= 72:
-            sp = buf.rfind(" ", 40, 76)
-            if sp > 0:
-                return sp + 1
-            return 62
-        return None
-    # Later classic chunks: short clause/sentence pieces (~2-3 s audio) let Piper synthesize while the LLM
-    # is still generating the following words, keeping the audio buffer fed without multi-second stalls.
-    min_chars, max_chars = 18, 76
+        min_chars, max_chars = 32, 42
+    else:
+        prev = int(prev_len or 36)
+        min_chars = 28
+        max_chars = max(36, min(44, prev + 2))
     cands = []
     for m in sentences:
         if min_chars <= m.end() <= max_chars:
@@ -134,11 +115,20 @@ def cut_point(buf: str, first: bool, streaming: bool = True) -> int | None:
             break
     if cands:
         return min(cands)
-    if len(buf) >= 86:
-        sp = buf.rfind(" ", 48, 88)
+    # No natural punctuation boundary in the target window: cut at a word boundary only once the window is full
+    # so we neither fragment phrases early nor wait for an arbitrarily long unpunctuated sentence.
+    if len(buf) >= max_chars:
+        sp = buf.rfind(" ", min_chars, max_chars + 1)
         if sp > 0:
             return sp + 1
-        return 64
+        sp = buf.rfind(" ", 0, max_chars + 1)
+        if sp + 1 >= min_chars:
+            return sp + 1
+        # Do not cut a still-arriving word just because the window is full: wait for the next space
+        # (streaming deltas are partial words). Only an absurdly long unbroken token/URL is hard-cut
+        # at the window edge so processing always terminates and never emits empty/tiny chunks.
+        if len(buf) >= max_chars * 2:
+            return max_chars
     return None
 
 
@@ -709,10 +699,12 @@ class Session:
         compact_ctx = bool((cfg.get("llm") or {}).get("context_compact", True))
         now = time.localtime()
         if compact_ctx:
-            # Date/time questions are answered by local tools, so the time string is not needed in the prompt.
-            # Keep the dynamic suffix tiny (typically just the user text) for fastest prefill on the Celeron.
-            if cfg.get("emotions", {}).get("enabled", True) and self.current_emotion != "calm":
-                emo = emotions.EMOTIONS.get(self.current_emotion, emotions.EMOTIONS["calm"])
+            # Keep the dynamic suffix minimal: on the CPU-only Windows host every new prompt token costs
+            # ~80-110 ms of prefill. The static system prompt already carries language and warm/sweet tone,
+            # so only non-default emotions and explicit lesson/assistant blocks are added as short markers.
+            emo_id = self.current_emotion or "calm"
+            if cfg.get("emotions", {}).get("enabled", True) and emo_id not in ("calm", "sweet"):
+                emo = emotions.EMOTIONS.get(emo_id, emotions.EMOTIONS["calm"])
                 ctx.append(f"Ton: {emo['label']}")
         else:
             ctx.append(f"{time.strftime('%a, %d.%m., %H:%M')} Uhr")
@@ -728,13 +720,28 @@ class Session:
                 ctx.append(f"Letzte Antwort nicht wiederholen: „{last_own}“")
         lang_directive = ""
         if compact_ctx:
-            # Keep the language directive as the very last item right before the user text (closest to
-            # generation) so the 1.5B model follows the response language while the static prefix stays cached.
+            # Spanish input gets a tiny explicit language cue; German already matches the static system
+            # instruction ("Schreibt der Nutzer Deutsch, antworte auf Deutsch") and needs no extra tokens.
             try:
                 user_is_es = bool(user_text and tts._is_spanish(user_text))
             except Exception:
                 user_is_es = False
-            lang_directive = "Antworte auf Spanisch (Spanien)" if user_is_es else "Antworte auf Deutsch"
+            if user_is_es:
+                lang_directive = "Antworte auf Spanisch (Spanien)."
+            else:
+                # After Spanish turns the small model sometimes drifts into Spanish or Spanglish.
+                # A 4-token German cue only when recent history contains Spanish keeps German turns
+                # anchored without paying the prefill cost on every turn.
+                recent = []
+                for m in history[-6:]:
+                    if m.get("role") in ("user", "assistant"):
+                        recent.append(str(m.get("content") or ""))
+                try:
+                    has_es = any(t and tts._is_spanish(t) for t in recent)
+                except Exception:
+                    has_es = False
+                if has_es:
+                    lang_directive = "Antworte auf Deutsch."
         if lesson:
             ctx.append(spanish.lesson_prompt(lesson, compact=compact_ctx))
         try:
@@ -748,7 +755,12 @@ class Session:
         body_text = user_text or "[Bild gesendet]"
         if compact_ctx:
             header = " | ".join(x for x in ctx if x)
-            model_user_text = (f"[Nicht vorlesen: {header}]\n\n" + body_text) if header else body_text
+            if not header:
+                model_user_text = body_text
+            elif len(header) <= 28:
+                model_user_text = f"[{header}]\n" + body_text
+            else:
+                model_user_text = f"[Nicht vorlesen: {header}]\n\n" + body_text
         else:
             context_header = "[Kontext, nicht vorlesen: " + " | ".join(x for x in ctx if x) + "]"
             model_user_text = context_header + "\n\n" + body_text
@@ -757,8 +769,11 @@ class Session:
         for m in history:
             if m["role"] not in ("user", "assistant"):
                 continue
+            meta = m.get("meta") if isinstance(m.get("meta"), dict) else {}
+            if m["role"] == "assistant" and (meta.get("wake") or meta.get("greeting")):
+                # The wake greeting is a pre-recorded, generic TTS message and not part of the LLM dialogue.
+                continue
             if m["role"] == "user":
-                meta = m.get("meta") if isinstance(m.get("meta"), dict) else {}
                 content = meta.get("model_text") or m.get("model_text") or m["content"]
             else:
                 content = m["content"]
@@ -803,6 +818,7 @@ class Session:
         spoken_sentences = 0
         spoken_chars = 0
         limit_hit = False
+        prev_chunk_len: int | None = None
         strip_lead = bool(lang_de)
         lead_done = not strip_lead
         stripped_greeting = False
@@ -855,10 +871,11 @@ class Session:
                         if not buf:
                             continue
                     while not limit_hit:
-                        cp = cut_point(buf, first, streaming=streaming_tts)
+                        cp = cut_point(buf, first, streaming=streaming_tts, prev_len=prev_chunk_len)
                         if cp is None:
                             break
                         chunk, buf = buf[:cp].strip(), buf[cp:].lstrip()
+                        prev_chunk_len = len(chunk)
                         pieces = [chunk]
                         if streaming_tts:
                             # Coalesced chunks may span multiple sentences in different languages (e.g. German reply

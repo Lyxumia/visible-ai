@@ -661,6 +661,26 @@ async def api_client_config(auth: dict = Depends(require_device_or_admin)):
     }
 
 
+_ASR_REPEAT_RE = re.compile(r"(\b[\wÄÖÜäöüß']+(?:\s+[\wÄÖÜäöüß']+){0,2}\b)(?:[,\s]+\1){3,}", re.I)
+
+
+def _asr_text_looks_degenerate(text: str) -> bool:
+    """Detect faster-whisper repetition hallucinations (e.g. Spanish audio forced to German).
+
+    Such loops are both wrong and harmful: the oversized transcript made the next LLM prefill take
+    ~20 s on the CPU host. Callers retry once with auto language detection and cap the prompt text.
+    """
+    t = (text or "").strip()
+    if len(t) > 900:
+        return True
+    return bool(_ASR_REPEAT_RE.search(t))
+
+
+def _cap_asr_text(text: str, limit: int = 1200) -> str:
+    t = (text or "").strip()
+    return t if len(t) <= limit else t[:limit].rstrip()
+
+
 async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", language: str = "auto", timeout: float = 20.0) -> dict:
     if not file_bytes:
         raise HTTPException(status_code=400, detail="Keine Audiodaten empfangen")
@@ -693,9 +713,30 @@ async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", lan
             res = await asr_service.transcribe(tmp_out, language=lang, timeout=timeout)
         except asyncio.TimeoutError as exc:
             raise RuntimeError("ASR timeout") from exc
+        raw_text = (res.get("text") or "").strip()
         detected = res.get("language") or ("" if lang == "auto" else lang)
-        LOG.info("TRANSCRIBE ok lang=%s detected=%s bytes=%d elapsed=%.2fs wall=%.2fs text_len=%d", lang, detected, len(file_bytes), float(res.get("elapsed") or 0.0), time.perf_counter() - t0, len((res.get("text") or "").strip()))
-        return {"text": (res.get("text") or "").strip(), "elapsed": res.get("elapsed"), "language": lang, "detected_language": detected}
+        if lang != "auto" and _asr_text_looks_degenerate(raw_text):
+            # A forced German hint on a Spanish/unknown sound can produce a repetition loop. Retry once
+            # with auto detection inside the remaining budget instead of feeding gibberish to the LLM.
+            remaining = timeout - (time.perf_counter() - t0)
+            if remaining < 6.0:
+                LOG.warning("TRANSCRIBE retry skipped lang=%s reason=budget remaining=%.1fs", lang, remaining)
+            else:
+                LOG.warning("TRANSCRIBE retry lang=%s reason=degenerate bytes=%d text_len=%d remaining=%.1fs", lang, len(file_bytes), len(raw_text), remaining)
+                try:
+                    retry = await asr_service.transcribe(tmp_out, language="auto", timeout=remaining)
+                    retry_text = (retry.get("text") or "").strip()
+                    if retry_text and not _ASR_REPEAT_RE.search(retry_text):
+                        res = retry
+                        raw_text = retry_text
+                        detected = retry.get("language") or "auto"
+                        lang = "auto"
+                except Exception as exc:
+                    LOG.warning("TRANSCRIBE retry failed lang=%s error=%s", lang, exc)
+        capped = len(raw_text) > 1200
+        text = _cap_asr_text(raw_text)
+        LOG.info("TRANSCRIBE ok lang=%s detected=%s bytes=%d elapsed=%.2fs wall=%.2fs text_len=%d capped=%s", lang, detected, len(file_bytes), float(res.get("elapsed") or 0.0), time.perf_counter() - t0, len(text), capped)
+        return {"text": text, "elapsed": res.get("elapsed"), "language": lang, "detected_language": detected}
     finally:
         for p in (tmp_in, tmp_out):
             with contextlib.suppress(OSError):
