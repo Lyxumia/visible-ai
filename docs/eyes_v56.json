@@ -210,5 +210,15 @@
   "http_checks": "sw.js mateo-v23; index rig.js?v=23; /static/rig.js, blink_30.webp and gaze_left.webp SHA-256 match local; atlas eye_motion v3 gaze_dx=2.4 blink_stages blink_30/blink_55/blink_80/blink",
   "unchanged": "data/, config.json, secrets.json, profiles, emotions, conversations, Tailscale/iPhone origin, native Mac app",
   "staging": "C:\\Temp\\eyes-v56-stage removed; backup retained"
+ },
+ "independent_local_review": {
+  "agent": "local-image-analysis (read-only, local LM Studio model)",
+  "verdict": "clear, mostly positive visual progress",
+  "positive": "open eyes calmer/more natural, smooth pupil movement without jumps, homogeneous iris shift, no dirty local smears; closed lids credible with defined smooth lash line and organic closure; transitions at corners less abrupt",
+  "residual_notes": [
+   "reported pupil-interior interruption/gap especially gaze-left",
+   "slight jagged edge in upper lid fold of closed right eye"
+  ],
+  "counter_check": "iris/pupil core is a rigid shift of the source photo (mean abs diff to shifted base inside iris interior 1.97/255 left, 1.84/255 right, max 8/255), so the reported bright interruption is the original catchlight/photo texture, not a new sprite defect; fine lid-fold edge remains a documented macro-only limitation"
  }
 }
