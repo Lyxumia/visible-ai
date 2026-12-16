@@ -313,6 +313,28 @@ class GroqConsentAndFallbackTests(unittest.IsolatedAsyncioTestCase):
         finally:
             mock_srv.close()
 
+    async def test_stream_early_close_still_records_usage(self):
+        mock_srv = _MockGroq()
+        try:
+            with isolated_env() as tmp:
+                _cfg_smart(tmp, consent=True, key="gsk_test_1234567890abcdef")
+                with mock.patch.object(groq_cloud, "GROQ_BASE_URL", mock_srv.base):
+                    cfg = config.load_config(); cfg["smart"].update({"external_consent_endpoint": mock_srv.base}); config.save_config(cfg)
+                    g = GroqCloud()
+                    agen = g.stream_chat([{"role": "user", "content": "Hi"}])
+                    first = await agen.__anext__()
+                    self.assertEqual(first, "Hallo")
+                    await agen.aclose()  # like the sentence cap in orchestrator._produce
+                    st = g.usage_snapshot()
+                    self.assertEqual(st["daily"]["chat_requests"], 1)
+                    self.assertEqual(st["daily"]["requests"], 1)
+                    self.assertGreater(st["daily"]["total_tokens"], 0)
+                    self.assertTrue(st["tokens_estimated"])
+                    self.assertEqual(st["last_service"], "chat")
+                    self.assertEqual(st["limits"].get("remaining_requests"), "999")
+        finally:
+            mock_srv.close()
+
     async def test_llm_client_falls_back_to_local_on_quota_and_keeps_quota_display(self):
         groq_srv = _MockGroq(); groq_srv.chat_status = 429
         local_srv = _MockLocalOllama()
@@ -362,13 +384,18 @@ class GroqConsentAndFallbackTests(unittest.IsolatedAsyncioTestCase):
                     st = g.usage_snapshot()
                     self.assertEqual(st["daily"]["asr_requests"], 1)
                     self.assertEqual(st["limits"].get("remaining_audio_seconds"), "7198")
-                    # Integration through _transcribe_upload with Groq success
+                    # Integration through _transcribe_upload with Groq success; even a fixed local hint ("de")
+                    # uses Groq auto-detection for German/Spanish.
                     mainmod.groq_cloud.groq_cloud.reset_usage()
-                    out = await mainmod._transcribe_upload(_tiny_wav_bytes(), "clip.wav", "auto", timeout=20.0)
+                    out = await mainmod._transcribe_upload(_tiny_wav_bytes(), "clip.wav", "de", timeout=20.0)
                     self.assertEqual(out["text"], "Hola, ¿qué tal tu día?")
                     self.assertEqual(out["engine"], "groq")
                     self.assertEqual(out["detected_language"], "es")
-                    # Now simulate quota -> automatic local fallback (local ASR mocked)
+                    self.assertEqual(out["language"], "es")
+                    asr_posts = [r for r in mock_srv.requests if r[0] == "POST" and r[1].endswith("/audio/transcriptions")]
+                    self.assertTrue(asr_posts)
+                    self.assertNotIn(b'name="language"', asr_posts[-1][3])
+                    # Now simulate quota -> automatic local fallback (local ASR mocked, keeps fixed local hint)
                     mock_srv.asr_status = 429
                     async def fake_local(_path, language="auto", timeout=20.0, **_kw):
                         return {"text": "Lokaler Text", "language": "de", "elapsed": 0.2}
@@ -411,6 +438,57 @@ class GroqConsentAndFallbackTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(g.choose_model(cfg), "openai/gpt-oss-20b")
         finally:
             mock_srv.close()
+
+
+class GroqReplyChunkingTests(unittest.TestCase):
+    def _produce_text(self, text: str, max_sentences: int = 2):
+        from types import SimpleNamespace
+        from app import orchestrator as orch
+
+        async def fake_stream(_messages):
+            yield text
+
+        async def run():
+            sess = orch.Session.__new__(orch.Session)
+            sess.turn_id = 1
+            sess.conn = SimpleNamespace(effective_mode=lambda: "client")
+            queue = asyncio.Queue()
+            result = {}
+            with mock.patch.object(orch.tts, "_qwen_enabled", return_value=False), \
+                 mock.patch.object(orch.llm_client, "stream_chat", side_effect=lambda messages: fake_stream(messages)):
+                await sess._produce(1, [], queue, result, lang_de=False, max_sentences=max_sentences)
+            chunks = []
+            while True:
+                kind, val = await queue.get()
+                if kind == "end":
+                    break
+                if kind == "chunk":
+                    chunks.append(val)
+            return chunks, result
+
+        return asyncio.run(run())
+
+    def test_reply_stops_at_sentence_boundary_without_dangling_tail(self):
+        with isolated_env():
+            text = ("Ein gemütlicher Abend zu Hause ist perfekt, um den Stress abzuschütteln. "
+                    "Ich würde ein leichtes Abendessen machen, ein gutes Buch aufschlagen und leise Musik "
+                    "im Hintergrund laufen lassen – das schafft sofort Ruhe. "
+                    "Wie würdest du dir deinen Abend gestalten?")
+            chunks, result = self._produce_text(text, max_sentences=2)
+            joined = " ".join(chunks)
+            self.assertTrue(joined.endswith("Ruhe."), joined)
+            self.assertNotIn("Wie würdest", joined)
+            self.assertNotIn("Wie würdest", result.get("text", ""))
+
+    def test_unicode_narrow_spaces_do_not_split_words(self):
+        with isolated_env():
+            text = "Na klar, los geht’s!\u202f„Danke“ heißt\u202fgracias,\u202f„Bitte“\u202fpor favor."
+            chunks, result = self._produce_text(text, max_sentences=2)
+            joined = " ".join(chunks)
+            self.assertIn("gracias", joined)
+            self.assertNotIn("graci as", joined)
+            self.assertNotIn("\u202f", joined)
+            self.assertIn("gracias", result.get("text", ""))
 
 
 class GroqUiAndDocsTests(unittest.TestCase):

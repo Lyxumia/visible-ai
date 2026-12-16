@@ -647,6 +647,9 @@ class GroqCloud:
             usage_obj: dict | None = None
             resp_headers: Any = None
             t0 = time.perf_counter()
+            got_any = False
+            failed = False
+            recorded = False
             try:
                 async with httpx.AsyncClient(timeout=to) as client:
                     async with client.stream("POST", f"{GROQ_BASE_URL}/chat/completions", headers=headers, json=payload) as r:
@@ -654,7 +657,6 @@ class GroqCloud:
                         if r.status_code >= 400:
                             body = (await r.aread()).decode("utf-8", "ignore")[:4000]
                             raise self._error_from_response(r, body, r.headers)
-                        got_any = False
                         async for line in r.aiter_lines():
                             if not line:
                                 continue
@@ -687,26 +689,11 @@ class GroqCloud:
                                     got_any = True
                                     text_parts.append(piece)
                                     yield str(piece)
-                usage = None
-                if isinstance(usage_obj, dict):
-                    usage = {
-                        "prompt_tokens": int(usage_obj.get("prompt_tokens") or usage_obj.get("input_tokens") or prompt_est),
-                        "completion_tokens": int(usage_obj.get("completion_tokens") or usage_obj.get("output_tokens") or max(1, len("".join(text_parts)) // 4)),
-                        "total_tokens": int(usage_obj.get("total_tokens") or 0),
-                        "estimated": False,
-                    }
-                    if not usage["total_tokens"]:
-                        usage["total_tokens"] = usage["prompt_tokens"] + usage["completion_tokens"]
-                else:
-                    comp_est = max(1, len("".join(text_parts)) // 4) if text_parts else 1
-                    usage = {"prompt_tokens": prompt_est, "completion_tokens": comp_est, "total_tokens": prompt_est + comp_est, "estimated": True}
-                self.record_event("chat", ok=True, status=200, headers=resp_headers, usage=usage, model=candidate)
-                self._clear_cooldown_locked()
-                self._selected_model = candidate
-                self._last_engine = "smart"
-                log.info("GROQ chat ok model=%s chunks=%d elapsed=%.2fs tokens=%s%s", candidate, len(text_parts), time.perf_counter() - t0, usage.get("total_tokens"), " (geschätzt)" if usage.get("estimated") else "")
+                self._record_chat_ok(candidate, prompt_est, text_parts, usage_obj, resp_headers, t0)
+                recorded = True
                 return
             except GroqError as exc:
+                failed = True
                 last_exc = exc
                 self._apply_error_side_effects(exc, resp_headers, kind="chat", model=candidate)
                 log.warning("GROQ chat failed model=%s kind=%s status=%s elapsed=%.2fs: %s", candidate, exc.kind, exc.status, time.perf_counter() - t0, _sanitize(exc, 200))
@@ -714,6 +701,7 @@ class GroqCloud:
                     continue
                 raise
             except Exception as exc:
+                failed = True
                 last_exc = GroqError("GroqCloud-Anfrage fehlgeschlagen.", kind="network")
                 try:
                     self._raise_transport(exc, timeout_s)
@@ -722,9 +710,36 @@ class GroqCloud:
                 self._apply_error_side_effects(last_exc, resp_headers, kind="chat", model=candidate)
                 log.warning("GROQ chat transport error model=%s kind=%s: %s", candidate, last_exc.kind, _sanitize(last_exc, 160))
                 raise last_exc
+            finally:
+                # The reply orchestrator intentionally stops the stream after 2-3 sentences and closes the
+                # generator (GeneratorExit, not Exception). The external request still consumed quota; account
+                # for it with the received headers/text instead of silently undercounting usage.
+                if got_any and not recorded and not failed:
+                    self._record_chat_ok(candidate, prompt_est, text_parts, usage_obj, resp_headers, t0)
         if last_exc:
             raise last_exc
         raise GroqError("GroqCloud-Modell nicht verfügbar.", kind="model")
+
+    def _record_chat_ok(self, candidate: str, prompt_est: int, text_parts: list[str],
+                        usage_obj: dict | None, resp_headers: Any, t0: float) -> None:
+        if isinstance(usage_obj, dict):
+            usage = {
+                "prompt_tokens": int(usage_obj.get("prompt_tokens") or usage_obj.get("input_tokens") or prompt_est),
+                "completion_tokens": int(usage_obj.get("completion_tokens") or usage_obj.get("output_tokens") or max(1, len("".join(text_parts)) // 4)),
+                "total_tokens": int(usage_obj.get("total_tokens") or 0),
+                "estimated": False,
+            }
+            if not usage["total_tokens"]:
+                usage["total_tokens"] = usage["prompt_tokens"] + usage["completion_tokens"]
+        else:
+            comp_est = max(1, len("".join(text_parts)) // 4) if text_parts else 1
+            usage = {"prompt_tokens": prompt_est, "completion_tokens": comp_est,
+                     "total_tokens": prompt_est + comp_est, "estimated": True}
+        self.record_event("chat", ok=True, status=200, headers=resp_headers, usage=usage, model=candidate)
+        self._clear_cooldown_locked()
+        self._selected_model = candidate
+        self._last_engine = "smart"
+        log.info("GROQ chat ok model=%s chunks=%d elapsed=%.2fs tokens=%s%s", candidate, len(text_parts), time.perf_counter() - t0, usage.get("total_tokens"), " (geschätzt)" if usage.get("estimated") else "")
 
     async def complete_chat(
         self,

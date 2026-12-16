@@ -28,6 +28,9 @@ log = logging.getLogger("visible.orchestrator")
 SENTENCE_RE = re.compile(r"[.!?…]+[\"“”')\]]*\s+")
 CLAUSE_RE = re.compile(r"[,;:](?:\s+)|[–—]\s+|\s-\s+")
 CONJ_RE = re.compile(r"\s+(?:und|aber|oder|denn|weil|dass|wenn|sondern|y|o|pero|que|porque|cuando)\s+", re.I)
+# Models (notably gpt-oss) may emit narrow no-break spaces or other Unicode spaces; normalize them so
+# chunking/TTS never splits a word mid-way ("graci as") or waits for a late ASCII space.
+_UNICODE_SPACES_RE = re.compile(r"[\u00a0\u2000-\u200b\u202f\u205f\u3000]")
 _WEEKDAYS_DE = ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")
 _TIME_QUERY_RE = re.compile(
     r"\b(heute\s+(?:abend|morgen|nacht|mittag|nachmittag)|was\s+(?:machst|hast|planst)\s+du\s+heute|"
@@ -1031,6 +1034,7 @@ class Session:
                         return
                     if not delta:
                         continue
+                    delta = _UNICODE_SPACES_RE.sub(" ", str(delta))
                     if not _first_delta:
                         _first_delta = True
                         _timing("turn=%s first_llm_delta at %.2fs", tid, time.perf_counter() - getattr(self, "_turn_t0", time.perf_counter()))
@@ -1089,12 +1093,25 @@ class Session:
                                     spoken_chunks.append(cut)
                                 limit_hit = True
                                 break
-                            if sanitize_for_speech(piece):
-                                await queue.put(("chunk", piece))
-                                spoken_chunks.append(piece)
-                                spoken_sentences += len(_sent_re.findall(piece))
-                                spoken_chars += len(piece)
-                                if spoken_sentences >= max_sentences or spoken_chars >= 210:
+                            out_piece = piece
+                            piece_sents = list(_sent_re.finditer(out_piece))
+                            remaining_sents = max_sentences - spoken_sentences
+                            sentence_trimmed = False
+                            if remaining_sents > 0 and len(piece_sents) >= remaining_sents:
+                                end = piece_sents[remaining_sents - 1].end()
+                                tail = out_piece[end:].strip()
+                                if tail:
+                                    out_piece = out_piece[:end].strip()
+                                    sentence_trimmed = True
+                                piece_sents = piece_sents[:remaining_sents]
+                            if sanitize_for_speech(out_piece):
+                                await queue.put(("chunk", out_piece))
+                                spoken_chunks.append(out_piece)
+                                spoken_sentences += len(piece_sents)
+                                spoken_chars += len(out_piece)
+                                ends_sentence = bool(re.search(r"[.!?…][\"“”')\]]*$", out_piece.strip()))
+                                if (spoken_sentences >= max_sentences or sentence_trimmed
+                                        or (spoken_chars >= 210 and ends_sentence) or spoken_chars >= 280):
                                     limit_hit = True
                                     break
                         if limit_hit:

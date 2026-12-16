@@ -726,11 +726,13 @@ async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", lan
             smart_attempted = True
             try:
                 smart_to = min(float(groq_cloud.groq_cloud.settings(smart_cfg).get("asr_timeout", 12.0)), max(3.0, timeout))
-                gres = await groq_cloud.groq_cloud.transcribe(tmp_out, language=lang, timeout=smart_to, cfg=smart_cfg)
+                # Whisper Large V3 Turbo auto-detects German/Spanish even though the local ASR hint is
+                # fixed to "de" for speed; the local fallback below keeps using the fast fixed hint.
+                gres = await groq_cloud.groq_cloud.transcribe(tmp_out, language="auto", timeout=smart_to, cfg=smart_cfg)
                 gtext = _cap_asr_text((gres.get("text") or "").strip())
-                gdetected = gres.get("language") or ("" if lang == "auto" else lang)
-                LOG.info("TRANSCRIBE ok engine=groq model=%s lang=%s detected=%s bytes=%d elapsed=%.2fs wall=%.2fs text_len=%d", gres.get("model", ""), lang, gdetected, len(file_bytes), float(gres.get("elapsed") or 0.0), time.perf_counter() - t0, len(gtext))
-                return {"text": gtext, "elapsed": gres.get("elapsed"), "language": lang, "detected_language": gdetected, "engine": "groq"}
+                gdetected = gres.get("language") or ""
+                LOG.info("TRANSCRIBE ok engine=groq model=%s lang=auto requested=%s detected=%s bytes=%d elapsed=%.2fs wall=%.2fs text_len=%d", gres.get("model", ""), lang, gdetected, len(file_bytes), float(gres.get("elapsed") or 0.0), time.perf_counter() - t0, len(gtext))
+                return {"text": gtext, "elapsed": gres.get("elapsed"), "language": gdetected or lang, "detected_language": gdetected, "engine": "groq"}
             except asyncio.CancelledError:
                 raise
             except Exception as gexc:
