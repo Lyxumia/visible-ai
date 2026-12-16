@@ -37,6 +37,70 @@
   function nowSec() { return Math.floor(Date.now() / 1000); }
   function perfSec() { return (window.performance && window.performance.now) ? window.performance.now() / 1000 : Date.now() / 1000; }
   function logErr(where, err) { try { if (window.console && console.warn) console.warn('[Mateo] ' + where, err || ''); } catch (e) {} }
+  // Detaillierte Laufzeitdiagnostik (Ringpuffer + optional an den Server). Fehler dürfen nicht mehr still im
+  // Aktivierungsmodus enden: jede Aufnahme-, Audio-, ASR- und Timeout-Abweichung wird mit Kontext protokolliert.
+  function diagSnapshot() {
+    try {
+      var m = State.mic, v = State.vad, o = State.voice;
+      return {
+        mode: o.mode, session: State.sessionState, ws: State.ws, ready: State.ready, unlocked: State.unlocked,
+        hidden: document.hidden, turnActive: isTurnActive(), rec: State.rec ? { kind: State.rec.kind, via: State.rec.via, ms: Math.round(nowMs() - State.rec.startedAt), samples: State.rec.samples } : null,
+        transcribing: State.transcribing, audioCtx: audioCtx ? audioCtx.state : 'none',
+        captureMode: m.captureMode, procReady: !!m.processor, streamReady: !!m.stream, acquiring: !!m.acquiring,
+        procAgeMs: m.procAt ? Math.round(nowMs() - m.procAt) : null, procCount: m.procCount || 0,
+        procRms: Math.round((m.procRms || 0) * 10000) / 10000, analyserRms: Math.round(v.lastAnalyserRms * 10000) / 10000,
+        noiseFloor: Math.round(v.noiseFloor * 10000) / 10000, threshold: Math.round(vadThreshold() * 10000) / 10000,
+        rmsSource: v.rmsSource || '', peakRms: Math.round(v.peakRms * 10000) / 10000,
+        track: m.stream && m.stream.getAudioTracks ? m.stream.getAudioTracks().map(function (t) { return t.readyState + ':' + t.enabled + ':' + t.muted; }) : [],
+        activeDeadlineLeftMs: Math.round(o.activeDeadline - nowMs()), wakeCooldownLeftMs: Math.round(State.wakeCooldownUntil - nowMs()),
+        wakeGreetingWaitMs: o.wakeGreetingAt ? Math.round(nowMs() - o.wakeGreetingAt) : 0,
+        wakeTurnId: o.wakeTurnId || null, pendingWakeCommand: !!(o.pendingWakeCommand && o.pendingWakeCommand.text),
+        playback: { startedAt: State.playback.startedAt, endedAt: State.playback.endedAt, videoPlaying: State.playback.videoPlaying },
+        assistantAudible: assistantAudible(), unlockMode: State.unlockMode, overlayVisible: !!(els && els.unlockOverlay && !els.unlockOverlay.hasAttribute('hidden')),
+        attachedAgeMs: m.attachedAt ? Math.round(nowMs() - m.attachedAt) : null, speechSince: v.speechSince, silenceSince: v.silenceSince,
+        audioSession: (typeof navigator !== 'undefined' && navigator.audioSession) ? String(navigator.audioSession.type || '') : 'none',
+        assetScript: (function(){try{var el=document.querySelector('script[src*="app.js"]');return el?el.getAttribute('src'):'';}catch(e){return '';}})()
+      };
+    } catch (e) { return { error: String(e) }; }
+  }
+  var DIAG_REMOTE_MIN_MS = {
+    audio_ctx_nonrunning: 10000, audio_ctx_blocked: 5000, capture_attach_error: 5000,
+    capture_acquire_failed: 5000, mic_track_ended: 2000, asr_ok: 2000, asr_empty: 3000,
+    transcribe_error: 1500, vad_record_failed: 3000, capture_missing_tick: 5000,
+    wake_detected: 500, wake_command_deliver: 500
+  };
+  function diag(type, data, remote) {
+    var rec = { t: new Date().toISOString(), ts: Math.round(nowMs()), type: String(type || 'event'), data: data || {} };
+    try {
+      var ring = State.diag.events;
+      ring.push(rec);
+      if (ring.length > 180) ring.splice(0, ring.length - 180);
+      State.diag.last[rec.type] = rec.ts;
+      State.diag.lastDetail[rec.type] = rec.data;
+      if (window.console && console.info) console.info('[Mateo:diag] ' + rec.type, JSON.stringify(rec.data));
+    } catch (e) {}
+    if (remote) {
+      try {
+        if (typeof wsOpen === 'function' && wsOpen() && State.ready) {
+          var now = nowMs();
+          var gap = DIAG_REMOTE_MIN_MS[rec.type] || 0;
+          if (gap && State.diag.remoteAt[rec.type] && (now - State.diag.remoteAt[rec.type]) < gap) return;
+          if (gap) State.diag.remoteAt[rec.type] = now;
+          var payload = rec.data;
+          try {
+            if (JSON.stringify(payload).length > 3500) payload = { truncated: true, type: rec.type };
+          } catch (eJ) { payload = { truncated: true, type: rec.type }; }
+          sockSend({ type: 'client_diag', event: rec.type, data: payload, client_ts: rec.ts });
+        }
+      } catch (e2) {}
+    }
+  }
+  function diagThrottled(type, data, minMs, remote) {
+    var now = nowMs();
+    if (State.diag.last[type] && (now - State.diag.last[type]) < (minMs || 2000)) return false;
+    diag(type, data, remote);
+    return true;
+  }
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
 
   function storeGet(key, fb) {
@@ -171,15 +235,18 @@
     isPrivate: false,
     display: { scene: settings.scene, timeMood: settings.timeMood, outfit: settings.outfit },
 
-    voice: { mode: 'off', activeDeadline: 0, lastActivityAt: 0, override: null, overrideUntil: 0, overrideTimer: 0 },
+    voice: { mode: 'off', activeDeadline: 0, lastActivityAt: 0, override: null, overrideUntil: 0, overrideTimer: 0, wakeGreetingAt: 0, wakeGreetingTimer: 0, wakeTimerFiredAt: 0, wakeTurnId: 0, lastFinishedTurnId: null, pendingWakeCommand: null },
     mic: {
       stream: null, source: null, processor: null, analyser: null, sink: null, analyserBuf: null,
       granted: false, blocked: false, error: null, acquiring: null, persist: false,
-      captureMode: 'idle', level: 0, smoothLevel: 0
+      captureMode: 'idle', level: 0, smoothLevel: 0,
+      procRms: 0, procAt: 0, procCount: 0, lastProc: 0, lastRecoverAt: 0, mutedSince: 0, stallSince: 0, audioKickAt: 0, attachedAt: 0,
+      failCount: 0, nextRetryAt: 0
     },
     rec: null,
     transcribing: false,
-    vad: { speechSince: 0, silenceSince: 0, bargeSince: 0, noiseFloor: 0.008, timer: 0 },
+    vad: { speechSince: 0, silenceSince: 0, bargeSince: 0, noiseFloor: 0.004, timer: 0, hist: [], lastAnalyserRms: 0, lastProcRms: 0, rmsSource: '', peakRms: 0, speechSamples: 0, lastTickAt: 0 },
+    diag: { events: [], last: {}, lastDetail: {}, remoteAt: {}, session: Math.random().toString(36).slice(2, 10) },
     wakeCooldownUntil: 0,
     unlocked: false,
     unlockMode: '',
@@ -384,7 +451,6 @@
       masterGain.gain.value = 1;
       masterGain.connect(audioCtx.destination);
       on(audioCtx, 'statechange', onAudioCtxState);
-      audioCtx.onstatechange = onAudioCtxState;
     } catch (e3) { logErr('audio graph', e3); }
     return audioCtx;
   }
@@ -441,16 +507,37 @@
     }
   }
 
+  function configureAudioSession() {
+    // Feature-detected iOS 17+ WebKit Audio Session API: request play-and-record only while the mic is
+    // enabled (keeps capture consistent while Mateo speaks); otherwise restore automatic audio routing.
+    try {
+      if (typeof navigator === 'undefined' || !navigator.audioSession) return;
+      var want = (typeof settings !== 'undefined' && settings && settings.micEnabled) ? 'play-and-record' : 'auto';
+      if (navigator.audioSession.type !== want) {
+        navigator.audioSession.type = want;
+        diag('audio_session', { type: String(navigator.audioSession.type || '') }, false);
+      }
+    } catch (e) {}
+  }
+
   function onAudioCtxState() {
     if (!audioCtx) return;
+    diag('audio_ctx_state', { state: audioCtx.state, mode: State.voice.mode, session: State.sessionState, hidden: document.hidden }, false);
     if (audioCtx.state === 'running') {
       if (State.unlocked) {
         if (State.unlockMode === 'resume' || State.unlockMode === 'video') hideUnlockOverlay();
         syncVoiceRuntime();
       }
     } else if (State.unlocked && hasAuth() && (State.voice.mode === 'passive' || State.voice.mode === 'active' || isTurnActive() || State.playback.videoPlaying)) {
-      showUnlockOverlay('resume');
+      ensureAudioRunning();
       syncCaptureMode();
+      setTimeout(function () {
+        if (audioCtx && audioCtx.state !== 'running' && State.unlocked && hasAuth() && (State.voice.mode === 'passive' || State.voice.mode === 'active')) {
+          diag('audio_ctx_blocked', { state: audioCtx.state, mode: State.voice.mode, snapshot: diagSnapshot() }, true);
+          showUnlockOverlay('resume');
+        }
+      }, 650);
+      diag('audio_ctx_nonrunning', { state: audioCtx.state, mode: State.voice.mode }, true);
     }
     updateAll();
   }
@@ -484,6 +571,7 @@
   function onAudioUnlocked() {
     State.unlocked = true;
     hideUnlockOverlay();
+    configureAudioSession();
     ensureAudioContext();
     reconcileVoice('unlock');
     applyWakeLock();
@@ -718,6 +806,7 @@
       setAssistantCaption(State.personality.greeting);
     }
     writeSr('Verbunden mit Mateo.');
+    diag('ws_ready', { name: msg.name, wake: msg.wake, client: State.diag.session, platform: PLATFORM_NAME, standalone: IS_STANDALONE, ios: IS_IOS }, false);
     updateAll();
     if (State.token && !State.cookieAuth) syncSessionCookie();
     scheduleAssetPrefetch();
@@ -854,6 +943,8 @@
     if (msg.turn_id === undefined || msg.turn_id === null) return;
     var T = ensureTurn(msg.turn_id);
     T.received++;
+    if (State.voice.wakeGreetingTimer) { clearTimeout(State.voice.wakeGreetingTimer); State.voice.wakeGreetingTimer = 0; }
+    State.voice.wakeGreetingAt = 0;
     if (msg.emotion) applyEmotion(msg.emotion);
     if (msg.text) T.texts.push(String(msg.text));
     var kind = (msg.mode === 'server' && msg.video) ? 'video' : 'local';
@@ -1041,6 +1132,8 @@
     return audio / span;
   }
   function localStartDelay(T) {
+    // Wake greeting is a single cached chunk: start immediately (no 1 s dead zone for a follow-up question).
+    if (T && T.isWakeGreeting) return 0.10;
     // Pre-roll for complete Piper chunks absorbs the LLM/TTS cadence of the first following chunk so short
     // answers do not underrun at the second chunk; later chunks use rate-based pacing below.
     return T.localStreaming === false ? 1.0 : 0.06;
@@ -1251,6 +1344,8 @@
     touchVoiceActivity();
     if (!T.synthetic && T.id !== null && T.id !== undefined) sockSend({ type: 'playback_done', turn_id: T.id });
     State.sessionState = 'idle';
+    State.voice.lastFinishedTurnId = (T.id !== undefined && T.id !== null) ? T.id : State.voice.lastFinishedTurnId;
+    diag('playback_finished', { turn_id: T.id, hadAudio: !!(T.localChunksScheduled || T.texts.length), texts: T.texts.length }, false);
     onTurnFinished('turn_done');
     updateStageView();
   }
@@ -1261,6 +1356,7 @@
     T.done = true;
     if (T.expected == null) T.expected = 0;
     if (!T.synthetic) sockSend({ type: 'playback_done', turn_id: T.id });
+    State.voice.lastFinishedTurnId = (T.id !== undefined && T.id !== null) ? T.id : State.voice.lastFinishedTurnId;
     State.turn = null;
     if (rig) rig.clearTimelines();
     clearPreRoll();
@@ -1313,6 +1409,7 @@
   }
 
   function onInterrupted() {
+    State.voice.pendingWakeCommand = null;
     stopPlaybackLocal();
     State.sessionState = 'idle';
     afterInterruptSettled();
@@ -1326,7 +1423,8 @@
       State.wakeCooldownUntil = nowMs() + 1200;
       setTimeout(function () { syncCaptureMode(); updateAll(); }, 1260);
     }
-    syncCaptureMode();
+    State.sessionState = 'idle';
+    syncVoiceRuntime();
     updateAll();
   }
 
@@ -1359,6 +1457,8 @@
     State.sessionState = 'idle';
     clearPreRoll();
     touchVoiceActivity();
+    if (State.voice.wakeGreetingTimer) { clearTimeout(State.voice.wakeGreetingTimer); State.voice.wakeGreetingTimer = 0; }
+    State.voice.wakeGreetingAt = 0;
     setRigActivity(State.voice.mode === 'active' ? 'listening' : 'idle');
     if (State.voice.mode === 'active') {
       if (continuousListening()) {
@@ -1372,7 +1472,10 @@
       State.wakeCooldownUntil = nowMs() + 1200;   // 1,2 s Cooldown vor erneutem Passiv-Wake-Streaming
       setTimeout(function () { syncCaptureMode(); updateAll(); }, 1260);
     }
-    syncCaptureMode();
+    // Mikrofon nach jeder Antwort aktiv sicherstellen (nicht nur Modus setzen): iOS kann Track/Context verlieren.
+    syncVoiceRuntime();
+    diag('turn_finished', { reason: reason || '', mode: State.voice.mode, snapshot: diagSnapshot() }, false);
+    deliverPendingWakeCommand();
     updateStageView();
     updateAll();
   }
@@ -1661,6 +1764,7 @@
     if (name === 'NotFoundError' || name === 'DevicesNotFoundError') return { blocked: false, text: 'Kein Mikrofon gefunden. Bitte prüfe, ob ein Mikrofon angeschlossen ist.' };
     if (name === 'NotReadableError' || name === 'TrackStartError') return { blocked: false, text: 'Das Mikrofon wird gerade von einer anderen App verwendet.' };
     if (name === 'OverconstrainedError' || name === 'ConstraintNotSatisfiedError') return { blocked: false, text: 'Das Mikrofon unterstützt die benötigten Einstellungen nicht.' };
+    if (name === 'TimeoutError') return { blocked: false, text: 'Das Mikrofon hat nicht rechtzeitig geantwortet. Bitte tippe erneut auf das Mikrofon.' };
     if (name === 'unsupported' || msg === 'unsupported') return { blocked: false, text: 'Dieser Browser unterstützt keine Mikrofonaufnahme.' };
     return { blocked: false, text: 'Das Mikrofon konnte nicht gestartet werden. Bitte versuche es erneut.' };
   }
@@ -1703,6 +1807,15 @@
     return true;
   }
 
+  function micTrackStates() {
+    var m = State.mic;
+    try {
+      return m.stream && m.stream.getAudioTracks ? m.stream.getAudioTracks().map(function (t) {
+        return { readyState: t.readyState, enabled: t.enabled, muted: !!t.muted, label: String(t.label || '').slice(0, 40) };
+      }) : [];
+    } catch (e) { return []; }
+  }
+
   function attachCapture(stream) {
     var m = State.mic;
     var ctx = ensureAudioContext();
@@ -1717,27 +1830,42 @@
       sink.gain.value = 0;
       source.connect(proc);
       proc.connect(sink);
-      sink.connect(ctx.destination);
+      // Analyser muss (über den 0-dB-Sink) am Ausgang hängen: iOS/Safari liefert sonst keine Zeitbereichsdaten,
+      // obwohl das Mikrofon läuft – die VAD-Schleife blieb dann dauerhaft stumm.
       source.connect(analyser);
+      analyser.connect(sink);
+      sink.connect(ctx.destination);
       proc.onaudioprocess = onAudioProcess;
       try {
         var tracks = stream.getAudioTracks ? stream.getAudioTracks() : [];
         for (var ti = 0; ti < tracks.length; ti++) {
           tracks[ti].onended = function () {
             if (State.mic.stream !== stream) return;
+            diag('mic_track_ended', { tracks: micTrackStates(), mode: State.voice.mode }, true);
             releaseCapture();
-            if (voiceWantsCapture()) setTimeout(function () { if (voiceWantsCapture()) syncVoiceRuntime(); }, 300);
+            if (voiceWantsCapture()) setTimeout(function () { if (voiceWantsCapture()) syncVoiceRuntime(true); }, 300);
+          };
+          tracks[ti].onmute = function () {
+            if (State.mic.stream !== stream) return;
+            State.mic.mutedSince = nowMs();
+            diagThrottled('mic_track_muted', { tracks: micTrackStates(), mode: State.voice.mode }, 1500, true);
+          };
+          tracks[ti].onunmute = function () {
+            if (State.mic.stream !== stream) return;
+            State.mic.mutedSince = 0;
+            diag('mic_track_unmuted', { tracks: micTrackStates(), mode: State.voice.mode }, false);
           };
         }
       } catch (e) {}
       m.stream = stream; m.source = source; m.processor = proc; m.analyser = analyser; m.sink = sink;
       m.analyserBuf = new Uint8Array(analyser.fftSize);
       m.captureMode = 'idle';
-      m.level = 0; m.smoothLevel = 0;
+      m.level = 0; m.smoothLevel = 0; m.procRms = 0; m.procAt = 0; m.procCount = 0; m.stallSince = 0; m.mutedSince = 0; m.attachedAt = nowMs();
       startVadPolling();
       return true;
     } catch (e) {
       logErr('attach capture', e);
+      diag('capture_attach_error', { error: String(e && e.message || e) }, true);
       return false;
     }
   }
@@ -1746,45 +1874,94 @@
     var m = State.mic;
     var oldStream = m.stream;
     m.stream = null; // mark intentional release first so track.onended does not schedule recovery
+    m.acquiring = null;
+    m.acquireGen = (m.acquireGen || 0) + 1;
     stopVadPolling();
     if (State.rec) { State.rec = null; }
     if (m.processor) { try { m.processor.onaudioprocess = null; } catch (e) {} try { m.processor.disconnect(); } catch (e) {} }
     if (m.source) { try { m.source.disconnect(); } catch (e) {} }
     if (m.analyser) { try { m.analyser.disconnect(); } catch (e) {} }
     if (m.sink) { try { m.sink.disconnect(); } catch (e) {} }
-    if (oldStream) { try { oldStream.getTracks().forEach(function (t) { try { t.onended = null; t.stop(); } catch (e) {} }); } catch (e) {} }
+    if (oldStream) { try { oldStream.getTracks().forEach(function (t) { try { t.onended = null; t.onmute = null; t.onunmute = null; t.stop(); } catch (e) {} }); } catch (e) {} }
     m.source = null; m.processor = null; m.analyser = null; m.sink = null; m.analyserBuf = null;
     m.captureMode = 'idle'; m.level = 0; m.smoothLevel = 0;
+    m.procRms = 0; m.procAt = 0; m.procCount = 0; m.stallSince = 0; m.mutedSince = 0; m.attachedAt = 0;
     m.pre = []; m.preSamples = 0;
-    State.vad.speechSince = 0; State.vad.silenceSince = 0; State.vad.bargeSince = 0;
+    State.vad.speechSince = 0; State.vad.silenceSince = 0; State.vad.bargeSince = 0; State.vad.hist = [];
     updateAll();
   }
 
   function voiceWantsCapture() { return shouldHoldMic(); }
 
-  function requestCapture() {
+  function recoverCapture(reason) {
+    var m = State.mic;
+    if (!State.unlocked || document.hidden || settings.workMode || !settings.micEnabled) return;
+    if (!shouldHoldMic()) return;
+    if (m.acquiring) return;
+    if (State.rec) return;   // laufende Aufnahme nicht still verwerfen
+    var now = nowMs();
+    if (now - (m.lastRecoverAt || 0) < 3500) return;
+    m.lastRecoverAt = now;
+    diag('capture_recover', { reason: reason, snapshot: diagSnapshot() }, true);
+    if (audioCtx && audioCtx.state !== 'running') ensureAudioRunning();
+    releaseCapture();
+    setTimeout(function () {
+      if (shouldHoldMic() && !document.hidden && State.unlocked) requestCapture();
+    }, 180);
+  }
+
+  function requestCapture(force) {
     var m = State.mic;
     if (m.stream && m.processor) return Promise.resolve(true);
     if (m.acquiring) return m.acquiring;
+    if (!force && m.nextRetryAt && nowMs() < m.nextRetryAt) return Promise.resolve(false);
     if (!audioCtx) return Promise.resolve(false);
     if (!IS_SECURE) { onCaptureFailed({ name: 'SecurityError', message: 'insecure' }); return Promise.resolve(false); }
-    var p = getMicStream().then(function (stream) {
-      m.acquiring = null;
-      if (!voiceWantsCapture()) {
-        try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
-        return false;
-      }
-      var ok = attachCapture(stream);
-      if (!ok) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} onCaptureFailed(null); return false; }
-      m.granted = true; m.blocked = false; m.error = null;
-      syncVoiceRuntime();
-      sendWakeState('mic_ready');
-      updateAll();
-      return true;
-    }, function (err) {
-      m.acquiring = null;
-      onCaptureFailed(err);
-      return false;
+    configureAudioSession();
+    var myGen = m.acquireGen = (m.acquireGen || 0) + 1;
+    var p = new Promise(function (resolve) {
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        if (m.acquireGen === myGen) {
+          m.acquiring = null;
+          diag('capture_acquire_timeout', { snapshot: diagSnapshot() }, true);
+          onCaptureFailed({ name: 'TimeoutError', message: 'getUserMedia timeout' });
+        }
+        resolve(false);
+      }, 8000);
+      getMicStream().then(function (stream) {
+        clearTimeout(timer);
+        if (settled || m.acquireGen !== myGen) {
+          settled = true;
+          try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+          resolve(false);
+          return;
+        }
+        settled = true; m.acquiring = null;
+        if (!voiceWantsCapture()) {
+          try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+          resolve(false); return;
+        }
+        var ok = attachCapture(stream);
+        if (!ok) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} onCaptureFailed(null); resolve(false); return; }
+        m.granted = true; m.blocked = false; m.error = null; m.failCount = 0; m.nextRetryAt = 0;
+        diag('capture_attached', { tracks: micTrackStates(), ctx: audioCtx ? audioCtx.state : 'none', mode: State.voice.mode }, false);
+        syncVoiceRuntime();
+        sendWakeState('mic_ready');
+        updateAll();
+        resolve(true);
+      }, function (err) {
+        clearTimeout(timer);
+        if (settled) return;
+        settled = true;
+        if (m.acquireGen !== myGen) { resolve(false); return; }
+        m.acquiring = null;
+        diag('capture_acquire_failed', { error: String(err && err.name || err), message: String(err && err.message || '').slice(0, 120) }, true);
+        onCaptureFailed(err);
+        resolve(false);
+      });
     });
     m.acquiring = p;
     return p;
@@ -1792,10 +1969,13 @@
 
   function onCaptureFailed(err) {
     var info = micErrorInfo(err);
-    State.mic.error = info.text;
+    var m = State.mic;
+    m.failCount = Math.min(8, (m.failCount || 0) + 1);
+    m.nextRetryAt = nowMs() + Math.min(30000, 1500 * Math.pow(2, m.failCount - 1));
+    m.error = info.text;
     if (info.blocked) {
-      State.mic.blocked = true;
-      State.mic.persist = false;
+      m.blocked = true;
+      m.persist = false;
       if (State.rec) State.rec = null;
       if (State.voice.mode !== 'work') { State.voice.mode = 'off'; State.voice.activeDeadline = 0; sendWakeState('mic_blocked'); }
       if (settings.micEnabled) { settings.micEnabled = false; saveSettings(); }
@@ -1807,11 +1987,18 @@
     updateAll();
   }
 
-  function syncVoiceRuntime() {
+  function syncVoiceRuntime(forceCapture) {
     syncCaptureMode();
     if (!State.unlocked || document.hidden) return;
     if (shouldHoldMic()) {
-      if (!State.mic.stream && !State.mic.acquiring && audioCtx) requestCapture();
+      if (audioCtx && audioCtx.state !== 'running') {
+        ensureAudioRunning();
+        diagThrottled('audio_ctx_resume_attempt', { state: audioCtx.state, mode: State.voice.mode }, 2500, false);
+      }
+      if ((!State.mic.stream || !State.mic.processor) && !State.mic.acquiring && audioCtx) {
+        if (forceCapture) { State.mic.lastRecoverAt = 0; State.mic.nextRetryAt = 0; }
+        if (nowMs() >= (State.mic.nextRetryAt || 0)) requestCapture();
+      }
     } else if (State.mic.stream) {
       releaseCapture();
     }
@@ -1830,10 +2017,19 @@
     var m = State.mic;
     var input = ev && ev.inputBuffer ? ev.inputBuffer.getChannelData(0) : null;
     if (!input || !input.length) return;
+    var now = nowMs();
+    var sum = 0, cnt = 0;
+    for (var ri = 0; ri < input.length; ri += 8) { sum += input[ri] * input[ri]; cnt++; }
+    var rms = Math.sqrt(sum / Math.max(1, cnt));
+    m.procRms = rms;
+    m.procAt = now;
+    m.procCount = (m.procCount || 0) + 1;
+    m.stallSince = 0;
+    if (m.captureMode === 'wake' || m.captureMode === 'record') m.level = m.level * 0.55 + rms * 0.45;
     var mode = m.captureMode;
     // Rolling ~0.9 s pre-roll ONLY while truly idle and listening, so VAD-triggered recordings include
     // the word onset without ever prepending Mateo's own TTS echo to a follow-up question.
-    if (!State.rec && State.voice.mode === 'active' && State.sessionState === 'idle' && !isTurnActive() && !assistantAudible() && !State.transcribing && !(State.playback.endedAt && (nowMs() - State.playback.endedAt) < 170)) {
+    if (!State.rec && State.voice.mode === 'active' && State.sessionState === 'idle' && !isTurnActive() && !assistantAudible() && !State.transcribing && !(State.playback.endedAt && (now - State.playback.endedAt) < 170)) {
       var pre = m.pre || (m.pre = []);
       pre.push(new Float32Array(input));
       m.preSamples = (m.preSamples || 0) + input.length;
@@ -1846,20 +2042,12 @@
       if (!pcm.length) return;
       var b64 = int16ToBase64(pcm);
       if (!sockSend({ type: 'wake_audio', pcm: b64 })) return;
-      var sum = 0;
-      for (var i = 0; i < input.length; i += 8) sum += input[i] * input[i];
-      var rms = Math.sqrt(sum / Math.ceil(input.length / 8));
-      m.level = m.level * 0.55 + rms * 0.45;
       updateVoiceMeter();
     } else if (mode === 'record') {
       var rec = State.rec;
       if (!rec) return;
       rec.chunks.push(new Float32Array(input));
       rec.samples += input.length;
-      var s2 = 0;
-      for (var k = 0; k < input.length; k += 8) s2 += input[k] * input[k];
-      var rms2 = Math.sqrt(s2 / Math.ceil(input.length / 8));
-      m.level = m.level * 0.5 + rms2 * 0.5;
     }
   }
 
@@ -1927,8 +2115,13 @@
   function startRecording(kind, via) {
     if (State.rec || State.transcribing) return false;
     var m = State.mic;
-    if (!m.processor || !audioCtx) return false;
+    if (!m.processor || !audioCtx) {
+      diagThrottled('rec_start_failed', { kind: kind, via: via, snapshot: diagSnapshot() }, 1500, true);
+      if (shouldHoldMic() && !document.hidden) syncVoiceRuntime(true);
+      return false;
+    }
     ensureAudioRunning();
+    if (audioCtx.state !== 'running') { diagThrottled('rec_start_ctx', { state: audioCtx.state, kind: kind }, 1500, true); }
     var preChunks = [];
     var preSamples = 0;
     if (kind === 'auto' && m.pre && m.pre.length) {
@@ -1936,8 +2129,10 @@
       preSamples = m.preSamples || 0;
     }
     m.pre = []; m.preSamples = 0;
+    State.vad.peakRms = 0;
     State.rec = { kind: kind || 'ptt', via: via || 'button', startedAt: nowMs(), chunks: preChunks, samples: preSamples, sampleRate: audioCtx.sampleRate || 48000 };
     State.vad.speechSince = 0; State.vad.silenceSince = 0; State.vad.bargeSince = 0;
+    diag('rec_start', { kind: State.rec.kind, via: State.rec.via, preMs: Math.round(preSamples / (State.rec.sampleRate || 48000) * 1000), ctx: audioCtx.state, rms: Math.round((State.vad.lastProcRms || 0) * 10000) / 10000, analyserRms: Math.round((State.vad.lastAnalyserRms || 0) * 10000) / 10000, noiseFloor: Math.round(State.vad.noiseFloor * 10000) / 10000, threshold: Math.round(vadThreshold() * 10000) / 10000 }, false);
     resetTurnDeadline();
     touchVoiceActivity();
     syncCaptureMode();
@@ -1950,19 +2145,24 @@
     if (!rec) return;
     State.rec = null;
     var durMs = nowMs() - rec.startedAt;
-    var tooShort = durMs < 250 || rec.samples < Math.floor((rec.sampleRate || 48000) * 0.25);
+    var minMs = (rec.kind === 'auto' || rec.kind === 'barge') ? 150 : 250;
+    var tooShort = durMs < minMs || rec.samples < Math.floor((rec.sampleRate || 48000) * (minMs / 1000));
     var chunks = rec.chunks;
     var rate = rec.sampleRate || 48000;
+    diag('rec_stop', { kind: rec.kind, via: rec.via, durationMs: Math.round(durMs), samples: rec.samples, send: !!send, tooShort: tooShort }, false);
     syncCaptureMode();
     resetTurnDeadline();
     if (!send || tooShort) {
-      if (send && tooShort && durMs < 250) showToast('Zu kurz – bitte sprich etwas länger.');
+      if (send && tooShort) {
+        if (rec.kind === 'auto' || rec.kind === 'barge') transientStatus('Das war zu kurz – bitte sprich etwas länger.', 1800, true);
+        else if (durMs < 250) showToast('Zu kurz – bitte sprich etwas länger.');
+      }
       afterRecordingEnded();
       updateAll();
       return;
     }
     var blob = null;
-    try { blob = buildWavFromRecord(chunks, rate); } catch (e) { logErr('wav', e); }
+    try { blob = buildWavFromRecord(chunks, rate); } catch (e) { logErr('wav', e); diag('wav_build_error', { error: String(e) }, true); }
     afterRecordingEnded();
     if (blob) sendUtterance(blob);
     else updateAll();
@@ -1986,7 +2186,12 @@
 
   function sendUtterance(blob) {
     if (!hasAuth()) return;
-    if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo – bitte warte einen Moment.'); return; }
+    if (!wsOpen() || !State.ready) {
+      State.transcribing = false;
+      diag('asr_skipped_offline', { ws: State.ws, ready: State.ready }, true);
+      showToast('Keine Verbindung zu Mateo – bitte warte einen Moment.');
+      return;
+    }
     State.transcribing = true;
     touchVoiceActivity();
     updateAll();
@@ -1994,29 +2199,44 @@
     fd.append('audio', blob, 'audio.wav');
     var asrHint = asrLanguageHint();
     fd.append('language', asrHint);
+    var tReq = nowMs();
+    diag('asr_start', { bytes: blob.size || 0, language: asrHint, rec: State.rec ? State.rec.kind : null }, false);
     var ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var abortTimer = ac ? setTimeout(function () { try { ac.abort(); } catch (e) {} }, 25000) : 0;
     fetch('/api/transcribe', { method: 'POST', headers: authHeaders(), body: fd, signal: ac ? ac.signal : undefined, credentials: 'same-origin' })
       .then(function (res) {
         if (res.status === 401 || res.status === 403) { handleAuthFailure('Deine Sitzung ist abgelaufen. Bitte koppel das Gerät erneut.'); return null; }
-        if (!res.ok) throw new Error('http ' + res.status);
+        if (!res.ok) {
+          var err = new Error('http ' + res.status);
+          err.httpStatus = res.status;
+          throw err;
+        }
         return res.json();
       })
       .then(function (data) {
         if (!data) return;
         var text = String(data.text || '').trim();
-        if (!text) { transientStatus('Ich habe dich nicht verstanden.', 2200, true); return; }
+        if (!text) {
+          diag('asr_empty', { ms: Math.round(nowMs() - tReq), language: asrHint }, true);
+          transientStatus('Ich habe dich nicht verstanden – bitte noch einmal.', 2400, true);
+          return;
+        }
+        diag('asr_ok', { ms: Math.round(nowMs() - tReq), language: data.language || asrHint, detected: data.detected_language || '', chars: text.length }, true);
         sendUserText(text, 'voice');
       })
       .catch(function (err) {
         logErr('transcribe', err);
-        showToast('Sprache konnte nicht übertragen werden. Bitte versuche es noch einmal.');
+        var aborted = err && (err.name === 'AbortError' || /abort/i.test(String(err)));
+        diag('transcribe_error', { error: String(err && err.name || err), message: String(err && err.message || '').slice(0, 120), aborted: !!aborted, ms: Math.round(nowMs() - tReq), http: err && err.httpStatus || 0 }, true);
+        showToast(aborted ? 'Spracheingabe hat zu lange gedauert – bitte versuche es noch einmal.' : 'Sprache konnte nicht übertragen werden. Bitte versuche es noch einmal.', { ms: 4200 });
+        resetTurnDeadline();
       })
       .then(function () {
         if (abortTimer) { clearTimeout(abortTimer); abortTimer = 0; }
         State.transcribing = false;
         State.voice.lastActivityAt = nowMs();
         if (State.sessionState === 'idle') resetTurnDeadline();
+        if (State.voice.mode === 'active' || State.voice.mode === 'passive') syncVoiceRuntime();
         updateAll();
       });
   }
@@ -2037,12 +2257,33 @@
     return Math.sqrt(sum / n);
   }
 
-  function vadThreshold() { return Math.max(0.014, State.vad.noiseFloor * 2.6 + 0.004); }
+  function vadThreshold() { return clamp(Math.max(0.010, State.vad.noiseFloor * 2.0 + 0.0025), 0.010, 0.062); }
 
   function adaptNoiseFloor(rms) {
-    var nf = State.vad.noiseFloor;
-    if (rms < 0.085) nf += (rms - nf) * 0.04;
-    State.vad.noiseFloor = clamp(nf, 0.002, 0.045);
+    if (!isFinite(rms) || rms < 0) return;
+    var h = State.vad.hist || (State.vad.hist = []);
+    h.push(rms);
+    if (h.length > 80) h.shift();
+    if (h.length < 20) return;   // ~1 s Ambient-Sampling, dann 25%-Perzentil statt Mitziehen bei Sprache
+    var sorted = h.slice().sort(function (a, b) { return a - b; });
+    var floor = sorted[Math.floor(sorted.length * 0.25)];
+    State.vad.noiseFloor = clamp(Math.min(floor, 0.030), 0.002, 0.030);
+  }
+
+  function currentInputRms(now) {
+    var m = State.mic;
+    var pr = (m.procAt && (now - m.procAt) < 450) ? (m.procRms || 0) : 0;
+    var ar = 0;
+    try { ar = readAnalyserRms(); } catch (e) { ar = 0; }
+    State.vad.lastAnalyserRms = ar;
+    State.vad.lastProcRms = pr;
+    // Der ScriptProcessor-Pfad ist auf iOS Safari nachweislich aktiv (Wake-Streaming); der Analyser-Pfad kann
+    // dort trotz Mikrofon stumm bleiben. Beide Werte werden kombiniert, damit die VAD nie an einem Pfad hängt.
+    if (pr > 0 && ar > 0) { State.vad.rmsSource = 'proc+analyser'; return Math.max(pr, ar); }
+    if (pr > 0) { State.vad.rmsSource = 'proc'; return pr; }
+    if (ar > 0) { State.vad.rmsSource = 'analyser'; return ar; }
+    State.vad.rmsSource = (m.procAt ? 'proc' : 'analyser');
+    return 0;
   }
 
   function assistantAudible() {
@@ -2057,26 +2298,53 @@
     return State.sessionState !== 'idle' || isTurnActive() || State.playback.videoPlaying || State.transcribing;
   }
 
-  function vadListeningNow() {
+  function flagsListeningNow() {
     var windowOpen = State.voice.activeDeadline > nowMs() || assistantAudible() || sessionBusy();
     return State.voice.mode === 'active' && !!State.mic.processor && !!audioCtx && audioCtx.state === 'running' &&
       !document.hidden && wsOpen() && State.ready && State.unlocked && settings.micEnabled && !settings.workMode &&
       !State.rec && !State.transcribing && windowOpen;
   }
+  function vadListeningNow() { return flagsListeningNow(); }
 
   function vadTick() {
     var m = State.mic;
-    if (!m.analyser) return;
+    if (!m.analyser && !m.processor) return;
+    var now = nowMs();
+    State.vad.lastTickAt = now;
     if (!audioCtx || audioCtx.state !== 'running' || document.hidden) {
       State.vad.speechSince = 0; State.vad.silenceSince = 0; State.vad.bargeSince = 0;
+      if (audioCtx && audioCtx.state !== 'running' && !document.hidden && State.unlocked && (State.voice.mode === 'active' || State.voice.mode === 'passive')) {
+        ensureAudioRunning();
+        diagThrottled('audio_ctx_not_running', { ctx: audioCtx.state, mode: State.voice.mode, session: State.sessionState }, 2500, true);
+      }
       return;
     }
-    var rms = readAnalyserRms();
+    var rms = currentInputRms(now);
+    if (State.voice.mode === 'active' && !State.rec) State.vad.peakRms = Math.max(State.vad.peakRms || 0, rms);
     m.level = m.level * 0.55 + rms * 0.45;
     m.smoothLevel = m.smoothLevel * 0.7 + rms * 0.3;
     updateVoiceMeter();
-    var now = nowMs();
     var th = vadThreshold();
+
+    // Capture-Gesundheit: hängender Processor, stummgeschalteter oder beendeter Track (iOS Audio-Route/Unterbrechung)
+    if (State.voice.mode !== 'off' && State.voice.mode !== 'work' && State.unlocked && !document.hidden) {
+      if (m.processor && !State.rec && ((m.procAt && (now - m.procAt) > 1800) || (!m.procAt && m.attachedAt && (now - m.attachedAt) > 2200))) {
+        recoverCapture('processor_stalled');
+      }
+      if (m.stream && m.stream.getAudioTracks) {
+        var trs = m.stream.getAudioTracks();
+        var ended = false, muted = false;
+        for (var ti = 0; ti < trs.length; ti++) {
+          if (trs[ti].readyState === 'ended') ended = true;
+          if (trs[ti].muted) muted = true;
+        }
+        if (ended) recoverCapture('track_ended');
+        else if (muted) {
+          if (!m.mutedSince) m.mutedSince = now;
+          else if (now - m.mutedSince > 1500) recoverCapture('track_muted');
+        } else m.mutedSince = 0;
+      }
+    }
 
     // Aufnahme läuft (VAD-gesteuert): Stille-Erkennung + Maximaldauer
     if (State.rec) {
@@ -2085,8 +2353,8 @@
         if (rms < th * 0.72) {
           if (!State.vad.silenceSince) State.vad.silenceSince = now;
           else {
-            // Adaptive End-of-Speech: very quiet tail ends the turn faster, noisy rooms get more patience
-            var needMs = (rms < th * 0.45) ? 380 : 500;
+            // Adaptive End-of-Speech: klarer Ausklang beendet schneller; max. 460 ms + 85 ms Block + 50 ms Poll < 800 ms
+            var needMs = (rms < th * 0.45) ? 340 : 460;
             if (now - State.vad.silenceSince >= needMs) { stopRecording(true); }
           }
         } else {
@@ -2099,7 +2367,7 @@
 
     if (!vadListeningNow()) {
       State.vad.speechSince = 0; State.vad.bargeSince = 0;
-      if (!sessionBusy() && State.voice.mode !== 'passive') adaptNoiseFloor(rms);
+      if (State.voice.mode === 'active' && !sessionBusy() && !assistantAudible()) adaptNoiseFloor(rms);
       return;
     }
     if (assistantAudible()) {
@@ -2116,7 +2384,11 @@
       return;
     }
     State.vad.bargeSince = 0;
-    if (sessionBusy()) { State.vad.speechSince = 0; return; }
+    if (sessionBusy()) {
+      State.vad.speechSince = 0;
+      diagThrottled('vad_gated_busy', { session: State.sessionState, turn: isTurnActive(), transcribing: State.transcribing, rms: Math.round(rms * 10000) / 10000 }, 2000, false);
+      return;
+    }
     // Nachhall-Schutz: direkt nach dem Ende der Wiedergabe nicht sofort neu aufnehmen
     if (State.playback.endedAt && (now - State.playback.endedAt) < 170) { State.vad.speechSince = 0; return; }
     adaptNoiseFloor(rms);
@@ -2124,7 +2396,8 @@
       if (!State.vad.speechSince) State.vad.speechSince = now;
       else if (now - State.vad.speechSince >= 160) {
         State.vad.speechSince = 0;
-        startRecording('auto', 'vad');
+        var started = startRecording('auto', 'vad');
+        if (!started) diagThrottled('vad_record_failed', { snapshot: diagSnapshot() }, 1500, true);
       }
     } else {
       State.vad.speechSince = 0;
@@ -2133,6 +2406,7 @@
 
   function triggerBargeIn() {
     if (State.rec || State.transcribing) return;
+    State.voice.pendingWakeCommand = null;
     sockSend({ type: 'interrupt' });
     stopPlaybackLocal();
     State.sessionState = 'idle';
@@ -2179,7 +2453,9 @@
 
   function setVoiceMode(mode, reason) {
     if (State.voice.mode === mode) { syncVoiceRuntime(); updateAll(); return; }
+    diag('voice_mode', { from: State.voice.mode, to: mode, reason: reason || '' }, false);
     State.voice.mode = mode;
+    State.vad.hist = []; State.vad.speechSince = 0; State.vad.silenceSince = 0; State.vad.bargeSince = 0; State.vad.peakRms = 0;
     if (mode !== 'active') State.voice.activeDeadline = 0;
     syncVoiceRuntime();
     sendWakeState(reason || mode);
@@ -2264,24 +2540,52 @@
 
   function activeWindowTick() {
     var v = State.voice;
-    if (v.mode !== 'active' || !settings.micEnabled || settings.workMode) return;
-    if (!State.unlocked || document.hidden) return;
-    if (State.rec || State.transcribing || sessionBusy()) return;
-    if (v.activeDeadline <= 0 || nowMs() < v.activeDeadline) return;
+    if (v.mode !== 'active' && v.mode !== 'passive') return;
+    if (!settings.micEnabled || settings.workMode || !State.unlocked || document.hidden) return;
+    var m = State.mic;
+    var now = nowMs();
+    // Capture-/Audio-Gesundheit auch im Leerlauf überwachen (iOS Audio-Route/Unterbrechung, hängendes getUserMedia)
+    if (shouldHoldMic()) {
+      if (audioCtx && audioCtx.state !== 'running') {
+        ensureAudioRunning();
+        diagThrottled('audio_ctx_tick_resume', { state: audioCtx.state, mode: v.mode }, 2500, false);
+      } else if (audioCtx && (!m.stream || !m.processor) && !m.acquiring && now >= (m.nextRetryAt || 0)) {
+        diagThrottled('capture_missing_tick', { mode: v.mode, snapshot: diagSnapshot() }, 2500, true);
+        syncVoiceRuntime();
+      } else if (m.stream && m.stream.getAudioTracks) {
+        try {
+          var trs = m.stream.getAudioTracks(), ended = false, muted = false;
+          for (var i = 0; i < trs.length; i++) { if (trs[i].readyState === 'ended') ended = true; if (trs[i].muted) muted = true; }
+          if (ended) recoverCapture('track_ended_tick');
+          else if (muted) { if (!m.mutedSince) m.mutedSince = now; else if (now - m.mutedSince > 1500) recoverCapture('track_muted_tick'); }
+          else m.mutedSince = 0;
+        } catch (eTrack) {}
+      }
+    }
+    if (v.mode !== 'active' || State.rec || State.transcribing || sessionBusy()) return;
+    if (v.activeDeadline <= 0 || now < v.activeDeadline) return;
     // Hard safety: the follow-up window restarts after every activity; never time out right after a turn
-    var idleFor = nowMs() - (v.lastActivityAt || 0);
-    if (idleFor < activeWindowMs()) { v.activeDeadline = (v.lastActivityAt || nowMs()) + activeWindowMs(); return; }
+    var idleFor = now - (v.lastActivityAt || 0);
+    if (idleFor < activeWindowMs()) { v.activeDeadline = (v.lastActivityAt || now) + activeWindowMs(); return; }
+    var peakNow = State.vad.peakRms || 0;
+    var snap = diagSnapshot();
+    snap.peakRms = Math.round(peakNow * 10000) / 10000;
+    snap.histLen = State.vad.hist ? State.vad.hist.length : 0;
+    diag('listen_timeout', { summary: snap, wakeEligible: wakeEligible() }, true);
     if (!continuousListening()) {
       State.voice.mode = 'off'; State.voice.activeDeadline = 0;
       syncVoiceRuntime(); sendWakeState('active_timeout'); updateAll();
       return;
     }
     if (wakeEligible()) {
-      // Stille > active_window_s: freundlicher Hinweis, zurück in den Passivmodus (Wake-Streaming nach kurzem Cooldown)
+      // Stille > active_window_s: sichtbarer Hinweis + Diagnose, zurück in den Passivmodus
       State.voice.mode = 'passive';
       State.voice.activeDeadline = 0;
-      State.wakeCooldownUntil = nowMs() + 1200;
-      transientStatus('Ich bin dann mal still – sag einfach ' + wakeWordLabel() + '.', 3400, true);
+      State.voice.wakeTimerFiredAt = now;
+      State.wakeCooldownUntil = now + 1200;
+      State.vad.hist = []; State.vad.peakRms = 0;
+      transientStatus('Ich habe nichts gehört – sag ' + wakeWordLabel() + ' oder tippe auf das Mikrofon.', 4200, true);
+      showToast('Zuhören ohne Sprache beendet. Mikrofon: ' + (State.mic.processor ? 'bereit' : 'nicht bereit') + ', Spitzenpegel ' + (Math.round(peakNow * 10000) / 10000) + ', Schwelle ' + (Math.round(vadThreshold() * 10000) / 10000) + '.', { ms: 3800 });
       syncVoiceRuntime();
       sendWakeState('active_timeout');
       setTimeout(function () { syncCaptureMode(); updateAll(); }, 1260);
@@ -2289,14 +2593,30 @@
       return;
     }
     // Freisprechen ohne Wake: dauerhaft zuhören
-    State.voice.activeDeadline = nowMs() + activeWindowMs();
+    State.voice.activeDeadline = now + activeWindowMs();
+  }
+
+  function deliverPendingWakeCommand() {
+    var p = State.voice.pendingWakeCommand;
+    if (!p || !p.text) return;
+    if (State.sessionState !== 'idle' || State.turn || State.rec || State.transcribing) return;
+    if (p.turn_id !== undefined && p.turn_id !== null && State.voice.lastFinishedTurnId !== p.turn_id) return;
+    State.voice.pendingWakeCommand = null;
+    diag('wake_command_deliver', { chars: String(p.text).length, turn_id: p.turn_id }, true);
+    var txt = String(p.text);
+    setTimeout(function () {
+      if (State.voice.mode === 'active' && State.sessionState === 'idle' && !State.turn) sendUserText(txt, 'voice');
+    }, 80);
   }
 
   function onWakeDetected(msg) {
     if (State.voice.mode === 'work') return; // im Arbeitsmodus wird nicht passiv gestreamt
+    configureAudioSession();
     var wakeHeard = String((msg && (msg.heard || msg.word)) || '').toLowerCase();
     if (wakeHeard.indexOf('hola') >= 0) { State.asrLang = 'es'; State.asrLangUntil = nowMs() + 120000; }
     else if (wakeHeard) { State.asrLang = 'de'; State.asrLangUntil = 0; }
+    var wakeCmd = msg && msg.command_text ? String(msg.command_text).trim() : '';
+    diag('wake_detected', { word: msg && msg.word, heard: msg && msg.heard, turn_id: msg && msg.turn_id, greeting: msg && msg.greeting_text, commandChars: wakeCmd.length, snapshot: diagSnapshot() }, true);
     // Sofortige visuelle Reaktion
     triggerWakeAnimation();
     if (rig) rig.wakeReaction();
@@ -2304,13 +2624,35 @@
     stopPlaybackLocal();
     var T = ensureTurn(msg && msg.turn_id !== undefined ? msg.turn_id : null);
     // Falls ensureTurn wegen alter synthetic-ID einen neuen Turn anlegte, ist T der aktuelle
+    T.isWakeGreeting = true;
+    State.voice.wakeTurnId = (msg && msg.turn_id !== undefined) ? msg.turn_id : T.id;
+    State.voice.pendingWakeCommand = wakeCmd ? { text: wakeCmd, turn_id: State.voice.wakeTurnId } : null;
     State.sessionState = 'thinking';
     if (msg && msg.greeting_text) setAssistantCaption(String(msg.greeting_text));
     else if (State.personality.greeting && !State.captions.assistant) setAssistantCaption(State.personality.greeting);
     State.voice.mode = 'active';
     State.voice.lastActivityAt = nowMs();
     State.voice.activeDeadline = nowMs() + activeWindowMs();
+    State.voice.wakeGreetingAt = nowMs();
+    if (State.voice.wakeGreetingTimer) clearTimeout(State.voice.wakeGreetingTimer);
+    State.voice.wakeGreetingTimer = setTimeout(function () {
+      State.voice.wakeGreetingTimer = 0;
+      if (State.voice.mode === 'active' && State.sessionState !== 'idle' && State.turn && State.turn.active && State.turn.received === 0) {
+        diag('wake_greeting_timeout', { waitedMs: Math.round(nowMs() - State.voice.wakeGreetingAt), snapshot: diagSnapshot() }, true);
+        try { stopPlaybackLocal(); } catch (e) {}
+        State.turn = null; State.sessionState = 'idle';
+        State.voice.activeDeadline = nowMs() + activeWindowMs();
+        State.voice.lastActivityAt = nowMs();
+        State.voice.wakeGreetingAt = 0;
+        State.voice.lastFinishedTurnId = State.voice.wakeTurnId;
+        transientStatus('Begrüßung ausgeblieben – ich höre trotzdem zu.', 2800, true);
+        syncVoiceRuntime(true);
+        deliverPendingWakeCommand();
+        updateAll();
+      }
+    }, 8500);
     State.wakeCooldownUntil = 0;
+    State.vad.hist = []; State.vad.peakRms = 0; State.vad.speechSince = 0; State.vad.silenceSince = 0;
     setRigActivity('listening');
     syncVoiceRuntime();
     sendWakeState('wake_detected');
@@ -3140,6 +3482,7 @@
 
   function sendUserText(text, source, image) {
     text = String(text || '').trim();
+    State.voice.pendingWakeCommand = null;
     if (!text && !image) return false;
     if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo – bitte warte einen Moment.'); return false; }
     if (State.rec) stopRecording(false);
@@ -3213,6 +3556,11 @@
     if (mode === 'passive') return { text: 'Bereit · sag ' + wakeWordLabel(), tone: meter ? 'live' : 'warm', meter: meter };
     if (mode === 'active') {
       if (vadIdleListening()) return { text: 'Ich höre zu', tone: 'live', meter: true };
+      if (State.mic.acquiring) return { text: 'Mikrofon wird vorbereitet …', tone: 'warm', meter: false };
+      if (!audioCtx || audioCtx.state !== 'running') return { text: 'Ton pausiert – tippen zum Fortsetzen', tone: 'err', meter: false };
+      if (!State.mic.processor || !State.mic.stream) return { text: 'Mikrofon nicht bereit – tippen', tone: 'err', meter: false };
+      if (State.mic.mutedSince && nowMs() - State.mic.mutedSince > 800) return { text: 'Mikrofon stumm – tippen', tone: 'err', meter: false };
+      if (document.hidden) return { text: 'Pausiert', tone: 'idle', meter: false };
       return { text: 'Ich höre zu', tone: 'warm', meter: false };
     }
     if (!settings.micEnabled) return { text: 'Mikrofon aus', tone: 'off', meter: false };
@@ -3506,7 +3854,7 @@
   function acquireMicForPtt() {
     // Mikrofon für einen PTT-Vorgang holen (auch im Arbeitsmodus / bei ausgeschaltetem Mikro)
     State.mic.persist = true;
-    return requestCapture();
+    return requestCapture(true);
   }
 
   function beginPttWithInterrupt(interrupting) {
@@ -3558,19 +3906,19 @@
 
   function enableMicFlow(then) {
     var finish = function (ok) {
-      settings.micEnabled = true; State.mic.blocked = false; saveSettings();
+      settings.micEnabled = true; State.mic.blocked = false; State.mic.failCount = 0; State.mic.nextRetryAt = 0; saveSettings();
       if (!State.mic.persist) { /* Mikro bleibt für passive/aktive Modi erhalten */ }
       reconcileVoice('mic_on');
-      if (ok) requestCapture();
+      if (ok) requestCapture(true);
       updateAll();
       if (typeof then === 'function') then();
     };
     askPermission('mic').then(function (granted) {
       if (!granted) { settings.micEnabled = false; saveSettings(); renderSettings(); updateAll(); return; }
       // direkt im selben Tick (Gestenkontext) anfordern
-      settings.micEnabled = true; saveSettings();
+      settings.micEnabled = true; State.mic.failCount = 0; State.mic.nextRetryAt = 0; saveSettings();
       reconcileVoice('mic_on');
-      requestCapture().then(function (ok) { finish(ok); });
+      requestCapture(true).then(function (ok) { finish(ok); });
     });
   }
 
@@ -3633,7 +3981,7 @@
         State.wakeCooldownUntil = 0;
         if (!settings.micEnabled) { settings.micEnabled = true; saveSettings(); }
         reconcileVoice('work_off');
-        if (State.unlocked) requestCapture();
+        if (State.unlocked) requestCapture(true);
         updateAll(); renderSettings();
       }
       return;
@@ -4063,6 +4411,7 @@
 
   // Read-only diagnostics hook for automated UI tests (no mutation surface).
   try {
+    window.__mateoDiag = function () { return State.diag.events.slice(); };
     window.__mateoDebug = function () {
       return {
         voiceMode: State.voice.mode, activeDeadlineLeftMs: Math.round(State.voice.activeDeadline - nowMs()),
@@ -4074,7 +4423,8 @@
         rigPersp: rig ? rig.persp : null, rigBaseUrl: rig ? rig.baseUrl : null, rigSprites: rig && rig.sprites ? Object.keys(rig.sprites).length : 0, rigLoaded: !!(rig && rig.loaded), rigAtlasUrl: rig ? rig.atlasUrl : null,
         level: State.mic.level, unlocked: State.unlocked, hidden: document.hidden, bargeIn: settings.bargeIn, transcribing: State.transcribing,
         micReady: !!State.mic.processor, noiseFloor: State.vad.noiseFloor, wakeCooldownLeftMs: Math.round(State.wakeCooldownUntil - nowMs()),
-        micCtxState: audioCtx ? audioCtx.state : 'none', micMode: State.mic.captureMode, analyserRms: (function(){try{return readAnalyserRms();}catch(e){return -1;}})(), micTracks: State.mic.stream && State.mic.stream.getAudioTracks ? State.mic.stream.getAudioTracks().map(function(t){return t.readyState + ':' + t.enabled + ':' + t.muted;}) : null, micSmooth: State.mic.smoothLevel, wakeEnabled: !!State.wake.enabled, wakeAuto: !!settings.wakeAuto, handsFree: !!settings.handsFree
+        micCtxState: audioCtx ? audioCtx.state : 'none', micMode: State.mic.captureMode, analyserRms: (function(){try{return readAnalyserRms();}catch(e){return -1;}})(), micTracks: State.mic.stream && State.mic.stream.getAudioTracks ? State.mic.stream.getAudioTracks().map(function(t){return t.readyState + ':' + t.enabled + ':' + t.muted;}) : null, micSmooth: State.mic.smoothLevel, wakeEnabled: !!State.wake.enabled, wakeAuto: !!settings.wakeAuto, handsFree: !!settings.handsFree,
+        procRms: State.mic.procRms, procAgeMs: State.mic.procAt ? Math.round(nowMs() - State.mic.procAt) : null, procCount: State.mic.procCount || 0, threshold: Math.round(vadThreshold() * 10000) / 10000, rmsSource: State.vad.rmsSource || '', peakRms: State.vad.peakRms || 0, acquiring: !!State.mic.acquiring, diagLast: State.diag.events.slice(-30), pendingWakeCommand: !!(State.voice.pendingWakeCommand && State.voice.pendingWakeCommand.text), wakeGreetingActive: !!State.voice.wakeTurnId, attachedAgeMs: State.mic.attachedAt ? Math.round(nowMs() - State.mic.attachedAt) : null, audioSession: (typeof navigator !== 'undefined' && navigator.audioSession) ? String(navigator.audioSession.type || '') : 'none'
 
       };
     };

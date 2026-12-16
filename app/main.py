@@ -661,7 +661,7 @@ async def api_client_config(auth: dict = Depends(require_device_or_admin)):
     }
 
 
-async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", language: str = "auto") -> dict:
+async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", language: str = "auto", timeout: float = 20.0) -> dict:
     if not file_bytes:
         raise HTTPException(status_code=400, detail="Keine Audiodaten empfangen")
     if len(file_bytes) > 20_000_000:
@@ -688,8 +688,13 @@ async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", lan
             if r.returncode != 0 or not Path(tmp_out).exists():
                 raise HTTPException(status_code=400, detail="Audioformat konnte nicht gelesen werden: " + err.decode("utf-8", "ignore")[-200:])
         lang = "auto" if (language or "auto") in ("auto", "", "de-auto") else language
-        res = await asr_service.transcribe(tmp_out, language=lang)
+        t0 = time.perf_counter()
+        try:
+            res = await asr_service.transcribe(tmp_out, language=lang, timeout=timeout)
+        except asyncio.TimeoutError as exc:
+            raise RuntimeError("ASR timeout") from exc
         detected = res.get("language") or ("" if lang == "auto" else lang)
+        LOG.info("TRANSCRIBE ok lang=%s detected=%s bytes=%d elapsed=%.2fs wall=%.2fs text_len=%d", lang, detected, len(file_bytes), float(res.get("elapsed") or 0.0), time.perf_counter() - t0, len((res.get("text") or "").strip()))
         return {"text": (res.get("text") or "").strip(), "elapsed": res.get("elapsed"), "language": lang, "detected_language": detected}
     finally:
         for p in (tmp_in, tmp_out):
@@ -699,8 +704,18 @@ async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", lan
 
 @app.post("/api/transcribe")
 async def api_transcribe(auth: dict = Depends(require_device_or_admin), audio: UploadFile = File(...), language: str = Form("auto")):
+    t0 = time.perf_counter()
     data = await audio.read()
-    return await _transcribe_upload(data, audio.filename or "audio.wav", language)
+    try:
+        return await _transcribe_upload(data, audio.filename or "audio.wav", language, timeout=20.0)
+    except HTTPException as exc:
+        LOG.warning("TRANSCRIBE http_error lang=%s bytes=%d wall=%.2fs status=%s detail=%s", language, len(data), time.perf_counter() - t0, exc.status_code, str(exc.detail)[:160])
+        raise
+    except Exception as exc:
+        LOG.warning("TRANSCRIBE failed lang=%s bytes=%d wall=%.2fs error=%s", language, len(data), time.perf_counter() - t0, exc)
+        if "timeout" in str(exc).lower():
+            raise HTTPException(status_code=504, detail="Spracheingabe hat zu lange gedauert. Bitte versuche es noch einmal.")
+        raise HTTPException(status_code=503, detail="Spracherkennung ist gerade nicht verfügbar. Bitte versuche es noch einmal.")
 
 
 @app.get("/media/{path:path}")
@@ -765,6 +780,7 @@ async def admin_overview(request: Request, _: str = Depends(require_admin)):
             "online": bool(o), "state": o["state"] if o else "offline", "session_mode": o["mode"] if o else None,
             "private": bool(o.get("private")) if o else False, "wake_passive": bool(o.get("wake_passive")) if o else False,
             "wake_listening": bool(o.get("wake_listening")) if o else False, "connected_at": o["since"] if o else None,
+            "last_diag": (o.get("last_diag") or []) if o else [],
         })
     return {
         "name": cfg["personality"].get("name", "Mateo"),
@@ -1352,6 +1368,8 @@ async def websocket_endpoint(ws: WebSocket):
                     await session.on_wake_audio(pcm)
             elif mtype == "wake_state":
                 await session.on_wake_state(msg.get("passive"), msg.get("listening"), msg.get("reason"))
+            elif mtype == "client_diag":
+                await session.on_client_diag(str(msg.get("event") or ""), msg.get("data") if isinstance(msg.get("data"), dict) else {})
             elif mtype == "simulate_wake" and conn.role == "admin_test":
                 await session._trigger_wake(str(msg.get("word") or "Mateo"), heard="(simuliert)", simulated=True)
             elif mtype == "spanish_practice":
@@ -1367,7 +1385,7 @@ async def websocket_endpoint(ws: WebSocket):
     except WebSocketDisconnect:
         pass
     except Exception as exc:
-        LOG.debug("websocket error: %s", exc)
+        LOG.warning("websocket error device=%s: %s", conn.device_id if conn else "?", exc)
     finally:
         if conn is not None:
             session = conn.session

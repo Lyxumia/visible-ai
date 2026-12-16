@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import ctypes
 import json
 import os
 import re
@@ -40,6 +41,13 @@ import tempfile
 import time
 import urllib.request
 from pathlib import Path
+
+try:
+    import psutil
+except Exception:  # pragma: no cover - optional dependency (standard-library fallback below)
+    psutil = None
+
+SIGKILL = getattr(signal, "SIGKILL", signal.SIGTERM)  # Windows has no SIGKILL constant
 
 ROOT = Path(__file__).resolve().parent.parent
 TESTS = ROOT / "tests"
@@ -109,10 +117,60 @@ def _wait_health(
 
 
 def _pid_alive(pid: int) -> bool:
+    """Return True if `pid` refers to a live (non-zombie) process.
+
+    Never signals the target: on Unix a signal-0 probe is a no-op permission
+    check, but on Windows ``os.kill(pid, 0)`` is unreliable and can be harmful,
+    so the Windows path uses psutil or ``ctypes`` OpenProcess/GetExitCodeProcess
+    with ``PROCESS_QUERY_LIMITED_INFORMATION`` instead.
+    """
+    if pid is None:
+        return False
+    try:
+        pid = int(pid)
+    except (TypeError, ValueError):
+        return False
+    if pid <= 0:
+        return False
+    if psutil is not None:
+        try:
+            if not psutil.pid_exists(pid):
+                return False
+            return psutil.Process(pid).status() != psutil.STATUS_ZOMBIE
+        except psutil.NoSuchProcess:
+            return False
+        except Exception:
+            # Fall through to the platform-specific probe below.
+            pass
+    if os.name == "nt":
+        return _windows_pid_alive(pid)
     try:
         os.kill(pid, 0)
         return True
     except OSError:
+        return False
+
+
+def _windows_pid_alive(pid: int) -> bool:
+    """Best-effort Windows liveness check without signalling (ctypes fallback)."""
+    PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+    STILL_ACTIVE = 259
+    try:
+        kernel32 = ctypes.windll.kernel32
+    except Exception:
+        return False
+    try:
+        handle = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+        if not handle:
+            return False
+        try:
+            code = ctypes.c_ulong(0)
+            if not kernel32.GetExitCodeProcess(handle, ctypes.byref(code)):
+                return False
+            return code.value == STILL_ACTIVE
+        finally:
+            kernel32.CloseHandle(handle)
+    except Exception:
         return False
 
 
@@ -124,6 +182,30 @@ def _read_pid(pid_file: Path) -> int | None:
 
 
 def _process_command(pid: int) -> str:
+    """Return the process command line ('' if unavailable).
+
+    Prefers psutil; on Windows falls back to a PowerShell/CIM query and on Unix
+    to the historical ``ps eww`` call (which also embeds the environment).
+    """
+    if pid is None:
+        return ""
+    try:
+        pid = int(pid)
+    except (TypeError, ValueError):
+        return ""
+    if pid <= 0:
+        return ""
+    if psutil is not None:
+        try:
+            proc = psutil.Process(pid)
+            cmdline = proc.cmdline()
+            if cmdline:
+                return " ".join(cmdline)
+            return proc.name()
+        except Exception:
+            pass
+    if os.name == "nt":
+        return _windows_process_command(pid)
     try:
         result = subprocess.run(
             ["ps", "eww", "-p", str(pid), "-o", "command="],
@@ -136,16 +218,143 @@ def _process_command(pid: int) -> str:
         return ""
 
 
+def _windows_process_command(pid: int) -> str:
+    """Best-effort command line via PowerShell/CIM (no psutil on Windows)."""
+    script = (
+        "Get-CimInstance Win32_Process -Filter \"ProcessId = $args[0]\" "
+        "| Select-Object -ExpandProperty CommandLine"
+    )
+    try:
+        result = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", script, str(pid)],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return result.stdout.strip()
+    except Exception:
+        return ""
+
+
+def _process_cwd(pid: int) -> str | None:
+    """Working directory of `pid`, or None when unavailable (psutil only)."""
+    if psutil is None or pid is None:
+        return None
+    try:
+        return psutil.Process(pid).cwd()
+    except Exception:
+        return None
+
+
+def _process_env(pid: int) -> dict | None:
+    """Environment of `pid`, or None when it cannot be read (psutil only)."""
+    if psutil is None or pid is None:
+        return None
+    try:
+        return psutil.Process(pid).environ() or {}
+    except Exception:
+        return None
+
+
 def _is_our_server(pid: int, data: Path) -> bool:
-    """Never signal a stale/reused PID that is not our isolated app.main process."""
+    """Never signal a stale/reused PID that is not our isolated app.main process.
+
+    The isolated test server is launched with ``cwd=ROOT`` and
+    ``VISIBLE_DATA=<data>``. On Unix the no-psutil ``ps eww`` fallback embeds the
+    environment in the command line, so the marker appears there directly. On
+    Windows (and with psutil) the environment is not part of the command line,
+    so we require the process environment to be readable and to point exactly at
+    our isolated data directory. If it cannot be read we fail closed: a foreign
+    ``app.main`` (e.g. the production service) is never accepted.
+    """
+    if pid is None:
+        return False
+    try:
+        pid = int(pid)
+    except (TypeError, ValueError):
+        return False
     if pid <= 1:
         return False
     command = _process_command(pid)
-    return bool(command) and "app.main" in command and f"VISIBLE_DATA={data}" in command
+    if not command or "app.main" not in command:
+        return False
+    data_str = str(data)
+    if f"VISIBLE_DATA={data_str}" in command:
+        return True
+    env = _process_env(pid)
+    if env is None:
+        return False
+    env_data = env.get("VISIBLE_DATA")
+    if env_data is None:
+        return False
+    return env_data == data_str
+
+
+def _psutil_children(proc: "psutil.Process") -> list:
+    try:
+        return proc.children(recursive=True)
+    except Exception:
+        return []
+
+
+def _psutil_terminate_tree(proc: "psutil.Process") -> None:
+    """Gracefully stop the server and its worker/child processes (psutil)."""
+    children = _psutil_children(proc)
+    for child in children:
+        with contextlib.suppress(Exception):
+            child.terminate()
+    with contextlib.suppress(Exception):
+        proc.terminate()
+    try:
+        psutil.wait_procs([proc] + children, timeout=3)
+    except Exception:
+        pass
+
+
+def _psutil_kill_tree(proc: "psutil.Process") -> None:
+    """Force-kill the server and its worker/child processes (psutil)."""
+    children = _psutil_children(proc)
+    for child in children:
+        with contextlib.suppress(Exception):
+            child.kill()
+    with contextlib.suppress(Exception):
+        proc.kill()
+    try:
+        psutil.wait_procs([proc] + children, timeout=3)
+    except Exception:
+        pass
+
+
+def _windows_taskkill(pid: int, force: bool) -> None:
+    """Windows no-psutil fallback: kill the PID and its whole tree via taskkill."""
+    args = ["taskkill", "/PID", str(pid), "/T"]
+    if force:
+        args.append("/F")
+    with contextlib.suppress(Exception):
+        subprocess.run(args, capture_output=True, timeout=10)
 
 
 def _signal_pid(pid: int, sig: int) -> None:
-    """Prefer the process group we created, but never widen a stale PID."""
+    """Stop our server (SIGTERM) or force-kill it (SIGKILL), incl. children.
+
+    Prefers psutil so the entire process tree is stopped; on Windows without
+    psutil falls back to ``taskkill /PID <pid> /T [/F]`` and on Unix without
+    psutil keeps the historical process-group signal. Callers must have verified
+    the PID via ``_is_our_server`` first; this function never widens a stale PID.
+    """
+    if psutil is not None:
+        try:
+            proc = psutil.Process(pid)
+        except Exception:
+            return
+        if sig == SIGKILL:
+            _psutil_kill_tree(proc)
+        else:
+            _psutil_terminate_tree(proc)
+        return
+    if os.name == "nt":
+        _windows_taskkill(pid, force=(sig == SIGKILL))
+        return
     with contextlib.suppress(OSError):
         if os.getpgid(pid) == pid:
             os.killpg(pid, sig)
@@ -182,7 +391,12 @@ def _stop_server(pid_file: Path, data: Path) -> None:
                 pid_file.unlink()
             return
         time.sleep(0.25)
-    _signal_pid(pid, signal.SIGKILL)
+    # Re-verify before escalating to SIGKILL (guards against PID reuse while we waited).
+    if not _is_our_server(pid, data):
+        with contextlib.suppress(OSError):
+            pid_file.unlink()
+        return
+    _signal_pid(pid, SIGKILL)
     for _ in range(20):
         if not _pid_alive(pid):
             break
@@ -192,20 +406,27 @@ def _stop_server(pid_file: Path, data: Path) -> None:
 
 
 RESTART_HELPER = '''#!/usr/bin/env python3
-"""Restart the isolated acceptance server (generated by tests/run_acceptance.py)."""
+"""Restart the isolated acceptance server (generated by tests/run_acceptance.py).
+
+Reuses the launcher's own platform-safe process helpers
+(tests.run_acceptance) so the exact same safety checks apply on every
+platform: a PID is only ever signalled after it has been verified as this
+isolated test server (``app.main`` running against this data directory). The
+whole process tree (including workers) is stopped without ever touching the
+production service.
+"""
 import json, os, signal, ssl, subprocess, sys, time, urllib.request
 from pathlib import Path
 
 cfg = json.loads((Path(__file__).parent / "acceptance-launch.json").read_text(encoding="utf-8"))
 pid_file = Path(cfg["pid_file"])
+data = Path(cfg["data"])
+root = Path(cfg["cwd"])
 
-
-def alive(pid):
-    try:
-        os.kill(pid, 0)
-        return True
-    except OSError:
-        return False
+# Single source of truth: the launcher's process helpers (platform-safe).
+sys.path.insert(0, str(root))
+from tests.run_acceptance import _is_our_server, _pid_alive, _signal_pid  # noqa: E402
+SIGKILL = getattr(signal, "SIGKILL", signal.SIGTERM)
 
 
 def health_uptime():
@@ -226,55 +447,36 @@ def read_pid():
         return None
 
 
-def ours(pid):
-    if pid is None or pid <= 1:
-        return False
-    try:
-        out = subprocess.run(
-            ["ps", "eww", "-p", str(pid), "-o", "command="],
-            capture_output=True, text=True, timeout=3,
-        ).stdout
-    except Exception:
-        return False
-    return "app.main" in out and ("VISIBLE_DATA=" + cfg["data"]) in out
-
-
-def send(pid, sig):
-    try:
-        if os.getpgid(pid) == pid:
-            os.killpg(pid, sig)
-        else:
-            os.kill(pid, sig)
-    except OSError:
-        pass
-
-
 old = read_pid()
 if old is not None:
-    if not alive(old):
+    if not _pid_alive(old):
         # Stale PID file: remove it, but never signal an unrelated process.
         try:
             pid_file.unlink()
         except OSError:
             pass
-    elif not ours(old):
+    elif not _is_our_server(old, data):
         print("refusing to restart: PID is not this test server", file=sys.stderr)
         sys.exit(1)
     else:
-        send(old, signal.SIGTERM)
+        _signal_pid(old, signal.SIGTERM)
         for _ in range(40):
             if health_uptime() is None:
                 break
             time.sleep(0.25)
-        send(old, signal.SIGKILL)
+        if _pid_alive(old):
+            if not _is_our_server(old, data):
+                print("refusing to force-kill: PID is no longer this test server", file=sys.stderr)
+                sys.exit(1)
+            _signal_pid(old, SIGKILL)
 
 env = os.environ.copy()
-env["VISIBLE_DATA"] = cfg["data"]
+env["VISIBLE_DATA"] = str(data)
 env["PYTHONUNBUFFERED"] = "1"
 with open(cfg["log"], "ab", buffering=0) as log:
     proc = subprocess.Popen(
         cfg["cmd"],
-        cwd=cfg["cwd"],
+        cwd=str(root),
         env=env,
         stdout=log,
         stderr=subprocess.STDOUT,

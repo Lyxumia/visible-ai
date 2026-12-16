@@ -1,0 +1,351 @@
+{
+ "campaign": "Handsfree repair V5.3 (final code with review hardening)",
+ "date": "2026-12-16",
+ "browser_tests": {
+  "normal": {
+   "mode": "normal-analyser",
+   "rounds_requested": 10,
+   "rounds_ok": 10,
+   "wake_count": 1,
+   "user_text_sends": 10,
+   "listen_timeout_diags": 0,
+   "capture_recover_diags": 0,
+   "eos_to_rec_stop_ms": {
+    "n": 10,
+    "median": 505.0,
+    "max": 559
+   },
+   "rounds": [
+    {
+     "i": 1,
+     "ok": true,
+     "question": "Wie geht es dir?",
+     "gain": 0.95,
+     "asr_text": "Wie geht es dir?",
+     "user_text": "Wie geht es dir?",
+     "eos_to_rec_stop_ms": 502,
+     "rec_duration_ms": 1000,
+     "answer_chunks": 1,
+     "answer": "Gut, danke! Wie geht's dir heute?",
+     "delivered_diag": null
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "question": "Was hast du heute Schönes erlebt?",
+     "gain": 0.85,
+     "asr_text": "Was hast du heute schönes erlebt?",
+     "user_text": "Was hast du heute schönes erlebt?",
+     "eos_to_rec_stop_ms": 483,
+     "rec_duration_ms": 1649,
+     "answer_chunks": 3,
+     "answer": "Ich habe heute ein wunderbares Café-geschäft gesehen. Die Musik war super und die Leute waren so freundlich!",
+     "delivered_diag": null
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "question": "Was kochst du heute Abend?",
+     "gain": 0.75,
+     "asr_text": "Was kostet du heute Abend?",
+     "user_text": "Was kostet du heute Abend?",
+     "eos_to_rec_stop_ms": 551,
+     "rec_duration_ms": 1400,
+     "answer_chunks": 4,
+     "answer": "Heute Abend werde ich wahrscheinlich etwas essen das gut schmeckt. Vielleicht eine Tarte ouzo oder einen Salat mit frischen Früchten!",
+     "delivered_diag": null
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "question": "Was hilft dir gegen Stress?",
+     "gain": 0.2,
+     "asr_text": "Was hilft die Gegenstress?",
+     "user_text": "Was hilft die Gegenstress?",
+     "eos_to_rec_stop_ms": 418,
+     "rec_duration_ms": 1050,
+     "answer_chunks": 3,
+     "answer": "Die Gegenstress sind sehr wichtig sie helfen uns um vieles besser zu sein. Ich hoffe, du hast eine gute Idee für ein Geschenk heute!",
+     "delivered_diag": null
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "question": "Erzähl mir etwas Aufmunterndes.",
+     "gain": 0.85,
+     "asr_text": "Erzählen mir etwas Aufmuntendes.",
+     "user_text": "Erzählen mir etwas Aufmuntendes.",
+     "eos_to_rec_stop_ms": 477,
+     "rec_duration_ms": 1700,
+     "answer_chunks": 3,
+     "answer": "Ich habe heute einen schönen Tag gehabt und bin mit meinen Freunden im Park spazieren gegangen. Es war so frisch und schön draußen!",
+     "delivered_diag": null
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "question": "Was machst du gern am Wochenende?",
+     "gain": 0.7,
+     "asr_text": "Was machst du gern am Wochenende?",
+     "user_text": "Was machst du gern am Wochenende?",
+     "eos_to_rec_stop_ms": 467,
+     "rec_duration_ms": 1700,
+     "answer_chunks": 4,
+     "answer": "Am Wochenende lieben ich es mich in der Natur umzusehen. Ich fahre gerne mal mit den Hunden spazieren oder schwimme im Meer.",
+     "delivered_diag": null
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "question": "Guten Morgen, wie geht es dir?",
+     "gain": 0.8,
+     "asr_text": "Guten Morgen, wie geht es dir?",
+     "user_text": "Guten Morgen, wie geht es dir?",
+     "eos_to_rec_stop_ms": 508,
+     "rec_duration_ms": 1701,
+     "answer_chunks": 1,
+     "answer": "Guten Morgen! Wie geht's dir heute?",
+     "delivered_diag": null
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "question": "Was ist dein Lieblingsort?",
+     "gain": 0.65,
+     "asr_text": "Was ist dann lieb linksort?",
+     "user_text": "Was ist dann lieb linksort?",
+     "eos_to_rec_stop_ms": 518,
+     "rec_duration_ms": 1350,
+     "answer_chunks": 5,
+     "answer": "Lieb links ist eine schöne Art und Weise, sich mit anderen zu verbinden. Es bedeutet, dass du dich für jemanden oder etwas interessierst und gerne mit ihm zusammen bist.",
+     "delivered_diag": null
+    },
+    {
+     "i": 9,
+     "ok": true,
+     "question": "Kannst du mir einen Filmtipp geben?",
+     "gain": 0.9,
+     "asr_text": "Kannst du mir ein Film tebt geben?",
+     "user_text": "Kannst du mir ein Film tebt geben?",
+     "eos_to_rec_stop_ms": 559,
+     "rec_duration_ms": 1551,
+     "answer_chunks": 3,
+     "answer": "Natürlich! Ich empfehle dir \"Die Sonnenuhr\" von Michael Haneke er ist sehr interessant und fühlt sich an wie ein persönliches Gespräch.",
+     "delivered_diag": null
+    },
+    {
+     "i": 10,
+     "ok": true,
+     "question": "Danke, bis später!",
+     "gain": 0.9,
+     "asr_text": "Danke bis später.",
+     "user_text": "Danke bis später.",
+     "eos_to_rec_stop_ms": 536,
+     "rec_duration_ms": 1300,
+     "answer_chunks": 1,
+     "answer": "Gern geschehen! Bis zum nächsten Mal.",
+     "delivered_diag": null
+    }
+   ],
+   "page_errors": [
+    "console:An SSL certificate error occurred when fetching the script."
+   ],
+   "notes": "Browser Chromium/Edge with realistic Piper speech WAVs injected via synthetic MediaStream; NOT real iPhone acoustic/microphone/Tailscale acceptance."
+  },
+  "zero_analyser": {
+   "mode": "zero-analyser",
+   "rounds_requested": 10,
+   "rounds_ok": 10,
+   "wake_count": 1,
+   "user_text_sends": 10,
+   "listen_timeout_diags": 0,
+   "capture_recover_diags": 0,
+   "eos_to_rec_stop_ms": {
+    "n": 10,
+    "median": 491.0,
+    "max": 560
+   },
+   "rounds": [
+    {
+     "i": 1,
+     "ok": true,
+     "question": "Wie geht es dir?",
+     "gain": 0.95,
+     "asr_text": "Wie geht es dir?",
+     "user_text": "Wie geht es dir?",
+     "eos_to_rec_stop_ms": 514,
+     "rec_duration_ms": 1000,
+     "answer_chunks": 1,
+     "answer": "Guten Tag! Ich fühle mich gut.",
+     "delivered_diag": null
+    },
+    {
+     "i": 2,
+     "ok": true,
+     "question": "Was hast du heute Schönes erlebt?",
+     "gain": 0.85,
+     "asr_text": "Was hast du heute schönes erlebt?",
+     "user_text": "Was hast du heute schönes erlebt?",
+     "eos_to_rec_stop_ms": 458,
+     "rec_duration_ms": 1600,
+     "answer_chunks": 3,
+     "answer": "Heute habe ich ein tolles Café gebacken und mit Freunden gespielt. Es war sehr lustig!",
+     "delivered_diag": null
+    },
+    {
+     "i": 3,
+     "ok": true,
+     "question": "Was kochst du heute Abend?",
+     "gain": 0.75,
+     "asr_text": "Was kocht du heute Abend?",
+     "user_text": "Was kocht du heute Abend?",
+     "eos_to_rec_stop_ms": 560,
+     "rec_duration_ms": 1351,
+     "answer_chunks": 3,
+     "answer": "Ich kann leider nicht kochen aber ich bin gerne bei dir wenn du etwas zu essen möchtest!",
+     "delivered_diag": null
+    },
+    {
+     "i": 4,
+     "ok": true,
+     "question": "Was hilft dir gegen Stress?",
+     "gain": 0.2,
+     "asr_text": "Was hilft ihr gegen Stress?",
+     "user_text": "Was hilft ihr gegen Stress?",
+     "eos_to_rec_stop_ms": 423,
+     "rec_duration_ms": 1300,
+     "answer_chunks": 3,
+     "answer": "Wir können Stress durch Musik und Spaziergänge lindern. Ein bisschen Spaß macht auch das Leben schöner!",
+     "delivered_diag": null
+    },
+    {
+     "i": 5,
+     "ok": true,
+     "question": "Erzähl mir etwas Aufmunterndes.",
+     "gain": 0.85,
+     "asr_text": "Erzähl mir etwas aufmuntendes.",
+     "user_text": "Erzähl mir etwas aufmuntendes.",
+     "eos_to_rec_stop_ms": 471,
+     "rec_duration_ms": 1699,
+     "answer_chunks": 4,
+     "answer": "Heute habe ich mit Freunden einen netten Film gesehen und uns gegenseitig gefragt was wir am liebsten machen würden. Es war echt lustig!",
+     "delivered_diag": null
+    },
+    {
+     "i": 6,
+     "ok": true,
+     "question": "Was machst du gern am Wochenende?",
+     "gain": 0.7,
+     "asr_text": "Was machst du gern im Wochenende?",
+     "user_text": "Was machst du gern im Wochenende?",
+     "eos_to_rec_stop_ms": 511,
+     "rec_duration_ms": 1600,
+     "answer_chunks": 3,
+     "answer": "Ich liebe Spaziergänge und Musik. Das Wochenende ist für mich voller Freude und Aktivität!",
+     "delivered_diag": null
+    },
+    {
+     "i": 7,
+     "ok": true,
+     "question": "Guten Morgen, wie geht es dir?",
+     "gain": 0.8,
+     "asr_text": "Guten Morgen, wie geht es dir?",
+     "user_text": "Guten Morgen, wie geht es dir?",
+     "eos_to_rec_stop_ms": 559,
+     "rec_duration_ms": 1699,
+     "answer_chunks": 2,
+     "answer": "Guten Morgen! Ich fühle mich gut danke!",
+     "delivered_diag": null
+    },
+    {
+     "i": 8,
+     "ok": true,
+     "question": "Was ist dein Lieblingsort?",
+     "gain": 0.65,
+     "asr_text": "Was ist dann liebling soart?",
+     "user_text": "Was ist dann liebling soart?",
+     "eos_to_rec_stop_ms": 461,
+     "rec_duration_ms": 1250,
+     "answer_chunks": 3,
+     "answer": "Meine Lieblingskost ist ein leckeres Steak mit Kartoffeln und Suppe. Es macht mich sehr glücklich wenn ich das genieße!",
+     "delivered_diag": null
+    },
+    {
+     "i": 9,
+     "ok": true,
+     "question": "Kannst du mir einen Filmtipp geben?",
+     "gain": 0.9,
+     "asr_text": "Kannst du mir ein Filmtip geben?",
+     "user_text": "Kannst du mir ein Filmtip geben?",
+     "eos_to_rec_stop_ms": 470,
+     "rec_duration_ms": 1500,
+     "answer_chunks": 1,
+     "answer": "Natürlich! Ich empfehle dir \"Die 100\".",
+     "delivered_diag": null
+    },
+    {
+     "i": 10,
+     "ok": true,
+     "question": "Danke, bis später!",
+     "gain": 0.9,
+     "asr_text": "Danke, bis später.",
+     "user_text": "Danke, bis später.",
+     "eos_to_rec_stop_ms": 520,
+     "rec_duration_ms": 1100,
+     "answer_chunks": 1,
+     "answer": "Natürlich! Bis bald dann!",
+     "delivered_diag": null
+    }
+   ],
+   "page_errors": [
+    "console:An SSL certificate error occurred when fetching the script."
+   ],
+   "notes": "Browser Chromium/Edge with realistic Piper speech WAVs injected via synthetic MediaStream; NOT real iPhone acoustic/microphone/Tailscale acceptance."
+  },
+  "one_breath": {
+   "mode": "normal-analyser",
+   "rounds_requested": 1,
+   "rounds_ok": 1,
+   "wake_count": 1,
+   "user_text_sends": 1,
+   "listen_timeout_diags": 0,
+   "capture_recover_diags": 0,
+   "eos_to_rec_stop_ms": null,
+   "rounds": [
+    {
+     "i": 1,
+     "ok": true,
+     "question": "Hallo Mateo, wie geht es dir?",
+     "gain": null,
+     "asr_text": null,
+     "user_text": "wie geht es dir",
+     "eos_to_rec_stop_ms": null,
+     "rec_duration_ms": null,
+     "answer_chunks": 2,
+     "answer": "¡Buenos días! Schön, dass du da bist. Gut, danke! Wie dich?",
+     "delivered_diag": true
+    }
+   ],
+   "page_errors": [
+    "console:An SSL certificate error occurred when fetching the script."
+   ],
+   "notes": "Browser Chromium/Edge with realistic Piper speech WAVs injected via synthetic MediaStream; NOT real iPhone acoustic/microphone/Tailscale acceptance."
+  }
+ },
+ "client_cache_version": "v19 browser runs used identical app.js bytes as final v20 build; cache version bumped to v20 after review hotfix to avoid stale v19 SW cache",
+ "v20_one_breath_smoke": {
+  "mode": "normal-analyser",
+  "rounds_requested": 1,
+  "rounds_ok": 1,
+  "wake_count": 1,
+  "user_text_sends": 1,
+  "listen_timeout_diags": 0,
+  "delivered": true,
+  "user_text": "wie geht es dir",
+  "answer": "¡Buenos días! Schön, dass du da bist. Gut, danke! Wie kann ich dir heute helfen?",
+  "page_errors": [
+   "console:An SSL certificate error occurred when fetching the script."
+  ],
+  "notes": "Browser Chromium/Edge with realistic Piper speech WAVs injected via synthetic MediaStream; NOT real iPhone acoustic/microphone/Tailscale acceptance."
+ }
+}

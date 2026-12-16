@@ -171,6 +171,60 @@ def match_spoken_wake(text: str, words: list[str] | None = None) -> str | None:
     return next((w for w in configured_words if _norm(w).split()[-1] in NAME_VARIANTS), configured_words[0])
 
 
+def extract_command_after_wake(text: str, words: list[str] | None = None) -> str:
+    """Return the spoken remainder after a wake phrase ("Mateo, wie geht es dir?" -> "wie geht es dir").
+
+    Used so a question spoken in one breath with the wake word is not lost when wake verification triggers.
+    """
+    original = (text or "").strip()
+    if not original:
+        return ""
+    import re as _re
+    raw = _re.findall(r"[^\W_]+(?:['’\-][^\W_]+)?", original, _re.UNICODE)
+    if not raw:
+        return ""
+    norm_tokens = [_norm(t) for t in raw]
+    pairs = [(i, n) for i, n in enumerate(norm_tokens) if n]
+    if not pairs:
+        return ""
+    toks = [n for _, n in pairs]
+    configured = list(words or DEFAULT_WORDS)
+    end_norm_idx = None
+    # non-Mateo custom wake phrases first
+    custom = [w for w in configured if _norm(w) and _norm(w).split()[-1] not in NAME_VARIANTS]
+    for w in custom:
+        wt = _norm(w).split()
+        if not wt:
+            continue
+        for i in range(0, max(0, len(toks) - len(wt) + 1)):
+            if all(_fuzzy_token(toks[i + j], wt[j]) for j in range(len(wt))):
+                end_norm_idx = i + len(wt) - 1
+                break
+        if end_norm_idx is not None:
+            break
+    if end_norm_idx is None:
+        name_idx = None
+        for i, t in enumerate(toks[:5]):
+            if _looks_like_mateo(t):
+                name_idx = i
+                break
+        if name_idx is not None:
+            start = name_idx
+            prev = toks[name_idx - 1] if name_idx > 0 else ""
+            if prev in ("hola", "ola", "hey", "hallo", "hei", "hay"):
+                start = name_idx - 1
+            end_norm_idx = name_idx
+        else:
+            return ""
+    end_raw_idx = pairs[end_norm_idx][0]
+    rest = " ".join(raw[end_raw_idx + 1:]).strip(" ,.;:!?¡¿\t\n")
+    low = _norm(rest)
+    filler = {"", "bitte", "mal", "hi", "hey", "hallo", "huhu", "ok", "okay"}
+    if low in filler:
+        return ""
+    return rest[:400]
+
+
 # ---------------------------------------------------------------------------
 # Voice fingerprint (optional, lightweight similarity check – not biometric security)
 # ---------------------------------------------------------------------------

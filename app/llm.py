@@ -319,13 +319,18 @@ class LLMClient:
         if cfg.get("frequency_penalty") and not native_ollama:
             payload["frequency_penalty"] = float(cfg["frequency_penalty"])
         timeout = float(cfg.get("timeout", 90))
-        to = httpx.Timeout(connect=5.0, read=timeout, write=15.0, pool=5.0)
+        # If a provider/slot stalls, bound the wait for headers/first byte. Cold-start model/prompt load
+        # (before the first successful request) may legitimately take the configured timeout; afterwards a
+        # stalled request must surface as an error instead of hanging for minutes.
+        first_token_timeout = float(cfg.get("first_token_timeout", 45.0) or 45.0)
+        read_timeout = timeout if not self._seen_ok else min(timeout, max(15.0, first_token_timeout))
+        to = httpx.Timeout(connect=5.0, read=read_timeout, write=15.0, pool=5.0)
         await self._cancel_keep_warm()
         _t0 = time.perf_counter()
         _dbg = os.environ.get("VISIBLE_TIMING", "0").strip().lower() in ("1", "true", "on", "yes")
         if _dbg:
             import logging as _logging
-            _logging.getLogger("visible.llm").info("LLMDBG start msgs=%d total_chars=%d", len(messages), sum(len(str(m.get("content") or "")) for m in messages))
+            _logging.getLogger("visible.llm").info("LLMDBG start msgs=%d total_chars=%d read_timeout=%.0fs", len(messages), sum(len(str(m.get("content") or "")) for m in messages), read_timeout)
         self._inflight = getattr(self, "_inflight", 0) + 1
         try:
             async with httpx.AsyncClient(timeout=to) as client:
@@ -419,7 +424,11 @@ class LLMClient:
         except httpx.ConnectError as exc:
             raise LLMError(f"Kein lokales Sprachmodell erreichbar unter {base}.") from exc
         except httpx.ReadTimeout as exc:
+            log.warning("LLM read timeout after %.1fs model=%s base=%s", time.perf_counter() - _t0, cfg.get("model"), base)
             raise LLMError("Das Sprachmodell hat zu lange nicht geantwortet.") from exc
+        except httpx.ConnectTimeout as exc:
+            log.warning("LLM connect timeout after %.1fs base=%s", time.perf_counter() - _t0, base)
+            raise LLMError("Das lokale Sprachmodell ist nicht erreichbar.") from exc
         finally:
             self._inflight = max(0, getattr(self, "_inflight", 1) - 1)
             self._last_request_end = time.time()

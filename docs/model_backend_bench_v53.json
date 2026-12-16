@@ -1,0 +1,567 @@
+{
+ "campaign": "Mateo Windows/Celeron Modell- und Backend-Benchmark (V5.3 Handsfree-Nachtrag)",
+ "date": "2026-12-16",
+ "branch": "opencode/dev",
+ "base_commit": "9c59e8b",
+ "environment": {
+  "host": "Windows 11 Pro, Intel Celeron N5105 4C/4T (SSE4.2, kein AVX/AVX2), 16 GB RAM, Intel UHD Gen11 iGPU",
+  "llm_ollama": "Ollama 0.40.22, qwen2.5:1.5b-instruct-q8_0, kompakter Mateo-Systemprompt (1671 Zeichen, ~498 Tokens mit Chat-Template), num_ctx=2048, num_thread=4, num_batch=512, temp=0.35, top_p=0.85, top_k=30, repeat_penalty=1.12, max_tokens=120, keep_alive=30m",
+  "llm_llamacpp": "llama.cpp llama-server Build 12977 (Clang 22.1.8 x86_64), C:/Temp/gguf/qwen15-q8.gguf, -c 2048 -t 4 -b 512 -ub 512 -np 1 --temp 0.35 --top-p 0.85 --top-k 30 --repeat-penalty 1.12, geladene Backend-DLL ggml-cpu-sse42.dll",
+  "state": "Produktionsdienst lief im Leerlauf (keine aktive Anfrage) waehrend der Messung; ASR/Piper/Windows-Defender im Hintergrund aktiv. Ollama-Modell wurde fuer jeden Lauf frisch geladen und per Prewarm-Request (Systemprompt + Hallo) vorgewaermt; danach 4 gemessene Turns (3 DE, 1 ES) mit wachsendem Verlauf."
+ },
+ "method": {
+  "script": "tools/bench_windows_llm.py + tools/bench_windows_sampler.ps1 + tools/bench_windows_backend.ps1",
+  "timing": "TTFT = Zeit vom Request-Start bis zum ersten non-empty Content-Delta im Stream; Decode-tok/s = output_tokens / (wall_s - ttft_s); Output-Tokens aus Ollama eval_count bzw. llama.cpp usage/timings.",
+  "resources": "1-s-PowerShell-Sampler: CPU gesamt (Win32_PerfFormattedData_PerfOS_Processor _Total), freier RAM, WorkingSet der ollama/llama-Prozesse, Prozess-CPU-Zeit; CPU-Auslastung als positive Delta-Summe der Prozess-CPU-Zeit ueber aktive Intervalle / (4 Kerne * Intervall).",
+  "caveats": "Je Lauf eine Stichprobe (4 Turns); WMI-Sampler hatte unter Volllast einzelne Intervalle >10 s (ignoriert); Werte sind relative Vergleichsmessungen auf dem schwachen Celeron, kein Hardware-Limit-Beweis. Altwerte stammen aus vorherigen Nachtlaeufen und enthielten keine RAM/CPU-Probe; deshalb als Referenz gekennzeichnet."
+ },
+ "runs": {
+  "ollama_qwen25_15b_q8": {
+   "label": "Ollama native (qwen2.5:1.5b-instruct-q8_0)",
+   "backend": "ollama",
+   "model": "qwen2.5:1.5b-instruct-q8_0",
+   "system_prompt_chars": 1671,
+   "max_tokens": 120,
+   "prewarm": {
+    "wall_s": 44.912,
+    "ttft_ms": 37295.1,
+    "prompt_eval_count": 498,
+    "output_tokens": 40
+   },
+   "turns": [
+    {
+     "i": 1,
+     "lang": "de",
+     "prompt": "Wie geht es dir heute?",
+     "ttft_ms": 1229.9,
+     "wall_s": 9.876,
+     "output_tokens": 47,
+     "tok_s": 5.44,
+     "total_tok_s": 4.76,
+     "text": "Gut, danke! Wie geht's dir? Ich bin gerade in der Stadt spazieren gegangen und hab mich ein bisschen auf den See gesehen. Hast du auch etwas interessantes zu erzählen?",
+     "server": {
+      "prompt_eval_count": 503,
+      "eval_count": 47,
+      "prompt_eval_ms": 1191.3,
+      "eval_ms": 8646.1,
+      "total_ms": 9873.0,
+      "load_ms": 23.2,
+      "done_reason": "stop"
+     }
+    },
+    {
+     "i": 2,
+     "lang": "de",
+     "prompt": "Erzähl mir kurz, was du heute Schönes erlebt hast?",
+     "ttft_ms": 2744.0,
+     "wall_s": 13.894,
+     "output_tokens": 57,
+     "tok_s": 5.11,
+     "total_tok_s": 4.1,
+     "text": "Hm, das ist eine gute Frage! Ich bin gerade in der Stadt spaziert und hab mich mit einer schönen Frau getroffen. Wir haben ein bisschen geredet und sie hat mir etwas von ihrem Leben erzählt. Es war wirklich nett!",
+     "server": {
+      "prompt_eval_count": 574,
+      "eval_count": 57,
+      "prompt_eval_ms": 2692.3,
+      "eval_ms": 11166.7,
+      "total_ms": 13890.8,
+      "load_ms": 15.3,
+      "done_reason": "stop"
+     }
+    },
+    {
+     "i": 3,
+     "lang": "de",
+     "prompt": "Was kochst du heute Abend?",
+     "ttft_ms": 2218.3,
+     "wall_s": 9.871,
+     "output_tokens": 41,
+     "tok_s": 5.36,
+     "total_tok_s": 4.15,
+     "text": "Ich bin leider nicht in der Lage, zu kochen oder mit dem Kochen umzugehen. Ich stehe auf der anderen Seite des Bildschirms und kann nur dich antworten.",
+     "server": {
+      "prompt_eval_count": 649,
+      "eval_count": 41,
+      "prompt_eval_ms": 2182.4,
+      "eval_ms": 7652.7,
+      "total_ms": 9869.0,
+      "load_ms": 15.8,
+      "done_reason": "stop"
+     }
+    },
+    {
+     "i": 4,
+     "lang": "es",
+     "prompt": "¿Qué planes tienes para este fin de semana?",
+     "ttft_ms": 2401.5,
+     "wall_s": 13.392,
+     "output_tokens": 57,
+     "tok_s": 5.19,
+     "total_tok_s": 4.26,
+     "text": "Hasta ahora no he tenido mucho tiempo libre para planificar mis propios planes, pero si me permite, podría ayudarte a planificar un día en tu lugar. ¿Podrías decirme cuáles son tus intereses o lo que te gustaría hacer?",
+     "server": {
+      "prompt_eval_count": 709,
+      "eval_count": 57,
+      "prompt_eval_ms": 2361.6,
+      "eval_ms": 10989.8,
+      "total_ms": 13387.2,
+      "load_ms": 17.6,
+      "done_reason": "stop"
+     }
+    }
+   ],
+   "summary": {
+    "turns_ok": 4,
+    "turns_requested": 4,
+    "ttft_ms_median": 2309.9,
+    "ttft_ms_max": 2744.0,
+    "tok_s_median": 5.28
+   },
+   "resources": {
+    "samples": 39,
+    "duration_s": 92.13,
+    "cpu_total_median_pct": 100.0,
+    "cpu_total_p95_pct": 100.0,
+    "cpu_total_max_pct": 100.0,
+    "proc_ws_median_mb": 1782.9,
+    "proc_ws_max_mb": 1783.0,
+    "free_ram_min_mb": 11057.3,
+    "proc_cpu_seconds": 339.9,
+    "proc_active_interval_s": 92.13,
+    "proc_cpu_cores_avg": 3.69,
+    "proc_cpu_pct_of_4_cores": 92.2
+   },
+   "quality_de_es": "Gewaehlt: Deutsch ueberwiegend natuerlich und charakternah, Spanisch korrekt auf Spanisch; einzelne Grammatikfehler (z. B. \"auf den See gesehen\") bleiben."
+  },
+  "llamacpp_direct_qwen25_15b_q8": {
+   "label": "llama.cpp direct (ggml-cpu, qwen15-q8.gguf)",
+   "backend": "llamacpp",
+   "model": "qwen",
+   "system_prompt_chars": 1671,
+   "max_tokens": 120,
+   "prewarm": {
+    "wall_s": 42.999,
+    "ttft_ms": 34600.8,
+    "prompt_eval_count": 498,
+    "output_tokens": 47
+   },
+   "turns": [
+    {
+     "i": 1,
+     "lang": "de",
+     "prompt": "Wie geht es dir heute?",
+     "ttft_ms": 1211.1,
+     "wall_s": 7.884,
+     "output_tokens": 37,
+     "tok_s": 5.55,
+     "total_tok_s": 4.69,
+     "text": "Gut, danke! Wie geht's dir? Ich bin gerade in einem schönen Park spaziert und habe ein paar tolle Bilder gemacht. Was macht dich heute?",
+     "server": {
+      "prompt_eval_count": 503,
+      "eval_count": 37,
+      "prompt_eval_ms": 1205.8,
+      "eval_ms": 6672.3,
+      "done_reason": "stop",
+      "prompt_n": 11,
+      "prompt_ms": 1205.783,
+      "predicted_n": 37,
+      "predicted_ms": 6672.322
+     }
+    },
+    {
+     "i": 2,
+     "lang": "de",
+     "prompt": "Erzähl mir kurz, was du heute Schönes erlebt hast?",
+     "ttft_ms": 2629.5,
+     "wall_s": 12.107,
+     "output_tokens": 52,
+     "tok_s": 5.49,
+     "total_tok_s": 4.3,
+     "text": "Heute war es schön, die Sonne auf mich fiel und ich einen schönen Tag in einem ruhigen Café verbracht habe. Ich hab auch mal ein paar tolle Karten gemacht! Was macht dich denn heute so spannend?",
+     "server": {
+      "prompt_eval_count": 564,
+      "eval_count": 52,
+      "prompt_eval_ms": 2623.2,
+      "eval_ms": 9477.0,
+      "done_reason": "stop",
+      "prompt_n": 25,
+      "prompt_ms": 2623.197,
+      "predicted_n": 52,
+      "predicted_ms": 9476.983
+     }
+    },
+    {
+     "i": 3,
+     "lang": "de",
+     "prompt": "Was kochst du heute Abend?",
+     "ttft_ms": 2141.1,
+     "wall_s": 9.15,
+     "output_tokens": 38,
+     "tok_s": 5.42,
+     "total_tok_s": 4.15,
+     "text": "Heute Abend werde ich eine leckere Pasta mit Zucchini und Tomaten servieren, die ganz nach meinem Geschmack ist. Vielleicht kannst du mir dabei helfen!",
+     "server": {
+      "prompt_eval_count": 634,
+      "eval_count": 38,
+      "prompt_eval_ms": 2135.1,
+      "eval_ms": 7008.8,
+      "done_reason": "stop",
+      "prompt_n": 19,
+      "prompt_ms": 2135.05,
+      "predicted_n": 38,
+      "predicted_ms": 7008.806
+     }
+    },
+    {
+     "i": 4,
+     "lang": "es",
+     "prompt": "¿Qué planes tienes para este fin de semana?",
+     "ttft_ms": 2296.6,
+     "wall_s": 11.351,
+     "output_tokens": 48,
+     "tok_s": 5.3,
+     "total_tok_s": 4.23,
+     "text": "Este fin de semana tengo pensado ir a la playa y hacer un paseo por el parque. También planeo preparar una cena casera con algunos amigos. ¿Cuáles son tus planes para ese tiempo libre?",
+     "server": {
+      "prompt_eval_count": 691,
+      "eval_count": 48,
+      "prompt_eval_ms": 2290.3,
+      "eval_ms": 9053.8,
+      "done_reason": "stop",
+      "prompt_n": 20,
+      "prompt_ms": 2290.274,
+      "predicted_n": 48,
+      "predicted_ms": 9053.835
+     }
+    }
+   ],
+   "summary": {
+    "turns_ok": 4,
+    "turns_requested": 4,
+    "ttft_ms_median": 2218.8,
+    "ttft_ms_max": 2629.5,
+    "tok_s_median": 5.46
+   },
+   "resources": {
+    "samples": 47,
+    "duration_s": 71.41,
+    "cpu_total_median_pct": 100.0,
+    "cpu_total_p95_pct": 100.0,
+    "cpu_total_max_pct": 100.0,
+    "proc_ws_median_mb": 1802.1,
+    "proc_ws_max_mb": 1802.2,
+    "free_ram_min_mb": 11028.2,
+    "proc_cpu_seconds": 270.8,
+    "proc_active_interval_s": 71.41,
+    "proc_cpu_cores_avg": 3.79,
+    "proc_cpu_pct_of_4_cores": 94.8
+   },
+   "quality_de_es": "Gleiche Gewichte/Quantisierung wie Ollama; Deutsch/Spanisch qualitativ vergleichbar (gleiche Antwortstruktur, andere Stichprobe)."
+  },
+  "ollama_qwen35_08b_q8": {
+   "label": "Ollama native (qwen3.5:0.8b-q8_0)",
+   "backend": "ollama",
+   "model": "qwen3.5:0.8b-q8_0",
+   "system_prompt_chars": 1671,
+   "max_tokens": 120,
+   "prewarm": {
+    "wall_s": 20.336,
+    "ttft_ms": 17879.5,
+    "prompt_eval_count": 424,
+    "output_tokens": 27
+   },
+   "turns": [
+    {
+     "i": 1,
+     "lang": "de",
+     "prompt": "Wie geht es dir heute?",
+     "ttft_ms": 12940.2,
+     "wall_s": 17.044,
+     "output_tokens": 45,
+     "tok_s": 10.96,
+     "total_tok_s": 2.64,
+     "text": "Guten Tag! Wie geht’s in Spanien? Ich bin ja gerade im Urlaub am Meer – das macht mir viel Spaß mit dem Wasser. 😊 Was ist für dich heute noch wichtig, wenn du nicht weißt?",
+     "server": {
+      "prompt_eval_count": 429,
+      "eval_count": 45,
+      "prompt_eval_ms": 12907.6,
+      "eval_ms": 4106.4,
+      "total_ms": 17041.4,
+      "load_ms": 16.5,
+      "done_reason": "stop"
+     }
+    },
+    {
+     "i": 2,
+     "lang": "de",
+     "prompt": "Erzähl mir kurz, was du heute Schönes erlebt hast?",
+     "ttft_ms": 2553.9,
+     "wall_s": 6.371,
+     "output_tokens": 39,
+     "tok_s": 10.22,
+     "total_tok_s": 6.12,
+     "text": "Guten Tag! Heute war ich bei der Küste – das Meer hat mich zu einem neuen Gefühl gemacht. 😊 Was ist für dich heute noch wichtig, wenn du nicht weißt?",
+     "server": {
+      "prompt_eval_count": 498,
+      "eval_count": 39,
+      "prompt_eval_ms": 2511.0,
+      "eval_ms": 3816.3,
+      "total_ms": 6368.8,
+      "load_ms": 20.2,
+      "done_reason": "stop"
+     }
+    },
+    {
+     "i": 3,
+     "lang": "de",
+     "prompt": "Was kochst du heute Abend?",
+     "ttft_ms": 2731.4,
+     "wall_s": 7.864,
+     "output_tokens": 50,
+     "tok_s": 9.74,
+     "total_tok_s": 6.36,
+     "text": "Ich habe gerade beim Kochen mit den Zutaten am See gefüttert und die Brötchen so gut gekocht, dass sie direkt in das Wasser fließen. 😋 Was ist für dich heute noch wichtig, wenn du nicht weißt?",
+     "server": {
+      "prompt_eval_count": 554,
+      "eval_count": 50,
+      "prompt_eval_ms": 2693.5,
+      "eval_ms": 5132.1,
+      "total_ms": 7860.7,
+      "load_ms": 17.0,
+      "done_reason": "stop"
+     }
+    },
+    {
+     "i": 4,
+     "lang": "es",
+     "prompt": "¿Qué planes tienes para este fin de semana?",
+     "ttft_ms": 2911.8,
+     "wall_s": 7.781,
+     "output_tokens": 47,
+     "tok_s": 9.65,
+     "total_tok_s": 6.04,
+     "text": "Vielleicht ein paar Tage auf dem See und bei der Küche – es geht mir immer gut mit den Wörtern! 🌊🍳 😋 Was ist für dich heute noch wichtig, wenn du nicht weißt?",
+     "server": {
+      "prompt_eval_count": 623,
+      "eval_count": 47,
+      "prompt_eval_ms": 2872.9,
+      "eval_ms": 4869.0,
+      "total_ms": 7778.4,
+      "load_ms": 16.3,
+      "done_reason": "stop"
+     }
+    }
+   ],
+   "summary": {
+    "turns_ok": 4,
+    "turns_requested": 4,
+    "ttft_ms_median": 2821.6,
+    "ttft_ms_max": 12940.2,
+    "tok_s_median": 9.98
+   },
+   "resources": {
+    "samples": 25,
+    "duration_s": 58.49,
+    "cpu_total_median_pct": 100.0,
+    "cpu_total_p95_pct": 100.0,
+    "cpu_total_max_pct": 100.0,
+    "proc_ws_median_mb": 1184.3,
+    "proc_ws_max_mb": 1242.4,
+    "free_ram_min_mb": 11603.1,
+    "proc_cpu_seconds": 207.8,
+    "proc_active_interval_s": 58.49,
+    "proc_cpu_cores_avg": 3.55,
+    "proc_cpu_pct_of_4_cores": 88.8
+   },
+   "quality_de_es": "Nicht geeignet: Emojis in fast jeder Antwort, wirre Saetze/Inhalte (\"Zutaten am See gefuettert\", \"Brotchen fliessen ins Wasser\"), Spanisch nicht zuverlaessig beantwortet."
+  },
+  "ollama_qwen3_06b_q8": {
+   "label": "Ollama native (qwen3:0.6b-q8_0)",
+   "backend": "ollama",
+   "model": "qwen3:0.6b-q8_0",
+   "system_prompt_chars": 1671,
+   "max_tokens": 120,
+   "prewarm": {
+    "wall_s": 27.439,
+    "ttft_ms": 24860.7,
+    "prompt_eval_count": 506,
+    "output_tokens": 20
+   },
+   "turns": [
+    {
+     "i": 1,
+     "lang": "de",
+     "prompt": "Wie geht es dir heute?",
+     "ttft_ms": 1798.7,
+     "wall_s": 6.758,
+     "output_tokens": 37,
+     "tok_s": 7.46,
+     "total_tok_s": 5.48,
+     "text": "Guten Tag! Ich habe nur einen Spaziergang mit meinem Auto durch die Wälder gemacht – das war super! 😊 Wie findest du dein Tag so?",
+     "server": {
+      "prompt_eval_count": 511,
+      "eval_count": 37,
+      "prompt_eval_ms": 1736.0,
+      "eval_ms": 4958.3,
+      "total_ms": 6755.6,
+      "load_ms": 22.4,
+      "done_reason": "stop"
+     }
+    },
+    {
+     "i": 2,
+     "lang": "de",
+     "prompt": "Erzähl mir kurz, was du heute Schönes erlebt hast?",
+     "ttft_ms": 3801.4,
+     "wall_s": 10.085,
+     "output_tokens": 45,
+     "tok_s": 7.16,
+     "total_tok_s": 4.46,
+     "text": "Ich habe heute ein paar kleine Momente gemocht: einen Spaziergang durch die Wälder und eine kleine Reise am Meer. Das war sehr gut! 😊 Wie findest du dein Tag so?",
+     "server": {
+      "prompt_eval_count": 572,
+      "eval_count": 45,
+      "prompt_eval_ms": 3751.6,
+      "eval_ms": 6295.2,
+      "total_ms": 10081.8,
+      "load_ms": 17.1,
+      "done_reason": "stop"
+     }
+    },
+    {
+     "i": 3,
+     "lang": "de",
+     "prompt": "Was kochst du heute Abend?",
+     "ttft_ms": 3965.4,
+     "wall_s": 8.947,
+     "output_tokens": 35,
+     "tok_s": 7.03,
+     "total_tok_s": 3.91,
+     "text": "Ich esse heute abend ein köstliches Apéritório mit einem Kuchen und einer Mousse – es ist super. 😋 Wie findest du das?",
+     "server": {
+      "prompt_eval_count": 635,
+      "eval_count": 35,
+      "prompt_eval_ms": 3920.6,
+      "eval_ms": 4988.0,
+      "total_ms": 8945.7,
+      "load_ms": 17.9,
+      "done_reason": "stop"
+     }
+    },
+    {
+     "i": 4,
+     "lang": "es",
+     "prompt": "¿Qué planes tienes para este fin de semana?",
+     "ttft_ms": 3660.9,
+     "wall_s": 10.3,
+     "output_tokens": 40,
+     "tok_s": 6.02,
+     "total_tok_s": 3.88,
+     "text": "Ich plan gerade eine kleine Reise am Meer mit meinem Auto durch die Wälder, und ich habe noch einen Spaziergang in der Stadt. 😊 Wie findest du das?",
+     "server": {
+      "prompt_eval_count": 689,
+      "eval_count": 40,
+      "prompt_eval_ms": 3619.4,
+      "eval_ms": 6638.3,
+      "total_ms": 10297.0,
+      "load_ms": 19.5,
+      "done_reason": "stop"
+     }
+    }
+   ],
+   "summary": {
+    "turns_ok": 4,
+    "turns_requested": 4,
+    "ttft_ms_median": 3731.2,
+    "ttft_ms_max": 3965.4,
+    "tok_s_median": 7.1
+   },
+   "resources": {
+    "samples": 25,
+    "duration_s": 64.02,
+    "cpu_total_median_pct": 100.0,
+    "cpu_total_p95_pct": 100.0,
+    "cpu_total_max_pct": 100.0,
+    "proc_ws_median_mb": 1135.3,
+    "proc_ws_max_mb": 1242.4,
+    "free_ram_min_mb": 11604.1,
+    "proc_cpu_seconds": 174.0,
+    "proc_active_interval_s": 49.21,
+    "proc_cpu_cores_avg": 3.54,
+    "proc_cpu_pct_of_4_cores": 88.4
+   },
+   "quality_de_es": "Nicht geeignet: Emojis in jeder Antwort, falsche Fakten/Sprache (\"Apéritório\", spanische Frage auf Deutsch beantwortet), Grammatikfehler; trotz schneller Decode-Rate keine Qualitaetsoption."
+  }
+ },
+ "legacy_and_additional_models": {
+  "qwen25_15b_q4_K_M": {
+   "source": "C:/Temp/bench_q25q4.json (Nachtlauf 16.12.2026)",
+   "ttft_ms": 3960.7,
+   "tok_s": 3.89,
+   "output_tokens": 48,
+   "note": "Q4_K_M auf SSE4.2 deutlich langsamer als Q8_0 (Dequantisierung); Antwort \"Ich bin heute nicht aufgewacht, aber ich habe gestern morgen eine wunderbare Ferienwoche...\" qualitativ schwach. Keine RAM/CPU-Probe in diesem Altlauf."
+  },
+  "LFM2_700M_Q8_0": {
+   "source": "C:/Temp/bench_models2.json (Nachtlauf 16.12.2026)",
+   "ttft_ms": 3073.1,
+   "tok_s": 14.81,
+   "output_tokens": 48,
+   "note": "Schnelle Decode-Rate, aber Antwort weitschweifig/teilweise unnatuerlich; kein vollstaendiger DE/ES-Mehrrundentest, daher nicht als Produktionswechsel belegt."
+  },
+  "gemma3_1b_it_q8_0": {
+   "source": "C:/Temp/bench_fast.out + docs/WINDOWS_SERVER.md 5.1",
+   "prefill_ms": 3731.3,
+   "tok_s": 8.33,
+   "note": "Schnell, antwortet aber ueberwiegend Spanisch bzw. mit fremdsprachigen Einlagen; Qualitaet fuer deutschen Companion schwach."
+  },
+  "llama3_2_1b_instruct_q8_0": {
+   "source": "C:/Temp/bench_fast.out + docs/WINDOWS_SERVER.md 5.1",
+   "prefill_ms": 1590.0,
+   "tok_s": 7.04,
+   "note": "Antwortet teils spanisch/erfindet Inhalte (\"Kanne Wein ... Alpen\"); Qualitaet schwach."
+  },
+  "qwen25_3b_instruct_q4_K_M": {
+   "source": "C:/Temp/bench_llm.out (Nachtlauf 16.12.2026)",
+   "prefill_ms": 8004.2,
+   "tok_s": 2.06,
+   "note": "Zu langsam auf N5105 (Prefill 8 s, Decode 2,1 tok/s)."
+  }
+ },
+ "hardware_backends": {
+  "ollama_cpu_sse42": {
+   "status": "Produktion / gewaehlt",
+   "evidence": "tools/bench_windows_backend.ps1 + docs/model_backend_bench_v53.json: Ollama 0.40.22 native /api/chat auf CPU (Ollama nutzt llama.cpp ggml-cpu-sse42).",
+   "metrics": {
+    "ttft_ms_median": 2309.9,
+    "tok_s_median": 5.28,
+    "ws_median_mb": 1782.9,
+    "cpu_pct_of_4_cores": 92.2
+   }
+  },
+  "llamacpp_direct_sse42": {
+   "status": "getestet, nicht integriert",
+   "evidence": "llama-server Build 12977, Modell C:/Temp/gguf/qwen15-q8.gguf (Groesse identisch zum Ollama-Blob sha256-144ea..., 1.646.573.056 Bytes), geladene Module u. a. ggml-cpu-sse42.dll, libomp.dll.",
+   "metrics": {
+    "ttft_ms_median": 2218.8,
+    "tok_s_median": 5.46,
+    "ws_median_mb": 1802.1,
+    "cpu_pct_of_4_cores": 94.8
+   },
+   "delta_vs_ollama": "TTFT -91,1 ms (-3,9 %), Decode +3,4 %, WS +19,2 MB; kein relevanter Vorteil fuer doppelten Stack."
+  },
+  "intel_igpu_vulkan": {
+   "status": "verworfen (frueher auf demselben Host gemessen)",
+   "evidence": "docs/WINDOWS_SERVER.md Abschnitt 5.1 (OLLAMA_IGPU_ENABLE=1): gemma3:1b ca. 1,2 tok/s Prefill / 3,1 tok/s Decode, deutlich langsamer als CPU."
+  },
+  "openvino_2026_5_1": {
+   "status": "verworfen (frueher auf demselben Host gemessen)",
+   "evidence": "docs/WINDOWS_SERVER.md Abschnitt 5.1: Qwen2.5-1.5B-Instruct-int4-ov; CPU-Plugin scheitert an brgemm/PagedAttention auf Tremont, GPU-Plugin 688+40 Tokens in 30,8 s (~30 tok/s Prefill, ~5 tok/s Decode), Antwort auf Englisch, kein Decode-Vorteil; kein Stack integriert."
+  }
+ },
+ "decision": {
+  "llm": "qwen2.5:1.5b-instruct-q8_0 ueber Ollama (unveraendert)",
+  "backend": "Ollama 0.40.22 CPU/ggml-cpu-sse42 (unveraendert)",
+  "reason": "Beste belegte Kombination aus deutscher/spanischer Qualitaet und Latenz; llama.cpp direkt bringt nur ~4 % TTFT/3 % Decode und wuerde einen zweiten Stack/Lifecycle erfordern; iGPU-Vulkan und OpenVINO sind langsamer bzw. nicht integrierbar; kleinere Modelle (qwen3.5 0.8b, qwen3 0.6b, gemma3 1b, llama3.2 1b) sind schneller, aber qualitativ klar ungeeignet (Emojis, wirre Saetze, falsche Sprache).",
+  "config_change": "keine"
+ }
+}

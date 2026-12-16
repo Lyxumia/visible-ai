@@ -136,6 +136,10 @@ Frage (ca. 40 Ausgabe-Tokens). Q4_K_M ist auf SSE4.2 deutlich langsamer als Q8_0
   Tremont), GPU-Plugin liefert 688+40 Tokens in 30,8 s (~30 tok/s Prefill, ~5 tok/s Decode), antwortete auf
   Englisch und bringt gegenüber Ollama + Prefix-Cache keinen Decode-Vorteil. Kein neuer Stack integriert.
 
+**Nachtrag V5.3 (16.12.2026, reproduzierbare Backend-/Modellrunde auf demselben Host):**
+- **Ollama (CPU, ggml-cpu-sse42) vs. llama.cpp direkt (Build 12977, geladene `ggml-cpu-sse42.dll`, identischem `qwen2.5:1.5b-instruct-q8_0`-GGUF):** bei identischem 1671-Zeichen-Prompt und 4 DE/ES-Turns (3 DE, 1 ES) Median-TTFT **2.310 ms vs. 2.219 ms**, Decode **5,28 vs. 5,46 tok/s**, WorkingSet **1.783 vs. 1.802 MB**, CPU **92 % vs. 95 %** der 4 Kerne. Der direkte llama.cpp-Pfad ist nur ~4 % schneller und bleibt wegen des doppelten Stacks nicht integriert.
+- **Weitere kleine Modelle mit derselben Methodik:** `qwen3.5:0.8b-q8_0` (Median-TTFT 2,82 s, ~10 tok/s, WorkingSet ~1,18 GB) und `qwen3:0.6b-q8_0` (Median-TTFT 3,73 s, ~7,1 tok/s, ~1,14 GB) sind zwar teils schneller im Decode, liefern aber Emojis, wirre Sätze und falsche Sprache; `qwen2.5:1.5b-q4_K_M` ist auf SSE4.2 mit 3,96 s TTFT / 3,89 tok/s sogar langsamer als Q8_0. **Entscheidung unverändert:** `qwen2.5:1.5b-instruct-q8_0` über Ollama/CPU-SSE4.2. Vollständige Rohwerte/Antworten: `docs/model_backend_bench_v53.json`, Skripte `tools/bench_windows_llm.py`, `tools/bench_windows_sampler.ps1`, `tools/bench_windows_backend.ps1`.
+
 **Umgesetzte Latenzmaßnahmen für den CPU-Betrieb:**
 1. Statischer Systemprompt byte-identisch, volatiler Kontext nur in der letzten User-Nachricht (war bereits so);
    `build_static_system_prompt()` herausgelöst.

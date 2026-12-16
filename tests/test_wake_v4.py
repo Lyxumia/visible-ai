@@ -45,6 +45,14 @@ class WakeMatcherTests(unittest.TestCase):
         self.assertEqual(wake.match_spoken_wake("Computer, wie spät ist es?", ["Computer"]), "Computer")
         self.assertIsNone(wake.match_spoken_wake("Wie spät ist es?", ["Computer"]))
 
+    def test_extract_command_after_wake_keeps_one_breath_question(self):
+        self.assertEqual(wake.extract_command_after_wake("Mateo, wie geht es dir?", WORDS), "wie geht es dir")
+        self.assertEqual(wake.extract_command_after_wake("Hey Mateo, was kochst du heute?", WORDS), "was kochst du heute")
+        self.assertEqual(wake.extract_command_after_wake("Hola Mateo, ¿qué tal tu día?", WORDS), "qué tal tu día")
+        self.assertEqual(wake.extract_command_after_wake("Mateo.", WORDS), "")
+        self.assertEqual(wake.extract_command_after_wake("Mateo, bitte.", WORDS), "")
+        self.assertEqual(wake.extract_command_after_wake("Guten Morgen, wie spät ist es?", WORDS), "")
+
     def test_name_must_be_near_start(self):
         long_prefix = "Ich habe gestern mit einem Freund über viele Dinge geredet und dann sagte er etwas über Mateo"
         self.assertIsNone(wake.match_spoken_wake(long_prefix, WORDS))

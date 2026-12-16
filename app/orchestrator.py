@@ -299,6 +299,7 @@ class Manager:
                 "since": c.connected_at, "profile": c.profile,
                 "private": bool(c.session.private_mode) if c.session else False,
                 "wake_passive": bool((c.caps or {}).get("wake_passive")), "wake_listening": bool((c.caps or {}).get("wake_listening")),
+                "last_diag": (c.session.client_diag[-3:] if c.session is not None else []),
             }
             for c in self.connections.values() if c.role == "device"
         ]
@@ -325,8 +326,9 @@ class Session:
         self.private_mode = False
         self.private_history: list[dict] = []
         self.wake_stream = None
-        self._wake_pending: dict | None = None
+        self._wake_queue: list[dict] = []
         self._wake_task: asyncio.Task | None = None
+        self.client_diag: list[dict] = []
         self._hist_anchor_id = 0
         self._hist_conv_id = ""
         try:
@@ -449,9 +451,15 @@ class Session:
             return
         if not candidate:
             return
+        # Partial candidates fire while the user is still speaking; triggering there loses the
+        # rest of the sentence ("Mateo, wie geht es dir?"). Only final VAD segments are queued.
+        if not candidate.get("final"):
+            return
         log.info("wake candidate dur=%.2fs final=%s", candidate.get("duration", 0), candidate.get("final"))
         candidate["t"] = time.time()
-        self._wake_pending = candidate
+        self._wake_queue.append(candidate)
+        if len(self._wake_queue) > 4:
+            self._wake_queue = self._wake_queue[-4:]
         if self._wake_task is None or self._wake_task.done():
             self._wake_task = asyncio.create_task(self._drain_wake_candidates())
 
@@ -460,7 +468,7 @@ class Session:
         os.close(fd)
         try:
             await asyncio.to_thread(sf.write, path, audio.astype(np.float32), 16000, subtype="PCM_16")
-            res = await asr_service.transcribe(path, language="de", prompt=None, timeout=25.0)
+            res = await asr_service.transcribe(path, language="de", prompt=None, timeout=18.0)
             return str(res.get("text") or "").strip()
         finally:
             with contextlib.suppress(OSError):
@@ -469,16 +477,15 @@ class Session:
     async def _drain_wake_candidates(self) -> None:
         """Verify VAD-segmented wake candidates with local Whisper (serialized through the ASR worker)."""
         try:
-            while self._wake_pending is not None:
+            while self._wake_queue:
                 if self.state != "idle" or (self.task is not None and not self.task.done()):
-                    self._wake_pending = None
+                    self._wake_queue.clear()
                     return
                 cfg = config.load_config().get("wake", {})
                 if not cfg.get("enabled", True) or time.time() < self.wake_cooldown_until:
-                    self._wake_pending = None
+                    self._wake_queue.clear()
                     return
-                cand = self._wake_pending
-                self._wake_pending = None
+                cand = self._wake_queue.pop(0)
                 audio = cand.get("audio")
                 if audio is None or len(audio) < 3200:
                     continue
@@ -491,27 +498,28 @@ class Session:
                     log.warning("wake verification failed: %s", exc)
                     continue
                 took_ms = round((time.perf_counter() - t0) * 1000)
-                log.info("wake check heard=%r ms=%s", text, took_ms)
+                log.info("wake check device=%s heard=%r ms=%s cand_dur=%.2fs", self.conn.device_id, text, took_ms, float(cand.get("duration", 0.0) or 0.0))
                 word = wake.match_spoken_wake(text, cfg.get("words") or wake.DEFAULT_WORDS)
                 if not word:
                     await self.manager.broadcast_admins({"type": "wake_candidate", "device_id": self.conn.device_id, "heard": text, "word": None, "ms": took_ms, "final": bool(cand.get("final"))})
                     continue
                 if self.state != "idle" or (self.task is not None and not self.task.done()):
+                    self._wake_queue.clear()
                     return
                 if self.wake_stream is not None:
                     try:
                         self.wake_stream.reset_text()
                     except Exception:
                         pass
-                self._wake_pending = None
+                self._wake_queue.clear()
                 check = wake.verify_speaker(self.wake_stream, cfg, audio=audio)
-                await self.manager.broadcast_admins({"type": "wake_candidate", "device_id": self.conn.device_id, "heard": text, "word": word, "speaker": check, "ms": took_ms})
+                command_text = wake.extract_command_after_wake(text, cfg.get("words") or wake.DEFAULT_WORDS)
+                await self.manager.broadcast_admins({"type": "wake_candidate", "device_id": self.conn.device_id, "heard": text, "word": word, "speaker": check, "ms": took_ms, "command": command_text})
                 if check.get("checked") and not check.get("accepted"):
                     self.wake_cooldown_until = time.time() + 1.5
                     await self.send({"type": "wake_rejected", "reason": "speaker", "score": check.get("score")})
                     return
-                await self._trigger_wake(word, heard=text)
-                self._wake_pending = None
+                await self._trigger_wake(word, heard=text, command_text=command_text)
                 return
         except asyncio.CancelledError:
             raise
@@ -519,9 +527,31 @@ class Session:
     async def on_wake_state(self, passive: bool | None, listening: bool | None, reason: str | None = None) -> None:
         self.conn.caps["wake_passive"] = bool(passive)
         self.conn.caps["wake_listening"] = bool(listening)
+        log.info("WAKE state device=%s passive=%s listening=%s reason=%s", self.conn.device_id, passive, listening, reason)
         await self.manager.broadcast_admins({"type": "wake_state", "device_id": self.conn.device_id, "name": self.conn.name, "passive": passive, "listening": listening, "reason": reason})
 
-    async def _trigger_wake(self, word: str, heard: str = "", simulated: bool = False) -> None:
+    async def on_client_diag(self, event: str, data: dict | None = None) -> None:
+        """Persist and log compact runtime diagnostics from the client (iPhone/audio/ASR/VAD)."""
+        ev = str(event or "event")[:80]
+        payload = data if isinstance(data, dict) else {}
+        try:
+            raw_payload = json.dumps(payload, ensure_ascii=False)
+        except Exception:
+            raw_payload = str(payload)
+        if len(raw_payload) > 4000:
+            payload = {"truncated": True, "type": ev, "preview": raw_payload[:3500]}
+            raw_payload = raw_payload[:4000]
+        rec = {"t": round(time.time(), 3), "event": ev, "data": payload}
+        self.client_diag.append(rec)
+        if len(self.client_diag) > 60:
+            self.client_diag = self.client_diag[-60:]
+        log.info("CLIENTDIAG device=%s name=%s event=%s data=%s", self.conn.device_id, self.conn.name, ev, raw_payload[:700])
+        critical = {"listen_timeout", "audio_capture_stalled", "audio_ctx_blocked", "transcribe_error", "asr_empty", "wake_greeting_timeout", "capture_acquire_timeout", "capture_recover", "mic_track_ended", "mic_track_muted"}
+        if ev in critical:
+            db.log_event("client_diag", {"device_id": self.conn.device_id, "name": self.conn.name, "event": ev, "data": payload})
+            await self.manager.broadcast_admins({"type": "client_diag", "device_id": self.conn.device_id, "name": self.conn.name, "event": ev, "data": payload})
+
+    async def _trigger_wake(self, word: str, heard: str = "", simulated: bool = False, command_text: str = "") -> None:
         self._use_profile()
         if not simulated and (self.state != "idle" or time.time() < self.wake_cooldown_until):
             return
@@ -539,8 +569,9 @@ class Session:
         tid = self.turn_id
         self.turn_dir = config.MEDIA_DIR / f"wake_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
         self.turn_dir.mkdir(parents=True, exist_ok=True)
-        await self.send({"type": "wake_detected", "word": word, "heard": heard, "turn_id": tid, "greeting_text": greet, "emotion": emotions.payload(emo), "simulated": simulated})
-        await self.manager.broadcast_admins({"type": "wake_detected", "device_id": self.conn.device_id, "name": self.conn.name, "word": word, "heard": heard, "greeting": greet, "emotion": emo, "simulated": simulated})
+        log.info("WAKE detected device=%s word=%s heard=%r command=%r tid=%s simulated=%s", self.conn.device_id, word, heard, command_text, tid, simulated)
+        await self.send({"type": "wake_detected", "word": word, "heard": heard, "turn_id": tid, "greeting_text": greet, "emotion": emotions.payload(emo), "simulated": simulated, "command_text": command_text})
+        await self.manager.broadcast_admins({"type": "wake_detected", "device_id": self.conn.device_id, "name": self.conn.name, "word": word, "heard": heard, "greeting": greet, "emotion": emo, "simulated": simulated, "command_text": command_text})
         self.task = asyncio.create_task(self._run_wake_turn(tid, greet))
 
     async def announce_item(self, item: dict) -> None:
@@ -638,7 +669,9 @@ class Session:
         self._use_profile()
         text = clean_for_llm(text)
         if not text and not image:
+            log.warning("USER_TEXT empty ignored device=%s source=%s", self.conn.device_id, source)
             return
+        log.info("USER_TEXT device=%s source=%s len=%d state=%s turn=%s", self.conn.device_id, source, len(text), self.state, self.turn_id)
         if self.task is not None and not self.task.done():
             self.turn_id += 1
             self.task.cancel()

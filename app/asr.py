@@ -56,7 +56,7 @@ class ASRService:
             "last_elapsed": self.last_elapsed,
         }
 
-    async def _start(self) -> None:
+    async def _start(self, timeout: float = 45.0) -> None:
         if self.proc is not None and self.proc.returncode is None:
             return
         worker_name = "asr_worker_fw.py" if self.backend == "faster-whisper" else "asr_worker.py"
@@ -72,12 +72,12 @@ class ASRService:
             stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=logf,
             env=env, cwd=str(config.ROOT),
         )
-        # Worker emits a ready line immediately after imports.
+        # Worker emits a ready line after imports/model load. The caller's request deadline bounds it.
         try:
-            line = await asyncio.wait_for(self.proc.stdout.readline(), timeout=45)
+            line = await asyncio.wait_for(self.proc.stdout.readline(), timeout=max(0.05, timeout))
         except asyncio.TimeoutError:
             self._kill()
-            raise RuntimeError("ASR worker start timeout")
+            raise RuntimeError("ASR timeout (worker start)")
         if not line:
             self._kill()
             raise RuntimeError("ASR worker exited during start (see data/logs/asr.log)")
@@ -99,14 +99,19 @@ class ASRService:
         self.ready = False
 
     async def _request(self, payload: dict, timeout: float = 120.0) -> dict:
+        deadline = time.monotonic() + max(0.05, timeout)
         if self.proc is None or self.proc.returncode is not None or self.proc.stdin is None or self.proc.stdout is None:
-            await self._start()
+            await self._start(timeout=max(0.05, deadline - time.monotonic()))
         assert self.proc is not None and self.proc.stdin is not None and self.proc.stdout is not None
+        remaining = deadline - time.monotonic()
+        if remaining <= 0.0:
+            self._kill()
+            raise RuntimeError("ASR timeout")
         data = (json.dumps(payload, ensure_ascii=False) + "\n").encode("utf-8")
         self.proc.stdin.write(data)
         await self.proc.stdin.drain()
         try:
-            raw = await asyncio.wait_for(self.proc.stdout.readline(), timeout=timeout)
+            raw = await asyncio.wait_for(self.proc.stdout.readline(), timeout=remaining)
         except asyncio.TimeoutError:
             self._kill()
             raise RuntimeError("ASR timeout")
@@ -116,25 +121,35 @@ class ASRService:
         return json.loads(raw.decode("utf-8", "ignore"))
 
     async def transcribe(self, wav_path: str, language: str = "de", prompt: str | None = None, timeout: float = 120.0) -> dict:
-        async with self.lock:
-            self.loading = True
-            t0 = time.perf_counter()
-            try:
-                self._req_id += 1
-                res = await self._request(
-                    {"id": self._req_id, "wav": str(wav_path), "language": language or "auto", "prompt": prompt, "model": self.model},
-                    timeout=timeout,
-                )
-                if res.get("error"):
-                    raise RuntimeError(res["error"])
-                self.last_elapsed = res.get("elapsed")
-                self.error = None
-                return {"text": (res.get("text") or "").strip(), "language": res.get("language") or "", "elapsed": res.get("elapsed") or round(time.perf_counter() - t0, 3)}
-            except Exception as exc:
-                self.error = str(exc)
-                raise
-            finally:
-                self.loading = False
+        # The timeout is a total budget for lock wait + worker start/model load + transcription.
+        deadline = time.monotonic() + max(0.05, timeout)
+        try:
+            await asyncio.wait_for(self.lock.acquire(), timeout=max(0.05, deadline - time.monotonic()))
+        except asyncio.TimeoutError:
+            self.error = "ASR timeout (busy)"
+            raise RuntimeError("ASR timeout (busy)")
+        self.loading = True
+        t0 = time.perf_counter()
+        try:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0.0:
+                raise RuntimeError("ASR timeout")
+            self._req_id += 1
+            res = await self._request(
+                {"id": self._req_id, "wav": str(wav_path), "language": language or "auto", "prompt": prompt, "model": self.model},
+                timeout=remaining,
+            )
+            if res.get("error"):
+                raise RuntimeError(res["error"])
+            self.last_elapsed = res.get("elapsed")
+            self.error = None
+            return {"text": (res.get("text") or "").strip(), "language": res.get("language") or "", "elapsed": res.get("elapsed") or round(time.perf_counter() - t0, 3)}
+        except Exception as exc:
+            self.error = str(exc)
+            raise
+        finally:
+            self.loading = False
+            self.lock.release()
 
     async def warmup(self) -> None:
         """Load the Whisper weights in the background so the first spoken sentence is fast."""
