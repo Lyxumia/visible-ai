@@ -1,0 +1,213 @@
+{
+ "task": "V5.6 natural eyes: opaque blink lid stages, subtle iris shift, calmer gaze/blink behaviour",
+ "date": "2026-12-16",
+ "branch": "opencode/dev",
+ "runtime_commit": "26d9234",
+ "environment": "macOS local; Python 3.11 .venv (OpenCV 4.14, MediaPipe, Pillow); Playwright driver Node v26.15.0; deterministic VM sampling without browser",
+ "changes": {
+  "assets": "12 perspectives x 4 opaque blink stages (blink_30/blink_55/blink_80/blink) + updated gaze_left/gaze_right with closed iris disc shift dx=+/-2.4 px (1024 face coordinates), lid-skin inpainting/texture warm lash line; assets/rig and web/static/rig synced + atlas eye_motion v3 metadata",
+  "client": "web/rig.js + web/static/rig.js: opaque stage rendering (globalAlpha=1), gaze only at full lid closure (>=0.92 with stages, >=0.999 fallback), activity-aware gaze policy (speaking centered, listening mostly contact, thinking one short glance ~1.35-2.05 s, idle rare 2.8-4.8 s glances), calmer blink cadence and rare double/long blinks, restrained brows",
+  "server": "app/video.py: same opaque lid stages and gaze gating, deterministic calmer blink centers (~3.5 s) and sparser 6-entry gaze plan; brow accents reduced",
+  "generator": "tools/eye_overlays.py + tools/refine_mateo_eyes.py; tools/build_perspective_rig.py updated to emit stages and eye_motion"
+ },
+ "behavior_measurement": {
+  "script": "tools/measure_eye_behavior.js (git show <before>:web/rig.js for baseline)",
+  "phase_script_s": [
+   [
+    "idle",
+    0,
+    30
+   ],
+   [
+    "listening",
+    30,
+    50
+   ],
+   [
+    "thinking",
+    50,
+    60
+   ],
+   [
+    "speaking",
+    60,
+    80
+   ],
+   [
+    "idle",
+    80,
+    110
+   ]
+  ],
+  "seeds": "1..20",
+  "duration_s": 110,
+  "phases": [
+   [
+    "idle",
+    0,
+    30
+   ],
+   [
+    "listening",
+    30,
+    50
+   ],
+   [
+    "thinking",
+    50,
+    60
+   ],
+   [
+    "speaking",
+    60,
+    80
+   ],
+   [
+    "idle",
+    80,
+    110
+   ]
+  ],
+  "results": {
+   "before": {
+    "blinks_per_110s": {
+     "mean": 25.2,
+     "median": 25,
+     "min": 23,
+     "max": 27
+    },
+    "blink_duration_median_s": {
+     "mean": 0.19,
+     "median": 0.19,
+     "min": 0.18,
+     "max": 0.21
+    },
+    "blink_gap_median_s": {
+     "mean": 4.29,
+     "median": 4.36,
+     "min": 3.73,
+     "max": 5.1
+    },
+    "gaze_changes": {
+     "mean": 7.6,
+     "median": 7,
+     "min": 4,
+     "max": 12
+    },
+    "idle_gaze_changes": {
+     "mean": 3.6,
+     "median": 4,
+     "min": 0,
+     "max": 8
+    },
+    "listening_gaze_changes": {
+     "mean": 1.25,
+     "median": 1,
+     "min": 0,
+     "max": 3
+    },
+    "thinking_gaze_changes": {
+     "mean": 1.4,
+     "median": 1,
+     "min": 0,
+     "max": 3
+    },
+    "speaking_gaze_changes": {
+     "mean": 1.35,
+     "median": 1,
+     "min": 0,
+     "max": 3
+    }
+   },
+   "after": {
+    "blinks_per_110s": {
+     "mean": 21.35,
+     "median": 21,
+     "min": 20,
+     "max": 22
+    },
+    "blink_duration_median_s": {
+     "mean": 0.17,
+     "median": 0.17,
+     "min": 0.16,
+     "max": 0.18
+    },
+    "blink_gap_median_s": {
+     "mean": 5.19,
+     "median": 5.1,
+     "min": 4.53,
+     "max": 6.14
+    },
+    "gaze_changes": {
+     "mean": 2.8,
+     "median": 2,
+     "min": 0,
+     "max": 7
+    },
+    "idle_gaze_changes": {
+     "mean": 1.6,
+     "median": 2,
+     "min": 0,
+     "max": 5
+    },
+    "listening_gaze_changes": {
+     "mean": 0.1,
+     "median": 0,
+     "min": 0,
+     "max": 2
+    },
+    "thinking_gaze_changes": {
+     "mean": 1.1,
+     "median": 2,
+     "min": 0,
+     "max": 2
+    },
+    "speaking_gaze_changes": {
+     "mean": 0,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    }
+   }
+  }
+ },
+ "tests": {
+  "command": "VISIBLE_DATA=<fresh temp> .venv/bin/python -m unittest discover -s tests -p 'test_*.py'",
+  "python_result": "165/165 OK",
+  "js_command": ".venv/lib/python3.11/site-packages/playwright/driver/node tests/test_eye_animation.js web/rig.js",
+  "js_result": "OK",
+  "new_tests": "tests/test_eye_naturalness.py (stage opacity progression, synced server/web copies, blink cadence/gaze policy) + updated test_eye_animation.js/test_perspective_rig.py"
+ },
+ "visual_evidence": {
+  "renderer": "tmp/render_eye_frames.py (Edge/Playwright headless against routed web/static assets, real rig.js and real atlases; no server)",
+  "files": [
+   "docs/media/mateo_v56_eyes_compare_before_after.png",
+   "docs/media/mateo_v56_eyes_face_before.jpg",
+   "docs/media/mateo_v56_eyes_face_after.jpg",
+   "docs/media/mateo_v56_eyes_after_stages.png",
+   "docs/media/mateo_v56_blink_before_sheet.png",
+   "docs/media/mateo_v56_blink_after_sheet.png",
+   "docs/media/mateo_v56_blink_before.gif",
+   "docs/media/mateo_v56_blink_after.gif",
+   "docs/media/mateo_v56_server_eyes_after.png"
+  ],
+  "findings": "Before: alpha-crossfade shows ghosted double pupils/iris edges at 33-133 ms and larger +/-5 px gaze shifts; gaze sprites had clipped iris masks and glassy sclera patches. After: opaque lid stages remove ghosting, gaze shifts subtle, closed lids textured with warm lash line; residual limits see TESTBERICHT section 25."
+ },
+ "limits": [
+  "No physical iPhone 13 / Windows display acceptance for this eye update; browser-rendered frames and server video frames are technical/visual evidence only.",
+  "Closed lash line and lid skin remain synthesized from the still portrait; in extreme macro zoom slightly smoother/darker than adjacent skin, not visible at normal playback size.",
+  "No generative/paid service used; all overlays generated locally from existing base image and landmarks.",
+  "Closed lid/lash detail was visually checked on real rendered client/server frames at normal and macro scale, but not on a physical iPhone 13 or calibrated Windows display for this eye update."
+ ],
+ "windows_rollout": {
+  "date": "2026-12-16",
+  "runtime_commit": "26d9234",
+  "backup": "C:\\Temp\\backup-eyes-v56-vor-v23",
+  "files_deployed": 174,
+  "verify": "SHA-256 manifest all 174 files matched local commit",
+  "service": "VisibleAI restarted; VisibleAI/OllamaMateo/Tailscale Running/Automatic; /api/health ok; MATEO SMART active",
+  "http_checks": "sw.js mateo-v23; index rig.js?v=23; /static/rig.js, blink_30.webp and gaze_left.webp SHA-256 match local; atlas eye_motion v3 gaze_dx=2.4 blink_stages blink_30/blink_55/blink_80/blink",
+  "unchanged": "data/, config.json, secrets.json, profiles, emotions, conversations, Tailscale/iPhone origin, native Mac app",
+  "staging": "C:\\Temp\\eyes-v56-stage removed; backup retained"
+ }
+}
