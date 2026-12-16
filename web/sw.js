@@ -7,15 +7,15 @@
  */
 'use strict';
 
-var VERSION = 'mateo-v22';
+var VERSION = 'mateo-v23';
 var CACHE_STATIC = 'mateo-static-' + VERSION;
 var CACHE_PAGES = 'mateo-pages-' + VERSION;
 
 /* Kern-Assets: müssen für die App funktionieren (einzeln, damit ein fehlendes Asset den Rest nicht blockiert). */
 var CORE = [
-  '/static/app.js?v=22',
-  '/static/rig.js?v=22',
-  '/static/styles.css?v=22',
+  '/static/app.js?v=23',
+  '/static/rig.js?v=23',
+  '/static/styles.css?v=23',
   '/manifest.webmanifest',
   '/static/rig/atlas.json',
   '/static/avatar/mateo.jpg',

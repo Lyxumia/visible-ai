@@ -128,7 +128,7 @@ class RigRenderer:
 
         # sprites (visemes + blink + gaze)
         defs = {**atlas.get("sprites", {})}
-        for k in ("blink", "gaze_left", "gaze_right", "brow_up"):
+        for k in ("blink", "blink_30", "blink_55", "blink_80", "gaze_left", "gaze_right", "brow_up"):
             if atlas.get(k):
                 defs[k] = atlas[k]
         for name, info in defs.items():
@@ -215,20 +215,20 @@ class RigRenderer:
 
     # Deterministic gaze glances for server-rendered clips; each entry switches on the first fully closed blink
     # frame at/after its timestamp (matches the client's "gaze changes only behind closed lids" contract).
+    # Ruhigere Blickführung: längere Fixationen (~5–11 s), seltene kleine Sakkaden nur hinter geschlossenen Lidern.
     _GAZE_PLAN = [
-        (3.0, "l"), (5.4, "none"), (10.6, "r"), (16.2, "none"), (21.5, "l"), (24.2, "none"),
-        (30.2, "r"), (36.0, "none"), (41.0, "l"), (44.2, "none"), (46.8, "r"),
+        (5.8, "l"), (11.2, "none"), (21.5, "r"), (27.0, "none"), (38.5, "l"), (44.0, "none"),
     ]
 
     @staticmethod
     def _blink_alpha_key(t: float):
         """Return (blink_alpha, event_key). Longer closed plateau (30-62 %) hides gaze switches behind the lids."""
+        # Ruhigerer Blinkrhythmus (~3,5 s Abstand), selten lange und doppelte Blinzel.
         centers = [
-            (0.95, 0.19, False), (3.60, 0.17, False), (5.92, 0.27, False), (8.40, 0.16, True),
-            (11.25, 0.20, False), (13.70, 0.18, False), (16.95, 0.29, False), (19.60, 0.17, False),
-            (22.10, 0.21, False), (24.85, 0.16, True), (27.90, 0.26, False), (30.95, 0.18, False),
-            (33.60, 0.20, False), (36.40, 0.17, False), (39.10, 0.28, False), (41.80, 0.18, True),
-            (44.70, 0.20, False), (47.30, 0.17, False),
+            (1.80, 0.18, False), (5.40, 0.17, False), (8.80, 0.19, False), (12.60, 0.25, False),
+            (16.10, 0.17, False), (20.00, 0.18, True), (23.80, 0.18, False), (27.80, 0.24, False),
+            (31.50, 0.18, False), (35.40, 0.17, False), (39.20, 0.26, False), (43.10, 0.18, True),
+            (46.80, 0.19, False),
         ]
 
         def pulse(x: float, dur: float) -> float:
@@ -261,15 +261,28 @@ class RigRenderer:
     def _blink_alpha(cls, t: float) -> float:
         return cls._blink_alpha_key(t)[0]
 
+    @classmethod
+    def _blink_stage(cls, t: float) -> tuple[str | None, float]:
+        a = cls._blink_alpha(t)
+        if a < 0.08:
+            return None, a
+        if a < 0.42:
+            return "blink_30", a
+        if a < 0.68:
+            return "blink_55", a
+        if a < 0.92:
+            return "blink_80", a
+        return "blink", a
+
     @staticmethod
     def _brow_weight(t: float, amp: float, speaking: bool, amp_arr=None) -> float:
-        # occasional idle micro-raise + emphasis-following brow lift while speaking (slow envelope)
-        cyc = (t + 1.9) % 6.4
+        # occasional subtle idle micro-raise + restrained speaking accent (no permanent brow ghost)
+        cyc = (t + 1.9) % 9.2
         pulse = 0.0
-        if abs(cyc - 0.8) < 0.34:
-            pulse = max(0.0, 1.0 - abs(cyc - 0.8) / 0.34)
+        if abs(cyc - 1.0) < 0.28:
+            pulse = max(0.0, 1.0 - abs(cyc - 1.0) / 0.28)
             pulse = pulse * pulse * (3 - 2 * pulse)
-        brow = pulse * 0.50
+        brow = pulse * 0.36
         if speaking:
             env = amp
             if amp_arr:
@@ -280,7 +293,7 @@ class RigRenderer:
                         vals.append(float(amp_arr[idx]))
                 if vals:
                     env = sum(vals) / len(vals)
-            brow = max(brow, min(0.78, 0.10 + 0.44 * max(0.0, min(1.0, env))))
+            brow = max(brow, min(0.34, 0.28 * max(0.0, min(1.0, env))))
         return brow
 
     # ------------------------------------------------------------------ motion (same model as web/rig.js)
@@ -381,14 +394,26 @@ class RigRenderer:
         gaze_dir = 0
         last_closed_blink = None
         plan_idx = 0
+
+        def _speaking_at(t: float) -> bool:
+            if amp_arr:
+                idx = int(t * 50.0)
+                if 0 <= idx < len(amp_arr) and float(amp_arr[idx]) > 0.01:
+                    return True
+            return False
+
         for i in range(n_frames):
             t = i / fps
             ba, bkey = self._blink_alpha_key(t)
-            if ba >= 0.999 and bkey is not None and bkey != last_closed_blink:
+            # Opake Lidstufen: bei geschlossenem Lid (a >= 0.92) darf der Blick wechseln;
+            # beim Sprechen bleibt der Blick für direkten Kontakt zentriert.
+            if ba >= 0.92 and bkey is not None and bkey != last_closed_blink:
                 last_closed_blink = bkey
                 if plan_idx < len(self._GAZE_PLAN) and t >= self._GAZE_PLAN[plan_idx][0]:
                     _, side = self._GAZE_PLAN[plan_idx]
                     plan_idx += 1
+                    if _speaking_at(t):
+                        side = "none"
                     gaze_dir = -1 if side == "l" else (1 if side == "r" else 0)
                     if gaze_dir and ("gaze_left" if gaze_dir < 0 else "gaze_right") not in prep["sprites"]:
                         gaze_dir = 0
@@ -443,8 +468,11 @@ class RigRenderer:
                 bw = self._brow_weight(t, amp_slow, speaking, amp_arr)
                 if bw > 0.012:
                     blend_fn(canvas, sprites["brow_up"], bw)
-            ba = self._blink_alpha(t)
-            if ba > 0.01 and "blink" in sprites:
+            # Opaque lid stages prevent ghosted double pupils/lashes; fallback only for legacy atlases.
+            stage_name, ba = self._blink_stage(t)
+            if stage_name and stage_name in sprites:
+                blend_fn(canvas, sprites[stage_name], 1.0)
+            elif ba > 0.01 and "blink" in sprites:
                 blend_fn(canvas, sprites["blink"], ba)
 
         # transform (same curves as web/rig.js)

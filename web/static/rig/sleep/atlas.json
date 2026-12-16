@@ -176,24 +176,24 @@
  },
  "blink": {
   "file": "/static/rig/sleep/blink.webp",
-  "x": 401,
-  "y": 248,
-  "w": 87,
-  "h": 47
+  "x": 407,
+  "y": 254,
+  "w": 75,
+  "h": 34
  },
  "gaze_left": {
   "file": "/static/rig/sleep/gaze_left.webp",
-  "x": 409,
+  "x": 408,
   "y": 256,
-  "w": 71,
-  "h": 31
+  "w": 73,
+  "h": 32
  },
  "gaze_right": {
   "file": "/static/rig/sleep/gaze_right.webp",
-  "x": 409,
+  "x": 408,
   "y": 256,
-  "w": 71,
-  "h": 31
+  "w": 73,
+  "h": 32
  },
  "brow_up": {
   "file": "/static/rig/sleep/brow_up.webp",
@@ -202,5 +202,36 @@
   "w": 98,
   "h": 47
  },
- "generated_by": "Ampixa TalkingHead offline + VISIBLE AI perspective rig v2"
+ "generated_by": "Ampixa TalkingHead offline + VISIBLE AI perspective rig v2",
+ "blink_30": {
+  "file": "/static/rig/sleep/blink_30.webp",
+  "x": 408,
+  "y": 256,
+  "w": 73,
+  "h": 32
+ },
+ "blink_55": {
+  "file": "/static/rig/sleep/blink_55.webp",
+  "x": 408,
+  "y": 256,
+  "w": 73,
+  "h": 32
+ },
+ "blink_80": {
+  "file": "/static/rig/sleep/blink_80.webp",
+  "x": 408,
+  "y": 256,
+  "w": 73,
+  "h": 32
+ },
+ "eye_motion": {
+  "version": 3,
+  "gaze_dx": 2.4,
+  "blink_stages": [
+   "blink_30",
+   "blink_55",
+   "blink_80",
+   "blink"
+  ]
+ }
 }

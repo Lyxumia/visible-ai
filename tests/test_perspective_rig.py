@@ -19,7 +19,11 @@ class PerspectiveRigTests(unittest.TestCase):
             atlas = json.loads(path.read_text(encoding="utf-8"))
             W, H = int(atlas["width"]), int(atlas["height"])
             self.assertEqual(set(atlas["sprites"].keys()), VISEMES, persp)
-            for name, sp in {**atlas["sprites"], "blink": atlas["blink"], "gaze_left": atlas["gaze_left"], "gaze_right": atlas["gaze_right"], "brow_up": atlas.get("brow_up")}.items():
+            eye_names = ("blink", "blink_30", "blink_55", "blink_80", "gaze_left", "gaze_right", "brow_up")
+            self.assertTrue(atlas.get("eye_motion"), f"{persp}: eye_motion metadata missing")
+            self.assertLessEqual(float(atlas["eye_motion"].get("gaze_dx", 99)), 3.0, persp)
+            self.assertEqual(atlas["eye_motion"].get("blink_stages"), ["blink_30", "blink_55", "blink_80", "blink"], persp)
+            for name, sp in {**atlas["sprites"], **{k: atlas.get(k) for k in eye_names}}.items():
                 self.assertIsNotNone(sp, f"{persp}:{name}")
                 self.assertGreaterEqual(sp["x"], 0, f"{persp}:{name}")
                 self.assertGreaterEqual(sp["y"], 0, f"{persp}:{name}")

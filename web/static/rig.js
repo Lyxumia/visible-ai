@@ -4,8 +4,9 @@
  * Fallback PNG/JPEG) und zeichnet eine fotorealistische 1024er-Basis mit:
  *   - Visem-Layern aus der Server-Timeline (schneller Angriff, kurzes Abklingen, max. 2 Layer,
  *     amplitudengeführt: Lippen schließen zwischen Silben/Wörtern)
- *   - Blinzeln (variable Intervalle ~2–7 s, asymmetrisch 150–220 ms, gelegentlich Doppel-/Langblinzeln)
- *   - Blickfixation/Sakkaden (Kamera-Fixation, kurze Sakkaden mit 40–55 ms Ein-/Ausblendung)
+ *   - Blinzeln (ruhige Intervalle ~3–8 s, asymmetrische 150–190 ms, selten Doppel-/Langblinzeln; opake Lidstufen
+ *     statt Alpha-Überblendung, damit nie zwei Pupillen/Irispositionen gleichzeitig sichtbar sind)
+ *   - Blickfixation/Sakkaden (längere Fixationen, kleine Sakkaden nur hinter geschlossenen Lidern)
  *   - Mimik (Brauen heben bei Betonung, Denken, Wake-Reaktion; emotionale Gewichtung)
  *   - Idle-Bewegung über kritisch gedämpfte Federn (langsame Drift, Atmung, Aufmerksamkeits-Shifts,
  *     betonungsgetriebene Nicker statt Silben-Oszillation) – ruhig und anatomisch begrenzt
@@ -85,9 +86,28 @@
   }
 
   // Augen-Sprites sind Fotos, keine Blendshapes. Ein Alpha-Übergang zeigt
-  // gleichzeitig zwei Iris-/Pupillenpositionen. Nur während komplettem
-  // Lidschluss wechseln; beide Augen liegen im selben Atlas-Sprite.
+  // gleichzeitig zwei Iris-/Pupillenpositionen. Blinzeln nutzt deshalb opake
+  // Lidstufen; Blickwechsel passieren nur hinter vollständig geschlossenen Lidern.
   function gazeAlpha(t, g) { return g.dir ? 1 : 0; }
+
+  function blinkFrame(t, blink, useStages) {
+    var primary = blinkPulse(t, blink.start, blink.dur);
+    var second = blink.secondAt ? blinkPulse(t, blink.secondAt, blink.secondDur || 0.11) : 0;
+    var amount = Math.max(primary, second);
+    var stage = null;
+    if (amount > 0.08) {
+      if (useStages) {
+        stage = amount < 0.42 ? 'blink_30' : (amount < 0.68 ? 'blink_55' : (amount < 0.92 ? 'blink_80' : 'blink'));
+      } else {
+        stage = amount >= 0.999 ? 'blink' : null;
+      }
+    }
+    var threshold = useStages ? 0.92 : 0.999;
+    var key = null;
+    if (primary >= threshold) key = blink.start;
+    else if (second >= threshold) key = blink.secondAt;
+    return { amount: amount, stage: stage, closed: key !== null, key: key };
+  }
 
   /* ------------------------------------------------------------------ Konstruktor */
   function AvatarRig(canvas, options) {
@@ -143,10 +163,12 @@
     this.lastWeightAt = 0;
 
     // Blinzeln / Blick / Brauen / Reaktion
-    this.blink = { start: -10, dur: 0.18, secondAt: 0, nextAt: 0 };
-    this.gaze = { start: -10, dir: 0, holdS: 0.6, nextAt: 0, lastBlink: null };
-    this.brow = { start: -10, dur: 0.5, nextAt: 0 };
+    this.blink = { start: -10, dur: 0.17, secondAt: 0, secondDur: 0.11, nextAt: 0 };
+    this.gaze = { start: -10, dir: 0, holdS: 0.6, nextAt: 0, lastBlink: null, awayUntil: 0, returnAt: 0, lastSide: 0 };
+    this.brow = { start: -10, dur: 0.45, nextAt: 0 };
     this.browWeight = 0;
+    this.activitySince = 0;
+    this.thinkGlance = false;
     this.reactionStart = -10;
     this.reactionUntil = -10;
 
@@ -172,13 +194,15 @@
   }
 
   AvatarRig.prototype.resetTimers = function (t) {
-    this.blink.start = -10; this.blink.secondAt = 0;
-    this.blink.nextAt = t + rand(1.0, 2.8);                 // erster Blink etwas früher, dann variabel
+    this.blink.start = -10; this.blink.dur = 0.17; this.blink.secondAt = 0; this.blink.secondDur = 0.11;
+    this.blink.nextAt = t + rand(2.2, 4.2);                 // ruhiger erster Blink, kein hektisches Aufblinzeln
     this.gaze.start = -10; this.gaze.dir = 0; this.gaze.lastBlink = null;
-    this.gaze.nextAt = t + rand(2.6, 5.0);
+    this.gaze.nextAt = t + rand(6.0, 10.0);
+    this.gaze.awayUntil = 0; this.gaze.returnAt = 0; this.gaze.lastSide = 0;
     this.brow.start = -10; this.browWeight = 0;
-    this.brow.nextAt = t + rand(3.2, 6.2);
-    this.att.nextAt = t + rand(2.8, 5.5); this.att.rot = 0; this.att.tx = 0; this.att.ty = 0;
+    this.brow.nextAt = t + rand(4.5, 8.5);
+    this.att.nextAt = t + rand(4.2, 8.0); this.att.rot = 0; this.att.tx = 0; this.att.ty = 0;
+    this.activitySince = t; this.thinkGlance = false;
     this.emphasis.env = 0; this.emphasis.pulse = 0; this.emphasis.lastNod = -10; this.emphasis.armed = true;
   };
 
@@ -206,7 +230,7 @@
       var defs = [];
       var spr = atlas.sprites || {};
       for (var k in spr) { if (has(spr, k) && spr[k] && spr[k].file) defs.push({ name: k, info: spr[k] }); }
-      ['blink', 'gaze_left', 'gaze_right', 'brow_up'].forEach(function (k) { if (atlas[k] && atlas[k].file) defs.push({ name: k, info: atlas[k] }); });
+      ['blink', 'blink_30', 'blink_55', 'blink_80', 'gaze_left', 'gaze_right', 'brow_up'].forEach(function (k) { if (atlas[k] && atlas[k].file) defs.push({ name: k, info: atlas[k] }); });
 
       var loadSprite = function (def) {
         var file = normalizeUrl(def.info.file);
@@ -424,7 +448,7 @@
     for (var i = 0; i < MOTION_KEYS.length; i++) {
       var k = MOTION_KEYS[i];
       if (typeof motion[k] === 'number' && isFinite(motion[k])) {
-        if (k === 'blink_ms') this.motionTarget[k] = clamp(motion[k], 2200, 7500);
+        if (k === 'blink_ms') this.motionTarget[k] = clamp(motion[k], 2800, 8500);
         else this.motionTarget[k] = clamp(motion[k], 0, 1.4);
       }
     }
@@ -435,12 +459,90 @@
     if (activity !== 'idle' && activity !== 'listening' && activity !== 'thinking' && activity !== 'speaking') return;
     if (this.activity === activity) return;
     this.activity = activity;
-    // Blickrichtung nie bei offenen Augen abrupt ändern; der nächste Lidschluss
-    // übernimmt einen neuen Blick, falls die gewählte Phase ihn nahelegt.
-    if (activity === 'thinking' || activity === 'speaking' || activity === 'listening') {
-      this.gaze.nextAt = Math.min(this.gaze.nextAt, perfNow());
+    var t = perfNow();
+    this.activitySince = t;
+    // Blickrichtung nie bei offenen Augen abrupt ändern; der nächste natürliche Lidschluss
+    // übernimmt die neue Blickführung (Denken: einmal kurz abwenden; Zuhören/Sprechen: Kontakt).
+    if (activity === 'thinking') {
+      this.thinkGlance = this.gaze.dir !== 0;
+      if (this.gaze.dir !== 0) this.gaze.awayUntil = Math.min(this.gaze.awayUntil || t, t);
+      this.gaze.nextAt = Math.min(this.gaze.nextAt || t, t);
+      this.blink.nextAt = Math.min(this.blink.nextAt || t, t + rand(0.85, 1.65));
+    } else if (activity === 'speaking' || activity === 'listening') {
+      if (this.gaze.dir !== 0) {
+        this.gaze.awayUntil = Math.min(this.gaze.awayUntil || t, t);
+        this.blink.nextAt = Math.min(this.blink.nextAt || t, t + rand(0.75, 1.45));
+      }
+      this.gaze.nextAt = Math.max(this.gaze.nextAt || 0, t + rand(6.0, 10.0));
+    } else {
+      this.gaze.nextAt = Math.max(this.gaze.nextAt || 0, t + rand(5.5, 9.0));
+      if (this.gaze.dir !== 0 && t >= (this.gaze.awayUntil || 0)) {
+        this.gaze.awayUntil = t;
+        this.blink.nextAt = Math.min(this.blink.nextAt || t, t + rand(0.75, 1.55));
+      }
     }
     this.kick();
+  };
+
+  /** Blickwechsel ausschließlich an einem vollständig geschlossenen Lid ausführen.
+   *  Ruhige, actividadabhängige Blickführung: Zuhören/Sprechen = direkter Kontakt,
+   *  Denken = einmal kurz leicht abgewandt, Idle = längere Fixationen mit seltener kleiner Seitabweichung. */
+  AvatarRig.prototype._updateGazeOnBlink = function (t, activity, reactEnv, motion) {
+    var g = this.gaze;
+    var cur = g.dir || 0;
+    var want = cur;
+    var amount = clamp(motion.gaze, 0, 1.4);
+    if (reactEnv > 0.01) {
+      want = 0;
+    } else if (activity === 'speaking') {
+      want = 0;                                // beim Sprechen bewusst direkter Blickkontakt
+    } else if (activity === 'thinking') {
+      if (cur !== 0) {
+        want = (t >= (g.awayUntil || 0)) ? 0 : cur;
+      } else if (!this.thinkGlance) {
+        this.thinkGlance = true;
+        if (Math.random() < (0.58 + 0.12 * amount)) {
+          want = (Math.random() < 0.5 ? -1 : 1);
+          if (want) {
+            g.awayUntil = t + rand(1.35, 2.05);
+            g.returnAt = g.awayUntil + rand(0.15, 0.34);
+            this.blink.nextAt = Math.min(this.blink.nextAt, g.returnAt);
+          }
+        }
+      }
+    } else if (activity === 'listening') {
+      if (cur !== 0) {
+        want = (t >= (g.awayUntil || 0)) ? 0 : cur;
+      } else if (t >= (g.nextAt || 0)) {
+        if (Math.random() < 0.04) {
+          want = (Math.random() < 0.5 ? -1 : 1);
+          g.awayUntil = t + rand(1.4, 2.2);
+          g.returnAt = g.awayUntil + rand(0.15, 0.38);
+          g.nextAt = g.awayUntil + rand(8.0, 12.0);
+          this.blink.nextAt = Math.min(this.blink.nextAt, g.returnAt);
+        } else {
+          g.nextAt = t + rand(6.0, 9.5);
+        }
+      }
+    } else {
+      if (cur !== 0) {
+        want = (t >= (g.awayUntil || 0)) ? 0 : cur;
+      } else if (t >= (g.nextAt || 0)) {
+        if (Math.random() < 0.16) {
+          var side = Math.random() < 0.5 ? -1 : 1;
+          if (g.lastSide && side === g.lastSide) side = -side;
+          want = side; g.lastSide = side;
+          g.awayUntil = t + rand(2.8, 4.8);
+          g.returnAt = g.awayUntil + rand(0.15, 0.40);
+          g.nextAt = g.awayUntil + rand(7.0, 11.0);
+          this.blink.nextAt = Math.min(this.blink.nextAt, g.returnAt);
+        } else {
+          g.nextAt = t + rand(5.5, 9.0);
+        }
+      }
+    }
+    if (want && !this.sprites[want < 0 ? 'gaze_left' : 'gaze_right']) want = 0;
+    if (want !== cur) { g.dir = want; g.start = t; }
   };
 
   AvatarRig.prototype.setLowPower = function (lp) { this.lowPower = !!lp; };
@@ -452,12 +554,16 @@
     this.reactionUntil = t + 1.2;
     // Die Reaktion kehrt beim folgenden vollständigen Lidschluss zum Blick nach vorn zurück.
     this.gaze.nextAt = t;
+    this.gaze.awayUntil = 0;
+    this.thinkGlance = false;
     this.blink.start = t + 0.04;
     this.blink.dur = 0.17;
     this.blink.secondAt = t + 0.34;
-    this.blink.nextAt = t + rand(3.2, 5.0);
+    this.blink.secondDur = 0.11;
+    this.blink.nextAt = t + rand(3.6, 5.5);
     this.brow.start = t + 0.02;
     this.brow.dur = 0.95;
+    this.brow.nextAt = t + rand(5.0, 8.5);
     this.att.rot = 0; this.att.tx = 0; this.att.ty = 0;
     this.kick();
   };
@@ -494,10 +600,10 @@
   AvatarRig.prototype.resetIdleTimersIfStale = function () {
     var t = perfNow();
     // Nach längerer Pause nicht sofort mit einem „aufgestauten“ Blink/Saccade starten
-    if (this.blink.nextAt < t - 1.0) this.blink.nextAt = t + rand(0.5, 1.6);
-    if (this.gaze.nextAt < t - 1.0) this.gaze.nextAt = t + rand(1.6, 3.4);
-    if (this.brow.nextAt < t - 1.0) this.brow.nextAt = t + rand(2.6, 5.0);
-    if (this.att.nextAt < t - 1.0) this.att.nextAt = t + rand(2.5, 5.5);
+    if (this.blink.nextAt < t - 1.0) this.blink.nextAt = t + rand(1.0, 2.4);
+    if (this.gaze.nextAt < t - 1.0) this.gaze.nextAt = t + rand(3.0, 6.0);
+    if (this.brow.nextAt < t - 1.0) this.brow.nextAt = t + rand(4.0, 8.0);
+    if (this.att.nextAt < t - 1.0) this.att.nextAt = t + rand(3.8, 7.5);
   };
 
   AvatarRig.prototype.kick = function () {
@@ -697,44 +803,39 @@
       reactEnv = Math.sin(Math.PI * ru);
     }
     if (simulate) {
-      // Blinzeln: variable Intervalle (lognormal-artig), 150–220 ms, 12 % lange Blinzel, 18 % Doppelblinzeln
+      // Blinzeln: ruhigere Intervalle (~3–8 s), 150–190 ms, selten lange/Doppelblinzel
       if (t >= this.blink.nextAt) {
         this.blink.start = t;
-        var baseMs = clamp(motion.blink_ms || 4200, 2200, 7500);
-        var longBlink = Math.random() < 0.12;
-        this.blink.dur = longBlink ? rand(0.24, 0.32) : rand(0.15, 0.22);
-        this.blink.secondAt = (!longBlink && Math.random() < 0.18) ? t + this.blink.dur + rand(0.08, 0.16) : 0;
-        this.blink.nextAt = t + clamp(baseMs * Math.exp(rand(-0.42, 0.42)) / 1000, 1.6, 8.5);
+        // Emotion liefert die relative Blinkaktivität (2,8–6,5 s); der Faktor 1,25 beruhigt
+        // den Rhythmus auf natürliche ~12–16 Blinzel/min, ohne die Emotionsabstufung zu verlieren.
+        var baseMs = clamp((motion.blink_ms || 4800) * 1.25, 3600, 10000);
+        var longBlink = Math.random() < 0.08;
+        this.blink.dur = longBlink ? rand(0.22, 0.28) : rand(0.14, 0.195);
+        this.blink.secondAt = (!longBlink && Math.random() < 0.09) ? t + this.blink.dur + rand(0.10, 0.16) : 0;
+        this.blink.secondDur = rand(0.10, 0.12);
+        this.blink.nextAt = t + clamp(baseMs * Math.exp(rand(-0.28, 0.28)) / 1000, 3.4, 11.0) + (this.blink.secondAt ? 0.7 : 0);
       }
       if (t >= this.brow.nextAt) {
         this.brow.start = t;
-        this.brow.dur = rand(0.42, 0.72);
-        this.brow.nextAt = t + rand(3.6, 7.4);
+        this.brow.dur = rand(0.36, 0.58);
+        this.brow.nextAt = t + rand(5.5, 10.0);
       }
-      // Aufmerksamkeits-Shifts: neues ruhiges Kopf-/Körperziel alle 3–7 s (Feder glättet den Übergang)
+      // Aufmerksamkeits-Shifts: ruhigere, seltenere Kopf-/Körperziele (Feder glättet den Übergang)
       if (t >= this.att.nextAt) {
-        if (Math.random() < 0.40) { this.att.rot = 0; this.att.tx = 0; this.att.ty = 0; }
-        else { this.att.rot = rand(-1, 1); this.att.tx = rand(-1, 1); this.att.ty = rand(-0.8, 0.8); }
-        this.att.nextAt = t + rand(3.2, 7.0);
+        if (Math.random() < 0.48) { this.att.rot = 0; this.att.tx = 0; this.att.ty = 0; }
+        else { this.att.rot = rand(-0.75, 0.75); this.att.tx = rand(-0.75, 0.75); this.att.ty = rand(-0.6, 0.6); }
+        this.att.nextAt = t + rand(4.2, 8.5);
       }
     }
-    var blinkA = Math.max(blinkPulse(t, this.blink.start, this.blink.dur), this.blink.secondAt ? blinkPulse(t, this.blink.secondAt, 0.13) : 0);
+    var hasBlinkStages = !!(this.sprites.blink_30 && this.sprites.blink_55 && this.sprites.blink_80);
+    var hasBlinkSprite = !!(this.sprites.blink || hasBlinkStages);
+    var blinkInfo = blinkFrame(t, this.blink, hasBlinkStages);
     var browA = blinkPulse(t, this.brow.start, this.brow.dur);
-    // Nur an einem tatsächlich gezeichneten vollständig geschlossenen Frame
-    // umschalten. Ohne Blink-Sprite bleibt der zuletzt sichere Blick bestehen.
-    var primaryClosed = blinkPulse(t, this.blink.start, this.blink.dur) >= 0.999;
-    var secondaryClosed = this.blink.secondAt && blinkPulse(t, this.blink.secondAt, 0.13) >= 0.999;
-    var blinkKey = primaryClosed ? this.blink.start : (secondaryClosed ? this.blink.secondAt : null);
-    if (simulate && blinkKey !== null && this.sprites.blink &&
-        this.gaze.lastBlink !== blinkKey && t >= this.gaze.nextAt) {
-      var amount = clamp(motion.gaze, 0, 1);
-      var awayChance = activity === 'thinking' ? 0.55 : 0.12 + 0.18 * amount;
-      var nextDir = (reactEnv > 0.01 || Math.random() >= awayChance) ? 0 : (Math.random() < 0.5 ? -1 : 1);
-      // Nie zu einem fehlenden Sprite umschalten.
-      if (nextDir && !this.sprites[nextDir < 0 ? 'gaze_left' : 'gaze_right']) nextDir = 0;
-      this.gaze.dir = nextDir;
-      this.gaze.lastBlink = blinkKey;
-      this.gaze.nextAt = t + (activity === 'thinking' ? rand(1.2, 2.4) : rand(2.5, 5.0));
+    // Nur an einem tatsächlich gezeichneten vollständig geschlossenen Frame umschalten.
+    // Ohne Blink-Sprite bleibt der zuletzt sichere Blick bestehen.
+    if (simulate && blinkInfo.closed && hasBlinkSprite && this.gaze.lastBlink !== blinkInfo.key) {
+      this.gaze.lastBlink = blinkInfo.key;
+      this._updateGazeOnBlink(t, activity, reactEnv, motion);
     }
     var gazeA = gazeAlpha(t, this.gaze);
 
@@ -754,13 +855,11 @@
       this.emphasis.env = ampEarly; this.emphasis.pulse = 0;
     }
     var speakEnv = clamp(this.emphasis.env, 0, 1);
-    var browTarget = browA * (0.30 + 0.26 * smileAmt);
-    // Beim Sprechen die Brauen nicht dauerhaft amplitudengeführt teiltransparent überblenden
-    // (vermeidet „Doppelbrauen“/Dauerheben) – stattdessen seltene kurze Akzent-/Phrasenstartpulse.
-    if (speaking) browTarget = Math.max(browTarget, clamp(0.10 + 0.44 * this.emphasis.pulse * (0.55 + 0.45 * smileAmt), 0, 0.78));
-    if (activity === 'thinking') browTarget = Math.max(browTarget, 0.27 + 0.08 * Math.sin(t * 1.1));
-    else if (activity === 'listening') browTarget = Math.max(browTarget, 0.10);
-    if (reactEnv > 0.001) browTarget = Math.max(browTarget, 0.95 * reactEnv);
+    var browTarget = browA * (0.24 + 0.16 * smileAmt);
+    // Kein dauerhaftes Teil-Überblenden der Brauen (vermeidet Doppelbrauen); nur seltene kurze
+    // Betonungsimpulse beim Sprechen sowie die Wake-Reaktion heben die Brauen dezent.
+    if (speaking) browTarget = Math.max(browTarget, clamp(0.05 + 0.34 * this.emphasis.pulse * (0.55 + 0.45 * smileAmt), 0, 0.42));
+    if (reactEnv > 0.001) browTarget = Math.max(browTarget, 0.90 * reactEnv);
     if (simulate) {
       var bTau = browTarget > this.browWeight ? 0.07 : 0.30;
       this.browWeight += (browTarget - this.browWeight) * (1 - Math.exp(-dt / bTau));
@@ -874,10 +973,17 @@
       ctx.globalAlpha = clamp(ly.alpha, 0, 1);
       ctx.drawImage(sp.img, sp.x, sp.y, sp.w, sp.h);
     }
-    // Blink-Layer zuletzt (Augenpartie liegt über den Visem-Patches)
-    if (blinkA > 0.004) {
-      var bs = this.sprites.blink;
-      if (bs) { ctx.globalAlpha = blinkA; ctx.drawImage(bs.img, bs.x, bs.y, bs.w, bs.h); }
+    // Blink-Layer zuletzt (Augenpartie liegt über den Visem-Patches): opake Lidstufen, kein Alpha-Ghosting.
+    if (blinkInfo.stage) {
+      var stageSp = this.sprites[blinkInfo.stage];
+      if (stageSp) {
+        ctx.globalAlpha = 1;
+        ctx.drawImage(stageSp.img, stageSp.x, stageSp.y, stageSp.w, stageSp.h);
+      } else if (this.sprites.blink && blinkInfo.amount > 0.004) {
+        var bs = this.sprites.blink;
+        ctx.globalAlpha = clamp(blinkInfo.amount, 0, 1);
+        ctx.drawImage(bs.img, bs.x, bs.y, bs.w, bs.h);
+      }
     }
     ctx.globalAlpha = 1;
     ctx.restore();
@@ -895,7 +1001,8 @@
       loaded: this.loaded, baseUrl: this.baseUrl, detail: this.detail,
       persp: this.persp, layered: !!(this.envImg && this.charImg), width: this.srcW, height: this.srcH,
       segments: this.segments.length, layers: this.layers.map(function (l) { return l.name + ':' + l.w.toFixed(2); }),
-      blink: this.blink, gazeDir: this.gaze.dir, brow: this.browWeight, active: this.active, paused: this.paused,
+      blink: this.blink, blinkStage: blinkFrame(perfNow(), this.blink, !!(this.sprites && this.sprites.blink_30 && this.sprites.blink_55 && this.sprites.blink_80)).stage,
+      gazeDir: this.gaze.dir, brow: this.browWeight, active: this.active, paused: this.paused,
       activity: this.activity, drawCount: this._drawCount, effectiveFps: this._effectiveFps
     };
   };

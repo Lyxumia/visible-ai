@@ -37,6 +37,7 @@ import cv2
 import numpy as np
 import mediapipe as mp
 from PIL import Image, ImageDraw
+import eye_overlays as eo
 
 ROOT = Path(__file__).resolve().parent.parent
 V2 = ROOT / "assets/avatar/mateo_v2"
@@ -502,13 +503,18 @@ def build(persp: str, force_clips: bool = False) -> None:
     preview_frames.append(("M", closed_mouth, alpha_mouth))
     print(f"[{persp}] viseme M: synthesised closed lips -> {info['w']}x{info['h']} at {info['x']},{info['y']}", flush=True)
 
-    # ---- blink / gaze on the face crop, mapped back into full-frame coordinates
-    closed = make_closed(face_bgr, fpts)
-    gl = make_gaze(face_bgr, fpts, -5.0)
-    gr = make_gaze(face_bgr, fpts, 5.0)
-    a_blink = eye_region_mask(fpts, FH, FW, dilate=7, blur=5.0)
-    a_gaze = eye_region_mask(fpts, FH, FW, dilate=2, blur=2.2, erode=0)
+    # ---- natural blink/gaze overlays (opaque lid stages, subtle iris shift) on the face crop
+    eye_imgs = eo.make_gaze_pair(face_bgr, fpts)
+    eye_imgs.update(eo.blink_images(face_bgr, fpts))
+    closed = eye_imgs["blink"]
+    gl = eye_imgs["gaze_left"]
+    gr = eye_imgs["gaze_right"]
+    a_blink = eo.diff_alpha(closed, face_bgr)
+    a_gaze = eo.diff_alpha(gl, face_bgr)
     blink = save_sprite("blink", closed, a_blink)
+    blink_30 = save_sprite("blink_30", eye_imgs["blink_30"], eo.diff_alpha(eye_imgs["blink_30"], face_bgr))
+    blink_55 = save_sprite("blink_55", eye_imgs["blink_55"], eo.diff_alpha(eye_imgs["blink_55"], face_bgr))
+    blink_80 = save_sprite("blink_80", eye_imgs["blink_80"], eo.diff_alpha(eye_imgs["blink_80"], face_bgr))
     gaze_left = save_sprite("gaze_left", gl, a_gaze)
     gaze_right = save_sprite("gaze_right", gr, a_gaze)
     brow_img, a_brow = make_brow(face_bgr, fpts)
@@ -559,7 +565,9 @@ def build(persp: str, force_clips: bool = False) -> None:
         "base": atlas_base, "env": atlas_env, "char": atlas_char,
         "motion": PERSPECTIVES[persp]["motion"],
         "face_box": {"x": fx, "y": fy, "side": fside},
-        "sprites": sprites, "blink": blink, "gaze_left": gaze_left, "gaze_right": gaze_right, "brow_up": brow_up,
+        "sprites": sprites, "blink": blink, "blink_30": blink_30, "blink_55": blink_55, "blink_80": blink_80,
+        "gaze_left": gaze_left, "gaze_right": gaze_right, "brow_up": brow_up,
+        "eye_motion": {"version": 3, "gaze_dx": eo.GAZE_DX, "blink_stages": [k for k, _ in eo.BLINK_STAGE_FRACTIONS]},
         "generated_by": "Ampixa TalkingHead offline + VISIBLE AI perspective rig v2",
     }
     for target in (out_dir / "atlas.json", web_dir / "atlas.json"):

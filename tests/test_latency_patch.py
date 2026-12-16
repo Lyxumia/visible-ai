@@ -123,11 +123,11 @@ class LatencyPatchTests(unittest.TestCase):
         self.assertIn("State.sessionState !== 'idle'", appjs)
         for f in ("web/index.html", "web/static/index.html"):
             html = (root / f).read_text(encoding="utf-8")
-            self.assertIn("/static/app.js?v=22", html)
-            self.assertIn("/static/styles.css?v=22", html)
+            self.assertIn("/static/app.js?v=23", html)
+            self.assertIn("/static/styles.css?v=23", html)
         sw = (root / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("mateo-v22", sw)
-        self.assertIn("/static/app.js?v=22", sw)
+        self.assertIn("mateo-v23", sw)
+        self.assertIn("/static/app.js?v=23", sw)
 
 
 if __name__ == "__main__":
