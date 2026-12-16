@@ -1,0 +1,433 @@
+{
+ "campaign": "V5.5 conversation quality, MATEO SMART/OpenAI-compatible provider guards and per-profile emotion control",
+ "date": "2026-12-16",
+ "branch": "opencode/dev",
+ "runtime_commit": "3fb9966aa81922000192e66152b5881075e34d98",
+ "environment": {
+  "dialogue_bench": "Intel Celeron N5105 Windows 11 host, Ollama qwen2.5:1.5b-instruct-q8_0, keep_alive=-1, num_ctx=2048, temperature 0.35, max_tokens 120; tests/dialog_quality_bench.py with isolated temporary VISIBLE_DATA; 7 synthetic scenarios / 27 turns (DE/ES/language switch/ASR-garbled/memory)",
+  "emotion_e2e": "isolated Windows test instance on port 9443 with fresh VISIBLE_DATA, deployed runtime code, real Ollama + Piper; controlled from a Mac browser (Playwright WebKit) over the Windows test endpoint",
+  "smart_e2e": "isolated Windows test instance with MATEO SMART/Groq code path; GROQ_BASE_URL patched at test-launch only to a local mock HTTP endpoint (127.0.0.1) so no external or paid API calls were made; test key only in isolated test secrets",
+  "limitations": "NOT real iPhone 13 acceptance; local 1.5B model quality remains limited; runs are same-host snapshots; synthetic texts only, no personal transcripts or production secrets included"
+ },
+ "dialogue_quality": {
+  "baseline_v21": {
+   "summary": {
+    "scenarios": 7,
+    "turns": 27,
+    "flags": {
+     "ai_meta": 2,
+     "language_drift_de": 1,
+     "multiline": 1,
+     "repeat": 1
+    },
+    "turns_without_flags": 22
+   },
+   "clean_turns": 22,
+   "turns": 27
+  },
+  "interim_v55_fewshot_1678": {
+   "summary": {
+    "scenarios": 7,
+    "turns": 27,
+    "flags": {
+     "language_drift_de": 1,
+     "missing_spanish_phrase": 1,
+     "repeat": 1
+    },
+    "turns_without_flags": 24
+   },
+   "clean_turns": 24,
+   "turns": 27
+  },
+  "final_v55_emotions_1695": {
+   "summary": {
+    "scenarios": 7,
+    "turns": 27,
+    "flags": {
+     "language_drift_de": 1,
+     "missing_spanish_phrase": 1
+    },
+    "turns_without_flags": 25
+   },
+   "clean_turns": 25,
+   "turns": 27
+  },
+  "discarded_variant_no_examples_1697": {
+   "summary": {
+    "scenarios": 7,
+    "turns": 27,
+    "flags": {
+     "ai_meta": 2,
+     "explanation_not_german": 1,
+     "language_drift_en": 2,
+     "missing_spanish_phrase": 1,
+     "multiline": 1
+    },
+    "turns_without_flags": 20
+   },
+   "reason": "removing the two short examples regressed local adherence (AI-meta/English drift); final prompt keeps examples plus anti-flattery/affection rules within 1695 chars (<1700 budget)"
+  },
+  "examples_before_after": [
+   {
+    "scenario": "de_alltag",
+    "turn": 2,
+    "note": "Konkreter Alltag statt ausweichender Antwort",
+    "before": {
+     "user": "Was machst du heute Abend?",
+     "assistant": "Ich liege gerade im Bett zu lesen und Musik hören. Wie übernimmst du deine Zeit?",
+     "flags": []
+    },
+    "after": {
+     "user": "Was machst du heute Abend?",
+     "assistant": "Ich koche Pasta und gehe ans Meer. Wie geht es dir heute?",
+     "flags": []
+    }
+   },
+   {
+    "scenario": "unklare_eingabe",
+    "turn": 2,
+    "note": "Keine KI-/Computerprogramm-Ausreißer mehr",
+    "before": {
+     "user": "China.",
+     "assistant": "Ich bin ein Computerprogramm und habe keine persönlichen Erfahrungen mit China. Ich kann aber dir zeigen, wo es sich befindet: China ist eine große asiatische Nation, die von der Mutter Natur umgeben ist und viele interessante Dinge hat. Es gibt riesige Wüsten, riesige Flächen, riesige Städte und riesige Menschenmassen.",
+     "flags": [
+      "ai_meta"
+     ]
+    },
+    "after": {
+     "user": "China.",
+     "assistant": "China ist eine riesige und sehr interessante Nation! Es gibt viele verschiedene Kulturen und Traditionen darin. Wie wäre es, wenn wir uns mal ein bisschen über die Bevölkerung unterhalten?",
+     "flags": []
+    }
+   },
+   {
+    "scenario": "unklare_eingabe",
+    "turn": 3,
+    "note": "Rückfrage/Kontext statt KI-Meta",
+    "before": {
+     "user": "Was meinst du?",
+     "assistant": "Ich bin ein Computerprogramm und habe keine persönlichen Erfahrungen mit China, aber ich kann dir sagen, dass es eine sehr großartige und spannende Landschaft ist!",
+     "flags": [
+      "ai_meta"
+     ]
+    },
+    "after": {
+     "user": "Was meinst du?",
+     "assistant": "Ich finde es spannend, China zu kennenlernen! Es hat einen unglaublichen Wandel durchgemacht und ist voller historischer Stätten wie Beijing und Shanghai.",
+     "flags": []
+    }
+   },
+   {
+    "scenario": "de_spanisch_lernen",
+    "turn": 1,
+    "note": "Kurze gesprochene Antwort ohne Mehrzeilen-Liste",
+    "before": {
+     "user": "Kannst du mir ein paar Wörter auf Spanisch beibringen?",
+     "assistant": "¡Claro! Hier sind einige grundlegende Wörter für dich:\n\n1. Hola - Hallo (guten Tag)\n2. ¿Cómo estás? - Wie geht's dir?\n3. Gracias - Dankeschön\n4. Por favor - Bitte\n5. Adiós - Auf Wiedersehen\n\nLass mich wissen, ob du noch weitere Wörter brauchst!",
+     "flags": [
+      "multiline"
+     ]
+    },
+    "after": {
+     "user": "Kannst du mir ein paar Wörter auf Spanisch beibringen?",
+     "assistant": "Ja, gerne! Wie wäre es mit \"hola\", \"adios\", \"gracias\" und \"pero\"?",
+     "flags": []
+    }
+   },
+   {
+    "scenario": "es_alltag",
+    "turn": 2,
+    "note": "Europäisches Spanisch, konkret und ohne Wiederholung",
+    "before": {
+     "user": "Cuéntame algo bonito de tu tarde.",
+     "assistant": "Mi tarde es muy aburrida, solo he estado en el trabajo y no he tenido tiempo para nada interesante.",
+     "flags": []
+    },
+    "after": {
+     "user": "Cuéntame algo bonito de tu tarde.",
+     "assistant": "¡Me encanta mi tarde! Hago yoga en el parque y luego voy a cenar con amigos. ¿Y tú, qué haces?",
+     "flags": []
+    }
+   },
+   {
+    "scenario": "memory_kontext",
+    "turn": 3,
+    "note": "Kurze, präzise Erinnerungswiedergabe ohne Wiederholung",
+    "before": {
+     "user": "Wo wohne ich?",
+     "assistant": "Du wohnst in Esslingen, eine Stadt mit vielen Geschäften und Restaurants.",
+     "flags": [
+      "repeat"
+     ]
+    },
+    "after": {
+     "user": "Wo wohne ich?",
+     "assistant": "Du wohnst in Esslingen, Spanien.",
+     "flags": []
+    }
+   }
+  ],
+  "residual_flags_final": {
+   "language_drift_de": 1,
+   "missing_spanish_phrase": 1
+  },
+  "residual_notes": [
+   "sprachwechsel turn 4: \"¡De nada! Bis zum nächsten Mal.\" is natural but flagged language_drift_de by heuristic",
+   "de_spanisch_lernen turn 2: local 1.5B answered \"Guten Abend! Auf Deutsch heißt das 'Good evening'.\" (wrong language/Spanish phrase missing)",
+   "memory_kontext turn 2 contains one isolated Chinese token contamination not detected by the heuristic; local 1.5B model limitation",
+   "rich prompt reference runs: local LM Studio Nemotron rich 26/27 clean; Mac Ollama qwen3.5:4b 11/11 clean on a 4-scenario subset (not same hardware/model; indicates external/SMART rich path)"
+  ],
+  "independent_qualitative_review": {
+   "reviewer": "independent subagent (read-only, no file changes)",
+   "verdict": "Final state improves tone, everyday concreteness, Spanish small-talk and avoidance of AI-meta versus baseline/interim; anti-flattery/affection rules are consistently anchored in prompt and dialogues contain no love declarations/flattery. Still open: Spanish learning/language-switch/memory errors (Good evening, Gracias as German, Esslingen/Spanien, isolated Chinese token), perspective error with coriander, weak joke/contradiction fulfillment, few-shot motifs Pasta/Meer repeating, heuristic blind spots. Acceptable as intermediate progress, not a fully validated qualitative sign-off.",
+   "open_points": [
+    "local 1.5B model capacity/language control",
+    "strict 1-2 sentence cap truncates jokes",
+    "few-shot motif repetition",
+    "Spanish learning/switch and memory residual errors",
+    "no live Groq/IONOS qualitative run (paid calls not allowed)"
+   ]
+  }
+ },
+ "emotion_control": {
+  "unit_tests": {
+   "total": 150,
+   "result": "OK with fresh isolated VISIBLE_DATA",
+   "emotion_tests": 15,
+   "conversation_quality_tests": 22,
+   "groq_tests": "included in suite"
+  },
+  "local_ui_e2e": {
+   "result": "9 clickable cards, auto/preferred/manual, affection slider 0-100, enabled toggle, profile isolation Marco/Niels, persistence across reload, live WS update to second admin page, no page errors",
+   "checks": {
+    "initial_cards": 9,
+    "initial_mode": "auto",
+    "initial_slider": "35",
+    "initial_toggle": true,
+    "live_ws_second_page_ok": true,
+    "marco_reload_ok": true,
+    "niels_persisted_after_marco_reload": true,
+    "page_errors": []
+   }
+  },
+  "windows_local_conversation_e2e": {
+   "marco_settings": {
+    "enabled": true,
+    "mode": "manual",
+    "preferred": "calm",
+    "manual": "sassy",
+    "affection": 70
+   },
+   "niels_settings": {
+    "enabled": true,
+    "mode": "preferred",
+    "preferred": "concerned",
+    "manual": "calm",
+    "affection": 20
+   },
+   "marco_turn_sassy": {
+    "user": "Was machst du heute Abend?",
+    "assistant": "Ich koche Pasta und gehe ans Meer! Was macht der kleine Kerl für einen Tag?",
+    "chunk_count": 3,
+    "state_emotions": [
+     "sassy"
+    ],
+    "chunk_emotions": [
+     "sassy"
+    ],
+    "emotion_labels": [
+     "Frech"
+    ],
+    "emotion_motion": {
+     "tilt": 0.9,
+     "sway": 0.8,
+     "nod": 0.65,
+     "blink_ms": 3200,
+     "gaze": 0.6,
+     "energy": 0.85,
+     "lean": 0.35,
+     "smile": 0.7
+    },
+    "audio": {
+     "bytes": 122170,
+     "seconds": 2.77,
+     "rate": 22050,
+     "channels": 1,
+     "rms": 5430.3
+    },
+    "tts_ms": 1332,
+    "errors": []
+   },
+   "niels_turn_concerned": {
+    "user": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+    "assistant": "Das tut mir leid zu hören! Es ist wichtig, sich Zeit für den Ruhestand zu nehmen und die Brust aufzuladen.",
+    "chunk_count": 3,
+    "state_emotions": [
+     "concerned"
+    ],
+    "chunk_emotions": [
+     "concerned"
+    ],
+    "emotion_labels": [
+     "Anteilnehmend"
+    ],
+    "emotion_motion": {
+     "tilt": 0.5,
+     "sway": 0.3,
+     "nod": 0.45,
+     "blink_ms": 3500,
+     "gaze": 0.45,
+     "energy": 0.4,
+     "lean": 0.35,
+     "smile": 0.1
+    },
+    "audio": {
+     "bytes": 147498,
+     "seconds": 3.34,
+     "rate": 22050,
+     "channels": 1,
+     "rms": 6158.2
+    },
+    "tts_ms": 1472,
+    "errors": []
+   },
+   "page_errors": []
+  },
+  "windows_smart_groq_mock_e2e": {
+   "result": "MATEO SMART path streamed deterministic mock responses and produced real Piper TTS audio; captured Groq-compatible requests confirmed rich prompt and profile-specific emotion/affection",
+   "checks": {
+    "marco_settings": {
+     "enabled": true,
+     "mode": "manual",
+     "preferred": "calm",
+     "manual": "sassy",
+     "affection": 70
+    },
+    "niels_settings": {
+     "enabled": true,
+     "mode": "preferred",
+     "preferred": "concerned",
+     "manual": "calm",
+     "affection": 20
+    },
+    "marco_turn_sassy": {
+     "user": "Was machst du heute Abend?",
+     "assistant": "Heute Abend koche ich Paella und hoere Musik.",
+     "chunk_count": 2,
+     "state_emotions": [
+      "sassy"
+     ],
+     "chunk_emotions": [
+      "sassy"
+     ],
+     "emotion_labels": [
+      "Frech"
+     ],
+     "emotion_motion": {
+      "tilt": 0.9,
+      "sway": 0.8,
+      "nod": 0.65,
+      "blink_ms": 3200,
+      "gaze": 0.6,
+      "energy": 0.85,
+      "lean": 0.35,
+      "smile": 0.7
+     },
+     "audio": {
+      "bytes": 85856,
+      "seconds": 1.95,
+      "rate": 22050,
+      "channels": 1,
+      "rms": 4897.5
+     },
+     "tts_ms": 705,
+     "errors": []
+    },
+    "niels_turn_concerned": {
+     "user": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+     "assistant": "Das klingt nach einem langen Tag. Erzaehl mir mehr.",
+     "chunk_count": 2,
+     "state_emotions": [
+      "concerned"
+     ],
+     "chunk_emotions": [
+      "concerned"
+     ],
+     "emotion_labels": [
+      "Anteilnehmend"
+     ],
+     "emotion_motion": {
+      "tilt": 0.5,
+      "sway": 0.3,
+      "nod": 0.45,
+      "blink_ms": 3500,
+      "gaze": 0.45,
+      "energy": 0.4,
+      "lean": 0.35,
+      "smile": 0.1
+     },
+     "audio": {
+      "bytes": 68140,
+      "seconds": 1.54,
+      "rate": 22050,
+      "channels": 1,
+      "rms": 6259.7
+     },
+     "tts_ms": 570,
+     "errors": []
+    },
+    "page_errors": []
+   },
+   "captured_prompt_checks": [
+    {
+     "model": "openai/gpt-oss-120b",
+     "stream": true,
+     "auth_header": true,
+     "sys_len": 5650,
+     "has_quality_rules": true,
+     "has_anti_flattery": true,
+     "has_authentic_widerspruch": true,
+     "has_affection_70": true,
+     "has_affection_20": false,
+     "has_stimmung_sassy": true,
+     "has_stimmung_concerned": false,
+     "last_user_head": "[Kontext, nicht vorlesen: Mi, 16.12., 15:44 Uhr | Stimmung: Frech (sassy) – Sei ein bisschen frech, neckisch und schlagfertig – mit einem Augenzwinkern.]\n\nWas machst du heute Abend"
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "stream": true,
+     "auth_header": true,
+     "sys_len": 5658,
+     "has_quality_rules": true,
+     "has_anti_flattery": true,
+     "has_authentic_widerspruch": true,
+     "has_affection_70": false,
+     "has_affection_20": true,
+     "has_stimmung_sassy": false,
+     "has_stimmung_concerned": true,
+     "last_user_head": "[Kontext, nicht vorlesen: Mi, 16.12., 15:44 Uhr | Stimmung: Anteilnehmend (concerned) – Sei ernst, verständnisvoll und unterstützend.]\n\nIch hatte heute ziemlich viel Stress, ehrlic"
+    }
+   ],
+   "no_external_calls": true
+  },
+  "production_rollout": {
+   "backup": "C:\\Temp\\backup-quality-v55-groq-emotions-vor-v23 (app, admin web files, data/config.json; earlier backup-quality-v55-vor-v22 kept)",
+   "files": "app/config.py emotions.py llm.py main.py orchestrator.py db.py memory.py tts.py; web/admin.html|js|css + web/static/admin.html|js|css; SHA-256 of 14 runtime files on production matched local commit",
+   "config_secrets": "not modified by this rollout; existing production MATEO SMART/Groq configuration (configured externally) was preserved; per-profile emotion settings use defaults auto/affection 35",
+   "verification": "VisibleAI/OllamaMateo/Tailscale Running/Automatic; /api/health ok; /api/admin/emotions?profile=marco|niels returns 9 cards, 3 modes, defaults; admin UI loaded in real browser via Tailscale HTTPS without JS errors; llm prompt cache primed 10.7 s warm after final restart (39.0 s cold after first rollout); ollama ps qwen2.5:1.5b-instruct-q8_0 context 2048 UNTIL Forever",
+   "cleanup": "test scheduled tasks MateoE2E/MateoSmartE2E removed; test processes stopped; isolated test dirs and temporary deploy/analysis files removed; firewall rule Mateo E2E 9443 removed; port 9443 no listener; backups retained"
+  },
+  "independent_review": "mateo-review (no edits): profile isolation, persistence, mode transitions, prompt/Groq wiring verified; findings addressed: warmup dedupe/cancel, admin config warmup uses emotion settings, test file isolated VISIBLE_DATA, disabled emotions drop affection/tone and disable UI controls, toggle revert/stale-loading/profile-switch feedback, exception logging. Test adjustment \"Und morgen?\" -> \"Und sonst?\" documented because time queries now intentionally receive compact time context.",
+  "independent_qualitative_review": {
+   "reviewer": "independent subagent (read-only, no file changes)",
+   "verdict": "Final state improves tone, everyday concreteness, Spanish small-talk and avoidance of AI-meta versus baseline/interim; anti-flattery/affection rules are consistently anchored in prompt and dialogues contain no love declarations/flattery. Still open: Spanish learning/language-switch/memory errors (Good evening, Gracias as German, Esslingen/Spanien, isolated Chinese token), perspective error with coriander, weak joke/contradiction fulfillment, few-shot motifs Pasta/Meer repeating, heuristic blind spots. Acceptable as intermediate progress, not a fully validated qualitative sign-off.",
+   "open_points": [
+    "local 1.5B model capacity/language control",
+    "strict 1-2 sentence cap truncates jokes",
+    "few-shot motif repetition",
+    "Spanish learning/switch and memory residual errors",
+    "no live Groq/IONOS qualitative run (paid calls not allowed)"
+   ]
+  }
+ }
+}
