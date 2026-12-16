@@ -730,7 +730,25 @@ async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", lan
                 # fixed to "de" for speed; the local fallback below keeps using the fast fixed hint.
                 gres = await groq_cloud.groq_cloud.transcribe(tmp_out, language="auto", timeout=smart_to, cfg=smart_cfg)
                 gtext = _cap_asr_text((gres.get("text") or "").strip())
-                gdetected = gres.get("language") or ""
+                gdetected = str(gres.get("language") or "").strip().lower()
+                # Whisper auto sometimes labels short German clips as another language (e.g. Icelandic) and
+                # returns gibberish ("Já, kýp."). Restrict failures to the client hint (de/es) once instead of
+                # forwarding a wrong-language transcript to the LLM.
+                if lang in ("de", "es") and (not gtext or gdetected not in ("de", "es")):
+                    remaining = timeout - (time.perf_counter() - t0)
+                    if remaining >= 2.5:
+                        try:
+                            retry = await groq_cloud.groq_cloud.transcribe(
+                                tmp_out, language=lang, timeout=min(smart_to, remaining), cfg=smart_cfg)
+                            rtext = _cap_asr_text((retry.get("text") or "").strip())
+                            if rtext:
+                                gres, gtext = retry, rtext
+                                gdetected = str(retry.get("language") or lang).strip().lower() or lang
+                                LOG.info("TRANSCRIBE smart ASR language retry requested=%s detected=%s bytes=%d text_len=%d",
+                                         lang, gdetected, len(file_bytes), len(gtext))
+                        except Exception as rexc:
+                            LOG.warning("TRANSCRIBE smart ASR language retry failed requested=%s error=%s",
+                                        lang, str(rexc)[:160])
                 LOG.info("TRANSCRIBE ok engine=groq model=%s lang=auto requested=%s detected=%s bytes=%d elapsed=%.2fs wall=%.2fs text_len=%d", gres.get("model", ""), lang, gdetected, len(file_bytes), float(gres.get("elapsed") or 0.0), time.perf_counter() - t0, len(gtext))
                 return {"text": gtext, "elapsed": gres.get("elapsed"), "language": gdetected or lang, "detected_language": gdetected, "engine": "groq"}
             except asyncio.CancelledError:

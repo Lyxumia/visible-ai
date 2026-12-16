@@ -95,6 +95,7 @@ class _MockGroq:
         self.models = [{"id": PREFERRED_MODEL}, {"id": "openai/gpt-oss-20b"}, {"id": "whisper-large-v3-turbo"}, {"id": "llama-3.3-70b-versatile"}]
         self.asr_status = 200
         self.asr_json = {"text": "Hola, ¿qué tal tu día?", "language": "spanish", "duration": 1.0}
+        self.asr_jsons = None
         self.asr_headers = {
             "x-ratelimit-limit-requests": "2000",
             "x-ratelimit-remaining-requests": "1999",
@@ -153,7 +154,11 @@ class _MockGroq:
                     if outer.asr_status >= 400:
                         self._send_json(outer.asr_status, {"error": {"message": "audio rate limit"}}, {"retry-after": "3"})
                     else:
-                        self._send_json(200, outer.asr_json, outer.asr_headers)
+                        if isinstance(outer.asr_jsons, list) and outer.asr_jsons:
+                            obj = outer.asr_jsons.pop(0) if len(outer.asr_jsons) > 1 else outer.asr_jsons[0]
+                        else:
+                            obj = outer.asr_json
+                        self._send_json(200, obj, outer.asr_headers)
                 else:
                     self._send_json(404, {"error": {"message": "not found"}})
 
@@ -408,6 +413,30 @@ class GroqConsentAndFallbackTests(unittest.IsolatedAsyncioTestCase):
         finally:
             mock_srv.close()
 
+    async def test_transcribe_retries_wrong_auto_language_once_with_hint(self):
+        from app import main as mainmod
+        mock_srv = _MockGroq()
+        try:
+            with isolated_env() as tmp:
+                _cfg_smart(tmp, consent=True, key="gsk_test_1234567890abcdef")
+                with mock.patch.object(groq_cloud, "GROQ_BASE_URL", mock_srv.base):
+                    cfg = config.load_config(); cfg["smart"].update({"external_consent_endpoint": mock_srv.base}); config.save_config(cfg)
+                    mock_srv.asr_jsons = [
+                        {"text": "Já, kýp.", "language": "Icelandic", "duration": 0.5},
+                        {"text": "Ja, okay.", "language": "German", "duration": 0.5},
+                    ]
+                    out = await mainmod._transcribe_upload(_tiny_wav_bytes(), "clip.wav", "de", timeout=20.0)
+                    self.assertEqual(out["text"], "Ja, okay.")
+                    self.assertEqual(out["engine"], "groq")
+                    self.assertEqual(out["detected_language"], "de")
+                    posts = [r for r in mock_srv.requests if r[0] == "POST" and r[1].endswith("/audio/transcriptions")]
+                    self.assertEqual(len(posts), 2)
+                    self.assertNotIn(b'name="language"', posts[0][3])
+                    self.assertIn(b'name="language"', posts[1][3])
+                    self.assertEqual(groq_cloud.groq_cloud.usage_snapshot()["daily"]["asr_requests"], 2)
+        finally:
+            mock_srv.close()
+
     async def test_models_preferred_availability_and_test_connection(self):
         mock_srv = _MockGroq()
         try:
@@ -506,8 +535,8 @@ class GroqUiAndDocsTests(unittest.TestCase):
         idx = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertIn('id="engineChip"', idx)
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("mateo-v22", sw)
-        self.assertIn("?v=22", idx)
+        self.assertIn("mateo-v23", sw)
+        self.assertIn("?v=23", idx)
 
 
 if __name__ == "__main__":

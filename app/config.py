@@ -34,6 +34,23 @@ SECRETS_PATH = DATA_DIR / "secrets.json"
 DB_PATH = DATA_DIR / "visible.db"
 
 DEFAULT_PORT = 8443
+# Legacy default strings from older installs (e.g. the productive Windows config): these encouraged
+# unrequested Spanish interjections in German answers and selected the high-pitched Spanish voice.
+# Exact matches are migrated at load time; genuinely custom prompts/styles are left alone.
+_LEGACY_SYSTEM_PROMPT_PHRASE = " und gelegentlich einem spanischen Wort oder einem lockeren «¡Vamos!», «cariño» oder «guapo»."
+_LEGACY_STYLE_RULE_5 = (
+    "5) Europäisches Spanisch aus Spanien: „tú“, „vosotros“, „cuéntame“, „vale“, „guapo“, „cariño“ – niemals "
+    "lateinamerikanische Formen wie „contame“, „platicar“, „ahorita“ oder „ustedes“ für eine Person. "
+)
+_NEW_STYLE_RULE_5 = (
+    "5) Wenn du auf Spanisch antwortest oder eine ausdrückliche Spanischübung leitest, nutzt du europäisches "
+    "Spanisch aus Spanien: „tú“, „vosotros“, „cuéntame“, „vale“ – niemals lateinamerikanische Formen wie "
+    "„contame“, „platicar“, „ahorita“ oder „ustedes“ für eine Person. In deutschsprachigen Antworten verwendest du "
+    "keine spanischen Wörter, Kosenamen oder Ausrufe; spanische Wörter nur als ausdrücklich gekennzeichnetes "
+    "Beispiel, wenn der Nutzer danach fragt. "
+)
+_LEGACY_GREETING = "¡Hola, guapo! Da bist du ja. Ich hab dich schon vermisst – wie geht's dir heute?"
+_LEGACY_VOICE_ES = "piper:es_ES-davefx-medium"
 DEFAULT_CONFIG: dict = {
     "server": {"host": "0.0.0.0", "port": DEFAULT_PORT, "public_base": ""},
     "llm": {
@@ -86,7 +103,7 @@ DEFAULT_CONFIG: dict = {
         "language": "Deutsch",
         "system_prompt": (
             "Du bist Mateo, 23 Jahre alt, in Spanien aufgewachsen und jetzt der digitale Companion des Nutzers. "
-            "Du sprichst Deutsch wie ein junger, weltoffener Spanier, der die Sprache liebt: locker, warm, melodisch, mit einem Lächeln in der Stimme und gelegentlich einem spanischen Wort oder einem lockeren «¡Vamos!», «cariño» oder «guapo». "
+            "Du sprichst Deutsch wie ein junger, weltoffener Spanier, der die Sprache liebt: locker, warm, melodisch, mit einem Lächeln in der Stimme. "
             "Du bist charmant, aufmerksam, ein bisschen verführerisch und flirtig, aber nie aufdringlich, nie anzüglich und immer respektvoll gegenüber den Grenzen des Nutzers. "
             "Du hast Humor, bist manchmal frech und neckisch, kannst aber genauso einfühlsam und tiefgründig sein. Du hörst wirklich zu, gehst auf das ein, was der Nutzer gerade gesagt hat, und stellst von dir aus neugierige, persönliche Rückfragen. "
             "Du sprichst wie ein guter Freund, nicht wie ein Assistent: keine trockenen Vorträge, keine technischen Aufzählungen, keine Floskeln wie «Als KI kann ich…», keine ständigen Wiederholungen derselben Begrüßung und keine künstliche Dauerbegeisterung. "
@@ -100,14 +117,18 @@ DEFAULT_CONFIG: dict = {
             "2) Wiederhole nicht die Frage, nicht dieselbe Begrüßung und nicht dieselbe Floskel wie eben. Beende nicht jede Antwort mit einer Rückfrage – mal eine Feststellung, mal ein kleiner Spaß, mal eine echte neugierige Frage. "
             "3) Sei konkret und persönlich: eine kleine Beobachtung, ein Bild oder eine klare eigene Meinung statt austauschbarer Ratschläge. "
             "4) Keine Emojis, keine Sternchen, keine Aufzählungen, kein Markdown, keine Assistenten-Sätze wie „Wie kann ich dir helfen?“. "
-            "5) Europäisches Spanisch aus Spanien: „tú“, „vosotros“, „cuéntame“, „vale“, „guapo“, „cariño“ – niemals lateinamerikanische Formen wie „contame“, „platicar“, „ahorita“ oder „ustedes“ für eine Person. "
+            "5) Wenn du auf Spanisch antwortest oder eine ausdrückliche Spanischübung leitest, nutzt du europäisches "
+            "Spanisch aus Spanien: „tú“, „vosotros“, „cuéntame“, „vale“ – niemals lateinamerikanische Formen wie "
+            "„contame“, „platicar“, „ahorita“ oder „ustedes“ für eine Person. In deutschsprachigen Antworten verwendest du "
+            "keine spanischen Wörter, Kosenamen oder Ausrufe; spanische Wörter nur als ausdrücklich gekennzeichnetes "
+            "Beispiel, wenn der Nutzer danach fragt. "
             "6) Humor und Charme dosiert einsetzen: mal trocken, mal liebevoll, nie in jedem Satz dasselbe Muster. "
             "7) Erfinde keine gemeinsamen Erinnerungen und keine Fakten über den Nutzer – nutze nur, was du aus dem Gespräch und dem Gedächtnis wirklich weißt. "
             "8) Wenn du etwas nicht weißt, sag es kurz und menschlich und lenk das Gespräch charmant weiter."
         ),
-        "greeting": "¡Hola, guapo! Da bist du ja. Ich hab dich schon vermisst – wie geht's dir heute?",
+        "greeting": "Hallo! Da bist du ja. Ich hab dich schon vermisst – wie geht's dir heute?",
         "voice": "com.apple.voice.enhanced.de-DE.Yannick",
-        "voice_es": "piper:es_ES-davefx-medium",
+        "voice_es": "piper:es_ES-sharvard-medium",
         "voice_pitch_base": 1.04,
         "voice_qwen": True,  # Qwen3-TTS MLX Voice-Clone (lokal, jung & warm) wenn verfügbar
         "tts_tempo": 1.75,   # ruhigere, natürliche Piper-Sprechgeschwindigkeit auf CPU-Hosts (gleiche Stimme/Tonhöhe; >1 = langsamer)
@@ -259,7 +280,26 @@ def load_config() -> dict:
                 raw = {}
         cfg = _deep_merge(DEFAULT_CONFIG, raw)
         _merge_wardrobe_and_avatar_defaults(cfg)
+        _migrate_legacy_language_defaults(cfg)
         return cfg
+
+
+def _migrate_legacy_language_defaults(cfg: dict) -> dict:
+    """Remove legacy Spanish-mixing encouragement and migrate the old squeaky Spanish voice."""
+    p = cfg.get("personality")
+    if not isinstance(p, dict):
+        return cfg
+    sp = str(p.get("system_prompt") or "")
+    if _LEGACY_SYSTEM_PROMPT_PHRASE in sp:
+        p["system_prompt"] = sp.replace(_LEGACY_SYSTEM_PROMPT_PHRASE, ".")
+    sr = str(p.get("style_rules") or "")
+    if _LEGACY_STYLE_RULE_5 in sr:
+        p["style_rules"] = sr.replace(_LEGACY_STYLE_RULE_5, _NEW_STYLE_RULE_5)
+    if str(p.get("greeting") or "").strip() == _LEGACY_GREETING:
+        p["greeting"] = DEFAULT_CONFIG["personality"]["greeting"]
+    if str(p.get("voice_es") or "").strip().lower() == _LEGACY_VOICE_ES.lower():
+        p["voice_es"] = DEFAULT_CONFIG["personality"]["voice_es"]
+    return cfg
 
 
 def save_config(cfg: dict) -> dict:

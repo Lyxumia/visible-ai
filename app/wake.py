@@ -493,57 +493,86 @@ def verify_speaker(stream: WakeStream, cfg: dict, audio: np.ndarray | None = Non
 
 GREETING_OPTIONS = {
     "short": [
-        "¡Hola! Da bist du ja.",
+        "Hallo! Da bist du ja.",
         "Ja, ich bin hier. Was gibt's?",
         "Da bist du ja wieder.",
         "Ich bin ganz Ohr.",
     ],
     "morning": [
-        "¡Buenos días! Schön, dass du da bist.",
-        "¡Buenos días! Bereit für den Tag?",
+        "Guten Morgen! Schön, dass du da bist.",
+        "Guten Morgen! Bereit für den Tag?",
     ],
     "day": [
-        "¡Hola! Da bist du ja. Was machen wir?",
+        "Hallo! Da bist du ja. Was machen wir?",
         "Schön, dich zu hören. Wie läuft dein Tag?",
     ],
     "evening": [
-        "¡Buenas tardes! Schön, dass du da bist.",
-        "¡Hola! Der Abend gehört uns.",
+        "Guten Abend! Schön, dass du da bist.",
+        "Hallo! Der Abend gehört uns.",
     ],
     "night": [
-        "¡Buenas noches! Ich bin da – erzähl.",
+        "Gute Nacht! Ich bin da – erzähl.",
         "Na, Nachteule? Ich höre dir zu.",
+    ],
+}
+# Spanish wake greetings are used only when the user wakes with "Hola Mateo" or the conversation is already
+# Spanish; they are synthesized lazily on first use and contain no German words.
+GREETING_OPTIONS_ES = {
+    "short": [
+        "¡Hola! Aquí estoy, dime.",
+        "¡Hola! ¿Qué tal? Cuéntame.",
+        "Aquí estoy. ¿En qué piensas?",
+        "¡Hola! Te escucho.",
+    ],
+    "morning": [
+        "¡Buenos días! ¿Cómo estás hoy?",
+        "¡Buenos días! Cuéntame, ¿qué tal?",
+    ],
+    "day": [
+        "¡Hola! ¿Qué hacemos?",
+        "¡Buenas! Me alegro de oírte. ¿Qué tal tu día?",
+    ],
+    "evening": [
+        "¡Buenas tardes! ¿Cómo va la tarde?",
+        "¡Hola! La noche es nuestra. Cuéntame.",
+    ],
+    "night": [
+        "¡Buenas noches! Aquí estoy, cuéntame.",
+        "¿Trasnochando? Te escucho.",
     ],
 }
 
 
-def greeting_options(cfg: dict | None = None) -> list[tuple[str, str]]:
+def greeting_options(cfg: dict | None = None, language: str = "de") -> list[tuple[str, str]]:
     """All pre-synthesisable wake greetings as (text, emotion) pairs."""
+    options = GREETING_OPTIONS_ES if str(language or "de").lower().startswith("es") else GREETING_OPTIONS
     out: list[tuple[str, str]] = []
-    for t in GREETING_OPTIONS["short"]:
+    for t in options["short"]:
         out.append((t, "playful"))
-    for t in GREETING_OPTIONS["morning"]:
+    for t in options["morning"]:
         out.append((t, "sweet"))
-    for t in GREETING_OPTIONS["day"]:
+    for t in options["day"]:
         out.append((t, "playful"))
-    for t in GREETING_OPTIONS["evening"]:
+    for t in options["evening"]:
         out.append((t, "sweet"))
-    for t in GREETING_OPTIONS["night"]:
+    for t in options["night"]:
         out.append((t, "calm"))
     return out
 
 
-def choose_greeting(name: str = "Mateo", last_interaction: float | None = None, cfg: dict | None = None) -> tuple[str, str]:
+def choose_greeting(name: str = "Mateo", last_interaction: float | None = None, cfg: dict | None = None,
+                    language: str = "de") -> tuple[str, str]:
     """Situation-dependent short spoken greeting for a wake event. Returns (text, emotion)."""
     import random
 
+    options = GREETING_OPTIONS_ES if str(language or "de").lower().startswith("es") else GREETING_OPTIONS
     if last_interaction and time.time() - last_interaction < 600:
-        return random.choice(GREETING_OPTIONS["short"]), "playful"
+        return random.choice(options["short"]), "playful"
     hour = time.localtime().tm_hour
     if 5 <= hour < 11:
-        return random.choice(GREETING_OPTIONS["morning"]), "sweet"
+        return random.choice(options["morning"]), "sweet"
     if 11 <= hour < 17:
-        return random.choice(GREETING_OPTIONS["day"]), "playful"
+        return random.choice(options["day"]), "playful"
     if 17 <= hour < 22:
-        return random.choice(GREETING_OPTIONS["evening"]), "sweet"
-    return random.choice(GREETING_OPTIONS["night"]), "calm"
+        return random.choice(options["evening"]), "sweet"
+    return random.choice(options["night"]), "calm"

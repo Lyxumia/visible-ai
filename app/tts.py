@@ -39,6 +39,11 @@ _SPANISH_WORDS = {
     "llama", "llamas", "llamo", "llueve", "sol", "calor", "frío", "frio", "verano", "invierno", "familia", "amigo",
     "amiga", "hermano", "hermana", "madre", "padre", "casa", "cocina", "mesa", "silla", "puerta", "ventana", "libro",
     "música", "musica", "baile", "bailar", "cantar", "canto", "corazón", "abrazo", "beso", "quiero", "te quiero",
+    # Unambiguous Spanish function/verb forms (avoid short ambiguous tokens such as me/no/de/en/la).
+    "para", "pero", "porque", "cuando", "donde", "eres", "tienes", "tiene", "puedo", "puedes", "gusta", "gustan",
+    "gustaría", "gustaria", "algo", "nada", "más", "mas", "también", "tambien", "todavía", "todavia", "siempre", "nunca",
+    "aquí", "aqui", "allí", "alli", "cuéntame", "cuentame", "recomiendas", "recomendación", "recomendacion", "planes",
+    "día", "dia", "alegro", "estés", "estes", "verdad", "encantar", "estupendo",
 }
 _GERMAN_WORDS = {
     "ich", "du", "er", "sie", "es", "wir", "ihr", "bin", "bist", "ist", "sind", "war", "nicht", "und", "oder", "aber",
@@ -108,13 +113,18 @@ def _lang_scores(seg: str) -> tuple[float, float]:
     low = seg.lower()
     es = 0.0
     de = 0.0
-    for ch in ("¿", "¡", "ñ", "á", "é", "í", "ó", "ú"):
+    for ch in ("¿", "¡"):
         if ch in low:
-            es += 1.1
+            es += 1.0
+    # Single accented vowels are weak evidence (short ASR/garbled clips such as "Já, kýp." must stay
+    # in the conversation language); real Spanish words/function words below carry the decision.
+    for ch in ("ñ", "á", "é", "í", "ó", "ú"):
+        if ch in low:
+            es += 0.25
     # German-specific characters / umlauts count for German (ä/ö/ü also exist rarely in Spanish)
     for ch in ("ß", "ä", "ö", "ü"):
         if ch in low:
-            de += 0.65
+            de += 0.25
     words = re.findall(r"[a-záéíóúüñß]+", low)
     for w in words:
         if w in _SPANISH_WORDS:
@@ -122,7 +132,7 @@ def _lang_scores(seg: str) -> tuple[float, float]:
         if w in _GERMAN_WORDS:
             de += 1.0
     # Spanish endings / function words
-    if re.search(r"\b(qué\s+tal|qué|cómo|estás|hola|buenos|buenas|gracias|guapo|guapa|cariño|vamos|claro|venga|dónde|cuándo|quién)\b", low):
+    if re.search(r"\b(qué\s+tal|qué|cómo|estás|hola|buenos|buenas|gracias|guapo|guapa|cariño|vamos|claro|venga|dónde|cuándo|quién|cuéntame|cuentame|recomiendas|esta\s+noche|qué\s+planes|me\s+gustaría|me\s+gusta)\b", low):
         es += 1.2
     if re.search(r"\b(ich|du|bist|ist|nicht|und|der|die|das|ein|eine|mit|auf|für|wie|was|dass|heißt|bedeutet)\b", low):
         de += 1.2
@@ -197,7 +207,26 @@ def _piper_model(lang: str) -> Path | None:
         if override:
             pref = [override, *pref]
     else:
-        pref = ["davefx", "sharvard", "carlfm", "ald"]
+        # es_ES-sharvard-medium is a deeper, natural male voice; its pitch/speed matches Thorsten much
+        # better than the high-pitched davefx voice. es_ES-davefx-medium remains as fallback/opt-in.
+        pref = ["sharvard", "davefx", "carlfm", "ald"]
+        override = os.environ.get("VISIBLE_PIPER_ES_MODEL", "").strip().lower()
+        if override:
+            pref = [override, *pref]
+    # Honour an explicitly configured Piper voice (personality.voice / voice_es) before defaults.
+    # AVSpeech identifiers (not starting with "piper:") are ignored for Piper selection.
+    try:
+        p_now = config.load_config().get("personality") or {}
+        key = "voice_es" if lang == "es" else "voice"
+        configured = str(p_now.get(key) or "").strip()
+        if configured.lower().startswith("piper:"):
+            cname = configured.split(":", 1)[1].strip().lower()
+            if cname.endswith(".onnx"):
+                cname = cname[:-5]
+            if cname:
+                pref = [cname, *pref]
+    except Exception:
+        pass
     for p in pref:
         for m in models:
             if p in m.name.lower():
@@ -928,6 +957,7 @@ async def synthesize_streaming(
     max_first_s: float = 0.85,
     min_next_s: float = 0.62,
     streaming_interval: float = 0.20,
+    force_language: str | None = None,
 ):
     """Async generator yielding ready-to-play WAV parts of a single-language Qwen3 phrase.
 
@@ -948,7 +978,10 @@ async def synthesize_streaming(
     accent = bool(cfg.get("spanish", {}).get("accent_spanish", True))
     emo = emotion or (cfg.get("emotions", {}) or {}).get("current", "calm")
     eff_rate, pitch = clamp_voice(emo, base_rate, accent, base_pitch=base_pitch)
-    spans = split_language_spans(text) or [{"text": text, "lang": "de"}]
+    if force_language == "es":
+        spans = [{"text": text, "lang": "es"}]
+    else:
+        spans = split_language_spans(text) or [{"text": text, "lang": "de"}]
     if len(spans) != 1:
         raise RuntimeError("streaming TTS supports single-language phrases only")
     stext = spans[0]["text"].strip()
@@ -1218,6 +1251,7 @@ async def synthesize(
     accent_spanish: bool | None = None,
     force_spanish: bool = False,
     engine: str | None = None,
+    force_language: str | None = None,
 ) -> dict:
     """Synthesize text (possibly mixed German/Spanish) into one WAV with a speech timeline."""
     cfg = config.load_config()
@@ -1257,7 +1291,7 @@ async def synthesize(
     except Exception:
         pass
 
-    if engine == "es" or force_spanish:
+    if engine == "es" or force_spanish or force_language == "es":
         spans = [{"text": text, "lang": "es"}]
     elif engine == "de":
         spans = [{"text": text, "lang": "de"}]
@@ -1300,7 +1334,10 @@ async def synthesize(
                 res = await _synthesize_piper(stext, wav_i, piper_de, (0.98 + (0.5 - eff_rate) * 0.8) * piper_tempo)
             else:
                 if use_piper_es and piper_es is not None:
-                    res = await _synthesize_piper(stext, wav_i, piper_es, (0.95 + (0.5 - eff_rate) * 0.8) * piper_tempo, lang="es")
+                    # Measured active speech rate: thorsten-medium 3.82 words/s at length_scale 0.98,
+                    # sharvard-medium 3.59 words/s at 0.95; 0.90 aligns both languages (~3.8 words/s)
+                    # so bilingual lesson segments do not jump in speaking speed.
+                    res = await _synthesize_piper(stext, wav_i, piper_es, (0.90 + (0.5 - eff_rate) * 0.8) * piper_tempo, lang="es")
                 elif av is not None and engine != "piper":
                     # Fallback if no Spanish Piper model: default Spanish system voice if installed
                     res = await _synthesize_av(stext, wav_i, "auto", eff_rate, pitch)
@@ -1325,7 +1362,8 @@ async def synthesize(
             words, duration, final_sr = parts[0]["words"], len(mono) / float(TARGET_SR), TARGET_SR
             w0.unlink(missing_ok=True)
         else:
-            words, duration, final_sr = _concat_wavs(parts, out_wav)
+            lang_gap = 0.12 if len({p.get("lang") for p in parts}) > 1 else 0.07
+            words, duration, final_sr = _concat_wavs(parts, out_wav, gap_s=lang_gap)
             for p_ in parts:
                 Path(p_["wav"]).unlink(missing_ok=True)
     except BaseException:

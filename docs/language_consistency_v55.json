@@ -1,0 +1,937 @@
+{
+ "date": "2026-12-16",
+ "scope": "Synthetic live language/voice verification on Windows test instance and production audio generation (no user conversation data, no secrets).",
+ "unit_tests": {
+  "command": "VISIBLE_DATA=<fresh> .venv/bin/python -m unittest discover -s tests -p 'test_*.py'",
+  "passed": 161,
+  "failed": 0
+ },
+ "live_smart_turns": {
+  "setup": "Isolated Windows instance (port 9443, fresh VISIBLE_DATA, production code/config template + production Groq key, MATEO SMART active)",
+  "turns": [
+   {
+    "id": 1,
+    "expect": "de",
+    "kind": "normal",
+    "user": "Wie geht es dir heute?",
+    "answer": "Mir geht's gut, danke! Der Himmel über Barcelona ist heute besonders blau – fast so, als würde er mich zum Lächeln einladen. Und bei dir?",
+    "answer_chars": 137,
+    "first_chunk_ms": 1885.1,
+    "turn_done_ms": 4146.0,
+    "chunks": 4,
+    "models": [
+     "de_DE-thorsten-medium"
+    ],
+    "spans": [
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 783
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 690
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 734
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 749
+     }
+    ],
+    "audio": [
+     {
+      "dur": 2.27,
+      "sr": 22050,
+      "rms": 0.1748,
+      "f0_med": 116.1,
+      "f0_mean": 114.4,
+      "f0_p90": 132.8,
+      "centroid": 1259.0,
+      "voiced": 61,
+      "index": 0
+     },
+     {
+      "dur": 1.692,
+      "sr": 22050,
+      "rms": 0.2111,
+      "f0_med": 116.1,
+      "f0_mean": 121.1,
+      "f0_p90": 151.1,
+      "centroid": 1511.0,
+      "voiced": 56,
+      "index": 1
+     },
+     {
+      "dur": 1.837,
+      "sr": 22050,
+      "rms": 0.1479,
+      "f0_med": 116.1,
+      "f0_mean": 114.2,
+      "f0_p90": 127.3,
+      "centroid": 2087.0,
+      "voiced": 47,
+      "index": 2
+     },
+     {
+      "dur": 2.063,
+      "sr": 22050,
+      "rms": 0.1589,
+      "f0_med": 115.4,
+      "f0_mean": 124.9,
+      "f0_p90": 163.6,
+      "centroid": 1140.0,
+      "voiced": 58,
+      "index": 3
+     }
+    ],
+    "errors": [],
+    "es_mix": [],
+    "de_mix": [
+     "geht",
+     "danke",
+     "Der",
+     "ist",
+     "heute",
+     "Und"
+    ],
+    "turn_done_latency_ms": 4115,
+    "total_audio_s": 7.86
+   },
+   {
+    "id": 2,
+    "expect": "de",
+    "kind": "normal",
+    "user": "Und was machst du heute Abend?",
+    "answer": "Ich habe vor, ein bisschen Gitarre zu zupfen und danach ein neues Rezept für Paella zu testen – das Chaos in der Küche macht immer Spaß. Hast du schon Pläne für den Abend?",
+    "answer_chars": 171,
+    "first_chunk_ms": 1738.7,
+    "turn_done_ms": 4438.2,
+    "chunks": 5,
+    "models": [
+     "de_DE-thorsten-medium"
+    ],
+    "spans": [
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 643
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 695
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 667
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 636
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 571
+     }
+    ],
+    "audio": [
+     {
+      "dur": 1.797,
+      "sr": 22050,
+      "rms": 0.1498,
+      "f0_med": 114.5,
+      "f0_mean": 119.8,
+      "f0_p90": 141.8,
+      "centroid": 1680.0,
+      "voiced": 56,
+      "index": 0
+     },
+     {
+      "dur": 2.147,
+      "sr": 22050,
+      "rms": 0.1989,
+      "f0_med": 117.3,
+      "f0_mean": 121.6,
+      "f0_p90": 147.6,
+      "centroid": 1661.0,
+      "voiced": 65,
+      "index": 1
+     },
+     {
+      "dur": 1.865,
+      "sr": 22050,
+      "rms": 0.1335,
+      "f0_med": 128.2,
+      "f0_mean": 127.5,
+      "f0_p90": 165.3,
+      "centroid": 2142.0,
+      "voiced": 45,
+      "index": 2
+     },
+     {
+      "dur": 1.86,
+      "sr": 22050,
+      "rms": 0.218,
+      "f0_med": 150.0,
+      "f0_mean": 147.3,
+      "f0_p90": 184.1,
+      "centroid": 1856.0,
+      "voiced": 45,
+      "index": 3
+     },
+     {
+      "dur": 1.189,
+      "sr": 22050,
+      "rms": 0.1931,
+      "f0_med": 112.5,
+      "f0_mean": 125.2,
+      "f0_p90": 163.1,
+      "centroid": 950.0,
+      "voiced": 40,
+      "index": 4
+     }
+    ],
+    "errors": [],
+    "es_mix": [],
+    "de_mix": [
+     "Ich",
+     "habe",
+     "ein",
+     "und",
+     "ein",
+     "für",
+     "das",
+     "der",
+     "Hast",
+     "du",
+     "schon",
+     "für",
+     "Abend"
+    ],
+    "turn_done_latency_ms": 4368,
+    "total_audio_s": 8.86
+   },
+   {
+    "id": 3,
+    "expect": "es",
+    "kind": "normal",
+    "user": "Hola, ¿qué tal tu día?",
+    "answer": "¡Hola! Mi día ha sido bastante tranquilo con mucho sol y una taza de café que me ha acompañado mientras revisaba unas fotos del mar.",
+    "answer_chars": 132,
+    "first_chunk_ms": 3588.9,
+    "turn_done_ms": 5092.5,
+    "chunks": 4,
+    "models": [
+     "es_ES-sharvard-medium"
+    ],
+    "spans": [
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 1796
+     },
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 507
+     },
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 443
+     },
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 459
+     }
+    ],
+    "audio": [
+     {
+      "dur": 2.159,
+      "sr": 22050,
+      "rms": 0.1956,
+      "f0_med": 127.5,
+      "f0_mean": 125.9,
+      "f0_p90": 143.2,
+      "centroid": 1632.0,
+      "voiced": 79,
+      "index": 0
+     },
+     {
+      "dur": 1.695,
+      "sr": 22050,
+      "rms": 0.1486,
+      "f0_med": 128.9,
+      "f0_mean": 133.7,
+      "f0_p90": 155.8,
+      "centroid": 1575.0,
+      "voiced": 65,
+      "index": 1
+     },
+     {
+      "dur": 1.474,
+      "sr": 22050,
+      "rms": 0.1654,
+      "f0_med": 117.6,
+      "f0_mean": 122.4,
+      "f0_p90": 159.6,
+      "centroid": 1253.0,
+      "voiced": 54,
+      "index": 2
+     },
+     {
+      "dur": 1.498,
+      "sr": 22050,
+      "rms": 0.1793,
+      "f0_med": 136.1,
+      "f0_mean": 125.0,
+      "f0_p90": 145.1,
+      "centroid": 1708.0,
+      "voiced": 51,
+      "index": 3
+     }
+    ],
+    "errors": [],
+    "es_mix": [
+     "¡",
+     "Hola"
+    ],
+    "de_mix": [],
+    "turn_done_latency_ms": 5068,
+    "total_audio_s": 6.83
+   },
+   {
+    "id": 4,
+    "expect": "es",
+    "kind": "normal",
+    "user": "Cuéntame algo bonito de tu día.",
+    "answer": "Hoy, mientras caminaba por el paseo marítimo, el viento jugaba con las olas y una bandada de gaviotas formó una figura que parecía un corazón gigante sobre el agua. Fue como si la ciudad me susurrara que todo puede ser un poquito más romántico.",
+    "answer_chars": 244,
+    "first_chunk_ms": 1403.1,
+    "turn_done_ms": 5102.1,
+    "chunks": 8,
+    "models": [
+     "es_ES-sharvard-medium"
+    ],
+    "spans": [
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 608
+     },
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 640
+     },
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 564
+     },
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 537
+     },
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 468
+     },
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 539
+     },
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 519
+     },
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 221
+     }
+    ],
+    "audio": [
+     {
+      "dur": 2.009,
+      "sr": 22050,
+      "rms": 0.1532,
+      "f0_med": 110.8,
+      "f0_mean": 124.8,
+      "f0_p90": 165.1,
+      "centroid": 1585.0,
+      "voiced": 69,
+      "index": 0
+     },
+     {
+      "dur": 2.161,
+      "sr": 22050,
+      "rms": 0.1567,
+      "f0_med": 126.4,
+      "f0_mean": 134.9,
+      "f0_p90": 185.1,
+      "centroid": 1346.0,
+      "voiced": 76,
+      "index": 1
+     },
+     {
+      "dur": 1.95,
+      "sr": 22050,
+      "rms": 0.172,
+      "f0_med": 114.8,
+      "f0_mean": 123.0,
+      "f0_p90": 150.0,
+      "centroid": 1399.0,
+      "voiced": 65,
+      "index": 2
+     },
+     {
+      "dur": 1.757,
+      "sr": 22050,
+      "rms": 0.1754,
+      "f0_med": 121.8,
+      "f0_mean": 129.2,
+      "f0_p90": 164.6,
+      "centroid": 1316.0,
+      "voiced": 61,
+      "index": 3
+     },
+     {
+      "dur": 1.591,
+      "sr": 22050,
+      "rms": 0.1499,
+      "f0_med": 118.6,
+      "f0_mean": 121.7,
+      "f0_p90": 153.2,
+      "centroid": 1611.0,
+      "voiced": 60,
+      "index": 4
+     },
+     {
+      "dur": 1.74,
+      "sr": 22050,
+      "rms": 0.1577,
+      "f0_med": 113.1,
+      "f0_mean": 118.3,
+      "f0_p90": 137.8,
+      "centroid": 1777.0,
+      "voiced": 61,
+      "index": 5
+     },
+     {
+      "dur": 1.7,
+      "sr": 22050,
+      "rms": 0.1865,
+      "f0_med": 128.9,
+      "f0_mean": 129.0,
+      "f0_p90": 153.6,
+      "centroid": 1557.0,
+      "voiced": 59,
+      "index": 6
+     },
+     {
+      "dur": 0.662,
+      "sr": 22050,
+      "rms": 0.1689,
+      "f0_med": 119.2,
+      "f0_mean": 122.3,
+      "f0_p90": 147.6,
+      "centroid": 1147.0,
+      "voiced": 23,
+      "index": 7
+     }
+    ],
+    "errors": [],
+    "es_mix": [
+     "corazón"
+    ],
+    "de_mix": [],
+    "turn_done_latency_ms": 5075,
+    "total_audio_s": 13.57
+   },
+   {
+    "id": 5,
+    "expect": "de",
+    "kind": "normal",
+    "user": "Antworte wieder auf Deutsch. Was kochst du heute Abend?",
+    "answer": "Ich probiere ein einfaches, aber aromatisches Paella‑Rezept mit Meeresfrüchten, Safran und einer Handvoll frischer Kräuter – hoffentlich gelingt es, das Herz der Küche zu erobern.",
+    "answer_chars": 179,
+    "first_chunk_ms": 1656.5,
+    "turn_done_ms": 5258.4,
+    "chunks": 6,
+    "models": [
+     "de_DE-thorsten-medium"
+    ],
+    "spans": [
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 742
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 759
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 886
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 580
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 666
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 538
+     }
+    ],
+    "audio": [
+     {
+      "dur": 1.788,
+      "sr": 22050,
+      "rms": 0.1491,
+      "f0_med": 116.4,
+      "f0_mean": 114.1,
+      "f0_p90": 137.8,
+      "centroid": 1758.0,
+      "voiced": 56,
+      "index": 0
+     },
+     {
+      "dur": 1.86,
+      "sr": 22050,
+      "rms": 0.1447,
+      "f0_med": 116.4,
+      "f0_mean": 117.4,
+      "f0_p90": 149.6,
+      "centroid": 1698.0,
+      "voiced": 52,
+      "index": 1
+     },
+     {
+      "dur": 2.086,
+      "sr": 22050,
+      "rms": 0.1698,
+      "f0_med": 116.7,
+      "f0_mean": 129.7,
+      "f0_p90": 183.8,
+      "centroid": 1612.0,
+      "voiced": 61,
+      "index": 2
+     },
+     {
+      "dur": 1.299,
+      "sr": 22050,
+      "rms": 0.1778,
+      "f0_med": 115.2,
+      "f0_mean": 123.3,
+      "f0_p90": 167.0,
+      "centroid": 1902.0,
+      "voiced": 38,
+      "index": 3
+     },
+     {
+      "dur": 1.766,
+      "sr": 22050,
+      "rms": 0.1446,
+      "f0_med": 135.3,
+      "f0_mean": 136.1,
+      "f0_p90": 173.4,
+      "centroid": 2118.0,
+      "voiced": 43,
+      "index": 4
+     },
+     {
+      "dur": 1.19,
+      "sr": 22050,
+      "rms": 0.1969,
+      "f0_med": 129.7,
+      "f0_mean": 125.5,
+      "f0_p90": 173.6,
+      "centroid": 1572.0,
+      "voiced": 41,
+      "index": 5
+     }
+    ],
+    "errors": [],
+    "es_mix": [],
+    "de_mix": [
+     "Ich",
+     "ein",
+     "aber",
+     "mit",
+     "und",
+     "das",
+     "der"
+    ],
+    "turn_done_latency_ms": 5218,
+    "total_audio_s": 9.99
+   },
+   {
+    "id": 6,
+    "expect": "de",
+    "kind": "lesson",
+    "user": "Lass uns eine kurze Spanisch-Übung machen. Frag mich eine spanische Wendung ab.",
+    "answer": "Auf Spanisch sagt man „¡Hola!“ – das heißt „Hallo!“. Sprich mir nach: „¡Hola, Mateo! ¿Qué tal?“. Das bedeutet: „Hallo, Mateo! Wie geht's?“.",
+    "answer_chars": 139,
+    "first_chunk_ms": 2649.8,
+    "turn_done_ms": 2650.0,
+    "chunks": 1,
+    "models": [
+     "de_DE-thorsten-medium",
+     "es_ES-sharvard-medium"
+    ],
+    "spans": [
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 434
+     },
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 126
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 343
+     },
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 630
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 899
+     }
+    ],
+    "audio": [
+     {
+      "dur": 7.464,
+      "sr": 22050,
+      "rms": 0.1579,
+      "f0_med": 113.1,
+      "f0_mean": 118.8,
+      "f0_p90": 155.3,
+      "centroid": 1565.0,
+      "voiced": 191,
+      "index": 0
+     }
+    ],
+    "errors": [],
+    "es_mix": [
+     "¡",
+     "Hola",
+     "¡",
+     "Hola",
+     "¿",
+     "Qué tal"
+    ],
+    "de_mix": [
+     "Auf",
+     "das",
+     "Das",
+     "Wie",
+     "geht"
+    ],
+    "turn_done_latency_ms": 2621,
+    "total_audio_s": 7.46
+   },
+   {
+    "id": 7,
+    "expect": "de",
+    "kind": "translation",
+    "user": "Wie sagt man Danke auf Spanisch?",
+    "answer": "Man sagt einfach „gracias“. Das ist das gängige Wort für „Danke“ im Spanischen.",
+    "answer_chars": 79,
+    "first_chunk_ms": 1554.3,
+    "turn_done_ms": 2228.1,
+    "chunks": 2,
+    "models": [
+     "de_DE-thorsten-medium",
+     "es_ES-sharvard-medium"
+    ],
+    "spans": [
+     {
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 488
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 277
+     },
+     {
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 641
+     }
+    ],
+    "audio": [
+     {
+      "dur": 2.356,
+      "sr": 22050,
+      "rms": 0.1247,
+      "f0_med": 121.8,
+      "f0_mean": 121.4,
+      "f0_p90": 141.3,
+      "centroid": 2689.0,
+      "voiced": 66,
+      "index": 0
+     },
+     {
+      "dur": 1.71,
+      "sr": 22050,
+      "rms": 0.1803,
+      "f0_med": 112.5,
+      "f0_mean": 118.9,
+      "f0_p90": 165.5,
+      "centroid": 1310.0,
+      "voiced": 53,
+      "index": 1
+     }
+    ],
+    "errors": [],
+    "es_mix": [
+     "gracias"
+    ],
+    "de_mix": [
+     "Das",
+     "ist",
+     "das",
+     "für",
+     "Danke"
+    ],
+    "turn_done_latency_ms": 2191,
+    "total_audio_s": 4.07
+   }
+  ],
+  "usage_daily": {
+   "requests": 6,
+   "chat_requests": 6,
+   "asr_requests": 0,
+   "model_requests": 0,
+   "prompt_tokens": 13018,
+   "completion_tokens": 381,
+   "total_tokens": 13399,
+   "errors": 0,
+   "fallbacks_llm": 0,
+   "fallbacks_asr": 0,
+   "quota_errors": 0
+  },
+  "usage_limits": null,
+  "usage_limits_after": {
+   "limit_requests": "100",
+   "limit_tokens": "8000",
+   "remaining_requests": "71",
+   "remaining_tokens": "5233",
+   "reset_requests": "6h57m36s",
+   "reset_tokens": "20.752s"
+  }
+ },
+ "asr_live": [
+  {
+   "clip": "de_short",
+   "spoken": "Ja, okay.",
+   "language_hint": "de",
+   "engine": "groq",
+   "detected_language": "de",
+   "text": "Ja, okay.",
+   "elapsed_s": 0.709
+  },
+  {
+   "clip": "de_question",
+   "spoken": "Wie geht es dir heute?",
+   "language_hint": "de",
+   "engine": "groq",
+   "detected_language": "de",
+   "text": "Wie geht es dir heute?",
+   "elapsed_s": 0.901
+  },
+  {
+   "clip": "es_question",
+   "spoken": "Hola, ¿qué tal tu día?",
+   "language_hint": "de",
+   "engine": "groq",
+   "detected_language": "es",
+   "text": "Hola, ¿qué tal tu día?",
+   "elapsed_s": 0.775
+  }
+ ],
+ "production_audio": {
+  "base": "https://<windows-tailnet-host>:8443",
+  "cases": [
+   {
+    "name": "de_normal",
+    "voice": "de",
+    "spans": [
+     {
+      "text": "Hallo! Ich freue mich, dass du da bist. Wie geht es dir heute?",
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 1082
+     }
+    ],
+    "duration": 3.192,
+    "tts_ms": 1106,
+    "audio": {
+     "dur": 3.192,
+     "sr": 22050,
+     "rms": 0.1716,
+     "f0_med": 115.7,
+     "f0_mean": 123.2,
+     "f0_p90": 161.5,
+     "centroid": 1711.0,
+     "voiced": 86
+    },
+    "file": "test_263ce499e4.wav"
+   },
+   {
+    "name": "es_normal",
+    "voice": "es",
+    "spans": [
+     {
+      "text": "¡Hola! Me alegro de que estés aquí. ¿Cómo estás hoy?",
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 1768
+     }
+    ],
+    "duration": 2.403,
+    "tts_ms": 1788,
+    "audio": {
+     "dur": 2.403,
+     "sr": 22050,
+     "rms": 0.178,
+     "f0_med": 133.6,
+     "f0_mean": 132.8,
+     "f0_p90": 165.8,
+     "centroid": 1711.0,
+     "voiced": 82
+    },
+    "file": "test_d053e890bb.wav"
+   },
+   {
+    "name": "bilingual_lesson",
+    "voice": "de",
+    "spans": [
+     {
+      "text": "Auf Spanisch sagt man.",
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 459
+     },
+     {
+      "text": "Buenas noches",
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 279
+     },
+     {
+      "text": ". Das heißt auf Deutsch „Gute Nacht“.",
+      "lang": "de",
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "ms": 491
+     },
+     {
+      "text": "Sprich mir nach: „Buenas noches, Mateo“.",
+      "lang": "es",
+      "engine": "piper",
+      "model": "es_ES-sharvard-medium",
+      "ms": 679
+     }
+    ],
+    "duration": 5.936,
+    "tts_ms": 1942,
+    "audio": {
+     "dur": 5.936,
+     "sr": 22050,
+     "rms": 0.1574,
+     "f0_med": 120.5,
+     "f0_mean": 122.8,
+     "f0_p90": 155.3,
+     "centroid": 1999.0,
+     "voiced": 165
+    },
+    "file": "test_264b84ed09.wav"
+   }
+  ]
+ },
+ "production_config_after_migration": {
+  "voice_de": "piper:de_DE-thorsten-medium",
+  "voice_es": "piper:es_ES-sharvard-medium",
+  "greeting": "Hallo! Da bist du ja. Ich hab dich schon vermisst – wie geht's dir heute?",
+  "smart_mode": "smart",
+  "smart_active": true,
+  "key_in_config": false,
+  "legacy_prompt_removed": true,
+  "legacy_style_removed": true
+ }
+}
