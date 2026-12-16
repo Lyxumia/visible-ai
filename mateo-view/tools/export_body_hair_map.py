@@ -55,7 +55,7 @@ for side in ("l", "r"):
     BONE_REGION[f"clavicle_{side}"] = ("shoulder", 0.12)
 # everything else (hands, feet, fingers, head, neck, pelvis, spine, root) excluded by default
 
-CHEST_FRONT = ("chest", 0.22)
+CHEST_FRONT = ("chest", 0.52)
 ARMPIT = ("armpit", 0.95)
 
 
@@ -68,9 +68,18 @@ def region_of(center, dominant):
     # armpit tuft: axilla pocket under the shoulder, in front of the arm root
     if 1.38 <= z <= 1.49 and 0.135 <= ax <= 0.205 and y < 0.06:
         return ARMPIT
-    # chest: sparse, front torso only
-    if 1.20 <= z <= 1.44 and ax < 0.135 and y < -0.015:
+    # chest: front torso (pectoral/sternum) hair
+    if 1.16 <= z <= 1.50 and ax < 0.145 and y < -0.015:
         return CHEST_FRONT
+    # pubic region and the central happy trail up to the navel (front only)
+    if 0.86 <= z < 1.16 and y < -0.015 and ax < 0.11:
+        if z <= 1.01 and ax < 0.085:
+            return ("pubic", 0.92)
+        if 1.00 < z <= 1.14:
+            halfw = 0.016 + 0.034 * max(0.0, min(1.0, (1.12 - z) / 0.12))
+            if ax < halfw:
+                return ("belly", 0.74)
+        return ("exclude", 0.0)
     return ("exclude", 0.0)
 
 
@@ -81,9 +90,15 @@ def flow3d_of(region, dominant, center):
         # dominant bone axis already points distally (head -> tail)
         return bone_axis.get(dominant, Vector((0, 0, -1)))
     if region == "chest":
-        # sparse chest hair: gentle outward + downward from the sternum
+        # chest hair: gentle outward + downward from the sternum
         sx = 1.0 if x >= 0 else -1.0
-        return Vector((sx, -0.15, -0.55)).normalized()
+        return Vector((sx * 0.85, -0.15, -0.55)).normalized()
+    if region == "belly":
+        # central trail: mostly downward toward the navel/pubic area
+        return Vector((0.0, -0.12, -1.0)).normalized()
+    if region == "pubic":
+        sx = 1.0 if x >= 0 else -1.0
+        return Vector((sx * 0.30, -0.12, -0.90)).normalized()
     return None  # armpit / exclude -> random or none
 
 

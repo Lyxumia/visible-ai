@@ -1,7 +1,7 @@
 {
-  "inspected_utc": "2026-12-16T23:43:30Z",
+  "inspected_utc": "2026-12-16T23:51:09Z",
   "file": "godot/assets/mateo_view.glb",
-  "bytes": 15046264,
+  "bytes": 15178512,
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "meshes": [
     {
@@ -360,7 +360,7 @@
     {
       "name": "skin_tan_hairy",
       "mime": "image/png",
-      "bytes": 4550686
+      "bytes": 4682933
     },
     {
       "name": "skin_roughness",

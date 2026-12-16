@@ -392,7 +392,8 @@ def apply_reference_face(base_rgba: Image.Image, masks=None) -> Image.Image:
 
 
 # --------------------------------------------------------------------------- body hair map
-REGION_IDS = {"shoulder": 0, "upperarm": 1, "forearm": 2, "armpit": 3, "chest": 4, "thigh": 5, "calf": 6}
+REGION_IDS = {"shoulder": 0, "upperarm": 1, "forearm": 2, "armpit": 3, "chest": 4,
+              "thigh": 5, "calf": 6, "belly": 7, "pubic": 8}
 
 # per-region drawing parameters (lengths in 2048-px space)
 REGION_PARAMS = {
@@ -400,11 +401,13 @@ REGION_PARAMS = {
     "upperarm": {"len": (10, 20), "alpha": (0.40, 0.68), "jitter": 0.16, "random": False},
     "forearm":  {"len": (17, 31), "alpha": (0.68, 0.96), "jitter": 0.13, "random": False},
     "armpit":   {"len": (14, 28), "alpha": (0.82, 1.00), "jitter": 1.25, "random": True},
-    "chest":    {"len": (8, 14), "alpha": (0.34, 0.60), "jitter": 0.5, "random": False},
-    "thigh":    {"len": (18, 34), "alpha": (0.72, 0.99), "jitter": 0.17, "random": False},
-    "calf":     {"len": (20, 36), "alpha": (0.74, 1.00), "jitter": 0.15, "random": False},
+    "chest":    {"len": (8, 16), "alpha": (0.50, 0.80), "jitter": 0.65, "random": False},
+    "thigh":    {"len": (20, 38), "alpha": (0.76, 1.00), "jitter": 0.17, "random": False},
+    "calf":     {"len": (22, 40), "alpha": (0.78, 1.00), "jitter": 0.15, "random": False},
+    "belly":    {"len": (10, 19), "alpha": (0.64, 0.94), "jitter": 0.35, "random": False},
+    "pubic":    {"len": (14, 26), "alpha": (0.82, 1.00), "jitter": 0.95, "random": False},
 }
-REGION_DENSITY_BOOST = np.array([0.45, 0.72, 1.20, 2.15, 0.65, 1.85, 1.85], np.float32)
+REGION_DENSITY_BOOST = np.array([0.45, 0.72, 1.20, 2.15, 1.15, 2.20, 2.20, 1.90, 2.10], np.float32)
 
 
 def build_body_hair_mask(W: int = 1024, H: int = 1024):
@@ -486,7 +489,7 @@ def make_skin_hairy(masks=None, body_hair=None):
     # seed targets proportional to covered area; sampled by density so sparse zones stay sparse
     covered = mask > 0.25
     ys, xs = np.where(covered)
-    want = 28000
+    want = 32000
     if len(xs) == 0:
         base.resize((1024, 1024), Image.LANCZOS).convert("RGB").save(OUT / "skin_tan_hairy.png", optimize=True)
         print("skin_tan_hairy.png: empty body-hair mask")
@@ -513,8 +516,8 @@ def make_skin_hairy(masks=None, body_hair=None):
             fu, fv = float(fx[y0, x0]), float(fy[y0, x0])
             base_ang = math.atan2(-fv, fu) if abs(fu) + abs(fv) > 1e-4 else rng.uniform(0, 2 * math.pi)
             ang = base_ang + rng.normal(0, prm["jitter"])
-        # small clusters: denser 2-4 hairs per follicle on legs and armpits, 1-3 elsewhere
-        cluster = rng.integers(2, 5) if rname in ("armpit", "thigh", "calf") else rng.integers(1, 4)
+        # small clusters: denser 2-4 hairs per follicle on legs, armpits, chest and trail, 1-3 elsewhere
+        cluster = rng.integers(2, 5) if rname in ("armpit", "thigh", "calf", "chest", "belly", "pubic") else rng.integers(1, 4)
         for _ in range(cluster):
             ln = rng.uniform(*prm["len"]) * S
             curl = rng.normal(0, 0.35)

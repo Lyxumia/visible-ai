@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T00:42:50",
+  "generated": "2026-12-17T00:50:29",
   "builder": "MPFB2 2.0.18 (MakeHuman for Blender) + MATEO VIEW derived textures",
   "blender": "5.3.0",
   "mpfb_extension": "bl_ext.user_default.mpfb",
@@ -292,6 +292,6 @@
     "verts": 43358,
     "tris": 76241
   },
-  "glb_bytes": 15046264,
-  "blend_bytes": 11282845
+  "glb_bytes": 15178512,
+  "blend_bytes": 11415093
 }

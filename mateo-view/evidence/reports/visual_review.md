@@ -153,7 +153,7 @@ Grundlage: neue echte Godot-/Blender-Renderings (`face_compare_master_vs_model.p
 
 ### Umsetzung Runde 5
 - Genehmigtes Referenz-Gesichtsfoto nur lesend als beleuchtungsnormalisierte, abgeleitete Hauttextur auf die Front-UV-Insel projiziert (exakte Polygon-Eckzuordnung über erweitertes `head_uv_polys.json`); kein Rohbild im GLB. `Mateo_Brows` liegt als unsichtbarer Platzhalter im Kopf; sichtbare Brauen kommen aus der projizierten Textur.
-- Körperbehaarung: final 76.767 Striche aus 28.000 Seeds (zunächst 52.180/26.000, danach auf Wunsch sichtbarere Bein-/Achselhaare mit Dichte-Boost und 2–4-Haar-Büscheln), Schultern/Oberarme entlastet.
+- Körperbehaarung: final 90.515 Striche aus 32.000 Seeds (zunächst 52.180/26.000, danach auf Wunsch sichtbarere Bein-/Achselhaare sowie Brust-, Bauchlinien- und Schamregion bis zum Bauchnabel mit Dichte-Boost und 2–4-Haar-Büscheln), Schultern/Oberarme entlastet; Brusthaar im V-Ausschnitt sichtbar, Bauchlinie/Schamregion liegen in der Standardkleidung unter Tanktop/Shorts (in der Hauttextur enthalten).
 - Frisur: 461 Locken / 1.759 Strangröhren (42.957 Dreiecke), dunkle matte Wurzelschicht statt gemalter Kappe, mehr Volumen/Lockenwellen/Glanzvariation, irregulärere Haarlinie; Hauttextur 2048².
 
 ### Unabhängige Prüfung (mateo-visual, zwei Durchläufe)
