@@ -46,6 +46,7 @@ DEFAULT_CONFIG: dict = {
         "auto_start_lmstudio": True,
         "timeout": 90,
         "external_consent": False,
+        "external_consent_endpoint": "",
         # Local inference tuning (Ollama native path). Compact prompt/context keep CPU prefill small and
         # preserve the byte-stable prompt prefix cache on slow hosts such as the Windows Celeron server.
         "think": False,
@@ -58,6 +59,23 @@ DEFAULT_CONFIG: dict = {
         "keep_alive": "30m",
         "prompt_compact": True,
         "context_compact": True,
+    },
+    "smart": {
+        # MATEO SMART (GroqCloud free tier) vs MATEO LOCAL (Ollama/faster-whisper/Piper).
+        # The API key itself is NEVER stored in config.json; it lives only in data/secrets.json (groq_api_key).
+        "mode": "local",
+        "provider": "groq",
+        "external_consent": False,
+        "external_consent_endpoint": "",
+        "model": "openai/gpt-oss-120b",
+        "asr_model": "whisper-large-v3-turbo",
+        "temperature": 0.65,
+        "top_p": 0.9,
+        "max_tokens": 220,
+        "reasoning_effort": "low",
+        "timeout": 18,
+        "asr_timeout": 12,
+        "tts_tempo": 1.0,
     },
     "personality": {
         "name": "Mateo",
@@ -98,7 +116,7 @@ DEFAULT_CONFIG: dict = {
         "rate": 0.51,
         "head_motion": 0.8,
     },
-    "emotions": {"enabled": True, "current": "calm"},
+    "emotions": {"enabled": True, "current": "calm", "affection": 35},
     "spanish": {
         "enabled": True,
         "frequency": "balanced",
@@ -247,6 +265,10 @@ def load_config() -> dict:
 def save_config(cfg: dict) -> dict:
     with _lock:
         merged = _deep_merge(DEFAULT_CONFIG, cfg)
+        # Defence in depth: secrets never belong to config.json. GroqCloud keys live only in secrets.json.
+        if isinstance(merged.get("smart"), dict):
+            for secret_key in ("api_key", "groq_api_key", "clear_api_key", "api_key_set"):
+                merged["smart"].pop(secret_key, None)
         _atomic_write(CONFIG_PATH, json.dumps(merged, ensure_ascii=False, indent=2))
         return merged
 
@@ -275,6 +297,14 @@ def public_config() -> dict:
         cfg["home_assistant"]["token"] = ""
     else:
         cfg["home_assistant"]["token_set"] = False
+    if isinstance(cfg.get("smart"), dict):
+        for secret_key in ("api_key", "groq_api_key", "clear_api_key"):
+            cfg["smart"].pop(secret_key, None)
+        try:
+            from . import groq_cloud as _groq_mod
+            cfg["smart"]["api_key_set"] = _groq_mod.groq_cloud.has_api_key()
+        except Exception:
+            cfg["smart"]["api_key_set"] = False
     return cfg
 
 

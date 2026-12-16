@@ -474,16 +474,44 @@
             <div class="control-row">
               <div class="control-copy">
                 <h2>Emotionssteuerung</h2>
-                <p class="hint">Mateo passt Wortwahl, Stimme und Körpersprache automatisch an die Situation an. Der aktuelle Zustand wird hier hervorgehoben.</p>
+                <p class="hint">Mateo passt Wortwahl, Stimme und Körpersprache an die Situation an. Einstellungen werden getrennt für das aktive Profil gespeichert und gelten für lokale und externe KI-Modelle.</p>
               </div>
               <label class="switch switch-labeled">
                 <span id="emotions-status-text" class="switch-text">Aktiv</span>
-                <input id="emotions-enabled" type="checkbox" aria-label="Emotionssteuerung global aktivieren">
+                <input id="emotions-enabled" type="checkbox" aria-label="Emotionssteuerung für dieses Profil aktivieren">
                 <span class="switch-track"></span>
               </label>
             </div>
           </section>
 
+          <section class="card emotion-control-card" aria-label="Emotionsmodus und Zuneigung">
+            <div class="card-head">
+              <div>
+                <h2>Emotionsmodus &amp; Zuneigung</h2>
+                <p class="card-sub">Gilt nur für das aktive Profil. „Automatisch“ reagiert auf das Gespräch, „Bevorzugt“ hält die gewählte Emotion als Basis (starke Gefühle dürfen sie kurz überlagern), „Manuell“ legt sie fest.</p>
+              </div>
+              <span id="emotion-save-state" class="badge neutral">Gespeichert</span>
+            </div>
+            <div class="emotion-mode-row">
+              <div id="emotion-mode-group" class="segmented emotion-mode-group" role="radiogroup" aria-label="Emotionsmodus">
+                <button type="button" class="segmented-btn active" data-emotion-mode="auto" role="radio" aria-checked="true">Automatisch</button>
+                <button type="button" class="segmented-btn" data-emotion-mode="preferred" role="radio" aria-checked="false">Bevorzugt</button>
+                <button type="button" class="segmented-btn" data-emotion-mode="manual" role="radio" aria-checked="false">Manuell</button>
+              </div>
+              <p id="emotion-mode-hint" class="hint">Automatisch: Mateo wählt die Emotion aus dem Gespräch.</p>
+            </div>
+            <div class="field range-field emotion-affection-field">
+              <div class="range-head">
+                <label for="emotion-affection">Zuneigung</label>
+                <span id="emotion-affection-value" class="range-value">35 / 100</span>
+              </div>
+              <input id="emotion-affection" type="range" min="0" max="100" step="5" value="35" aria-describedby="emotion-affection-hint">
+              <div class="range-scale"><span>zurückhaltend</span><span>warm</span><span>sehr liebevoll</span></div>
+              <p id="emotion-affection-hint" class="hint">Freundschaftlich warm und authentisch; keine künstlichen Liebesbekundungen oder Schmeicheleien.</p>
+            </div>
+          </section>
+
+          <p class="hint emotion-grid-hint">Emotion anklicken, um sie als bevorzugt zu setzen (im manuellen Modus wird sie festgelegt). Karten sind für jedes Profil separat gespeichert.</p>
           <div id="emotion-grid" class="emotion-grid" aria-live="polite"></div>
 
           <div class="split-grid spanish-top">
@@ -762,12 +790,96 @@
           </header>
 
           <form id="models-form" class="stack" novalidate>
+            <section class="card form-card" id="smart-card" aria-labelledby="smart-card-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="smart-card-title">Betriebsmodus: MATEO SMART / MATEO LOCAL</h2>
+                  <p class="card-sub">MATEO SMART nutzt GroqCloud (GPT-OSS 120B, Whisper Large V3 Turbo) im kostenlosen Kontingent; MATEO LOCAL bleibt vollständig lokal (Ollama, faster-whisper, Piper). Bei Kontingent, Störung oder Ausfall schaltet der Server automatisch auf lokal zurück.</p>
+                </div>
+                <span id="smart-status-chip" class="badge">–</span>
+              </div>
+              <div class="form-grid two">
+                <div class="field span-2">
+                  <label for="smart-mode">KI-Betriebsmodus</label>
+                  <select id="smart-mode" class="input">
+                    <option value="local">MATEO LOCAL – Ollama + lokale Spracherkennung</option>
+                    <option value="smart">MATEO SMART – GroqCloud (GPT-OSS 120B + Whisper Large V3 Turbo)</option>
+                  </select>
+                  <p class="hint">MATEO SMART wird nur aktiv, wenn der Modus gewählt, die ausdrückliche Freigabe gesetzt und ein API-Schlüssel gespeichert ist. Sonst bleibt MATEO LOCAL aktiv (automatischer Fallback).</p>
+                </div>
+                <div class="field span-2">
+                  <label for="smart-api-key">GroqCloud-API-Schlüssel</label>
+                  <div class="password-wrap">
+                    <input id="smart-api-key" class="input" type="password" autocomplete="new-password" spellcheck="false" placeholder="Nicht gesetzt">
+                    <button type="button" id="smart-clear-key-btn" class="password-toggle hidden">Entfernen</button>
+                  </div>
+                  <p id="smart-key-state" class="hint">Der Schlüssel wird ausschließlich geschützt serverseitig gespeichert (nicht in Git, Logs oder Antworten an den Client) und maskiert eingegeben.</p>
+                </div>
+                <div class="field">
+                  <label for="smart-model">Sprachmodell (GroqCloud)</label>
+                  <div class="input-with-btn">
+                    <input id="smart-model" class="input" type="text" list="smart-model-list" spellcheck="false" autocomplete="off" placeholder="openai/gpt-oss-120b">
+                    <datalist id="smart-model-list"></datalist>
+                    <button type="button" id="smart-models-refresh" class="btn btn-ghost" title="Verfügbare GroqCloud-Modelle und Kontingent-Header abrufen">Modelle/Kontingent aktualisieren</button>
+                  </div>
+                  <p class="hint">Bevorzugt <span class="mono">openai/gpt-oss-120b</span>, sofern im kostenlosen Kontingent verfügbar; nur Free-Tier-Modelle verwenden. Keine kostenpflichtigen Tarife oder Abos.</p>
+                </div>
+                <div class="field">
+                  <label for="smart-asr-model">Spracherkennung (GroqCloud)</label>
+                  <input id="smart-asr-model" class="input" type="text" list="smart-model-list" spellcheck="false" autocomplete="off" placeholder="whisper-large-v3-turbo">
+                  <p class="hint">Whisper Large V3 Turbo mit automatischer Erkennung von Deutsch und Spanisch; fällt bei Störung auf lokales faster-whisper zurück.</p>
+                </div>
+                <div class="field">
+                  <label for="smart-temperature">Temperatur (Smart)</label>
+                  <input id="smart-temperature" class="input" type="number" min="0" max="1.5" step="0.05" inputmode="decimal">
+                  <p class="hint">0 = sachlich, 1 = kreativer (0–1,5).</p>
+                </div>
+                <div class="field">
+                  <label for="smart-max-tokens">Max. Tokens (Smart)</label>
+                  <input id="smart-max-tokens" class="input" type="number" min="40" max="1200" step="1" inputmode="numeric">
+                  <p class="hint">Kurze gesprochene Antworten bleiben natürlicher (40–1200).</p>
+                </div>
+                <div class="field">
+                  <label for="smart-reasoning-effort">Reasoning-Aufwand (GPT-OSS)</label>
+                  <select id="smart-reasoning-effort" class="input">
+                    <option value="low">Niedrig – schnellste Sprachantwort</option>
+                    <option value="medium">Mittel</option>
+                    <option value="high">Hoch – langsamer</option>
+                  </select>
+                  <p class="hint">Niedrig hält die Zeit bis zur ersten hörbaren Antwort kurz; Reasoning-Text wird nie vorgelesen.</p>
+                </div>
+                <div class="field">
+                  <label for="smart-tts-tempo">Piper-Sprechgeschwindigkeit (Smart)</label>
+                  <input id="smart-tts-tempo" class="input" type="number" min="0.85" max="1.75" step="0.05" inputmode="decimal">
+                  <p class="hint">1,0 = natürliche Sprechweise der unveränderten Piper-Stimme; MATEO LOCAL behält seine eigene Einstellung.</p>
+                </div>
+              </div>
+              <div class="form-section">
+                <div class="toggle-list">
+                  <label class="toggle-row" for="smart-external-consent">
+                    <span class="toggle-copy">
+                      <span class="toggle-title">Ausdrückliche Freigabe für externe Verarbeitung bei GroqCloud</span>
+                      <span class="hint">Standardmäßig aus. Ohne diese Freigabe werden keine Sprach-/Gesprächsdaten an GroqCloud gesendet und keine externen Aufrufe ausgeführt; MATEO bleibt lokal. Mit Freigabe werden Gesprächstext und Sprachaufnahmen bei MATEO SMART an GroqCloud (extern, USA) übertragen; Erinnerungen/Profile bleiben lokal getrennt, nur relevante Erinnerungen für den aktuellen Turn können im Prompt enthalten sein. Ausschließlich kostenloses Free-Tier nutzen, keine Zahlungsdaten/Tarifwechsel.</span>
+                    </span>
+                    <span class="switch"><input id="smart-external-consent" type="checkbox"><span class="switch-track"></span></span>
+                  </label>
+                </div>
+              </div>
+              <div id="groq-status-box" class="status-box"></div>
+              <div class="button-row wrap">
+                <button type="button" id="smart-test-btn" class="btn">GroqCloud-Verbindung testen</button>
+                <button type="button" id="smart-usage-refresh-btn" class="btn btn-ghost">Status aktualisieren</button>
+                <button type="button" id="smart-usage-reset-btn" class="btn btn-ghost">Tageszähler zurücksetzen</button>
+              </div>
+              <div id="smart-test-result" class="inline-result hidden" role="status"></div>
+              <p class="hint">Verbindungstest sendet nur einen festen kurzen Testtext („Bereit.“) ohne persönliche Daten. Speichere Schlüssel/Freigabe vorher; die Anzeige unten zeigt API-Anfragen, Fallbacks und die zuletzt von GroqCloud gemeldeten Kontingent-Header.</p>
+            </section>
             <div class="split-grid models-grid">
               <section class="card form-card" aria-labelledby="llm-card-title">
                 <div class="card-head">
                   <div>
                     <h2 id="llm-card-title">Sprachmodell (LLM)</h2>
-                    <p class="card-sub">Lokale oder selbst betriebene OpenAI-kompatible Endpunkte.</p>
+                    <p class="card-sub">Lokale, selbst betriebene oder – nur mit ausdrücklicher Freigabe – externe OpenAI-kompatible Endpunkte (z. B. IONOS AI Model Hub).</p>
                   </div>
                   <span id="llm-status-chip" class="badge">–</span>
                 </div>
@@ -777,12 +889,14 @@
                     <select id="llm-provider" class="input">
                       <option value="lmstudio">LM Studio (lokal)</option>
                       <option value="ollama">Ollama (lokal)</option>
-                      <option value="openai_compatible">OpenAI-kompatibel</option>
+                      <option value="openai_compatible">OpenAI-kompatibel (selbst betrieben/extern)</option>
+                      <option value="ionos">IONOS AI Model Hub (extern, OpenAI-kompatibel)</option>
                     </select>
                   </div>
                   <div class="field">
                     <label for="llm-base-url">Base-URL</label>
                     <input id="llm-base-url" class="input" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="http://127.0.0.1:1234/v1">
+                    <p class="hint">IONOS AI Model Hub: <span class="mono">https://openai.inference.de-txl.ionos.com/v1</span></p>
                   </div>
                   <div class="field span-2">
                     <label for="llm-model">Modell</label>
@@ -799,7 +913,7 @@
                       <input id="llm-api-key" class="input" type="password" autocomplete="new-password" spellcheck="false" placeholder="Nicht gesetzt">
                       <button type="button" id="llm-clear-key-btn" class="password-toggle hidden">Entfernen</button>
                     </div>
-                    <p id="llm-key-state" class="hint">Für lokale Endpunkte ist kein Schlüssel nötig.</p>
+                    <p id="llm-key-state" class="hint">Für lokale Endpunkte ist kein Schlüssel nötig; IONOS nutzt hier deinen API-Token (Bearer/JWT).</p>
                   </div>
                 </div>
 
@@ -808,7 +922,7 @@
                     <label class="toggle-row" for="llm-external-consent">
                       <span class="toggle-copy">
                         <span class="toggle-title">Ausdrückliche Freigabe für externe KI-Endpunkte</span>
-                        <span class="hint">Standardmäßig aus. Gesprächsinhalte werden nur dann an einen Endpunkt außerhalb deines lokalen Netzes gesendet, wenn du dies hier bewusst erlaubst. Bitte nutze ausschließlich lokale oder selbst betriebene Endpunkte – keine kostenpflichtigen Dienste.</span>
+                        <span class="hint">Standardmäßig aus. Ohne diese Freigabe werden keine Gesprächsinhalte an Endpunkte außerhalb des lokalen Rechners gesendet und keine externen Modellaufrufe ausgeführt. Mit der Freigabe können – je nach Anbieter und Token – kostenpflichtige Aufrufe und eine Datenverarbeitung beim Anbieter (z. B. IONOS AI Model Hub, Verarbeitung in Deutschland) verbunden sein. Nur mit eigenem Vertrag/Token aktivieren; Modellliste/Test und Chat sind erst nach gespeicherter Freigabe erlaubt.</span>
                       </span>
                       <span class="switch"><input id="llm-external-consent" type="checkbox"><span class="switch-track"></span></span>
                     </label>
@@ -841,7 +955,7 @@
                   <button type="button" id="llm-load-btn" class="btn">Modell laden</button>
                 </div>
                 <div id="llm-test-result" class="inline-result hidden" role="status"></div>
-                <p class="hint">Tests und das Laden des Modells nutzen die gespeicherte Konfiguration. Speichere Änderungen vorher.</p>
+                <p class="hint">Tests und das Laden des Modells nutzen die gespeicherte Konfiguration. Speichere Änderungen vorher; bei externen Endpunkten ist zusätzlich die gespeicherte Freigabe nötig. Es werden keine Gesprächsdaten automatisch an externe Anbieter gesendet.</p>
               </section>
 
               <div class="stack">
@@ -874,7 +988,7 @@
                       <p id="vision-key-state" class="hint">Meist genügt ein lokales Vision-Modell in LM Studio.</p>
                     </div>
                   </div>
-                  <p class="hint">Vision ist optional. Lass es deaktiviert, wenn Mateo keine Kamerabilder analysieren soll.</p>
+                  <p class="hint">Vision ist optional. Lass es deaktiviert, wenn Mateo keine Kamerabilder analysieren soll. Externe Vision-Endpunkte unterliegen derselben ausdrücklichen Freigabe wie das Sprachmodell.</p>
                 </section>
 
                 <section class="card form-card" aria-labelledby="sv-card-title">

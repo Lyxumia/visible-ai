@@ -46,7 +46,7 @@ def extract_explicit_facts(text: str) -> list[dict]:
         facts.append({"content": f"Der Nutzer ist {m.group(1)} Jahre alt.", "category": "person", "importance": 4})
 
     # 4) residence / origin
-    m = re.search(r"\bich\s+(wohne|lebe)\s+(?:in|bei|am)\s+([^.,!?;]+)", t, flags=re.I)
+    m = re.search(r"\bich\s+(wohne|lebe)\s+(?:(?:jetzt|nun|zurzeit|momentan|gerade)\s+)?(?:in|bei|am)\s+([^.,!?;]+)", t, flags=re.I)
     if m:
         facts.append({"content": f"Der Nutzer wohnt in {_clean(m.group(2))}.", "category": "person", "importance": 4})
     m = re.search(r"\bich\s+komme\s+aus\s+([^.,!?;]+)", t, flags=re.I)
@@ -173,7 +173,7 @@ async def extract_with_llm(user_text: str, assistant_text: str) -> list[dict]:
         return []
     messages = [
         {"role": "system", "content": _EXTRACT_SYSTEM},
-        {"role": "user", "content": f"Nutzer: {user_text[:1200]}\nLukas: {assistant_text[:1200]}\n\nExtrahiere neue dauerhafte Fakten als JSON-Array."},
+        {"role": "user", "content": f"Nutzer: {user_text[:1200]}\nMateo: {assistant_text[:1200]}\n\nExtrahiere neue dauerhafte Fakten als JSON-Array."},
     ]
     try:
         raw = await llm_client.complete_chat(messages, temperature=0.0, max_tokens=280, timeout=35)

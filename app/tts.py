@@ -23,20 +23,20 @@ from .rig import build_timeline, expand_spoken_tokens, word_to_visemes, DURATION
 TARGET_SR = 22050
 
 _SPANISH_WORDS = {
-    "hola", "buenos", "buenas", "días", "dias", "tardes", "noches", "gracias", "por", "favor", "qué", "que", "tal",
+    "hola", "buenos", "buenas", "días", "dias", "tardes", "noches", "gracias", "por", "favor", "qué", "que",
     "cómo", "como", "estás", "estas", "muy", "bien", "tú", "tu", "yo", "soy", "eres", "está", "esta", "estoy", "tengo",
     "hambre", "ganas", "cocinar", "cocina", "cocinamos", "vamos", "claro", "vale", "venga", "guapo", "guapa", "encanta",
-    "hasta", "luego", "adiós", "adios", "sí", "si", "pero", "ahora", "hoy", "mañana", "manana", "playa", "mercado",
+    "hasta", "luego", "adiós", "adios", "sí", "pero", "ahora", "hoy", "mañana", "manana", "playa", "mercado",
     "corazón", "corazon", "cariño", "cariño", "besos", "abrazos", "quiero", "quieres", "amor", "vida", "noche", "tarde",
     "mañana", "desayuno", "café", "cafe", "cerveza", "vino", "agua", "comida", "cena", "sartén", "sarten", "aceite",
     "oliva", "cebolla", "ajo", "probar", "aproveche", "delicioso", "picante", "receta", "compra", "cuánto", "cuanto",
     "cuesta", "barato", "bolsa", "pagar", "viaje", "billete", "dónde", "donde", "perderse", "perdido", "ánimo", "animo",
     "pena", "poco", "paso", "español", "espanol", "españa", "espana", "hoy", "juntos", "juntas", "contigo", "conmigo",
-    "me", "te", "nos", "encanta", "apetece", "echo", "menos", "mucho", "gusto", "perfecto", "genial", "increíble",
+    "nos", "encanta", "apetece", "menos", "mucho", "gusto", "perfecto", "genial", "increíble",
     "increible", "bueno", "buena", "malo", "mala", "grande", "pequeño", "pequeno", "bonito", "bonita", "hermoso", "hermosa",
     "rico", "rica", "contento", "contenta", "feliz", "triste", "cansado", "cansada", "escucha", "mira", "ven", "dime",
     "hablar", "hablas", "español", "practicar", "practicamos", "lección", "leccion", "palabra", "frase", "significa",
-    "se", "llama", "llamas", "llamo", "llueve", "sol", "calor", "frío", "frio", "verano", "invierno", "familia", "amigo",
+    "llama", "llamas", "llamo", "llueve", "sol", "calor", "frío", "frio", "verano", "invierno", "familia", "amigo",
     "amiga", "hermano", "hermana", "madre", "padre", "casa", "cocina", "mesa", "silla", "puerta", "ventana", "libro",
     "música", "musica", "baile", "bailar", "cantar", "canto", "corazón", "abrazo", "beso", "quiero", "te quiero",
 }
@@ -122,7 +122,7 @@ def _lang_scores(seg: str) -> tuple[float, float]:
         if w in _GERMAN_WORDS:
             de += 1.0
     # Spanish endings / function words
-    if re.search(r"\b(qué|tal|cómo|estás|hola|buenos|buenas|gracias|guapo|guapa|cariño|vamos|claro|venga)\b", low):
+    if re.search(r"\b(qué\s+tal|qué|cómo|estás|hola|buenos|buenas|gracias|guapo|guapa|cariño|vamos|claro|venga|dónde|cuándo|quién)\b", low):
         es += 1.2
     if re.search(r"\b(ich|du|bist|ist|nicht|und|der|die|das|ein|eine|mit|auf|für|wie|was|dass|heißt|bedeutet)\b", low):
         de += 1.2
@@ -1246,7 +1246,16 @@ async def synthesize(
     # Speech tempo multiplier for classic Piper voices (1.0 = previous speed). A slightly calmer delivery
     # keeps the spoken stream continuous on the CPU-bound Windows host without inserting dead air or changing
     # the voice identity; configurable so the value can be tuned/disabled per installation.
+    # MATEO SMART: GroqCloud responds much faster than the local model, so the natural Piper tempo
+    # (smart.tts_tempo, default 1.0) is used while SMART is active; MATEO LOCAL/fallback keeps the tuned value.
     piper_tempo = max(0.85, min(1.75, float(p.get("tts_tempo", 1.0) or 1.0)))
+    try:
+        from . import groq_cloud as _groq_mod
+        _smart_tempo = _groq_mod.groq_cloud.tts_tempo_for_active(config.load_config())
+        if _smart_tempo is not None:
+            piper_tempo = max(0.85, min(1.75, float(_smart_tempo)))
+    except Exception:
+        pass
 
     if engine == "es" or force_spanish:
         spans = [{"text": text, "lang": "es"}]

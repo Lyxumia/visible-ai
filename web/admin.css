@@ -539,6 +539,15 @@ input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: var(--
 .control-copy { min-width: 0; flex: 1 1 320px; }
 .control-copy h2 { font-size: 16px; margin-bottom: 4px; }
 .emotion-control-card { padding: 20px 24px; margin-bottom: 18px; }
+.emotion-mode-row { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 4px; width: fit-content; max-width: 100%; border-radius: 14px; border: 1px solid var(--border); background: rgba(12, 9, 8, 0.38); }
+.segmented-btn { appearance: none; border: 0; border-radius: 10px; padding: 8px 13px; font: inherit; font-size: 12.5px; font-weight: 650; color: var(--muted); background: transparent; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+.segmented-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.045); }
+.segmented-btn.active { color: #2b180a; background: linear-gradient(135deg, #ffe0ae, #e8a15d); box-shadow: 0 4px 14px rgba(158, 90, 50, 0.2); }
+.segmented-btn:focus-visible { outline: 2px solid var(--amber-2); outline-offset: 2px; }
+.emotion-affection-field { margin-top: 18px; }
+.emotion-grid-hint { margin: -8px 0 12px; }
+.emotion-card .emotion-desc { flex: 1 1 auto; }
 
 .meta-list { display: flex; flex-direction: column; margin: 0; }
 .meta-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 10px 0; border-top: 1px solid var(--border); }
@@ -830,14 +839,23 @@ input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: var(--
   flex-direction: column;
   gap: 7px;
   min-width: 0;
+  width: 100%;
   padding: 18px 18px 17px;
   border-radius: 18px;
   border: 1px solid var(--border);
   background: linear-gradient(170deg, rgba(38, 30, 25, 0.82), rgba(23, 18, 15, 0.84));
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   overflow: hidden;
 }
 .emotion-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.emotion-card:focus-visible { outline: 2px solid var(--amber-2); outline-offset: 2px; }
+.emotion-card:disabled { cursor: default; opacity: 0.6; transform: none; }
+.segmented-btn:disabled { opacity: 0.5; cursor: default; }
 .emotion-card.current {
   border-color: rgba(244, 179, 95, 0.58);
   background:
@@ -845,20 +863,17 @@ input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: var(--
     linear-gradient(170deg, rgba(44, 33, 26, 0.92), rgba(24, 18, 15, 0.92));
   box-shadow: 0 0 0 1px rgba(244, 179, 95, 0.14), 0 16px 36px rgba(158, 90, 50, 0.16);
 }
-.emotion-card.current::after {
-  content: "Aktuell";
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #2b180a;
-  background: linear-gradient(135deg, #ffe0ae, #e59c58);
-  padding: 3px 8px;
-  border-radius: 999px;
+.emotion-card.preferred { border-color: rgba(131, 185, 232, 0.5); }
+.emotion-card.manual { border-color: rgba(244, 179, 95, 0.72); }
+.emotion-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.emotion-tag {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px;
+  font-size: 9.5px; font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase;
+  border: 1px solid var(--border); color: var(--muted); background: rgba(255, 255, 255, 0.035);
 }
+.emotion-tag.current { color: #2b180a; border-color: transparent; background: linear-gradient(135deg, #ffe0ae, #e59c58); }
+.emotion-tag.preferred { color: #b3d7f5; border-color: rgba(131, 185, 232, 0.35); background: rgba(131, 185, 232, 0.1); }
+.emotion-tag.manual { color: var(--amber-2); border-color: rgba(244, 179, 95, 0.35); background: rgba(244, 179, 95, 0.1); }
 .emotion-card-top { display: flex; align-items: center; gap: 11px; }
 .emotion-emoji { width: 42px; height: 42px; flex: 0 0 auto; border-radius: 13px; display: grid; place-items: center; font-size: 21px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--border); }
 .emotion-card.current .emotion-emoji { background: rgba(244, 179, 95, 0.13); border-color: rgba(244, 179, 95, 0.25); }

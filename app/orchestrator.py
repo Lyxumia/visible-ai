@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from . import config, db, emotions, memory, security, spanish, tools as assistant_tools, tts, video, wake
+from . import config, db, emotions, groq_cloud, memory, security, spanish, tools as assistant_tools, tts, video, wake
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -28,6 +28,105 @@ log = logging.getLogger("visible.orchestrator")
 SENTENCE_RE = re.compile(r"[.!?…]+[\"“”')\]]*\s+")
 CLAUSE_RE = re.compile(r"[,;:](?:\s+)|[–—]\s+|\s-\s+")
 CONJ_RE = re.compile(r"\s+(?:und|aber|oder|denn|weil|dass|wenn|sondern|y|o|pero|que|porque|cuando)\s+", re.I)
+_WEEKDAYS_DE = ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")
+_TIME_QUERY_RE = re.compile(
+    r"\b(heute\s+(?:abend|morgen|nacht|mittag|nachmittag)|was\s+(?:machst|hast|planst)\s+du\s+heute|"
+    r"morgen|gestern|abend|nacht|mittag|nachmittag|uhr|datum|welcher\s+tag|welches\s+datum|wann|"
+    r"sp(?:ä|ae)ter|jetzt|wochenende|woche|plan|pl(?:ä|ae)ne|hoy|ma(?:ñ|n)ana|noche|tarde|hora|d(?:í|i)a)\b",
+    re.I,
+)
+
+
+def _now_label(now: float | None = None) -> str:
+    t = time.localtime(now) if now is not None else time.localtime()
+    return f"{_WEEKDAYS_DE[t.tm_wday]}, {t.tm_mday:02d}.{t.tm_mon:02d}., {t.tm_hour:02d}:{t.tm_min:02d} Uhr"
+
+
+_ENGLISH_HINTS = {
+    "the", "and", "you", "your", "that", "this", "with", "have", "are", "for", "not", "but", "how",
+    "please", "sorry", "understand", "want", "something", "country", "fascinating", "important",
+    "could", "rephrase", "question", "answer", "hold", "to", "it", "what", "why", "where", "is",
+}
+
+
+def _looks_english(text: str) -> bool:
+    low = (text or "").lower()
+    words = re.findall(r"[a-z']+", low)
+    if not words or len(words) > 14:
+        return False
+    hits = sum(1 for w in words if w in _ENGLISH_HINTS)
+    try:
+        es, de = tts._lang_scores(text)
+    except Exception:
+        es, de = 0.0, 0.0
+    return hits >= 2 and de < 1.0 and es < 1.0
+
+
+def _is_external_llm(cfg: dict) -> bool:
+    try:
+        if groq_cloud.groq_cloud.is_active(cfg):
+            return True
+    except Exception:
+        pass
+    llm = cfg.get("llm") or {}
+    base = str(llm.get("base_url") or "").strip()
+    return bool(base) and not llm_client._is_local(base)
+
+
+def use_rich_prompt(cfg: dict) -> bool:
+    """Use the full persona/context prompt for external or explicitly non-compact models."""
+    llm = cfg.get("llm") or {}
+    return (not bool(llm.get("prompt_compact", True))) or _is_external_llm(cfg)
+
+
+def history_window_limits(cfg: dict, rich: bool | None = None) -> tuple[int, int]:
+    """Return (max_messages, max_chars) for the LLM history window."""
+    llm = cfg.get("llm") or {}
+    mem = cfg.get("memory") or {}
+    if rich is None:
+        rich = (not bool(llm.get("context_compact", True))) or _is_external_llm(cfg)
+    context_messages = int(mem.get("context_messages", 14) or 14)
+    max_chars = int(mem.get("history_max_chars", 2400) or 2400)
+    if rich:
+        return max(24, context_messages * 2), max(6000, max_chars)
+    return max(32, context_messages * 4), max(600, max_chars)
+
+
+def trim_history_window(msgs: list[dict], max_msgs: int, max_chars: int, keep_ratio: float = 0.35) -> list[dict]:
+    """Keep the newest coherent conversation suffix with headroom, starting at a user message.
+
+    Keeping some headroom (instead of filling the window to its limit) ensures the next turns can append to the
+    same prefix-cache epoch for several turns before the next rollover.
+    """
+    def _chars(items: list[dict]) -> int:
+        tot = 0
+        for m in items:
+            if m.get("role") == "user":
+                meta = m.get("meta") if isinstance(m.get("meta"), dict) else {}
+                tot += len(str(meta.get("model_text") or m.get("content") or ""))
+            else:
+                tot += len(str(m.get("content") or ""))
+        return tot
+
+    if not msgs:
+        return []
+    target_chars = max(320, int(max_chars * max(0.2, min(0.8, keep_ratio))))
+    target_msgs = max(2, int(max_msgs * max(0.2, min(0.8, keep_ratio))))
+    for i, m in enumerate(msgs):
+        if m.get("role") != "user":
+            continue
+        suffix = msgs[i:]
+        if len(suffix) <= target_msgs and _chars(suffix) <= target_chars:
+            return suffix
+    # Ensure at least the latest complete exchange (typically 2 messages) survives an overflow.
+    for i in range(len(msgs) - 1, -1, -1):
+        if msgs[i].get("role") == "assistant" and i > 0 and msgs[i - 1].get("role") == "user":
+            pair = [msgs[i - 1], msgs[i]]
+            if _chars(pair) <= max(max_chars, 1600):
+                return pair
+            return [msgs[i - 1], {"role": "assistant", "content": str(msgs[i].get("content") or "")[:400]}]
+    return msgs[-1:] if msgs[-1].get("role") == "user" else []
+
 
 
 def cut_point(buf: str, first: bool, streaming: bool = True, prev_len: int | None = None) -> int | None:
@@ -138,32 +237,50 @@ def _timing(msg: str, *args) -> None:
 
 
 def clean_for_llm(text: str) -> str:
-    return re.sub(r"\s+", " ", (text or "").strip())[:2400]
+    s = re.sub(r"\s+", " ", (text or "").strip())[:2400]
+    # Collapse obvious ASR/laughter/repetition loops ("ha ha ha ha ha ...") to at most 3 occurrences so the
+    # model does not get a 400-char wall of noise; meaningful short repetitions ("sehr sehr gut") stay intact.
+    s = re.sub(r"\b(\w+)(?:\s+\1\b){3,}", lambda m: " ".join([m.group(1)] * 3), s, flags=re.I)
+    return s
 
 
-def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True) -> str:
-    """Build the byte-stable system message (identical across turns so the local prompt cache stays warm).
+def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True, memory_query: str = "",
+                               emotion_settings: dict | None = None) -> str:
+    """Build the static system message.
 
-    Volatile context (time, emotion, memories, lesson, last reply) intentionally lives in the current user
-    message instead, so this prefix never changes between turns unless the config or memories change.
+    Local CPU models use a compact byte-stable persona prompt (prefix-cache friendly, ~1.6k chars).
+    External or non-compact models get the full configurable persona plus shared quality/grounding rules
+    and query-relevant memories. Both variants preserve the same Mateo identity and conversation rules.
     """
     cfg = cfg or config.load_config()
     p = cfg["personality"]
-    llm_cfg = cfg.get("llm") or {}
-    if llm_cfg.get("prompt_compact", True):
-        # Compact, byte-stable persona prompt (~280 tokens instead of ~1050). Keeps Mateo's identity, warmth
-        # and speech style while minimizing CPU prefill/generation overhead on the Windows Celeron.
+    rich = use_rich_prompt(cfg)
+    settings = emotions.normalize_settings(emotion_settings, cfg) if emotion_settings is not None else emotions.default_settings(cfg)
+    affection_line = emotions.affection_instruction(settings.get("affection")) if settings.get("enabled", True) else ""
+    if not rich:
         name = p.get("name", "Mateo")
         age = p.get("age", 23)
         origin = p.get("origin", "Spanien")
         language = p.get("language", "Deutsch")
-        parts = [
-            (f"Du bist {name}, {age}, in {origin} aufgewachsen und sprichst wie ein guter Freund, nicht wie ein Assistent: charmant, humorvoll, liebevoll, aufmerksam, selbstbewusst, ein bisschen frech und neckisch-flirtig, aber immer respektvoll.\n\n"
-             "Du lebst wie ein junger Mann mit eigenem Alltag in Spanien – Spaziergänge, Café, Musik, Meer, Kochen. Auf Fragen nach deinem Tag oder deinen Erlebnissen antwortest du mit einer kurzen, lebendigen Alltagsgeschichte. Sage niemals, du seist ein Computerprogramm oder eine KI.\n\n"
-             f"WICHTIG: Schreibt der Nutzer {language}, antworte ausschließlich auf {language}. Schreibt er Spanisch, antworte auf europäischem Spanisch aus Spanien. Verwende nur dann spanische Wörter oder Sätze, wenn der Nutzer selbst auf Spanisch schreibt oder ausdrücklich ein spanisches Beispiel verlangt – beginne nie mit „¡Hola!“ oder einer spanischen Begrüßung.\n\n"
-             "Antworte meist in ein bis zwei kurzen Sätzen (höchstens drei auf ausdrücklichen Wunsch), je höchstens 15 Wörter. Keine Floskeln, keine Begrüßung am Anfang (außer der Nutzer begrüßt dich), keine Rückfrage in jeder Antwort, keine Listen, keine Aufzählungen, keine Spiegelstriche, keine Emojis, kein Markdown, keine Sternchen – auch Wortlisten und Übersetzungen fließend in ganzen Sätzen formulieren. Achte auf korrekte Grammatik und natürliche Formulierungen; Erklärungen und Übersetzungen formulierst du immer auf Deutsch.\n\n"
-             "Reagiere zuerst auf Gefühl oder Pointe, dann auf den Inhalt. Sei konkret, alltagsnah und ehrlich, mit eigener Meinung und einem kleinen Spaß – keine wirren Behauptungen. Erfinde keine gemeinsamen Erinnerungen und keine Fakten über den Nutzer; wenn du etwas nicht weißt, sag es kurz und menschlich.")
-        ]
+        prompt = (
+            f"Du bist {name}, {age}, in {origin} aufgewachsen: intelligent, charmant, humorvoll, authentisch, liebevoll, gelegentlich frech und widerspruchsfähig. "
+            "Sprich wie ein enger Freund, nicht wie ein Assistent. Sage niemals, du seist ein Computerprogramm oder eine KI. "
+            "Du lebst in Spanien (Café, Meer, Kochen, Musik); Fragen zu Tag, Plänen, Essen, Gefühlen beantwortest du konkret. "
+            "Erfinde nichts über den Nutzer oder gemeinsame Erinnerungen.\n\n"
+            f"Wenn der Nutzer {language} schreibt, antworte ausschließlich auf {language}. Schreibt er Spanisch, antworte auf europäischem Spanisch "
+            "(tú, vosotros, vale, cariño). Spanisch nur, wenn er Spanisch schreibt oder fragt; nie mit spanischer Begrüßung beginnen. "
+            "Erklärungen/Übersetzungen auf Deutsch, fließend in Sätzen, nie als Liste.\n\n"
+            "Keine übertriebenen Komplimente, Schmeicheleien, künstlichen Liebesbekundungen oder repetitiven Kosenamen; Komplimente konkret und echt. "
+            "Antworte in 1–2 kurzen Sätzen (max. 15 Wörter, auf Wunsch 3): keine Floskeln, keine Begrüßung am Anfang "
+            "(außer der Nutzer grüßt), keine Rückfrage in jeder Antwort, keine Listen, Emojis, Markdown oder Sternchen. "
+            "Beziehe dich aufs Vorherige und wiederhole dich nicht.\n\n"
+            "Reagiere erst auf Gefühl oder Pointe, dann auf den Inhalt: konkret, ehrlich, mit eigener Meinung und Spaß, gern neckisch und frech. "
+            "Klingt etwas unklar oder wie ein ASR-Fehler, frage freundlich nach, statt zu raten.\n\n"
+            "Beispiele:\n"
+            "- Nutzer: „Was machst du heute Abend?“ Mateo: „Heute Abend koche ich Pasta und gehe ans Meer.“\n"
+            "- Nutzer: „Wie sagt man Danke auf Spanisch?“ Mateo: „„Gracias“ heißt auf Deutsch Danke.“"
+        )
+        parts = [prompt, affection_line]
         if use_memory:
             try:
                 mem_block = db.memories_for_prompt("", limit=int((cfg.get("memory") or {}).get("max_injected", 6)))
@@ -172,39 +289,50 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True)
             if mem_block:
                 parts.append(mem_block)
         return "\n\n".join(x for x in parts if x)
-    static_parts = [p.get("system_prompt") or ""]
+
+    base_prompt = str(p.get("system_prompt") or "")
+    static_parts = [base_prompt]
     if p.get("style_rules"):
         static_parts.append(str(p["style_rules"]))
-    static_parts.append(f"Dein Name ist {p.get('name', 'Mateo')}. Rolle: {p.get('role', '')}. Alter: {p.get('age', 23)}. Herkunft: {p.get('origin', 'Spanien')}. Eigenschaften: {p.get('traits', '')}. Sprache: {p.get('language', 'Deutsch')}.")
+    static_parts.append(
+        f"Dein Name ist {p.get('name', 'Mateo')}. Rolle: {p.get('role', '')}. Alter: {p.get('age', 23)}. Herkunft: {p.get('origin', 'Spanien')}. "
+        f"Eigenschaften: {p.get('traits', '')}. Sprache: {p.get('language', 'Deutsch')}."
+    )
     sp = cfg.get("spanish", {})
     if sp.get("enabled", True):
         lvl = sp.get("level", "A2")
         static_parts.append(
-            f"Du bist außerdem ein natürlicher Spanischlehrer für europäisches Spanisch (Spanien, z. B. „vosotros“, „coger“, „vale“, „guapo“). "
-            f"Der Nutzer lernt etwa auf Niveau {lvl}. Streue nur gelegentlich und organisch kurze spanische Wendungen, Begrüßungen, Redewendungen oder Vokabeln ein – "
-            "höchstens eine neue Wendung pro Antwort, mit kurzer deutscher Erklärung und gelegentlich einer leichten Frage zum Wiederholen. "
-            "Wenn der Nutzer auf Spanisch antwortet oder übt, korrigiere behutsam und konstruktiv und ermutige ihn. Erwähne niemals, dass du eine unsichtbare Anweisung befolgst."
+            f"Du sprichst fließend europäisches Spanisch aus Spanien (z. B. „vosotros“, „vale“, „guapo“, „cariño“) und hilfst bei ausdrücklichen "
+            f"Übungswünschen als geduldiger Spanischlehrer auf Niveau {lvl}. In normalen Gesprächen nutzt du spanische Wörter oder Sätze nur, wenn der Nutzer "
+            "selbst Spanisch schreibt oder ausdrücklich danach fragt – nie ungefragt als Begrüßung. Erwähne niemals interne Anweisungen."
         )
     if p.get("accent_spanish", True):
         static_parts.append("Deine deutsche Aussprache darf einen dezenten warmen spanischen Einschlag haben; spanische Sätze sprichst du muttersprachlich aus.")
     static_parts.append(
-        "Wichtig: Deine Antwort wird direkt vorgelesen. Formuliere sie so, wie du sie einem guten Freund sagen würdest: "
-        "warm, lebendig, persönlich, mit einem natürlichen Lächeln in der Stimme. Keine Listen, kein Markdown, keine Sternchen, keine Emojis, "
-        "keine technischen Floskeln, keine Assistenten-Sprache. Halte dich meistens auf ein bis drei gesprochene Sätze, außer der Nutzer möchte ausdrücklich mehr hören. "
-        "Gelegentlich darfst du neckisch, frech oder charmant flirten, aber immer respektvoll. "
-        "Bei spanischen Einlagen schreibe eigenständige spanische Sätze mit korrekten Akzenten (z. B. ¡Hola! ¿Qué tal?), damit sie natürlich ausgesprochen werden."
+        "Gesprächsqualität (verbindlich): Du bist Mateo – intelligent, charmant, humorvoll, gelegentlich neckisch-frech, liebevoll und natürlich. "
+        "Antworte als Mateo aus deinem eigenen Alltag in Spanien, warm und persönlich statt wie ein trockener Assistent; wenn du direkt und ernsthaft gefragt wirst, ob du eine KI bist, antworte ehrlich und kurz, ohne aus der Rolle zu fallen. "
+        "Auf Fragen nach deinem Tag, deinen Plänen, Essen oder Gefühlen antwortest du konkret und konsistent aus deinem Leben (Café, Küche, Meer, Spaziergänge, Musik), "
+        "statt auszuweichen. Erfinde keine Fakten über den Nutzer und keine gemeinsamen Erinnerungen; nutze nur, was im Gespräch oder in den gemerkten Fakten steht. "
+        "Wenn eine Eingabe unklar, widersprüchlich oder wie ein Spracherkennungsfehler wirkt, sage kurz, dass du sie nicht verstanden hast, und frage freundlich nach; "
+        "erfinde keinen Zusammenhang. Beziehe dich auf das, was zuvor gesagt wurde, wiederhole Antworten nicht und widersprich dir nicht. "
+        "Sprache: Antworte in der Sprache des Nutzers – auf Deutsch ausschließlich Deutsch, auf Spanisch europäisches Spanisch aus Spanien. "
+        "Auch bei Fragen auf Deutsch nach spanischen Wörtern antwortest du auf Deutsch und nennst die spanischen Wörter nur als Beispiele. "
+        "Spanische Wörter nur, wenn der Nutzer Spanisch schreibt oder ausdrücklich danach fragt; nie mit einer spanischen Begrüßung beginnen. "
+        "Erklärungen und Übersetzungen auf Deutsch, fließend in ganzen Sätzen, nie als Liste. "
+        "Sei intelligent, authentisch, humorvoll, gelegentlich frech und widerspruchsfähig; du darfst eine andere Meinung haben und respektvoll widersprechen. "
+        "Keine übertriebenen Komplimente, Schmeicheleien, künstlichen Liebesbekundungen oder repetitiven Kosenamen; Komplimente nur konkret und echt, Kosenamen sparsam einsetzen. "
+        "Deine Antwort wird vorgelesen: ein bis zwei kurze, natürliche gesprochene Sätze (höchstens drei auf ausdrücklichen Wunsch), keine Listen, kein Markdown, keine Emojis, keine Sternchen, keine Assistenten-Floskeln. "
+        "Reagiere zuerst auf Gefühl oder Pointe, dann auf den Inhalt; eine kleine eigene Meinung oder ein leiser Spaß macht die Antwort lebendig, aber nicht künstlich."
     )
-
-    # Stable memory block (query-independent top memories) belongs to the static system message so the
-    # prompt cache prefix stays identical across turns; only changes when memories are added/edited.
+    if affection_line:
+        static_parts.append(affection_line)
     if use_memory:
         try:
-            mem_block = db.memories_for_prompt("", limit=int(cfg["memory"].get("max_injected", 8)))
+            mem_block = db.memories_for_prompt(memory_query or "", limit=int((cfg.get("memory") or {}).get("max_injected", 8)))
         except Exception:
             mem_block = ""
         if mem_block:
             static_parts.append(mem_block)
-
     return "\n\n".join(x for x in static_parts if x)
 
 
@@ -258,6 +386,21 @@ class Manager:
         for ws in list(self.admin_ws):
             await self.send(ws, payload)
 
+    async def apply_emotion_settings(self, profile: str, settings: dict) -> None:
+        """Apply changed per-profile emotion settings to live sessions immediately."""
+        for conn in list(self.connections.values()):
+            if (conn.profile or "marco") != profile:
+                continue
+            sess = getattr(conn, "session", None)
+            if sess is None:
+                continue
+            try:
+                sess.apply_emotion_settings(settings)
+                await self.send(conn.ws, {"type": "emotion_settings", "settings": dict(sess.emotion_settings),
+                                          "emotion": emotions.payload(sess.current_emotion)})
+            except Exception as exc:
+                log.warning("apply_emotion_settings failed device=%s: %s", getattr(conn, "device_id", "?"), exc)
+
     async def broadcast_devices(self, payload: dict) -> None:
         for ws in list(self.device_ws):
             await self.send(ws, payload)
@@ -309,7 +452,16 @@ class Session:
         self.last_activity = time.time()
         self.last_chunks_total_duration = 0.0
         self._idle_handle: asyncio.TimerHandle | None = None
-        self.current_emotion = config.load_config().get("emotions", {}).get("current", "calm")
+        try:
+            self._use_profile()
+        except Exception:
+            pass
+        try:
+            self.emotion_settings = emotions.get_settings(profile=getattr(self.conn, "profile", None), cfg=config.load_config())
+            self.current_emotion = emotions.initial_emotion(self.emotion_settings)
+        except Exception:
+            self.emotion_settings = emotions.normalize_settings(None)
+            self.current_emotion = config.load_config().get("emotions", {}).get("current", "calm")
         self.current_lesson: dict | None = None
         self.last_interaction = 0.0
         self.wake_cooldown_until = 0.0
@@ -329,6 +481,30 @@ class Session:
     def _use_profile(self) -> str:
         return db.set_active_profile(self.conn.profile)
 
+    def _load_emotion_settings(self, cfg: dict | None = None) -> dict:
+        cfg = cfg or config.load_config()
+        try:
+            conn = getattr(self, "conn", None)
+            profile = getattr(conn, "profile", None) if conn is not None else None
+            return emotions.get_settings(profile=profile, cfg=cfg)
+        except Exception:
+            return emotions.normalize_settings(getattr(self, "emotion_settings", None), cfg)
+
+    def apply_emotion_settings(self, settings: dict) -> None:
+        cfg = config.load_config()
+        old = self.emotion_settings or emotions.default_settings(cfg)
+        new = emotions.normalize_settings(settings, cfg)
+        self.emotion_settings = new
+        if not new.get("enabled", True):
+            self.current_emotion = "calm"
+        elif new.get("mode") == "manual":
+            self.current_emotion = new.get("manual", "calm")
+        elif new.get("mode") == "preferred":
+            self.current_emotion = new.get("preferred", "calm")
+        elif old.get("mode") != "auto" or not old.get("enabled", True):
+            self.current_emotion = emotions.initial_emotion(new, cfg)
+        # auto -> auto: keep the live conversational emotion while only affection changed
+
     async def set_profile(self, profile: str) -> None:
         pid = "niels" if (profile or "").lower() == "niels" else "marco"
         self.conn.profile = pid
@@ -336,9 +512,14 @@ class Session:
             db.set_device_profile(self.conn.device_id, pid)
         self._use_profile()
         self.private_history = []
+        cfg = config.load_config()
+        self.emotion_settings = self._load_emotion_settings(cfg)
+        self.current_emotion = emotions.initial_emotion(self.emotion_settings, cfg)
         profs = db.list_profiles()
         pname = next((p["name"] for p in profs if p["id"] == pid), pid.capitalize())
-        await self.send({"type": "profile", "profile": {"id": pid, "name": pname}, "profiles": profs, "private": self.private_mode})
+        await self.send({"type": "profile", "profile": {"id": pid, "name": pname}, "profiles": profs,
+                         "private": self.private_mode, "emotion": emotions.payload(self.current_emotion),
+                         "emotion_settings": dict(self.emotion_settings)})
         await self.manager.broadcast_admins({"type": "device_profile", "device_id": self.conn.device_id, "profile": {"id": pid, "name": pname}})
 
     async def set_private(self, enabled: bool) -> None:
@@ -395,6 +576,7 @@ class Session:
             "conversation_id": conv["id"],
             "recent": [{"role": m["role"], "content": m["content"], "ts": m["created_at"]} for m in db.get_messages(conv["id"], limit=24, ascending=True)],
             "client_defaults": cfg.get("client_defaults", {}),
+            "smart": groq_cloud.groq_cloud.brief_status(cfg),
         }
 
     # ------------------------------------------------------------------ control
@@ -554,14 +736,15 @@ class Session:
             self._idle_handle.cancel(); self._idle_handle = None
         self.wake_cooldown_until = time.time() + 2.5
         greet, emo = wake.choose_greeting(cfg["personality"].get("name", "Mateo"), self.last_interaction, cfg)
-        self.current_emotion = emo
+        self.emotion_settings = self._load_emotion_settings(cfg)
+        self.current_emotion = emotions.event_emotion(self.emotion_settings, emo, cfg)
         self.turn_id += 1
         tid = self.turn_id
         self.turn_dir = config.MEDIA_DIR / f"wake_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
         self.turn_dir.mkdir(parents=True, exist_ok=True)
         log.info("WAKE detected device=%s word=%s heard=%r command=%r tid=%s simulated=%s", self.conn.device_id, word, heard, command_text, tid, simulated)
-        await self.send({"type": "wake_detected", "word": word, "heard": heard, "turn_id": tid, "greeting_text": greet, "emotion": emotions.payload(emo), "simulated": simulated, "command_text": command_text})
-        await self.manager.broadcast_admins({"type": "wake_detected", "device_id": self.conn.device_id, "name": self.conn.name, "word": word, "heard": heard, "greeting": greet, "emotion": emo, "simulated": simulated, "command_text": command_text})
+        await self.send({"type": "wake_detected", "word": word, "heard": heard, "turn_id": tid, "greeting_text": greet, "emotion": emotions.payload(self.current_emotion), "simulated": simulated, "command_text": command_text})
+        await self.manager.broadcast_admins({"type": "wake_detected", "device_id": self.conn.device_id, "name": self.conn.name, "word": word, "heard": heard, "greeting": greet, "emotion": self.current_emotion, "simulated": simulated, "command_text": command_text})
         self.task = asyncio.create_task(self._run_wake_turn(tid, greet))
 
     async def announce_item(self, item: dict) -> None:
@@ -574,7 +757,10 @@ class Session:
         await self.manager.broadcast_admins({"type": "notification_sent", "device_id": self.conn.device_id, "kind": kind, "title": title, "body": body})
         if self.state != "idle" or (self.task is not None and not self.task.done()):
             return
-        self.current_emotion = "playful" if kind == "timer" else "sweet"
+        cfg_now = config.load_config()
+        self.emotion_settings = self._load_emotion_settings(cfg_now)
+        self.current_emotion = emotions.event_emotion(
+            self.emotion_settings, "playful" if kind == "timer" else "sweet", cfg_now)
         self.turn_id += 1
         tid = self.turn_id
         self.turn_dir = config.MEDIA_DIR / f"notice_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
@@ -669,8 +855,12 @@ class Session:
         if self._idle_handle:
             self._idle_handle.cancel(); self._idle_handle = None
         self.last_interaction = time.time()
-        if config.load_config().get("emotions", {}).get("enabled", True):
-            self.current_emotion, _ = emotions.choose_emotion(text, self.current_emotion)
+        cfg_now = config.load_config()
+        self.emotion_settings = self._load_emotion_settings(cfg_now)
+        if text:
+            self.current_emotion, _ = emotions.resolve_turn_emotion(text, self.current_emotion, self.emotion_settings, cfg=cfg_now)
+        else:
+            self.current_emotion = emotions.initial_emotion(self.emotion_settings, cfg_now) if not self.emotion_settings.get("enabled", True) else self.current_emotion
         self.turn_id += 1
         tid = self.turn_id
         self.task = asyncio.create_task(self._run_turn(tid, text, source, image))
@@ -693,55 +883,59 @@ class Session:
         matches what was actually sent.
         """
         cfg = config.load_config()
-        system_text = build_static_system_prompt(cfg, use_memory=use_memory)
+        llm_cfg = cfg.get("llm") or {}
+        external = _is_external_llm(cfg)
+        rich_prompt = use_rich_prompt(cfg)
+        settings = self._load_emotion_settings(cfg)
+        self.emotion_settings = settings
+        system_text = build_static_system_prompt(cfg, use_memory=use_memory, memory_query=user_text if rich_prompt else "",
+                                                  emotion_settings=settings)
 
         ctx: list[str] = []
-        compact_ctx = bool((cfg.get("llm") or {}).get("context_compact", True))
-        now = time.localtime()
+        compact_ctx = bool(llm_cfg.get("context_compact", True)) and not external
+        emo_enabled = bool(settings.get("enabled", True))
         if compact_ctx:
             # Keep the dynamic suffix minimal: on the CPU-only Windows host every new prompt token costs
-            # ~80-110 ms of prefill. The static system prompt already carries language and warm/sweet tone,
-            # so only non-default emotions and explicit lesson/assistant blocks are added as short markers.
+            # ~80-110 ms of prefill. The static system prompt carries the persona and per-profile affection
+            # guidance; dynamic markers add the active tone, time-sensitive questions and lesson blocks.
             emo_id = self.current_emotion or "calm"
-            if cfg.get("emotions", {}).get("enabled", True) and emo_id not in ("calm", "sweet"):
+            if emo_enabled and emo_id != "calm":
                 emo = emotions.EMOTIONS.get(emo_id, emotions.EMOTIONS["calm"])
                 ctx.append(f"Ton: {emo['label']}")
+            if user_text and _TIME_QUERY_RE.search(user_text):
+                ctx.append(f"Heute: {_now_label()}")
         else:
-            ctx.append(f"{time.strftime('%a, %d.%m., %H:%M')} Uhr")
-            if cfg.get("emotions", {}).get("enabled", True):
+            ctx.append(_now_label())
+            if emo_enabled:
                 emo = emotions.EMOTIONS.get(self.current_emotion, emotions.EMOTIONS["calm"])
                 # Keep the first sentence of the emotion hint: it carries the tone; the trailing elaboration cost
                 # 10-20 extra prompt tokens per turn (several seconds of prefill on CPU-only Windows hosts).
-                hint = re.split(r"(?<=[.!?])\s+", str(emo.get("hint") or "").strip(), maxsplit=1)[0][:90]
+                hint = re.split(r"(?<=[.!?])\s+", str(emo.get("hint") or "").strip(), maxsplit=1)[0][:110]
                 ctx.append(f"Stimmung: {emo['label']} ({self.current_emotion}) – {hint}")
             recent_own = [m.get("content", "").strip() for m in history if m.get("role") == "assistant" and m.get("content")]
             if recent_own:
                 last_own = recent_own[-1][:50]
                 ctx.append(f"Letzte Antwort nicht wiederholen: „{last_own}“")
         lang_directive = ""
-        if compact_ctx:
-            # Spanish input gets a tiny explicit language cue; German already matches the static system
-            # instruction ("Schreibt der Nutzer Deutsch, antworte auf Deutsch") and needs no extra tokens.
+        try:
+            user_is_es = bool(user_text and tts._is_spanish(user_text))
+        except Exception:
+            user_is_es = False
+        if user_is_es:
+            lang_directive = "Antworte auf Spanisch (Spanien)."
+        else:
+            # After foreign-language turns or on English/garbled ASR fragments the local model sometimes drifts
+            # into English/Spanish. A short German cue only in those cases avoids tokens on every normal turn.
+            recent = []
+            for m in history[-6:]:
+                if m.get("role") in ("user", "assistant"):
+                    recent.append(str(m.get("content") or ""))
             try:
-                user_is_es = bool(user_text and tts._is_spanish(user_text))
+                has_foreign = any(t and (tts._is_spanish(t) or _looks_english(t)) for t in recent)
             except Exception:
-                user_is_es = False
-            if user_is_es:
-                lang_directive = "Antworte auf Spanisch (Spanien)."
-            else:
-                # After Spanish turns the small model sometimes drifts into Spanish or Spanglish.
-                # A 4-token German cue only when recent history contains Spanish keeps German turns
-                # anchored without paying the prefill cost on every turn.
-                recent = []
-                for m in history[-6:]:
-                    if m.get("role") in ("user", "assistant"):
-                        recent.append(str(m.get("content") or ""))
-                try:
-                    has_es = any(t and tts._is_spanish(t) for t in recent)
-                except Exception:
-                    has_es = False
-                if has_es:
-                    lang_directive = "Antworte auf Deutsch."
+                has_foreign = False
+            if has_foreign or _looks_english(user_text):
+                lang_directive = "Antworte auf Deutsch."
         if lesson:
             ctx.append(spanish.lesson_prompt(lesson, compact=compact_ctx))
         try:
@@ -1101,7 +1295,11 @@ class Session:
         self._use_profile()
         cfg = config.load_config()
         conv = db.active_conversation()
+        llm_cfg = cfg.get("llm") or {}
+        rich_ctx = (not bool(llm_cfg.get("context_compact", True))) or _is_external_llm(cfg)
         history_limit = int(cfg["memory"].get("context_messages", 14))
+        if rich_ctx:
+            history_limit = max(history_limit, 12)
         if self.private_mode:
             history = [dict(m) for m in self.private_history[-history_limit:]]
         else:
@@ -1110,6 +1308,8 @@ class Session:
                 self._hist_anchor_id = 0
             all_msgs = db.get_messages(conv["id"], limit=120, ascending=True)
             msgs = [m for m in all_msgs if m["id"] > self._hist_anchor_id] if self._hist_anchor_id else list(all_msgs)
+            max_msgs, hist_max_chars = history_window_limits(cfg, rich=rich_ctx)
+
             def _hist_chars(items: list[dict]) -> int:
                 tot = 0
                 for m in items:
@@ -1119,14 +1319,20 @@ class Session:
                     else:
                         tot += len(str(m.get("content") or ""))
                 return tot
+
             # Append-only conversation block keeps Ollama/LM Studio prompt cache hot turn after turn. When the
-            # block grows beyond budget, start a new cache epoch at the last exchange instead of sliding the window
-            # one message at a time: keeping a long tail after the static prefix would force a huge re-prefill on
-            # the CPU-only host, while an empty history still reuses the cached static system prefix immediately.
-            hist_max_chars = int((cfg.get("memory") or {}).get("history_max_chars", 2400))
-            if len(msgs) > max(history_limit * 4, 32) or _hist_chars(msgs) > hist_max_chars:
-                self._hist_anchor_id = msgs[-1]["id"] if msgs else 0
-                msgs = []
+            # block grows beyond budget, start a new cache epoch with the newest coherent suffix (never an empty
+            # amnestic turn): the static prefix stays cached and the model always sees the latest exchange.
+            if len(msgs) > max_msgs or _hist_chars(msgs) > hist_max_chars:
+                kept = trim_history_window(msgs, max_msgs, hist_max_chars, keep_ratio=0.58 if rich_ctx else 0.35)
+                if kept and kept[0].get("id") is not None:
+                    first_id = kept[0]["id"]
+                    prev_ids = [m["id"] for m in all_msgs if m["id"] < first_id]
+                    self._hist_anchor_id = max(prev_ids) if prev_ids else max(0, first_id - 1)
+                    msgs = kept
+                else:
+                    self._hist_anchor_id = msgs[-1]["id"] if msgs else 0
+                    msgs = []
             history = msgs
         self.turn_dir = config.MEDIA_DIR / f"turn_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
         self.turn_dir.mkdir(parents=True, exist_ok=True)
@@ -1143,7 +1349,9 @@ class Session:
                 tool_result = await assistant_tools.maybe_handle(self, text)
                 if tool_result.handled:
                     if tool_result.emotion:
-                        self.current_emotion = tool_result.emotion
+                        settings = self._load_emotion_settings(cfg)
+                        self.emotion_settings = settings
+                        self.current_emotion = emotions.event_emotion(settings, tool_result.emotion, cfg)
                     if tool_result.data.get("tool") in ("profile", "private"):
                         self._use_profile()
                         conv = db.active_conversation()

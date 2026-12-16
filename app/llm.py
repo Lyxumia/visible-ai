@@ -10,7 +10,7 @@ from typing import AsyncIterator
 
 import httpx
 
-from . import config
+from . import config, groq_cloud
 
 log = logging.getLogger("visible.llm")
 _TIMING_ON = os.environ.get("VISIBLE_TIMING", "0").strip().lower() in ("1", "true", "on", "yes")
@@ -33,6 +33,7 @@ class LLMClient:
         self._last_request_end = 0.0
         self._needs_warm = False
         self._ensure_state = {"loading": False, "last_error": None, "last_ok": 0.0, "loaded_model": None}
+        self._health_cache: dict[tuple, tuple[float, float, dict]] = {}
         self._lock = asyncio.Lock()
 
     # ---------------------------------------------------------------- config helpers
@@ -51,10 +52,33 @@ class LLMClient:
         return (cfg.get("base_url") or "http://127.0.0.1:1234/v1").rstrip("/")
 
     def _is_local(self, base_url: str) -> bool:
-        return any(x in base_url for x in ("127.0.0.1", "localhost", "::1"))
+        from urllib.parse import urlparse
+        try:
+            host = (urlparse(str(base_url or "")).hostname or "").strip().lower()
+        except Exception:
+            return False
+        return host in ("127.0.0.1", "localhost", "::1")
 
     def _is_ollama(self, cfg: dict) -> bool:
         return str(cfg.get("provider") or "").lower() == "ollama"
+
+    def _external_consent_error(self) -> "LLMError":
+        return LLMError("Externe KI-Endpunkte sind deaktiviert, bis die ausdrückliche Freigabe im Adminbereich erteilt wurde.")
+
+    def _external_allowed(self, cfg: dict, base: str | None = None) -> bool:
+        llm_part = cfg.get("llm") if isinstance(cfg.get("llm"), dict) else cfg
+        if base is None:
+            base = self._base(llm_part)
+        base = base.rstrip("/")
+        if self._is_local(base):
+            return True
+        if not llm_part.get("external_consent"):
+            return False
+        bound = str(llm_part.get("external_consent_endpoint") or "").rstrip("/")
+        return bool(bound) and bound == base
+
+    def invalidate_health_cache(self) -> None:
+        self._health_cache.clear()
 
     def _ollama_root(self, cfg: dict) -> str:
         base = self._base(cfg)
@@ -62,7 +86,8 @@ class LLMClient:
 
     def _ollama_options(self, cfg: dict, temperature: float, max_tokens: int) -> dict:
         opts = {"temperature": float(temperature), "num_predict": int(max_tokens)}
-        for key in ("num_ctx", "num_thread", "num_batch", "top_p", "top_k", "repeat_penalty", "repeat_last_n", "seed"):
+        for key in ("num_ctx", "num_thread", "num_batch", "top_p", "top_k", "repeat_penalty", "repeat_last_n",
+                    "presence_penalty", "frequency_penalty", "seed"):
             val = cfg.get(key)
             if val is not None:
                 opts[key] = val
@@ -75,6 +100,8 @@ class LLMClient:
     async def list_models(self, base_url: str | None = None, api_key: str | None = None) -> list[str]:
         cfg = self._llm_cfg()
         base = (base_url or cfg["base_url"]).rstrip("/")
+        if not self._external_allowed(cfg, base):
+            raise self._external_consent_error()
         headers = self._headers({**cfg, "api_key": api_key if api_key is not None else cfg.get("api_key", "")})
         async with httpx.AsyncClient(timeout=8) as client:
             r = await client.get(f"{base}/models", headers=headers)
@@ -85,24 +112,41 @@ class LLMClient:
     async def health(self) -> dict:
         cfg = self._llm_cfg()
         base, model = self._base(cfg), cfg["model"]
+        external = not self._is_local(base)
+        if external and not self._external_allowed(cfg, base):
+            return {
+                "ok": False, "reachable": False, "model": model, "provider": cfg.get("provider"),
+                "base_url": base, "is_local": False, "available": [],
+                "error": "Externe KI-Endpunkte sind deaktiviert, bis die ausdrückliche Freigabe im Adminbereich erteilt wurde.",
+                "consent_required": True, "ensure": self.ensure_state(),
+            }
+        cache_key = (base, model, bool(cfg.get("api_key")), bool(cfg.get("external_consent")))
+        if external:
+            cached = self._health_cache.get(cache_key)
+            if cached and time.time() - cached[0] < cached[1]:
+                return dict(cached[2])
         try:
             models = await asyncio.wait_for(self.list_models(), timeout=5)
-            return {
+            result = {
                 "ok": model in models or any(model in m for m in models),
                 "reachable": True,
                 "model": model,
                 "provider": cfg.get("provider"),
                 "base_url": base,
-                "is_local": self._is_local(base),
+                "is_local": not external,
                 "available": models,
                 "ensure": self.ensure_state(),
             }
         except Exception as exc:
-            return {
+            result = {
                 "ok": False, "reachable": False, "model": model, "provider": cfg.get("provider"),
-                "base_url": base, "is_local": self._is_local(base), "available": [],
+                "base_url": base, "is_local": not external, "available": [],
                 "error": str(exc), "ensure": self.ensure_state(),
             }
+        if external:
+            ttl = 300.0 if result.get("ok") else 30.0
+            self._health_cache[cache_key] = (time.time(), ttl, dict(result))
+        return result
 
     async def ensure_ready(self) -> bool:
         """For the local LM Studio provider: start the server / load the chosen model if needed."""
@@ -212,10 +256,19 @@ class LLMClient:
             return None
         try:
             loop = asyncio.get_running_loop()
-            self._warmup_task = loop.create_task(self.warmup_cache(system_prompt=system_prompt, timeout=timeout))
-            return self._warmup_task
         except RuntimeError:
             return None
+        old = getattr(self, "_warmup_task", None)
+        if old is not None and not old.done():
+            if system_prompt is not None and getattr(self, "_warmup_prompt", None) == system_prompt:
+                return old
+            old.cancel()
+        if system_prompt is not None and system_prompt == getattr(self, "_primed_prompt", None):
+            # The local prompt cache already holds this exact static prefix.
+            return None
+        self._warmup_prompt = system_prompt
+        self._warmup_task = loop.create_task(self.warmup_cache(system_prompt=system_prompt, timeout=timeout))
+        return self._warmup_task
 
     async def keep_warm(self, timeout: float = 12.0, system_prompt: str | None = None) -> float:
         """Tiny 1-token generation to keep the local model's weights paged in and the GPU pipeline warm.
@@ -259,6 +312,11 @@ class LLMClient:
     def kick_keep_warm(self) -> None:
         if getattr(self, "_keep_warm_running", False) or getattr(self, "_inflight", 0) > 0:
             return
+        try:
+            if groq_cloud.groq_cloud.is_active():
+                return
+        except Exception:
+            pass
         self._needs_warm = False
         try:
             loop = asyncio.get_running_loop()
@@ -300,10 +358,44 @@ class LLMClient:
         max_tokens: int | None = None,
         cfg_override: dict | None = None,
     ) -> AsyncIterator[str]:
+        # MATEO SMART: GroqCloud streaming with automatic, transparent fallback to the local model when the
+        # external API is unavailable/quota-limited/auth-failed before the first token. The local prompt cache
+        # and model stay intact for fallback; no conversation data is sent without saved consent + key.
+        if not (cfg_override or {}).get("_force_local"):
+            try:
+                smart_on = groq_cloud.groq_cloud.is_active(config.load_config())
+            except Exception:
+                smart_on = False
+            if smart_on:
+                smart_yielded = False
+                try:
+                    async for piece in groq_cloud.groq_cloud.stream_chat(
+                        messages, temperature=temperature, max_tokens=max_tokens
+                    ):
+                        if not piece:
+                            continue
+                        smart_yielded = True
+                        yield piece
+                    return
+                except groq_cloud.GroqError as exc:
+                    if smart_yielded:
+                        raise LLMError("Die externe Antwort wurde unterbrochen. Bitte versuche es noch einmal.") from exc
+                    groq_cloud.groq_cloud.record_fallback("llm", exc.kind)
+                    log.warning("MATEO SMART Groq nicht verfügbar (%s); automatischer Fallback auf lokales Modell.", exc.kind)
+                except asyncio.CancelledError:
+                    raise
+                except Exception as exc:
+                    if smart_yielded:
+                        raise LLMError("Die externe Antwort wurde unterbrochen. Bitte versuche es noch einmal.") from exc
+                    groq_cloud.groq_cloud.record_fallback("llm", "error")
+                    log.warning("MATEO SMART Groq Fehler (%s); automatischer Fallback auf lokales Modell.", type(exc).__name__)
         cfg = {**self._llm_cfg(), **(cfg_override or {})}
         base = self._base(cfg)
-        if not self._is_local(base) and not cfg.get("external_consent"):
-            raise LLMError("Externe KI-Endpunkte sind deaktiviert, bis die ausdrückliche Freigabe im Adminbereich erteilt wurde.")
+        if not self._external_allowed(cfg, base):
+            raise self._external_consent_error()
+        if not self._is_local(base):
+            from urllib.parse import urlparse
+            log.info("LLM external request provider=%s model=%s host=%s", cfg.get("provider"), cfg.get("model"), urlparse(base).hostname)
         eff_temp = float(cfg.get("temperature", 0.7) if temperature is None else temperature)
         eff_max = int(cfg.get("max_tokens", 160) if max_tokens is None else max_tokens)
         native_ollama = self._is_ollama(cfg)
@@ -422,13 +514,15 @@ class LLMClient:
                             self._seen_ok = True
                             yield text
         except httpx.ConnectError as exc:
-            raise LLMError(f"Kein lokales Sprachmodell erreichbar unter {base}.") from exc
+            if self._is_local(base):
+                raise LLMError(f"Kein lokales Sprachmodell erreichbar unter {base}.") from exc
+            raise LLMError(f"Externes Sprachmodell nicht erreichbar unter {base}.") from exc
         except httpx.ReadTimeout as exc:
             log.warning("LLM read timeout after %.1fs model=%s base=%s", time.perf_counter() - _t0, cfg.get("model"), base)
             raise LLMError("Das Sprachmodell hat zu lange nicht geantwortet.") from exc
         except httpx.ConnectTimeout as exc:
             log.warning("LLM connect timeout after %.1fs base=%s", time.perf_counter() - _t0, base)
-            raise LLMError("Das lokale Sprachmodell ist nicht erreichbar.") from exc
+            raise LLMError("Das externe Sprachmodell ist nicht erreichbar." if not self._is_local(base) else "Das lokale Sprachmodell ist nicht erreichbar.") from exc
         finally:
             self._inflight = max(0, getattr(self, "_inflight", 1) - 1)
             self._last_request_end = time.time()
@@ -444,6 +538,11 @@ class LLMClient:
         await self._cancel_keep_warm()
         cfg = {**self._llm_cfg(), **(cfg_override or {})}
         base = self._base(cfg)
+        if not self._external_allowed(cfg, base):
+            raise self._external_consent_error()
+        if not self._is_local(base):
+            from urllib.parse import urlparse
+            log.info("LLM external request provider=%s model=%s host=%s", cfg.get("provider"), cfg.get("model"), urlparse(base).hostname)
         to = httpx.Timeout(connect=5.0, read=timeout or 45.0, write=15.0, pool=5.0)
         if self._is_ollama(cfg):
             payload = {

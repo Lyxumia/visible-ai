@@ -220,7 +220,7 @@
     configLoaded: false,
     ws: 'offline',                 // offline | connecting | online | reconnecting
     ready: false,
-    server: { name: 'Mateo', mode: '', modePref: '', state: 'idle', capabilities: {} },
+    server: { name: 'Mateo', mode: '', modePref: '', state: 'idle', capabilities: {}, smart: null },
     personality: { name: 'Mateo', greeting: '', language: 'Deutsch' },
     sessionState: 'idle',          // idle | thinking | speaking
     emotion: null,
@@ -286,7 +286,8 @@
       'unlockOverlay', 'unlockTitle', 'unlockNote', 'unlockBtn', 'permSheet', 'permIconUse', 'permTitle', 'permBody',
       'permCancel', 'permOk', 'settingsBackdrop', 'settingsSheet', 'settingsClose', 'profileChips', 'btnNotifPerm',
       'notifStatus', 'modeSeg', 'modeHint', 'displayOpts', 'wardrobeOpts', 'wardrobeHint', 'sceneLabel', 'moodLabel', 'openChatBtn', 'btnFullscreen2',
-      'stConn', 'stMode', 'stWake', 'stPersp', 'stEmotion', 'stLatency', 'stDevice', 'btnLogout', 'chatBackdrop',
+      'stConn', 'stMode', 'stWake', 'stPersp', 'stEmotion', 'stLatency', 'stEngine', 'stQuota', 'stDevice', 'btnLogout', 'chatBackdrop',
+      'engineChip',
       'chatPanel', 'chatClose', 'chatLog', 'chatSpanish', 'chatForm', 'chatInput', 'chatSend', 'toast', 'wakeVideo',
       'wakeNotice', 'wakeNoticeDot', 'wakeWords', 'wakeHint'].forEach(function (id) { els[id] = $(id); });
     State.meterBars = els.voiceMeter ? els.voiceMeter.getElementsByTagName('i') : [];
@@ -793,6 +794,7 @@
     if (msg.avatar) { State.avatarCfg = msg.avatar; applyAvatarConfig(msg.avatar); }
     if (msg.emotion) applyEmotion(msg.emotion);
     if (msg.wake) applyWakeInfo(msg.wake, true);
+    if (msg.smart) applySmartInfo(msg.smart);
     if (msg.client_defaults) applyServerDefaults(msg.client_defaults, true);
     if (!State.hadSavedSettings && ((msg.wake && msg.wake.work_mode === true) || State.wake.work_mode_default === true)) settings.workMode = true;
     if (typeof msg.private === 'boolean') { State.isPrivate = msg.private; renderPrivate(); }
@@ -3354,6 +3356,7 @@
       if (cfg.avatar) { State.avatarCfg = cfg.avatar; applyAvatarConfig(cfg.avatar); }
       if (cfg.wardrobe) applyWardrobeInfo(cfg.wardrobe);
       if (cfg.wake) applyWakeInfo(cfg.wake, false);
+      if (cfg.smart) applySmartInfo(cfg.smart);
       if (cfg.profiles || cfg.profile) applyProfiles(cfg.profiles, cfg.profile);
       if (cfg.client_defaults) applyServerDefaults(cfg.client_defaults, false);
       applyDisplaySettings(false);
@@ -3695,6 +3698,29 @@
     return 'Automatisch';
   }
 
+  function applySmartInfo(s) {
+    if (!s || typeof s !== 'object') return;
+    State.server.smart = s;
+    updateEngineChip();
+    renderSettingsStatus();
+  }
+
+  function updateEngineChip() {
+    if (!els.engineChip) return;
+    var s = State.server.smart;
+    if (!s || !State.ready) { show(els.engineChip, false); return; }
+    var configuredSmart = s.mode === 'smart' || s.fallback_reason === 'cooldown' || s.fallback_reason === 'consent_required' || s.fallback_reason === 'api_key_missing' || s.fallback_reason === 'consent_endpoint_mismatch';
+    var text = s.active ? 'MATEO SMART' : (s.configured_mode === 'smart' || configuredSmart ? 'SMART → LOKAL' : 'MATEO LOCAL');
+    if (s.active) text = 'MATEO SMART';
+    setText(els.engineChip, text);
+    show(els.engineChip, true);
+    var title = s.active
+      ? ('MATEO SMART aktiv · GroqCloud · ' + (s.model || 'GPT-OSS') + ' · Anfragen heute: ' + (s.requests_today != null ? s.requests_today : 0) + (s.requests_remaining != null ? ' · Kontingent übrig: ' + s.requests_remaining : ''))
+      : ('MATEO LOCAL aktiv (Ollama + lokale Spracherkennung)' + (s.reason_text ? ' · ' + s.reason_text : ''));
+    setAttr(els.engineChip, 'title', title);
+    setAttr(els.engineChip, 'aria-label', title);
+  }
+
   function updateModeChip() {
     if (!els.modeChip) return;
     var eff = effectiveMode();
@@ -3718,6 +3744,7 @@
     updateMicUI();
     updateControls();
     updateModeChip();
+    updateEngineChip();
     renderNotifStatus();
     renderSettings();
   }
@@ -3776,6 +3803,22 @@
     setText(els.stPersp, perspLabel(State.persp.current) + (settings.displayMode === 'auto' ? ' (Auto)' : ''));
     setText(els.stEmotion, State.emotion ? ((State.emotion.emoji || '') + ' ' + (State.emotion.label || State.emotion.id)) : '–');
     setText(els.stLatency, (State.latencyMs != null) ? (Math.round(State.latencyMs) + ' ms') : '–');
+    var sm = State.server.smart;
+    if (els.stEngine) {
+      if (!sm) setText(els.stEngine, '–');
+      else if (sm.active) setText(els.stEngine, 'MATEO SMART · ' + (sm.model || 'GroqCloud'));
+      else setText(els.stEngine, 'MATEO LOCAL' + (sm.configured_mode === 'smart' && sm.reason_text ? ' (Smart pausiert: ' + sm.reason_text + ')' : ''));
+    }
+    if (els.stQuota) {
+      if (!sm) setText(els.stQuota, '–');
+      else if (sm.active) {
+        var q = [];
+        if (sm.requests_today != null) q.push('heute ' + sm.requests_today + ' Anfragen');
+        if (sm.requests_remaining != null) q.push('Tageskontingent übrig ' + sm.requests_remaining);
+        if (sm.tokens_remaining != null) q.push('Tokens/Min übrig ' + sm.tokens_remaining);
+        setText(els.stQuota, q.length ? q.join(' · ') : 'GroqCloud Free-Tier – Live-Werte nach erster Anfrage');
+      } else setText(els.stQuota, 'lokal – kein externes Kontingent');
+    }
     setText(els.stDevice, State.deviceName + (State.profile.id ? ' · Profil ' + (State.profile.name || State.profile.id) : ''));
 
     // Aufnahme-Transparenz

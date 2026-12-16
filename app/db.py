@@ -589,7 +589,13 @@ def relevant_memories(query: str, limit: int = 8, max_chars: int = 1400) -> list
     scored = []
     for m in all_mem:
         content_l = m["content"].lower()
-        overlap = sum(1 for k in q if k in content_l)
+        content_words = set(re.findall(r"[a-zäöüß0-9]{3,}", content_l))
+        overlap = 0
+        for k in q:
+            if k in content_l:
+                overlap += 1
+            elif len(k) >= 4 and any(w.startswith(k[:4]) or k.startswith(w[:4]) for w in content_words if len(w) >= 4):
+                overlap += 1
         score = overlap * 4.0 + (2.5 if m["pinned"] else 0.0) + m["importance"] * 0.35
         try:
             ts = datetime.strptime(m["updated_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).timestamp()
@@ -617,7 +623,8 @@ def memories_for_prompt(query: str, limit: int = 8, profile_name: str | None = N
         return ""
     who = profile_name or get_active_profile().capitalize()
     lines = [f"- [{m['category']}] {m['content']}" for m in mems]
-    return f"Dinge, die du dir über {who} gemerkt hast (nutze sie nur, wenn sie zur Situation passen):\n" + "\n".join(lines)
+    return (f"Gemerkte Fakten über {who} (nutze sie nur, wenn sie zur Situation passen; verwechsle sie nicht mit dir):\n"
+            + "\n".join(lines))
 
 
 def export_memories() -> dict:

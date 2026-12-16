@@ -31,11 +31,11 @@
   ];
 
   var EMOTIONS = [
-    { id: 'sweet', label: 'Liebevoll', emoji: '💛', desc: 'Warm, zärtlich und anhänglich – mit viel Herz.' },
-    { id: 'sassy', label: 'Frech', emoji: '😏', desc: 'Neckisch, schlagfertig und leicht zickig, aber nie verletzend.' },
-    { id: 'playful', label: 'Verspielt', emoji: '😊', desc: 'Leicht, humorvoll und ein bisschen flirtig.' },
+    { id: 'sweet', label: 'Liebevoll', emoji: '💛', desc: 'Warm, liebevoll und aufmerksam – authentisch statt kitschig.' },
+    { id: 'sassy', label: 'Frech', emoji: '😏', desc: 'Neckisch, schlagfertig und widerwortfähig – mit Augenzwinkern, nie verletzend.' },
+    { id: 'playful', label: 'Verspielt', emoji: '😊', desc: 'Leicht, humorvoll und ein bisschen frech.' },
     { id: 'calm', label: 'Ruhig', emoji: '🌿', desc: 'Entspannt, gelassen und angenehm unaufgeregt.' },
-    { id: 'intellectual', label: 'Tiefgründig', emoji: '🧠', desc: 'Nachdenklich, klug und mit eigener Meinung.' },
+    { id: 'intellectual', label: 'Tiefgründig', emoji: '🧠', desc: 'Nachdenklich, klug und mit eigener Meinung – darf widersprechen.' },
     { id: 'curious', label: 'Neugierig', emoji: '👀', desc: 'Aufmerksam, interessiert und stellt gern eine gute Frage.' },
     { id: 'sleepy', label: 'Verschlafen', emoji: '🌙', desc: 'Müde, sanft und in kurzen Sätzen.' },
     { id: 'excited', label: 'Begeistert', emoji: '✨', desc: 'Lebendig, voller Energie und echter Freude.' },
@@ -91,7 +91,9 @@
 
     spanish: { data: null, loaded: false, loading: false, query: '', filter: 'all' },
 
-    models: { available: [], clearLlmKey: false, clearVisionKey: false },
+    emotion: { data: null, loaded: false, loading: false, saving: false, epoch: 0, saveTimer: null, saveChain: Promise.resolve() },
+
+    models: { available: [], groqModels: [], clearLlmKey: false, clearVisionKey: false, clearSmartKey: false, groqStatus: null, groqStatusAt: 0 },
 
     home: { entities: [], error: null, loaded: false, loading: false, clearToken: false },
 
@@ -632,7 +634,10 @@
       try { await loadConversations(true); } catch (e3) {}
     }
     if (epoch !== state.profileEpoch) return;
+    try { await loadEmotionSettings(true); } catch (e5) {}
+    if (epoch !== state.profileEpoch) return;
     if (state.view === 'emotions') {
+      renderEmotionView();
       renderSpanishView();
       loadSpanish(false);
     } else {
@@ -665,6 +670,11 @@
     state.spanish.loading = false;
     state.spanish.query = '';
     state.spanish.filter = 'all';
+    state.emotion.data = null;
+    state.emotion.loaded = false;
+    state.emotion.loading = false;
+    state.emotion.epoch++;
+    if (state.emotion.saveTimer) { clearTimeout(state.emotion.saveTimer); state.emotion.saveTimer = null; }
     var mq = byId('memory-search');
     if (mq) mq.value = '';
     var vq = byId('vocab-search');
@@ -693,7 +703,9 @@
     } else if (state.view === 'conversations') {
       renderConversationsView();
     } else if (state.view === 'emotions') {
+      renderEmotionView();
       renderSpanishView();
+      loadEmotionSettings(true);
     }
     await refreshProfileData();
   }
@@ -776,6 +788,7 @@
     state.models.available = [];
     state.models.clearLlmKey = false;
     state.models.clearVisionKey = false;
+    state.models.clearSmartKey = false;
     state.home.entities = [];
     state.home.error = null;
     state.home.loaded = false;
@@ -1794,6 +1807,7 @@
         }
         renderOverview();
         renderLlmStatus();
+        renderSmartStatus(state.overview.services ? state.overview.services.groq : state.models.groqStatus);
         renderAsrStatus();
         renderWakeStatus();
         renderHaStatus();
@@ -2886,6 +2900,18 @@
         else hint.textContent = 'Meist genügt ein lokales Vision-Modell in LM Studio.';
       }
     }
+    if (kind === 'smart') {
+      isSet = !!(cfg.smart && cfg.smart.api_key_set);
+      clearing = !!state.models.clearSmartKey;
+      input = byId('smart-api-key'); btn = byId('smart-clear-key-btn'); hint = byId('smart-key-state');
+      if (input) input.placeholder = clearing ? 'Wird beim Speichern entfernt' : (isSet ? 'gesetzt – leer lassen zum Behalten' : 'Nicht gesetzt');
+      if (btn) { btn.classList.toggle('hidden', !isSet && !clearing); btn.textContent = clearing ? 'Rückgängig' : 'Entfernen'; }
+      if (hint) {
+        if (clearing) hint.textContent = 'Der gespeicherte GroqCloud-Schlüssel wird beim Speichern entfernt; MATEO SMART fällt dann auf lokal zurück.';
+        else if (isSet) hint.textContent = 'Ein GroqCloud-API-Schlüssel ist geschützt serverseitig gespeichert (maskiert, nie im Client/Log/Git). Leer lassen, um ihn zu behalten, oder einen neuen Wert eingeben.';
+        else hint.textContent = 'Der GroqCloud-API-Schlüssel wird ausschließlich geschützt serverseitig gespeichert und maskiert eingegeben.';
+      }
+    }
   }
 
   function populateModelsForm() {
@@ -2893,8 +2919,10 @@
     var llm = cfg.llm || {};
     var vision = cfg.vision || {};
     var sv = cfg.server_video || {};
+    var smart = cfg.smart || {};
     setSelectValue('llm-provider', llm.provider || 'lmstudio', 'lmstudio');
     setInputValue('llm-base-url', llm.base_url || '');
+    applyLlmProviderPreset();
     setInputValue('llm-model', llm.model || '');
     setInputValue('llm-temperature', llm.temperature !== undefined && llm.temperature !== null ? llm.temperature : 0.7);
     setInputValue('llm-max-tokens', llm.max_tokens !== undefined && llm.max_tokens !== null ? llm.max_tokens : 260);
@@ -2914,9 +2942,170 @@
     var sve = byId('sv-enabled'); if (sve) sve.checked = sv.enabled !== false;
     var svh = byId('sv-prefer-hw'); if (svh) svh.checked = sv.prefer_hardware !== false;
 
+    setSelectValue('smart-mode', smart.mode || 'local', 'local');
+    setInputValue('smart-model', smart.model || 'openai/gpt-oss-120b');
+    setInputValue('smart-asr-model', smart.asr_model || 'whisper-large-v3-turbo');
+    setInputValue('smart-temperature', smart.temperature !== undefined && smart.temperature !== null ? smart.temperature : 0.65);
+    setInputValue('smart-max-tokens', smart.max_tokens !== undefined && smart.max_tokens !== null ? smart.max_tokens : 220);
+    setSelectValue('smart-reasoning-effort', smart.reasoning_effort || 'low', 'low');
+    setInputValue('smart-tts-tempo', smart.tts_tempo !== undefined && smart.tts_tempo !== null ? smart.tts_tempo : 1.0);
+    var sconsent = byId('smart-external-consent'); if (sconsent) sconsent.checked = !!smart.external_consent;
+    setInputValue('smart-api-key', '');
+    state.models.clearSmartKey = false;
+    updateSecretUi('smart');
+    renderSmartModelOptions();
+    hideInlineResult('smart-test-result');
+    renderSmartStatus(state.models.groqStatus);
+
     renderLlmModelOptions();
     hideInlineResult('llm-test-result');
     setModelsDirty(false);
+  }
+
+  function renderSmartModelOptions() {
+    var dl = byId('smart-model-list');
+    if (!dl) return;
+    clearNode(dl);
+    var seen = {};
+    (state.models.groqModels || []).forEach(function (id) {
+      if (!id || seen[id]) return;
+      seen[id] = true;
+      dl.appendChild(h('option', { value: id }));
+    });
+  }
+
+  function renderSmartStatus(st) {
+    var box = byId('groq-status-box');
+    var chip = byId('smart-status-chip');
+    if (!box) return;
+    st = st || (state.overview && state.overview.services ? state.overview.services.groq : null);
+    if (!st) {
+      if (chip) { chip.className = 'badge neutral dot'; chip.textContent = 'Unbekannt'; }
+      clearNode(box);
+      box.appendChild(h('div', { class: 'status-head' }, h('span', { class: 'status-dot' }), h('span', null, 'Noch kein GroqCloud-Status geladen')));
+      return;
+    }
+    var configuredSmart = st.configured_mode === 'smart';
+    var active = !!st.active;
+    var tone = active ? 'ok' : (configuredSmart ? 'warn' : 'neutral');
+    if (chip) {
+      chip.className = 'badge ' + tone + ' dot';
+      chip.textContent = active ? 'MATEO SMART' : (configuredSmart ? 'SMART → LOKAL' : 'MATEO LOCAL');
+    }
+    clearNode(box);
+    var headText = active ? 'MATEO SMART aktiv – GroqCloud (Free-Tier)' : 'MATEO LOCAL aktiv – Ollama / faster-whisper / Piper';
+    if (configuredSmart && !active) headText = 'MATEO SMART konfiguriert, aber lokal aktiv' + (st.reason_text ? ': ' + st.reason_text : '');
+    box.appendChild(h('div', { class: 'status-head' },
+      h('span', { class: 'status-dot ' + (active ? 'ok' : (configuredSmart ? 'warn' : '')) }),
+      h('span', null, headText)
+    ));
+    box.appendChild(h('div', { class: 'status-line' }, h('span', { class: 'status-key' }, 'Betriebsmodus'), h('span', { class: 'status-val ' + (active ? 'ok' : '') }, st.label || (active ? 'MATEO SMART' : 'MATEO LOCAL'))));
+    box.appendChild(h('div', { class: 'status-line' }, h('span', { class: 'status-key' }, 'API-Schlüssel'), h('span', { class: 'status-val ' + (st.api_key_set ? 'ok' : 'err') }, st.api_key_set ? 'gespeichert (maskiert, nur serverseitig)' : 'nicht gesetzt')));
+    box.appendChild(h('div', { class: 'status-line' }, h('span', { class: 'status-key' }, 'Externe Freigabe'), h('span', { class: 'status-val ' + (st.external_consent ? 'ok' : 'err') }, st.external_consent ? 'erteilt – gebunden an api.groq.com' : 'nicht erteilt – keine externen Aufrufe')));
+    var modelAvailable = st.models_cached && st.models_cached.preferred_available;
+    var availText = modelAvailable === true ? 'GPT-OSS 120B verfügbar' : (modelAvailable === false ? 'GPT-OSS 120B nicht in Modellliste' : 'noch nicht geprüft');
+    box.appendChild(h('div', { class: 'status-line' }, h('span', { class: 'status-key' }, 'Sprachmodell'), h('span', { class: 'status-val' }, (st.selected_model || st.model || '–') + ' · ' + availText)));
+    box.appendChild(h('div', { class: 'status-line' }, h('span', { class: 'status-key' }, 'Spracherkennung'), h('span', { class: 'status-val' }, (st.asr_model || 'whisper-large-v3-turbo') + ' · automatische DE/ES-Erkennung')));
+    box.appendChild(h('div', { class: 'status-line' }, h('span', { class: 'status-key' }, 'Sprechtempo'), h('span', { class: 'status-val' }, 'Piper natural: ' + (st.tts_tempo !== undefined ? String(st.tts_tempo).replace('.', ',') : '1,0') + ' · lokal: eigene Einstellung')));
+    var usage = st.usage || {};
+    var day = usage.daily || {};
+    var total = usage.total || {};
+    var limit = usage.limits || {};
+    box.appendChild(h('div', { class: 'status-line' }, h('span', { class: 'status-key' }, 'Heute'), h('span', { class: 'status-val' }, (day.requests || 0) + ' Anfragen (Chat ' + (day.chat_requests || 0) + ' · ASR ' + (day.asr_requests || 0) + ' · Modelle ' + (day.model_requests || 0) + ') · Fehler ' + (day.errors || 0) + ' · Fallback LLM ' + (day.fallbacks_llm || 0) + ' / ASR ' + (day.fallbacks_asr || 0) + ' · Quota-Fehler ' + (day.quota_errors || 0))));
+    box.appendChild(h('div', { class: 'status-line' }, h('span', { class: 'status-key' }, 'Tokens'), h('span', { class: 'status-val' }, 'Heute ' + (day.total_tokens || 0) + (usage.tokens_estimated ? ' (geschätzt)' : '') + ' · Gesamt ' + (total.total_tokens || 0) + ' · Anfragen gesamt ' + (total.requests || 0))));
+    var quotaParts = [];
+    if (limit.remaining_requests !== undefined || limit.limit_requests !== undefined) {
+      quotaParts.push('Requests/Tag ' + (limit.remaining_requests !== undefined ? limit.remaining_requests : '–') + ' / ' + (limit.limit_requests !== undefined ? limit.limit_requests : '–') + (limit.reset_requests ? ' (Reset in ' + limit.reset_requests + ')' : ''));
+    }
+    if (limit.remaining_tokens !== undefined || limit.limit_tokens !== undefined) {
+      quotaParts.push('Tokens/Minute ' + (limit.remaining_tokens !== undefined ? limit.remaining_tokens : '–') + ' / ' + (limit.limit_tokens !== undefined ? limit.limit_tokens : '–') + (limit.reset_tokens ? ' (Reset in ' + limit.reset_tokens + ')' : ''));
+    }
+    if (limit.remaining_audio_seconds !== undefined || limit.limit_audio_seconds !== undefined) {
+      quotaParts.push('Audio-Sekunden ' + (limit.remaining_audio_seconds !== undefined ? limit.remaining_audio_seconds : '–') + ' / ' + (limit.limit_audio_seconds !== undefined ? limit.limit_audio_seconds : '–'));
+    }
+    box.appendChild(h('div', { class: 'status-line' }, h('span', { class: 'status-key' }, 'Kontingent'), h('span', { class: 'status-val' }, quotaParts.length ? quotaParts.join(' · ') : 'Noch keine Live-Header – „GroqCloud-Verbindung testen“ oder Gespräch ausführen.')));
+    if (st.cooldown_remaining_s && st.cooldown_remaining_s > 0) {
+      box.appendChild(h('div', { class: 'status-line' }, h('span', { class: 'status-key' }, 'Pause'), h('span', { class: 'status-val warn' }, 'GroqCloud pausiert noch ' + Math.ceil(st.cooldown_remaining_s) + ' s (automatischer lokaler Fallback aktiv)')));
+    }
+    if (usage.last_error) {
+      box.appendChild(h('div', { class: 'status-line' }, h('span', { class: 'status-key' }, 'Letzter Fehler'), h('span', { class: 'status-val err' }, String(usage.last_error))));
+    }
+    if (st.free_tier_hint) box.appendChild(h('p', { class: 'hint' }, st.free_tier_hint));
+  }
+
+  async function loadSmartStatus(silent) {
+    if (!state.token) return null;
+    try {
+      var data = await api('/api/admin/groq/status');
+      state.models.groqStatus = data;
+      state.models.groqStatusAt = Date.now();
+      if (data && Array.isArray(data.models)) {
+        state.models.groqModels = data.models;
+        renderSmartModelOptions();
+      }
+      renderSmartStatus(data);
+      return data;
+    } catch (err) {
+      if (!silent) toast('GroqCloud-Status konnte nicht geladen werden: ' + errMessage(err), 'err');
+      return null;
+    }
+  }
+
+  async function smartTest(btn) {
+    setBusy(btn, true);
+    hideInlineResult('smart-test-result');
+    try {
+      var data = await api('/api/admin/groq/test', { method: 'POST' });
+      if (data && data.status) {
+        state.models.groqStatus = data.status;
+        if (Array.isArray(data.status.models)) state.models.groqModels = data.status.models;
+        renderSmartModelOptions();
+        renderSmartStatus(data.status);
+      }
+      if (data && data.ok) {
+        var extra = [];
+        if (data.model) extra.push('Modell: ' + data.model);
+        extra.push('GPT-OSS 120B ' + (data.preferred_available ? 'verfügbar' : 'nicht in Liste / Fallback'));
+        extra.push('Whisper Large V3 Turbo ' + (data.asr_available ? 'verfügbar' : 'nicht in Liste'));
+        if (data.latency_ms !== undefined) extra.push('Latenz: ' + formatMs(data.latency_ms));
+        if (data.reply) extra.push('Antwort: „' + data.reply + '“');
+        setInlineResult('smart-test-result', 'ok', 'GroqCloud-Verbindung erfolgreich', extra.join(' · '));
+        toast('GroqCloud-Verbindung erfolgreich.', 'ok');
+      } else {
+        setInlineResult('smart-test-result', 'err', 'GroqCloud-Verbindung fehlgeschlagen', (data && data.error) || 'Keine Antwort erhalten.');
+        toast('GroqCloud-Test fehlgeschlagen.', 'err');
+      }
+    } catch (err) {
+      setInlineResult('smart-test-result', 'err', 'GroqCloud-Verbindung fehlgeschlagen', errMessage(err));
+      toast('GroqCloud-Test fehlgeschlagen: ' + errMessage(err), 'err');
+    } finally {
+      setBusy(btn, false);
+    }
+  }
+
+  async function refreshSmartModels(btn) {
+    if (btn) setBusy(btn, true);
+    try {
+      var data = await api('/api/admin/groq/models', { method: 'POST' });
+      if (data && data.status) {
+        state.models.groqStatus = data.status;
+        if (Array.isArray(data.status.models)) state.models.groqModels = data.status.models;
+        renderSmartModelOptions();
+        renderSmartStatus(data.status);
+      } else if (data && Array.isArray(data.models)) {
+        state.models.groqModels = data.models;
+        renderSmartModelOptions();
+      }
+      if (data && data.ok) {
+        toast('GroqCloud-Modelle/Kontingent aktualisiert: ' + (data.models || []).length + ' Modelle' + (data.preferred_available ? ' · GPT-OSS 120B verfügbar' : ' · GPT-OSS 120B nicht verfügbar') + '.', data.preferred_available ? 'ok' : 'info');
+      } else {
+        toast('GroqCloud-Modelle konnten nicht geladen werden: ' + ((data && data.error) || 'unbekannter Fehler'), 'err');
+      }
+    } catch (err) {
+      toast('GroqCloud-Modelle konnten nicht geladen werden: ' + errMessage(err), 'err');
+    } finally {
+      if (btn) setBusy(btn, false);
+    }
   }
 
   function readModelsForm() {
@@ -2942,6 +3131,26 @@
     }
     var vKey = val('vision-api-key').trim();
     var clearVision = !!state.models.clearVisionKey && !vKey;
+    var sMode = val('smart-mode') || 'local';
+    var sConsent = checked('smart-external-consent');
+    var sModel = val('smart-model').trim() || 'openai/gpt-oss-120b';
+    var sAsr = val('smart-asr-model').trim() || 'whisper-large-v3-turbo';
+    var sTempRaw = val('smart-temperature').trim();
+    var sTemp = parseFloat(sTempRaw.replace(',', '.'));
+    if (!sTempRaw || isNaN(sTemp) || sTemp < 0 || sTemp > 1.5) throw new Error('Smart-Temperatur muss zwischen 0 und 1,5 liegen.');
+    var sTokRaw = val('smart-max-tokens').trim();
+    var sTok = parseInt(sTokRaw, 10);
+    if (!/^\d+$/.test(sTokRaw) || isNaN(sTok) || sTok < 40 || sTok > 1200) throw new Error('Smart Max. Tokens muss eine ganze Zahl zwischen 40 und 1200 sein.');
+    var sTempoRaw = val('smart-tts-tempo').trim();
+    var sTempo = parseFloat(sTempoRaw.replace(',', '.'));
+    if (!sTempoRaw || isNaN(sTempo) || sTempo < 0.85 || sTempo > 1.75) throw new Error('Smart-Sprechgeschwindigkeit muss zwischen 0,85 und 1,75 liegen.');
+    var sKey = val('smart-api-key').trim();
+    var clearSmart = !!state.models.clearSmartKey && !sKey;
+    var storedKey = !!(state.config && state.config.smart && state.config.smart.api_key_set);
+    if (sMode === 'smart') {
+      if (!sConsent) throw new Error('Bitte die ausdrückliche Freigabe für externe Verarbeitung bei GroqCloud aktivieren, bevor MATEO SMART aktiviert wird.');
+      if (!sKey && !(storedKey && !clearSmart)) throw new Error('Bitte einen GroqCloud-API-Schlüssel eingeben oder speichern, bevor MATEO SMART aktiviert wird.');
+    }
     var payload = {
       llm: {
         provider: provider,
@@ -2962,6 +3171,18 @@
       server_video: {
         enabled: checked('sv-enabled'),
         prefer_hardware: checked('sv-prefer-hw')
+      },
+      smart: {
+        mode: sMode,
+        api_key: sKey,
+        clear_api_key: clearSmart,
+        model: sModel,
+        asr_model: sAsr,
+        temperature: Math.round(sTemp * 100) / 100,
+        max_tokens: sTok,
+        reasoning_effort: val('smart-reasoning-effort') || 'low',
+        tts_tempo: Math.round(sTempo * 100) / 100,
+        external_consent: sConsent
       }
     };
     if (clearLlm) payload.llm.clear_api_key = true;
@@ -2980,8 +3201,12 @@
       state.modelsDirty = false;
       state.models.clearLlmKey = false;
       state.models.clearVisionKey = false;
+      state.models.clearSmartKey = false;
+      setInputValue('smart-api-key', '');
       await afterConfigSaved(data);
-      toast('KI-Modelle und Dienste wurden gespeichert.', 'ok');
+      updateSecretUi('smart');
+      await loadSmartStatus(true);
+      toast('KI-Modelle, Dienste und MATEO-Modus wurden gespeichert.', 'ok');
     } catch (err) {
       toast('Speichern fehlgeschlagen: ' + errMessage(err), 'err');
     } finally {
@@ -2999,7 +3224,22 @@
     if (p === 'lmstudio') return 'LM Studio';
     if (p === 'ollama') return 'Ollama';
     if (p === 'openai_compatible') return 'OpenAI-kompatibel';
+    if (p === 'ionos') return 'IONOS AI Model Hub';
     return p || '–';
+  }
+
+  function applyLlmProviderPreset() {
+    var sel = byId('llm-provider');
+    var url = byId('llm-base-url');
+    if (!sel || !url) return;
+    if (sel.value === 'ionos' && (!url.value.trim() || /^(https?:\/\/)?(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(url.value.trim()))) {
+      url.value = 'https://openai.inference.de-txl.ionos.com/v1';
+    }
+    var model = byId('llm-model');
+    if (model) {
+      if (sel.value === 'ionos') model.placeholder = 'z. B. meta-llama/Llama-3.3-70B-Instruct (Liste aktualisieren)';
+      else model.placeholder = 'Modellname wählen oder eingeben';
+    }
   }
 
   function renderLlmStatus() {
@@ -3172,23 +3412,139 @@
   /* ------------------------------------------------------------------------
      Emotionen
      ------------------------------------------------------------------------ */
+  function emotionSettingsFallback() {
+    var cfg = state.config || {};
+    var emo = cfg.emotions || {};
+    var cur = getEmotion(emo.current || 'calm').id;
+    var aff = Number(emo.affection);
+    if (!isFinite(aff)) aff = 35;
+    return {
+      enabled: emo.enabled !== false,
+      mode: (emo.mode === 'preferred' || emo.mode === 'manual') ? emo.mode : 'auto',
+      preferred: getEmotion(emo.preferred || cur).id,
+      manual: getEmotion(emo.manual || cur).id,
+      affection: Math.max(0, Math.min(100, Math.round(aff)))
+    };
+  }
+
+  function emotionSettings() {
+    var data = state.emotion && state.emotion.data;
+    if (data && data.settings) return data.settings;
+    return emotionSettingsFallback();
+  }
+
+  function affectionHintText(level) {
+    var n = Math.max(0, Math.min(100, Math.round(Number(level) || 0)));
+    if (n <= 20) return 'Sehr zurückhaltend: warm und freundschaftlich, aber ohne Kosenamen, Liebesbekundungen oder Komplimente.';
+    if (n <= 45) return 'Freundschaftlich warm und authentisch: keine künstlichen Liebesbekundungen oder Schmeicheleien, Kosenamen höchstens selten.';
+    if (n <= 70) return 'Herzlich und liebevoll: Komplimente konkret und echt, Kosenamen sparsam und variiert.';
+    return 'Sehr liebevoll und zugewandt, aber authentisch: keine übertriebenen Komplimente, Kosenamen nicht häufen.';
+  }
+
+  function emotionModeHintText(mode) {
+    if (mode === 'preferred') return 'Bevorzugt: Die gewählte Emotion ist die Basis; starke Gefühle im Gespräch dürfen sie kurz überlagern.';
+    if (mode === 'manual') return 'Manuell: Die gewählte Emotion bleibt fest – auch bei Wake-Begrüßungen, Erinnerungen und starken Gefühlsäußerungen.';
+    return 'Automatisch: Mateo wählt die Emotion aus dem Gespräch. Karten anklicken setzt eine bevorzugte Emotion.';
+  }
+
+  function setEmotionSaveState(kind) {
+    var badge = byId('emotion-save-state');
+    if (!badge) return;
+    if (kind === 'saving') { badge.className = 'badge warn dot'; badge.textContent = 'Speichert …'; }
+    else if (kind === 'error') { badge.className = 'badge err dot'; badge.textContent = 'Fehler'; }
+    else { badge.className = 'badge ok dot'; badge.textContent = 'Gespeichert'; }
+  }
+
+  function applyEmotionSettingsToConfig(settings, currentEmotionId) {
+    if (!state.config) return;
+    if (!state.config.emotions) state.config.emotions = {};
+    if (settings) {
+      state.config.emotions.enabled = settings.enabled !== false;
+      state.config.emotions.mode = settings.mode || 'auto';
+      state.config.emotions.preferred = settings.preferred;
+      state.config.emotions.manual = settings.manual;
+      state.config.emotions.affection = settings.affection;
+    }
+    if (currentEmotionId) state.config.emotions.current = currentEmotionId;
+  }
+
+  async function loadEmotionSettings(silent) {
+    if (state.emotion.loading) return;
+    state.emotion.loading = true;
+    var epoch = state.profileEpoch;
+    try {
+      var data = await api('/api/admin/emotions');
+      if (epoch !== state.profileEpoch) return;
+      state.emotion.data = data || { settings: emotionSettingsFallback() };
+      state.emotion.loaded = true;
+      state.emotion.epoch++;
+      applyEmotionSettingsToConfig(state.emotion.data.settings, state.emotion.data.current_emotion);
+      setEmotionSaveState('saved');
+      if (state.view === 'emotions') renderEmotionView();
+      updateStudioDerived();
+    } catch (err) {
+      if (!silent) toast('Emotionseinstellungen konnten nicht geladen werden: ' + errMessage(err), 'err');
+      setEmotionSaveState('error');
+    } finally {
+      if (state.profileEpoch === epoch) state.emotion.loading = false;
+    }
+  }
+
   function renderEmotionView() {
     var cfg = state.config || {};
-    var emoCfg = cfg.emotions || {};
-    var current = getEmotion(emoCfg.current || 'calm');
-    var enabled = emoCfg.enabled !== false;
+    var settings = emotionSettings();
+    var loaded = !!(state.emotion && state.emotion.loaded);
+    var current = currentEmotion();
+    var enabled = settings.enabled !== false;
+    var interactive = loaded && enabled;
+    var mode = settings.mode || 'auto';
     var grid = byId('emotion-grid');
     var badge = byId('emo-current-badge');
     if (badge) badge.textContent = current.emoji + ' ' + current.label + ' · aktuell';
     var toggle = byId('emotions-enabled');
-    if (toggle && document.activeElement !== toggle) toggle.checked = enabled;
+    if (toggle) {
+      if (document.activeElement !== toggle) toggle.checked = enabled;
+      toggle.disabled = !loaded;
+    }
     setText('emotions-status-text', enabled ? 'Aktiv' : 'Aus');
+    $$('#emotion-mode-group [data-emotion-mode]').forEach(function (btn) {
+      var active = btn.getAttribute('data-emotion-mode') === mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-checked', active ? 'true' : 'false');
+      btn.disabled = !interactive;
+    });
+    var modeHint = byId('emotion-mode-hint');
+    if (modeHint) modeHint.textContent = emotionModeHintText(mode);
+    var range = byId('emotion-affection');
+    if (range) {
+      if (document.activeElement !== range) range.value = String(settings.affection);
+      range.disabled = !interactive;
+    }
+    var affVal = byId('emotion-affection-value');
+    if (affVal) affVal.textContent = settings.affection + ' / 100';
+    var affHint = byId('emotion-affection-hint');
+    if (affHint) affHint.textContent = affectionHintText(settings.affection);
     if (!grid) return;
     grid.classList.toggle('emotions-off', !enabled);
     clearNode(grid);
     EMOTIONS.forEach(function (emo) {
       var isCurrent = emo.id === current.id;
-      grid.appendChild(h('article', { class: 'emotion-card' + (isCurrent ? ' current' : ''), 'aria-current': isCurrent ? 'true' : null },
+      var isPref = mode === 'preferred' && emo.id === settings.preferred;
+      var isManual = mode === 'manual' && emo.id === settings.manual;
+      var cls = 'emotion-card' + (isCurrent ? ' current' : '') + (isPref ? ' preferred' : '') + (isManual ? ' manual' : '');
+      var tags = [];
+      if (isCurrent) tags.push(h('span', { class: 'emotion-tag current' }, 'Aktuell'));
+      if (isPref) tags.push(h('span', { class: 'emotion-tag preferred' }, 'Bevorzugt'));
+      if (isManual) tags.push(h('span', { class: 'emotion-tag manual' }, 'Manuell'));
+      grid.appendChild(h('button', {
+        type: 'button',
+        class: cls,
+        'data-emotion-id': emo.id,
+        'aria-pressed': (isCurrent || isPref || isManual) ? 'true' : 'false',
+        disabled: !interactive,
+        title: emo.label + ' auswählen',
+        onClick: function () { selectEmotion(emo.id); }
+      },
         h('div', { class: 'emotion-card-top' },
           h('div', { class: 'emotion-emoji', 'aria-hidden': 'true' }, emo.emoji),
           h('div', null,
@@ -3196,30 +3552,111 @@
             h('div', { class: 'emotion-name' }, emo.label)
           )
         ),
-        h('p', { class: 'emotion-desc' }, emo.desc)
+        h('p', { class: 'emotion-desc' }, emo.desc),
+        tags.length ? h('div', { class: 'emotion-tags' }, tags) : null
       ));
     });
+  }
+
+  function saveEmotionSettings(patch, okMessage) {
+    var pid = state.profile;
+    var epoch = state.profileEpoch;
+    var prev = state.emotion.saveChain || Promise.resolve();
+    state.emotion.saveChain = prev.catch(function () {}).then(function () {
+      if (state.profileEpoch !== epoch || state.profile !== pid) {
+        if (okMessage) toast('Profil gewechselt – Änderung wurde nicht gespeichert.', 'info');
+        return;
+      }
+      setEmotionSaveState('saving');
+      state.emotion.saving = true;
+      return api('/api/admin/emotions', { method: 'PUT', body: patch, profile: pid }).then(function (data) {
+        if (state.profileEpoch !== epoch || state.profile !== pid) return;
+        state.emotion.saving = false;
+        if (data && data.settings) {
+          state.emotion.data = state.emotion.data || {};
+          state.emotion.data.settings = data.settings;
+          state.emotion.data.current_emotion = data.current_emotion || state.emotion.data.current_emotion;
+          state.emotion.loaded = true;
+          applyEmotionSettingsToConfig(data.settings, data.current_emotion);
+          if (state.view === 'emotions') renderEmotionView();
+          setEmotionSaveState('saved');
+          if (okMessage) toast(okMessage, 'ok');
+        }
+      }).catch(function (err) {
+        state.emotion.saving = false;
+        if (state.profileEpoch !== epoch) return;
+        setEmotionSaveState('error');
+        toast('Emotionseinstellung konnte nicht gespeichert werden: ' + errMessage(err), 'err');
+        state.emotion.loaded = false;
+        loadEmotionSettings(true);
+      });
+    });
+    return state.emotion.saveChain;
   }
 
   async function onEmotionToggleChange() {
     var toggle = byId('emotions-enabled');
     if (!toggle) return;
+    if (!state.emotion.loaded) {
+      toggle.checked = emotionSettings().enabled !== false;
+      return;
+    }
     var value = toggle.checked;
     toggle.disabled = true;
-    try {
-      await ensureConfig();
-      var data = await api('/api/admin/config', { method: 'PUT', body: { emotions: { enabled: value } } });
-      state.charDirty = state.charDirty;
-      await afterConfigSaved(data);
-      renderEmotionView();
-      toast(value ? 'Emotionssteuerung aktiviert.' : 'Emotionssteuerung deaktiviert.', 'ok');
-    } catch (err) {
-      toggle.checked = !value;
-      renderEmotionView();
-      toast('Emotionssteuerung konnte nicht geändert werden: ' + errMessage(err), 'err');
-    } finally {
-      toggle.disabled = false;
+    await saveEmotionSettings({ enabled: value }, value ? 'Emotionssteuerung für ' + getProfileName(state.profile) + ' aktiviert.' : 'Emotionssteuerung für ' + getProfileName(state.profile) + ' deaktiviert.');
+    toggle.disabled = !state.emotion.loaded;
+  }
+
+  function onEmotionModeSelect(mode) {
+    if (!state.emotion.loaded || emotionSettings().enabled === false) return;
+    if (mode !== 'auto' && mode !== 'preferred' && mode !== 'manual') return;
+    var label = mode === 'manual' ? 'Manuell' : mode === 'preferred' ? 'Bevorzugt' : 'Automatisch';
+    var settings = emotionSettings();
+    var patch = { mode: mode };
+    if (mode === 'preferred' && settings.preferred) patch.preferred = settings.preferred;
+    if (mode === 'manual' && settings.manual) patch.manual = settings.manual;
+    saveEmotionSettings(patch, 'Emotionsmodus für ' + getProfileName(state.profile) + ': ' + label + '.');
+  }
+
+  function selectEmotion(id) {
+    if (!state.emotion.loaded) return;
+    var emo = getEmotion(id);
+    if (emotionSettings().enabled === false) return;
+    var settings = emotionSettings();
+    var mode = settings.mode || 'auto';
+    if (mode === 'manual') {
+      saveEmotionSettings({ manual: emo.id }, '„' + emo.label + '“ ist für ' + getProfileName(state.profile) + ' manuell festgelegt.');
+    } else if (mode === 'preferred') {
+      saveEmotionSettings({ preferred: emo.id }, '„' + emo.label + '“ ist für ' + getProfileName(state.profile) + ' bevorzugt.');
+    } else {
+      saveEmotionSettings({ mode: 'preferred', preferred: emo.id }, '„' + emo.label + '“ ist für ' + getProfileName(state.profile) + ' bevorzugt (Modus: Bevorzugt).');
     }
+  }
+
+  function onAffectionInput() {
+    var range = byId('emotion-affection');
+    if (!range) return;
+    var n = Math.max(0, Math.min(100, Math.round(Number(range.value) || 0)));
+    var settings = emotionSettings();
+    if (state.emotion.data && state.emotion.data.settings) state.emotion.data.settings.affection = n;
+    var affVal = byId('emotion-affection-value');
+    if (affVal) affVal.textContent = n + ' / 100';
+    var affHint = byId('emotion-affection-hint');
+    if (affHint) affHint.textContent = affectionHintText(n);
+    if (state.emotion.saveTimer) clearTimeout(state.emotion.saveTimer);
+    state.emotion.saveTimer = setTimeout(function () {
+      state.emotion.saveTimer = null;
+      onAffectionCommit();
+    }, 450);
+  }
+
+  function onAffectionCommit() {
+    if (state.emotion.saveTimer) { clearTimeout(state.emotion.saveTimer); state.emotion.saveTimer = null; }
+    if (!state.emotion.loaded || emotionSettings().enabled === false) return;
+    var range = byId('emotion-affection');
+    if (!range) return;
+    var n = Math.max(0, Math.min(100, Math.round(Number(range.value) || 0)));
+    saveEmotionSettings({ affection: n }, 'Zuneigung für ' + getProfileName(state.profile) + ': ' + n + ' / 100.');
   }
 
   /* ------------------------------------------------------------------------
@@ -4817,6 +5254,14 @@
     pushLiveFeed(msg);
     if (state.view === 'studio') renderLiveFeed();
 
+    if (type === 'emotion_settings_updated' && msg.profile === state.profile && msg.settings) {
+      state.emotion.data = state.emotion.data || {};
+      state.emotion.data.settings = msg.settings;
+      state.emotion.loaded = true;
+      applyEmotionSettingsToConfig(msg.settings, msg.current_emotion || null);
+      if (state.view === 'emotions') renderEmotionView();
+      updateStudioDerived();
+    }
     if (type === 'emotion_changed' || typeof msg.emotion === 'string' || (msg.emotion && msg.emotion.id)) updateEmotionFromPayload(msg);
 
     if (type === 'memory_added' && state.view === 'memory' && !state.memory.query.trim()) {
@@ -5812,6 +6257,8 @@
 
   async function openEmotionsView() {
     await ensureConfig();
+    renderEmotionView();
+    loadEmotionSettings(!state.emotion.loaded);
     if (!state.spanish.data && !state.spanish.loading) {
       renderSpanishView();
       loadSpanish(false);
@@ -5843,9 +6290,11 @@
     await ensureConfig();
     if (!state.modelsDirty) populateModelsForm();
     renderLlmStatus();
+    renderSmartStatus(state.models.groqStatus);
     renderAsrStatus();
     renderLlmModelOptions();
     fetchLlmModels(null, true);
+    loadSmartStatus(true);
   }
 
   async function openHomeView() {
@@ -6083,6 +6532,14 @@
     // Emotionen & Spanisch
     var emoToggle = byId('emotions-enabled');
     if (emoToggle) emoToggle.addEventListener('change', onEmotionToggleChange);
+    $$('#emotion-mode-group [data-emotion-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () { onEmotionModeSelect(btn.getAttribute('data-emotion-mode')); });
+    });
+    var affectionRange = byId('emotion-affection');
+    if (affectionRange) {
+      affectionRange.addEventListener('input', onAffectionInput);
+      affectionRange.addEventListener('change', onAffectionCommit);
+    }
     var spanishForm = byId('spanish-settings-form');
     if (spanishForm) {
       spanishForm.addEventListener('submit', saveSpanishSettings);
@@ -6138,9 +6595,13 @@
         var id = ev.target ? ev.target.id : '';
         if (id === 'llm-api-key' && ev.target.value.trim() && state.models.clearLlmKey) { state.models.clearLlmKey = false; updateSecretUi('llm'); }
         if (id === 'vision-api-key' && ev.target.value.trim() && state.models.clearVisionKey) { state.models.clearVisionKey = false; updateSecretUi('vision'); }
+        if (id === 'smart-api-key' && ev.target.value.trim() && state.models.clearSmartKey) { state.models.clearSmartKey = false; updateSecretUi('smart'); }
         setModelsDirty(true);
       });
-      modelsForm.addEventListener('change', function () { setModelsDirty(true); });
+      modelsForm.addEventListener('change', function (ev) {
+        if (ev.target && ev.target.id === 'llm-provider') applyLlmProviderPreset();
+        setModelsDirty(true);
+      });
     }
     $$('.js-models-save').forEach(function (btn) { btn.addEventListener('click', saveModels); });
     $$('.js-models-reset').forEach(function (btn) { btn.addEventListener('click', resetModelsForm); });
@@ -6166,6 +6627,45 @@
     });
     var asrBtn = byId('asr-test-btn');
     if (asrBtn) asrBtn.addEventListener('click', testAsr);
+
+    // MATEO SMART / GroqCloud
+    var smartClear = byId('smart-clear-key-btn');
+    if (smartClear) smartClear.addEventListener('click', function () {
+      state.models.clearSmartKey = !state.models.clearSmartKey;
+      if (state.models.clearSmartKey) setInputValue('smart-api-key', '');
+      updateSecretUi('smart');
+      setModelsDirty(true);
+    });
+    var smartTestBtn = byId('smart-test-btn');
+    if (smartTestBtn) smartTestBtn.addEventListener('click', function (ev) { smartTest(ev.currentTarget); });
+    var smartModelsRefresh = byId('smart-models-refresh');
+    if (smartModelsRefresh) smartModelsRefresh.addEventListener('click', function (ev) { refreshSmartModels(ev.currentTarget); });
+    var smartUsageRefresh = byId('smart-usage-refresh-btn');
+    if (smartUsageRefresh) smartUsageRefresh.addEventListener('click', async function (ev) {
+      var btn = ev.currentTarget;
+      setBusy(btn, true);
+      var d = await loadSmartStatus(false);
+      setBusy(btn, false);
+      if (d) toast('MATEO-Modus und Verbrauch wurden aktualisiert.', 'ok');
+    });
+    var smartUsageReset = byId('smart-usage-reset-btn');
+    if (smartUsageReset) smartUsageReset.addEventListener('click', async function (ev) {
+      if (!window.confirm('Tages- und Gesamtzähler der GroqCloud-Nutzung wirklich zurücksetzen?')) return;
+      var btn = ev.currentTarget;
+      setBusy(btn, true);
+      try {
+        var data = await api('/api/admin/groq/reset-usage', { method: 'POST' });
+        if (data && data.status) {
+          state.models.groqStatus = data.status;
+          renderSmartStatus(data.status);
+        }
+        toast('Nutzungszähler wurden zurückgesetzt.', 'ok');
+      } catch (err) {
+        toast('Zurücksetzen fehlgeschlagen: ' + errMessage(err), 'err');
+      } finally {
+        setBusy(btn, false);
+      }
+    });
 
     // Home Assistant
     var haForm = byId('ha-form');

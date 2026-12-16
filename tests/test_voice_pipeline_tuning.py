@@ -147,12 +147,15 @@ def _build_messages(emotion: str, user_text: str, history=None, lesson=None):
 
 class BuildMessagesTests(unittest.TestCase):
     def test_german_default_no_header(self):
-        for emotion in ("calm", "sweet"):
-            msgs = _build_messages(emotion, "Wie geht es dir heute?")
-            content = msgs[-1]["content"]
-            self.assertEqual(content, "Wie geht es dir heute?", emotion)
-            self.assertNotIn("[Nicht vorlesen", content)
-            self.assertNotIn("[", content)
+        msgs = _build_messages("calm", "Wie geht es dir heute?")
+        content = msgs[-1]["content"]
+        self.assertEqual(content, "Wie geht es dir heute?")
+        self.assertNotIn("[Nicht vorlesen", content)
+        self.assertNotIn("[", content)
+        # In the new emotion control, sweet is a real tone and gets a short compact marker.
+        sweet = _build_messages("sweet", "Wie geht es dir heute?")[-1]["content"]
+        self.assertTrue(sweet.startswith("[Ton: Liebevoll]\n"), sweet)
+        self.assertNotIn("[Nicht vorlesen", sweet)
 
     def test_non_default_emotion_short_marker(self):
         msgs = _build_messages("playful", "Wie geht es dir heute?")
@@ -183,8 +186,14 @@ class BuildMessagesTests(unittest.TestCase):
             {"role": "user", "content": "Wie geht es dir?", "meta": {}},
             {"role": "assistant", "content": "Gut, danke!", "meta": {}},
         ]
-        msgs = _build_messages("calm", "Und morgen?", history=history)
-        self.assertEqual(msgs[-1]["content"], "Und morgen?")
+        msgs = _build_messages("calm", "Und sonst?", history=history)
+        self.assertEqual(msgs[-1]["content"], "Und sonst?")
+
+    def test_time_query_gets_compact_time_context(self):
+        msgs = _build_messages("calm", "Was machst du heute Abend?")
+        content = msgs[-1]["content"]
+        self.assertTrue(content.startswith("[Heute: "), content)
+        self.assertIn("Was machst du heute Abend?", content)
 
     def test_wake_greeting_filtered_from_history(self):
         history = [

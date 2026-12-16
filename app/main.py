@@ -33,7 +33,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile as StarletteUploadFile
 
-from . import __version__, config, db, emotions, security, spanish, tts, video, wake
+from . import __version__, config, db, emotions, groq_cloud, security, spanish, tts, video, wake
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -115,9 +115,14 @@ async def lifespan(app: FastAPI):
 
     async def _warm_llm() -> None:
         try:
-            llm_cfg = config.load_config()["llm"]
+            full_cfg = config.load_config()
+            llm_cfg = full_cfg["llm"]
             if llm_cfg.get("provider") in ("lmstudio", "ollama") and llm_client._is_local(llm_cfg.get("base_url", "")):
-                warmup_task = llm_client.kick_warmup_cache(build_static_system_prompt())
+                try:
+                    esettings = emotions.get_settings(profile="marco", cfg=full_cfg)
+                except Exception:
+                    esettings = None
+                warmup_task = llm_client.kick_warmup_cache(build_static_system_prompt(full_cfg, emotion_settings=esettings))
                 if warmup_task is not None:
                     ms = await warmup_task
                     LOG.info("LLM prompt cache primed in %.0f ms", ms * 1000)
@@ -243,6 +248,8 @@ async def _llm_keep_warm_loop() -> None:
             # CPU keeps the model loaded via OLLAMA_KEEP_ALIVE=-1 and caches the whole conversation prefix; a
             # ping with a different suffix would evict that prefix and add ~15-20 s to the next turn.
             if cfg.get("provider") != "lmstudio" or not llm_client._is_local(cfg.get("base_url", "")):
+                continue
+            if groq_cloud.groq_cloud.is_active(cfg):
                 continue
             if not getattr(llm_client, "_seen_ok", False) or not getattr(llm_client, "_needs_warm", False):
                 continue
@@ -576,6 +583,7 @@ async def api_health():
         "tls": True,
         "uptime_s": round(time.time() - STARTED_AT, 1),
         "pairing_required": True,
+        "smart": groq_cloud.groq_cloud.brief_status(cfg),
     }
 
 
@@ -658,6 +666,7 @@ async def api_client_config(auth: dict = Depends(require_device_or_admin)):
         "client_defaults": cfg.get("client_defaults", {}),
         "wake": {**cfg.get("wake", {}), "enabled": bool(cfg.get("wake", {}).get("enabled", True)) and wake.wake_models.load()},
         "spanish": {"enabled": bool(cfg.get("spanish", {}).get("enabled", True))},
+        "smart": groq_cloud.groq_cloud.brief_status(cfg),
     }
 
 
@@ -709,8 +718,33 @@ async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", lan
                 raise HTTPException(status_code=400, detail="Audioformat konnte nicht gelesen werden: " + err.decode("utf-8", "ignore")[-200:])
         lang = "auto" if (language or "auto") in ("auto", "", "de-auto") else language
         t0 = time.perf_counter()
+        smart_cfg = config.load_config()
+        smart_active, smart_reason = groq_cloud.groq_cloud.active_state(smart_cfg)
+        smart_attempted = False
+        smart_fallback_reason = ""
+        if smart_active:
+            smart_attempted = True
+            try:
+                smart_to = min(float(groq_cloud.groq_cloud.settings(smart_cfg).get("asr_timeout", 12.0)), max(3.0, timeout))
+                gres = await groq_cloud.groq_cloud.transcribe(tmp_out, language=lang, timeout=smart_to, cfg=smart_cfg)
+                gtext = _cap_asr_text((gres.get("text") or "").strip())
+                gdetected = gres.get("language") or ("" if lang == "auto" else lang)
+                LOG.info("TRANSCRIBE ok engine=groq model=%s lang=%s detected=%s bytes=%d elapsed=%.2fs wall=%.2fs text_len=%d", gres.get("model", ""), lang, gdetected, len(file_bytes), float(gres.get("elapsed") or 0.0), time.perf_counter() - t0, len(gtext))
+                return {"text": gtext, "elapsed": gres.get("elapsed"), "language": lang, "detected_language": gdetected, "engine": "groq"}
+            except asyncio.CancelledError:
+                raise
+            except Exception as gexc:
+                smart_fallback_reason = str(getattr(gexc, "kind", "error") or "error")
+                try:
+                    groq_cloud.groq_cloud.record_fallback("asr", smart_fallback_reason)
+                except Exception:
+                    pass
+                LOG.warning("TRANSCRIBE smart fallback engine=local reason=%s error=%s", smart_fallback_reason, str(gexc)[:160])
+                # Continue with local recognition inside the remaining request budget.
+        local_budget = max(3.0, timeout - (time.perf_counter() - t0)) if smart_attempted else timeout
+        local_t0 = time.perf_counter()
         try:
-            res = await asr_service.transcribe(tmp_out, language=lang, timeout=timeout)
+            res = await asr_service.transcribe(tmp_out, language=lang, timeout=local_budget)
         except asyncio.TimeoutError as exc:
             raise RuntimeError("ASR timeout") from exc
         raw_text = (res.get("text") or "").strip()
@@ -718,7 +752,7 @@ async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", lan
         if lang != "auto" and _asr_text_looks_degenerate(raw_text):
             # A forced German hint on a Spanish/unknown sound can produce a repetition loop. Retry once
             # with auto detection inside the remaining budget instead of feeding gibberish to the LLM.
-            remaining = timeout - (time.perf_counter() - t0)
+            remaining = local_budget - (time.perf_counter() - local_t0)
             if remaining < 6.0:
                 LOG.warning("TRANSCRIBE retry skipped lang=%s reason=budget remaining=%.1fs", lang, remaining)
             else:
@@ -735,8 +769,12 @@ async def _transcribe_upload(file_bytes: bytes, filename: str = "audio.wav", lan
                     LOG.warning("TRANSCRIBE retry failed lang=%s error=%s", lang, exc)
         capped = len(raw_text) > 1200
         text = _cap_asr_text(raw_text)
-        LOG.info("TRANSCRIBE ok lang=%s detected=%s bytes=%d elapsed=%.2fs wall=%.2fs text_len=%d capped=%s", lang, detected, len(file_bytes), float(res.get("elapsed") or 0.0), time.perf_counter() - t0, len(text), capped)
-        return {"text": text, "elapsed": res.get("elapsed"), "language": lang, "detected_language": detected}
+        engine_label = "local-fallback" if smart_attempted else "local"
+        LOG.info("TRANSCRIBE ok engine=%s lang=%s detected=%s bytes=%d elapsed=%.2fs wall=%.2fs text_len=%d capped=%s fallback=%s", engine_label, lang, detected, len(file_bytes), float(res.get("elapsed") or 0.0), time.perf_counter() - t0, len(text), capped, smart_fallback_reason)
+        out = {"text": text, "elapsed": res.get("elapsed"), "language": lang, "detected_language": detected, "engine": engine_label}
+        if smart_fallback_reason:
+            out["fallback_reason"] = smart_fallback_reason
+        return out
     finally:
         for p in (tmp_in, tmp_out):
             with contextlib.suppress(OSError):
@@ -795,6 +833,7 @@ async def admin_overview(request: Request, _: str = Depends(require_admin)):
     svc = _services_overview()
     services = {
         "llm": llm_h,
+        "groq": groq_cloud.groq_cloud.status(cfg),
         "asr": svc["asr"],
         "tts": svc["tts"],
         "video": svc["video"],
@@ -909,23 +948,119 @@ def _sanitize_incoming_config(incoming: dict, current: dict) -> dict:
         if str(inc["spanish"]["level"]).upper() not in ("A1", "A2", "B1", "B2"):
             inc["spanish"]["level"] = "A2"
     if isinstance(inc.get("llm"), dict):
+        if "provider" in inc["llm"]:
+            prov = str(inc["llm"].get("provider") or "").strip().lower()
+            inc["llm"]["provider"] = prov if prov in ("lmstudio", "ollama", "openai_compatible", "ionos") else "openai_compatible"
+        cur_llm = current.get("llm") if isinstance(current.get("llm"), dict) else {}
         if "external_consent" in inc["llm"]:
-            inc["llm"]["external_consent"] = bool(inc["llm"]["external_consent"])
+            wanted = bool(inc["llm"]["external_consent"])
+            target_base = str(inc["llm"].get("base_url") or cur_llm.get("base_url") or "").strip().rstrip("/")
+            current_base = str(cur_llm.get("base_url") or "").strip().rstrip("/")
+            was_consented = bool(cur_llm.get("external_consent"))
+            if not wanted:
+                inc["llm"]["external_consent"] = False
+                inc["llm"]["external_consent_endpoint"] = ""
+            elif was_consented and current_base and target_base != current_base:
+                # Endpoint changed while consent was active: never carry consent to a new host silently.
+                inc["llm"]["external_consent"] = False
+                inc["llm"]["external_consent_endpoint"] = ""
+            else:
+                inc["llm"]["external_consent"] = True
+                inc["llm"]["external_consent_endpoint"] = target_base if target_base else ""
+        elif "base_url" in inc["llm"] and cur_llm.get("external_consent"):
+            target_base = str(inc["llm"].get("base_url") or "").strip().rstrip("/")
+            current_base = str(cur_llm.get("base_url") or "").strip().rstrip("/")
+            if target_base != current_base:
+                inc["llm"]["external_consent"] = False
+                inc["llm"]["external_consent_endpoint"] = ""
         for k, lo, hi in (("temperature", 0.0, 1.5), ("max_tokens", 40, 1200), ("timeout", 10, 300)):
             if k in inc["llm"]:
                 try:
                     inc["llm"][k] = max(lo, min(hi, float(inc["llm"][k]) if k != "max_tokens" and k != "timeout" else int(inc["llm"][k])))
                 except Exception:
                     inc["llm"].pop(k, None)
+    if isinstance(inc.get("smart"), dict):
+        s = inc["smart"]
+        cur_s = current.get("smart") if isinstance(current.get("smart"), dict) else {}
+        # The GroqCloud key is handled out-of-band (data/secrets.json) and never merged into config.json.
+        incoming_key = bool(str(s.get("api_key") or "").strip())
+        clearing_key = bool(s.get("clear_api_key"))
+        s.pop("api_key", None)
+        s.pop("clear_api_key", None)
+        s.pop("groq_api_key", None)
+        s.pop("api_key_set", None)
+        s["provider"] = "groq"
+        s["base_url"] = groq_cloud.GROQ_BASE_URL
+        cur_mode = "smart" if str(cur_s.get("mode", "local")).lower() == "smart" else "local"
+        mode = str(s.get("mode", cur_mode)).strip().lower()
+        s["mode"] = "smart" if mode == "smart" else "local"
+        # Consent is bound to the fixed GroqCloud endpoint; never carried to another host.
+        consent = bool(s.get("external_consent", cur_s.get("external_consent", False)))
+        s["external_consent"] = consent
+        s["external_consent_endpoint"] = groq_cloud.GROQ_BASE_URL if consent else ""
+        key_present = bool(groq_cloud.groq_cloud.has_api_key()) and not clearing_key
+        if incoming_key and not clearing_key:
+            key_present = True
+        if s["mode"] == "smart" and not (consent and key_present):
+            s["mode"] = "local"
+        model = str(s.get("model", cur_s.get("model", groq_cloud.PREFERRED_MODEL)) or groq_cloud.PREFERRED_MODEL).strip()[:120]
+        if not re.match(r"^[A-Za-z0-9][A-Za-z0-9._:/-]{1,119}$", model):
+            model = groq_cloud.PREFERRED_MODEL
+        s["model"] = model
+        asr_model = str(s.get("asr_model", cur_s.get("asr_model", groq_cloud.ASR_MODEL)) or groq_cloud.ASR_MODEL).strip()[:120]
+        if not re.match(r"^[A-Za-z0-9][A-Za-z0-9._:/-]{1,119}$", asr_model):
+            asr_model = groq_cloud.ASR_MODEL
+        s["asr_model"] = asr_model
+        try:
+            s["temperature"] = max(0.0, min(1.5, float(s.get("temperature", cur_s.get("temperature", 0.65)))))
+        except Exception:
+            s.pop("temperature", None)
+        try:
+            s["top_p"] = max(0.1, min(1.0, float(s.get("top_p", cur_s.get("top_p", 0.9)))))
+        except Exception:
+            s.pop("top_p", None)
+        try:
+            s["max_tokens"] = max(40, min(1200, int(s.get("max_tokens", cur_s.get("max_tokens", 220)))))
+        except Exception:
+            s.pop("max_tokens", None)
+        try:
+            s["timeout"] = max(4.0, min(60.0, float(s.get("timeout", cur_s.get("timeout", 18.0)))))
+        except Exception:
+            s.pop("timeout", None)
+        try:
+            s["asr_timeout"] = max(4.0, min(45.0, float(s.get("asr_timeout", cur_s.get("asr_timeout", 12.0)))))
+        except Exception:
+            s.pop("asr_timeout", None)
+        try:
+            s["tts_tempo"] = max(0.85, min(1.75, float(s.get("tts_tempo", cur_s.get("tts_tempo", 1.0)))))
+        except Exception:
+            s.pop("tts_tempo", None)
+        effort = str(s.get("reasoning_effort", cur_s.get("reasoning_effort", "low")) or "low").lower()
+        s["reasoning_effort"] = effort if effort in ("low", "medium", "high") else "low"
     return inc
 
 
 @app.put("/api/admin/config")
 async def admin_put_config(request: Request, payload: dict, _: str = Depends(require_admin)):
     current = config.load_config()
+    # GroqCloud key is accepted only here and stored directly in data/secrets.json (never in config.json/logs).
+    raw_smart = payload.get("smart") if isinstance(payload, dict) and isinstance(payload.get("smart"), dict) else None
+    if raw_smart is not None:
+        try:
+            if raw_smart.get("clear_api_key"):
+                groq_cloud.groq_cloud.clear_api_key()
+            elif raw_smart.get("api_key") and str(raw_smart.get("api_key")).strip():
+                groq_cloud.groq_cloud.set_api_key(str(raw_smart.get("api_key")))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
     inc = _sanitize_incoming_config(payload, current)
     cfg = _deep_merge(current, inc)
+    if isinstance(cfg.get("smart"), dict):
+        for secret_key in ("api_key", "groq_api_key", "clear_api_key", "api_key_set"):
+            cfg["smart"].pop(secret_key, None)
     cfg = config.save_config(cfg)
+    if raw_smart is not None:
+        groq_cloud.groq_cloud.clear_cooldown()
     # profile display names are persisted in DB
     for p in cfg.get("profiles", []):
         if p.get("id") in ("marco", "niels") and p.get("name"):
@@ -935,7 +1070,20 @@ async def admin_put_config(request: Request, payload: dict, _: str = Depends(req
     db.log_event("config_updated", {"sections": changed})
     await manager.broadcast_admins({"type": "config_updated", "sections": changed})
     if "llm" in (inc or {}):
+        llm_client.invalidate_health_cache()
         llm_client.kick_ensure()
+        try:
+            new_cfg = config.load_config()
+            lc = new_cfg.get("llm") or {}
+            if lc.get("provider") in ("lmstudio", "ollama") and llm_client._is_local(str(lc.get("base_url") or "")):
+                # Switching back from an external provider should prime the local prompt cache in the background.
+                try:
+                    esettings = emotions.get_settings(profile="marco", cfg=new_cfg)
+                except Exception:
+                    esettings = None
+                llm_client.kick_warmup_cache(build_static_system_prompt(new_cfg, emotion_settings=esettings))
+        except Exception:
+            pass
     if "wake" in (inc or {}):
         await asyncio.to_thread(wake.wake_models.load)
     out = config.public_config()
@@ -953,8 +1101,10 @@ async def admin_llm_test(_: str = Depends(require_admin)):
     try:
         models = await llm_client.list_models()
         reply = await llm_client.complete_chat([{"role": "user", "content": "Antworte nur mit dem Wort: Bereit."}], temperature=0.0, max_tokens=12, timeout=30)
+        llm_client.invalidate_health_cache()
         return {"ok": True, "latency_ms": round((time.perf_counter() - t0) * 1000), "reply": reply.strip()[:200], "models": models}
     except Exception as exc:
+        llm_client.invalidate_health_cache()
         return {"ok": False, "latency_ms": round((time.perf_counter() - t0) * 1000), "error": str(exc)[:400]}
 
 
@@ -971,6 +1121,42 @@ async def admin_llm_models(base_url: str | None = None, _: str = Depends(require
         return {"ok": True, "models": models}
     except Exception as exc:
         return {"ok": False, "models": [], "error": str(exc)[:300]}
+
+
+@app.get("/api/admin/groq/status")
+async def admin_groq_status(_: str = Depends(require_admin)):
+    try:
+        st = groq_cloud.groq_cloud.status(include_models=True)
+        return {"ok": True, **st}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)[:300]}
+
+
+@app.post("/api/admin/groq/models")
+async def admin_groq_models(_: str = Depends(require_admin)):
+    try:
+        res = await groq_cloud.groq_cloud.list_models(force=True)
+        return {"ok": True, **res, "status": groq_cloud.groq_cloud.status(include_models=True)}
+    except Exception as exc:
+        msg = str(exc)
+        if isinstance(exc, groq_cloud.GroqError):
+            msg = str(exc)
+        return {"ok": False, "error": msg[:400], "status": groq_cloud.groq_cloud.status(include_models=True)}
+
+
+@app.post("/api/admin/groq/test")
+async def admin_groq_test(_: str = Depends(require_admin)):
+    try:
+        res = await groq_cloud.groq_cloud.test_connection()
+        return {"ok": True, **res, "status": groq_cloud.groq_cloud.status(include_models=True)}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)[:400], "status": groq_cloud.groq_cloud.status(include_models=True)}
+
+
+@app.post("/api/admin/groq/reset-usage")
+async def admin_groq_reset_usage(_: str = Depends(require_admin)):
+    groq_cloud.groq_cloud.reset_usage()
+    return {"ok": True, "status": groq_cloud.groq_cloud.status(include_models=True)}
 
 
 @app.post("/api/admin/voice/test")
@@ -1144,6 +1330,66 @@ async def admin_conversation_delete(cid: str, request: Request, _: str = Depends
 
 
 # --- Spanish coach
+# --- emotions (per profile: auto / preferred / manual, affection intensity)
+def _profile_current_emotion(pid: str, settings: dict, cfg: dict) -> str:
+    """Return the live emotion of an active device session for the profile, else the policy's initial emotion."""
+    try:
+        for conn in list(manager.connections.values()):
+            if conn.role != "device" or (conn.profile or "marco") != pid:
+                continue
+            sess = getattr(conn, "session", None)
+            if sess is not None and getattr(sess, "current_emotion", None):
+                return str(sess.current_emotion)
+    except Exception:
+        pass
+    return emotions.initial_emotion(settings, cfg)
+
+
+@app.get("/api/admin/emotions")
+async def admin_emotions_get(request: Request, _: str = Depends(require_admin)):
+    pid = _admin_profile(request)
+    cfg = config.load_config()
+    settings = emotions.get_settings(profile=pid, cfg=cfg)
+    return {
+        "profile": pid,
+        "settings": settings,
+        "current_emotion": _profile_current_emotion(pid, settings, cfg),
+        "modes": [{"id": k, "label": v} for k, v in emotions.MODE_LABELS.items()],
+        "emotions": [
+            {"id": eid, "label": e.get("label", eid), "emoji": e.get("emoji", ""),
+             "desc": e.get("desc", ""), "hint": e.get("hint", "")}
+            for eid, e in emotions.EMOTIONS.items()
+        ],
+    }
+
+
+@app.put("/api/admin/emotions")
+async def admin_emotions_put(request: Request, payload: dict, _: str = Depends(require_admin)):
+    pid = _admin_profile(request)
+    cfg = config.load_config()
+    settings = emotions.update_settings(pid, payload or {}, cfg=cfg)
+    db.log_event("emotion_settings_updated", {"profile": pid, "enabled": settings.get("enabled"), "mode": settings.get("mode"),
+                                              "preferred": settings.get("preferred"), "manual": settings.get("manual"),
+                                              "affection": settings.get("affection")})
+    await manager.apply_emotion_settings(pid, settings)
+    current = _profile_current_emotion(pid, settings, cfg)
+    await manager.broadcast_admins({"type": "emotion_settings_updated", "profile": pid, "settings": settings,
+                                    "current_emotion": current})
+    # Refresh the local prompt-cache prefix in the background for the new per-profile prompt.
+    try:
+        lc = cfg.get("llm") or {}
+        if lc.get("provider") in ("lmstudio", "ollama") and llm_client._is_local(str(lc.get("base_url") or "")):
+            prev = db.get_active_profile()
+            db.set_active_profile(pid)
+            try:
+                llm_client.kick_warmup_cache(build_static_system_prompt(cfg, emotion_settings=settings))
+            finally:
+                db.set_active_profile(prev)
+    except Exception:
+        pass
+    return {"ok": True, "profile": pid, "settings": settings, "current_emotion": current}
+
+
 @app.get("/api/admin/spanish")
 async def admin_spanish(request: Request, _: str = Depends(require_admin)):
     pid = _admin_profile(request)
