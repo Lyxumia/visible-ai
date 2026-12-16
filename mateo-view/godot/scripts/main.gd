@@ -145,36 +145,40 @@ func _setup_character() -> void:
 			# cheap, crisp textures for a small mobile GPU
 			mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 			match mat.resource_name:
-				"M_Skin_Body":
-					mat.roughness = 0.64
-					mat.metallic_specular = 0.22
-					mat.albedo_color = Color(0.96, 0.99, 1.0)
-				"M_Skin_Limbs":
-					mat.roughness = 0.66
-					mat.metallic_specular = 0.20
-					mat.albedo_color = Color(0.96, 0.99, 1.0)
-				"M_Skin_Hands":
-					mat.roughness = 0.64
-					mat.metallic_specular = 0.22
-					mat.albedo_color = Color(0.96, 0.99, 1.0)
-				"M_Face_Master":
+				"M_Body_Skin":
 					mat.roughness = 0.60
-					mat.metallic_specular = 0.20
-				"M_Hair_Curls":
-					mat.roughness = 0.60
-					mat.metallic_specular = 0.24
-				"M_TankTop":
-					mat.roughness = 0.95
-					mat.metallic_specular = 0.10
+					mat.metallic_specular = 0.22
+					mat.cull_mode = BaseMaterial3D.CULL_BACK
+					mat.albedo_color = Color(1.0, 0.97, 0.95)
+				"M_Eyes":
+					mat.roughness = 0.24
+					mat.metallic_specular = 0.45
+					mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+					mat.albedo_color = Color(0.92, 0.92, 0.92)
+				"M_Eyebrows":
+					mat.roughness = 0.82
+					mat.metallic_specular = 0.08
+					mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+					mat.alpha_scissor_threshold = 0.12
 					mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-					if mat.normal_enabled:
-						mat.normal_scale = 0.70
-				"M_Shorts":
+				"M_Hair":
+					mat.roughness = 0.56
+					mat.metallic_specular = 0.24
+					mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+					mat.alpha_scissor_threshold = 0.06
+					mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+				"M_TankTop":
 					mat.roughness = 0.93
 					mat.metallic_specular = 0.10
 					mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 					if mat.normal_enabled:
-						mat.normal_scale = 0.95
+						mat.normal_scale = 0.45
+				"M_Shorts":
+					mat.roughness = 0.90
+					mat.metallic_specular = 0.10
+					mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+					if mat.normal_enabled:
+						mat.normal_scale = 0.45
 			# albedo is baked in sRGB textures; no vertex colours are used
 			mat.vertex_color_use_as_albedo = false
 

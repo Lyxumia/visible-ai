@@ -1,0 +1,123 @@
+{
+  "generated": "2026-12-16T11:41:56",
+  "git_commit": "ec33520042726fba14f906fa311db14be79c7661",
+  "branch": "opencode/dev",
+  "outputs": [
+    {
+      "output": "skin_tan.png",
+      "source": "mpfb/data/skins/young_caucasian_male/young_lightskinned_male_diffuse.png",
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "changes": "HSV recolor to warm olive/mediterranean tan (target hue~30deg, sat~44%, val~64%, ref face/strand RGB~[163,127,91]). Texture detail (pores/lips/nails/shadows) preserved via luminance/chroma-preserving transform. Subtle fine body hair (10% opacity) added on arm/leg/torso UV islands only; face/head/hands/feet excluded.",
+      "bytes": 4033788
+    },
+    {
+      "output": "hair_dark.png",
+      "source": "mpfb/data/hair/short02/short02_diffuse.png",
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGBA",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "changes": "Recolor to espresso/chocolate (median RGB ~[73,52,36], highlights preserved to ~[108,72,55]); alpha channel preserved exactly.",
+      "bytes": 3989240
+    },
+    {
+      "output": "beard_soft.png",
+      "source": "mpfb/data/clothes/wdg_scruffy_beard/beard2_texture-SMUDGE2.png",
+      "output_size": [
+        1024,
+        1024
+      ],
+      "output_mode": "RGBA",
+      "source_size": [
+        1024,
+        1024
+      ],
+      "changes": "RGB set to uniform dark brown [40,26,17] (kills gray fringe); alpha reduced (~55% density), gaussian-softened and multiplied by fine stipple + irregular density noise to read as short stubble; soft edges.",
+      "bytes": 553593
+    },
+    {
+      "output": "eyebrow_dark.png",
+      "source": "mpfb/data/eyebrows/eyebrow001/eyebrow001.png",
+      "output_size": [
+        512,
+        512
+      ],
+      "output_mode": "RGBA",
+      "source_size": [
+        512,
+        512
+      ],
+      "changes": "RGB recolored to dark brown [45,28,18]; alpha preserved exactly.",
+      "bytes": 45714
+    },
+    {
+      "output": "eyelashes_dark.png",
+      "source": "mpfb/data/eyelashes/eyelashes01/eyelashes01.png",
+      "output_size": [
+        512,
+        512
+      ],
+      "output_mode": "RGBA",
+      "source_size": [
+        512,
+        512
+      ],
+      "changes": "RGB recolored to dark brown [40,25,16]; alpha preserved exactly.",
+      "bytes": 73700
+    },
+    {
+      "output": "tank_white.png",
+      "source": "mpfb/data/clothes/elvs_male_athletic_tank1/wb_tex3.png",
+      "output_size": [
+        1024,
+        1024
+      ],
+      "output_mode": "RGBA",
+      "source_size": [
+        1024,
+        1024
+      ],
+      "changes": "Grayscale folds lifted to warm white [242,238,231], folds strengthened (contrast 1.25x), fine vertical rib texture (period 3.4px, amp 2.8%) added; alpha (fully opaque) unchanged.",
+      "bytes": 807586
+    },
+    {
+      "output": "shorts_cream.png",
+      "source": "mpfb/data/clothes/elvs_male_swim_shorts1/trunktest7.png",
+      "output_size": [
+        1024,
+        1024
+      ],
+      "output_mode": "RGBA",
+      "source_size": [
+        1024,
+        1024
+      ],
+      "changes": "Colorful pattern converted to warm cream/off-white [234,213,185] using low-pass(10px) luminance for folds/gloss/shadow (pattern removed, saturation p95 dropped 255->55); alpha preserved exactly.",
+      "bytes": 416315
+    },
+    {
+      "output": "shorts_normal.png",
+      "source": "mpfb/data/clothes/elvs_male_swim_shorts1/trunktest7normal.png",
+      "output_size": [
+        1024,
+        1024
+      ],
+      "output_mode": "RGBA",
+      "changes": "Copied from trunktest7normal.png (unchanged).",
+      "bytes": 775120
+    }
+  ]
+}

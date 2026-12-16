@@ -1,7 +1,8 @@
+test_derived_texture_set (test_project.TestArtifacts.test_derived_texture_set) ... ok
 test_main_script_exposes_wave_controls (test_project.TestArtifacts.test_main_script_exposes_wave_controls) ... ok
+test_mpfb_used_and_no_photo_mask (test_project.TestArtifacts.test_mpfb_used_and_no_photo_mask) ... ok
 test_project_settings_are_800x1280_mobile_first (test_project.TestArtifacts.test_project_settings_are_800x1280_mobile_first) ... ok
 test_required_project_files_exist (test_project.TestArtifacts.test_required_project_files_exist) ... ok
-test_textures_present_and_master_face_preserved (test_project.TestArtifacts.test_textures_present_and_master_face_preserved) ... ok
 test_blender_renders_exist_and_are_real (test_project.TestBlenderRenders.test_blender_renders_exist_and_are_real) ... ok
 test_autotest_passed (test_project.TestGodotEvidence.test_autotest_passed) ... ok
 test_benchmark_budget_desktop (test_project.TestGodotEvidence.test_benchmark_budget_desktop) ... ok
@@ -11,6 +12,6 @@ test_blend_inspection (test_project.TestInspections.test_blend_inspection) ... o
 test_glb_inspection (test_project.TestInspections.test_glb_inspection) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.367s
+Ran 12 tests in 0.257s
 
 OK

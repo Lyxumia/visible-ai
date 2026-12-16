@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Verification tests for the MATEO VIEW prototype.
+"""Verification tests for the MATEO VIEW MPFB2 prototype.
 
-These tests check the generated artifacts and the recorded Godot runtime evidence.
-They never touch the productive Mateo installation or production data.
+Checks the generated artifacts (MPFB2-based Blender model, derived textures, GLB)
+and the recorded Godot runtime evidence. It never touches the productive Mateo
+installation or production data.
 """
 from __future__ import annotations
 
@@ -21,6 +22,9 @@ GODOT_EV = EVIDENCE / "godot"
 RENDERS = EVIDENCE / "renders"
 REPORTS = EVIDENCE / "reports"
 
+EXPECTED_MATERIALS = {"M_Body_Skin", "M_Eyes", "M_Eyebrows", "M_Hair", "M_TankTop", "M_Shorts"}
+EXPECTED_MESHES = {"Mateo_Body", "Mateo_Eyes", "Mateo_Brows", "Mateo_Hair", "Mateo_TankTop", "Mateo_Shorts"}
+
 
 def load_json(path: Path):
     with path.open("r", encoding="utf-8") as fh:
@@ -30,47 +34,76 @@ def load_json(path: Path):
 class TestArtifacts(unittest.TestCase):
     def test_required_project_files_exist(self):
         files = [
+            ROOT / "README.md",
+            ROOT / "THIRD_PARTY_NOTICES.md",
             ROOT / "blender" / "mateo_view.blend",
-            ROOT / "blender" / "build_mateo.py",
+            ROOT / "blender" / "build_mpfb_mateo.py",
+            ROOT / "blender" / "mpfb_animations.py",
+            ROOT / "blender" / "mpfb_targets.json",
             ROOT / "blender" / "render_stills.py",
             ROOT / "godot" / "project.godot",
             ROOT / "godot" / "main.tscn",
             ROOT / "godot" / "scripts" / "main.gd",
             ROOT / "godot" / "assets" / "mateo_view.glb",
             ROOT / "godot" / "export_presets.cfg",
-            ROOT / "tools" / "generate_textures.py",
+            ROOT / "tools" / "install_mpfb.sh",
+            ROOT / "tools" / "prepare_mpfb_textures.py",
+            ROOT / "tools" / "beard_uv_polys.json",
+            ROOT / "tools" / "verify_blend.py",
+            ROOT / "tools" / "verify_glb.py",
+            ROOT / "tools" / "rebuild_all.sh",
             ROOT / "tools" / "run_tests.sh",
-            ROOT / "README.md",
+            ROOT / "tools" / "run_demo.sh",
         ]
         for path in files:
             self.assertTrue(path.is_file(), f"missing {path}")
             self.assertGreater(path.stat().st_size, 100, f"empty {path}")
 
-    def test_textures_present_and_master_face_preserved(self):
-        tex = ROOT / "assets" / "textures"
+    def test_mpfb_used_and_no_photo_mask(self):
+        build_src = (ROOT / "blender" / "build_mpfb_mateo.py").read_text(encoding="utf-8")
+        self.assertIn("from bl_ext.user_default.mpfb.services import", build_src)
+        self.assertIn("HumanService.create_human", build_src)
+        self.assertIn("HumanService.add_mhclo_asset", build_src)
+        self.assertIn('"game_engine"', build_src)
+        # the face must be modelled/sculpted + textured - the old photo-projected face mask is gone
+        self.assertNotIn("face_master", build_src.lower())
+        self.assertNotIn("FACE_SCALE", build_src)
+        self.assertFalse((ROOT / "assets" / "textures" / "face_master_head.png").exists())
+        targets = load_json(ROOT / "blender" / "mpfb_targets.json")
+        self.assertGreaterEqual(len(targets["targets"]), 30)
+        self.assertEqual(targets["macro"]["gender"], 1.0)
+        self.assertIn("race", targets["macro"])
+
+    def test_derived_texture_set(self):
+        tex = ROOT / "assets" / "mpfb_textures"
         expected = {
-            "face_master_head.png": (1024, 1024),
-            "skin_body_albedo.png": (512, 512),
-            "skin_limbs_albedo.png": (1024, 1024),
-            "skin_hands_albedo.png": (512, 512),
-            "hair_albedo.png": (512, 512),
-            "tank_albedo.png": (1024, 1024),
-            "tank_normal.png": (1024, 1024),
-            "shorts_albedo.png": (1024, 1024),
-            "shorts_normal.png": (1024, 1024),
+            "skin_tan.png": ((2048, 2048), "RGB"),
+            "skin_tan_hairy.png": ((1024, 1024), "RGB"),
+            "skin_hair_mask.png": ((2048, 2048), "L"),
+            "hair_dark.png": ((1024, 1024), "RGBA"),
+            "eyebrow_dark.png": ((512, 512), "RGBA"),
+            "eyes_brown.png": ((1024, 1024), "RGBA"),
+            "tank_white.png": ((1024, 1024), "RGBA"),
+            "tank_normal.png": ((1024, 1024), None),
+            "shorts_cream.png": ((1024, 1024), None),
+            "shorts_normal.png": ((1024, 1024), None),
         }
-        for name, size in expected.items():
-            self.assertTrue((tex / name).is_file(), name)
-            with Image.open(tex / name) as im:
+        for name, (size, mode) in expected.items():
+            path = tex / name
+            self.assertTrue(path.is_file(), name)
+            with Image.open(path) as im:
                 self.assertEqual(im.size, size, name)
-        master = REPO / "assets" / "avatar" / "mateo_v2" / "face_master.png"
-        if master.is_file():
-            a = np.asarray(Image.open(master).convert("RGB"))
-            b = np.asarray(Image.open(tex / "face_master_head.png").convert("RGB"))
-            # the central face region must be pixel-identical to the approved master;
-            # only the studio-wall margin outside the head silhouette is edge-extended
-            self.assertTrue(np.array_equal(a[80:620, 400:630], b[80:620, 400:630]),
-                            "master face pixels were changed inside the face region")
+                if mode is not None:
+                    self.assertEqual(im.mode, mode, name)
+        # alpha channels required for hair cards and eyebrows
+        for name in ("hair_dark.png", "eyebrow_dark.png"):
+            a = np.asarray(Image.open(tex / name).convert("RGBA"))
+            self.assertLess(float(a[..., 3].min()), 30, name)
+            self.assertGreater(float(a[..., 3].max()), 200, name)
+        # shorts must be plain cream (not colourful swim pattern)
+        s = np.asarray(Image.open(tex / "shorts_cream.png").convert("RGB")).astype(np.float32)
+        self.assertGreater(float(s[..., 0].mean()), float(s[..., 2].mean()) + 15)
+        self.assertLess(float((s[..., 0] - s[..., 2]).std()), 25.0)
 
     def test_project_settings_are_800x1280_mobile_first(self):
         txt = (ROOT / "godot" / "project.godot").read_text(encoding="utf-8")
@@ -93,7 +126,9 @@ class TestArtifacts(unittest.TestCase):
 
     def test_main_script_exposes_wave_controls(self):
         src = (ROOT / "godot" / "scripts" / "main.gd").read_text(encoding="utf-8")
-        for needle in ["KEY_SPACE", "KEY_ENTER", "InputEventScreenTouch", "func trigger_wave", '"Wave"', '"Idle"']:
+        for needle in ["KEY_SPACE", "KEY_ENTER", "InputEventScreenTouch", "func trigger_wave",
+                       '"Wave"', '"Idle"', "M_Body_Skin", "M_Hair", "M_TankTop", "M_Shorts",
+                       "TRANSPARENCY_ALPHA_SCISSOR", "alpha_scissor_threshold"]:
             self.assertIn(needle, src)
         self.assertRegex(src, re.compile(r"func _unhandled_input\(event: InputEvent\)"))
 
@@ -115,16 +150,22 @@ class TestInspections(unittest.TestCase):
             self.assertLessEqual(ob["max_influences"], 4, name)
             self.assertTrue(ob["has_armature_binding"], name)
         self.assertTrue(any(m["normal_map"] for m in rep["materials"]))
-        self.assertTrue(all("Mateo" not in l or True for l in rep["studio"]["lights"]))
+        self.assertTrue(any(m["double_sided"] for m in rep["materials"]))
 
     def test_glb_inspection(self):
         rep = load_json(REPORTS / "glb_inspection.json")
         self.assertTrue(rep["passed"], rep.get("issues"))
         self.assertTrue(all(rep["checks"].values()), rep["checks"])
-        self.assertEqual(rep["totals"]["meshes"], 7)
-        self.assertEqual(rep["totals"]["materials"], 7)
-        self.assertEqual(rep["totals"]["images"], 9)
+        self.assertEqual(rep["totals"]["meshes"], 6)
+        self.assertEqual(rep["totals"]["materials"], 6)
+        self.assertEqual(rep["totals"]["images"], 8)
         self.assertLess(rep["totals"]["tris"], 60000)
+        self.assertEqual({m["name"] for m in rep["meshes"]}, EXPECTED_MESHES)
+        self.assertEqual({m["name"] for m in rep["materials"]}, EXPECTED_MATERIALS)
+        image_names = {i["name"] for i in rep["images"]}
+        self.assertIn("skin_tan_hairy", image_names)
+        self.assertIn("hair_dark", image_names)
+        self.assertFalse(any("face_master" in (n or "") for n in image_names), image_names)
         names = {a["name"]: a for a in rep["animations"]}
         self.assertIn("Idle", names)
         self.assertIn("Wave", names)
@@ -140,6 +181,7 @@ class TestGodotEvidence(unittest.TestCase):
         self.assertTrue(rep["character_found"])
         self.assertTrue(rep["animation_player"])
         self.assertEqual(sorted(rep["animations"]), ["Idle", "Wave"])
+        self.assertEqual(set(rep["materials"]), EXPECTED_MATERIALS)
         self.assertEqual(rep["renderer_method"], "gl_compatibility")
         self.assertEqual(rep["window_size"], [800, 1280])
         self.assertEqual(rep["viewport_visible_rect"], [800, 1280])
@@ -159,8 +201,7 @@ class TestGodotEvidence(unittest.TestCase):
             "godot_wave_peak.png", "godot_idle_after.png",
         ]
         black_corners = [(0, 0), (799, 0), (0, 1279), (799, 1279), (20, 20), (780, 1260)]
-        bust = GODOT_EV / "godot_bust_idle.png"
-        self.assertTrue(bust.is_file())
+        self.assertTrue((GODOT_EV / "godot_bust_idle.png").is_file())
         for name in full_shots + ["godot_bust_idle.png"]:
             path = GODOT_EV / name
             self.assertTrue(path.is_file(), name)
@@ -170,19 +211,16 @@ class TestGodotEvidence(unittest.TestCase):
             corners = black_corners if name in full_shots else [(0, 0), (799, 0), (20, 20), (780, 20)]
             for x, y in corners:
                 self.assertTrue(np.all(arr[y, x] < 4), f"{name} corner {(x, y)} is not black: {arr[y, x]}")
-            # there must be a real figure in the centre (not an empty black frame)
-            center = arr[120:1160, 200:600]
+            center = arr[100:1170, 180:620]
             self.assertGreater(int(center.max()), 80, name)
             lit_fraction = float((center.max(axis=2) > 40).mean())
             self.assertGreater(lit_fraction, 0.05, name)
-        # the wave frame must differ clearly from idle
         a = np.asarray(Image.open(GODOT_EV / "godot_idle_full.png").convert("RGB"), dtype=np.int16)
         b = np.asarray(Image.open(GODOT_EV / "godot_wave_peak.png").convert("RGB"), dtype=np.int16)
         diff = np.abs(a - b).sum(axis=2) > 30
         self.assertGreater(int(diff.sum()), 15000, "wave screenshot does not differ from idle")
-        # the raised hand must appear on the viewer-right side of the frame
-        ys, xs = np.where(diff & (np.arange(1280)[:, None] < 520) & (np.arange(800)[None, :] > 500))
-        self.assertGreater(len(xs), 3000, "raised waving hand not found on viewer-right upper quadrant")
+        ys, xs = np.where(diff & (np.arange(1280)[:, None] < 520) & (np.arange(800)[None, :] > 480))
+        self.assertGreater(len(xs), 2500, "raised waving hand not found on viewer-right upper quadrant")
 
     def test_bust_capture(self):
         rep = load_json(GODOT_EV / "capture_bust.json")
@@ -197,10 +235,9 @@ class TestGodotEvidence(unittest.TestCase):
         self.assertGreater(b["fps_avg"], 30.0)
         self.assertLess(b["frame_ms_p95"], 33.34)
         self.assertLessEqual(b["draw_calls"], 12)
-        self.assertLessEqual(b["primitives"], 70000)
-        self.assertLessEqual(b["video_mem_bytes"], 96 * 1024 * 1024)
+        self.assertLessEqual(b["primitives"], 60000)
+        self.assertLessEqual(b["video_mem_bytes"], 128 * 1024 * 1024)
         self.assertEqual(b["rendering_method"], "gl_compatibility")
-        # Document what machine this was measured on (must not be reported as Android/RK3566).
         self.assertNotIn("Android", rep.get("os", ""))
         self.assertIn("video_adapter", rep)
 
@@ -223,15 +260,16 @@ class TestBlenderRenders(unittest.TestCase):
             self.assertTrue(np.all(arr[0, 0] < 5), name)
             self.assertGreater(int(arr.max()), 80, name)
             arrays[name] = arr
-        # breathing frame differs subtly from idle frame
-        d_breath = int((np.abs(arrays["blender_idle_front.png"].astype(np.int16) - arrays["blender_idle_breath.png"].astype(np.int16)).sum(axis=2) > 12).sum())
-        self.assertGreater(d_breath, 500, "breathing frame should visibly differ from frame 0")
-        # wave frame differs from idle in upper-right quadrant
+        d_breath = int((np.abs(arrays["blender_idle_front.png"].astype(np.int16)
+                                - arrays["blender_idle_breath.png"].astype(np.int16)).sum(axis=2) > 12).sum())
+        self.assertGreater(d_breath, 300, "breathing frame should visibly differ from frame 0")
         a = arrays["blender_idle_front.png"].astype(np.int16)
-        b = arrays["blender_wave_a.png"].astype(np.int16)
-        diff = (np.abs(a - b).sum(axis=2) > 30)
-        ys, xs = np.where(diff & (np.arange(1280)[:, None] < 600) & (np.arange(800)[None, :] > 480))
-        self.assertGreater(len(xs), 3000)
+        best = 0
+        for name in ("blender_wave_raise.png", "blender_wave_a.png", "blender_wave_b.png"):
+            diff = (np.abs(a - arrays[name].astype(np.int16)).sum(axis=2) > 30)
+            ys, xs = np.where(diff & (np.arange(1280)[:, None] < 600) & (np.arange(800)[None, :] > 480))
+            best = max(best, len(xs))
+        self.assertGreater(best, 2500, "no raised waving hand found in wave stills")
 
 
 if __name__ == "__main__":

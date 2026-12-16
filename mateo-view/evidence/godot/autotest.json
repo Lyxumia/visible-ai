@@ -42,12 +42,11 @@
   "current_initial": "Idle",
   "engine": "4.7.2-stable (official)",
   "materials": [
-    "M_Skin_Body",
-    "M_Skin_Limbs",
+    "M_Body_Skin",
+    "M_Eyebrows",
+    "M_Eyes",
+    "M_Hair",
     "M_Shorts",
-    "M_Skin_Hands",
-    "M_Face_Master",
-    "M_Hair_Curls",
     "M_TankTop"
   ],
   "max_fps_setting": 30,
@@ -156,7 +155,7 @@
     1280
   ],
   "wave_count_initial": 0,
-  "wave_duration_observed_ms": 1835,
+  "wave_duration_observed_ms": 1803,
   "window_size": [
     800,
     1280

@@ -1,39 +1,32 @@
-# Unabhängige visuelle Prüfung – Zusammenfassung
+# Unabhängige visuelle Prüfung – Zusammenfassung (MPFB2-Ausgabe)
 
 Agent: `mateo-visual` (projektdefinierter Reviewer, keine Änderungen durchgeführt)  
 Datum: 2026-12-16  
-Geprüfte Bilder: echte Renderings/Screenshots unter `evidence/renders/` und `evidence/godot/`.
+Geprüfte Bilder: echte Godot-Laufzeit-Screenshots und Blender-EEVEE-Renderings.
 
-## Runde 1 – Zwischenstand vor der Überarbeitung
-Geprüfte Dateien: `godot_idle_full.png`, `godot_wave_a.png`, `godot_wave_peak.png`, `godot_bust_idle.png`, `blender_idle_front.png`, `blender_closeup.png`, `blender_wave_a.png`, `blender_idle_threequarter.png`, `blender_idle_back.png` (ältere Fassung) sowie die Referenzen `face_master.png`, `base_standing.jpg`.
+## Historie: früherer prozeduraler Mannequin-Prototyp (ersetzt)
+Der erste, vollständig prozedurale Entwurf (zusammengesteckte Körperteile, projizierte Fotomaske, schlauchige Locken) wurde in zwei Runden als „nicht fotorealistisch, nur technischer Pipeline-Platzhalter“ bzw. „technischer Prototyp mit Stilisierungsgrenzen“ bewertet. Er wurde auf Wunsch durch das MPFB2-Modell ersetzt; die alten Dateien sind nicht mehr Teil des Projekts.
 
-**Urteil:** „Für den Anspruch ‚möglichst fotorealistisch‘ aktuell nicht abnahmefähig (nur als rein technischer Pipeline-/Rigging-Platzhalter tauglich).“
+## MPFB2-Runde 1 (erster MPFB-Stand mit Karten-Bart, Wimpern, Helmfrisur, Glocken-Shorts)
+Geprüft: `godot_idle_full.png`, `godot_wave_a.png`, `godot_wave_peak.png`, `godot_bust_idle.png` (Zwischenstand), Blender-Renderings, Referenzen.
 
-Hauptbefunde:
-1. Gliederpuppen-Anatomie mit sichtbaren Kugelgelenken an Schultern, Handgelenken, Knöcheln.
-2. Frisur aus dicken Schlauchringen statt natürlicher Locken.
-3. Flache 2D-Gesichtsmaske mit harter Kinnkante und eingebranntem Schlagschatten.
-4. Korsettartiges Tanktop, steife Shorts, aufgesetzte Nähte.
-5. Unnatürliche Armdeformation/steife Hand beim Winken, UV-Naht am Arm.
+**Urteil:** „Als technischer 3D-Prototyp (Rigging, Körper-Mesh, Godot-Pipeline) ein klarer Durchbruch gegenüber dem Mannequin. Als MATEO visuell noch nicht vorzeigbar“ – wegen schnurrbartlosem Karten-Kinnbart, „Mascara“-Wimpern, helmartiger Frisur, glockenförmiger Shorts, spitzem Ellbogen und seitlich abgekippter Hand.
 
-## Runde 2 – Nachprüfung nach der Überarbeitung
-Zwischenstand geprüft: `godot_idle_full.png`, `godot_wave_peak.png`, `godot_bust_idle.png`, `blender_idle_threequarter.png`, `contact_godot.png` (Fassung mit verschmolzenem Körper, 242 feineren Locken, höherem U-Ausschnitt, vereinigten Shorts).
+## MPFB2-Runde 2 (nach den schnellen Abhilfen)
+Umgesetzt: Karten-Bart und obere Wimpern entfernt; Bart in die Hauttextur gebacken; Winken mit weniger spitzem Ellbogen und Unterarm-Supination (Handfläche zum Betrachter); Shorts-Saum verjüngt und Körper unter der Hose leicht verschmälert; Körperhaar stark abgeschwächt; Haarmesh leicht aufgelockert.
 
-**Urteil:** „Ja, mit dieser ehrlichen Einschränkung vertretbar. Als technischer 3D-Laufzeit-Prototyp (Blender-zu-Godot-Pipeline, Kameraführung, Idle-/Wink-Interaktion) ist der Stand funktionsfähig, solange er ausdrücklich nicht als fotorealistisch, sondern als prozeduraler Platzhalter mit klaren Stilisierungsgrenzen deklariert wird.“
+**Urteil:** „**Ja, mit dieser ehrlichen Einordnung vertretbar.** Körperanatomie, Proportionen, Kleidungssitz und die Wink-Pose funktionieren jetzt als konsistenter, organisch wirkender 3D-Echtzeit-Prototyp in Godot – sofern klar dokumentiert bleibt, dass Gesichtsähnlichkeit und Haar-Assets noch prototypische Grenzen haben.“
 
-Behoben/verbessert laut Nachprüfung:
-- Schulter-/Hals-Übergang durch Voxel-Union verschmolzen (keine Kugelgelenke mehr); Handgelenk-/Knöchelübergänge bleiben sichtbar.
-- U-Ausschnitt runder; Locken feiner, wirken aber weiterhin wie ein Kranz aus Schläuchen.
-- Gesicht bleibt eine projizierte Fotomaske mit harter Kinnkante (nicht behoben).
+Verbleibende Mängel laut Runde 2:
+1. Gebackener Bart sparte die Oberlippe aus und wirkte am Hals zu dunkel („Schmutzschatten“).
+2. Haarmesh hat weiterhin eine flache/gezackte Stirnkante; Nase/Augenbrauen weichen von `face_master.png` ab.
 
-Verbleibende Top-3-Mängel laut Nachprüfung:
-1. Collage-Bruch am Kopf (2D-Fotomaske + Schlauch-Haarkranz).
-2. Achsel-Dehnung („Webbing“) beim Winken.
-3. Sichtbare UV-Nähte/Schnitte an Armen und Knöcheln.
+## Letzte Anpassung nach Runde 2 (nicht erneut vom Agenten geprüft)
+- Bart-Maske anatomisch korrigiert: Schnurrbartzone direkt unter der Nase (z ≈ 1,67–1,70), Lippen vollständig ausgespart, Kinn-/Kieferbereich z ≈ 1,59–1,66, Halsansatz nach unten abgesenkt/abgeschwächt. Finale Aufnahme: `evidence/godot/godot_bust_idle.png` (Schnurrbart sichtbar, sauberere Halslinie).
+- Haarmesh: +4,5 % Volumen, leichte Wellung; dunkleres Espresso-Braun; weiterhin MPFB-`short02` (keine Lockenperücke).
+- Shorts: Saum um 10 % nach innen verjüngt, verdeckte Oberschenkel um 13 % verschmälert → gerade geschnittene, cremefarbene Mid-Thigh-Shorts ohne Durchdringung.
+- Körperhaar: 4.200 kurze, helle Härchen (Deckkraft 0,10–0,32) → deutlich dezenter.
+- Winken: Handfläche zeigt am Peak zum Betrachter; Zwischenframe `godot_wave_a.png` zeigt die Hand im Seitenprofil (physikalisch beim Wischen normal).
 
-## Danach umgesetzte Maßnahmen (Finaler Stand)
-Auf die Nachprüfung hin wurden zwei weitere Punkte behoben:
-- **Achsel-Dehnung:** Der Winkarm wird nur noch ca. 49° abduziert (statt ca. 56°), wodurch die Achselpartie deutlich weniger gedehnt wird; Gewichte wurden über zwei Iterationen geglättet. Finale Aufnahmen: `evidence/godot/godot_wave_peak.png`, `evidence/renders/blender_wave_a.png`.
-- **UV-Nähte/Streifen an den Armen:** Der verschmolzene Körper nutzt jetzt eine nahtlose periodische Box-UV-Projektion (36-cm-Kachel) statt übertragener Quell-UVs. Die streifigen/gestreckten Haar-Texturbänder in der Arm-Nahaufnahme sind in `evidence/godot/godot_bust_idle.png` nicht mehr sichtbar.
-
-**Nicht behoben (ehrlich offen):** Die grundsätzliche Stilisierung von Gesicht (projizierte Fotomaske mit Texturgrenze zum Hals), Haarlocken, Händen/Füßen und der Kleidung sowie die fehlenden Handgelenk-/Knöchelübergänge. Der finale Stand wurde nach diesen letzten Maßnahmen nicht erneut durch `mateo-visual` geprüft; die abschließende Sichtprüfung erfolgte im Rahmen der Evidenzerstellung (Screenshots/Renderings) und der automatisierten Tests. Eine echte fotorealistische Produktionsfreigabe würde ein organisches Humanoid-Base-Mesh mit Hair-Cards, geblendeten Texturübergängen und aufwendigerem Rig/Weighting erfordern.
+## Fazit
+Der finale Stand ist ein **anatomisch realistischer MPFB2-3D-Prototyp** mit dokumentierten Grenzen: Die Körperwirkung, Kleidungssitz und Wink-Animation funktionieren; die Gesichtsähnlichkeit zu Mateo bleibt eine Annäherung (Nase, Brauen, Haarlocke), und das freie Haar-Asset bestimmt die Stirnkante. Die Godot-Laufzeitbilder unter `evidence/godot/` sind die maßgebliche Referenz; EEVEE-Stills unter `evidence/renders/` ergänzen die technische Prüfung, dithern feine Alpha-Karten (Brauen/Haarspitzen) aber anders als Godot.

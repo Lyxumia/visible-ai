@@ -1,0 +1,159 @@
+{
+  "generated": "2026-12-16T12:14:41",
+  "builder": "MPFB2 2.0.18 (MakeHuman for Blender) + MATEO VIEW derived textures",
+  "blender": "5.3.0",
+  "mpfb_extension": "bl_ext.user_default.mpfb",
+  "fps": 30,
+  "height_m": 1.843,
+  "bones": 53,
+  "actions": {
+    "Idle": {
+      "frames": [
+        0.0,
+        240.0
+      ],
+      "duration_s": 8.0
+    },
+    "Wave": {
+      "frames": [
+        0.0,
+        102.0
+      ],
+      "duration_s": 3.4
+    }
+  },
+  "macro": {
+    "gender": 1.0,
+    "age": 0.46,
+    "muscle": 0.56,
+    "weight": 0.32,
+    "proportions": 0.12,
+    "height": 0.62,
+    "cupsize": 0.5,
+    "firmness": 0.5,
+    "race": {
+      "asian": 0.03,
+      "caucasian": 0.87,
+      "african": 0.1
+    }
+  },
+  "targets": {
+    "chin/chin-width-incr": 0.06,
+    "chin/chin-prominent-incr": 0.4,
+    "chin/chin-bones-incr": 0.26,
+    "chin/chin-height-incr": 0.15,
+    "chin/chin-triangle": 0.25,
+    "cheek/l-cheek-bones-incr": 0.3,
+    "cheek/r-cheek-bones-incr": 0.3,
+    "cheek/l-cheek-volume-decr": 0.28,
+    "cheek/r-cheek-volume-decr": 0.28,
+    "head/head-square": 0.18,
+    "head/head-invertedtriangular": 0.4,
+    "head/head-scale-vert-decr": 0.03,
+    "head/head-scale-horiz-decr": 0.08,
+    "nose/nose-greek-incr": 0.35,
+    "nose/nose-width2-incr": 0.5,
+    "nose/nose-width3-incr": 0.45,
+    "nose/nose-scale-horiz-incr": 0.6,
+    "nose/nose-hump-decr": 0.25,
+    "nose/nose-point-down": 0.15,
+    "mouth/mouth-scale-horiz-incr": 0.92,
+    "mouth/mouth-upperlip-width-incr": 0.3,
+    "mouth/mouth-lowerlip-width-incr": 0.3,
+    "mouth/mouth-upperlip-volume-incr": 0.15,
+    "mouth/mouth-lowerlip-volume-incr": 0.16,
+    "mouth/mouth-angles-up": 0.7,
+    "expression/units/caucasian/mouth-corner-puller": 0.2,
+    "expression/units/caucasian/mouth-elevation": 0.1,
+    "eyes/l-eye-trans-out": 0.2,
+    "eyes/r-eye-trans-out": 0.2,
+    "eyes/l-eye-scale-incr": 0.15,
+    "eyes/r-eye-scale-incr": 0.15,
+    "eyes/l-eye-height1-decr": 0.25,
+    "eyes/r-eye-height1-decr": 0.25,
+    "eyes/l-eye-height2-decr": 0.2,
+    "eyes/r-eye-height2-decr": 0.2,
+    "eyes/l-eye-height3-decr": 0.15,
+    "eyes/r-eye-height3-decr": 0.15,
+    "eyebrows/eyebrows-trans-down": 0.0,
+    "forehead/forehead-scale-vert-decr": 0.1,
+    "neck/measure-neck-circ-incr": 0.35,
+    "neck/neck-scale-vert-incr": 0.1,
+    "torso/measure-shoulder-dist-incr": 0.32,
+    "torso/torso-vshape-incr": 0.25,
+    "torso/measure-waist-circ-decr": 0.04,
+    "torso/torso-muscle-pectoral-incr": 0.25,
+    "arms/l-upperarm-shoulder-muscle-incr": 0.35,
+    "arms/r-upperarm-shoulder-muscle-incr": 0.35
+  },
+  "assets": {
+    "eyes/Low-poly": "",
+    "eyebrows/Eyebrow001": "MPFB: eyebrows/eyebrow001/eyebrow001.png (derived: eyebrow_dark.png)",
+    "hair/Short02": "MPFB: hair/short02/short02_diffuse.png (derived: hair_dark.png)",
+    "clothes/Elvs male athletic tank1": "MPFB shirts03: clothes/elvs_male_athletic_tank1/wb_tex3.png (derived: tank_white.png)",
+    "clothes/Elvs male swim shorts1": "MPFB pants03: clothes/elvs_male_swim_shorts1/trunktest7.png (derived: shorts_cream.png)"
+  },
+  "texture_sources": {
+    "skin": "MPFB: skins/young_caucasian_male/young_lightskinned_male_diffuse.png (derived: skin_tan.png)",
+    "hair": "MPFB: hair/short02/short02_diffuse.png (derived: hair_dark.png)",
+    "brows": "MPFB: eyebrows/eyebrow001/eyebrow001.png (derived: eyebrow_dark.png)",
+    "tank": "MPFB shirts03: clothes/elvs_male_athletic_tank1/wb_tex3.png (derived: tank_white.png)",
+    "shorts": "MPFB pants03: clothes/elvs_male_swim_shorts1/trunktest7.png (derived: shorts_cream.png)"
+  },
+  "meshes": {
+    "Mateo_Body": {
+      "verts": 13380,
+      "tris": 26756,
+      "material": "M_Body_Skin",
+      "modifiers": [
+        "ARMATURE"
+      ]
+    },
+    "Mateo_Eyes": {
+      "verts": 96,
+      "tris": 172,
+      "material": "M_Eyes",
+      "modifiers": [
+        "ARMATURE"
+      ]
+    },
+    "Mateo_Brows": {
+      "verts": 124,
+      "tris": 192,
+      "material": "M_Eyebrows",
+      "modifiers": [
+        "ARMATURE"
+      ]
+    },
+    "Mateo_Hair": {
+      "verts": 1755,
+      "tris": 3344,
+      "material": "M_Hair",
+      "modifiers": [
+        "ARMATURE"
+      ]
+    },
+    "Mateo_TankTop": {
+      "verts": 3604,
+      "tris": 5600,
+      "material": "M_TankTop",
+      "modifiers": [
+        "ARMATURE"
+      ]
+    },
+    "Mateo_Shorts": {
+      "verts": 517,
+      "tris": 964,
+      "material": "M_Shorts",
+      "modifiers": [
+        "ARMATURE"
+      ]
+    }
+  },
+  "totals": {
+    "verts": 19476,
+    "tris": 37028
+  },
+  "glb_bytes": 8259348,
+  "blend_bytes": 7568890
+}

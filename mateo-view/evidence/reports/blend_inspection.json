@@ -1,16 +1,15 @@
 {
-  "inspected_utc": "2026-12-16T09:55:54Z",
+  "inspected_utc": "2026-12-16T11:15:15Z",
   "blend": "blender/mateo_view.blend",
   "blender_version": "5.3.0",
   "objects": {
     "Mateo_Body": {
-      "verts": 4898,
-      "tris": 9792,
+      "verts": 13380,
+      "tris": 26756,
       "materials": [
-        "M_Skin_Body",
-        "M_Skin_Limbs"
+        "M_Body_Skin"
       ],
-      "vertex_groups": 20,
+      "vertex_groups": 52,
       "invalid_vertex_groups": [],
       "unweighted_vertices": 0,
       "vertices_with_bad_weight_sum": 0,
@@ -27,17 +26,17 @@
       ],
       "has_armature_binding": true
     },
-    "Mateo_Drawstrings": {
-      "verts": 487,
-      "tris": 954,
+    "Mateo_Brows": {
+      "verts": 124,
+      "tris": 192,
       "materials": [
-        "M_Shorts"
+        "M_Eyebrows"
       ],
-      "vertex_groups": 3,
+      "vertex_groups": 1,
       "invalid_vertex_groups": [],
       "unweighted_vertices": 0,
       "vertices_with_bad_weight_sum": 0,
-      "max_influences": 2,
+      "max_influences": 1,
       "modifiers": [
         [
           "Armature",
@@ -50,36 +49,11 @@
       ],
       "has_armature_binding": true
     },
-    "Mateo_Extremities": {
-      "verts": 3466,
-      "tris": 6700,
+    "Mateo_Eyes": {
+      "verts": 96,
+      "tris": 172,
       "materials": [
-        "M_Skin_Body",
-        "M_Skin_Limbs",
-        "M_Skin_Hands"
-      ],
-      "vertex_groups": 39,
-      "invalid_vertex_groups": [],
-      "unweighted_vertices": 0,
-      "vertices_with_bad_weight_sum": 0,
-      "max_influences": 2,
-      "modifiers": [
-        [
-          "Armature",
-          "ARMATURE",
-          "Mateo_Rig"
-        ]
-      ],
-      "uv_layers": [
-        "UVMap"
-      ],
-      "has_armature_binding": true
-    },
-    "Mateo_Face": {
-      "verts": 1404,
-      "tris": 2660,
-      "materials": [
-        "M_Face_Master"
+        "M_Eyes"
       ],
       "vertex_groups": 1,
       "invalid_vertex_groups": [],
@@ -99,16 +73,16 @@
       "has_armature_binding": true
     },
     "Mateo_Hair": {
-      "verts": 15676,
-      "tris": 30288,
+      "verts": 1755,
+      "tris": 3344,
       "materials": [
-        "M_Hair_Curls"
+        "M_Hair"
       ],
-      "vertex_groups": 1,
+      "vertex_groups": 5,
       "invalid_vertex_groups": [],
       "unweighted_vertices": 0,
       "vertices_with_bad_weight_sum": 0,
-      "max_influences": 1,
+      "max_influences": 4,
       "modifiers": [
         [
           "Armature",
@@ -122,16 +96,16 @@
       "has_armature_binding": true
     },
     "Mateo_Shorts": {
-      "verts": 2144,
-      "tris": 4284,
+      "verts": 517,
+      "tris": 964,
       "materials": [
         "M_Shorts"
       ],
-      "vertex_groups": 4,
+      "vertex_groups": 8,
       "invalid_vertex_groups": [],
       "unweighted_vertices": 0,
       "vertices_with_bad_weight_sum": 0,
-      "max_influences": 2,
+      "max_influences": 4,
       "modifiers": [
         [
           "Armature",
@@ -145,16 +119,16 @@
       "has_armature_binding": true
     },
     "Mateo_TankTop": {
-      "verts": 2744,
-      "tris": 4802,
+      "verts": 3604,
+      "tris": 5600,
       "materials": [
         "M_TankTop"
       ],
-      "vertex_groups": 7,
+      "vertex_groups": 11,
       "invalid_vertex_groups": [],
       "unweighted_vertices": 0,
       "vertices_with_bad_weight_sum": 0,
-      "max_influences": 3,
+      "max_influences": 4,
       "modifiers": [
         [
           "Armature",
@@ -169,59 +143,59 @@
     }
   },
   "bones": [
-    "root",
-    "hips",
-    "spine",
-    "spine1",
-    "chest",
-    "neck",
+    "Root",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "clavicle_l",
+    "upperarm_l",
+    "lowerarm_l",
+    "hand_l",
+    "index_01_l",
+    "index_02_l",
+    "index_03_l",
+    "middle_01_l",
+    "middle_02_l",
+    "middle_03_l",
+    "pinky_01_l",
+    "pinky_02_l",
+    "pinky_03_l",
+    "ring_01_l",
+    "ring_02_l",
+    "ring_03_l",
+    "thumb_01_l",
+    "thumb_02_l",
+    "thumb_03_l",
+    "clavicle_r",
+    "upperarm_r",
+    "lowerarm_r",
+    "hand_r",
+    "index_01_r",
+    "index_02_r",
+    "index_03_r",
+    "middle_01_r",
+    "middle_02_r",
+    "middle_03_r",
+    "pinky_01_r",
+    "pinky_02_r",
+    "pinky_03_r",
+    "ring_01_r",
+    "ring_02_r",
+    "ring_03_r",
+    "thumb_01_r",
+    "thumb_02_r",
+    "thumb_03_r",
+    "neck_01",
     "head",
-    "shoulder.L",
-    "upper_arm.L",
-    "forearm.L",
-    "hand.L",
-    "index.01.L",
-    "index.02.L",
-    "index.03.L",
-    "middle.01.L",
-    "middle.02.L",
-    "middle.03.L",
-    "ring.01.L",
-    "ring.02.L",
-    "ring.03.L",
-    "pinky.01.L",
-    "pinky.02.L",
-    "pinky.03.L",
-    "thumb.01.L",
-    "thumb.02.L",
-    "thumb.03.L",
-    "shoulder.R",
-    "upper_arm.R",
-    "forearm.R",
-    "hand.R",
-    "index.01.R",
-    "index.02.R",
-    "index.03.R",
-    "middle.01.R",
-    "middle.02.R",
-    "middle.03.R",
-    "ring.01.R",
-    "ring.02.R",
-    "ring.03.R",
-    "pinky.01.R",
-    "pinky.02.R",
-    "pinky.03.R",
-    "thumb.01.R",
-    "thumb.02.R",
-    "thumb.03.R",
-    "thigh.L",
-    "shin.L",
-    "foot.L",
-    "toe.L",
-    "thigh.R",
-    "shin.R",
-    "foot.R",
-    "toe.R"
+    "thigh_l",
+    "calf_l",
+    "foot_l",
+    "ball_l",
+    "thigh_r",
+    "calf_r",
+    "foot_r",
+    "ball_r"
   ],
   "actions": {
     "Idle": {
@@ -247,34 +221,68 @@
   },
   "materials": [
     {
-      "name": "M_Face_Master",
+      "name": "M_Body_Skin",
       "double_sided": false,
       "textures": [
         {
-          "image": "face_master_head.png",
+          "image": "skin_tan_hairy.png",
           "size": [
             1024,
             1024
           ],
           "packed": true,
-          "filepath": "//../assets/textures/face_master_head.png"
+          "filepath": "//../assets/mpfb_textures/skin_tan_hairy.png"
         }
       ],
       "principled": true,
       "normal_map": false
     },
     {
-      "name": "M_Hair_Curls",
-      "double_sided": false,
+      "name": "M_Eyebrows",
+      "double_sided": true,
       "textures": [
         {
-          "image": "hair_albedo.png",
+          "image": "eyebrow_dark.png",
           "size": [
             512,
             512
           ],
           "packed": true,
-          "filepath": "//../assets/textures/hair_albedo.png"
+          "filepath": "//../assets/mpfb_textures/eyebrow_dark.png"
+        }
+      ],
+      "principled": true,
+      "normal_map": false
+    },
+    {
+      "name": "M_Eyes",
+      "double_sided": false,
+      "textures": [
+        {
+          "image": "eyes_brown.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "filepath": "//../assets/mpfb_textures/eyes_brown.png"
+        }
+      ],
+      "principled": true,
+      "normal_map": false
+    },
+    {
+      "name": "M_Hair",
+      "double_sided": true,
+      "textures": [
+        {
+          "image": "hair_dark.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "packed": true,
+          "filepath": "//../assets/mpfb_textures/hair_dark.png"
         }
       ],
       "principled": true,
@@ -285,13 +293,13 @@
       "double_sided": true,
       "textures": [
         {
-          "image": "shorts_albedo.png",
+          "image": "shorts_cream.png",
           "size": [
             1024,
             1024
           ],
           "packed": true,
-          "filepath": "//../assets/textures/shorts_albedo.png"
+          "filepath": "//../assets/mpfb_textures/shorts_cream.png"
         },
         {
           "image": "shorts_normal.png",
@@ -300,75 +308,24 @@
             1024
           ],
           "packed": true,
-          "filepath": "//../assets/textures/shorts_normal.png"
+          "filepath": "//../assets/mpfb_textures/shorts_normal.png"
         }
       ],
       "principled": true,
       "normal_map": true
     },
     {
-      "name": "M_Skin_Body",
-      "double_sided": false,
-      "textures": [
-        {
-          "image": "skin_body_albedo.png",
-          "size": [
-            512,
-            512
-          ],
-          "packed": true,
-          "filepath": "//../assets/textures/skin_body_albedo.png"
-        }
-      ],
-      "principled": true,
-      "normal_map": false
-    },
-    {
-      "name": "M_Skin_Hands",
-      "double_sided": false,
-      "textures": [
-        {
-          "image": "skin_hands_albedo.png",
-          "size": [
-            512,
-            512
-          ],
-          "packed": true,
-          "filepath": "//../assets/textures/skin_hands_albedo.png"
-        }
-      ],
-      "principled": true,
-      "normal_map": false
-    },
-    {
-      "name": "M_Skin_Limbs",
-      "double_sided": false,
-      "textures": [
-        {
-          "image": "skin_limbs_albedo.png",
-          "size": [
-            1024,
-            1024
-          ],
-          "packed": true,
-          "filepath": "//../assets/textures/skin_limbs_albedo.png"
-        }
-      ],
-      "principled": true,
-      "normal_map": false
-    },
-    {
       "name": "M_TankTop",
       "double_sided": true,
       "textures": [
         {
-          "image": "tank_albedo.png",
+          "image": "tank_white.png",
           "size": [
             1024,
             1024
           ],
           "packed": true,
-          "filepath": "//../assets/textures/tank_albedo.png"
+          "filepath": "//../assets/mpfb_textures/tank_white.png"
         },
         {
           "image": "tank_normal.png",
@@ -377,7 +334,7 @@
             1024
           ],
           "packed": true,
-          "filepath": "//../assets/textures/tank_normal.png"
+          "filepath": "//../assets/mpfb_textures/tank_normal.png"
         }
       ],
       "principled": true,
@@ -388,12 +345,12 @@
   "bone_count": 53,
   "deform_bone_count": 53,
   "root_bones": [
-    "root"
+    "Root"
   ],
   "mesh_totals": {
-    "objects": 7,
-    "verts": 30819,
-    "tris": 59480
+    "objects": 6,
+    "verts": 19476,
+    "tris": 37028
   },
   "studio": {
     "cameras": [
@@ -408,7 +365,7 @@
     "world": "Studio_Black",
     "render_engine": "BLENDER_EEVEE",
     "view_transform": "AgX",
-    "exposure": -0.8999999761581421
+    "exposure": -0.6499999761581421
   },
   "passed": true
 }

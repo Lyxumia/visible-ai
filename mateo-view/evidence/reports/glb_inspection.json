@@ -1,29 +1,16 @@
 {
-  "inspected_utc": "2026-12-16T09:55:53Z",
+  "inspected_utc": "2026-12-16T11:15:14Z",
   "file": "godot/assets/mateo_view.glb",
-  "bytes": 10787504,
+  "bytes": 8259348,
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "meshes": [
     {
       "name": "Mateo_Body",
       "primitives": [
         {
-          "material": "M_Skin_Body",
-          "tris": 2655,
-          "verts": 1773,
-          "attributes": [
-            "JOINTS_0",
-            "NORMAL",
-            "POSITION",
-            "TANGENT",
-            "TEXCOORD_0",
-            "WEIGHTS_0"
-          ]
-        },
-        {
-          "material": "M_Skin_Limbs",
-          "tris": 7137,
-          "verts": 4522,
+          "material": "M_Body_Skin",
+          "tris": 26756,
+          "verts": 14517,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -34,16 +21,16 @@
           ]
         }
       ],
-      "tris": 9792,
-      "verts": 6295
+      "tris": 26756,
+      "verts": 14517
     },
     {
-      "name": "Mateo_Drawstrings",
+      "name": "Mateo_Brows",
       "primitives": [
         {
-          "material": "M_Shorts",
-          "tris": 954,
-          "verts": 617,
+          "material": "M_Eyebrows",
+          "tris": 192,
+          "verts": 124,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -54,29 +41,16 @@
           ]
         }
       ],
-      "tris": 954,
-      "verts": 617
+      "tris": 192,
+      "verts": 124
     },
     {
-      "name": "Mateo_Extremities",
+      "name": "Mateo_Eyes",
       "primitives": [
         {
-          "material": "M_Skin_Body",
-          "tris": 2244,
-          "verts": 1190,
-          "attributes": [
-            "JOINTS_0",
-            "NORMAL",
-            "POSITION",
-            "TANGENT",
-            "TEXCOORD_0",
-            "WEIGHTS_0"
-          ]
-        },
-        {
-          "material": "M_Skin_Hands",
-          "tris": 4456,
-          "verts": 2616,
+          "material": "M_Eyes",
+          "tris": 172,
+          "verts": 96,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -87,36 +61,16 @@
           ]
         }
       ],
-      "tris": 6700,
-      "verts": 3806
-    },
-    {
-      "name": "Mateo_Face",
-      "primitives": [
-        {
-          "material": "M_Face_Master",
-          "tris": 2660,
-          "verts": 1404,
-          "attributes": [
-            "JOINTS_0",
-            "NORMAL",
-            "POSITION",
-            "TANGENT",
-            "TEXCOORD_0",
-            "WEIGHTS_0"
-          ]
-        }
-      ],
-      "tris": 2660,
-      "verts": 1404
+      "tris": 172,
+      "verts": 96
     },
     {
       "name": "Mateo_Hair",
       "primitives": [
         {
-          "material": "M_Hair_Curls",
-          "tris": 30288,
-          "verts": 20598,
+          "material": "M_Hair",
+          "tris": 3344,
+          "verts": 1794,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -127,16 +81,16 @@
           ]
         }
       ],
-      "tris": 30288,
-      "verts": 20598
+      "tris": 3344,
+      "verts": 1794
     },
     {
       "name": "Mateo_Shorts",
       "primitives": [
         {
           "material": "M_Shorts",
-          "tris": 4284,
-          "verts": 2841,
+          "tris": 964,
+          "verts": 564,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -147,16 +101,16 @@
           ]
         }
       ],
-      "tris": 4284,
-      "verts": 2841
+      "tris": 964,
+      "verts": 564
     },
     {
       "name": "Mateo_TankTop",
       "primitives": [
         {
           "material": "M_TankTop",
-          "tris": 4802,
-          "verts": 2744,
+          "tris": 5600,
+          "verts": 3736,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -167,75 +121,64 @@
           ]
         }
       ],
-      "tris": 4802,
-      "verts": 2744
+      "tris": 5600,
+      "verts": 3736
     }
   ],
   "materials": [
     {
-      "name": "M_Skin_Body",
+      "name": "M_Body_Skin",
       "double_sided": false,
       "has_base_color_texture": true,
       "base_color_factor": null,
-      "roughness": 0.6200000047683716,
+      "roughness": 0.5600000023841858,
       "metallic": 0,
       "has_normal_texture": false,
       "normal_scale": null,
       "alpha_mode": "OPAQUE"
     },
     {
-      "name": "M_Skin_Limbs",
+      "name": "M_Eyebrows",
+      "double_sided": true,
+      "has_base_color_texture": true,
+      "base_color_factor": null,
+      "roughness": 0.8199999928474426,
+      "metallic": 0,
+      "has_normal_texture": false,
+      "normal_scale": null,
+      "alpha_mode": "BLEND"
+    },
+    {
+      "name": "M_Eyes",
       "double_sided": false,
       "has_base_color_texture": true,
       "base_color_factor": null,
-      "roughness": 0.6399999856948853,
+      "roughness": 0.14000000059604645,
       "metallic": 0,
       "has_normal_texture": false,
       "normal_scale": null,
       "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "M_Hair",
+      "double_sided": true,
+      "has_base_color_texture": true,
+      "base_color_factor": null,
+      "roughness": 0.47999998927116394,
+      "metallic": 0,
+      "has_normal_texture": false,
+      "normal_scale": null,
+      "alpha_mode": "BLEND"
     },
     {
       "name": "M_Shorts",
       "double_sided": true,
       "has_base_color_texture": true,
       "base_color_factor": null,
-      "roughness": 0.9300000071525574,
+      "roughness": 0.8999999761581421,
       "metallic": 0,
       "has_normal_texture": true,
-      "normal_scale": 0.36000001430511475,
-      "alpha_mode": "OPAQUE"
-    },
-    {
-      "name": "M_Skin_Hands",
-      "double_sided": false,
-      "has_base_color_texture": true,
-      "base_color_factor": null,
-      "roughness": 0.6200000047683716,
-      "metallic": 0,
-      "has_normal_texture": false,
-      "normal_scale": null,
-      "alpha_mode": "OPAQUE"
-    },
-    {
-      "name": "M_Face_Master",
-      "double_sided": false,
-      "has_base_color_texture": true,
-      "base_color_factor": null,
-      "roughness": 0.5799999833106995,
-      "metallic": 0,
-      "has_normal_texture": false,
-      "normal_scale": null,
-      "alpha_mode": "OPAQUE"
-    },
-    {
-      "name": "M_Hair_Curls",
-      "double_sided": false,
-      "has_base_color_texture": true,
-      "base_color_factor": null,
-      "roughness": 0.6000000238418579,
-      "metallic": 0,
-      "has_normal_texture": false,
-      "normal_scale": null,
+      "normal_scale": 0.550000011920929,
       "alpha_mode": "OPAQUE"
     },
     {
@@ -243,58 +186,53 @@
       "double_sided": true,
       "has_base_color_texture": true,
       "base_color_factor": null,
-      "roughness": 0.949999988079071,
+      "roughness": 0.9200000166893005,
       "metallic": 0,
       "has_normal_texture": true,
-      "normal_scale": 0.3199999928474426,
+      "normal_scale": 0.550000011920929,
       "alpha_mode": "OPAQUE"
     }
   ],
   "images": [
     {
-      "name": "skin_body_albedo",
+      "name": "skin_tan_hairy",
       "mime": "image/png",
-      "bytes": 146415
+      "bytes": 1028244
     },
     {
-      "name": "skin_limbs_albedo",
+      "name": "eyebrow_dark",
       "mime": "image/png",
-      "bytes": 1006858
+      "bytes": 32601
+    },
+    {
+      "name": "eyes_brown",
+      "mime": "image/png",
+      "bytes": 576101
+    },
+    {
+      "name": "hair_dark",
+      "mime": "image/png",
+      "bytes": 766062
     },
     {
       "name": "shorts_normal",
       "mime": "image/png",
-      "bytes": 2907908
+      "bytes": 1696013
     },
     {
-      "name": "shorts_albedo",
+      "name": "shorts_cream",
       "mime": "image/png",
-      "bytes": 459119
-    },
-    {
-      "name": "skin_hands_albedo",
-      "mime": "image/png",
-      "bytes": 144146
-    },
-    {
-      "name": "face_master_head",
-      "mime": "image/png",
-      "bytes": 524479
-    },
-    {
-      "name": "hair_albedo",
-      "mime": "image/png",
-      "bytes": 87597
+      "bytes": 736698
     },
     {
       "name": "tank_normal",
       "mime": "image/png",
-      "bytes": 1490593
+      "bytes": 183377
     },
     {
-      "name": "tank_albedo",
+      "name": "tank_white",
       "mime": "image/png",
-      "bytes": 258111
+      "bytes": 798913
     }
   ],
   "animations": [
@@ -321,16 +259,14 @@
   ],
   "issues": [],
   "totals": {
-    "meshes": 7,
-    "verts": 38305,
-    "tris": 59480,
-    "materials": 7,
-    "images": 9
+    "meshes": 6,
+    "verts": 20831,
+    "tris": 37028,
+    "materials": 6,
+    "images": 8
   },
   "node_names": [
     "Mateo_Body",
-    "Mateo_Drawstrings",
-    "Mateo_Face",
     "Mateo_Hair",
     "Mateo_Shorts",
     "Mateo_TankTop",
