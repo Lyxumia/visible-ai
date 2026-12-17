@@ -1,7 +1,7 @@
 {
-  "inspected_utc": "2026-12-17T08:30:23Z",
+  "inspected_utc": "2026-12-17T08:45:05Z",
   "file": "godot/assets/mateo_view.glb",
-  "bytes": 16750280,
+  "bytes": 16737920,
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "meshes": [
     {
@@ -118,8 +118,8 @@
       "primitives": [
         {
           "material": "M_Hair",
-          "tris": 46278,
-          "verts": 47019,
+          "tris": 46251,
+          "verts": 47088,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -147,8 +147,8 @@
           "target_attributes": []
         }
       ],
-      "tris": 47466,
-      "verts": 47665,
+      "tris": 47439,
+      "verts": 47734,
       "morph_targets": [],
       "weights": [],
       "primitive_count": 2
@@ -380,7 +380,7 @@
     {
       "name": "hair_strands",
       "mime": "image/png",
-      "bytes": 135251
+      "bytes": 118354
     },
     {
       "name": "mouth_interior",
@@ -440,8 +440,8 @@
   "issues": [],
   "totals": {
     "meshes": 7,
-    "verts": 66449,
-    "tris": 80750,
+    "verts": 66518,
+    "tris": 80723,
     "materials": 8,
     "images": 10,
     "joints": 53

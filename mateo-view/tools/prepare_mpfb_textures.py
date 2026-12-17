@@ -737,11 +737,11 @@ def make_hair_strands():
     fibre = 0.5 + 0.5 * (0.68 * s1 + 0.22 * s2 + 0.10 * fine)
     length_grad = 0.82 + 0.28 * np.sin(np.pi * np.clip(v, 0.0, 1.0))
     sheen = np.clip((0.45 * fibre + 0.28 * mid + 0.18 * low + 0.14) * length_grad, 0.0, 1.0)
-    base = np.array([30.0, 19.0, 12.0], np.float32)
-    hi = np.array([104.0, 67.0, 42.0], np.float32)
-    rgb = base[None, None, :] + (sheen ** 1.25)[..., None] * (hi - base)[None, None, :]
+    base = np.array([26.0, 16.0, 10.0], np.float32)
+    hi = np.array([86.0, 54.0, 33.0], np.float32)
+    rgb = base[None, None, :] + (sheen ** 1.28)[..., None] * (hi - base)[None, None, :]
     glint = np.clip((0.6 * s1 + 0.4 * s2 - 0.68) / 0.32, 0.0, 1.0) ** 2
-    rgb += glint[..., None] * np.array([30.0, 19.0, 12.0], np.float32)[None, None, :]
+    rgb += glint[..., None] * np.array([24.0, 15.0, 9.0], np.float32)[None, None, :]
     save_rgb(np.clip(rgb, 0, 255), "hair_strands.png")
 
 
