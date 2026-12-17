@@ -1,7 +1,7 @@
 {
-  "inspected_utc": "2026-12-17T00:25:51Z",
+  "inspected_utc": "2026-12-17T08:15:37Z",
   "file": "godot/assets/mateo_view.glb",
-  "bytes": 16875560,
+  "bytes": 16804280,
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "meshes": [
     {
@@ -118,8 +118,8 @@
       "primitives": [
         {
           "material": "M_Hair",
-          "tris": 46071,
-          "verts": 46772,
+          "tris": 46278,
+          "verts": 47019,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -147,8 +147,8 @@
           "target_attributes": []
         }
       ],
-      "tris": 47259,
-      "verts": 47418,
+      "tris": 47466,
+      "verts": 47665,
       "morph_targets": [],
       "weights": [],
       "primitive_count": 2
@@ -209,7 +209,7 @@
         {
           "material": "M_TankTop",
           "tris": 4600,
-          "verts": 3116,
+          "verts": 3112,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -223,7 +223,7 @@
         }
       ],
       "tris": 4600,
-      "verts": 3116,
+      "verts": 3112,
       "morph_targets": [],
       "weights": [],
       "primitive_count": 1
@@ -360,7 +360,7 @@
     {
       "name": "skin_tan_hairy",
       "mime": "image/png",
-      "bytes": 4888927
+      "bytes": 4799717
     },
     {
       "name": "skin_roughness",
@@ -440,8 +440,8 @@
   "issues": [],
   "totals": {
     "meshes": 7,
-    "verts": 66206,
-    "tris": 80543,
+    "verts": 66449,
+    "tris": 80750,
     "materials": 8,
     "images": 10,
     "joints": 53

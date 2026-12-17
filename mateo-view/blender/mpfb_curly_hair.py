@@ -79,11 +79,11 @@ def _hairline_z(az):
     """
     a = abs(az)
     if a <= math.radians(50.0):
-        base = _lerp(1.793, 1.762, _smoothstep(a / math.radians(50.0), 0.0, 1.0))
+        base = _lerp(1.797, 1.765, _smoothstep(a / math.radians(50.0), 0.0, 1.0))
     elif a <= math.radians(74.0):
-        base = _lerp(1.762, 1.753, _smoothstep((a - math.radians(50.0)) / math.radians(24.0), 0.0, 1.0))
+        base = _lerp(1.765, 1.756, _smoothstep((a - math.radians(50.0)) / math.radians(24.0), 0.0, 1.0))
     elif a <= math.radians(114.0):
-        base = 1.753
+        base = 1.756
     elif a <= math.radians(152.0):
         u = (a - math.radians(114.0)) / math.radians(38.0)
         base = _lerp(1.753, 1.655, _smoothstep(u, 0.0, 1.0))

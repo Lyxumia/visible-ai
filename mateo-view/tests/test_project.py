@@ -235,7 +235,7 @@ class TestInspections(unittest.TestCase):
         self.assertAlmostEqual(rep["actions"]["ArmsBehindHead"]["duration_s_at_scene_fps"], 4.0, places=3)
         self.assertEqual(rep["issues"], [])
         self.assertEqual(rep["mesh_totals"]["objects"], 7)
-        self.assertEqual(rep["mesh_totals"]["tris"], 80543)
+        self.assertEqual(rep["mesh_totals"]["tris"], 80750)
         self.assertLess(rep["mesh_totals"]["tris"], 120000)
         for name, ob in rep["objects"].items():
             self.assertEqual(ob["unweighted_vertices"], 0, name)
@@ -261,7 +261,7 @@ class TestInspections(unittest.TestCase):
         self.assertEqual(rep["totals"]["meshes"], 7)
         self.assertEqual(rep["totals"]["materials"], 8)
         self.assertEqual(rep["totals"]["images"], 10)
-        self.assertEqual(rep["totals"]["tris"], 80543)
+        self.assertEqual(rep["totals"]["tris"], 80750)
         self.assertEqual(rep["totals"]["joints"], 53)
         self.assertEqual({m["name"] for m in rep["meshes"]}, EXPECTED_MESHES)
         self.assertEqual({m["name"] for m in rep["materials"]}, EXPECTED_MATERIALS)

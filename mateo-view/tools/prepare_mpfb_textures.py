@@ -329,7 +329,7 @@ def apply_reference_face(base_rgba: Image.Image, masks=None) -> Image.Image:
     ref_low = cv2.GaussianBlur(ref_raw, (0, 0), 170.0)
     target_skin = np.median(rgb.reshape(-1, 3), axis=0).astype(np.float32)
     ratio = np.clip(ref_raw / np.maximum(ref_low, 12.0), 0.0, 1.55)
-    ref = np.clip(target_skin[None, None, :] * (0.12 + 0.88 * ratio), 0, 255)
+    ref = np.clip(target_skin[None, None, :] * (0.06 + 0.94 * np.power(ratio, 1.12)), 0, 255)
     ref = cv2.GaussianBlur(ref, (0, 0), 0.55)
     H, W = rgb.shape[:2]
     ref_uv = np.zeros((H, W, 3), np.float32)
@@ -401,15 +401,15 @@ REGION_PARAMS = {
     "shoulder": {"len": (4, 8), "alpha": (0.18, 0.35), "jitter": 0.40, "random": False},
     "upperarm": {"len": (8, 15), "alpha": (0.35, 0.60), "jitter": 0.22, "random": False},
     "forearm":  {"len": (12, 22), "alpha": (0.55, 0.85), "jitter": 0.18, "random": False},
-    "armpit":   {"len": (10, 20), "alpha": (0.75, 1.00), "jitter": 1.25, "random": True},
+    "armpit":   {"len": (7, 15), "alpha": (0.68, 0.92), "jitter": 1.40, "random": True},
     "chest":    {"len": (7, 13), "alpha": (0.50, 0.78), "jitter": 0.75, "random": False},
     "thigh":    {"len": (14, 28), "alpha": (0.75, 1.00), "jitter": 0.28, "random": False},
     "calf":     {"len": (15, 30), "alpha": (0.78, 1.00), "jitter": 0.26, "random": False},
     "belly":    {"len": (8, 15), "alpha": (0.62, 0.90), "jitter": 0.45, "random": False},
     "pubic":    {"len": (10, 20), "alpha": (0.78, 1.00), "jitter": 1.05, "random": False},
 }
-# finer, more numerous single hairs with varied length/direction instead of bold patches
-REGION_DENSITY_BOOST = np.array([0.35, 0.45, 0.85, 1.50, 0.60, 0.72, 0.72, 1.30, 1.55], np.float32)
+# shoulders and upper arms are clean-shaven/smooth as in the reference; fine armpit tuft
+REGION_DENSITY_BOOST = np.array([0.0, 0.0, 0.85, 1.65, 0.60, 0.72, 0.72, 1.30, 1.55], np.float32)
 
 
 def build_body_hair_mask(W: int = 1024, H: int = 1024):
@@ -498,7 +498,7 @@ def make_skin_hairy(masks=None, body_hair=None):
         return
     reg_sel = region[ys, xs]
     safe_reg = np.clip(reg_sel, 0, len(REGION_DENSITY_BOOST) - 1)
-    boost = np.where(reg_sel >= 0, REGION_DENSITY_BOOST[safe_reg], 1.0).astype(np.float32)
+    boost = np.where(reg_sel >= 0, REGION_DENSITY_BOOST[safe_reg], 0.0).astype(np.float32)
     prob = np.clip(mask[ys, xs] * boost, 0.0, 2.0)
     prob /= prob.sum()
     idxs = rng.choice(len(xs), size=min(want, len(xs)), replace=False, p=prob)
@@ -523,7 +523,7 @@ def make_skin_hairy(masks=None, body_hair=None):
         if rname in ("thigh", "calf"):
             cluster = 1 if rng.random() < 0.82 else 2
         elif rname == "armpit":
-            cluster = 1 if rng.random() < 0.40 else 2
+            cluster = 1 if rng.random() < 0.62 else 2
         else:
             cluster = 1 if rng.random() < 0.58 else 2
         for _ in range(cluster):
@@ -551,6 +551,8 @@ def make_skin_hairy(masks=None, body_hair=None):
                 pts.append((px, py))
             if rname in ("thigh", "calf"):
                 stroke_w = 3 if rng.random() < 0.45 else 2
+            elif rname == "armpit":
+                stroke_w = 3 if rng.random() < 0.12 else 2
             else:
                 stroke_w = 3 if rng.random() < 0.30 else 2
             d.line(pts, fill=col, width=stroke_w)

@@ -17,6 +17,6 @@ test_blend_inspection (test_project.TestInspections.test_blend_inspection) ... o
 test_glb_inspection (test_project.TestInspections.test_glb_inspection) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.429s
+Ran 17 tests in 0.434s
 
 OK

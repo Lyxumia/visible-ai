@@ -45,7 +45,7 @@ def _gauss(x: float, sigma: float) -> float:
     return math.exp(-0.5 * (x / sigma) ** 2)
 
 
-def sculpt_identity(body_obj, eye_scale_x: float = 1.08, eye_scale_z: float = 0.84,
+def sculpt_identity(body_obj, eye_scale_x: float = 1.10, eye_scale_z: float = 0.80,
                     canthal_tilt: float = 0.00035):
     """Sculpt the individual MATEO face into the MPFB body vertices (in place).
 
@@ -78,43 +78,43 @@ def sculpt_identity(body_obj, eye_scale_x: float = 1.08, eye_scale_z: float = 0.
             if z > EYE_CENTER_Z:
                 hood = _smoothstep(1.7390, 1.7440, z) * (1.0 - _smoothstep(1.7520, 1.7580, z))
                 hw = math.exp(-0.5 * ((ex / 0.0135) ** 2)) * _smoothstep(0.010, 0.018, ax)
-                dz -= 0.0008 * hood * hw * front
+                dz -= 0.0010 * hood * hw * front
                 dy -= 0.0001 * hood * hw * front
 
         if front > 1e-4 and ax > 0.010:
-            # ---- buccal hollow (balanced): defined but not gaunt, not round ----
+            # ---- buccal hollow (softened): full, youthful Mediterranean cheeks ----
             w = _gauss(ax - 0.053, 0.020) * _gauss(z - 1.677, 0.0160) * front
-            dx += -s * 0.0009 * w
-            dy += 0.0007 * w
+            dx += -s * 0.0005 * w
+            dy += 0.0004 * w
 
             # ---- lower cheek / jowl (softened) ----
             w = _gauss(ax - 0.052, 0.018) * _gauss(z - 1.651, 0.0135) * front
-            dx += -s * 0.0004 * w
-            dy += 0.0005 * w
+            dx += -s * 0.0002 * w
+            dy += 0.0003 * w
 
-            # ---- zygomatic arch: defined cheekbones without a gaunt carved look ----
+            # ---- zygomatic arch: soft high cheekbones ----
             w = _gauss(ax - 0.063, 0.018) * _gauss(z - 1.708, 0.0120) * front
-            dx += s * 0.0028 * w
-            dy += -0.0006 * w
-            dz += 0.0010 * w
+            dx += s * 0.0024 * w
+            dy += -0.0005 * w
+            dz += 0.0008 * w
 
-            # ---- mandibular angle (gonion): gentle taper, slightly wider jaw line ----
+            # ---- mandibular angle (gonion): gentle taper, broader jaw line ----
             w = _gauss(ax - 0.071, 0.019) * _gauss(z - 1.633, 0.0170) * front
-            dx += -s * 0.0008 * w
+            dx += -s * 0.0004 * w
             dz += -0.0002 * w
-            # gentle bigonial widening for the master's straighter, fuller lower jaw
+            # bigonial widening for the reference's straighter, fuller lower jaw
             w = _gauss(ax - 0.052, 0.016) * _gauss(z - 1.624, 0.0125) * front
-            dx += s * 0.0006 * w
+            dx += s * 0.0011 * w
 
-            # ---- chin: slight forward projection and squarer lower corners ----
+            # ---- chin: slight forward projection and square lower corners ----
             w = _gauss(ax - 0.022, 0.018) * _gauss(z - 1.604, 0.0115) * front
-            dx += s * 0.0010 * w
-            dz += -0.0006 * w
+            dx += s * 0.0012 * w
+            dz += -0.0005 * w
             dy += -0.0008 * _gauss(ax, 0.024) * _gauss(z - 1.606, 0.012) * front
 
-            # ---- temples: gentle narrower upper face, less extreme diamond ----
+            # ---- temples: narrow upper face only subtly ----
             w = _gauss(ax - 0.070, 0.014) * _gauss(z - 1.777, 0.018) * front
-            dx += -s * 0.0016 * w
+            dx += -s * 0.0012 * w
 
             # ---- brow ridge: subtle projection above the eyes (brow shadow) ----
             w = _gauss(ax - 0.034, 0.022) * _gauss(z - 1.7535, 0.0065) * front
@@ -132,20 +132,20 @@ def sculpt_identity(body_obj, eye_scale_x: float = 1.08, eye_scale_z: float = 0.
             nose_x = _gauss(ax, 0.011)
             nw = nose_x * nose_len * front * nose_surf
             if nw > 1e-5:
-                dz += -0.0006 * nw          # restrained lower-nose drop (less long/drooping)
-                dy += -0.0002 * nw          # subtle tip projection
+                dz += -0.0005 * nw          # restrained lower-nose drop
+                dy += -0.0004 * nw          # defined tip projection
 
-            # dorsum sharpening: pull the centre ridge forward and narrow slightly
+            # dorsum: straighter, slightly more projected narrow bridge
             dors = _gauss(ax, 0.006) * _smoothstep(1.700, 1.725, z) * (1.0 - _smoothstep(1.753, 1.762, z))
             dw = dors * front
             if dw > 1e-5:
-                dy += -0.0006 * dw
-                dx += -s * 0.0007 * dw
+                dy += -0.0009 * dw
+                dx += -s * 0.0009 * dw
 
-            # alar definition: narrow the nostril wings slightly (less bulbous tip)
+            # alar: slightly narrower nostril wings
             alar = _gauss(ax - 0.012, 0.005) * _gauss(z - 1.665, 0.007) * front
             if alar > 1e-5:
-                dx += -s * 0.0004 * alar
+                dx += -s * 0.0005 * alar
                 dz += -0.0001 * alar
 
             # lips: thin vertically (compress toward the seam) + de-project the pouty roll.
