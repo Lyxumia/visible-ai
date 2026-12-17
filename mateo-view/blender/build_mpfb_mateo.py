@@ -56,7 +56,7 @@ import mpfb_curly_hair as curly  # noqa: E402
 import mpfb_face_shapes as fshapes  # noqa: E402
 import transfer_identity_shape as tshape  # noqa: E402
 
-FPS = 30
+FPS = 60
 TANK_TARGET_TRIS = 4600
 
 # asset selection: (mpfb asset subdir, asset_type for add_mhclo_asset, label in AssetService, our slot name)

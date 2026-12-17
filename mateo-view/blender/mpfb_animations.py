@@ -29,9 +29,9 @@ import math
 import bpy
 from mathutils import Matrix, Quaternion, Vector
 
-FPS = 30
+FPS = 60
 IDLE_DURATION = 8.0
-WAVE_DURATION = 3.4
+WAVE_DURATION = 4.0
 ARMS_BEHIND_HEAD_DURATION = 4.0
 
 # --------------------------------------------------------------------------- helpers
@@ -225,13 +225,14 @@ _PHASE_LEAD = 0.55                       # hand leads forearm (radians)
 
 def _wave_state(rig, rest_q, t, duration=WAVE_DURATION):
     deg = math.radians
-    raise_e = _smoother(0.0, 0.55, t)
-    return_e = 1.0 - _smoother(2.42, duration, t)
+    # slower eased raise/hold/return for a fluid, less mechanical gesture
+    raise_e = _smoother(0.0, 0.85, t)
+    return_e = 1.0 - _smoother(2.90, duration, t)
     e = raise_e * return_e
 
     # three lateral waves inside the hold, with a soft amplitude window
-    phase = 2.0 * math.pi * 3.0 * max(0.0, min(1.0, (t - 0.55) / 1.87))
-    wamp = _smoother(0.55, 0.75, t) * (1.0 - _smoother(2.22, 2.42, t))
+    phase = 2.0 * math.pi * 3.0 * max(0.0, min(1.0, (t - 0.85) / 2.05))
+    wamp = _smoother(0.85, 1.15, t) * (1.0 - _smoother(2.62, 2.90, t))
     wsin = math.sin(phase) * wamp
     wsin_hand = math.sin(phase + _PHASE_LEAD) * wamp
 

@@ -139,9 +139,9 @@ report["checks"] = {
     "has_armature_nodes": any(s.get("name") == "Mateo_Rig" for s in gltf.get("skins", [])),
     "joint_count_53": report["totals"]["joints"] == 53,
     "animations_expected": sorted(anim_by_name) == ["ArmsBehindHead", "Idle", "Wave"],
-    "idle_8s_wave_3_4s_arms_4s": ("Idle" in anim_by_name and abs(anim_by_name["Idle"]["duration_s"] - 8.0) < 0.05
-                                  and "Wave" in anim_by_name and abs(anim_by_name["Wave"]["duration_s"] - 3.4) < 0.05
-                                  and "ArmsBehindHead" in anim_by_name and abs(anim_by_name["ArmsBehindHead"]["duration_s"] - 4.0) < 0.05),
+    "idle_8s_wave_4s_arms_4s": ("Idle" in anim_by_name and abs(anim_by_name["Idle"]["duration_s"] - 8.0) < 0.05
+                                and "Wave" in anim_by_name and abs(anim_by_name["Wave"]["duration_s"] - 4.0) < 0.05
+                                and "ArmsBehindHead" in anim_by_name and abs(anim_by_name["ArmsBehindHead"]["duration_s"] - 4.0) < 0.05),
     "embedded_images": len(report["images"]) == 10 and all(i["bytes"] > 1000 for i in report["images"]),
     "no_external_uris": not any("uri" in b for b in gltf.get("buffers", [])) and not any("uri" in i for i in gltf.get("images", [])),
     "low_poly_budget_under_120k_tris": tri_total < 120000,

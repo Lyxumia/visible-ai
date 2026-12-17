@@ -1,30 +1,30 @@
 {
-  "generated": "2026-12-17T01:04:49",
+  "generated": "2026-12-17T01:25:05",
   "builder": "MPFB2 2.0.18 (MakeHuman for Blender) + MATEO VIEW derived textures",
   "blender": "5.3.0",
   "mpfb_extension": "bl_ext.user_default.mpfb",
-  "fps": 30,
+  "fps": 60,
   "height_m": 1.845,
   "bones": 53,
   "actions": {
     "Idle": {
       "frames": [
         0.0,
-        240.0
+        480.0
       ],
       "duration_s": 8.0
     },
     "Wave": {
       "frames": [
         0.0,
-        102.0
+        240.0
       ],
-      "duration_s": 3.4
+      "duration_s": 4.0
     },
     "ArmsBehindHead": {
       "frames": [
         0.0,
-        120.0
+        240.0
       ],
       "duration_s": 4.0
     }
@@ -215,8 +215,8 @@
       ]
     },
     "Mateo_Hair": {
-      "verts": 25899,
-      "tris": 42957,
+      "verts": 28655,
+      "tris": 47259,
       "material": "M_Hair",
       "modifiers": [
         "ARMATURE"
@@ -296,10 +296,10 @@
     "brow_key_count": 2
   },
   "totals": {
-    "verts": 43358,
-    "tris": 76241
+    "verts": 46114,
+    "tris": 80543
   },
-  "glb_bytes": 15444516,
-  "glb_shirtless_bytes": 14193308,
-  "blend_bytes": 11634419
+  "glb_bytes": 16875560,
+  "glb_shirtless_bytes": 15624352,
+  "blend_bytes": 12708148
 }

@@ -194,7 +194,7 @@ class TestArtifacts(unittest.TestCase):
             "window/size/window_height_override=1280",
             'renderer/rendering_method="gl_compatibility"',
             'renderer/rendering_method.mobile="gl_compatibility"',
-            "run/max_fps=30",
+            "run/max_fps=60",
             "anti_aliasing/quality/msaa_3d=0",
             "window/handheld/orientation=1",
         ]:
@@ -231,11 +231,11 @@ class TestInspections(unittest.TestCase):
         self.assertTrue(rep["passed"], rep.get("issues"))
         self.assertEqual(rep["bone_count"], 53)
         self.assertEqual(rep["actions"]["Idle"]["duration_s_at_scene_fps"], 8.0)
-        self.assertAlmostEqual(rep["actions"]["Wave"]["duration_s_at_scene_fps"], 3.4, places=3)
+        self.assertAlmostEqual(rep["actions"]["Wave"]["duration_s_at_scene_fps"], 4.0, places=3)
         self.assertAlmostEqual(rep["actions"]["ArmsBehindHead"]["duration_s_at_scene_fps"], 4.0, places=3)
         self.assertEqual(rep["issues"], [])
         self.assertEqual(rep["mesh_totals"]["objects"], 7)
-        self.assertEqual(rep["mesh_totals"]["tris"], 76241)
+        self.assertEqual(rep["mesh_totals"]["tris"], 80543)
         self.assertLess(rep["mesh_totals"]["tris"], 120000)
         for name, ob in rep["objects"].items():
             self.assertEqual(ob["unweighted_vertices"], 0, name)
@@ -261,7 +261,7 @@ class TestInspections(unittest.TestCase):
         self.assertEqual(rep["totals"]["meshes"], 7)
         self.assertEqual(rep["totals"]["materials"], 8)
         self.assertEqual(rep["totals"]["images"], 10)
-        self.assertEqual(rep["totals"]["tris"], 76241)
+        self.assertEqual(rep["totals"]["tris"], 80543)
         self.assertEqual(rep["totals"]["joints"], 53)
         self.assertEqual({m["name"] for m in rep["meshes"]}, EXPECTED_MESHES)
         self.assertEqual({m["name"] for m in rep["materials"]}, EXPECTED_MATERIALS)
@@ -281,7 +281,7 @@ class TestInspections(unittest.TestCase):
         names = {a["name"]: a for a in rep["animations"]}
         self.assertEqual(sorted(names), ["ArmsBehindHead", "Idle", "Wave"])
         self.assertAlmostEqual(names["Idle"]["duration_s"], 8.0, places=2)
-        self.assertAlmostEqual(names["Wave"]["duration_s"], 3.4, places=2)
+        self.assertAlmostEqual(names["Wave"]["duration_s"], 4.0, places=2)
         self.assertAlmostEqual(names["ArmsBehindHead"]["duration_s"], 4.0, places=2)
 
 

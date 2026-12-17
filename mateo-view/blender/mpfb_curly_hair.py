@@ -38,11 +38,11 @@ CAP_TUCK = -0.0015
 STRAND_SIDES = 3
 STRAND_RINGS = 5                     # 5 ring samples + tapered tip (dense fine curls)
 BASE_LOCK_TARGET = 74
-CROWN_LOCK_TARGET = 72
-TOP_LOCK_TARGET = 86
-FRINGE_LOCK_TARGET = 30
+CROWN_LOCK_TARGET = 82
+TOP_LOCK_TARGET = 90
+FRINGE_LOCK_TARGET = 34
 FRONT_FILL_TARGET = 44
-EDGE_LOCK_TARGET = 240
+EDGE_LOCK_TARGET = 330
 
 CENTER = Vector((0.0, -0.045, 1.755))
 
@@ -106,8 +106,8 @@ def _shell_offset(p, n, az=None):
     extent = z - hl
     if extent < -0.002:
         return CAP_TUCK
-    top = _smoothstep(z, 1.70, 1.79) * 0.007 + _smoothstep(z, 1.775, 1.845) * 0.012
-    front_lift = 0.0038 * _smoothstep(max(0.0, -n.y), 0.25, 0.80) * _smoothstep(extent, 0.0, 0.030)
+    top = _smoothstep(z, 1.70, 1.79) * 0.005 + _smoothstep(z, 1.775, 1.845) * 0.009
+    front_lift = 0.0028 * _smoothstep(max(0.0, -n.y), 0.25, 0.80) * _smoothstep(extent, 0.0, 0.030)
     core = 0.0028 + top + front_lift
     rim = _smoothstep(extent, -0.001, 0.012)
     return _lerp(CAP_TUCK, core, rim)

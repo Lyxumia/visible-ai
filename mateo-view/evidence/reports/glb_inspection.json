@@ -1,7 +1,7 @@
 {
-  "inspected_utc": "2026-12-17T00:05:35Z",
+  "inspected_utc": "2026-12-17T00:25:51Z",
   "file": "godot/assets/mateo_view.glb",
-  "bytes": 15444516,
+  "bytes": 16875560,
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "meshes": [
     {
@@ -118,8 +118,8 @@
       "primitives": [
         {
           "material": "M_Hair",
-          "tris": 41769,
-          "verts": 42153,
+          "tris": 46071,
+          "verts": 46772,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -147,8 +147,8 @@
           "target_attributes": []
         }
       ],
-      "tris": 42957,
-      "verts": 42799,
+      "tris": 47259,
+      "verts": 47418,
       "morph_targets": [],
       "weights": [],
       "primitive_count": 2
@@ -360,7 +360,7 @@
     {
       "name": "skin_tan_hairy",
       "mime": "image/png",
-      "bytes": 4662234
+      "bytes": 4888927
     },
     {
       "name": "skin_roughness",
@@ -375,12 +375,12 @@
     {
       "name": "eyes_brown",
       "mime": "image/png",
-      "bytes": 349676
+      "bytes": 323105
     },
     {
       "name": "hair_strands",
       "mime": "image/png",
-      "bytes": 185879
+      "bytes": 135251
     },
     {
       "name": "mouth_interior",
@@ -414,21 +414,21 @@
       "channels": 159,
       "samplers": 159,
       "duration_s": 4.0,
-      "keyframes_total": 19239
+      "keyframes_total": 38319
     },
     {
       "name": "Idle",
       "channels": 159,
       "samplers": 159,
       "duration_s": 8.0,
-      "keyframes_total": 38319
+      "keyframes_total": 76479
     },
     {
       "name": "Wave",
       "channels": 159,
       "samplers": 159,
-      "duration_s": 3.4,
-      "keyframes_total": 16377
+      "duration_s": 4.0,
+      "keyframes_total": 38319
     }
   ],
   "skins": [
@@ -440,8 +440,8 @@
   "issues": [],
   "totals": {
     "meshes": 7,
-    "verts": 61587,
-    "tris": 76241,
+    "verts": 66206,
+    "tris": 80543,
     "materials": 8,
     "images": 10,
     "joints": 53
@@ -454,7 +454,7 @@
     "has_armature_nodes": true,
     "joint_count_53": true,
     "animations_expected": true,
-    "idle_8s_wave_3_4s_arms_4s": true,
+    "idle_8s_wave_4s_arms_4s": true,
     "embedded_images": true,
     "no_external_uris": true,
     "low_poly_budget_under_120k_tris": true,

@@ -77,11 +77,11 @@ look_at((0.02, -3.85, 1.02), (0.0, 0.0, 0.95), 42.0)
 
 shots = [
     ("blender_idle_front.png", "Idle", 0),
-    ("blender_idle_breath.png", "Idle", 30),
-    ("blender_wave_raise.png", "Wave", 22),
-    ("blender_wave_a.png", "Wave", 38),
-    ("blender_wave_b.png", "Wave", 53),
-    ("blender_wave_return.png", "Wave", 92),
+    ("blender_idle_breath.png", "Idle", 60),
+    ("blender_wave_raise.png", "Wave", 56),
+    ("blender_wave_a.png", "Wave", 88),
+    ("blender_wave_b.png", "Wave", 124),
+    ("blender_wave_return.png", "Wave", 218),
 ]
 only = set(args.only.split(",")) if args.only else None
 for name, action, frame in shots:
@@ -92,7 +92,7 @@ for name, action, frame in shots:
 # extra review angles
 extra = [
     ("blender_closeup.png", "Idle", 0, (0.0, -2.3, 1.33), (0.0, 0.0, 1.34), 46.0),
-    ("blender_closeup_wave.png", "Wave", 38, (0.0, -2.5, 1.33), (0.10, 0.0, 1.34), 44.0),
+    ("blender_closeup_wave.png", "Wave", 88, (0.0, -2.5, 1.33), (0.10, 0.0, 1.34), 44.0),
     ("blender_idle_threequarter.png", "Idle", 0, (1.15, -3.55, 1.10), (0.0, 0.0, 0.98), 42.0),
     ("blender_idle_side.png", "Idle", 0, (3.85, 0.0, 1.02), (0.0, 0.0, 0.95), 42.0),
     ("blender_idle_back.png", "Idle", 0, (-0.05, 3.85, 1.02), (0.0, 0.0, 0.95), 42.0),

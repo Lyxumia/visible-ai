@@ -326,10 +326,11 @@ def apply_reference_face(base_rgba: Image.Image, masks=None) -> Image.Image:
     rgb = np.asarray(base_rgba.convert("RGB")).astype(np.float32).copy()
     # flatten the reference's strong window-light gradient onto the base skin tone; local
     # feature colours (eyes, brows, lips, stubble, pores) stay preserved in the ratio.
-    ref_low = cv2.GaussianBlur(ref_raw, (0, 0), 140.0)
+    ref_low = cv2.GaussianBlur(ref_raw, (0, 0), 170.0)
     target_skin = np.median(rgb.reshape(-1, 3), axis=0).astype(np.float32)
     ratio = np.clip(ref_raw / np.maximum(ref_low, 12.0), 0.0, 1.55)
-    ref = np.clip(target_skin[None, None, :] * (0.04 + 0.96 * ratio), 0, 255)
+    ref = np.clip(target_skin[None, None, :] * (0.12 + 0.88 * ratio), 0, 255)
+    ref = cv2.GaussianBlur(ref, (0, 0), 0.55)
     H, W = rgb.shape[:2]
     ref_uv = np.zeros((H, W, 3), np.float32)
     wmap = np.zeros((H, W), np.float32)
@@ -385,7 +386,7 @@ def apply_reference_face(base_rgba: Image.Image, masks=None) -> Image.Image:
     bw = cv2.GaussianBlur(wmap, (0, 0), 1.2)
     bc = cv2.GaussianBlur(ref_uv * wmap[..., None], (0, 0), 1.2)
     smooth = bc / np.maximum(bw[..., None], 1e-4)
-    alpha = np.clip(bw, 0.0, 0.88)[..., None]
+    alpha = np.clip(bw, 0.0, 0.84)[..., None]
     rgb = rgb * (1.0 - alpha) + smooth * alpha
     print(f"reference face projection: UV coverage {float((alpha[..., 0] > 0.05).mean() * 100):.1f}%")
     return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
@@ -397,17 +398,18 @@ REGION_IDS = {"shoulder": 0, "upperarm": 1, "forearm": 2, "armpit": 3, "chest": 
 
 # per-region drawing parameters (lengths in 2048-px space)
 REGION_PARAMS = {
-    "shoulder": {"len": (5, 10), "alpha": (0.22, 0.42), "jitter": 0.35, "random": False},
-    "upperarm": {"len": (10, 20), "alpha": (0.40, 0.68), "jitter": 0.16, "random": False},
-    "forearm":  {"len": (17, 31), "alpha": (0.68, 0.96), "jitter": 0.13, "random": False},
-    "armpit":   {"len": (14, 28), "alpha": (0.82, 1.00), "jitter": 1.25, "random": True},
-    "chest":    {"len": (8, 16), "alpha": (0.50, 0.80), "jitter": 0.65, "random": False},
-    "thigh":    {"len": (24, 46), "alpha": (0.82, 1.00), "jitter": 0.17, "random": False},
-    "calf":     {"len": (26, 48), "alpha": (0.84, 1.00), "jitter": 0.15, "random": False},
-    "belly":    {"len": (10, 19), "alpha": (0.64, 0.94), "jitter": 0.35, "random": False},
-    "pubic":    {"len": (14, 26), "alpha": (0.82, 1.00), "jitter": 0.95, "random": False},
+    "shoulder": {"len": (4, 8), "alpha": (0.18, 0.35), "jitter": 0.40, "random": False},
+    "upperarm": {"len": (8, 15), "alpha": (0.35, 0.60), "jitter": 0.22, "random": False},
+    "forearm":  {"len": (12, 22), "alpha": (0.55, 0.85), "jitter": 0.18, "random": False},
+    "armpit":   {"len": (10, 20), "alpha": (0.75, 1.00), "jitter": 1.25, "random": True},
+    "chest":    {"len": (7, 13), "alpha": (0.50, 0.78), "jitter": 0.75, "random": False},
+    "thigh":    {"len": (14, 28), "alpha": (0.75, 1.00), "jitter": 0.28, "random": False},
+    "calf":     {"len": (15, 30), "alpha": (0.78, 1.00), "jitter": 0.26, "random": False},
+    "belly":    {"len": (8, 15), "alpha": (0.62, 0.90), "jitter": 0.45, "random": False},
+    "pubic":    {"len": (10, 20), "alpha": (0.78, 1.00), "jitter": 1.05, "random": False},
 }
-REGION_DENSITY_BOOST = np.array([0.45, 0.72, 1.20, 2.15, 1.15, 3.10, 3.10, 1.90, 2.10], np.float32)
+# finer, more numerous single hairs with varied length/direction instead of bold patches
+REGION_DENSITY_BOOST = np.array([0.35, 0.45, 0.85, 1.50, 0.60, 0.72, 0.72, 1.30, 1.55], np.float32)
 
 
 def build_body_hair_mask(W: int = 1024, H: int = 1024):
@@ -489,7 +491,7 @@ def make_skin_hairy(masks=None, body_hair=None):
     # seed targets proportional to covered area; sampled by density so sparse zones stay sparse
     covered = mask > 0.25
     ys, xs = np.where(covered)
-    want = 37000
+    want = 30000
     if len(xs) == 0:
         base.resize((1024, 1024), Image.LANCZOS).convert("RGB").save(OUT / "skin_tan_hairy.png", optimize=True)
         print("skin_tan_hairy.png: empty body-hair mask")
@@ -502,6 +504,7 @@ def make_skin_hairy(masks=None, body_hair=None):
     idxs = rng.choice(len(xs), size=min(want, len(xs)), replace=False, p=prob)
 
     drawn = 0
+    drawn_by_region = {}
     for idx in idxs:
         x0 = int(xs[idx])
         y0 = int(ys[idx])
@@ -516,19 +519,24 @@ def make_skin_hairy(masks=None, body_hair=None):
             fu, fv = float(fx[y0, x0]), float(fy[y0, x0])
             base_ang = math.atan2(-fv, fu) if abs(fu) + abs(fv) > 1e-4 else rng.uniform(0, 2 * math.pi)
             ang = base_ang + rng.normal(0, prm["jitter"])
-        # small clusters: denser 2-4 hairs per follicle on legs, armpits, chest and trail, 1-3 elsewhere
-        cluster = rng.integers(2, 5) if rname in ("armpit", "thigh", "calf", "chest", "belly", "pubic") else rng.integers(1, 4)
+        # fine natural hairs: mostly single hairs with occasional 2-hair tufts
+        if rname in ("thigh", "calf"):
+            cluster = 1 if rng.random() < 0.82 else 2
+        elif rname == "armpit":
+            cluster = 1 if rng.random() < 0.40 else 2
+        else:
+            cluster = 1 if rng.random() < 0.58 else 2
         for _ in range(cluster):
-            ln = rng.uniform(*prm["len"]) * S
-            curl = rng.normal(0, 0.35)
-            amp = rng.uniform(0.25, 0.8) * S
+            ln = rng.uniform(*prm["len"]) * S * rng.uniform(0.82, 1.18)
+            curl = rng.normal(0, 0.42)
+            amp = rng.uniform(0.3, 1.0) * S
             a = int(255 * rng.uniform(*prm["alpha"]) * (0.70 + 0.28 * m))
             if a < 8:
                 continue
             col = (
-                int(np.clip(42 + rng.normal(0, 8), 24, 78)),
-                int(np.clip(28 + rng.normal(0, 6), 15, 58)),
-                int(np.clip(18 + rng.normal(0, 4), 10, 38)),
+                int(np.clip(34 + rng.normal(0, 7), 18, 68)),
+                int(np.clip(23 + rng.normal(0, 5), 12, 50)),
+                int(np.clip(15 + rng.normal(0, 4), 8, 34)),
                 a,
             )
             ox = x0 + rng.normal(0, 1.2) * S
@@ -541,14 +549,19 @@ def make_skin_hairy(masks=None, body_hair=None):
                 px = ox + math.cos(aa2) * ln * t + math.sin(t * math.pi) * amp * math.cos(ang + 1.57)
                 py = oy + math.sin(aa2) * ln * t + math.sin(t * math.pi) * amp * math.sin(ang + 1.57)
                 pts.append((px, py))
-            d.line(pts, fill=col, width=3 if rng.random() < 0.45 else 2)
+            if rname in ("thigh", "calf"):
+                stroke_w = 3 if rng.random() < 0.45 else 2
+            else:
+                stroke_w = 3 if rng.random() < 0.30 else 2
+            d.line(pts, fill=col, width=stroke_w)
             drawn += 1
+            drawn_by_region[rname] = drawn_by_region.get(rname, 0) + 1
 
     ov = np.asarray(overlay).copy()
     ov[..., 3] = (ov[..., 3].astype(np.float32) * np.clip(mask * 1.15, 0, 1)).astype(np.uint8)
     out = Image.alpha_composite(base, Image.fromarray(ov, "RGBA")).convert("RGB")
     out.save(OUT / "skin_tan_hairy.png", optimize=True)
-    print(f"skin_tan_hairy.png: {drawn} body hair strokes ({len(idxs)} seeds), {W}x{H}")
+    print(f"skin_tan_hairy.png: {drawn} body hair strokes ({len(idxs)} seeds), {W}x{H}, regions={drawn_by_region}")
 
 
 def make_skin_maps(masks=None):
@@ -652,9 +665,9 @@ def make_eyes():
     rgb = src[..., :3].copy()
     L = (0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]) / 255.0
     sclera_tint = np.zeros_like(rgb)
-    sclera_tint[..., 0] = 205 + 30 * (L - 0.78)
-    sclera_tint[..., 1] = 197 + 29 * (L - 0.78)
-    sclera_tint[..., 2] = 186 + 27 * (L - 0.78)
+    sclera_tint[..., 0] = 196 + 28 * (L - 0.78)
+    sclera_tint[..., 1] = 188 + 27 * (L - 0.78)
+    sclera_tint[..., 2] = 177 + 25 * (L - 0.78)
     redness = np.clip((rgb[..., 0] - 0.5 * (rgb[..., 1] + rgb[..., 2])) / 55.0, 0.0, 1.0)
     rgb = sclera_tint * (1.0 - 0.35 * redness[..., None]) + rgb * (0.35 * redness[..., None])
 
@@ -692,7 +705,7 @@ def make_eyes():
     # soft painted catchlights (upper-left main + small lower-right fill) for lively eyes
     for cu, cv_ in ((0.7044, 0.7027), (0.2884, 0.2906)):
         cx, cy = cu * W, (1.0 - cv_) * H
-        for ox, oy, rx, ry, strength in ((-0.32, -0.34, 0.070, 0.050, 0.45), (0.26, 0.30, 0.038, 0.028, 0.15)):
+        for ox, oy, rx, ry, strength in ((-0.32, -0.34, 0.066, 0.047, 0.38), (0.26, 0.30, 0.036, 0.026, 0.12)):
             spot = np.exp(-0.5 * (((xx - (cx + ox * R_IRIS)) / (rx * R_IRIS)) ** 2
                                   + ((yy - (cy + oy * R_IRIS)) / (ry * R_IRIS)) ** 2))
             spot = np.clip(spot * strength, 0.0, 1.0)[..., None]
@@ -702,23 +715,24 @@ def make_eyes():
 
 
 def make_hair_strands():
-    """Opaque dark espresso hair texture for the 3D strand tubes and scalp core (512 RGB)."""
+    """Soft dark-chocolate hair texture with warm mid-length sheen (512 RGB)."""
     size = 512
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
     u = xx / size
     v = yy / size
-    low = smooth_noise(size, 22.0, 921)
-    mid = smooth_noise(size, 5.0, 922)
-    fine = smooth_noise(size, 1.1, 923)
-    s1 = np.sin(u * 2.0 * np.pi * 21.0 + 2.2 * np.sin(v * 2.0 * np.pi * 2.0 + low * 2.0) + 0.6 * low)
-    s2 = np.sin(u * 2.0 * np.pi * 47.0 + 1.6 * mid + 1.2 * np.sin(v * 2.0 * np.pi * 3.5 + 0.7))
-    fibre = 0.5 + 0.5 * (0.62 * s1 + 0.32 * s2 + 0.20 * fine)
-    sheen = np.clip(0.42 * fibre + 0.30 * mid + 0.20 * low + 0.14 + 0.10 * (v - 0.5), 0.0, 1.0)
-    base = np.array([25.0, 16.0, 10.0], np.float32)
-    hi = np.array([108.0, 68.0, 41.0], np.float32)
-    rgb = base[None, None, :] + (sheen ** 1.35)[..., None] * (hi - base)[None, None, :]
-    glint = np.clip((0.6 * s1 + 0.4 * s2 - 0.66) / 0.34, 0.0, 1.0) ** 2
-    rgb += glint[..., None] * np.array([42.0, 27.0, 17.0], np.float32)[None, None, :]
+    low = smooth_noise(size, 28.0, 921)
+    mid = smooth_noise(size, 8.0, 922)
+    fine = smooth_noise(size, 1.8, 923)
+    s1 = np.sin(u * 2.0 * np.pi * 14.0 + 1.6 * np.sin(v * 2.0 * np.pi * 2.2 + low * 1.6) + 0.5 * low)
+    s2 = np.sin(u * 2.0 * np.pi * 29.0 + 1.2 * mid + 0.8 * np.sin(v * 2.0 * np.pi * 3.8 + 0.6))
+    fibre = 0.5 + 0.5 * (0.68 * s1 + 0.22 * s2 + 0.10 * fine)
+    length_grad = 0.82 + 0.28 * np.sin(np.pi * np.clip(v, 0.0, 1.0))
+    sheen = np.clip((0.45 * fibre + 0.28 * mid + 0.18 * low + 0.14) * length_grad, 0.0, 1.0)
+    base = np.array([30.0, 19.0, 12.0], np.float32)
+    hi = np.array([104.0, 67.0, 42.0], np.float32)
+    rgb = base[None, None, :] + (sheen ** 1.25)[..., None] * (hi - base)[None, None, :]
+    glint = np.clip((0.6 * s1 + 0.4 * s2 - 0.68) / 0.32, 0.0, 1.0) ** 2
+    rgb += glint[..., None] * np.array([30.0, 19.0, 12.0], np.float32)[None, None, :]
     save_rgb(np.clip(rgb, 0, 255), "hair_strands.png")
 
 
