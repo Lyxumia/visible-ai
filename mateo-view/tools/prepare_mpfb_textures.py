@@ -401,7 +401,7 @@ REGION_PARAMS = {
     "shoulder": {"len": (4, 8), "alpha": (0.18, 0.35), "jitter": 0.40, "random": False},
     "upperarm": {"len": (8, 15), "alpha": (0.35, 0.60), "jitter": 0.22, "random": False},
     "forearm":  {"len": (12, 22), "alpha": (0.55, 0.85), "jitter": 0.18, "random": False},
-    "armpit":   {"len": (7, 15), "alpha": (0.68, 0.92), "jitter": 1.40, "random": True},
+    "armpit":   {"len": (6, 14), "alpha": (0.62, 0.88), "jitter": 1.40, "random": True},
     "chest":    {"len": (7, 13), "alpha": (0.50, 0.78), "jitter": 0.75, "random": False},
     "thigh":    {"len": (14, 28), "alpha": (0.75, 1.00), "jitter": 0.28, "random": False},
     "calf":     {"len": (15, 30), "alpha": (0.78, 1.00), "jitter": 0.26, "random": False},
@@ -409,13 +409,13 @@ REGION_PARAMS = {
     "pubic":    {"len": (10, 20), "alpha": (0.78, 1.00), "jitter": 1.05, "random": False},
 }
 # shoulders and upper arms are clean-shaven/smooth as in the reference; fine armpit tuft
-REGION_DENSITY_BOOST = np.array([0.0, 0.0, 0.85, 1.65, 0.60, 0.72, 0.72, 1.30, 1.55], np.float32)
+REGION_DENSITY_BOOST = np.array([0.0, 0.0, 0.85, 1.45, 0.65, 0.72, 0.72, 1.30, 1.55], np.float32)
 
 
 def build_body_hair_mask(W: int = 1024, H: int = 1024):
-    """Rasterise region density + limb-flow direction from body_hair_map.json.
+    """Rasterise soft density, limb-flow direction and blurred region boost.
 
-    Returns (mask[0..1], flow_x, flow_y, region_id) at WxH, or None when the map is absent.
+    Returns (mask[0..1], flow_x, flow_y, region_id, boost_map) at WxH, or None.
     Flow is stored in UV space (fu, fv); armpit/unknown flow is (0,0) -> random.
     """
     if not BODY_HAIR_MAP.is_file():
@@ -425,7 +425,8 @@ def build_body_hair_mask(W: int = 1024, H: int = 1024):
     fx = np.zeros((H, W), np.float32)
     fy = np.zeros((H, W), np.float32)
     region = np.full((H, W), -1, np.int32)
-    # first pass: region weight (max) + region id
+    boost_raw = np.zeros((H, W), np.float32)
+    # first pass: region weight (max) + region id + raw boost
     for p in polys:
         uv = p["uv"]
         pts8 = np.round(np.array([[u * W, (1.0 - v) * H] for u, v in uv], np.float32) * 8).astype(np.int32)
@@ -436,6 +437,9 @@ def build_body_hair_mask(W: int = 1024, H: int = 1024):
         mask[better] = tmp[better]
         if rid >= 0:
             region[better] = rid
+            tmpb = np.zeros((H, W), np.float32)
+            cv2.fillPoly(tmpb, [pts8], float(REGION_DENSITY_BOOST[rid]), lineType=cv2.LINE_AA, shift=3)
+            boost_raw = np.maximum(boost_raw, tmpb)
     # flow pass (later polygons overwrite; same-region flow is consistent)
     for p in polys:
         if p["f"] is None:
@@ -446,11 +450,12 @@ def build_body_hair_mask(W: int = 1024, H: int = 1024):
         cv2.fillPoly(tmp, [pts8], 1, lineType=cv2.LINE_AA, shift=3)
         fx[tmp > 0] = p["f"][0]
         fy[tmp > 0] = p["f"][1]
-    # soften density edges strongly so limbs fade naturally instead of patch borders
+    # soften density and region-boost edges strongly so limb transitions fade naturally
     mask = cv2.GaussianBlur(mask, (0, 0), 10.0)
+    boost_map = cv2.GaussianBlur(boost_raw, (0, 0), 12.0)
     fx = cv2.GaussianBlur(fx, (0, 0), 4.0)
     fy = cv2.GaussianBlur(fy, (0, 0), 4.0)
-    return mask, fx, fy, region
+    return mask, fx, fy, region, boost_map
 
 
 def _upsample(v, W, H):
@@ -468,9 +473,10 @@ def make_skin_hairy(masks=None, body_hair=None):
         print("skin_tan_hairy.png: no body-hair map present (face-only)")
         return
 
-    mask, fx, fy, region = body_hair
+    mask, fx, fy, region, boost_map = body_hair
     # upscale to the 2048 working resolution
     mask = _upsample(mask, W, H)
+    boost_map = np.clip(_upsample(boost_map, W, H), 0.0, 2.2)
     fx = _upsample(fx, W, H)
     fy = _upsample(fy, W, H)
     region = cv2.resize(region, (W, H), interpolation=cv2.INTER_NEAREST)
@@ -497,10 +503,11 @@ def make_skin_hairy(masks=None, body_hair=None):
         print("skin_tan_hairy.png: empty body-hair mask")
         return
     reg_sel = region[ys, xs]
-    safe_reg = np.clip(reg_sel, 0, len(REGION_DENSITY_BOOST) - 1)
-    boost = np.where(reg_sel >= 0, REGION_DENSITY_BOOST[safe_reg], 0.0).astype(np.float32)
-    prob = np.clip(mask[ys, xs] * boost, 0.0, 2.0)
-    prob /= prob.sum()
+    prob = np.clip(mask[ys, xs] * boost_map[ys, xs], 0.002, 2.2)
+    prob[boost_map[ys, xs] < 0.035] = 0.0
+    # shoulders and upper arms stay clean-shaven; only lower forearms carry hair
+    prob[(reg_sel == REGION_IDS["shoulder"]) | (reg_sel == REGION_IDS["upperarm"]) | (reg_sel < 0)] = 0.0
+    prob /= max(1e-9, prob.sum())
     idxs = rng.choice(len(xs), size=min(want, len(xs)), replace=False, p=prob)
 
     drawn = 0
@@ -523,7 +530,7 @@ def make_skin_hairy(masks=None, body_hair=None):
         if rname in ("thigh", "calf"):
             cluster = 1 if rng.random() < 0.82 else 2
         elif rname == "armpit":
-            cluster = 1 if rng.random() < 0.62 else 2
+            cluster = 1 if rng.random() < 0.74 else 2
         else:
             cluster = 1 if rng.random() < 0.58 else 2
         for _ in range(cluster):
@@ -552,7 +559,7 @@ def make_skin_hairy(masks=None, body_hair=None):
             if rname in ("thigh", "calf"):
                 stroke_w = 3 if rng.random() < 0.45 else 2
             elif rname == "armpit":
-                stroke_w = 3 if rng.random() < 0.12 else 2
+                stroke_w = 3 if rng.random() < 0.06 else 2
             else:
                 stroke_w = 3 if rng.random() < 0.30 else 2
             d.line(pts, fill=col, width=stroke_w)

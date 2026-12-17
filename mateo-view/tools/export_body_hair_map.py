@@ -12,6 +12,7 @@ Run inside Blender on the final blend:
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -59,26 +60,53 @@ CHEST_FRONT = ("chest", 0.52)
 ARMPIT = ("armpit", 0.95)
 
 
+def _sstep(x, a, b):
+    t = max(0.0, min(1.0, (x - a) / (b - a)))
+    return t * t * (3.0 - 2.0 * t)
+
+
 def region_of(center, dominant):
-    """Classify a polygon into (region, weight) in world space."""
+    """Classify a polygon into (region, soft weight) in world space."""
     x, y, z = center
     ax = abs(x)
     if dominant in BONE_REGION:
-        return BONE_REGION[dominant]
+        region, base_w = BONE_REGION[dominant]
+        if region == "forearm":
+            # hang down: sparse near elbow, denser mid/lower forearm, soft elbow transition
+            t = max(0.0, min(1.0, (1.23 - z) / 0.30))
+            w = 0.85 * (0.20 + 0.80 * _sstep(t, 0.05, 0.45))
+            return region, max(0.16, w)
+        if region == "thigh":
+            t = max(0.0, min(1.0, (0.98 - z) / 0.46))
+            w = 0.66 * (0.50 + 0.50 * math.sin(math.pi * t))
+            return region, max(0.22, w)
+        if region == "calf":
+            knee_fade = 1.0 - 0.32 * _sstep(z, 0.44, 0.56)
+            ankle_fade = _sstep(z, 0.06, 0.20)
+            w = 0.72 * (0.14 + 0.86 * ankle_fade) * knee_fade
+            return region, max(0.10, w)
+        return region, base_w
     # armpit tuft: axilla pocket under the shoulder, in front of the arm root
     if 1.38 <= z <= 1.49 and 0.135 <= ax <= 0.205 and y < 0.06:
         return ARMPIT
-    # chest: front torso (pectoral/sternum) hair
+    # chest: dense over lower/central pecs, softly thinning upward toward the clavicles
     if 1.16 <= z <= 1.50 and ax < 0.145 and y < -0.015:
-        return CHEST_FRONT
-    # pubic region and the central happy trail up to the navel (front only)
-    if 0.86 <= z < 1.16 and y < -0.015 and ax < 0.11:
-        if z <= 1.01 and ax < 0.085:
-            return ("pubic", 0.92)
+        upper_fade = 1.0 - 0.80 * _sstep(z, 1.34, 1.50)
+        side_fade = 1.0 - 0.55 * _sstep(ax, 0.070, 0.145)
+        lower_fade = _sstep(z, 1.16, 1.20)
+        w = CHEST_FRONT[1] * (0.25 + 0.75 * lower_fade) * upper_fade * side_fade
+        return CHEST_FRONT[0], max(0.04, w)
+    # pubic region and central happy trail up to the navel (soft edges)
+    if 0.86 <= z < 1.16 and y < -0.015 and ax < 0.125:
+        if z <= 1.01 and ax < 0.105:
+            edge = 1.0 - _sstep(ax, 0.060, 0.105)
+            return ("pubic", 0.92 * (0.20 + 0.80 * edge))
         if 1.00 < z <= 1.14:
             halfw = 0.016 + 0.034 * max(0.0, min(1.0, (1.12 - z) / 0.12))
-            if ax < halfw:
-                return ("belly", 0.74)
+            if ax < halfw * 1.25:
+                ratio = ax / max(1e-4, halfw)
+                w = 0.74 * (1.0 - 0.70 * _sstep(ratio, 0.45, 1.25))
+                return ("belly", max(0.12, w))
         return ("exclude", 0.0)
     return ("exclude", 0.0)
 
