@@ -138,9 +138,10 @@ report["checks"] = {
     "no_photo_mask_or_legacy_images": not any(n in image_names for n in ("face_master", "hair_dark", "hair_curls", "skin_normal")),
     "has_armature_nodes": any(s.get("name") == "Mateo_Rig" for s in gltf.get("skins", [])),
     "joint_count_53": report["totals"]["joints"] == 53,
-    "animations_exactly_idle_wave": sorted(anim_by_name) == ["Idle", "Wave"],
-    "idle_8s_wave_3_4s": ("Idle" in anim_by_name and abs(anim_by_name["Idle"]["duration_s"] - 8.0) < 0.05
-                          and "Wave" in anim_by_name and abs(anim_by_name["Wave"]["duration_s"] - 3.4) < 0.05),
+    "animations_expected": sorted(anim_by_name) == ["ArmsBehindHead", "Idle", "Wave"],
+    "idle_8s_wave_3_4s_arms_4s": ("Idle" in anim_by_name and abs(anim_by_name["Idle"]["duration_s"] - 8.0) < 0.05
+                                  and "Wave" in anim_by_name and abs(anim_by_name["Wave"]["duration_s"] - 3.4) < 0.05
+                                  and "ArmsBehindHead" in anim_by_name and abs(anim_by_name["ArmsBehindHead"]["duration_s"] - 4.0) < 0.05),
     "embedded_images": len(report["images"]) == 10 and all(i["bytes"] > 1000 for i in report["images"]),
     "no_external_uris": not any("uri" in b for b in gltf.get("buffers", [])) and not any("uri" in i for i in gltf.get("images", [])),
     "low_poly_budget_under_120k_tris": tri_total < 120000,

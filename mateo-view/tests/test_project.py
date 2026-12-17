@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 import unittest
 from pathlib import Path
 
@@ -55,10 +56,13 @@ class TestArtifacts(unittest.TestCase):
             ROOT / "godot" / "main.tscn",
             ROOT / "godot" / "qc_face.tscn",
             ROOT / "godot" / "qc_body.tscn",
+            ROOT / "godot" / "qc_shirtless.tscn",
             ROOT / "godot" / "scripts" / "main.gd",
             ROOT / "godot" / "scripts" / "qc_face.gd",
             ROOT / "godot" / "scripts" / "qc_body.gd",
+            ROOT / "godot" / "scripts" / "qc_shirtless.gd",
             ROOT / "godot" / "assets" / "mateo_view.glb",
+            ROOT / "godot" / "assets" / "mateo_view_shirtless.glb",
             ROOT / "godot" / "export_presets.cfg",
             ROOT / "tools" / "install_mpfb.sh",
             ROOT / "tools" / "prepare_mpfb_textures.py",
@@ -213,6 +217,12 @@ class TestArtifacts(unittest.TestCase):
         for needle in ["faceqc", "front_neutral", "front_smile", "front_blink", "front_jaw_open",
                        "tq_smile", "profile_neutral", "find_blend_shape_by_name", "faceqc_report.json"]:
             self.assertIn(needle, qc, needle)
+        qcs = (ROOT / "godot" / "scripts" / "qc_shirtless.gd").read_text(encoding="utf-8")
+        for needle in ["shirtlessqc", "ArmsBehindHead", "shirtless_idle_front", "shirtless_arms_behind_head_upper",
+                       "shirtlessqc_report.json", "AnimationPlayer"]:
+            self.assertIn(needle, qcs, needle)
+        scene = (ROOT / "godot" / "qc_shirtless.tscn").read_text(encoding="utf-8")
+        self.assertIn("mateo_view_shirtless.glb", scene)
 
 
 class TestInspections(unittest.TestCase):
@@ -222,6 +232,7 @@ class TestInspections(unittest.TestCase):
         self.assertEqual(rep["bone_count"], 53)
         self.assertEqual(rep["actions"]["Idle"]["duration_s_at_scene_fps"], 8.0)
         self.assertAlmostEqual(rep["actions"]["Wave"]["duration_s_at_scene_fps"], 3.4, places=3)
+        self.assertAlmostEqual(rep["actions"]["ArmsBehindHead"]["duration_s_at_scene_fps"], 4.0, places=3)
         self.assertEqual(rep["issues"], [])
         self.assertEqual(rep["mesh_totals"]["objects"], 7)
         self.assertEqual(rep["mesh_totals"]["tris"], 76241)
@@ -268,9 +279,10 @@ class TestInspections(unittest.TestCase):
         self.assertTrue(by_mat["M_Body_Skin"]["has_roughness_texture"])
         self.assertFalse(by_mat["M_Body_Skin"]["has_normal_texture"])
         names = {a["name"]: a for a in rep["animations"]}
-        self.assertEqual(sorted(names), ["Idle", "Wave"])
+        self.assertEqual(sorted(names), ["ArmsBehindHead", "Idle", "Wave"])
         self.assertAlmostEqual(names["Idle"]["duration_s"], 8.0, places=2)
         self.assertAlmostEqual(names["Wave"]["duration_s"], 3.4, places=2)
+        self.assertAlmostEqual(names["ArmsBehindHead"]["duration_s"], 4.0, places=2)
 
 
 class TestGodotEvidence(unittest.TestCase):
@@ -279,7 +291,7 @@ class TestGodotEvidence(unittest.TestCase):
         self.assertTrue(rep["passed"])
         self.assertTrue(rep["character_found"])
         self.assertTrue(rep["animation_player"])
-        self.assertEqual(sorted(rep["animations"]), ["Idle", "Wave"])
+        self.assertEqual(sorted(rep["animations"]), ["ArmsBehindHead", "Idle", "Wave"])
         self.assertEqual(set(rep["materials"]), EXPECTED_MATERIALS)
         self.assertEqual(rep["renderer_method"], "gl_compatibility")
         self.assertEqual(rep["window_size"], [800, 1280])
@@ -389,6 +401,39 @@ class TestGodotEvidence(unittest.TestCase):
         sheet = REPORTS / "character_compare_fullbody.png"
         self.assertTrue(sheet.is_file())
         self.assertGreater(sheet.stat().st_size, 100_000)
+
+    def test_shirtless_and_arms_behind_head_captures(self):
+        report = load_json(GODOT_EV / "shirtlessqc_report.json")
+        self.assertIn("ArmsBehindHead", report["animations"])
+        required = ["shirtless_idle_front", "shirtless_arms_behind_head_front",
+                    "shirtless_arms_behind_head_upper", "shirtless_arms_behind_head_upper_tq",
+                    "shirtless_arms_behind_head_side", "shirtless_idle_back"]
+        arrays = {}
+        for name in required:
+            self.assertTrue(report["captures"][name]["ok"], name)
+            self.assertEqual(report["captures"][name]["size"], [800, 1280], name)
+            path = GODOT_EV / f"{name}.png"
+            self.assertTrue(path.is_file(), name)
+            with Image.open(path) as im:
+                self.assertEqual(im.size, (800, 1280), name)
+                arr = np.asarray(im.convert("RGB"))
+            self.assertGreater(int(arr[10, 10].sum()), 100, name)
+            self.assertGreater(int(arr.max()), 80, name)
+            arrays[name] = arr
+        a = arrays["shirtless_idle_front"].astype(np.int16)
+        b = arrays["shirtless_arms_behind_head_front"].astype(np.int16)
+        self.assertGreater(int((np.abs(a - b).sum(axis=2) > 30).sum()), 12000,
+                           "arms-behind-head pose must visibly differ from idle")
+        self.assertTrue((GODOT_EV / "contact_shirtless.png").is_file())
+        # shirtless GLB must not contain the tank top mesh/material and must carry all 3 actions
+        raw = (ROOT / "godot" / "assets" / "mateo_view_shirtless.glb").read_bytes()
+        magic, version, _length = struct.unpack_from("<III", raw, 0)
+        self.assertEqual((magic, version), (0x46546C67, 2))
+        jlen = struct.unpack_from("<I", raw, 12)[0]
+        g = json.loads(raw[20:20 + jlen])
+        self.assertNotIn("Mateo_TankTop", [m.get("name") for m in g.get("meshes", [])])
+        self.assertNotIn("M_TankTop", [m.get("name") for m in g.get("materials", [])])
+        self.assertEqual(sorted(a.get("name") for a in g.get("animations", [])), ["ArmsBehindHead", "Idle", "Wave"])
 
     def test_benchmark_budget_desktop(self):
         rep = load_json(GODOT_EV / "benchmark.json")

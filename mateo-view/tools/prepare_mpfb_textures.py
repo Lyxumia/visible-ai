@@ -402,12 +402,12 @@ REGION_PARAMS = {
     "forearm":  {"len": (17, 31), "alpha": (0.68, 0.96), "jitter": 0.13, "random": False},
     "armpit":   {"len": (14, 28), "alpha": (0.82, 1.00), "jitter": 1.25, "random": True},
     "chest":    {"len": (8, 16), "alpha": (0.50, 0.80), "jitter": 0.65, "random": False},
-    "thigh":    {"len": (20, 38), "alpha": (0.76, 1.00), "jitter": 0.17, "random": False},
-    "calf":     {"len": (22, 40), "alpha": (0.78, 1.00), "jitter": 0.15, "random": False},
+    "thigh":    {"len": (24, 46), "alpha": (0.82, 1.00), "jitter": 0.17, "random": False},
+    "calf":     {"len": (26, 48), "alpha": (0.84, 1.00), "jitter": 0.15, "random": False},
     "belly":    {"len": (10, 19), "alpha": (0.64, 0.94), "jitter": 0.35, "random": False},
     "pubic":    {"len": (14, 26), "alpha": (0.82, 1.00), "jitter": 0.95, "random": False},
 }
-REGION_DENSITY_BOOST = np.array([0.45, 0.72, 1.20, 2.15, 1.15, 2.20, 2.20, 1.90, 2.10], np.float32)
+REGION_DENSITY_BOOST = np.array([0.45, 0.72, 1.20, 2.15, 1.15, 3.10, 3.10, 1.90, 2.10], np.float32)
 
 
 def build_body_hair_mask(W: int = 1024, H: int = 1024):
@@ -489,7 +489,7 @@ def make_skin_hairy(masks=None, body_hair=None):
     # seed targets proportional to covered area; sampled by density so sparse zones stay sparse
     covered = mask > 0.25
     ys, xs = np.where(covered)
-    want = 32000
+    want = 37000
     if len(xs) == 0:
         base.resize((1024, 1024), Image.LANCZOS).convert("RGB").save(OUT / "skin_tan_hairy.png", optimize=True)
         print("skin_tan_hairy.png: empty body-hair mask")

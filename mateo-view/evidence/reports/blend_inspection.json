@@ -1,5 +1,5 @@
 {
-  "inspected_utc": "2026-12-16T23:51:10Z",
+  "inspected_utc": "2026-12-17T00:05:37Z",
   "blend": "blender/mateo_view.blend",
   "blender_version": "5.3.0",
   "objects": {
@@ -265,6 +265,16 @@
     "ball_r"
   ],
   "actions": {
+    "ArmsBehindHead": {
+      "frame_range": [
+        0.0,
+        120.0
+      ],
+      "frame_count": 120,
+      "duration_s_at_scene_fps": 4.0,
+      "slots": 1,
+      "layers": 1
+    },
     "Idle": {
       "frame_range": [
         0.0,

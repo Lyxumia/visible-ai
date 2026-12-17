@@ -46,6 +46,7 @@ TEX = PROJECT / "assets" / "mpfb_textures"
 TARGETS_JSON = HERE / "mpfb_targets.json"
 BLEND_PATH = HERE / "mateo_view.blend"
 GLB_PATH = PROJECT / "godot" / "assets" / "mateo_view.glb"
+GLB_SHIRTLESS_PATH = PROJECT / "godot" / "assets" / "mateo_view_shirtless.glb"
 META_PATH = PROJECT / "evidence" / "reports" / "build_meta.json"
 
 sys.path.insert(0, str(HERE))
@@ -654,9 +655,10 @@ def build():
     for pb in rig.pose.bones:
         pb.rotation_mode = "QUATERNION"
         pb.rotation_quaternion = (1, 0, 0, 0)
-    idle, wave = anim.create_actions(rig, fps=FPS)
-    idle_rng, wave_rng = tuple(idle.frame_range), tuple(wave.frame_range)
-    print(f"[anim] Idle={idle_rng} ({idle_rng[1] / FPS:.2f}s) Wave={wave_rng} ({wave_rng[1] / FPS:.2f}s)")
+    idle, wave, arms = anim.create_actions(rig, fps=FPS)
+    idle_rng, wave_rng, arms_rng = tuple(idle.frame_range), tuple(wave.frame_range), tuple(arms.frame_range)
+    print(f"[anim] Idle={idle_rng} ({idle_rng[1] / FPS:.2f}s) Wave={wave_rng} ({wave_rng[1] / FPS:.2f}s) "
+          f"ArmsBehindHead={arms_rng} ({arms_rng[1] / FPS:.2f}s)")
 
     # 8) studio for the editable .blend + verification stills
     col_studio = bpy.data.collections.new("Studio")
@@ -693,29 +695,34 @@ def build():
     bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_PATH))
     print(f"[build] saved {BLEND_PATH} ({BLEND_PATH.stat().st_size / 1e6:.2f} MB)")
 
-    # 9) export GLB (rig + 8 meshes, Idle + Wave, embedded textures)
-    bpy.ops.object.select_all(action="DESELECT")
-    export_objs = [rig] + [parts[s] for s in ("body", "eyes", "brows", "mouth", "hair", "tank", "shorts")]
-    for ob in export_objs:
-        ob.select_set(True)
-    bpy.context.view_layer.objects.active = rig
-    scene.frame_set(0)
-    kwargs = dict(
-        filepath=str(GLB_PATH), export_format="GLB", use_selection=True, export_apply=False,
-        export_yup=True, export_animations=True, export_animation_mode="ACTIONS",
-        export_nla_strips=False, export_force_sampling=True, export_frame_range=False,
-        export_frame_step=1, export_bake_animation=True, export_optimize_animation_size=False,
-        export_anim_single_armature=True, export_reset_pose_bones=True, export_skins=True,
-        export_all_influences=False, export_def_bones=False, export_tangents=True,
-        export_materials="EXPORT", export_image_format="AUTO", export_extras=False,
-        export_cameras=False, export_lights=False,
-        export_morph=True, export_morph_normal=True, export_morph_tangent=False,
-        export_morph_animation=False,
-    )
+    # 9) export GLBs (main with tank + shirtless variant; 3 actions, embedded textures)
     props = set(bpy.ops.export_scene.gltf.get_rna_type().properties.keys())
-    kwargs = {k: v for k, v in kwargs.items() if k in props}
-    bpy.ops.export_scene.gltf(**kwargs)
-    print(f"[build] exported {GLB_PATH} ({GLB_PATH.stat().st_size / 1e6:.2f} MB)")
+
+    def export_glb(path, slots):
+        bpy.ops.object.select_all(action="DESELECT")
+        export_objs = [rig] + [parts[s] for s in slots]
+        for ob in export_objs:
+            ob.select_set(True)
+        bpy.context.view_layer.objects.active = rig
+        scene.frame_set(0)
+        kwargs = dict(
+            filepath=str(path), export_format="GLB", use_selection=True, export_apply=False,
+            export_yup=True, export_animations=True, export_animation_mode="ACTIONS",
+            export_nla_strips=False, export_force_sampling=True, export_frame_range=False,
+            export_frame_step=1, export_bake_animation=True, export_optimize_animation_size=False,
+            export_anim_single_armature=True, export_reset_pose_bones=True, export_skins=True,
+            export_all_influences=False, export_def_bones=False, export_tangents=True,
+            export_materials="EXPORT", export_image_format="AUTO", export_extras=False,
+            export_cameras=False, export_lights=False,
+            export_morph=True, export_morph_normal=True, export_morph_tangent=False,
+            export_morph_animation=False,
+        )
+        kwargs = {k: v for k, v in kwargs.items() if k in props}
+        bpy.ops.export_scene.gltf(**kwargs)
+        print(f"[build] exported {path} ({path.stat().st_size / 1e6:.2f} MB)")
+
+    export_glb(GLB_PATH, ("body", "eyes", "brows", "mouth", "hair", "tank", "shorts"))
+    export_glb(GLB_SHIRTLESS_PATH, ("body", "eyes", "brows", "mouth", "hair", "shorts"))
 
     # 10) machine-readable metadata
     mesh_info = {}
@@ -736,7 +743,8 @@ def build():
         "height_m": round(float(basemesh.dimensions.z), 3),
         "bones": len(rig.data.bones),
         "actions": {"Idle": {"frames": [idle_rng[0], idle_rng[1]], "duration_s": idle_rng[1] / FPS},
-                    "Wave": {"frames": [wave_rng[0], wave_rng[1]], "duration_s": wave_rng[1] / FPS}},
+                    "Wave": {"frames": [wave_rng[0], wave_rng[1]], "duration_s": wave_rng[1] / FPS},
+                    "ArmsBehindHead": {"frames": [arms_rng[0], arms_rng[1]], "duration_s": arms_rng[1] / FPS}},
         "macro": macro,
         "targets": applied_targets,
         "assets": {
@@ -761,6 +769,7 @@ def build():
         "totals": {"verts": sum(v["verts"] for v in mesh_info.values()),
                    "tris": sum(v["tris"] for v in mesh_info.values())},
         "glb_bytes": GLB_PATH.stat().st_size,
+        "glb_shirtless_bytes": GLB_SHIRTLESS_PATH.stat().st_size,
         "blend_bytes": BLEND_PATH.stat().st_size,
     }
     META_PATH.parent.mkdir(parents=True, exist_ok=True)

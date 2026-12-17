@@ -160,3 +160,18 @@ Grundlage: neue echte Godot-/Blender-Renderings (`face_compare_master_vs_model.p
 - **Positiv:** Gesicht wirkt deutlich detaillierter/näher an der Fotoreferenz (Augen, Brauen, Nase, Lippen, Bart); Schultern/Oberarme weniger flächig behaart, Achseln und Unterarme klarer; Beinbehaarung dunkel vorhanden; mehr Lockenbewegung und Glanzvariation.
 - **Kritik:** Gebackener vertikaler Schattenstreifen/harte UV-Projektionskanten in Gesicht/Profil, blasse Textur-Brauen und starre Augen; gebackenes Lächeln im Neutralbild und doppelter Mundwinkel bei Smile; Beinbehaarung wirkt durch dichtes Bake-Muster teils wie fleckige Hautfärbung statt einzelner Haare; Frisur durch dunkle Kopfkappe, harten Undercut-Rand über dem Ohr und ein Loch am Hinterkopf weiterhin leicht perückenartig; Achselpartie in `body_side.png` teils flächig.
 - **Urteil Nachprüfung:** **Bestanden mit Einschränkungen** als technischer MPFB2-3D-Prototyp; **keine fotorealistische oder Geräte-Endabnahme**. Verbleibende Punkte sind offen dokumentiert.
+
+---
+
+## Runde 6 – Shirtless-Modell, Arme hinter dem Kopf, mehr Beinhaare
+
+Agent: `mateo-visual` (unabhängige Sichtprüfung, keine Dateiänderungen; Prüfung der ersten Pose-Version)  
+Datum: 2026-12-17  
+Grundlage: `evidence/godot/shirtless_idle_front.png`, `shirtless_arms_behind_head_front.png`, `shirtless_arms_behind_head_upper.png`, `shirtless_arms_behind_head_tq.png`, `shirtless_arms_behind_head_side.png`, `contact_shirtless.png`.
+
+### Ergebnis der unabhängigen Prüfung
+- **Oberkörper/Tanktop:** Oberkörper vollständig nackt, Tanktop im Shirtless-GLB restlos entfernt. **Bestanden.**
+- **Pose/Achseln:** Pose „Arme hinter dem Kopf“ anatomisch nachvollziehbar; Achselhaare in der Achselhöhle deutlich als dunkle Textur erkennbar. **Bestanden.**
+- **Körperhaar:** Brust-, Bauchlinien-/Happy-Trail-, Arm- und Beinbehaarung sichtbar.
+- **Kritik:** In der ersten geprüften Pose schwebten die Hände mit Abstand hinter dem Hinterkopf; leichte Mesh-Einschnürung am Deltoid-Übergang bei gehobenen Armen; Körperbehaarung wirkt flach/fleckig (scharfe Kante am Fußgelenk); Shorts steif/glatt. **Urteil: Bestanden mit Einschränkungen** (technischer MPFB2-Prototyp, keine fotorealistische Endabnahme).
+- **Nachbesserung:** Die Arm-/Handzielrichtungen wurden anschließend so angepasst, dass die Hände näher an den Hinterkopf heranreichen (neue `shirtless_arms_behind_head_*`-Renderings); eine erneute unabhängige Prüfung dieser finalen Pose steht aus. Die verbleibenden Punkte (flache Haartextur, Deltoid-Einschnürung, Shorts) bleiben offen dokumentiert.

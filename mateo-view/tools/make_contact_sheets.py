@@ -49,6 +49,16 @@ def main():
     ]
     sheet(blender, EV / "renders" / "contact_blender.png", 240, 384)
 
+    shirtless = [
+        (EV / "godot" / "shirtless_idle_front.png", "Shirtless - Idle front"),
+        (EV / "godot" / "shirtless_arms_behind_head_front.png", "Arms behind head - front"),
+        (EV / "godot" / "shirtless_arms_behind_head_upper.png", "Arms behind head - upper"),
+        (EV / "godot" / "shirtless_arms_behind_head_tq.png", "Arms behind head - 3/4"),
+        (EV / "godot" / "shirtless_arms_behind_head_side.png", "Arms behind head - side"),
+        (EV / "godot" / "shirtless_idle_back.png", "Shirtless - back"),
+    ]
+    sheet(shirtless, EV / "godot" / "contact_shirtless.png", 260, 416)
+
     # ensure the face comparison / expression evidence is current
     for script in ("make_face_compare.py", "make_fullbody_compare.py"):
         try:

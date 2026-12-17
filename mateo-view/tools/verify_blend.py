@@ -149,7 +149,7 @@ if "M_Mouth" not in [m["name"] for m in report["materials"]] or "M_Hair_Base" no
     report["issues"].append("M_Mouth or M_Hair_Base material missing")
 
 report["passed"] = len(report["issues"]) == 0 and report.get("bone_count", 0) >= 50 \
-    and "Idle" in report["actions"] and "Wave" in report["actions"]
+    and "Idle" in report["actions"] and "Wave" in report["actions"] and "ArmsBehindHead" in report["actions"]
 text = json.dumps(report, indent=2)
 if OUT is not None:
     OUT.parent.mkdir(parents=True, exist_ok=True)

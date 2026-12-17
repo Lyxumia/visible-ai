@@ -1,7 +1,7 @@
 {
-  "inspected_utc": "2026-12-16T23:51:09Z",
+  "inspected_utc": "2026-12-17T00:05:35Z",
   "file": "godot/assets/mateo_view.glb",
-  "bytes": 15178512,
+  "bytes": 15444516,
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "meshes": [
     {
@@ -360,7 +360,7 @@
     {
       "name": "skin_tan_hairy",
       "mime": "image/png",
-      "bytes": 4682933
+      "bytes": 4662234
     },
     {
       "name": "skin_roughness",
@@ -410,6 +410,13 @@
   ],
   "animations": [
     {
+      "name": "ArmsBehindHead",
+      "channels": 159,
+      "samplers": 159,
+      "duration_s": 4.0,
+      "keyframes_total": 19239
+    },
+    {
       "name": "Idle",
       "channels": 159,
       "samplers": 159,
@@ -446,8 +453,8 @@
     "no_photo_mask_or_legacy_images": true,
     "has_armature_nodes": true,
     "joint_count_53": true,
-    "animations_exactly_idle_wave": true,
-    "idle_8s_wave_3_4s": true,
+    "animations_expected": true,
+    "idle_8s_wave_3_4s_arms_4s": true,
     "embedded_images": true,
     "no_external_uris": true,
     "low_poly_budget_under_120k_tris": true,

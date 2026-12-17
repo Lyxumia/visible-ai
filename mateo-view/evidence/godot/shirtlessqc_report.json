@@ -1,0 +1,74 @@
+{
+  "animations": [
+    "ArmsBehindHead",
+    "Idle",
+    "Wave"
+  ],
+  "captures": {
+    "shirtless_arms_behind_head_front": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "shirtless_arms_behind_head_side": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "shirtless_arms_behind_head_tq": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "shirtless_arms_behind_head_upper": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "shirtless_arms_behind_head_upper_tq": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "shirtless_idle_back": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "shirtless_idle_front": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "shirtless_idle_side": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "shirtless_idle_tq": {
+      "ok": true,
+      "size": [
+        800,
+        1280
+      ]
+    }
+  },
+  "engine": "4.7.2-stable (official)",
+  "renderer_method": "gl_compatibility"
+}

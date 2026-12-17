@@ -12,10 +12,11 @@ test_body_qc_captures_exist (test_project.TestGodotEvidence.test_body_qc_capture
 test_bust_capture (test_project.TestGodotEvidence.test_bust_capture) ... ok
 test_face_qc_captures_and_expression_shapes (test_project.TestGodotEvidence.test_face_qc_captures_and_expression_shapes) ... ok
 test_godot_screenshots_are_800x1280_black_background (test_project.TestGodotEvidence.test_godot_screenshots_are_800x1280_black_background) ... ok
+test_shirtless_and_arms_behind_head_captures (test_project.TestGodotEvidence.test_shirtless_and_arms_behind_head_captures) ... ok
 test_blend_inspection (test_project.TestInspections.test_blend_inspection) ... ok
 test_glb_inspection (test_project.TestInspections.test_glb_inspection) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.371s
+Ran 17 tests in 0.446s
 
 OK

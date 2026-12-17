@@ -32,6 +32,7 @@ from mathutils import Matrix, Quaternion, Vector
 FPS = 30
 IDLE_DURATION = 8.0
 WAVE_DURATION = 3.4
+ARMS_BEHIND_HEAD_DURATION = 4.0
 
 # --------------------------------------------------------------------------- helpers
 def _axis_angle(axis, angle_rad):
@@ -307,8 +308,60 @@ def _make_action(rig, rest_q, name, duration, state_fn, fps=FPS, world_space=Fal
     return act
 
 
+def _arms_behind_head_state(rig, rest_q, t, duration=ARMS_BEHIND_HEAD_DURATION):
+    """Relaxed 'arms crossed behind the head' loop exposing both armpits.
+
+    Elbows flare out/up, forearms fold behind the head and hands meet/cross near the
+    back of the skull. Uses the same world-orientation solver as Wave.
+    """
+    deg = math.radians
+    wb = 2.0 * math.pi / max(1e-5, duration)
+    br = 0.5 - 0.5 * math.cos(wb * t)
+    sway = math.sin(wb * t)
+
+    world = {"Root": rest_q["Root"], "pelvis": rest_q["pelvis"]}
+    acc = Quaternion((1, 0, 0, 0))
+
+    def chain(name, d):
+        nonlocal acc
+        acc = d @ acc
+        world[name] = acc @ rest_q[name]
+
+    # open, slightly proud chest with gentle breathing loop
+    chain("spine_01", _axis_angle((1, 0, 0), deg(-0.45) * br) @ _axis_angle((0, 1, 0), deg(0.20) * sway))
+    chain("spine_02", _axis_angle((1, 0, 0), deg(-0.75) * br) @ _axis_angle((0, 1, 0), deg(0.25) * sway))
+    chain("spine_03", _axis_angle((1, 0, 0), deg(-0.95) * br) @ _axis_angle((0, 1, 0), deg(0.30) * sway))
+    d_spine3 = acc.copy()
+    chain("neck_01", _axis_angle((1, 0, 0), deg(0.35) * br) @ _axis_angle((0, 0, 1), deg(0.35) * sway))
+    chain("head", _axis_angle((1, 0, 0), deg(0.35) * br)
+          @ _axis_angle((0, 1, 0), deg(0.35) * sway)
+          @ _axis_angle((0, 0, 1), deg(0.55) * sway))
+
+    # lift and open the shoulders so the armpits face the camera
+    d_clav_l = _axis_angle((0, -1, 0), deg(13.0)) @ _axis_angle((0, 0, 1), deg(-3.0)) @ d_spine3
+    d_clav_r = _axis_angle((0, -1, 0), deg(-13.0)) @ _axis_angle((0, 0, 1), deg(3.0)) @ d_spine3
+    world["clavicle_l"] = d_clav_l @ rest_q["clavicle_l"]
+    world["clavicle_r"] = d_clav_r @ rest_q["clavicle_r"]
+
+    # small pose breathing: elbows/hands bob by <1 degree around the held pose
+    bob = deg(0.5) * math.sin(wb * t)
+    bob_q = _axis_angle((1, 0, 0), bob)
+    for sfx, sx in (("l", 1.0), ("r", -1.0)):
+        u_dir = (bob_q @ Vector((sx * 0.65, 0.15, 0.74))).normalized()
+        f_dir = (bob_q @ Vector((-sx * 0.94, 0.21, 0.22))).normalized()
+        h_dir = (bob_q @ Vector((-sx * 0.97, 0.10, 0.18))).normalized()
+        u_world = _basis_from_axes(u_dir, _FWD)
+        f_world = _basis_from_axes(f_dir, _FWD)
+        h_world = _basis_from_axes(h_dir, _FWD)
+        world[f"upperarm_{sfx}"] = u_world
+        world[f"lowerarm_{sfx}"] = f_world
+        world[f"hand_{sfx}"] = h_world
+        _set_fingers(world, h_world, sfx)
+    return world
+
+
 def create_actions(rig, fps=FPS):
-    """Create and return the Idle (8 s loop, breathing/sway) and Wave (3.4 s) actions."""
+    """Create and return Idle (8 s loop), Wave (3.4 s) and ArmsBehindHead (4 s loop)."""
     scene = bpy.context.scene
     scene.render.fps = fps
     scene.frame_start = 0
@@ -318,8 +371,10 @@ def create_actions(rig, fps=FPS):
         rig.animation_data_create()
     idle = _make_action(rig, rest_q, "Idle", IDLE_DURATION, _idle_state, fps, world_space=False)
     wave = _make_action(rig, rest_q, "Wave", WAVE_DURATION, _wave_state, fps, world_space=True)
+    arms = _make_action(rig, rest_q, "ArmsBehindHead", ARMS_BEHIND_HEAD_DURATION,
+                        _arms_behind_head_state, fps, world_space=True)
     rig.animation_data.action = idle
     if idle.slots:
         rig.animation_data.action_slot = idle.slots[0]
     scene.frame_set(0)
-    return idle, wave
+    return idle, wave, arms

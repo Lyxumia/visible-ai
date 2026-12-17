@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T00:50:29",
+  "generated": "2026-12-17T01:04:49",
   "builder": "MPFB2 2.0.18 (MakeHuman for Blender) + MATEO VIEW derived textures",
   "blender": "5.3.0",
   "mpfb_extension": "bl_ext.user_default.mpfb",
@@ -20,6 +20,13 @@
         102.0
       ],
       "duration_s": 3.4
+    },
+    "ArmsBehindHead": {
+      "frames": [
+        0.0,
+        120.0
+      ],
+      "duration_s": 4.0
     }
   },
   "macro": {
@@ -292,6 +299,7 @@
     "verts": 43358,
     "tris": 76241
   },
-  "glb_bytes": 15178512,
-  "blend_bytes": 11415093
+  "glb_bytes": 15444516,
+  "glb_shirtless_bytes": 14193308,
+  "blend_bytes": 11634419
 }

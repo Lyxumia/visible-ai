@@ -33,6 +33,10 @@ echo "[6/9] Godot full-body QC studio (neutral backdrop, 800x1280 front/3-quarte
 "$GODOT_BIN" --path "$ROOT/godot" --resolution 800x1280 res://qc_body.tscn -- --bodyqc="$ROOT/evidence/godot" > "$ROOT/work/godot_bodyqc.log" 2>&1
 grep -q 'BODYQC_RESULT' "$ROOT/work/godot_bodyqc.log" || { tail -60 "$ROOT/work/godot_bodyqc.log"; exit 1; }
 
+echo "[6b/9] Godot shirtless + ArmsBehindHead QC studio (no tank top, 800x1280)"
+"$GODOT_BIN" --path "$ROOT/godot" --resolution 800x1280 res://qc_shirtless.tscn -- --shirtlessqc="$ROOT/evidence/godot" > "$ROOT/work/godot_shirtlessqc.log" 2>&1
+grep -q 'SHIRTLESSQC_RESULT' "$ROOT/work/godot_shirtlessqc.log" || { tail -80 "$ROOT/work/godot_shirtlessqc.log"; exit 1; }
+
 echo "[7/9] Static inspections (GLB; BLEND if Blender is available)"
 "$PYTHON_BIN" "$ROOT/tools/verify_glb.py" "$ROOT/evidence/reports/glb_inspection.json" > "$ROOT/work/verify_glb.log"
 grep -q 'GLB_INSPECTION_OK' "$ROOT/work/verify_glb.log" || { cat "$ROOT/work/verify_glb.log"; exit 1; }
@@ -45,6 +49,7 @@ fi
 echo "[8/9] Master comparisons + expression contact sheets"
 "$PYTHON_BIN" "$ROOT/tools/make_face_compare.py"
 "$PYTHON_BIN" "$ROOT/tools/make_fullbody_compare.py"
+"$PYTHON_BIN" "$ROOT/tools/make_contact_sheets.py"
 
 echo "[9/9] Artifact + runtime verification tests"
 "$PYTHON_BIN" -m unittest discover -s "$ROOT/tests" -p 'test_*.py' -v 2>&1 | tee "$ROOT/evidence/reports/test_output.txt"

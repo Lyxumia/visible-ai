@@ -21,11 +21,13 @@
     "wave_count": 1
   },
   "animation_lengths": {
+    "ArmsBehindHead": 4.0,
     "Idle": 8.0,
     "Wave": 3.40000009536743
   },
   "animation_player": true,
   "animations": [
+    "ArmsBehindHead",
     "Idle",
     "Wave"
   ],
@@ -170,7 +172,7 @@
     1280
   ],
   "wave_count_initial": 0,
-  "wave_duration_observed_ms": 1835,
+  "wave_duration_observed_ms": 1834,
   "window_size": [
     800,
     1280
