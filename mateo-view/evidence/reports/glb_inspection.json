@@ -1,7 +1,7 @@
 {
-  "inspected_utc": "2026-12-17T08:45:05Z",
+  "inspected_utc": "2026-12-17T08:52:34Z",
   "file": "godot/assets/mateo_view.glb",
-  "bytes": 16737920,
+  "bytes": 17330880,
   "generator": "Khronos glTF Blender I/O v5.3.43",
   "meshes": [
     {
@@ -118,8 +118,8 @@
       "primitives": [
         {
           "material": "M_Hair",
-          "tris": 46251,
-          "verts": 47088,
+          "tris": 53919,
+          "verts": 55128,
           "attributes": [
             "JOINTS_0",
             "NORMAL",
@@ -147,8 +147,8 @@
           "target_attributes": []
         }
       ],
-      "tris": 47439,
-      "verts": 47734,
+      "tris": 55107,
+      "verts": 55774,
       "morph_targets": [],
       "weights": [],
       "primitive_count": 2
@@ -385,7 +385,7 @@
     {
       "name": "mouth_interior",
       "mime": "image/png",
-      "bytes": 32791
+      "bytes": 33021
     },
     {
       "name": "shorts_normal",
@@ -440,8 +440,8 @@
   "issues": [],
   "totals": {
     "meshes": 7,
-    "verts": 66518,
-    "tris": 80723,
+    "verts": 74558,
+    "tris": 88391,
     "materials": 8,
     "images": 10,
     "joints": 53

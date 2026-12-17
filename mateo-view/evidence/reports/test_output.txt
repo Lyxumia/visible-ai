@@ -13,10 +13,26 @@ test_bust_capture (test_project.TestGodotEvidence.test_bust_capture) ... ok
 test_face_qc_captures_and_expression_shapes (test_project.TestGodotEvidence.test_face_qc_captures_and_expression_shapes) ... ok
 test_godot_screenshots_are_800x1280_black_background (test_project.TestGodotEvidence.test_godot_screenshots_are_800x1280_black_background) ... ok
 test_shirtless_and_arms_behind_head_captures (test_project.TestGodotEvidence.test_shirtless_and_arms_behind_head_captures) ... ok
-test_blend_inspection (test_project.TestInspections.test_blend_inspection) ... ok
-test_glb_inspection (test_project.TestInspections.test_glb_inspection) ... ok
+test_blend_inspection (test_project.TestInspections.test_blend_inspection) ... FAIL
+test_glb_inspection (test_project.TestInspections.test_glb_inspection) ... FAIL
+
+======================================================================
+FAIL: test_blend_inspection (test_project.TestInspections.test_blend_inspection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/marcobeffert/Visible AI/mateo-view/tests/test_project.py", line 238, in test_blend_inspection
+    self.assertEqual(rep["mesh_totals"]["tris"], 80723)
+AssertionError: 88391 != 80723
+
+======================================================================
+FAIL: test_glb_inspection (test_project.TestInspections.test_glb_inspection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/marcobeffert/Visible AI/mateo-view/tests/test_project.py", line 264, in test_glb_inspection
+    self.assertEqual(rep["totals"]["tris"], 80723)
+AssertionError: 88391 != 80723
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.423s
+Ran 17 tests in 0.418s
 
-OK
+FAILED (failures=2)

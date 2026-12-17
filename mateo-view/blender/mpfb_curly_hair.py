@@ -37,12 +37,12 @@ CAP_TUCK = -0.0015
 
 STRAND_SIDES = 3
 STRAND_RINGS = 5                     # 5 ring samples + tapered tip (dense fine curls)
-BASE_LOCK_TARGET = 72
-CROWN_LOCK_TARGET = 88
-TOP_LOCK_TARGET = 96
-FRINGE_LOCK_TARGET = 24
-FRONT_FILL_TARGET = 40
-EDGE_LOCK_TARGET = 380
+BASE_LOCK_TARGET = 80
+CROWN_LOCK_TARGET = 98
+TOP_LOCK_TARGET = 108
+FRINGE_LOCK_TARGET = 28
+FRONT_FILL_TARGET = 46
+EDGE_LOCK_TARGET = 470
 
 CENTER = Vector((0.0, -0.045, 1.755))
 
@@ -106,9 +106,10 @@ def _shell_offset(p, n, az=None):
     extent = z - hl
     if extent < -0.002:
         return CAP_TUCK
-    top = _smoothstep(z, 1.70, 1.79) * 0.005 + _smoothstep(z, 1.775, 1.845) * 0.009
-    front_lift = 0.0028 * _smoothstep(max(0.0, -n.y), 0.25, 0.80) * _smoothstep(extent, 0.0, 0.030)
-    core = 0.0028 + top + front_lift
+    # low-profile root layer: the visible hair silhouette should come from the curls, not a cap
+    top = _smoothstep(z, 1.70, 1.79) * 0.002 + _smoothstep(z, 1.775, 1.845) * 0.004
+    front_lift = 0.0015 * _smoothstep(max(0.0, -n.y), 0.25, 0.80) * _smoothstep(extent, 0.0, 0.030)
+    core = 0.0018 + top + front_lift
     rim = _smoothstep(extent, -0.001, 0.012)
     return _lerp(CAP_TUCK, core, rim)
 
@@ -183,7 +184,7 @@ def _build_shell(verts, faces, uvs, tree):
             az = _azimuth(p - CENTER)
             off = _shell_offset(p, n, az)
             ext = p.z - _hairline_z(az)
-            bump = 0.0054 * _smoothstep(ext, 0.002, 0.030) * (
+            bump = 0.0022 * _smoothstep(ext, 0.002, 0.030) * (
                 math.sin(phi * 7.0 + theta * 11.0) * 0.50
                 + math.sin(phi * 13.0 - theta * 7.0 + 1.3) * 0.32
                 + math.sin(phi * 3.0 + theta * 19.0 + 2.1) * 0.18

@@ -822,9 +822,9 @@ def make_mouth_interior():
         m = 1.0 - _smoothstep(q, 0.86, 1.02)
         t = np.clip((v - bot) / max(1e-4, top - bot), 0.0, 1.0)
         tooth = np.zeros((H, W, 3), np.float32)
-        tooth[..., 0] = 196 + 30 * t
-        tooth[..., 1] = 182 + 28 * t
-        tooth[..., 2] = 156 + 24 * t
+        tooth[..., 0] = 218 + 24 * t
+        tooth[..., 1] = 205 + 22 * t
+        tooth[..., 2] = 180 + 20 * t
         tooth += rng.normal(0, 1.8, (H, W, 1)).astype(np.float32)
         rgb = rgb * (1 - 0.97 * m[..., None]) + tooth * (0.97 * m[..., None])
     edge = 1.0 - _smoothstep(np.sqrt(((u - 0.5) / 0.46) ** 2 + ((v - 0.48) / 0.40) ** 2), 0.84, 1.08)
