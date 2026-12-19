@@ -1,0 +1,2013 @@
+/* Client-side WebGL avatars: GLB meshes + baked skeletal animations + interactive scenes (three.js r128). */
+(function (root) {
+  'use strict';
+  var MODEL_VERSION = '';
+  try {
+    var buildMeta = document.querySelector('meta[name="mateo-build"]');
+    MODEL_VERSION = buildMeta ? String(buildMeta.content || '') : '';
+  } catch (e) {}
+  function avatarModelUrl(avatar, outfit, context) {
+    var query = MODEL_VERSION ? ('?v=' + encodeURIComponent(MODEL_VERSION)) : '';
+    if (context) query += (query ? '&' : '?') + 'context=' + encodeURIComponent(context);
+    return '/api/avatar/3d/model/' + encodeURIComponent(avatar) + '/' + encodeURIComponent(outfit) + query;
+  }
+  function urlOutfit(url) {
+    var m = String(url || '').split('?')[0].match(/\/api\/avatar\/3d\/model\/[^/]+\/([^/]+)$/);
+    return m ? m[1] : '';
+  }
+  var SRC_REST = {"rot":{"b__L_Prop__":[-0.0,-0.0,-0.70711,0.70711],"b__R_Prop__":[-0.0,-0.0,-0.70711,0.70711],"b__L_Anus__":[-0.17114,0.03383,0.19093,0.96598],"b__Low_Anus":[-0.17114,0.03383,0.19093,0.96598],"b__R_Anus__":[-0.17114,0.03383,0.19093,0.96598],"b__Up_Anus":[-0.17114,0.03383,0.19093,0.96598],"b__Anus":[0.42102,0.01798,-0.19307,0.88608],"b__L_Butt__":[0.24726,-0.00322,0.0126,0.96886],"b__L_Toe__":[0.0,-0.0,0.37188,0.92828],"b__L_Foot__":[-0.23698,-0.06857,-0.26937,0.9309],"b__L_frontCalfTarget_slot":[-0.18667,-0.1613,-0.63361,0.73327],"b__L_inCalfTarget_slot":[-0.18667,-0.1613,-0.63361,0.73327],"b__L_KneeTarget_slot":[-0.18667,-0.1613,-0.63361,0.73327],"b__L_Calf__":[0.30414,0.05529,0.6521,0.69225],"b__L_LegExportPole__":[0.16381,-0.00662,0.03986,0.98566],"b__L_outThighTarget_slot":[0.16381,-0.00662,0.03986,0.98566],"b__L_Skirt__":[0.16481,-0.00636,0.03839,0.98556],"b__L_ThighFrontTarget_slot":[0.16381,-0.00662,0.03986,0.98566],"b__L_ThighTwist__":[0.16381,-0.00662,0.03986,0.98566],"b__L_Thigh__":[0.08505,0.01104,-0.02509,0.996],"b__L_ThighTarget_slot":[0.26501,0.0,-0.0,0.96424],"b__Penis_Tip":[0.0,-0.0,-0.7941,0.60778],"b__Penis_Mid01":[0.0,0.0,-0.0062,0.99998],"b__Penis_Mid":[-0.0,-0.0,0.01886,0.99982],"b__Penis_Base01":[-0.0,0.0,0.02594,0.99966],"b__Penis_Base":[0.16907,-0.20407,0.74252,0.61517],"b__Low_Vagina__":[-0.0,-0.70711,0.70711,0.0],"b__Penis_L_Testicle":[-0.0,-0.70711,0.70711,0.0],"b__Penis_R_Testicle":[-0.0,-0.70711,0.70711,0.0],"b__Up_Vagina__":[-0.0,-0.70711,0.70711,0.0],"b__Penis_Testicles":[-0.0,-0.86922,0.49443,0.0],"b__R_Butt__":[0.28263,-0.00367,0.01244,0.95914],"b__R_Toe__":[-0.0,0.0,0.37188,0.92828],"b__R_Foot__":[0.24724,0.07137,-0.26799,0.92842],"b__R_frontCalfTarget_slot":[0.19482,0.16812,-0.63132,0.73158],"b__R_inCalfTarget_slot":[0.19482,0.16812,-0.63132,0.73158],"b__R_KneeTarget_slot":[0.19482,0.16812,-0.63132,0.73158],"b__R_Calf__":[-0.31191,-0.06239,0.65102,0.6892],"b__R_LegExportPole__":[-0.16384,0.00662,0.03985,0.98566],"b__R_outThighTarget_slot":[-0.16384,0.00662,0.03985,0.98566],"b__R_Skirt__":[-0.16484,0.00636,0.03838,0.98555],"b__R_ThighFrontTarget_slot":[-0.16384,0.00662,0.03985,0.98566],"b__R_ThighTwist__":[-0.16384,0.00662,0.03985,0.98566],"b__R_Thigh__":[0.43596,0.00333,-0.02723,0.89955],"b__R_ThighTarget_slot":[0.26501,0.0,-0.0,0.96424],"b__Pelvis__":[0.96424,-0.0,-0.0,0.26501],"b__L_backBellyTarget_slot":[-0.23709,0.20179,0.61592,0.72368],"b__L_BellyTarget_slot":[-0.23709,0.20179,0.61592,0.72368],"b__L_frontBellyTarget_slot":[-0.23709,0.20179,0.61592,0.72368],"b__L_lowBackTarget_slot":[-0.23709,0.20179,0.61592,0.72368],"b__R_backBellyTarget_slot":[-0.23709,0.20179,0.61592,0.72368],"b__R_BellyTarget_slot":[-0.23709,0.20179,0.61592,0.72368],"b__R_frontBellyTarget_slot":[-0.23709,0.20179,0.61592,0.72368],"b__R_lowBackTarget_slot":[-0.23709,0.20179,0.61592,0.72368],"b__L_carry_slot":[0.06815,0.16041,-0.90629,0.38505],"b__R_carry_slot":[0.06815,0.16041,-0.90629,0.38505],"b__Carry__":[0.01456,0.38812,-0.89001,0.23884],"b__L_breastTarget_slot":[-0.04071,-0.0684,-0.8566,0.50981],"b__CAS_L_Breast__":[0.03301,0.15485,-0.9822,0.10107],"b__R_breastTarget_slot":[0.04071,0.0684,-0.85658,0.50984],"b__CAS_R_Breast__":[0.01655,0.30875,-0.94519,0.10499],"b__L_BackTarget_slot":[0.1871,-0.14029,0.58327,0.77789],"b__L_frontTorsoTarget_slot":[0.1871,-0.14029,0.58327,0.77789],"b__L_sideBackTorsoTarget_slot":[0.1871,-0.14029,0.58327,0.77789],"b__R_BackTarget_slot":[0.1871,-0.14029,0.58327,0.77789],"b__R_frontTorsoTarget_slot":[0.1871,-0.14029,0.58327,0.77789],"b__R_sideBackTorsoTarget_slot":[0.1871,-0.14029,0.58327,0.77789],"b__L_ArmExportPole__":[0.1297,-0.00321,0.02449,0.99124],"b__L_chestTarget_slot":[0.1297,-0.00321,0.02449,0.99124],"b__L_ShoulderTarget_slot":[0.24988,-0.0249,0.09599,0.96319],"b__L_Elbow__":[0.33864,-0.01064,0.02953,0.94039],"b__L_ForearmTarget_slot":[0.33864,-0.01064,0.02953,0.94039],"b__L_Bracelet_slot":[0.09129,-9e-05,0.00102,0.99582],"b__L_ForearmTwist__":[0.25139,-0.01305,0.02742,0.96741],"b__L_Index2__":[-0.0,-0.0,0.0,1],"b__L_Index1__":[0.0,-0.0,-0.0,1],"b__L_Index0__":[0.42795,0.07099,-0.12979,0.89162],"b__L_Mid2__":[0.0,0.0,0.0,1],"b__L_Mid1__":[0.0,0.0,-0.0,1],"b__L_Mid0__":[0.45237,0.06085,-0.11862,0.88181],"b__L_Pinky2__":[-0.0,0.0,-0.0,1],"b__L_Pinky1__":[-0.0,-0.0,0.0,1],"b__L_Pinky0__":[0.45838,0.06364,-0.12636,0.87742],"b__L_Ring2__":[0.0,-0.0,-0.0,1],"b__L_Ring1__":[0.12499,-0.03802,0.28853,0.94852],"b__L_Ring_slot":[0.12499,-0.03802,0.28853,0.94852],"b__L_Ring0__":[0.3067,0.23329,-0.33736,0.8589],"b__L_Stigmata":[0.45142,0.06752,-0.13163,0.87996],"b__L_Thumb2__":[-3e-05,-0.0,1e-05,1],"b__L_Thumb1__":[1e-05,0.0,2e-05,1],"b__L_Thumb0__":[0.08006,0.4722,0.15631,0.86382],"b__L_Hand__":[-0.00728,0.38654,0.59948,0.70083],"b__L_Forearm__":[-0.20604,-0.02402,0.04575,0.97718],"b__L_outShortSleeve_slot":[0.13734,-0.00408,0.02942,0.99008],"b__L_ShoulderTwist__":[0.13753,-0.01085,0.02848,0.99003],"b__L_UpperArm__":[0.48191,0.03723,0.05918,0.87343],"b__L_Clavicle__":[0.59474,0.14412,0.08817,0.78597],"b__L_HandDangle_slot":[0.1297,-0.00321,0.02449,0.99124],"b__L_shoulderbladeTarget_slot":[0.1297,-0.00321,0.02449,0.99124],"b__backNeck_slot":[0.0,-0.0,0.81494,0.57955],"b__CAS_Glasses__":[-0.0,-0.0,-0.71142,0.70276],"b__L_Eye__":[-0.0,-0.0,-0.0,1],"b__L_LoLid__":[-0.0,-0.0,-0.0,1],"b__L_UpLid__":[-0.0,-0.0,-0.0,1],"b__CAS_L_EyeScale__":[0.31036,-0.31066,0.65294,0.61712],"b__L_InBrow__":[0.30359,-0.31779,0.6495,0.62048],"b__L_MidBrow__":[0.30359,-0.31779,0.6495,0.62048],"b__L_OutBrow__":[0.30359,-0.31779,0.6495,0.62048],"b__CAS_L_EyeArea__":[-0.01273,-0.43931,0.89787,0.02602],"b__CAS_L_Nostril__":[-0.0,-0.0,-0.36861,0.92959],"b__CAS_NoseBridge__":[-0.0,-0.0,-0.36861,0.92959],"b__CAS_NoseTip__":[-0.0,-0.0,-0.36861,0.92959],"b__CAS_R_Nostril__":[-0.0,-0.0,-0.36861,0.92959],"b__CAS_NoseArea__":[0.0,0.0,-0.40229,0.91551],"b__R_Eye__":[-0.0,0.0,-0.0,1],"b__R_LoLid__":[-0.0,0.0,-0.0,1],"b__R_UpLid__":[-0.0,0.0,-0.0,1],"b__CAS_R_EyeScale__":[-0.31037,0.31066,0.65294,0.61712],"b__R_InBrow__":[-0.30359,0.31779,0.6495,0.62048],"b__R_MidBrow__":[-0.30359,0.31779,0.6495,0.62048],"b__R_OutBrow__":[-0.30359,0.31779,0.6495,0.62048],"b__CAS_R_EyeArea__":[0.01273,0.43932,0.89787,0.02602],"b__L_Mouth__":[-0.19255,-0.18701,-0.67114,0.69103],"b__L_UpLip__":[-0.19255,-0.18701,-0.67114,0.69103],"b__mouth_slot":[-0.19255,-0.18701,-0.67114,0.69103],"b__R_Mouth__":[-0.19255,-0.18701,-0.67114,0.69103],"b__R_UpLip__":[-0.19255,-0.18701,-0.67114,0.69103],"b__UpLip__":[-0.19255,-0.18701,-0.67114,0.69103],"b__CAS_UpperMouthArea__":[0.26836,-0.00556,-0.01996,0.9631],"b__CAS_Chin__":[-0.0,0.0,-0.78068,0.62493],"b__CAS_JawComp__":[-0.70289,0.7113,0.0,0.0],"b__L_LoLip__":[0.06313,0.06678,-0.72363,0.68405],"b__LoLip__":[0.06313,0.06678,-0.72363,0.68405],"b__R_LoLip__":[0.06313,0.06678,-0.72363,0.68405],"b__CAS_LowerMouthArea__":[0.75573,-0.6484,-0.05984,0.06975],"b__Tounge__3":[0.71971,-0.69428,-0.0,0.0],"b__Tounge__2":[-0.04103,0.99916,0.0,0.0],"b__Tounge__1":[-0.79125,0.61149,0.0,0.0],"b__Jaw__":[0.77307,-0.63432,0.0,0.0],"b__L_Cheek__":[-0.0,-0.0,-0.71142,0.70276],"b__L_Earring_slot":[-0.0,-0.0,-0.71142,0.70276],"b__L_Squint__":[-0.0,-0.0,-0.71142,0.70276],"b__R_Cheek__":[-0.0,-0.0,-0.71142,0.70276],"b__R_Earring_slot":[-0.0,-0.0,-0.71142,0.70276],"b__R_Squint__":[-0.0,-0.0,-0.71142,0.70276],"b__Head__":[-0.0,0.0,0.99857,0.05352],"b__Neck_slot":[0.0,-0.0,0.81494,0.57955],"b__Neck__":[0.10802,0.07187,-0.54929,0.8255],"b__R_ArmExportPole__":[0.1297,-0.00321,0.02449,0.99124],"b__R_chestTarget_slot":[0.1297,-0.00321,0.02449,0.99124],"b__R_ShoulderTarget_slot":[-0.24988,0.0249,0.09599,0.96319],"b__R_Elbow__":[-0.33863,0.01045,0.02902,0.94041],"b__R_ForearmTarget_slot":[-0.33863,0.01045,0.02902,0.94041],"b__R_Bracelet_slot":[-0.0913,0.0001,0.00111,0.99582],"b__R_ForearmTwist__":[-0.25137,0.01279,0.02684,0.96743],"b__R_Index2__":[0.0,-0.0,0.0,1],"b__R_Index1__":[0.0,0.0,-6e-05,1],"b__R_Index0__":[-0.42795,-0.071,-0.12982,0.89161],"b__R_Mid2__":[0.0,0.0,-0.0,1],"b__R_Mid1__":[0.0,0.0,-2e-05,1],"b__R_Mid0__":[-0.45237,-0.06088,-0.11867,0.8818],"b__R_Pinky2__":[0.0,-0.0,0.0,1],"b__R_Pinky1__":[0.0,-0.0,-7e-05,1],"b__R_Pinky0__":[-0.45838,-0.06366,-0.12641,0.87741],"b__R_Ring2__":[0.0,-0.0,0.0,1],"b__R_Ring1__":[-0.125,0.03804,0.28866,0.94848],"b__R_Ring_slot":[-0.125,0.03802,0.28853,0.94852],"b__R_Ring0__":[-0.30669,-0.23332,-0.3374,0.85887],"b__R_Stigmata":[-0.45142,-0.06755,-0.13168,0.87995],"b__R_Thumb2__":[-0.0,-0.0,0.0,1],"b__R_Thumb1__":[0.0,-0.0,-0.0,1],"b__R_Thumb0__":[-0.08009,-0.47223,0.15631,0.8638],"b__R_Hand__":[0.00683,-0.3868,0.59915,0.70097],"b__R_Forearm__":[0.20598,0.02417,0.04603,0.97717],"b__R_outShortSleeve_slot":[-0.13739,0.00403,0.02902,0.99008],"b__R_ShoulderTwist__":[-0.13758,0.01083,0.02807,0.99003],"b__R_UpperArm__":[-0.48188,-0.03701,0.05941,0.87343],"b__R_Clavicle__":[-0.37249,-0.16196,0.04812,0.91253],"b__R_HandDangle_slot":[0.1297,-0.00321,0.02449,0.99124],"b__R_shoulderbladeTarget_slot":[0.1297,-0.00321,0.02449,0.99124],"b__Spine2__":[0.09255,-0.17315,0.45156,0.87038],"b__Spine1__":[-0.52394,0.00497,0.06152,0.84952],"b__Spine0__":[0.23709,-0.20179,-0.61592,0.72368],"b__ROOT_bind__":[0,0.70711,0,0.70711],"b__ROOT__":[0,0,0,1]},"pos":{"b__L_Prop__":[0,0,0],"b__R_Prop__":[0,0,0],"b__L_Anus__":[0.0,0.0278,-0.02348],"b__Low_Anus":[-0.01324,0.03246,-0.01187],"b__R_Anus__":[0.0,0.03638,-0.0],"b__Up_Anus":[0.01434,0.03194,-0.01169],"b__Anus":[0.0294,0.13839,0.08228],"b__L_Butt__":[0.1,0.12914,-0.0],"b__L_Toe__":[-0.0,0.15957,-0.0],"b__L_Foot__":[0.41457,0.05338,-0.02906],"b__L_frontCalfTarget_slot":[0.13403,0.02798,-0.0148],"b__L_inCalfTarget_slot":[0.14791,0.01533,0.03903],"b__L_KneeTarget_slot":[-0.0,0.04215,-0.0],"b__L_Calf__":[-0.03908,0.45649,0.15604],"b__L_LegExportPole__":[-0.65913,0.44503,0.15212],"b__L_outThighTarget_slot":[0.0,0.25859,-0.0],"b__L_Skirt__":[0.0,0.0,-0.0],"b__L_ThighFrontTarget_slot":[-0.10338,0.2393,0.04818],"b__L_ThighTwist__":[0.0,0.0,-0.0],"b__L_Thigh__":[-0.0,0.12914,-0.0],"b__L_ThighTarget_slot":[0.0012,0.18367,-0.10984],"b__Penis_Tip":[0.0,0.04403,0.0],"b__Penis_Mid01":[-0.0,0.0421,-0.0],"b__Penis_Mid":[0.0,0.04014,0.0],"b__Penis_Base01":[-0.0,0.03603,0.0],"b__Penis_Base":[-0.114,0.16847,0.10017],"b__Low_Vagina__":[-0.0138,-0.0,-0.013],"b__Penis_L_Testicle":[0.0,0.013,0.0],"b__Penis_R_Testicle":[-0.0,-0.013,0.0],"b__Up_Vagina__":[0.0133,-0.0,0.013],"b__Penis_Testicles":[-0.093,0.18437,0.10963],"b__R_Butt__":[0.1,0.06168,0.11346],"b__R_Toe__":[-0.0,0.15957,0.0],"b__R_Foot__":[0.41449,0.05319,0.03049],"b__R_frontCalfTarget_slot":[0.13914,0.02813,0.01537],"b__R_inCalfTarget_slot":[0.14791,0.01636,-0.03858],"b__R_KneeTarget_slot":[-0.0,0.04194,-0.0],"b__R_Calf__":[-0.03908,0.45648,-0.15607],"b__R_LegExportPole__":[-0.65912,0.44503,-0.15216],"b__R_outThighTarget_slot":[-0.0,0.2586,-0.0],"b__R_Skirt__":[-0.0,-0.0,-0.0],"b__R_ThighFrontTarget_slot":[-0.12035,0.2389,-0.04508],"b__R_ThighTwist__":[-0.0,-0.0,-0.0],"b__R_Thigh__":[0.0,0.06168,0.11346],"b__R_ThighTarget_slot":[-0.00267,-0.00751,0.21479],"b__Pelvis__":[0,0.111,0],"b__L_backBellyTarget_slot":[-0.00102,0.09537,0.07565],"b__L_BellyTarget_slot":[-0.00915,-0.07182,0.10514],"b__L_frontBellyTarget_slot":[-0.00476,-0.00084,0.14132],"b__L_lowBackTarget_slot":[0.0,0.08069,0.0],"b__R_backBellyTarget_slot":[-0.001,-0.04359,-0.11366],"b__R_BellyTarget_slot":[-0.00918,-0.12165,0.03831],"b__R_frontBellyTarget_slot":[-0.00471,-0.13508,-0.04134],"b__R_lowBackTarget_slot":[0.0,0.02418,-0.07698],"b__L_carry_slot":[-0.0,0.20844,0.17582],"b__R_carry_slot":[-0.0,0.27268,0.0],"b__Carry__":[-0.0,-0.0,0.0],"b__L_breastTarget_slot":[0.0,0.03503,0.0],"b__CAS_L_Breast__":[-0.14846,-0.08035,0.04206],"b__R_breastTarget_slot":[0.0,0.03503,0.0],"b__CAS_R_Breast__":[-0.14846,-0.01305,-0.08975],"b__L_BackTarget_slot":[-0.0,0.06125,0.0846],"b__L_frontTorsoTarget_slot":[-0.03905,-0.1204,-0.00672],"b__L_sideBackTorsoTarget_slot":[0.0058,0.00705,0.13552],"b__R_BackTarget_slot":[-0.0,0.10444,0],"b__R_frontTorsoTarget_slot":[-0.03905,-0.07604,-0.09359],"b__R_sideBackTorsoTarget_slot":[0.00549,0.11355,-0.07476],"b__L_ArmExportPole__":[0.55297,-0.08084,0.3593],"b__L_chestTarget_slot":[-0.07524,0.00275,0.05427],"b__L_ShoulderTarget_slot":[-0.0,0.12812,-0.0],"b__L_Elbow__":[0.0,0.0,-0.0],"b__L_ForearmTarget_slot":[-0.0,0.06092,-0.0],"b__L_Bracelet_slot":[-0.0,0.12555,0.0],"b__L_ForearmTwist__":[-0.00886,0.1086,0.08986],"b__L_Index2__":[0.0,0.025,0],"b__L_Index1__":[0.0,0.044,-0.0],"b__L_Index0__":[0.02014,0.06944,0.03625],"b__L_Mid2__":[-0.0,0.029,0.0],"b__L_Mid1__":[-0.0,0.046,0.0],"b__L_Mid0__":[0.0236,0.05252,0.05101],"b__L_Pinky2__":[0.0,0.022,0],"b__L_Pinky1__":[0.0,0.04,0],"b__L_Pinky0__":[0.0201,0.01653,0.07093],"b__L_Ring2__":[-0.0,0.027,0.0],"b__L_Ring1__":[-0.0245,0.0353,0.00947],"b__L_Ring_slot":[-0.0,0.01328,-0.0],"b__L_Ring0__":[0.0234,0.03429,0.06342],"b__L_Stigmata":[-0.00392,0.03358,0.03087],"b__L_Thumb2__":[-0.0,0.039,-0.0],"b__L_Thumb1__":[-0.0,0.031,-0.0],"b__L_Thumb0__":[-0.0,0.03485,0.0],"b__L_Hand__":[-0.01802,0.22085,0.18276],"b__L_Forearm__":[-0.01906,0.30834,0.08722],"b__L_outShortSleeve_slot":[-0.0,0.15561,0.0],"b__L_ShoulderTwist__":[-0.0,-0.0,-0.0],"b__L_UpperArm__":[-0.02763,0.11994,0.06672],"b__L_Clavicle__":[0.0,0.06744,0.03865],"b__L_HandDangle_slot":[0.12531,-0.4586,0.03273],"b__L_shoulderbladeTarget_slot":[0.10649,0.02483,0.09077],"b__backNeck_slot":[-0.0,0.04374,0.0],"b__CAS_Glasses__":[0.0755,0.1092,0.0],"b__L_Eye__":[0.0,-0.0,-0.0],"b__L_LoLid__":[0.0,-0.0,-0.0],"b__L_UpLid__":[0.0,-0.0,-0.0],"b__CAS_L_EyeScale__":[0.0,0.00189,0.0],"b__L_InBrow__":[-0.015,0.0013,-0.03894],"b__L_MidBrow__":[-0.02192,-0.01363,-0.02141],"b__L_OutBrow__":[-0.01733,-0.02209,0.00182],"b__CAS_L_EyeArea__":[0.07552,0.07061,0.03541],"b__CAS_L_Nostril__":[0.00781,0.00823,0.01311],"b__CAS_NoseBridge__":[0.0356,0.0215,0.0],"b__CAS_NoseTip__":[-0.0,0.01656,-0.0],"b__CAS_R_Nostril__":[0.00781,0.00823,-0.01311],"b__CAS_NoseArea__":[0.023,0.10357,0.0],"b__R_Eye__":[-0.0,-0.0,0.0],"b__R_LoLid__":[-0.0,-0.0,0.0],"b__R_UpLid__":[-0.0,-0.0,0.0],"b__CAS_R_EyeScale__":[0.0,0.00189,-0.0],"b__R_InBrow__":[-0.015,0.0013,0.03895],"b__R_MidBrow__":[-0.02192,-0.01363,0.02141],"b__R_OutBrow__":[-0.01733,-0.02209,-0.00182],"b__CAS_R_EyeArea__":[0.07552,0.07061,-0.0354],"b__L_Mouth__":[-0.0,0.05277,-0.0],"b__L_UpLip__":[0.00546,0.05826,-0.01866],"b__mouth_slot":[-0.00535,0.05515,-0.03332],"b__R_Mouth__":[0.0,0.02455,-0.04672],"b__R_UpLip__":[0.00546,0.04361,-0.04289],"b__UpLip__":[0.00738,0.05597,-0.03382],"b__CAS_UpperMouthArea__":[-0.0,0.0383,-0.0],"b__CAS_Chin__":[-0.0,0.07057,0.0],"b__CAS_JawComp__":[-0.00687,0.04601,-0.0],"b__L_LoLip__":[-0.0,0.05548,0.0214],"b__LoLip__":[-0.00213,0.0603,0.01123],"b__R_LoLip__":[-0.0,0.05947,0],"b__CAS_LowerMouthArea__":[-0.02515,0.03138,-0.0],"b__Tounge__3":[0.0,0.01746,-0.0],"b__Tounge__2":[0.0,0.02603,0.0],"b__Tounge__1":[0.0,0.03806,0.0],"b__Jaw__":[0.03563,0.01569,0.0],"b__L_Cheek__":[0.02302,0.07997,0.03756],"b__L_Earring_slot":[0.0492,-0.00715,0.07874],"b__L_Squint__":[0.04177,0.09498,0.04001],"b__R_Cheek__":[0.02302,0.07997,-0.03756],"b__R_Earring_slot":[0.0492,-0.00715,-0.07874],"b__R_Squint__":[0.04177,0.09498,-0.04001],"b__Head__":[-0.07084,-0.02462,0.0],"b__Neck_slot":[0.03117,-0.06748,0.0],"b__Neck__":[-0.0079,0.15446,0.04113],"b__R_ArmExportPole__":[0.55297,0.10853,-0.35192],"b__R_chestTarget_slot":[-0.07524,0.02938,-0.04572],"b__R_ShoulderTarget_slot":[-0.0,0.12812,0.0],"b__R_Elbow__":[-0.0,-0.0,0.0],"b__R_ForearmTarget_slot":[-0.0,0.06092,-0.0],"b__R_Bracelet_slot":[0.0,0.12556,-0.0],"b__R_ForearmTwist__":[-0.00871,0.10861,-0.08987],"b__R_Index2__":[0.0,0.025,-0.0],"b__R_Index1__":[-0.0,0.044,0.0],"b__R_Index0__":[0.02015,0.06944,-0.03625],"b__R_Mid2__":[0.0,0.029,-0.0],"b__R_Mid1__":[-0.0,0.046,0.0],"b__R_Mid0__":[0.0236,0.05252,-0.05101],"b__R_Pinky2__":[0.0,0.022,-0.0],"b__R_Pinky1__":[-0.0,0.04,0.0],"b__R_Pinky0__":[0.02011,0.01653,-0.07093],"b__R_Ring2__":[0.0,0.027,0.0],"b__R_Ring1__":[-0.0245,0.0353,-0.00947],"b__R_Ring_slot":[0.0,0.01328,0.0],"b__R_Ring0__":[0.02341,0.03429,-0.06342],"b__R_Stigmata":[-0.00392,0.03358,-0.03087],"b__R_Thumb2__":[0.0,0.039,0.0],"b__R_Thumb1__":[-0.0,0.031,-0.0],"b__R_Thumb0__":[-0.0,0.03485,-0.0],"b__R_Hand__":[-0.01771,0.22087,-0.18276],"b__R_Forearm__":[-0.0188,0.30834,-0.08725],"b__R_outShortSleeve_slot":[0.0,0.15561,0.0],"b__R_ShoulderTwist__":[0.0,0.0,0.0],"b__R_UpperArm__":[-0.02763,0.11994,-0.06672],"b__R_Clavicle__":[0.0,0.07773,-0.0],"b__R_HandDangle_slot":[0.12529,-0.3815,-0.25654],"b__R_shoulderbladeTarget_slot":[0.10649,0.06668,-0.0664],"b__Spine2__":[-0.15315,0.03982,0.02033],"b__Spine1__":[-0.15992,0.02087,-0.01532],"b__Spine0__":[0,0.117,0],"b__ROOT_bind__":[0,1.0122,0],"b__ROOT__":[0,0,0]}};
+
+  function qMulStore(a, ai, b, bi, out, oi) {
+    var ax=a[ai], ay=a[ai+1], az=a[ai+2], aw=a[ai+3];
+    var bx=b[bi], by=b[bi+1], bz=b[bi+2], bw=b[bi+3];
+    out[oi]   = ax*bw + aw*bx + ay*bz - az*by;
+    out[oi+1] = ay*bw + aw*by + az*bx - ax*bz;
+    out[oi+2] = az*bw + aw*bz + ax*by - ay*bx;
+    out[oi+3] = aw*bw - ax*bx - ay*by - az*bz;
+  }
+  function qInvCopy(a, ai, out, oi) {
+    out[oi]=-a[ai]; out[oi+1]=-a[ai+1]; out[oi+2]=-a[ai+2]; out[oi+3]=a[ai+3];
+  }
+  function qRotVec(q, qi, vx, vy, vz, out, oi) {
+    var qx=q[qi], qy=q[qi+1], qz=q[qi+2], qw=q[qi+3];
+    var tx=2*(qy*vz - qz*vy), ty=2*(qz*vx - qx*vz), tz=2*(qx*vy - qy*vx);
+    out[oi]   = vx + qw*tx + (qy*tz - qz*ty);
+    out[oi+1] = vy + qw*ty + (qz*tx - qx*tz);
+    out[oi+2] = vz + qw*tz + (qx*ty - qy*tx);
+  }
+  function qNormInto(x,y,z,w,out,oi) {
+    var l=Math.sqrt(x*x+y*y+z*z+w*w)||1;
+    out[oi]=x/l; out[oi+1]=y/l; out[oi+2]=z/l; out[oi+3]=w/l;
+  }
+  function Avatar3DClient(canvas, options) {
+    this.canvas = canvas; this.options = options || {};
+    this.active = false; this.segments = []; this.epoch = undefined;
+    this.director = root.JannikDirector ? new root.JannikDirector() : { frame: function () { return { clip: 'stand', time: 0, mouth: [0, 0, 0] }; } };
+    this.avatar = ''; this.outfit = ''; this.view = 'full';
+    this.currentClip = ''; this.action = null; this.prevAction = null;
+    this.token = 0; this.anims = null; this.clipMap = {}; this.bones = {}; this.rest = {};
+    this.lastT = 0; this.raf = 0; this.frames = 0; this.fpsSince = 0; this.fps = 0;
+    this.privateOn = false; this.privatePromise = null; this.privateClips = [];
+    this.modelCache = {}; this.modelCacheOrder = []; this.rawBaseMap = {}; this.restPos = {}; this._retarget = null; this._retargetClips = {}; this._retargetAvatar = '';
+    this.sceneGroups = {}; this.sceneName = 'studio'; this.sceneEffect = ''; this.gymT = 0; this.bathT = 0;
+    this.basisContext = false;
+    this.pointer = { x: 0, y: 0 }; this._blinkT = 0; this._blinkNext = 2.4; this._blinkAmt = 0; this._doubleBlink = false;
+    this._qualityChecked = 0; this._pixelRatio = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 1.5);
+    this.broken = false;
+    this._loadingNow = false; this._retryCount = 0; this._retryAt = 0; this._animsRetryAt = 0;
+    this._init();
+  }
+  Avatar3DClient.prototype._init = function () {
+    var self = this;
+    if (!root.THREE || !root.THREE.GLTFLoader) { this.broken = true; return; }
+    try {
+      var T = root.THREE;
+      // Re-created clients reuse the same canvas element; reset its intrinsic size so repeated
+      // avatar/private-mode switches do not multiply the drawing buffer every time.
+      if (this.canvas) { this.canvas.width = 384; this.canvas.height = 576; }
+      this.renderer = new T.WebGLRenderer({ canvas: this.canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      this.renderer.setPixelRatio(this._pixelRatio);
+      this.renderer.setClearColor(0x000000, 0);
+      if (T.sRGBEncoding !== undefined) this.renderer.outputEncoding = T.sRGBEncoding;
+      if (T.ACESFilmicToneMapping !== undefined) { this.renderer.toneMapping = T.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.04; }
+    } catch (e) { this.broken = true; this._err(e); return; }
+    var T = root.THREE;
+    this.scene = new T.Scene();
+    this.camera = new T.PerspectiveCamera(32, 0.75, 0.05, 30);
+    // Soft studio lighting: hemisphere + warm key + cool fill + rim
+    this.ambient = new T.HemisphereLight(0xfff7ef, 0x2a2f38, 0.72); this.scene.add(this.ambient);
+    var key = new T.DirectionalLight(0xfff0e2, 1.05); key.position.set(-1.5, 2.8, 2.8); this.scene.add(key);
+    var fill = new T.DirectionalLight(0xdbe9ff, 0.46); fill.position.set(1.9, 1.5, 2.2); this.scene.add(fill);
+    var rim = new T.DirectionalLight(0xffffff, 0.42); rim.position.set(0.6, 2.1, -2.6); this.scene.add(rim);
+    this.loader = new T.GLTFLoader();
+    this._loadAnims();
+    this._buildScenes();
+    this._buildShower();
+    this._buildRazor();
+    this._buildCylinder();
+    this._bindOrbit();
+    this.fpsEl = (typeof document !== 'undefined') ? document.getElementById('avatarFps') : null;
+    this.autoEvery = 30; this.autoNext = 0; this.autoOn = true;
+    this.setScene('studio');
+  };
+  Avatar3DClient.prototype._err = function (e) { if (this.options && this.options.error) this.options.error(e); };
+  Avatar3DClient.prototype._loadAnims = function () {
+    var self = this;
+    if (this.anims) return Promise.resolve(this.anims);
+    if (this.animPromise) return this.animPromise;
+    this.animPromise = fetch('/static/avatar3d/animations.glb', { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      return new Promise(function (resolve, reject) {
+        self.loader.parse(buf, '', function (gltf) {
+          self.anims = gltf.animations || [];
+          self.rawBaseMap = {};
+          self.anims.forEach(function (c) { self.rawBaseMap[c.name] = c; });
+          function loadPack(url) {
+            return fetch(url, { cache: 'force-cache' }).then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+              .then(function (raw) {
+                if (!raw) return;
+                return new Promise(function (done) {
+                  self.loader.parse(raw, '', function (pkg) {
+                    (pkg.animations || []).forEach(function (c) {
+                      self.rawBaseMap[c.name] = c;
+                      if (self.anims.indexOf(c) < 0) self.anims.push(c);
+                    });
+                    done();
+                  }, function () { done(); });
+                });
+              }).catch(function () {});
+          }
+          loadPack('/static/avatar3d/animations_extra.glb')
+            .then(function () { return loadPack('/static/avatar3d/animations_scenes.glb'); })
+            .then(function () { return loadPack('/static/avatar3d/animations_library.glb'); })
+            .then(function () {
+              if (self.loadedAvatar) self._rebuildClipMap();
+              resolve(self.anims);
+            });
+        }, reject);
+      });
+    }).catch(function (e) {
+      self.animPromise = null;
+      self._animsRetryAt = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + 2500;
+      self._err(e);
+      return [];
+    });
+    return this.animPromise;
+  };
+  Avatar3DClient.prototype._applyPrivateMap = function () {
+    var self = this;
+    if (!this.clipMap) this.clipMap = {};
+    var wasPrivate = this.currentClip && this.currentClip.indexOf('private_') === 0;
+    if (this.loadedAvatar) this._rebuildClipMap();
+    if (!this.privateOn && wasPrivate) {
+      this.currentClip = '';
+      if (this.action) { try { this.action.stop(); } catch (e) {} }
+      this._play('stand', 0, 0.016);
+    }
+  };
+  Avatar3DClient.prototype._loadPrivate = function () {
+    var self = this;
+    if (this.privateClips.length) return Promise.resolve(this.privateClips);
+    if (this.privatePromise) return this.privatePromise;
+    var headers = this.options.authHeaders ? this.options.authHeaders() : {};
+    this.privatePromise = fetch('/api/avatar/3d/animations-private', { credentials: 'same-origin', headers: headers, cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      return new Promise(function (resolve, reject) {
+        self.loader.parse(buf, '', function (gltf) {
+          self.privateClips = gltf.animations || [];
+          self._applyPrivateMap();
+          resolve(self.privateClips);
+        }, reject);
+      });
+    }).catch(function (e) { self.privatePromise = null; self._err(e); return []; });
+    return this.privatePromise;
+  };
+  Avatar3DClient.prototype._prepareRetarget = function (avatar) {
+    var sk = { avatar: avatar, names: [], nameToIdx: {}, parentIdx: [], order: [], identical: true };
+    var bones = this.bones || {};
+    var sourceRot = SRC_REST.rot, sourcePos = SRC_REST.pos;
+    var name, bone;
+    for (name in bones) {
+      if (name.indexOf('b__') !== 0 || !sourceRot[name]) continue;
+      sk.nameToIdx[name] = sk.names.length;
+      sk.names.push(name);
+    }
+    var n = sk.names.length;
+    var srcRest = new Float32Array(n * 4), tgtRest = new Float32Array(n * 4);
+    var srcRestPos = new Float32Array(n * 3), tgtRestPos = new Float32Array(n * 3);
+    for (var i = 0; i < n; i++) {
+      name = sk.names[i];
+      var sr = sourceRot[name], tr = this.rest[name];
+      srcRest[i*4]=sr[0]; srcRest[i*4+1]=sr[1]; srcRest[i*4+2]=sr[2]; srcRest[i*4+3]=sr[3];
+      if (tr) {
+        tgtRest[i*4]=tr.x; tgtRest[i*4+1]=tr.y; tgtRest[i*4+2]=tr.z; tgtRest[i*4+3]=tr.w;
+        if (Math.abs(sr[0]-tr.x)>1e-4 || Math.abs(sr[1]-tr.y)>1e-4 || Math.abs(sr[2]-tr.z)>1e-4 || Math.abs(sr[3]-tr.w)>1e-4) sk.identical = false;
+      } else { tgtRest[i*4]=sr[0]; tgtRest[i*4+1]=sr[1]; tgtRest[i*4+2]=sr[2]; tgtRest[i*4+3]=sr[3]; sk.identical = false; }
+      var sp = sourcePos[name] || [0,0,0], tp = this.restPos[name];
+      srcRestPos[i*3]=sp[0]; srcRestPos[i*3+1]=sp[1]; srcRestPos[i*3+2]=sp[2];
+      if (tp) {
+        tgtRestPos[i*3]=tp.x; tgtRestPos[i*3+1]=tp.y; tgtRestPos[i*3+2]=tp.z;
+        if (Math.abs(sp[0]-tp.x)>1e-4 || Math.abs(sp[1]-tp.y)>1e-4 || Math.abs(sp[2]-tp.z)>1e-4) sk.identical = false;
+      } else { tgtRestPos[i*3]=sp[0]; tgtRestPos[i*3+1]=sp[1]; tgtRestPos[i*3+2]=sp[2]; sk.identical = false; }
+    }
+    // parent indices + topological order
+    sk.parentIdx = new Int32Array(n);
+    for (i = 0; i < n; i++) {
+      bone = bones[sk.names[i]];
+      var pname = bone && bone.parent && bone.parent.name;
+      sk.parentIdx[i] = (pname && sk.nameToIdx[pname] !== undefined) ? sk.nameToIdx[pname] : -1;
+    }
+    var visited = new Uint8Array(n), order = [];
+    function visit(idx) {
+      if (visited[idx]) return;
+      var pidx = sk.parentIdx[idx];
+      if (pidx >= 0) visit(pidx);
+      visited[idx] = 1; order.push(idx);
+    }
+    for (i = 0; i < n; i++) visit(i);
+    sk.order = order;
+    // world rest orientations (source + target) and inverses
+    sk.srcW0 = new Float32Array(n * 4); sk.tgtW0 = new Float32Array(n * 4); sk.invSrcW0 = new Float32Array(n * 4);
+    for (var oi = 0; oi < order.length; oi++) {
+      i = order[oi]; var pi = sk.parentIdx[i];
+      if (pi >= 0) {
+        qMulStore(sk.srcW0, pi*4, srcRest, i*4, sk.srcW0, i*4);
+        qMulStore(sk.tgtW0, pi*4, tgtRest, i*4, sk.tgtW0, i*4);
+      } else {
+        sk.srcW0[i*4]=srcRest[i*4]; sk.srcW0[i*4+1]=srcRest[i*4+1]; sk.srcW0[i*4+2]=srcRest[i*4+2]; sk.srcW0[i*4+3]=srcRest[i*4+3];
+        sk.tgtW0[i*4]=tgtRest[i*4]; sk.tgtW0[i*4+1]=tgtRest[i*4+1]; sk.tgtW0[i*4+2]=tgtRest[i*4+2]; sk.tgtW0[i*4+3]=tgtRest[i*4+3];
+      }
+      qInvCopy(sk.srcW0, i*4, sk.invSrcW0, i*4);
+    }
+    sk.srcRest = srcRest; sk.tgtRest = tgtRest; sk.srcRestPos = srcRestPos; sk.tgtRestPos = tgtRestPos;
+    this._retarget = sk;
+    this._retargetAvatar = avatar;
+    this._retargetClips = {};
+  };
+  Avatar3DClient.prototype._rebuildClipMap = function () {
+    if (!this._retarget) { this.clipMap = {}; return; }
+    var raw = {}, name;
+    for (name in this.rawBaseMap) raw[name] = this.rawBaseMap[name];
+    if (this.privateOn) this.privateClips.forEach(function (c) { raw[c.name] = c; });
+    var map = {};
+    for (name in raw) {
+      var cached = this._retargetClips[name];
+      if (!cached) {
+        try {
+          cached = this._retarget.identical ? raw[name] : this._retargetClip(raw[name]);
+        } catch (e) {
+          cached = raw[name];
+        }
+        cached = this._neutralizeRootClip(cached);
+        this._retargetClips[name] = cached;
+      }
+      map[name] = cached;
+    }
+    this.clipMap = map;
+  };
+  // Keep every animation centered on the pedestal/mat: baked root motion must not
+  // wander horizontally out of the scene or toward the camera. Vertical root motion
+  // stays in the clip and is combined with the per-frame ground alignment below.
+  Avatar3DClient.prototype._captureRootFrames = function () {
+    var T = root.THREE;
+    this._rootFrames = {};
+    if (!this.bones || !this.root) return;
+    this.root.updateMatrixWorld(true);
+    for (var i = 0; i < 2; i++) {
+      var name = i ? 'b__ROOT_bind__' : 'b__ROOT__';
+      var bone = this.bones[name];
+      if (!bone || !bone.parent) continue;
+      var pq = new T.Quaternion(), pp = new T.Vector3();
+      bone.parent.getWorldQuaternion(pq);
+      bone.parent.getWorldPosition(pp);
+      var rp = (this.restPos && this.restPos[name]) || bone.position;
+      var w = new T.Vector3(rp.x, rp.y, rp.z).applyQuaternion(pq).add(pp);
+      this._rootFrames[name] = {
+        pq: pq, ipq: new T.Quaternion(-pq.x, -pq.y, -pq.z, pq.w), pp: pp, w: w
+      };
+    }
+  };
+  Avatar3DClient.prototype._neutralizeRootClip = function (clip) {
+    if (!clip) return clip;
+    var T = root.THREE, tracks = clip.tracks || [], outTracks = null;
+    var v = new T.Vector3();
+    for (var i = 0; i < tracks.length; i++) {
+      var tr = tracks[i], name = tr.name || '';
+      if (name !== 'b__ROOT_bind__.position' && name !== 'b__ROOT__.position') continue;
+      var boneName = name.slice(0, -9);
+      var fr = this._rootFrames ? this._rootFrames[boneName] : null;
+      if (!fr || !tr.values) continue;
+      var n = tr.times ? tr.times.length : 0;
+      var vals = new Float32Array(tr.values), dirty = false;
+      for (var k = 0; k < n; k++) {
+        // Track values are local to the rotated root parent; lock the WORLD x/z
+        // (horizontal floor plane) while keeping the animated world height.
+        v.set(vals[k * 3], vals[k * 3 + 1], vals[k * 3 + 2]);
+        v.applyQuaternion(fr.pq).add(fr.pp);
+        var locked = (Math.abs(v.x - fr.w.x) > 1e-6 || Math.abs(v.z - fr.w.z) > 1e-6);
+        if (locked) {
+          dirty = true;
+          v.x = fr.w.x; v.z = fr.w.z;
+          v.sub(fr.pp).applyQuaternion(fr.ipq);
+          vals[k * 3] = v.x; vals[k * 3 + 1] = v.y; vals[k * 3 + 2] = v.z;
+        }
+      }
+      if (dirty) {
+        if (!outTracks) outTracks = tracks.slice();
+        outTracks[i] = new T.VectorKeyframeTrack(name, tr.times, vals);
+      }
+    }
+    if (!outTracks) return clip;
+    return new T.AnimationClip(clip.name, clip.duration, outTracks);
+  };
+  Avatar3DClient.prototype._retargetClip = function (rawClip) {
+    var T = root.THREE, sk = this._retarget, n = sk.names.length;
+    var rTracks = new Array(n), pTracks = new Array(n);
+    for (var ti = 0; ti < rawClip.tracks.length; ti++) {
+      var tr = rawClip.tracks[ti], tname = tr.name || '';
+      if (tname.slice(-11) === '.quaternion') {
+        var bidx = sk.nameToIdx[tname.slice(0, -11)];
+        if (bidx !== undefined) rTracks[bidx] = tr;
+      } else if (tname.slice(-9) === '.position') {
+        var pidx = sk.nameToIdx[tname.slice(0, -9)];
+        if (pidx !== undefined) pTracks[pidx] = tr;
+      }
+    }
+    var master = null;
+    for (var i = 0; i < n; i++) {
+      var t1 = rTracks[i], t2 = pTracks[i];
+      if (t1 && (!master || t1.times.length > master.length)) master = t1.times;
+      if (t2 && (!master || t2.times.length > master.length)) master = t2.times;
+    }
+    if (!master || !master.length) return rawClip;
+    var K = master.length, times = new Float32Array(K);
+    for (var k = 0; k < K; k++) times[k] = master[k];
+    var dur = rawClip.duration || (K > 1 ? times[K-1] : 1);
+    var rConst = new Uint8Array(n), pConst = new Uint8Array(n);
+    function isConst(tr, comps) {
+      if (!tr) return true;
+      var keys = tr.times.length; if (keys <= 1) return true;
+      var v = tr.values;
+      for (var kk = 1; kk < keys; kk++) for (var c = 0; c < comps; c++) if (Math.abs(v[kk*comps+c] - v[c]) > 2e-4) return false;
+      return true;
+    }
+    for (i = 0; i < n; i++) { if (rTracks[i]) rConst[i] = isConst(rTracks[i], 4) ? 1 : 0; if (pTracks[i]) pConst[i] = isConst(pTracks[i], 3) ? 1 : 0; }
+    var rCur = new Int32Array(n), pCur = new Int32Array(n);
+    var sq = new Float32Array(n*4), sp = new Float32Array(n*3), sw = new Float32Array(n*4), tw = new Float32Array(n*4);
+    var tqOut = new Float32Array(n * K * 4), tpOut = new Float32Array(n * K * 3);
+    var tmpQ = new Float32Array(4), tmpQ2 = new Float32Array(4), tmpV = new Float32Array(3), tmpV2 = new Float32Array(3);
+    function sampleQuat(idx, t, out, off) {
+      var tr = rTracks[idx];
+      if (!tr) { out[off]=sk.srcRest[idx*4]; out[off+1]=sk.srcRest[idx*4+1]; out[off+2]=sk.srcRest[idx*4+2]; out[off+3]=sk.srcRest[idx*4+3]; return; }
+      var vals = tr.values, nk = tr.times.length;
+      if (rConst[idx] || nk <= 1) { out[off]=vals[0]; out[off+1]=vals[1]; out[off+2]=vals[2]; out[off+3]=vals[3]; return; }
+      var tt = tr.times, ci = rCur[idx];
+      if (ci > nk-2) ci = nk-2;
+      while (ci < nk-2 && t > tt[ci+1] + 1e-6) ci++;
+      while (ci > 0 && t < tt[ci] - 1e-6) ci--;
+      rCur[idx] = ci;
+      if (t <= tt[0] + 1e-6) { out[off]=vals[0]; out[off+1]=vals[1]; out[off+2]=vals[2]; out[off+3]=vals[3]; return; }
+      if (t >= tt[nk-1] - 1e-6) { var e=(nk-1)*4; out[off]=vals[e]; out[off+1]=vals[e+1]; out[off+2]=vals[e+2]; out[off+3]=vals[e+3]; return; }
+      var t0=tt[ci], t1=tt[ci+1], a=(t-t0)/Math.max(1e-9,t1-t0), b=1-a;
+      qNormInto(vals[ci*4]*b+vals[(ci+1)*4]*a, vals[ci*4+1]*b+vals[(ci+1)*4+1]*a, vals[ci*4+2]*b+vals[(ci+1)*4+2]*a, vals[ci*4+3]*b+vals[(ci+1)*4+3]*a, out, off);
+    }
+    function samplePos(idx, t, out, off) {
+      var tr = pTracks[idx];
+      if (!tr) { out[off]=sk.srcRestPos[idx*3]; out[off+1]=sk.srcRestPos[idx*3+1]; out[off+2]=sk.srcRestPos[idx*3+2]; return; }
+      var vals = tr.values, nk = tr.times.length;
+      if (pConst[idx] || nk <= 1) { out[off]=vals[0]; out[off+1]=vals[1]; out[off+2]=vals[2]; return; }
+      var tt = tr.times, ci = pCur[idx];
+      if (ci > nk-2) ci = nk-2;
+      while (ci < nk-2 && t > tt[ci+1] + 1e-6) ci++;
+      while (ci > 0 && t < tt[ci] - 1e-6) ci--;
+      pCur[idx] = ci;
+      if (t <= tt[0] + 1e-6) { out[off]=vals[0]; out[off+1]=vals[1]; out[off+2]=vals[2]; return; }
+      if (t >= tt[nk-1] - 1e-6) { var e=(nk-1)*3; out[off]=vals[e]; out[off+1]=vals[e+1]; out[off+2]=vals[e+2]; return; }
+      var t0=tt[ci], t1=tt[ci+1], a=(t-t0)/Math.max(1e-9,t1-t0), b=1-a;
+      out[off]=vals[ci*3]*b+vals[(ci+1)*3]*a; out[off+1]=vals[ci*3+1]*b+vals[(ci+1)*3+1]*a; out[off+2]=vals[ci*3+2]*b+vals[(ci+1)*3+2]*a;
+    }
+    for (k = 0; k < K; k++) {
+      var t = times[k];
+      for (i = 0; i < n; i++) { sampleQuat(i, t, sq, i*4); if (pTracks[i]) samplePos(i, t, sp, i*3); }
+      for (var oi = 0; oi < sk.order.length; oi++) {
+        i = sk.order[oi]; var pi = sk.parentIdx[i];
+        if (pi >= 0) qMulStore(sw, pi*4, sq, i*4, sw, i*4); else { sw[i*4]=sq[i*4]; sw[i*4+1]=sq[i*4+1]; sw[i*4+2]=sq[i*4+2]; sw[i*4+3]=sq[i*4+3]; }
+        qMulStore(sw, i*4, sk.invSrcW0, i*4, tmpQ, 0);
+        qMulStore(tmpQ, 0, sk.tgtW0, i*4, tw, i*4);
+        if (pi >= 0) { qInvCopy(tw, pi*4, tmpQ2, 0); qMulStore(tmpQ2, 0, tw, i*4, tqOut, (i*K + k)*4); }
+        else { tqOut[(i*K+k)*4]=tw[i*4]; tqOut[(i*K+k)*4+1]=tw[i*4+1]; tqOut[(i*K+k)*4+2]=tw[i*4+2]; tqOut[(i*K+k)*4+3]=tw[i*4+3]; }
+        if (pTracks[i]) {
+          var dx = sp[i*3] - sk.srcRestPos[i*3], dy = sp[i*3+1] - sk.srcRestPos[i*3+1], dz = sp[i*3+2] - sk.srcRestPos[i*3+2];
+          if (pi >= 0) {
+            qRotVec(sw, pi*4, dx, dy, dz, tmpV, 0);
+            qInvCopy(tw, pi*4, tmpQ2, 0);
+            qRotVec(tmpQ2, 0, tmpV[0], tmpV[1], tmpV[2], tmpV2, 0);
+          } else { tmpV2[0]=dx; tmpV2[1]=dy; tmpV2[2]=dz; }
+          tpOut[(i*K+k)*3] = sk.tgtRestPos[i*3] + tmpV2[0];
+          tpOut[(i*K+k)*3+1] = sk.tgtRestPos[i*3+1] + tmpV2[1];
+          tpOut[(i*K+k)*3+2] = sk.tgtRestPos[i*3+2] + tmpV2[2];
+        }
+      }
+    }
+    var outTracks = [];
+    var eqTime = new Float32Array([0, Math.max(dur, 1/30)]);
+    for (i = 0; i < n; i++) {
+      var bname = sk.names[i];
+      if (rTracks[i]) {
+        if (rConst[i]) {
+          var qv = new Float32Array(8); var off0 = i*K*4;
+          qv[0]=tqOut[off0]; qv[1]=tqOut[off0+1]; qv[2]=tqOut[off0+2]; qv[3]=tqOut[off0+3];
+          qv[4]=qv[0]; qv[5]=qv[1]; qv[6]=qv[2]; qv[7]=qv[3];
+          outTracks.push(new T.QuaternionKeyframeTrack(bname + '.quaternion', eqTime, qv));
+        } else {
+          var rv = new Float32Array(K*4);
+          for (k = 0; k < K; k++) { var so=(i*K+k)*4; rv[k*4]=tqOut[so]; rv[k*4+1]=tqOut[so+1]; rv[k*4+2]=tqOut[so+2]; rv[k*4+3]=tqOut[so+3]; }
+          outTracks.push(new T.QuaternionKeyframeTrack(bname + '.quaternion', times, rv));
+        }
+      }
+      if (pTracks[i]) {
+        if (pConst[i]) {
+          var pv = new Float32Array(6); var po0 = i*K*3;
+          var x0=tpOut[po0], y0=tpOut[po0+1], z0=tpOut[po0+2];
+          if (Math.abs(x0-sk.tgtRestPos[i*3])<2e-4 && Math.abs(y0-sk.tgtRestPos[i*3+1])<2e-4 && Math.abs(z0-sk.tgtRestPos[i*3+2])<2e-4) continue;
+          pv[0]=x0; pv[1]=y0; pv[2]=z0; pv[3]=x0; pv[4]=y0; pv[5]=z0;
+          outTracks.push(new T.VectorKeyframeTrack(bname + '.position', eqTime, pv));
+        } else {
+          var pv2 = new Float32Array(K*3);
+          for (k = 0; k < K; k++) { var so2=(i*K+k)*3; pv2[k*3]=tpOut[so2]; pv2[k*3+1]=tpOut[so2+1]; pv2[k*3+2]=tpOut[so2+2]; }
+          outTracks.push(new T.VectorKeyframeTrack(bname + '.position', times, pv2));
+        }
+      }
+    }
+    return new T.AnimationClip(rawClip.name, dur, outTracks);
+  };
+  Avatar3DClient.prototype.timeline = function (timeline, start, duration) {
+    this.segments.push({ timeline: timeline, start: start, duration: duration });
+    if (this.segments.length > 64) this.segments.shift();
+  };
+  Avatar3DClient.prototype.clear = function () { this.segments = []; };
+  Avatar3DClient.prototype.setView = function (v) { this.view = v === 'portrait' ? 'portrait' : 'full'; this._frame(); };
+  Avatar3DClient.prototype.setActive = function (active) {
+    this.active = !!active;
+    if (this.active) { if (!this.raf) this._loop(); }
+    else { cancelAnimationFrame(this.raf); this.raf = 0; }
+    this._sync();
+  };
+  Avatar3DClient.prototype._inBathroomContext = function (pose) {
+    // In bathroom/shower scenes every avatar uses only its original base model.
+    var effect = this.sceneEffect || '';
+    return !!(pose && (pose.bathroom || pose.shower || pose.context === 'bathroom'))
+      || this.sceneName === 'bathroom' || !!this.showerOn
+      || ['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse'].indexOf(effect) >= 0;
+  };
+  Avatar3DClient.prototype._sync = function () {
+    if (this.broken || !this.active || !this.options.getPose) return;
+    var p = this.options.getPose();
+    var avatar = p.avatar, view = p.view || 'full';
+    var basisContext = this._inBathroomContext(p);
+    this.basisContext = basisContext;
+    var outfit = basisContext ? 'basis' : p.outfit;
+    if (!!p.private !== this.privateOn) {
+      this.privateOn = !!p.private;
+      if (this.privateOn) this._loadPrivate();
+      else {
+        this._applyPrivateMap(); this._trimCache();
+        if ((this.outfit === 'nude' || this.outfit === 'basis' || this.loadedOutfit === 'nude' || this.loadedOutfit === 'basis') && outfit !== 'nude' && outfit !== 'basis') {
+          // Never leave a protected model visible after private mode is turned off.
+          if (this.root) { this._disposeRoot(this.root); this.root = null; }
+          this.loadedAvatar = ''; this.loadedOutfit = '';
+        }
+      }
+    }
+    if (view !== this.view) this.setView(view);
+    if (!/^[a-z_]+$/.test(avatar || '') || !/^(alltag|sport|nude|privat|basis)$/.test(outfit || '')) return;
+    if ((outfit === 'nude' || outfit === 'basis') && !this.privateOn
+        && !(outfit === 'basis' && basisContext)) return;
+    if (avatar === this.avatar && outfit === this.outfit) {
+      if ((this.loadedAvatar !== avatar || this.loadedOutfit !== outfit) && !this._loadingNow) {
+        var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+        if (!this._retryAt || now >= this._retryAt) {
+          this._loadModel(avatar, outfit, this.loadedAvatar === avatar && avatar !== '');
+        }
+      }
+      return;
+    }
+    var sameAvatar = avatar === this.avatar && this.avatar !== '';
+    this.avatar = avatar; this.outfit = outfit;
+    this._loadModel(avatar, outfit, sameAvatar);
+  };
+  Avatar3DClient.prototype._cacheBuffer = function (url, buf) {
+    // A preload can finish after private mode was closed.
+    var outfit = urlOutfit(url);
+    if (!this.privateOn && (outfit === 'nude' || outfit === 'basis')) return;
+    this.modelCache[url] = buf;
+    if (this.modelCacheOrder.indexOf(url) < 0) this.modelCacheOrder.push(url);
+    while (this.modelCacheOrder.length > 4) {
+      var old = this.modelCacheOrder.shift();
+      if (old && old !== url) delete this.modelCache[old];
+    }
+  };
+  Avatar3DClient.prototype._trimCache = function () {
+    var keep = {};
+    this.modelCacheOrder.forEach(function (u) { var o = urlOutfit(u); if ((o !== 'nude' && o !== 'basis') || this.privateOn) keep[u] = true; }, this);
+    Object.keys(this.modelCache).forEach(function (u) {
+      var uo = urlOutfit(u);
+      if ((uo === 'nude' || uo === 'basis') && !this.privateOn) {
+        delete this.modelCache[u];
+        var i = this.modelCacheOrder.indexOf(u);
+        if (i >= 0) this.modelCacheOrder.splice(i, 1);
+      }
+    }, this);
+  };
+  Avatar3DClient.prototype._notifyLoading = function (loading, avatar) {
+    if (this.options && this.options.loading) {
+      try { this.options.loading(!!loading, avatar || this.avatar); } catch (e) {}
+    }
+  };
+  Avatar3DClient.prototype._loadModel = function (avatar, outfit, sameAvatar) {
+    var self = this, token = ++this.token;
+    var file = (outfit === 'privat' || outfit === 'nude') ? 'nude' : outfit;
+    var url = avatarModelUrl(avatar, file, (outfit === 'basis' && this.basisContext) ? 'bathroom' : '');
+    var headers = this.options.authHeaders ? this.options.authHeaders() : {};
+    this._loadingNow = true;
+    this._notifyLoading(true, avatar);
+    var animPromise = this._loadAnims();
+    var got = this.modelCache[url] ? Promise.resolve(this.modelCache[url]) : fetch(url, { credentials: 'same-origin', headers: headers, cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) { self._cacheBuffer(url, buf); return buf; });
+    got.then(function (buf) {
+      if (token !== self.token) return null;
+      return new Promise(function (resolve, reject) {
+        self.loader.parse(buf, '', function (gltf) { resolve(gltf); }, reject);
+      });
+    }).then(function (gltf) {
+      if (!gltf || token !== self.token) return null;
+      return animPromise.then(function () {
+        if (token !== self.token) return;
+        self._loadingNow = false;
+        self._retryCount = 0; self._retryAt = 0;
+        self._install(gltf, avatar, outfit, sameAvatar);
+        self._notifyLoading(false, avatar);
+        self._preloadOutfits(avatar);
+      });
+    }).catch(function (e) {
+      if (token !== self.token) return;
+      self._loadingNow = false;
+      self._retryCount++;
+      var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+      self._retryAt = now + Math.min(5000, 700 * Math.pow(1.8, Math.min(5, self._retryCount)));
+      self._err(e);
+      // Keep the selected avatar and its loading hint; the next _sync retries.
+      self._notifyLoading(true, avatar);
+    });
+  };
+  Avatar3DClient.prototype._preloadOutfits = function (avatar) {
+    var self = this;
+    if (this.basisContext) return;
+    var list = ['alltag', 'sport'];
+    if (this.privateOn) { list.push('nude'); list.push('basis'); }
+    var headers = this.options.authHeaders ? this.options.authHeaders() : {};
+    list.forEach(function (o) {
+      var url = avatarModelUrl(avatar, o);
+      if (self.modelCache[url]) return;
+      fetch(url, { credentials: 'same-origin', headers: headers, cache: 'no-store' }).then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+        .then(function (buf) { if (buf && !self.modelCache[url]) self._cacheBuffer(url, buf); }).catch(function () {});
+    });
+  };
+  Avatar3DClient.prototype._disposeRoot = function (obj) {
+    if (!obj) return;
+    this.scene.remove(obj);
+    obj.traverse(function (o) {
+      if (o.geometry && o.geometry.dispose) { try { o.geometry.dispose(); } catch (e) {} }
+      var mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      mats.forEach(function (m) {
+        if (!m) return;
+        Object.keys(m).forEach(function (k) {
+          var v = m[k];
+          if (v && v.isTexture && v.dispose) { try { v.dispose(); } catch (e) {} }
+        });
+        if (m.dispose) { try { m.dispose(); } catch (e) {} }
+      });
+    });
+  };
+  Avatar3DClient.prototype._groundY = function () {
+    if (this.virtualCylinder) return 0.0245;
+    if (this.showerOn) return 0.07;
+    switch (this.sceneName) {
+      case 'studio': return 0.02;
+      case 'living': case 'sofa': case 'bedroom': return 0.0055;
+      case 'bathroom': return 0.0155;
+      case 'fitness': return 0.021;
+      default: return 0.0005;
+    }
+  };
+  Avatar3DClient.prototype._prepareGround = function () {
+    var mesh = null, best = -1;
+    this.root.traverse(function (o) {
+      if (!o.isSkinnedMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.skinIndex) return;
+      var mat = Array.isArray(o.material) ? o.material[0] : o.material;
+      var count = o.geometry.attributes.position ? o.geometry.attributes.position.count : 0;
+      var score = (mat && mat.map ? 1e7 : 0) + count;
+      if (score > best) { best = score; mesh = o; }
+    });
+    this.bodyMesh = mesh;
+    this.groundIndices = null;
+    if (!mesh) return;
+    var pos = mesh.geometry.attributes.position, n = pos.count;
+    var stride = Math.max(1, Math.floor(n / 850));
+    var used = new Uint8Array(n), idx = [];
+    for (var i = 0; i < n; i += stride) { if (!used[i]) { used[i] = 1; idx.push(i); } }
+    // Full-resolution feet/lower legs plus a spread sample of the whole body so
+    // lying, kneeling and inverted poses rest on whichever part actually touches.
+    for (var j = 0; j < n; j++) {
+      if (pos.getY(j) < 0.24 && !used[j]) { used[j] = 1; idx.push(j); }
+    }
+    this.groundIndices = idx;
+    this._groundVec = new root.THREE.Vector3();
+  };
+  Avatar3DClient.prototype._requiredCameraDist = function (bounds, marginX, marginY) {
+    var T = root.THREE, cam = this.camera;
+    if (!cam) return 3.4;
+    var cy = this._camBaseY != null ? this._camBaseY : 0.96;
+    var floor = this._groundY();
+    var pad = 0.05;
+    var xMin = bounds.minX - pad, xMax = bounds.maxX + pad;
+    var yMin = floor - 0.015, yMax = Math.max(bounds.maxY + 0.07, this.showerOn ? 2.25 : 0);
+    var zMin = bounds.minZ - pad, zMax = bounds.maxZ + pad;
+    var v = this._camVec || (this._camVec = new T.Vector3());
+    var dist = 2.2;
+    for (var iter = 0; iter < 4; iter++) {
+      cam.fov = 32;
+      cam.position.set(0, cy + 0.06, dist);
+      cam.lookAt(0, cy, 0);
+      cam.updateMatrixWorld(true);
+      cam.updateProjectionMatrix();
+      var worst = 0;
+      for (var xi = 0; xi < 2; xi++) for (var yi = 0; yi < 2; yi++) for (var zi = 0; zi < 2; zi++) {
+        v.set(xi ? xMax : xMin, yi ? yMax : yMin, zi ? zMax : zMin).project(cam);
+        var req = Math.max(Math.abs(v.x) / marginX, Math.abs(v.y) / marginY);
+        if (req > worst) worst = req;
+      }
+      if (worst <= 1.0005) break;
+      dist *= worst * 1.005;
+    }
+    // Bounding-box corners are conservative for a human silhouette; this factor
+    // fills ~80% of the portrait canvas while keeping the measured body in frame.
+    return dist * 0.84;
+  };
+  Avatar3DClient.prototype._fitCamera = function (bounds) {
+    if (!this.camera || !bounds || this.view === 'portrait' || this.virtualCylinder) return;
+    var floor = this._groundY();
+    var minDist = this._camMinDist || 3.4;
+    var targetDist = Math.max(minDist, this._requiredCameraDist(bounds, 0.90, 0.88));
+    var cur = this._camDist || minDist;
+    // Zoom out immediately so limbs/feet never leave the frame, ease back in gently.
+    this._camDist = targetDist >= cur ? targetDist : cur + (targetDist - cur) * 0.10;
+    var cy = this._camBaseY != null ? this._camBaseY : 0.96;
+    this.camera.fov = 32;
+    this.camera.position.set(0, cy + 0.06, this._camDist);
+    this.camera.lookAt(0, cy, 0);
+    this.camera.updateMatrixWorld(true);
+  };
+  // Same shoulder-to-wrist reach as the Blender LOC_DIFF driver. Use
+  // world distances so retargeted clips and both rest orientations work.
+  Avatar3DClient.prototype._updateArmFlex = function () {
+    if (!this.armTargets || !this.armTargets.length) return;
+    var a = this._armA, b = this._armB, c = this._armC;
+    for (var i = 0; i < this.armTargets.length; i++) {
+      var t = this.armTargets[i];
+      a.setFromMatrixPosition(t.shoulder.matrixWorld);
+      b.setFromMatrixPosition(t.elbow.matrixWorld);
+      c.setFromMatrixPosition(t.wrist.matrixWorld);
+      var length = a.distanceTo(b) + b.distanceTo(c);
+      if (length > 1e-6) {
+        var reach = a.distanceTo(c) / length;
+        t.values[t.index] = Math.min(1, Math.max(0, (0.986 - reach) / 0.395));
+      }
+    }
+  };
+  function homePose(client, name) {
+    if (client.showerOn || !/^(living|sofa|bedroom)$/.test(client.sceneName)) return '';
+    if (/^(reclined|sleep)$/.test(name)) return 'lying';
+    if (/^(crossleg|rascgal_sit_(?:0[126]|1[0-8]))$/.test(name)) return 'folded';
+    if (/^(seated|arms_behind_head|(?:stormi|rascgal)_sit_\d+)$/.test(name)) return 'seat';
+    return 'floor';
+  }
+  Avatar3DClient.prototype._homeCamera = function (pose, bed, z, width, height) {
+    var cam = this.camera, lying = pose === 'lying', close = this.view === 'portrait';
+    var head = this.bones.b__Head__, aspect = cam.aspect;
+    var target = this._homeTarget || (this._homeTarget = new root.THREE.Vector3());
+    target.set(0, lying ? (bed ? .68 : .58) : height * .51, z);
+    if (close && head) head.getWorldPosition(target);
+    var angle = lying ? (bed ? .87 : .43) : (pose === 'floor' ? .09 : .21);
+    var yaw = lying && bed ? .28 : (this.sceneName === 'living' ? -.11 : .07);
+    var distance = close ? 1.15 : Math.max(lying ? 3 : height * 2.43,
+      (width + .18) * 2 / aspect, lying && bed ? 3.75 : pose === 'seat' ? 3.64 : 0);
+    if (close && lying) { angle = 1.36; yaw = bed ? 0 : Math.PI / 2; }
+    cam.fov = close ? 26 : 34;
+    cam.position.set(Math.sin(yaw) * Math.cos(angle), Math.sin(angle), Math.cos(yaw) * Math.cos(angle))
+      .multiplyScalar(distance).add(target);
+    cam.lookAt(target); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+  };
+  Avatar3DClient.prototype._groundPose = function () {
+    var body = this.bodyMesh;
+    if (!body || !body.skeleton || !this.groundIndices || !this.root) return;
+    var T = root.THREE, v = this._groundVec || (this._groundVec = new T.Vector3());
+    var pose = homePose(this, this.currentClip), bed = this.sceneName === 'bedroom';
+    var lying = pose === 'lying', seated = pose === 'seat', cylinder = this.virtualCylinder;
+    var group = pose && this.sceneGroups[this.sceneName], support = group && group.userData.support;
+    var scale = this.root.scale.x, seatMin = Infinity;
+    var across = !bed && /^rascgal_sit_0[126]$/.test(this.currentClip);
+    if (pose || this._homeActive) {
+      this.root.rotation.set(lying ? -Math.PI / 2 : 0, (lying && !bed) || across ? Math.PI / 2 : 0, 0, 'YXZ');
+      scale = cylinder && pose ? Math.min(this.cylH / 2.05, this.cylD / (pose === 'floor' ? 1.25 : bed ? 3.32 : 2.94)) : scale;
+      if (pose) this.root.scale.setScalar(scale);
+      this._homeActive = !!pose;
+    }
+    this.root.updateMatrixWorld(true);
+    this._updateArmFlex();
+    if (body.skeleton.update) body.skeleton.update();
+    var idx = this.groundIndices, minY = Infinity, minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity, maxY = -Infinity;
+    for (var i = 0; i < idx.length; i++) {
+      body.boneTransform(idx[i], v);
+      v.applyMatrix4(body.matrixWorld);
+      if (seated && v.y < seatMin) {
+        var restY = body.geometry.attributes.position.getY(idx[i]);
+        if (restY > .84 && restY < 1.10) seatMin = v.y;
+      }
+      if (v.y < minY) minY = v.y;
+      if (v.y > maxY) maxY = v.y;
+      if (v.x < minX) minX = v.x;
+      if (v.x > maxX) maxX = v.x;
+      if (v.z < minZ) minZ = v.z;
+      if (v.z > maxZ) maxZ = v.z;
+    }
+    if (!isFinite(minY)) return;
+    var floor = this._groundY();
+    if (this.showerOn) floor = 0.07;
+    var dy = floor - minY, dx = 0, dz = 0;
+    // Keep the pelvis over the pedestal/mat centre even if a source clip carries
+    // lateral pelvis/scene offsets; vertical pose motion stays untouched.
+    var pelvis = this.bones && this.bones['b__Pelvis__'];
+    if (pelvis) {
+      var pv = this._groundPelvis || (this._groundPelvis = new T.Vector3());
+      pelvis.getWorldPosition(pv);
+      dx = -pv.x; dz = -pv.z;
+    }
+    var focusZ = 0;
+    if (support) {
+      // Transform the furniture and its occupant together on the turntable.
+      var center = bed ? -1.50 : -1.13, edge = bed ? -.40 : -.68;
+      var base = bed ? .55 : .44, raised = lying || pose === 'folded';
+      var offset = cylinder ? -center : 0;
+      group.scale.setScalar(scale);
+      group.position.set(0, cylinder ? floor : 0, offset * scale);
+      if (group.userData.cylinder !== cylinder) {
+        group.userData.cylinder = cylinder;
+        group.children.forEach(function (obj) { obj.visible = !cylinder || obj === support; });
+      }
+      support.visible = !cylinder || pose !== 'floor';
+      var surface = base;
+      if (seated && isFinite(seatMin)) {
+        surface = Math.max(.31, Math.min(.60, (seatMin - minY) / scale + (cylinder ? 0 : floor)));
+      }
+      support.scale.y = surface / base;
+      var shade = group.userData.shade;
+      shade.visible = pose !== 'floor';
+      shade.scale.set(lying && !bed ? 2.5 : 1, lying && bed ? 3.2 : 1, 1);
+      shade.position.z = seated ? edge - .29 : center;
+      if (raised) {
+        dy = (cylinder ? floor : 0) + surface * scale - minY;
+        dx = -(minX + maxX) / 2;
+        focusZ = (center + offset) * scale;
+        dz = focusZ - (minZ + maxZ) / 2;
+      } else if (seated) {
+        dz += (edge - .31 + offset) * scale;
+        focusZ = (edge - .16 + offset) * scale;
+      } else if (!cylinder) {
+        focusZ = Math.max(0, edge + .10 - minZ - dz);
+        dz += focusZ;
+      }
+      if (group.userData.contact) {
+        group.userData.contact.visible = !raised && !cylinder;
+        group.userData.contact.position.z = seated ? edge + .19 : focusZ;
+      }
+    }
+    this.root.position.x += dx; this.root.position.y += dy; this.root.position.z += dz;
+    this.root.updateMatrixWorld(true);
+    if (support && !cylinder) {
+      this._homeCamera(pose, bed, focusZ, maxX - minX, maxY + dy);
+      return;
+    }
+    this._fitCamera({ minX: minX + dx, maxX: maxX + dx, minY: floor, maxY: maxY + dy, minZ: minZ + dz, maxZ: maxZ + dz });
+  };
+  Avatar3DClient.prototype._install = function (gltf, avatar, outfit, sameAvatar) {
+    var T = root.THREE, self = this;
+    var oldClip = (sameAvatar && this.loadedAvatar === avatar) ? this.currentClip : '';
+    var oldTime = (oldClip && this.action) ? this.action.time : 0;
+    if (this.root) { this._disposeRoot(this.root); this.root = null; }
+    this.bones = {}; this.rest = {}; this.restPos = {};
+    this.root = gltf.scene || gltf.scenes[0];
+    this.loadedAvatar = ''; this.loadedOutfit = outfit;
+    this.root.traverse(function (o) {
+      if (o.isMesh) {
+        o.frustumCulled = false;
+        var mats = Array.isArray(o.material) ? o.material : [o.material];
+        mats.forEach(function (m) {
+          if (!m) return;
+          m.side = T.FrontSide;
+          if (m.map) { m.transparent = false; m.alphaTest = 0.4; m.depthWrite = true; }
+          // Legacy Sims atlases carry a dark specular map; glTF maps it to a
+          // roughness texture whose near-zero values turn skin into mirror-gloss
+          // plastic under the studio lights. Use a matte, non-metallic response
+          // for the single skin/outfit material instead of the legacy map.
+          if (m.roughnessMap) m.roughnessMap = null;
+          if (m.metalnessMap) m.metalnessMap = null;
+          if (m.aoMap && !m.map) m.aoMap = null;
+          if (m.roughness !== undefined) m.roughness = 0.8;
+          if (m.metalness !== undefined) m.metalness = 0;
+          if (m.envMapIntensity !== undefined) m.envMapIntensity = 0.3;
+          if (m.specularIntensity !== undefined) m.specularIntensity = 0.3;
+          m.needsUpdate = true;
+        });
+      }
+      if (o.isBone || (o.name && o.name.indexOf('b__') === 0)) {
+        self.bones[o.name] = o;
+        self.rest[o.name] = o.quaternion.clone();
+        self.restPos[o.name] = o.position.clone();
+      }
+    });
+    this._restWorld = {};
+    var restWorld = function (name) {
+      if (self._restWorld[name]) return self._restWorld[name];
+      var q = self.rest[name];
+      if (!q) return null;
+      var out = q.clone();
+      var bone = self.bones[name];
+      var pname = bone && bone.parent ? bone.parent.name : '';
+      if (pname && self.rest[pname]) {
+        var pq = restWorld(pname);
+        if (pq) out.premultiply(pq);
+      }
+      self._restWorld[name] = out;
+      return out;
+    };
+    Object.keys(this.rest).forEach(restWorld);
+    this.armTargets = [];
+    this._armA = new T.Vector3(); this._armB = new T.Vector3(); this._armC = new T.Vector3();
+    this.root.traverse(function (o) {
+      if (!o.isSkinnedMesh || !o.morphTargetDictionary) return;
+      ['L', 'R'].forEach(function (side) {
+        var index = o.morphTargetDictionary['ArmFlex_' + side];
+        var prefix = 'b__' + side + '_';
+        var shoulder = self.bones[prefix + 'UpperArm__'];
+        var elbow = self.bones[prefix + 'Forearm__'];
+        var wrist = self.bones[prefix + 'Hand__'];
+        if (index != null && shoulder && elbow && wrist) {
+          self.armTargets.push({index:index, values:o.morphTargetInfluences,
+            shoulder:shoulder, elbow:elbow, wrist:wrist});
+        }
+      });
+    });
+    this.scene.add(this.root);
+    this._captureRootFrames();
+    // Skeleton retargeting: all seven avatars share bone names but some use different
+    // rest orientations/proportions; remap baked Jannik tracks to this avatar's rig.
+    var needPrep = !this._retarget || this._retarget.avatar !== avatar;
+    if (needPrep) this._prepareRetarget(avatar);
+    this._rebuildClipMap();
+    this.loadedAvatar = avatar;
+    this._prepareGround();
+    this._applyFit();
+    this.mixer = new T.AnimationMixer(this.root);
+    this.currentClip = ''; this.action = null; this.prevAction = null;
+    if (oldClip && this.clipMap[oldClip]) {
+      this._play(oldClip, oldTime, 0.016);
+      if (this.action && oldTime > 0) this.action.time = oldTime % Math.max(0.01, this.action.getClip().duration);
+    }
+    this._groundPose();
+    this._frame();
+    if (this.options.visible) this.options.visible(true);
+  };
+  Avatar3DClient.prototype._frame = function () {
+    if (!this.camera || !this.root) return;
+    var box = new root.THREE.Box3().setFromObject(this.root);
+    var h = Math.max(0.5, box.max.y - box.min.y), cy = (box.max.y + box.min.y) / 2;
+    if (this.showerOn) { h = Math.max(h, 2.25); cy = 1.12; }
+    var w = this.canvas ? this.canvas.width : 384, hh = this.canvas ? this.canvas.height : 512;
+    var aspect = Math.max(0.2, w / Math.max(1, hh));
+    this.camera.aspect = aspect; this.camera.updateProjectionMatrix();
+    if (this.view === 'portrait') {
+      var top = box.max.y - 0.02;
+      this.camera.fov = 24;
+      this.camera.position.set(0, top - 0.14, 0.95);
+      this.camera.lookAt(0, top - 0.14, 0);
+    } else {
+      this._camBaseY = this.showerOn ? 1.14 : 0.96;
+      var floor = this._groundY();
+      var stand = this.showerOn
+        ? { minX: -0.56, maxX: 0.56, minY: floor, maxY: 2.30, minZ: -0.56, maxZ: 0.56 }
+        : { minX: -0.34, maxX: 0.34, minY: floor, maxY: 1.93, minZ: -0.24, maxZ: 0.34 };
+      this._camMinDist = this._requiredCameraDist(stand, 0.90, 0.88);
+      this._camDist = this._camMinDist;
+      this.camera.fov = 32;
+      this.camera.position.set(0, this._camBaseY + 0.06, this._camDist);
+      this.camera.lookAt(0, this._camBaseY, 0);
+    }
+    this.camera.updateProjectionMatrix();
+    if (this.virtualCylinder) this._applyOrbit();
+  };
+  Avatar3DClient.prototype._play = function (name, time, dt) {
+    var T = root.THREE;
+    if (!this.mixer) return;
+    var pose = homePose(this, name);
+    var clip = this.clipMap[pose === 'lying' ? 'breath' : name] || this.clipMap['stand'] || this.anims && this.anims[0];
+    if (!clip) return;
+    if (name !== this.currentClip || pose !== this._playingPose) {
+      if ((pose || this._playingPose) && pose !== this._playingPose) {
+        this.mixer.stopAllAction();
+        this.prevAction = this.action = null;
+      }
+      this._playingPose = pose;
+      if (this.action) this.prevAction = this.action;
+      var act = this.mixer.clipAction(clip);
+      act.reset();
+      act.setLoop(T.LoopRepeat, Infinity);
+      act.enabled = true;
+      act.setEffectiveWeight(1);
+      if (this.prevAction && this.prevAction !== act) { act.crossFadeFrom(this.prevAction, 0.28, false); }
+      act.play();
+      this.action = act; this.currentClip = name;
+    }
+    if ((name.indexOf('ballet_') === 0 || name.indexOf('private_') === 0) && clip.duration > 0) {
+      this.action.time = (time || 0) % clip.duration;
+    }
+  };
+  Avatar3DClient.prototype._restAxisInParent = function (name, axis) {
+    var T = root.THREE, b = this.bones && this.bones[name];
+    var parentName = b && b.parent ? b.parent.name : '';
+    var pq = parentName && this._restWorld ? this._restWorld[parentName] : null;
+    var out = axis.clone();
+    if (pq) out.applyQuaternion(pq.clone().conjugate());
+    return out;
+  };
+  Avatar3DClient.prototype._restGlobalDeltaInParent = function (name, globalQ) {
+    var T = root.THREE, b = this.bones && this.bones[name];
+    var parentName = b && b.parent ? b.parent.name : '';
+    var pq = parentName && this._restWorld ? this._restWorld[parentName] : null;
+    if (!pq) return globalQ.clone();
+    return pq.clone().conjugate().multiply(globalQ).multiply(pq);
+  };
+  Avatar3DClient.prototype._resetFaceForMixer = function () {
+    var names = ['b__Jaw__', 'b__L_Eye__', 'b__R_Eye__', 'b__L_UpLid__', 'b__R_UpLid__', 'b__L_LoLid__', 'b__R_LoLid__',
+      'b__L_InBrow__', 'b__L_MidBrow__', 'b__L_OutBrow__', 'b__R_InBrow__', 'b__R_MidBrow__', 'b__R_OutBrow__',
+      'b__L_Mouth__', 'b__R_Mouth__', 'b__L_UpLip__', 'b__R_UpLip__', 'b__UpLip__', 'b__LoLip__', 'b__L_LoLip__', 'b__R_LoLip__',
+      'b__Head__', 'b__Neck__'];
+    for (var i = 0; i < names.length; i++) {
+      var n = names[i], bone = this.bones && this.bones[n], q = this.rest && this.rest[n];
+      if (bone && q) bone.quaternion.copy(q);
+    }
+  };
+  Avatar3DClient.prototype._applyFace = function (mouth, clock, dt) {
+    var T = root.THREE, b = this.bones, r = this.rest;
+    if (!b || !r) return;
+    var t = clock || 0;
+    var openAmt = Math.max(0, Math.min(1, ((mouth && mouth[0]) || 0) / 10));
+    var talking = !!(mouth && (Math.abs(mouth[0]) > 0.02 || Math.abs(mouth[1]) > 0.02 || Math.abs(mouth[2]) > 0.02));
+    var jaw = b['b__Jaw__'];
+    if (jaw && r['b__Jaw__'] && talking) {
+      var open = Math.max(0, Math.min(14, (mouth && mouth[0]) || 0)) / 14;
+      // Pure hinge around the anatomical lateral axis: never sideways. Applied
+      // additively on the mixer pose in parent space so clip motion stays intact.
+      var hinge = this._restAxisInParent('b__Jaw__', new T.Vector3(1, 0, 0));
+      jaw.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(hinge, -open * 0.25));
+    }
+    // Gaze: follow pointer slightly plus micro-saccades; additive on animated pose.
+    var px = (this.pointer && this.pointer.x) || 0, py = (this.pointer && this.pointer.y) || 0;
+    var gx = px * 0.075 + Math.sin(t * 0.37) * 0.035 + Math.sin(t * 1.27) * 0.012;
+    var gy = py * 0.05 + Math.sin(t * 0.29 + 1.1) * 0.022;
+    ['b__L_Eye__', 'b__R_Eye__'].forEach(function (n) {
+      if (b[n] && r[n]) {
+        var ex = this._restAxisInParent(n, new T.Vector3(1, 0, 0));
+        var ey = this._restAxisInParent(n, new T.Vector3(0, 0, 1));
+        var dq = new T.Quaternion().setFromAxisAngle(ey, gx).multiply(new T.Quaternion().setFromAxisAngle(ex, gy));
+        b[n].quaternion.premultiply(dq);
+      }
+    }, this);
+    // Brows lift with speech and soften on calm/sweet.
+    var browAmt = 0.035 + openAmt * 0.11;
+    ['b__L_InBrow__', 'b__L_MidBrow__', 'b__L_OutBrow__', 'b__R_InBrow__', 'b__R_MidBrow__', 'b__R_OutBrow__'].forEach(function (n) {
+      if (b[n] && r[n]) b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), -browAmt));
+    });
+    var w = (mouth && mouth[1]) || 0, rd = (mouth && mouth[2]) || 0;
+    if (talking) {
+      ['b__L_Mouth__', 'b__R_Mouth__'].forEach(function (n, i) {
+        if (b[n] && r[n]) {
+          var sign = i === 0 ? 1 : -1;
+          b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), sign * (w * 0.11 - rd * 0.075)));
+        }
+      });
+      ['b__L_UpLip__', 'b__R_UpLip__'].forEach(function (n) {
+        if (b[n] && r[n]) b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), openAmt * (0.035 + rd * 0.03)));
+      });
+      ['b__L_LoLip__', 'b__R_LoLip__'].forEach(function (n) {
+        if (b[n] && r[n]) b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), -openAmt * (0.03 + w * 0.025)));
+      });
+    }
+    // Natural irregular blink schedule (2.2–5.4 s, occasional double blink).
+    var step = (typeof dt === 'number' && dt > 0) ? dt : 0.016;
+    this._blinkT += step;
+    if (this._blinkT >= this._blinkNext) {
+      this._blinkT = 0;
+      this._blinkNext = this._doubleBlink ? 5.7 : (2.2 + Math.random() * 3.2);
+      this._doubleBlink = !this._doubleBlink;
+    }
+    var bp = this._blinkT / 0.16;
+    var blink = bp < 1 ? Math.sin(Math.PI * Math.min(1, bp)) : 0;
+    if (this._doubleBlink && bp >= 1.05 && bp < 1.75) blink = Math.sin(Math.PI * Math.min(1, (bp - 1.05) / 0.7));
+    var bl = this.currentClip === 'sleep' && homePose(this, 'sleep') ? 1 : Math.max(0, Math.min(1, blink));
+    ['b__L_UpLid__', 'b__R_UpLid__'].forEach(function (n) {
+      if (b[n] && r[n]) b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), bl * 0.38));
+    });
+    ['b__L_LoLid__', 'b__R_LoLid__'].forEach(function (n) {
+      if (b[n] && r[n]) b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), -bl * 0.09));
+    });
+    // Subtle head/neck follow + breathing nod, additive on the current animation.
+    var headYaw = px * 0.12 + Math.sin(t * 0.31) * 0.018;
+    var headPitch = -py * 0.075 + Math.sin(t * 0.24) * 0.012 + openAmt * 0.01;
+    var headRoll = Math.sin(t * 0.17) * 0.015;
+    var hq = new T.Quaternion().setFromEuler(new T.Euler(headPitch, headYaw, headRoll, 'YXZ'));
+    if (b['b__Head__'] && r['b__Head__']) {
+      b['b__Head__'].quaternion.premultiply(this._restGlobalDeltaInParent('b__Head__', hq));
+    }
+    if (b['b__Neck__'] && r['b__Neck__']) {
+      var nq = new T.Quaternion().setFromEuler(new T.Euler(headPitch * 0.34, headYaw * 0.34, headRoll * 0.34, 'YXZ'));
+      b['b__Neck__'].quaternion.premultiply(this._restGlobalDeltaInParent('b__Neck__', nq));
+    }
+  };
+  Avatar3DClient.prototype._loop = function () {
+    var self = this;
+    function tick() {
+      if (!self.active) { self.raf = 0; return; }
+      self.raf = requestAnimationFrame(tick);
+      self._sync();
+      if (!self.renderer || !self.root) return;
+      var now = self.options.clock ? self.options.clock() : performance.now() / 1000;
+      if (self.epoch === undefined) self.epoch = now;
+      if (!self.anims && !self.animPromise) {
+        var animNow = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+        if (!self._animsRetryAt || animNow >= self._animsRetryAt) {
+          self._animsRetryAt = animNow + 2500;
+          self._loadAnims().then(function () {
+            if (self.anims && self.loadedAvatar) {
+              self._rebuildClipMap();
+              if (!self.currentClip) self._play('stand', 0, 0.016);
+            }
+          });
+        }
+      }
+      var state = self.options.state ? self.options.state() : { phase: 'idle', recording: false };
+      var playing = self.segments.some(function (s) { return now >= s.start && now < s.start + s.duration; });
+      var phase = playing ? 'speaking' : (state.phase === 'speaking' ? 'thinking' : state.phase);
+      var mouth = root.JannikMouthAt ? root.JannikMouthAt(self.segments, now) : [0, 0, 0];
+      var frame = self.director.frame(now - self.epoch, phase, mouth, state.recording);
+      var dt = self.lastT ? Math.min(0.1, Math.max(0.001, now - self.lastT)) : 0.016;
+      self.lastT = now;
+      var motion = frame.clip;
+      if (self.sceneName === 'sofa' && !self.showerOn && !self.director.action &&
+          /^(stand|weight_shift|relaxed|talk|listen|think)$/.test(motion)) motion = 'seated';
+      self._play(motion, frame.time, dt);
+      if (self.mixer) { self._resetFaceForMixer(); self.mixer.update(dt); }
+      self._applyFace(mouth, now - self.epoch, dt);
+      self._groundPose();
+      if (self.showerOn) self._showerStep(dt);
+      self._sceneStep(dt);
+      if (self.virtualCylinder) self._applyOrbit();
+      self._autoStep(now - self.epoch, phase);
+      self.renderer.render(self.scene, self.camera);
+      self.frames++;
+      if (!self.fpsSince) self.fpsSince = performance.now();
+      var elapsedFps = performance.now() - self.fpsSince;
+      if (elapsedFps >= 1000) {
+        self.fps = Math.round(self.frames * 1000 / elapsedFps);
+        if (self.canvas) self.canvas.dataset.fps = String(self.fps);
+        if (self.fpsEl) { self.fpsEl.hidden = false; self.fpsEl.textContent = self.fps + ' FPS'; }
+        self.frames = 0; self.fpsSince = performance.now();
+        self._adaptQuality(now);
+      }
+    }
+    this.raf = requestAnimationFrame(tick);
+  };
+  Avatar3DClient.prototype._adaptQuality = function (now) {
+    if (!this.renderer || !this.fps) return;
+    if (now - this._qualityChecked < 3) return;
+    this._qualityChecked = now;
+    var base = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
+    if (this.fps < 25 && this._pixelRatio > 0.85) {
+      this._pixelRatio = Math.max(0.85, this._pixelRatio - 0.15);
+      this.renderer.setPixelRatio(this._pixelRatio);
+    } else if (this.fps > 48 && this._pixelRatio < Math.min(base, 1.5)) {
+      this._pixelRatio = Math.min(Math.min(base, 1.5), this._pixelRatio + 0.1);
+      this.renderer.setPixelRatio(this._pixelRatio);
+    }
+  };
+
+  Avatar3DClient.prototype._buildShower = function () {
+    var T = root.THREE, g = new T.Group(); g.visible = false;
+    var glassMat = new T.MeshPhysicalMaterial({ color: 0xcfeaff, transparent: true, opacity: .13, roughness: .03, metalness: 0, clearcoat: 1, clearcoatRoughness: .05, side: T.DoubleSide, depthWrite: false });
+    var glass = new T.Mesh(new T.CylinderGeometry(.60, .60, 2.2, 48, 1, true), glassMat);
+    glass.position.y = 1.10; g.add(glass);
+    var chrome = new T.MeshStandardMaterial({ color: 0xcbd5dc, metalness: .92, roughness: .2 });
+    var tray = new T.Mesh(new T.CylinderGeometry(.64, .66, .07, 48), new T.MeshStandardMaterial({ color: 0x20272e, roughness: .32, metalness: .15 }));
+    tray.position.y = .035; g.add(tray);
+    [0.06, 2.17].forEach(function (y) { var ring = new T.Mesh(new T.TorusGeometry(.605, .016, 8, 48), chrome); ring.rotation.x = Math.PI / 2; ring.position.y = y; g.add(ring); });
+    var pipe = new T.Mesh(new T.CylinderGeometry(.017, .017, .85, 12), chrome); pipe.position.set(0, 1.98, -.26); g.add(pipe);
+    var head = new T.Mesh(new T.CylinderGeometry(.115, .14, .045, 24), chrome); head.position.set(0, 1.55, -.20); head.rotation.x = .32; g.add(head);
+    // Two water layers: fine falling droplets and faster streaks
+    function makeWater(count, size, opacity, speed, radius) {
+      var geo = new T.BufferGeometry(); var pos = new Float32Array(count * 3);
+      for (var i = 0; i < count; i++) {
+        var a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * radius;
+        pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = Math.random() * 1.55; pos[i * 3 + 2] = Math.sin(a) * r * .85 - .16;
+      }
+      geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+      var pts = new T.Points(geo, new T.PointsMaterial({ color: 0xf2fbff, size: size, transparent: true, opacity: opacity, depthWrite: false, sizeAttenuation: true, blending: T.AdditiveBlending }));
+      pts.userData.speed = speed; g.add(pts); return pts;
+    }
+    var waterFine = makeWater(900, .055, .76, 1.85, .28);
+    var waterStreaks = makeWater(240, .086, .62, 2.7, .23);
+    var sprayMat = new T.MeshBasicMaterial({ color: 0xbfe9ff, transparent: true, opacity: .095, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending });
+    var sprayOuter = new T.Mesh(new T.CylinderGeometry(.05, .25, 1.48, 20, 1, true), sprayMat); sprayOuter.position.set(0, .82, -.16); g.add(sprayOuter);
+    var sprayMat2 = new T.MeshBasicMaterial({ color: 0xe6f8ff, transparent: true, opacity: .125, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending });
+    var sprayInner = new T.Mesh(new T.CylinderGeometry(.025, .14, 1.48, 16, 1, true), sprayMat2); sprayInner.position.set(0, .82, -.16); g.add(sprayInner);
+    // Steam sprites
+    var c = document.createElement('canvas'); c.width = c.height = 64; var cx = c.getContext('2d'); var gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,.5)'); gr.addColorStop(.55, 'rgba(255,255,255,.16)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
+    var stex = new T.CanvasTexture(c); var S = 96, spos = new Float32Array(S * 3);
+    for (var j = 0; j < S; j++) { spos[j * 3] = (Math.random() - .5) * 1.05; spos[j * 3 + 1] = Math.random() * 1.95; spos[j * 3 + 2] = (Math.random() - .5) * .8 - .08; }
+    var sgeo = new T.BufferGeometry(); sgeo.setAttribute('position', new T.BufferAttribute(spos, 3));
+    var steam = new T.Points(sgeo, new T.PointsMaterial({ map: stex, color: 0xffffff, size: .50, transparent: true, opacity: .17, depthWrite: false }));
+    g.add(steam);
+    var light = new T.PointLight(0x9fd6ff, .9, 3.6); light.position.set(0, 2.05, 0); g.add(light);
+    this.showerGroup = g; this.showerWater = [waterFine, waterStreaks]; this.showerSteam = steam; this.showerLight = light;
+    this.showerSprays = [sprayOuter, sprayInner];
+    this.showerOn = false; this.showerMode = ''; this.showerT = 0;
+    this.scene.add(g);
+  };
+  Avatar3DClient.prototype.startShower = function (mode) {
+    if (!this.showerGroup) return;
+    mode = mode || 'run';
+    this.showerOn = true; this.showerMode = mode; this.showerGroup.visible = true; this.showerT = 0;
+    this.sceneEffect = mode;
+    this._startShowerSound();
+    this._groundPose();
+    this._frame();
+    if (this.root) this.root.traverse(function (o) {
+      if (o.isMesh && o.material) {
+        if (o.material.roughness != null && o.userData.origR === undefined) o.userData.origR = o.material.roughness;
+        o.material.roughness = Math.max(.14, (o.userData.origR == null ? .5 : o.userData.origR) * .55);
+        if (o.material.color && o.userData.origC === undefined) o.userData.origC = o.material.color.getHex();
+      }
+    });
+  };
+  Avatar3DClient.prototype.setShowerMode = function (m) { this.showerMode = m || 'run'; this.showerT = 0; };
+  Avatar3DClient.prototype.stopShower = function () {
+    this.showerOn = false; this.showerMode = '';
+    if (['run', 'hair', 'soap', 'rinse'].indexOf(this.sceneEffect) >= 0) this.sceneEffect = '';
+    if (this.showerGroup) this.showerGroup.visible = false; this._stopShowerSound();
+    this._groundPose();
+    this._frame();
+    if (this.root) this.root.traverse(function (o) { if (o.isMesh && o.material && o.userData.origR !== undefined) { o.material.roughness = o.userData.origR; } });
+    ['b__L_UpperArm__', 'b__R_UpperArm__', 'b__L_Forearm__', 'b__R_Forearm__', 'b__Head__', 'b__L_Hand__', 'b__R_Hand__'].forEach(function (n) {
+      if (this.bones && this.bones[n] && this.rest[n]) this.bones[n].quaternion.copy(this.rest[n]);
+    }, this);
+  };
+  Avatar3DClient.prototype._startShowerSound = function () {
+    try {
+      if (this._showerAudio) return;
+      var AC = root.AudioContext || root.webkitAudioContext; if (!AC) return;
+      var ctx = new AC(); var len = ctx.sampleRate * 2; var buf = ctx.createBuffer(1, len, ctx.sampleRate); var d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * .32;
+      var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      var flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 2300; flt.Q.value = .55;
+      var flt2 = ctx.createBiquadFilter(); flt2.type = 'lowpass'; flt2.frequency.value = 5200;
+      var g = ctx.createGain(); g.gain.value = .038;
+      src.connect(flt); flt.connect(flt2); flt2.connect(g); g.connect(ctx.destination); src.start();
+      this._showerAudio = { ctx: ctx, src: src, gain: g };
+    } catch (e) {}
+  };
+  Avatar3DClient.prototype._stopShowerSound = function () {
+    try { if (this._showerAudio) { this._showerAudio.src.stop(); this._showerAudio.ctx.close(); } } catch (e) {}
+    this._showerAudio = null;
+  };
+  Avatar3DClient.prototype._showerStep = function (dt) {
+    var T = root.THREE; this.showerT += dt;
+    var self = this;
+    if (this.showerWater) {
+      this.showerWater.forEach(function (pts, idx) {
+        if (!pts || pts.visible === false) return;
+        var arr = pts.geometry.attributes.position.array; var speed = pts.userData.speed || (idx ? 2.6 : 1.8);
+        for (var i = 1; i < arr.length; i += 3) {
+          arr[i] -= dt * speed;
+          if (arr[i] < 0.06) { arr[i] = 1.54 + Math.random() * .08; arr[i - 1] += (Math.random() - .5) * .012; }
+        }
+        pts.geometry.attributes.position.needsUpdate = true;
+      });
+    }
+    if (this.showerSteam) {
+      var sa = this.showerSteam.geometry.attributes.position.array;
+      for (var j = 1; j < sa.length; j += 3) { sa[j] += dt * .11; if (sa[j] > 2.15) sa[j] = .05; sa[j - 1] += Math.sin((this.showerT + sa[j]) * .7) * dt * .015; }
+      this.showerSteam.geometry.attributes.position.needsUpdate = true;
+    }
+    if (this.showerLight) this.showerLight.intensity = (.84 + Math.sin(this.showerT * 1.2) * .06) * (this.cylLight || 1);
+    if (this.showerSprays) this.showerSprays.forEach(function (sp, i) { sp.material.opacity = (i ? .125 : .095) * (.9 + Math.sin(this.showerT * 2.2 + i) * .1); }, this);
+    var b = this.bones, r = this.rest; if (!b) return;
+    var t = this.showerT, mode = this.showerMode;
+    function add(name, x, y, z) {
+      if (b[name] && r[name]) b[name].quaternion.copy(r[name]).multiply(new T.Quaternion().setFromEuler(new T.Euler(x, y, z)));
+    }
+    if (mode === 'hair') {
+      add('b__Head__', 0.07 + 0.04 * Math.sin(t * .7), 0.07 * Math.sin(t * .55), 0.03 * Math.sin(t * .4));
+      add('b__Neck__', 0.03 + 0.015 * Math.sin(t * .7), 0.025 * Math.sin(t * .55), 0);
+    } else if (mode === 'soap') {
+      add('b__Head__', .04 + .015 * Math.sin(t * .5), .09 * Math.sin(t * .4), .02 * Math.sin(t * .3));
+      add('b__Neck__', .02, .03 * Math.sin(t * .4), 0);
+    } else if (mode === 'rinse') {
+      add('b__Head__', -.04, .20 * Math.sin(t * .65), .07 * Math.sin(t * .45));
+      add('b__Neck__', -.02, .06 * Math.sin(t * .65), .02 * Math.sin(t * .45));
+    } else {
+      add('b__Head__', .03 + .02 * Math.sin(t * .45), .07 * Math.sin(t * .35), .015 * Math.sin(t * .25));
+      add('b__Neck__', .01, .02 * Math.sin(t * .35), 0);
+    }  };
+
+  Avatar3DClient.prototype._buildScenes = function () {
+    var T = root.THREE;
+    this.sceneGroups = {};
+    var self = this;
+    function addGroup(name, build) {
+      var g = new T.Group(); g.visible = false; build(g); g.userData.baseScale = 1; self.scene.add(g); self.sceneGroups[name] = g;
+    }
+    function mat(color, opts) { return new T.MeshStandardMaterial(Object.assign({ color: new T.Color(color).convertSRGBToLinear(), roughness: .72, metalness: .02 }, opts || {})); }
+    function texMat(file, rx, ry, fallback, opts) {
+      var m = mat(fallback || 0x808890, opts);
+      try {
+        var url = '/static/avatar3d/scenes/' + file;
+        new T.TextureLoader().load(url, function (t) {
+          t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx || 1, ry || 1);
+          if (T.sRGBEncoding !== undefined) t.encoding = T.sRGBEncoding;
+          t.anisotropy = 4;
+          m.map = t; m.color.setHex(0xffffff); m.needsUpdate = true;
+        });
+      } catch (e) {}
+      return m;
+    }
+    function canvasTex(w, h, draw) {
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      draw(c.getContext('2d'), w, h);
+      var t = new T.CanvasTexture(c);
+      if (T.sRGBEncoding !== undefined) t.encoding = T.sRGBEncoding;
+      return t;
+    }
+    function box(g, w, h, d, x, y, z, color, opts) {
+      var m = new T.Mesh(new T.BoxGeometry(w, h, d), color && color.isMaterial ? color : mat(color, opts)); m.position.set(x, y, z); g.add(m); return m;
+    }
+    function ball(g, r, x, y, z, color, opts, sx, sy, sz) {
+      var m = new T.Mesh(new T.SphereGeometry(r, 16, 12), mat(color, opts)); m.position.set(x, y, z);
+      if (sx != null) m.scale.set(sx, sy, sz); g.add(m); return m;
+    }
+    function cyl(g, rt, rb, h, x, y, z, color, opts, seg) {
+      var m = new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg || 20), color && color.isMaterial ? color : mat(color, opts)); m.position.set(x, y, z); g.add(m); return m;
+    }
+    function cylBetween(g, ax, ay, az, bx, by, bz, r, color, opts, seg) {
+      var A = new T.Vector3(ax, ay, az), B = new T.Vector3(bx, by, bz), d = new T.Vector3().subVectors(B, A);
+      var len = d.length(); if (len < 1e-5) len = 0.001;
+      var m = new T.Mesh(new T.CylinderGeometry(r, r, len, seg || 10), color && color.isMaterial ? color : mat(color, opts));
+      m.position.copy(A).add(B).multiplyScalar(.5);
+      m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize());
+      g.add(m); return m;
+    }
+    function floor(g, radius, color) {
+      var m = new T.Mesh(new T.CylinderGeometry(radius, radius, .025, 48), mat(color, { roughness: .86 }));
+      m.position.y = -.012; g.add(m); return m;
+    }
+    function floorTextured(g, radius, file, rx, ry, fallback, opts) {
+      var m = new T.Mesh(new T.CylinderGeometry(radius, radius, .025, 48), texMat(file, rx, ry, fallback, opts));
+      m.position.y = -.012; g.add(m); return m;
+    }
+    function shadow(g, x, z, rx, rz, opacity) {
+      var c = document.createElement('canvas'); c.width = c.height = 64; var cx = c.getContext('2d');
+      var gr = cx.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,.42)'); gr.addColorStop(.6, 'rgba(0,0,0,.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
+      var m = new T.Mesh(new T.PlaneGeometry(rx * 2, rz * 2), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, opacity: opacity == null ? .8 : opacity, depthWrite: false }));
+      m.rotation.x = -Math.PI / 2; m.position.set(x, .003, z); g.add(m); return m;
+    }
+    function rug(g, w, d, color) { box(g, w, .015, d, 0, .008, .03, color, { roughness: .95 }); }
+    function plant(g, x, z) {
+      cyl(g, .085, .065, .16, x, .08, z, 0x3b3632, { roughness: .65 });
+      for (var i = 0; i < 5; i++) {
+        var a = i * 1.26; var leaf = ball(g, .09, x + Math.cos(a) * .07, .27 + (i % 2) * .06, z + Math.sin(a) * .07, 0x38664c, { roughness: .8 }, .55, 1.25, .35);
+        leaf.rotation.z = Math.cos(a) * .5; leaf.rotation.x = Math.sin(a) * .45;
+      }
+    }
+    function radialSprite(size, inner, mid, outer) {
+      var c = document.createElement('canvas'); c.width = c.height = size; var cx = c.getContext('2d');
+      var gr = cx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+      gr.addColorStop(0, inner); gr.addColorStop(.55, mid); gr.addColorStop(1, outer);
+      cx.fillStyle = gr; cx.fillRect(0, 0, size, size);
+      return new T.CanvasTexture(c);
+    }
+    addGroup('studio', function (g) {
+      var pedestal = cyl(g, .55, .60, .06, 0, -.01, 0, 0x222932, { roughness: .28, metalness: .35 }, 48);
+      var ring = new T.Mesh(new T.TorusGeometry(.555, .012, 8, 48), new T.MeshStandardMaterial({ color: 0x8ecbff, emissive: 0x2b73b8, emissiveIntensity: .7 })); ring.rotation.x = Math.PI / 2; ring.position.y = .022; g.add(ring);
+      shadow(g, 0, 0, .5, .5, .7);
+    });
+    // One dusk panorama shared by all rooms. Bake the skyline, lit windows
+    // and walnut slats once instead of rendering hundreds of small meshes.
+    var panorama, weave, halo;
+    function penthouse(g, bed) {
+      if (!panorama) {
+        var c = document.createElement('canvas'); c.width = 1536; c.height = 512;
+        var ctx = c.getContext('2d'), sky = ctx.createLinearGradient(0, 0, 0, 400);
+        sky.addColorStop(0, '#253958'); sky.addColorStop(.58, '#7887a5');
+        sky.addColorStop(.87, '#e3a58a'); sky.addColorStop(1, '#fcc18a');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, c.width, c.height);
+        var seed = 79;
+        function rand() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
+        ['#776679', '#434458', '#222b3a'].forEach(function (tone, layer) {
+          for (var x = 0; x < c.width;) {
+            var w = 16 + Math.floor(rand() * 52), y = 355 + layer * 31 - Math.floor(rand() * 116);
+            ctx.fillStyle = tone; ctx.fillRect(x, y, w, 512 - y);
+            ctx.fillRect(x + 4, y - 6, w / 2, 8);
+            for (var j = y + 6; j < 512; j += 8) {
+              for (var i = x + 3; i < x + w - 4; i += 7) {
+                ctx.fillStyle = rand() < .18 ? '#ffd59f' : 'rgba(0,0,20,.17)';
+                ctx.fillRect(i, j, 4, 3);
+              }
+            }
+            x += w;
+          }
+        });
+        for (var p = 0; p < c.width; p += 192) {
+          ctx.fillStyle = '#1c2026'; ctx.fillRect(p, 0, 7, 512);
+          ctx.fillStyle = '#ab8670'; ctx.fillRect(p, 0, 1, 512);
+        }
+        for (var s = 0; s < 232; s += 8) {
+          [s, c.width - s - 8].forEach(function (left) {
+            ctx.fillStyle = '#291d1a'; ctx.fillRect(left, 0, 8, 512);
+            ctx.fillStyle = '#73503a'; ctx.fillRect(left, 0, 6, 512);
+            ctx.fillStyle = '#ae805b'; ctx.fillRect(left, 0, 1, 512);
+          });
+        }
+        var texture = new T.CanvasTexture(c); texture.encoding = T.sRGBEncoding;
+        panorama = new T.MeshBasicMaterial({ map: texture, toneMapped: false });
+
+        var cloth = document.createElement('canvas'); cloth.width = cloth.height = 128;
+        var loom = cloth.getContext('2d');
+        loom.fillStyle = '#fff'; loom.fillRect(0, 0, 128, 128);
+        for (var row = 0; row < 128; row += 2) {
+          loom.fillStyle = 'rgba(0,0,0,' + (.02 + rand() * .12) + ')';
+          loom.fillRect(row, 0, 1, 128); loom.fillRect(0, row, 128, 1);
+          for (var col = row % 4; col < 128; col += 4) loom.fillRect(col, row, 2, 1);
+        }
+        weave = new T.CanvasTexture(cloth); weave.wrapS = weave.wrapT = T.RepeatWrapping;
+        var bloom = document.createElement('canvas'); bloom.width = bloom.height = 128;
+        var brush = bloom.getContext('2d'), aura = brush.createRadialGradient(64, 64, 0, 64, 64, 64);
+        aura.addColorStop(0, 'rgba(255,154,65,.82)');
+        aura.addColorStop(.33, 'rgba(255,154,65,.31)');
+        aura.addColorStop(1, 'rgba(255,154,65,0)');
+        brush.fillStyle = aura; brush.fillRect(0, 0, 128, 128);
+        halo = new T.SpriteMaterial({ map: new T.CanvasTexture(bloom), transparent: true, opacity: .53, blending: T.AdditiveBlending, depthWrite: false });
+      }
+      var wall = new T.Mesh(new T.PlaneGeometry(10.8, 3.6), panorama);
+      wall.position.set(0, 1.8, -3.1); g.add(wall);
+      var glow = { emissive: 0xff9a41, emissiveIntensity: .85 };
+      box(g, 11, .04, 8, 0, -.02, .87, 0x70503e);
+      box(g, 10.8, .15, .16, 0, .075, -3, 0x302724);
+      box(g, 10.8, .014, .02, 0, .15, -2.94, 0xffdb94, glow);
+      box(g, 4, .005, 3.55, 0, .0025, -.8, 0x736458);
+      box(g, 3.88, .005, 3.43, 0, .003, -.8, 0xafa092);
+      g.userData.contact = shadow(g, 0, 0, .45, .29, 1);
+      g.userData.contact.position.y = .008;
+      shadow(g, 0, -1.35, 2.25, 1.64, 1).position.y = .007;
+      var light = new T.PointLight(0xffad6a, .65, 3.8);
+      light.position.set(bed ? 0 : -1.6, 1.45, -2.12); g.add(light);
+      var furniture = new T.Group(); g.add(furniture); g.userData.support = furniture;
+
+      g.userData.shade = shadow(furniture, 0, -1, .41, .32, .94);
+      g.userData.shade.position.y = bed ? .552 : .442;
+      // Rounded upholstery with planar contact patches. Project only the
+      // border vertices onto the radius and share normals across seams.
+      function pad(w, h, d, x, y, z, color, radius) {
+        var geo = new T.BoxGeometry(w, h, d, 5, 5, 5);
+        var pos = geo.attributes.position, normal = geo.attributes.normal;
+        var half = new T.Vector3(w, h, d).multiplyScalar(.5);
+        var core = half.clone().subScalar(radius), v = new T.Vector3(), n = new T.Vector3();
+        for (var k = 0; k < pos.count; k++) {
+          v.fromBufferAttribute(pos, k);
+          ['x', 'y', 'z'].forEach(function (axis) {
+            var t = v[axis] / half[axis];
+            n[axis] = Math.sign(t) * Math.max(0, Math.abs(t) - .2);
+            v[axis] = Math.sign(t) * core[axis];
+          });
+          n.normalize(); v.addScaledVector(n, radius);
+          // UV scale in metres, independent of the cushion dimensions.
+          geo.attributes.uv.setXY(k, (normal.getX(k) ? v.z : v.x) * 2, (normal.getY(k) ? v.z : v.y) * 2);
+          pos.setXYZ(k, v.x, v.y, v.z); normal.setXYZ(k, n.x, n.y, n.z);
+        }
+        var m = new T.Mesh(geo, mat(color, { roughness: .94, map: weave }));
+        m.position.set(x, y, z); furniture.add(m); return m;
+      }
+      function lamp(x, y, z) {
+        var spill = new T.Sprite(halo);
+        spill.scale.set(1.45, 1.65, 1); spill.position.set(x, y + .43, z - .23); g.add(spill);
+        cyl(g, .105, .13, .03, x, y + .015, z, 0x514138);
+        cyl(g, .014, .018, .41, x, y + .22, z, 0xb78b50);
+        cyl(g, .15, .19, .23, x, y + .43, z, 0xffdbab, glow, 32);
+      }
+      if (bed) {
+        box(furniture, 1.86, .14, 2.08, 0, .075, -1.5, 0x302522);
+        pad(2.04, .23, 2.26, 0, .235, -1.5, 0x685049, .045);
+        pad(1.96, .20, 2.2, 0, .45, -1.5, 0xe7d9c7, .055);
+        pad(2.16, 1.18, .13, 0, .60, -2.70, 0x52423e, .05);
+        for (var q = -2; q <= 2; q++) pad(.41, .80, .105, q * .414, .76, -2.623, 0x997966, .045);
+        box(g, 3.54, 1.04, .08, 0, .52, -2.84, 0x49332b);
+        box(g, 3.54, .02, .04, 0, 1.05, -2.84, 0xffc882, glow);
+        [-1, 1].forEach(function (side) {
+          pad(.54, .19, .41, side * .68, .64, -2.31, 0xfff1de, .09).rotation.x = .18;
+          pad(.42, .24, .20, side * .69, .66, -2.04, 0x476669, .08);
+          var x = side * 1.41;
+          box(g, .46, .22, .39, x, .11, -2.47, 0x33231f);
+          box(g, .58, .30, .51, x, .36, -2.47, 0x784c36);
+          box(g, .60, .03, .53, x, .525, -2.47, 0xd9bf9f);
+          box(g, .14, .014, .026, x, .38, -2.21, 0xd2a569);
+          lamp(x, .54, -2.47);
+        });
+      } else {
+        box(furniture, 2.38, .13, .94, 0, .07, -1.22, 0x332824);
+        pad(2.53, .18, 1.09, 0, .195, -1.215, 0x38494a, .05);
+        pad(2.24, .16, .90, 0, .36, -1.13, 0x6a8583, .047);
+        [-1, 1].forEach(function (side) {
+          pad(.16, .48, 1.08, side * 1.20, .39, -1.215, 0x506969, .06);
+          pad(1.115, .65, .21, side * .56, .60, -1.69, 0x587574, .08).rotation.x = -.08;
+        });
+        cyl(g, .17, .24, .41, -1.61, .21, -1.35, 0x4d3529);
+        lamp(-1.61, .415, -1.35);
+        var table = 1.04;
+        shadow(g, table, -.09, .65, .55, .9).position.y = .008;
+        cyl(g, .23, .29, .30, table, .155, -.09, 0x543a2d);
+        cyl(g, .44, .42, .045, table, .325, -.09, 0xd1baa2, { roughness: .36 }, 40);
+        box(g, .24, .034, .17, .96, .365, .01, 0x453531).rotation.y = .28;
+        ball(g, .105, 1.18, .45, -.19, 0xa35737, {}, .86, 1.12, .86);
+        cyl(g, .039, .05, .068, 1.18, .57, -.19, 0xa35737);
+      }
+    }
+    addGroup('living', function (g) { penthouse(g, false); });
+    addGroup('sofa', function (g) { penthouse(g, false); });
+    addGroup('bedroom', function (g) { penthouse(g, true); });
+    addGroup('fitness', function (g) {
+      var gym = { props: {} };
+      // Rubber floor from the approved SYB Crossfit package, plus a low training mat.
+      floorTextured(g, .62, 'gym_rubber.png', 4, 4, 0x252a30, { roughness: .93, metalness: .02 });
+      box(g, .60, .014, .44, 0, .012, .02, mat(0x1d2429, { roughness: .9 })); // top .019 near groundY .021
+      box(g, .58, .006, .03, 0, .021, -.18, 0x9a6a36, { roughness: .8 });
+      box(g, .58, .006, .03, 0, .021, .22, 0x9a6a36, { roughness: .8 });
+      // Dark panelled back wall + mirror + posters + sign + timer.
+      box(g, 1.28, 1.98, .06, 0, .99, -.59, 0x20242a, { roughness: .88 });
+      for (var sx = -.56; sx <= .561; sx += .14) box(g, .024, 1.86, .022, sx, .96, -.552, 0x2a3037, { roughness: .78 });
+      box(g, 1.28, .05, .09, 0, 1.98, -.55, 0x353c44, { roughness: .5, metalness: .3 });
+      box(g, 1.28, .035, .075, 0, 1.52, -.548, 0x343b43, { roughness: .5, metalness: .3 });
+      // Mirror (left) with pull-up bar above it
+      box(g, .25, .68, .022, -.43, 1.12, -.542, 0x343b42, { roughness: .35, metalness: .45 });
+      box(g, .215, .64, .012, -.43, 1.12, -.529, mat(0xaecbdb, { roughness: .06, metalness: .82 }));
+      box(g, .02, .56, .004, -.485, 1.14, -.521, 0xd7edf7, { emissive: 0x8fc7e0, emissiveIntensity: .35, roughness: .1 });
+      // Posters from the approved Crossfit pack (right of the avatar silhouette)
+      [['poster_1.png', .265, 1.31], ['poster_2.png', .405, 1.31], ['poster_3.png', .545, 1.31]].forEach(function (p) {
+        box(g, .135, .20, .014, p[1], p[2], -.548, 0x14171b, { roughness: .5 });
+        var pm = new T.MeshStandardMaterial({ color: 0xffffff, roughness: .62, metalness: .02 });
+        pm.map = null;
+        try {
+          new T.TextureLoader().load('/static/avatar3d/scenes/' + p[0], function (t) {
+            if (T.sRGBEncoding !== undefined) t.encoding = T.sRGBEncoding;
+            pm.map = t; pm.needsUpdate = true;
+          });
+        } catch (e) {}
+        box(g, .12, .18, .008, p[1], p[2], -.541, pm);
+      });
+      // Timer face from SYB Crossfit Timer.
+      var timerMat = new T.MeshStandardMaterial({ color: 0x20252b, roughness: .4, metalness: .25 });
+      try {
+        new T.TextureLoader().load('/static/avatar3d/scenes/timer_face.png', function (t) {
+          if (T.sRGBEncoding !== undefined) t.encoding = T.sRGBEncoding;
+          timerMat.map = t; timerMat.color.setHex(0xffffff); timerMat.emissive = new T.Color(0x6fd3ff); timerMat.emissiveMap = t; timerMat.emissiveIntensity = .25; timerMat.needsUpdate = true;
+        });
+      } catch (e) {}
+      box(g, .16, .115, .035, .385, 1.64, -.53, 0x161a1e, { roughness: .45, metalness: .3 });
+      box(g, .14, .095, .008, .385, 1.64, -.510, timerMat);
+      // Neon wall sign (procedural, no external assets).
+      var signTex = canvasTex(512, 96, function (cx, w, h) {
+        cx.fillStyle = '#12181d'; cx.fillRect(0, 0, w, h);
+        cx.strokeStyle = '#45e0d1'; cx.lineWidth = 4; cx.strokeRect(7, 7, w - 14, h - 14);
+        cx.font = '700 44px -apple-system, "Helvetica Neue", Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+        cx.shadowColor = '#39d9ff'; cx.shadowBlur = 16; cx.fillStyle = '#dffcff';
+        cx.fillText('FITNESSSTUDIO', w / 2, h / 2 + 2);
+      });
+      box(g, .42, .092, .016, .335, 1.885, -.538, 0x11161a, { roughness: .5 });
+      box(g, .40, .075, .008, .335, 1.885, -.528, new T.MeshStandardMaterial({ map: signTex, roughness: .5, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: .72 }));
+      // Pull-up bar on the wall above the mirror (SYB Pullup_bar).
+      var chrome = mat(0xc9d2da, { metalness: .85, roughness: .24 });
+      cylBetween(g, -.56, 1.66, -.43, -.24, 1.66, -.43, .014, chrome, null, 12);
+      box(g, .03, .15, .10, -.555, 1.66, -.49, 0x323941, { metalness: .5, roughness: .35 });
+      box(g, .03, .15, .10, -.245, 1.66, -.49, 0x323941, { metalness: .5, roughness: .35 });
+      [-.48, -.32].forEach(function (x) { box(g, .018, .13, .018, x, 1.66, -.45, 0x2a3037, { metalness: .4 }); });
+      // --- Treadmill (left) ---
+      box(g, .22, .055, .56, -.43, .085, -.06, 0x2b3138, { roughness: .55, metalness: .18 });
+      box(g, .21, .022, .54, -.43, .040, -.06, 0x191d21, { roughness: .78 });
+      var beltTex = canvasTex(64, 128, function (cx, w, h) {
+        cx.fillStyle = '#14181c'; cx.fillRect(0, 0, w, h);
+        cx.fillStyle = 'rgba(255,255,255,.085)'; cx.fillRect(0, 18, w, 4); cx.fillRect(0, 58, w, 4); cx.fillRect(0, 98, w, 4);
+        cx.fillStyle = 'rgba(255,255,255,.04)'; cx.fillRect(0, 38, w, 2); cx.fillRect(0, 78, w, 2); cx.fillRect(0, 118, w, 2);
+      });
+      beltTex.wrapS = beltTex.wrapT = T.RepeatWrapping; beltTex.repeat.set(1, 2.4);
+      var belt = new T.Mesh(new T.PlaneGeometry(.168, .49), new T.MeshStandardMaterial({ color: 0xffffff, map: beltTex, roughness: .82, metalness: .05 }));
+      belt.rotation.x = -Math.PI / 2; belt.position.set(-.43, .117, -.06); g.add(belt);
+      [-.526, -.334].forEach(function (x) { box(g, .02, .028, .56, x, .115, -.06, 0x3d454e, { metalness: .5, roughness: .35 }); });
+      [-.526, -.334].forEach(function (x) { cylBetween(g, x, .11, -.335, x, .64, -.30, .014, 0x454e57, { metalness: .6, roughness: .3 }, 10); });
+      var consoleG = new T.Group(); consoleG.position.set(-.43, .68, -.30); consoleG.rotation.x = -.30; g.add(consoleG);
+      box(consoleG, .255, .145, .04, 0, 0, 0, 0x2b3239, { roughness: .45, metalness: .25 });
+      box(consoleG, .17, .09, .008, 0, .006, .024, 0x0f151a, { roughness: .4 });
+      var tFace = new T.MeshStandardMaterial({ color: 0x66e3ff, emissive: 0x1f9bd0, emissiveIntensity: .7, roughness: .4 });
+      try {
+        new T.TextureLoader().load('/static/avatar3d/scenes/timer_face.png', function (t) {
+          if (T.sRGBEncoding !== undefined) t.encoding = T.sRGBEncoding;
+          t.center.set(.5, .5); t.rotation = Math.PI / 2;
+          tFace.map = t; tFace.color.setHex(0xffffff); tFace.emissiveMap = t; tFace.needsUpdate = true;
+        });
+      } catch (e) {}
+      box(consoleG, .15, .075, .004, 0, .006, .030, tFace);
+      [-.088, .088].forEach(function (x) { box(consoleG, .028, .028, .008, x, -.046, .024, 0xe05a3c, { emissive: 0x7a2414, emissiveIntensity: .4 }); });
+      [-.508, -.352].forEach(function (x) { cylBetween(g, x, .56, -.27, x, .58, -.10, .017, 0x1d2125, { roughness: .8 }, 10); });
+      box(g, .06, .012, .08, -.43, .116, .215, 0x333b43, { metalness: .3 });
+      gym.beltTex = beltTex;
+      // --- Rower (right) ---
+      box(g, .06, .045, .58, .44, .12, -.055, 0x2e353c, { roughness: .5, metalness: .2 });
+      box(g, .085, .035, .58, .44, .078, -.055, 0x3e464f, { metalness: .4, roughness: .4 });
+      box(g, .08, .10, .05, .44, .045, .21, 0x262c32, { metalness: .35 });
+      box(g, .10, .18, .06, .44, .16, -.36, 0x262d33, { roughness: .5, metalness: .2 });
+      var rowerFly = new T.Group(); rowerFly.position.set(.44, .20, -.323); g.add(rowerFly);
+      var flyTex = canvasTex(64, 64, function (cx) { cx.fillStyle = '#1b2228'; cx.fillRect(0, 0, 64, 64); cx.strokeStyle = '#93a3ad'; cx.lineWidth = 4; cx.beginPath(); cx.arc(32, 32, 22, 0, Math.PI * 2); cx.stroke(); for (var i = 0; i < 4; i++) { cx.beginPath(); cx.moveTo(32, 32); cx.lineTo(32 + Math.cos(i * Math.PI / 2) * 24, 32 + Math.sin(i * Math.PI / 2) * 24); cx.stroke(); } });
+      var flyDisc = new T.Mesh(new T.CircleGeometry(.070, 24), new T.MeshStandardMaterial({ map: flyTex, roughness: .42, metalness: .3 })); rowerFly.add(flyDisc);
+      rowerFly.add(new T.Mesh(new T.TorusGeometry(.072, .010, 6, 24), mat(0xaeb8c0, { metalness: .8, roughness: .25 })));
+      var rowerSeat = box(g, .13, .035, .14, .44, .155, -.04, 0x24292e, { roughness: .72 });
+      box(g, .30, .012, .045, .44, .105, -.02, 0x424b54, { metalness: .4, roughness: .4 });
+      var rowerHandle = new T.Group(); rowerHandle.position.set(.44, .40, -.22); g.add(rowerHandle);
+      cylBetween(rowerHandle, -.095, 0, 0, .095, 0, 0, .014, 0x1c2126, { roughness: .8 }, 10);
+      box(rowerHandle, .022, .02, .05, 0, .0, 0.02, 0x303840, { metalness: .5 });
+      cylBetween(g, .44, .40, -.22, .44, .28, -.325, .006, 0x8a949c, { roughness: .5 }, 8);
+      [-.06, .06].forEach(function (dx) { box(g, .055, .016, .11, .44 + dx, .185, -.30, 0x20252a, { roughness: .85 }); });
+      gym.rowerFly = rowerFly; gym.rowerSeat = rowerSeat; gym.rowerHandle = rowerHandle;
+      // --- Bike_Erg (rear right) ---
+      var bikeX = .27, bikeZ = -.445;
+      var bikeWheel = new T.Group(); bikeWheel.position.set(bikeX, .235, bikeZ); g.add(bikeWheel);
+      var bw = new T.Mesh(new T.CylinderGeometry(.095, .095, .052, 24), mat(0x2f373e, { roughness: .45, metalness: .25 })); bw.rotation.x = Math.PI / 2; bikeWheel.add(bw);
+      var bikeRim = new T.Mesh(new T.TorusGeometry(.092, .012, 6, 28), mat(0xb7c1ca, { metalness: .82, roughness: .25 })); bikeWheel.add(bikeRim);
+      var spokeMat = mat(0x9aa6af, { metalness: .7, roughness: .3 });
+      for (var si = 0; si < 3; si++) { var sp = new T.Mesh(new T.BoxGeometry(.012, .15, .008), spokeMat); sp.rotation.z = si * Math.PI / 3; sp.position.z = .032; bikeWheel.add(sp); }
+      var bikeCrank = new T.Group(); bikeCrank.position.set(bikeX, .235, bikeZ + .045); g.add(bikeCrank);
+      var crankArm = new T.Mesh(new T.BoxGeometry(.022, .16, .012), mat(0x434d56, { metalness: .55, roughness: .35 })); bikeCrank.add(crankArm);
+      [-.076, .076].forEach(function (dy) {
+        var pedal = new T.Mesh(new T.BoxGeometry(.07, .016, .05), mat(0x1d2227, { roughness: .8 })); pedal.position.set(0, dy, .02); bikeCrank.add(pedal);
+      });
+      var bikeMat = mat(0x46515b, { metalness: .5, roughness: .36 });
+      cylBetween(g, bikeX, .235, bikeZ, bikeX - .10, .30, bikeZ, .017, bikeMat, null, 10);
+      cylBetween(g, bikeX - .10, .30, bikeZ, bikeX - .16, .56, bikeZ, .022, bikeMat, null, 10);
+      cylBetween(g, bikeX, .235, bikeZ, bikeX + .12, .37, bikeZ, .018, bikeMat, null, 10);
+      cylBetween(g, bikeX + .12, .37, bikeZ, bikeX + .14, .66, bikeZ, .020, bikeMat, null, 10);
+      cylBetween(g, bikeX - .06, .44, bikeZ, bikeX + .10, .46, bikeZ, .015, bikeMat, null, 10);
+      box(g, .045, .018, .25, bikeX + .15, .675, bikeZ + .02, 0x1d2227, { roughness: .85 });
+      box(g, .14, .03, .10, bikeX - .165, .575, bikeZ, 0x1e2328, { roughness: .8 });
+      box(g, .05, .025, .11, bikeX + .12, .37, bikeZ + .0, 0x2a3037, { metalness: .4 });
+      box(g, .09, .045, .11, bikeX - .02, .06, bikeZ, 0x262c32, { metalness: .3 });
+      gym.bikeWheel = bikeWheel; gym.bikeCrank = bikeCrank;
+      // --- Bench press rack (rear left) ---
+      var benchX = -.19, benchZ = -.42;
+      box(g, .33, .055, .16, benchX, .30, benchZ, 0x1f2429, { roughness: .8 });
+      box(g, .29, .018, .13, benchX, .335, benchZ, 0x5a2d2d, { roughness: .78 });
+      cylBetween(g, benchX - .11, .28, benchZ, benchX - .12, .02, benchZ, .018, 0x3c444c, { metalness: .5 }, 10);
+      cylBetween(g, benchX + .11, .28, benchZ, benchX + .12, .02, benchZ, .018, 0x3c444c, { metalness: .5 }, 10);
+      var rackMat = mat(0x3e4650, { metalness: .55, roughness: .33 });
+      [-.31, -.07].forEach(function (x) { [-.505, -.335].forEach(function (z) { box(g, .032, .58, .032, x, .29, z, rackMat); box(g, .07, .018, .07, x, .012, z, 0x2a3037, { metalness: .4 }); }); });
+      box(g, .032, .032, .19, -.31, .50, -.42, rackMat); box(g, .032, .032, .19, -.07, .50, -.42, rackMat);
+      var pressBar = new T.Group(); pressBar.position.set(benchX, .48, benchZ); g.add(pressBar);
+      cylBetween(pressBar, 0, 0, -.105, 0, 0, .105, .012, chrome, null, 10);
+      [-.075, .075].forEach(function (z) {
+        var plate = new T.Mesh(new T.CylinderGeometry(.056, .056, .026, 18), mat(0x22272c, { roughness: .55, metalness: .25 })); plate.rotation.x = Math.PI / 2; plate.position.z = z; pressBar.add(plate);
+      });
+      box(pressBar, .035, .035, .035, 0, .11, -.008, 0x303841, { metalness: .4 }); // stop marker
+      gym.pressBar = pressBar; gym.pressBaseY = .48;
+      // --- Floor props: dumbbells, kettlebell, med ball, box jump ---
+      function dumbbell(g, x, y, z, rot) {
+        var d = new T.Group(); d.position.set(x, y, z); d.rotation.y = rot || 0; g.add(d);
+        cylBetween(d, -.075, 0, 0, .075, 0, 0, .014, 0x9aa4ad, { metalness: .8, roughness: .28 }, 10);
+        [-.085, .085].forEach(function (dx) {
+          var w = new T.Mesh(new T.CylinderGeometry(.036, .036, .04, 12), mat(0x181c20, { roughness: .6, metalness: .25 })); w.rotation.z = Math.PI / 2; w.position.x = dx; d.add(w);
+        });
+      }
+      dumbbell(g, -.42, .038, .28, .35); dumbbell(g, -.31, .038, .32, -.25);
+      // Kettlebell
+      ball(g, .072, -.36, .072, .16, 0x1c2025, { roughness: .45, metalness: .35 });
+      var kbHandle = new T.Mesh(new T.TorusGeometry(.05, .012, 8, 18, Math.PI), mat(0x252b31, { roughness: .45, metalness: .35 }));
+      kbHandle.position.set(-.36, .125, .16); g.add(kbHandle);
+      box(g, .09, .012, .09, -.36, .008, .16, 0x20252a, { roughness: .8 });
+      // Medicine ball
+      var med = ball(g, .072, .22, .074, .30, 0xd46a2e, { roughness: .72 });
+      var medBand = new T.Mesh(new T.TorusGeometry(.072, .008, 6, 24), mat(0x2a2f34, { roughness: .8 })); medBand.rotation.y = Math.PI / 2; medBand.position.set(.22, .074, .30); g.add(medBand);
+      // Plyo box
+      box(g, .16, .22, .16, .42, .11, .30, 0x2c3238, { roughness: .7, metalness: .1 });
+      box(g, .166, .028, .166, .42, .212, .30, 0x9a6c3d, { roughness: .8 });
+      box(g, .10, .03, .004, .42, .12, .378, 0xd7dde2, { roughness: .5 });
+      // Small warm uplight + cool rim to make metal/water read.
+      var gymLight = new T.PointLight(0x9fd8ff, .34, 2.4); gymLight.position.set(-.28, 1.35, .05); g.add(gymLight);
+      var gymWarm = new T.PointLight(0xffb26b, .28, 2.0); gymWarm.position.set(.34, .72, .34); g.add(gymWarm);
+      shadow(g, 0, 0, .40, .30, .62);
+      self._gym = gym;
+    });
+    addGroup('bathroom', function (g) {
+      var bath = { props: {} };
+      floorTextured(g, .62, 'bath_floor_mosaic.png', 3, 3, 0x42565a, { roughness: .42, metalness: .06 });
+      var floorRim = new T.Mesh(new T.TorusGeometry(.615, .012, 6, 48), mat(0xc8b58f, { roughness: .35, metalness: .55 })); floorRim.rotation.x = Math.PI / 2; floorRim.position.y = .003; g.add(floorRim);
+      // Tiled back wall with mosaic texture and brass trim.
+      var wallMat = texMat('bath_wall_mosaic.png', 2.6, 3.8, 0x536c6c, { roughness: .46, metalness: .05 });
+      box(g, 1.28, 1.98, .06, 0, .99, -.59, 0x33494a, { roughness: .6 });
+      box(g, 1.26, 1.92, .015, 0, .98, -.556, wallMat);
+      box(g, 1.28, .10, .07, 0, .07, -.548, 0x33494a, { roughness: .5 });
+      box(g, 1.28, .024, .035, 0, .94, -.535, 0xc7ab74, { metalness: .65, roughness: .3 });
+      box(g, 1.28, .04, .08, 0, 1.96, -.548, 0xc7ab74, { metalness: .55, roughness: .35 });
+      // Shower zone on the left: glass partition, chrome column, rain head, mixer.
+      var glassMat = new T.MeshPhysicalMaterial({ color: new T.Color(0xcfe9f2).convertSRGBToLinear(), transparent: true, opacity: .16, roughness: .05, metalness: .08, depthWrite: false, side: T.DoubleSide });
+      box(g, .012, 1.62, .40, -.205, .86, -.34, glassMat);
+      var chrome = mat(0xcfd8de, { metalness: .88, roughness: .2 });
+      box(g, .018, 1.64, .018, -.198, .87, -.14, chrome);
+      box(g, .018, 1.64, .018, -.198, .87, -.54, chrome);
+      cylBetween(g, -.40, .34, -.50, -.40, 1.87, -.50, .017, chrome, null, 12);
+      cylBetween(g, -.40, 1.87, -.50, -.34, 1.88, -.37, .015, chrome, null, 12);
+      cyl(g, .105, .115, .024, -.34, 1.835, -.37, chrome, null, 24);
+      cyl(g, .03, .03, .012, -.34, 1.822, -.37, 0x9aa8b2, { roughness: .35, metalness: .7 }, 16);
+      box(g, .075, .115, .045, -.40, 1.05, -.522, chrome, { metalness: .85, roughness: .22 });
+      cyl(g, .022, .022, .03, -.40, 1.05, -.488, 0xd5dee4, { metalness: .8, roughness: .2 }, 14);
+      [-.028, .028].forEach(function (dx) { cyl(g, .03, .03, .028, -.40 + dx, 1.05, -.47, chrome, null, 14); });
+      // handheld shower on rail
+      cylBetween(g, -.48, .90, -.50, -.48, 1.48, -.50, .009, chrome, null, 10);
+      cylBetween(g, -.48, 1.40, -.50, -.455, 1.30, -.44, .014, chrome, null, 10);
+      cyl(g, .032, .024, .075, -.455, 1.30, -.44, chrome, null, 14);
+      // Niche with soap bottles in shower wall
+      box(g, .16, .22, .02, -.28, 1.34, -.548, 0x263b3d, { roughness: .5 });
+      box(g, .14, .012, .05, -.28, 1.26, -.528, 0xc7ab74, { metalness: .55, roughness: .35 });
+      cyl(g, .022, .024, .11, -.31, 1.325, -.532, 0xc9824a, { roughness: .38, metalness: .15 }, 12);
+      cyl(g, .020, .022, .095, -.26, 1.318, -.532, 0xa7c2b1, { roughness: .4 }, 12);
+      // Bathtub (right): oval freestanding tub with water, ripples, foam and faucet.
+      var tubX = .41, tubZ = -.20;
+      var tub = new T.Mesh(new T.CylinderGeometry(.255, .185, .35, 32, 1), mat(0xefeee8, { roughness: .24, metalness: .05 }));
+      tub.scale.z = 1.22; tub.position.set(tubX, .185, tubZ); g.add(tub);
+      var tubFoot = new T.Mesh(new T.CylinderGeometry(.16, .175, .035, 24), mat(0x31383d, { roughness: .5, metalness: .4 })); tubFoot.scale.z = 1.18; tubFoot.position.set(tubX, .018, tubZ); g.add(tubFoot);
+      var tubRim = new T.Mesh(new T.TorusGeometry(.252, .020, 10, 44), mat(0xf5f4ee, { roughness: .22, metalness: .04 })); tubRim.rotation.x = Math.PI / 2; tubRim.scale.set(1, 1.22, 1); tubRim.position.set(tubX, .362, tubZ); g.add(tubRim);
+      var waterMat = new T.MeshPhysicalMaterial({ color: new T.Color(0x4fbfd4).convertSRGBToLinear(), transparent: true, opacity: .78, roughness: .06, metalness: .14, clearcoat: 1, clearcoatRoughness: .04 });
+      var water = new T.Mesh(new T.CylinderGeometry(.228, .228, .018, 34), waterMat); water.scale.z = 1.20; water.position.set(tubX, .338, tubZ); g.add(water);
+      // tub faucet: floor-mounted curved spout
+      cylBetween(g, tubX + .16, .02, tubZ - .34, tubX + .16, .60, tubZ - .34, .016, chrome, null, 12);
+      cylBetween(g, tubX + .16, .60, tubZ - .34, tubX + .06, .60, tubZ - .34, .016, chrome, null, 12);
+      cylBetween(g, tubX + .06, .60, tubZ - .34, tubX + .06, .54, tubZ - .34, .013, chrome, null, 10);
+      cylBetween(g, tubX + .16, .50, tubZ - .34, tubX + .24, .50, tubZ - .34, .010, chrome, null, 10);
+      // Foam islands on the water
+      var foamMat = mat(0xfafaf6, { roughness: .92 });
+      var foam = new T.Group(); g.add(foam);
+      [[.02, .08], [-.05, .02], [-.11, .10], [.06, -.02], [-.02, .15], [-.13, .02]].forEach(function (p) {
+        var f = new T.Mesh(new T.SphereGeometry(.040, 12, 8), foamMat); f.scale.set(1.3, .42, 1.1); f.position.set(tubX + p[0], .352, tubZ + p[1]); foam.add(f);
+      });
+      // Bath FX (visible for bath/care): steam, floating bubbles, ripple rings.
+      var fx = new T.Group(); fx.visible = false; g.add(fx);
+      var stex = radialSprite(64, 'rgba(255,255,255,.62)', 'rgba(255,255,255,.22)', 'rgba(255,255,255,0)');
+      var SC = 80, spos = new Float32Array(SC * 3);
+      for (var bi = 0; bi < SC; bi++) { spos[bi * 3] = tubX + (Math.random() - .5) * .50; spos[bi * 3 + 1] = .36 + Math.random() * 1.15; spos[bi * 3 + 2] = tubZ + (Math.random() - .5) * .60 + .04; }
+      var sgeo = new T.BufferGeometry(); sgeo.setAttribute('position', new T.BufferAttribute(spos, 3));
+      var steam = new T.Points(sgeo, new T.PointsMaterial({ map: stex, color: 0xffffff, size: .58, transparent: true, opacity: .26, depthWrite: false }));
+      fx.add(steam);
+      var ripples = new T.Group(); fx.add(ripples);
+      var ringGeo = new T.TorusGeometry(1, .016, 6, 40);
+      for (var ri = 0; ri < 3; ri++) {
+        var rm = new T.MeshBasicMaterial({ color: 0xe4fbff, transparent: true, opacity: .7, depthWrite: false });
+        var ring = new T.Mesh(ringGeo, rm); ring.rotation.x = Math.PI / 2; ring.position.set(tubX, .349, tubZ); ring.userData.phase = ri / 3; ripples.add(ring);
+      }
+      var bubbles = new T.Group(); fx.add(bubbles);
+      var bubMat = new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .7, roughness: .05, metalness: .0, clearcoat: 1 });
+      for (var bj = 0; bj < 14; bj++) {
+        var bub = new T.Mesh(new T.SphereGeometry(.014 + Math.random() * .011, 10, 8), bubMat);
+        bub.position.set(tubX + (Math.random() - .5) * .30, .352, tubZ + .05 + (Math.random() - .5) * .26);
+        bub.userData.phase = Math.random(); bubbles.add(bub);
+      }
+      // Sink + pedestal basin (front-left) with faucet and soap.
+      var sinkX = -.45, sinkZ = .25;
+      cyl(g, .085, .125, .55, sinkX, .285, sinkZ, 0xf0efe9, { roughness: .28 }, 20);
+      var basin = new T.Mesh(new T.CylinderGeometry(.185, .135, .115, 26), mat(0xf2f1eb, { roughness: .25 })); basin.scale.z = .82; basin.position.set(sinkX, .60, sinkZ); g.add(basin);
+      var basinIn = new T.Mesh(new T.CylinderGeometry(.145, .10, .045, 24), mat(0x9fb9be, { roughness: .2, metalness: .25 })); basinIn.scale.z = .78; basinIn.position.set(sinkX, .635, sinkZ); g.add(basinIn);
+      cylBetween(g, sinkX, .66, sinkZ - .11, sinkX, .76, sinkZ - .11, .013, chrome, null, 10);
+      cylBetween(g, sinkX, .76, sinkZ - .11, sinkX, .74, sinkZ - .045, .012, chrome, null, 10);
+      box(g, .05, .018, .028, sinkX, .70, sinkZ - .10, chrome, { metalness: .85, roughness: .22 });
+      // Soap + folded towel on sink rim
+      cyl(g, .022, .026, .10, sinkX + .10, .705, sinkZ + .04, 0xc9824a, { roughness: .38, metalness: .15 }, 12);
+      cyl(g, .014, .016, .03, sinkX + .10, .77, sinkZ + .04, 0x2a2e32, { roughness: .5 }, 10);
+      box(g, .085, .03, .055, sinkX - .105, .675, sinkZ + .02, 0xe8e2d6, { roughness: .92 });
+      // Round wall mirror (between shower and tub, above centre-left)
+      cyl(g, .14, .14, .018, -.07, 1.40, -.535, 0xcfd8dc, { metalness: .75, roughness: .2 }, 30).rotation.x = Math.PI / 2;
+      cyl(g, .122, .122, .010, -.07, 1.40, -.525, mat(0xbcd6e2, { roughness: .06, metalness: .82 }), null, 30).rotation.x = Math.PI / 2;
+      // Towel rail on wall right with two towels
+      cylBetween(g, .13, 1.34, -.532, .42, 1.34, -.532, .011, chrome, null, 10);
+      box(g, .115, .34, .022, .20, 1.17, -.512, 0xeae4d9, { roughness: .95 });
+      box(g, .115, .025, .026, .20, 1.17, -.506, 0xcdbfa9, { roughness: .95 });
+      box(g, .105, .30, .022, .325, 1.19, -.512, 0x9db5a6, { roughness: .95 });
+      box(g, .105, .025, .026, .325, 1.19, -.506, 0x7f9989, { roughness: .95 });
+      // Small olive tree in pot (front right, tucked beside the tub) and bath mat
+      var potX = .58, potZ = .33;
+      cyl(g, .070, .058, .15, potX, .075, potZ, 0xb9ad9c, { roughness: .82 }, 20);
+      cyl(g, .015, .021, .24, potX, .25, potZ, 0x6b5845, { roughness: .9 }, 10);
+      for (var li = 0; li < 7; li++) {
+        var a = li * .9, rr = .045 + (li % 3) * .020;
+        var lf = ball(g, .042, potX + Math.cos(a) * rr, .39 + (li % 4) * .040, potZ + Math.sin(a) * rr * .7, 0x7d9071, { roughness: .85 }, 1.15, .55, .7);
+        lf.rotation.y = a;
+      }
+      box(g, .40, .014, .17, .38, .016, .18, 0xd7d0c2, { roughness: .96 });
+      // Products on tub edge and floor
+      cyl(g, .022, .025, .105, .53, .455, -.38, 0x263f45, { roughness: .4 }, 12);
+      cyl(g, .018, .020, .085, .56, .445, -.34, 0xd8c8a8, { roughness: .45 }, 12);
+      box(g, .07, .028, .045, .30, .418, -.33, 0xe7dccb, { roughness: .8 });
+      var sconce = cyl(g, .032, .032, .13, .04, 1.78, -.505, 0xffe3b8, { emissive: 0xffc57a, emissiveIntensity: .85, roughness: .7 }, 12);
+      sconce.rotation.z = Math.PI / 2;
+      var bathLight = new T.PointLight(0xffd7ac, .52, 3.2); bathLight.position.set(-.2, 1.55, -.1); g.add(bathLight);
+      var tubLight = new T.PointLight(0x8fd8ff, .26, 1.8); tubLight.position.set(.42, .62, .1); g.add(tubLight);
+      bath.waterMat = waterMat; bath.steam = steam; bath.ripples = ripples; bath.bubbles = bubbles;
+      self._bath = bath; self.bathFx = fx;
+      shadow(g, 0, 0, .42, .32, .52);
+    });
+    this.sceneName = 'studio';
+  };
+  Avatar3DClient.prototype._buildRazor = function () {
+    var T = root.THREE, g = new T.Group(); g.visible = false;
+    var chrome = new T.MeshStandardMaterial({ color: new T.Color(0xd7dee6).convertSRGBToLinear(), metalness: .86, roughness: .24 });
+    var grip = new T.MeshStandardMaterial({ color: new T.Color(0x2b567d).convertSRGBToLinear(), metalness: .28, roughness: .5 });
+    var handle = new T.Mesh(new T.CylinderGeometry(.008, .011, .105, 10), grip); handle.position.y = .045; g.add(handle);
+    var collar = new T.Mesh(new T.CylinderGeometry(.012, .012, .016, 10), chrome); collar.position.y = .101; g.add(collar);
+    var head = new T.Mesh(new T.BoxGeometry(.088, .030, .018), grip); head.position.y = .132; g.add(head);
+    for (var i = 0; i < 3; i++) {
+      var blade = new T.Mesh(new T.BoxGeometry(.080, .0045, .004), chrome); blade.position.set(0, .123 + i * .009, .011); g.add(blade);
+    }
+    var strip = new T.Mesh(new T.BoxGeometry(.080, .006, .004), new T.MeshStandardMaterial({ color: new T.Color(0x9fd3e8).convertSRGBToLinear(), roughness: .6 })); strip.position.set(0, .137, .011); g.add(strip);
+    this.razorGroup = g; this.scene.add(g);
+  };
+  Avatar3DClient.prototype._applyRazor = function () {
+    var g = this.razorGroup; if (!g) return;
+    var show = this.sceneEffect === 'shave';
+    if (!show) { if (g.visible) g.visible = false; return; }
+    var T = root.THREE, hand = this.bones && this.bones['b__R_Hand__'];
+    if (!hand) { g.visible = false; return; }
+    hand.updateWorldMatrix(true, false);
+    if (!this._rzPos) { this._rzPos = new T.Vector3(); this._rzQuat = new T.Quaternion(); this._rzOff = new T.Quaternion().setFromEuler(new T.Euler(-1.05, 0.15, -0.55)); }
+    var pos = this._rzPos.set(0.0, 0.070, 0.020).applyMatrix4(hand.matrixWorld);
+    hand.getWorldQuaternion(this._rzQuat);
+    this._rzQuat.multiply(this._rzOff);
+    g.position.copy(pos); g.quaternion.copy(this._rzQuat);
+    var s = (this.root && this.root.scale.x) || 1;
+    g.scale.setScalar(s);
+    g.visible = true;
+  };
+  Avatar3DClient.prototype.setSceneEffect = function (effect) {
+    if (['', 'workout', 'run', 'hair', 'soap', 'rinse', 'bath', 'shave', 'care'].indexOf(effect) < 0) effect = '';
+    this.sceneEffect = effect;
+    var shower = (effect === 'run' || effect === 'hair' || effect === 'soap' || effect === 'rinse');
+    if (shower) {
+      if (!this.showerOn || this.showerMode !== effect) this.startShower(effect);
+    } else if (this.showerOn) {
+      this.stopShower();
+      this.sceneEffect = effect;
+    }
+    var bathOn = (effect === 'bath');
+    if (this.bathFx) this.bathFx.visible = bathOn || effect === 'care';
+    if (this._bath) {
+      if (this._bath.waterMat) this._bath.waterMat.opacity = bathOn ? .88 : .74;
+      if (this._bath.ripples) this._bath.ripples.visible = bathOn;
+      if (this._bath.bubbles) this._bath.bubbles.visible = bathOn;
+      if (this._bath.steam) this._bath.steam.material.opacity = bathOn ? .30 : .10;
+    }
+    if (bathOn) this.bathT = 0;
+    if (this.gymT !== undefined) this.gymT = 0;
+    if (this.razorGroup) { this.razorGroup.visible = (effect === 'shave'); if (effect === 'shave') this._applyRazor(); }
+    if (this.bathFx && (!this.sceneGroups || !this.sceneGroups.bathroom || !this.sceneGroups.bathroom.visible)) {
+      // Scene gets switched by the app; fx visibility is refreshed on the next frame.
+    }
+    this._groundPose(); this._frame();
+    if (this.sceneGroups) {
+      // Refresh bath/razor state after the first frame once animation is evaluated.
+      this.sceneEffect = effect;
+    }
+    if (this.active) this._sync();
+  };
+  Avatar3DClient.prototype._sceneStep = function (dt) {
+    var fit = this.sceneGroups && this.sceneGroups.fitness;
+    if (fit && fit.visible) this._gymStep(dt);
+    var bath = this.sceneGroups && this.sceneGroups.bathroom;
+    if (bath && bath.visible) this._bathStep(dt);
+    if (this.razorGroup) this._applyRazor();
+  };
+  Avatar3DClient.prototype._gymStep = function (dt) {
+    var gym = this._gym; if (!gym) return;
+    this.gymT += dt;
+    var active = this.sceneEffect === 'workout';
+    var clip = (this.action && this.action.getClip) ? this.action.getClip() : null;
+    var dur = clip && clip.duration ? clip.duration : 8;
+    var phase, linear;
+    if (active && this.action) {
+      linear = this.action.time / Math.max(.1, dur) * Math.PI * 2;
+      phase = linear;
+    } else {
+      linear = this.gymT * 1.15;
+      phase = linear;
+    }
+    var amp = active ? 1 : .16;
+    if (gym.beltTex) gym.beltTex.offset.y = (gym.beltTex.offset.y - dt * (active ? 1.35 : .16)) % 1;
+    if (gym.rowerFly) gym.rowerFly.rotation.z = -phase * (active ? 2.0 : .5);
+    if (gym.rowerSeat) gym.rowerSeat.position.z = -.04 + (active ? Math.sin(phase * 2) * .11 : Math.sin(linear) * .025);
+    if (gym.rowerHandle) gym.rowerHandle.position.z = -.22 + (active ? Math.cos(phase * 2) * .035 : Math.cos(linear) * .008);
+    if (gym.bikeWheel) gym.bikeWheel.rotation.z = -phase * (active ? 2.6 : .55);
+    if (gym.bikeCrank) gym.bikeCrank.rotation.z = phase * (active ? 2.6 : .55);
+    if (gym.pressBar) {
+      var press = (Math.sin(phase) * .5 + .5) * (active ? .16 : .018);
+      gym.pressBar.position.y = gym.pressBaseY + press;
+    }
+  };
+  Avatar3DClient.prototype._bathStep = function (dt) {
+    var b = this._bath; if (!b) return;
+    this.bathT += dt; var t = this.bathT;
+    var active = this.sceneEffect === 'bath';
+    if (b.steam) {
+      var sa = b.steam.geometry.attributes.position.array;
+      var top = 1.55;
+      for (var i = 0; i < sa.length; i += 3) {
+        sa[i + 1] += dt * (active ? .14 : .07);
+        sa[i] += Math.sin((t + i) * .55) * dt * .012;
+        if (sa[i + 1] > top) { sa[i + 1] = .40; }
+      }
+      b.steam.geometry.attributes.position.needsUpdate = true;
+    }
+    if (b.ripples && b.ripples.visible) {
+      for (var j = 0; j < b.ripples.children.length; j++) {
+        var ring = b.ripples.children[j];
+        var p = ((t * .38 + ring.userData.phase) % 1);
+        var s = .10 + p * .20;
+        ring.scale.set(s, s * 1.26, 1);
+        ring.material.opacity = Math.max(0, (1 - p) * .62);
+      }
+    }
+    if (b.bubbles && b.bubbles.visible) {
+      for (var k = 0; k < b.bubbles.children.length; k++) {
+        var bub = b.bubbles.children[k];
+        var q = ((t * .22 + bub.userData.phase) % 1);
+        bub.position.y = .352 + q * .16;
+        bub.material.opacity = .18 + (1 - q) * .55;
+        bub.position.x += Math.sin((t + k) * 2.1) * dt * .01;
+      }
+    }
+    if (b.waterMat) b.waterMat.opacity = (active ? .86 : .74) + Math.sin(t * (active ? 2.4 : 1.1)) * (active ? .04 : .015);
+  };
+  Avatar3DClient.prototype.setScene = function (name) {
+    if (!this.sceneGroups || !this.sceneGroups[name]) name = 'studio';
+    var previous = this.sceneName;
+    var need = this.sceneEffect === 'workout' ? 'fitness' : (['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse'].indexOf(this.sceneEffect) >= 0 ? 'bathroom' : '');
+    if (need && need !== name) this.setSceneEffect('');
+    this.sceneName = name;
+    var groups = this.sceneGroups || {};
+    Object.keys(groups).forEach(function (k) { groups[k].visible = (k === name); }, this);
+    if (this.bathFx && name !== 'bathroom') this.bathFx.visible = false;
+    else if (this.bathFx) this.bathFx.visible = (this.sceneEffect === 'bath' || this.sceneEffect === 'care');
+    if (this.razorGroup) this.razorGroup.visible = false;
+    this._applyFit();
+    if (previous !== name && this.root) this._frame();
+    this._groundPose();
+    if (!homePose(this)) this._frame();
+    this._applyRazor();
+    if (this.active) this._sync();
+  };
+  Avatar3DClient.prototype.setAutoFrequency = function (seconds) { this.autoEvery = Math.max(5, Math.min(600, Number(seconds) || 30)); this.autoNext = 0; };
+  Avatar3DClient.prototype.setPreferredActivity = function (id) {
+    if (typeof id === 'string' && this.clipMap && this.clipMap[id]) this.preferredActivity = id;
+  };
+  Avatar3DClient.prototype._autoStep = function (clock, phase) {
+    if (!this.autoOn || this.showerOn || !this.director) return;
+    if (this.autoNext <= 0) { this.autoNext = clock + Math.max(8, this.autoEvery * 0.8) * (0.8 + Math.random() * 0.4); return; }
+    if (clock < this.autoNext) return;
+    this.autoNext = clock + this.autoEvery * (0.7 + Math.random() * 0.6);
+    if (phase !== 'idle' || (this.director.action) || this.director.pending) return;
+    var byScene = {
+      living: ['stand', 'weight_shift', 'relaxed', 'greet', 'breath'],
+      sofa: ['seated', 'arms_behind_head', 'reclined', 'crossleg'],
+      bedroom: ['reclined', 'breath', 'relaxed', 'sleep'],
+      fitness: ['stretch', 'calisthenics_flow', 'yoga_flow', 'balance_flow', 'stretch_flow'],
+      bathroom: ['stand', 'relaxed', 'stretch', 'breath', 'think'],
+      studio: ['stand', 'weight_shift', 'stretch', 'laugh', 'talk', 'breath']
+    };
+    var list = (byScene[this.sceneName] || byScene.studio).slice();
+    if (this.preferredActivity && this.clipMap[this.preferredActivity] && list.indexOf(this.preferredActivity) < 0 && (this.sceneName === 'studio' || this.preferredActivity === this.preferredActivity)) list.unshift(this.preferredActivity);
+    var pick = list[Math.floor(Math.random() * list.length)];
+    var dur = this.clipMap && this.clipMap[pick] ? this.clipMap[pick].duration : 4;
+    this.director.play({ id: pick, duration: Math.min(8, dur) }, clock);
+  };
+
+  Avatar3DClient.prototype._buildCylinder = function () {
+    var T = root.THREE, g = new T.Group(); g.visible = false;
+    this.cylH = 2.3; this.cylD = 1.24; this.cylLight = 1; this.virtualCylinder = false; this.az = 0; this.el = 0.02;
+    var glassMat = new T.MeshPhysicalMaterial({ color: 0xd9f0ff, transparent: true, opacity: .105, roughness: .02, metalness: 0, clearcoat: 1, clearcoatRoughness: .02, side: T.DoubleSide, depthWrite: false });
+    var glass = new T.Mesh(new T.CylinderGeometry(.62, .62, 2.2, 64, 1, true), glassMat);
+    glass.position.y = 1.10; g.add(glass);
+    var baseMat = new T.MeshStandardMaterial({ color: new T.Color(0x20242a).convertSRGBToLinear(), metalness: .78, roughness: .22 });
+    var base = new T.Mesh(new T.CylinderGeometry(.66, .74, .16, 64), baseMat); base.position.y = -.08; g.add(base);
+    var baseTop = new T.Mesh(new T.CylinderGeometry(.635, .66, .025, 64), new T.MeshStandardMaterial({ color: new T.Color(0x343c45).convertSRGBToLinear(), metalness: .65, roughness: .2 })); baseTop.position.y = .012; g.add(baseTop);
+    var innerFloor = new T.Mesh(new T.CylinderGeometry(.60, .60, .012, 64), new T.MeshStandardMaterial({ color: new T.Color(0x2a2f36).convertSRGBToLinear(), roughness: .35, metalness: .15 })); innerFloor.position.y = .002; g.add(innerFloor);
+    var ring = new T.Mesh(new T.TorusGeometry(.625, .016, 8, 64), new T.MeshStandardMaterial({ color: 0xa9dcff, emissive: 0x3b8fe0, emissiveIntensity: .85, metalness: .4, roughness: .2 })); ring.rotation.x = Math.PI / 2; ring.position.y = .03; g.add(ring);
+    var top = new T.Mesh(new T.TorusGeometry(.62, .012, 8, 64), new T.MeshStandardMaterial({ color: 0xd6ecff, emissive: 0x4fa8ff, emissiveIntensity: .45, metalness: .4, roughness: .2 })); top.rotation.x = Math.PI / 2; top.position.y = 2.2; g.add(top);
+    // subtle glass highlight band
+    var highlightMat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .12, side: T.DoubleSide, depthWrite: false });
+    var hl = new T.Mesh(new T.CylinderGeometry(.625, .625, 2.05, 20, 1, true, 0.5, 0.16), highlightMat); hl.position.y = 1.12; g.add(hl);
+    this.cylGlass = glass; this.cylBase = base; this.cylBaseTop = baseTop; this.cylFloor = innerFloor; this.cylRing = ring; this.cylTop = top; this.cylHighlight = hl; this.virtualCylinderGroup = g; this.scene.add(g);
+  };
+  Avatar3DClient.prototype._bindOrbit = function () {
+    var self = this, c = this.canvas; if (!c || !c.addEventListener) return;
+    c.style.touchAction = 'none'; var drag = false, lx = 0, ly = 0;
+    c.addEventListener('pointerdown', function (e) { drag = true; lx = e.clientX; ly = e.clientY; try { c.setPointerCapture(e.pointerId); } catch (_) {} });
+    c.addEventListener('pointermove', function (e) {
+      if (typeof window !== 'undefined' && window.innerWidth) {
+        self.pointer.x = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth - .5) * 2));
+        self.pointer.y = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight - .5) * 2));
+      }
+      if (!drag) return;
+      self.az -= (e.clientX - lx) * 0.012;
+      self.el = Math.max(-.35, Math.min(.6, self.el + (e.clientY - ly) * 0.008));
+      lx = e.clientX; ly = e.clientY;
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { c.addEventListener(ev, function () { drag = false; }); });
+  };
+  Avatar3DClient.prototype.setVirtualCylinder = function (on) {
+    if (!this.virtualCylinderGroup) return;
+    this.virtualCylinder = !!on; this.virtualCylinderGroup.visible = this.virtualCylinder;
+    this._applyFit();
+    this._groundPose();
+    if (this.virtualCylinder) this._applyOrbit(); else { this.az = 0; this.el = 0.02; this._frame(); }
+  };
+  Avatar3DClient.prototype.setCylinder = function (h, d) {
+    this.cylH = Math.max(1.9, Math.min(3.4, Number(h) || 2.3));
+    this.cylD = Math.max(.9, Math.min(2.6, Number(d) || 1.24));
+    var r = this.cylD / 2, sy = this.cylH / 2.2, sr = r / .62;
+    if (this.cylGlass) { this.cylGlass.scale.set(sr, sy, sr); this.cylGlass.position.y = this.cylH / 2; }
+    if (this.cylHighlight) { this.cylHighlight.scale.set(sr, sy, sr); this.cylHighlight.position.y = this.cylH / 2; }
+    if (this.cylBase) { this.cylBase.scale.set(sr, 1, sr); this.cylBase.position.y = -.08; }
+    if (this.cylBaseTop) { this.cylBaseTop.scale.set(sr, 1, sr); this.cylBaseTop.position.y = .012; }
+    if (this.cylFloor) this.cylFloor.scale.set(sr, 1, sr);
+    if (this.cylRing) this.cylRing.scale.set(sr, 1, sr);
+    if (this.cylTop) { this.cylTop.scale.set(sr, 1, sr); this.cylTop.position.y = this.cylH - .08; }
+    this._applyFit(); if (this.virtualCylinder) this._applyOrbit();
+  };
+  Avatar3DClient.prototype.setLighting = function (v) {
+    this.cylLight = Math.max(.2, Math.min(2.5, Number(v) || 1));
+    var self = this;
+    this.scene.traverse(function (o) {
+      if (o.isLight) {
+        if (o.userData.base == null) o.userData.base = o.intensity;
+        o.intensity = o.userData.base * self.cylLight;
+      }
+    });
+  };
+  Avatar3DClient.prototype._applyFit = function () {
+    var T = root.THREE;
+    if (this.root) {
+      var k = 1;
+      if (this.virtualCylinder && !homePose(this)) {
+        var bx = new T.Box3().setFromObject(this.root), sz = bx.getSize(new T.Vector3());
+        k = Math.min((this.cylH * .92) / (sz.y || 1.8), (this.cylD * .92) / Math.max(sz.x, sz.z, .9));
+        k = Math.max(.5, Math.min(1.5, k));
+      }
+      this.root.scale.setScalar(k);
+    }
+    if (this.sceneGroups) {
+      var self = this;
+      Object.keys(this.sceneGroups).forEach(function (name) {
+        var grp = self.sceneGroups[name]; if (!grp) return;
+        if (grp.userData.support) return;
+        if (!self.virtualCylinder) { grp.scale.setScalar(1); return; }
+        var box = new T.Box3().setFromObject(grp), size = box.getSize(new T.Vector3());
+        var sk = Math.min((self.cylD * .94) / Math.max(size.x, size.z, .8), (self.cylH * .92) / Math.max(size.y, .8));
+        sk = Math.max(.45, Math.min(1.35, sk));
+        grp.scale.setScalar(sk);
+      });
+    }
+  };
+  Avatar3DClient.prototype._applyOrbit = function () {
+    if (!this.camera) return;
+    if (this.camera.fov !== 32) { this.camera.fov = 32; this.camera.updateProjectionMatrix(); }
+    var fov = 32 * Math.PI / 180;
+    var aspect = this.camera.aspect || 0.75;
+    var vdist = (this.cylH * 0.96) / (2 * Math.tan(fov / 2));
+    var hfov = 2 * Math.atan(Math.tan(fov / 2) * aspect);
+    var hdist = (this.cylD * 0.96) / (2 * Math.tan(hfov / 2));
+    // Extra framing margin so wide/tall animations never crop at the cylinder edges.
+    var dist = Math.max(vdist, hdist, 1.6) * 1.30 + 0.16;
+    var cy = this.cylH * 0.47;
+    var tilt = this.el;
+    if (homePose(this)) {
+      dist = Math.max(vdist, hdist) * 1.17 + .28;
+      if (homePose(this, this.currentClip) !== 'floor') tilt += .58;
+    }
+    this.camera.position.set(Math.sin(this.az) * dist, cy + Math.sin(tilt) * dist * 0.45, Math.cos(this.az) * dist);
+    this.camera.lookAt(0, cy, 0);
+  };
+  root.Avatar3DClient = Avatar3DClient;
+})(typeof window !== 'undefined' ? window : globalThis);

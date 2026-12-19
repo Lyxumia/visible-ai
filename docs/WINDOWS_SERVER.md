@@ -12,7 +12,7 @@ Stand: 16.12.2026 (Nachtrag V5.5/Emotionen, v22, Tailscale-Hostname-Übernahme) 
 | **Primär-URL (iPhone/iPad/Tailscale, vertrauenswürdiges HTTPS)** | `https://macbook-air-von-marco.tail3f381d.ts.net:8443/` |
 | **Admin-Konsole** | `https://macbook-air-von-marco.tail3f381d.ts.net:8443/admin` (Admin-Token: `C:\Program Files\VisibleAI\data\secrets.json` → `admin_token`, geheim) |
 | **CA-Zertifikat (nur für LAN/Direktzugriff nötig)** | `https://macbook-air-von-marco.tail3f381d.ts.net:8443/ca.crt` (dieselbe Visible-AI-CA wie auf dem Mac) |
-| **LAN (nur im Heimnetz, CA nötig)** | `https://192.168.2.127:8443/` (Serverzertifikat der Visible-AI-CA; SAN enthält LAN-IP, `127.0.0.1`, Tailscale-IP/IPv6 und lokale Hostnamen) |
+| **LAN (nur im Heimnetz, CA nötig)** | `https://192.168.2.250:8443/` (Serverzertifikat der Visible-AI-CA; SAN enthält LAN-IP, `127.0.0.1`, Tailscale-IP/IPv6 und lokale Hostnamen) |
 | **Tailscale-IP** | `100.69.82.56` – Port 8443 auf der Tailscale-IP wird von **Tailscale Serve** belegt (vertrauenswürdiges Zertifikat nur mit SNI `macbook-air-von-marco.tail3f381d.ts.net`, daher immer die Primär-URL verwenden) |
 | **SSH vom Entwicklungs-Mac** | `ssh -i ~/.ssh/mateo_server -o IdentitiesOnly=yes -o BatchMode=yes marco@100.69.82.56` |
 | **Dienste / Logs** | `C:\ProgramData\VisibleAI\Logs\` (`WinSW.out.log`, `WinSW.err.log`, `Watchdog.log`, `Backup.log`) und `C:\Program Files\VisibleAI\data\logs\` |
@@ -38,7 +38,7 @@ auf eine andere Origin benötigen eine Neukopplung.
 | GPU | Intel UHD Graphics Gen11 (Jasper Lake, 24 EU, Treiber 31.0.101.2140) – Vulkan vorhanden, aber für LLM langsamer als CPU |
 | Systemplatte | 512 GB SSD (C:), ~355–390 GB frei |
 | Datenplatte | Seagate Expansion Desk 6 TB (D:), ~5 TB frei |
-| Netzwerk | WLAN Realtek 8821CE (433 Mbit/s), LAN-IP 192.168.2.127; Tailscale 100.69.82.56; MagicDNS `macbook-air-von-marco.tail3f381d.ts.net` (Windows-Node, ehemaliger Mac-Name; Mac-Node `macbook-air-von-marco-mac`) |
+| Netzwerk | WLAN Realtek 8821CE (433 Mbit/s), LAN-IP 192.168.2.250; Tailscale 100.69.82.56; MagicDNS `macbook-air-von-marco.tail3f381d.ts.net` (Windows-Node, ehemaliger Mac-Name; Mac-Node `macbook-air-von-marco-mac`) |
 | Bestehende Anwendungen | Jellyfin (8096), Spooky2/SMB-Freigabe/Mosquitto/Chrome Remote Desktop u. a. **unangetastet**; Defender aktiv |
 
 **Wichtige Umgebungslast:** Auf dem PC laufen weiterhin bestehende Anwendungen. Der vorhandene
@@ -84,7 +84,7 @@ Aus dem Mac-Datenstand (`data/`) wurden per SQLite-Backup und Kopie übernommen:
 `visible.db` (2 Profile Marco/Niels, 47 Nachrichten, 88 Vokabeln, Lernfortschritt, 7 Altgeräte,
 0 Erinnerungen/0 Gedächtniseinträge zum Migrationszeitpunkt), `secrets.json` (Admin-Token, Media-Secret,
 Pairing-Salt unverändert) und die bestehende CA (`ca.crt`/`ca.key`). Das Serverzertifikat wurde mit derselben
-CA für die neuen SANs neu ausgestellt (`win-v6vfs34g5f3.tail3f381d.ts.net`, `100.69.82.56`, `192.168.2.127`,
+CA für die neuen SANs neu ausgestellt (`win-v6vfs34g5f3.tail3f381d.ts.net`, `100.69.82.56`, `192.168.2.250`,
 `127.0.0.1`, `WIN-V6VFS34G5F3.local`, `localhost`, `visible-ai.local`, IPv6-Tailscale). Die bereits auf dem
 iPhone vertrauenswürdige Visible-AI-CA bleibt damit gültig.
 

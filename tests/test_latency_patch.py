@@ -1,6 +1,7 @@
 import ast
 import asyncio
 import pathlib
+import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -121,13 +122,15 @@ class LatencyPatchTests(unittest.TestCase):
         self.assertIn("prefer_server: false", appjs)
         # Background atlas prefetch yields to active spoken turns instead of competing with playback.
         self.assertIn("State.sessionState !== 'idle'", appjs)
+        sw = (root / "web/sw.js").read_text(encoding="utf-8")
         for f in ("web/index.html", "web/static/index.html"):
             html = (root / f).read_text(encoding="utf-8")
-            self.assertIn("/static/app.js?v=23", html)
-            self.assertIn("/static/styles.css?v=23", html)
-        sw = (root / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("mateo-v23", sw)
-        self.assertIn("/static/app.js?v=23", sw)
+            app_url = re.search(r'/static/app\.js\?v=[^"\']+', html)
+            css_url = re.search(r'/static/styles\.css\?v=[^"\']+', html)
+            self.assertIsNotNone(app_url, f)
+            self.assertIsNotNone(css_url, f)
+            self.assertIn(app_url.group(0), sw)
+            self.assertIn(css_url.group(0), sw)
 
 
 if __name__ == "__main__":

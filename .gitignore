@@ -108,3 +108,12 @@ models/
 /deploy/windows/bin/*.exe
 /deploy/windows/bin/*.dll
 /tests/acceptance-results.json
+
+# Local Blender masters, derived GLBs and render comparisons
+/Avatare/Lokal/mateo-v48-arms/
+
+# Generated avatar runtime binaries/masters (reproducible via Avatare/Skripte)
+/assets/avatar3d/
+/Avatare/Master/
+/Avatare/Mark_Phillips/Modell/*.blend
+/web/static/avatar3d/*.glb

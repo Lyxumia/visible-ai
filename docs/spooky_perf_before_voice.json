@@ -1,0 +1,1641 @@
+{
+ "base": "https://<test-host>",
+ "summary": {
+  "rounds_requested": 5,
+  "rounds_ok": 5,
+  "ttfa_from_eos_ms": {
+   "n": 5,
+   "median": 11150.4,
+   "mean": 11305.2,
+   "p95": 13979.1,
+   "min": 9385.5,
+   "max": 13979.1
+  },
+  "ttfa_from_user_text_ms": {
+   "n": 5,
+   "median": 8637.4,
+   "mean": 8838.2,
+   "p95": 11468.1,
+   "min": 7051.5,
+   "max": 11468.1
+  },
+  "ttfa_from_chunk_ms": {
+   "n": 5,
+   "median": 1242.9,
+   "mean": 1253.0,
+   "p95": 1287.1,
+   "min": 1223.5,
+   "max": 1287.1
+  },
+  "first_channel_start_from_eos_ms": {
+   "n": 5,
+   "median": 10886,
+   "mean": 11058.8,
+   "p95": 13701,
+   "min": 9168,
+   "max": 13701
+  },
+  "breakdown_medians": {
+   "eos_to_rec_stop_ms": 521,
+   "rec_stop_to_transcribe_start_ms": 4,
+   "asr_ms": 1858,
+   "transcribe_end_to_user_text_ms": -1,
+   "user_text_to_first_chunk_ms": 7368,
+   "first_chunk_to_first_audio_ms": 1006,
+   "first_chunk_to_first_audible_ms": 1242.9
+  },
+  "turn_done_latency_ms": {
+   "n": 5,
+   "median": 11169,
+   "mean": 9771.2,
+   "p95": 11350,
+   "min": 5681,
+   "max": 11350
+  },
+  "answer_audio_s": {
+   "n": 5,
+   "median": 6.0,
+   "mean": 5.1,
+   "p95": 7.0,
+   "min": 2.0,
+   "max": 7.0
+  },
+  "audio_gaps_total": 0,
+  "audio_gaps_total_ms": 0,
+  "audio_gaps_max_ms": 0.0,
+  "turns_with_audio_gaps": 0,
+  "audible_gaps_total": 8,
+  "audible_gaps_total_ms": 3206.9,
+  "audible_gaps_max_ms": 511.7,
+  "turns_with_audible_gaps": 4,
+  "rig_gaps_total": 0,
+  "rig_audio_sync_max_ms": 0,
+  "listen_timeouts": 0,
+  "page_errors": [
+   "console:An SSL certificate error occurred when fetching the script."
+  ],
+  "notes": "Real Chromium/Edge with realistic Piper speech WAVs injected via synthetic MediaStream; server Windows Celeron isolated test instance; NOT acoustic iPhone/Tailscale acceptance."
+ },
+ "results": [
+  {
+   "i": 1,
+   "lang": "de",
+   "question": "Hey, wie geht es dir heute?",
+   "ok": true,
+   "asr_text": "Hi, wie geht es dir heute?",
+   "user_text": "Hi, wie geht es dir heute?",
+   "answer": "Hey! Ich bin gut, danke!",
+   "answer_chunks": 1,
+   "chunk_texts": [
+    "Hey! Ich bin gut, danke!"
+   ],
+   "chunk_tts_ms": [
+    734
+   ],
+   "chunk_durations": [
+    1.974
+   ],
+   "turn_done_latency_ms": 5681,
+   "eos_to_rec_stop_ms": 473,
+   "breakdown": {
+    "eos_to_rec_stop_ms": 473,
+    "rec_stop_to_transcribe_start_ms": 4,
+    "asr_ms": 1858,
+    "transcribe_end_to_user_text_ms": -1,
+    "user_text_to_first_chunk_ms": 5828,
+    "first_chunk_to_first_audio_ms": 1006,
+    "first_chunk_to_first_audible_ms": 1223.5,
+    "eos_to_first_audio_ms": 9168,
+    "eos_to_first_audible_ms": 9385.5,
+    "user_text_to_first_audio_ms": 7051.5,
+    "user_text_to_first_audible_ms": 7051.5
+   },
+   "first_chunk_recv_ms": 1797423851072,
+   "first_audio_epoch_ms": 1797423852078,
+   "first_audible_epoch_ms": 1797423852295.4583,
+   "total_audio_s": 1.97,
+   "audio_gaps": {
+    "count": 0,
+    "total_ms": 0,
+    "max_ms": 0.0,
+    "gaps_ms": []
+   },
+   "audible_gaps": {
+    "count": 0,
+    "total_ms": 0,
+    "max_ms": 0.0,
+    "gaps_ms": []
+   },
+   "rig_gaps": {
+    "count": 0,
+    "total_ms": 0,
+    "max_ms": 0.0,
+    "gaps_ms": []
+   },
+   "first_audio_lead_ms": 217.5,
+   "first_audio_trail_ms": 226.4,
+   "rig_audio_sync_max_ms": 0.0,
+   "scheduled_audio_count": 1,
+   "diag_tail": [
+    {
+     "t": "2026-12-16T12:24:01.833Z",
+     "ts": 1797423841833,
+     "type": "rec_start",
+     "data": {
+      "kind": "auto",
+      "via": "vad",
+      "preMs": 939,
+      "ctx": "running",
+      "rms": 0.2526,
+      "analyserRms": 0.2808,
+      "noiseFloor": 0.004,
+      "threshold": 0.0105
+     }
+    },
+    {
+     "t": "2026-12-16T12:24:03.383Z",
+     "ts": 1797423843383,
+     "type": "rec_stop",
+     "data": {
+      "kind": "auto",
+      "via": "vad",
+      "durationMs": 1550,
+      "samples": 118784,
+      "send": true,
+      "tooShort": false
+     }
+    },
+    {
+     "t": "2026-12-16T12:24:03.386Z",
+     "ts": 1797423843386,
+     "type": "asr_start",
+     "data": {
+      "bytes": 79232,
+      "language": "de",
+      "rec": null
+     }
+    },
+    {
+     "t": "2026-12-16T12:24:05.242Z",
+     "ts": 1797423845242,
+     "type": "asr_ok",
+     "data": {
+      "ms": 1856,
+      "language": "de",
+      "detected": "de",
+      "chars": 26
+     }
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "lang": "de",
+   "question": "Erzähl mir kurz, was du heute Schönes erlebt hast.",
+   "ok": true,
+   "asr_text": "Erzähl mich kurz, was du heute schönes erlebt hast.",
+   "user_text": "Erzähl mich kurz, was du heute schönes erlebt hast.",
+   "answer": "Na ja, ich war eher in Gedanken versunken und machte ein paar Spaziergänge. Ich fand das Meer sehr atemberaubend!",
+   "answer_chunks": 3,
+   "chunk_texts": [
+    "Na ja, ich war eher in Gedanken versunken",
+    "und machte ein paar Spaziergänge.",
+    "Ich fand das Meer sehr atemberaubend!"
+   ],
+   "chunk_tts_ms": [
+    1047,
+    773,
+    559
+   ],
+   "chunk_durations": [
+    2.74,
+    1.962,
+    1.811
+   ],
+   "turn_done_latency_ms": 11169,
+   "eos_to_rec_stop_ms": 495,
+   "breakdown": {
+    "eos_to_rec_stop_ms": 495,
+    "rec_stop_to_transcribe_start_ms": 4,
+    "asr_ms": 1916,
+    "transcribe_end_to_user_text_ms": -2,
+    "user_text_to_first_chunk_ms": 7550,
+    "first_chunk_to_first_audio_ms": 1007,
+    "first_chunk_to_first_audible_ms": 1242.9,
+    "eos_to_first_audio_ms": 10970,
+    "eos_to_first_audible_ms": 11205.9,
+    "user_text_to_first_audio_ms": 8792.9,
+    "user_text_to_first_audible_ms": 8792.9
+   },
+   "first_chunk_recv_ms": 1797423867351,
+   "first_audio_epoch_ms": 1797423868358,
+   "first_audible_epoch_ms": 1797423868593.875,
+   "total_audio_s": 6.51,
+   "audio_gaps": {
+    "count": 0,
+    "total_ms": 0,
+    "max_ms": 0.0,
+    "gaps_ms": []
+   },
+   "audible_gaps": {
+    "count": 2,
+    "total_ms": 760.1,
+    "max_ms": 397.7,
+    "gaps_ms": [
+     397.7,
+     362.4
+    ]
+   },
+   "rig_gaps": {
+    "count": 0,
+    "total_ms": 0,
+    "max_ms": 0.0,
+    "gaps_ms": []
+   },
+   "first_audio_lead_ms": 235.9,
+   "first_audio_trail_ms": 165.5,
+   "rig_audio_sync_max_ms": 0.0,
+   "scheduled_audio_count": 3,
+   "diag_tail": [
+    {
+     "t": "2026-12-16T12:24:15.233Z",
+     "ts": 1797423855233,
+     "type": "rec_start",
+     "data": {
+      "kind": "auto",
+      "via": "vad",
+      "preMs": 939,
+      "ctx": "running",
+      "rms": 0.0549,
+      "analyserRms": 0.0435,
+      "noiseFloor": 0.002,
+      "threshold": 0.01
+     }
+    },
+    {
+     "t": "2026-12-16T12:24:17.883Z",
+     "ts": 1797423857883,
+     "type": "rec_stop",
+     "data": {
+      "kind": "auto",
+      "via": "vad",
+      "durationMs": 2650,
+      "samples": 172032,
+      "send": true,
+      "tooShort": false
+     }
+    },
+    {
+     "t": "2026-12-16T12:24:17.886Z",
+     "ts": 1797423857886,
+     "type": "asr_start",
+     "data": {
+      "bytes": 114732,
+      "language": "de",
+      "rec": null
+     }
+    },
+    {
+     "t": "2026-12-16T12:24:19.800Z",
+     "ts": 1797423859800,
+     "type": "asr_ok",
+     "data": {
+      "ms": 1914,
+      "language": "de",
+      "detected": "de",
+      "chars": 51
+     }
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "lang": "de",
+   "question": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+   "ok": true,
+   "asr_text": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+   "user_text": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+   "answer": "Das tut mir leid zu hören. Was machst du jetzt um das abzubauen?",
+   "answer_chunks": 3,
+   "chunk_texts": [
+    "Das tut mir leid zu hören.",
+    "Was machst du jetzt",
+    "um das abzubauen?"
+   ],
+   "chunk_tts_ms": [
+    675,
+    403,
+    472
+   ],
+   "chunk_durations": [
+    1.672,
+    0.894,
+    1.533
+   ],
+   "turn_done_latency_ms": 9398,
+   "eos_to_rec_stop_ms": 521,
+   "breakdown": {
+    "eos_to_rec_stop_ms": 521,
+    "rec_stop_to_transcribe_start_ms": 8,
+    "asr_ms": 2036,
+    "transcribe_end_to_user_text_ms": -1,
+    "user_text_to_first_chunk_ms": 6999,
+    "first_chunk_to_first_audio_ms": 1006,
+    "first_chunk_to_first_audible_ms": 1241.9,
+    "eos_to_first_audio_ms": 10569,
+    "eos_to_first_audible_ms": 10804.9,
+    "user_text_to_first_audio_ms": 8240.9,
+    "user_text_to_first_audible_ms": 8240.9
+   },
+   "first_chunk_recv_ms": 1797423887525,
+   "first_audio_epoch_ms": 1797423888531,
+   "first_audible_epoch_ms": 1797423888766.9375,
+   "total_audio_s": 4.1,
+   "audio_gaps": {
+    "count": 0,
+    "total_ms": 0,
+    "max_ms": 0.0,
+    "gaps_ms": []
+   },
+   "audible_gaps": {
+    "count": 2,
+    "total_ms": 540.8,
+    "max_ms": 295.3,
+    "gaps_ms": [
+     295.3,
+     245.5
+    ]
+   },
+   "rig_gaps": {
+    "count": 0,
+    "total_ms": 0,
+    "max_ms": 0.0,
+    "gaps_ms": []
+   },
+   "first_audio_lead_ms": 235.9,
+   "first_audio_trail_ms": 217,
+   "rig_audio_sync_max_ms": 0.0,
+   "scheduled_audio_count": 3,
+   "diag_tail": [
+    {
+     "t": "2026-12-16T12:24:36.032Z",
+     "ts": 1797423876032,
+     "type": "rec_start",
+     "data": {
+      "kind": "auto",
+      "via": "vad",
+      "preMs": 939,
+      "ctx": "running",
+      "rms": 0.0682,
+      "analyserRms": 0.0591,
+      "noiseFloor": 0.002,
+      "threshold": 0.01
+     }
+    },
+    {
+     "t": "2026-12-16T12:24:38.483Z",
+     "ts": 1797423878483,
+     "type": "rec_stop",
+     "data": {
+      "kind": "auto",
+      "via": "vad",
+      "durationMs": 2451,
+      "samples": 163840,
+      "send": true,
+      "tooShort": false
+     }
+    },
+    {
+     "t": "2026-12-16T12:24:38.491Z",
+     "ts": 1797423878491,
+     "type": "asr_start",
+     "data": {
+      "bytes": 109270,
+      "language": "de",
+      "rec": null
+     }
+    },
+    {
+     "t": "2026-12-16T12:24:40.525Z",
+     "ts": 1797423880525,
+     "type": "asr_ok",
+     "data": {
+      "ms": 2034,
+      "language": "de",
+      "detected": "de",
+      "chars": 53
+     }
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "lang": "de",
+   "question": "Was hältst du von einem entspannten Abend zu Hause?",
+   "ok": true,
+   "asr_text": "Was hältst du von einem entspannten Abend zu Hause?",
+   "user_text": "Was hältst du von einem entspannten Abend zu Hause?",
+   "answer": "Ich würde gerne mal ein bisschen Musik spielen und etwas Kochen probieren. Was möchtest du machen wenn es dir nicht passt?",
+   "answer_chunks": 4,
+   "chunk_texts": [
+    "Ich würde gerne mal ein bisschen Musik spielen",
+    "und etwas Kochen probieren.",
+    "Was möchtest du machen",
+    "wenn es dir nicht passt?"
+   ],
+   "chunk_tts_ms": [
+    996,
+    727,
+    556,
+    435
+   ],
+   "chunk_durations": [
+    2.577,
+    1.788,
+    1.347,
+    1.335
+   ],
+   "turn_done_latency_ms": 11258,
+   "eos_to_rec_stop_ms": 654,
+   "breakdown": {
+    "eos_to_rec_stop_ms": 654,
+    "rec_stop_to_transcribe_start_ms": 2,
+    "asr_ms": 1858,
+    "transcribe_end_to_user_text_ms": -1,
+    "user_text_to_first_chunk_ms": 7368,
+    "first_chunk_to_first_audio_ms": 1005,
+    "first_chunk_to_first_audible_ms": 1269.4,
+    "eos_to_first_audio_ms": 10886,
+    "eos_to_first_audible_ms": 11150.4,
+    "user_text_to_first_audio_ms": 8637.4,
+    "user_text_to_first_audible_ms": 8637.4
+   },
+   "first_chunk_recv_ms": 1797423905509,
+   "first_audio_epoch_ms": 1797423906514,
+   "first_audible_epoch_ms": 1797423906778.375,
+   "total_audio_s": 7.05,
+   "audio_gaps": {
+    "count": 0,
+    "total_ms": 0,
+    "max_ms": 0.0,
+    "gaps_ms": []
+   },
+   "audible_gaps": {
+    "count": 3,
+    "total_ms": 1394.3,
+    "max_ms": 476.0,
+    "gaps_ms": [
+     476.0,
+     465.4,
+     452.9
+    ]
+   },
+   "rig_gaps": {
+    "count": 0,
+    "total_ms": 0,
+    "max_ms": 0.0,
+    "gaps_ms": []
+   },
+   "first_audio_lead_ms": 264.4,
+   "first_audio_trail_ms": 208.5,
+   "rig_audio_sync_max_ms": 0.0,
+   "scheduled_audio_count": 4,
+   "diag_tail": [
+    {
+     "t": "2026-12-16T12:24:53.783Z",
+     "ts": 1797423893783,
+     "type": "rec_start",
+     "data": {
+      "kind": "auto",
+      "via": "vad",
+      "preMs": 939,
+      "ctx": "running",
+      "rms": 0.0922,
+      "analyserRms": 0.1877,
+      "noiseFloor": 0.002,
+      "threshold": 0.01
+     }
+    },
+    {
+     "t": "2026-12-16T12:24:56.282Z",
+     "ts": 1797423896282,
+     "type": "rec_stop",
+     "data": {
+      "kind": "auto",
+      "via": "vad",
+      "durationMs": 2499,
+      "samples": 167936,
+      "send": true,
+      "tooShort": false
+     }
+    },
+    {
+     "t": "2026-12-16T12:24:56.284Z",
+     "ts": 1797423896284,
+     "type": "asr_start",
+     "data": {
+      "bytes": 112000,
+      "language": "de",
+      "rec": null
+     }
+    },
+    {
+     "t": "2026-12-16T12:24:58.141Z",
+     "ts": 1797423898141,
+     "type": "asr_ok",
+     "data": {
+      "ms": 1857,
+      "language": "de",
+      "detected": "de",
+      "chars": 51
+     }
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "lang": "de",
+   "question": "Glaubst du, wir sollten morgen früh laufen gehen?",
+   "ok": true,
+   "asr_text": "Glaubst du, wir sollten morgen früh laufen gehen?",
+   "user_text": "Glaubst du, wir sollten morgen früh laufen gehen?",
+   "answer": "Ja, das klingt gut! Vielleicht fangen wir mit einem Spaziergang an und machen später noch etwas anderes.",
+   "answer_chunks": 2,
+   "chunk_texts": [
+    "Ja, das klingt gut! Vielleicht fangen wir mit einem Spaziergang an",
+    "und machen später noch etwas anderes."
+   ],
+   "chunk_tts_ms": [
+    1505,
+    709
+   ],
+   "chunk_durations": [
+    3.889,
+    2.148
+   ],
+   "turn_done_latency_ms": 11350,
+   "eos_to_rec_stop_ms": 683,
+   "breakdown": {
+    "eos_to_rec_stop_ms": 683,
+    "rec_stop_to_transcribe_start_ms": 3,
+    "asr_ms": 1826,
+    "transcribe_end_to_user_text_ms": -1,
+    "user_text_to_first_chunk_ms": 10181,
+    "first_chunk_to_first_audio_ms": 1009,
+    "first_chunk_to_first_audible_ms": 1287.1,
+    "eos_to_first_audio_ms": 13701,
+    "eos_to_first_audible_ms": 13979.1,
+    "user_text_to_first_audio_ms": 11468.1,
+    "user_text_to_first_audible_ms": 11468.1
+   },
+   "first_chunk_recv_ms": 1797423929492,
+   "first_audio_epoch_ms": 1797423930501,
+   "first_audible_epoch_ms": 1797423930779.1042,
+   "total_audio_s": 6.04,
+   "audio_gaps": {
+    "count": 0,
+    "total_ms": 0,
+    "max_ms": 0.0,
+    "gaps_ms": []
+   },
+   "audible_gaps": {
+    "count": 1,
+    "total_ms": 511.7,
+    "max_ms": 511.7,
+    "gaps_ms": [
+     511.7
+    ]
+   },
+   "rig_gaps": {
+    "count": 0,
+    "total_ms": 0,
+    "max_ms": 0.0,
+    "gaps_ms": []
+   },
+   "first_audio_lead_ms": 278.1,
+   "first_audio_trail_ms": 246.8,
+   "rig_audio_sync_max_ms": 0.0,
+   "scheduled_audio_count": 2,
+   "diag_tail": [
+    {
+     "t": "2026-12-16T12:25:14.733Z",
+     "ts": 1797423914733,
+     "type": "rec_start",
+     "data": {
+      "kind": "auto",
+      "via": "vad",
+      "preMs": 939,
+      "ctx": "running",
+      "rms": 0.1276,
+      "analyserRms": 0.0061,
+      "noiseFloor": 0.002,
+      "threshold": 0.01
+     }
+    },
+    {
+     "t": "2026-12-16T12:25:17.483Z",
+     "ts": 1797423917483,
+     "type": "rec_stop",
+     "data": {
+      "kind": "auto",
+      "via": "vad",
+      "durationMs": 2750,
+      "samples": 176128,
+      "send": true,
+      "tooShort": false
+     }
+    },
+    {
+     "t": "2026-12-16T12:25:17.486Z",
+     "ts": 1797423917486,
+     "type": "asr_start",
+     "data": {
+      "bytes": 117462,
+      "language": "de",
+      "rec": null
+     }
+    },
+    {
+     "t": "2026-12-16T12:25:19.310Z",
+     "ts": 1797423919310,
+     "type": "asr_ok",
+     "data": {
+      "ms": 1824,
+      "language": "de",
+      "detected": "de",
+      "chars": 49
+     }
+    }
+   ]
+  }
+ ],
+ "diag_events_tail": [
+  {
+   "t": "2026-12-16T12:23:52.726Z",
+   "ts": 1797423832726,
+   "type": "audio_ctx_state",
+   "data": {
+    "state": "running",
+    "mode": "off",
+    "session": "idle",
+    "hidden": false
+   }
+  },
+  {
+   "t": "2026-12-16T12:23:53.028Z",
+   "ts": 1797423833028,
+   "type": "ws_ready",
+   "data": {
+    "name": "Mateo",
+    "wake": {
+     "enabled": true,
+     "words": [
+      "Mateo",
+      "Hey Mateo",
+      "Hola Mateo"
+     ],
+     "active_window_s": 25,
+     "work_mode_default": false
+    },
+    "client": "gxjfin8o",
+    "platform": "macos",
+    "standalone": false,
+    "ios": false
+   }
+  },
+  {
+   "t": "2026-12-16T12:23:53.032Z",
+   "ts": 1797423833032,
+   "type": "capture_attached",
+   "data": {
+    "tracks": [
+     {
+      "readyState": "live",
+      "enabled": true,
+      "muted": false,
+      "label": "MediaStreamAudioDestinationNode"
+     }
+    ],
+    "ctx": "running",
+    "mode": "passive"
+   }
+  },
+  {
+   "t": "2026-12-16T12:23:57.951Z",
+   "ts": 1797423837951,
+   "type": "wake_detected",
+   "data": {
+    "word": "Hey Mateo",
+    "heard": "Hallo, Mathew.",
+    "turn_id": 1,
+    "greeting": "Schön, dich zu hören. Wie läuft dein Tag?",
+    "commandChars": 0,
+    "snapshot": {
+     "mode": "passive",
+     "session": "idle",
+     "ws": "online",
+     "ready": true,
+     "unlocked": true,
+     "hidden": false,
+     "turnActive": false,
+     "rec": null,
+     "transcribing": false,
+     "audioCtx": "running",
+     "captureMode": "wake",
+     "procReady": true,
+     "streamReady": true,
+     "acquiring": false,
+     "procAgeMs": 60,
+     "procCount": 57,
+     "procRms": 0,
+     "analyserRms": 0,
+     "noiseFloor": 0.004,
+     "threshold": 0.0105,
+     "rmsSource": "proc",
+     "peakRms": 0,
+     "track": [
+      "live:true:false"
+     ],
+     "activeDeadlineLeftMs": -1797423837951,
+     "wakeCooldownLeftMs": -1797423837951,
+     "wakeGreetingWaitMs": 0,
+     "wakeTurnId": null,
+     "pendingWakeCommand": false,
+     "playback": {
+      "startedAt": 0,
+      "endedAt": 1797423832176,
+      "videoPlaying": false
+     },
+     "assistantAudible": false,
+     "unlockMode": "",
+     "overlayVisible": false,
+     "attachedAgeMs": 4919,
+     "speechSince": 0,
+     "silenceSince": 0,
+     "audioSession": "none",
+     "assetScript": "/static/app.js?v=20"
+    }
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:00.793Z",
+   "ts": 1797423840793,
+   "type": "playback_finished",
+   "data": {
+    "turn_id": 1,
+    "hadAudio": true,
+    "texts": 1
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:00.793Z",
+   "ts": 1797423840793,
+   "type": "turn_finished",
+   "data": {
+    "reason": "turn_done",
+    "mode": "active",
+    "snapshot": {
+     "mode": "active",
+     "session": "idle",
+     "ws": "online",
+     "ready": true,
+     "unlocked": true,
+     "hidden": false,
+     "turnActive": false,
+     "rec": null,
+     "transcribing": false,
+     "audioCtx": "running",
+     "captureMode": "idle",
+     "procReady": true,
+     "streamReady": true,
+     "acquiring": false,
+     "procAgeMs": 0,
+     "procCount": 91,
+     "procRms": 0,
+     "analyserRms": 0,
+     "noiseFloor": 0.004,
+     "threshold": 0.0105,
+     "rmsSource": "proc",
+     "peakRms": 0,
+     "track": [
+      "live:true:false"
+     ],
+     "activeDeadlineLeftMs": 25000,
+     "wakeCooldownLeftMs": -1797423840793,
+     "wakeGreetingWaitMs": 0,
+     "wakeTurnId": 1,
+     "pendingWakeCommand": false,
+     "playback": {
+      "startedAt": 0,
+      "endedAt": 1797423840793,
+      "videoPlaying": false
+     },
+     "assistantAudible": false,
+     "unlockMode": "",
+     "overlayVisible": false,
+     "attachedAgeMs": 7761,
+     "speechSince": 0,
+     "silenceSince": 0,
+     "audioSession": "none",
+     "assetScript": "/static/app.js?v=20"
+    }
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:01.833Z",
+   "ts": 1797423841833,
+   "type": "rec_start",
+   "data": {
+    "kind": "auto",
+    "via": "vad",
+    "preMs": 939,
+    "ctx": "running",
+    "rms": 0.2526,
+    "analyserRms": 0.2808,
+    "noiseFloor": 0.004,
+    "threshold": 0.0105
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:03.383Z",
+   "ts": 1797423843383,
+   "type": "rec_stop",
+   "data": {
+    "kind": "auto",
+    "via": "vad",
+    "durationMs": 1550,
+    "samples": 118784,
+    "send": true,
+    "tooShort": false
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:03.386Z",
+   "ts": 1797423843386,
+   "type": "asr_start",
+   "data": {
+    "bytes": 79232,
+    "language": "de",
+    "rec": null
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:05.242Z",
+   "ts": 1797423845242,
+   "type": "asr_ok",
+   "data": {
+    "ms": 1856,
+    "language": "de",
+    "detected": "de",
+    "chars": 26
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:05.282Z",
+   "ts": 1797423845282,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:07.282Z",
+   "ts": 1797423847282,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:09.282Z",
+   "ts": 1797423849282,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:14.053Z",
+   "ts": 1797423854053,
+   "type": "playback_finished",
+   "data": {
+    "turn_id": 2,
+    "hadAudio": true,
+    "texts": 1
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:14.053Z",
+   "ts": 1797423854053,
+   "type": "turn_finished",
+   "data": {
+    "reason": "turn_done",
+    "mode": "active",
+    "snapshot": {
+     "mode": "active",
+     "session": "idle",
+     "ws": "online",
+     "ready": true,
+     "unlocked": true,
+     "hidden": false,
+     "turnActive": false,
+     "rec": null,
+     "transcribing": false,
+     "audioCtx": "running",
+     "captureMode": "idle",
+     "procReady": true,
+     "streamReady": true,
+     "acquiring": false,
+     "procAgeMs": 34,
+     "procCount": 246,
+     "procRms": 0,
+     "analyserRms": 0,
+     "noiseFloor": 0.004,
+     "threshold": 0.0105,
+     "rmsSource": "proc",
+     "peakRms": 0,
+     "track": [
+      "live:true:false"
+     ],
+     "activeDeadlineLeftMs": 25000,
+     "wakeCooldownLeftMs": -1797423854053,
+     "wakeGreetingWaitMs": 0,
+     "wakeTurnId": 1,
+     "pendingWakeCommand": false,
+     "playback": {
+      "startedAt": 0,
+      "endedAt": 1797423854052,
+      "videoPlaying": false
+     },
+     "assistantAudible": false,
+     "unlockMode": "",
+     "overlayVisible": false,
+     "attachedAgeMs": 21021,
+     "speechSince": 0,
+     "silenceSince": 0,
+     "audioSession": "none",
+     "assetScript": "/static/app.js?v=20"
+    }
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:15.233Z",
+   "ts": 1797423855233,
+   "type": "rec_start",
+   "data": {
+    "kind": "auto",
+    "via": "vad",
+    "preMs": 939,
+    "ctx": "running",
+    "rms": 0.0549,
+    "analyserRms": 0.0435,
+    "noiseFloor": 0.002,
+    "threshold": 0.01
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:17.883Z",
+   "ts": 1797423857883,
+   "type": "rec_stop",
+   "data": {
+    "kind": "auto",
+    "via": "vad",
+    "durationMs": 2650,
+    "samples": 172032,
+    "send": true,
+    "tooShort": false
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:17.886Z",
+   "ts": 1797423857886,
+   "type": "asr_start",
+   "data": {
+    "bytes": 114732,
+    "language": "de",
+    "rec": null
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:19.800Z",
+   "ts": 1797423859800,
+   "type": "asr_ok",
+   "data": {
+    "ms": 1914,
+    "language": "de",
+    "detected": "de",
+    "chars": 51
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:19.832Z",
+   "ts": 1797423859832,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:21.833Z",
+   "ts": 1797423861833,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:23.883Z",
+   "ts": 1797423863883,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:25.933Z",
+   "ts": 1797423865933,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:34.873Z",
+   "ts": 1797423874873,
+   "type": "playback_finished",
+   "data": {
+    "turn_id": 3,
+    "hadAudio": true,
+    "texts": 3
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:34.873Z",
+   "ts": 1797423874873,
+   "type": "turn_finished",
+   "data": {
+    "reason": "turn_done",
+    "mode": "active",
+    "snapshot": {
+     "mode": "active",
+     "session": "idle",
+     "ws": "online",
+     "ready": true,
+     "unlocked": true,
+     "hidden": false,
+     "turnActive": false,
+     "rec": null,
+     "transcribing": false,
+     "audioCtx": "running",
+     "captureMode": "idle",
+     "procReady": true,
+     "streamReady": true,
+     "acquiring": false,
+     "procAgeMs": 32,
+     "procCount": 490,
+     "procRms": 0,
+     "analyserRms": 0,
+     "noiseFloor": 0.002,
+     "threshold": 0.01,
+     "rmsSource": "proc",
+     "peakRms": 0,
+     "track": [
+      "live:true:false"
+     ],
+     "activeDeadlineLeftMs": 25000,
+     "wakeCooldownLeftMs": -1797423874873,
+     "wakeGreetingWaitMs": 0,
+     "wakeTurnId": 1,
+     "pendingWakeCommand": false,
+     "playback": {
+      "startedAt": 0,
+      "endedAt": 1797423874873,
+      "videoPlaying": false
+     },
+     "assistantAudible": false,
+     "unlockMode": "",
+     "overlayVisible": false,
+     "attachedAgeMs": 41841,
+     "speechSince": 0,
+     "silenceSince": 0,
+     "audioSession": "none",
+     "assetScript": "/static/app.js?v=20"
+    }
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:36.032Z",
+   "ts": 1797423876032,
+   "type": "rec_start",
+   "data": {
+    "kind": "auto",
+    "via": "vad",
+    "preMs": 939,
+    "ctx": "running",
+    "rms": 0.0682,
+    "analyserRms": 0.0591,
+    "noiseFloor": 0.002,
+    "threshold": 0.01
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:38.483Z",
+   "ts": 1797423878483,
+   "type": "rec_stop",
+   "data": {
+    "kind": "auto",
+    "via": "vad",
+    "durationMs": 2451,
+    "samples": 163840,
+    "send": true,
+    "tooShort": false
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:38.491Z",
+   "ts": 1797423878491,
+   "type": "asr_start",
+   "data": {
+    "bytes": 109270,
+    "language": "de",
+    "rec": null
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:40.525Z",
+   "ts": 1797423880525,
+   "type": "asr_ok",
+   "data": {
+    "ms": 2034,
+    "language": "de",
+    "detected": "de",
+    "chars": 53
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:40.533Z",
+   "ts": 1797423880533,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:42.533Z",
+   "ts": 1797423882533,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:44.533Z",
+   "ts": 1797423884533,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:46.583Z",
+   "ts": 1797423886583,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:52.630Z",
+   "ts": 1797423892630,
+   "type": "playback_finished",
+   "data": {
+    "turn_id": 4,
+    "hadAudio": true,
+    "texts": 3
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:52.631Z",
+   "ts": 1797423892631,
+   "type": "turn_finished",
+   "data": {
+    "reason": "turn_done",
+    "mode": "active",
+    "snapshot": {
+     "mode": "active",
+     "session": "idle",
+     "ws": "online",
+     "ready": true,
+     "unlocked": true,
+     "hidden": false,
+     "turnActive": false,
+     "rec": null,
+     "transcribing": false,
+     "audioCtx": "running",
+     "captureMode": "idle",
+     "procReady": true,
+     "streamReady": true,
+     "acquiring": false,
+     "procAgeMs": 40,
+     "procCount": 698,
+     "procRms": 0,
+     "analyserRms": 0,
+     "noiseFloor": 0.002,
+     "threshold": 0.01,
+     "rmsSource": "proc",
+     "peakRms": 0,
+     "track": [
+      "live:true:false"
+     ],
+     "activeDeadlineLeftMs": 25000,
+     "wakeCooldownLeftMs": -1797423892631,
+     "wakeGreetingWaitMs": 0,
+     "wakeTurnId": 1,
+     "pendingWakeCommand": false,
+     "playback": {
+      "startedAt": 0,
+      "endedAt": 1797423892630,
+      "videoPlaying": false
+     },
+     "assistantAudible": false,
+     "unlockMode": "",
+     "overlayVisible": false,
+     "attachedAgeMs": 59599,
+     "speechSince": 0,
+     "silenceSince": 0,
+     "audioSession": "none",
+     "assetScript": "/static/app.js?v=20"
+    }
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:53.783Z",
+   "ts": 1797423893783,
+   "type": "rec_start",
+   "data": {
+    "kind": "auto",
+    "via": "vad",
+    "preMs": 939,
+    "ctx": "running",
+    "rms": 0.0922,
+    "analyserRms": 0.1877,
+    "noiseFloor": 0.002,
+    "threshold": 0.01
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:56.282Z",
+   "ts": 1797423896282,
+   "type": "rec_stop",
+   "data": {
+    "kind": "auto",
+    "via": "vad",
+    "durationMs": 2499,
+    "samples": 167936,
+    "send": true,
+    "tooShort": false
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:56.284Z",
+   "ts": 1797423896284,
+   "type": "asr_start",
+   "data": {
+    "bytes": 112000,
+    "language": "de",
+    "rec": null
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:58.141Z",
+   "ts": 1797423898141,
+   "type": "asr_ok",
+   "data": {
+    "ms": 1857,
+    "language": "de",
+    "detected": "de",
+    "chars": 51
+   }
+  },
+  {
+   "t": "2026-12-16T12:24:58.183Z",
+   "ts": 1797423898183,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:00.183Z",
+   "ts": 1797423900183,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:02.183Z",
+   "ts": 1797423902183,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:04.183Z",
+   "ts": 1797423904183,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:13.561Z",
+   "ts": 1797423913561,
+   "type": "playback_finished",
+   "data": {
+    "turn_id": 5,
+    "hadAudio": true,
+    "texts": 4
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:13.561Z",
+   "ts": 1797423913561,
+   "type": "turn_finished",
+   "data": {
+    "reason": "turn_done",
+    "mode": "active",
+    "snapshot": {
+     "mode": "active",
+     "session": "idle",
+     "ws": "online",
+     "ready": true,
+     "unlocked": true,
+     "hidden": false,
+     "turnActive": false,
+     "rec": null,
+     "transcribing": false,
+     "audioCtx": "running",
+     "captureMode": "idle",
+     "procReady": true,
+     "streamReady": true,
+     "acquiring": false,
+     "procAgeMs": 65,
+     "procCount": 943,
+     "procRms": 0,
+     "analyserRms": 0,
+     "noiseFloor": 0.002,
+     "threshold": 0.01,
+     "rmsSource": "proc",
+     "peakRms": 0,
+     "track": [
+      "live:true:false"
+     ],
+     "activeDeadlineLeftMs": 25000,
+     "wakeCooldownLeftMs": -1797423913561,
+     "wakeGreetingWaitMs": 0,
+     "wakeTurnId": 1,
+     "pendingWakeCommand": false,
+     "playback": {
+      "startedAt": 0,
+      "endedAt": 1797423913561,
+      "videoPlaying": false
+     },
+     "assistantAudible": false,
+     "unlockMode": "",
+     "overlayVisible": false,
+     "attachedAgeMs": 80529,
+     "speechSince": 0,
+     "silenceSince": 0,
+     "audioSession": "none",
+     "assetScript": "/static/app.js?v=20"
+    }
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:14.733Z",
+   "ts": 1797423914733,
+   "type": "rec_start",
+   "data": {
+    "kind": "auto",
+    "via": "vad",
+    "preMs": 939,
+    "ctx": "running",
+    "rms": 0.1276,
+    "analyserRms": 0.0061,
+    "noiseFloor": 0.002,
+    "threshold": 0.01
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:17.483Z",
+   "ts": 1797423917483,
+   "type": "rec_stop",
+   "data": {
+    "kind": "auto",
+    "via": "vad",
+    "durationMs": 2750,
+    "samples": 176128,
+    "send": true,
+    "tooShort": false
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:17.486Z",
+   "ts": 1797423917486,
+   "type": "asr_start",
+   "data": {
+    "bytes": 117462,
+    "language": "de",
+    "rec": null
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:19.310Z",
+   "ts": 1797423919310,
+   "type": "asr_ok",
+   "data": {
+    "ms": 1824,
+    "language": "de",
+    "detected": "de",
+    "chars": 49
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:19.333Z",
+   "ts": 1797423919333,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:21.333Z",
+   "ts": 1797423921333,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:23.333Z",
+   "ts": 1797423923333,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:25.382Z",
+   "ts": 1797423925382,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:27.383Z",
+   "ts": 1797423927383,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:29.383Z",
+   "ts": 1797423929383,
+   "type": "vad_gated_busy",
+   "data": {
+    "session": "thinking",
+    "turn": false,
+    "transcribing": false,
+    "rms": 0
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:36.542Z",
+   "ts": 1797423936542,
+   "type": "playback_finished",
+   "data": {
+    "turn_id": 6,
+    "hadAudio": true,
+    "texts": 2
+   }
+  },
+  {
+   "t": "2026-12-16T12:25:36.542Z",
+   "ts": 1797423936542,
+   "type": "turn_finished",
+   "data": {
+    "reason": "turn_done",
+    "mode": "active",
+    "snapshot": {
+     "mode": "active",
+     "session": "idle",
+     "ws": "online",
+     "ready": true,
+     "unlocked": true,
+     "hidden": false,
+     "turnActive": false,
+     "rec": null,
+     "transcribing": false,
+     "audioCtx": "running",
+     "captureMode": "idle",
+     "procReady": true,
+     "streamReady": true,
+     "acquiring": false,
+     "procAgeMs": 6,
+     "procCount": 1213,
+     "procRms": 0,
+     "analyserRms": 0,
+     "noiseFloor": 0.002,
+     "threshold": 0.01,
+     "rmsSource": "proc",
+     "peakRms": 0,
+     "track": [
+      "live:true:false"
+     ],
+     "activeDeadlineLeftMs": 25000,
+     "wakeCooldownLeftMs": -1797423936542,
+     "wakeGreetingWaitMs": 0,
+     "wakeTurnId": 1,
+     "pendingWakeCommand": false,
+     "playback": {
+      "startedAt": 0,
+      "endedAt": 1797423936542,
+      "videoPlaying": false
+     },
+     "assistantAudible": false,
+     "unlockMode": "",
+     "overlayVisible": false,
+     "attachedAgeMs": 103510,
+     "speechSince": 0,
+     "silenceSince": 0,
+     "audioSession": "none",
+     "assetScript": "/static/app.js?v=20"
+    }
+   }
+  }
+ ]
+}

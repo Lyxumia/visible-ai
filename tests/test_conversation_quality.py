@@ -200,9 +200,10 @@ class MemoryPromptTests(unittest.TestCase):
         facts2 = memory.extract_explicit_facts("Merke dir: Ich trinke keinen Kaffee.")
         self.assertTrue(any("Kaffee" in f["content"] for f in facts2), facts2)
 
-    def test_memory_extraction_prompt_uses_mateo_not_lukas(self):
+    def test_memory_extraction_prompt_uses_active_persona_not_lukas(self):
         source = (ROOT / "app/memory.py").read_text(encoding="utf-8")
-        self.assertIn("Mateo: {assistant_text", source)
+        self.assertIn("config.active_persona(full_cfg)", source)
+        self.assertIn("{speaker}: {assistant_text", source)
         self.assertNotIn("Lukas:", source)
 
 

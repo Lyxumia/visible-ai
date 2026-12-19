@@ -541,7 +541,9 @@ async def handle_research(session, text: str, low: str) -> ToolResult:
         "Erfinde nichts."
     )
     try:
-        summary = await llm_client.complete_chat([{"role": "system", "content": "Du bist Mateo, ein hilfsbereiter, ehrlicher Rechercheassistent. Antworte ohne Markdown."}, {"role": "user", "content": prompt}], temperature=0.2, max_tokens=260, timeout=40)
+        from . import config as _cfgmod
+        _speaker = str(_cfgmod.active_persona().get("name") or "Mateo")
+        summary = await llm_client.complete_chat([{"role": "system", "content": f"Du bist {_speaker}, ein hilfsbereiter, ehrlicher Rechercheassistent. Antworte ohne Markdown."}, {"role": "user", "content": prompt}], temperature=0.2, max_tokens=260, timeout=40)
         summary = (summary or "").strip()
     except (LLMError, Exception):
         summary = ""

@@ -15,6 +15,7 @@ from .config import DB_PATH, now_iso
 _init_lock = threading.Lock()
 _initialized = False
 _active_profile: contextvars.ContextVar[str] = contextvars.ContextVar("visible_profile", default="marco")
+_active_avatar: contextvars.ContextVar[str] = contextvars.ContextVar("visible_avatar_scope", default="")
 DEFAULT_PROFILES = [("marco", "Marco"), ("niels", "Niels")]
 
 
@@ -24,11 +25,34 @@ def set_active_profile(pid: str | None) -> str:
     if pid not in ("marco", "niels"):
         pid = "marco"
     _active_profile.set(pid)
+    # A plain profile selection uses the shared/default (Mateo) scope until an
+    # avatar context is set explicitly; keeps older admin/profile callers intact.
+    _active_avatar.set("")
     return pid
 
 
 def get_active_profile() -> str:
     return _active_profile.get()
+
+
+def set_active_avatar(avatar: str | None) -> str:
+    """Scope conversations, memories and vocabulary to the selected avatar."""
+    aid = re.sub(r"[^a-z0-9_]", "", (avatar or "").strip().lower())[:40]
+    if aid in ("", "mateo"):
+        aid = ""
+    _active_avatar.set(aid)
+    return aid
+
+
+def get_active_avatar() -> str:
+    return _active_avatar.get()
+
+
+def _avatar_scope() -> str:
+    """Storage profile key: base profile for default Mateo, separate namespace per other avatar."""
+    base = get_active_profile()
+    aid = get_active_avatar()
+    return f"{base}::{aid}" if aid else base
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS conversations (
@@ -341,13 +365,13 @@ def _row(row: sqlite3.Row | None) -> dict | None:
 # ----------------------------------------------------------------------------
 def active_conversation() -> dict:
     init_db()
-    pid = get_active_profile()
+    pid = _avatar_scope()
     con = _connect()
     try:
         row = con.execute("SELECT * FROM conversations WHERE archived=0 AND profile=? ORDER BY created_at DESC LIMIT 1", (pid,)).fetchone()
         if row is None:
             cid = uuid.uuid4().hex[:12]; ts = now_iso()
-            con.execute("INSERT INTO conversations(id,title,created_at,updated_at,profile) VALUES(?,?,?,?,?)", (cid, "Gespräch mit Mateo", ts, ts, pid))
+            con.execute("INSERT INTO conversations(id,title,created_at,updated_at,profile) VALUES(?,?,?,?,?)", (cid, "Gespräch", ts, ts, pid))
             row = con.execute("SELECT * FROM conversations WHERE id=?", (cid,)).fetchone()
         return dict(row)
     finally:
@@ -356,14 +380,14 @@ def active_conversation() -> dict:
 
 def new_conversation(title: str = "", profile: str | None = None) -> dict:
     init_db()
-    pid = (profile or get_active_profile()).lower()
+    pid = (profile or _avatar_scope()).lower()
     con = _connect()
     try:
         ts = now_iso()
         con.execute("BEGIN IMMEDIATE")
         con.execute("UPDATE conversations SET archived=1 WHERE archived=0 AND profile=?", (pid,))
         cid = uuid.uuid4().hex[:12]
-        con.execute("INSERT INTO conversations(id,title,created_at,updated_at,profile) VALUES(?,?,?,?,?)", (cid, title or "Gespräch mit Mateo", ts, ts, pid))
+        con.execute("INSERT INTO conversations(id,title,created_at,updated_at,profile) VALUES(?,?,?,?,?)", (cid, title or "Gespräch", ts, ts, pid))
         con.execute("COMMIT")
         return dict(con.execute("SELECT * FROM conversations WHERE id=?", (cid,)).fetchone())
     finally:
@@ -380,7 +404,7 @@ def rename_conversation(cid: str, title: str) -> None:
 
 def list_conversations(include_archived: bool = True, limit: int = 50, profile: str | None = None) -> list[dict]:
     init_db()
-    pid = (profile or get_active_profile()).lower()
+    pid = (profile or _avatar_scope()).lower()
     con = _connect()
     try:
         q = "SELECT c.*, (SELECT COUNT(*) FROM messages m WHERE m.conversation_id=c.id) AS message_count FROM conversations c WHERE c.profile=?"
@@ -466,7 +490,7 @@ def add_memory(content: str, category: str = "fakt", importance: int = 3, pinned
     content = content[:600]
     category = (category or "fakt").strip().lower()[:30]
     importance = max(1, min(5, int(importance or 3)))
-    ts = now_iso(); pid = get_active_profile()
+    ts = now_iso(); pid = _avatar_scope()
     con = _connect()
     try:
         existing = con.execute("SELECT * FROM memories WHERE profile=? AND lower(trim(content))=lower(?)", (pid, content)).fetchone()
@@ -527,7 +551,7 @@ def update_memory(mid: int, fields: dict) -> dict | None:
 def delete_memory(mid: int) -> bool:
     con = _connect()
     try:
-        cur = con.execute("DELETE FROM memories WHERE id=? AND profile=?", (mid, get_active_profile()))
+        cur = con.execute("DELETE FROM memories WHERE id=? AND profile=?", (mid, _avatar_scope()))
         return cur.rowcount > 0
     finally:
         con.close()
@@ -536,7 +560,7 @@ def delete_memory(mid: int) -> bool:
 def clear_memories() -> int:
     con = _connect()
     try:
-        cur = con.execute("DELETE FROM memories WHERE profile=?", (get_active_profile(),))
+        cur = con.execute("DELETE FROM memories WHERE profile=?", (_avatar_scope(),))
         return cur.rowcount
     finally:
         con.close()
@@ -544,7 +568,7 @@ def clear_memories() -> int:
 
 def list_memories(query: str = "", limit: int = 500, profile: str | None = None) -> list[dict]:
     init_db()
-    pid = (profile or get_active_profile()).lower()
+    pid = (profile or _avatar_scope()).lower()
     con = _connect()
     try:
         if query.strip():
@@ -576,7 +600,7 @@ def _keywords(text: str) -> set[str]:
 
 def relevant_memories(query: str, limit: int = 8, max_chars: int = 1400) -> list[dict]:
     init_db()
-    pid = get_active_profile()
+    pid = _avatar_scope()
     con = _connect()
     try:
         all_mem = [dict(r) for r in con.execute("SELECT * FROM memories WHERE profile=?", (pid,)).fetchall()]
@@ -621,14 +645,14 @@ def memories_for_prompt(query: str, limit: int = 8, profile_name: str | None = N
     mems = relevant_memories(query, limit=limit)
     if not mems:
         return ""
-    who = profile_name or get_active_profile().capitalize()
+    who = profile_name or _avatar_scope().capitalize()
     lines = [f"- [{m['category']}] {m['content']}" for m in mems]
     return (f"Gemerkte Fakten über {who} (nutze sie nur, wenn sie zur Situation passen; verwechsle sie nicht mit dir):\n"
             + "\n".join(lines))
 
 
 def export_memories() -> dict:
-    return {"exported_at": now_iso(), "version": 2, "profile": get_active_profile(), "memories": list_memories(limit=100000)}
+    return {"exported_at": now_iso(), "version": 2, "profile": _avatar_scope(), "memories": list_memories(limit=100000)}
 
 
 def import_memories(items: list[dict], replace: bool = False, profile: str | None = None) -> int:
@@ -793,7 +817,7 @@ def _vocab_row(row: sqlite3.Row | None) -> dict | None:
 
 def list_vocab(status: str = "", topic: str = "", query: str = "", limit: int = 500, profile: str | None = None) -> list[dict]:
     init_db()
-    pid = (profile or get_active_profile()).lower()
+    pid = (profile or _avatar_scope()).lower()
     con = _connect()
     try:
         sql = "SELECT * FROM vocab WHERE profile=?"
@@ -823,7 +847,7 @@ def get_vocab(vid: int) -> dict | None:
 
 def add_vocab(spanish: str, german: str, example_es: str = "", example_de: str = "", topic: str = "alltag", level: str = "A1", notes: str = "", source: str = "manual") -> dict | None:
     init_db()
-    ts = now_iso(); pid = get_active_profile()
+    ts = now_iso(); pid = _avatar_scope()
     con = _connect()
     try:
         try:
@@ -846,7 +870,7 @@ def update_vocab(vid: int, fields: dict) -> dict | None:
             sets.append(f"{k}=?"); vals.append(str(fields[k])[:400])
     if not sets:
         return get_vocab(vid)
-    sets.append("updated_at=?"); vals.append(now_iso()); vals.append(vid); vals.append(get_active_profile())
+    sets.append("updated_at=?"); vals.append(now_iso()); vals.append(vid); vals.append(_avatar_scope())
     con = _connect()
     try:
         con.execute(f"UPDATE vocab SET {', '.join(sets)} WHERE id=? AND profile=?", vals)
@@ -858,7 +882,7 @@ def update_vocab(vid: int, fields: dict) -> dict | None:
 def delete_vocab(vid: int) -> bool:
     con = _connect()
     try:
-        return con.execute("DELETE FROM vocab WHERE id=? AND profile=?", (vid, get_active_profile())).rowcount > 0
+        return con.execute("DELETE FROM vocab WHERE id=? AND profile=?", (vid, _avatar_scope())).rowcount > 0
     finally:
         con.close()
 
@@ -866,7 +890,7 @@ def delete_vocab(vid: int) -> bool:
 def reset_vocab_progress() -> None:
     con = _connect()
     try:
-        con.execute("UPDATE vocab SET status='new', strength=0, interval_days=0, due_at=NULL, reviews=0, correct=0, wrong=0, last_reviewed=NULL, last_introduced=NULL WHERE profile=?", (get_active_profile(),))
+        con.execute("UPDATE vocab SET status='new', strength=0, interval_days=0, due_at=NULL, reviews=0, correct=0, wrong=0, last_reviewed=NULL, last_introduced=NULL WHERE profile=?", (_avatar_scope(),))
     finally:
         con.close()
 

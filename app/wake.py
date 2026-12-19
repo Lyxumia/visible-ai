@@ -293,35 +293,84 @@ def voice_similarity(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.clip(np.dot(a, b), -1.0, 1.0))
 
 
+PROFILE_IDS = ("marco", "niels")
+
+
 def _profile_path() -> Path:
     return config.DATA_DIR / "wake_speaker.json"
 
 
-def load_speaker_profile() -> np.ndarray | None:
-    p = _profile_path()
-    if not p.exists():
-        return None
-    try:
-        d = json.loads(p.read_text())
-        return np.array(d["embedding"], dtype=np.float32)
-    except Exception:
-        return None
+def _profiles_path() -> Path:
+    return config.DATA_DIR / "wake_speakers.json"
 
 
-def save_speaker_profile(samples: np.ndarray, sr: int = 16000) -> dict:
+def _load_profile_map() -> dict[str, np.ndarray]:
+    out: dict[str, np.ndarray] = {}
+    p = _profiles_path()
+    if p.exists():
+        try:
+            d = json.loads(p.read_text())
+            for pid, item in (d or {}).items():
+                if pid in PROFILE_IDS and isinstance(item, dict) and item.get("embedding"):
+                    out[pid] = np.array(item["embedding"], dtype=np.float32)
+        except Exception:
+            out = {}
+    legacy = _profile_path()
+    if "marco" not in out and legacy.exists():
+        try:
+            d = json.loads(legacy.read_text())
+            if d.get("embedding"):
+                out["marco"] = np.array(d["embedding"], dtype=np.float32)
+        except Exception:
+            pass
+    return out
+
+
+def _save_profile_map(profiles: dict[str, np.ndarray]) -> None:
+    payload = {pid: {"embedding": vec.tolist(), "created_at": time.time(), "kind": "mfcc_logmel_v1"}
+               for pid, vec in profiles.items() if pid in PROFILE_IDS}
+    _profiles_path().write_text(json.dumps(payload, ensure_ascii=False))
+
+
+def load_speaker_profile(profile: str | None = None) -> np.ndarray | None:
+    profiles = _load_profile_map()
+    if profile is not None:
+        return profiles.get(str(profile).lower())
+    if "marco" in profiles:
+        return profiles["marco"]
+    return next(iter(profiles.values()), None)
+
+
+def save_speaker_profile(samples: np.ndarray, sr: int = 16000, profile: str = "marco") -> dict:
+    pid = str(profile or "marco").lower()
+    if pid not in PROFILE_IDS:
+        raise ValueError("Unbekanntes Stimmprofil (erlaubt: marco, niels).")
     emb = voice_embedding(samples, sr)
     if emb is None:
         raise ValueError("Audiosignal zu kurz oder zu leise für ein Stimmprofil.")
-    _profile_path().write_text(json.dumps({"embedding": emb.tolist(), "created_at": time.time(), "kind": "mfcc_logmel_v1"}))
-    return {"ok": True, "dim": int(len(emb))}
+    profiles = _load_profile_map()
+    profiles[pid] = emb
+    _save_profile_map(profiles)
+    return {"ok": True, "profile": pid, "dim": int(len(emb))}
 
 
-def delete_speaker_profile() -> None:
-    try:
-        _profile_path().unlink()
-    except OSError:
-        pass
-
+def delete_speaker_profile(profile: str | None = None) -> None:
+    if profile is None:
+        for path in (_profiles_path(), _profile_path()):
+            try:
+                path.unlink()
+            except OSError:
+                pass
+        return
+    pid = str(profile).lower()
+    profiles = _load_profile_map()
+    if profiles.pop(pid, None) is not None:
+        _save_profile_map(profiles)
+    if pid == "marco":
+        try:
+            _profile_path().unlink()
+        except OSError:
+            pass
 
 # ---------------------------------------------------------------------------
 # VAD + Whisper wake detector (server-side, local)
@@ -478,17 +527,24 @@ def wake_status() -> dict:
 
 
 def verify_speaker(stream: WakeStream, cfg: dict, audio: np.ndarray | None = None) -> dict:
-    """Optional check: compare wake candidate audio (or recent stream audio) with enrolled voice fingerprint."""
+    """Compare wake audio with enrolled Marco/Niels voiceprints and identify the speaker profile."""
     if not cfg.get("speaker_check"):
-        return {"checked": False, "accepted": True, "score": None}
-    profile = load_speaker_profile()
-    if profile is None:
-        return {"checked": False, "accepted": True, "score": None, "reason": "kein Profil hinterlegt"}
+        return {"checked": False, "accepted": True, "score": None, "profile": None}
+    profiles = _load_profile_map()
+    if not profiles:
+        return {"checked": False, "accepted": True, "score": None, "profile": None, "reason": "kein Profil hinterlegt"}
     samples = audio if (audio is not None and len(audio) > 1600) else stream.recent_audio(3.0)
     emb = voice_embedding(samples)
-    sim = voice_similarity(emb, profile)
+    if emb is None:
+        return {"checked": True, "accepted": False, "score": 0.0, "profile": None,
+                "threshold": float(cfg.get("speaker_threshold", 0.72))}
+    scores = {pid: round(voice_similarity(emb, vec), 3) for pid, vec in profiles.items()}
+    best_id = max(scores, key=lambda k: scores[k])
+    best = scores[best_id]
     threshold = float(cfg.get("speaker_threshold", 0.72))
-    return {"checked": True, "accepted": sim >= threshold, "score": round(sim, 3), "threshold": threshold}
+    accepted = best >= threshold
+    return {"checked": True, "accepted": accepted, "score": best, "profile": best_id if accepted else None,
+            "scores": scores, "threshold": threshold}
 
 
 GREETING_OPTIONS = {
@@ -566,6 +622,9 @@ def choose_greeting(name: str = "Mateo", last_interaction: float | None = None, 
     import random
 
     options = GREETING_OPTIONS_ES if str(language or "de").lower().startswith("es") else GREETING_OPTIONS
+    custom = str((cfg or {}).get("personality", {}).get("greeting") or "").strip()
+    if custom and not str(language or "de").lower().startswith("es") and not last_interaction:
+        return custom, "sweet"
     if last_interaction and time.time() - last_interaction < 600:
         return random.choice(options["short"]), "playful"
     hour = time.localtime().tm_hour

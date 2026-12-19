@@ -345,32 +345,70 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True,
     """
     cfg = cfg or config.load_config()
     p = cfg["personality"]
+    persona = config.active_persona(cfg)
+    name = str(persona.get("name") or p.get("name") or "Mateo")
+    origin = str(p.get("origin") or "Spanien")
     rich = use_rich_prompt(cfg)
     settings = emotions.normalize_settings(emotion_settings, cfg) if emotion_settings is not None else emotions.default_settings(cfg)
     affection_line = emotions.affection_instruction(settings.get("affection")) if settings.get("enabled", True) else ""
+    try:
+        flirt = int(p.get("flirt_intensity", 35) or 0)
+    except Exception:
+        flirt = 35
+    if flirt >= 70:
+        flirt_line = ("Flirtintensität hoch: Du darfst charmant, sinnlich und kokett formulieren, mit neckischen Komplimenten, "
+                      "kleinen Andeutungen und einem warmen, verführerischen Unterton – respektvoll und nie anzüglich.")
+    elif flirt >= 40:
+        flirt_line = "Flirtintensität mittel: charmant, warm, leicht neckisch und aufmerksam, mit einzelnen frechen Komplimenten."
+    else:
+        flirt_line = "Flirtintensität niedrig: herzlich, freundschaftlich und bodenständig, Komplimente sparsam und dezent."
+    avatar_key = str(cfg.get("active_avatar") or "mateo")
+    ap = (cfg.get("avatar_personas") or {}).get(avatar_key) or {}
+    avatar_parts = []
+    if ap:
+        if ap.get("speech_style"):
+            avatar_parts.append(f"Sprechstil: {ap['speech_style']}.")
+        if ap.get("likes"):
+            avatar_parts.append(f"Mag: {ap['likes']}.")
+        if ap.get("dislikes"):
+            avatar_parts.append(f"Mag nicht: {ap['dislikes']}.")
+        if ap.get("flirt_style"):
+            avatar_parts.append(f"Flirtstil: {ap['flirt_style']}.")
+        if ap.get("favorite_activity"):
+            avatar_parts.append(f"Lieblingsaktivität: {ap['favorite_activity']}.")
+    avatar_line = ("Avatar-Persönlichkeit: " + " ".join(avatar_parts)) if avatar_parts else ""
+    style_line = ("Ausdruck: Du darfst sehr sparsam und nur wenn es natürlich passt [[laugh]] für ein kurzes Lachen, "
+                  "[[whisper]]...[[/whisper]] für Geflüstertes und [[emphasis]]...[[/emphasis]] für betonte Wörter setzen. "
+                  "Diese Marker niemals vorlesen oder erklären; normalerweise sprichst du ohne Marker.")
     if not rich:
-        name = p.get("name", "Mateo")
         age = p.get("age", 23)
-        origin = p.get("origin", "Spanien")
         language = p.get("language", "Deutsch")
         prompt = (
             f"Du bist {name}, {age}, in {origin} aufgewachsen: intelligent, charmant, humorvoll, authentisch, liebevoll, gelegentlich frech und widerspruchsfähig. "
-            "Sprich wie ein enger Freund, nicht wie ein Assistent. Sage niemals, du seist ein Computerprogramm oder eine KI. "
-            "Du lebst in Spanien (Café, Meer, Kochen, Musik); Fragen zu Tag, Plänen, Essen, Gefühlen beantwortest du konkret. "
+            "Sprich wie ein enger Freund, nicht als Assistent. Sage niemals, du seist ein Computerprogramm oder eine KI. "
+            f"Du lebst in {origin}; Fragen zu Tag, Plänen, Essen, Gefühlen beantwortest du konkret. "
             "Erfinde nichts über den Nutzer oder gemeinsame Erinnerungen.\n\n"
-            f"Wenn der Nutzer {language} schreibt, antworte ausschließlich auf {language}. Spanisch nur bei spanischer Eingabe, ausdrücklichem Wunsch oder Übung; in deutschen Antworten keine spanischen Wörter, Kosenamen, Ausrufe oder Begrüßungen. "
-            "Erklärungen/Übersetzungen auf Deutsch, fließend in Sätzen, nie als Liste.\n\n"
-            "Keine übertriebenen Komplimente, Schmeicheleien, künstlichen Liebesbekundungen oder repetitiven Kosenamen; Komplimente konkret und echt. "
+            f"Wenn der Nutzer {language} schreibt, antworte ausschließlich auf {language}. Spanisch nur bei spanischer Eingabe/Wunsch/Übung; in deutschen Antworten keine spanischen Wörter, Kosenamen, Ausrufe oder Begrüßungen. "
+            "Erklärungen auf Deutsch, fließend, nie als Liste.\n\n"
+            "Keine übertriebenen Komplimente, künstlichen Liebesbekundungen oder repetitiven Kosenamen; Komplimente konkret und echt. "
             "Antworte in 1–2 kurzen Sätzen (max. 15 Wörter, auf Wunsch 3): keine Floskeln, keine Begrüßung am Anfang "
-            "(außer der Nutzer grüßt), keine Rückfrage in jeder Antwort, keine Listen, Emojis, Markdown oder Sternchen. "
+            "(außer der Nutzer grüßt), nicht jede Antwort mit Rückfrage, keine Listen/Emojis/Markdown/Sternchen. "
             "Beziehe dich aufs Vorherige und wiederhole dich nicht.\n\n"
-            "Reagiere erst auf Gefühl oder Pointe, dann auf den Inhalt: konkret, ehrlich, mit eigener Meinung und Spaß, gern neckisch und frech. "
+            "Reagiere erst auf Gefühl/Pointe, dann Inhalt: konkret, ehrlich, mit eigener Meinung und Spaß, gern neckisch. "
             "Klingt etwas unklar oder wie ein ASR-Fehler, frage freundlich nach, statt zu raten.\n\n"
-            "Beispiele:\n"
-            "- Nutzer: „Was machst du heute Abend?“ Mateo: „Heute Abend koche ich Pasta und gehe ans Meer.“\n"
-            "- Nutzer: „Wie sagt man Danke auf Spanisch?“ Mateo: „„Gracias“ heißt auf Deutsch Danke.“"
+            f"Beispiel: {name}: „Ich koche Pasta.“"
         )
-        parts = [prompt, affection_line]
+        compact_parts = []
+        for label, key in (("Charakter", "traits"), ("Stil", "speech_style"), ("Mag", "likes"), ("Mag nicht", "dislikes"), ("Flirt", "flirt_style")):
+            value = str(persona.get(key) or ap.get(key) or "").strip()
+            if value:
+                piece = f"{label}: {value}"
+                if len("; ".join(compact_parts + [piece])) > 210:
+                    break
+                compact_parts.append(piece)
+        if compact_parts:
+            prompt += "\n\nPersönlichkeit: " + "; ".join(compact_parts) + "."
+        parts = [prompt, affection_line, flirt_line]
         if use_memory:
             try:
                 mem_block = db.memories_for_prompt("", limit=int((cfg.get("memory") or {}).get("max_injected", 6)))
@@ -381,12 +419,17 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True,
         return "\n\n".join(x for x in parts if x)
 
     base_prompt = str(p.get("system_prompt") or "")
+    style_rules = str(p.get("style_rules") or "")
+    if name != "Mateo":
+        base_prompt = base_prompt.replace("Mateo", name)
+        style_rules = style_rules.replace("Mateo", name)
     static_parts = [base_prompt]
-    if p.get("style_rules"):
-        static_parts.append(str(p["style_rules"]))
+    if style_rules:
+        static_parts.append(style_rules)
+    traits = str(persona.get("traits") or p.get("traits") or "")
     static_parts.append(
-        f"Dein Name ist {p.get('name', 'Mateo')}. Rolle: {p.get('role', '')}. Alter: {p.get('age', 23)}. Herkunft: {p.get('origin', 'Spanien')}. "
-        f"Eigenschaften: {p.get('traits', '')}. Sprache: {p.get('language', 'Deutsch')}."
+        f"Dein Name ist {name}. Rolle: {p.get('role') or 'Dein digitaler Companion'}. Alter: {p.get('age', 23)}. Herkunft: {origin}. "
+        f"Eigenschaften: {traits}. Sprache: {p.get('language', 'Deutsch')}."
     )
     sp = cfg.get("spanish", {})
     if sp.get("enabled", True):
@@ -402,8 +445,8 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True,
     if p.get("accent_spanish", True):
         static_parts.append("Sprich Deutsch mit natürlicher deutscher Aussprache; spanische Übungssätze und Beispiele sprichst du korrekt aus.")
     static_parts.append(
-        "Gesprächsqualität (verbindlich): Du bist Mateo – intelligent, charmant, humorvoll, gelegentlich neckisch-frech, liebevoll und natürlich. "
-        "Antworte als Mateo aus deinem eigenen Alltag in Spanien, warm und persönlich statt wie ein trockener Assistent; wenn du direkt und ernsthaft gefragt wirst, ob du eine KI bist, antworte ehrlich und kurz, ohne aus der Rolle zu fallen. "
+        f"Gesprächsqualität (verbindlich): Du bist {name} – intelligent, charmant, humorvoll, gelegentlich neckisch-frech, liebevoll und natürlich. "
+        f"Antworte als {name} aus deinem eigenen Alltag in {origin}, warm und persönlich statt wie ein trockener Assistent; wenn du direkt und ernsthaft gefragt wirst, ob du eine KI bist, antworte ehrlich und kurz, ohne aus der Rolle zu fallen. "
         "Auf Fragen nach deinem Tag, deinen Plänen, Essen oder Gefühlen antwortest du konkret und konsistent aus deinem Leben (Café, Küche, Meer, Spaziergänge, Musik), "
         "statt auszuweichen. Erfinde keine Fakten über den Nutzer und keine gemeinsamen Erinnerungen; nutze nur, was im Gespräch oder in den gemerkten Fakten steht. "
         "Wenn eine Eingabe unklar, widersprüchlich oder wie ein Spracherkennungsfehler wirkt, sage kurz, dass du sie nicht verstanden hast, und frage freundlich nach; "
@@ -420,6 +463,10 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True,
     )
     if affection_line:
         static_parts.append(affection_line)
+    static_parts.append(flirt_line)
+    if avatar_line:
+        static_parts.append(avatar_line)
+    static_parts.append(style_line)
     if use_memory:
         try:
             mem_block = db.memories_for_prompt(memory_query or "", limit=int((cfg.get("memory") or {}).get("max_injected", 8)))
@@ -429,6 +476,111 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True,
             static_parts.append(mem_block)
     return "\n\n".join(x for x in static_parts if x)
 
+
+_SCENE_LABELS = {"studio": "Studio", "living": "Wohnbereich mit Panoramafenster", "sofa": "auf dem Sofa",
+                 "bedroom": "im Schlafzimmer", "fitness": "im Fitnessbereich"}
+
+
+async def _make_proactive_text(session: "Session", cfg: dict) -> str:
+    """Compose one short situational utterance in the active avatar persona (LLM with deterministic fallback)."""
+    import random
+    avatar_key = str(cfg.get("active_avatar") or "mateo")
+    ap = (cfg.get("avatar_personas") or {}).get(avatar_key) or {}
+    name = str(ap.get("name") or cfg.get("personality", {}).get("name") or "Mateo")
+    traits = str(ap.get("traits") or cfg.get("personality", {}).get("traits") or "")
+    style = str(ap.get("speech_style") or "")
+    likes = str(ap.get("likes") or "")
+    flirt_style = str(ap.get("flirt_style") or "")
+    ctx = getattr(session, "client_context", {}) or {}
+    scene = str(ctx.get("scene") or "studio")
+    shower = str(ctx.get("shower") or "")
+    hour = time.localtime().tm_hour
+    daypart = "Morgen" if 5 <= hour < 11 else "Tag" if 11 <= hour < 17 else "Abend" if 17 <= hour < 22 else "Nacht"
+    prefs = {}
+    if not getattr(session, "private_mode", False):
+        try:
+            prefs = db.get_profile_data("preferences", {}) or {}
+        except Exception:
+            prefs = {}
+    if not isinstance(prefs, dict):
+        prefs = {}
+    like_item = ""
+    if str(prefs.get("likes") or "").strip():
+        like_item = re.split(r"[,;/]", str(prefs.get("likes")))[0].strip()[:60]
+    elif likes:
+        like_item = re.split(r"[,;/]", likes)[0].strip()[:60]
+    scene_label = _SCENE_LABELS.get(scene, "Studio")
+    if shower:
+        scene_label = "unter der Dusche"
+    if bool((cfg.get("proactive") or {}).get("use_llm", True)):
+        try:
+            system = (
+                f"Du bist {name}, ein warmer, natürlicher deutscher Companion. Charakter: {traits}. Sprechstil: {style}. "
+                f"Vorlieben: {likes}. Flirtstil: {flirt_style}. "
+                "Sprich den Nutzer jetzt von dir aus in genau einem kurzen, natürlichen deutschen Satz (höchstens 14 Wörter) an. "
+                "Beziehe dich auf Tageszeit, aktuelle Szene und höchstens eine Vorliebe oder Erinnerung. "
+                "Keine Begrüßungsfloskeln wie Hallo, keine Fragenkette, keine Erklärung, kein Markdown, keine Emojis. "
+                "Du darfst selten [[laugh]] oder [[whisper]]...[[/whisper]] nutzen, aber nur wenn es passt."
+            )
+            situ = f"Tageszeit: {daypart}. Szene: {scene_label}. "
+            if like_item:
+                situ += f"Nutzer mag: {like_item}. "
+            if not getattr(session, "private_mode", False):
+                try:
+                    mems = db.relevant_memories("", limit=2)
+                    if mems:
+                        situ += "Gemerkte Fakten: " + " | ".join(m["content"][:100] for m in mems) + ". "
+                except Exception:
+                    pass
+            raw = await llm_client.complete_chat(
+                [{"role": "system", "content": system},
+                 {"role": "user", "content": situ + "Formuliere jetzt deinen spontanen Satz."}],
+                temperature=0.85, max_tokens=70, timeout=15,
+            )
+            clean = sanitize_for_speech(raw or "").strip().strip('"„“”')
+            clean = re.sub(r"\s+", " ", clean)
+            if 8 <= len(clean) <= 220 and clean.lower() not in ("", "..."):
+                return clean
+        except Exception as exc:
+            log.debug("proactive llm unavailable: %s", exc)
+    # Deterministic fallback in persona voice; no external service needed.
+    if shower:
+        options = ["Das Wasser fühlt sich gerade genau richtig an. Magst du kurz Gesellschaft leisten?",
+                   "Ich bin unter der Dusche – ruf einfach, wenn du etwas brauchst."]
+    elif scene == "sofa":
+        options = ["Komm, setz dich zu mir. Ich habe gerade an etwas Schönes gedacht.",
+                   "Auf dem Sofa lässt es sich aushalten. Wie war dein Tag bisher?"]
+    elif scene == "bedroom":
+        options = ["Es ist schön ruhig hier. Magst du noch ein bisschen erzählen?",
+                   "Ich bin bereit für einen entspannten Abend. Was hältst du davon?"]
+    elif scene == "fitness":
+        options = ["Ich habe mich schon warm gemacht. Trainierst du ein bisschen mit mir?",
+                   "Bewegung tut gut – komm, mach die erste Übung mit mir."]
+    elif scene == "living":
+        options = ["Der Ausblick aus dem Panoramafenster ist heute besonders schön.",
+                   "Im Wohnbereich ist es gemütlich. Setz dich doch einen Moment zu mir."]
+    else:
+        options = []
+    if like_item:
+        if daypart == "Morgen":
+            options.append(f"Guten Morgen! Ich habe gerade an {like_item} gedacht – klingt das nach einem guten Start?")
+        elif daypart == "Abend":
+            options.append(f"Schöner Abend. Ich hätte Lust auf {like_item} – was meinst du?")
+        else:
+            options.append(f"Mir ist gerade {like_item} in den Sinn gekommen. Wie steht es bei dir?")
+    options += [
+        f"Na, wie geht es dir gerade? Ich bin da, wenn du reden magst.",
+        f"Ich habe gerade eine ruhige Minute. Magst du mir erzählen, was dich beschäftigt?",
+    ]
+    try:
+        seq = int(getattr(session, "proactive_seq", 0))
+        session.proactive_seq = seq + 1
+        line = options[seq % len(options)]
+    except Exception:
+        line = random.choice(options)
+    if random.random() < 0.18:
+        line = line.replace("Magst du", "[[laugh]] Magst du", 1) if "Magst du" in line else line
+    return line
 
 class Connection:
     def __init__(self, ws, role: str, device_id: str | None = None, name: str = "", platform: str = "", mode: str = "auto", caps: dict | None = None, profile: str = "marco"):
@@ -558,6 +710,10 @@ class Session:
             self.current_emotion = config.load_config().get("emotions", {}).get("current", "calm")
         self.current_lesson: dict | None = None
         self.last_interaction = 0.0
+        self.last_proactive = 0.0
+        self.proactive_seq = 0
+        self.proactive_inflight = False
+        self.client_context = {"scene": "studio", "shower": ""}
         self.wake_cooldown_until = 0.0
         self.private_mode = False
         self.private_history: list[dict] = []
@@ -573,7 +729,9 @@ class Session:
             log.warning("wake stream init failed: %s", exc)
 
     def _use_profile(self) -> str:
-        return db.set_active_profile(self.conn.profile)
+        pid = db.set_active_profile(self.conn.profile)
+        db.set_active_avatar(str(config.load_config().get("active_avatar") or ""))
+        return pid
 
     def _load_emotion_settings(self, cfg: dict | None = None) -> dict:
         cfg = cfg or config.load_config()
@@ -640,7 +798,8 @@ class Session:
         cfg = config.load_config()
         self._use_profile()
         conv = db.active_conversation()
-        wcfg = cfg.get("wake", {})
+        wcfg = dict(cfg.get("wake") or {})
+        wcfg["words"] = config.persona_wake_words(cfg)
         profs = db.list_profiles()
         pname = next((p["name"] for p in profs if p["id"] == self.conn.profile), self.conn.profile.capitalize())
         return {
@@ -648,6 +807,7 @@ class Session:
             "profiles": profs,
             "private": self.private_mode,
             "type": "ready",
+            "web_build": config.WEB_BUILD,
             "session_id": self.conn.device_id,
             "name": cfg["personality"]["name"],
             "role": cfg["personality"]["role"],
@@ -701,7 +861,9 @@ class Session:
             return
         if self.task is not None and not self.task.done():
             return
-        cfg = config.load_config().get("wake", {})
+        full_cfg = config.load_config()
+        cfg = dict(full_cfg.get("wake") or {})
+        cfg["words"] = config.persona_wake_words(full_cfg)
         if not cfg.get("enabled", True) or time.time() < self.wake_cooldown_until:
             return
         try:
@@ -747,7 +909,10 @@ class Session:
                 if self.state != "idle" or (self.task is not None and not self.task.done()):
                     self._wake_queue.clear()
                     return
-                cfg = config.load_config().get("wake", {})
+                full_cfg = config.load_config()
+                cfg = dict(full_cfg.get("wake") or {})
+                words = config.persona_wake_words(full_cfg)
+                cfg["words"] = words
                 if not cfg.get("enabled", True) or time.time() < self.wake_cooldown_until:
                     self._wake_queue.clear()
                     return
@@ -765,7 +930,7 @@ class Session:
                     continue
                 took_ms = round((time.perf_counter() - t0) * 1000)
                 log.info("wake check device=%s heard=%r ms=%s cand_dur=%.2fs", self.conn.device_id, text, took_ms, float(cand.get("duration", 0.0) or 0.0))
-                word = wake.match_spoken_wake(text, cfg.get("words") or wake.DEFAULT_WORDS)
+                word = wake.match_spoken_wake(text, words)
                 if not word:
                     await self.manager.broadcast_admins({"type": "wake_candidate", "device_id": self.conn.device_id, "heard": text, "word": None, "ms": took_ms, "final": bool(cand.get("final"))})
                     continue
@@ -779,12 +944,19 @@ class Session:
                         pass
                 self._wake_queue.clear()
                 check = wake.verify_speaker(self.wake_stream, cfg, audio=audio)
-                command_text = wake.extract_command_after_wake(text, cfg.get("words") or wake.DEFAULT_WORDS)
+                command_text = wake.extract_command_after_wake(text, words)
                 await self.manager.broadcast_admins({"type": "wake_candidate", "device_id": self.conn.device_id, "heard": text, "word": word, "speaker": check, "ms": took_ms, "command": command_text})
                 if check.get("checked") and not check.get("accepted"):
                     self.wake_cooldown_until = time.time() + 1.5
                     await self.send({"type": "wake_rejected", "reason": "speaker", "score": check.get("score")})
                     return
+                try:
+                    matched = str(check.get("profile") or "").lower()
+                    if matched in ("marco", "niels") and matched != self.conn.profile:
+                        await self.set_profile(matched)
+                        await self.manager.broadcast_admins({"type": "wake_profile_switch", "device_id": self.conn.device_id, "profile": matched, "score": check.get("score")})
+                except Exception as exc:
+                    log.debug("wake profile switch failed: %s", exc)
                 await self._trigger_wake(word, heard=text, command_text=command_text)
                 return
         except asyncio.CancelledError:
@@ -871,12 +1043,61 @@ class Session:
             speech = f"Kleine Erinnerung: {body}."
         self.task = asyncio.create_task(self._run_wake_turn(tid, speech, is_wake=False))
 
-    async def _run_wake_turn(self, tid: int, greet: str, is_wake: bool = True) -> None:
+    async def set_client_context(self, payload: dict) -> None:
+        if not isinstance(payload, dict):
+            return
+        scene = str(payload.get("scene") or "studio").lower()
+        if scene not in ("studio", "living", "sofa", "bedroom", "fitness", "bathroom"):
+            scene = "studio"
+        shower = str(payload.get("shower") or "").lower()
+        if shower not in ("", "run", "hair", "soap", "rinse"):
+            shower = ""
+        self.client_context = {"scene": scene, "shower": shower}
+
+    async def maybe_proactive(self, now: float | None = None) -> bool:
+        """Proactively address the user when idle, based on persona, scene, time and memories."""
+        if self.state != "idle" or self.proactive_inflight or (self.task is not None and not self.task.done()):
+            return False
+        cfg = config.load_config()
+        pc = cfg.get("proactive") or {}
+        if not pc.get("enabled", True):
+            return False
+        t = float(now if now is not None else time.time())
+        interval = max(10.0, min(3600.0, float(pc.get("interval_s", 180) or 180)))
+        min_gap = max(5.0, min(600.0, float(pc.get("min_gap_s", 45) or 45)))
+        if self.last_interaction and t - self.last_interaction < min_gap:
+            return False
+        anchor = self.last_proactive or (self.conn.connected_at + 4.0)
+        if t - anchor < interval:
+            return False
+        self.proactive_inflight = True
+        try:
+            text = await _make_proactive_text(self, cfg)
+            if not text:
+                return False
+            if self.state != "idle" or (self.task is not None and not self.task.done()):
+                return False
+            self.last_proactive = time.time()
+            self.turn_id += 1
+            tid = self.turn_id
+            self.turn_dir = config.MEDIA_DIR / f"proactive_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
+            self.turn_dir.mkdir(parents=True, exist_ok=True)
+            await self.send({"type": "proactive", "text": text, "turn_id": tid})
+            self.task = asyncio.create_task(self._run_wake_turn(tid, text, is_wake=False, proactive=True))
+            return True
+        except Exception as exc:
+            log.debug("proactive skipped: %s", exc)
+            return False
+        finally:
+            self.proactive_inflight = False
+
+    async def _run_wake_turn(self, tid: int, greet: str, is_wake: bool = True, proactive: bool = False) -> None:
         self._use_profile()
         cfg = config.load_config()
         state = {"chunks": 0, "total_duration": 0.0}
         try:
-            await self.set_state("speaking", turn_id=tid, **({"wake": True} if is_wake else {"notice": True}))
+            extra_state = {"wake": True} if is_wake else ({"proactive": True} if proactive else {"notice": True})
+            await self.set_state("speaking", turn_id=tid, **extra_state)
             self.last_interaction = time.time()
             cached = tts.cached_greeting(greet, self.current_emotion)
             if cached is None:
@@ -916,10 +1137,12 @@ class Session:
                 return
             if ok and not self.private_mode:
                 conv = db.active_conversation()
-                db.add_message(conv["id"], "assistant", greet, {"turn_id": tid, **({"wake": True} if is_wake else {"notice": True}), "tts": True})
+                db.add_message(conv["id"], "assistant", greet, {"turn_id": tid, **({"wake": True} if is_wake else ({"proactive": True} if proactive else {"notice": True})), "tts": True})
             done_payload = {"type": "turn_done", "turn_id": tid, "chunks": state["chunks"], "total_duration": round(state["total_duration"], 2)}
             if is_wake:
                 done_payload["wake"] = True
+            if proactive:
+                done_payload["proactive"] = True
             await self.send(done_payload)
             if self._idle_handle:
                 self._idle_handle.cancel()
@@ -1003,6 +1226,20 @@ class Session:
                 ctx.append(f"Ton: {emo['label']}")
             if user_text and _TIME_QUERY_RE.search(user_text):
                 ctx.append(f"Heute: {_now_label()}")
+            av_key = str(cfg.get("active_avatar") or "mateo")
+            if av_key != "mateo":
+                ap_c = (cfg.get("avatar_personas") or {}).get(av_key) or {}
+                bits_c = []
+                if ap_c.get("speech_style"):
+                    bits_c.append(str(ap_c["speech_style"])[:70])
+                if ap_c.get("likes"):
+                    bits_c.append("mag " + str(ap_c["likes"])[:60])
+                if ap_c.get("flirt_style"):
+                    bits_c.append("Flirt: " + str(ap_c["flirt_style"])[:60])
+                if bits_c:
+                    ctx.append("Avatar: " + "; ".join(bits_c))
+            if user_text and re.search(r"fl(ü|ue)ster|lach|witz|beton|ausdruck|gef(ü|ue)hl|sinnlich", user_text, re.I):
+                ctx.append("Ausdruck sparsam: [[laugh]] [[whisper]]..[[/whisper]] [[emphasis]]..[[/emphasis]]")
         else:
             ctx.append(_now_label())
             if emo_enabled:
@@ -1073,6 +1310,18 @@ class Session:
             pass
         if lang_directive:
             ctx.append(lang_directive)
+        try:
+            prefs = db.get_profile_data("preferences", {}) or {}
+            if isinstance(prefs, dict):
+                pbits = []
+                for label, key in (("mag", "likes"), ("mag nicht", "dislikes"), ("wichtig", "notes")):
+                    val = str(prefs.get(key) or "").strip()
+                    if val:
+                        pbits.append(f"{label}: {val[:140]}")
+                if pbits:
+                    ctx.append("Vorlieben des Nutzers – " + "; ".join(pbits))
+        except Exception:
+            pass
         body_text = user_text or "[Bild gesendet]"
         if compact_ctx:
             header = " | ".join(x for x in ctx if x)

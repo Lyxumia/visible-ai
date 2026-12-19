@@ -535,8 +535,8 @@ class GroqUiAndDocsTests(unittest.TestCase):
         idx = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertIn('id="engineChip"', idx)
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("mateo-v23", sw)
-        self.assertIn("?v=23", idx)
+        self.assertIn(f"var VERSION = '{config.WEB_BUILD}';", sw)
+        self.assertIn(f'<meta name="mateo-build" content="{config.WEB_BUILD}">', idx)
 
 
 if __name__ == "__main__":

@@ -116,11 +116,18 @@ class WardrobeTests(unittest.TestCase):
         self.assertIn("tryRestoreSession", appjs)
         self.assertIn("cookieAuth", appjs)
         self.assertIn("/api/auth/logout", appjs)
-        # Service worker: cache-first app shell/assets, no modal wait on network, no blocking optional prefetch
+        # Service worker v36: network-first shell with offline cache, automatic upgrade navigation of old clients,
+        # versioned asset cache, no blocking optional prefetch.
         self.assertIn("handleNavigation", sw)
-        self.assertIn("if (cached) {", sw)
+        self.assertIn("cache: 'no-store'", sw)
+        self.assertIn("cachedShell", sw)
         self.assertIn("ignoreSearch: false", sw)
         self.assertNotIn("precache(cache, OPTIONAL)", sw)
+        self.assertIn("sw-activated", sw)
+        self.assertIn("client.navigate", sw)
+        self.assertIn("controllerchange", appjs)
+        self.assertIn("migrate3DAvatar", appjs)
+        self.assertIn("CLIENT_BUILD", appjs)
         # Relaxed pose layout rules are present for look perspectives (same CSS contract as other looks)
         for persp in ("relaxed", "shirtless", "boxers", "swim", "sleep", "artistic"):
             self.assertGreaterEqual(css.count(f'data-persp="{persp}"'), 5, persp)

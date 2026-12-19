@@ -1,7 +1,7 @@
 Ziel: https://127.0.0.1:9443
 WebSocket: wss://127.0.0.1:9443/ws
 Datenverzeichnis: C:\Temp\mateo-acc\data
-PASS HTTPS-Health mit vertrauenswürdigem CA-Zertifikat – {'status': 'ok', 'name': 'Mateo', 'version': '1.0.0', 'platform': 'Windows', 'lan_ips': ['192.168.2.127'], 'lan_url': 'https://192.168.2.127:9443', 'base_url': 'https://127.0.0.1:9443', 'tailscale': {
+PASS HTTPS-Health mit vertrauenswürdigem CA-Zertifikat – {'status': 'ok', 'name': 'Mateo', 'version': '1.0.0', 'platform': 'Windows', 'lan_ips': ['192.168.2.250'], 'lan_url': 'https://192.168.2.250:9443', 'base_url': 'https://127.0.0.1:9443', 'tailscale': {
 PASS Unverschlüsseltes HTTP wird nicht bedient – curl_http_code=000
 PASS Admin-API ohne Token abgewiesen – 401
 PASS Falscher Pairing-Code abgewiesen – 403

@@ -33,7 +33,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile as StarletteUploadFile
 
-from . import __version__, config, db, emotions, groq_cloud, security, spanish, tts, video, wake
+from . import __version__, config, db, emotions, groq_cloud, jannik, security, spanish, tts, video, wake
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -173,6 +173,7 @@ async def lifespan(app: FastAPI):
             await asr_service.stop()
         with contextlib.suppress(Exception):
             await tts.shutdown_tts()
+        await jannik.renderer.close()
         db.log_event("server_stopped", {})
 
 
@@ -197,11 +198,18 @@ async def security_headers(request: Request, call_next):
         headers.setdefault(
             "Content-Security-Policy",
             "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; "
-            "connect-src 'self' ws: wss:; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+            "connect-src 'self' ws: wss: blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; "
             "font-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'",
         )
-    if path in ("/", "/admin", "/app.js", "/rig.js", "/styles.css", "/admin.js", "/admin.css", "/sw.js", "/manifest.webmanifest") and not path.startswith("/static/"):
-        headers.setdefault("Cache-Control", "no-cache")
+    if path in ("/", "/sw.js"):
+        # App shell and service worker must never be reused from HTTP cache; the SW keeps its own offline fallback.
+        headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        headers["Pragma"] = "no-cache"
+        headers["Expires"] = "0"
+    elif path in ("/admin", "/app.js", "/rig.js", "/styles.css", "/admin.js", "/admin.css", "/manifest.webmanifest") and not path.startswith("/static/"):
+        headers["Cache-Control"] = "no-cache"
+    elif path.startswith("/static/") and path == "/static/index.html":
+        headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
     return response
 
 
@@ -227,6 +235,10 @@ async def _maintenance_loop() -> None:
                 for it in due:
                     db.mark_notified(int(it["id"]))
                     await session.announce_item(it)
+                try:
+                    await session.maybe_proactive()
+                except Exception as exc:
+                    LOG.debug("proactive loop: %s", exc)
         except asyncio.CancelledError:
             raise
         except Exception as exc:
@@ -355,7 +367,7 @@ def _cookie_token(request: Request) -> str | None:
         return None
 
 
-def _device_auth(request: Request) -> dict | None:
+def _device_auth(request: Request, *, touch: bool = True) -> dict | None:
     """Authorization bearer token OR HttpOnly device session cookie (durable iOS/iPad/Mac login)."""
     tok = _bearer(request)
     dev = None
@@ -372,8 +384,9 @@ def _device_auth(request: Request) -> dict | None:
             via = "cookie" if dev else None
     if not dev:
         return None
-    db.touch_device(dev["id"])
-    db.set_active_profile(dev.get("profile") or "marco")
+    if touch:
+        db.touch_device(dev["id"])
+        db.set_active_profile(dev.get("profile") or "marco")
     return {"role": "device", "device_id": dev["id"], "profile": dev.get("profile") or "marco", "device": dev, "via": via}
 
 
@@ -496,6 +509,8 @@ async def manifest():
 async def service_worker():
     r = _web_file("sw.js", "application/javascript")
     r.headers["Service-Worker-Allowed"] = "/"
+    r.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    r.headers["Pragma"] = "no-cache"
     return r
 
 
@@ -574,6 +589,7 @@ async def api_health():
         "status": "ok",
         "name": cfg["personality"].get("name", "Mateo"),
         "version": __version__,
+        "web_build": config.WEB_BUILD,
         "platform": platform.system(),
         "lan_ips": lan_ips,
         "lan_url": lan_url,
@@ -651,24 +667,350 @@ async def api_auth_logout(response: Response):
     return {"ok": True}
 
 
+def _profile_preferences(pid: str) -> dict:
+    pid = "niels" if str(pid or "").lower() == "niels" else "marco"
+    prev = db.get_active_profile()
+    switched = pid != prev
+    if switched:
+        db.set_active_profile(pid)
+    try:
+        prefs = db.get_profile_data("preferences", {}) or {}
+        return prefs if isinstance(prefs, dict) else {}
+    finally:
+        if switched:
+            db.set_active_profile(prev)
+
+
+def _clean_profile_id(pid) -> str:
+    return "niels" if str(pid or "").lower() == "niels" else "marco"
+
+
+def _profile_activity_overrides(pid: str) -> dict:
+    pid = _clean_profile_id(pid)
+    prev = db.get_active_profile()
+    switched = pid != prev
+    if switched:
+        db.set_active_profile(pid)
+    try:
+        data = db.get_profile_data("activity_commands", {}) or {}
+        return data if isinstance(data, dict) else {}
+    finally:
+        if switched:
+            db.set_active_profile(prev)
+
+
+def _save_profile_activity_overrides(pid: str, overrides: dict) -> None:
+    pid = _clean_profile_id(pid)
+    prev = db.get_active_profile()
+    switched = pid != prev
+    if switched:
+        db.set_active_profile(pid)
+    try:
+        db.set_profile_data("activity_commands", overrides)
+    finally:
+        if switched:
+            db.set_active_profile(prev)
+
+
 @app.get("/api/client/config")
-async def api_client_config(auth: dict = Depends(require_device_or_admin)):
+async def api_client_config(response: Response, auth: dict = Depends(require_device_or_admin)):
     cfg = config.load_config()
     profs = db.list_profiles()
+    active_persona = config.active_persona(cfg)
+    activity_overrides = _profile_activity_overrides(str(auth.get("profile") or "marco"))
+    response.headers["Cache-Control"] = "no-store"
+    # Drop stale HTTP-cache entries of old app shells/SW scripts; never clears localStorage, cookies or SW caches.
+    response.headers["Clear-Site-Data"] = '"cache"'
+    wake_out = {**cfg.get("wake", {}), "words": config.persona_wake_words(cfg),
+                "enabled": bool(cfg.get("wake", {}).get("enabled", True)) and wake.wake_models.load()}
     return {
-        "name": cfg["personality"].get("name", "Mateo"),
-        "greeting": cfg["personality"].get("greeting", ""),
+        "name": active_persona.get("name", "Mateo"),
+        "web_build": config.WEB_BUILD,
+        "greeting": active_persona.get("greeting", ""),
         "profile": {"id": auth.get("profile", "marco"), "name": next((p["name"] for p in profs if p["id"] == auth.get("profile", "marco")), "Marco")},
         "profiles": profs,
         "display": cfg.get("display", {}),
         "avatar": cfg.get("avatar", {}),
+        "jannik_available": bool(jannik.executable() and "jannik_schumann" in jannik.AVATARS
+                                 and jannik.AVATARS["jannik_schumann"][1].is_file()),
+        "avatars_3d": jannik.gallery_config(activity_overrides),
+        "active_avatar": cfg.get("active_avatar", "mateo"),
+        "persona": _persona_fields(active_persona),
+        "avatar_personas": cfg.get("avatar_personas", {}),
+        "proactive": cfg.get("proactive", {}),
+        "preferences": _profile_preferences(str(auth.get("profile") or auth.get("device_id") or "marco")),
         "wardrobe": cfg.get("wardrobe", {}),
         "client_defaults": cfg.get("client_defaults", {}),
-        "wake": {**cfg.get("wake", {}), "enabled": bool(cfg.get("wake", {}).get("enabled", True)) and wake.wake_models.load()},
+        "wake": wake_out,
         "spanish": {"enabled": bool(cfg.get("spanish", {}).get("enabled", True))},
         "smart": groq_cloud.groq_cloud.brief_status(cfg),
     }
 
+
+
+
+_PERSONA_KEYS = ("name", "traits", "greeting", "voice", "voice_es", "tts_tempo", "rate", "flirt_intensity",
+                 "speech_style", "likes", "dislikes", "flirt_style", "favorite_activity", "role", "age", "origin", "language")
+
+
+def _persona_fields(persona: dict) -> dict:
+    src = persona if isinstance(persona, dict) else {}
+    return {
+        "name": src.get("name", ""), "traits": src.get("traits", ""), "greeting": src.get("greeting", ""),
+        "voice": src.get("voice", ""), "voice_es": src.get("voice_es", ""),
+        "tts_tempo": src.get("tts_tempo", 1.0), "rate": src.get("rate", 0.51),
+        "flirt": src.get("flirt_intensity", 35),
+        "speech_style": src.get("speech_style", ""), "likes": src.get("likes", ""),
+        "dislikes": src.get("dislikes", ""), "flirt_style": src.get("flirt_style", ""),
+        "favorite_activity": src.get("favorite_activity", ""),
+    }
+
+
+@app.put("/api/client/persona")
+async def api_client_persona(payload: dict, auth: dict = Depends(require_device_or_admin)):
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=422, detail="Ungültige Persönlichkeitsdaten")
+    cfg = config.load_config()
+    allowed_avatars = {"mateo", "jannik"} | set(jannik.AVATARS.keys())
+    avatar = str(payload.get("avatar") or cfg.get("active_avatar") or "mateo")
+    if avatar not in allowed_avatars:
+        raise HTTPException(status_code=404, detail="Unbekannter Avatar")
+    preset = dict((cfg.get("avatar_personas") or {}).get(avatar) or {})
+    p = cfg.setdefault("personality", {})
+    def text(key, limit, allow_empty=False):
+        if key not in payload or not isinstance(payload[key], str):
+            return
+        value = payload[key].strip()[:limit]
+        if value or allow_empty:
+            preset[key] = value
+    text("name", 40); text("traits", 600); text("greeting", 300, True)
+    text("voice", 80); text("voice_es", 80)
+    text("speech_style", 300, True); text("likes", 500, True); text("dislikes", 500, True)
+    text("flirt_style", 400, True); text("favorite_activity", 60, True)
+    text("role", 120, True); text("origin", 80); text("language", 40)
+    try:
+        if "tts_tempo" in payload:
+            preset["tts_tempo"] = round(max(.8, min(2.0, float(payload["tts_tempo"]))), 2)
+        if "rate" in payload:
+            preset["rate"] = round(max(.25, min(.8, float(payload["rate"]))), 2)
+        if "flirt" in payload:
+            preset["flirt_intensity"] = int(max(0, min(100, float(payload["flirt"]))))
+        if "age" in payload:
+            preset["age"] = int(max(18, min(99, float(payload["age"]))))
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=422, detail="Ungültige Stimmeinstellung") from None
+    if not str(preset.get("name") or "").strip():
+        raise HTTPException(status_code=422, detail="Anzeigename darf nicht leer sein")
+    cfg.setdefault("avatar_personas", {})[avatar] = preset
+    active = str(cfg.get("active_avatar") or "mateo")
+    if avatar == active or (avatar == "mateo" and active == "mateo"):
+        for key in _PERSONA_KEYS:
+            if preset.get(key) not in (None, ""):
+                p[key] = preset[key]
+    config.save_config(cfg)
+    db.log_event("persona_updated", {"by": auth.get("role", "device"), "avatar": avatar})
+    effective = preset if avatar == active else cfg["personality"]
+    return {"ok": True, "avatar": avatar, "persona": _persona_fields(effective),
+            "avatar_persona": _persona_fields(preset)}
+
+
+@app.post("/api/client/persona/activate")
+async def api_client_persona_activate(payload: dict, auth: dict = Depends(require_device_or_admin)):
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=422, detail="Ungültige Anfrage")
+    avatar = str(payload.get("avatar") or "")
+    allowed = {"mateo", "jannik"} | set(jannik.AVATARS.keys())
+    if avatar not in allowed:
+        raise HTTPException(status_code=404, detail="Unbekannter Avatar")
+    cfg = config.load_config()
+    preset = (cfg.get("avatar_personas") or {}).get(avatar)
+    if not isinstance(preset, dict):
+        raise HTTPException(status_code=404, detail="Keine Persönlichkeit hinterlegt")
+    p = cfg.setdefault("personality", {})
+    for key in _PERSONA_KEYS:
+        if key in preset and preset[key] not in (None, ""):
+            p[key] = preset[key]
+    cfg["active_avatar"] = "jannik" if avatar == "jannik_schumann" else avatar
+    config.save_config(cfg)
+    db.log_event("persona_activated", {"avatar": avatar, "by": auth.get("role", "device")})
+    return {"ok": True, "avatar": avatar, "active_avatar": cfg["active_avatar"],
+            "persona": _persona_fields(p), "wake_words": config.persona_wake_words(cfg)}
+
+
+def _device_private(device_id):
+    for conn in list(manager.connections.values()):
+        sess = getattr(conn, "session", None)
+        if getattr(conn, "device_id", None) == device_id and sess is not None and getattr(sess, "private_mode", False):
+            return True
+    return False
+
+
+def _bathroom_model_context(request: Request) -> bool:
+    """Bathroom/shower scenes use only the original base model (basis)."""
+    qp = request.query_params
+    scene = str(qp.get("scene") or "").strip().lower()
+    context = str(qp.get("context") or "").strip().lower()
+    shower = str(qp.get("shower") or "").strip().lower()
+    return (scene == "bathroom" or context in ("bathroom", "shower")
+            or shower in ("1", "true", "yes", "run", "hair", "soap", "rinse"))
+
+
+@app.get("/api/avatar/3d/model/{avatar}/{outfit}")
+async def api_avatar_3d_model(avatar: str, outfit: str, request: Request):
+    auth = await run_in_threadpool(lambda: _device_auth(request, touch=False))
+    if not auth:
+        raise HTTPException(status_code=401, detail="Authentifizierung erforderlich")
+    if avatar not in jannik.AVATARS or outfit not in ("alltag", "sport", "nude", "basis"):
+        raise HTTPException(status_code=404, detail="Modell nicht gefunden")
+    bathroom_basis = outfit == "basis" and _bathroom_model_context(request)
+    if (outfit in ("nude", "basis") and auth.get("role") != "admin"
+            and not _device_private(auth.get("device_id")) and not bathroom_basis):
+        raise HTTPException(status_code=403, detail="Privatmodus erforderlich")
+    path = config.ASSETS_DIR / "avatar3d" / f"{avatar}_{outfit}.glb"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Modell nicht gefunden")
+    return FileResponse(str(path), media_type="model/gltf-binary", headers={"Cache-Control": "private, no-store"})
+
+
+@app.post("/api/client/proactive")
+async def api_client_proactive(payload: dict, auth: dict = Depends(require_device_or_admin)):
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=422, detail="Ungültige Anfrage")
+    cfg = config.load_config()
+    pc = cfg.setdefault("proactive", {})
+    if "enabled" in payload:
+        pc["enabled"] = bool(payload.get("enabled"))
+    for key, low, high in (("interval_s", 10, 1800), ("min_gap_s", 5, 600)):
+        if key in payload:
+            try:
+                pc[key] = max(low, min(high, int(float(payload[key]))))
+            except (TypeError, ValueError):
+                raise HTTPException(status_code=422, detail="Ungültiger Abstand") from None
+    if "use_llm" in payload:
+        pc["use_llm"] = bool(payload.get("use_llm"))
+    config.save_config(cfg)
+    db.log_event("proactive_updated", {"by": auth.get("role", "device"), "enabled": pc.get("enabled"), "interval_s": pc.get("interval_s")})
+    return {"ok": True, "proactive": dict(pc)}
+
+
+@app.get("/api/client/preferences")
+async def api_client_preferences(auth: dict = Depends(require_device_or_admin)):
+    pid = str(auth.get("profile") or "marco").lower()
+    if pid not in ("marco", "niels"):
+        pid = "marco"
+    prev = db.get_active_profile()
+    switched = pid != prev
+    if switched:
+        db.set_active_profile(pid)
+    try:
+        prefs = db.get_profile_data("preferences", {}) or {}
+    finally:
+        if switched:
+            db.set_active_profile(prev)
+    return {"ok": True, "profile": pid, "preferences": prefs if isinstance(prefs, dict) else {}}
+
+
+@app.put("/api/client/preferences")
+async def api_client_preferences_save(payload: dict, auth: dict = Depends(require_device_or_admin)):
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=422, detail="Ungültige Vorlieben")
+    pid = str(auth.get("profile") or "marco").lower()
+    if pid not in ("marco", "niels"):
+        pid = "marco"
+    clean = {}
+    for key in ("likes", "dislikes", "notes"):
+        val = str(payload.get(key) or "").strip()
+        clean[key] = val[:600]
+    prev = db.get_active_profile()
+    switched = pid != prev
+    if switched:
+        db.set_active_profile(pid)
+    try:
+        db.set_profile_data("preferences", clean)
+    finally:
+        if switched:
+            db.set_active_profile(prev)
+    db.log_event("preferences_updated", {"by": auth.get("role", "device"), "profile": pid})
+    return {"ok": True, "profile": pid, "preferences": clean}
+
+
+@app.get("/api/avatar/3d/catalog")
+async def api_avatar_3d_catalog(auth: dict = Depends(require_device_or_admin)):
+    overrides = _profile_activity_overrides(str(auth.get("profile") or "marco"))
+    return {"ok": True, "catalog": jannik.gallery_config(overrides)}
+
+
+@app.get("/api/client/activity-commands")
+async def api_client_activity_commands(auth: dict = Depends(require_device_or_admin)):
+    pid = _clean_profile_id(auth.get("profile"))
+    overrides = _profile_activity_overrides(pid)
+    cfg = jannik.gallery_config(overrides)
+    return {"ok": True, "profile": pid, "overrides": overrides,
+            "categories": cfg["activity_categories"],
+            "movements": cfg["movements"], "private_movements": cfg["private_movements"]}
+
+
+@app.put("/api/client/activity-commands")
+async def api_client_activity_commands_save(payload: dict, auth: dict = Depends(require_device_or_admin)):
+    pid = _clean_profile_id(auth.get("profile"))
+    overrides = _profile_activity_overrides(pid)
+    try:
+        updated = jannik.apply_activity_override(overrides, payload if isinstance(payload, dict) else {})
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc).strip("'")) from None
+    except ValueError as exc:
+        raise HTTPException(status_code=409 if "belegt" in str(exc) else 422, detail=str(exc)) from None
+    _save_profile_activity_overrides(pid, updated)
+    cid = payload.get("id")
+    db.log_event("activity_commands_updated", {"profile": pid, "id": cid, "reset": bool(payload.get("reset")), "by": auth.get("role", "device")})
+    cfg = jannik.gallery_config(updated)
+    entry = next((a for a in (cfg["movements"] + cfg["private_movements"]) if a["id"] == cid), None)
+    return {"ok": True, "profile": pid, "id": cid, "activity": entry, "customized": bool(entry and entry.get("customized"))}
+
+
+@app.get("/api/avatar/3d/animations-private")
+async def api_avatar_3d_animations_private(request: Request):
+    auth = await run_in_threadpool(lambda: _device_auth(request, touch=False))
+    if not auth:
+        raise HTTPException(status_code=401, detail="Authentifizierung erforderlich")
+    if auth.get("role") != "admin" and not _device_private(auth.get("device_id")):
+        raise HTTPException(status_code=403, detail="Privatmodus erforderlich")
+    path = config.ASSETS_DIR / "avatar3d" / "animations_private.glb"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Animationen nicht gefunden")
+    return FileResponse(str(path), media_type="model/gltf-binary", headers={"Cache-Control": "private, max-age=300"})
+
+
+@app.post("/api/avatar/jannik/frame")
+@app.post("/api/avatar/3d/frame")
+async def api_jannik_frame(request: Request):
+    gallery = request.url.path == "/api/avatar/3d/frame"
+    if not await run_in_threadpool(lambda: _device_auth(request, touch=False)):
+        raise HTTPException(status_code=401, detail="Authentifizierung erforderlich")
+    executable = jannik.executable()
+    if not executable:
+        raise HTTPException(status_code=404, detail="Jannik ist auf diesem Server nicht aktiviert")
+    if request.headers.get("content-type", "").split(";")[0] != "application/json":
+        raise HTTPException(status_code=415)
+    body = bytearray()
+    async for chunk in request.stream():
+        if len(body) + len(chunk) > 1024:
+            raise HTTPException(status_code=413)
+        body.extend(chunk)
+    try:
+        state = jannik.frame_request(json.loads(body), gallery=gallery)
+    except (ValueError, RecursionError):
+        raise HTTPException(status_code=422, detail="Ungültige Animation") from None
+    if gallery and not jannik.AVATARS[state["avatar"]][1].is_file():
+        raise HTTPException(status_code=404, detail="Das lokale Mastermodell fehlt")
+    try:
+        frame = await jannik.renderer.frame(state, executable)
+    except jannik.Busy:
+        raise HTTPException(status_code=429, detail="Janniks Renderer ist beschäftigt") from None
+    except (OSError, RuntimeError, ValueError, asyncio.TimeoutError) as exc:
+        LOG.warning("Jannik portrait renderer unavailable (%s)", type(exc).__name__)
+        raise HTTPException(status_code=503, detail="Janniks Renderer ist nicht verfügbar") from None
+    return Response(frame, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
 
 _ASR_REPEAT_RE = re.compile(r"(\b[\wÄÖÜäöüß']+(?:\s+[\wÄÖÜäöüß']+){0,2}\b)(?:[,\s]+\1){3,}", re.I)
 
@@ -834,7 +1176,9 @@ async def get_media(path: str, request: Request, exp: str | None = None, sig: st
 # ---------------------------------------------------------------------------
 def _services_overview() -> dict:
     wake_st = wake.wake_status()
-    wake_st["speaker_enrolled"] = wake.load_speaker_profile() is not None
+    profiles_loaded = [pid for pid in wake.PROFILE_IDS if wake.load_speaker_profile(pid) is not None]
+    wake_st["speaker_enrolled"] = bool(profiles_loaded)
+    wake_st["speaker_profiles"] = profiles_loaded
     enc = video.rig_renderer.encoders()
     return {
         "tts": tts.tts_info(),
@@ -1336,7 +1680,7 @@ async def admin_conversation_messages(cid: str, request: Request, _: str = Depen
 @app.post("/api/admin/conversations/new")
 async def admin_conversation_new(request: Request, payload: dict | None = None, _: str = Depends(require_admin)):
     pid = _admin_profile(request)
-    title = str((payload or {}).get("title") or "Gespräch mit Mateo")
+    title = str((payload or {}).get("title") or "Gespräch")
     conv = db.new_conversation(title=title, profile=pid)
     return {"conversation": conv}
 
@@ -1495,7 +1839,10 @@ async def admin_events(limit: int = 100, _: str = Depends(require_admin)):
 
 # --- Wake word speaker profile (optional)
 @app.post("/api/admin/wake/enroll")
-async def admin_wake_enroll(audio: UploadFile = File(...), _: str = Depends(require_admin)):
+async def admin_wake_enroll(audio: UploadFile = File(...), profile: str = Form("marco"), _: str = Depends(require_admin)):
+    pid = str(profile or "marco").strip().lower()
+    if pid not in ("marco", "niels"):
+        raise HTTPException(status_code=422, detail="Profil muss marco oder niels sein")
     data = await audio.read()
     if len(data) > 20_000_000:
         raise HTTPException(status_code=413, detail="Audiodatei zu groß")
@@ -1504,9 +1851,11 @@ async def admin_wake_enroll(audio: UploadFile = File(...), _: str = Depends(requ
     try:
         Path(tmp).write_bytes(data)
         x, sr = sf.read(tmp, dtype="float32", always_2d=True)
-        res = wake.save_speaker_profile(x[:, 0], sr)
-        db.log_event("wake_speaker_enrolled", {})
+        res = wake.save_speaker_profile(x[:, 0], sr, profile=pid)
+        db.log_event("wake_speaker_enrolled", {"profile": pid})
         return res
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Stimmprofil konnte nicht erstellt werden: {exc}")
     finally:
@@ -1515,8 +1864,8 @@ async def admin_wake_enroll(audio: UploadFile = File(...), _: str = Depends(requ
 
 
 @app.delete("/api/admin/wake/enroll")
-async def admin_wake_enroll_delete(_: str = Depends(require_admin)):
-    wake.delete_speaker_profile()
+async def admin_wake_enroll_delete(profile: str | None = None, _: str = Depends(require_admin)):
+    wake.delete_speaker_profile(profile)
     return {"ok": True}
 
 
@@ -1677,6 +2026,8 @@ async def websocket_endpoint(ws: WebSocket):
                 await session.on_wake_state(msg.get("passive"), msg.get("listening"), msg.get("reason"))
             elif mtype == "client_diag":
                 await session.on_client_diag(str(msg.get("event") or ""), msg.get("data") if isinstance(msg.get("data"), dict) else {})
+            elif mtype == "client_context":
+                await session.set_client_context(msg)
             elif mtype == "simulate_wake" and conn.role == "admin_test":
                 await session._trigger_wake(str(msg.get("word") or "Mateo"), heard="(simuliert)", simulated=True)
             elif mtype == "spanish_practice":
@@ -1686,8 +2037,8 @@ async def websocket_endpoint(ws: WebSocket):
                 await session.on_user_text("Lass uns eine kurze Spanisch-Übung machen. Frag mich eine spanische Wendung ab.", "text")
             elif mtype == "new_conversation":
                 if not session.private_mode:
-                    db.set_active_profile(conn.profile)
-                    conv = db.new_conversation("Gespräch mit Mateo", profile=conn.profile)
+                    session._use_profile()
+                    conv = db.new_conversation("Gespräch", profile=db._avatar_scope())
                     await _ws_send(ws, {"type": "conversation", "conversation": conv})
     except WebSocketDisconnect:
         pass

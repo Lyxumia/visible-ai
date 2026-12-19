@@ -1,0 +1,66 @@
+=== 2026-12-16T13:26:04+01:00 ===
+--- ping LAN <SPOOKY-LAN-IP> (30x) ---
+PING <SPOOKY-LAN-IP> (<SPOOKY-LAN-IP>): 56 data bytes
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=0 ttl=128 time=9.012 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=1 ttl=128 time=9.583 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=2 ttl=128 time=11.591 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=3 ttl=128 time=60.407 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=4 ttl=128 time=7.859 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=5 ttl=128 time=6.279 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=6 ttl=128 time=9.676 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=7 ttl=128 time=49.760 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=8 ttl=128 time=8.276 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=9 ttl=128 time=7.779 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=10 ttl=128 time=6.697 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=11 ttl=128 time=46.566 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=12 ttl=128 time=7.374 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=13 ttl=128 time=14.907 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=14 ttl=128 time=24.040 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=15 ttl=128 time=9.882 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=16 ttl=128 time=51.758 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=17 ttl=128 time=22.701 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=18 ttl=128 time=51.862 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=19 ttl=128 time=13.869 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=20 ttl=128 time=35.006 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=21 ttl=128 time=7.579 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=22 ttl=128 time=55.757 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=23 ttl=128 time=7.158 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=24 ttl=128 time=9.139 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=25 ttl=128 time=5.926 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=26 ttl=128 time=12.868 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=27 ttl=128 time=58.732 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=28 ttl=128 time=31.017 ms
+64 bytes from <SPOOKY-LAN-IP>: icmp_seq=29 ttl=128 time=60.998 ms
+
+--- <SPOOKY-LAN-IP> ping statistics ---
+30 packets transmitted, 30 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 5.926/23.802/60.998/19.884 ms
+--- ping LAN hostname? ---
+--- ping Tailscale <SPOOKY-TAILSCALE-IP> (20x) ---
+PING <SPOOKY-TAILSCALE-IP> (<SPOOKY-TAILSCALE-IP>): 56 data bytes
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=0 ttl=128 time=8.563 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=1 ttl=128 time=13.212 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=2 ttl=128 time=11.938 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=3 ttl=128 time=9.484 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=4 ttl=128 time=12.437 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=5 ttl=128 time=13.492 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=6 ttl=128 time=13.653 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=7 ttl=128 time=9.516 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=8 ttl=128 time=17.070 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=9 ttl=128 time=10.904 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=10 ttl=128 time=13.895 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=11 ttl=128 time=14.718 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=12 ttl=128 time=14.247 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=13 ttl=128 time=7.898 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=14 ttl=128 time=22.681 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=15 ttl=128 time=7.845 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=16 ttl=128 time=9.834 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=17 ttl=128 time=12.517 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=18 ttl=128 time=15.551 ms
+64 bytes from <SPOOKY-TAILSCALE-IP>: icmp_seq=19 ttl=128 time=11.287 ms
+
+--- <SPOOKY-TAILSCALE-IP> ping statistics ---
+20 packets transmitted, 20 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 7.845/12.537/22.681/3.423 ms
+--- tailscale ping (if available) ---
+pong from <SPOOKY-HOSTNAME> (<SPOOKY-TAILSCALE-IP>) via <SPOOKY-LAN-IP>:41641 in 43ms

@@ -132,6 +132,8 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
+  var CLIENT_BUILD = 'mateo-v50';
+  var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
   var SCENE_PERSPECTIVES = ['upper', 'seated', 'standing', 'leaning', 'side'];
@@ -154,7 +156,8 @@
     micEnabled: true, cameraEnabled: false,
     outputMode: 'auto', displayMode: 'auto', autoPerspective: true,
     wakeLock: true, wakeAuto: true, workMode: false,
-    scene: 'living', timeMood: 'auto', outfit: ''
+    scene: 'living', timeMood: 'auto', outfit: '', visualAvatar: 'mateo_busch',
+    avatarOutfit: 'alltag', avatarView: 'full', outfitsByAvatar: {}, avatar3dMigrated: false
   };
   var DEFAULT_MOTION = { tilt: 0.35, sway: 0.30, nod: 0.25, blink_ms: 4200, gaze: 0.30, energy: 0.35, lean: 0.15, smile: 0.45 };
 
@@ -175,13 +178,34 @@
   var PRIVATE_LOOK_IDS = ['shirtless', 'relaxed', 'boxers', 'swim', 'artistic'];
   var ALL_OUTFIT_IDS = ['freizeit', 'shirtless', 'relaxed', 'boxers', 'swim', 'sleep', 'artistic'];
   var runtimePrivate = false;
+  var activeScene = 'studio', showerMode = '', sceneEffectMode = '';
 
+  function normalizeOutfitId(value) {
+    if (value === 'nude' || value === 'privat') return 'nude';
+    if (value === 'basis' || value === 'original') return 'basis';
+    return value === 'sport' ? 'sport' : 'alltag';
+  }
+  function isBathroomBaseOnly() {
+    return activeScene === 'bathroom' || !!showerMode ||
+      ['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse'].indexOf(sceneEffectMode) >= 0;
+  }
   function sanitizeSettings() {
+    if (typeof settings.visualAvatar !== 'string' || !/^[a-z_]{1,30}$/.test(settings.visualAvatar)) settings.visualAvatar = 'mateo';
+    settings.avatarOutfit = normalizeOutfitId(settings.avatarOutfit);
+    if ((settings.avatarOutfit === 'nude' || settings.avatarOutfit === 'basis') && !runtimePrivate) settings.avatarOutfit = 'alltag';
+    if (!settings.outfitsByAvatar || typeof settings.outfitsByAvatar !== 'object' || Array.isArray(settings.outfitsByAvatar)) settings.outfitsByAvatar = {};
+    Object.keys(settings.outfitsByAvatar).forEach(function (aid) {
+      var raw = settings.outfitsByAvatar[aid];
+      if (raw !== 'alltag' && raw !== 'sport' && raw !== 'nude' && raw !== 'privat' && raw !== 'basis' && raw !== 'original') { delete settings.outfitsByAvatar[aid]; return; }
+      var val = normalizeOutfitId(raw);
+      settings.outfitsByAvatar[aid] = (val === 'nude' || val === 'basis') && !runtimePrivate ? 'alltag' : val;
+    });
+    if (settings.avatarView !== 'portrait') settings.avatarView = 'full';
     if (OUTPUT_MODES.indexOf(settings.outputMode) < 0) settings.outputMode = 'auto';
     if (DISPLAY_MODES.indexOf(settings.displayMode) < 0 && LOOK_PERSPECTIVES.indexOf(settings.displayMode) < 0) settings.displayMode = 'auto';
     if (SCENES.indexOf(settings.scene) < 0) settings.scene = 'living';
     if (MOODS.indexOf(settings.timeMood) < 0) settings.timeMood = 'auto';
-    ['handsFree', 'bargeIn', 'captions', 'micEnabled', 'cameraEnabled', 'autoPerspective', 'wakeLock', 'wakeAuto', 'workMode'].forEach(function (k) {
+    ['handsFree', 'bargeIn', 'captions', 'micEnabled', 'cameraEnabled', 'autoPerspective', 'wakeLock', 'wakeAuto', 'workMode', 'avatar3dMigrated'].forEach(function (k) {
       settings[k] = !!settings[k];
     });
     if (typeof settings.outfit !== 'string') settings.outfit = '';
@@ -199,6 +223,11 @@
   }
   function settingsForStorage() {
     var out = Object.assign({}, settings);
+    out.outfitsByAvatar = {};
+    Object.keys(settings.outfitsByAvatar || {}).forEach(function (aid) {
+      var val = settings.outfitsByAvatar[aid];
+      out.outfitsByAvatar[aid] = (val === 'privat' || val === 'nude' || val === 'basis') ? 'alltag' : val;
+    });
     if (PRIVATE_LOOK_IDS.indexOf(out.displayMode) >= 0) {
       out.displayMode = 'standing';
       if (PRIVATE_LOOK_IDS.indexOf(out.outfit) >= 0) out.outfit = 'freizeit';
@@ -210,6 +239,8 @@
 
   var State = {
     token: storeGet(TOKEN_KEY, '') || '',
+    proactive: { enabled: true, interval_s: 180, min_gap_s: 45 },
+    preferences: { likes: '', dislikes: '', notes: '' },
     deviceName: storeGet(NAME_KEY, '') || defaultDeviceName(),
     hadSavedSettings: !!savedSettings,
     paired: false,
@@ -253,7 +284,8 @@
     pendingVideoPlay: null,
     playback: { videoPlaying: false, videoReady: false, startedAt: 0, endedAt: 0 },
     captions: { user: '', assistant: '' },
-    ui: { settingsOpen: false, chatOpen: false, perm: null, returnFocus: null, confirmLogoutUntil: 0 },
+    ui: { settingsOpen: false, chatOpen: false, controlOpen: false, controlTab: 'avatar', activityCategory: 'all', activityEditing: null, lastActivityId: '', perm: null, returnFocus: null, confirmLogoutUntil: 0 },
+    gallery: null,
     wardrobe: DEFAULT_WARDROBE.map(function (x) { return Object.assign({}, x); }),
     assets: { rigBase: '/static/avatar/mateo.jpg', poster: '/static/avatar/mateo.jpg', seated: null, standing: null, upper: null, leaning: null, side: null, shirtless: null, relaxed: null, boxers: null, swim: null, sleep: null, artistic: null, posterSet: false },
     assetUrls: { mateo: '/static/avatar/mateo.jpg', seated: '/static/avatar/mateo-seated.jpg', standing: '/static/avatar/mateo-standing.jpg', upper: '/static/avatar/mateo-upper.jpg', leaning: '/static/avatar/mateo-leaning.jpg', side: '/static/avatar/mateo-side.jpg', shirtless: '/static/avatar/mateo-shirtless.jpg', relaxed: '/static/avatar/mateo-relaxed.jpg', boxers: '/static/avatar/mateo-boxers.jpg', swim: '/static/avatar/mateo-swim.jpg', sleep: '/static/avatar/mateo-sleep.jpg', artistic: '/static/avatar/mateo-artistic.jpg' },
@@ -289,7 +321,11 @@
       'stConn', 'stMode', 'stWake', 'stPersp', 'stEmotion', 'stLatency', 'stEngine', 'stQuota', 'stDevice', 'btnLogout', 'chatBackdrop',
       'engineChip',
       'chatPanel', 'chatClose', 'chatLog', 'chatSpanish', 'chatForm', 'chatInput', 'chatSend', 'toast', 'wakeVideo',
-      'wakeNotice', 'wakeNoticeDot', 'wakeWords', 'wakeHint'].forEach(function (id) { els[id] = $(id); });
+      'wakeNotice', 'wakeNoticeDot', 'wakeWords', 'wakeHint',
+      'btnControl', 'btnPrivate', 'controlFabs', 'controlBackdrop', 'controlSheet', 'controlClose', 'controlSub', 'avatarCards',
+      'outfitAvatarName', 'outfitStatus', 'outfitPrivateHint', 'outfitCards', 'quickPrivate',
+      'activityCategories', 'activityList', 'sceneCards', 'showerModes', 'viewModes',
+      'toggleCylinder', 'cylH', 'cylD', 'cylLight'].forEach(function (id) { els[id] = $(id); });
     State.meterBars = els.voiceMeter ? els.voiceMeter.getElementsByTagName('i') : [];
   }
 
@@ -358,10 +394,11 @@
   }
 
   function syncPanelClass() {
-    toggleClass(document.body, 'panel-open', !!(State.ui.settingsOpen || State.ui.chatOpen));
+    toggleClass(document.body, 'panel-open', !!(State.ui.settingsOpen || State.ui.chatOpen || State.ui.controlOpen));
   }
   function openSettings() {
     if (State.ui.settingsOpen) return;
+    if (State.ui.controlOpen) closeControl();
     State.ui.settingsOpen = true;
     syncPanelClass();
     renderSettings();
@@ -375,6 +412,7 @@
   }
   function openChat() {
     if (State.ui.chatOpen) return;
+    if (State.ui.controlOpen) closeControl();
     State.ui.chatOpen = true;
     syncPanelClass();
     renderChat(true);
@@ -386,11 +424,33 @@
     syncPanelClass();
     closePanel(els.chatPanel, els.chatBackdrop);
   }
+  function openControl(tab) {
+    if (tab && ['avatar', 'outfit', 'activities', 'scenes'].indexOf(tab) >= 0) State.ui.controlTab = tab;
+    if (State.ui.settingsOpen) closeSettings();
+    if (State.ui.chatOpen) closeChat();
+    if (State.ui.controlOpen) { renderControl(); return; }
+    State.ui.controlOpen = true;
+    syncPanelClass();
+    renderControl();
+    openPanel(els.controlSheet, els.controlBackdrop, els.controlClose);
+  }
+  function closeControl() {
+    if (!State.ui.controlOpen) return;
+    State.ui.controlOpen = false;
+    State.ui.activityEditing = null;
+    syncPanelClass();
+    closePanel(els.controlSheet, els.controlBackdrop);
+  }
+  function setControlTab(tab) {
+    if (['avatar', 'outfit', 'activities', 'scenes'].indexOf(tab) < 0) return;
+    State.ui.controlTab = tab;
+    renderControl();
+  }
   function anyOverlayOpen() {
     if (els.pairingOverlay && !els.pairingOverlay.hasAttribute('hidden')) return true;
     if (els.unlockOverlay && !els.unlockOverlay.hasAttribute('hidden')) return true;
     if (els.permSheet && !els.permSheet.hasAttribute('hidden')) return true;
-    if (State.ui.settingsOpen || State.ui.chatOpen) return true;
+    if (State.ui.settingsOpen || State.ui.chatOpen || State.ui.controlOpen) return true;
     return false;
   }
 
@@ -769,11 +829,13 @@
       case 'profile': onProfile(msg); break;
       case 'private': onPrivate(msg); break;
       case 'set_client': onSetClient(msg); break;
+      case 'proactive': if (msg.text && State.captions && !State.captions.assistant) setAssistantCaption(String(msg.text)); break;
       default: break;
     }
   }
 
   function onReady(msg) {
+    if (checkWebBuild(msg.web_build)) return;
     State.ready = true;
     WS.sockReady = true;
     WS.backoffIdx = 0;
@@ -814,6 +876,7 @@
     scheduleAssetPrefetch();
     if (State.voice.mode === 'passive' || State.voice.mode === 'active') { syncVoiceRuntime(); sendWakeState('ready'); }
     else reconcileVoice('ready');
+    syncClientContext();
   }
 
   function onState(msg) {
@@ -1107,6 +1170,7 @@
     T.localScheduled++;
     if (!State.playback.startedAt) State.playback.startedAt = nowMs() + Math.max(0, startAt - audioCtx.currentTime) * 1000;
     if (rig) rig.addTimeline(msg.timeline || null, startAt, dur, rigVisualNow);
+    if (jannikPortrait) jannikPortrait.timeline(msg.timeline || null, startAt, dur);
     src.onended = function () {
       var idx = T.sources.indexOf(src);
       if (idx >= 0) T.sources.splice(idx, 1);
@@ -1339,6 +1403,7 @@
     persistAssistant(T);
     State.turn = null;
     if (rig) { rig.clearTimelines(); }
+    if (jannikPortrait) jannikPortrait.clear();
     State.playback.videoPlaying = false;
     State.playback.videoReady = false;
     State.playback.startedAt = 0;
@@ -1362,6 +1427,7 @@
     State.voice.lastFinishedTurnId = (T.id !== undefined && T.id !== null) ? T.id : State.voice.lastFinishedTurnId;
     State.turn = null;
     if (rig) rig.clearTimelines();
+    if (jannikPortrait) jannikPortrait.clear();
     clearPreRoll();
     State.sessionState = 'idle';
     onTurnFinished('empty_turn');
@@ -1407,6 +1473,7 @@
     State.playback.endedAt = nowMs();
     if (el) { try { el.pause(); } catch (e) {} try { el.removeAttribute('src'); el.load(); } catch (e) {} }
     if (rig) rig.clearTimelines();
+    if (jannikPortrait) jannikPortrait.clear();
     clearPreRoll();
     updateStageView();
   }
@@ -1488,6 +1555,299 @@
    * ===================================================================== */
   var rig = null;
   var rigReady = false;
+  var jannikPortrait = null;
+  var jannikKind = '';
+  var jannikVisible = false;
+  var virtualCylinderOn = false, cylinderH = 2.3, cylinderD = 1.24, cylinderLight = 1;
+  function applyCylinder() {
+    if (!jannikPortrait || !jannikPortrait.setVirtualCylinder) return;
+    jannikPortrait.setCylinder(cylinderH, cylinderD);
+    jannikPortrait.setLighting(cylinderLight);
+    jannikPortrait.setVirtualCylinder(virtualCylinderOn);
+  }
+
+  function galleryOptions(key) {
+    var options = State.gallery && State.gallery[key];
+    return Array.isArray(options) ? options : [];
+  }
+
+  function activityOptions() {
+    var list = galleryOptions('movements').slice();
+    if (State.isPrivate) {
+      galleryOptions('private_movements').forEach(function (m) {
+        if (m && m.id) list.push(Object.assign({ private: true }, m));
+      });
+    }
+    return list;
+  }
+  function movementOptions() { return activityOptions(); }
+
+  function activityCategories() {
+    var cats = galleryOptions('activity_categories');
+    if (!cats.length) {
+      cats = [{ id: 'grundhaltungen', name: 'Grundhaltungen' }, { id: 'gesten', name: 'Gesten & Ausdruck' },
+        { id: 'sitzen', name: 'Sitzen & Ruhe' }, { id: 'fitness', name: 'Fitness & Yoga' },
+        { id: 'bad', name: 'Bad & Pflege' }, { id: 'tanz', name: 'Tanz' }, { id: 'ballett', name: 'Ballett' },
+        { id: 'privat', name: 'Privat · Nur im Privatmodus', private: true }];
+    }
+    return cats.filter(function (c) { return c && c.id && !(c.private && !State.isPrivate); });
+  }
+
+  function galleryActiveAvatar() {
+    return galleryOptions('avatars').find(function (entry) { return entry.id === settings.visualAvatar; });
+  }
+
+  function outfitLabelFor(avatarId, outfitId) {
+    var opts = outfitOptionsForAvatar(avatarId);
+    var found = opts.find(function (o) { return o.id === outfitId; });
+    return found ? found.name : (outfitId === 'sport' ? 'Sport' : (outfitId === 'nude' ? 'Nude' : (outfitId === 'basis' ? 'Original' : 'Alltag')));
+  }
+
+  function outfitOptionsForAvatar(avatarId) {
+    if (isBathroomBaseOnly()) return [{ id: 'basis', name: 'Original (Basis)', private_only: false, bathroom_only: true }];
+    var map = State.gallery && State.gallery.outfits_by_avatar;
+    var list = map && Array.isArray(map[avatarId]) ? map[avatarId].slice() : null;
+    if (!list || !list.length) {
+      list = galleryOptions('outfits').slice();
+      if (!list.length) list = [{ id: 'alltag', name: 'Alltag' }, { id: 'sport', name: 'Sport' }];
+      if (!list.some(function (o) { return normalizeOutfitId(o.id) === 'nude'; })) {
+        list.push({ id: 'nude', name: 'Nude', private_only: true });
+      }
+    }
+    var seen = {};
+    return list.map(function (o) {
+      var id = normalizeOutfitId(o.id);
+      return { id: id, name: o.name || (id === 'nude' ? 'Nude' : (id === 'basis' ? 'Original' : (id === 'sport' ? 'Sport' : 'Alltag'))),
+        private_only: id === 'nude' || id === 'basis' || !!o.private_only };
+    }).filter(function (o) {
+      if (seen[o.id]) return false;
+      seen[o.id] = true;
+      return true;
+    });
+  }
+
+  function outfitForAvatar(avatarId) {
+    if (isBathroomBaseOnly()) return 'basis';
+    var map = settings.outfitsByAvatar || {};
+    var val = normalizeOutfitId(map[avatarId] || settings.avatarOutfit || 'alltag');
+    if ((val === 'nude' || val === 'basis') && !State.isPrivate) val = 'alltag';
+    var available = outfitOptionsForAvatar(avatarId);
+    if (available.length && !available.some(function (o) { return o.id === val; })) {
+      val = available.some(function (o) { return o.id === 'alltag'; }) ? 'alltag' : available[0].id;
+      if ((val === 'nude' || val === 'basis') && !State.isPrivate) val = available.some(function (o) { return o.id === 'sport'; }) ? 'sport' : 'alltag';
+    }
+    return val;
+  }
+  function setAvatarOutfit(avatarId, value) {
+    if (isBathroomBaseOnly()) return;
+    value = normalizeOutfitId(value);
+    if ((value === 'nude' || value === 'basis') && !State.isPrivate) return;
+    settings.avatarOutfit = value;
+    if (!settings.outfitsByAvatar || typeof settings.outfitsByAvatar !== 'object') settings.outfitsByAvatar = {};
+    if (avatarId) settings.outfitsByAvatar[avatarId] = value;
+    saveSettings();
+  }
+
+  function visualAvatarOptions() {
+    var avatars = galleryOptions('avatars');
+    return avatars.concat([{ id: 'mateo', name: 'Mateo · 2D' }], State.jannikAvailable ?
+      [{ id: 'jannik', name: 'Jannik · Porträt' }] : []);
+  }
+
+  function on3DVisible() {
+    setAttr(els.stage, 'data-avatar-error', '');
+    on3DLoading(false);
+    if (jannikVisible) return;
+    jannikVisible = true;
+    updateStageView();
+  }
+  function on3DLoading(loading, avatarId) {
+    var el = document.getElementById('avatarLoading');
+    var txt = document.getElementById('avatarLoadingText');
+    if (loading) {
+      var entry = visualAvatarOptions().find(function (a) { return a.id === (avatarId || settings.visualAvatar); });
+      setText(txt, (entry ? entry.name : 'Avatar') + ' wird geladen …');
+      show(el, true);
+      setAttr(els.stage, 'data-avatar-loading', '1');
+    } else {
+      show(el, false);
+      setAttr(els.stage, 'data-avatar-loading', '0');
+    }
+  }
+  function on3DError(err) {
+    // Never rewrite the selected avatar (the old fallback to 2D Mateo lost
+    // the user's choice on every transient network/model error). The client
+    // keeps its last good frame or retries the selected model automatically.
+    setAttr(els.stage, 'data-avatar-error', '1');
+    var now = Date.now();
+    if (now - (State.ui.last3DErrorToast || 0) < 8000) return;
+    State.ui.last3DErrorToast = now;
+    showToast('3D-Ansicht wird erneut geladen – dein Avatar bleibt gewählt.', { ms: 3200 });
+  }
+  function portraitState() {
+    var recording = !!State.rec || State.transcribing;
+    var phase = State.sessionState;
+    if (phase === 'idle' && (recording || State.voice.mode === 'active')) phase = 'listening';
+    return { phase: phase, recording: recording };
+  }
+  function syncJannik() {
+    var avatar = visualAvatarOptions().find(function (entry) { return entry.id === settings.visualAvatar; });
+    var want = !!avatar && avatar.id !== 'mateo' && State.ready &&
+      State.unlocked && !document.hidden && effectiveMode() !== 'server' &&
+      !State.playback.videoPlaying && (window.JannikPortrait || window.Avatar3DClient);
+    var kind = !avatar ? '' : (avatar.id === 'jannik' ? 'legacy' : (window.Avatar3DClient && window.THREE ? 'webgl' : 'legacy'));
+    if (kind !== jannikKind) {
+      if (jannikPortrait) { try { jannikPortrait.setActive(false); } catch (e) {} }
+      jannikPortrait = null; jannikKind = '';
+      on3DLoading(false);
+    }
+    if (want && kind && !jannikPortrait) {
+      if (kind === 'webgl') {
+        jannikPortrait = new window.Avatar3DClient(document.getElementById('jannikPortrait'), {
+          clock: rigVisualNow,
+          state: portraitState,
+          authHeaders: authHeaders,
+          getPose: function () {
+            var bathOnly = isBathroomBaseOnly();
+            var outfit = bathOnly ? 'basis' : outfitForAvatar(settings.visualAvatar);
+            return { avatar: settings.visualAvatar, outfit: outfit, view: settings.avatarView, private: !!State.isPrivate, bathroom: bathOnly };
+          },
+          visible: on3DVisible,
+          loading: on3DLoading,
+          error: on3DError
+        });
+      } else if (window.JannikPortrait) {
+        jannikPortrait = new window.JannikPortrait(document.getElementById('jannikPortrait'), {
+          clock: rigVisualNow,
+          state: portraitState,
+          request: function (pose) {
+            var legacy = settings.visualAvatar === 'jannik';
+            if (!legacy) {
+              pose.avatar = settings.visualAvatar;
+              var legOutfit = outfitForAvatar(settings.visualAvatar);
+              pose.outfit = (legOutfit === 'nude' || legOutfit === 'privat' || legOutfit === 'basis') ? 'sport' : legOutfit;
+              pose.view = settings.avatarView;
+            }
+            return fetch(legacy ? '/api/avatar/jannik/frame' : '/api/avatar/3d/frame', {
+              method: 'POST', credentials: 'same-origin', cache: 'no-store',
+              headers: authHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(pose)
+            });
+          },
+          visible: on3DVisible,
+          error: on3DError
+        });
+      }
+      if (jannikPortrait) { jannikKind = kind; if (kind === 'webgl') { applyCylinder(); apply3DSceneAndShower(); } }
+    }
+    if (!want) { jannikVisible = false; on3DLoading(false); }
+    if (jannikPortrait) jannikPortrait.setActive(!!want);
+    if (want && jannikPortrait && jannikPortrait.root) jannikVisible = true;
+    if (jannikPortrait && jannikPortrait.setView && kind === 'webgl') {
+      jannikPortrait.setView(settings.avatarView);
+      var apRef = State.avatarPersonas && State.avatarPersonas[settings.visualAvatar];
+      if (apRef && apRef.favorite_activity && jannikPortrait.setPreferredActivity) jannikPortrait.setPreferredActivity(apRef.favorite_activity);
+    }
+    setAttr(els.stage, 'data-jannik', jannikVisible ? '1' : '0');
+    setAttr(els.stage, 'data-avatar-view', jannikVisible ? (settings.visualAvatar === 'jannik' ? 'portrait' : settings.avatarView) : '');
+    setAttr(document.getElementById('jannikPortrait'), 'aria-label', avatar ? avatar.name + ' · 3D' : '3D-Avatar');
+    if (jannikVisible && rig) rig.setActive(false);
+  }
+
+  function selectVisualAvatar(id) {
+    if (id !== 'mateo') {
+      if (!visualAvatarOptions().some(function (a) { return a.id === id; })) {
+        showToast('Dieser Avatar ist nicht verfügbar.'); return;
+      }
+      if (effectiveMode() === 'server') { showToast('Für 3D bitte Auto oder Lokal als Wiedergabe wählen.'); return; }
+    }
+    if (id === settings.visualAvatar) return;
+    settings.visualAvatar = id;
+    if (id !== 'mateo' && id !== 'jannik') {
+      settings.avatarOutfit = outfitForAvatar(id);
+      if (jannikPortrait && jannikPortrait.loadedAvatar === id) {
+        // Already cached; the outfit/avatar still syncs on the next frame.
+        on3DLoading(false);
+      } else {
+        on3DLoading(true, id);
+      }
+    } else {
+      on3DLoading(false);
+    }
+    saveSettings();
+    if (hasAuth()) {
+      fetch('/api/client/persona/activate', { method: 'POST', headers: authHeaders({ 'Content-Type': 'application/json' }), credentials: 'same-origin', body: JSON.stringify({ avatar: id }) })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return;
+          State.activeServerAvatar = d.active_avatar || id;
+          if (d.persona) {
+            State.persona = d.persona;
+            if (!State.avatarPersonas) State.avatarPersonas = {};
+            State.avatarPersonas[d.avatar || id] = d.persona;
+            renderPersona(d.persona, d.avatar || id);
+            if (d.persona.name) setPersonalityName(d.persona.name);
+            if (d.persona.greeting) { State.personality.greeting = d.persona.greeting; if (!State.messages.length) { setAssistantCaption(d.persona.greeting); renderCaptions(); } }
+          }
+          if (Array.isArray(d.wake_words) && d.wake_words.length) { State.wake.words = d.wake_words; renderWakeInfo(); }
+        })
+        .catch(function () {});
+    }
+    updateStageView();
+    renderSettings();
+  }
+
+  function galleryAction(key, value) {
+    if (key === 'avatar') { selectVisualAvatar(value); return true; }
+    if (key === 'private') { setPrivate(value); return true; }
+    if (!galleryActiveAvatar()) { showToast('Wähle zuerst einen 3D-Avatar.'); return false; }
+    if (key === 'movement') {
+      var move = activityOptions().find(function (m) { return m.id === value; });
+      if (!move || (move.private && !State.isPrivate)) {
+        showToast('Diese Bewegung ist gerade nicht verfügbar.'); return false;
+      }
+      if (!jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined) {
+        showToast(effectiveMode() === 'server' ? 'Für Aktivitäten bitte Auto oder Lokal als Wiedergabe wählen.' : 'Das 3D-Livebild ist noch nicht bereit.');
+        return false;
+      }
+      jannikPortrait.director.play(move, performance.now() / 1000 - jannikPortrait.epoch);
+      applyActivityEffect(move);
+      State.ui.lastActivityId = move.id;
+      showToast(move.name, { ms: 1700 });
+      renderControl();
+      return true;
+    }
+    if (key === 'outfit') {
+      var outVal = normalizeOutfitId(value);
+      var bathOnly = isBathroomBaseOnly();
+      if (bathOnly && outVal !== 'basis') {
+        showToast('Im Badezimmer und unter der Dusche ist nur das Basismodell (Basis) verfügbar.', { ms: 3600 });
+        return false;
+      }
+      if ((outVal === 'nude' || outVal === 'basis') && !State.isPrivate && !(outVal === 'basis' && bathOnly)) {
+        showToast((outVal === 'basis' ? 'Das ursprüngliche Basismodell' : 'Nude') + ' ist nur im ausdrücklich aktivierten Privatmodus verfügbar.', { ms: 3600 });
+        return false;
+      }
+      var avId = settings.visualAvatar;
+      if (!outfitOptionsForAvatar(avId).some(function (o) { return o.id === outVal; })) {
+        showToast('Dieser Look ist für diesen Avatar nicht verfügbar.'); return false;
+      }
+      if (outfitForAvatar(avId) === outVal && jannikVisible) {
+        showToast('Outfit: ' + outfitLabelFor(avId, outVal) + ' ist bereits aktiv.', { kind: 'ok', ms: 1500 });
+        renderControl();
+        return true;
+      }
+      setAvatarOutfit(avId, outVal);
+      showToast('Outfit: ' + outfitLabelFor(avId, outVal), { kind: 'ok', ms: 1600 });
+    } else if (key === 'view' && (value === 'full' || value === 'portrait')) {
+      settings.avatarView = value;
+    } else if (key !== 'outfit') {
+      return false;
+    }
+    saveSettings();
+    updateStageView();
+    renderSettings();
+    return true;
+  }
 
   function setRigActivity(a) { if (rig && rig.setActivity) { try { rig.setActivity(a); } catch (e) {} } }
 
@@ -1617,6 +1977,7 @@
 
   function updateStageView() {
     if (!els.stage) return;
+    syncJannik();
     var vid = State.playback.videoPlaying;
     var sceneOn = sceneModeNow();
     // Kein separates Sprechfenster/PiP mehr: Die gewählte Hauptansicht selbst spricht, hört zu und bewegt sich.
@@ -1637,7 +1998,7 @@
     else if (sceneOn) amb = State.assets[State.persp.current];
     else amb = State.assets.poster || State.assets.rigBase;
     if (!amb) amb = State.assets.poster;
-    setAmbient(amb);
+    setAmbient(jannikVisible ? '' : amb);
 
     if (rig) {
       rig.setClock(audioCtx ? rigVisualNow : null);
@@ -1645,7 +2006,7 @@
         var persp = State.persp.current || 'face';
         rig.setDetail(persp === 'face' ? 1 : (LOW_POWER ? 0.72 : 0.9));
       }
-      var wantLoop = rigReady && State.unlocked && !document.hidden && heroKind === 'rig';
+      var wantLoop = rigReady && State.unlocked && !document.hidden && heroKind === 'rig' && !jannikVisible;
       rig.setPaused(!!document.hidden);
       rig.setActive(wantLoop);
     }
@@ -2623,6 +2984,9 @@
     // Sofortige visuelle Reaktion
     triggerWakeAnimation();
     if (rig) rig.wakeReaction();
+    if (jannikPortrait && jannikPortrait.active && jannikPortrait.epoch !== undefined) {
+      jannikPortrait.director.wake(performance.now() / 1000 - jannikPortrait.epoch);
+    }
     transientStatus('Ich bin da', 2600, true);
     stopPlaybackLocal();
     var T = ensureTurn(msg && msg.turn_id !== undefined ? msg.turn_id : null);
@@ -2833,18 +3197,99 @@
     } catch (e2) { showToast('Vollbild konnte nicht geöffnet werden.'); }
   }
 
-  /* ---- Service Worker ---- */
+  /* ---- Service Worker, Build-Prüfung & automatischer Update-Reload ---- */
+  function reloadFreshOnce(reason) {
+    if (SW_STATE.reloading || window.__mateoReloading) return;
+    try {
+      var last = Number(sessionStorage.getItem('mateo_last_reload') || '0');
+      if (last && Date.now() - last < 8000) return;
+      sessionStorage.setItem('mateo_last_reload', String(Date.now()));
+    } catch (e) {}
+    SW_STATE.reloading = true; window.__mateoReloading = true;
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('_update', String(Date.now()));
+      location.replace(u.toString());
+    } catch (e) { location.reload(); }
+  }
+  function checkWebBuild(remoteBuild) {
+    if (remoteBuild && remoteBuild !== CLIENT_BUILD) {
+      reloadFreshOnce('server-build');
+      return true;
+    }
+    return false;
+  }
+  function checkSWUpdate(reg, force) {
+    if (!reg) return;
+    var now = Date.now();
+    if (!force && now - SW_STATE.lastUpdateAt < 45000) return;
+    SW_STATE.lastUpdateAt = now;
+    try {
+      var p = reg.update();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (!IS_SECURE) return;
     var doReg = function () {
       try {
-        var p = navigator.serviceWorker.register('/sw.js', { scope: '/' });
-        if (p && p.catch) p.catch(function (err) { logErr('sw register', err); });
+        SW_STATE.hadController = !!navigator.serviceWorker.controller;
+        try {
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (SW_STATE.hadController) reloadFreshOnce('controllerchange');
+          });
+          navigator.serviceWorker.addEventListener('message', function (ev) {
+            var d = ev && ev.data ? ev.data : {};
+            if (d.type === 'sw-activated' && d.version && d.version !== CLIENT_BUILD) reloadFreshOnce('sw-activated');
+          });
+        } catch (e) {}
+        var p = navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' });
+        if (p && p.then) p.then(function (reg) {
+          SW_STATE.reg = reg;
+          checkSWUpdate(reg, true);
+          if (reg.waiting) { try { reg.waiting.postMessage({ type: 'skipWaiting' }); } catch (e) {} }
+          try {
+            reg.addEventListener('updatefound', function () {
+              var nw = reg.installing || reg.waiting;
+              if (!nw) return;
+              nw.addEventListener('statechange', function () {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  try { nw.postMessage({ type: 'skipWaiting' }); } catch (e) {}
+                }
+              });
+            });
+          } catch (e) {}
+        }).catch(function (err) { logErr('sw register', err); });
       } catch (e) { logErr('sw register', e); }
     };
     if (document.readyState === 'complete') doReg();
     else on(window, 'load', doReg);
+  }
+  function migrate3DAvatar(cfg) {
+    if (settings.avatar3dMigrated === true) return false;
+    var avatars = galleryOptions('avatars').map(function (a) { return a.id; });
+    if (!avatars.length) return false;
+    var changed = false;
+    if (avatars.indexOf(settings.visualAvatar) < 0) {
+      var srv = cfg && cfg.active_avatar;
+      if (srv && avatars.indexOf(srv) >= 0) settings.visualAvatar = srv;
+      else if (avatars.indexOf('mateo_busch') >= 0) settings.visualAvatar = 'mateo_busch';
+      else settings.visualAvatar = avatars[0];
+      if (settings.avatarOutfit === 'nude' || settings.avatarOutfit === 'privat' || settings.avatarOutfit === 'basis') settings.avatarOutfit = 'alltag';
+      settings.avatarView = 'full';
+      changed = true;
+    }
+    if (settings.outputMode === 'server') {
+      settings.outputMode = 'client';
+      State.server.modePref = 'client';
+      State.server.mode = 'client';
+      if (wsOpen()) sockSend({ type: 'set_mode', mode: 'client' });
+      changed = true;
+    }
+    settings.avatar3dMigrated = true;
+    saveSettings();
+    return changed;
   }
 
   /* =====================================================================
@@ -2888,6 +3333,8 @@
       setAssistantCaption('');
       State.lesson = null; renderLesson();
     }
+    loadPreferences();
+    fetchConfig();
     showToast('Profil aktiv: ' + (State.profile.name || State.profile.id), { kind: 'ok' });
   }
 
@@ -2896,6 +3343,11 @@
     var changed = enabled !== State.isPrivate;
     State.isPrivate = enabled;
     runtimePrivate = enabled;
+    if (!enabled) {
+      if (settings.avatarOutfit === 'nude' || settings.avatarOutfit === 'privat' || settings.avatarOutfit === 'basis') settings.avatarOutfit = 'alltag';
+      Object.keys(settings.outfitsByAvatar || {}).forEach(function (aid) { if (settings.outfitsByAvatar[aid] === 'nude' || settings.outfitsByAvatar[aid] === 'privat' || settings.outfitsByAvatar[aid] === 'basis') settings.outfitsByAvatar[aid] = 'alltag'; });
+      saveSettings();
+    }
     var reverted = false;
     if (!enabled) {
       var act = activeLookId();
@@ -2904,24 +3356,40 @@
         reverted = true;
         settings.outfit = 'freizeit'; settings.displayMode = 'standing'; saveSettings();
         State.display.outfit = 'freizeit';
-        stopPerspTimer(); applyPerspective('standing'); applyScene(); updateStageView();
+        stopPerspTimer(); applyPerspective('standing'); applyScene();
         showToast('Privatmodus aus – freizügiger Look wird ausgeblendet, zurück zum Standard-Look.', { kind: 'ok', ms: 3400 });
       }
     }
+    updateStageView();
     renderPrivate();
     renderSettings();
+    if (State.ui.controlOpen) renderControl();
     if (changed && !reverted) showToast(enabled ? 'Privatmodus an – nichts wird gespeichert.' : 'Privatmodus aus – Gespräche werden wieder gespeichert.', { kind: enabled ? 'private' : 'ok' });
   }
 
-  function togglePrivate() {
+  function setPrivate(enabled) {
     if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo.'); renderSettings(); return; }
-    sockSend({ type: 'set_private', enabled: !State.isPrivate });
+    sockSend({ type: 'set_private', enabled: !!enabled });
   }
+
+  function togglePrivate() { setPrivate(!State.isPrivate); }
 
   function renderPrivate() {
     show(els.privateBadge, !!State.isPrivate);
     var sw = els.settingsSheet ? els.settingsSheet.querySelector('[data-setting="privateMode"]') : null;
     if (sw) sw.setAttribute('aria-checked', State.isPrivate ? 'true' : 'false');
+    var quick = els.quickPrivate;
+    if (quick) {
+      setAttr(quick, 'aria-pressed', State.isPrivate ? 'true' : 'false');
+      setText(quick, State.isPrivate ? 'Privatmodus aus' : 'Privatmodus an');
+    }
+    var fab = els.btnPrivate;
+    if (fab) {
+      setAttr(fab, 'aria-pressed', State.isPrivate ? 'true' : 'false');
+      setAttr(fab, 'aria-label', State.isPrivate ? 'Privatmodus ausschalten' : 'Privatmodus einschalten');
+      var label = fab.querySelector('span');
+      if (label) setText(label, State.isPrivate ? 'Privat an' : 'Privat');
+    }
     addClass(document.body, State.isPrivate ? 'is-private' : 'is-not-private');
     removeClass(document.body, State.isPrivate ? 'is-not-private' : 'is-private');
   }
@@ -3347,20 +3815,46 @@
       return res.json();
     }).then(function (cfg) {
       if (!cfg) return false;
+      if (checkWebBuild(cfg.web_build)) return true;
       State.configLoaded = true;
+      State.gallery = cfg.avatars_3d || null;
+      State.jannikAvailable = cfg.jannik_available === true;
       var pers = cfg.personality || cfg;   // Server liefert flach {name, greeting, ...} oder verschachtelt {personality:{...}}
       if (pers && pers.name) setPersonalityName(pers.name);
       if (pers && pers.greeting) State.personality.greeting = String(pers.greeting);
       if (pers && pers.language) State.personality.language = String(pers.language);
+      if (cfg.persona) renderPersona(cfg.persona);
       if (cfg.display) State.server.display = cfg.display;
       if (cfg.avatar) { State.avatarCfg = cfg.avatar; applyAvatarConfig(cfg.avatar); }
       if (cfg.wardrobe) applyWardrobeInfo(cfg.wardrobe);
       if (cfg.wake) applyWakeInfo(cfg.wake, false);
       if (cfg.smart) applySmartInfo(cfg.smart);
+      if (cfg.avatar_personas) State.avatarPersonas = cfg.avatar_personas;
+      State.activeServerAvatar = cfg.active_avatar || 'mateo';
+      if (cfg.proactive) State.proactive = Object.assign({}, State.proactive, cfg.proactive);
+      if (cfg.preferences) State.preferences = Object.assign({}, State.preferences, cfg.preferences);
+      if (cfg.active_avatar && cfg.active_avatar !== settings.visualAvatar) {
+        if (!State.hadSavedSettings) {
+          // Server-Persönlichkeit respektieren, wenn lokal noch nichts gewählt wurde.
+          if (visualAvatarOptions().some(function (a) { return a.id === cfg.active_avatar; })) settings.visualAvatar = cfg.active_avatar;
+        } else if (hasAuth() && visualAvatarOptions().some(function (a) { return a.id === settings.visualAvatar; })) {
+          // Lokal gewählter Avatar ist der Gesprächspartner: Server-Persona daran angleichen.
+          fetch('/api/client/persona/activate', { method: 'POST', headers: authHeaders({ 'Content-Type': 'application/json' }), credentials: 'same-origin', body: JSON.stringify({ avatar: settings.visualAvatar }) })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+              if (!d) return;
+              State.activeServerAvatar = d.active_avatar || settings.visualAvatar;
+              if (d.persona) { State.persona = d.persona; if (!State.avatarPersonas) State.avatarPersonas = {}; State.avatarPersonas[d.avatar || settings.visualAvatar] = d.persona; renderPersona(d.persona, d.avatar || settings.visualAvatar); if (d.persona.name) setPersonalityName(d.persona.name); }
+              if (Array.isArray(d.wake_words) && d.wake_words.length) { State.wake.words = d.wake_words; applyWakeInfo(State.wake, false); }
+            }).catch(function () {});
+        }
+      }
       if (cfg.profiles || cfg.profile) applyProfiles(cfg.profiles, cfg.profile);
       if (cfg.client_defaults) applyServerDefaults(cfg.client_defaults, false);
+      migrate3DAvatar(cfg);
       applyDisplaySettings(false);
       updateAll();
+      updateStageView();
       return true;
     }).catch(function () { return false; });
   }
@@ -3407,6 +3901,7 @@
       // Statuspill & Begrüßungstexte nennen den Namen ebenfalls
     }
     if (els.chatTitle) setText(els.chatTitle, 'Chat mit ' + State.personality.name);
+    var chatInput = document.getElementById('chatInput'); if (chatInput) { chatInput.placeholder = 'Schreib ' + State.personality.name + ' …'; chatInput.setAttribute('aria-label', 'Nachricht an ' + State.personality.name); }
     var wakeTitle = document.querySelector('[data-setting="wakeAuto"]');
     if (wakeTitle && wakeTitle.closest) {
       var row = wakeTitle.closest('.row');
@@ -3484,11 +3979,163 @@
     renderCaptions();
   }
 
+  var SCENE_EFFECT_SCENES = { workout: 'fitness', run: 'bathroom', hair: 'bathroom', soap: 'bathroom', rinse: 'bathroom', bath: 'bathroom', shave: 'bathroom', care: 'bathroom' };
+  var SHOWER_EFFECTS = ['run', 'hair', 'soap', 'rinse'];
+  function syncClientContext() {
+    if (wsOpen() && State.ready) sockSend({ type: 'client_context', scene: activeScene, shower: showerMode, effect: sceneEffectMode });
+  }
+  function apply3DSceneAndShower() {
+    if (!jannikPortrait) return;
+    if (typeof jannikPortrait.setScene === 'function') jannikPortrait.setScene(activeScene);
+    var fx = sceneEffectMode || showerMode;
+    if (typeof jannikPortrait.setSceneEffect === 'function') jannikPortrait.setSceneEffect(fx);
+    else if (typeof jannikPortrait.startShower === 'function') {
+      if (fx && SHOWER_EFFECTS.indexOf(fx) >= 0) jannikPortrait.startShower(fx);
+      else if (jannikPortrait.showerOn) jannikPortrait.stopShower();
+    }
+  }
+  function set3DScene(name) {
+    if (['studio', 'living', 'sofa', 'bedroom', 'fitness', 'bathroom'].indexOf(name) < 0) return;
+    activeScene = name;
+    if (sceneEffectMode && SCENE_EFFECT_SCENES[sceneEffectMode] && SCENE_EFFECT_SCENES[sceneEffectMode] !== name) {
+      sceneEffectMode = '';
+      showerMode = '';
+      var shSel0 = document.getElementById('avatarShowerSelect'); if (shSel0 && shSel0.value !== '') shSel0.value = '';
+    }
+    if (jannikPortrait && typeof jannikPortrait.setScene === 'function') jannikPortrait.setScene(name);
+    var sel = document.getElementById('avatarSceneSelect'); if (sel && sel.value !== name) sel.value = name;
+    if (State.ui && State.ui.controlOpen) renderControl();
+    syncClientContext();
+  }
+  function applyActivityEffect(move) {
+    var effect = (move && typeof move.effect === 'string') ? move.effect : '';
+    var scene = (move && typeof move.scene === 'string') ? move.scene : '';
+    if (scene) set3DScene(scene);
+    else if (effect && SCENE_EFFECT_SCENES[effect]) set3DScene(SCENE_EFFECT_SCENES[effect]);
+    sceneEffectMode = effect;
+    var showerFx = SHOWER_EFFECTS.indexOf(effect) >= 0;
+    showerMode = showerFx ? effect : '';
+    if (jannikPortrait) {
+      if (typeof jannikPortrait.setSceneEffect === 'function') jannikPortrait.setSceneEffect(effect);
+      else if (showerFx && typeof jannikPortrait.startShower === 'function') jannikPortrait.startShower(effect);
+      else if (!showerFx && typeof jannikPortrait.stopShower === 'function') jannikPortrait.stopShower();
+    }
+    var sel = document.getElementById('avatarShowerSelect'); if (sel && sel.value !== showerMode) sel.value = showerMode;
+    syncClientContext();
+  }
+  function set3DShower(mode) {
+    if (['', 'run', 'hair', 'soap', 'rinse'].indexOf(mode) < 0) mode = '';
+    if (mode && activeScene !== 'bathroom') set3DScene('bathroom');
+    showerMode = mode; sceneEffectMode = mode;
+    if (jannikPortrait) {
+      if (typeof jannikPortrait.setSceneEffect === 'function') jannikPortrait.setSceneEffect(mode);
+      else if (mode && typeof jannikPortrait.startShower === 'function') jannikPortrait.startShower(mode);
+      else if (!mode && typeof jannikPortrait.stopShower === 'function') jannikPortrait.stopShower();
+    }
+    var sel = document.getElementById('avatarShowerSelect'); if (sel && sel.value !== mode) sel.value = mode;
+    syncClientContext();
+  }
+  function renderProactive() {
+    var sw = document.getElementById('proactiveSwitch');
+    if (sw) sw.setAttribute('aria-checked', State.proactive.enabled ? 'true' : 'false');
+    var iv = document.getElementById('proactiveInterval');
+    if (iv && document.activeElement !== iv) iv.value = State.proactive.interval_s == null ? 180 : State.proactive.interval_s;
+    var prefs = State.preferences || {};
+    [['prefLikes', 'likes'], ['prefDislikes', 'dislikes'], ['prefNotes', 'notes']].forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (el && document.activeElement !== el) el.value = prefs[pair[1]] || '';
+    });
+    var sc = document.getElementById('avatarSceneSelect'); if (sc && document.activeElement !== sc) sc.value = activeScene;
+    var sh = document.getElementById('avatarShowerSelect'); if (sh && document.activeElement !== sh) sh.value = showerMode;
+  }
+  function apiPost(url, method, payload) {
+    return fetch(url, { method: method || 'POST', headers: authHeaders({ 'Content-Type': 'application/json' }), credentials: 'same-origin', body: JSON.stringify(payload || {}) })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  function saveProactive(patch) {
+    if (!hasAuth()) return Promise.resolve(false);
+    var payload = Object.assign({ enabled: !!State.proactive.enabled, interval_s: Number(State.proactive.interval_s) || 180 }, patch || {});
+    return apiPost('/api/client/proactive', 'POST', payload).then(function (d) {
+      if (d && d.proactive) State.proactive = Object.assign({}, State.proactive, d.proactive);
+      renderProactive();
+      setText(document.getElementById('proactiveStatus'), State.proactive.enabled ? ('Aktiv: etwa alle ' + State.proactive.interval_s + ' s im Leerlauf.') : 'Deaktiviert.');
+      return true;
+    }).catch(function () { setText(document.getElementById('proactiveStatus'), 'Speichern fehlgeschlagen.'); return false; });
+  }
+  function savePreferences() {
+    if (!hasAuth()) return;
+    var prefs = {
+      likes: (document.getElementById('prefLikes') || {}).value || '',
+      dislikes: (document.getElementById('prefDislikes') || {}).value || '',
+      notes: (document.getElementById('prefNotes') || {}).value || ''
+    };
+    apiPost('/api/client/preferences', 'PUT', prefs).then(function (d) {
+      if (d && d.preferences) State.preferences = d.preferences;
+      renderProactive();
+      setText(document.getElementById('proactiveStatus'), 'Vorlieben gespeichert – sie fließen in Antworten und spontane Sätze ein.');
+      showToast('Vorlieben gespeichert.', { kind: 'ok' });
+    }).catch(function () { setText(document.getElementById('proactiveStatus'), 'Vorlieben konnten nicht gespeichert werden.'); });
+  }
+  function loadPreferences() {
+    if (!hasAuth()) return;
+    fetch('/api/client/preferences', { headers: authHeaders(), credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.preferences) { State.preferences = d.preferences; renderProactive(); } })
+      .catch(function () {});
+  }
+
+  function sceneCommand(text) {
+    var low = String(text || '').toLowerCase();
+    if (!jannikPortrait || typeof jannikPortrait.setScene !== 'function' || !jannikPortrait.active) return false;
+    if (/penthouse|wohnzimmer|wohnbereich/.test(low)) { set3DScene('living'); showToast('Wohnbereich'); return true; }
+    if (/\bsofa\b|setz dich|entspann dich/.test(low)) { set3DScene('sofa'); if (jannikPortrait.director) jannikPortrait.director.play({ id: 'seated', duration: 30 }, performance.now() / 1000 - (jannikPortrait.epoch || 0)); showToast('Sofa'); return true; }
+    if (/schlafzimmer|\bbett\b|schlaf/.test(low)) { set3DScene('bedroom'); if (jannikPortrait.director) jannikPortrait.director.play({ id: 'reclined', duration: 30 }, performance.now() / 1000 - (jannikPortrait.epoch || 0)); showToast('Schlafzimmer'); return true; }
+    if (/badezimmer|waschraum|\bbad\b|im bad/.test(low)) { set3DScene('bathroom'); showToast('Badezimmer'); return true; }
+    if (/fitnessstudio|fitness|training|trainier|workout/.test(low)) { set3DScene('fitness'); if (jannikPortrait.director) jannikPortrait.director.play({ id: 'calisthenics_flow', duration: 12 }, performance.now() / 1000 - (jannikPortrait.epoch || 0)); showToast('Fitnessstudio'); return true; }
+    if (/studio|standard/.test(low)) { set3DScene('studio'); showToast('Studio'); return true; }
+    if (/virtueller zylinder|zylinder an|zylinder ein/.test(low)) { virtualCylinderOn = true; applyCylinder(); renderGalleryControls(); showToast('Virtueller Zylinder an'); return true; }
+    if (/zylinder aus|normale ansicht|zylinder ausblenden/.test(low)) { virtualCylinderOn = false; applyCylinder(); renderGalleryControls(); showToast('Normale Ansicht'); return true; }
+    var m = /spontan[^0-9]*([0-9]+)/.exec(low);
+    if (m) {
+      var sec = Number(m[1]);
+      if (typeof jannikPortrait.setAutoFrequency === 'function') jannikPortrait.setAutoFrequency(sec);
+      if (sec >= 10) { State.proactive.interval_s = sec; State.proactive.enabled = true; saveProactive({ enabled: true, interval_s: sec }); }
+      showToast('Spontane Interaktion alle ' + m[1] + ' s');
+      return true;
+    }
+    if (/eigenst(ä|ae)ndig.*(an)?sprechen|melde dich|sag selbst.*was/.test(low)) {
+      State.proactive.enabled = true; saveProactive({ enabled: true });
+      showToast('Eigenständiges Ansprechen aktiviert');
+      return true;
+    }
+    return false;
+  }
+
+  function showerCommand(text) {
+    var low = String(text || '').toLowerCase();
+    if (!jannikPortrait || typeof jannikPortrait.startShower !== 'function' || !jannikPortrait.active) return false;
+    if (/(geh|gehe|ab in die|unter die) (dusche|duschen)|dusche an|starte.*dusch/.test(low)) { set3DShower('run'); showToast('Dusche an'); return true; }
+    if (/haare wasch|wasch.*haare|haare.*waschen/.test(low)) { set3DShower('hair'); showToast('Haare waschen'); return true; }
+    if (/einseif/.test(low)) { set3DShower('soap'); showToast('Einseifen'); return true; }
+    if (/absp(ü|ue)l|abdusch|abspuel/.test(low)) { set3DShower('rinse'); showToast('Abspülen'); return true; }
+    if (/komm aus der dusche|dusche aus|beende.*dusch|dusche beenden/.test(low)) { set3DShower(''); showToast('Dusche aus'); return true; }
+    return false;
+  }
+
   function sendUserText(text, source, image) {
     text = String(text || '').trim();
     State.voice.pendingWakeCommand = null;
     if (!text && !image) return false;
     if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo – bitte warte einen Moment.'); return false; }
+    // Explicit animation/avatar/outfit commands win over scene shortcuts (e.g. "Setz dich in den Schneidersitz").
+    if (!image && window.AvatarGalleryCommand) {
+      var local = window.AvatarGalleryCommand(text, galleryOptions('avatars'), movementOptions(), activityOptions(), !!State.isPrivate, isBathroomBaseOnly());
+      if (local && (local.key === 'avatar' || local.key === 'private' || local.key === 'movement' || galleryActiveAvatar())) {
+        if (galleryAction(local.key, local.value) !== false) return true;
+      }
+    }
+    if (!image && sceneCommand(text)) return true;
+    if (!image && showerCommand(text)) { State.sessionState = State.sessionState || 'idle'; return true; }
     if (State.rec) stopRecording(false);
     if (State.turn && State.turn.active) stopPlaybackLocal();
     State.sessionState = 'thinking';
@@ -3499,6 +4146,9 @@
     pushMessage('user', text || '[Bild gesendet]', nowSec());
     var payload = { type: 'user_text', text: text, source: source || 'text', persp: State.persp.current || 'face' };
     if (image) payload.image = image;
+    if (jannikPortrait && jannikPortrait.active && jannikPortrait.epoch !== undefined) {
+      jannikPortrait.director.request(text, performance.now() / 1000 - jannikPortrait.epoch, activityOptions(), !!State.isPrivate);
+    }
     sockSend(payload);
     enterActiveForUser('user_' + (source || 'text'));
     updateAll();
@@ -3739,6 +4389,9 @@
   }
 
   function updateAll() {
+    var wasJannik = jannikVisible;
+    syncJannik();
+    if (wasJannik && !jannikVisible) updateStageView();
     updateBrand();
     updateStatusPill();
     updateMicUI();
@@ -3849,8 +4502,497 @@
     setText(els.chatSub, State.isPrivate ? 'Privatmodus aktiv – nichts wird gespeichert.' : 'Text & Sprache teilen sich denselben Verlauf.');
   }
 
+  var SCENE_3D_OPTIONS = [
+    { id: 'studio', name: 'Studio', sub: 'Schlichter Podest' },
+    { id: 'living', name: 'Wohnbereich', sub: 'Panoramafenster & Warmlicht' },
+    { id: 'sofa', name: 'Sofa', sub: 'Gemütliche Sitzecke' },
+    { id: 'bedroom', name: 'Schlafzimmer', sub: 'Bett & Nachtlicht' },
+    { id: 'fitness', name: 'Fitnessstudio', sub: 'Hanteln, Geräte & Rubber Floor' },
+    { id: 'bathroom', name: 'Badezimmer', sub: 'Mosaik, Dusche & Badewanne' }
+  ];
+  var SHOWER_MODES_UI = [
+    { id: '', name: 'Aus' }, { id: 'run', name: 'Duschen' }, { id: 'hair', name: 'Haare waschen' },
+    { id: 'soap', name: 'Einseifen' }, { id: 'rinse', name: 'Abspülen' }
+  ];
+  var VIEW_MODES_UI = [{ id: 'full', name: 'Ganzkörper' }, { id: 'portrait', name: 'Porträt' }];
+
+  function makeEl(tag, className, text) {
+    var e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function populateSelect(id, entries, value) {
+    var select = document.getElementById(id);
+    if (!select) return;
+    var signature = JSON.stringify(entries);
+    if (select.dataset.options !== signature) {
+      select.replaceChildren();
+      entries.forEach(function (entry) {
+        var option = document.createElement('option');
+        option.value = entry.id; option.textContent = entry.name;
+        select.appendChild(option);
+      });
+      select.dataset.options = signature;
+    }
+    select.value = value;
+  }
+
+  function renderGalleryControls() {
+    var options = visualAvatarOptions();
+    populateSelect('visualAvatar', options, options.some(function (a) { return a.id === settings.visualAvatar; }) ?
+      settings.visualAvatar : 'mateo');
+    renderControl();
+  }
+
+  function renderControl() {
+    if (!els.controlSheet) return;
+    var hasGallery = galleryOptions('avatars').length > 0;
+    show(els.btnControl, hasGallery);
+    show(els.btnPrivate, hasGallery);
+    var tabs = els.controlSheet.querySelectorAll('[data-control-tab]');
+    for (var i = 0; i < tabs.length; i++) {
+      var tab = tabs[i].getAttribute('data-control-tab');
+      tabs[i].setAttribute('aria-selected', tab === State.ui.controlTab ? 'true' : 'false');
+    }
+    ['avatar', 'outfit', 'activities', 'scenes'].forEach(function (name) {
+      var panel = document.getElementById('panel' + name.charAt(0).toUpperCase() + name.slice(1));
+      if (!panel) return;
+      if (name === State.ui.controlTab) panel.removeAttribute('hidden');
+      else panel.setAttribute('hidden', '');
+    });
+    if (State.ui.controlTab === 'avatar') renderAvatarPanel();
+    else if (State.ui.controlTab === 'outfit') renderOutfitPanel();
+    else if (State.ui.controlTab === 'activities') renderActivitiesPanel(false);
+    else if (State.ui.controlTab === 'scenes') renderScenesPanel();
+  }
+
+  function renderAvatarPanel() {
+    var host = els.avatarCards;
+    if (!host) return;
+    var options = visualAvatarOptions();
+    var active3D = !!galleryActiveAvatar();
+    var sig = JSON.stringify(options) + '|' + settings.visualAvatar + '|' + (active3D ? '3d' : '2d') + '|' + effectiveMode();
+    if (host.dataset.sig === sig) return;
+    host.dataset.sig = sig;
+    host.innerHTML = '';
+    options.forEach(function (entry) {
+      var is3d = entry.id !== 'mateo' && entry.id !== 'jannik';
+      var active = entry.id === settings.visualAvatar;
+      var btn = makeEl('button', 'pick-card' + (active ? ' is-active' : ''));
+      btn.type = 'button';
+      btn.setAttribute('data-avatar-id', entry.id);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.appendChild(makeEl('span', 'pc-title', entry.name));
+      var sub = is3d ? ('3D · ' + outfitOptionsForAvatar(entry.id).length + ' Looks') :
+        (entry.id === 'jannik' ? 'Bisheriges Porträt' : '2D · Foto & Rig');
+      btn.appendChild(makeEl('span', 'pc-sub', sub));
+      if (active) {
+        var badges = makeEl('span', 'pc-badges');
+        badges.appendChild(makeEl('span', 'pc-badge', is3d ? '3D aktiv' : '2D aktiv'));
+        btn.appendChild(badges);
+      }
+      on(btn, 'click', function () { selectVisualAvatar(entry.id); renderControl(); });
+      host.appendChild(btn);
+    });
+  }
+
+  function renderOutfitPanel() {
+    var host = els.outfitCards;
+    if (!host) return;
+    var avatar = visualAvatarOptions().find(function (entry) { return entry.id === settings.visualAvatar; });
+    var is3D = !!galleryActiveAvatar();
+    var list = is3D ? outfitOptionsForAvatar(settings.visualAvatar) : [];
+    var current = is3D ? outfitForAvatar(settings.visualAvatar) : '';
+    if (els.outfitAvatarName) setText(els.outfitAvatarName, avatar ? avatar.name : 'Outfit');
+    if (els.outfitStatus) setText(els.outfitStatus, is3D ? ('Aktiv: ' + outfitLabelFor(settings.visualAvatar, current)) : 'Kein 3D-Avatar gewählt');
+    var privateButton = els.quickPrivate;
+    if (privateButton) {
+      setAttr(privateButton, 'aria-pressed', State.isPrivate ? 'true' : 'false');
+      setText(privateButton, State.isPrivate ? 'Privatmodus aus' : 'Privatmodus an');
+    }
+    var bathOnly = isBathroomBaseOnly();
+    if (els.outfitPrivateHint) {
+      setText(els.outfitPrivateHint, !is3D
+        ? 'Wähle im Bereich Avatar einen 3D-Avatar, um dessen Looks zu wechseln. 2D Mateo nutzt die Foto-Garderobe in den Einstellungen.'
+        : (bathOnly
+          ? 'Badezimmer & Dusche: Für alle Avatare ist ausschließlich das Basismodell (Basis) verfügbar. Beim Verlassen wird der vorherige Look wiederhergestellt.'
+          : (State.isPrivate
+            ? 'Privatmodus aktiv: Alle Looks einschließlich Nude und Original-Basismodell sind wählbar. Gespräche werden nicht gespeichert.'
+            : 'Nude und das ursprüngliche Basismodell sind nur im ausdrücklich aktivierten Privatmodus verfügbar und bleiben sonst gesperrt.')));
+    }
+    var sig = settings.visualAvatar + '|' + State.isPrivate + '|' + current + '|' + is3D + '|' + JSON.stringify(list) + '|' + bathOnly + '|' + effectiveMode();
+    if (host.dataset.sig === sig) return;
+    host.dataset.sig = sig;
+    host.innerHTML = '';
+    if (!is3D) {
+      host.appendChild(makeEl('div', 'control-empty', 'Für 2D Mateo gibt es keine 3D-Looks. Wechsle zu einem 3D-Avatar, um Alltag, Sport, Nude und das ursprüngliche Basismodell (im Privatmodus) zu wählen.'));
+      return;
+    }
+    list.forEach(function (look) {
+      var locked = !!look.private_only && !State.isPrivate;
+      var active = look.id === current;
+      var btn = makeEl('button', 'pick-card outfit-card' + (active ? ' is-active' : '') + (locked ? ' is-locked' : ''));
+      btn.type = 'button';
+      btn.setAttribute('data-outfit-id', look.id);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.appendChild(makeEl('span', 'pc-title', look.name));
+      btn.appendChild(makeEl('span', 'pc-sub', look.bathroom_only ? 'Badezimmer & Dusche · Basismodell' :
+        (locked ? (look.id === 'basis' ? 'Basismodell · nur im Privatmodus' : 'Nur im Privatmodus verfügbar') :
+          (look.id === 'nude' ? 'Geschützter Look · Privatmodus aktiv' : (look.id === 'basis' ? 'Ursprüngliches Basismodell · Privat' : (look.id === 'sport' ? 'Sportlicher Look' : 'Alltagslook'))))));
+      var badges = makeEl('span', 'pc-badges');
+      if (look.bathroom_only) badges.appendChild(makeEl('span', 'pc-badge', 'Badezimmer'));
+      else if (locked) badges.appendChild(makeEl('span', 'pc-badge is-lock', 'Gesperrt · Privat'));
+      else if (look.id === 'nude' || look.id === 'basis') badges.appendChild(makeEl('span', 'pc-badge', 'Privat aktiv'));
+      else if (active) badges.appendChild(makeEl('span', 'pc-badge', 'Getragen'));
+      if (badges.children.length) btn.appendChild(badges);
+      on(btn, 'click', function () {
+        if (locked) {
+          showToast((look.id === 'basis' ? 'Das ursprüngliche Basismodell' : 'Nude') + ' ist nur im ausdrücklich aktivierten Privatmodus verfügbar – aktiviere oben den Privatmodus.', { ms: 4200 });
+          return;
+        }
+        galleryAction('outfit', look.id);
+        renderControl();
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function renderScenesPanel() {
+    var host = els.sceneCards;
+    if (host) {
+      var sceneSig = activeScene + '|' + settings.visualAvatar;
+      if (host.dataset.sig !== sceneSig) {
+        host.dataset.sig = sceneSig;
+        host.innerHTML = '';
+        SCENE_3D_OPTIONS.forEach(function (sc) {
+          var active = sc.id === activeScene;
+          var btn = makeEl('button', 'pick-card' + (active ? ' is-active' : ''));
+          btn.type = 'button';
+          btn.setAttribute('data-scene-id', sc.id);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.appendChild(makeEl('span', 'pc-title', sc.name));
+          btn.appendChild(makeEl('span', 'pc-sub', sc.sub));
+          on(btn, 'click', function () { set3DScene(sc.id); renderControl(); });
+          host.appendChild(btn);
+        });
+      }
+    }
+    var showerHost = els.showerModes;
+    if (showerHost) {
+      var showerSig = showerMode + '|' + settings.visualAvatar;
+      if (showerHost.dataset.sig !== showerSig) {
+        showerHost.dataset.sig = showerSig;
+        showerHost.innerHTML = '';
+        SHOWER_MODES_UI.forEach(function (mode) {
+          var btn = makeEl('button', null, mode.name);
+          btn.type = 'button';
+          btn.setAttribute('data-shower', mode.id);
+          btn.setAttribute('aria-pressed', mode.id === showerMode ? 'true' : 'false');
+          on(btn, 'click', function () { set3DShower(mode.id); renderControl(); });
+          showerHost.appendChild(btn);
+        });
+      }
+    }
+    var viewHost = els.viewModes;
+    if (viewHost) {
+      var viewSig = settings.avatarView + '|' + settings.visualAvatar;
+      if (viewHost.dataset.sig !== viewSig) {
+        viewHost.dataset.sig = viewSig;
+        viewHost.innerHTML = '';
+        VIEW_MODES_UI.forEach(function (mode) {
+          var btn = makeEl('button', null, mode.name);
+          btn.type = 'button';
+          btn.setAttribute('data-view-mode', mode.id);
+          btn.setAttribute('aria-pressed', mode.id === settings.avatarView ? 'true' : 'false');
+          on(btn, 'click', function () { galleryAction('view', mode.id); renderControl(); });
+          viewHost.appendChild(btn);
+        });
+      }
+    }
+    var cylBtn = els.toggleCylinder;
+    if (cylBtn) {
+      setAttr(cylBtn, 'aria-pressed', virtualCylinderOn ? 'true' : 'false');
+      setText(cylBtn, virtualCylinderOn ? 'Virtueller Zylinder aus' : 'Virtueller Zylinder an');
+    }
+    [['cylH', cylinderH], ['cylD', cylinderD], ['cylLight', cylinderLight]].forEach(function (pair) {
+      var el = els[pair[0]];
+      if (el && document.activeElement !== el) el.value = pair[1];
+    });
+  }
+
+  function activityEntrySignature(all) {
+    return all.map(function (a) {
+      return [a.id, a.name, a.category, a.duration, a.command, (a.alternatives || []).join('~'), a.customized ? '1' : '0', a.private ? '1' : '0'].join('|');
+    }).join(';');
+  }
+
+  function renderActivitiesPanel(force) {
+    var host = els.activityList, chips = els.activityCategories;
+    if (!host || !chips) return;
+    var all = activityOptions();
+    if (State.ui.activityEditing && !all.some(function (a) { return a.id === State.ui.activityEditing; })) {
+      State.ui.activityEditing = null;
+    }
+    var focused = document.activeElement;
+    if (!force && focused && host.contains(focused) && (focused.tagName === 'INPUT' || focused.tagName === 'TEXTAREA' || focused.tagName === 'SELECT')) return;
+    var cats = activityCategories();
+    var curCat = State.ui.activityCategory || 'all';
+    if (curCat !== 'all' && !cats.some(function (c) { return c.id === curCat; })) {
+      curCat = 'all';
+      State.ui.activityCategory = 'all';
+    }
+    var counts = { all: all.length };
+    all.forEach(function (a) { counts[a.category] = (counts[a.category] || 0) + 1; });
+    var chipSig = State.isPrivate + '|' + curCat + '|' + JSON.stringify(cats) + '|' + JSON.stringify(counts);
+    if (chips.dataset.sig !== chipSig) {
+      chips.dataset.sig = chipSig;
+      chips.innerHTML = '';
+      function addChip(id, label) {
+        var btn = makeEl('button', 'chip-btn', label);
+        btn.type = 'button';
+        btn.setAttribute('data-activity-cat', id);
+        btn.setAttribute('aria-pressed', id === curCat ? 'true' : 'false');
+        on(btn, 'click', function () {
+          State.ui.activityCategory = id;
+          State.ui.activityEditing = null;
+          renderActivitiesPanel(true);
+        });
+        chips.appendChild(btn);
+      }
+      addChip('all', 'Alle · ' + all.length);
+      cats.forEach(function (cat) {
+        if (counts[cat.id]) addChip(cat.id, cat.name + ' · ' + counts[cat.id]);
+      });
+    }
+    var sig = State.isPrivate + '|' + curCat + '|' + (State.ui.activityEditing || '') + '|' + activityEntrySignature(all);
+    if (!force && host.dataset.sig === sig) return;
+    host.dataset.sig = sig;
+    host.innerHTML = '';
+    var filtered = all.filter(function (a) { return curCat === 'all' || a.category === curCat; });
+    if (!filtered.length) {
+      host.appendChild(makeEl('div', 'control-empty', 'Keine Aktivitäten in diesem Bereich.'));
+      return;
+    }
+    var known = {};
+    cats.forEach(function (cat) { known[cat.id] = cat.name; });
+    known.privat = known.privat || 'Privat · Nur im Privatmodus';
+    var groupIds = cats.map(function (c) { return c.id; });
+    filtered.forEach(function (a) { if (groupIds.indexOf(a.category) < 0) groupIds.push(a.category); });
+    groupIds.forEach(function (gid) {
+      var items = filtered.filter(function (a) { return a.category === gid; });
+      if (!items.length) return;
+      var group = makeEl('div', 'activity-group');
+      group.setAttribute('data-activity-group', gid);
+      group.appendChild(makeEl('h4', 'activity-group-title', (known[gid] || gid) + ' · ' + items.length));
+      items.forEach(function (entry) { group.appendChild(buildActivityItem(entry)); });
+      host.appendChild(group);
+    });
+  }
+
+  function buildActivityItem(entry) {
+    var editing = State.ui.activityEditing === entry.id;
+    var item = makeEl('div', 'activity-item' + (editing ? ' is-editing' : ''));
+    item.setAttribute('data-activity-id', entry.id);
+    var main = makeEl('button', 'activity-main');
+    main.type = 'button';
+    main.setAttribute('aria-label', 'Aktivität ' + entry.name + ' starten');
+    main.appendChild(makeEl('span', 'activity-title', entry.name));
+    var meta = [];
+    if (entry.duration) meta.push(Math.round(Number(entry.duration)) + ' s');
+    if (entry.private) meta.push('Privat');
+    meta.push('Befehl: ' + (entry.command || entry.name));
+    main.appendChild(makeEl('span', 'activity-meta', meta.join(' · ')));
+    on(main, 'click', function () {
+      var ok = galleryAction('movement', entry.id);
+      if (ok && State.ui.controlOpen) closeControl();
+    });
+    item.appendChild(main);
+    var editBtn = makeEl('button', 'activity-edit', editing ? 'Schließen' : 'Wörter');
+    editBtn.type = 'button';
+    editBtn.setAttribute('aria-label', editing ? 'Bearbeitung schließen' : 'Aktivierungswörter für ' + entry.name + ' bearbeiten');
+    on(editBtn, 'click', function (ev) {
+      ev.stopPropagation();
+      State.ui.activityEditing = editing ? null : entry.id;
+      renderActivitiesPanel(true);
+      if (!editing) {
+        setTimeout(function () {
+          var input = document.getElementById('activityCmd_' + entry.id) || document.getElementById('activityCommandInput');
+          if (input) { try { input.focus(); } catch (e) {} }
+        }, 60);
+      }
+    });
+    item.appendChild(editBtn);
+    var cmdLine = makeEl('div', 'activity-command');
+    cmdLine.appendChild(makeEl('b', null, 'Befehl: '));
+    cmdLine.appendChild(document.createTextNode(entry.command || entry.name));
+    if (entry.alternatives && entry.alternatives.length) {
+      cmdLine.appendChild(document.createTextNode(' · Alternativen: ' + entry.alternatives.join(', ')));
+    }
+    if (entry.customized) cmdLine.appendChild(makeEl('span', 'is-custom', '· eigene Wörter'));
+    item.appendChild(cmdLine);
+    if (editing) {
+      var editor = makeEl('div', 'activity-editor');
+      var cmdId = 'activityCmd_' + entry.id, altId = 'activityAlt_' + entry.id;
+      var l1 = makeEl('label', null, 'Sprachbefehl'); l1.setAttribute('for', cmdId);
+      var cmdInput = makeEl('input');
+      cmdInput.type = 'text'; cmdInput.id = cmdId; cmdInput.maxLength = 80; cmdInput.autocomplete = 'off';
+      cmdInput.spellcheck = false; cmdInput.value = entry.command || '';
+      cmdInput.setAttribute('data-role', 'activity-command');
+      cmdInput.setAttribute('aria-label', 'Sprachbefehl für ' + entry.name);
+      var l2 = makeEl('label', null, 'Alternativen (durch Komma getrennt)'); l2.setAttribute('for', altId);
+      var altInput = makeEl('input');
+      altInput.type = 'text'; altInput.id = altId; altInput.maxLength = 600; altInput.autocomplete = 'off';
+      altInput.spellcheck = false; altInput.value = (entry.alternatives || []).join(', ');
+      altInput.setAttribute('data-role', 'activity-alternatives');
+      altInput.setAttribute('aria-label', 'Alternativen für ' + entry.name);
+      editor.appendChild(l1); editor.appendChild(cmdInput); editor.appendChild(l2); editor.appendChild(altInput);
+      editor.appendChild(makeEl('p', 'editor-hint', 'Eindeutig und ohne Doppelbelegung – gespeichert für dein Profil.'));
+      var row = makeEl('div', 'editor-actions');
+      var saveBtn = makeEl('button', 'btn btn-primary btn-small', 'Speichern');
+      saveBtn.type = 'button';
+      on(saveBtn, 'click', function () { saveActivityWords(entry.id, false); });
+      var cancelBtn = makeEl('button', 'btn btn-ghost btn-small', 'Abbrechen');
+      cancelBtn.type = 'button';
+      on(cancelBtn, 'click', function () { State.ui.activityEditing = null; renderActivitiesPanel(true); });
+      row.appendChild(saveBtn); row.appendChild(cancelBtn);
+      if (entry.customized) {
+        var resetBtn = makeEl('button', 'btn btn-ghost btn-small btn-danger', 'Standard');
+        resetBtn.type = 'button';
+        on(resetBtn, 'click', function () { saveActivityWords(entry.id, true); });
+        row.appendChild(resetBtn);
+      }
+      editor.appendChild(row);
+      item.appendChild(editor);
+    }
+    return item;
+  }
+
+  function updateActivityEntry(entry) {
+    if (!entry || !entry.id || !State.gallery) return;
+    ['movements', 'private_movements'].forEach(function (key) {
+      var list = State.gallery[key];
+      if (!Array.isArray(list)) return;
+      for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === entry.id) {
+        list[i] = Object.assign({}, list[i], entry);
+        return;
+      }
+    });
+  }
+
+  function saveActivityWords(id, reset) {
+    if (!hasAuth()) { showToast('Keine Verbindung zu Mateo – bitte warte einen Moment.'); return; }
+    var payload = { id: id };
+    if (reset) {
+      payload.reset = true;
+    } else {
+      var cmdEl = document.getElementById('activityCmd_' + id);
+      var altEl = document.getElementById('activityAlt_' + id);
+      payload.command = cmdEl ? String(cmdEl.value || '') : '';
+      payload.alternatives = altEl ? String(altEl.value || '').split(/[,;\n]/).map(function (s) { return s.trim(); }).filter(function (s) { return !!s; }) : [];
+    }
+    fetch('/api/client/activity-commands', {
+      method: 'PUT', credentials: 'same-origin', cache: 'no-store',
+      headers: authHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var data = {};
+        try { data = t ? JSON.parse(t) : {}; } catch (e) {}
+        return { ok: r.ok, status: r.status, data: data };
+      });
+    }).then(function (res) {
+      if (!res.ok) {
+        showToast((res.data && res.data.detail) || 'Aktivierungswörter konnten nicht gespeichert werden.', { ms: 4400 });
+        return;
+      }
+      updateActivityEntry(res.data.activity);
+      State.ui.activityEditing = null;
+      renderActivitiesPanel(true);
+      renderControl();
+      showToast(reset ? 'Standard-Aktivierungswörter wiederhergestellt.' : 'Aktivierungswörter gespeichert.', { kind: 'ok' });
+    }).catch(function () {
+      showToast('Aktivierungswörter konnten nicht gespeichert werden.', { ms: 3600 });
+    });
+  }
+
+  function setSelectValue(select, value) {
+    if (!select) return;
+    var found = false;
+    for (var i = 0; i < select.options.length; i++) if (select.options[i].value === value) found = true;
+    if (!found && value) { var opt = document.createElement('option'); opt.value = value; opt.textContent = value; select.appendChild(opt); }
+    select.value = value || '';
+  }
+
+  function renderPersona(persona, targetAvatar) {
+    persona = persona || {};
+    var av = document.getElementById('personaAvatar');
+    var avatarId = targetAvatar || (av && av.value) || settings.visualAvatar || 'mateo';
+    if (targetAvatar === undefined) State.persona = persona;
+    var setVal = function (id, val) { var el = document.getElementById(id); if (el && document.activeElement !== el) el.value = val == null ? '' : val; };
+    setVal('personaName', persona.name);
+    setVal('personaGreeting', persona.greeting);
+    setVal('personaTraits', persona.traits);
+    setVal('personaSpeechStyle', persona.speech_style);
+    setVal('personaLikes', persona.likes);
+    setVal('personaDislikes', persona.dislikes);
+    setVal('personaFlirtStyle', persona.flirt_style);
+    setVal('personaFavorite', persona.favorite_activity);
+    setSelectValue(document.getElementById('personaVoice'), persona.voice || '');
+    setSelectValue(document.getElementById('personaVoiceEs'), persona.voice_es || '');
+    setVal('personaTempo', persona.tts_tempo == null ? '' : persona.tts_tempo);
+    setVal('personaFlirt', persona.flirt == null ? 35 : persona.flirt);
+    if (av && avatarId && av.querySelector('option[value="' + avatarId + '"]')) av.value = avatarId;
+    var st = document.getElementById('personaStatus');
+    if (st) {
+      var activeId = State.activeServerAvatar || settings.visualAvatar || 'mateo';
+      st.textContent = avatarId === activeId
+        ? 'Aktiv für ' + (persona.name || avatarId) + ' – Änderungen gelten für neue Antworten auf allen Geräten.'
+        : 'Eigenständige Persönlichkeit für ' + (persona.name || avatarId) + ' – beim Avatarwechsel sofort aktiv.';
+    }
+  }
+
+  function renderPersonaForAvatar(avatarId) {
+    var personas = State.avatarPersonas || {};
+    var persona = personas[avatarId];
+    if (!persona && avatarId === (State.activeServerAvatar || settings.visualAvatar)) persona = State.persona;
+    renderPersona(persona || {}, avatarId);
+  }
+
+  function savePersona() {
+    var val = function (id) { return (document.getElementById(id) || {}).value || ''; };
+    var avatarId = val('personaAvatar') || settings.visualAvatar || 'mateo';
+    var payload = {
+      name: val('personaName'), greeting: val('personaGreeting'), traits: val('personaTraits'),
+      speech_style: val('personaSpeechStyle'), likes: val('personaLikes'), dislikes: val('personaDislikes'),
+      flirt_style: val('personaFlirtStyle'), favorite_activity: val('personaFavorite'),
+      voice: val('personaVoice'), voice_es: val('personaVoiceEs'), avatar: avatarId,
+      flirt: Number(val('personaFlirt') || 35)
+    };
+    var tempo = val('personaTempo');
+    if (tempo !== '') payload.tts_tempo = Number(tempo);
+    fetch('/api/client/persona', { method: 'PUT', headers: authHeaders({ 'Content-Type': 'application/json' }), credentials: 'same-origin', body: JSON.stringify(payload) })
+      .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error(t || ('HTTP ' + r.status)); }); return r.json(); })
+      .then(function (d) {
+        if (!State.avatarPersonas) State.avatarPersonas = {};
+        if (d.avatar_persona) State.avatarPersonas[d.avatar] = d.avatar_persona;
+        renderPersonaForAvatar(d.avatar || avatarId);
+        var activeId = State.activeServerAvatar || settings.visualAvatar;
+        if (d.avatar === activeId && d.persona) {
+          State.persona = d.persona;
+          if (d.persona.name) setPersonalityName(d.persona.name);
+          renderPersona(d.persona, d.avatar);
+        }
+        setText(document.getElementById('personaStatus'), (d.avatar === activeId ? 'Gespeichert – gilt für neue Antworten.' : 'Für ' + (payload.name || d.avatar) + ' gespeichert – wird beim Avatarwechsel aktiv.'));
+        showToast('Persönlichkeit & Stimme gespeichert.', { kind: 'ok' });
+        renderSettings();
+      })
+      .catch(function (e) { setText(document.getElementById('personaStatus'), 'Speichern fehlgeschlagen: ' + String(e && e.message || e).slice(0, 120)); });
+  }
+
   function renderSettings() {
     if (!els.settingsSheet) return;
+    renderGalleryControls();
     var switches = els.settingsSheet.querySelectorAll('[data-setting]');
     for (var i = 0; i < switches.length; i++) {
       var sw = switches[i];
@@ -3890,6 +5032,7 @@
     renderNotifStatus();
     renderPrivate();
     renderWardrobe();
+    renderProactive();
   }
 
   /* =====================================================================
@@ -4149,6 +5292,7 @@
   }
 
   function onAppVisible() {
+    if (SW_STATE.reg) checkSWUpdate(SW_STATE.reg, true);
     if (rig) rig.setPaused(false);
     if (!hasAuth()) { if (State.authPending) tryRestoreSession({}); return; }
     if (audioCtx && audioCtx.state !== 'running') {
@@ -4195,6 +5339,46 @@
   }
 
   function bindUI() {
+    [['visualAvatar', 'avatar'], ['quickAvatar', 'avatar'], ['quickOutfit', 'outfit'],
+      ['quickView', 'view'], ['quickMovement', 'movement']].forEach(function (item) {
+      on(document.getElementById(item[0]), 'change', function (ev) {
+        if (ev.target.value) galleryAction(item[1], ev.target.value);
+        if (item[1] === 'movement') ev.target.value = '';
+        if (item[1] === 'avatar') renderGalleryControls();
+      });
+    });
+    on(document.getElementById('quickPrivate'), 'click', togglePrivate);
+    on(els.btnPrivate, 'click', togglePrivate);
+    on(els.btnControl, 'click', function () { openControl(); });
+    on(els.controlBackdrop, 'click', closeControl);
+    on(els.controlClose, 'click', closeControl);
+    on(els.controlSheet, 'click', function (ev) {
+      var t = ev.target;
+      while (t && t !== els.controlSheet) {
+        if (t.getAttribute && t.getAttribute('data-control-tab')) { setControlTab(t.getAttribute('data-control-tab')); return; }
+        t = t.parentNode;
+      }
+    });
+    on(document.getElementById('btnPersonaSave'), 'click', savePersona);
+    on(document.getElementById('personaAvatar'), 'change', function (ev) { renderPersonaForAvatar(ev.target.value); });
+    on(document.getElementById('avatarSceneSelect'), 'change', function (ev) { set3DScene(ev.target.value); });
+    on(document.getElementById('avatarShowerSelect'), 'change', function (ev) { set3DShower(ev.target.value); });
+    on(document.getElementById('proactiveSwitch'), 'click', function () {
+      State.proactive.enabled = !State.proactive.enabled;
+      saveProactive({ enabled: State.proactive.enabled });
+    });
+    on(document.getElementById('btnProactiveSave'), 'click', function () {
+      var iv = document.getElementById('proactiveInterval');
+      var val = Number(iv && iv.value) || 180;
+      State.proactive.interval_s = Math.max(10, Math.min(1800, Math.round(val)));
+      saveProactive({ interval_s: State.proactive.interval_s });
+      showToast('Spontane Ansprache gespeichert.', { kind: 'ok' });
+    });
+    on(document.getElementById('btnPrefsSave'), 'click', savePreferences);
+    on(document.getElementById('toggleCylinder'), 'click', function () { virtualCylinderOn = !virtualCylinderOn; applyCylinder(); renderGalleryControls(); });
+    on(document.getElementById('cylH'), 'input', function (ev) { cylinderH = Number(ev.target.value) || 2.3; applyCylinder(); });
+    on(document.getElementById('cylD'), 'input', function (ev) { cylinderD = Number(ev.target.value) || 1.24; applyCylinder(); });
+    on(document.getElementById('cylLight'), 'input', function (ev) { cylinderLight = Number(ev.target.value) || 1; applyCylinder(); });
     /* Pairing */
     on(els.pairForm, 'submit', doPair);
     on(els.pairCode, 'input', function () { if (!els.pairError.hasAttribute('hidden')) pairError(''); });
@@ -4249,6 +5433,7 @@
       var key = ev.key || '', code = ev.code || '';
       if (key === 'Escape' || key === 'Esc' || code === 'Escape') {
         if (els.permSheet && !els.permSheet.hasAttribute('hidden')) { resolvePermission(false); return; }
+        if (State.ui.controlOpen) { closeControl(); return; }
         if (State.ui.settingsOpen) { closeSettings(); return; }
         if (State.ui.chatOpen) { closeChat(); return; }
         return;
@@ -4329,6 +5514,10 @@
       if (!State.token) return;
       updateStatusPill(); renderSettingsStatus(); updateMicUI();
     }, 1500);
+    setInterval(function () {
+      if (!document.hidden && SW_STATE.reg) checkSWUpdate(SW_STATE.reg, false);
+    }, 60000);
+    try { document.documentElement.setAttribute('data-build', CLIENT_BUILD); } catch (e) {}
 
     var hashCode = parseHashCode();
     if (hashCode && els.pairCode) els.pairCode.value = hashCode;
@@ -4458,12 +5647,38 @@
     window.__mateoDiag = function () { return State.diag.events.slice(); };
     window.__mateoDebug = function () {
       return {
+        build: CLIENT_BUILD, visualAvatar: settings.visualAvatar, avatar3dMigrated: !!settings.avatar3dMigrated, outputMode: settings.outputMode,
+        swControlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
         voiceMode: State.voice.mode, activeDeadlineLeftMs: Math.round(State.voice.activeDeadline - nowMs()),
         rec: State.rec ? { kind: State.rec.kind, via: State.rec.via, ageMs: Math.round(nowMs() - State.rec.startedAt), samples: State.rec.samples } : null,
         sessionState: State.sessionState, turnActive: isTurnActive(), playback: { startedAt: State.playback.startedAt, endedAt: State.playback.endedAt, videoPlaying: State.playback.videoPlaying },
         vad: { speechSince: State.vad.speechSince, silenceSince: State.vad.silenceSince, bargeSince: State.vad.bargeSince, noiseFloor: State.vad.noiseFloor },
         ws: State.ws, ready: State.ready, cookieAuth: State.cookieAuth, authPending: State.authPending, authChecked: State.authChecked, paired: State.paired,
         persp: State.persp.current, outfit: settings.outfit, displayMode: settings.displayMode, isPrivate: State.isPrivate,
+        avatarOutfit: outfitForAvatar(settings.visualAvatar), controlOpen: !!State.ui.controlOpen, controlTab: State.ui.controlTab || 'avatar',
+        scene3d: activeScene, shower: showerMode, cylinder: !!virtualCylinderOn, lastActivity: State.ui.lastActivityId || '',
+        sceneEffect: (jannikPortrait && jannikPortrait.sceneEffect) || sceneEffectMode || '',
+        showerOn: !!(jannikPortrait && jannikPortrait.showerOn),
+        razorVisible: !!(jannikPortrait && jannikPortrait.razorGroup && jannikPortrait.razorGroup.visible),
+        bathFxVisible: !!(jannikPortrait && jannikPortrait.bathFx && jannikPortrait.bathFx.visible),
+        sceneNames: jannikPortrait && jannikPortrait.sceneGroups ? Object.keys(jannikPortrait.sceneGroups) : [],
+        galleryCounts: { avatars: galleryOptions('avatars').length, movements: galleryOptions('movements').length, privateMovements: galleryOptions('private_movements').length, categories: galleryOptions('activity_categories').length },
+        currentClip: jannikPortrait && jannikPortrait.currentClip ? jannikPortrait.currentClip : (jannikPortrait && jannikPortrait.director ? jannikPortrait.director.clip : ''),
+        directorAction: jannikPortrait && jannikPortrait.director && jannikPortrait.director.action ? jannikPortrait.director.action.clip : '',
+        directorPending: jannikPortrait && jannikPortrait.director && jannikPortrait.director.pending ? jannikPortrait.director.pending.clip : '',
+        jannikActive: !!(jannikPortrait && jannikPortrait.active), jannikFps: jannikPortrait && jannikPortrait.fps ? jannikPortrait.fps : 0,
+        loadedAvatar: jannikPortrait && jannikPortrait.loadedAvatar ? jannikPortrait.loadedAvatar : '',
+        loadedOutfit: jannikPortrait && jannikPortrait.loadedOutfit ? jannikPortrait.loadedOutfit : '',
+        clipCount: jannikPortrait && jannikPortrait.clipMap ? Object.keys(jannikPortrait.clipMap).length : 0,
+        actionTime: jannikPortrait && jannikPortrait.action ? (Math.round(jannikPortrait.action.time * 1000) / 1000) : 0,
+        poseSignature: (function () { try { if (!jannikPortrait || !jannikPortrait.bones) return 0; var sum = 0; for (var bk in jannikPortrait.bones) { var q = jannikPortrait.bones[bk].quaternion; sum += q.x * 1.1 + q.y * 1.3 + q.z * 1.7 + q.w * 0.9; } return Math.round(sum * 1000) / 1000; } catch (e) { return 0; } })(),
+        clientCylinder: !!(jannikPortrait && jannikPortrait.virtualCylinder), clientActive: !!(jannikPortrait && jannikPortrait.active),
+        cylH: jannikPortrait && jannikPortrait.cylH ? jannikPortrait.cylH : 0,
+        cylD: jannikPortrait && jannikPortrait.cylD ? jannikPortrait.cylD : 0,
+        rootScale: jannikPortrait && jannikPortrait.root ? Math.round(jannikPortrait.root.scale.x * 1000) / 1000 : 0,
+        cameraPos: jannikPortrait && jannikPortrait.camera ? [Math.round(jannikPortrait.camera.position.x*100)/100, Math.round(jannikPortrait.camera.position.y*100)/100, Math.round(jannikPortrait.camera.position.z*100)/100] : null,
+        cameraAspect: jannikPortrait && jannikPortrait.camera ? Math.round(jannikPortrait.camera.aspect*1000)/1000 : 0,
+        view: jannikPortrait && jannikPortrait.view ? jannikPortrait.view : '',
         rigPersp: rig ? rig.persp : null, rigBaseUrl: rig ? rig.baseUrl : null, rigSprites: rig && rig.sprites ? Object.keys(rig.sprites).length : 0, rigLoaded: !!(rig && rig.loaded), rigAtlasUrl: rig ? rig.atlasUrl : null,
         level: State.mic.level, unlocked: State.unlocked, hidden: document.hidden, bargeIn: settings.bargeIn, transcribing: State.transcribing,
         micReady: !!State.mic.processor, noiseFloor: State.vad.noiseFloor, wakeCooldownLeftMs: Math.round(State.wakeCooldownUntil - nowMs()),

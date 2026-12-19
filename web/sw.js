@@ -1,21 +1,25 @@
 /* Visible AI – Mateo PWA Service Worker
+ * v36: network-first app shell, automatic update for existing clients, versioned asset cache.
  * - API, WebSocket, /media/* und alles Nicht-GET wird NIE gecacht.
- * - App-Shell (HTML) wird sofort aus dem lokalen Cache geliefert und im Hintergrund aktualisiert
- *   (stale-while-revalidate) – die UI startet damit auch, während der Server noch Modelle vorlädt.
- * - Statische Assets (Bilder, Atlanten, versionierte Skripte) werden cache-first lokal gehalten und
- *   bei Bedarf (Cache-Miss) nachgeladen; ein Versionssprung des SW leert alte Caches.
+ * - Navigationen laden die App-Shell zuerst aus dem Netz (no-store) und fallen nur bei Offline/Timeout auf den
+ *   lokalen Cache zurück; so kann kein veraltetes v21/v28-HTML mehr hängenbleiben.
+ * - Statische, versionierte Assets werden cache-first gehalten; ein Versionssprung leert alte Caches.
+ * - Beim Upgrade werden bereits offene Fenster/PWAs über postMessage + navigate auf die neue Shell umgestellt.
  */
 'use strict';
 
-var VERSION = 'mateo-v23';
+var VERSION = 'mateo-v50';
 var CACHE_STATIC = 'mateo-static-' + VERSION;
 var CACHE_PAGES = 'mateo-pages-' + VERSION;
 
-/* Kern-Assets: müssen für die App funktionieren (einzeln, damit ein fehlendes Asset den Rest nicht blockiert). */
 var CORE = [
-  '/static/app.js?v=23',
-  '/static/rig.js?v=23',
-  '/static/styles.css?v=23',
+  '/static/app.js?v=51',
+  '/static/jannik.js?v=11',
+  '/static/vendor/three.min.js',
+  '/static/vendor/GLTFLoader.js',
+  '/static/avatar3d.js?v=19',
+  '/static/rig.js?v=24',
+  '/static/styles.css?v=37',
   '/manifest.webmanifest',
   '/static/rig/atlas.json',
   '/static/avatar/mateo.jpg',
@@ -26,23 +30,22 @@ var CORE = [
   '/static/icons/icon-maskable-512.png'
 ];
 
-/* Weitere Bilder/Atlanten werden bei Bedarf cache-first gespeichert (nicht den Erststart blockieren). */
 var OPTIONAL = [
   '/static/avatar/mateo-upper.jpg', '/static/avatar/mateo-seated.jpg', '/static/avatar/mateo-standing.jpg', '/static/avatar/mateo-leaning.jpg', '/static/avatar/mateo-side.jpg', '/static/avatar/mateo-shirtless.jpg', '/static/avatar/mateo-relaxed.jpg', '/static/avatar/mateo-boxers.jpg', '/static/avatar/mateo-swim.jpg', '/static/avatar/mateo-sleep.jpg', '/static/avatar/mateo-artistic.jpg',
   '/static/avatar/outfits/freizeit.jpg', '/static/avatar/outfits/shirtless.jpg', '/static/avatar/outfits/relaxed.jpg', '/static/avatar/outfits/boxers.jpg', '/static/avatar/outfits/swim.jpg', '/static/avatar/outfits/sleep.jpg', '/static/avatar/outfits/artistic.jpg'
 ];
 
-function cacheOne(cache, url) {
-  return fetch(url, { credentials: 'same-origin' }).then(function (res) {
+function cacheOne(cache, url, noStore) {
+  return fetch(url, { credentials: 'same-origin', cache: noStore ? 'no-store' : 'default' }).then(function (res) {
     if (res && res.ok && res.type === 'basic') {
-      return cache.put(url, res.clone()).then(function () { return true; });
+      return cache.put(url, res.clone()).then(function () { return true; }).catch(function () { return false; });
     }
     return false;
   }).catch(function () { return false; });
 }
 
 function precache(cache, list) {
-  return Promise.all(list.map(function (url) { return cacheOne(cache, url); }));
+  return Promise.all(list.map(function (url) { return cacheOne(cache, url, false); }));
 }
 
 self.addEventListener('install', function (event) {
@@ -63,11 +66,29 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
+      var hadOld = keys.some(function (key) {
+        return key !== CACHE_STATIC && key !== CACHE_PAGES;
+      });
       return Promise.all(keys.map(function (key) {
         if (key !== CACHE_STATIC && key !== CACHE_PAGES) return caches.delete(key);
         return null;
-      }));
-    }).then(function () { return self.clients.claim(); })
+      })).then(function () { return hadOld; });
+    }).then(function (hadOld) {
+      return self.clients.claim().then(function () {
+        if (!hadOld) return null;
+        // Upgrade von einer alten Shell (z. B. v21/v28/v35): offene PWAs/Fenster automatisch neu laden.
+        return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clients) {
+          return Promise.all(clients.map(function (client) {
+            try { client.postMessage({ type: 'sw-activated', version: VERSION }); } catch (e) {}
+            try {
+              var nav = client.navigate(client.url);
+              if (nav && nav.catch) nav.catch(function () {});
+            } catch (e) {}
+            return null;
+          }));
+        });
+      });
+    }).catch(function () {})
   );
 });
 
@@ -78,6 +99,7 @@ function isUncacheable(url) {
   if (p.indexOf('/api/') === 0 || p === '/api') return true;
   if (p.indexOf('/media/') === 0 || p === '/media') return true;
   if (p === '/ws' || p.indexOf('/ws/') === 0) return true;
+  if (p === '/sw.js') return true;
   return false;
 }
 
@@ -93,32 +115,43 @@ function offlineResponse() {
   });
 }
 
-/* App-Shell sofort aus dem Cache (stale-while-revalidate); Netzwerk aktualisiert im Hintergrund.
- * Ohne Cache (Erstbesuch): Netzwerk; erst bei Unerreichbarkeit Fehlermeldung. */
-function handleNavigation(request) {
+function cachedShell() {
   return caches.open(CACHE_PAGES).then(function (cache) {
-    return cache.match('/').then(function (cached) {
-      var network = fetch(request).then(function (res) {
-        if (res && res.ok && res.type === 'basic') {
-          var copy = res.clone();
-          cache.put('/', copy).catch(function () {});
-          return res;
-        }
-        return cached || res;
-      }).catch(function () {
-        if (cached) return cached;
-        return caches.match('/').then(function (alt) { return alt || offlineResponse(); });
+    return cache.match('/').then(function (hit) { return hit || null; });
+  }).catch(function () { return null; });
+}
+
+/* Netz zuerst; frische Shell wird sofort ausgeliefert und für offline gespeichert.
+ * Nur wenn das Netz nicht innerhalb von 2,5 s antwortet oder offline ist, dient der Cache als Rückfall. */
+function handleNavigation(request) {
+  var network = fetch(request, { credentials: 'same-origin', cache: 'no-store' }).then(function (res) {
+    if (res && res.ok && res.type === 'basic') {
+      try {
+        var copy = res.clone();
+        caches.open(CACHE_PAGES).then(function (cache) { return cache.put('/', copy); }).catch(function () {});
+      } catch (e) {}
+    }
+    return res;
+  });
+  return new Promise(function (resolve) {
+    var settled = false;
+    var finish = function (res) { if (!settled && res) { settled = true; resolve(res); } };
+    var timer = setTimeout(function () {
+      cachedShell().then(function (hit) { if (hit) finish(hit); });
+    }, 2500);
+    network.then(function (res) {
+      clearTimeout(timer);
+      if (!settled) { settled = true; resolve(res); }
+    }).catch(function () {
+      clearTimeout(timer);
+      cachedShell().then(function (hit) {
+        if (!settled) { settled = true; resolve(hit || offlineResponse()); }
       });
-      if (cached) {
-        network.catch(function () {});
-        return cached;
-      }
-      return network;
     });
   });
 }
 
-/* Cache-first für Bilder, Atlanten und versionierte Skripte; Cache-Miss lädt aus dem Netz und speichert lokal. */
+/* Cache-first für Bilder, Atlanten und versionierte Skripte; Cache-Miss lädt aus dem Netz. */
 function handleAsset(request) {
   return caches.open(CACHE_STATIC).then(function (cache) {
     return cache.match(request, { ignoreSearch: false }).then(function (cached) {
@@ -145,7 +178,7 @@ self.addEventListener('fetch', function (event) {
   try { url = new URL(request.url); } catch (e) { return; }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
   if (isUncacheable(url)) return; // Netzwerk direkt, niemals Cache
-  if (request.headers.has('range')) return; // Range-Requests (z.B. Video-Seeking) nicht abfangen
+  if (request.headers.has('range')) return;
   if (isNavigation(request, url)) {
     event.respondWith(handleNavigation(request));
     return;

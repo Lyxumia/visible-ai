@@ -38,7 +38,7 @@
   var VIS_CLOSED = { M: 1 };
   var VIS_OPEN_BLEND_S = 0.022;  // offen->offen-Überblendung (vorher 0.044)
   var VIS_ONSET_PIN_S = 0.020;   // Wortanfang weich aus der Basisläche (vorher 0.032)
-  var VIS_FADEOUT_S = 0.035;     // Wortende-Fadeout auf Basisläche (vorher 0.060)
+  var VIS_FADEOUT_S = 0.060;     // weiches Wortende-Fadeout auf Basisläche
   var VIS_GAP_FADE_S = 0.100;    // Wortlücke > 100 ms gilt als echte Pause
   var VIS_QUIET_AMP = 0.08;      // Amplitude darunter: Mund schließen
   var VIS_MICRO_S = 0.030;       // Mikrosegment-Schwelle (28–32 ms)
@@ -759,6 +759,11 @@
           } else {
             layers.push({ name: curRun.v, w: 1, alpha: 1 });
           }
+        } else if (!transPrev && curRun === runs[0] && tl < VIS_ONSET_PIN_S) {
+          // Phrase onset fades in softly from the resting face for the first word only.
+          var pIn = clamp((tl + 0.010) / VIS_ONSET_PIN_S, 0, 1);
+          var pInS = pIn * pIn * (3 - 2 * pIn);
+          if (pInS > 0.02) layers.push({ name: curRun.v, w: pInS, alpha: pInS });
         } else {
           layers.push({ name: curRun.v, w: 1, alpha: 1 });
         }

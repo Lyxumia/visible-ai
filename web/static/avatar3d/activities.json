@@ -1,0 +1,4391 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "grundhaltungen",
+      "name": "Grundhaltungen"
+    },
+    {
+      "id": "gesten",
+      "name": "Gesten & Ausdruck"
+    },
+    {
+      "id": "sitzen",
+      "name": "Sitzen & Ruhe"
+    },
+    {
+      "id": "fitness",
+      "name": "Fitness & Yoga"
+    },
+    {
+      "id": "tanz",
+      "name": "Tanz"
+    },
+    {
+      "id": "ballett",
+      "name": "Ballett"
+    },
+    {
+      "id": "privat",
+      "name": "Privat · Nur im Privatmodus",
+      "private": true
+    },
+    {
+      "id": "bad",
+      "name": "Bad & Pflege"
+    }
+  ],
+  "activities": [
+    {
+      "id": "stand",
+      "name": "Ruhig stehen",
+      "category": "grundhaltungen",
+      "duration": 8,
+      "command": "Steh ruhig",
+      "alternatives": [
+        "Ruhig stehen",
+        "Bleib stehen",
+        "Standpose"
+      ],
+      "private": false
+    },
+    {
+      "id": "weight_shift",
+      "name": "Gewicht verlagern",
+      "category": "grundhaltungen",
+      "duration": 8,
+      "command": "Verlager dein Gewicht",
+      "alternatives": [
+        "Gewicht verlagern",
+        "Verlager das Gewicht",
+        "Gewichtswechsel"
+      ],
+      "private": false
+    },
+    {
+      "id": "relaxed",
+      "name": "Locker stehen",
+      "category": "grundhaltungen",
+      "duration": 8,
+      "command": "Steh locker",
+      "alternatives": [
+        "Locker stehen",
+        "Entspannt stehen",
+        "Lässig stehen"
+      ],
+      "private": false
+    },
+    {
+      "id": "seated",
+      "name": "Sitzen",
+      "category": "sitzen",
+      "duration": 8,
+      "command": "Setz dich hin",
+      "alternatives": [
+        "Sitzen",
+        "Nimm Platz",
+        "Sitzpose"
+      ],
+      "private": false
+    },
+    {
+      "id": "crossleg",
+      "clip": "rascgal_sit_10",
+      "name": "Schneidersitz",
+      "category": "sitzen",
+      "duration": 3.03,
+      "command": "Setz dich in den Schneidersitz",
+      "alternatives": [
+        "Schneidersitz",
+        "Schneidersitz einnehmen",
+        "Sitz im Schneidersitz"
+      ],
+      "private": false
+    },
+    {
+      "id": "reclined",
+      "name": "Liegen",
+      "category": "sitzen",
+      "duration": 8,
+      "command": "Leg dich hin",
+      "alternatives": [
+        "Liegen",
+        "Hinlegen",
+        "Entspannt liegen"
+      ],
+      "private": false
+    },
+    {
+      "id": "arms_behind_head",
+      "name": "Arme hinter dem Kopf",
+      "category": "gesten",
+      "duration": 8,
+      "command": "Arme hinter den Kopf",
+      "alternatives": [
+        "Hände hinter den Kopf",
+        "Arme hinter dem Kopf",
+        "Verschränk die Arme hinter dem Kopf"
+      ],
+      "private": false
+    },
+    {
+      "id": "hands_hips",
+      "name": "Hände an der Hüfte",
+      "category": "gesten",
+      "duration": 8,
+      "command": "Stemm die Hände in die Hüften",
+      "alternatives": [
+        "Hände an die Hüfte",
+        "Hände in die Hüften",
+        "Heldenpose"
+      ],
+      "private": false
+    },
+    {
+      "id": "stretch",
+      "name": "Strecken",
+      "category": "gesten",
+      "duration": 5.8,
+      "command": "Streck dich",
+      "alternatives": [
+        "Strecken",
+        "Reck dich",
+        "Streck deine Arme"
+      ],
+      "private": false
+    },
+    {
+      "id": "yoga_flow",
+      "name": "Yoga",
+      "category": "fitness",
+      "duration": 12,
+      "command": "Zeig Yoga",
+      "alternatives": [
+        "Yoga",
+        "Yoga Ablauf",
+        "Mach Yoga",
+        "Yogafluss"
+      ],
+      "private": false
+    },
+    {
+      "id": "calisthenics_flow",
+      "name": "Gymnastik",
+      "category": "fitness",
+      "duration": 12,
+      "command": "Zeig Gymnastik",
+      "alternatives": [
+        "Gymnastik",
+        "Gymnastik Ablauf",
+        "Mach Gymnastik",
+        "Gymnastik Flow"
+      ],
+      "private": false
+    },
+    {
+      "id": "stretch_flow",
+      "name": "Dehnung",
+      "category": "fitness",
+      "duration": 12,
+      "command": "Zeig Dehnung",
+      "alternatives": [
+        "Dehnung",
+        "Dehnung Ablauf",
+        "Dehnübungen",
+        "Stretch Flow"
+      ],
+      "private": false
+    },
+    {
+      "id": "balance_flow",
+      "name": "Gleichgewicht",
+      "category": "fitness",
+      "duration": 12,
+      "command": "Zeig Gleichgewicht",
+      "alternatives": [
+        "Gleichgewicht",
+        "Gleichgewichtsübung",
+        "Einbeinstand",
+        "Balance Flow"
+      ],
+      "private": false
+    },
+    {
+      "id": "dance_groove",
+      "name": "Tanzen",
+      "category": "tanz",
+      "duration": 6,
+      "command": "Zeig Tanzen",
+      "alternatives": [
+        "Tanzen",
+        "Tanz eine Runde",
+        "Tanz",
+        "Groove"
+      ],
+      "private": false
+    },
+    {
+      "id": "dance_step_touch",
+      "name": "Seitwärtsschritte",
+      "category": "tanz",
+      "duration": 5,
+      "command": "Mach Seitwärtsschritte",
+      "alternatives": [
+        "Seitwärtsschritte",
+        "Seitliche Schritte",
+        "Step Touch"
+      ],
+      "private": false
+    },
+    {
+      "id": "greet",
+      "name": "Winken",
+      "category": "gesten",
+      "duration": 3.1,
+      "command": "Wink mir zu",
+      "alternatives": [
+        "Winken",
+        "Wink zu",
+        "Begrüße mich",
+        "Hallo winken"
+      ],
+      "private": false
+    },
+    {
+      "id": "farewell",
+      "name": "Verabschieden",
+      "category": "gesten",
+      "duration": 3.5,
+      "command": "Verabschiede dich",
+      "alternatives": [
+        "Abschied",
+        "Wink zum Abschied",
+        "Tschüss winken",
+        "Abschiedsgruß"
+      ],
+      "private": false
+    },
+    {
+      "id": "talk",
+      "name": "Sprechen",
+      "category": "gesten",
+      "duration": 5.8,
+      "command": "Sprich mit mir",
+      "alternatives": [
+        "Sprechen",
+        "Sprechhaltung",
+        "Redepose"
+      ],
+      "private": false
+    },
+    {
+      "id": "listen",
+      "name": "Zuhören",
+      "category": "gesten",
+      "duration": 6.4,
+      "command": "Hör mir zu",
+      "alternatives": [
+        "Zuhören",
+        "Zuhörpose",
+        "Aufmerksam zuhören"
+      ],
+      "private": false
+    },
+    {
+      "id": "laugh",
+      "name": "Lachen",
+      "category": "gesten",
+      "duration": 3.5,
+      "command": "Lach mich an",
+      "alternatives": [
+        "Lachen",
+        "Lachpose",
+        "Lache herzlich",
+        "Bring mich zum Lachen"
+      ],
+      "private": false
+    },
+    {
+      "id": "think",
+      "name": "Nachdenken",
+      "category": "gesten",
+      "duration": 5.6,
+      "command": "Denk nach",
+      "alternatives": [
+        "Nachdenken",
+        "Denkpose",
+        "Überleg es dir"
+      ],
+      "private": false
+    },
+    {
+      "id": "breath",
+      "name": "Ruhig atmen",
+      "category": "grundhaltungen",
+      "duration": 5.2,
+      "command": "Atme ruhig",
+      "alternatives": [
+        "Ruhig atmen",
+        "Tief durchatmen",
+        "Atemübung"
+      ],
+      "private": false
+    },
+    {
+      "id": "blink",
+      "name": "Blinzeln",
+      "category": "grundhaltungen",
+      "duration": 0.5,
+      "command": "Blinzel",
+      "alternatives": [
+        "Blinzeln",
+        "Augen blinzeln",
+        "Zwinker"
+      ],
+      "private": false
+    },
+    {
+      "id": "gaze",
+      "name": "Umherschauen",
+      "category": "grundhaltungen",
+      "duration": 4.2,
+      "command": "Schau dich um",
+      "alternatives": [
+        "Blick schweifen lassen",
+        "Blicke umher",
+        "Schau umher"
+      ],
+      "private": false
+    },
+    {
+      "id": "ballet_pose_01",
+      "name": "Ballett · Pose 1",
+      "category": "ballett",
+      "duration": 4,
+      "command": "Ballett Pose 1",
+      "alternatives": [
+        "Ballettpose 1",
+        "Ballett 1",
+        "Balletpose 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ballet_pose_02",
+      "name": "Ballett · Pose 2",
+      "category": "ballett",
+      "duration": 4,
+      "command": "Ballett Pose 2",
+      "alternatives": [
+        "Ballettpose 2",
+        "Ballett 2",
+        "Balletpose 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ballet_pose_03",
+      "name": "Ballett · Pose 3",
+      "category": "ballett",
+      "duration": 4,
+      "command": "Ballett Pose 3",
+      "alternatives": [
+        "Ballettpose 3",
+        "Ballett 3",
+        "Balletpose 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ballet_pose_04",
+      "name": "Ballett · Pose 4",
+      "category": "ballett",
+      "duration": 4,
+      "command": "Ballett Pose 4",
+      "alternatives": [
+        "Ballettpose 4",
+        "Ballett 4",
+        "Balletpose 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ballet_pose_05",
+      "name": "Ballett · Pose 5",
+      "category": "ballett",
+      "duration": 4,
+      "command": "Ballett Pose 5",
+      "alternatives": [
+        "Ballettpose 5",
+        "Ballett 5",
+        "Balletpose 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ballet_pose_06",
+      "name": "Ballett · Pose 6",
+      "category": "ballett",
+      "duration": 4,
+      "command": "Ballett Pose 6",
+      "alternatives": [
+        "Ballettpose 6",
+        "Ballett 6",
+        "Balletpose 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ballet_pose_07",
+      "name": "Ballett · Pose 7",
+      "category": "ballett",
+      "duration": 4,
+      "command": "Ballett Pose 7",
+      "alternatives": [
+        "Ballettpose 7",
+        "Ballett 7",
+        "Balletpose 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ballet_pose_08",
+      "name": "Ballett · Pose 8",
+      "category": "ballett",
+      "duration": 4,
+      "command": "Ballett Pose 8",
+      "alternatives": [
+        "Ballettpose 8",
+        "Ballett 8",
+        "Balletpose 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "ballet_pose_09",
+      "name": "Ballett · Pose 9",
+      "category": "ballett",
+      "duration": 4,
+      "command": "Ballett Pose 9",
+      "alternatives": [
+        "Ballettpose 9",
+        "Ballett 9",
+        "Balletpose 9"
+      ],
+      "private": false
+    },
+    {
+      "id": "ballet_pose_10",
+      "name": "Ballett · Pose 10",
+      "category": "ballett",
+      "duration": 4,
+      "command": "Ballett Pose 10",
+      "alternatives": [
+        "Ballettpose 10",
+        "Ballett 10",
+        "Balletpose 10"
+      ],
+      "private": false
+    },
+    {
+      "id": "ballet_pose_11",
+      "name": "Ballett · Pose 11",
+      "category": "ballett",
+      "duration": 4,
+      "command": "Ballett Pose 11",
+      "alternatives": [
+        "Ballettpose 11",
+        "Ballett 11",
+        "Balletpose 11"
+      ],
+      "private": false
+    },
+    {
+      "id": "ballet_flow",
+      "name": "Ballett · Ablauf",
+      "category": "ballett",
+      "duration": 25.7,
+      "command": "Zeig Ballett",
+      "alternatives": [
+        "Ballett",
+        "Ballett Ablauf",
+        "Ballettfluss",
+        "Ballett tanzen"
+      ],
+      "private": false
+    },
+    {
+      "id": "koya_dance_02",
+      "name": "KOYA Tanz 2",
+      "category": "tanz",
+      "duration": 17.4,
+      "command": "Koya Tanz 2",
+      "alternatives": [
+        "Koya 2",
+        "Koya Choreografie 2",
+        "Koya Tanzfolge 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "koya_dance_03",
+      "name": "KOYA Tanz 3",
+      "category": "tanz",
+      "duration": 21.8,
+      "command": "Koya Tanz 3",
+      "alternatives": [
+        "Koya 3",
+        "Koya Choreografie 3",
+        "Koya Tanzfolge 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "koya_dance_04",
+      "name": "KOYA Tanz 4",
+      "category": "tanz",
+      "duration": 14.4,
+      "command": "Koya Tanz 4",
+      "alternatives": [
+        "Koya 4",
+        "Koya Choreografie 4",
+        "Koya Tanzfolge 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "koya_dance_05",
+      "name": "KOYA Tanz 5",
+      "category": "tanz",
+      "duration": 40.87,
+      "command": "Koya Tanz 5",
+      "alternatives": [
+        "Koya 5",
+        "Koya Choreografie 5",
+        "Koya Tanzfolge 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "koya_dance_06",
+      "name": "KOYA Tanz 6",
+      "category": "tanz",
+      "duration": 33.27,
+      "command": "Koya Tanz 6",
+      "alternatives": [
+        "Koya 6",
+        "Koya Choreografie 6",
+        "Koya Tanzfolge 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ks_dance_02",
+      "name": "KS Tanz 2",
+      "category": "tanz",
+      "duration": 33.17,
+      "command": "KS Tanz 2",
+      "alternatives": [
+        "KS 2",
+        "KS Choreografie 2",
+        "KS Tanzfolge 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ks_dance_03",
+      "name": "KS Tanz 3",
+      "category": "tanz",
+      "duration": 21.6,
+      "command": "KS Tanz 3",
+      "alternatives": [
+        "KS 3",
+        "KS Choreografie 3",
+        "KS Tanzfolge 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ks_dance_04",
+      "name": "KS Tanz 4",
+      "category": "tanz",
+      "duration": 27.57,
+      "command": "KS Tanz 4",
+      "alternatives": [
+        "KS 4",
+        "KS Choreografie 4",
+        "KS Tanzfolge 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ks_dance_05",
+      "name": "KS Tanz 5",
+      "category": "tanz",
+      "duration": 38.67,
+      "command": "KS Tanz 5",
+      "alternatives": [
+        "KS 5",
+        "KS Choreografie 5",
+        "KS Tanzfolge 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ks_dance_06",
+      "name": "KS Tanz 6",
+      "category": "tanz",
+      "duration": 20.7,
+      "command": "KS Tanz 6",
+      "alternatives": [
+        "KS 6",
+        "KS Choreografie 6",
+        "KS Tanzfolge 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ks_dance_07",
+      "name": "KS Tanz 7",
+      "category": "tanz",
+      "duration": 34.5,
+      "command": "KS Tanz 7",
+      "alternatives": [
+        "KS 7",
+        "KS Choreografie 7",
+        "KS Tanzfolge 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_01",
+      "name": "RASCGAL Sitzen 1",
+      "category": "sitzen",
+      "duration": 3.03,
+      "command": "Rascgal Sitzen 1",
+      "alternatives": [
+        "Rascgal 1",
+        "Rascgal Sitz 1",
+        "Rascgal Sitzpose 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_02",
+      "name": "RASCGAL Sitzen 2",
+      "category": "sitzen",
+      "duration": 3.03,
+      "command": "Rascgal Sitzen 2",
+      "alternatives": [
+        "Rascgal 2",
+        "Rascgal Sitz 2",
+        "Rascgal Sitzpose 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_03",
+      "name": "RASCGAL Sitzen 3",
+      "category": "sitzen",
+      "duration": 4.03,
+      "command": "Rascgal Sitzen 3",
+      "alternatives": [
+        "Rascgal 3",
+        "Rascgal Sitz 3",
+        "Rascgal Sitzpose 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_04",
+      "name": "RASCGAL Sitzen 4",
+      "category": "sitzen",
+      "duration": 7.7,
+      "command": "Rascgal Sitzen 4",
+      "alternatives": [
+        "Rascgal 4",
+        "Rascgal Sitz 4",
+        "Rascgal Sitzpose 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_05",
+      "name": "RASCGAL Sitzen 5",
+      "category": "sitzen",
+      "duration": 6.7,
+      "command": "Rascgal Sitzen 5",
+      "alternatives": [
+        "Rascgal 5",
+        "Rascgal Sitz 5",
+        "Rascgal Sitzpose 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_06",
+      "name": "RASCGAL Sitzen 6",
+      "category": "sitzen",
+      "duration": 3.03,
+      "command": "Rascgal Sitzen 6",
+      "alternatives": [
+        "Rascgal 6",
+        "Rascgal Sitz 6",
+        "Rascgal Sitzpose 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_07",
+      "name": "RASCGAL Sitzen 7",
+      "category": "sitzen",
+      "duration": 6.03,
+      "command": "Rascgal Sitzen 7",
+      "alternatives": [
+        "Rascgal 7",
+        "Rascgal Sitz 7",
+        "Rascgal Sitzpose 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_08",
+      "name": "RASCGAL Sitzen 8",
+      "category": "sitzen",
+      "duration": 5.03,
+      "command": "Rascgal Sitzen 8",
+      "alternatives": [
+        "Rascgal 8",
+        "Rascgal Sitz 8",
+        "Rascgal Sitzpose 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_09",
+      "name": "RASCGAL Sitzen 9",
+      "category": "sitzen",
+      "duration": 10.7,
+      "command": "Rascgal Sitzen 9",
+      "alternatives": [
+        "Rascgal 9",
+        "Rascgal Sitz 9",
+        "Rascgal Sitzpose 9"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_10",
+      "name": "RASCGAL Sitzen 10",
+      "category": "sitzen",
+      "duration": 3.03,
+      "command": "Rascgal Sitzen 10",
+      "alternatives": [
+        "Rascgal 10",
+        "Rascgal Sitz 10",
+        "Rascgal Sitzpose 10"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_11",
+      "name": "RASCGAL Sitzen 11",
+      "category": "sitzen",
+      "duration": 3.03,
+      "command": "Rascgal Sitzen 11",
+      "alternatives": [
+        "Rascgal 11",
+        "Rascgal Sitz 11",
+        "Rascgal Sitzpose 11"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_12",
+      "name": "RASCGAL Sitzen 12",
+      "category": "sitzen",
+      "duration": 3.03,
+      "command": "Rascgal Sitzen 12",
+      "alternatives": [
+        "Rascgal 12",
+        "Rascgal Sitz 12",
+        "Rascgal Sitzpose 12"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_13",
+      "name": "RASCGAL Sitzen 13",
+      "category": "sitzen",
+      "duration": 3.03,
+      "command": "Rascgal Sitzen 13",
+      "alternatives": [
+        "Rascgal 13",
+        "Rascgal Sitz 13",
+        "Rascgal Sitzpose 13"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_14",
+      "name": "RASCGAL Sitzen 14",
+      "category": "sitzen",
+      "duration": 3.03,
+      "command": "Rascgal Sitzen 14",
+      "alternatives": [
+        "Rascgal 14",
+        "Rascgal Sitz 14",
+        "Rascgal Sitzpose 14"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_15",
+      "name": "RASCGAL Sitzen 15",
+      "category": "sitzen",
+      "duration": 2.7,
+      "command": "Rascgal Sitzen 15",
+      "alternatives": [
+        "Rascgal 15",
+        "Rascgal Sitz 15",
+        "Rascgal Sitzpose 15"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_16",
+      "name": "RASCGAL Sitzen 16",
+      "category": "sitzen",
+      "duration": 2.7,
+      "command": "Rascgal Sitzen 16",
+      "alternatives": [
+        "Rascgal 16",
+        "Rascgal Sitz 16",
+        "Rascgal Sitzpose 16"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_17",
+      "name": "RASCGAL Sitzen 17",
+      "category": "sitzen",
+      "duration": 2.7,
+      "command": "Rascgal Sitzen 17",
+      "alternatives": [
+        "Rascgal 17",
+        "Rascgal Sitz 17",
+        "Rascgal Sitzpose 17"
+      ],
+      "private": false
+    },
+    {
+      "id": "rascgal_sit_18",
+      "name": "RASCGAL Sitzen 18",
+      "category": "sitzen",
+      "duration": 3.03,
+      "command": "Rascgal Sitzen 18",
+      "alternatives": [
+        "Rascgal 18",
+        "Rascgal Sitz 18",
+        "Rascgal Sitzpose 18"
+      ],
+      "private": false
+    },
+    {
+      "id": "stormi_idle_01",
+      "name": "STORMI Ruhe 1",
+      "category": "sitzen",
+      "duration": 8.03,
+      "command": "Stormi Ruhe 1",
+      "alternatives": [
+        "Stormi 1",
+        "Stormi Ruhepose 1",
+        "Stormi Idle 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "stormi_idle_02",
+      "name": "STORMI Ruhe 2",
+      "category": "sitzen",
+      "duration": 16.53,
+      "command": "Stormi Ruhe 2",
+      "alternatives": [
+        "Stormi 2",
+        "Stormi Ruhepose 2",
+        "Stormi Idle 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "stormi_idle_03",
+      "name": "STORMI Ruhe 3",
+      "category": "sitzen",
+      "duration": 24.53,
+      "command": "Stormi Ruhe 3",
+      "alternatives": [
+        "Stormi 3",
+        "Stormi Ruhepose 3",
+        "Stormi Idle 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "stormi_idle_04",
+      "name": "STORMI Ruhe 4",
+      "category": "sitzen",
+      "duration": 16.7,
+      "command": "Stormi Ruhe 4",
+      "alternatives": [
+        "Stormi 4",
+        "Stormi Ruhepose 4",
+        "Stormi Idle 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "stormi_idle_05",
+      "name": "STORMI Ruhe 5",
+      "category": "sitzen",
+      "duration": 16.7,
+      "command": "Stormi Ruhe 5",
+      "alternatives": [
+        "Stormi 5",
+        "Stormi Ruhepose 5",
+        "Stormi Idle 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "stormi_idle_06",
+      "name": "STORMI Ruhe 6",
+      "category": "sitzen",
+      "duration": 16.7,
+      "command": "Stormi Ruhe 6",
+      "alternatives": [
+        "Stormi 6",
+        "Stormi Ruhepose 6",
+        "Stormi Idle 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "stormi_sit_01",
+      "name": "STORMI Sitzen 1",
+      "category": "sitzen",
+      "duration": 33.37,
+      "command": "Stormi Sitzen 1",
+      "alternatives": [
+        "Stormi Sitz 1",
+        "Stormi Sitzpose 1",
+        "Stormi Sitzung 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "stormi_sit_02",
+      "name": "STORMI Sitzen 2",
+      "category": "sitzen",
+      "duration": 19.37,
+      "command": "Stormi Sitzen 2",
+      "alternatives": [
+        "Stormi Sitz 2",
+        "Stormi Sitzpose 2",
+        "Stormi Sitzung 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "stormi_sit_03",
+      "name": "STORMI Sitzen 3",
+      "category": "sitzen",
+      "duration": 33.37,
+      "command": "Stormi Sitzen 3",
+      "alternatives": [
+        "Stormi Sitz 3",
+        "Stormi Sitzpose 3",
+        "Stormi Sitzung 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "stormi_sit_04",
+      "name": "STORMI Sitzen 4",
+      "category": "sitzen",
+      "duration": 16.7,
+      "command": "Stormi Sitzen 4",
+      "alternatives": [
+        "Stormi Sitz 4",
+        "Stormi Sitzpose 4",
+        "Stormi Sitzung 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "stormi_sit_05",
+      "name": "STORMI Sitzen 5",
+      "category": "sitzen",
+      "duration": 19.37,
+      "command": "Stormi Sitzen 5",
+      "alternatives": [
+        "Stormi Sitz 5",
+        "Stormi Sitzpose 5",
+        "Stormi Sitzung 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "stormi_sit_06",
+      "name": "STORMI Sitzen 6",
+      "category": "sitzen",
+      "duration": 16.7,
+      "command": "Stormi Sitzen 6",
+      "alternatives": [
+        "Stormi Sitz 6",
+        "Stormi Sitzpose 6",
+        "Stormi Sitzung 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "tinisims_gesture_01",
+      "name": "TINISIMS Geste 1",
+      "category": "gesten",
+      "duration": 6.57,
+      "command": "Tinisims Geste 1",
+      "alternatives": [
+        "Tinisims 1",
+        "Tinisims Handgeste 1",
+        "Tinisims Zeigegeste 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "tinisims_gesture_02",
+      "name": "TINISIMS Geste 2",
+      "category": "gesten",
+      "duration": 23.5,
+      "command": "Tinisims Geste 2",
+      "alternatives": [
+        "Tinisims 2",
+        "Tinisims Handgeste 2",
+        "Tinisims Zeigegeste 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "tinisims_gesture_03",
+      "name": "TINISIMS Geste 3",
+      "category": "gesten",
+      "duration": 11.53,
+      "command": "Tinisims Geste 3",
+      "alternatives": [
+        "Tinisims 3",
+        "Tinisims Handgeste 3",
+        "Tinisims Zeigegeste 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "tinisims_gesture_04",
+      "name": "TINISIMS Geste 4",
+      "category": "gesten",
+      "duration": 12.93,
+      "command": "Tinisims Geste 4",
+      "alternatives": [
+        "Tinisims 4",
+        "Tinisims Handgeste 4",
+        "Tinisims Zeigegeste 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "private_01",
+      "name": "Privatclip 1",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 1",
+      "alternatives": [
+        "Privat 1",
+        "Clip 1",
+        "Privatvorführung 1"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_02",
+      "name": "Privatclip 2",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 2",
+      "alternatives": [
+        "Privat 2",
+        "Clip 2",
+        "Privatvorführung 2"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_03",
+      "name": "Privatclip 3",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 3",
+      "alternatives": [
+        "Privat 3",
+        "Clip 3",
+        "Privatvorführung 3"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_04",
+      "name": "Privatclip 4",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 4",
+      "alternatives": [
+        "Privat 4",
+        "Clip 4",
+        "Privatvorführung 4"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_05",
+      "name": "Privatclip 5",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 5",
+      "alternatives": [
+        "Privat 5",
+        "Clip 5",
+        "Privatvorführung 5"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_06",
+      "name": "Privatclip 6",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 6",
+      "alternatives": [
+        "Privat 6",
+        "Clip 6",
+        "Privatvorführung 6"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_07",
+      "name": "Privatclip 7",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 7",
+      "alternatives": [
+        "Privat 7",
+        "Clip 7",
+        "Privatvorführung 7"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_08",
+      "name": "Privatclip 8",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 8",
+      "alternatives": [
+        "Privat 8",
+        "Clip 8",
+        "Privatvorführung 8"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_09",
+      "name": "Privatclip 9",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 9",
+      "alternatives": [
+        "Privat 9",
+        "Clip 9",
+        "Privatvorführung 9"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_10",
+      "name": "Privatclip 10",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 10",
+      "alternatives": [
+        "Privat 10",
+        "Clip 10",
+        "Privatvorführung 10"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_11",
+      "name": "Privatclip 11",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 11",
+      "alternatives": [
+        "Privat 11",
+        "Clip 11",
+        "Privatvorführung 11"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_12",
+      "name": "Privatclip 12",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 12",
+      "alternatives": [
+        "Privat 12",
+        "Clip 12",
+        "Privatvorführung 12"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_13",
+      "name": "Privatclip 13",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 13",
+      "alternatives": [
+        "Privat 13",
+        "Clip 13",
+        "Privatvorführung 13"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_14",
+      "name": "Privatclip 14",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 14",
+      "alternatives": [
+        "Privat 14",
+        "Clip 14",
+        "Privatvorführung 14"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_15",
+      "name": "Privatclip 15",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 15",
+      "alternatives": [
+        "Privat 15",
+        "Clip 15",
+        "Privatvorführung 15"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_16",
+      "name": "Privatclip 16",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 16",
+      "alternatives": [
+        "Privat 16",
+        "Clip 16",
+        "Privatvorführung 16"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_17",
+      "name": "Privatclip 17",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 17",
+      "alternatives": [
+        "Privat 17",
+        "Clip 17",
+        "Privatvorführung 17"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_18",
+      "name": "Privatclip 18",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 18",
+      "alternatives": [
+        "Privat 18",
+        "Clip 18",
+        "Privatvorführung 18"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_19",
+      "name": "Privatclip 19",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 19",
+      "alternatives": [
+        "Privat 19",
+        "Clip 19",
+        "Privatvorführung 19"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_20",
+      "name": "Privatclip 20",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 20",
+      "alternatives": [
+        "Privat 20",
+        "Clip 20",
+        "Privatvorführung 20"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_21",
+      "name": "Privatclip 21",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 21",
+      "alternatives": [
+        "Privat 21",
+        "Clip 21",
+        "Privatvorführung 21"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_22",
+      "name": "Privatclip 22",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 22",
+      "alternatives": [
+        "Privat 22",
+        "Clip 22",
+        "Privatvorführung 22"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_23",
+      "name": "Privatclip 23",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 23",
+      "alternatives": [
+        "Privat 23",
+        "Clip 23",
+        "Privatvorführung 23"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_24",
+      "name": "Privatclip 24",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 24",
+      "alternatives": [
+        "Privat 24",
+        "Clip 24",
+        "Privatvorführung 24"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_25",
+      "name": "Privatclip 25",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 25",
+      "alternatives": [
+        "Privat 25",
+        "Clip 25",
+        "Privatvorführung 25"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_26",
+      "name": "Privatclip 26",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 26",
+      "alternatives": [
+        "Privat 26",
+        "Clip 26",
+        "Privatvorführung 26"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_27",
+      "name": "Privatclip 27",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 27",
+      "alternatives": [
+        "Privat 27",
+        "Clip 27",
+        "Privatvorführung 27"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_28",
+      "name": "Privatclip 28",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 28",
+      "alternatives": [
+        "Privat 28",
+        "Clip 28",
+        "Privatvorführung 28"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_29",
+      "name": "Privatclip 29",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 29",
+      "alternatives": [
+        "Privat 29",
+        "Clip 29",
+        "Privatvorführung 29"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_30",
+      "name": "Privatclip 30",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 30",
+      "alternatives": [
+        "Privat 30",
+        "Clip 30",
+        "Privatvorführung 30"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_31",
+      "name": "Privatclip 31",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 31",
+      "alternatives": [
+        "Privat 31",
+        "Clip 31",
+        "Privatvorführung 31"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_32",
+      "name": "Privatclip 32",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 32",
+      "alternatives": [
+        "Privat 32",
+        "Clip 32",
+        "Privatvorführung 32"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_33",
+      "name": "Privatclip 33",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 33",
+      "alternatives": [
+        "Privat 33",
+        "Clip 33",
+        "Privatvorführung 33"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_34",
+      "name": "Privatclip 34",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 34",
+      "alternatives": [
+        "Privat 34",
+        "Clip 34",
+        "Privatvorführung 34"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_35",
+      "name": "Privatclip 35",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 35",
+      "alternatives": [
+        "Privat 35",
+        "Clip 35",
+        "Privatvorführung 35"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_36",
+      "name": "Privatclip 36",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 36",
+      "alternatives": [
+        "Privat 36",
+        "Clip 36",
+        "Privatvorführung 36"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_37",
+      "name": "Privatclip 37",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 37",
+      "alternatives": [
+        "Privat 37",
+        "Clip 37",
+        "Privatvorführung 37"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_38",
+      "name": "Privatclip 38",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 38",
+      "alternatives": [
+        "Privat 38",
+        "Clip 38",
+        "Privatvorführung 38"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_39",
+      "name": "Privatclip 39",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 39",
+      "alternatives": [
+        "Privat 39",
+        "Clip 39",
+        "Privatvorführung 39"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_40",
+      "name": "Privatclip 40",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 40",
+      "alternatives": [
+        "Privat 40",
+        "Clip 40",
+        "Privatvorführung 40"
+      ],
+      "private": true
+    },
+    {
+      "id": "private_41",
+      "name": "Privatclip 41",
+      "category": "privat",
+      "duration": 6,
+      "command": "Privatclip 41",
+      "alternatives": [
+        "Privat 41",
+        "Clip 41",
+        "Privatvorführung 41"
+      ],
+      "private": true
+    },
+    {
+      "id": "fitness_dumbbell",
+      "clip": "rascgal_workout_03",
+      "name": "Bizeps-Curl im Stehen",
+      "category": "fitness",
+      "scene": "fitness",
+      "effect": "workout",
+      "command": "Zeig Bizeps-Curl",
+      "alternatives": [
+        "Bizeps-Curl",
+        "Hantel-Curl",
+        "Arm-Curl",
+        "Rascgal Workout 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "bad_shower",
+      "clip": "ds_getready_shower",
+      "name": "Duschen",
+      "category": "bad",
+      "scene": "bathroom",
+      "effect": "run",
+      "command": "Nimm eine Dusche",
+      "alternatives": [
+        "Duschen",
+        "Geh duschen",
+        "Dusche starten",
+        "Unter die Dusche"
+      ],
+      "private": false
+    },
+    {
+      "id": "bad_hair",
+      "clip": "ls_date_brushing_hair",
+      "name": "Haare pflegen",
+      "category": "bad",
+      "scene": "bathroom",
+      "effect": "hair",
+      "command": "Pfleg deine Haare",
+      "alternatives": [
+        "Haare pflegen",
+        "Haare bürsten",
+        "Haare kämmen",
+        "Haare waschen",
+        "Brushing Hair"
+      ],
+      "private": false
+    },
+    {
+      "id": "bad_bath",
+      "clip": "ls_date_bathtub_talk",
+      "name": "Baden",
+      "category": "bad",
+      "scene": "bathroom",
+      "effect": "bath",
+      "command": "Nimm ein Bad",
+      "alternatives": [
+        "Baden",
+        "Badewanne",
+        "Badezeit",
+        "Entspann im Bad"
+      ],
+      "private": false
+    },
+    {
+      "id": "bad_shave",
+      "clip": "ds_getready_02",
+      "name": "Rasieren",
+      "category": "bad",
+      "scene": "bathroom",
+      "effect": "shave",
+      "command": "Rasier dich",
+      "alternatives": [
+        "Rasieren",
+        "Rasur",
+        "Mach eine Rasur",
+        "Gesicht rasieren"
+      ],
+      "private": false
+    },
+    {
+      "id": "bad_care",
+      "clip": "ds_getready_01",
+      "name": "Körperpflege",
+      "category": "bad",
+      "scene": "bathroom",
+      "effect": "care",
+      "command": "Mach Körperpflege",
+      "alternatives": [
+        "Körperpflege",
+        "Pflegeroutine",
+        "Frisch machen",
+        "Badroutine"
+      ],
+      "private": false
+    },
+    {
+      "id": "bad_shave_talk",
+      "clip": "ds_getready_03",
+      "name": "Beim Rasieren reden",
+      "category": "bad",
+      "duration": 24.0,
+      "command": "Rasier dich beim Reden",
+      "alternatives": [
+        "Beim Rasieren reden",
+        "Rasieren und sprechen",
+        "SHAVE Talk"
+      ],
+      "private": false,
+      "scene": "bathroom",
+      "effect": "shave"
+    },
+    {
+      "id": "fitness_curl_sitting",
+      "clip": "rascgal_workout_01",
+      "name": "Bizeps-Curl im Sitzen",
+      "category": "fitness",
+      "duration": 4.7,
+      "command": "Zeig Bizeps-Curl im Sitzen",
+      "alternatives": [
+        "Bizeps-Curl im Sitzen",
+        "Sitzender Arm-Curl",
+        "Rascgal Workout 1"
+      ],
+      "private": false,
+      "scene": "fitness",
+      "effect": "workout"
+    },
+    {
+      "id": "fitness_curl_talking",
+      "clip": "rascgal_workout_02",
+      "name": "Bizeps-Curl im Gespräch",
+      "category": "fitness",
+      "duration": 8.367,
+      "command": "Zeig Bizeps-Curl im Gespräch",
+      "alternatives": [
+        "Bizeps-Curl im Gespräch",
+        "Arm-Curl beim Reden",
+        "Rascgal Workout 2"
+      ],
+      "private": false,
+      "scene": "fitness",
+      "effect": "workout"
+    },
+    {
+      "id": "flether_soft_tease_02",
+      "clip": "flether_soft_tease_02",
+      "name": "Flether Soft Tease 2",
+      "category": "tanz",
+      "duration": 14.133,
+      "command": "Zeig Flether Soft Tease 2",
+      "alternatives": [
+        "Flether Soft Tease 2",
+        "Soft Tease 2",
+        "Flether 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "flether_soft_tease_01",
+      "clip": "flether_soft_tease_01",
+      "name": "Flether Soft Tease 1",
+      "category": "tanz",
+      "duration": 6.033,
+      "command": "Zeig Flether Soft Tease 1",
+      "alternatives": [
+        "Flether Soft Tease 1",
+        "Soft Tease 1",
+        "Flether 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "fitness_deadlift",
+      "clip": "eliza_deadlift",
+      "name": "Kreuzheben",
+      "category": "fitness",
+      "duration": 4.2,
+      "command": "Zeig Kreuzheben",
+      "alternatives": [
+        "Kreuzheben",
+        "Deadlift",
+        "Hantel-Kreuzheben"
+      ],
+      "private": false,
+      "scene": "fitness",
+      "effect": "workout"
+    },
+    {
+      "id": "fitness_squats",
+      "clip": "eliza_squats",
+      "name": "Kniebeugen",
+      "category": "fitness",
+      "duration": 2.367,
+      "command": "Mach Kniebeugen",
+      "alternatives": [
+        "Kniebeugen",
+        "Squats",
+        "Kniebeuge"
+      ],
+      "private": false,
+      "scene": "fitness",
+      "effect": "workout"
+    },
+    {
+      "id": "ds_smirk_01",
+      "clip": "ds_smirk_01",
+      "name": "Smirk 1 · Arme verschränken",
+      "category": "gesten",
+      "duration": 17.733,
+      "command": "Zeig Smirk 1",
+      "alternatives": [
+        "Smirk 1",
+        "Arme verschränken 1",
+        "DejaSmirk 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ds_smirk_02",
+      "clip": "ds_smirk_02",
+      "name": "Smirk 2 · Hände seitlich",
+      "category": "gesten",
+      "duration": 17.733,
+      "command": "Zeig Smirk 2",
+      "alternatives": [
+        "Smirk 2",
+        "Hände seitlich 2",
+        "DejaSmirk 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ds_smirk_03",
+      "clip": "ds_smirk_03",
+      "name": "Smirk 3 · Hände seitlich",
+      "category": "gesten",
+      "duration": 17.733,
+      "command": "Zeig Smirk 3",
+      "alternatives": [
+        "Smirk 3",
+        "Hände seitlich 3",
+        "DejaSmirk 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ds_smirk_04",
+      "clip": "ds_smirk_04",
+      "name": "Smirk 4 · Hände vorn",
+      "category": "gesten",
+      "duration": 17.733,
+      "command": "Zeig Smirk 4",
+      "alternatives": [
+        "Smirk 4",
+        "Hände vorn 4",
+        "DejaSmirk 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ds_smirk_05",
+      "clip": "ds_smirk_05",
+      "name": "Smirk 5 · Hand in der Tasche",
+      "category": "gesten",
+      "duration": 17.733,
+      "command": "Zeig Smirk 5",
+      "alternatives": [
+        "Smirk 5",
+        "Hand in der Tasche 5",
+        "DejaSmirk 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ds_smirk_06",
+      "clip": "ds_smirk_06",
+      "name": "Smirk 6 · Hände in den Taschen",
+      "category": "gesten",
+      "duration": 17.733,
+      "command": "Zeig Smirk 6",
+      "alternatives": [
+        "Smirk 6",
+        "Hände in den Taschen 6",
+        "DejaSmirk 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ds_smirk_07",
+      "clip": "ds_smirk_07",
+      "name": "Smirk 7 · Arme verschränken",
+      "category": "gesten",
+      "duration": 17.733,
+      "command": "Zeig Smirk 7",
+      "alternatives": [
+        "Smirk 7",
+        "Arme verschränken 7",
+        "DejaSmirk 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ds_smirk_08",
+      "clip": "ds_smirk_08",
+      "name": "Smirk 8 · Hände vorn",
+      "category": "gesten",
+      "duration": 17.733,
+      "command": "Zeig Smirk 8",
+      "alternatives": [
+        "Smirk 8",
+        "Hände vorn 8",
+        "DejaSmirk 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "bad_stubble_check_01",
+      "clip": "ds_getready_need_shave_01",
+      "name": "Stoppeln prüfen",
+      "category": "bad",
+      "duration": 10.167,
+      "command": "Prüf deine Stoppeln",
+      "alternatives": [
+        "Stoppeln prüfen",
+        "Bartwuchs prüfen",
+        "I Need to Shave 1"
+      ],
+      "private": false,
+      "scene": "bathroom",
+      "effect": "care"
+    },
+    {
+      "id": "bad_stubble_check_02",
+      "clip": "ds_getready_need_shave_02",
+      "name": "Stoppeln im Spiegel prüfen",
+      "category": "bad",
+      "duration": 10.167,
+      "command": "Prüf deine Stoppeln im Spiegel",
+      "alternatives": [
+        "Stoppeln im Spiegel prüfen",
+        "Spiegel-Bartcheck",
+        "I Need to Shave 2"
+      ],
+      "private": false,
+      "scene": "bathroom",
+      "effect": "care"
+    },
+    {
+      "id": "ls_conversation_sit_01",
+      "clip": "ls_conversation_sit_01",
+      "name": "Gespräch im Sitzen 1 · Man 2 (Talking/Serious)",
+      "category": "sitzen",
+      "duration": 6.067,
+      "command": "Zeig Gespräch im Sitzen Nummer 1",
+      "alternatives": [
+        "Gespräch im Sitzen 1",
+        "Gespräch im Sitzen Nummer 1",
+        "Man 2 (Talking/Serious) Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_02",
+      "clip": "ls_conversation_sit_02",
+      "name": "Gespräch im Sitzen 2 · Women 1 (Listening/Normal)",
+      "category": "sitzen",
+      "duration": 11.767,
+      "command": "Zeig Gespräch im Sitzen Nummer 2",
+      "alternatives": [
+        "Gespräch im Sitzen 2",
+        "Gespräch im Sitzen Nummer 2",
+        "Women 1 (Listening/Normal) Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_03",
+      "clip": "ls_conversation_sit_03",
+      "name": "Gespräch im Sitzen 3 · Man 2 (Look Serious)",
+      "category": "sitzen",
+      "duration": 7.7,
+      "command": "Zeig Gespräch im Sitzen Nummer 3",
+      "alternatives": [
+        "Gespräch im Sitzen 3",
+        "Gespräch im Sitzen Nummer 3",
+        "Man 2 (Look Serious) Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_04",
+      "clip": "ls_conversation_sit_04",
+      "name": "Gespräch im Sitzen 4 · Man 2 (Listening/Serious)",
+      "category": "sitzen",
+      "duration": 6.067,
+      "command": "Zeig Gespräch im Sitzen Nummer 4",
+      "alternatives": [
+        "Gespräch im Sitzen 4",
+        "Gespräch im Sitzen Nummer 4",
+        "Man 2 (Listening/Serious) Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_05",
+      "clip": "ls_conversation_sit_05",
+      "name": "Gespräch im Sitzen 5 · Man 1 (Talking/Normal)",
+      "category": "sitzen",
+      "duration": 11.767,
+      "command": "Zeig Gespräch im Sitzen Nummer 5",
+      "alternatives": [
+        "Gespräch im Sitzen 5",
+        "Gespräch im Sitzen Nummer 5",
+        "Man 1 (Talking/Normal) Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_06",
+      "clip": "ls_conversation_sit_06",
+      "name": "Gespräch im Sitzen 6 · Women 1 (Talking/Normal)",
+      "category": "sitzen",
+      "duration": 11.767,
+      "command": "Zeig Gespräch im Sitzen Nummer 6",
+      "alternatives": [
+        "Gespräch im Sitzen 6",
+        "Gespräch im Sitzen Nummer 6",
+        "Women 1 (Talking/Normal) Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_07",
+      "clip": "ls_conversation_sit_07",
+      "name": "Gespräch im Sitzen 7 · Man 1 (Listening/Normal)",
+      "category": "sitzen",
+      "duration": 11.767,
+      "command": "Zeig Gespräch im Sitzen Nummer 7",
+      "alternatives": [
+        "Gespräch im Sitzen 7",
+        "Gespräch im Sitzen Nummer 7",
+        "Man 1 (Listening/Normal) Nummer 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_08",
+      "clip": "ls_conversation_sit_08",
+      "name": "Gespräch im Sitzen 8 · Man 2 - (Listening 2/Serious)",
+      "category": "sitzen",
+      "duration": 6.1,
+      "command": "Zeig Gespräch im Sitzen Nummer 8",
+      "alternatives": [
+        "Gespräch im Sitzen 8",
+        "Gespräch im Sitzen Nummer 8",
+        "Man 2 - (Listening 2/Serious) Nummer 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_09",
+      "clip": "ls_conversation_sit_09",
+      "name": "Gespräch im Sitzen 9 · Man 2 - (Talking 2/Serious)",
+      "category": "sitzen",
+      "duration": 6.1,
+      "command": "Zeig Gespräch im Sitzen Nummer 9",
+      "alternatives": [
+        "Gespräch im Sitzen 9",
+        "Gespräch im Sitzen Nummer 9",
+        "Man 2 - (Talking 2/Serious) Nummer 9"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_10",
+      "clip": "ls_conversation_sit_10",
+      "name": "Gespräch im Sitzen 10 · Women 3 (Talking/Worried)",
+      "category": "sitzen",
+      "duration": 11.5,
+      "command": "Zeig Gespräch im Sitzen Nummer 10",
+      "alternatives": [
+        "Gespräch im Sitzen 10",
+        "Gespräch im Sitzen Nummer 10",
+        "Women 3 (Talking/Worried) Nummer 10"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_11",
+      "clip": "ls_conversation_sit_11",
+      "name": "Gespräch im Sitzen 11 · Women 3 (Listening/Worried)",
+      "category": "sitzen",
+      "duration": 11.5,
+      "command": "Zeig Gespräch im Sitzen Nummer 11",
+      "alternatives": [
+        "Gespräch im Sitzen 11",
+        "Gespräch im Sitzen Nummer 11",
+        "Women 3 (Listening/Worried) Nummer 11"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_12",
+      "clip": "ls_conversation_sit_12",
+      "name": "Gespräch im Sitzen 12 · Women 2 (Talking/Serious)",
+      "category": "sitzen",
+      "duration": 6.1,
+      "command": "Zeig Gespräch im Sitzen Nummer 12",
+      "alternatives": [
+        "Gespräch im Sitzen 12",
+        "Gespräch im Sitzen Nummer 12",
+        "Women 2 (Talking/Serious) Nummer 12"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_13",
+      "clip": "ls_conversation_sit_13",
+      "name": "Gespräch im Sitzen 13 · Women 2 (Listening/Serious)",
+      "category": "sitzen",
+      "duration": 6.067,
+      "command": "Zeig Gespräch im Sitzen Nummer 13",
+      "alternatives": [
+        "Gespräch im Sitzen 13",
+        "Gespräch im Sitzen Nummer 13",
+        "Women 2 (Listening/Serious) Nummer 13"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_14",
+      "clip": "ls_conversation_sit_14",
+      "name": "Gespräch im Sitzen 14 · Man 3 (Talking/Worried)",
+      "category": "sitzen",
+      "duration": 11.5,
+      "command": "Zeig Gespräch im Sitzen Nummer 14",
+      "alternatives": [
+        "Gespräch im Sitzen 14",
+        "Gespräch im Sitzen Nummer 14",
+        "Man 3 (Talking/Worried) Nummer 14"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_conversation_sit_15",
+      "clip": "ls_conversation_sit_15",
+      "name": "Gespräch im Sitzen 15 · Man 3 (Listening/Worried)",
+      "category": "sitzen",
+      "duration": 11.5,
+      "command": "Zeig Gespräch im Sitzen Nummer 15",
+      "alternatives": [
+        "Gespräch im Sitzen 15",
+        "Gespräch im Sitzen Nummer 15",
+        "Man 3 (Listening/Worried) Nummer 15"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_01",
+      "clip": "ls_confessing_01",
+      "name": "Geständnis 1 · He Hug",
+      "category": "gesten",
+      "duration": 4.7,
+      "command": "Zeig Geständnis Nummer 1",
+      "alternatives": [
+        "Geständnis 1",
+        "Geständnis Nummer 1",
+        "He Hug Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_02",
+      "clip": "ls_confessing_02",
+      "name": "Geständnis 2 · She Hug",
+      "category": "gesten",
+      "duration": 4.7,
+      "command": "Zeig Geständnis Nummer 2",
+      "alternatives": [
+        "Geständnis 2",
+        "Geständnis Nummer 2",
+        "She Hug Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_03",
+      "clip": "ls_confessing_03",
+      "name": "Geständnis 3 · He Kiss",
+      "category": "gesten",
+      "duration": 8.733,
+      "command": "Zeig Geständnis Nummer 3",
+      "alternatives": [
+        "Geständnis 3",
+        "Geständnis Nummer 3",
+        "He Kiss Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_04",
+      "clip": "ls_confessing_04",
+      "name": "Geständnis 4 · She Kiss",
+      "category": "gesten",
+      "duration": 8.733,
+      "command": "Zeig Geständnis Nummer 4",
+      "alternatives": [
+        "Geständnis 4",
+        "Geständnis Nummer 4",
+        "She Kiss Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_05",
+      "clip": "ls_confessing_05",
+      "name": "Geständnis 5 · He Hand On Face (Listening)",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Geständnis Nummer 5",
+      "alternatives": [
+        "Geständnis 5",
+        "Geständnis Nummer 5",
+        "He Hand On Face (Listening) Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_06",
+      "clip": "ls_confessing_06",
+      "name": "Geständnis 6 · She Hand On Face (Listening)",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Geständnis Nummer 6",
+      "alternatives": [
+        "Geständnis 6",
+        "Geständnis Nummer 6",
+        "She Hand On Face (Listening) Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_07",
+      "clip": "ls_confessing_07",
+      "name": "Geständnis 7 · He Hand On Face (Talking)",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Geständnis Nummer 7",
+      "alternatives": [
+        "Geständnis 7",
+        "Geständnis Nummer 7",
+        "He Hand On Face (Talking) Nummer 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_08",
+      "clip": "ls_confessing_08",
+      "name": "Geständnis 8 · She Hand On Face (Talking)",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Geständnis Nummer 8",
+      "alternatives": [
+        "Geständnis 8",
+        "Geständnis Nummer 8",
+        "She Hand On Face (Talking) Nummer 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_09",
+      "clip": "ls_confessing_09",
+      "name": "Geständnis 9 · She Happy (Talk)",
+      "category": "gesten",
+      "duration": 5.367,
+      "command": "Zeig Geständnis Nummer 9",
+      "alternatives": [
+        "Geständnis 9",
+        "Geständnis Nummer 9",
+        "She Happy (Talk) Nummer 9"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_10",
+      "clip": "ls_confessing_10",
+      "name": "Geständnis 10 · He Happy (Talk)",
+      "category": "gesten",
+      "duration": 5.367,
+      "command": "Zeig Geständnis Nummer 10",
+      "alternatives": [
+        "Geständnis 10",
+        "Geständnis Nummer 10",
+        "He Happy (Talk) Nummer 10"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_11",
+      "clip": "ls_confessing_11",
+      "name": "Geständnis 11 · She Happy (Listen)",
+      "category": "gesten",
+      "duration": 5.367,
+      "command": "Zeig Geständnis Nummer 11",
+      "alternatives": [
+        "Geständnis 11",
+        "Geständnis Nummer 11",
+        "She Happy (Listen) Nummer 11"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_12",
+      "clip": "ls_confessing_12",
+      "name": "Geständnis 12 · He Happy (Listen)",
+      "category": "gesten",
+      "duration": 5.367,
+      "command": "Zeig Geständnis Nummer 12",
+      "alternatives": [
+        "Geständnis 12",
+        "Geständnis Nummer 12",
+        "He Happy (Listen) Nummer 12"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_13",
+      "clip": "ls_confessing_13",
+      "name": "Geständnis 13 · She Sitting Nervous",
+      "category": "gesten",
+      "duration": 8.0,
+      "command": "Zeig Geständnis Nummer 13",
+      "alternatives": [
+        "Geständnis 13",
+        "Geständnis Nummer 13",
+        "She Sitting Nervous Nummer 13"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_14",
+      "clip": "ls_confessing_14",
+      "name": "Geständnis 14 · He Waves Smiling",
+      "category": "gesten",
+      "duration": 4.867,
+      "command": "Zeig Geständnis Nummer 14",
+      "alternatives": [
+        "Geständnis 14",
+        "Geständnis Nummer 14",
+        "He Waves Smiling Nummer 14"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_15",
+      "clip": "ls_confessing_15",
+      "name": "Geständnis 15 · She Looks And Waves",
+      "category": "gesten",
+      "duration": 8.4,
+      "command": "Zeig Geständnis Nummer 15",
+      "alternatives": [
+        "Geständnis 15",
+        "Geständnis Nummer 15",
+        "She Looks And Waves Nummer 15"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_16",
+      "clip": "ls_confessing_16",
+      "name": "Geständnis 16 · She Confesses",
+      "category": "gesten",
+      "duration": 7.8,
+      "command": "Zeig Geständnis Nummer 16",
+      "alternatives": [
+        "Geständnis 16",
+        "Geständnis Nummer 16",
+        "She Confesses Nummer 16"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_confessing_17",
+      "clip": "ls_confessing_17",
+      "name": "Geständnis 17 · He Grabs",
+      "category": "gesten",
+      "duration": 7.8,
+      "command": "Zeig Geständnis Nummer 17",
+      "alternatives": [
+        "Geständnis 17",
+        "Geständnis Nummer 17",
+        "He Grabs Nummer 17"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_01",
+      "clip": "ls_rejection_01",
+      "name": "Ablehnung 1 · He rejects (Speaking)",
+      "category": "gesten",
+      "duration": 10.033,
+      "command": "Zeig Ablehnung Nummer 1",
+      "alternatives": [
+        "Ablehnung 1",
+        "Ablehnung Nummer 1",
+        "He rejects (Speaking) Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_02",
+      "clip": "ls_rejection_02",
+      "name": "Ablehnung 2 · He rejects (Listening)",
+      "category": "gesten",
+      "duration": 8.1,
+      "command": "Zeig Ablehnung Nummer 2",
+      "alternatives": [
+        "Ablehnung 2",
+        "Ablehnung Nummer 2",
+        "He rejects (Listening) Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_03",
+      "clip": "ls_rejection_03",
+      "name": "Ablehnung 3 · She worried (Talking)",
+      "category": "gesten",
+      "duration": 4.467,
+      "command": "Zeig Ablehnung Nummer 3",
+      "alternatives": [
+        "Ablehnung 3",
+        "Ablehnung Nummer 3",
+        "She worried (Talking) Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_04",
+      "clip": "ls_rejection_04",
+      "name": "Ablehnung 4 · She worried (Quiet)",
+      "category": "gesten",
+      "duration": 4.467,
+      "command": "Zeig Ablehnung Nummer 4",
+      "alternatives": [
+        "Ablehnung 4",
+        "Ablehnung Nummer 4",
+        "She worried (Quiet) Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_05",
+      "clip": "ls_rejection_05",
+      "name": "Ablehnung 5 · She Worried Sits",
+      "category": "gesten",
+      "duration": 4.467,
+      "command": "Zeig Ablehnung Nummer 5",
+      "alternatives": [
+        "Ablehnung 5",
+        "Ablehnung Nummer 5",
+        "She Worried Sits Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_06",
+      "clip": "ls_rejection_06",
+      "name": "Ablehnung 6 · He Lying Down Looks",
+      "category": "gesten",
+      "duration": 4.467,
+      "command": "Zeig Ablehnung Nummer 6",
+      "alternatives": [
+        "Ablehnung 6",
+        "Ablehnung Nummer 6",
+        "He Lying Down Looks Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_07",
+      "clip": "ls_rejection_07",
+      "name": "Ablehnung 7 · He lying sad (Talking)",
+      "category": "gesten",
+      "duration": 4.467,
+      "command": "Zeig Ablehnung Nummer 7",
+      "alternatives": [
+        "Ablehnung 7",
+        "Ablehnung Nummer 7",
+        "He lying sad (Talking) Nummer 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_08",
+      "clip": "ls_rejection_08",
+      "name": "Ablehnung 8 · He lying sad (Quiet)",
+      "category": "gesten",
+      "duration": 4.467,
+      "command": "Zeig Ablehnung Nummer 8",
+      "alternatives": [
+        "Ablehnung 8",
+        "Ablehnung Nummer 8",
+        "He lying sad (Quiet) Nummer 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_09",
+      "clip": "ls_rejection_09",
+      "name": "Ablehnung 9 · He lays on the bed",
+      "category": "gesten",
+      "duration": 10.033,
+      "command": "Zeig Ablehnung Nummer 9",
+      "alternatives": [
+        "Ablehnung 9",
+        "Ablehnung Nummer 9",
+        "He lays on the bed Nummer 9"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_10",
+      "clip": "ls_rejection_10",
+      "name": "Ablehnung 10 · He angry regrets",
+      "category": "gesten",
+      "duration": 19.333,
+      "command": "Zeig Ablehnung Nummer 10",
+      "alternatives": [
+        "Ablehnung 10",
+        "Ablehnung Nummer 10",
+        "He angry regrets Nummer 10"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_11",
+      "clip": "ls_rejection_11",
+      "name": "Ablehnung 11 · She turns her sad face (Listening)",
+      "category": "gesten",
+      "duration": 10.033,
+      "command": "Zeig Ablehnung Nummer 11",
+      "alternatives": [
+        "Ablehnung 11",
+        "Ablehnung Nummer 11",
+        "She turns her sad face (Listening) Nummer 11"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_12",
+      "clip": "ls_rejection_12",
+      "name": "Ablehnung 12 · She turns her sad face (Talking)",
+      "category": "gesten",
+      "duration": 10.033,
+      "command": "Zeig Ablehnung Nummer 12",
+      "alternatives": [
+        "Ablehnung 12",
+        "Ablehnung Nummer 12",
+        "She turns her sad face (Talking) Nummer 12"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_13",
+      "clip": "ls_rejection_13",
+      "name": "Ablehnung 13 · He angry watches her go",
+      "category": "gesten",
+      "duration": 6.367,
+      "command": "Zeig Ablehnung Nummer 13",
+      "alternatives": [
+        "Ablehnung 13",
+        "Ablehnung Nummer 13",
+        "He angry watches her go Nummer 13"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_rejection_14",
+      "clip": "ls_rejection_14",
+      "name": "Ablehnung 14 · She sad gets up and leaves",
+      "category": "gesten",
+      "duration": 6.367,
+      "command": "Zeig Ablehnung Nummer 14",
+      "alternatives": [
+        "Ablehnung 14",
+        "Ablehnung Nummer 14",
+        "She sad gets up and leaves Nummer 14"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_emotions_01",
+      "clip": "ls_emotions_01",
+      "name": "Emotionen 1 · NO NO (LISTEN)",
+      "category": "gesten",
+      "duration": 11.067,
+      "command": "Zeig Emotionen Nummer 1",
+      "alternatives": [
+        "Emotionen 1",
+        "Emotionen Nummer 1",
+        "NO NO (LISTEN) Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_emotions_02",
+      "clip": "ls_emotions_02",
+      "name": "Emotionen 2 · FACE TAP",
+      "category": "gesten",
+      "duration": 10.833,
+      "command": "Zeig Emotionen Nummer 2",
+      "alternatives": [
+        "Emotionen 2",
+        "Emotionen Nummer 2",
+        "FACE TAP Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_emotions_03",
+      "clip": "ls_emotions_03",
+      "name": "Emotionen 3 · SCARED!",
+      "category": "gesten",
+      "duration": 20.167,
+      "command": "Zeig Emotionen Nummer 3",
+      "alternatives": [
+        "Emotionen 3",
+        "Emotionen Nummer 3",
+        "SCARED! Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_emotions_04",
+      "clip": "ls_emotions_04",
+      "name": "Emotionen 4 · NO NO (TALK)",
+      "category": "gesten",
+      "duration": 11.067,
+      "command": "Zeig Emotionen Nummer 4",
+      "alternatives": [
+        "Emotionen 4",
+        "Emotionen Nummer 4",
+        "NO NO (TALK) Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_emotions_05",
+      "clip": "ls_emotions_05",
+      "name": "Emotionen 5 · CUT",
+      "category": "gesten",
+      "duration": 15.633,
+      "command": "Zeig Emotionen Nummer 5",
+      "alternatives": [
+        "Emotionen 5",
+        "Emotionen Nummer 5",
+        "CUT Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_emotions_06",
+      "clip": "ls_emotions_06",
+      "name": "Emotionen 6 · EYE ROLL",
+      "category": "gesten",
+      "duration": 8.267,
+      "command": "Zeig Emotionen Nummer 6",
+      "alternatives": [
+        "Emotionen 6",
+        "Emotionen Nummer 6",
+        "EYE ROLL Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_emotions_07",
+      "clip": "ls_emotions_07",
+      "name": "Emotionen 7 · BANG BANG",
+      "category": "gesten",
+      "duration": 9.8,
+      "command": "Zeig Emotionen Nummer 7",
+      "alternatives": [
+        "Emotionen 7",
+        "Emotionen Nummer 7",
+        "BANG BANG Nummer 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_heart_attack_01",
+      "clip": "ls_heart_attack_01",
+      "name": "Herzinfarkt-Szene 1 · (Victim) He begs for help to his death",
+      "category": "gesten",
+      "duration": 11.867,
+      "command": "Zeig Herzinfarkt-Szene Nummer 1",
+      "alternatives": [
+        "Herzinfarkt-Szene 1",
+        "Herzinfarkt-Szene Nummer 1",
+        "(Victim) He begs for help to his death Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_heart_attack_02",
+      "clip": "ls_heart_attack_02",
+      "name": "Herzinfarkt-Szene 2 · (Villain) He looks down smiling",
+      "category": "gesten",
+      "duration": 3.8,
+      "command": "Zeig Herzinfarkt-Szene Nummer 2",
+      "alternatives": [
+        "Herzinfarkt-Szene 2",
+        "Herzinfarkt-Szene Nummer 2",
+        "(Villain) He looks down smiling Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_heart_attack_03",
+      "clip": "ls_heart_attack_03",
+      "name": "Herzinfarkt-Szene 3 · (Victim) He has a heart attack and falls to the ground",
+      "category": "gesten",
+      "duration": 18.7,
+      "command": "Zeig Herzinfarkt-Szene Nummer 3",
+      "alternatives": [
+        "Herzinfarkt-Szene 3",
+        "Herzinfarkt-Szene Nummer 3",
+        "(Victim) He has a heart attack and falls to the ground Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_heart_attack_04",
+      "clip": "ls_heart_attack_04",
+      "name": "Herzinfarkt-Szene 4 · (Villain) He kneels and mocks the body",
+      "category": "gesten",
+      "duration": 9.933,
+      "command": "Zeig Herzinfarkt-Szene Nummer 4",
+      "alternatives": [
+        "Herzinfarkt-Szene 4",
+        "Herzinfarkt-Szene Nummer 4",
+        "(Villain) He kneels and mocks the body Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_heart_attack_05",
+      "clip": "ls_heart_attack_05",
+      "name": "Herzinfarkt-Szene 5 · (Villain) He coldly watches him fall",
+      "category": "gesten",
+      "duration": 3.8,
+      "command": "Zeig Herzinfarkt-Szene Nummer 5",
+      "alternatives": [
+        "Herzinfarkt-Szene 5",
+        "Herzinfarkt-Szene Nummer 5",
+        "(Villain) He coldly watches him fall Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_forehead_kiss_01",
+      "clip": "ls_forehead_kiss_01",
+      "name": "Stirnkuss 1 · He Hug (Talking)",
+      "category": "gesten",
+      "duration": 5.733,
+      "command": "Zeig Stirnkuss Nummer 1",
+      "alternatives": [
+        "Stirnkuss 1",
+        "Stirnkuss Nummer 1",
+        "He Hug (Talking) Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_forehead_kiss_02",
+      "clip": "ls_forehead_kiss_02",
+      "name": "Stirnkuss 2 · She Hug (Talking)",
+      "category": "gesten",
+      "duration": 5.733,
+      "command": "Zeig Stirnkuss Nummer 2",
+      "alternatives": [
+        "Stirnkuss 2",
+        "Stirnkuss Nummer 2",
+        "She Hug (Talking) Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_forehead_kiss_03",
+      "clip": "ls_forehead_kiss_03",
+      "name": "Stirnkuss 3 · He Hug (Listening)",
+      "category": "gesten",
+      "duration": 5.733,
+      "command": "Zeig Stirnkuss Nummer 3",
+      "alternatives": [
+        "Stirnkuss 3",
+        "Stirnkuss Nummer 3",
+        "He Hug (Listening) Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_forehead_kiss_04",
+      "clip": "ls_forehead_kiss_04",
+      "name": "Stirnkuss 4 · She Hug (Listening)",
+      "category": "gesten",
+      "duration": 5.733,
+      "command": "Zeig Stirnkuss Nummer 4",
+      "alternatives": [
+        "Stirnkuss 4",
+        "Stirnkuss Nummer 4",
+        "She Hug (Listening) Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_forehead_kiss_05",
+      "clip": "ls_forehead_kiss_05",
+      "name": "Stirnkuss 5 · He Hug Kiss",
+      "category": "gesten",
+      "duration": 20.033,
+      "command": "Zeig Stirnkuss Nummer 5",
+      "alternatives": [
+        "Stirnkuss 5",
+        "Stirnkuss Nummer 5",
+        "He Hug Kiss Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_forehead_kiss_06",
+      "clip": "ls_forehead_kiss_06",
+      "name": "Stirnkuss 6 · She Hug Kiss",
+      "category": "gesten",
+      "duration": 20.033,
+      "command": "Zeig Stirnkuss Nummer 6",
+      "alternatives": [
+        "Stirnkuss 6",
+        "Stirnkuss Nummer 6",
+        "She Hug Kiss Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_forehead_kiss_07",
+      "clip": "ls_forehead_kiss_07",
+      "name": "Stirnkuss 7 · He Hug Kiss On The Forehead",
+      "category": "gesten",
+      "duration": 9.533,
+      "command": "Zeig Stirnkuss Nummer 7",
+      "alternatives": [
+        "Stirnkuss 7",
+        "Stirnkuss Nummer 7",
+        "He Hug Kiss On The Forehead Nummer 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_forehead_kiss_08",
+      "clip": "ls_forehead_kiss_08",
+      "name": "Stirnkuss 8 · She Hug Kiss On The Forehead",
+      "category": "gesten",
+      "duration": 9.533,
+      "command": "Zeig Stirnkuss Nummer 8",
+      "alternatives": [
+        "Stirnkuss 8",
+        "Stirnkuss Nummer 8",
+        "She Hug Kiss On The Forehead Nummer 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_look_up_01",
+      "clip": "ls_look_up_01",
+      "name": "Aufblicken 1 · Looking Up (Talk)",
+      "category": "gesten",
+      "duration": 6.533,
+      "command": "Zeig Aufblicken Nummer 1",
+      "alternatives": [
+        "Aufblicken 1",
+        "Aufblicken Nummer 1",
+        "Looking Up (Talk) Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_look_up_02",
+      "clip": "ls_look_up_02",
+      "name": "Aufblicken 2 · Looking Up (Listening)",
+      "category": "gesten",
+      "duration": 6.533,
+      "command": "Zeig Aufblicken Nummer 2",
+      "alternatives": [
+        "Aufblicken 2",
+        "Aufblicken Nummer 2",
+        "Looking Up (Listening) Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_look_up_03",
+      "clip": "ls_look_up_03",
+      "name": "Aufblicken 3 · Look Up",
+      "category": "gesten",
+      "duration": 18.367,
+      "command": "Zeig Aufblicken Nummer 3",
+      "alternatives": [
+        "Aufblicken 3",
+        "Aufblicken Nummer 3",
+        "Look Up Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_looks_01",
+      "clip": "ls_looks_01",
+      "name": "Blicke 1 · Looking For",
+      "category": "gesten",
+      "duration": 10.2,
+      "command": "Zeig Blicke Nummer 1",
+      "alternatives": [
+        "Blicke 1",
+        "Blicke Nummer 1",
+        "Looking For Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_looks_02",
+      "clip": "ls_looks_02",
+      "name": "Blicke 2 · Look Up Sad",
+      "category": "gesten",
+      "duration": 18.267,
+      "command": "Zeig Blicke Nummer 2",
+      "alternatives": [
+        "Blicke 2",
+        "Blicke Nummer 2",
+        "Look Up Sad Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_looks_03",
+      "clip": "ls_looks_03",
+      "name": "Blicke 3 · Look Back And Smile Wickedly",
+      "category": "gesten",
+      "duration": 7.4,
+      "command": "Zeig Blicke Nummer 3",
+      "alternatives": [
+        "Blicke 3",
+        "Blicke Nummer 3",
+        "Look Back And Smile Wickedly Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_looks_04",
+      "clip": "ls_looks_04",
+      "name": "Blicke 4 · Look To The left Sad",
+      "category": "gesten",
+      "duration": 16.767,
+      "command": "Zeig Blicke Nummer 4",
+      "alternatives": [
+        "Blicke 4",
+        "Blicke Nummer 4",
+        "Look To The left Sad Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_looks_05",
+      "clip": "ls_looks_05",
+      "name": "Blicke 5 · Look To The Right And Get Scared",
+      "category": "gesten",
+      "duration": 15.267,
+      "command": "Zeig Blicke Nummer 5",
+      "alternatives": [
+        "Blicke 5",
+        "Blicke Nummer 5",
+        "Look To The Right And Get Scared Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_looks_06",
+      "clip": "ls_looks_06",
+      "name": "Blicke 6 · Look Up (Long Version)",
+      "category": "gesten",
+      "duration": 16.333,
+      "command": "Zeig Blicke Nummer 6",
+      "alternatives": [
+        "Blicke 6",
+        "Blicke Nummer 6",
+        "Look Up (Long Version) Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone2_01",
+      "clip": "ls_phone2_01",
+      "name": "Handy-Szene 2 1 · [EXTRA[ Looking behind Scared",
+      "category": "gesten",
+      "duration": 5.967,
+      "command": "Zeig Handy-Szene 2 Nummer 1",
+      "alternatives": [
+        "Handy-Szene 2 1",
+        "Handy-Szene 2 Nummer 1",
+        "[EXTRA[ Looking behind Scared Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone2_02",
+      "clip": "ls_phone2_02",
+      "name": "Handy-Szene 2 2 · Lying down looking at social media (Talking)",
+      "category": "gesten",
+      "duration": 5.967,
+      "command": "Zeig Handy-Szene 2 Nummer 2",
+      "alternatives": [
+        "Handy-Szene 2 2",
+        "Handy-Szene 2 Nummer 2",
+        "Lying down looking at social media (Talking) Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone2_03",
+      "clip": "ls_phone2_03",
+      "name": "Handy-Szene 2 3 · Lying down looking at social media (Listening)",
+      "category": "gesten",
+      "duration": 5.967,
+      "command": "Zeig Handy-Szene 2 Nummer 3",
+      "alternatives": [
+        "Handy-Szene 2 3",
+        "Handy-Szene 2 Nummer 3",
+        "Lying down looking at social media (Listening) Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone2_04",
+      "clip": "ls_phone2_04",
+      "name": "Handy-Szene 2 4 · Lying in Bed #1 (Listening)",
+      "category": "gesten",
+      "duration": 8.0,
+      "command": "Zeig Handy-Szene 2 Nummer 4",
+      "alternatives": [
+        "Handy-Szene 2 4",
+        "Handy-Szene 2 Nummer 4",
+        "Lying in Bed #1 (Listening) Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone2_05",
+      "clip": "ls_phone2_05",
+      "name": "Handy-Szene 2 5 · Looking nails with phone (Talking)",
+      "category": "gesten",
+      "duration": 8.0,
+      "command": "Zeig Handy-Szene 2 Nummer 5",
+      "alternatives": [
+        "Handy-Szene 2 5",
+        "Handy-Szene 2 Nummer 5",
+        "Looking nails with phone (Talking) Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone2_06",
+      "clip": "ls_phone2_06",
+      "name": "Handy-Szene 2 6 · Lying in Bed #1 (Talking)",
+      "category": "gesten",
+      "duration": 8.0,
+      "command": "Zeig Handy-Szene 2 Nummer 6",
+      "alternatives": [
+        "Handy-Szene 2 6",
+        "Handy-Szene 2 Nummer 6",
+        "Lying in Bed #1 (Talking) Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone2_07",
+      "clip": "ls_phone2_07",
+      "name": "Handy-Szene 2 7 · Bored in bed (Listening)",
+      "category": "gesten",
+      "duration": 6.867,
+      "command": "Zeig Handy-Szene 2 Nummer 7",
+      "alternatives": [
+        "Handy-Szene 2 7",
+        "Handy-Szene 2 Nummer 7",
+        "Bored in bed (Listening) Nummer 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone2_08",
+      "clip": "ls_phone2_08",
+      "name": "Handy-Szene 2 8 · Turns off and Look",
+      "category": "gesten",
+      "duration": 5.367,
+      "command": "Zeig Handy-Szene 2 Nummer 8",
+      "alternatives": [
+        "Handy-Szene 2 8",
+        "Handy-Szene 2 Nummer 8",
+        "Turns off and Look Nummer 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone2_09",
+      "clip": "ls_phone2_09",
+      "name": "Handy-Szene 2 9 · Looking nails with phone (Listening)",
+      "category": "gesten",
+      "duration": 8.0,
+      "command": "Zeig Handy-Szene 2 Nummer 9",
+      "alternatives": [
+        "Handy-Szene 2 9",
+        "Handy-Szene 2 Nummer 9",
+        "Looking nails with phone (Listening) Nummer 9"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone2_10",
+      "clip": "ls_phone2_10",
+      "name": "Handy-Szene 2 10 · Bored in bed (Talking)",
+      "category": "gesten",
+      "duration": 6.867,
+      "command": "Zeig Handy-Szene 2 Nummer 10",
+      "alternatives": [
+        "Handy-Szene 2 10",
+        "Handy-Szene 2 Nummer 10",
+        "Bored in bed (Talking) Nummer 10"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_date_wink",
+      "clip": "ls_date_wink",
+      "name": "Zwinkern",
+      "category": "gesten",
+      "duration": 7.533,
+      "command": "Zwinker mir zu",
+      "alternatives": [
+        "Zwinkern",
+        "Wink",
+        "Zwinkern mit mir"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_date_mirror",
+      "clip": "ls_date_mirror",
+      "name": "Im Spiegel prüfen",
+      "category": "bad",
+      "duration": 17.133,
+      "command": "Prüf dich im Spiegel",
+      "alternatives": [
+        "Im Spiegel prüfen",
+        "Spiegelcheck",
+        "Assessing Yourself In The Mirror"
+      ],
+      "private": false,
+      "scene": "bathroom",
+      "effect": "care"
+    },
+    {
+      "id": "bad_bathtub_phone",
+      "clip": "ls_date_bathtub_text",
+      "name": "In der Wanne telefonieren",
+      "category": "bad",
+      "duration": 11.233,
+      "command": "Telefonier in der Badewanne",
+      "alternatives": [
+        "In der Wanne telefonieren",
+        "Badewannen-Selfie",
+        "Texting in the bathtub"
+      ],
+      "private": false,
+      "scene": "bathroom",
+      "effect": "bath"
+    },
+    {
+      "id": "bad_bathtub_relax",
+      "clip": "ls_date_bathtub_listen",
+      "name": "In der Wanne entspannen",
+      "category": "bad",
+      "duration": 5.367,
+      "command": "Entspann in der Badewanne",
+      "alternatives": [
+        "In der Wanne entspannen",
+        "Badewanne genießen",
+        "In the Bathtub Listening"
+      ],
+      "private": false,
+      "scene": "bathroom",
+      "effect": "bath"
+    },
+    {
+      "id": "bad_shaving",
+      "clip": "ls_date_shaving",
+      "name": "Ausführliches Rasieren",
+      "category": "bad",
+      "duration": 30.067,
+      "command": "Rasier dich gründlich",
+      "alternatives": [
+        "Ausführliches Rasieren",
+        "Shaving",
+        "Gründliche Rasur"
+      ],
+      "private": false,
+      "scene": "bathroom",
+      "effect": "shave"
+    },
+    {
+      "id": "bad_leg_waxing",
+      "clip": "ls_date_leg_waxing",
+      "name": "Beine waxen",
+      "category": "bad",
+      "duration": 10.333,
+      "command": "Wachs dir die Beine",
+      "alternatives": [
+        "Beine waxen",
+        "Leg Waxing",
+        "Beinwachs"
+      ],
+      "private": false,
+      "scene": "bathroom",
+      "effect": "care"
+    },
+    {
+      "id": "bad_choosing_clothes",
+      "clip": "ls_date_choosing_clothes",
+      "name": "Kleidung aussuchen",
+      "category": "bad",
+      "duration": 14.133,
+      "command": "Such dir Kleidung aus",
+      "alternatives": [
+        "Kleidung aussuchen",
+        "Outfit wählen",
+        "Choosing Clothes"
+      ],
+      "private": false,
+      "scene": "bathroom",
+      "effect": "care"
+    },
+    {
+      "id": "ls_random_01",
+      "clip": "ls_random_01",
+      "name": "Spontane Szene 1 · Looking at the phone sitting (Sad)",
+      "category": "gesten",
+      "duration": 4.633,
+      "command": "Zeig Spontane Szene Nummer 1",
+      "alternatives": [
+        "Spontane Szene 1",
+        "Spontane Szene Nummer 1",
+        "Looking at the phone sitting (Sad) Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_random_02",
+      "clip": "ls_random_02",
+      "name": "Spontane Szene 2 · Intimidation",
+      "category": "gesten",
+      "duration": 10.133,
+      "command": "Zeig Spontane Szene Nummer 2",
+      "alternatives": [
+        "Spontane Szene 2",
+        "Spontane Szene Nummer 2",
+        "Intimidation Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_random_03",
+      "clip": "ls_random_03",
+      "name": "Spontane Szene 3 · Sadness put hands on head",
+      "category": "gesten",
+      "duration": 12.967,
+      "command": "Zeig Spontane Szene Nummer 3",
+      "alternatives": [
+        "Spontane Szene 3",
+        "Spontane Szene Nummer 3",
+        "Sadness put hands on head Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_random_04",
+      "clip": "ls_random_04",
+      "name": "Spontane Szene 4 · Look Behind",
+      "category": "gesten",
+      "duration": 14.033,
+      "command": "Zeig Spontane Szene Nummer 4",
+      "alternatives": [
+        "Spontane Szene 4",
+        "Spontane Szene Nummer 4",
+        "Look Behind Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_random_05",
+      "clip": "ls_random_05",
+      "name": "Spontane Szene 5 · Deny and call",
+      "category": "gesten",
+      "duration": 9.733,
+      "command": "Zeig Spontane Szene Nummer 5",
+      "alternatives": [
+        "Spontane Szene 5",
+        "Spontane Szene Nummer 5",
+        "Deny and call Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_random_06",
+      "clip": "ls_random_06",
+      "name": "Spontane Szene 6 · Scared",
+      "category": "gesten",
+      "duration": 12.067,
+      "command": "Zeig Spontane Szene Nummer 6",
+      "alternatives": [
+        "Spontane Szene 6",
+        "Spontane Szene Nummer 6",
+        "Scared Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_seductive_01",
+      "clip": "ls_seductive_01",
+      "name": "Verführerische Pose 1 · Seductive Man On Sofa (Listening)",
+      "category": "gesten",
+      "duration": 5.433,
+      "command": "Zeig Verführerische Pose Nummer 1",
+      "alternatives": [
+        "Verführerische Pose 1",
+        "Verführerische Pose Nummer 1",
+        "Seductive Man On Sofa (Listening) Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_seductive_02",
+      "clip": "ls_seductive_02",
+      "name": "Verführerische Pose 2 · [EXTRA] Sexy Animation",
+      "category": "gesten",
+      "duration": 35.533,
+      "command": "Zeig Verführerische Pose Nummer 2",
+      "alternatives": [
+        "Verführerische Pose 2",
+        "Verführerische Pose Nummer 2",
+        "[EXTRA] Sexy Animation Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_seductive_03",
+      "clip": "ls_seductive_03",
+      "name": "Verführerische Pose 3 · Man Shows Off 1",
+      "category": "gesten",
+      "duration": 8.667,
+      "command": "Zeig Verführerische Pose Nummer 3",
+      "alternatives": [
+        "Verführerische Pose 3",
+        "Verführerische Pose Nummer 3",
+        "Man Shows Off 1 Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_seductive_04",
+      "clip": "ls_seductive_04",
+      "name": "Verführerische Pose 4 · Man Showing off Leaning on Counter (Talking)",
+      "category": "gesten",
+      "duration": 5.1,
+      "command": "Zeig Verführerische Pose Nummer 4",
+      "alternatives": [
+        "Verführerische Pose 4",
+        "Verführerische Pose Nummer 4",
+        "Man Showing off Leaning on Counter (Talking) Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_seductive_05",
+      "clip": "ls_seductive_05",
+      "name": "Verführerische Pose 5 · Man Shows Off 2",
+      "category": "gesten",
+      "duration": 10.033,
+      "command": "Zeig Verführerische Pose Nummer 5",
+      "alternatives": [
+        "Verführerische Pose 5",
+        "Verführerische Pose Nummer 5",
+        "Man Shows Off 2 Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_seductive_06",
+      "clip": "ls_seductive_06",
+      "name": "Verführerische Pose 6 · Seductive Man Sitting on Countertop (Talking)",
+      "category": "gesten",
+      "duration": 6.2,
+      "command": "Zeig Verführerische Pose Nummer 6",
+      "alternatives": [
+        "Verführerische Pose 6",
+        "Verführerische Pose Nummer 6",
+        "Seductive Man Sitting on Countertop (Talking) Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_seductive_07",
+      "clip": "ls_seductive_07",
+      "name": "Verführerische Pose 7 · Man Showing off Leaning on Counter (Listening)",
+      "category": "gesten",
+      "duration": 5.1,
+      "command": "Zeig Verführerische Pose Nummer 7",
+      "alternatives": [
+        "Verführerische Pose 7",
+        "Verführerische Pose Nummer 7",
+        "Man Showing off Leaning on Counter (Listening) Nummer 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_seductive_08",
+      "clip": "ls_seductive_08",
+      "name": "Verführerische Pose 8 · Seductive Man Runs His Hand Over His Body (Talking)",
+      "category": "gesten",
+      "duration": 15.467,
+      "command": "Zeig Verführerische Pose Nummer 8",
+      "alternatives": [
+        "Verführerische Pose 8",
+        "Verführerische Pose Nummer 8",
+        "Seductive Man Runs His Hand Over His Body (Talking) Nummer 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_seductive_09",
+      "clip": "ls_seductive_09",
+      "name": "Verführerische Pose 9 · Seductive Man Sitting on Countertop (Listening)",
+      "category": "gesten",
+      "duration": 6.2,
+      "command": "Zeig Verführerische Pose Nummer 9",
+      "alternatives": [
+        "Verführerische Pose 9",
+        "Verführerische Pose Nummer 9",
+        "Seductive Man Sitting on Countertop (Listening) Nummer 9"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_seductive_10",
+      "clip": "ls_seductive_10",
+      "name": "Verführerische Pose 10 · Seductive Man On Sofa (Talking)",
+      "category": "gesten",
+      "duration": 5.433,
+      "command": "Zeig Verführerische Pose Nummer 10",
+      "alternatives": [
+        "Verführerische Pose 10",
+        "Verführerische Pose Nummer 10",
+        "Seductive Man On Sofa (Talking) Nummer 10"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_seductive_11",
+      "clip": "ls_seductive_11",
+      "name": "Verführerische Pose 11 · Seductive Man Runs His Hand Over His Body (Listening)",
+      "category": "gesten",
+      "duration": 15.467,
+      "command": "Zeig Verführerische Pose Nummer 11",
+      "alternatives": [
+        "Verführerische Pose 11",
+        "Verführerische Pose Nummer 11",
+        "Seductive Man Runs His Hand Over His Body (Listening) Nummer 11"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_chair_01",
+      "clip": "ls_sit_chair_01",
+      "name": "Stuhlsitz 1 · SAD [TALK]",
+      "category": "sitzen",
+      "duration": 8.0,
+      "command": "Zeig Stuhlsitz Nummer 1",
+      "alternatives": [
+        "Stuhlsitz 1",
+        "Stuhlsitz Nummer 1",
+        "SAD [TALK] Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_chair_02",
+      "clip": "ls_sit_chair_02",
+      "name": "Stuhlsitz 2 · NORMAL 3 [LISTEN]",
+      "category": "sitzen",
+      "duration": 7.967,
+      "command": "Zeig Stuhlsitz Nummer 2",
+      "alternatives": [
+        "Stuhlsitz 2",
+        "Stuhlsitz Nummer 2",
+        "NORMAL 3 [LISTEN] Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_chair_03",
+      "clip": "ls_sit_chair_03",
+      "name": "Stuhlsitz 3 · BAD BOY [TALK]",
+      "category": "sitzen",
+      "duration": 8.533,
+      "command": "Zeig Stuhlsitz Nummer 3",
+      "alternatives": [
+        "Stuhlsitz 3",
+        "Stuhlsitz Nummer 3",
+        "BAD BOY [TALK] Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_chair_04",
+      "clip": "ls_sit_chair_04",
+      "name": "Stuhlsitz 4 · NORMAL 1 [TALK]",
+      "category": "sitzen",
+      "duration": 8.0,
+      "command": "Zeig Stuhlsitz Nummer 4",
+      "alternatives": [
+        "Stuhlsitz 4",
+        "Stuhlsitz Nummer 4",
+        "NORMAL 1 [TALK] Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_chair_05",
+      "clip": "ls_sit_chair_05",
+      "name": "Stuhlsitz 5 · BAD BOY [LISTEN]",
+      "category": "sitzen",
+      "duration": 8.533,
+      "command": "Zeig Stuhlsitz Nummer 5",
+      "alternatives": [
+        "Stuhlsitz 5",
+        "Stuhlsitz Nummer 5",
+        "BAD BOY [LISTEN] Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_chair_06",
+      "clip": "ls_sit_chair_06",
+      "name": "Stuhlsitz 6 · NORMAL 2 [TALK]",
+      "category": "sitzen",
+      "duration": 6.967,
+      "command": "Zeig Stuhlsitz Nummer 6",
+      "alternatives": [
+        "Stuhlsitz 6",
+        "Stuhlsitz Nummer 6",
+        "NORMAL 2 [TALK] Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_chair_07",
+      "clip": "ls_sit_chair_07",
+      "name": "Stuhlsitz 7 · NORMAL 1 [LISTEN]",
+      "category": "sitzen",
+      "duration": 8.0,
+      "command": "Zeig Stuhlsitz Nummer 7",
+      "alternatives": [
+        "Stuhlsitz 7",
+        "Stuhlsitz Nummer 7",
+        "NORMAL 1 [LISTEN] Nummer 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_chair_08",
+      "clip": "ls_sit_chair_08",
+      "name": "Stuhlsitz 8 · NORMAL 3 [TALK]",
+      "category": "sitzen",
+      "duration": 7.967,
+      "command": "Zeig Stuhlsitz Nummer 8",
+      "alternatives": [
+        "Stuhlsitz 8",
+        "Stuhlsitz Nummer 8",
+        "NORMAL 3 [TALK] Nummer 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_chair_09",
+      "clip": "ls_sit_chair_09",
+      "name": "Stuhlsitz 9 · NORMAL 2 [LISTEN]",
+      "category": "sitzen",
+      "duration": 6.967,
+      "command": "Zeig Stuhlsitz Nummer 9",
+      "alternatives": [
+        "Stuhlsitz 9",
+        "Stuhlsitz Nummer 9",
+        "NORMAL 2 [LISTEN] Nummer 9"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_chair_10",
+      "clip": "ls_sit_chair_10",
+      "name": "Stuhlsitz 10 · SAD [LISTEN]",
+      "category": "sitzen",
+      "duration": 8.0,
+      "command": "Zeig Stuhlsitz Nummer 10",
+      "alternatives": [
+        "Stuhlsitz 10",
+        "Stuhlsitz Nummer 10",
+        "SAD [LISTEN] Nummer 10"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_floor_01",
+      "clip": "ls_sit_floor_01",
+      "name": "Bodensitz 1 · TALK 1 (Sad)",
+      "category": "sitzen",
+      "duration": 8.567,
+      "command": "Zeig Bodensitz Nummer 1",
+      "alternatives": [
+        "Bodensitz 1",
+        "Bodensitz Nummer 1",
+        "TALK 1 (Sad) Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_floor_02",
+      "clip": "ls_sit_floor_02",
+      "name": "Bodensitz 2 · LISTEN 1 (Sad)",
+      "category": "sitzen",
+      "duration": 8.567,
+      "command": "Zeig Bodensitz Nummer 2",
+      "alternatives": [
+        "Bodensitz 2",
+        "Bodensitz Nummer 2",
+        "LISTEN 1 (Sad) Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_floor_03",
+      "clip": "ls_sit_floor_03",
+      "name": "Bodensitz 3 · TALK 2 (Normal)",
+      "category": "sitzen",
+      "duration": 8.333,
+      "command": "Zeig Bodensitz Nummer 3",
+      "alternatives": [
+        "Bodensitz 3",
+        "Bodensitz Nummer 3",
+        "TALK 2 (Normal) Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_floor_04",
+      "clip": "ls_sit_floor_04",
+      "name": "Bodensitz 4 · LISTEN 2 (Normal)",
+      "category": "sitzen",
+      "duration": 8.333,
+      "command": "Zeig Bodensitz Nummer 4",
+      "alternatives": [
+        "Bodensitz 4",
+        "Bodensitz Nummer 4",
+        "LISTEN 2 (Normal) Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_floor_05",
+      "clip": "ls_sit_floor_05",
+      "name": "Bodensitz 5 · TALK 3 (Crossed Legs)",
+      "category": "sitzen",
+      "duration": 6.367,
+      "command": "Zeig Bodensitz Nummer 5",
+      "alternatives": [
+        "Bodensitz 5",
+        "Bodensitz Nummer 5",
+        "TALK 3 (Crossed Legs) Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_floor_06",
+      "clip": "ls_sit_floor_06",
+      "name": "Bodensitz 6 · LISTEN 3 (Crossed Legs)",
+      "category": "sitzen",
+      "duration": 6.367,
+      "command": "Zeig Bodensitz Nummer 6",
+      "alternatives": [
+        "Bodensitz 6",
+        "Bodensitz Nummer 6",
+        "LISTEN 3 (Crossed Legs) Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_floor_07",
+      "clip": "ls_sit_floor_07",
+      "name": "Bodensitz 7 · TALK 4 (Kneeling)",
+      "category": "sitzen",
+      "duration": 6.667,
+      "command": "Zeig Bodensitz Nummer 7",
+      "alternatives": [
+        "Bodensitz 7",
+        "Bodensitz Nummer 7",
+        "TALK 4 (Kneeling) Nummer 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_sit_floor_08",
+      "clip": "ls_sit_floor_08",
+      "name": "Bodensitz 8 · LISTEN 4 (Kneeling)",
+      "category": "sitzen",
+      "duration": 6.667,
+      "command": "Zeig Bodensitz Nummer 8",
+      "alternatives": [
+        "Bodensitz 8",
+        "Bodensitz Nummer 8",
+        "LISTEN 4 (Kneeling) Nummer 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_talk2_01",
+      "clip": "ls_talk2_01",
+      "name": "Gesprächspack 2 1 · Scared Listen",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Gesprächspack 2 Nummer 1",
+      "alternatives": [
+        "Gesprächspack 2 1",
+        "Gesprächspack 2 Nummer 1",
+        "Scared Listen Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_talk2_02",
+      "clip": "ls_talk2_02",
+      "name": "Gesprächspack 2 2 · Normal Talk",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Gesprächspack 2 Nummer 2",
+      "alternatives": [
+        "Gesprächspack 2 2",
+        "Gesprächspack 2 Nummer 2",
+        "Normal Talk Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_talk2_03",
+      "clip": "ls_talk2_03",
+      "name": "Gesprächspack 2 3 · Happy Talk",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Gesprächspack 2 Nummer 3",
+      "alternatives": [
+        "Gesprächspack 2 3",
+        "Gesprächspack 2 Nummer 3",
+        "Happy Talk Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_talk2_04",
+      "clip": "ls_talk2_04",
+      "name": "Gesprächspack 2 4 · Normal Listen",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Gesprächspack 2 Nummer 4",
+      "alternatives": [
+        "Gesprächspack 2 4",
+        "Gesprächspack 2 Nummer 4",
+        "Normal Listen Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_talk2_05",
+      "clip": "ls_talk2_05",
+      "name": "Gesprächspack 2 5 · Angry Talk",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Gesprächspack 2 Nummer 5",
+      "alternatives": [
+        "Gesprächspack 2 5",
+        "Gesprächspack 2 Nummer 5",
+        "Angry Talk Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_talk2_06",
+      "clip": "ls_talk2_06",
+      "name": "Gesprächspack 2 6 · Happy Listen",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Gesprächspack 2 Nummer 6",
+      "alternatives": [
+        "Gesprächspack 2 6",
+        "Gesprächspack 2 Nummer 6",
+        "Happy Listen Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_talk2_07",
+      "clip": "ls_talk2_07",
+      "name": "Gesprächspack 2 7 · Sad Talk",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Gesprächspack 2 Nummer 7",
+      "alternatives": [
+        "Gesprächspack 2 7",
+        "Gesprächspack 2 Nummer 7",
+        "Sad Talk Nummer 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_talk2_08",
+      "clip": "ls_talk2_08",
+      "name": "Gesprächspack 2 8 · Angry Listen",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Gesprächspack 2 Nummer 8",
+      "alternatives": [
+        "Gesprächspack 2 8",
+        "Gesprächspack 2 Nummer 8",
+        "Angry Listen Nummer 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_talk2_09",
+      "clip": "ls_talk2_09",
+      "name": "Gesprächspack 2 9 · Scared Talk",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Gesprächspack 2 Nummer 9",
+      "alternatives": [
+        "Gesprächspack 2 9",
+        "Gesprächspack 2 Nummer 9",
+        "Scared Talk Nummer 9"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_talk2_10",
+      "clip": "ls_talk2_10",
+      "name": "Gesprächspack 2 10 · Sad Listen",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Gesprächspack 2 Nummer 10",
+      "alternatives": [
+        "Gesprächspack 2 10",
+        "Gesprächspack 2 Nummer 10",
+        "Gesprächspack 2 Sad Listen 10"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone_talk1_01",
+      "clip": "ls_phone_talk1_01",
+      "name": "Telefonat 1 1 · Chatting (Listening)",
+      "category": "gesten",
+      "duration": 6.0,
+      "command": "Zeig Telefonat 1 Nummer 1",
+      "alternatives": [
+        "Telefonat 1 1",
+        "Telefonat 1 Nummer 1",
+        "Chatting (Listening) Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone_talk1_02",
+      "clip": "ls_phone_talk1_02",
+      "name": "Telefonat 1 2 · Chatting (Talking)",
+      "category": "gesten",
+      "duration": 6.0,
+      "command": "Zeig Telefonat 1 Nummer 2",
+      "alternatives": [
+        "Telefonat 1 2",
+        "Telefonat 1 Nummer 2",
+        "Chatting (Talking) Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone_talk1_03",
+      "clip": "ls_phone_talk1_03",
+      "name": "Telefonat 1 3 · Close Call",
+      "category": "gesten",
+      "duration": 5.0,
+      "command": "Zeig Telefonat 1 Nummer 3",
+      "alternatives": [
+        "Telefonat 1 3",
+        "Telefonat 1 Nummer 3",
+        "Close Call Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone_talk1_04",
+      "clip": "ls_phone_talk1_04",
+      "name": "Telefonat 1 4 · Happy #1 (Listening)",
+      "category": "gesten",
+      "duration": 6.0,
+      "command": "Zeig Telefonat 1 Nummer 4",
+      "alternatives": [
+        "Telefonat 1 4",
+        "Telefonat 1 Nummer 4",
+        "Happy #1 (Listening) Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone_talk1_05",
+      "clip": "ls_phone_talk1_05",
+      "name": "Telefonat 1 5 · Reaction - Laughing",
+      "category": "gesten",
+      "duration": 7.2,
+      "command": "Zeig Telefonat 1 Nummer 5",
+      "alternatives": [
+        "Telefonat 1 5",
+        "Telefonat 1 Nummer 5",
+        "Reaction - Laughing Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone_talk1_06",
+      "clip": "ls_phone_talk1_06",
+      "name": "Telefonat 1 6 · Happy #1 (Talking)",
+      "category": "gesten",
+      "duration": 6.0,
+      "command": "Zeig Telefonat 1 Nummer 6",
+      "alternatives": [
+        "Telefonat 1 6",
+        "Telefonat 1 Nummer 6",
+        "Happy #1 (Talking) Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone_talk1_07",
+      "clip": "ls_phone_talk1_07",
+      "name": "Telefonat 1 7 · Gossiping",
+      "category": "gesten",
+      "duration": 10.167,
+      "command": "Zeig Telefonat 1 Nummer 7",
+      "alternatives": [
+        "Telefonat 1 7",
+        "Telefonat 1 Nummer 7",
+        "Gossiping Nummer 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone_talk1_08",
+      "clip": "ls_phone_talk1_08",
+      "name": "Telefonat 1 8 · Naughty (Talking)",
+      "category": "gesten",
+      "duration": 5.0,
+      "command": "Zeig Telefonat 1 Nummer 8",
+      "alternatives": [
+        "Telefonat 1 8",
+        "Telefonat 1 Nummer 8",
+        "Naughty (Talking) Nummer 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone_talk1_09",
+      "clip": "ls_phone_talk1_09",
+      "name": "Telefonat 1 9 · Happy #2 (Talking)",
+      "category": "gesten",
+      "duration": 6.0,
+      "command": "Zeig Telefonat 1 Nummer 9",
+      "alternatives": [
+        "Telefonat 1 9",
+        "Telefonat 1 Nummer 9",
+        "Happy #2 (Talking) Nummer 9"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone_talk1_10",
+      "clip": "ls_phone_talk1_10",
+      "name": "Telefonat 1 10 · Happy #2 (Listening)",
+      "category": "gesten",
+      "duration": 6.0,
+      "command": "Zeig Telefonat 1 Nummer 10",
+      "alternatives": [
+        "Telefonat 1 10",
+        "Telefonat 1 Nummer 10",
+        "Happy #2 (Listening) Nummer 10"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone_talk1_11",
+      "clip": "ls_phone_talk1_11",
+      "name": "Telefonat 1 11 · Naughty (Listening)",
+      "category": "gesten",
+      "duration": 5.0,
+      "command": "Zeig Telefonat 1 Nummer 11",
+      "alternatives": [
+        "Telefonat 1 11",
+        "Telefonat 1 Nummer 11",
+        "Naughty (Listening) Nummer 11"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_phone_talk1_12",
+      "clip": "ls_phone_talk1_12",
+      "name": "Telefonat 1 12 · Look Left With Telephone",
+      "category": "gesten",
+      "duration": 11.433,
+      "command": "Zeig Telefonat 1 Nummer 12",
+      "alternatives": [
+        "Telefonat 1 12",
+        "Telefonat 1 Nummer 12",
+        "Look Left With Telephone Nummer 12"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_unwanted_hug_01",
+      "clip": "ls_unwanted_hug_01",
+      "name": "Unerwünschte Umarmung 1 · He approaches and hugs her.",
+      "category": "gesten",
+      "duration": 10.2,
+      "command": "Zeig Unerwünschte Umarmung Nummer 1",
+      "alternatives": [
+        "Unerwünschte Umarmung 1",
+        "Unerwünschte Umarmung Nummer 1",
+        "He approaches and hugs her. Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_unwanted_hug_02",
+      "clip": "ls_unwanted_hug_02",
+      "name": "Unerwünschte Umarmung 2 · She is surprised by the hug.",
+      "category": "gesten",
+      "duration": 10.2,
+      "command": "Zeig Unerwünschte Umarmung Nummer 2",
+      "alternatives": [
+        "Unerwünschte Umarmung 2",
+        "Unerwünschte Umarmung Nummer 2",
+        "She is surprised by the hug. Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_unwanted_hug_03",
+      "clip": "ls_unwanted_hug_03",
+      "name": "Unerwünschte Umarmung 3 · He Unwanted (Speaking)",
+      "category": "gesten",
+      "duration": 9.2,
+      "command": "Zeig Unerwünschte Umarmung Nummer 3",
+      "alternatives": [
+        "Unerwünschte Umarmung 3",
+        "Unerwünschte Umarmung Nummer 3",
+        "He Unwanted (Speaking) Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_unwanted_hug_04",
+      "clip": "ls_unwanted_hug_04",
+      "name": "Unerwünschte Umarmung 4 · He Unwanted (Listening)",
+      "category": "gesten",
+      "duration": 9.2,
+      "command": "Zeig Unerwünschte Umarmung Nummer 4",
+      "alternatives": [
+        "Unerwünschte Umarmung 4",
+        "Unerwünschte Umarmung Nummer 4",
+        "He Unwanted (Listening) Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_unwanted_hug_05",
+      "clip": "ls_unwanted_hug_05",
+      "name": "Unerwünschte Umarmung 5 · She Clumsy (Talking)",
+      "category": "gesten",
+      "duration": 9.2,
+      "command": "Zeig Unerwünschte Umarmung Nummer 5",
+      "alternatives": [
+        "Unerwünschte Umarmung 5",
+        "Unerwünschte Umarmung Nummer 5",
+        "She Clumsy (Talking) Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_unwanted_hug_06",
+      "clip": "ls_unwanted_hug_06",
+      "name": "Unerwünschte Umarmung 6 · She Clumsy (Listening)",
+      "category": "gesten",
+      "duration": 9.2,
+      "command": "Zeig Unerwünschte Umarmung Nummer 6",
+      "alternatives": [
+        "Unerwünschte Umarmung 6",
+        "Unerwünschte Umarmung Nummer 6",
+        "She Clumsy (Listening) Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_waking_up_01",
+      "clip": "ls_waking_up_01",
+      "name": "Aufwachen 1 · He is sleeping",
+      "category": "gesten",
+      "duration": 6.067,
+      "command": "Zeig Aufwachen Nummer 1",
+      "alternatives": [
+        "Aufwachen 1",
+        "Aufwachen Nummer 1",
+        "He is sleeping Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_waking_up_02",
+      "clip": "ls_waking_up_02",
+      "name": "Aufwachen 2 · She approaches and wakes up",
+      "category": "gesten",
+      "duration": 13.567,
+      "command": "Zeig Aufwachen Nummer 2",
+      "alternatives": [
+        "Aufwachen 2",
+        "Aufwachen Nummer 2",
+        "She approaches and wakes up Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_waking_up_03",
+      "clip": "ls_waking_up_03",
+      "name": "Aufwachen 3 · He is awake",
+      "category": "gesten",
+      "duration": 13.567,
+      "command": "Zeig Aufwachen Nummer 3",
+      "alternatives": [
+        "Aufwachen 3",
+        "Aufwachen Nummer 3",
+        "He is awake Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_waking_up_04",
+      "clip": "ls_waking_up_04",
+      "name": "Aufwachen 4 · She talking",
+      "category": "gesten",
+      "duration": 8.467,
+      "command": "Zeig Aufwachen Nummer 4",
+      "alternatives": [
+        "Aufwachen 4",
+        "Aufwachen Nummer 4",
+        "She talking Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_waking_up_05",
+      "clip": "ls_waking_up_05",
+      "name": "Aufwachen 5 · She listening",
+      "category": "gesten",
+      "duration": 8.467,
+      "command": "Zeig Aufwachen Nummer 5",
+      "alternatives": [
+        "Aufwachen 5",
+        "Aufwachen Nummer 5",
+        "She listening Nummer 5"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_waking_up_06",
+      "clip": "ls_waking_up_06",
+      "name": "Aufwachen 6 · He talking",
+      "category": "gesten",
+      "duration": 8.467,
+      "command": "Zeig Aufwachen Nummer 6",
+      "alternatives": [
+        "Aufwachen 6",
+        "Aufwachen Nummer 6",
+        "He talking Nummer 6"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_waking_up_07",
+      "clip": "ls_waking_up_07",
+      "name": "Aufwachen 7 · He listening",
+      "category": "gesten",
+      "duration": 8.467,
+      "command": "Zeig Aufwachen Nummer 7",
+      "alternatives": [
+        "Aufwachen 7",
+        "Aufwachen Nummer 7",
+        "He listening Nummer 7"
+      ],
+      "private": false
+    },
+    {
+      "id": "ls_walk_suspicious_01",
+      "clip": "ls_walk_suspicious_01",
+      "name": "Misstrauisch gehen 1 · He/She walks normally and realizes he/she is being followed.",
+      "category": "gesten",
+      "duration": 27.333,
+      "command": "Zeig Misstrauisch gehen Nummer 1",
+      "alternatives": [
+        "Misstrauisch gehen 1",
+        "Misstrauisch gehen Nummer 1",
+        "He/She walks normally and realizes he/she is being followed. Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "utopya_walktalk_10",
+      "clip": "utopya_walktalk_10",
+      "name": "Utopya Walk and Talk 10",
+      "category": "gesten",
+      "duration": 6.033,
+      "command": "Zeig Utopya Walk and Talk Nummer 10",
+      "alternatives": [
+        "Utopya Walk and Talk 10",
+        "Walk and Talk Nummer 10",
+        "Utopya Nummer 10"
+      ],
+      "private": false
+    },
+    {
+      "id": "utopya_walktalk_08",
+      "clip": "utopya_walktalk_08",
+      "name": "Utopya Walk and Talk 8",
+      "category": "gesten",
+      "duration": 6.033,
+      "command": "Zeig Utopya Walk and Talk Nummer 8",
+      "alternatives": [
+        "Utopya Walk and Talk 8",
+        "Walk and Talk Nummer 8",
+        "Utopya Nummer 8"
+      ],
+      "private": false
+    },
+    {
+      "id": "utopya_walktalk_09",
+      "clip": "utopya_walktalk_09",
+      "name": "Utopya Walk and Talk 9",
+      "category": "gesten",
+      "duration": 6.033,
+      "command": "Zeig Utopya Walk and Talk Nummer 9",
+      "alternatives": [
+        "Utopya Walk and Talk 9",
+        "Walk and Talk Nummer 9",
+        "Utopya Nummer 9"
+      ],
+      "private": false
+    },
+    {
+      "id": "utopya_walktalk_01",
+      "clip": "utopya_walktalk_01",
+      "name": "Utopya Walk and Talk 1",
+      "category": "gesten",
+      "duration": 6.033,
+      "command": "Zeig Utopya Walk and Talk Nummer 1",
+      "alternatives": [
+        "Utopya Walk and Talk 1",
+        "Walk and Talk Nummer 1",
+        "Utopya Nummer 1"
+      ],
+      "private": false
+    },
+    {
+      "id": "utopya_walktalk_02",
+      "clip": "utopya_walktalk_02",
+      "name": "Utopya Walk and Talk 2",
+      "category": "gesten",
+      "duration": 6.033,
+      "command": "Zeig Utopya Walk and Talk Nummer 2",
+      "alternatives": [
+        "Utopya Walk and Talk 2",
+        "Walk and Talk Nummer 2",
+        "Utopya Nummer 2"
+      ],
+      "private": false
+    },
+    {
+      "id": "utopya_walktalk_03",
+      "clip": "utopya_walktalk_03",
+      "name": "Utopya Walk and Talk 3",
+      "category": "gesten",
+      "duration": 6.033,
+      "command": "Zeig Utopya Walk and Talk Nummer 3",
+      "alternatives": [
+        "Utopya Walk and Talk 3",
+        "Walk and Talk Nummer 3",
+        "Utopya Nummer 3"
+      ],
+      "private": false
+    },
+    {
+      "id": "utopya_walktalk_04",
+      "clip": "utopya_walktalk_04",
+      "name": "Utopya Walk and Talk 4",
+      "category": "gesten",
+      "duration": 6.033,
+      "command": "Zeig Utopya Walk and Talk Nummer 4",
+      "alternatives": [
+        "Utopya Walk and Talk 4",
+        "Walk and Talk Nummer 4",
+        "Utopya Nummer 4"
+      ],
+      "private": false
+    },
+    {
+      "id": "utopya_walktalk_07",
+      "clip": "utopya_walktalk_07",
+      "name": "Utopya Walk and Talk 7",
+      "category": "gesten",
+      "duration": 6.033,
+      "command": "Zeig Utopya Walk and Talk Nummer 7",
+      "alternatives": [
+        "Utopya Walk and Talk 7",
+        "Walk and Talk Nummer 7",
+        "Utopya Nummer 7"
+      ],
+      "private": false
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "generated": "local",
+  "source_policies": {
+    "approved_folders": [
+      "SYB_Crossfit_reborn",
+      "SYB_Mozaic_Set"
+    ],
+    "approved_packages": [
+      "[RASCGAL] WORKOUT Animation Pack.package",
+      "DS_GETREADYANIMATIONPACK.package.crdownload",
+      "iyaS_TS4RazorAcc_BraceletRightUNI/iyaS_TS4RazorAcc_BraceletRightUNI.package"
+    ],
+    "no_body_hair_or_avatar_master_changes": true,
+    "no_private_or_production_data": true
+  },
+  "textures": {
+    "gym_rubber.png": {
+      "bytes": 321547,
+      "source_package": "SYB_Crossfit_Reborn_Rubber_floor.package",
+      "sha256_package": "35875dcfae8b64471a8a5f1ddcebd1b9c32b10daa67bcb2b6544edfb70589680",
+      "resource": "fe2c12e7"
+    },
+    "bath_floor_mosaic.png": {
+      "bytes": 207808,
+      "source_package": "SYB_Mozaic_Platform_Tiles.package",
+      "sha256_package": "bb25d43a95e79c02b89446506148f058f33433c278fc788114d4a7be00f3cbc8",
+      "resource": "e0f74043"
+    },
+    "bath_wall_mosaic.png": {
+      "bytes": 343684,
+      "source_package": "SYB_Mozaic_Wallpaper_Tiles.package",
+      "sha256_package": "71b4ce46530df21575ab24d5673c93094dbd7754b310e1c8bb1c23732e9fe559",
+      "resource": "bc803e1c"
+    },
+    "bath_shower_mosaic.png": {
+      "bytes": 199677,
+      "source_package": "SYB_Mozaic_Tiles_Floor.package",
+      "sha256_package": "59c24edab5c9dd32aa60a38760c7bc1a54aaa56f36e901d7b5cc0358797d0017",
+      "resource": "ffa69d6b"
+    },
+    "poster_1.png": {
+      "bytes": 129022,
+      "source_package": "SYB_Crossfit_Reborn_Poster.package",
+      "sha256_package": "6137997371e3368e8df33b2322beb062ce8a9815d75f510ef3d6037a2e5d95e4",
+      "resource": "508710ab"
+    },
+    "poster_2.png": {
+      "bytes": 91831,
+      "source_package": "SYB_Crossfit_Reborn_Poster.package",
+      "sha256_package": "6137997371e3368e8df33b2322beb062ce8a9815d75f510ef3d6037a2e5d95e4",
+      "resource": "2202a058"
+    },
+    "poster_3.png": {
+      "bytes": 117271,
+      "source_package": "SYB_Crossfit_Reborn_Poster.package",
+      "sha256_package": "6137997371e3368e8df33b2322beb062ce8a9815d75f510ef3d6037a2e5d95e4",
+      "resource": "157a8942"
+    },
+    "timer_face.png": {
+      "bytes": 14641,
+      "source_package": "SYB_Crossfit_Reborn_Timer.package",
+      "sha256_package": "79c5ee2baab077c4a7bc50a237493fad70b15026fa2aeb896d9c4e6f8608e3e9",
+      "resource": "d25b41f0"
+    }
+  },
+  "animations": {
+    "file": "animations_scenes.glb",
+    "bytes": 1398120,
+    "clips": [
+      {
+        "name": "rascgal_workout_01",
+        "kind": "workout",
+        "index": 0
+      },
+      {
+        "name": "rascgal_workout_02",
+        "kind": "workout",
+        "index": 1
+      },
+      {
+        "name": "rascgal_workout_03",
+        "kind": "workout",
+        "index": 2
+      },
+      {
+        "name": "ds_getready_01",
+        "kind": "getready",
+        "index": 0
+      },
+      {
+        "name": "ds_getready_02",
+        "kind": "getready",
+        "index": 1
+      },
+      {
+        "name": "ds_getready_03",
+        "kind": "getready",
+        "index": 2
+      }
+    ],
+    "channels_per_clip": 555,
+    "source": {
+      "workout": {
+        "package": "[RASCGAL] WORKOUT Animation Pack.package",
+        "sha256": "63fe4f9887cb2df5ddb9e030e4e615e247f7910769cc2a668d9e91b91bf45a2f"
+      },
+      "getready": {
+        "package": "DS_GETREADYANIMATIONPACK.package.crdownload",
+        "sha256": "7c8488aca1dadb462576e6f2172d24be0d9f74d9857b8f12aa12156ef0147b25"
+      }
+    }
+  },
+  "diagnostics": {
+    "getready_clip_resources": 6,
+    "getready_compatible": 6,
+    "getready_rejected": [],
+    "missing_devices": {
+      "crosstrainer": "Kein Crosstrainer-Paket in SYB_Crossfit_reborn; vorhanden sind Treadmill, Rower, Bike_Erg, Benchpress_rack, Pullup_bar, Hanteln, Kettlebells, Medball, Box_jump u. a. Crosstrainer-Geometrie, -Mechanik und -Animation fehlen vollständig.",
+      "equipment_specific_animations": "RASCGAL Workout enthält 3 Hantel-Bizeps-Curl-Clips (sitzend, stehend mit/ohne Sprechpausen), keine gerätespezifischen Laufband-/Ruder-/Crosstrainer-Loops. Die Animationsbibliothek ergänzt Deadlift und Squats aus dem Eliza-Paket; das Equipment wird im Client zeitlich an den aktiven Clip gekoppelt.",
+      "razor_geometry": "iyaS-Paket enthält 4 GEOM/4 RLES-Texturen (kein DDS); der Rasierer wird als kompakte WebGL-Geometrie mit der rechten Hand gekoppelt, ohne Avatar-Master zu ändern.",
+      "water_steam_audio": "In den Quellpaketen nicht enthalten; im Client prozedural (Partikel, Dampf, WebAudio).",
+      "bath_shower_animation": "Die früher abgelehnten DS-Get-Ready-Clips SHOWER und I NEED TO SHAVE (2x) fehlten nur im optionalen b__Head__-Kanal und sind jetzt in animations_library.glb importiert. bad_shower spielt SHOWER; bad_bath nutzt In the Bathtub, bad_hair Brushing Hair. Wasser, Dampf, Schaum und Sound bleiben prozedurale Client-Effekte.",
+      "razor_animation": "Rasierclips sind jetzt vorhanden: (M)(IDLE) SHAVE, (M)(TALK) SHAVE, I NEED TO SHAVE (2x), Shaving (LS Preparing for a Date) und After Shave; der prozedurale Rasierer bleibt an die rechte Hand gekoppelt."
+    }
+  }
+}

@@ -1,0 +1,4704 @@
+[
+ {
+  "pkg": "# Flether Animations - Soft Tease.package",
+  "low": "0x604f3f1c",
+  "key": [
+   0,
+   2368894976,
+   1615806236
+  ],
+  "label": "2",
+  "pose": "Jonas Flether:PosePack_202605261422193840_set_2",
+  "dur": 14.133,
+  "ticks": 424,
+  "bones": 102,
+  "hash": "94e2d7fe946cfc46eaaec978887b4d05985b6172b506cb3a2bd8a87c15f00861",
+  "id": "flether_soft_tease_02",
+  "clip": "flether_soft_tease_02",
+  "name": "Flether Soft Tease 2",
+  "category": "tanz",
+  "command": "Zeig Flether Soft Tease 2",
+  "alternatives": [
+   "Flether Soft Tease 2",
+   "Soft Tease 2",
+   "Flether 2"
+  ]
+ },
+ {
+  "pkg": "# Flether Animations - Soft Tease.package",
+  "low": "0x604f3f1f",
+  "key": [
+   0,
+   2368894976,
+   1615806239
+  ],
+  "label": "1",
+  "pose": "Jonas Flether:PosePack_202605261422193840_set_1",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 102,
+  "hash": "dfd69d9ffc613f29b1d33848b6d493dd0c5453e05d4dfdc2797dd05142422304",
+  "id": "flether_soft_tease_01",
+  "clip": "flether_soft_tease_01",
+  "name": "Flether Soft Tease 1",
+  "category": "tanz",
+  "command": "Zeig Flether Soft Tease 1",
+  "alternatives": [
+   "Flether Soft Tease 1",
+   "Soft Tease 1",
+   "Flether 1"
+  ]
+ },
+ {
+  "pkg": "Animation Pack - Exercise Animations By Sim Eliza.package",
+  "low": "0xe3425851",
+  "key": [
+   0,
+   3120071556,
+   3812776017
+  ],
+  "label": "Deadlift Animation",
+  "pose": "Gaming Simmer:PosePack_202112111849132328_set_2",
+  "dur": 4.2,
+  "ticks": 126,
+  "bones": 175,
+  "hash": "c82c6271cc2e670831081c02637e7e1967579d26b3a8da832ea999620f2bc361",
+  "id": "fitness_deadlift",
+  "clip": "eliza_deadlift",
+  "name": "Kreuzheben",
+  "category": "fitness",
+  "command": "Zeig Kreuzheben",
+  "alternatives": [
+   "Kreuzheben",
+   "Deadlift",
+   "Hantel-Kreuzheben"
+  ],
+  "scene": "fitness",
+  "effect": "workout"
+ },
+ {
+  "pkg": "Animation Pack - Exercise Animations By Sim Eliza.package",
+  "low": "0xe3425852",
+  "key": [
+   0,
+   3120071556,
+   3812776018
+  ],
+  "label": "Squats Animation",
+  "pose": "Gaming Simmer:PosePack_202112111849132328_set_1",
+  "dur": 2.367,
+  "ticks": 71,
+  "bones": 175,
+  "hash": "10fd1509c5bccfd1033a69d3718a4d6c449779bf4a1ea3c806a66c3db6e99a7f",
+  "id": "fitness_squats",
+  "clip": "eliza_squats",
+  "name": "Kniebeugen",
+  "category": "fitness",
+  "command": "Mach Kniebeugen",
+  "alternatives": [
+   "Kniebeugen",
+   "Squats",
+   "Kniebeuge"
+  ],
+  "scene": "fitness",
+  "effect": "workout"
+ },
+ {
+  "pkg": "DS_#9Smirk.package",
+  "low": "0x7671ab10",
+  "key": [
+   0,
+   3629366749,
+   1987160848
+  ],
+  "label": "Crossing Arms",
+  "pose": "DejaSims:PosePack_202311122020162510_set_3",
+  "dur": 17.733,
+  "ticks": 532,
+  "bones": 102,
+  "hash": "135642c06d43c56e68d8fd925fbfa1558b13af517685e4dbbde665ab611de674",
+  "id": "ds_smirk_01",
+  "clip": "ds_smirk_01",
+  "name": "Smirk 1 · Arme verschränken",
+  "category": "gesten",
+  "command": "Zeig Smirk 1",
+  "alternatives": [
+   "Smirk 1",
+   "Arme verschränken 1",
+   "DejaSmirk 1"
+  ]
+ },
+ {
+  "pkg": "DS_#9Smirk.package",
+  "low": "0x7671ab11",
+  "key": [
+   0,
+   3629366749,
+   1987160849
+  ],
+  "label": "Hands By Side",
+  "pose": "DejaSims:PosePack_202311122020162510_set_2",
+  "dur": 17.733,
+  "ticks": 532,
+  "bones": 102,
+  "hash": "31e18c0e14eecbce7b3bcb26ee61c04d963ce6ca42bf29715c45530de372adcd",
+  "id": "ds_smirk_02",
+  "clip": "ds_smirk_02",
+  "name": "Smirk 2 · Hände seitlich",
+  "category": "gesten",
+  "command": "Zeig Smirk 2",
+  "alternatives": [
+   "Smirk 2",
+   "Hände seitlich 2",
+   "DejaSmirk 2"
+  ]
+ },
+ {
+  "pkg": "DS_#9Smirk.package",
+  "low": "0x7671ab12",
+  "key": [
+   0,
+   3629366749,
+   1987160850
+  ],
+  "label": "Hands by Side",
+  "pose": "DejaSims:PosePack_202311122020162510_set_1",
+  "dur": 17.733,
+  "ticks": 532,
+  "bones": 102,
+  "hash": "9c19b5b7fee7b5b8a15539bb5e768021e053840dcbe7e9bcfca12bf3b404b0e4",
+  "id": "ds_smirk_03",
+  "clip": "ds_smirk_03",
+  "name": "Smirk 3 · Hände seitlich",
+  "category": "gesten",
+  "command": "Zeig Smirk 3",
+  "alternatives": [
+   "Smirk 3",
+   "Hände seitlich 3",
+   "DejaSmirk 3"
+  ]
+ },
+ {
+  "pkg": "DS_#9Smirk.package",
+  "low": "0x7671ab14",
+  "key": [
+   0,
+   3629366749,
+   1987160852
+  ],
+  "label": "Hands in Front",
+  "pose": "DejaSims:PosePack_202311122020162510_set_7",
+  "dur": 17.733,
+  "ticks": 532,
+  "bones": 102,
+  "hash": "0e1c0ca0dad168b9578d41a137fc92dc90feda7a7766ba9f8df157345b4b9fa3",
+  "id": "ds_smirk_04",
+  "clip": "ds_smirk_04",
+  "name": "Smirk 4 · Hände vorn",
+  "category": "gesten",
+  "command": "Zeig Smirk 4",
+  "alternatives": [
+   "Smirk 4",
+   "Hände vorn 4",
+   "DejaSmirk 4"
+  ]
+ },
+ {
+  "pkg": "DS_#9Smirk.package",
+  "low": "0x7671ab15",
+  "key": [
+   0,
+   3629366749,
+   1987160853
+  ],
+  "label": "Hands in Pocket",
+  "pose": "DejaSims:PosePack_202311122020162510_set_6",
+  "dur": 17.733,
+  "ticks": 532,
+  "bones": 102,
+  "hash": "e8856cff4f180b40fe84602057246627be2c0e47a1f04dae96db430d15a576db",
+  "id": "ds_smirk_05",
+  "clip": "ds_smirk_05",
+  "name": "Smirk 5 · Hand in der Tasche",
+  "category": "gesten",
+  "command": "Zeig Smirk 5",
+  "alternatives": [
+   "Smirk 5",
+   "Hand in der Tasche 5",
+   "DejaSmirk 5"
+  ]
+ },
+ {
+  "pkg": "DS_#9Smirk.package",
+  "low": "0x7671ab16",
+  "key": [
+   0,
+   3629366749,
+   1987160854
+  ],
+  "label": "Hands in Pockets",
+  "pose": "DejaSims:PosePack_202311122020162510_set_5",
+  "dur": 17.733,
+  "ticks": 532,
+  "bones": 102,
+  "hash": "0c7acef5c41b235bf35406327f3f4db2fc421b25b09b25b10b3669a769ef7237",
+  "id": "ds_smirk_06",
+  "clip": "ds_smirk_06",
+  "name": "Smirk 6 · Hände in den Taschen",
+  "category": "gesten",
+  "command": "Zeig Smirk 6",
+  "alternatives": [
+   "Smirk 6",
+   "Hände in den Taschen 6",
+   "DejaSmirk 6"
+  ]
+ },
+ {
+  "pkg": "DS_#9Smirk.package",
+  "low": "0x7671ab17",
+  "key": [
+   0,
+   3629366749,
+   1987160855
+  ],
+  "label": "Crossing Arms",
+  "pose": "DejaSims:PosePack_202311122020162510_set_4",
+  "dur": 17.733,
+  "ticks": 532,
+  "bones": 102,
+  "hash": "8fbfb2f9ee26eb32d79c593e00bccc20d7a335221eeb9f903b1be6516045f712",
+  "id": "ds_smirk_07",
+  "clip": "ds_smirk_07",
+  "name": "Smirk 7 · Arme verschränken",
+  "category": "gesten",
+  "command": "Zeig Smirk 7",
+  "alternatives": [
+   "Smirk 7",
+   "Arme verschränken 7",
+   "DejaSmirk 7"
+  ]
+ },
+ {
+  "pkg": "DS_#9Smirk.package",
+  "low": "0x7671ab1b",
+  "key": [
+   0,
+   3629366749,
+   1987160859
+  ],
+  "label": "Hands in Front",
+  "pose": "DejaSims:PosePack_202311122020162510_set_8",
+  "dur": 17.733,
+  "ticks": 532,
+  "bones": 102,
+  "hash": "eb2db2303f63c53eb0e8218e0f5ba44487c6f527aedea687476e6fe913434653",
+  "id": "ds_smirk_08",
+  "clip": "ds_smirk_08",
+  "name": "Smirk 8 · Hände vorn",
+  "category": "gesten",
+  "command": "Zeig Smirk 8",
+  "alternatives": [
+   "Smirk 8",
+   "Hände vorn 8",
+   "DejaSmirk 8"
+  ]
+ },
+ {
+  "pkg": "DS_GETREADYANIMATIONPACK.package.crdownload",
+  "low": "0x92d18144",
+  "key": [
+   0,
+   194974829,
+   2463203652
+  ],
+  "label": "I NEED TO SHAVE",
+  "pose": "DejaSims:PosePack_202502021611564876_set_2",
+  "dur": 10.167,
+  "ticks": 305,
+  "bones": 96,
+  "hash": "fc3c5471670861e45706e84f3b931713e180d60aac983ef93885c6c77b976895",
+  "id": "bad_stubble_check_01",
+  "clip": "ds_getready_need_shave_01",
+  "name": "Stoppeln prüfen",
+  "category": "bad",
+  "command": "Prüf deine Stoppeln",
+  "alternatives": [
+   "Stoppeln prüfen",
+   "Bartwuchs prüfen",
+   "I Need to Shave 1"
+  ],
+  "scene": "bathroom",
+  "effect": "care"
+ },
+ {
+  "pkg": "DS_GETREADYANIMATIONPACK.package.crdownload",
+  "low": "0x92d18145",
+  "key": [
+   0,
+   194974829,
+   2463203653
+  ],
+  "label": "SHOWER",
+  "pose": "DejaSims:PosePack_202502021611564876_set_3",
+  "dur": 15.6,
+  "ticks": 468,
+  "bones": 96,
+  "hash": "bfdfb1b34b47ed1104ad570184c9caa3c5182f4a654edd8be33809f15369dad8",
+  "id": "bad_shower",
+  "clip": "ds_getready_shower",
+  "name": "Duschen",
+  "category": "bad"
+ },
+ {
+  "pkg": "DS_GETREADYANIMATIONPACK.package.crdownload",
+  "low": "0x92d18147",
+  "key": [
+   0,
+   194974829,
+   2463203655
+  ],
+  "label": "I NEED TO SHAVE",
+  "pose": "DejaSims:PosePack_202502021611564876_set_1",
+  "dur": 10.167,
+  "ticks": 305,
+  "bones": 96,
+  "hash": "6c0223f15088974b5c06dd8831e647209c4e2df97d867d7bb52ad90ac504a2ba",
+  "id": "bad_stubble_check_02",
+  "clip": "ds_getready_need_shave_02",
+  "name": "Stoppeln im Spiegel prüfen",
+  "category": "bad",
+  "command": "Prüf deine Stoppeln im Spiegel",
+  "alternatives": [
+   "Stoppeln im Spiegel prüfen",
+   "Spiegel-Bartcheck",
+   "I Need to Shave 2"
+  ],
+  "scene": "bathroom",
+  "effect": "care"
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0x47c8be70",
+  "key": [
+   0,
+   995017275,
+   1204338288
+  ],
+  "label": "Man 2 (Talking/Serious)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_5",
+  "dur": 6.067,
+  "ticks": 182,
+  "bones": 100,
+  "hash": "d9b0b36e90b4d4b0488330a2851d432991658076a08cbb3da64e7bf902c3b745",
+  "id": "ls_conversation_sit_01",
+  "clip": "ls_conversation_sit_01",
+  "name": "Gespräch im Sitzen 1 · Man 2 (Talking/Serious)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 1",
+  "alternatives": [
+   "Gespräch im Sitzen 1",
+   "Gespräch im Sitzen Nummer 1",
+   "Man 2 (Talking/Serious) Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0x47c8be71",
+  "key": [
+   0,
+   995017275,
+   1204338289
+  ],
+  "label": "Women 1 (Listening/Normal)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_4",
+  "dur": 11.767,
+  "ticks": 353,
+  "bones": 100,
+  "hash": "b5dd0e2f31adac326436a054e88243a58ecb1271c7ff41f02225d78caadf1def",
+  "id": "ls_conversation_sit_02",
+  "clip": "ls_conversation_sit_02",
+  "name": "Gespräch im Sitzen 2 · Women 1 (Listening/Normal)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 2",
+  "alternatives": [
+   "Gespräch im Sitzen 2",
+   "Gespräch im Sitzen Nummer 2",
+   "Women 1 (Listening/Normal) Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0x47c8be72",
+  "key": [
+   0,
+   995017275,
+   1204338290
+  ],
+  "label": "Man 2 (Look Serious)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_7",
+  "dur": 7.7,
+  "ticks": 231,
+  "bones": 100,
+  "hash": "35d1833967ec7e61c81a02a2c14a09846a33a2cf19bfedd9f57d2ff469b7d460",
+  "id": "ls_conversation_sit_03",
+  "clip": "ls_conversation_sit_03",
+  "name": "Gespräch im Sitzen 3 · Man 2 (Look Serious)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 3",
+  "alternatives": [
+   "Gespräch im Sitzen 3",
+   "Gespräch im Sitzen Nummer 3",
+   "Man 2 (Look Serious) Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0x47c8be73",
+  "key": [
+   0,
+   995017275,
+   1204338291
+  ],
+  "label": "Man 2 (Listening/Serious)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_6",
+  "dur": 6.067,
+  "ticks": 182,
+  "bones": 100,
+  "hash": "5747ae000ccfc7724f71391007c2957641b6e55dfcebd5f8e94b14169a7f30b7",
+  "id": "ls_conversation_sit_04",
+  "clip": "ls_conversation_sit_04",
+  "name": "Gespräch im Sitzen 4 · Man 2 (Listening/Serious)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 4",
+  "alternatives": [
+   "Gespräch im Sitzen 4",
+   "Gespräch im Sitzen Nummer 4",
+   "Man 2 (Listening/Serious) Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0x47c8be74",
+  "key": [
+   0,
+   995017275,
+   1204338292
+  ],
+  "label": "Man 1 (Talking/Normal)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_1",
+  "dur": 11.767,
+  "ticks": 353,
+  "bones": 100,
+  "hash": "4e03078ccac81909691608572e1135eb38a3d01ebc9c02bb678cc4c0c426e6d3",
+  "id": "ls_conversation_sit_05",
+  "clip": "ls_conversation_sit_05",
+  "name": "Gespräch im Sitzen 5 · Man 1 (Talking/Normal)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 5",
+  "alternatives": [
+   "Gespräch im Sitzen 5",
+   "Gespräch im Sitzen Nummer 5",
+   "Man 1 (Talking/Normal) Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0x47c8be76",
+  "key": [
+   0,
+   995017275,
+   1204338294
+  ],
+  "label": "Women 1 (Talking/Normal)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_3",
+  "dur": 11.767,
+  "ticks": 353,
+  "bones": 100,
+  "hash": "ea41cefa1ba2e5ec366ae65e23ae06c6386dfae951cbe038d92ca7b18e67a184",
+  "id": "ls_conversation_sit_06",
+  "clip": "ls_conversation_sit_06",
+  "name": "Gespräch im Sitzen 6 · Women 1 (Talking/Normal)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 6",
+  "alternatives": [
+   "Gespräch im Sitzen 6",
+   "Gespräch im Sitzen Nummer 6",
+   "Women 1 (Talking/Normal) Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0x47c8be77",
+  "key": [
+   0,
+   995017275,
+   1204338295
+  ],
+  "label": "Man 1 (Listening/Normal)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_2",
+  "dur": 11.767,
+  "ticks": 353,
+  "bones": 100,
+  "hash": "938ddffd88cc1a418df59726e220e15b37fb59d95198e3c8b80071833769c3c2",
+  "id": "ls_conversation_sit_07",
+  "clip": "ls_conversation_sit_07",
+  "name": "Gespräch im Sitzen 7 · Man 1 (Listening/Normal)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 7",
+  "alternatives": [
+   "Gespräch im Sitzen 7",
+   "Gespräch im Sitzen Nummer 7",
+   "Man 1 (Listening/Normal) Nummer 7"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0x47c8be7c",
+  "key": [
+   0,
+   995017275,
+   1204338300
+  ],
+  "label": "Man 2 - (Listening 2/Serious)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_9",
+  "dur": 6.1,
+  "ticks": 183,
+  "bones": 100,
+  "hash": "3a012738782cb2dce16e3225c9922e807d8899f205b8a43ae1bca16484027555",
+  "id": "ls_conversation_sit_08",
+  "clip": "ls_conversation_sit_08",
+  "name": "Gespräch im Sitzen 8 · Man 2 - (Listening 2/Serious)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 8",
+  "alternatives": [
+   "Gespräch im Sitzen 8",
+   "Gespräch im Sitzen Nummer 8",
+   "Man 2 - (Listening 2/Serious) Nummer 8"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0x47c8be7d",
+  "key": [
+   0,
+   995017275,
+   1204338301
+  ],
+  "label": "Man 2 - (Talking 2/Serious)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_8",
+  "dur": 6.1,
+  "ticks": 183,
+  "bones": 100,
+  "hash": "e161b7063747ca63be6ec892785c4b8a6767927ddc68248ffdbb66500b1032d3",
+  "id": "ls_conversation_sit_09",
+  "clip": "ls_conversation_sit_09",
+  "name": "Gespräch im Sitzen 9 · Man 2 - (Talking 2/Serious)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 9",
+  "alternatives": [
+   "Gespräch im Sitzen 9",
+   "Gespräch im Sitzen Nummer 9",
+   "Man 2 - (Talking 2/Serious) Nummer 9"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0xfa1b9f28",
+  "key": [
+   0,
+   2408742586,
+   4196114216
+  ],
+  "label": "Women 3 (Talking/Worried)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_14",
+  "dur": 11.5,
+  "ticks": 345,
+  "bones": 100,
+  "hash": "63781a83da73f9c12ffc25c2b244d8a4552f52f6b66605a476ed74955ac3aad4",
+  "id": "ls_conversation_sit_10",
+  "clip": "ls_conversation_sit_10",
+  "name": "Gespräch im Sitzen 10 · Women 3 (Talking/Worried)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 10",
+  "alternatives": [
+   "Gespräch im Sitzen 10",
+   "Gespräch im Sitzen Nummer 10",
+   "Women 3 (Talking/Worried) Nummer 10"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0xfa1b9f29",
+  "key": [
+   0,
+   2408742586,
+   4196114217
+  ],
+  "label": "Women 3 (Listening/Worried)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_15",
+  "dur": 11.5,
+  "ticks": 345,
+  "bones": 100,
+  "hash": "7c23d2559e7c52d435a187c138732aeb131ae50cdd123c2fa867ab9f8ab5f505",
+  "id": "ls_conversation_sit_11",
+  "clip": "ls_conversation_sit_11",
+  "name": "Gespräch im Sitzen 11 · Women 3 (Listening/Worried)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 11",
+  "alternatives": [
+   "Gespräch im Sitzen 11",
+   "Gespräch im Sitzen Nummer 11",
+   "Women 3 (Listening/Worried) Nummer 11"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0xfa1b9f2c",
+  "key": [
+   0,
+   2408742586,
+   4196114220
+  ],
+  "label": "Women 2 (Talking/Serious)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_10",
+  "dur": 6.1,
+  "ticks": 183,
+  "bones": 100,
+  "hash": "ba1011d349b8355970f762054f3192628a269f0cc7da0adcb2c2573a46922419",
+  "id": "ls_conversation_sit_12",
+  "clip": "ls_conversation_sit_12",
+  "name": "Gespräch im Sitzen 12 · Women 2 (Talking/Serious)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 12",
+  "alternatives": [
+   "Gespräch im Sitzen 12",
+   "Gespräch im Sitzen Nummer 12",
+   "Women 2 (Talking/Serious) Nummer 12"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0xfa1b9f2d",
+  "key": [
+   0,
+   2408742586,
+   4196114221
+  ],
+  "label": "Women 2 (Listening/Serious)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_11",
+  "dur": 6.067,
+  "ticks": 182,
+  "bones": 100,
+  "hash": "c0efbdd32d02d8a45722cd82706a244c8b4f4e7eed8e8f842c33ecbcb1e45adc",
+  "id": "ls_conversation_sit_13",
+  "clip": "ls_conversation_sit_13",
+  "name": "Gespräch im Sitzen 13 · Women 2 (Listening/Serious)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 13",
+  "alternatives": [
+   "Gespräch im Sitzen 13",
+   "Gespräch im Sitzen Nummer 13",
+   "Women 2 (Listening/Serious) Nummer 13"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0xfa1b9f2e",
+  "key": [
+   0,
+   2408742586,
+   4196114222
+  ],
+  "label": "Man 3 (Talking/Worried)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_12",
+  "dur": 11.5,
+  "ticks": 345,
+  "bones": 100,
+  "hash": "1d71793591c0b12aa8b44680bcda3f7e80b01ad220e233d5c855abe48f46db37",
+  "id": "ls_conversation_sit_14",
+  "clip": "ls_conversation_sit_14",
+  "name": "Gespräch im Sitzen 14 · Man 3 (Talking/Worried)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 14",
+  "alternatives": [
+   "Gespräch im Sitzen 14",
+   "Gespräch im Sitzen Nummer 14",
+   "Man 3 (Talking/Worried) Nummer 14"
+  ]
+ },
+ {
+  "pkg": "[LS] CONVERSATION SIT.package",
+  "low": "0xfa1b9f2f",
+  "key": [
+   0,
+   2408742586,
+   4196114223
+  ],
+  "label": "Man 3 (Listening/Worried)",
+  "pose": "Ley Simmer:PosePack_202303020611510101_set_13",
+  "dur": 11.5,
+  "ticks": 345,
+  "bones": 100,
+  "hash": "d6d4028161ad80c5d5f005a57313961287491fac7f43a0e84c145936293c9a1a",
+  "id": "ls_conversation_sit_15",
+  "clip": "ls_conversation_sit_15",
+  "name": "Gespräch im Sitzen 15 · Man 3 (Listening/Worried)",
+  "category": "sitzen",
+  "command": "Zeig Gespräch im Sitzen Nummer 15",
+  "alternatives": [
+   "Gespräch im Sitzen 15",
+   "Gespräch im Sitzen Nummer 15",
+   "Man 3 (Listening/Worried) Nummer 15"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x6c881b08",
+  "key": [
+   0,
+   2479301447,
+   1820859144
+  ],
+  "label": "He Hug",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_17",
+  "dur": 4.7,
+  "ticks": 141,
+  "bones": 100,
+  "hash": "e126a98386c9633d89b74b648b78b3094b0aeeaa2ad225d7aa7cd063a7a38f31",
+  "id": "ls_confessing_01",
+  "clip": "ls_confessing_01",
+  "name": "Geständnis 1 · He Hug",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 1",
+  "alternatives": [
+   "Geständnis 1",
+   "Geständnis Nummer 1",
+   "He Hug Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x6c881b09",
+  "key": [
+   0,
+   2479301447,
+   1820859145
+  ],
+  "label": "She Hug",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_16",
+  "dur": 4.7,
+  "ticks": 141,
+  "bones": 100,
+  "hash": "dc98bafc9e9df457ea9e87bc6207991297355f891679c4d2959c6d15a190c6a8",
+  "id": "ls_confessing_02",
+  "clip": "ls_confessing_02",
+  "name": "Geständnis 2 · She Hug",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 2",
+  "alternatives": [
+   "Geständnis 2",
+   "Geständnis Nummer 2",
+   "She Hug Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x6c881b0a",
+  "key": [
+   0,
+   2479301447,
+   1820859146
+  ],
+  "label": "He Kiss",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_15",
+  "dur": 8.733,
+  "ticks": 262,
+  "bones": 100,
+  "hash": "2b121985450b39018fd84ded8cac98ea0482445b6547c26155b291d21e4379d9",
+  "id": "ls_confessing_03",
+  "clip": "ls_confessing_03",
+  "name": "Geständnis 3 · He Kiss",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 3",
+  "alternatives": [
+   "Geständnis 3",
+   "Geständnis Nummer 3",
+   "He Kiss Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x6c881b0b",
+  "key": [
+   0,
+   2479301447,
+   1820859147
+  ],
+  "label": "She Kiss",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_14",
+  "dur": 8.733,
+  "ticks": 262,
+  "bones": 100,
+  "hash": "12f31aaba04a7d5fbdf26c71bb58696594fff21a29a107e0650929dfcc1823ad",
+  "id": "ls_confessing_04",
+  "clip": "ls_confessing_04",
+  "name": "Geständnis 4 · She Kiss",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 4",
+  "alternatives": [
+   "Geständnis 4",
+   "Geständnis Nummer 4",
+   "She Kiss Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x6c881b0c",
+  "key": [
+   0,
+   2479301447,
+   1820859148
+  ],
+  "label": "He Hand On Face (Listening)",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_13",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "1cb7dad4e419fa562d03b51309fd0665488bb223656ab301b0050bfa49e69560",
+  "id": "ls_confessing_05",
+  "clip": "ls_confessing_05",
+  "name": "Geständnis 5 · He Hand On Face (Listening)",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 5",
+  "alternatives": [
+   "Geständnis 5",
+   "Geständnis Nummer 5",
+   "He Hand On Face (Listening) Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x6c881b0d",
+  "key": [
+   0,
+   2479301447,
+   1820859149
+  ],
+  "label": "She Hand On Face (Listening)",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_12",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "32087a13780066679905531e0338ec639bac415c290fc7c3b0834b7f9642f5b4",
+  "id": "ls_confessing_06",
+  "clip": "ls_confessing_06",
+  "name": "Geständnis 6 · She Hand On Face (Listening)",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 6",
+  "alternatives": [
+   "Geständnis 6",
+   "Geständnis Nummer 6",
+   "She Hand On Face (Listening) Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x6c881b0e",
+  "key": [
+   0,
+   2479301447,
+   1820859150
+  ],
+  "label": "He Hand On Face (Talking)",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_11",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "7c0eaf330cbe232399fe743f45de6c7b01270ef1ab6fe727f2efef961d4cb6ee",
+  "id": "ls_confessing_07",
+  "clip": "ls_confessing_07",
+  "name": "Geständnis 7 · He Hand On Face (Talking)",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 7",
+  "alternatives": [
+   "Geständnis 7",
+   "Geständnis Nummer 7",
+   "He Hand On Face (Talking) Nummer 7"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x6c881b0f",
+  "key": [
+   0,
+   2479301447,
+   1820859151
+  ],
+  "label": "She Hand On Face (Talking)",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_10",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "1c033ddf8841c35919f5d6614eff03b4f69b0fb25e5820b38083213598fcece2",
+  "id": "ls_confessing_08",
+  "clip": "ls_confessing_08",
+  "name": "Geständnis 8 · She Hand On Face (Talking)",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 8",
+  "alternatives": [
+   "Geständnis 8",
+   "Geständnis Nummer 8",
+   "She Hand On Face (Talking) Nummer 8"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x9ccac240",
+  "key": [
+   0,
+   3048787279,
+   2630533696
+  ],
+  "label": "She Happy (Talk)",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_4",
+  "dur": 5.367,
+  "ticks": 161,
+  "bones": 100,
+  "hash": "eb8158616992850fe6f7da04f075480179a1e474e4b102b4cd4d46e5bd17d0cd",
+  "id": "ls_confessing_09",
+  "clip": "ls_confessing_09",
+  "name": "Geständnis 9 · She Happy (Talk)",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 9",
+  "alternatives": [
+   "Geständnis 9",
+   "Geständnis Nummer 9",
+   "She Happy (Talk) Nummer 9"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x9ccac241",
+  "key": [
+   0,
+   3048787279,
+   2630533697
+  ],
+  "label": "He Happy (Talk)",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_5",
+  "dur": 5.367,
+  "ticks": 161,
+  "bones": 100,
+  "hash": "eca2e2ed386cc2325a2a3c0bf5432c907e7142134756268989b09b26d8cd687c",
+  "id": "ls_confessing_10",
+  "clip": "ls_confessing_10",
+  "name": "Geständnis 10 · He Happy (Talk)",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 10",
+  "alternatives": [
+   "Geständnis 10",
+   "Geständnis Nummer 10",
+   "He Happy (Talk) Nummer 10"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x9ccac242",
+  "key": [
+   0,
+   3048787279,
+   2630533698
+  ],
+  "label": "She Happy (Listen)",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_6",
+  "dur": 5.367,
+  "ticks": 161,
+  "bones": 100,
+  "hash": "88338d921789a499210258f1e6a9c7a75c6731e1c91ee4d374869a13a39659bb",
+  "id": "ls_confessing_11",
+  "clip": "ls_confessing_11",
+  "name": "Geständnis 11 · She Happy (Listen)",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 11",
+  "alternatives": [
+   "Geständnis 11",
+   "Geständnis Nummer 11",
+   "She Happy (Listen) Nummer 11"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x9ccac243",
+  "key": [
+   0,
+   3048787279,
+   2630533699
+  ],
+  "label": "He Happy (Listen)",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_7",
+  "dur": 5.367,
+  "ticks": 161,
+  "bones": 100,
+  "hash": "6a8041a6aebc185da32f00fc7a862e06a8045bff16d368a6bf8933816d511e37",
+  "id": "ls_confessing_12",
+  "clip": "ls_confessing_12",
+  "name": "Geständnis 12 · He Happy (Listen)",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 12",
+  "alternatives": [
+   "Geständnis 12",
+   "Geständnis Nummer 12",
+   "He Happy (Listen) Nummer 12"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x9ccac245",
+  "key": [
+   0,
+   3048787279,
+   2630533701
+  ],
+  "label": "She Sitting Nervous",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_1",
+  "dur": 8.0,
+  "ticks": 240,
+  "bones": 100,
+  "hash": "da8ec0947dcca704e87b23d4161b90e07b0505a34e0fe3be40395a1fadbdfad2",
+  "id": "ls_confessing_13",
+  "clip": "ls_confessing_13",
+  "name": "Geständnis 13 · She Sitting Nervous",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 13",
+  "alternatives": [
+   "Geständnis 13",
+   "Geständnis Nummer 13",
+   "She Sitting Nervous Nummer 13"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x9ccac246",
+  "key": [
+   0,
+   3048787279,
+   2630533702
+  ],
+  "label": "He Waves Smiling",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_2",
+  "dur": 4.867,
+  "ticks": 146,
+  "bones": 100,
+  "hash": "fdd477f25cf8957aa4526a8ebdeac374f315e7c7503baf3a32c413f979653a1d",
+  "id": "ls_confessing_14",
+  "clip": "ls_confessing_14",
+  "name": "Geständnis 14 · He Waves Smiling",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 14",
+  "alternatives": [
+   "Geständnis 14",
+   "Geständnis Nummer 14",
+   "He Waves Smiling Nummer 14"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x9ccac247",
+  "key": [
+   0,
+   3048787279,
+   2630533703
+  ],
+  "label": "She Looks And Waves",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_3",
+  "dur": 8.4,
+  "ticks": 252,
+  "bones": 100,
+  "hash": "0876842376a46f161a1d65da8b182a09e93558faeea5083e4fee98899f1d8858",
+  "id": "ls_confessing_15",
+  "clip": "ls_confessing_15",
+  "name": "Geständnis 15 · She Looks And Waves",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 15",
+  "alternatives": [
+   "Geständnis 15",
+   "Geständnis Nummer 15",
+   "She Looks And Waves Nummer 15"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x9ccac24c",
+  "key": [
+   0,
+   3048787279,
+   2630533708
+  ],
+  "label": "She Confesses",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_8",
+  "dur": 7.8,
+  "ticks": 234,
+  "bones": 100,
+  "hash": "e5780fd4d7ad52db550db92cf5b972b10a6742c9371cfcd9ab5c3db35940dfb6",
+  "id": "ls_confessing_16",
+  "clip": "ls_confessing_16",
+  "name": "Geständnis 16 · She Confesses",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 16",
+  "alternatives": [
+   "Geständnis 16",
+   "Geständnis Nummer 16",
+   "She Confesses Nummer 16"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - CONFESSING FELLINGS.package",
+  "low": "0x9ccac24d",
+  "key": [
+   0,
+   3048787279,
+   2630533709
+  ],
+  "label": "He Grabs",
+  "pose": "Ley Simmer:PosePack_202209301712547664_set_9",
+  "dur": 7.8,
+  "ticks": 234,
+  "bones": 100,
+  "hash": "30bd4e98d4af2db52deda0a77cafd46ac29b6878d580d070392410d935f0d851",
+  "id": "ls_confessing_17",
+  "clip": "ls_confessing_17",
+  "name": "Geständnis 17 · He Grabs",
+  "category": "gesten",
+  "command": "Zeig Geständnis Nummer 17",
+  "alternatives": [
+   "Geständnis 17",
+   "Geständnis Nummer 17",
+   "He Grabs Nummer 17"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0x1aedbed6",
+  "key": [
+   0,
+   4155472865,
+   451788502
+  ],
+  "label": "He rejects (Speaking)",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_8",
+  "dur": 10.033,
+  "ticks": 301,
+  "bones": 100,
+  "hash": "79411919a569ddba60d0f21e5817fddbac7e6f64a0382caff4c204f8330673cd",
+  "id": "ls_rejection_01",
+  "clip": "ls_rejection_01",
+  "name": "Ablehnung 1 · He rejects (Speaking)",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 1",
+  "alternatives": [
+   "Ablehnung 1",
+   "Ablehnung Nummer 1",
+   "He rejects (Speaking) Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0x1aedbed7",
+  "key": [
+   0,
+   4155472865,
+   451788503
+  ],
+  "label": "He rejects (Listening)",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_9",
+  "dur": 8.1,
+  "ticks": 243,
+  "bones": 100,
+  "hash": "3d7de488a7aa4160e0a85a336f8340f99e6caecb6b2847fca79a52570d73c302",
+  "id": "ls_rejection_02",
+  "clip": "ls_rejection_02",
+  "name": "Ablehnung 2 · He rejects (Listening)",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 2",
+  "alternatives": [
+   "Ablehnung 2",
+   "Ablehnung Nummer 2",
+   "He rejects (Listening) Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0x1aedbed8",
+  "key": [
+   0,
+   4155472865,
+   451788504
+  ],
+  "label": "She worried (Talking)",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_6",
+  "dur": 4.467,
+  "ticks": 134,
+  "bones": 100,
+  "hash": "3f9092a9a63cbb0ec364f8b1f287e8847cfe09bcb32d022d2144275601f14b15",
+  "id": "ls_rejection_03",
+  "clip": "ls_rejection_03",
+  "name": "Ablehnung 3 · She worried (Talking)",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 3",
+  "alternatives": [
+   "Ablehnung 3",
+   "Ablehnung Nummer 3",
+   "She worried (Talking) Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0x1aedbed9",
+  "key": [
+   0,
+   4155472865,
+   451788505
+  ],
+  "label": "She worried (Quiet)",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_7",
+  "dur": 4.467,
+  "ticks": 134,
+  "bones": 100,
+  "hash": "8af7220e80e44b69aeac98da145c5c19ed5cb20c80dcc6d42e774895d139b90f",
+  "id": "ls_rejection_04",
+  "clip": "ls_rejection_04",
+  "name": "Ablehnung 4 · She worried (Quiet)",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 4",
+  "alternatives": [
+   "Ablehnung 4",
+   "Ablehnung Nummer 4",
+   "She worried (Quiet) Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0x1aedbeda",
+  "key": [
+   0,
+   4155472865,
+   451788506
+  ],
+  "label": "She Worried Sits",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_4",
+  "dur": 4.467,
+  "ticks": 134,
+  "bones": 100,
+  "hash": "9d2120c442520c1d0a6d2c2f86dc205774ac4e8a3b3cb52c6aadaab3d7b32a04",
+  "id": "ls_rejection_05",
+  "clip": "ls_rejection_05",
+  "name": "Ablehnung 5 · She Worried Sits",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 5",
+  "alternatives": [
+   "Ablehnung 5",
+   "Ablehnung Nummer 5",
+   "She Worried Sits Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0x1aedbedb",
+  "key": [
+   0,
+   4155472865,
+   451788507
+  ],
+  "label": "He Lying Down Looks",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_5",
+  "dur": 4.467,
+  "ticks": 134,
+  "bones": 100,
+  "hash": "fd6b3c4f9b6826b7d34fbda6a542c367ec46383ac3df122e59e2701927208c3f",
+  "id": "ls_rejection_06",
+  "clip": "ls_rejection_06",
+  "name": "Ablehnung 6 · He Lying Down Looks",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 6",
+  "alternatives": [
+   "Ablehnung 6",
+   "Ablehnung Nummer 6",
+   "He Lying Down Looks Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0x1aedbedc",
+  "key": [
+   0,
+   4155472865,
+   451788508
+  ],
+  "label": "He lying sad (Talking)",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_2",
+  "dur": 4.467,
+  "ticks": 134,
+  "bones": 100,
+  "hash": "8c3814f4662104c8c1fd598c9ed193efe262851d8fa12a20cbef1b9932779a69",
+  "id": "ls_rejection_07",
+  "clip": "ls_rejection_07",
+  "name": "Ablehnung 7 · He lying sad (Talking)",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 7",
+  "alternatives": [
+   "Ablehnung 7",
+   "Ablehnung Nummer 7",
+   "He lying sad (Talking) Nummer 7"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0x1aedbedd",
+  "key": [
+   0,
+   4155472865,
+   451788509
+  ],
+  "label": "He lying sad (Quiet)",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_3",
+  "dur": 4.467,
+  "ticks": 134,
+  "bones": 100,
+  "hash": "9ccf5f8be217ca6e58ef22a44a3a27739e7c700351910cc3b7a8d0aca9664928",
+  "id": "ls_rejection_08",
+  "clip": "ls_rejection_08",
+  "name": "Ablehnung 8 · He lying sad (Quiet)",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 8",
+  "alternatives": [
+   "Ablehnung 8",
+   "Ablehnung Nummer 8",
+   "He lying sad (Quiet) Nummer 8"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0x1aedbedf",
+  "key": [
+   0,
+   4155472865,
+   451788511
+  ],
+  "label": "He lays on the bed",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_1",
+  "dur": 10.033,
+  "ticks": 301,
+  "bones": 100,
+  "hash": "0223b717a155b1e72dd982953d2d4a96a63392fcab83a6e3b25f3dc527f70774",
+  "id": "ls_rejection_09",
+  "clip": "ls_rejection_09",
+  "name": "Ablehnung 9 · He lays on the bed",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 9",
+  "alternatives": [
+   "Ablehnung 9",
+   "Ablehnung Nummer 9",
+   "He lays on the bed Nummer 9"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0xc1fb54d9",
+  "key": [
+   0,
+   3438173824,
+   3254473945
+  ],
+  "label": "He angry regrets",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_14",
+  "dur": 19.333,
+  "ticks": 580,
+  "bones": 100,
+  "hash": "2b92c7a3e925df9fac28315846423d5df54ec600f1fc0436af4413a2db5eda8e",
+  "id": "ls_rejection_10",
+  "clip": "ls_rejection_10",
+  "name": "Ablehnung 10 · He angry regrets",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 10",
+  "alternatives": [
+   "Ablehnung 10",
+   "Ablehnung Nummer 10",
+   "He angry regrets Nummer 10"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0xc1fb54dc",
+  "key": [
+   0,
+   3438173824,
+   3254473948
+  ],
+  "label": "She turns her sad face (Listening)",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_11",
+  "dur": 10.033,
+  "ticks": 301,
+  "bones": 100,
+  "hash": "8651aff57e844263fee483fe6ab3660cb6ebe978873a38b305e7faf1171413e7",
+  "id": "ls_rejection_11",
+  "clip": "ls_rejection_11",
+  "name": "Ablehnung 11 · She turns her sad face (Listening)",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 11",
+  "alternatives": [
+   "Ablehnung 11",
+   "Ablehnung Nummer 11",
+   "She turns her sad face (Listening) Nummer 11"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0xc1fb54dd",
+  "key": [
+   0,
+   3438173824,
+   3254473949
+  ],
+  "label": "She turns her sad face (Talking)",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_10",
+  "dur": 10.033,
+  "ticks": 301,
+  "bones": 100,
+  "hash": "4a81ced4505e00083832cbb7fe778a97e67e8f955a4ac8510e7db7e7a88e4178",
+  "id": "ls_rejection_12",
+  "clip": "ls_rejection_12",
+  "name": "Ablehnung 12 · She turns her sad face (Talking)",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 12",
+  "alternatives": [
+   "Ablehnung 12",
+   "Ablehnung Nummer 12",
+   "She turns her sad face (Talking) Nummer 12"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0xc1fb54de",
+  "key": [
+   0,
+   3438173824,
+   3254473950
+  ],
+  "label": "He angry watches her go",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_13",
+  "dur": 6.367,
+  "ticks": 191,
+  "bones": 100,
+  "hash": "83e1476f50a301599ae0a3783af89712c3f77cd14ed6fba618b1cdfe1982a4de",
+  "id": "ls_rejection_13",
+  "clip": "ls_rejection_13",
+  "name": "Ablehnung 13 · He angry watches her go",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 13",
+  "alternatives": [
+   "Ablehnung 13",
+   "Ablehnung Nummer 13",
+   "He angry watches her go Nummer 13"
+  ]
+ },
+ {
+  "pkg": "[LS] COUPLE - REJECTION (FREE).package",
+  "low": "0xc1fb54df",
+  "key": [
+   0,
+   3438173824,
+   3254473951
+  ],
+  "label": "She sad gets up and leaves",
+  "pose": "Ley Simmer:PosePack_202212200844342733_set_12",
+  "dur": 6.367,
+  "ticks": 191,
+  "bones": 100,
+  "hash": "be149776cd32f0673d4c47ac0a845f93f35b5e6ec919392a30d755d9be585e41",
+  "id": "ls_rejection_14",
+  "clip": "ls_rejection_14",
+  "name": "Ablehnung 14 · She sad gets up and leaves",
+  "category": "gesten",
+  "command": "Zeig Ablehnung Nummer 14",
+  "alternatives": [
+   "Ablehnung 14",
+   "Ablehnung Nummer 14",
+   "She sad gets up and leaves Nummer 14"
+  ]
+ },
+ {
+  "pkg": "[LS] EMOTIONS.package",
+  "low": "0xd111b3f0",
+  "key": [
+   0,
+   297667133,
+   3507598320
+  ],
+  "label": "NO NO (LISTEN)",
+  "pose": "Igor Santos Adonai:PosePack_202110021127437849_set_5",
+  "dur": 11.067,
+  "ticks": 332,
+  "bones": 100,
+  "hash": "595d93f099060566fd470ae522bd6fcb63fc2a30547a66b681730e3574cf9751",
+  "id": "ls_emotions_01",
+  "clip": "ls_emotions_01",
+  "name": "Emotionen 1 · NO NO (LISTEN)",
+  "category": "gesten",
+  "command": "Zeig Emotionen Nummer 1",
+  "alternatives": [
+   "Emotionen 1",
+   "Emotionen Nummer 1",
+   "NO NO (LISTEN) Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] EMOTIONS.package",
+  "low": "0xd111b3f1",
+  "key": [
+   0,
+   297667133,
+   3507598321
+  ],
+  "label": "FACE TAP",
+  "pose": "Igor Santos Adonai:PosePack_202110021127437849_set_4",
+  "dur": 10.833,
+  "ticks": 325,
+  "bones": 100,
+  "hash": "fdadc95e6f6771645dba7345afe3708564586e8ec1c9de4f39bc0d6f0fbca2c5",
+  "id": "ls_emotions_02",
+  "clip": "ls_emotions_02",
+  "name": "Emotionen 2 · FACE TAP",
+  "category": "gesten",
+  "command": "Zeig Emotionen Nummer 2",
+  "alternatives": [
+   "Emotionen 2",
+   "Emotionen Nummer 2",
+   "FACE TAP Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] EMOTIONS.package",
+  "low": "0xd111b3f2",
+  "key": [
+   0,
+   297667133,
+   3507598322
+  ],
+  "label": "SCARED!",
+  "pose": "Igor Santos Adonai:PosePack_202110021127437849_set_7",
+  "dur": 20.167,
+  "ticks": 605,
+  "bones": 100,
+  "hash": "d658c371c4694e927b0ebd72b145e116eb6dcf37c1ee5e6c0cb55bb136bdbd1a",
+  "id": "ls_emotions_03",
+  "clip": "ls_emotions_03",
+  "name": "Emotionen 3 · SCARED!",
+  "category": "gesten",
+  "command": "Zeig Emotionen Nummer 3",
+  "alternatives": [
+   "Emotionen 3",
+   "Emotionen Nummer 3",
+   "SCARED! Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] EMOTIONS.package",
+  "low": "0xd111b3f3",
+  "key": [
+   0,
+   297667133,
+   3507598323
+  ],
+  "label": "NO NO (TALK)",
+  "pose": "Igor Santos Adonai:PosePack_202110021127437849_set_6",
+  "dur": 11.067,
+  "ticks": 332,
+  "bones": 100,
+  "hash": "db1e41c155dc56f30721b7ac769fa0f012d077d90ee4a0a1abc8a49730ffcbf8",
+  "id": "ls_emotions_04",
+  "clip": "ls_emotions_04",
+  "name": "Emotionen 4 · NO NO (TALK)",
+  "category": "gesten",
+  "command": "Zeig Emotionen Nummer 4",
+  "alternatives": [
+   "Emotionen 4",
+   "Emotionen Nummer 4",
+   "NO NO (TALK) Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] EMOTIONS.package",
+  "low": "0xd111b3f4",
+  "key": [
+   0,
+   297667133,
+   3507598324
+  ],
+  "label": "CUT",
+  "pose": "Igor Santos Adonai:PosePack_202110021127437849_set_1",
+  "dur": 15.633,
+  "ticks": 469,
+  "bones": 100,
+  "hash": "fbd6ce86135c6a15d497d288de4ee2a9b6581a885d5f2c97061ab79b3a440252",
+  "id": "ls_emotions_05",
+  "clip": "ls_emotions_05",
+  "name": "Emotionen 5 · CUT",
+  "category": "gesten",
+  "command": "Zeig Emotionen Nummer 5",
+  "alternatives": [
+   "Emotionen 5",
+   "Emotionen Nummer 5",
+   "CUT Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] EMOTIONS.package",
+  "low": "0xd111b3f6",
+  "key": [
+   0,
+   297667133,
+   3507598326
+  ],
+  "label": "EYE ROLL",
+  "pose": "Igor Santos Adonai:PosePack_202110021127437849_set_3",
+  "dur": 8.267,
+  "ticks": 248,
+  "bones": 100,
+  "hash": "0f809f501bc8d47630f7feb9fbc34f7963c90e9986e7c263102a59a54c7993a7",
+  "id": "ls_emotions_06",
+  "clip": "ls_emotions_06",
+  "name": "Emotionen 6 · EYE ROLL",
+  "category": "gesten",
+  "command": "Zeig Emotionen Nummer 6",
+  "alternatives": [
+   "Emotionen 6",
+   "Emotionen Nummer 6",
+   "EYE ROLL Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] EMOTIONS.package",
+  "low": "0xd111b3f7",
+  "key": [
+   0,
+   297667133,
+   3507598327
+  ],
+  "label": "BANG BANG",
+  "pose": "Igor Santos Adonai:PosePack_202110021127437849_set_2",
+  "dur": 9.8,
+  "ticks": 294,
+  "bones": 100,
+  "hash": "4e6ec8af3869f098b25b7f18ca5660be9d290fdfe9b0c2207d1b60da6ddaac7b",
+  "id": "ls_emotions_07",
+  "clip": "ls_emotions_07",
+  "name": "Emotionen 7 · BANG BANG",
+  "category": "gesten",
+  "command": "Zeig Emotionen Nummer 7",
+  "alternatives": [
+   "Emotionen 7",
+   "Emotionen Nummer 7",
+   "BANG BANG Nummer 7"
+  ]
+ },
+ {
+  "pkg": "[LS] HEART ATTACK.package",
+  "low": "0x97d53378",
+  "key": [
+   0,
+   2750638163,
+   2547331960
+  ],
+  "label": "(Victim) He begs for help to his death",
+  "pose": "Ley Simmer:PosePack_202211071218189616_set_3",
+  "dur": 11.867,
+  "ticks": 356,
+  "bones": 100,
+  "hash": "8a02c4818eaa8a516ecf7879235871e97d0919e07714f5736c9605eba1f8bc74",
+  "id": "ls_heart_attack_01",
+  "clip": "ls_heart_attack_01",
+  "name": "Herzinfarkt-Szene 1 · (Victim) He begs for help to his death",
+  "category": "gesten",
+  "command": "Zeig Herzinfarkt-Szene Nummer 1",
+  "alternatives": [
+   "Herzinfarkt-Szene 1",
+   "Herzinfarkt-Szene Nummer 1",
+   "(Victim) He begs for help to his death Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] HEART ATTACK.package",
+  "low": "0x97d53379",
+  "key": [
+   0,
+   2750638163,
+   2547331961
+  ],
+  "label": "(Villain) He looks down smiling",
+  "pose": "Ley Simmer:PosePack_202211071218189616_set_2",
+  "dur": 3.8,
+  "ticks": 114,
+  "bones": 100,
+  "hash": "b9584ec4d30b0b57b2791b7ab7dd4d03faf2db02cbcfd78c936846243ae5060b",
+  "id": "ls_heart_attack_02",
+  "clip": "ls_heart_attack_02",
+  "name": "Herzinfarkt-Szene 2 · (Villain) He looks down smiling",
+  "category": "gesten",
+  "command": "Zeig Herzinfarkt-Szene Nummer 2",
+  "alternatives": [
+   "Herzinfarkt-Szene 2",
+   "Herzinfarkt-Szene Nummer 2",
+   "(Villain) He looks down smiling Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] HEART ATTACK.package",
+  "low": "0x97d5337a",
+  "key": [
+   0,
+   2750638163,
+   2547331962
+  ],
+  "label": "(Victim) He has a heart attack and falls to the ground",
+  "pose": "Ley Simmer:PosePack_202211071218189616_set_1",
+  "dur": 18.7,
+  "ticks": 561,
+  "bones": 100,
+  "hash": "d086de8dc3b53d97581a6872c01adad7a8c557245bff7f4131d5a323cb31b7c4",
+  "id": "ls_heart_attack_03",
+  "clip": "ls_heart_attack_03",
+  "name": "Herzinfarkt-Szene 3 · (Victim) He has a heart attack and falls to the ground",
+  "category": "gesten",
+  "command": "Zeig Herzinfarkt-Szene Nummer 3",
+  "alternatives": [
+   "Herzinfarkt-Szene 3",
+   "Herzinfarkt-Szene Nummer 3",
+   "(Victim) He has a heart attack and falls to the ground Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] HEART ATTACK.package",
+  "low": "0x97d5337d",
+  "key": [
+   0,
+   2750638163,
+   2547331965
+  ],
+  "label": "(Villain) He kneels and mocks the body",
+  "pose": "Ley Simmer:PosePack_202211071218189616_set_6",
+  "dur": 9.933,
+  "ticks": 298,
+  "bones": 100,
+  "hash": "b29bee05438e58b2825c91d6e0c8ccb031b572c527f0f3051b32d0236c094f36",
+  "id": "ls_heart_attack_04",
+  "clip": "ls_heart_attack_04",
+  "name": "Herzinfarkt-Szene 4 · (Villain) He kneels and mocks the body",
+  "category": "gesten",
+  "command": "Zeig Herzinfarkt-Szene Nummer 4",
+  "alternatives": [
+   "Herzinfarkt-Szene 4",
+   "Herzinfarkt-Szene Nummer 4",
+   "(Villain) He kneels and mocks the body Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] HEART ATTACK.package",
+  "low": "0x97d5337f",
+  "key": [
+   0,
+   2750638163,
+   2547331967
+  ],
+  "label": "(Villain) He coldly watches him fall",
+  "pose": "Ley Simmer:PosePack_202211071218189616_set_4",
+  "dur": 3.8,
+  "ticks": 114,
+  "bones": 100,
+  "hash": "94152eda9c5fb931c1d14b4a5e75f4d12db6b55b5663bddc4da5640121a15cbe",
+  "id": "ls_heart_attack_05",
+  "clip": "ls_heart_attack_05",
+  "name": "Herzinfarkt-Szene 5 · (Villain) He coldly watches him fall",
+  "category": "gesten",
+  "command": "Zeig Herzinfarkt-Szene Nummer 5",
+  "alternatives": [
+   "Herzinfarkt-Szene 5",
+   "Herzinfarkt-Szene Nummer 5",
+   "(Villain) He coldly watches him fall Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] KISS ON THE FOREHEAD + TALK.package",
+  "low": "0xb66baf61",
+  "key": [
+   0,
+   562966644,
+   3060510561
+  ],
+  "label": "He Hug (Talking)",
+  "pose": "Ley:PosePack_202209242101326279_set_1",
+  "dur": 5.733,
+  "ticks": 172,
+  "bones": 100,
+  "hash": "029fead6a729e08a567b3b01be3949f2c355f5cd5842cbc8a45ca94c935a3090",
+  "id": "ls_forehead_kiss_01",
+  "clip": "ls_forehead_kiss_01",
+  "name": "Stirnkuss 1 · He Hug (Talking)",
+  "category": "gesten",
+  "command": "Zeig Stirnkuss Nummer 1",
+  "alternatives": [
+   "Stirnkuss 1",
+   "Stirnkuss Nummer 1",
+   "He Hug (Talking) Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] KISS ON THE FOREHEAD + TALK.package",
+  "low": "0xb66baf62",
+  "key": [
+   0,
+   562966644,
+   3060510562
+  ],
+  "label": "She Hug (Talking)",
+  "pose": "Ley:PosePack_202209242101326279_set_2",
+  "dur": 5.733,
+  "ticks": 172,
+  "bones": 100,
+  "hash": "7398922b9c03abfabe146d86a4b6f1917964e885fbdbbfee17bcd91ac10b26bc",
+  "id": "ls_forehead_kiss_02",
+  "clip": "ls_forehead_kiss_02",
+  "name": "Stirnkuss 2 · She Hug (Talking)",
+  "category": "gesten",
+  "command": "Zeig Stirnkuss Nummer 2",
+  "alternatives": [
+   "Stirnkuss 2",
+   "Stirnkuss Nummer 2",
+   "She Hug (Talking) Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] KISS ON THE FOREHEAD + TALK.package",
+  "low": "0xb66baf63",
+  "key": [
+   0,
+   562966644,
+   3060510563
+  ],
+  "label": "He Hug (Listening)",
+  "pose": "Ley:PosePack_202209242101326279_set_3",
+  "dur": 5.733,
+  "ticks": 172,
+  "bones": 100,
+  "hash": "3725524bf77059a91b5f35dbd41807e14f4945d9226a452b4a46d88bdfda20b3",
+  "id": "ls_forehead_kiss_03",
+  "clip": "ls_forehead_kiss_03",
+  "name": "Stirnkuss 3 · He Hug (Listening)",
+  "category": "gesten",
+  "command": "Zeig Stirnkuss Nummer 3",
+  "alternatives": [
+   "Stirnkuss 3",
+   "Stirnkuss Nummer 3",
+   "He Hug (Listening) Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] KISS ON THE FOREHEAD + TALK.package",
+  "low": "0xb66baf64",
+  "key": [
+   0,
+   562966644,
+   3060510564
+  ],
+  "label": "She Hug (Listening)",
+  "pose": "Ley:PosePack_202209242101326279_set_4",
+  "dur": 5.733,
+  "ticks": 172,
+  "bones": 100,
+  "hash": "899360fc50b3eba8b04dc2ad09aedd4d56c93376ccdcc6dd8a5a2f7c1813d5da",
+  "id": "ls_forehead_kiss_04",
+  "clip": "ls_forehead_kiss_04",
+  "name": "Stirnkuss 4 · She Hug (Listening)",
+  "category": "gesten",
+  "command": "Zeig Stirnkuss Nummer 4",
+  "alternatives": [
+   "Stirnkuss 4",
+   "Stirnkuss Nummer 4",
+   "She Hug (Listening) Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] KISS ON THE FOREHEAD + TALK.package",
+  "low": "0xb66baf65",
+  "key": [
+   0,
+   562966644,
+   3060510565
+  ],
+  "label": "He Hug Kiss ",
+  "pose": "Ley:PosePack_202209242101326279_set_5",
+  "dur": 20.033,
+  "ticks": 601,
+  "bones": 100,
+  "hash": "33392102a114dd4c2b6381e191e1fc3d9297c9bf42ddf86aec14b9c665416562",
+  "id": "ls_forehead_kiss_05",
+  "clip": "ls_forehead_kiss_05",
+  "name": "Stirnkuss 5 · He Hug Kiss",
+  "category": "gesten",
+  "command": "Zeig Stirnkuss Nummer 5",
+  "alternatives": [
+   "Stirnkuss 5",
+   "Stirnkuss Nummer 5",
+   "He Hug Kiss Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] KISS ON THE FOREHEAD + TALK.package",
+  "low": "0xb66baf66",
+  "key": [
+   0,
+   562966644,
+   3060510566
+  ],
+  "label": "She Hug Kiss ",
+  "pose": "Ley:PosePack_202209242101326279_set_6",
+  "dur": 20.033,
+  "ticks": 601,
+  "bones": 100,
+  "hash": "4813b9039e97da7c667fa1539c34d7bd246fff062afdbd18fc5999e7965c4c65",
+  "id": "ls_forehead_kiss_06",
+  "clip": "ls_forehead_kiss_06",
+  "name": "Stirnkuss 6 · She Hug Kiss",
+  "category": "gesten",
+  "command": "Zeig Stirnkuss Nummer 6",
+  "alternatives": [
+   "Stirnkuss 6",
+   "Stirnkuss Nummer 6",
+   "She Hug Kiss Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] KISS ON THE FOREHEAD + TALK.package",
+  "low": "0xb66baf67",
+  "key": [
+   0,
+   562966644,
+   3060510567
+  ],
+  "label": "He Hug Kiss On The Forehead",
+  "pose": "Ley:PosePack_202209242101326279_set_7",
+  "dur": 9.533,
+  "ticks": 286,
+  "bones": 100,
+  "hash": "fb3f818d558eaed41424bbf206c3b699745bda4c235e543eb970f1f8bca5703d",
+  "id": "ls_forehead_kiss_07",
+  "clip": "ls_forehead_kiss_07",
+  "name": "Stirnkuss 7 · He Hug Kiss On The Forehead",
+  "category": "gesten",
+  "command": "Zeig Stirnkuss Nummer 7",
+  "alternatives": [
+   "Stirnkuss 7",
+   "Stirnkuss Nummer 7",
+   "He Hug Kiss On The Forehead Nummer 7"
+  ]
+ },
+ {
+  "pkg": "[LS] KISS ON THE FOREHEAD + TALK.package",
+  "low": "0xb66baf68",
+  "key": [
+   0,
+   562966644,
+   3060510568
+  ],
+  "label": "She Hug Kiss On The Forehead",
+  "pose": "Ley:PosePack_202209242101326279_set_8",
+  "dur": 9.533,
+  "ticks": 286,
+  "bones": 100,
+  "hash": "d79438443a6b09fe61092c47e92c3507762bfb50495b5c98f732dc77a42f0c88",
+  "id": "ls_forehead_kiss_08",
+  "clip": "ls_forehead_kiss_08",
+  "name": "Stirnkuss 8 · She Hug Kiss On The Forehead",
+  "category": "gesten",
+  "command": "Zeig Stirnkuss Nummer 8",
+  "alternatives": [
+   "Stirnkuss 8",
+   "Stirnkuss Nummer 8",
+   "She Hug Kiss On The Forehead Nummer 8"
+  ]
+ },
+ {
+  "pkg": "[LS] LOOK UP (FREE).package",
+  "low": "0x452fe08",
+  "key": [
+   0,
+   3946612836,
+   72547848
+  ],
+  "label": "Looking Up (Talk)",
+  "pose": "Ley Simmer:PosePack_202207160206085677_set_2",
+  "dur": 6.533,
+  "ticks": 196,
+  "bones": 100,
+  "hash": "e73fe3aa1ed6a459289ab232e1b3239b92df8534ce0aa938184863d1f9077b11",
+  "id": "ls_look_up_01",
+  "clip": "ls_look_up_01",
+  "name": "Aufblicken 1 · Looking Up (Talk)",
+  "category": "gesten",
+  "command": "Zeig Aufblicken Nummer 1",
+  "alternatives": [
+   "Aufblicken 1",
+   "Aufblicken Nummer 1",
+   "Looking Up (Talk) Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] LOOK UP (FREE).package",
+  "low": "0x452fe09",
+  "key": [
+   0,
+   3946612836,
+   72547849
+  ],
+  "label": "Looking Up (Listening)",
+  "pose": "Ley Simmer:PosePack_202207160206085677_set_3",
+  "dur": 6.533,
+  "ticks": 196,
+  "bones": 100,
+  "hash": "904c2687fdae0e16585908374a5eae6afad92327da06057e711dfcc0d47363b4",
+  "id": "ls_look_up_02",
+  "clip": "ls_look_up_02",
+  "name": "Aufblicken 2 · Looking Up (Listening)",
+  "category": "gesten",
+  "command": "Zeig Aufblicken Nummer 2",
+  "alternatives": [
+   "Aufblicken 2",
+   "Aufblicken Nummer 2",
+   "Looking Up (Listening) Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] LOOK UP (FREE).package",
+  "low": "0x452fe0b",
+  "key": [
+   0,
+   3946612836,
+   72547851
+  ],
+  "label": "Look Up",
+  "pose": "Ley Simmer:PosePack_202207160206085677_set_1",
+  "dur": 18.367,
+  "ticks": 551,
+  "bones": 100,
+  "hash": "ecb0221b4f21e07b0dc3417d1936a6fd6855388ef7ce691ad6ac9331db478440",
+  "id": "ls_look_up_03",
+  "clip": "ls_look_up_03",
+  "name": "Aufblicken 3 · Look Up",
+  "category": "gesten",
+  "command": "Zeig Aufblicken Nummer 3",
+  "alternatives": [
+   "Aufblicken 3",
+   "Aufblicken Nummer 3",
+   "Look Up Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] LOOKS.package",
+  "low": "0x5f1981e8",
+  "key": [
+   0,
+   1116410707,
+   1595507176
+  ],
+  "label": "Looking For",
+  "pose": "Ley Simmer:PosePack_202212121105091450_set_1",
+  "dur": 10.2,
+  "ticks": 306,
+  "bones": 100,
+  "hash": "db801abc25941fdbc5d28fceb6de9ebd1eae7017691d4f9813b12d2bac41bd64",
+  "id": "ls_looks_01",
+  "clip": "ls_looks_01",
+  "name": "Blicke 1 · Looking For",
+  "category": "gesten",
+  "command": "Zeig Blicke Nummer 1",
+  "alternatives": [
+   "Blicke 1",
+   "Blicke Nummer 1",
+   "Looking For Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] LOOKS.package",
+  "low": "0x5f1981ea",
+  "key": [
+   0,
+   1116410707,
+   1595507178
+  ],
+  "label": "Look Up Sad",
+  "pose": "Ley Simmer:PosePack_202212121105091450_set_3",
+  "dur": 18.267,
+  "ticks": 548,
+  "bones": 100,
+  "hash": "a756e3bbb169c51246d1d3645f3fc8d903d73d87b70116fa28c53f83db8fcb55",
+  "id": "ls_looks_02",
+  "clip": "ls_looks_02",
+  "name": "Blicke 2 · Look Up Sad",
+  "category": "gesten",
+  "command": "Zeig Blicke Nummer 2",
+  "alternatives": [
+   "Blicke 2",
+   "Blicke Nummer 2",
+   "Look Up Sad Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] LOOKS.package",
+  "low": "0x5f1981eb",
+  "key": [
+   0,
+   1116410707,
+   1595507179
+  ],
+  "label": "Look Back And Smile Wickedly",
+  "pose": "Ley Simmer:PosePack_202212121105091450_set_2",
+  "dur": 7.4,
+  "ticks": 222,
+  "bones": 100,
+  "hash": "3607869d6599b95664ca50ce9b2fa59d024ebabc1b8ef9b044c691ddb75a4c69",
+  "id": "ls_looks_03",
+  "clip": "ls_looks_03",
+  "name": "Blicke 3 · Look Back And Smile Wickedly",
+  "category": "gesten",
+  "command": "Zeig Blicke Nummer 3",
+  "alternatives": [
+   "Blicke 3",
+   "Blicke Nummer 3",
+   "Look Back And Smile Wickedly Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] LOOKS.package",
+  "low": "0x5f1981ec",
+  "key": [
+   0,
+   1116410707,
+   1595507180
+  ],
+  "label": "Look To The left Sad",
+  "pose": "Ley Simmer:PosePack_202212121105091450_set_5",
+  "dur": 16.767,
+  "ticks": 503,
+  "bones": 100,
+  "hash": "d76233999ad092492d6c9cad4b370a3da284472e08d0ad35d217cd2a151a13e3",
+  "id": "ls_looks_04",
+  "clip": "ls_looks_04",
+  "name": "Blicke 4 · Look To The left Sad",
+  "category": "gesten",
+  "command": "Zeig Blicke Nummer 4",
+  "alternatives": [
+   "Blicke 4",
+   "Blicke Nummer 4",
+   "Look To The left Sad Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] LOOKS.package",
+  "low": "0x5f1981ed",
+  "key": [
+   0,
+   1116410707,
+   1595507181
+  ],
+  "label": "Look To The Right And Get Scared",
+  "pose": "Ley Simmer:PosePack_202212121105091450_set_4",
+  "dur": 15.267,
+  "ticks": 458,
+  "bones": 100,
+  "hash": "913fd250c0af8efa06c87e03c5505ebcc5173402c5b9a9a992a40810ab903bb7",
+  "id": "ls_looks_05",
+  "clip": "ls_looks_05",
+  "name": "Blicke 5 · Look To The Right And Get Scared",
+  "category": "gesten",
+  "command": "Zeig Blicke Nummer 5",
+  "alternatives": [
+   "Blicke 5",
+   "Blicke Nummer 5",
+   "Look To The Right And Get Scared Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] LOOKS.package",
+  "low": "0x5f1981ef",
+  "key": [
+   0,
+   1116410707,
+   1595507183
+  ],
+  "label": "Look Up (Long Version)",
+  "pose": "Ley Simmer:PosePack_202212121105091450_set_6",
+  "dur": 16.333,
+  "ticks": 490,
+  "bones": 100,
+  "hash": "a6269267eab6c6649dca99cf99a43449706f79bf9f349ad805d28112e3ca97d7",
+  "id": "ls_looks_06",
+  "clip": "ls_looks_06",
+  "name": "Blicke 6 · Look Up (Long Version)",
+  "category": "gesten",
+  "command": "Zeig Blicke Nummer 6",
+  "alternatives": [
+   "Blicke 6",
+   "Blicke Nummer 6",
+   "Look Up (Long Version) Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] PHONE ANIMATION #2.package",
+  "low": "0x175c5b61",
+  "key": [
+   0,
+   2012736073,
+   391928673
+  ],
+  "label": "[EXTRA[ Looking behind Scared",
+  "pose": "Ley Simmer:PosePack_202308030038482880_set_10",
+  "dur": 5.967,
+  "ticks": 179,
+  "bones": 100,
+  "hash": "87f3ed9fae589ea056499c8ddedebb7236177e7613fe36a4dd32889d316b01f7",
+  "id": "ls_phone2_01",
+  "clip": "ls_phone2_01",
+  "name": "Handy-Szene 2 1 · [EXTRA[ Looking behind Scared",
+  "category": "gesten",
+  "command": "Zeig Handy-Szene 2 Nummer 1",
+  "alternatives": [
+   "Handy-Szene 2 1",
+   "Handy-Szene 2 Nummer 1",
+   "[EXTRA[ Looking behind Scared Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] PHONE ANIMATION #2.package",
+  "low": "0x195c04e2",
+  "key": [
+   0,
+   2232486250,
+   425460962
+  ],
+  "label": "Lying down looking at social media (Talking)",
+  "pose": "Ley Simmer:PosePack_202308030038482880_set_8",
+  "dur": 5.967,
+  "ticks": 179,
+  "bones": 100,
+  "hash": "85237b2fdee570b67c214ec5a9142a15a72a43d1e406501f85e429482b4b28ea",
+  "id": "ls_phone2_02",
+  "clip": "ls_phone2_02",
+  "name": "Handy-Szene 2 2 · Lying down looking at social media (Talking)",
+  "category": "gesten",
+  "command": "Zeig Handy-Szene 2 Nummer 2",
+  "alternatives": [
+   "Handy-Szene 2 2",
+   "Handy-Szene 2 Nummer 2",
+   "Lying down looking at social media (Talking) Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] PHONE ANIMATION #2.package",
+  "low": "0x195c04e3",
+  "key": [
+   0,
+   2232486250,
+   425460963
+  ],
+  "label": "Lying down looking at social media (Listening)",
+  "pose": "Ley Simmer:PosePack_202308030038482880_set_9",
+  "dur": 5.967,
+  "ticks": 179,
+  "bones": 100,
+  "hash": "9899eeab727c0f7f710dd2a0fb72d2d348fc3292868805f7c01445e3517022a0",
+  "id": "ls_phone2_03",
+  "clip": "ls_phone2_03",
+  "name": "Handy-Szene 2 3 · Lying down looking at social media (Listening)",
+  "category": "gesten",
+  "command": "Zeig Handy-Szene 2 Nummer 3",
+  "alternatives": [
+   "Handy-Szene 2 3",
+   "Handy-Szene 2 Nummer 3",
+   "Lying down looking at social media (Listening) Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] PHONE ANIMATION #2.package",
+  "low": "0x195c04e8",
+  "key": [
+   0,
+   2232486250,
+   425460968
+  ],
+  "label": "Lying in Bed #1 (Listening)",
+  "pose": "Ley Simmer:PosePack_202308030038482880_set_2",
+  "dur": 8.0,
+  "ticks": 240,
+  "bones": 100,
+  "hash": "ce0ed193e3f2af7a1f88b1aa1ffa58c5def63d1508f24212bfce47bf8025086c",
+  "id": "ls_phone2_04",
+  "clip": "ls_phone2_04",
+  "name": "Handy-Szene 2 4 · Lying in Bed #1 (Listening)",
+  "category": "gesten",
+  "command": "Zeig Handy-Szene 2 Nummer 4",
+  "alternatives": [
+   "Handy-Szene 2 4",
+   "Handy-Szene 2 Nummer 4",
+   "Lying in Bed #1 (Listening) Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] PHONE ANIMATION #2.package",
+  "low": "0x195c04e9",
+  "key": [
+   0,
+   2232486250,
+   425460969
+  ],
+  "label": "Looking nails with phone (Talking)",
+  "pose": "Ley Simmer:PosePack_202308030038482880_set_3",
+  "dur": 8.0,
+  "ticks": 240,
+  "bones": 100,
+  "hash": "1b820c3f01feab8b8cdc52f6cdddc9d81c2caba6a3c9d53fbc76c344fdbc1225",
+  "id": "ls_phone2_05",
+  "clip": "ls_phone2_05",
+  "name": "Handy-Szene 2 5 · Looking nails with phone (Talking)",
+  "category": "gesten",
+  "command": "Zeig Handy-Szene 2 Nummer 5",
+  "alternatives": [
+   "Handy-Szene 2 5",
+   "Handy-Szene 2 Nummer 5",
+   "Looking nails with phone (Talking) Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] PHONE ANIMATION #2.package",
+  "low": "0x195c04eb",
+  "key": [
+   0,
+   2232486250,
+   425460971
+  ],
+  "label": "Lying in Bed #1 (Talking)",
+  "pose": "Ley Simmer:PosePack_202308030038482880_set_1",
+  "dur": 8.0,
+  "ticks": 240,
+  "bones": 100,
+  "hash": "ee5b3aeadf2643ecf4f1a148b6d10c859063749455fe31461ee8d547ea188109",
+  "id": "ls_phone2_06",
+  "clip": "ls_phone2_06",
+  "name": "Handy-Szene 2 6 · Lying in Bed #1 (Talking)",
+  "category": "gesten",
+  "command": "Zeig Handy-Szene 2 Nummer 6",
+  "alternatives": [
+   "Handy-Szene 2 6",
+   "Handy-Szene 2 Nummer 6",
+   "Lying in Bed #1 (Talking) Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] PHONE ANIMATION #2.package",
+  "low": "0x195c04ec",
+  "key": [
+   0,
+   2232486250,
+   425460972
+  ],
+  "label": "Bored in bed (Listening)",
+  "pose": "Ley Simmer:PosePack_202308030038482880_set_6",
+  "dur": 6.867,
+  "ticks": 206,
+  "bones": 100,
+  "hash": "fe3001f8db2ed2f92f788c21558a70f743df84cf633bb862dd9fd99891ae489f",
+  "id": "ls_phone2_07",
+  "clip": "ls_phone2_07",
+  "name": "Handy-Szene 2 7 · Bored in bed (Listening)",
+  "category": "gesten",
+  "command": "Zeig Handy-Szene 2 Nummer 7",
+  "alternatives": [
+   "Handy-Szene 2 7",
+   "Handy-Szene 2 Nummer 7",
+   "Bored in bed (Listening) Nummer 7"
+  ]
+ },
+ {
+  "pkg": "[LS] PHONE ANIMATION #2.package",
+  "low": "0x195c04ed",
+  "key": [
+   0,
+   2232486250,
+   425460973
+  ],
+  "label": "Turns off and Look",
+  "pose": "Ley Simmer:PosePack_202308030038482880_set_7",
+  "dur": 5.367,
+  "ticks": 161,
+  "bones": 100,
+  "hash": "c0d8f3c56d4a883937d591c5cea84a34253a0e859deda5a0863691ff24b60750",
+  "id": "ls_phone2_08",
+  "clip": "ls_phone2_08",
+  "name": "Handy-Szene 2 8 · Turns off and Look",
+  "category": "gesten",
+  "command": "Zeig Handy-Szene 2 Nummer 8",
+  "alternatives": [
+   "Handy-Szene 2 8",
+   "Handy-Szene 2 Nummer 8",
+   "Turns off and Look Nummer 8"
+  ]
+ },
+ {
+  "pkg": "[LS] PHONE ANIMATION #2.package",
+  "low": "0x195c04ee",
+  "key": [
+   0,
+   2232486250,
+   425460974
+  ],
+  "label": "Looking nails with phone (Listening)",
+  "pose": "Ley Simmer:PosePack_202308030038482880_set_4",
+  "dur": 8.0,
+  "ticks": 240,
+  "bones": 100,
+  "hash": "0e2a91e17569e3150132d5851027d4bf0649181b81ba4a51d4696533da619d63",
+  "id": "ls_phone2_09",
+  "clip": "ls_phone2_09",
+  "name": "Handy-Szene 2 9 · Looking nails with phone (Listening)",
+  "category": "gesten",
+  "command": "Zeig Handy-Szene 2 Nummer 9",
+  "alternatives": [
+   "Handy-Szene 2 9",
+   "Handy-Szene 2 Nummer 9",
+   "Looking nails with phone (Listening) Nummer 9"
+  ]
+ },
+ {
+  "pkg": "[LS] PHONE ANIMATION #2.package",
+  "low": "0x195c04ef",
+  "key": [
+   0,
+   2232486250,
+   425460975
+  ],
+  "label": "Bored in bed (Talking) ",
+  "pose": "Ley Simmer:PosePack_202308030038482880_set_5",
+  "dur": 6.867,
+  "ticks": 206,
+  "bones": 100,
+  "hash": "de03ec6c885997a6ea727b00b9245d0c3b3b573105c390ec827c2444f3d94af0",
+  "id": "ls_phone2_10",
+  "clip": "ls_phone2_10",
+  "name": "Handy-Szene 2 10 · Bored in bed (Talking)",
+  "category": "gesten",
+  "command": "Zeig Handy-Szene 2 Nummer 10",
+  "alternatives": [
+   "Handy-Szene 2 10",
+   "Handy-Szene 2 Nummer 10",
+   "Bored in bed (Talking) Nummer 10"
+  ]
+ },
+ {
+  "pkg": "[LS] PREPARING FOR A DATE.package",
+  "low": "0x2cb7c440",
+  "key": [
+   0,
+   1986541188,
+   750240832
+  ],
+  "label": "Wink",
+  "pose": "Ley Simmer:PosePack_202302190717090650_set_9",
+  "dur": 7.533,
+  "ticks": 226,
+  "bones": 100,
+  "hash": "7bed5dd0050bc7283be2aacd448cf3b08c20f03490016132c41d1291e5347c02",
+  "id": "ls_date_wink",
+  "clip": "ls_date_wink",
+  "name": "Zwinkern",
+  "category": "gesten",
+  "command": "Zwinker mir zu",
+  "alternatives": [
+   "Zwinkern",
+   "Wink",
+   "Zwinkern mit mir"
+  ]
+ },
+ {
+  "pkg": "[LS] PREPARING FOR A DATE.package",
+  "low": "0x2cb7c441",
+  "key": [
+   0,
+   1986541188,
+   750240833
+  ],
+  "label": "Assessing Yourself In The Mirror",
+  "pose": "Ley Simmer:PosePack_202302190717090650_set_8",
+  "dur": 17.133,
+  "ticks": 514,
+  "bones": 100,
+  "hash": "f19463ab0fe8f95a2f7dc0a59ef2d353bec1e4d190bdaed1195a6f48d9e2032f",
+  "id": "ls_date_mirror",
+  "clip": "ls_date_mirror",
+  "name": "Im Spiegel prüfen",
+  "category": "bad",
+  "command": "Prüf dich im Spiegel",
+  "alternatives": [
+   "Im Spiegel prüfen",
+   "Spiegelcheck",
+   "Assessing Yourself In The Mirror"
+  ],
+  "scene": "bathroom",
+  "effect": "care"
+ },
+ {
+  "pkg": "[LS] PREPARING FOR A DATE.package",
+  "low": "0x2cb7c448",
+  "key": [
+   0,
+   1986541188,
+   750240840
+  ],
+  "label": "In the Bathtub (Speaking)",
+  "pose": "Ley Simmer:PosePack_202302190717090650_set_1",
+  "dur": 5.367,
+  "ticks": 161,
+  "bones": 100,
+  "hash": "2ef5bd6578a03e911996f08fd951d0e397687456825ac227819e0eae22719495",
+  "id": "bad_bath",
+  "clip": "ls_date_bathtub_talk",
+  "name": "Baden",
+  "category": "bad"
+ },
+ {
+  "pkg": "[LS] PREPARING FOR A DATE.package",
+  "low": "0x2cb7c44a",
+  "key": [
+   0,
+   1986541188,
+   750240842
+  ],
+  "label": "Texting in the bathtub and sending a photo to the loved one",
+  "pose": "Ley Simmer:PosePack_202302190717090650_set_3",
+  "dur": 11.233,
+  "ticks": 337,
+  "bones": 100,
+  "hash": "ae8f57913f0646b9f4cebb3a3579fa98b18e49fef8c731cb45aa31e810d9ec8c",
+  "id": "bad_bathtub_phone",
+  "clip": "ls_date_bathtub_text",
+  "name": "In der Wanne telefonieren",
+  "category": "bad",
+  "command": "Telefonier in der Badewanne",
+  "alternatives": [
+   "In der Wanne telefonieren",
+   "Badewannen-Selfie",
+   "Texting in the bathtub"
+  ],
+  "scene": "bathroom",
+  "effect": "bath"
+ },
+ {
+  "pkg": "[LS] PREPARING FOR A DATE.package",
+  "low": "0x2cb7c44b",
+  "key": [
+   0,
+   1986541188,
+   750240843
+  ],
+  "label": "In the Bathtub (Listening)",
+  "pose": "Ley Simmer:PosePack_202302190717090650_set_2",
+  "dur": 5.367,
+  "ticks": 161,
+  "bones": 100,
+  "hash": "7af8cb924290771db465f83abc3ec95aa05336be4bbed72316703fa57e13fdb5",
+  "id": "bad_bathtub_relax",
+  "clip": "ls_date_bathtub_listen",
+  "name": "In der Wanne entspannen",
+  "category": "bad",
+  "command": "Entspann in der Badewanne",
+  "alternatives": [
+   "In der Wanne entspannen",
+   "Badewanne genießen",
+   "In the Bathtub Listening"
+  ],
+  "scene": "bathroom",
+  "effect": "bath"
+ },
+ {
+  "pkg": "[LS] PREPARING FOR A DATE.package",
+  "low": "0x2cb7c44c",
+  "key": [
+   0,
+   1986541188,
+   750240844
+  ],
+  "label": "Shaving",
+  "pose": "Ley Simmer:PosePack_202302190717090650_set_5",
+  "dur": 30.067,
+  "ticks": 902,
+  "bones": 100,
+  "hash": "763e037649dbf8ae8e082ceac47e698b958318bb7a38f05ec751ce7502521755",
+  "id": "bad_shaving",
+  "clip": "ls_date_shaving",
+  "name": "Ausführliches Rasieren",
+  "category": "bad",
+  "command": "Rasier dich gründlich",
+  "alternatives": [
+   "Ausführliches Rasieren",
+   "Shaving",
+   "Gründliche Rasur"
+  ],
+  "scene": "bathroom",
+  "effect": "shave"
+ },
+ {
+  "pkg": "[LS] PREPARING FOR A DATE.package",
+  "low": "0x2cb7c44d",
+  "key": [
+   0,
+   1986541188,
+   750240845
+  ],
+  "label": "Leg Waxing",
+  "pose": "Ley Simmer:PosePack_202302190717090650_set_4",
+  "dur": 10.333,
+  "ticks": 310,
+  "bones": 100,
+  "hash": "88b1f913b6400ae931add927b3c907566b055744af2a435d89ff475ce404f632",
+  "id": "bad_leg_waxing",
+  "clip": "ls_date_leg_waxing",
+  "name": "Beine waxen",
+  "category": "bad",
+  "command": "Wachs dir die Beine",
+  "alternatives": [
+   "Beine waxen",
+   "Leg Waxing",
+   "Beinwachs"
+  ],
+  "scene": "bathroom",
+  "effect": "care"
+ },
+ {
+  "pkg": "[LS] PREPARING FOR A DATE.package",
+  "low": "0x2cb7c44e",
+  "key": [
+   0,
+   1986541188,
+   750240846
+  ],
+  "label": "Brushing Hair",
+  "pose": "Ley Simmer:PosePack_202302190717090650_set_7",
+  "dur": 7.6,
+  "ticks": 228,
+  "bones": 100,
+  "hash": "7fb15aeea699d80cd593d734043df37605b8fba2d422f5c2bfa25bd70027859d",
+  "id": "bad_hair",
+  "clip": "ls_date_brushing_hair",
+  "name": "Haare pflegen",
+  "category": "bad"
+ },
+ {
+  "pkg": "[LS] PREPARING FOR A DATE.package",
+  "low": "0x2cb7c44f",
+  "key": [
+   0,
+   1986541188,
+   750240847
+  ],
+  "label": "Choosing Clothes",
+  "pose": "Ley Simmer:PosePack_202302190717090650_set_6",
+  "dur": 14.133,
+  "ticks": 424,
+  "bones": 100,
+  "hash": "617c65a979538cdb794d455987d552cdebfc1b6cf4c65f6d94ead5fedd3768a2",
+  "id": "bad_choosing_clothes",
+  "clip": "ls_date_choosing_clothes",
+  "name": "Kleidung aussuchen",
+  "category": "bad",
+  "command": "Such dir Kleidung aus",
+  "alternatives": [
+   "Kleidung aussuchen",
+   "Outfit wählen",
+   "Choosing Clothes"
+  ],
+  "scene": "bathroom",
+  "effect": "care"
+ },
+ {
+  "pkg": "[LS] RANDOM ANIMATIONS #1.package",
+  "low": "0xaac5ca08",
+  "key": [
+   0,
+   3926577700,
+   2865089032
+  ],
+  "label": "Looking at the phone sitting (Sad)",
+  "pose": "ley simmer:PosePack_202410141652327091_set_5",
+  "dur": 4.633,
+  "ticks": 139,
+  "bones": 100,
+  "hash": "3034e912671861a3f24c457dc45ff9c60ff3b14809b06f8849aaa437505efd21",
+  "id": "ls_random_01",
+  "clip": "ls_random_01",
+  "name": "Spontane Szene 1 · Looking at the phone sitting (Sad)",
+  "category": "gesten",
+  "command": "Zeig Spontane Szene Nummer 1",
+  "alternatives": [
+   "Spontane Szene 1",
+   "Spontane Szene Nummer 1",
+   "Looking at the phone sitting (Sad) Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] RANDOM ANIMATIONS #1.package",
+  "low": "0xaac5ca09",
+  "key": [
+   0,
+   3926577700,
+   2865089033
+  ],
+  "label": "Intimidation",
+  "pose": "ley simmer:PosePack_202410141652327091_set_4",
+  "dur": 10.133,
+  "ticks": 304,
+  "bones": 100,
+  "hash": "c7f18956530f4ffa0e461975b1a14724fd3d9598e2be0d34aea19d16f78dd20f",
+  "id": "ls_random_02",
+  "clip": "ls_random_02",
+  "name": "Spontane Szene 2 · Intimidation",
+  "category": "gesten",
+  "command": "Zeig Spontane Szene Nummer 2",
+  "alternatives": [
+   "Spontane Szene 2",
+   "Spontane Szene Nummer 2",
+   "Intimidation Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] RANDOM ANIMATIONS #1.package",
+  "low": "0xaac5ca0b",
+  "key": [
+   0,
+   3926577700,
+   2865089035
+  ],
+  "label": "Sadness put hands on head",
+  "pose": "ley simmer:PosePack_202410141652327091_set_6",
+  "dur": 12.967,
+  "ticks": 389,
+  "bones": 100,
+  "hash": "35119223f80488a56b9be64d7152047a89e5d1de599b5693ac7dea993ab5c9b6",
+  "id": "ls_random_03",
+  "clip": "ls_random_03",
+  "name": "Spontane Szene 3 · Sadness put hands on head",
+  "category": "gesten",
+  "command": "Zeig Spontane Szene Nummer 3",
+  "alternatives": [
+   "Spontane Szene 3",
+   "Spontane Szene Nummer 3",
+   "Sadness put hands on head Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] RANDOM ANIMATIONS #1.package",
+  "low": "0xaac5ca0c",
+  "key": [
+   0,
+   3926577700,
+   2865089036
+  ],
+  "label": "Look Behind",
+  "pose": "ley simmer:PosePack_202410141652327091_set_1",
+  "dur": 14.033,
+  "ticks": 421,
+  "bones": 100,
+  "hash": "661270877d2ce53a69073a7826c6bfb8aa6f9b23b5b4aaeb9f029068c363795b",
+  "id": "ls_random_04",
+  "clip": "ls_random_04",
+  "name": "Spontane Szene 4 · Look Behind",
+  "category": "gesten",
+  "command": "Zeig Spontane Szene Nummer 4",
+  "alternatives": [
+   "Spontane Szene 4",
+   "Spontane Szene Nummer 4",
+   "Look Behind Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] RANDOM ANIMATIONS #1.package",
+  "low": "0xaac5ca0e",
+  "key": [
+   0,
+   3926577700,
+   2865089038
+  ],
+  "label": "Deny and call",
+  "pose": "ley simmer:PosePack_202410141652327091_set_3",
+  "dur": 9.733,
+  "ticks": 292,
+  "bones": 100,
+  "hash": "729fe74bde92adf6c0f4546a83406434255f14713086be56880a34f3fbf90b7f",
+  "id": "ls_random_05",
+  "clip": "ls_random_05",
+  "name": "Spontane Szene 5 · Deny and call",
+  "category": "gesten",
+  "command": "Zeig Spontane Szene Nummer 5",
+  "alternatives": [
+   "Spontane Szene 5",
+   "Spontane Szene Nummer 5",
+   "Deny and call Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] RANDOM ANIMATIONS #1.package",
+  "low": "0xaac5ca0f",
+  "key": [
+   0,
+   3926577700,
+   2865089039
+  ],
+  "label": "Scared",
+  "pose": "ley simmer:PosePack_202410141652327091_set_2",
+  "dur": 12.067,
+  "ticks": 362,
+  "bones": 100,
+  "hash": "ad9e769608e109cf0a79a3c65ec861e621b3d2adf41909564e807a27e7ffb672",
+  "id": "ls_random_06",
+  "clip": "ls_random_06",
+  "name": "Spontane Szene 6 · Scared",
+  "category": "gesten",
+  "command": "Zeig Spontane Szene Nummer 6",
+  "alternatives": [
+   "Spontane Szene 6",
+   "Spontane Szene Nummer 6",
+   "Scared Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] SEXY MAN SEDUCING.package",
+  "low": "0x176ba8c0",
+  "key": [
+   0,
+   2508783478,
+   392931520
+  ],
+  "label": "Seductive Man On Sofa (Listening)",
+  "pose": "Ley Simmer:PosePack_202302142004057163_set_10",
+  "dur": 5.433,
+  "ticks": 163,
+  "bones": 100,
+  "hash": "5a312c5fa4007dcf4460c646e4687c002554779f51f1c5b73c1e3d6335f7c134",
+  "id": "ls_seductive_01",
+  "clip": "ls_seductive_01",
+  "name": "Verführerische Pose 1 · Seductive Man On Sofa (Listening)",
+  "category": "gesten",
+  "command": "Zeig Verführerische Pose Nummer 1",
+  "alternatives": [
+   "Verführerische Pose 1",
+   "Verführerische Pose Nummer 1",
+   "Seductive Man On Sofa (Listening) Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] SEXY MAN SEDUCING.package",
+  "low": "0x176ba8c1",
+  "key": [
+   0,
+   2508783478,
+   392931521
+  ],
+  "label": "[EXTRA] Sexy Animation",
+  "pose": "Ley Simmer:PosePack_202302142004057163_set_11",
+  "dur": 35.533,
+  "ticks": 1066,
+  "bones": 100,
+  "hash": "5e1e8fb677b360275b10578e1b96166b01d5cd03812ce4eb83e7d3a9c3d3fc87",
+  "id": "ls_seductive_02",
+  "clip": "ls_seductive_02",
+  "name": "Verführerische Pose 2 · [EXTRA] Sexy Animation",
+  "category": "gesten",
+  "command": "Zeig Verführerische Pose Nummer 2",
+  "alternatives": [
+   "Verführerische Pose 2",
+   "Verführerische Pose Nummer 2",
+   "[EXTRA] Sexy Animation Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] SEXY MAN SEDUCING.package",
+  "low": "0x50addb50",
+  "key": [
+   0,
+   2181102815,
+   1353571152
+  ],
+  "label": "Man Shows Off 1",
+  "pose": "Ley Simmer:PosePack_202302142004057163_set_1",
+  "dur": 8.667,
+  "ticks": 260,
+  "bones": 100,
+  "hash": "ad687bd5611fe41f2a8a463c5a7094727c378af128777f04f0c0347c9ffc76e1",
+  "id": "ls_seductive_03",
+  "clip": "ls_seductive_03",
+  "name": "Verführerische Pose 3 · Man Shows Off 1",
+  "category": "gesten",
+  "command": "Zeig Verführerische Pose Nummer 3",
+  "alternatives": [
+   "Verführerische Pose 3",
+   "Verführerische Pose Nummer 3",
+   "Man Shows Off 1 Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] SEXY MAN SEDUCING.package",
+  "low": "0x50addb52",
+  "key": [
+   0,
+   2181102815,
+   1353571154
+  ],
+  "label": "Man Showing off Leaning on Counter (Talking)",
+  "pose": "Ley Simmer:PosePack_202302142004057163_set_3",
+  "dur": 5.1,
+  "ticks": 153,
+  "bones": 100,
+  "hash": "2f72632c796bf80893889909fe90f1588973d07148b2158ecf34ab8c3c2a1330",
+  "id": "ls_seductive_04",
+  "clip": "ls_seductive_04",
+  "name": "Verführerische Pose 4 · Man Showing off Leaning on Counter (Talking)",
+  "category": "gesten",
+  "command": "Zeig Verführerische Pose Nummer 4",
+  "alternatives": [
+   "Verführerische Pose 4",
+   "Verführerische Pose Nummer 4",
+   "Man Showing off Leaning on Counter (Talking) Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] SEXY MAN SEDUCING.package",
+  "low": "0x50addb53",
+  "key": [
+   0,
+   2181102815,
+   1353571155
+  ],
+  "label": "Man Shows Off 2",
+  "pose": "Ley Simmer:PosePack_202302142004057163_set_2",
+  "dur": 10.033,
+  "ticks": 301,
+  "bones": 100,
+  "hash": "087a8715acd3fdd4d75f7ada111e5afb9fe4fc6b134d15301ce61989d6c1d5ee",
+  "id": "ls_seductive_05",
+  "clip": "ls_seductive_05",
+  "name": "Verführerische Pose 5 · Man Shows Off 2",
+  "category": "gesten",
+  "command": "Zeig Verführerische Pose Nummer 5",
+  "alternatives": [
+   "Verführerische Pose 5",
+   "Verführerische Pose Nummer 5",
+   "Man Shows Off 2 Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] SEXY MAN SEDUCING.package",
+  "low": "0x50addb54",
+  "key": [
+   0,
+   2181102815,
+   1353571156
+  ],
+  "label": "Seductive Man Sitting on Countertop (Talking)",
+  "pose": "Ley Simmer:PosePack_202302142004057163_set_5",
+  "dur": 6.2,
+  "ticks": 186,
+  "bones": 100,
+  "hash": "4cc87728baa0227cd5574189982efdecf0ff1a1a4ab4b6e23677633a37d77a32",
+  "id": "ls_seductive_06",
+  "clip": "ls_seductive_06",
+  "name": "Verführerische Pose 6 · Seductive Man Sitting on Countertop (Talking)",
+  "category": "gesten",
+  "command": "Zeig Verführerische Pose Nummer 6",
+  "alternatives": [
+   "Verführerische Pose 6",
+   "Verführerische Pose Nummer 6",
+   "Seductive Man Sitting on Countertop (Talking) Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] SEXY MAN SEDUCING.package",
+  "low": "0x50addb55",
+  "key": [
+   0,
+   2181102815,
+   1353571157
+  ],
+  "label": "Man Showing off Leaning on Counter (Listening)",
+  "pose": "Ley Simmer:PosePack_202302142004057163_set_4",
+  "dur": 5.1,
+  "ticks": 153,
+  "bones": 100,
+  "hash": "bfc3c717c97455175fbce98314d9b3192c0c75df899e80ab0e8c0e890a425a5a",
+  "id": "ls_seductive_07",
+  "clip": "ls_seductive_07",
+  "name": "Verführerische Pose 7 · Man Showing off Leaning on Counter (Listening)",
+  "category": "gesten",
+  "command": "Zeig Verführerische Pose Nummer 7",
+  "alternatives": [
+   "Verführerische Pose 7",
+   "Verführerische Pose Nummer 7",
+   "Man Showing off Leaning on Counter (Listening) Nummer 7"
+  ]
+ },
+ {
+  "pkg": "[LS] SEXY MAN SEDUCING.package",
+  "low": "0x50addb56",
+  "key": [
+   0,
+   2181102815,
+   1353571158
+  ],
+  "label": "Seductive Man Runs His Hand Over His Body (Talking)",
+  "pose": "Ley Simmer:PosePack_202302142004057163_set_7",
+  "dur": 15.467,
+  "ticks": 464,
+  "bones": 100,
+  "hash": "1ff5bf0b705c45f6c273dcb37e9b68093119f3308a8dd22864d80fa692f2be32",
+  "id": "ls_seductive_08",
+  "clip": "ls_seductive_08",
+  "name": "Verführerische Pose 8 · Seductive Man Runs His Hand Over His Body (Talking)",
+  "category": "gesten",
+  "command": "Zeig Verführerische Pose Nummer 8",
+  "alternatives": [
+   "Verführerische Pose 8",
+   "Verführerische Pose Nummer 8",
+   "Seductive Man Runs His Hand Over His Body (Talking) Nummer 8"
+  ]
+ },
+ {
+  "pkg": "[LS] SEXY MAN SEDUCING.package",
+  "low": "0x50addb57",
+  "key": [
+   0,
+   2181102815,
+   1353571159
+  ],
+  "label": "Seductive Man Sitting on Countertop (Listening)",
+  "pose": "Ley Simmer:PosePack_202302142004057163_set_6",
+  "dur": 6.2,
+  "ticks": 186,
+  "bones": 100,
+  "hash": "1eae145a96e2fc0a50132654dec8c68bbd86fb4b3fe81dd541d8ceacbb1a263c",
+  "id": "ls_seductive_09",
+  "clip": "ls_seductive_09",
+  "name": "Verführerische Pose 9 · Seductive Man Sitting on Countertop (Listening)",
+  "category": "gesten",
+  "command": "Zeig Verführerische Pose Nummer 9",
+  "alternatives": [
+   "Verführerische Pose 9",
+   "Verführerische Pose Nummer 9",
+   "Seductive Man Sitting on Countertop (Listening) Nummer 9"
+  ]
+ },
+ {
+  "pkg": "[LS] SEXY MAN SEDUCING.package",
+  "low": "0x50addb58",
+  "key": [
+   0,
+   2181102815,
+   1353571160
+  ],
+  "label": "Seductive Man On Sofa (Talking)",
+  "pose": "Ley Simmer:PosePack_202302142004057163_set_9",
+  "dur": 5.433,
+  "ticks": 163,
+  "bones": 100,
+  "hash": "08044b01492f778be2ca4300e3fb890e353600696f20d7ddd1dcacd48f343701",
+  "id": "ls_seductive_10",
+  "clip": "ls_seductive_10",
+  "name": "Verführerische Pose 10 · Seductive Man On Sofa (Talking)",
+  "category": "gesten",
+  "command": "Zeig Verführerische Pose Nummer 10",
+  "alternatives": [
+   "Verführerische Pose 10",
+   "Verführerische Pose Nummer 10",
+   "Seductive Man On Sofa (Talking) Nummer 10"
+  ]
+ },
+ {
+  "pkg": "[LS] SEXY MAN SEDUCING.package",
+  "low": "0x50addb59",
+  "key": [
+   0,
+   2181102815,
+   1353571161
+  ],
+  "label": "Seductive Man Runs His Hand Over His Body (Listening)",
+  "pose": "Ley Simmer:PosePack_202302142004057163_set_8",
+  "dur": 15.467,
+  "ticks": 464,
+  "bones": 100,
+  "hash": "2a67d58f1a6f05d41988c665d694adb1b155af26530b8ff407869c070043737b",
+  "id": "ls_seductive_11",
+  "clip": "ls_seductive_11",
+  "name": "Verführerische Pose 11 · Seductive Man Runs His Hand Over His Body (Listening)",
+  "category": "gesten",
+  "command": "Zeig Verführerische Pose Nummer 11",
+  "alternatives": [
+   "Verführerische Pose 11",
+   "Verführerische Pose Nummer 11",
+   "Seductive Man Runs His Hand Over His Body (Listening) Nummer 11"
+  ]
+ },
+ {
+  "pkg": "[LS] SIT CHAIR.package",
+  "low": "0x2ed63d00",
+  "key": [
+   0,
+   3753934812,
+   785792256
+  ],
+  "label": "SAD [TALK]",
+  "pose": "Ley Simmer:PosePack_202207132024140110_set_9",
+  "dur": 8.0,
+  "ticks": 240,
+  "bones": 100,
+  "hash": "3ff1c2a5d688328e575f6631a40ce53979aadaddc7d67a339f778a6dd4c1556f",
+  "id": "ls_sit_chair_01",
+  "clip": "ls_sit_chair_01",
+  "name": "Stuhlsitz 1 · SAD [TALK]",
+  "category": "sitzen",
+  "command": "Zeig Stuhlsitz Nummer 1",
+  "alternatives": [
+   "Stuhlsitz 1",
+   "Stuhlsitz Nummer 1",
+   "SAD [TALK] Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] SIT CHAIR.package",
+  "low": "0x2ed63d01",
+  "key": [
+   0,
+   3753934812,
+   785792257
+  ],
+  "label": "NORMAL 3 [LISTEN]",
+  "pose": "Ley Simmer:PosePack_202207132024140110_set_8",
+  "dur": 7.967,
+  "ticks": 239,
+  "bones": 100,
+  "hash": "3888d5b4fe73acd37017030ce0f6ff8073b4b71ce399c14ede19d7cc855b10c8",
+  "id": "ls_sit_chair_02",
+  "clip": "ls_sit_chair_02",
+  "name": "Stuhlsitz 2 · NORMAL 3 [LISTEN]",
+  "category": "sitzen",
+  "command": "Zeig Stuhlsitz Nummer 2",
+  "alternatives": [
+   "Stuhlsitz 2",
+   "Stuhlsitz Nummer 2",
+   "NORMAL 3 [LISTEN] Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] SIT CHAIR.package",
+  "low": "0x2ed63d08",
+  "key": [
+   0,
+   3753934812,
+   785792264
+  ],
+  "label": "BAD BOY [TALK]",
+  "pose": "Ley Simmer:PosePack_202207132024140110_set_1",
+  "dur": 8.533,
+  "ticks": 256,
+  "bones": 100,
+  "hash": "30b062bbd1edabed73e3c2146ed54ad5783b66db3bddeb09253ce733b71ea31e",
+  "id": "ls_sit_chair_03",
+  "clip": "ls_sit_chair_03",
+  "name": "Stuhlsitz 3 · BAD BOY [TALK]",
+  "category": "sitzen",
+  "command": "Zeig Stuhlsitz Nummer 3",
+  "alternatives": [
+   "Stuhlsitz 3",
+   "Stuhlsitz Nummer 3",
+   "BAD BOY [TALK] Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] SIT CHAIR.package",
+  "low": "0x2ed63d0a",
+  "key": [
+   0,
+   3753934812,
+   785792266
+  ],
+  "label": "NORMAL 1 [TALK]",
+  "pose": "Ley Simmer:PosePack_202207132024140110_set_3",
+  "dur": 8.0,
+  "ticks": 240,
+  "bones": 100,
+  "hash": "74b6ca9eecff50620abd608684b1c78fa7c5578afa95905b97c13b1dbcc2057e",
+  "id": "ls_sit_chair_04",
+  "clip": "ls_sit_chair_04",
+  "name": "Stuhlsitz 4 · NORMAL 1 [TALK]",
+  "category": "sitzen",
+  "command": "Zeig Stuhlsitz Nummer 4",
+  "alternatives": [
+   "Stuhlsitz 4",
+   "Stuhlsitz Nummer 4",
+   "NORMAL 1 [TALK] Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] SIT CHAIR.package",
+  "low": "0x2ed63d0b",
+  "key": [
+   0,
+   3753934812,
+   785792267
+  ],
+  "label": "BAD BOY [LISTEN]",
+  "pose": "Ley Simmer:PosePack_202207132024140110_set_2",
+  "dur": 8.533,
+  "ticks": 256,
+  "bones": 100,
+  "hash": "35c30718008830fab74d59c0c0e7883cef1d76a350ed8dd761bae8587c9510b2",
+  "id": "ls_sit_chair_05",
+  "clip": "ls_sit_chair_05",
+  "name": "Stuhlsitz 5 · BAD BOY [LISTEN]",
+  "category": "sitzen",
+  "command": "Zeig Stuhlsitz Nummer 5",
+  "alternatives": [
+   "Stuhlsitz 5",
+   "Stuhlsitz Nummer 5",
+   "BAD BOY [LISTEN] Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] SIT CHAIR.package",
+  "low": "0x2ed63d0c",
+  "key": [
+   0,
+   3753934812,
+   785792268
+  ],
+  "label": "NORMAL 2 [TALK]",
+  "pose": "Ley Simmer:PosePack_202207132024140110_set_5",
+  "dur": 6.967,
+  "ticks": 209,
+  "bones": 100,
+  "hash": "2ad11c057f1739cb88add6065cb9688c20e65c3466febfb8b2d204a86033b90c",
+  "id": "ls_sit_chair_06",
+  "clip": "ls_sit_chair_06",
+  "name": "Stuhlsitz 6 · NORMAL 2 [TALK]",
+  "category": "sitzen",
+  "command": "Zeig Stuhlsitz Nummer 6",
+  "alternatives": [
+   "Stuhlsitz 6",
+   "Stuhlsitz Nummer 6",
+   "NORMAL 2 [TALK] Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] SIT CHAIR.package",
+  "low": "0x2ed63d0d",
+  "key": [
+   0,
+   3753934812,
+   785792269
+  ],
+  "label": "NORMAL 1 [LISTEN]",
+  "pose": "Ley Simmer:PosePack_202207132024140110_set_4",
+  "dur": 8.0,
+  "ticks": 240,
+  "bones": 100,
+  "hash": "3a1340dc3cc9a3a24655244710c79dbe8c5a2ad2a89780d81ce5bc8cc14b0980",
+  "id": "ls_sit_chair_07",
+  "clip": "ls_sit_chair_07",
+  "name": "Stuhlsitz 7 · NORMAL 1 [LISTEN]",
+  "category": "sitzen",
+  "command": "Zeig Stuhlsitz Nummer 7",
+  "alternatives": [
+   "Stuhlsitz 7",
+   "Stuhlsitz Nummer 7",
+   "NORMAL 1 [LISTEN] Nummer 7"
+  ]
+ },
+ {
+  "pkg": "[LS] SIT CHAIR.package",
+  "low": "0x2ed63d0e",
+  "key": [
+   0,
+   3753934812,
+   785792270
+  ],
+  "label": "NORMAL 3 [TALK]",
+  "pose": "Ley Simmer:PosePack_202207132024140110_set_7",
+  "dur": 7.967,
+  "ticks": 239,
+  "bones": 100,
+  "hash": "26d3ab5669ab619fe3bac7144840c73c3bb11cbf01830b263a2cbe24c9830fa3",
+  "id": "ls_sit_chair_08",
+  "clip": "ls_sit_chair_08",
+  "name": "Stuhlsitz 8 · NORMAL 3 [TALK]",
+  "category": "sitzen",
+  "command": "Zeig Stuhlsitz Nummer 8",
+  "alternatives": [
+   "Stuhlsitz 8",
+   "Stuhlsitz Nummer 8",
+   "NORMAL 3 [TALK] Nummer 8"
+  ]
+ },
+ {
+  "pkg": "[LS] SIT CHAIR.package",
+  "low": "0x2ed63d0f",
+  "key": [
+   0,
+   3753934812,
+   785792271
+  ],
+  "label": "NORMAL 2 [LISTEN]",
+  "pose": "Ley Simmer:PosePack_202207132024140110_set_6",
+  "dur": 6.967,
+  "ticks": 209,
+  "bones": 100,
+  "hash": "34b5271d7b2d18955170315a5fac77a8123c1a979629c14b00372f1e3d870766",
+  "id": "ls_sit_chair_09",
+  "clip": "ls_sit_chair_09",
+  "name": "Stuhlsitz 9 · NORMAL 2 [LISTEN]",
+  "category": "sitzen",
+  "command": "Zeig Stuhlsitz Nummer 9",
+  "alternatives": [
+   "Stuhlsitz 9",
+   "Stuhlsitz Nummer 9",
+   "NORMAL 2 [LISTEN] Nummer 9"
+  ]
+ },
+ {
+  "pkg": "[LS] SIT CHAIR.package",
+  "low": "0x9609b4a8",
+  "key": [
+   0,
+   173427491,
+   2517218472
+  ],
+  "label": "SAD [LISTEN]",
+  "pose": "Ley Simmer:PosePack_202207132024140110_set_10",
+  "dur": 8.0,
+  "ticks": 240,
+  "bones": 100,
+  "hash": "dc8f230b2017001af29e97d9cf296c6ce571e332ad06c90672f3f012dba418be",
+  "id": "ls_sit_chair_10",
+  "clip": "ls_sit_chair_10",
+  "name": "Stuhlsitz 10 · SAD [LISTEN]",
+  "category": "sitzen",
+  "command": "Zeig Stuhlsitz Nummer 10",
+  "alternatives": [
+   "Stuhlsitz 10",
+   "Stuhlsitz Nummer 10",
+   "SAD [LISTEN] Nummer 10"
+  ]
+ },
+ {
+  "pkg": "[LS] SITTING FLOOR.package",
+  "low": "0xe0122471",
+  "key": [
+   0,
+   3632506067,
+   3759285361
+  ],
+  "label": "TALK 1 (Sad)",
+  "pose": "Rookie Simmer:PosePack_202010021933046272_set_1",
+  "dur": 8.567,
+  "ticks": 257,
+  "bones": 100,
+  "hash": "2521c9b8bcf0410dcd14707485139eb7c74fad8b5f62a7e42c4bf4a2921839e9",
+  "id": "ls_sit_floor_01",
+  "clip": "ls_sit_floor_01",
+  "name": "Bodensitz 1 · TALK 1 (Sad)",
+  "category": "sitzen",
+  "command": "Zeig Bodensitz Nummer 1",
+  "alternatives": [
+   "Bodensitz 1",
+   "Bodensitz Nummer 1",
+   "TALK 1 (Sad) Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] SITTING FLOOR.package",
+  "low": "0xe0122472",
+  "key": [
+   0,
+   3632506067,
+   3759285362
+  ],
+  "label": "LISTEN 1 (Sad)",
+  "pose": "Rookie Simmer:PosePack_202010021933046272_set_2",
+  "dur": 8.567,
+  "ticks": 257,
+  "bones": 100,
+  "hash": "e6c7c130570df1979c983fff7e999fb80ad87860583b380026b510b32975fa5e",
+  "id": "ls_sit_floor_02",
+  "clip": "ls_sit_floor_02",
+  "name": "Bodensitz 2 · LISTEN 1 (Sad)",
+  "category": "sitzen",
+  "command": "Zeig Bodensitz Nummer 2",
+  "alternatives": [
+   "Bodensitz 2",
+   "Bodensitz Nummer 2",
+   "LISTEN 1 (Sad) Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] SITTING FLOOR.package",
+  "low": "0xe0122473",
+  "key": [
+   0,
+   3632506067,
+   3759285363
+  ],
+  "label": "TALK 2 (Normal)",
+  "pose": "Rookie Simmer:PosePack_202010021933046272_set_3",
+  "dur": 8.333,
+  "ticks": 250,
+  "bones": 100,
+  "hash": "b1d704d3a2018972d26c356f510e7ea7581f9552880449955f0ba1b60b92d9d5",
+  "id": "ls_sit_floor_03",
+  "clip": "ls_sit_floor_03",
+  "name": "Bodensitz 3 · TALK 2 (Normal)",
+  "category": "sitzen",
+  "command": "Zeig Bodensitz Nummer 3",
+  "alternatives": [
+   "Bodensitz 3",
+   "Bodensitz Nummer 3",
+   "TALK 2 (Normal) Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] SITTING FLOOR.package",
+  "low": "0xe0122474",
+  "key": [
+   0,
+   3632506067,
+   3759285364
+  ],
+  "label": "LISTEN 2 (Normal)",
+  "pose": "Rookie Simmer:PosePack_202010021933046272_set_4",
+  "dur": 8.333,
+  "ticks": 250,
+  "bones": 100,
+  "hash": "c949718b1afd9fe478246913f34f40bcd1cccc8d5dbdbe5748df01d2cced20d3",
+  "id": "ls_sit_floor_04",
+  "clip": "ls_sit_floor_04",
+  "name": "Bodensitz 4 · LISTEN 2 (Normal)",
+  "category": "sitzen",
+  "command": "Zeig Bodensitz Nummer 4",
+  "alternatives": [
+   "Bodensitz 4",
+   "Bodensitz Nummer 4",
+   "LISTEN 2 (Normal) Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] SITTING FLOOR.package",
+  "low": "0xe0122475",
+  "key": [
+   0,
+   3632506067,
+   3759285365
+  ],
+  "label": "TALK 3 (Crossed Legs)",
+  "pose": "Rookie Simmer:PosePack_202010021933046272_set_5",
+  "dur": 6.367,
+  "ticks": 191,
+  "bones": 100,
+  "hash": "139c3ab24ffe9faefb0cfb8adda1e4b0be758f5cb0a092530ef1b05a7d4cb84c",
+  "id": "ls_sit_floor_05",
+  "clip": "ls_sit_floor_05",
+  "name": "Bodensitz 5 · TALK 3 (Crossed Legs)",
+  "category": "sitzen",
+  "command": "Zeig Bodensitz Nummer 5",
+  "alternatives": [
+   "Bodensitz 5",
+   "Bodensitz Nummer 5",
+   "TALK 3 (Crossed Legs) Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] SITTING FLOOR.package",
+  "low": "0xe0122476",
+  "key": [
+   0,
+   3632506067,
+   3759285366
+  ],
+  "label": "LISTEN 3 (Crossed Legs)",
+  "pose": "Rookie Simmer:PosePack_202010021933046272_set_6",
+  "dur": 6.367,
+  "ticks": 191,
+  "bones": 100,
+  "hash": "a77eac449ebede791c5c7a188346188d19e101ccdbfbda554a53fd547c0acc9e",
+  "id": "ls_sit_floor_06",
+  "clip": "ls_sit_floor_06",
+  "name": "Bodensitz 6 · LISTEN 3 (Crossed Legs)",
+  "category": "sitzen",
+  "command": "Zeig Bodensitz Nummer 6",
+  "alternatives": [
+   "Bodensitz 6",
+   "Bodensitz Nummer 6",
+   "LISTEN 3 (Crossed Legs) Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] SITTING FLOOR.package",
+  "low": "0xe0122477",
+  "key": [
+   0,
+   3632506067,
+   3759285367
+  ],
+  "label": "TALK 4 (Kneeling)",
+  "pose": "Rookie Simmer:PosePack_202010021933046272_set_7",
+  "dur": 6.667,
+  "ticks": 200,
+  "bones": 100,
+  "hash": "def33336eb6e1a21595d81e5490333cc0c703c2de4641f18a1ce0dfc6f369292",
+  "id": "ls_sit_floor_07",
+  "clip": "ls_sit_floor_07",
+  "name": "Bodensitz 7 · TALK 4 (Kneeling)",
+  "category": "sitzen",
+  "command": "Zeig Bodensitz Nummer 7",
+  "alternatives": [
+   "Bodensitz 7",
+   "Bodensitz Nummer 7",
+   "TALK 4 (Kneeling) Nummer 7"
+  ]
+ },
+ {
+  "pkg": "[LS] SITTING FLOOR.package",
+  "low": "0xe0122478",
+  "key": [
+   0,
+   3632506067,
+   3759285368
+  ],
+  "label": "LISTEN 4 (Kneeling)",
+  "pose": "Rookie Simmer:PosePack_202010021933046272_set_8",
+  "dur": 6.667,
+  "ticks": 200,
+  "bones": 100,
+  "hash": "1434d1e3f040a8ae87990a04d046ddd0bb7b356ab28a857ca2731105cb1ca99e",
+  "id": "ls_sit_floor_08",
+  "clip": "ls_sit_floor_08",
+  "name": "Bodensitz 8 · LISTEN 4 (Kneeling)",
+  "category": "sitzen",
+  "command": "Zeig Bodensitz Nummer 8",
+  "alternatives": [
+   "Bodensitz 8",
+   "Bodensitz Nummer 8",
+   "LISTEN 4 (Kneeling) Nummer 8"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK - PACK 2.package",
+  "low": "0x7cb74e80",
+  "key": [
+   0,
+   1384099342,
+   2092387968
+  ],
+  "label": "Scared Listen",
+  "pose": "Ley Simmer:PosePack_202207151419091448_set_10",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "6da50520ad03a4709506473c46261e6e3bcd0e5a7ab7cffc3d92c92e7d1b652f",
+  "id": "ls_talk2_01",
+  "clip": "ls_talk2_01",
+  "name": "Gesprächspack 2 1 · Scared Listen",
+  "category": "gesten",
+  "command": "Zeig Gesprächspack 2 Nummer 1",
+  "alternatives": [
+   "Gesprächspack 2 1",
+   "Gesprächspack 2 Nummer 1",
+   "Scared Listen Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK - PACK 2.package",
+  "low": "0x89ff3e90",
+  "key": [
+   0,
+   2195125324,
+   2315206288
+  ],
+  "label": "Normal Talk",
+  "pose": "Ley Simmer:PosePack_202207151419091448_set_1",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "515082cfe6e2fd9f8b33bf355200836d2fab23cae318393bd62a283e7bb7f3e2",
+  "id": "ls_talk2_02",
+  "clip": "ls_talk2_02",
+  "name": "Gesprächspack 2 2 · Normal Talk",
+  "category": "gesten",
+  "command": "Zeig Gesprächspack 2 Nummer 2",
+  "alternatives": [
+   "Gesprächspack 2 2",
+   "Gesprächspack 2 Nummer 2",
+   "Normal Talk Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK - PACK 2.package",
+  "low": "0x89ff3e92",
+  "key": [
+   0,
+   2195125324,
+   2315206290
+  ],
+  "label": "Happy Talk",
+  "pose": "Ley Simmer:PosePack_202207151419091448_set_3",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "a0f6b5f9e15484a1b745fe08ea347aa7608a58cbd8902d91e14770cbdbe3c992",
+  "id": "ls_talk2_03",
+  "clip": "ls_talk2_03",
+  "name": "Gesprächspack 2 3 · Happy Talk",
+  "category": "gesten",
+  "command": "Zeig Gesprächspack 2 Nummer 3",
+  "alternatives": [
+   "Gesprächspack 2 3",
+   "Gesprächspack 2 Nummer 3",
+   "Happy Talk Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK - PACK 2.package",
+  "low": "0x89ff3e93",
+  "key": [
+   0,
+   2195125324,
+   2315206291
+  ],
+  "label": "Normal Listen",
+  "pose": "Ley Simmer:PosePack_202207151419091448_set_2",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "fac6768ddd24cad2a61f6bdf1267dba0a78ea3a6e9ad434bbf6cf7d003e1fec7",
+  "id": "ls_talk2_04",
+  "clip": "ls_talk2_04",
+  "name": "Gesprächspack 2 4 · Normal Listen",
+  "category": "gesten",
+  "command": "Zeig Gesprächspack 2 Nummer 4",
+  "alternatives": [
+   "Gesprächspack 2 4",
+   "Gesprächspack 2 Nummer 4",
+   "Normal Listen Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK - PACK 2.package",
+  "low": "0x89ff3e94",
+  "key": [
+   0,
+   2195125324,
+   2315206292
+  ],
+  "label": "Angry Talk",
+  "pose": "Ley Simmer:PosePack_202207151419091448_set_5",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "5ce395da2719ddab6e451dff72a077c3b8240a46be33008132010b7e4b64e79c",
+  "id": "ls_talk2_05",
+  "clip": "ls_talk2_05",
+  "name": "Gesprächspack 2 5 · Angry Talk",
+  "category": "gesten",
+  "command": "Zeig Gesprächspack 2 Nummer 5",
+  "alternatives": [
+   "Gesprächspack 2 5",
+   "Gesprächspack 2 Nummer 5",
+   "Angry Talk Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK - PACK 2.package",
+  "low": "0x89ff3e95",
+  "key": [
+   0,
+   2195125324,
+   2315206293
+  ],
+  "label": "Happy Listen",
+  "pose": "Ley Simmer:PosePack_202207151419091448_set_4",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "5fd34a93ac723946106c10cc3afae09e0ef1bd2553b0aa2af882835fb75f09b0",
+  "id": "ls_talk2_06",
+  "clip": "ls_talk2_06",
+  "name": "Gesprächspack 2 6 · Happy Listen",
+  "category": "gesten",
+  "command": "Zeig Gesprächspack 2 Nummer 6",
+  "alternatives": [
+   "Gesprächspack 2 6",
+   "Gesprächspack 2 Nummer 6",
+   "Happy Listen Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK - PACK 2.package",
+  "low": "0x89ff3e96",
+  "key": [
+   0,
+   2195125324,
+   2315206294
+  ],
+  "label": "Sad Talk",
+  "pose": "Ley Simmer:PosePack_202207151419091448_set_7",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "58df4736049e340c0f320924096eda1ecc7099076824f0a03724a33dd84ab0ed",
+  "id": "ls_talk2_07",
+  "clip": "ls_talk2_07",
+  "name": "Gesprächspack 2 7 · Sad Talk",
+  "category": "gesten",
+  "command": "Zeig Gesprächspack 2 Nummer 7",
+  "alternatives": [
+   "Gesprächspack 2 7",
+   "Gesprächspack 2 Nummer 7",
+   "Sad Talk Nummer 7"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK - PACK 2.package",
+  "low": "0x89ff3e97",
+  "key": [
+   0,
+   2195125324,
+   2315206295
+  ],
+  "label": "Angry Listen",
+  "pose": "Ley Simmer:PosePack_202207151419091448_set_6",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "b01af5cff0bf5fab8daf91edab81613ca0e4dd445ececf61702584988b16f8a8",
+  "id": "ls_talk2_08",
+  "clip": "ls_talk2_08",
+  "name": "Gesprächspack 2 8 · Angry Listen",
+  "category": "gesten",
+  "command": "Zeig Gesprächspack 2 Nummer 8",
+  "alternatives": [
+   "Gesprächspack 2 8",
+   "Gesprächspack 2 Nummer 8",
+   "Angry Listen Nummer 8"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK - PACK 2.package",
+  "low": "0x89ff3e98",
+  "key": [
+   0,
+   2195125324,
+   2315206296
+  ],
+  "label": "Scared Talk",
+  "pose": "Ley Simmer:PosePack_202207151419091448_set_9",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "8f17c1e71f69116a28d0e5a36db83dd669a858ef75fbf1cabee72debc8a2f62e",
+  "id": "ls_talk2_09",
+  "clip": "ls_talk2_09",
+  "name": "Gesprächspack 2 9 · Scared Talk",
+  "category": "gesten",
+  "command": "Zeig Gesprächspack 2 Nummer 9",
+  "alternatives": [
+   "Gesprächspack 2 9",
+   "Gesprächspack 2 Nummer 9",
+   "Scared Talk Nummer 9"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK - PACK 2.package",
+  "low": "0x89ff3e99",
+  "key": [
+   0,
+   2195125324,
+   2315206297
+  ],
+  "label": "Sad Listen ",
+  "pose": "Ley Simmer:PosePack_202207151419091448_set_8",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 100,
+  "hash": "a5d9b461137814c104ece8ece6cfdf5040a789b4081859e4498a96399ef51441",
+  "id": "ls_talk2_10",
+  "clip": "ls_talk2_10",
+  "name": "Gesprächspack 2 10 · Sad Listen",
+  "category": "gesten",
+  "command": "Zeig Gesprächspack 2 Nummer 10",
+  "alternatives": [
+   "Gesprächspack 2 10",
+   "Gesprächspack 2 Nummer 10",
+   "Gesprächspack 2 Sad Listen 10"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK WITH A PHONE #1.package",
+  "low": "0x6fcc6738",
+  "key": [
+   0,
+   1769987067,
+   1875666744
+  ],
+  "label": "Chatting (Listening)",
+  "pose": "Ley Simmer:PosePack_202304251600355816_set_11",
+  "dur": 6.0,
+  "ticks": 180,
+  "bones": 100,
+  "hash": "066dd8a3318857ceee3d0f8a6c7400dc3f1b8a5a47c5e45515ec300a9c1176be",
+  "id": "ls_phone_talk1_01",
+  "clip": "ls_phone_talk1_01",
+  "name": "Telefonat 1 1 · Chatting (Listening)",
+  "category": "gesten",
+  "command": "Zeig Telefonat 1 Nummer 1",
+  "alternatives": [
+   "Telefonat 1 1",
+   "Telefonat 1 Nummer 1",
+   "Chatting (Listening) Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK WITH A PHONE #1.package",
+  "low": "0x6fcc6739",
+  "key": [
+   0,
+   1769987067,
+   1875666745
+  ],
+  "label": "Chatting (Talking)",
+  "pose": "Ley Simmer:PosePack_202304251600355816_set_10",
+  "dur": 6.0,
+  "ticks": 180,
+  "bones": 100,
+  "hash": "a85405b5306a38eafa3217d04c68cc1a0ad7eb0154563db06f08216dc9c6b555",
+  "id": "ls_phone_talk1_02",
+  "clip": "ls_phone_talk1_02",
+  "name": "Telefonat 1 2 · Chatting (Talking)",
+  "category": "gesten",
+  "command": "Zeig Telefonat 1 Nummer 2",
+  "alternatives": [
+   "Telefonat 1 2",
+   "Telefonat 1 Nummer 2",
+   "Chatting (Talking) Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK WITH A PHONE #1.package",
+  "low": "0x6fcc673b",
+  "key": [
+   0,
+   1769987067,
+   1875666747
+  ],
+  "label": "Close Call",
+  "pose": "Ley Simmer:PosePack_202304251600355816_set_12",
+  "dur": 5.0,
+  "ticks": 150,
+  "bones": 100,
+  "hash": "691be6d3934bc2ad4322cda7c59f2b2d209dee4410f6236c49a3f00c4655cf0d",
+  "id": "ls_phone_talk1_03",
+  "clip": "ls_phone_talk1_03",
+  "name": "Telefonat 1 3 · Close Call",
+  "category": "gesten",
+  "command": "Zeig Telefonat 1 Nummer 3",
+  "alternatives": [
+   "Telefonat 1 3",
+   "Telefonat 1 Nummer 3",
+   "Close Call Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK WITH A PHONE #1.package",
+  "low": "0xd8d3be50",
+  "key": [
+   0,
+   3698460361,
+   3637755472
+  ],
+  "label": "Happy #1 (Listening)",
+  "pose": "Ley Simmer:PosePack_202304251600355816_set_2",
+  "dur": 6.0,
+  "ticks": 180,
+  "bones": 100,
+  "hash": "b6de8560057fae4f9dfc2d5a1c2125ef059b0866fc147eba17b03cc6a11e3f1c",
+  "id": "ls_phone_talk1_04",
+  "clip": "ls_phone_talk1_04",
+  "name": "Telefonat 1 4 · Happy #1 (Listening)",
+  "category": "gesten",
+  "command": "Zeig Telefonat 1 Nummer 4",
+  "alternatives": [
+   "Telefonat 1 4",
+   "Telefonat 1 Nummer 4",
+   "Happy #1 (Listening) Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK WITH A PHONE #1.package",
+  "low": "0xd8d3be51",
+  "key": [
+   0,
+   3698460361,
+   3637755473
+  ],
+  "label": "Reaction - Laughing",
+  "pose": "Ley Simmer:PosePack_202304251600355816_set_3",
+  "dur": 7.2,
+  "ticks": 216,
+  "bones": 100,
+  "hash": "c38b867a92622cbaea256a85cb6bfb684d86cc2829b8bd4a4570e614a23af9d4",
+  "id": "ls_phone_talk1_05",
+  "clip": "ls_phone_talk1_05",
+  "name": "Telefonat 1 5 · Reaction - Laughing",
+  "category": "gesten",
+  "command": "Zeig Telefonat 1 Nummer 5",
+  "alternatives": [
+   "Telefonat 1 5",
+   "Telefonat 1 Nummer 5",
+   "Reaction - Laughing Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK WITH A PHONE #1.package",
+  "low": "0xd8d3be53",
+  "key": [
+   0,
+   3698460361,
+   3637755475
+  ],
+  "label": "Happy #1 (Talking)",
+  "pose": "Ley Simmer:PosePack_202304251600355816_set_1",
+  "dur": 6.0,
+  "ticks": 180,
+  "bones": 100,
+  "hash": "63e12a9a87c6991333028bcf8743dbd51d7893843ba1e9dcd86f22cf54969378",
+  "id": "ls_phone_talk1_06",
+  "clip": "ls_phone_talk1_06",
+  "name": "Telefonat 1 6 · Happy #1 (Talking)",
+  "category": "gesten",
+  "command": "Zeig Telefonat 1 Nummer 6",
+  "alternatives": [
+   "Telefonat 1 6",
+   "Telefonat 1 Nummer 6",
+   "Happy #1 (Talking) Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK WITH A PHONE #1.package",
+  "low": "0xd8d3be54",
+  "key": [
+   0,
+   3698460361,
+   3637755476
+  ],
+  "label": "Gossiping ",
+  "pose": "Ley Simmer:PosePack_202304251600355816_set_6",
+  "dur": 10.167,
+  "ticks": 305,
+  "bones": 100,
+  "hash": "7b614d460342cd997d9364ee70d029e352ad95e65f831961bc5dd61b7e908412",
+  "id": "ls_phone_talk1_07",
+  "clip": "ls_phone_talk1_07",
+  "name": "Telefonat 1 7 · Gossiping",
+  "category": "gesten",
+  "command": "Zeig Telefonat 1 Nummer 7",
+  "alternatives": [
+   "Telefonat 1 7",
+   "Telefonat 1 Nummer 7",
+   "Gossiping Nummer 7"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK WITH A PHONE #1.package",
+  "low": "0xd8d3be55",
+  "key": [
+   0,
+   3698460361,
+   3637755477
+  ],
+  "label": "Naughty (Talking)",
+  "pose": "Ley Simmer:PosePack_202304251600355816_set_7",
+  "dur": 5.0,
+  "ticks": 150,
+  "bones": 100,
+  "hash": "95d556904e001d0ddd71095e13c3fe9898c3c9f5372a57d6c76078142477a48a",
+  "id": "ls_phone_talk1_08",
+  "clip": "ls_phone_talk1_08",
+  "name": "Telefonat 1 8 · Naughty (Talking)",
+  "category": "gesten",
+  "command": "Zeig Telefonat 1 Nummer 8",
+  "alternatives": [
+   "Telefonat 1 8",
+   "Telefonat 1 Nummer 8",
+   "Naughty (Talking) Nummer 8"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK WITH A PHONE #1.package",
+  "low": "0xd8d3be56",
+  "key": [
+   0,
+   3698460361,
+   3637755478
+  ],
+  "label": "Happy #2 (Talking)",
+  "pose": "Ley Simmer:PosePack_202304251600355816_set_4",
+  "dur": 6.0,
+  "ticks": 180,
+  "bones": 100,
+  "hash": "c20fcd3dd17604144ff4747967514dfc5b52c25cf091dc8790fc963bb3104944",
+  "id": "ls_phone_talk1_09",
+  "clip": "ls_phone_talk1_09",
+  "name": "Telefonat 1 9 · Happy #2 (Talking)",
+  "category": "gesten",
+  "command": "Zeig Telefonat 1 Nummer 9",
+  "alternatives": [
+   "Telefonat 1 9",
+   "Telefonat 1 Nummer 9",
+   "Happy #2 (Talking) Nummer 9"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK WITH A PHONE #1.package",
+  "low": "0xd8d3be57",
+  "key": [
+   0,
+   3698460361,
+   3637755479
+  ],
+  "label": "Happy #2 (Listening)",
+  "pose": "Ley Simmer:PosePack_202304251600355816_set_5",
+  "dur": 6.0,
+  "ticks": 180,
+  "bones": 100,
+  "hash": "d7c2b86dd2cbc5b4028d66ab24ec10c4501848b3bce742427bda622d1dc40fab",
+  "id": "ls_phone_talk1_10",
+  "clip": "ls_phone_talk1_10",
+  "name": "Telefonat 1 10 · Happy #2 (Listening)",
+  "category": "gesten",
+  "command": "Zeig Telefonat 1 Nummer 10",
+  "alternatives": [
+   "Telefonat 1 10",
+   "Telefonat 1 Nummer 10",
+   "Happy #2 (Listening) Nummer 10"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK WITH A PHONE #1.package",
+  "low": "0xd8d3be5a",
+  "key": [
+   0,
+   3698460361,
+   3637755482
+  ],
+  "label": "Naughty (Listening)",
+  "pose": "Ley Simmer:PosePack_202304251600355816_set_8",
+  "dur": 5.0,
+  "ticks": 150,
+  "bones": 100,
+  "hash": "55103a363b454002efa663746c9a1ef8cfaf3b458d38267b5f10c55345ead7c8",
+  "id": "ls_phone_talk1_11",
+  "clip": "ls_phone_talk1_11",
+  "name": "Telefonat 1 11 · Naughty (Listening)",
+  "category": "gesten",
+  "command": "Zeig Telefonat 1 Nummer 11",
+  "alternatives": [
+   "Telefonat 1 11",
+   "Telefonat 1 Nummer 11",
+   "Naughty (Listening) Nummer 11"
+  ]
+ },
+ {
+  "pkg": "[LS] TALK WITH A PHONE #1.package",
+  "low": "0xd8d3be5b",
+  "key": [
+   0,
+   3698460361,
+   3637755483
+  ],
+  "label": "Look Left With Telephone",
+  "pose": "Ley Simmer:PosePack_202304251600355816_set_9",
+  "dur": 11.433,
+  "ticks": 343,
+  "bones": 100,
+  "hash": "fb9d0b419522f3071db425e7e06099bf7ce680937498ed0dd361a21f7fc6a010",
+  "id": "ls_phone_talk1_12",
+  "clip": "ls_phone_talk1_12",
+  "name": "Telefonat 1 12 · Look Left With Telephone",
+  "category": "gesten",
+  "command": "Zeig Telefonat 1 Nummer 12",
+  "alternatives": [
+   "Telefonat 1 12",
+   "Telefonat 1 Nummer 12",
+   "Look Left With Telephone Nummer 12"
+  ]
+ },
+ {
+  "pkg": "[LS] UNWANTED HUG.package",
+  "low": "0xf8d26c9",
+  "key": [
+   0,
+   2947751872,
+   260908745
+  ],
+  "label": "He approaches and hugs her.",
+  "pose": "Ley Simmer:PosePack_202307021916016726_set_1",
+  "dur": 10.2,
+  "ticks": 306,
+  "bones": 100,
+  "hash": "cc88238353924b0d2887b55d56b11eb506f832ad1a21fcf9024fe81227561496",
+  "id": "ls_unwanted_hug_01",
+  "clip": "ls_unwanted_hug_01",
+  "name": "Unerwünschte Umarmung 1 · He approaches and hugs her.",
+  "category": "gesten",
+  "command": "Zeig Unerwünschte Umarmung Nummer 1",
+  "alternatives": [
+   "Unerwünschte Umarmung 1",
+   "Unerwünschte Umarmung Nummer 1",
+   "He approaches and hugs her. Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] UNWANTED HUG.package",
+  "low": "0xf8d26ca",
+  "key": [
+   0,
+   2947751872,
+   260908746
+  ],
+  "label": "She is surprised by the hug.",
+  "pose": "Ley Simmer:PosePack_202307021916016726_set_2",
+  "dur": 10.2,
+  "ticks": 306,
+  "bones": 100,
+  "hash": "c9a6234a6c3021cf7d31e64cd3689efaa10d8dd7419456ac4be1da7ff5d7a891",
+  "id": "ls_unwanted_hug_02",
+  "clip": "ls_unwanted_hug_02",
+  "name": "Unerwünschte Umarmung 2 · She is surprised by the hug.",
+  "category": "gesten",
+  "command": "Zeig Unerwünschte Umarmung Nummer 2",
+  "alternatives": [
+   "Unerwünschte Umarmung 2",
+   "Unerwünschte Umarmung Nummer 2",
+   "She is surprised by the hug. Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] UNWANTED HUG.package",
+  "low": "0xf8d26cb",
+  "key": [
+   0,
+   2947751872,
+   260908747
+  ],
+  "label": "He Unwanted (Speaking)",
+  "pose": "Ley Simmer:PosePack_202307021916016726_set_3",
+  "dur": 9.2,
+  "ticks": 276,
+  "bones": 100,
+  "hash": "0799333e8f35c79fd465a25c9dd05ba36a77db45606f3bf0132f0f97d9ec9e1b",
+  "id": "ls_unwanted_hug_03",
+  "clip": "ls_unwanted_hug_03",
+  "name": "Unerwünschte Umarmung 3 · He Unwanted (Speaking)",
+  "category": "gesten",
+  "command": "Zeig Unerwünschte Umarmung Nummer 3",
+  "alternatives": [
+   "Unerwünschte Umarmung 3",
+   "Unerwünschte Umarmung Nummer 3",
+   "He Unwanted (Speaking) Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] UNWANTED HUG.package",
+  "low": "0xf8d26cc",
+  "key": [
+   0,
+   2947751872,
+   260908748
+  ],
+  "label": "He Unwanted (Listening)",
+  "pose": "Ley Simmer:PosePack_202307021916016726_set_4",
+  "dur": 9.2,
+  "ticks": 276,
+  "bones": 100,
+  "hash": "5b07f74207f2c9ac5ce83e6b656cf0f9392d6eff94687129469fb2f324e2879d",
+  "id": "ls_unwanted_hug_04",
+  "clip": "ls_unwanted_hug_04",
+  "name": "Unerwünschte Umarmung 4 · He Unwanted (Listening)",
+  "category": "gesten",
+  "command": "Zeig Unerwünschte Umarmung Nummer 4",
+  "alternatives": [
+   "Unerwünschte Umarmung 4",
+   "Unerwünschte Umarmung Nummer 4",
+   "He Unwanted (Listening) Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] UNWANTED HUG.package",
+  "low": "0xf8d26cd",
+  "key": [
+   0,
+   2947751872,
+   260908749
+  ],
+  "label": "She Clumsy (Talking)",
+  "pose": "Ley Simmer:PosePack_202307021916016726_set_5",
+  "dur": 9.2,
+  "ticks": 276,
+  "bones": 100,
+  "hash": "3d40953e8e9516803e7ad92ee6b0ccacff59d2664ea997f79fd8f669ccdee340",
+  "id": "ls_unwanted_hug_05",
+  "clip": "ls_unwanted_hug_05",
+  "name": "Unerwünschte Umarmung 5 · She Clumsy (Talking)",
+  "category": "gesten",
+  "command": "Zeig Unerwünschte Umarmung Nummer 5",
+  "alternatives": [
+   "Unerwünschte Umarmung 5",
+   "Unerwünschte Umarmung Nummer 5",
+   "She Clumsy (Talking) Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] UNWANTED HUG.package",
+  "low": "0xf8d26ce",
+  "key": [
+   0,
+   2947751872,
+   260908750
+  ],
+  "label": "She Clumsy (Listening)",
+  "pose": "Ley Simmer:PosePack_202307021916016726_set_6",
+  "dur": 9.2,
+  "ticks": 276,
+  "bones": 100,
+  "hash": "cf2c1f998f75ee9a6b20e4f5221f8d1b7b153d437f2aa5445c5f417a844e0f71",
+  "id": "ls_unwanted_hug_06",
+  "clip": "ls_unwanted_hug_06",
+  "name": "Unerwünschte Umarmung 6 · She Clumsy (Listening)",
+  "category": "gesten",
+  "command": "Zeig Unerwünschte Umarmung Nummer 6",
+  "alternatives": [
+   "Unerwünschte Umarmung 6",
+   "Unerwünschte Umarmung Nummer 6",
+   "She Clumsy (Listening) Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] WAKING UP.package",
+  "low": "0x707e9911",
+  "key": [
+   0,
+   1062810967,
+   1887344913
+  ],
+  "label": "He is sleeping",
+  "pose": "Ley Simmer:PosePack_202207131933075053_set_1",
+  "dur": 6.067,
+  "ticks": 182,
+  "bones": 100,
+  "hash": "bbe96fc39576120bbc756a99291982ca3d985f9f22cc815079a16078bbfae902",
+  "id": "ls_waking_up_01",
+  "clip": "ls_waking_up_01",
+  "name": "Aufwachen 1 · He is sleeping",
+  "category": "gesten",
+  "command": "Zeig Aufwachen Nummer 1",
+  "alternatives": [
+   "Aufwachen 1",
+   "Aufwachen Nummer 1",
+   "He is sleeping Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[LS] WAKING UP.package",
+  "low": "0x707e9912",
+  "key": [
+   0,
+   1062810967,
+   1887344914
+  ],
+  "label": "She approaches and wakes up",
+  "pose": "Ley Simmer:PosePack_202207131933075053_set_2",
+  "dur": 13.567,
+  "ticks": 407,
+  "bones": 100,
+  "hash": "77aeb0fd04b384418077ca67a59fb4f8c32c3dcf61d45cf8b65a31abdcf17b7a",
+  "id": "ls_waking_up_02",
+  "clip": "ls_waking_up_02",
+  "name": "Aufwachen 2 · She approaches and wakes up",
+  "category": "gesten",
+  "command": "Zeig Aufwachen Nummer 2",
+  "alternatives": [
+   "Aufwachen 2",
+   "Aufwachen Nummer 2",
+   "She approaches and wakes up Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[LS] WAKING UP.package",
+  "low": "0x707e9913",
+  "key": [
+   0,
+   1062810967,
+   1887344915
+  ],
+  "label": "He is awake",
+  "pose": "Ley Simmer:PosePack_202207131933075053_set_3",
+  "dur": 13.567,
+  "ticks": 407,
+  "bones": 100,
+  "hash": "e93f2fa6606bc9300d38c0a75833951b436db188a99d2cb0719d82010753ec38",
+  "id": "ls_waking_up_03",
+  "clip": "ls_waking_up_03",
+  "name": "Aufwachen 3 · He is awake",
+  "category": "gesten",
+  "command": "Zeig Aufwachen Nummer 3",
+  "alternatives": [
+   "Aufwachen 3",
+   "Aufwachen Nummer 3",
+   "He is awake Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[LS] WAKING UP.package",
+  "low": "0x707e9914",
+  "key": [
+   0,
+   1062810967,
+   1887344916
+  ],
+  "label": "She talking",
+  "pose": "Ley Simmer:PosePack_202207131933075053_set_4",
+  "dur": 8.467,
+  "ticks": 254,
+  "bones": 100,
+  "hash": "4d6cbfb5e8597f5a1c595e66278861b4b80f46c44efdb0fb2b092dbeb6f9a6da",
+  "id": "ls_waking_up_04",
+  "clip": "ls_waking_up_04",
+  "name": "Aufwachen 4 · She talking",
+  "category": "gesten",
+  "command": "Zeig Aufwachen Nummer 4",
+  "alternatives": [
+   "Aufwachen 4",
+   "Aufwachen Nummer 4",
+   "She talking Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[LS] WAKING UP.package",
+  "low": "0x707e9915",
+  "key": [
+   0,
+   1062810967,
+   1887344917
+  ],
+  "label": "She listening",
+  "pose": "Ley Simmer:PosePack_202207131933075053_set_5",
+  "dur": 8.467,
+  "ticks": 254,
+  "bones": 100,
+  "hash": "e9da97a6179ad12d4730800eeaa48417f5da6268831645dd2cbb5f8a4ddaae73",
+  "id": "ls_waking_up_05",
+  "clip": "ls_waking_up_05",
+  "name": "Aufwachen 5 · She listening",
+  "category": "gesten",
+  "command": "Zeig Aufwachen Nummer 5",
+  "alternatives": [
+   "Aufwachen 5",
+   "Aufwachen Nummer 5",
+   "She listening Nummer 5"
+  ]
+ },
+ {
+  "pkg": "[LS] WAKING UP.package",
+  "low": "0x707e9916",
+  "key": [
+   0,
+   1062810967,
+   1887344918
+  ],
+  "label": "He talking",
+  "pose": "Ley Simmer:PosePack_202207131933075053_set_6",
+  "dur": 8.467,
+  "ticks": 254,
+  "bones": 100,
+  "hash": "19fbb14b9a4aa22b4c6c7e664dc4ab0dcca02606bce931fe52bdbff594ed2dc8",
+  "id": "ls_waking_up_06",
+  "clip": "ls_waking_up_06",
+  "name": "Aufwachen 6 · He talking",
+  "category": "gesten",
+  "command": "Zeig Aufwachen Nummer 6",
+  "alternatives": [
+   "Aufwachen 6",
+   "Aufwachen Nummer 6",
+   "He talking Nummer 6"
+  ]
+ },
+ {
+  "pkg": "[LS] WAKING UP.package",
+  "low": "0x707e9917",
+  "key": [
+   0,
+   1062810967,
+   1887344919
+  ],
+  "label": "He listening",
+  "pose": "Ley Simmer:PosePack_202207131933075053_set_7",
+  "dur": 8.467,
+  "ticks": 254,
+  "bones": 100,
+  "hash": "beb232a81e9011d072fc7f2cf834bd3a98d15dd7008dadd6beb4e0e606418de9",
+  "id": "ls_waking_up_07",
+  "clip": "ls_waking_up_07",
+  "name": "Aufwachen 7 · He listening",
+  "category": "gesten",
+  "command": "Zeig Aufwachen Nummer 7",
+  "alternatives": [
+   "Aufwachen 7",
+   "Aufwachen Nummer 7",
+   "He listening Nummer 7"
+  ]
+ },
+ {
+  "pkg": "[LS] WALKING SUSPICIOUS.package",
+  "low": "0x83337f67",
+  "key": [
+   0,
+   336587174,
+   2201190247
+  ],
+  "label": "He/She walks normally and realizes he/she is being followed. ",
+  "pose": "Ley Simmer:PosePack_202302212020102578_set_1",
+  "dur": 27.333,
+  "ticks": 820,
+  "bones": 100,
+  "hash": "0c31eadf435cd4e8c6b972bb3b1c576c9778df9f40ad690c7431c0900c6221fe",
+  "id": "ls_walk_suspicious_01",
+  "clip": "ls_walk_suspicious_01",
+  "name": "Misstrauisch gehen 1 · He/She walks normally and realizes he/she is being followed.",
+  "category": "gesten",
+  "command": "Zeig Misstrauisch gehen Nummer 1",
+  "alternatives": [
+   "Misstrauisch gehen 1",
+   "Misstrauisch gehen Nummer 1",
+   "He/She walks normally and realizes he/she is being followed. Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[Utopya]Animation_Walk&Talk.package",
+  "low": "0x5a87d2b",
+  "key": [
+   0,
+   2415942235,
+   94928171
+  ],
+  "label": "Animation 10",
+  "pose": "Utopya:PosePack_202206210109053036_set_10",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 96,
+  "hash": "dbd80582d6cb845e40e732428814095d191851db8f5e8dd5916cdc233632fa06",
+  "id": "utopya_walktalk_10",
+  "clip": "utopya_walktalk_10",
+  "name": "Utopya Walk and Talk 10",
+  "category": "gesten",
+  "command": "Zeig Utopya Walk and Talk Nummer 10",
+  "alternatives": [
+   "Utopya Walk and Talk 10",
+   "Walk and Talk Nummer 10",
+   "Utopya Nummer 10"
+  ]
+ },
+ {
+  "pkg": "[Utopya]Animation_Walk&Talk.package",
+  "low": "0x75b6d2f0",
+  "key": [
+   0,
+   205845921,
+   1974915824
+  ],
+  "label": "Animation 8",
+  "pose": "Utopya:PosePack_202206210109053036_set_8",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 96,
+  "hash": "5ed3a935de7e1ca0a32f7448eea2597446d54c4381f362a00296e2636c789d84",
+  "id": "utopya_walktalk_08",
+  "clip": "utopya_walktalk_08",
+  "name": "Utopya Walk and Talk 8",
+  "category": "gesten",
+  "command": "Zeig Utopya Walk and Talk Nummer 8",
+  "alternatives": [
+   "Utopya Walk and Talk 8",
+   "Walk and Talk Nummer 8",
+   "Utopya Nummer 8"
+  ]
+ },
+ {
+  "pkg": "[Utopya]Animation_Walk&Talk.package",
+  "low": "0x75b6d2f1",
+  "key": [
+   0,
+   205845921,
+   1974915825
+  ],
+  "label": "Animation 9",
+  "pose": "Utopya:PosePack_202206210109053036_set_9",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 96,
+  "hash": "127fb348868804bc289966d4747c4be4025ccd100431fee00f9dd6c117c154d1",
+  "id": "utopya_walktalk_09",
+  "clip": "utopya_walktalk_09",
+  "name": "Utopya Walk and Talk 9",
+  "category": "gesten",
+  "command": "Zeig Utopya Walk and Talk Nummer 9",
+  "alternatives": [
+   "Utopya Walk and Talk 9",
+   "Walk and Talk Nummer 9",
+   "Utopya Nummer 9"
+  ]
+ },
+ {
+  "pkg": "[Utopya]Animation_Walk&Talk.package",
+  "low": "0x75b6d2f9",
+  "key": [
+   0,
+   205845921,
+   1974915833
+  ],
+  "label": "Animation 1",
+  "pose": "Utopya:PosePack_202206210109053036_set_1",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 96,
+  "hash": "c2676ac8562395750c49371f58966b2497fe141b8c77d6d75af86a75c14f5786",
+  "id": "utopya_walktalk_01",
+  "clip": "utopya_walktalk_01",
+  "name": "Utopya Walk and Talk 1",
+  "category": "gesten",
+  "command": "Zeig Utopya Walk and Talk Nummer 1",
+  "alternatives": [
+   "Utopya Walk and Talk 1",
+   "Walk and Talk Nummer 1",
+   "Utopya Nummer 1"
+  ]
+ },
+ {
+  "pkg": "[Utopya]Animation_Walk&Talk.package",
+  "low": "0x75b6d2fa",
+  "key": [
+   0,
+   205845921,
+   1974915834
+  ],
+  "label": "Animation 2",
+  "pose": "Utopya:PosePack_202206210109053036_set_2",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 96,
+  "hash": "6718f1c8545cc7db659a6cf21700a695d68f5eb96244df3afd56eaa4c1a02f9c",
+  "id": "utopya_walktalk_02",
+  "clip": "utopya_walktalk_02",
+  "name": "Utopya Walk and Talk 2",
+  "category": "gesten",
+  "command": "Zeig Utopya Walk and Talk Nummer 2",
+  "alternatives": [
+   "Utopya Walk and Talk 2",
+   "Walk and Talk Nummer 2",
+   "Utopya Nummer 2"
+  ]
+ },
+ {
+  "pkg": "[Utopya]Animation_Walk&Talk.package",
+  "low": "0x75b6d2fb",
+  "key": [
+   0,
+   205845921,
+   1974915835
+  ],
+  "label": "Animation 3",
+  "pose": "Utopya:PosePack_202206210109053036_set_3",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 93,
+  "hash": "a4db2cbbaa6b8055dfb57b7160f9edf767929214086d049f81b5dd7b05f8215b",
+  "id": "utopya_walktalk_03",
+  "clip": "utopya_walktalk_03",
+  "name": "Utopya Walk and Talk 3",
+  "category": "gesten",
+  "command": "Zeig Utopya Walk and Talk Nummer 3",
+  "alternatives": [
+   "Utopya Walk and Talk 3",
+   "Walk and Talk Nummer 3",
+   "Utopya Nummer 3"
+  ]
+ },
+ {
+  "pkg": "[Utopya]Animation_Walk&Talk.package",
+  "low": "0x75b6d2fc",
+  "key": [
+   0,
+   205845921,
+   1974915836
+  ],
+  "label": "Animation 4",
+  "pose": "Utopya:PosePack_202206210109053036_set_4",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 96,
+  "hash": "43395edb6faf5c96a6321b05dcb2cf813f3eed53c02ccd2ced22ee4ecf1f2abc",
+  "id": "utopya_walktalk_04",
+  "clip": "utopya_walktalk_04",
+  "name": "Utopya Walk and Talk 4",
+  "category": "gesten",
+  "command": "Zeig Utopya Walk and Talk Nummer 4",
+  "alternatives": [
+   "Utopya Walk and Talk 4",
+   "Walk and Talk Nummer 4",
+   "Utopya Nummer 4"
+  ]
+ },
+ {
+  "pkg": "[Utopya]Animation_Walk&Talk.package",
+  "low": "0x75b6d2ff",
+  "key": [
+   0,
+   205845921,
+   1974915839
+  ],
+  "label": "Animation 7",
+  "pose": "Utopya:PosePack_202206210109053036_set_7",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 96,
+  "hash": "9b0a17dac0ab9dc82105b4724f8c87300f0b384d59d46ec1fc53941a265f7a46",
+  "id": "utopya_walktalk_07",
+  "clip": "utopya_walktalk_07",
+  "name": "Utopya Walk and Talk 7",
+  "category": "gesten",
+  "command": "Zeig Utopya Walk and Talk Nummer 7",
+  "alternatives": [
+   "Utopya Walk and Talk 7",
+   "Walk and Talk Nummer 7",
+   "Utopya Nummer 7"
+  ]
+ }
+]

@@ -1,0 +1,17 @@
+=== FINAL VERIFICATION 2026-12-16T13:44:44+01:00 ===
+health_status=ok platform=Windows tls=True pairing_required=True
+DiagTrack=Stopped/Disabled
+HPPrintScanDoctorService=Stopped/Manual
+mpssvc=Running/Automatic
+OllamaMateo=Running/Automatic
+sshd=Running/Automatic
+Tailscale=Running/Automatic
+VisibleAI=Running/Automatic
+WinDefend=Running/Automatic
+NTI=4294967295
+TEMP_EXISTS=False
+RULE_COUNT=0
+PORT9643_LISTENERS=0
+PERF_FILES=rollback-system-tuning.ps1,system-tuning-before.json
+DEFENDER_RT=True AV=True
+OLLAMA_TAGS_HTTP=200

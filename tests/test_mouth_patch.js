@@ -24,9 +24,9 @@ v=draw(.27); assert.equal(v.length,1); assert.equal(v[0].id,'M'); assert(v[0].al
 v=draw(.30); assert.equal(v.length,0,'silent after fade');
 // Adjacent streaming timelines: no base-face flash; open shapes blend across the chunk boundary using the last
 // viseme of the previous streaming part as the opaque base layer.
-rig.clearTimelines();
-rig.addTimeline({duration:.2,visemes:[{v:'A',t0:0,t1:.2}]},0,.2,()=>time);
-rig.addTimeline({duration:.2,visemes:[{v:'O',t0:0,t1:.2}]},.2,.2,()=>time);
+time=0; rig.clearTimelines();
+rig.addTimeline({lead_ms:0,duration:.2,visemes:[{v:'A',t0:0,t1:.2}]},0,.2,()=>time);
+rig.addTimeline({lead_ms:0,duration:.2,visemes:[{v:'O',t0:0,t1:.2}]},.2,.2,()=>time);
 v=draw(.199); assert.equal(v.length,1); assert.equal(v[0].id,'A'); assert.equal(v[0].alpha,1);
 v=draw(.201); L=layers(); assert.equal(L.length,2,'open blend across streaming boundary'); assert.equal(L[0].name,'A'); assert.equal(L[0].alpha,1); assert.equal(L[1].name,'O'); assert(L[1].alpha>0 && L[1].alpha<1,'no base-face fade gap at chunk seam');
 v=draw(.24); L=layers(); assert.equal(L.length,1); assert.equal(L[0].name,'O'); assert.equal(L[0].alpha,1);

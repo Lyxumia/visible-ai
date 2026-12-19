@@ -166,14 +166,16 @@ def should_llm_extract(user_text: str) -> bool:
 
 
 async def extract_with_llm(user_text: str, assistant_text: str) -> list[dict]:
-    cfg = config.load_config()["memory"]
+    full_cfg = config.load_config()
+    cfg = full_cfg["memory"]
     if not (cfg.get("auto_extract") and cfg.get("llm_extract")):
         return []
     if not should_llm_extract(user_text):
         return []
+    speaker = str(config.active_persona(full_cfg).get("name") or "Mateo")
     messages = [
         {"role": "system", "content": _EXTRACT_SYSTEM},
-        {"role": "user", "content": f"Nutzer: {user_text[:1200]}\nMateo: {assistant_text[:1200]}\n\nExtrahiere neue dauerhafte Fakten als JSON-Array."},
+        {"role": "user", "content": f"Nutzer: {user_text[:1200]}\n{speaker}: {assistant_text[:1200]}\n\nExtrahiere neue dauerhafte Fakten als JSON-Array."},
     ]
     try:
         raw = await llm_client.complete_chat(messages, temperature=0.0, max_tokens=280, timeout=35)

@@ -62,6 +62,7 @@ _GERMAN_WORDS = {
 def sanitize_for_speech(text: str) -> str:
     """Remove markdown / emoji / URLs so the spoken text sounds natural."""
     t = text or ""
+    t = re.sub(r"\[\[\s*/?\s*(?:laugh|lacht|lachen|whisper|flüstern|fluestern|emphasis|betont)\s*\]\]", " ", t, flags=re.I)
     t = re.sub(r"```.*?```", " ", t, flags=re.S)
     t = re.sub(r"`([^`]*)`", r"\1", t)
     t = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", t)
@@ -189,7 +190,7 @@ def split_language_spans(text: str) -> list[dict]:
 # ---------------------------------------------------------------------------
 # Engine helpers
 # ---------------------------------------------------------------------------
-def _piper_model(lang: str) -> Path | None:
+def _piper_model(lang: str, prefer: str | None = None) -> Path | None:
     base = config.ASSETS_DIR / "voices" / lang
     if not base.exists():
         return None
@@ -213,6 +214,12 @@ def _piper_model(lang: str) -> Path | None:
         override = os.environ.get("VISIBLE_PIPER_ES_MODEL", "").strip().lower()
         if override:
             pref = [override, *pref]
+    if prefer:
+        pname = str(prefer).strip().lower()
+        if pname.endswith(".onnx"):
+            pname = pname[:-5]
+        if pname:
+            pref = [pname, *pref]
     # Honour an explicitly configured Piper voice (personality.voice / voice_es) before defaults.
     # AVSpeech identifiers (not starting with "piper:") are ignored for Piper selection.
     try:
@@ -285,6 +292,10 @@ def _qwen_enabled(cfg: dict | None = None) -> bool:
         return False
     cfg = cfg or config.load_config()
     if not bool((cfg.get("personality", {}) or {}).get("voice_qwen", True)):
+        return False
+    # The local Qwen reference voice is Mateo's clone. Other avatars must use
+    # their own configured voice instead of sounding like Mateo.
+    if str(cfg.get("active_avatar") or "mateo") != "mateo":
         return False
     return qwen_available()
 
@@ -665,6 +676,30 @@ async def warmup() -> None:
     """Start the neural voice worker early so the first reply has no model-load delay."""
     cfg = config.load_config()
     if not _qwen_enabled(cfg):
+        # CPU/Piper installations: preload the active voice model (and the two fast German bases)
+        # so the first spoken reply and the first avatar switch do not pay the ONNX model load.
+        try:
+            dsp = _voice_dsp(cfg)
+            w = _worker("piper")
+            models = []
+            for name in (dsp.get("base"), "de_DE-thorsten-medium", "de_DE-karlsson-low"):
+                base_dir = config.ASSETS_DIR / "voices" / "de"
+                if name and (base_dir / f"{name}.onnx").exists():
+                    pth = base_dir / f"{name}.onnx"
+                    if pth not in models:
+                        models.append(pth)
+            for idx, model in enumerate(models):
+                wav = config.TMP_DIR / f"piper_warm_{os.getpid()}_{idx}.wav"
+                try:
+                    resp = await w.request({"out": str(wav), "model": str(model), "text": "Hallo.", "length_scale": 1.0}, timeout=60)
+                    if not resp.get("ok"):
+                        log.warning("piper warmup failed (%s): %s", model.stem, resp.get("error"))
+                    else:
+                        log.info("piper tts warm (%s ms, %s)", resp.get("ms"), model.stem)
+                finally:
+                    wav.unlink(missing_ok=True)
+        except Exception as exc:
+            log.warning("piper warmup: %s", exc)
         return
     try:
         resp = await _worker("qwen").request({"cmd": "warmup", "model": QWEN_MODEL}, timeout=240)
@@ -1140,7 +1175,7 @@ _GREETING_CACHE: dict[str, dict] = {}
 def _greeting_key(text: str, emotion: str | None) -> str:
     try:
         p = config.load_config().get("personality", {})
-        voice_sig = f"{p.get('voice_qwen')}|{p.get('voice')}|{p.get('rate')}|{p.get('voice_eq')}"
+        voice_sig = f"{config.load_config().get('active_avatar')}|{p.get('voice_qwen')}|{p.get('voice')}|{p.get('rate')}|{p.get('voice_eq')}"
     except Exception:
         voice_sig = ""
     return f"{voice_sig}::{emotion or ''}::{sanitize_for_speech(text)}"
@@ -1199,6 +1234,224 @@ async def precompute_wake_greetings() -> None:
         log.warning("precompute_wake_greetings failed: %s", exc)
 
 
+
+# ---------------------------------------------------------------------------
+# Voice design + expressive speech (seven avatars, whisper, laugh, emphasis)
+# ---------------------------------------------------------------------------
+_STYLE_TOKEN_RE = re.compile(
+    r"\[\[\s*(/?)\s*(laugh|lacht|lachen|whisper|flüstern|fluestern|emphasis|betont)\s*\]\]", re.I)
+
+_VOICE_DSP = {
+    "mateo": {"base": "de_DE-thorsten-medium", "pitch": 0.960, "eq": "equalizer=f=180:t=q:w=1:g=1.8,equalizer=f=3200:t=q:w=1:g=0.3"},
+    "jannik": {"base": "de_DE-thorsten-medium", "pitch": 1.120, "eq": "equalizer=f=160:t=q:w=1:g=-1.0,equalizer=f=4200:t=q:w=1:g=0.8"},
+    "jannik_schumann": {"base": "de_DE-thorsten-medium", "pitch": 1.120, "eq": "equalizer=f=160:t=q:w=1:g=-1.0,equalizer=f=4200:t=q:w=1:g=0.8"},
+    "mark_phillips": {"base": "de_DE-karlsson-low", "pitch": 0.900, "eq": "equalizer=f=110:t=q:w=1:g=1.8,equalizer=f=2800:t=q:w=1:g=0.5"},
+    "colten_derozen": {"base": "de_DE-thorsten-medium", "pitch": 1.170, "eq": "equalizer=f=220:t=q:w=1:g=-1.2,equalizer=f=3500:t=q:w=1:g=1.4"},
+    "anton_drieger": {"base": "de_DE-karlsson-low", "pitch": 1.100, "eq": "equalizer=f=150:t=q:w=1:g=1.2,equalizer=f=3000:t=q:w=1:g=0.7"},
+    "ian_francis": {"base": "de_DE-thorsten-medium", "pitch": 0.860, "eq": "equalizer=f=140:t=q:w=1:g=1.8,equalizer=f=2600:t=q:w=1:g=0.4,equalizer=f=4200:t=q:w=1:g=-1.5"},
+    "johnny_schwarz": {"base": "de_DE-karlsson-low", "pitch": 1.190, "eq": "equalizer=f=200:t=q:w=1:g=-0.8,equalizer=f=3800:t=q:w=1:g=1.2"},
+    "mateo_busch": {"base": "de_DE-thorsten-medium", "pitch": 1.020, "eq": "equalizer=f=180:t=q:w=1:g=1.2,equalizer=f=3400:t=q:w=1:g=0.9"},
+    "matthias_schweighoefer": {"base": "de_DE-thorsten-medium", "pitch": 1.040, "eq": "equalizer=f=200:t=q:w=1:g=0.8,equalizer=f=3600:t=q:w=1:g=0.6"},
+}
+
+
+def _active_avatar_key(cfg: dict | None = None) -> str:
+    cfg = cfg or {}
+    key = str(cfg.get("active_avatar") or "mateo").strip().lower()
+    return key if key in _VOICE_DSP else "mateo"
+
+
+def _voice_dsp(cfg: dict | None = None) -> dict:
+    return dict(_VOICE_DSP.get(_active_avatar_key(cfg), _VOICE_DSP["mateo"]))
+
+
+def _parse_style_segments(raw: str) -> list[dict]:
+    raw = str(raw or "")
+    tokens = list(_STYLE_TOKEN_RE.finditer(raw))
+    if not tokens:
+        return [{"text": raw, "style": "normal"}]
+    out: list[dict] = []
+    stack: list[str] = []
+    pos = 0
+
+    def cur() -> str:
+        return stack[-1] if stack else "normal"
+
+    for m in tokens:
+        if m.start() > pos:
+            seg = raw[pos:m.start()].strip()
+            if seg:
+                out.append({"text": seg, "style": cur()})
+        pos = m.end()
+        closing = bool(m.group(1))
+        kind = m.group(2).lower()
+        if kind.startswith(("lach", "laugh")):
+            if not closing:
+                out.append({"text": "", "style": "laugh"})
+        else:
+            st = "whisper" if kind.startswith(("whisper", "flü", "flue", "flus")) else "emphasis"
+            if closing:
+                if st in stack:
+                    while stack:
+                        if stack.pop() == st:
+                            break
+            else:
+                stack.append(st)
+    if pos < len(raw):
+        seg = raw[pos:].strip()
+        if seg:
+            out.append({"text": seg, "style": cur()})
+    return out or [{"text": "", "style": "normal"}]
+
+
+def _whisperize_pcm(mono, sr: int):
+    """Convert voiced speech into a natural whisper: noise excitation shaped by the smoothed speech envelope."""
+    import numpy as np
+
+    mono = np.asarray(mono, dtype=np.float32).reshape(-1)
+    n_fft, hop = 512, 128
+    if len(mono) < n_fft:
+        return mono
+    window = np.hanning(n_fft).astype(np.float32)
+    pad = np.pad(mono, (n_fft // 2, n_fft // 2))
+    n_frames = 1 + (len(pad) - n_fft) // hop
+    idx = np.arange(n_fft, dtype=np.int64)[None, :] + hop * np.arange(n_frames, dtype=np.int64)[:, None]
+    frames = pad[idx] * window
+    mag = np.abs(np.fft.rfft(frames, axis=1)).astype(np.float32)
+    # smooth spectral envelope across frequency (vocal tract formants, no pitch harmonics)
+    k = 9
+    kernel = np.ones(k, dtype=np.float32) / k
+    env = np.apply_along_axis(lambda row: np.convolve(row, kernel, mode="same"), 1, mag).astype(np.float32)
+    if not np.any(env > 1e-6):
+        return mono
+    rng = np.random.default_rng(0x51A7 + len(mono))
+    noise = rng.standard_normal(env.shape).astype(np.float32)
+    nspec = noise * env
+    hp = max(1, int(220 * sr / 48000.0))
+    if hp < nspec.shape[1]:
+        nspec[:, :hp] *= 0.28
+    wframes = np.fft.irfft(nspec, n=n_fft, axis=1).astype(np.float32) * window
+    out = np.zeros(len(pad), dtype=np.float32)
+    norm = np.zeros(len(pad), dtype=np.float32)
+    win2 = window * window
+    for i in range(n_frames):
+        s = i * hop
+        out[s:s + n_fft] += wframes[i]
+        norm[s:s + n_fft] += win2
+    out = np.divide(out, np.maximum(norm, 1e-5))
+    out = out[n_fft // 2:n_fft // 2 + len(mono)]
+    rms_in = float(np.sqrt(np.mean(mono ** 2)) + 1e-9)
+    rms_out = float(np.sqrt(np.mean(out ** 2)) + 1e-9)
+    out = out * float(np.clip(rms_in / rms_out, 0.05, 20.0)) * 0.9
+    return out.astype(np.float32)
+
+
+def _whisperize_wav(path: Path) -> None:
+    try:
+        import soundfile as sf
+        x, sr = sf.read(str(path), dtype="float32", always_2d=True)
+        if len(x) == 0:
+            return
+        y = _whisperize_pcm(x[:, 0], int(sr))
+        sf.write(str(path), y, int(sr), subtype="PCM_16")
+    except Exception as exc:
+        log.warning("whisper fx failed: %s", exc)
+
+
+async def _apply_piper_fx(wav_path: Path, pitch_ratio: float, eq: str, style: str, emotion: str) -> None:
+    """Tone/timbre + expressive emphasis for a synthesized Piper part; preserves duration for lip sync."""
+    ff = _ffmpeg_bin()
+    if not ff:
+        return
+    try:
+        import soundfile as sf
+        sr = int(sf.info(str(wav_path)).samplerate)
+    except Exception:
+        sr = TARGET_SR
+    ratio = float(pitch_ratio or 1.0)
+    chain = []
+    if abs(ratio - 1.0) > 0.004:
+        chain.append(f"asetrate={sr}*{ratio:.5f},aresample={sr},atempo={1.0 / ratio:.5f}")
+    chain.append("highpass=f=65")
+    if eq:
+        chain.append(eq)
+    if style == "laugh":
+        chain.append("equalizer=f=2400:t=q:w=1:g=1.5,equalizer=f=180:t=q:w=1:g=-1.0")
+    elif style == "emphasis":
+        chain.append("equalizer=f=2600:t=q:w=0.9:g=2.6,equalizer=f=180:t=q:w=1:g=-0.8,volume=1.12")
+    emo = str(emotion or "calm")
+    if emo in ("excited", "playful", "sassy"):
+        chain.append("equalizer=f=3200:t=q:w=1:g=1.2,volume=1.04")
+    elif emo in ("sweet", "concerned", "sleepy"):
+        chain.append("equalizer=f=250:t=q:w=1:g=1.0,equalizer=f=4200:t=q:w=1:g=-1.2,volume=0.96")
+    chain.append("alimiter=limit=0.95")
+    filt = ",".join(chain)
+    tmp = wav_path.with_name(wav_path.stem + ".fx.wav")
+    cmd = [ff, "-y", "-hide_banner", "-loglevel", "error", "-i", str(wav_path), "-af", filt,
+           "-ar", str(sr), "-ac", "1", "-c:a", "pcm_s16le", str(tmp)]
+    proc = await asyncio.create_subprocess_exec(*cmd, stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL)
+    try:
+        await asyncio.wait_for(proc.wait(), timeout=15)
+    except asyncio.CancelledError:
+        try:
+            proc.kill()
+        except ProcessLookupError:
+            pass
+        tmp.unlink(missing_ok=True)
+        raise
+    if proc.returncode == 0 and tmp.exists() and tmp.stat().st_size > 1000:
+        tmp.replace(wav_path)
+    else:
+        tmp.unlink(missing_ok=True)
+
+
+def _keep_exact_length(path: Path, before_frames: int, sr: int) -> None:
+    """Keep the pre-FX sample count so word/viseme timestamps stay exact after ffmpeg pitch processing."""
+    try:
+        import numpy as np
+        import soundfile as sf
+        x, s = sf.read(str(path), dtype="float32", always_2d=True)
+        mono = x[:, 0]
+        if before_frames <= 0 or abs(len(mono) - before_frames) > max(int(sr * 0.08), int(before_frames * 0.03)):
+            return
+        if len(mono) < before_frames:
+            mono = np.pad(mono, (0, before_frames - len(mono)))
+        elif len(mono) > before_frames:
+            mono = mono[:before_frames]
+        sf.write(str(path), mono, int(sr), subtype="PCM_16")
+    except Exception:
+        pass
+
+
+async def _postprocess_part(res: dict, dsp: dict, pitch: float, style: str, emotion: str) -> None:
+    path = Path(res["wav"])
+    before_frames = 0; before_sr = TARGET_SR; before_dur = float(res.get("duration") or 0.0)
+    try:
+        import soundfile as sf
+        info = sf.info(str(path))
+        before_frames = int(info.frames); before_sr = int(info.samplerate)
+    except Exception:
+        pass
+    if res.get("engine") != "piper":
+        if style == "whisper":
+            await asyncio.to_thread(_whisperize_wav, path)
+        return
+    ratio = float(dsp.get("pitch", 1.0)) * float(pitch or 1.0)
+    if style == "laugh":
+        ratio *= 1.04
+    await _apply_piper_fx(path, ratio, str(dsp.get("eq") or ""), style, emotion)
+    if style == "whisper":
+        await asyncio.to_thread(_whisperize_wav, path)
+    if before_frames > 0:
+        _keep_exact_length(path, before_frames, before_sr)
+    try:
+        import soundfile as sf
+        info = sf.info(str(path))
+        if info.frames > 0:
+            res["duration"] = max(float(res.get("duration") or 0.0), info.frames / float(info.samplerate)) if not before_frames else info.frames / float(info.samplerate)
+    except Exception:
+        pass
+
 _WARM_FILTER = (
     "highpass=f=65,"
     "equalizer=f=130:t=q:w=0.9:g=1.8,"
@@ -1253,35 +1506,33 @@ async def synthesize(
     engine: str | None = None,
     force_language: str | None = None,
 ) -> dict:
-    """Synthesize text (possibly mixed German/Spanish) into one WAV with a speech timeline."""
+    """Synthesize text (possibly mixed German/Spanish + [[laugh]]/[[whisper]]/[[emphasis]]) into WAV + timeline."""
     cfg = config.load_config()
     p = cfg["personality"]
-    text = sanitize_for_speech(text)
-    if not text:
+    raw_text = str(text or "")
+    segments = _parse_style_segments(raw_text)
+    parts_text = [seg["text"].strip() for seg in segments if seg.get("text", "").strip()]
+    clean_text = sanitize_for_speech(" ".join(parts_text))
+    has_laugh = any(seg.get("style") == "laugh" for seg in segments)
+    if not clean_text and not has_laugh:
         raise ValueError("empty text for TTS")
     base_rate = float(p.get("rate", 0.5) if rate is None else rate)
     base_pitch = float(p.get("voice_pitch_base", 1.0) or 1.0)
     accent = bool(cfg.get("spanish", {}).get("accent_spanish", True) if accent_spanish is None else accent_spanish)
     emo = emotion or (cfg.get("emotions", {}) or {}).get("current", "calm")
     eff_rate, pitch = clamp_voice(emo, base_rate, accent, base_pitch=base_pitch)
+    dsp = _voice_dsp(cfg)
     out_wav = Path(out_wav).resolve()
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
     de_voice = voice or p.get("voice") or "com.apple.voice.enhanced.de-DE.Yannick"
-    piper_de = _piper_model("de")
+    piper_de = _piper_model("de", prefer=dsp.get("base"))
     piper_es = _piper_model("es")
     av = _av_helper()
     qwen = _qwen_enabled(cfg) and engine not in ("piper", "av")
     qwen_speed = 1.0
     if qwen:
-        # eff_rate > 0.48 means livelier/faster: map emotion to the model's native speaking speed
-        # (slightly brisker baseline -> shorter generations & snappier replies without changing the voice)
         qwen_speed = max(0.90, min(1.18, 1.0 + (eff_rate - 0.48) * 1.2))
-    # Speech tempo multiplier for classic Piper voices (1.0 = previous speed). A slightly calmer delivery
-    # keeps the spoken stream continuous on the CPU-bound Windows host without inserting dead air or changing
-    # the voice identity; configurable so the value can be tuned/disabled per installation.
-    # MATEO SMART: GroqCloud responds much faster than the local model, so the natural Piper tempo
-    # (smart.tts_tempo, default 1.0) is used while SMART is active; MATEO LOCAL/fallback keeps the tuned value.
     piper_tempo = max(0.85, min(1.75, float(p.get("tts_tempo", 1.0) or 1.0)))
     try:
         from . import groq_cloud as _groq_mod
@@ -1291,23 +1542,54 @@ async def synthesize(
     except Exception:
         pass
 
+    forced_lang = None
     if engine == "es" or force_spanish or force_language == "es":
-        spans = [{"text": text, "lang": "es"}]
-    elif engine == "de":
-        spans = [{"text": text, "lang": "de"}]
-    else:
-        spans = split_language_spans(text)
-        if not spans:
-            spans = [{"text": text, "lang": "de"}]
+        forced_lang = "es"
+    elif engine == "de" or force_language == "de":
+        forced_lang = "de"
+
+    tasks: list[dict] = []
+    for seg in segments:
+        if seg.get("style") == "laugh":
+            tasks.append({"kind": "laugh", "style": "laugh", "text": "", "lang": forced_lang or ("es" if _is_spanish(clean_text) else "de")})
+            continue
+        stext = sanitize_for_speech(seg.get("text", ""))
+        if not stext:
+            continue
+        style = seg.get("style", "normal")
+        if forced_lang:
+            tasks.append({"kind": "speech", "style": style, "text": stext, "lang": forced_lang})
+        else:
+            spans = split_language_spans(stext) or [{"text": stext, "lang": "de"}]
+            for sp in spans:
+                tasks.append({"kind": "speech", "style": style, "text": sp["text"].strip(), "lang": sp["lang"]})
 
     parts: list[dict] = []
     try:
-        for idx, span in enumerate(spans):
-            stext = span["text"].strip()
+        for idx, task in enumerate(tasks):
+            wav_i = out_wav.with_name(out_wav.stem + f".part{idx}.wav")
+            lang = task["lang"]
+            style = task["style"]
+            if task["kind"] == "laugh":
+                model = piper_es if lang == "es" and piper_es is not None else piper_de
+                if model is not None:
+                    try:
+                        res = await _synthesize_piper("Ha ha ha ha!", wav_i, model, piper_tempo * 0.92, lang=lang)
+                    except Exception:
+                        res = None
+                else:
+                    res = None
+                if res is None:
+                    continue
+                await _postprocess_part(res, dsp, pitch, "laugh", emo)
+                res["lang"] = lang
+                res["text"] = ""
+                res["words"] = []
+                parts.append(res)
+                continue
+            stext = task["text"].strip()
             if not stext:
                 continue
-            wav_i = out_wav.with_name(out_wav.stem + f".part{idx}.wav")
-            lang = span["lang"]
             use_piper_es = (lang == "es")
             res = None
             if qwen:
@@ -1320,7 +1602,6 @@ async def synthesize(
                     res = None
             if res is not None:
                 pass
-            # German: prefer AVSpeech on macOS unless a forced piper engine was requested
             elif lang == "de" and engine != "piper" and av is not None:
                 try:
                     res = await _synthesize_av(stext, wav_i, de_voice, eff_rate, pitch)
@@ -1334,15 +1615,15 @@ async def synthesize(
                 res = await _synthesize_piper(stext, wav_i, piper_de, (0.98 + (0.5 - eff_rate) * 0.8) * piper_tempo)
             else:
                 if use_piper_es and piper_es is not None:
-                    # Measured active speech rate: thorsten-medium 3.82 words/s at length_scale 0.98,
-                    # sharvard-medium 3.59 words/s at 0.95; 0.90 aligns both languages (~3.8 words/s)
-                    # so bilingual lesson segments do not jump in speaking speed.
                     res = await _synthesize_piper(stext, wav_i, piper_es, (0.90 + (0.5 - eff_rate) * 0.8) * piper_tempo, lang="es")
                 elif av is not None and engine != "piper":
-                    # Fallback if no Spanish Piper model: default Spanish system voice if installed
                     res = await _synthesize_av(stext, wav_i, "auto", eff_rate, pitch)
                 else:
                     raise RuntimeError("Keine spanische Stimme verfügbar (Piper-Modell fehlt).")
+            if style != "normal":
+                await _postprocess_part(res, dsp, pitch, style, emo)
+            elif res.get("engine") == "piper":
+                await _postprocess_part(res, dsp, pitch, "normal", emo)
             res["lang"] = lang
             res["text"] = stext
             res["words"] = [{**w, "lang": lang} for w in res["words"]]
@@ -1383,7 +1664,7 @@ async def synthesize(
     timeline = build_timeline(str(out_wav), words, duration, final_sr)
     elapsed = time.perf_counter() - t0
     return {
-        "text": text,
+        "text": clean_text or ("Haha!" if has_laugh else ""),
         "voice": de_voice,
         "rate": eff_rate,
         "pitch": pitch,

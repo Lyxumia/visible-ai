@@ -1,0 +1,485 @@
+{
+ "meta": {
+  "timestamp": "2026-12-16T13:21:51.7644823+01:00",
+  "host": "<SPOOKY-HOSTNAME>",
+  "stressSeconds": 60,
+  "fast": false,
+  "powerScheme": "GUID des Energieschemas: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (Höchstleistung)",
+  "memory": {
+   "totalMB": 16228,
+   "freeMB": 10480
+  },
+  "snapshotActive": []
+ },
+ "idle": {
+  "avgTimePct": 2.4,
+  "avgPerfPct": 142.9,
+  "tempC": 27.9
+ },
+ "singleThread": {
+  "runsMops": [
+   339.39,
+   341.47,
+   341.85
+  ],
+  "medianMops": 341.85
+ },
+ "multiThread": {
+  "runsMops": [
+   1314.54,
+   1310.43,
+   1309.38
+  ],
+  "medianMops": 1314.54
+ },
+ "memory": {
+  "readGBs": {
+   "runs": [
+    7.04,
+    6.98,
+    7.02
+   ],
+   "median": 7.04
+  },
+  "writeGBs": {
+   "runs": [
+    5.58,
+    7.04,
+    6.97
+   ],
+   "median": 7.04
+  },
+  "copyGBs": {
+   "runs": [
+    9.69,
+    9.69,
+    9.73
+   ],
+   "median": 9.73
+  },
+  "read4ThreadGBs": {
+   "runs": [
+    14.1,
+    13.91
+   ],
+   "median": 14
+  },
+  "copy4ThreadGBs": {
+   "runs": [
+    9.28,
+    9.55
+   ],
+   "median": 9.41
+  }
+ },
+ "stress": {
+  "seconds": 60.7,
+  "mopsPerSec": 1257.35,
+  "perfPctMin": 129,
+  "perfPctMedian": 139,
+  "perfPctEarlyMedian": 139,
+  "perfPctLateMedian": 132,
+  "estMHzMedian": 2780,
+  "estMHzLate": 2640,
+  "tempMinC": 27.9,
+  "tempMaxC": 27.9,
+  "tempMedianC": 27.9,
+  "samples": [
+   {
+    "perfPct": 140,
+    "timePct": 100,
+    "estMHz": 2800,
+    "tempC": 27.9,
+    "t": 0.3
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 1.6
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 2.8
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 4
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 5.3
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 6.5
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 7.8
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 9
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 10.2
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 11.5
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 12.7
+   },
+   {
+    "perfPct": 140,
+    "timePct": 100,
+    "estMHz": 2800,
+    "tempC": 27.9,
+    "t": 14
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 15.2
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 16.4
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 17.7
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 18.9
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 20.1
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 21.3
+   },
+   {
+    "perfPct": 140,
+    "timePct": 100,
+    "estMHz": 2800,
+    "tempC": 27.9,
+    "t": 22.6
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 23.8
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 25
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 26.3
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 27.5
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 28.8
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 30
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 31.3
+   },
+   {
+    "perfPct": 140,
+    "timePct": 100,
+    "estMHz": 2800,
+    "tempC": 27.9,
+    "t": 32.5
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 33.8
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 35
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 36.2
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 37.5
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 38.7
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 39.9
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 41.2
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 42.4
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 43.7
+   },
+   {
+    "perfPct": 139,
+    "timePct": 100,
+    "estMHz": 2780,
+    "tempC": 27.9,
+    "t": 44.9
+   },
+   {
+    "perfPct": 129,
+    "timePct": 100,
+    "estMHz": 2580,
+    "tempC": 27.9,
+    "t": 46.1
+   },
+   {
+    "perfPct": 129,
+    "timePct": 100,
+    "estMHz": 2580,
+    "tempC": 27.9,
+    "t": 47.4
+   },
+   {
+    "perfPct": 129,
+    "timePct": 100,
+    "estMHz": 2580,
+    "tempC": 27.9,
+    "t": 48.6
+   },
+   {
+    "perfPct": 131,
+    "timePct": 100,
+    "estMHz": 2620,
+    "tempC": 27.9,
+    "t": 49.9
+   },
+   {
+    "perfPct": 131,
+    "timePct": 100,
+    "estMHz": 2620,
+    "tempC": 27.9,
+    "t": 51.1
+   },
+   {
+    "perfPct": 130,
+    "timePct": 100,
+    "estMHz": 2600,
+    "tempC": 27.9,
+    "t": 52.3
+   },
+   {
+    "perfPct": 130,
+    "timePct": 100,
+    "estMHz": 2600,
+    "tempC": 27.9,
+    "t": 53.6
+   },
+   {
+    "perfPct": 132,
+    "timePct": 100,
+    "estMHz": 2640,
+    "tempC": 27.9,
+    "t": 54.9
+   },
+   {
+    "perfPct": 131,
+    "timePct": 100,
+    "estMHz": 2620,
+    "tempC": 27.9,
+    "t": 56.1
+   },
+   {
+    "perfPct": 132,
+    "timePct": 100,
+    "estMHz": 2640,
+    "tempC": 27.9,
+    "t": 57.3
+   },
+   {
+    "perfPct": 131,
+    "timePct": 100,
+    "estMHz": 2620,
+    "tempC": 27.9,
+    "t": 58.6
+   },
+   {
+    "perfPct": 132,
+    "timePct": 100,
+    "estMHz": 2640,
+    "tempC": 27.9,
+    "t": 59.8
+   }
+  ]
+ },
+ "loadCpuTop": [
+  {
+   "name": "powershell",
+   "pid": 4592,
+   "cpuSec": 237.8
+  },
+  {
+   "name": "svchost",
+   "pid": 4956,
+   "cpuSec": 1.2
+  },
+  {
+   "name": "System",
+   "pid": 4,
+   "cpuSec": 0.4
+  },
+  {
+   "name": "svchost",
+   "pid": 2488,
+   "cpuSec": 0.2
+  },
+  {
+   "name": "python",
+   "pid": 6976,
+   "cpuSec": 0.2
+  },
+  {
+   "name": "powershell",
+   "pid": 8308,
+   "cpuSec": 0.2
+  },
+  {
+   "name": "MsMpEng",
+   "pid": 5020,
+   "cpuSec": 0.2
+  },
+  {
+   "name": "WmiPrvSE",
+   "pid": 6208,
+   "cpuSec": 0.2
+  },
+  {
+   "name": "python",
+   "pid": 8268,
+   "cpuSec": 0.2
+  },
+  {
+   "name": "WmiPrvSE",
+   "pid": 3492,
+   "cpuSec": 0.2
+  }
+ ]
+}
