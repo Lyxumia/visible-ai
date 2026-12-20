@@ -232,6 +232,9 @@ def living_config(cfg: dict | None = None) -> dict:
         "chatter": bool(lc.get("chatter", True)),
         "duo_chat": bool(lc.get("duo_chat", True)),
         "duo_chat_frequency": str(lc.get("duo_chat_frequency") or "normal") if str(lc.get("duo_chat_frequency") or "normal") in ("rare", "normal", "frequent") else "normal",
+        "social_life": bool(lc.get("social_life", True)),
+        "social_activity": str(lc.get("social_activity") or "balanced") if str(lc.get("social_activity") or "balanced") in ("calm", "balanced", "lively") else "balanced",
+        "social_include_user": bool(lc.get("social_include_user", True)),
         "home_assistant": {},
     }
     for key in ("playlists", "schedules"):
@@ -426,9 +429,37 @@ def pair_catalog() -> dict:
     return _PAIR_CACHE
 
 
-def choose_pair_for(phase: str, music: bool, rng: random.Random, preferred_scene: str = "") -> dict | None:
-    """Pick a public synchronized pair appropriate for the current phase."""
-    pairs = [p for p in pair_catalog()["pairs"] if not p.get("private")]
+_NEGATIVE_PAIR_WORDS = ("unwanted", "unerwartete umarmung", "unbehagen", "ablehnung", "rejection",
+                        "traurig", "abschied", "streit", "wut", "sad", "entschuldigung", "konflikt",
+                        "vorwurf", "trennung")
+
+
+def pair_is_positive(pair: dict) -> bool:
+    """Autonomous social life never forces conflict/rejection animations."""
+    text = (str(pair.get("id") or "") + " " + str(pair.get("name") or "")).lower()
+    return not any(word in text for word in _NEGATIVE_PAIR_WORDS)
+
+
+FOCUS_KINDS = {
+    "relax": ("couple", "dialog"),
+    "talk": ("dialog", "couple"),
+    "sport": ("fitness",),
+    "dance": ("dance",),
+    "bed": ("bed",),
+    "couple": ("couple", "dialog"),
+    "quiet": ("parallel", "dialog"),
+    "greet": ("couple",),
+}
+
+
+def choose_pair_for(phase: str, music: bool, rng: random.Random, preferred_scene: str = "",
+                    exclude_ids: set[str] | None = None) -> dict | None:
+    """Pick a public, positive synchronized pair appropriate for the current phase."""
+    pairs = [p for p in pair_catalog()["pairs"] if not p.get("private") and pair_is_positive(p)]
+    if exclude_ids:
+        fresh = [p for p in pairs if p.get("id") not in exclude_ids]
+        if fresh:
+            pairs = fresh
     if not pairs:
         return None
     if music:
@@ -454,6 +485,43 @@ def choose_pair_for(phase: str, music: bool, rng: random.Random, preferred_scene
     return rng.choice(cand)
 
 
+def choose_pair_for_focus(phase: str, music: bool, rng: random.Random, preferred_scene: str = "",
+                          focus: str = "", exclude_ids: set[str] | None = None) -> dict | None:
+    """Pick a positive synchronized pair for an explicit social-life focus (relax/sport/dance/talk/couple...)."""
+    all_pairs = [p for p in pair_catalog()["pairs"] if not p.get("private") and pair_is_positive(p)]
+    if not all_pairs:
+        return None
+    if exclude_ids:
+        fresh = [p for p in all_pairs if p.get("id") not in exclude_ids]
+        if fresh:
+            all_pairs = fresh
+    if music:
+        focus = "dance"
+    kinds = FOCUS_KINDS.get(str(focus or "").lower())
+    if kinds:
+        cand = [p for p in all_pairs if p.get("kind") in kinds]
+    else:
+        cand = all_pairs
+    # Phase/time compatibility: no fitness in bed/sleep, no bed pair outside bedroom phases.
+    if phase in ("sleep", "wakeup", "wind_down") and (not focus or focus == "bed"):
+        bed = [p for p in cand if p.get("kind") == "bed" and p.get("scene") == "bedroom"]
+        if bed:
+            cand = bed
+    elif focus in ("sport", "dance"):
+        pass
+    elif phase in ("breakfast", "dinner", "relaxation", "leisure"):
+        phase_cand = [p for p in cand if p.get("kind") in ("dialog", "couple", "parallel") and p.get("scene") in ("living", "sofa")]
+        if phase_cand:
+            cand = phase_cand
+    if not cand:
+        cand = [p for p in all_pairs if p.get("scene") in ("living", "sofa")] or all_pairs
+    if preferred_scene:
+        same = [p for p in cand if p.get("scene") == preferred_scene]
+        if same:
+            cand = same
+    return rng.choice(cand)
+
+
 def choose_scene_activity(avatar: str, block: dict, cfg: dict, now: datetime, scene: str,
                           history: list[str] | None = None, exclude: set[str] | None = None,
                           rng: random.Random | None = None) -> dict | None:
@@ -466,6 +534,9 @@ def choose_scene_activity(avatar: str, block: dict, cfg: dict, now: datetime, sc
     pool = []
     if phase in ("sleep", "wakeup") and scene == "bedroom":
         pool = [catalog[i] for i in PHASE_POOLS.get(phase, []) if i in catalog and i not in exclude]
+    if not pool and phase == "quiet":
+        pool = [catalog[i] for i in PHASE_POOLS.get("quiet", [])
+                if i in catalog and catalog[i].get("scene") == scene and i not in exclude]
     if not pool:
         pool = [a for a in catalog.values() if a.get("scene") == scene and a["id"] not in exclude]
     if not pool:
@@ -528,7 +599,8 @@ def _score_activity(activity: dict, block: dict, prof: dict, avatar: str, histor
 def choose_activity(avatar: str, block: dict, cfg: dict | None = None, now: datetime | None = None,
                     history: list[str] | None = None, music: bool = False,
                     ha: dict | None = None, companion: str | None = None,
-                    rng: random.Random | None = None) -> tuple[dict, bool]:
+                    rng: random.Random | None = None, force_shared: bool | None = None,
+                    pool_override: list[str] | None = None, preferred_scene: str = "") -> tuple[dict, bool]:
     cfg = cfg or config.load_config()
     now = now or datetime.now()
     history = list(history or [])
@@ -541,7 +613,9 @@ def choose_activity(avatar: str, block: dict, cfg: dict | None = None, now: date
     shared = False
     pool_ids: list[str]
     phase = block.get("phase", "leisure")
-    if music:
+    if pool_override and not music:
+        pool_ids = list(pool_override)
+    elif music:
         custom_music = lc["playlists"].get(f"{aid}:music")
         pool_ids = list(custom_music or lc["playlists"].get("music") or DEFAULT_MUSIC_PLAYLIST)
         phase = "music"
@@ -566,13 +640,17 @@ def choose_activity(avatar: str, block: dict, cfg: dict | None = None, now: date
 
     # Shared activity when a companion is configured and the phase supports it.
     comp = _norm_avatar(companion) if companion else ""
-    if comp and comp != aid and not music and lc.get("shared", True):
+    if force_shared is not False and comp and comp != aid and not music and lc.get("shared", True):
         shared_pool = [i for i in SHARED_POOLS.get(phase, []) if i in catalog]
         if shared_pool and rng.random() < 0.5:
             pool_ids = shared_pool
             shared = True
 
     pool = [catalog[i] for i in dict.fromkeys(pool_ids) if i in catalog]
+    if preferred_scene and not music and not shared and not pool_override:
+        same = [a for a in pool if a.get("scene") == preferred_scene]
+        if same:
+            pool = same
     if not pool:
         fallback = PHASE_POOLS.get(phase, ["stand", "breath", "seated", "relaxed"])
         pool = [catalog[i] for i in fallback if i in catalog]
@@ -702,6 +780,11 @@ class LivingController:
         self.last_tick = 0.0
         self.ha_context: dict = {"enabled": False, "connected": False, "presence": "unknown", "summary": "Home Assistant nicht aktiv"}
         self._plan_cache: tuple[str, str, list[dict]] | None = None
+        self.social_plan: dict | None = None
+        self.recent_pairs: list[str] = []
+        self.recent_modes: list[str] = []
+        self.last_scene: str = ""
+        self.last_scene_switch_at: float = 0.0
 
     def _plan(self, now: datetime | None = None) -> list[dict]:
         cfg = config.load_config()
@@ -779,6 +862,9 @@ class LivingController:
             "profile": {"chronotype": prof.get("chronotype"), "energy": prof.get("energy"),
                         "sociability": prof.get("sociability"), "favorite_activity": prof.get("favorite_activity")},
             "bpm": int(lc.get("music_bpm") or prof.get("music_bpm") or 104),
+            "social_plan": dict(self.social_plan) if self.social_plan else None,
+            "recent_modes": self.recent_modes[-8:],
+            "recent_pairs": self.recent_pairs[-8:],
             "updated_at": now, "seq": self.seq,
         }
 
@@ -884,6 +970,9 @@ class LivingController:
         comp_raw = lc.get("companion") or ""
         comp = _norm_avatar(comp_raw) if comp_raw and _norm_avatar(comp_raw) != self.avatar else ""
         ccur = self.companion_current
+        plan_meta = self.social_plan if isinstance(self.social_plan, dict) and (now - float(self.social_plan.get("ts") or 0)) <= 900 else None
+        social_mode = str((plan_meta or {}).get("mode") or "")
+        social_focus = str((plan_meta or {}).get("focus") or "")
         primary_due = force or not cur or now >= float(cur.get("ends_at") or 0) or cur.get("phase") != block.get("phase")
         comp_due = bool(comp) and (not ccur or ccur.get("avatar") != comp or now >= float(ccur.get("ends_at") or 0))
         if not primary_due and not comp_due:
@@ -982,6 +1071,9 @@ class LivingController:
                 "private_safe": True,
                 "pair_id": pair["id"] if pair else "",
                 "placement": (pair or {}).get("placement", "parallel"),
+                "social_mode": social_mode,
+                "social_focus": social_focus,
+                "social_source": "social" if plan_meta else "schedule",
             }
             if companion_payload:
                 action["companion"] = companion_payload
@@ -1005,9 +1097,20 @@ class LivingController:
             return action
 
         # Primary due: choose primary activity and coordinated companion plan.
+        # A fresh social-life plan decides between shared activity, parallel/individual
+        # time, deliberate withdrawal and genuine rest.  Without a plan (legacy/direct
+        # controller use) the balanced personality-weighted behaviour stays available.
+        quiet_all = [i for i in PHASE_POOLS.get("quiet", []) if i in catalog]
+        pref_scene_q = (cur or {}).get("scene") or block.get("scene") or ""
+        quiet_same = [i for i in quiet_all if catalog[i].get("scene") == pref_scene_q]
+        if not quiet_same:
+            quiet_same = [i for i in quiet_all if catalog[i].get("scene") != "studio"] or quiet_all
+        pool_override = quiet_same if (plan_meta and social_mode in ("rest", "withdraw")) else None
         chosen, _legacy_shared = choose_activity(
             self.avatar, block, cfg, dt, history=self.history, music=self.music,
-            ha=self.ha_context, companion=(comp or None), rng=rng)
+            ha=self.ha_context, companion=(comp or None), rng=rng,
+            force_shared=False if plan_meta else None, pool_override=pool_override,
+            preferred_scene=(cur or {}).get("scene") or "")
         # Keep both actors visible in Living Mode: avoid shower clips that hide the companion.
         shower_ids = {"bad_shower"}
         shower_effects = {"run", "soap", "rinse", "bath", "hair"}
@@ -1026,8 +1129,22 @@ class LivingController:
             comp_phase = comp_block.get("phase", "leisure")
             asleep_mismatch = ((block.get("phase") == "sleep" and comp_phase not in ("sleep", "wakeup", "wind_down"))
                                or (comp_phase == "sleep" and block.get("phase") not in ("sleep", "wakeup", "wind_down")))
-            if not asleep_mismatch and rng.random() < 0.62:
-                pair = choose_pair_for(phase, self.music, rng, preferred_scene=(cur or {}).get("scene") or "")
+            pref_scene = (cur or {}).get("scene") or ""
+            if not asleep_mismatch:
+                if self.music:
+                    pair = choose_pair_for("music", True, rng, preferred_scene=pref_scene,
+                                           exclude_ids=set(self.recent_pairs[-4:]))
+                elif plan_meta:
+                    if social_mode == "shared":
+                        pair = choose_pair_for_focus(phase, False, rng, preferred_scene=pref_scene,
+                                                     focus=social_focus, exclude_ids=set(self.recent_pairs[-5:]))
+                    else:
+                        pair = None
+                else:
+                    prob = {"calm": 0.30, "balanced": 0.48, "lively": 0.58}.get(lc.get("social_activity"), 0.48)
+                    if rng.random() < prob:
+                        pair = choose_pair_for(phase, self.music, rng, preferred_scene=pref_scene,
+                                               exclude_ids=set(self.recent_pairs[-4:]))
                 if pair and phase in ("sleep", "wakeup", "wind_down") and comp_phase not in ("sleep", "wakeup", "wind_down"):
                     pair = None
                 if pair:
@@ -1046,6 +1163,8 @@ class LivingController:
             if scene == "fitness":
                 effect = effect or "workout"
             hold_s = max(4.0, min(40.0, max(float(role_a.get("duration") or 8.0), float(role_b.get("duration") or 8.0))))
+            if lc.get("social_life", True) and phase != "sleep":
+                hold_s = min(42.0, max(hold_s, 24.0 if plan_meta else 22.0))
             offset_sleep = bool(phase == "sleep" and comp_block.get("phase") == "sleep")
             comp_hold = hold_s * 1.28 + 6.0 if offset_sleep else hold_s
             comp_payload = make_companion_payload(comp_activity, comp_block, pair=pair, role=role_b,
@@ -1068,6 +1187,12 @@ class LivingController:
             if scene == "fitness":
                 effect = effect or "workout"
             hold_s = _hold_seconds(activity, block, prof, self.music)
+            if plan_meta and social_mode == "rest":
+                hold_s = min(120.0, max(45.0, hold_s * 1.45))
+            elif plan_meta and social_mode == "withdraw":
+                hold_s = min(90.0, max(25.0, hold_s * 1.2))
+            elif lc.get("social_life", True) and phase != "sleep":
+                hold_s = min(75.0, max(hold_s, 20.0))
             outfit = outfit_for(activity, block, self.avatar, False)
             comp_payload = None
             if comp:
@@ -1080,7 +1205,10 @@ class LivingController:
                     comp_payload["shared"] = False
                     self.companion_current = comp_payload
                 else:
-                    cact = choose_scene_activity(comp, comp_block, cfg, dt, scene,
+                    cblk = comp_block
+                    if plan_meta and social_mode in ("rest", "withdraw") and comp_block.get("phase") not in ("sleep", "wakeup"):
+                        cblk = {**comp_block, "phase": "quiet", "label": "Ruhige Zeit"}
+                    cact = choose_scene_activity(comp, cblk, cfg, dt, scene,
                                                  history=self.companion_history, exclude={activity["id"]}, rng=rng)
                     if cact is None:
                         cact = catalog.get("stand") or activity
@@ -1089,11 +1217,26 @@ class LivingController:
                     store_companion(comp_payload)
             action = build_primary_action(activity, scene, effect, outfit, hold_s, shared=False,
                                           companion_payload=comp_payload)
+        if action.get("pair_id"):
+            self.recent_pairs.append(action["pair_id"])
+            self.recent_pairs = self.recent_pairs[-12:]
+        mode_tag = "shared" if action.get("shared") else (social_mode or "parallel")
+        self.recent_modes.append(mode_tag)
+        self.recent_modes = self.recent_modes[-16:]
+        scene_now = action.get("scene") or ""
+        if scene_now and self.last_scene and scene_now != self.last_scene:
+            self.last_scene_switch_at = now
+        if scene_now:
+            self.last_scene = scene_now
         self.current = {k: action[k] for k in ("id", "clip", "name", "scene", "effect", "outfit", "phase",
                                                "phase_label", "started_at", "ends_at", "shared", "shared_with",
                                                "music", "bpm", "source", "seq")}
         if action.get("pair_id"):
             self.current["pair_id"] = action["pair_id"]
+        if plan_meta:
+            self.current["social_mode"] = social_mode
+            self.current["social_focus"] = social_focus
+            self.social_plan = None
         self.history.append(action["id"])
         self.history = self.history[-30:]
         self.last_tick = now
@@ -1132,6 +1275,8 @@ def living_public_state(cfg: dict | None = None) -> dict:
         "playlists": lc["playlists"], "schedules": lc["schedules"],
         "ha_react": lc["ha_react"], "home_assistant": lc["home_assistant"],
         "duo_chat": lc.get("duo_chat", True), "duo_chat_frequency": lc.get("duo_chat_frequency", "normal"),
+        "social_life": lc.get("social_life", True), "social_activity": lc.get("social_activity", "balanced"),
+        "social_include_user": lc.get("social_include_user", True),
         "profiles": {aid: profile_for(aid, cfg) for aid in DEFAULT_LIVING_PROFILES if aid != "jannik_schumann"},
         "phases": PHASE_LABELS,
         "pair_count": pair_catalog()["count"],
@@ -1181,6 +1326,15 @@ def apply_living_update(payload: dict, cfg: dict | None = None) -> dict:
         if freq not in ("rare", "normal", "frequent"):
             raise ValueError("Ungültige Gesprächshäufigkeit")
         lc["duo_chat_frequency"] = freq
+    if "social_life" in payload:
+        lc["social_life"] = bool(payload.get("social_life"))
+    if "social_include_user" in payload:
+        lc["social_include_user"] = bool(payload.get("social_include_user"))
+    if "social_activity" in payload:
+        level = str(payload.get("social_activity") or "").strip().lower()
+        if level not in ("calm", "balanced", "lively"):
+            raise ValueError("Ungültige soziale Aktivität")
+        lc["social_activity"] = level
     if "home_assistant" in payload:
         raw = payload.get("home_assistant")
         if not isinstance(raw, dict):

@@ -33,7 +33,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile as StarletteUploadFile
 
-from . import __version__, config, db, duo, emotions, groq_cloud, jannik, living as living_mod, security, spanish, tts, video, wake
+from . import __version__, config, db, duo, emotions, groq_cloud, jannik, living as living_mod, security, social, spanish, tts, video, wake
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -235,6 +235,10 @@ async def _maintenance_loop() -> None:
                 for it in due:
                     db.mark_notified(int(it["id"]))
                     await session.announce_item(it)
+                try:
+                    await session.maybe_social_life()
+                except Exception as exc:
+                    LOG.debug("social loop: %s", exc)
                 try:
                     await session.maybe_proactive()
                 except Exception as exc:
@@ -920,7 +924,16 @@ async def api_client_living(auth: dict = Depends(require_device_or_admin)):
             duo_state = duo.public_state(cfg, persist=True)
         except Exception:
             duo_state = None
-    return {"ok": True, "state": state, "config": living_mod.living_public_state(cfg), "duo": duo_state}
+    social_state = None
+    try:
+        if session is not None:
+            social_state = social.public_state(session, cfg, persist=not getattr(session, "private_mode", False),
+                                               runtime=getattr(session, "_duo_runtime", None))
+        else:
+            social_state = social.public_state(None, cfg, persist=True)
+    except Exception:
+        social_state = None
+    return {"ok": True, "state": state, "config": living_mod.living_public_state(cfg), "duo": duo_state, "social": social_state}
 
 
 @app.post("/api/client/living")
@@ -945,6 +958,10 @@ async def api_client_living_update(payload: dict, auth: dict = Depends(require_d
                     pass
             try:
                 await sess.send({"type": "living_state", **sess.living.snapshot()})
+            except Exception:
+                pass
+            try:
+                await sess.send_social_state()
             except Exception:
                 pass
             if state is None:
@@ -2071,6 +2088,10 @@ async def websocket_endpoint(ws: WebSocket):
                 await conn.session.maybe_living()
             except Exception as exc:
                 LOG.debug("living ready tick: %s", exc)
+            try:
+                await conn.session.maybe_social_life()
+            except Exception as exc:
+                LOG.debug("social ready tick: %s", exc)
             try:
                 await conn.session.maybe_duo_chat()
             except Exception as exc:

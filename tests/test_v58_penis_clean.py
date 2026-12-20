@@ -81,16 +81,16 @@ class PenisCleanScriptContractTests(unittest.TestCase):
 
     def test_build_versions_bumped(self):
         from app import config
-        self.assertEqual(config.WEB_BUILD, "mateo-v58")
+        self.assertEqual(config.WEB_BUILD, "mateo-v59")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v58';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v59';", app)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v58"', html)
+        self.assertIn('content="mateo-v59"', html)
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v58';", sw)
-        for tok in ("/static/app.js?v=59", "/static/avatar3d.js?v=27", "/static/avatar3d_companion.js?v=5", "/static/styles.css?v=40"):
+        self.assertIn("var VERSION = 'mateo-v59';", sw)
+        for tok in ("/static/app.js?v=60", "/static/avatar3d.js?v=28", "/static/avatar3d_companion.js?v=6", "/static/styles.css?v=41"):
             self.assertIn(tok, html)
             self.assertIn(tok, sw)
 

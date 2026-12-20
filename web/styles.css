@@ -1303,3 +1303,9 @@ p { margin: 0; }
 .living-duo-line { font-size: 12.5px; line-height: 1.35; padding: 6px 8px; border-radius: 8px; background: rgba(255,255,255,.05); color: var(--text, #eee); }
 .living-duo-line.is-companion { background: rgba(255,190,120,.08); }
 .living-duo-line strong { color: var(--accent, #ffcf9e); font-weight: 600; }
+
+.living-social-log { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 8px; }
+.living-social-line { font-size: 12.5px; line-height: 1.35; padding: 6px 8px; border-radius: 8px; background: rgba(140,190,255,.07); color: var(--text, #eee); }
+.living-social-line.is-activity { background: rgba(160,230,170,.08); }
+.living-social-line.is-greeting { background: rgba(255,210,140,.09); }
+.living-social-line strong { color: var(--accent, #ffcf9e); font-weight: 600; }

@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from . import config, db, duo, emotions, groq_cloud, jannik, living as living_mod, memory, security, spanish, tools as assistant_tools, tts, video, wake
+from . import config, db, duo, emotions, groq_cloud, jannik, living as living_mod, memory, security, social, spanish, tools as assistant_tools, tts, video, wake
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -767,6 +767,15 @@ class Session:
         self._duo_runtime: dict = {}
         self._duo_log: list[dict] = []
         self._duo_active_conv = ""
+        self._social_plan_cache: dict | None = None
+        self._social_last_at = 0.0
+        self._social_resume_at = 0.0
+        self._social_interval = 0.0
+        self._social_task: asyncio.Task | None = None
+        self._social_token = 0
+        self._social_return_pending: dict | None = None
+        self._social_feed: list[dict] = []
+        self._social_recent_modes: list[str] = []
         self.turn_avatar_id = ""
         self.response_avatar_id = ""
         try:
@@ -791,6 +800,10 @@ class Session:
     async def maybe_duo_chat(self, now: float | None = None) -> bool:
         if self.private_mode or self.state != "idle":
             return False
+        if self._social_task is not None and not self._social_task.done():
+            return False
+        if getattr(self, "_social_return_pending", None):
+            return False
         cfg = config.load_config()
         started = await duo.maybe_start_conversation(self, cfg, now)
         if started:
@@ -801,6 +814,119 @@ class Session:
     async def send_duo_state(self) -> None:
         with contextlib.suppress(Exception):
             await self.send(duo.duo_state_payload(self, config.load_config()))
+
+    async def send_social_state(self) -> None:
+        with contextlib.suppress(Exception):
+            await self.send(social.state_payload(self, config.load_config()))
+
+    def cancel_social(self, reason: str = "") -> None:
+        task = self._social_task
+        had = task is not None and not task.done()
+        self._social_token = int(getattr(self, "_social_token", 0) or 0) + 1
+        if had:
+            task.cancel()
+        self._social_task = None
+        self._social_resume_at = max(self._social_resume_at, time.time() + (8.0 if reason == "activity" else 20.0))
+        with contextlib.suppress(Exception):
+            if getattr(self, "living", None) is not None:
+                self.living.social_plan = None
+        if had and reason in ("user", "private", "wake", "interrupt"):
+            with contextlib.suppress(Exception):
+                asyncio.create_task(self.send({"type": "duo_cancel", "reason": reason, "conv_id": ""}))
+
+    async def _start_proactive_text(self, text: str, now: float | None = None) -> bool:
+        if not text or self.state != "idle" or (self.task is not None and not self.task.done()):
+            return False
+        self.last_proactive = time.time()
+        self.response_avatar_id = str(config.load_config().get("active_avatar") or "mateo")
+        self.turn_id += 1
+        tid = self.turn_id
+        self.turn_dir = config.MEDIA_DIR / f"proactive_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
+        self.turn_dir.mkdir(parents=True, exist_ok=True)
+        await self.send({"type": "proactive", "text": text, "turn_id": tid})
+        self.task = asyncio.create_task(self._run_wake_turn(tid, text, is_wake=False, proactive=True))
+        return True
+
+    async def maybe_social_life(self, now: float | None = None) -> bool:
+        """Autonomous social life: return greeting after absence, LLM-guided initiative and shared activities."""
+        if self.private_mode or self.state != "idle":
+            return False
+        cfg = config.load_config()
+        lc = living_mod.living_config(cfg)
+        if not lc.get("social_life", True):
+            return False
+        t = float(now if now is not None else time.time())
+        if getattr(self, "proactive_inflight", False) or (self.task is not None and not self.task.done()):
+            return False
+        # 1) Return greeting after a longer absence (Living Mode, social life enabled).
+        pending = getattr(self, "_social_return_pending", None)
+        if pending:
+            if (self.client_context or {}).get("work_mode"):
+                return False
+            primary = str(getattr(self.living, "avatar", "") or cfg.get("active_avatar") or "mateo")
+            comp = lc.get("companion") or ""
+            persist = not self.private_mode
+            rt = getattr(self, "_duo_runtime", {}) or {}
+            if comp and comp != primary:
+                rel = duo.load_relationship(primary, comp, cfg, persist=persist, runtime=rt, now=t)
+            else:
+                rel = duo.default_relationship(primary, comp or primary, cfg, now=t)
+            text, events = await social.build_return_greeting(
+                self, cfg, rel, float(pending.get("since") or 0.0), float(pending.get("absence_s") or 0.0), now=t)
+            if text:
+                started = await self._start_proactive_text(text, t)
+                if started:
+                    social.mark_greeted(self, cfg, t)
+                    social.append_feed(self, {"ts": time.time(), "kind": "return_greeting", "text": text,
+                                              "events": [e.get("label") for e in events]})
+                    await self.send_social_state()
+                    await self.manager.broadcast_admins({"type": "admin_social_event", "device_id": self.conn.device_id,
+                                                        "mode": "return_greeting", "text": text,
+                                                        "events": [e.get("label") for e in events]})
+                    return True
+            return False
+        allowed, ctx = social.social_allowed(self, cfg, t)
+        if not allowed:
+            return False
+        if self._social_task is not None and not self._social_task.done():
+            return False
+        if self._duo_task is not None and not self._duo_task.done():
+            return False
+        if self._duo_active_conv or getattr(self, "_duo_resume_at", 0.0) > t:
+            return False
+        if t < float(getattr(self, "_social_resume_at", 0.0) or 0.0):
+            return False
+        primary = str(getattr(self.living, "avatar", "") or cfg.get("active_avatar") or "mateo")
+        comp = lc.get("companion") or ""
+        persist = not self.private_mode
+        rt = getattr(self, "_duo_runtime", {}) or {}
+        rel = duo.load_relationship(primary, comp, cfg, persist=persist, runtime=rt, now=t)
+        moods = {primary: duo.load_mood(primary, cfg, persist=persist, runtime=rt, now=t),
+                 comp: duo.load_mood(comp, cfg, persist=persist, runtime=rt, now=t)}
+        last_at = float(getattr(self, "_social_last_at", 0.0) or 0.0)
+        interval = float(getattr(self, "_social_interval", 0.0) or 0.0)
+        if interval <= 0.0:
+            interval = social.next_initiative_interval(cfg, primary, comp, rel, moods, ctx)
+            self._social_interval = interval
+        if last_at:
+            if t - last_at < interval:
+                return False
+        else:
+            anchor = float(getattr(self, "_social_anchor", 0.0) or 0.0)
+            if anchor <= 0.0:
+                anchor = t
+                self._social_anchor = anchor
+            if t - anchor < interval * 0.45:
+                return False
+        plan = await social.decide_social_plan(self, cfg, t)
+        if not plan:
+            return False
+        self._social_token = int(getattr(self, "_social_token", 0) or 0) + 1
+        self._social_task = asyncio.create_task(social.run_social_initiative(self, cfg, plan, t))
+        await self.manager.broadcast_admins({"type": "social_planned", "device_id": self.conn.device_id,
+                                             "mode": plan.get("mode"), "focus": plan.get("focus"),
+                                             "source": plan.get("source"), "reason": plan.get("reason")})
+        return True
 
 
     def _wake_words_for_session(self, cfg: dict) -> list[str]:
@@ -880,12 +1006,15 @@ class Session:
         self.private_mode = bool(enabled)
         if self.private_mode:
             self.cancel_duo("private")
+            self.cancel_social("private")
+            self._social_return_pending = None
             self.private_history = []
             self.living.ha_context = {"enabled": False, "connected": False, "presence": "unknown",
                                       "dark": None, "light_on": None, "summary": "Privatmodus"}
         await self.send({"type": "private", "enabled": self.private_mode})
         await self.send({"type": "living_state", **self.living.snapshot()})
         await self.send_duo_state()
+        await self.send_social_state()
         await self.manager.broadcast_admins({"type": "device_private", "device_id": self.conn.device_id, "name": self.conn.name, "private": self.private_mode})
 
     # ------------------------------------------------------------------ messaging helpers
@@ -904,6 +1033,8 @@ class Session:
     async def ready_payload(self) -> dict:
         cfg = config.load_config()
         self._use_profile()
+        with contextlib.suppress(Exception):
+            social.mark_presence_start(self, cfg)
         conv = db.active_conversation()
         wcfg = dict(cfg.get("wake") or {})
         wcfg["words"] = self._wake_words_for_session(cfg)
@@ -940,12 +1071,15 @@ class Session:
             "living": {**self.living.snapshot(), "config": living_mod.living_public_state(cfg)},
             "duo": duo.public_state(cfg, persist=not self.private_mode, runtime=self._duo_runtime),
             "duo_log": self._duo_log[-8:],
+            "social": social.public_state(self, cfg, persist=not self.private_mode, runtime=self._duo_runtime),
+            "social_log": self._social_feed[-12:],
             "smart": groq_cloud.groq_cloud.brief_status(cfg),
         }
 
     # ------------------------------------------------------------------ control
     async def interrupt(self, reason: str = "user") -> bool:
         self.cancel_duo("interrupt")
+        self.cancel_social("interrupt")
         active = self.task is not None and not self.task.done()
         if active:
             self.turn_id += 1
@@ -1121,7 +1255,10 @@ class Session:
         if not simulated and (self.state != "idle" or time.time() < self.wake_cooldown_until):
             return
         self.cancel_duo("wake")
+        self.cancel_social("wake")
         cfg = config.load_config()
+        with contextlib.suppress(Exception):
+            social.note_user_present(self, cfg)
         active_avatar = str(cfg.get("active_avatar") or "mateo")
         target = str(target_avatar or active_avatar)
         self.response_avatar_id = target
@@ -1218,10 +1355,17 @@ class Session:
         if any(k in payload for k in ("duo_chat", "duo_chat_frequency", "companion", "mode")):
             self.cancel_duo("settings")
             self._duo_interval = 0.0
+        if any(k in payload for k in ("social_life", "social_activity", "social_include_user", "companion", "mode")):
+            self.cancel_social("settings")
+            self._social_interval = 0.0
+            self._social_plan_cache = None
+            if not bool(living_mod.living_config(config.load_config()).get("social_life", True)):
+                self._social_return_pending = None
         if not self.private_mode:
             await self.living.refresh_ha()
         await self.broadcast_living_state()
         await self.send_duo_state()
+        await self.send_social_state()
         if self.living.mode == "living" and self.state == "idle":
             await self.maybe_living(force=bool(payload.get("mode") == "living" or payload.get("music")))
 
@@ -1283,6 +1427,10 @@ class Session:
             return False
         if self._duo_task is not None and not self._duo_task.done():
             return False
+        if self._social_task is not None and not self._social_task.done():
+            return False
+        if getattr(self, "_social_return_pending", None):
+            return False
         pc = cfg.get("proactive") or {}
         if not pc.get("enabled", True):
             return False
@@ -1301,15 +1449,7 @@ class Session:
                 return False
             if self.state != "idle" or (self.task is not None and not self.task.done()):
                 return False
-            self.last_proactive = time.time()
-            self.response_avatar_id = str(cfg.get("active_avatar") or "mateo")
-            self.turn_id += 1
-            tid = self.turn_id
-            self.turn_dir = config.MEDIA_DIR / f"proactive_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
-            self.turn_dir.mkdir(parents=True, exist_ok=True)
-            await self.send({"type": "proactive", "text": text, "turn_id": tid})
-            self.task = asyncio.create_task(self._run_wake_turn(tid, text, is_wake=False, proactive=True))
-            return True
+            return await self._start_proactive_text(text, now)
         except Exception as exc:
             log.debug("proactive skipped: %s", exc)
             return False
@@ -1413,7 +1553,10 @@ class Session:
             self._idle_handle.cancel(); self._idle_handle = None
         self.last_interaction = time.time()
         self.living.note_interaction(self.last_interaction)
+        self.cancel_social("user")
         cfg_now = config.load_config()
+        with contextlib.suppress(Exception):
+            social.note_user_present(self, cfg_now, now=self.last_interaction)
         self.emotion_settings = self._load_emotion_settings(cfg_now)
         active_avatar = str(cfg_now.get("active_avatar") or "mateo")
         lc_now = living_mod.living_config(cfg_now)

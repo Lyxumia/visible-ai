@@ -32,15 +32,12 @@ class FurnitureGroundingContractTests(unittest.TestCase):
                     "box(x, y, z, -0.98, 0.98, 0.35, 0.55, -2.60, -0.40)",
                     "box(x, y, z, -1.02, 1.02, 0.12, 0.35, -2.63, -0.37)",
                     "box(x, y, z, -0.93, 0.93, 0.005, 0.145, -2.54, -0.46)",
-                    "v57: no body part (especially legs/feet) may sink into sofa or bed volumes",
-                    "this.root.position.y += Math.max(0.002, 0.443 - w.y)",
-                    "this.root.position.y += Math.max(0.002, 0.553 - w.y)",
+                    "buttIndices", "backIndices", "lowerIndices", "foldThighsToFloor",
                     "this._sofaFoldCache"):
             self.assertIn(tok, js)
-        for tok in ("I.furniturePenetration(body, comp._furnitureIdx, furScene, floor)",
-                    "v57", "this._sofaFoldCache", "A.prototype.scanCompanionFurniture",
-                    "this._applyCompanionLegFold(comp, bestA, bestS)",
-                    "Math.max(0.002, 0.443 - w.y)", "Math.max(0.002, 0.553 - w.y)"):
+        for tok in ("I.furniturePenetration(body, fIdx", "comp._sofaFoldCache",
+                    "A.prototype.scanCompanionFurniture", "A.prototype._groundCompanionPose",
+                    "this._applyCompanionLegFold(comp,", "foldThighsToFloor"):
             self.assertIn(tok, comp)
         self.assertIn("window.__mateoDebugFurnitureScan", app)
         self.assertIn("scanCompanionFurniture", app)
@@ -59,34 +56,34 @@ class FurnitureGroundingContractTests(unittest.TestCase):
         js = (ROOT / "web/static/avatar3d.js").read_text(encoding="utf-8")
         comp = (ROOT / "web/static/avatar3d_companion.js").read_text(encoding="utf-8")
         for src in (js, comp):
-            self.assertIn("var bedEdgeZ = -0.40;", src)
-            self.assertIn("top - 0.015 - ", src)
-            self.assertIn("Math.max(top - 0.015 - bedSeatY, floor - bounds.minY)" if src is js
-                          else "Math.max(top - 0.015 - bedSeatY, floor - b.minY)", src)
-            self.assertIn("centerZ - (b.minZ + b.maxZ) / 2" if src is comp else
-                          "centerZ + (info.z || 0) - (bounds.minZ + bounds.maxZ) / 2", src)
-            self.assertIn("(-0.355) - w.z + 0.01", src)
+            self.assertIn("bed_edge", src)
+            self.assertIn("bed_hang", src)
+            self.assertIn("bed_floor", src)
+            self.assertIn("bed_flat", src)
+            self.assertIn("(edgeZ + 0.11) - pv", src)
+            self.assertIn("contactH = torso.concat(butt)", src)
+            self.assertIn("edgeZ + 0.045", src)
 
     def test_v54_fixed_furniture_constants_and_scan_findings_are_preserved(self):
         js = (ROOT / "web/static/avatar3d.js").read_text(encoding="utf-8")
         for needle in ("var top = bed ? 0.55 : 0.44;", "var centerZ = bed ? -1.50 : -1.13;",
                        "support.scale.set(1, 1, 1);", "_groundFurniturePose", "SEAT_TUNING", "SOFA_LIE",
-                       "_applyLegFold", "uprightBed", "camZoom"):
+                       "_applyLegFold", "bed_edge", "camZoom", "SEAT_YAW", "SEAT_BACKREST"):
             self.assertIn(needle, js)
 
     def test_build_and_cache_versions_bumped(self):
         from app import config
-        self.assertEqual(config.WEB_BUILD, "mateo-v58")
+        self.assertEqual(config.WEB_BUILD, "mateo-v59")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v58';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v59';", app)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v58"', html)
-        for tok in ("/static/avatar3d.js?v=27", "/static/avatar3d_companion.js?v=5", "/static/app.js?v=59"):
+        self.assertIn('content="mateo-v59"', html)
+        for tok in ("/static/avatar3d.js?v=28", "/static/avatar3d_companion.js?v=6", "/static/app.js?v=60"):
             self.assertIn(tok, html)
             self.assertIn(tok, (ROOT / "web/sw.js").read_text(encoding="utf-8"))
-        self.assertIn("var VERSION = 'mateo-v58';", (ROOT / "web/sw.js").read_text(encoding="utf-8"))
+        self.assertIn("var VERSION = 'mateo-v59';", (ROOT / "web/sw.js").read_text(encoding="utf-8"))
 
     def test_pair_catalog_still_192_pairs_with_tuning(self):
         cat = json.loads((ROOT / "web/static/avatar3d/pair_animations.json").read_text(encoding="utf-8"))

@@ -684,21 +684,21 @@ class PairTuningTests(unittest.TestCase):
 
 class ClientAndOrchestratorContractTests(unittest.TestCase):
     def test_build_and_versions_bumped(self):
-        self.assertIn(config.WEB_BUILD, ("mateo-v56", "mateo-v57", "mateo-v58"))
+        self.assertIn(config.WEB_BUILD, ("mateo-v59", "mateo-v59", "mateo-v59"))
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v58';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v59';", app)
         for p in ("web/index.html", "web/static/index.html"):
             html = (ROOT / p).read_text(encoding="utf-8")
-            self.assertIn('content="mateo-v58"', html)
+            self.assertIn('content="mateo-v59"', html)
         self.assertEqual((ROOT / "web/index.html").read_text(encoding="utf-8"),
                          (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v58';", sw)
-        self.assertIn("/static/app.js?v=59", sw)
-        self.assertIn("/static/avatar3d_companion.js?v=5", sw)
-        self.assertIn("/static/avatar3d.js?v=27", sw)
-        self.assertIn("/static/styles.css?v=40", sw)
+        self.assertIn("var VERSION = 'mateo-v59';", sw)
+        self.assertIn("/static/app.js?v=60", sw)
+        self.assertIn("/static/avatar3d_companion.js?v=6", sw)
+        self.assertIn("/static/avatar3d.js?v=28", sw)
+        self.assertIn("/static/styles.css?v=41", sw)
 
     def test_ui_controls_and_duo_audio_client_contracts(self):
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
@@ -757,8 +757,7 @@ class ClientAndOrchestratorContractTests(unittest.TestCase):
                     "speaker_role = \"companion\" if speaker_avatar != active_avatar else \"primary\"",
                     "\"speaker\": speaker_role", "\"speaker_avatar\": speaker_avatar",
                     "avatar=target_avatar", "avatar=getattr(self, \"response_avatar_id\", \"\") or None",
-                    "self.response_avatar_id = str(cfg.get(\"active_avatar\") or \"mateo\")",
-                    "def _wake_words_for_session", "def _wake_target_for_word",
+                    "def _start_proactive_text", "def _wake_words_for_session", "def _wake_target_for_word",
                     "target_avatar = self._wake_target_for_word(full_cfg, word)"):
             self.assertIn(tok, orch)
         for tok in ("await session.maybe_duo_chat()", "await conn.session.maybe_duo_chat()",
