@@ -18,11 +18,13 @@
     this.companionToken = 0;
     this.compAction = null;
     this.duo = { active: false, placement: 'parallel', gaze: true, pairId: '', scene: '' };
-    this._duoA = { x: 0, yaw: 0 };
-    this._duoB = { x: 0, yaw: 0 };
+    this._duoA = { x: 0, z: 0, yaw: 0 };
+    this._duoB = { x: 0, z: 0, yaw: 0 };
     this._duoInit = false;
     this.compLoading = false;
     this._compWant = '';
+    this._duoGesture = null;
+    this.companionEmotion = '';
   };
   A.prototype._clientClock = function () {
     return this.options && this.options.clock ? this.options.clock() : (typeof performance !== 'undefined' ? performance.now() / 1000 : Date.now() / 1000);
@@ -120,8 +122,8 @@
     this._compWant = '';
     this.duo.active = false;
     this._duoInit = false;
-    this._duoA = { x: 0, yaw: 0 };
-    this._duoB = { x: 0, yaw: 0 };
+    this._duoA = { x: 0, z: 0, yaw: 0 };
+    this._duoB = { x: 0, z: 0, yaw: 0 };
   };
   A.prototype._loadCompanionModel = function (avatar, outfit) {
     var self = this, token = ++this.companionToken;
@@ -173,7 +175,7 @@
       mixer: null, action: null, prevAction: null, currentClip: '', _playingPose: '',
       _legFold: null, _lastBounds: null, _blinkT: 0, _blinkNext: 2.2 + Math.random() * 2.4,
       _blinkAmt: 0, _doubleBlink: false, _lastT: 0, _groundVec: null, _tmpA: null, _tmpB: null,
-      missingClip: ''
+      missingClip: '', segments: [], gesture: null, emotionId: '', speaking: false
     };
     comp.root.traverse(function (o) {
       if (o.isMesh) {
@@ -247,8 +249,8 @@
     this.companion = comp;
     this.compLoading = false;
     this._duoInit = false;
-    this._duoA = { x: 0, yaw: 0 };
-    this._duoB = { x: 0, yaw: 0 };
+    this._duoA = { x: 0, z: 0, yaw: 0 };
+    this._duoB = { x: 0, z: 0, yaw: 0 };
     this.duo.active = true;
     this._playCompanion(this._idleCompanionClip(), 0, true);
   };
@@ -284,7 +286,7 @@
   };
   A.prototype.setCompanionAction = function (desc) {
     var now = this._clientClock();
-    if (!desc || !desc.clip) { this.compAction = null; this.duo.pairId = ''; return; }
+    if (!desc || !desc.clip) { this.compAction = null; this.duo.pairId = ''; this.duo.tuning = null; return; }
     var dur = Math.max(0.1, Number(desc.duration) || 8);
     this.compAction = {
       clip: String(desc.clip), activityId: desc.activityId || '', name: desc.name || '',
@@ -292,19 +294,73 @@
       startedAt: now, holdUntil: now + dur,
       placement: desc.placement || 'parallel', gaze: desc.gaze !== false,
       pairId: desc.pairId || '', scene: desc.scene || '',
-      emotion: desc.emotion || ''
+      emotion: desc.emotion || '', tuning: desc.tuning || null,
+      startAt: now + Math.max(0, Number((desc.tuning && desc.tuning.timing && desc.tuning.timing.b_delay_s) || 0))
     };
     this.duo.placement = this.compAction.placement;
     this.duo.gaze = this.compAction.gaze;
     this.duo.pairId = this.compAction.pairId;
+    this.duo.tuning = this.compAction.tuning;
     if (this.companion) this.duo.active = true;
+  };
+  A.prototype.companionTimeline = function (timeline, startAt, dur) {
+    var comp = this.companion;
+    if (!comp || !timeline) return;
+    if (!comp.segments) comp.segments = [];
+    comp.segments.push({ timeline: timeline, start: startAt, duration: Math.max(0.05, Number(dur) || 1) });
+    if (comp.segments.length > 32) comp.segments.shift();
+    comp.speaking = true;
+  };
+  A.prototype.clearCompanionSpeech = function () {
+    var comp = this.companion;
+    if (!comp) return;
+    comp.segments = []; comp.speaking = false;
+  };
+  A.prototype.playDuoGesture = function (actor, type, duration) {
+    var now = this._clientClock();
+    var rec = { type: String(type || 'nod'), start: now, until: now + Math.max(0.3, Number(duration) || 1.5) };
+    if (actor === 'companion') {
+      if (this.companion) this.companion.gesture = rec;
+    } else {
+      this._duoGesture = rec;
+    }
+  };
+  A.prototype.setCompanionEmotion = function (id) {
+    this.companionEmotion = String(id || '');
+    if (this.companion) this.companion.emotionId = this.companionEmotion;
+  };
+  A.prototype._duoGestureOffset = function (forCompanion) {
+    var rec = forCompanion ? (this.companion && this.companion.gesture) : this._duoGesture;
+    if (!rec) return null;
+    var now = this._clientClock();
+    if (now >= rec.until) {
+      if (forCompanion) { if (this.companion) this.companion.gesture = null; }
+      else this._duoGesture = null;
+      return null;
+    }
+    var dur = Math.max(0.3, rec.until - rec.start);
+    var t = Math.max(0, now - rec.start);
+    var env = Math.sin(Math.PI * Math.max(0, Math.min(1, t / dur)));
+    var out = { headYaw: 0, headPitch: 0, headRoll: 0 };
+    var typ = rec.type;
+    if (typ === 'nod') out.headPitch = Math.sin(t * Math.PI * 4.0) * 0.13 * env;
+    else if (typ === 'shake') out.headYaw = Math.sin(t * Math.PI * 5.0) * 0.16 * env;
+    else if (typ === 'laugh') { out.headPitch = Math.sin(t * Math.PI * 7.0) * 0.055 * env - 0.03 * env; out.headRoll = Math.sin(t * Math.PI * 3.5) * 0.05 * env; }
+    else if (typ === 'tilt') { out.headRoll = 0.13 * env; out.headPitch = -0.025 * env; }
+    else if (typ === 'lean') { out.headPitch = 0.075 * env; out.headYaw = 0.03 * env; }
+    else if (typ === 'smile') { out.headPitch = -0.035 * env; out.headRoll = 0.03 * env; }
+    return out;
   };
   A.prototype.playPair = function (pair, opts) {
     if (!pair || !pair.roles) return false;
     opts = opts || {};
     var now = this._clientClock();
     var ra = pair.roles.a || {}, rb = pair.roles.b || {};
-    if (opts.swap) { var tmp = ra; ra = rb; rb = tmp; }
+    var tuning = pair.tuning || null;
+    if (opts.swap) {
+      var tmp = ra; ra = rb; rb = tmp;
+      if (tuning && tuning.a && tuning.b) tuning = Object.assign({}, tuning, { a: tuning.b, b: tuning.a });
+    }
     var dur = opts.duration ? Number(opts.duration) : (opts.holdMs ? opts.holdMs / 1000 : Math.max(2.0, Math.min(30, Math.max(Number(ra.duration) || 8, Number(rb.duration) || 8))));
     if (this.director && this.director.play) {
       this.director.play({
@@ -315,7 +371,8 @@
     this.setCompanionAction({
       clip: rb.clip || rb.activity, activityId: rb.activity || '', name: pair.name || '',
       role: rb.role || 'act', duration: dur, placement: pair.placement || 'parallel',
-      gaze: pair.gaze !== false, pairId: pair.id, scene: pair.scene || '', emotion: opts.emotion || ''
+      gaze: pair.gaze !== false, pairId: pair.id, scene: pair.scene || '', emotion: opts.emotion || '',
+      tuning: tuning
     });
     return true;
   };
@@ -369,8 +426,8 @@
     }
     return true;
   };
-  A.prototype._duoOffsets = function (placement, scene, poseA, poseB, gaze) {
-    var xA, xB, yawA, yawB;
+  A.prototype._duoOffsets = function (placement, scene, poseA, poseB, gaze, tuning) {
+    var xA, zA = 0, xB, zB = 0, yawA, yawB;
     var lieA = poseA === 'sofa_lie', lieB = poseB === 'sofa_lie';
     if (placement === 'sofa_pair') {
       xA = -0.55; xB = 0.55; yawA = 0.24; yawB = -0.24;
@@ -400,8 +457,34 @@
     } else {
       xA = -0.55; xB = 0.55; yawA = 0.24; yawB = -0.24;
     }
+    // v56: per-pair tuning from the catalog (position, depth, orientation, minimum distance).
+    var minSep = 0;
+    if (tuning && typeof tuning === 'object') {
+      var ta = tuning.a || null, tb = tuning.b || null;
+      if (ta) {
+        if (isFinite(Number(ta.x))) xA = clamp(Number(ta.x), -1.15, 1.15);
+        if (isFinite(Number(ta.z))) zA = clamp(Number(ta.z), -0.35, 0.35);
+        if (isFinite(Number(ta.yaw))) yawA = clamp(Number(ta.yaw), -1.0, 1.0);
+      }
+      if (tb) {
+        if (isFinite(Number(tb.x))) xB = clamp(Number(tb.x), -1.15, 1.15);
+        if (isFinite(Number(tb.z))) zB = clamp(Number(tb.z), -0.35, 0.35);
+        if (isFinite(Number(tb.yaw))) yawB = clamp(Number(tb.yaw), -1.0, 1.0);
+      }
+      if (isFinite(Number(tuning.min_sep))) minSep = Math.max(0.6, Number(tuning.min_sep));
+    }
+    if (minSep > 0) {
+      var ddx = xB - xA, ddz = zB - zA;
+      var sep = Math.sqrt(ddx * ddx + ddz * ddz);
+      if (sep > 1e-4 && sep < minSep) {
+        var push = (minSep - sep) * 0.5;
+        ddx /= sep; ddz /= sep;
+        xA -= ddx * push; zA -= ddz * push;
+        xB += ddx * push; zB += ddz * push;
+      }
+    }
     if (gaze === false) { yawA = 0; yawB = 0; }
-    return { a: { x: xA, yaw: yawA }, b: { x: xB, yaw: yawB } };
+    return { a: { x: xA, z: zA, yaw: yawA }, b: { x: xB, z: zB, yaw: yawB } };
   };
   A.prototype._applyCompanionLegFold = function (comp, angle, sign) {
     var T = root.THREE, bones = comp.bones;
@@ -586,6 +669,7 @@
       focusZ = frontZ;
     }
     comp.root.position.x += this._duoB.x;
+    comp.root.position.z += this._duoB.z || 0;
     comp.root.rotation.y += this._duoB.yaw;
     comp.root.updateMatrixWorld(true);
     if (body.skeleton.update) body.skeleton.update();
@@ -634,20 +718,39 @@
     var pitchOut = clamp(-Math.atan2(dy, Math.max(0.2, horiz)), -0.22, 0.22) * 0.72;
     return { yaw: yawOut, pitch: pitchOut };
   };
-  A.prototype._applyCompanionFace = function (comp, now, dt) {
+  A.prototype._applyCompanionFace = function (comp, now, dt, mouth) {
     var T = root.THREE, b = comp.bones, r = comp.rest;
     if (!b || !r) return;
     var t = now || 0;
     var gaze = this._partnerGaze(true);
+    var gest = this._duoGestureOffset(true);
+    var mouthArr = mouth || [0, 0, 0];
+    var openAmt = Math.max(0, Math.min(1, (mouthArr[0] || 0) / 10));
+    var talking = !!(mouthArr && (Math.abs(mouthArr[0] || 0) > 0.02 || Math.abs(mouthArr[1] || 0) > 0.02 || Math.abs(mouthArr[2] || 0) > 0.02));
     var role = this.compAction && this.compAction.role;
-    var talking = role === 'talk';
-    var mouthOpen = 0;
+    var procedural = !talking && role === 'talk' && !(comp.segments && comp.segments.length);
+    if (procedural) {
+      talking = true;
+      openAmt = 0.28 + 0.22 * Math.abs(Math.sin(t * 7.1) * Math.sin(t * 2.3 + 0.7));
+    }
+    var w = (mouthArr && mouthArr[1]) || 0, rd = (mouthArr && mouthArr[2]) || 0;
     if (talking) {
-      mouthOpen = 0.10 + 0.16 * Math.abs(Math.sin(t * 7.1) * Math.sin(t * 2.3 + 0.7));
       if (b['b__Jaw__'] && r['b__Jaw__']) {
         var hinge = this._restAxisInParentFor(comp, 'b__Jaw__', new T.Vector3(1, 0, 0));
-        b['b__Jaw__'].quaternion.premultiply(new T.Quaternion().setFromAxisAngle(hinge, -mouthOpen * 0.55));
+        b['b__Jaw__'].quaternion.premultiply(new T.Quaternion().setFromAxisAngle(hinge, -openAmt * 0.25));
       }
+      ['b__L_Mouth__', 'b__R_Mouth__'].forEach(function (n, i) {
+        if (b[n] && r[n]) {
+          var sign = i === 0 ? 1 : -1;
+          b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), sign * (w * 0.11 - rd * 0.075)));
+        }
+      }, this);
+      ['b__L_UpLip__', 'b__R_UpLip__'].forEach(function (n) {
+        if (b[n] && r[n]) b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), openAmt * (0.035 + rd * 0.03)));
+      }, this);
+      ['b__L_LoLip__', 'b__R_LoLip__'].forEach(function (n) {
+        if (b[n] && r[n]) b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), -openAmt * (0.03 + w * 0.025)));
+      }, this);
     }
     var gx = Math.sin(t * 0.31 + 0.5) * 0.035 + (gaze ? gaze.yaw * 0.45 : 0);
     var gy = Math.sin(t * 0.23 + 1.1) * 0.02 + (gaze ? gaze.pitch * 0.45 : 0);
@@ -659,7 +762,11 @@
         b[n].quaternion.premultiply(dq);
       }
     }, this);
-    var browAmt = 0.035 + mouthOpen * 0.08;
+    var emo = comp.emotionId || '';
+    var browAmt = 0.035 + openAmt * 0.08;
+    if (emo === 'happy' || emo === 'flirty' || emo === 'playful') browAmt += 0.025;
+    if (emo === 'annoyed' || emo === 'tired' || emo === 'bored') browAmt += 0.02;
+    if (emo === 'shy') browAmt -= 0.01;
     ['b__L_InBrow__', 'b__L_MidBrow__', 'b__L_OutBrow__', 'b__R_InBrow__', 'b__R_MidBrow__', 'b__R_OutBrow__'].forEach(function (n) {
       if (b[n] && r[n]) b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), -browAmt));
     });
@@ -674,6 +781,7 @@
     var blink = bp < 1 ? Math.sin(Math.PI * Math.min(1, bp)) : 0;
     if (comp._doubleBlink && bp >= 1.05 && bp < 1.75) blink = Math.sin(Math.PI * Math.min(1, (bp - 1.05) / 0.7));
     var bl = clamp(blink, 0, 1);
+    if (emo === 'tired') bl = Math.max(bl, 0.18);
     ['b__L_UpLid__', 'b__R_UpLid__'].forEach(function (n) {
       if (b[n] && r[n]) b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), bl * 0.38));
     });
@@ -684,6 +792,11 @@
     var headPitch = Math.sin(t * 0.21 + 0.3) * 0.02 + (gaze ? gaze.pitch : 0) + (talking ? 0.012 : 0);
     if (role === 'listen') headPitch += Math.sin(t * 1.7) * 0.012;
     var headRoll = Math.sin(t * 0.15 + 1.7) * 0.02;
+    if (emo === 'shy') { headPitch += 0.07; headYaw *= 0.6; }
+    else if (emo === 'tired' || emo === 'bored') { headPitch += 0.045; headRoll += 0.035; }
+    else if (emo === 'flirty') { headRoll += 0.055; headPitch -= 0.015; }
+    else if (emo === 'annoyed') { headPitch += 0.02; headYaw *= 1.15; }
+    if (gest) { headYaw += gest.headYaw; headPitch += gest.headPitch; headRoll += gest.headRoll; }
     var hq = new T.Quaternion().setFromEuler(new T.Euler(headPitch, headYaw, headRoll, 'YXZ'));
     if (b['b__Head__'] && r['b__Head__']) b['b__Head__'].quaternion.premultiply(this._restGlobalDeltaInParentFor(comp, 'b__Head__', hq));
     if (b['b__Neck__'] && r['b__Neck__']) {
@@ -701,26 +814,29 @@
     comp.root.visible = true;
     var clip = this._idleCompanionClip();
     if (this.compAction && this.compAction.clip && now < this.compAction.holdUntil) {
-      if (comp.clipMap && comp.clipMap[this.compAction.clip]) clip = this.compAction.clip;
+      if (comp.clipMap && comp.clipMap[this.compAction.clip] && now >= (this.compAction.startAt || 0)) clip = this.compAction.clip;
     } else if (this.compAction && now >= this.compAction.holdUntil) {
-      this.compAction = null; this.duo.pairId = '';
+      this.compAction = null; this.duo.pairId = ''; this.duo.tuning = null;
     }
     var poseA = this._poseTypeFor(this.currentClip);
     var poseB = this._poseTypeFor(clip);
-    var off = this._duoOffsets(this.duo.placement, this.sceneName, poseA, poseB, this.duo.gaze);
+    var off = this._duoOffsets(this.duo.placement, this.sceneName, poseA, poseB, this.duo.gaze, this.duo.tuning);
     if (!this._duoInit) {
-      this._duoA.x = off.a.x; this._duoA.yaw = off.a.yaw;
-      this._duoB.x = off.b.x; this._duoB.yaw = off.b.yaw;
+      this._duoA.x = off.a.x; this._duoA.z = off.a.z; this._duoA.yaw = off.a.yaw;
+      this._duoB.x = off.b.x; this._duoB.z = off.b.z; this._duoB.yaw = off.b.yaw;
       this._duoInit = true;
     } else {
       var k = 1 - Math.exp(-Math.max(0.001, dt || 0.016) * 3.6);
       this._duoA.x += (off.a.x - this._duoA.x) * k;
+      this._duoA.z += (off.a.z - this._duoA.z) * k;
       this._duoA.yaw += (off.a.yaw - this._duoA.yaw) * k;
       this._duoB.x += (off.b.x - this._duoB.x) * k;
+      this._duoB.z += (off.b.z - this._duoB.z) * k;
       this._duoB.yaw += (off.b.yaw - this._duoB.yaw) * k;
     }
     if (this.root) {
       this.root.position.x += this._duoA.x;
+      this.root.position.z += this._duoA.z;
       if (!poseA) this.root.rotation.y = this._duoA.yaw;
       else this.root.rotation.y += this._duoA.yaw;
       this.root.updateMatrixWorld(true);
@@ -729,7 +845,13 @@
     this._playCompanion(clip, now, false);
     this._resetCompanionFace(comp);
     if (comp.mixer) comp.mixer.update(dt || 0.016);
-    this._applyCompanionFace(comp, now, dt);
+    if (comp.segments && comp.segments.length) {
+      comp.segments = comp.segments.filter(function (s) { return s.start + s.duration > now - 0.25; });
+      if (!comp.segments.length) comp.speaking = false;
+    }
+    var compMouth = (comp.segments && comp.segments.length && root.JannikMouthAt)
+      ? root.JannikMouthAt(comp.segments, now) : [0, 0, 0];
+    this._applyCompanionFace(comp, now, dt, compMouth);
     this._groundCompanionPose(comp, clip);
     this._duoCamera();
   };
@@ -793,7 +915,8 @@
       active: !!(this.duo && this.duo.active && b.visible), primary: a, companion: b,
       separation: Math.sqrt(dx * dx + dz * dz),
       headDistance: Math.sqrt(headDx * headDx + headDy * headDy + headDz * headDz),
-      pairId: this.duo ? this.duo.pairId : '', placement: this.duo ? this.duo.placement : ''
+      pairId: this.duo ? this.duo.pairId : '', placement: this.duo ? this.duo.placement : '',
+      tuning: this.duo ? (this.duo.tuning || null) : null
     };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -28,6 +28,70 @@ def build():
         a = by_id[aid]
         return a.get("clip") or aid
 
+    def tuning_for(pid, scene, kind, placement, aid_a, aid_b, name):
+        """Per-pair placement/contact/timing tuning (v56) consumed by the client duo offsets."""
+        a = {"x": -0.55, "z": 0.0, "yaw": 0.24}
+        b = {"x": 0.55, "z": 0.0, "yaw": -0.24}
+        contact = "none"
+        min_sep = 0.92
+        b_delay = 0.0
+        if placement == "sofa_pair":
+            a = {"x": -0.55, "z": 0.0, "yaw": 0.24}; b = {"x": 0.55, "z": 0.0, "yaw": -0.24}
+            if kind == "couple":
+                a = {"x": -0.47, "z": 0.0, "yaw": 0.31}; b = {"x": 0.47, "z": 0.0, "yaw": -0.31}
+                min_sep = 0.86
+                if "forehead_kiss" in aid_a or "forehead_kiss" in aid_b:
+                    a = {"x": -0.41, "z": 0.035, "yaw": 0.35}; b = {"x": 0.41, "z": 0.035, "yaw": -0.35}
+                    contact = "embrace"; min_sep = 0.76; b_delay = 0.28
+                elif "confessing" in aid_a or "confessing" in aid_b:
+                    contact = "close"; min_sep = 0.82; b_delay = 0.18
+                elif "rejection" in aid_a or "rejection" in aid_b:
+                    a = {"x": -0.53, "z": 0.0, "yaw": 0.27}; b = {"x": 0.53, "z": 0.0, "yaw": -0.27}
+                    min_sep = 0.98
+                elif "unwanted_hug" in aid_a or "unwanted_hug" in aid_b:
+                    a = {"x": -0.50, "z": 0.0, "yaw": 0.29}; b = {"x": 0.50, "z": 0.0, "yaw": -0.29}
+                    min_sep = 0.92
+        elif placement == "face_pair":
+            a = {"x": -0.50, "z": 0.0, "yaw": 0.78}; b = {"x": 0.50, "z": 0.0, "yaw": -0.78}
+            contact = "greeting"; min_sep = 0.88; b_delay = 0.22
+            if "flirtgruss" in aid_a or "flirtgruss" in aid_b:
+                a = {"x": -0.44, "z": 0.02, "yaw": 0.74}; b = {"x": 0.44, "z": 0.02, "yaw": -0.74}
+                min_sep = 0.80; contact = "flirt"
+        elif placement == "floor_pair":
+            a = {"x": -0.58, "z": 0.0, "yaw": 0.30}; b = {"x": 0.58, "z": 0.0, "yaw": -0.30}
+            min_sep = 1.00
+        elif placement == "bed_pair":
+            a = {"x": -0.48, "z": 0.0, "yaw": 0.0}; b = {"x": 0.48, "z": 0.0, "yaw": 0.0}
+            contact = "bed"; min_sep = 0.86; b_delay = 0.0
+        elif placement == "dance_pair":
+            a = {"x": -0.62, "z": 0.0, "yaw": 0.06}; b = {"x": 0.62, "z": 0.0, "yaw": -0.06}
+            min_sep = 1.08
+        elif placement == "fitness_pair":
+            a = {"x": -0.58, "z": 0.0, "yaw": 0.06}; b = {"x": 0.58, "z": 0.0, "yaw": -0.06}
+            min_sep = 1.02
+        elif placement == "studio_pair":
+            a = {"x": -0.58, "z": 0.0, "yaw": 0.08}; b = {"x": 0.58, "z": 0.0, "yaw": -0.08}
+            min_sep = 1.02
+        elif placement == "standing_pair":
+            a = {"x": -0.55, "z": 0.0, "yaw": 0.24}; b = {"x": 0.55, "z": 0.0, "yaw": -0.24}
+            if "nahgespraech" in aid_a or "nahgespraech" in aid_b or "paargespraech" in aid_a or "paargespraech" in aid_b:
+                a = {"x": -0.48, "z": 0.0, "yaw": 0.28}; b = {"x": 0.48, "z": 0.0, "yaw": -0.28}
+                contact = "close"; min_sep = 0.86
+            else:
+                min_sep = 0.92
+        else:  # parallel: independent activities, keep scene-appropriate spacing
+            if scene == "bedroom":
+                a = {"x": -0.48, "z": 0.0, "yaw": 0.0}; b = {"x": 0.48, "z": 0.0, "yaw": 0.0}
+                min_sep = 0.86
+            elif scene == "sofa":
+                a = {"x": -0.55, "z": 0.0, "yaw": 0.24}; b = {"x": 0.55, "z": 0.0, "yaw": -0.24}
+                min_sep = 0.92
+            else:
+                a = {"x": -0.55, "z": 0.0, "yaw": 0.24}; b = {"x": 0.55, "z": 0.0, "yaw": -0.24}
+                min_sep = 0.92
+        return {"a": a, "b": b, "contact": contact, "min_sep": min_sep, "lead": "a",
+                "timing": {"a_delay_s": 0.0, "b_delay_s": round(b_delay, 2)}}
+
     def add(pid, name, scene, kind, placement, aid_a, aid_b, *, private=False, sync="start",
             gaze=True, outfits=None, extra=None):
         if pid in seen:
@@ -57,6 +121,7 @@ def build():
             "outfits": outfits or (["basis", "nude"] if private else ["alltag", "sport"]),
             "private": bool(private),
             "roles": {"a": role(a), "b": role(b)},
+            "tuning": tuning_for(pid, scene, kind, placement, aid_a, aid_b, name),
         }
         if extra:
             entry.update(extra)
@@ -229,7 +294,7 @@ def build():
             if p["id"] not in index[aid]:
                 index[aid].append(p["id"])
     out = {
-        "version": "v55",
+        "version": "v56",
         "count": len(pairs),
         "pairs": pairs,
         "activity_index": index,

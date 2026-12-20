@@ -1379,6 +1379,8 @@
     var headPitch = -py * 0.075 + Math.sin(t * 0.24) * 0.012 + openAmt * 0.01;
     if (partnerGaze) { headYaw += partnerGaze.yaw; headPitch += partnerGaze.pitch; }
     var headRoll = Math.sin(t * 0.17) * 0.015;
+    var duoGest = this._duoGestureOffset ? this._duoGestureOffset(false) : null;
+    if (duoGest) { headYaw += duoGest.headYaw; headPitch += duoGest.headPitch; headRoll += duoGest.headRoll; gx += duoGest.headYaw * 0.35; gy += duoGest.headPitch * 0.35; }
     if (this.living) {
       var lphase = (this.livingOpts && this.livingOpts.phase) || 'leisure';
       var energy = Math.max(0.2, Math.min(1, Number(this.livingOpts && this.livingOpts.energy) || 0.6));

@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from . import config, db, emotions, groq_cloud, jannik, living as living_mod, memory, security, spanish, tools as assistant_tools, tts, video, wake
+from . import config, db, duo, emotions, groq_cloud, jannik, living as living_mod, memory, security, spanish, tools as assistant_tools, tts, video, wake
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -336,7 +336,7 @@ def clean_for_llm(text: str) -> str:
 
 
 def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True, memory_query: str = "",
-                               emotion_settings: dict | None = None) -> str:
+                               emotion_settings: dict | None = None, avatar: str | None = None) -> str:
     """Build the static system message.
 
     Local CPU models use a compact byte-stable persona prompt (prefix-cache friendly, ~1.6k chars).
@@ -345,7 +345,7 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True,
     """
     cfg = cfg or config.load_config()
     p = cfg["personality"]
-    persona = config.active_persona(cfg)
+    persona = config.persona_for(cfg, avatar) if avatar else config.active_persona(cfg)
     name = str(persona.get("name") or p.get("name") or "Mateo")
     origin = str(p.get("origin") or "Spanien")
     rich = use_rich_prompt(cfg)
@@ -362,7 +362,9 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True,
         flirt_line = "Flirtintensität mittel: charmant, warm, leicht neckisch und aufmerksam, mit einzelnen frechen Komplimenten."
     else:
         flirt_line = "Flirtintensität niedrig: herzlich, freundschaftlich und bodenständig, Komplimente sparsam und dezent."
-    avatar_key = str(cfg.get("active_avatar") or "mateo")
+    avatar_key = str(avatar or cfg.get("active_avatar") or "mateo")
+    if avatar_key == "jannik":
+        avatar_key = "jannik_schumann"
     ap = (cfg.get("avatar_personas") or {}).get(avatar_key) or {}
     avatar_parts = []
     if ap:
@@ -757,6 +759,16 @@ class Session:
         self.living = living_mod.LivingController(getattr(conn, "device_id", ""))
         self._living_ha_at = 0.0
         self._living_last_seq = 0
+        self._duo_task: asyncio.Task | None = None
+        self._duo_token = 0
+        self._duo_last_at = 0.0
+        self._duo_resume_at = 0.0
+        self._duo_interval = 0.0
+        self._duo_runtime: dict = {}
+        self._duo_log: list[dict] = []
+        self._duo_active_conv = ""
+        self.turn_avatar_id = ""
+        self.response_avatar_id = ""
         try:
             self.wake_stream = wake.WakeStream()
         except Exception as exc:
@@ -766,6 +778,62 @@ class Session:
         pid = db.set_active_profile(self.conn.profile)
         db.set_active_avatar(str(config.load_config().get("active_avatar") or ""))
         return pid
+
+    def cancel_duo(self, reason: str = "") -> None:
+        had = self._duo_task is not None and not self._duo_task.done()
+        active_conv = self._duo_active_conv
+        duo.cancel_duo(self, reason)
+        self._duo_resume_at = max(self._duo_resume_at, time.time() + (8.0 if reason == "activity" else 22.0))
+        if had or active_conv:
+            with contextlib.suppress(Exception):
+                asyncio.create_task(self.send({"type": "duo_cancel", "reason": reason, "conv_id": active_conv}))
+
+    async def maybe_duo_chat(self, now: float | None = None) -> bool:
+        if self.private_mode or self.state != "idle":
+            return False
+        cfg = config.load_config()
+        started = await duo.maybe_start_conversation(self, cfg, now)
+        if started:
+            await self.manager.broadcast_admins({"type": "duo_started", "device_id": self.conn.device_id,
+                                                 "avatar": self.living.avatar, "companion": living_mod.living_config(cfg).get("companion") or ""})
+        return started
+
+    async def send_duo_state(self) -> None:
+        with contextlib.suppress(Exception):
+            await self.send(duo.duo_state_payload(self, config.load_config()))
+
+
+    def _wake_words_for_session(self, cfg: dict) -> list[str]:
+        words = list(config.persona_wake_words(cfg))
+        try:
+            lc = living_mod.living_config(cfg)
+            comp = lc.get("companion") or ""
+            active = str(cfg.get("active_avatar") or "mateo")
+            if comp and comp != active:
+                for w in config.persona_wake_words(cfg, comp):
+                    if w.casefold() not in {x.casefold() for x in words}:
+                        words.append(w)
+        except Exception:
+            pass
+        return words
+
+    def _wake_target_for_word(self, cfg: dict, word: str) -> str:
+        active = str(cfg.get("active_avatar") or "mateo")
+        try:
+            lc = living_mod.living_config(cfg)
+            comp = lc.get("companion") or ""
+            if not comp or comp == active:
+                return active
+            primary_words = {w.casefold() for w in config.persona_wake_words(cfg)}
+            comp_words = {w.casefold() for w in config.persona_wake_words(cfg, comp)}
+            wl = str(word or "").casefold()
+            if wl in comp_words and wl not in primary_words:
+                return comp
+            if any(wl == cw or (cw and cw in wl) for cw in comp_words) and not any(wl == pw or (pw and pw in wl) for pw in primary_words):
+                return comp
+        except Exception:
+            pass
+        return active
 
     def _load_emotion_settings(self, cfg: dict | None = None) -> dict:
         cfg = cfg or config.load_config()
@@ -811,11 +879,13 @@ class Session:
     async def set_private(self, enabled: bool) -> None:
         self.private_mode = bool(enabled)
         if self.private_mode:
+            self.cancel_duo("private")
             self.private_history = []
             self.living.ha_context = {"enabled": False, "connected": False, "presence": "unknown",
                                       "dark": None, "light_on": None, "summary": "Privatmodus"}
         await self.send({"type": "private", "enabled": self.private_mode})
         await self.send({"type": "living_state", **self.living.snapshot()})
+        await self.send_duo_state()
         await self.manager.broadcast_admins({"type": "device_private", "device_id": self.conn.device_id, "name": self.conn.name, "private": self.private_mode})
 
     # ------------------------------------------------------------------ messaging helpers
@@ -836,7 +906,7 @@ class Session:
         self._use_profile()
         conv = db.active_conversation()
         wcfg = dict(cfg.get("wake") or {})
-        wcfg["words"] = config.persona_wake_words(cfg)
+        wcfg["words"] = self._wake_words_for_session(cfg)
         profs = db.list_profiles()
         pname = next((p["name"] for p in profs if p["id"] == self.conn.profile), self.conn.profile.capitalize())
         return {
@@ -868,11 +938,14 @@ class Session:
             "recent": [{"role": m["role"], "content": m["content"], "ts": m["created_at"]} for m in db.get_messages(conv["id"], limit=24, ascending=True)],
             "client_defaults": cfg.get("client_defaults", {}),
             "living": {**self.living.snapshot(), "config": living_mod.living_public_state(cfg)},
+            "duo": duo.public_state(cfg, persist=not self.private_mode, runtime=self._duo_runtime),
+            "duo_log": self._duo_log[-8:],
             "smart": groq_cloud.groq_cloud.brief_status(cfg),
         }
 
     # ------------------------------------------------------------------ control
     async def interrupt(self, reason: str = "user") -> bool:
+        self.cancel_duo("interrupt")
         active = self.task is not None and not self.task.done()
         if active:
             self.turn_id += 1
@@ -904,7 +977,7 @@ class Session:
             return
         full_cfg = config.load_config()
         cfg = dict(full_cfg.get("wake") or {})
-        cfg["words"] = config.persona_wake_words(full_cfg)
+        cfg["words"] = self._wake_words_for_session(full_cfg)
         if not cfg.get("enabled", True) or time.time() < self.wake_cooldown_until:
             return
         try:
@@ -953,6 +1026,10 @@ class Session:
                 full_cfg = config.load_config()
                 cfg = dict(full_cfg.get("wake") or {})
                 words = config.persona_wake_words(full_cfg)
+                try:
+                    words = self._wake_words_for_session(full_cfg)
+                except Exception:
+                    pass
                 cfg["words"] = words
                 ctx = self.client_context or {}
                 if (not ctx.get("hands_free") or not ctx.get("wake_auto") or not ctx.get("mic_enabled")
@@ -1000,7 +1077,8 @@ class Session:
                         await self.manager.broadcast_admins({"type": "wake_profile_switch", "device_id": self.conn.device_id, "profile": matched, "score": check.get("score")})
                 except Exception as exc:
                     log.debug("wake profile switch failed: %s", exc)
-                await self._trigger_wake(word, heard=text, command_text=command_text)
+                target_avatar = self._wake_target_for_word(full_cfg, word)
+                await self._trigger_wake(word, heard=text, command_text=command_text, target_avatar=target_avatar)
                 return
         except asyncio.CancelledError:
             raise
@@ -1037,11 +1115,18 @@ class Session:
             db.log_event("client_diag", {"device_id": self.conn.device_id, "name": self.conn.name, "event": ev, "data": payload})
             await self.manager.broadcast_admins({"type": "client_diag", "device_id": self.conn.device_id, "name": self.conn.name, "event": ev, "data": payload})
 
-    async def _trigger_wake(self, word: str, heard: str = "", simulated: bool = False, command_text: str = "") -> None:
+    async def _trigger_wake(self, word: str, heard: str = "", simulated: bool = False, command_text: str = "",
+                            target_avatar: str | None = None) -> None:
         self._use_profile()
         if not simulated and (self.state != "idle" or time.time() < self.wake_cooldown_until):
             return
+        self.cancel_duo("wake")
         cfg = config.load_config()
+        active_avatar = str(cfg.get("active_avatar") or "mateo")
+        target = str(target_avatar or active_avatar)
+        self.response_avatar_id = target
+        self.turn_avatar_id = target
+        persona = config.persona_for(cfg, target)
         if self.task is not None and not self.task.done():
             self.turn_id += 1
             self.task.cancel()
@@ -1052,7 +1137,7 @@ class Session:
         wake_lang = "es" if ("hola" in f"{word or ''} {heard or ''}".lower()
                              or getattr(self, "response_lang", "de") == "es") else "de"
         self.response_lang = wake_lang
-        greet, emo = wake.choose_greeting(cfg["personality"].get("name", "Mateo"), self.last_interaction, cfg,
+        greet, emo = wake.choose_greeting(persona.get("name", "Mateo"), self.last_interaction, cfg,
                                           language=wake_lang)
         self.emotion_settings = self._load_emotion_settings(cfg)
         self.current_emotion = emotions.event_emotion(self.emotion_settings, emo, cfg)
@@ -1061,7 +1146,10 @@ class Session:
         self.turn_dir = config.MEDIA_DIR / f"wake_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
         self.turn_dir.mkdir(parents=True, exist_ok=True)
         log.info("WAKE detected device=%s word=%s heard=%r command=%r tid=%s simulated=%s", self.conn.device_id, word, heard, command_text, tid, simulated)
-        await self.send({"type": "wake_detected", "word": word, "heard": heard, "turn_id": tid, "greeting_text": greet, "emotion": emotions.payload(self.current_emotion), "simulated": simulated, "command_text": command_text})
+        await self.send({"type": "wake_detected", "word": word, "heard": heard, "turn_id": tid, "greeting_text": greet,
+                         "emotion": emotions.payload(self.current_emotion), "simulated": simulated,
+                         "command_text": command_text, "speaker": "companion" if target != active_avatar else "primary",
+                         "speaker_avatar": target, "speaker_name": persona.get("name", target)})
         await self.manager.broadcast_admins({"type": "wake_detected", "device_id": self.conn.device_id, "name": self.conn.name, "word": word, "heard": heard, "greeting": greet, "emotion": self.current_emotion, "simulated": simulated, "command_text": command_text})
         self.task = asyncio.create_task(self._run_wake_turn(tid, greet))
 
@@ -1127,9 +1215,13 @@ class Session:
         if payload.get("avatar"):
             self.living.set_avatar(str(payload.get("avatar")))
         self.living.sync_from_config()
+        if any(k in payload for k in ("duo_chat", "duo_chat_frequency", "companion", "mode")):
+            self.cancel_duo("settings")
+            self._duo_interval = 0.0
         if not self.private_mode:
             await self.living.refresh_ha()
         await self.broadcast_living_state()
+        await self.send_duo_state()
         if self.living.mode == "living" and self.state == "idle":
             await self.maybe_living(force=bool(payload.get("mode") == "living" or payload.get("music")))
 
@@ -1165,6 +1257,7 @@ class Session:
         action = self.living.tick(t, busy=busy, private=self.private_mode, force=force)
         if not action:
             return False
+        self.cancel_duo("activity")
         if self.private_mode:
             action["ha"] = dict(self.living.ha_context)
         if not action.get("companion"):
@@ -1188,6 +1281,8 @@ class Session:
             return False
         if self.living.mode == "living" and not living_mod.living_config(cfg).get("chatter", True):
             return False
+        if self._duo_task is not None and not self._duo_task.done():
+            return False
         pc = cfg.get("proactive") or {}
         if not pc.get("enabled", True):
             return False
@@ -1207,6 +1302,7 @@ class Session:
             if self.state != "idle" or (self.task is not None and not self.task.done()):
                 return False
             self.last_proactive = time.time()
+            self.response_avatar_id = str(cfg.get("active_avatar") or "mateo")
             self.turn_id += 1
             tid = self.turn_id
             self.turn_dir = config.MEDIA_DIR / f"proactive_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
@@ -1225,13 +1321,20 @@ class Session:
         if is_wake and not proactive:
             self.living.note_interaction()
         cfg = config.load_config()
+        active_avatar = str(cfg.get("active_avatar") or "mateo")
+        target_avatar = str(getattr(self, "response_avatar_id", "") or active_avatar)
+        speaker_role = "companion" if target_avatar != active_avatar else "primary"
+        try:
+            speaker_name = str(config.persona_for(cfg, target_avatar).get("name") or target_avatar)
+        except Exception:
+            speaker_name = target_avatar
         state = {"chunks": 0, "total_duration": 0.0}
         try:
             extra_state = {"wake": True} if is_wake else ({"proactive": True} if proactive else {"notice": True})
             await self.set_state("speaking", turn_id=tid, **extra_state)
             self.last_interaction = time.time()
-            cached = tts.cached_greeting(greet, self.current_emotion)
-            if cached is None:
+            cached = tts.cached_greeting(greet, self.current_emotion) if target_avatar == active_avatar else None
+            if cached is None and target_avatar == active_avatar:
                 await tts.precompute_greeting(greet, self.current_emotion)
                 cached = tts.cached_greeting(greet, self.current_emotion)
             if cached is not None:
@@ -1242,6 +1345,7 @@ class Session:
                 wmode = self.conn.effective_mode()
                 payload = {
                     "type": "speak_chunk", "turn_id": tid, "index": 0, "text": cached["text"],
+                    "speaker": speaker_role, "speaker_avatar": target_avatar, "speaker_name": speaker_name,
                     "audio": signed["url"], "timeline": cached["timeline"], "video": None,
                     "mode": wmode, "duration": cached["duration"],
                     "sample_rate": cached["sampleRate"], "emotion": emotions.payload(self.current_emotion),
@@ -1295,6 +1399,7 @@ class Session:
 
     async def on_user_text(self, text: str, source: str = "text", image: str | None = None) -> None:
         self._use_profile()
+        self.cancel_duo("user")
         text = clean_for_llm(text)
         if not text and not image:
             log.warning("USER_TEXT empty ignored device=%s source=%s", self.conn.device_id, source)
@@ -1310,7 +1415,24 @@ class Session:
         self.living.note_interaction(self.last_interaction)
         cfg_now = config.load_config()
         self.emotion_settings = self._load_emotion_settings(cfg_now)
+        active_avatar = str(cfg_now.get("active_avatar") or "mateo")
+        lc_now = living_mod.living_config(cfg_now)
+        addressed, _cleaned = duo.detect_addressed_avatar(text, cfg_now, lc_now.get("companion") or "")
+        target_avatar = addressed or active_avatar
+        self.turn_avatar_id = target_avatar
+        self.response_avatar_id = target_avatar
+        self._addressed_avatar = addressed or ""
         if text:
+            duo.note_user_message(self, cfg_now, text, addressed_avatar=target_avatar, now=self.last_interaction)
+            self._duo_resume_at = max(self._duo_resume_at, time.time() + 22.0)
+            with contextlib.suppress(Exception):
+                asyncio.create_task(self.send_duo_state())
+        if target_avatar != active_avatar:
+            ms = duo.load_mood(target_avatar, cfg_now, persist=not self.private_mode, runtime=self._duo_runtime)
+            mood_id = str(ms.get("mood") or "happy")
+            if mood_id in emotions.EMOTIONS:
+                self.current_emotion = mood_id
+        elif text:
             self.current_emotion, _ = emotions.resolve_turn_emotion(text, self.current_emotion, self.emotion_settings, cfg=cfg_now)
         else:
             self.current_emotion = emotions.initial_emotion(self.emotion_settings, cfg_now) if not self.emotion_settings.get("enabled", True) else self.current_emotion
@@ -1341,11 +1463,28 @@ class Session:
         rich_prompt = use_rich_prompt(cfg)
         settings = self._load_emotion_settings(cfg)
         self.emotion_settings = settings
+        target_avatar = str(getattr(self, "response_avatar_id", "") or cfg.get("active_avatar") or "mateo")
+        active_avatar = str(cfg.get("active_avatar") or "mateo")
         system_text = build_static_system_prompt(cfg, use_memory=use_memory, memory_query=user_text if rich_prompt else "",
-                                                  emotion_settings=settings)
+                                                  emotion_settings=settings, avatar=target_avatar)
+        if target_avatar != active_avatar:
+            try:
+                tname = str(config.persona_for(cfg, target_avatar).get("name") or target_avatar)
+                system_text += f"\n\nDu bist {tname} und sprichst direkt mit dem Nutzer; bleibe in deiner eigenen Persönlichkeit."
+            except Exception:
+                pass
+        try:
+            if target_avatar != active_avatar:
+                ctx_addressed = f"Der Nutzer spricht {config.persona_for(cfg, target_avatar).get('name') or target_avatar} direkt an."
+            else:
+                ctx_addressed = ""
+        except Exception:
+            ctx_addressed = ""
 
         target_lang = _resolve_turn_language(self, user_text, lesson=lesson, cfg=cfg)
         ctx: list[str] = []
+        if ctx_addressed:
+            ctx.append(ctx_addressed)
         compact_ctx = bool(llm_cfg.get("context_compact", True)) and not external
         emo_enabled = bool(settings.get("enabled", True))
         if compact_ctx:
@@ -1358,7 +1497,7 @@ class Session:
                 ctx.append(f"Ton: {emo['label']}")
             if user_text and _TIME_QUERY_RE.search(user_text):
                 ctx.append(f"Heute: {_now_label()}")
-            av_key = str(cfg.get("active_avatar") or "mateo")
+            av_key = target_avatar
             if av_key != "mateo":
                 ap_c = (cfg.get("avatar_personas") or {}).get(av_key) or {}
                 bits_c = []
@@ -1528,7 +1667,7 @@ class Session:
         _rep_re = re.compile(r"\b([A-Za-zÄÖÜäöüß]+)(?:\s+\1\b){2,}", re.I)
         try:
             try:
-                streaming_tts = self.conn.effective_mode() == "client" and tts._qwen_enabled(config.load_config())
+                streaming_tts = self.conn.effective_mode() == "client" and ((getattr(self, "response_avatar_id", "") or config.load_config().get("active_avatar") or "mateo") == (config.load_config().get("active_avatar") or "mateo") and tts._qwen_enabled(config.load_config()))
             except Exception:
                 streaming_tts = False
             _first_delta = False
@@ -1664,7 +1803,8 @@ class Session:
                 # are split by language spans below.
                 force_lang = "es" if (getattr(self, "response_lang", "de") == "es"
                                       and not (lesson and lesson.get("item"))) else None
-                syn = await tts.synthesize(chunk, wav, emotion=self.current_emotion, force_language=force_lang)
+                syn = await tts.synthesize(chunk, wav, emotion=self.current_emotion, force_language=force_lang,
+                                           avatar=getattr(self, "response_avatar_id", "") or None)
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
@@ -1682,10 +1822,20 @@ class Session:
         if lesson and lesson.get("item"):
             it = lesson["item"]
             lesson_summary = {"mode": lesson.get("mode", "teach"), "item": {"id": it.get("id"), "spanish": it.get("spanish"), "german": it.get("german"), "example_es": it.get("example_es"), "example_de": it.get("example_de"), "topic": it.get("topic"), "level": it.get("level")}}
+        active_avatar = str(cfg.get("active_avatar") or "mateo")
+        speaker_avatar = str(getattr(self, "response_avatar_id", "") or active_avatar)
+        speaker_role = "companion" if speaker_avatar != active_avatar else "primary"
+        try:
+            speaker_name = str(config.persona_for(cfg, speaker_avatar).get("name") or speaker_avatar)
+        except Exception:
+            speaker_name = speaker_avatar
         payload = {
             "type": "speak_chunk",
             "turn_id": tid,
             "index": wire_idx,
+            "speaker": speaker_role,
+            "speaker_avatar": speaker_avatar,
+            "speaker_name": speaker_name,
             "text": syn["text"],
             "audio": signed_audio["url"],
             "timeline": syn["timeline"],
@@ -1780,8 +1930,11 @@ class Session:
                 rel_wav = part_wav.relative_to(config.MEDIA_DIR).as_posix()
                 signed = security.sign_media(rel_wav, ttl=7200)
                 wire_idx = int(state.get("chunks", idx))
+                _av = str(getattr(self, "response_avatar_id", "") or cfg.get("active_avatar") or "mateo")
+                _act = str(cfg.get("active_avatar") or "mateo")
                 payload = {
                     "type": "speak_chunk", "turn_id": tid, "index": wire_idx,
+                    "speaker": "companion" if _av != _act else "primary", "speaker_avatar": _av,
                     "text": chunk if part_no == 0 else "",
                     "audio": signed["url"], "timeline": part["timeline"], "video": None,
                     "mode": "client", "duration": part["duration"], "sample_rate": part["sampleRate"],
@@ -1828,6 +1981,8 @@ class Session:
     async def _run_turn(self, tid: int, text: str, source: str, image: str | None) -> None:
         self._use_profile()
         cfg = config.load_config()
+        if not getattr(self, "response_avatar_id", ""):
+            self.response_avatar_id = str(getattr(self, "turn_avatar_id", "") or cfg.get("active_avatar") or "mateo")
         conv = db.active_conversation()
         llm_cfg = cfg.get("llm") or {}
         rich_ctx = (not bool(llm_cfg.get("context_compact", True))) or _is_external_llm(cfg)
@@ -1916,7 +2071,8 @@ class Session:
             await self.set_state("thinking", turn_id=tid, private=self.private_mode)
             user_msg_text = text if text else "[Bild gesendet]"
             user_msg_id = None
-            user_msg_meta = {"source": source, "turn_id": tid, "image": bool(image)}
+            user_msg_meta = {"source": source, "turn_id": tid, "image": bool(image),
+                             "speaker_avatar": getattr(self, "response_avatar_id", "") or ""}
             if self.private_mode:
                 self.private_history.append({"role": "user", "content": user_msg_text, "meta": dict(user_msg_meta)})
             else:
@@ -1952,7 +2108,7 @@ class Session:
                     # Direct replies can use the same incremental Qwen path as LLM replies.
                     # Preserve the classic fallback for unsupported/mixed-language voices.
                     streamed = False
-                    if ci == 0 and self.conn.effective_mode() == "client" and tts._qwen_enabled(cfg) and len(ch) >= 3:
+                    if ci == 0 and self.conn.effective_mode() == "client" and ((getattr(self, "response_avatar_id", "") or cfg.get("active_avatar") or "mateo") == (cfg.get("active_avatar") or "mateo") and tts._qwen_enabled(cfg)) and len(ch) >= 3:
                         try:
                             streamed = await self._emit_chunk_streaming(tid, ci, ch, state, lesson=None)
                         except asyncio.CancelledError:

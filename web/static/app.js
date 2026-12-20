@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v55';
+  var CLIENT_BUILD = 'mateo-v56';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -307,6 +307,7 @@
       lastActionSeq: 0, activeAction: null, loaded: false,
       pairs: [], pairIndex: {}, pairCount: 0, pairLoaded: false, pair: '', companionCurrent: null
     },
+    duo: { convId: '', sources: [], log: [], state: null, companionEmotion: null, speaking: '', lastSpeech: null },
     gallery: null,
     wardrobe: DEFAULT_WARDROBE.map(function (x) { return Object.assign({}, x); }),
     assets: { rigBase: '/static/avatar/mateo.jpg', poster: '/static/avatar/mateo.jpg', seated: null, standing: null, upper: null, leaning: null, side: null, shirtless: null, relaxed: null, boxers: null, swim: null, sleep: null, artistic: null, posterSet: false },
@@ -352,7 +353,8 @@
       'livingMusicBadge', 'livingMusicSwitch', 'livingChatterSwitch', 'livingHaSwitch', 'livingHaStatus',
       'livingPlaylist', 'livingMusicPlaylist', 'livingCompanion', 'livingSchedule', 'btnLivingSave',
       'livingSaveStatus', 'livingPlan', 'livingCompanions', 'livingOutfitPrimary', 'livingCompanionOutfit',
-      'livingPairSelect', 'livingPairPlay', 'livingCompanionPlay', 'livingCompanionActivity'].forEach(function (id) { els[id] = $(id); });
+      'livingPairSelect', 'livingPairPlay', 'livingCompanionPlay', 'livingCompanionActivity',
+      'livingDuoChatSwitch', 'livingDuoChatFreq', 'livingDuoStatus', 'livingDuoLog'].forEach(function (id) { els[id] = $(id); });
     State.meterBars = els.voiceMeter ? els.voiceMeter.getElementsByTagName('i') : [];
   }
 
@@ -859,6 +861,9 @@
       case 'proactive': if (msg.text && State.captions && !State.captions.assistant) setAssistantCaption(String(msg.text)); break;
       case 'living_state': applyLivingPayload(msg, false); break;
       case 'living_action': onLivingAction(msg); break;
+      case 'duo_speech': playDuoSpeech(msg); break;
+      case 'duo_cancel': stopDuoAudio(msg && msg.reason || 'cancel'); break;
+      case 'duo_state': onDuoState(msg); break;
       default: break;
     }
   }
@@ -887,6 +892,7 @@
     if (msg.wake) applyWakeInfo(msg.wake, true);
     if (msg.smart) applySmartInfo(msg.smart);
     if (msg.living) { if (msg.living.config) State.living.config = msg.living.config; applyLivingPayload(msg.living, true); }
+    if (msg.duo) { State.duo.state = msg.duo; if (Array.isArray(msg.duo_log)) State.duo.log = msg.duo_log.slice(-12); renderDuoUI(); }
     if (msg.client_defaults) applyServerDefaults(msg.client_defaults, true);
     if (!State.hadSavedSettings && ((msg.wake && msg.wake.work_mode === true) || State.wake.work_mode_default === true)) settings.workMode = true;
     if (typeof msg.private === 'boolean') { State.isPrivate = msg.private; renderPrivate(); }
@@ -1045,7 +1051,10 @@
     T.received++;
     if (State.voice.wakeGreetingTimer) { clearTimeout(State.voice.wakeGreetingTimer); State.voice.wakeGreetingTimer = 0; }
     State.voice.wakeGreetingAt = 0;
-    if (msg.emotion) applyEmotion(msg.emotion);
+    if (msg.speaker === 'companion') {
+      State.duo.companionEmotion = msg.emotion || State.duo.companionEmotion;
+      if (jannikPortrait && jannikPortrait.setCompanionEmotion) jannikPortrait.setCompanionEmotion(msg.emotion && msg.emotion.id);
+    } else if (msg.emotion) applyEmotion(msg.emotion);
     if (msg.text) T.texts.push(String(msg.text));
     var kind = (msg.mode === 'server' && msg.video) ? 'video' : 'local';
     enqueueJob(T, { kind: kind, chunk: msg });
@@ -1205,7 +1214,10 @@
     T.localScheduled++;
     if (!State.playback.startedAt) State.playback.startedAt = nowMs() + Math.max(0, startAt - audioCtx.currentTime) * 1000;
     if (rig) rig.addTimeline(msg.timeline || null, startAt, dur, rigVisualNow);
-    if (jannikPortrait) jannikPortrait.timeline(msg.timeline || null, startAt, dur);
+    if (jannikPortrait) {
+      if (msg.speaker === 'companion' && jannikPortrait.companionTimeline) jannikPortrait.companionTimeline(msg.timeline || null, startAt, dur);
+      else jannikPortrait.timeline(msg.timeline || null, startAt, dur);
+    }
     src.onended = function () {
       var idx = T.sources.indexOf(src);
       if (idx >= 0) T.sources.splice(idx, 1);
@@ -1215,12 +1227,174 @@
     scheduleAtCtx(T, startAt, function () {
       if (State.turn !== T) return;
       T.currentChunk = msg;
-      if (msg.text) setAssistantCaption(msg.text);
+      if (msg.text) setAssistantCaption((msg.speaker === 'companion' && msg.speaker_name ? msg.speaker_name + ': ' : '') + msg.text);
       updateStageView(); updateAll();
     });
     try { src.start(startAt); } catch (e) { try { src.start(0); } catch (e2) { logErr('start source', e2); } }
   }
 
+  /* ---- Autonome Avatar-Gespräche: zweiter Audiokanal mit Lippensynchronisation & Gesten ---- */
+  function stopDuoAudio(reason) {
+    var d = State.duo;
+    if (!d) return;
+    if (d.gestureTimer) { clearTimeout(d.gestureTimer); d.gestureTimer = 0; }
+    var list = (d.sources || []).slice();
+    d.sources = [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      try { it.src.onended = null; it.src.stop(0); } catch (e) {}
+      try { it.src.disconnect(); } catch (e) {}
+      try { it.gain.disconnect(); } catch (e) {}
+    }
+    d.speaking = '';
+    if (jannikPortrait && jannikPortrait.clearCompanionSpeech) jannikPortrait.clearCompanionSpeech();
+    if (!State.turn && jannikPortrait && jannikPortrait.clear) jannikPortrait.clear();
+    if (reason !== 'new') renderDuoUI();
+  }
+  function playDuoSpeech(msg) {
+    if (!msg || !msg.text) return;
+    var d = State.duo;
+    if (!d.sources) d.sources = [];
+    if (msg.conv_id && d.convId && d.convId !== msg.conv_id) stopDuoAudio('new');
+    if (msg.conv_id) d.convId = msg.conv_id;
+    var ctx = ensureAudioContext();
+    if (ctx && ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e) {} }
+    var durHint = Math.max(0.2, Number(msg.duration) || 1);
+    var gesture = msg.gesture || {};
+    if (msg.interrupt) {
+      var prevSpeaker = d.speaking || '';
+      var oldList = d.sources.slice();
+      for (var k = 0; k < oldList.length; k++) {
+        var oldRec = oldList[k];
+        try { oldRec.gain.gain.cancelScheduledValues(ctx.currentTime); oldRec.gain.gain.setTargetAtTime(0.0, ctx.currentTime, 0.035); } catch (e) {}
+        (function (rec) {
+          setTimeout(function () {
+            try { rec.src.onended = null; rec.src.stop(0); } catch (e) {}
+            try { rec.src.disconnect(); rec.gain.disconnect(); } catch (e) {}
+            var idx = d.sources.indexOf(rec);
+            if (idx >= 0) d.sources.splice(idx, 1);
+          }, 180);
+        })(oldRec);
+      }
+      if (prevSpeaker === 'companion') {
+        if (jannikPortrait && jannikPortrait.clearCompanionSpeech) jannikPortrait.clearCompanionSpeech();
+      } else if (prevSpeaker === 'primary' && jannikPortrait && jannikPortrait.clear) {
+        jannikPortrait.clear();
+      }
+    }
+    var entry = { speaker: msg.speaker, speaker_name: msg.speaker_name || msg.speaker,
+      text: msg.text, ts: Date.now(), emotion: msg.emotion || null, interrupt: !!msg.interrupt,
+      source: msg.source || '', conv_id: msg.conv_id || '' };
+    d.log.push(entry);
+    if (d.log.length > 14) d.log = d.log.slice(-14);
+    d.speaking = msg.speaker || '';
+    d.lastSpeech = { speaker: msg.speaker, speaker_name: msg.speaker_name, text: msg.text,
+      avatar: msg.speaker_avatar, emotion: msg.emotion && msg.emotion.id, gesture: gesture, ts: Date.now() };
+    if (msg.speaker === 'companion') {
+      d.companionEmotion = msg.emotion || d.companionEmotion;
+      if (jannikPortrait && jannikPortrait.setCompanionEmotion) jannikPortrait.setCompanionEmotion(msg.emotion && msg.emotion.id);
+    } else if (msg.emotion) {
+      applyEmotion(msg.emotion);
+    }
+    try { setAssistantCaption((msg.speaker_name ? msg.speaker_name + ': ' : '') + msg.text); renderCaptions(); } catch (e) {}
+    try { writeSr((msg.speaker_name || '') + ': ' + msg.text); } catch (e) {}
+    if (jannikPortrait && jannikPortrait.playDuoGesture) {
+      jannikPortrait.playDuoGesture(msg.speaker || 'primary', gesture.speaker || 'nod',
+        Math.max(0.8, Math.min(2.4, durHint * 0.7)));
+      if (d.gestureTimer) { clearTimeout(d.gestureTimer); d.gestureTimer = 0; }
+      var listenerRole = msg.listener || (msg.speaker === 'companion' ? 'primary' : 'companion');
+      var delay = Math.max(80, Number(gesture.listener_delay_ms) || 260);
+      var convAt = d.convId;
+      d.gestureTimer = setTimeout(function () {
+        d.gestureTimer = 0;
+        if (!jannikPortrait || !jannikPortrait.playDuoGesture || d.convId !== convAt) return;
+        jannikPortrait.playDuoGesture(listenerRole, gesture.listener || 'nod',
+          Math.max(0.7, Math.min(2.0, durHint * 0.55)));
+      }, delay);
+    }
+    var timeline = msg.timeline || null;
+    var decode = null;
+    if (msg.audio_b64) {
+      try { decode = decodeAudioCompat(base64ToArrayBuffer(msg.audio_b64)); } catch (e) { decode = null; }
+      if (decode) decode = decode.catch(function () { return msg.audio ? fetchDecodeAudio(msg.audio) : null; });
+    } else if (msg.audio) {
+      decode = fetchDecodeAudio(msg.audio);
+    }
+    renderDuoUI();
+    if (!decode || !ctx) return;
+    decode.then(function (buffer) {
+      if (!buffer || !audioCtx) return;
+      if (msg.conv_id && State.duo.convId && msg.conv_id !== State.duo.convId) return;
+      var startAt = audioCtx.currentTime + 0.04;
+      var dur = (buffer.duration && isFinite(buffer.duration)) ? buffer.duration : durHint;
+      var src = audioCtx.createBufferSource(); src.buffer = buffer;
+      var gain = audioCtx.createGain(); gain.gain.value = 1.0;
+      var sink = masterGain || audioCtx.destination;
+      src.connect(gain); gain.connect(sink);
+      var rec = { src: src, gain: gain, speaker: msg.speaker, convId: msg.conv_id || '' };
+      State.duo.sources.push(rec);
+      src.onended = function () {
+        var idx = State.duo.sources.indexOf(rec);
+        if (idx >= 0) State.duo.sources.splice(idx, 1);
+        try { src.disconnect(); gain.disconnect(); } catch (e) {}
+        if (!State.duo.sources.length) { State.duo.speaking = ''; renderDuoUI(); }
+      };
+      if (jannikPortrait && timeline) {
+        if (msg.speaker === 'companion') {
+          if (jannikPortrait.companionTimeline) jannikPortrait.companionTimeline(timeline, startAt, dur);
+        } else if (jannikPortrait.timeline) {
+          jannikPortrait.timeline(timeline, startAt, dur);
+        }
+      }
+      try { src.start(startAt); } catch (e) { try { src.start(0); } catch (e2) {} }
+    }).catch(function () {});
+  }
+  function onDuoState(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    State.duo.state = msg;
+    if (Array.isArray(msg.log)) State.duo.log = msg.log.slice(-14);
+    if (msg.companion && msg.companion.mood) {
+      State.duo.companionEmotion = { id: msg.companion.mood, label: msg.companion.label, emoji: msg.companion.emoji };
+      if (jannikPortrait && jannikPortrait.setCompanionEmotion) jannikPortrait.setCompanionEmotion(msg.companion.mood);
+    }
+    renderDuoUI();
+    renderLivingUI();
+  }
+  function renderDuoUI() {
+    var st = State.duo.state || {};
+    if (els.livingDuoStatus) {
+      var bits = [];
+      if (st.primary) bits.push((st.primary.name || 'Avatar') + ': ' + (st.primary.emoji || '') + ' ' + (st.primary.label || st.primary.mood || '–'));
+      if (st.companion) bits.push((st.companion.name || 'Companion') + ': ' + (st.companion.emoji || '') + ' ' + (st.companion.label || st.companion.mood || '–'));
+      if (st.relationship) {
+        var rel = st.relationship;
+        bits.push('Sympathie ' + Math.round(Number(rel.affinity) || 0) + '/100');
+        bits.push('Vertrautheit ' + Math.round(Number(rel.familiarity) || 0));
+        bits.push('Erinnerungen ' + (Number(rel.shared_memories_count) || 0));
+        if (Number(rel.tension) > 0.3) bits.push('leichte Spannung');
+      }
+      if (!st.companion) bits.push('Kein Companion aktiv – autonome Gespräche brauchen einen zweiten Avatar.');
+      setText(els.livingDuoStatus, bits.join(' · '));
+    }
+    if (els.livingDuoLog) {
+      var log = State.duo.log || [];
+      var sig = log.map(function (x) { return (x.ts || 0) + ':' + (x.speaker || '') + ':' + (x.text || '').slice(0, 30); }).join('|') + '|' + (State.duo.speaking || '');
+      if (els.livingDuoLog.dataset.sig !== sig) {
+        els.livingDuoLog.dataset.sig = sig;
+        els.livingDuoLog.innerHTML = '';
+        if (!log.length) {
+          els.livingDuoLog.appendChild(makeEl('p', 'hint', 'Noch kein autonomes Gespräch – die Avatare beginnen von selbst, sobald der Living Mode läuft.'));
+        } else {
+          log.slice(-6).forEach(function (item) {
+            var row = makeEl('div', 'living-duo-line' + (item.speaker === 'companion' ? ' is-companion' : ''));
+            row.appendChild(makeEl('strong', null, (item.speaker_name || item.speaker || 'Avatar') + ': '));
+            row.appendChild(document.createTextNode(String(item.text || '')));
+            els.livingDuoLog.appendChild(row);
+          });
+        }
+      }
+    }
+  }
   function localProducerRate(T) {
     var log = T.arrivalLog || [];
     if (log.length < 2) return null;
@@ -1438,7 +1612,7 @@
     persistAssistant(T);
     State.turn = null;
     if (rig) { rig.clearTimelines(); }
-    if (jannikPortrait) jannikPortrait.clear();
+    if (jannikPortrait) { jannikPortrait.clear(); if (jannikPortrait.clearCompanionSpeech) jannikPortrait.clearCompanionSpeech(); }
     State.playback.videoPlaying = false;
     State.playback.videoReady = false;
     State.playback.startedAt = 0;
@@ -1462,7 +1636,7 @@
     State.voice.lastFinishedTurnId = (T.id !== undefined && T.id !== null) ? T.id : State.voice.lastFinishedTurnId;
     State.turn = null;
     if (rig) rig.clearTimelines();
-    if (jannikPortrait) jannikPortrait.clear();
+    if (jannikPortrait) { jannikPortrait.clear(); if (jannikPortrait.clearCompanionSpeech) jannikPortrait.clearCompanionSpeech(); }
     clearPreRoll();
     State.sessionState = 'idle';
     onTurnFinished('empty_turn');
@@ -1508,7 +1682,7 @@
     State.playback.endedAt = nowMs();
     if (el) { try { el.pause(); } catch (e) {} try { el.removeAttribute('src'); el.load(); } catch (e) {} }
     if (rig) rig.clearTimelines();
-    if (jannikPortrait) jannikPortrait.clear();
+    if (jannikPortrait) { jannikPortrait.clear(); if (jannikPortrait.clearCompanionSpeech) jannikPortrait.clearCompanionSpeech(); }
     clearPreRoll();
     updateStageView();
   }
@@ -1516,6 +1690,7 @@
   function onInterrupted() {
     State.voice.pendingWakeCommand = null;
     stopPlaybackLocal();
+    stopDuoAudio('interrupt');
     State.sessionState = 'idle';
     afterInterruptSettled();
     updateAll();
@@ -3413,6 +3588,7 @@
   function onPrivate(msg) {
     var enabled = !!msg.enabled;
     var changed = enabled !== State.isPrivate;
+    if (enabled) stopDuoAudio('private');
     State.isPrivate = enabled;
     runtimePrivate = enabled;
     if (!enabled) {
@@ -4098,7 +4274,8 @@
   function syncClientContext() {
     if (wsOpen() && State.ready) sockSend({ type: 'client_context', scene: activeScene, shower: showerMode, effect: sceneEffectMode,
       handsFree: !!settings.handsFree, wakeAuto: !!settings.wakeAuto, micEnabled: !!settings.micEnabled, workMode: !!settings.workMode,
-      avatar: settings.visualAvatar });
+      avatar: settings.visualAvatar,
+      activity: (State.living.current && State.living.current.id) || State.ui.lastActivityId || '' });
   }
   function apply3DSceneAndShower() {
     if (!jannikPortrait) return;
@@ -4256,6 +4433,7 @@
   }
   function playPairActivity(pair, opts) {
     opts = opts || {};
+    stopDuoAudio('activity');
     if (!pair || !jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined) {
       if (!opts.silent) showToast('Das 3D-Livebild ist noch nicht bereit.');
       return false;
@@ -4300,6 +4478,7 @@
     return true;
   }
   function playCompanionIndividual(activity) {
+    stopDuoAudio('activity');
     if (!activity || !companionActive()) { showToast('Wähle zuerst einen Companion.'); return false; }
     if (!jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined) { showToast('Das 3D-Livebild ist noch nicht bereit.'); return false; }
     if (activity.private && !State.isPrivate) { showToast('Diese Aktivität ist nur im Privatmodus verfügbar.'); return false; }
@@ -4405,6 +4584,15 @@
     show(els.livingMusicBadge, mode === 'living' && !!State.living.music);
     setAttr(els.livingMusicSwitch, 'aria-checked', (mode === 'living' && State.living.music) ? 'true' : 'false');
     setAttr(els.livingChatterSwitch, 'aria-checked', cfg.chatter !== false ? 'true' : 'false');
+    if (els.livingDuoChatSwitch) setAttr(els.livingDuoChatSwitch, 'aria-checked', cfg.duo_chat !== false ? 'true' : 'false');
+    if (els.livingDuoChatFreq) {
+      var freq = cfg.duo_chat_frequency || 'normal';
+      if (['rare', 'normal', 'frequent'].indexOf(freq) < 0) freq = 'normal';
+      if (els.livingDuoChatFreq.value !== freq) els.livingDuoChatFreq.value = freq;
+      els.livingDuoChatFreq.disabled = cfg.duo_chat === false;
+    }
+    if (els.livingDuoChatSwitch) els.livingDuoChatSwitch.disabled = !State.living.companion || State.isPrivate;
+    renderDuoUI();
     var haCfg = cfg.home_assistant || {};
     setAttr(els.livingHaSwitch, 'aria-checked', haCfg.enabled && cfg.ha_react !== false ? 'true' : 'false');
     setText(els.livingHaStatus, State.living.ha && State.living.ha.summary ? State.living.ha.summary : (haCfg.enabled ? 'Home Assistant aktiv – warte auf Zustand.' : 'Home Assistant nicht aktiv (optional in den Einstellungen/API konfigurierbar).'));
@@ -4710,6 +4898,7 @@
       return false;
     }
     var source = opts.source || 'manual';
+    if (source !== 'living') stopDuoAudio('activity');
     if (source !== 'living' && !opts.noPair && companionActive() && !opts.pairHandled &&
         State.living.pairIndex && State.living.pairIndex[move.id]) {
       var pairCands = State.living.pairIndex[move.id].map(pairById).filter(function (p) {
@@ -4776,7 +4965,7 @@
           clip: comp.clip, activityId: comp.id, name: comp.activity_name || comp.name || comp.id,
           role: comp.role || 'act', duration: chold, placement: comp.placement || 'parallel',
           gaze: comp.gaze !== false, pairId: comp.pair_id || '', scene: comp.scene || activeScene,
-          emotion: comp.emotion || ''
+          emotion: comp.emotion || '', tuning: comp.tuning || null
         });
         State.living.companionCurrent = comp;
         State.living.pair = comp.pair_id || '';
@@ -4818,7 +5007,7 @@
         clip: comp.clip, activityId: comp.id, name: comp.activity_name || comp.name || comp.id,
         role: comp.role || 'act', duration: holdSec, placement: comp.placement || 'parallel',
         gaze: comp.gaze !== false, pairId: comp.pair_id || '', scene: comp.scene || msg.scene || activeScene,
-        emotion: comp.emotion || ''
+        emotion: comp.emotion || '', tuning: comp.tuning || null
       });
       if (comp.pair_id) {
         showToast('Gemeinsam mit ' + (comp.name || comp.avatar) + ': ' + (move.name || move.id), { kind: 'ok', ms: 2200 });
@@ -4961,6 +5150,7 @@
     if (!image && sceneCommand(text)) return true;
     if (!image && showerCommand(text)) { State.sessionState = State.sessionState || 'idle'; return true; }
     if (State.rec) stopRecording(false);
+    stopDuoAudio('user');
     if (State.turn && State.turn.active) stopPlaybackLocal();
     State.sessionState = 'thinking';
     State.captions.assistant = '';
@@ -6223,6 +6413,18 @@
       cfg.chatter = next; renderLivingUI();
       livingSend({ chatter: next, avatar: settings.visualAvatar });
     });
+    on(els.livingDuoChatSwitch, 'click', function () {
+      if (!State.living.companion || State.isPrivate) { showToast('Autonome Avatar-Gespräche brauchen einen Companion und sind im Privatmodus aus.'); return; }
+      var cfg = livingConfig(); var next = !(cfg.duo_chat !== false);
+      cfg.duo_chat = next; renderLivingUI();
+      livingSend({ duo_chat: next, avatar: settings.visualAvatar });
+    });
+    on(els.livingDuoChatFreq, 'change', function () {
+      var freq = els.livingDuoChatFreq.value || 'normal';
+      if (['rare', 'normal', 'frequent'].indexOf(freq) < 0) freq = 'normal';
+      var cfg = livingConfig(); cfg.duo_chat_frequency = freq; renderLivingUI();
+      livingSend({ duo_chat_frequency: freq, avatar: settings.visualAvatar });
+    });
     on(els.livingHaSwitch, 'click', function () {
       var cfg = livingConfig(); var ha = cfg.home_assistant || {}; var next = !(ha.enabled && cfg.ha_react !== false);
       cfg.ha_react = next; cfg.home_assistant = Object.assign({}, ha, { enabled: next });
@@ -6560,6 +6762,12 @@
         livingCompanionCurrent: State.living.companionCurrent || null,
         livingPair: State.living.pair || '', livingPairCount: State.living.pairCount || 0,
         livingPairsLoaded: !!State.living.pairLoaded,
+        duoConversation: { convId: State.duo.convId || '', speaking: State.duo.speaking || '',
+          log: (State.duo.log || []).slice(-8), lastSpeech: State.duo.lastSpeech || null,
+          companionEmotion: State.duo.companionEmotion || null, activeSources: (State.duo.sources || []).length },
+        duoState: State.duo.state || null,
+        companionLipActive: !!(jannikPortrait && jannikPortrait.companion && jannikPortrait.companion.segments && jannikPortrait.companion.segments.length),
+        primaryLipActive: !!(jannikPortrait && jannikPortrait.segments && jannikPortrait.segments.length),
         lastSceneError: (jannikPortrait && jannikPortrait.lastSceneError) || '',
         showerOn: !!(jannikPortrait && jannikPortrait.showerOn),
         razorVisible: !!(jannikPortrait && jannikPortrait.razorGroup && jannikPortrait.razorGroup.visible),

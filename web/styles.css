@@ -1297,3 +1297,9 @@ p { margin: 0; }
 .living-form textarea { width: 100%; min-height: 64px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.35; border-radius: 12px; border: 1px solid var(--line); background: rgba(9, 7, 6, .45); color: var(--ink); padding: 8px 10px; }
 .living-form input, .living-form select { margin-bottom: 2px; }
 .living-music-badge { font-size: 10px; }
+
+/* Autonome Avatar-Gespräche (v56) */
+.living-duo-log { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 8px; }
+.living-duo-line { font-size: 12.5px; line-height: 1.35; padding: 6px 8px; border-radius: 8px; background: rgba(255,255,255,.05); color: var(--text, #eee); }
+.living-duo-line.is-companion { background: rgba(255,190,120,.08); }
+.living-duo-line strong { color: var(--accent, #ffcf9e); font-weight: 600; }

@@ -1,5 +1,5 @@
 {
- "version": "v55",
+ "version": "v56",
  "count": 192,
  "pairs": [
   {
@@ -29,6 +29,25 @@
      "name": "Gespräch im Sitzen 4 · Man 2 (Listening/Serious)",
      "duration": 6.067,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -60,6 +79,25 @@
      "duration": 6.067,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -89,6 +127,25 @@
      "name": "Gespräch im Sitzen 8 · Man 2 - (Listening 2/Serious)",
      "duration": 6.1,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -120,6 +177,25 @@
      "duration": 11.767,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -149,6 +225,25 @@
      "name": "Gespräch im Sitzen 2 · Women 1 (Listening/Normal)",
      "duration": 11.767,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -180,6 +275,25 @@
      "duration": 11.5,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -209,6 +323,25 @@
      "name": "Gespräch im Sitzen 13 · Women 2 (Listening/Serious)",
      "duration": 6.067,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -240,6 +373,25 @@
      "duration": 11.5,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -269,6 +421,25 @@
      "name": "Gespräch im Sitzen 4 · Man 2 (Listening/Serious)",
      "duration": 6.067,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -300,6 +471,25 @@
      "duration": 5.033,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -329,6 +519,25 @@
      "name": "Gesprächspack 2 6 · Happy Listen",
      "duration": 5.033,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -360,6 +569,25 @@
      "duration": 5.033,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -389,6 +617,25 @@
      "name": "Gesprächspack 2 10 · Sad Listen",
      "duration": 5.033,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -420,6 +667,25 @@
      "duration": 5.033,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -449,6 +715,25 @@
      "name": "Stuhlsitz 7 · NORMAL 1 [LISTEN]",
      "duration": 8.0,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -480,6 +765,25 @@
      "duration": 6.967,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -509,6 +813,25 @@
      "name": "Stuhlsitz 2 · NORMAL 3 [LISTEN]",
      "duration": 7.967,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -540,6 +863,25 @@
      "duration": 8.533,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -569,6 +911,25 @@
      "name": "Stuhlsitz 10 · SAD [LISTEN]",
      "duration": 8.0,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -600,6 +961,25 @@
      "duration": 8.567,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.3
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.3
+    },
+    "contact": "none",
+    "min_sep": 1.0,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -629,6 +1009,25 @@
      "name": "Bodensitz 4 · LISTEN 2 (Normal)",
      "duration": 8.333,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.3
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.3
+    },
+    "contact": "none",
+    "min_sep": 1.0,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -660,6 +1059,25 @@
      "duration": 6.367,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.3
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.3
+    },
+    "contact": "none",
+    "min_sep": 1.0,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -689,6 +1107,25 @@
      "name": "Bodensitz 8 · LISTEN 4 (Kneeling)",
      "duration": 6.667,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.3
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.3
+    },
+    "contact": "none",
+    "min_sep": 1.0,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -720,6 +1157,25 @@
      "duration": 6.8,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -749,6 +1205,25 @@
      "name": "Sitzgespräch 4",
      "duration": 6.767,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -780,6 +1255,25 @@
      "duration": 8.533,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -809,6 +1303,25 @@
      "name": "Sofagespräch 4",
      "duration": 8.533,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -840,6 +1353,25 @@
      "duration": 6.933,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -869,6 +1401,25 @@
      "name": "Sofaplausch 4",
      "duration": 7.5,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -900,6 +1451,25 @@
      "duration": 20.7,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -929,6 +1499,25 @@
      "name": "Sitzdialog 4",
      "duration": 23.367,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -960,6 +1549,25 @@
      "duration": 33.367,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -989,6 +1597,25 @@
      "name": "Trost annehmen",
      "duration": 7.033,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1020,6 +1647,25 @@
      "duration": 7.033,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1049,6 +1695,25 @@
      "name": "Traurige Unterstützung 2",
      "duration": 27.5,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1080,6 +1745,25 @@
      "duration": 6.8,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1109,6 +1793,25 @@
      "name": "Stehgespräch 4",
      "duration": 6.8,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1140,6 +1843,25 @@
      "duration": 6.833,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1169,6 +1891,25 @@
      "name": "Stehgespräch Zwei 3",
      "duration": 6.767,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1200,6 +1941,25 @@
      "duration": 6.733,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1229,6 +1989,25 @@
      "name": "Gefühlsgespräch 3",
      "duration": 7.5,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1260,6 +2039,25 @@
      "duration": 13.467,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1289,6 +2087,25 @@
      "name": "Ausdrucksgespräch 3",
      "duration": 10.3,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1320,6 +2137,25 @@
      "duration": 18.467,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.28
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": -0.28
+    },
+    "contact": "close",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1349,6 +2185,25 @@
      "name": "Nahgespräch 3",
      "duration": 18.433,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.28
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": -0.28
+    },
+    "contact": "close",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1380,6 +2235,25 @@
      "duration": 5.833,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1409,6 +2283,25 @@
      "name": "Zuhören 2",
      "duration": 5.0,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1440,6 +2333,25 @@
      "duration": 10.0,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1469,6 +2381,25 @@
      "name": "Gesprächs-Idle 1",
      "duration": 24.6,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1500,6 +2431,25 @@
      "duration": 29.5,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1529,6 +2479,25 @@
      "name": "Gesprächs-Idle 3",
      "duration": 14.4,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1560,6 +2529,25 @@
      "duration": 19.967,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1589,6 +2577,25 @@
      "name": "Gespräch mit Winken 2",
      "duration": 10.7,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1620,6 +2627,25 @@
      "duration": 10.7,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1649,6 +2675,25 @@
      "name": "Dialog für zwei 2",
      "duration": 16.467,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1680,6 +2725,25 @@
      "duration": 16.467,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1709,6 +2773,25 @@
      "name": "Paargespräch 2",
      "duration": 23.433,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.28
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": -0.28
+    },
+    "contact": "close",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1740,6 +2823,25 @@
      "duration": 23.433,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.28
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": -0.28
+    },
+    "contact": "close",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1769,6 +2871,25 @@
      "name": "Handy und Gespräch 2",
      "duration": 7.8,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -1800,6 +2921,25 @@
      "duration": 23.067,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -1829,6 +2969,25 @@
      "name": "Geständnis 2 · She Hug",
      "duration": 4.7,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.47,
+     "z": 0.0,
+     "yaw": 0.31
+    },
+    "b": {
+     "x": 0.47,
+     "z": 0.0,
+     "yaw": -0.31
+    },
+    "contact": "close",
+    "min_sep": 0.82,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.18
     }
    }
   },
@@ -1860,6 +3019,25 @@
      "duration": 8.733,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.47,
+     "z": 0.0,
+     "yaw": 0.31
+    },
+    "b": {
+     "x": 0.47,
+     "z": 0.0,
+     "yaw": -0.31
+    },
+    "contact": "close",
+    "min_sep": 0.82,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.18
+    }
    }
   },
   {
@@ -1889,6 +3067,25 @@
      "name": "Geständnis 8 · She Hand On Face (Talking)",
      "duration": 5.033,
      "role": "talk"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.47,
+     "z": 0.0,
+     "yaw": 0.31
+    },
+    "b": {
+     "x": 0.47,
+     "z": 0.0,
+     "yaw": -0.31
+    },
+    "contact": "close",
+    "min_sep": 0.82,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.18
     }
    }
   },
@@ -1920,6 +3117,25 @@
      "duration": 5.033,
      "role": "talk"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.47,
+     "z": 0.0,
+     "yaw": 0.31
+    },
+    "b": {
+     "x": 0.47,
+     "z": 0.0,
+     "yaw": -0.31
+    },
+    "contact": "close",
+    "min_sep": 0.82,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.18
+    }
    }
   },
   {
@@ -1949,6 +3165,25 @@
      "name": "Geständnis 12 · He Happy (Listen)",
      "duration": 5.367,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.47,
+     "z": 0.0,
+     "yaw": 0.31
+    },
+    "b": {
+     "x": 0.47,
+     "z": 0.0,
+     "yaw": -0.31
+    },
+    "contact": "close",
+    "min_sep": 0.82,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.18
     }
    }
   },
@@ -1980,6 +3215,25 @@
      "duration": 5.367,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.47,
+     "z": 0.0,
+     "yaw": 0.31
+    },
+    "b": {
+     "x": 0.47,
+     "z": 0.0,
+     "yaw": -0.31
+    },
+    "contact": "close",
+    "min_sep": 0.82,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.18
+    }
    }
   },
   {
@@ -2009,6 +3263,25 @@
      "name": "Geständnis 17 · He Grabs",
      "duration": 7.8,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.47,
+     "z": 0.0,
+     "yaw": 0.31
+    },
+    "b": {
+     "x": 0.47,
+     "z": 0.0,
+     "yaw": -0.31
+    },
+    "contact": "close",
+    "min_sep": 0.82,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.18
     }
    }
   },
@@ -2040,6 +3313,25 @@
      "duration": 7.8,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.47,
+     "z": 0.0,
+     "yaw": 0.31
+    },
+    "b": {
+     "x": 0.47,
+     "z": 0.0,
+     "yaw": -0.31
+    },
+    "contact": "close",
+    "min_sep": 0.82,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.18
+    }
    }
   },
   {
@@ -2069,6 +3361,25 @@
      "name": "Stirnkuss 2 · She Hug (Talking)",
      "duration": 5.733,
      "role": "talk"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.41,
+     "z": 0.035,
+     "yaw": 0.35
+    },
+    "b": {
+     "x": 0.41,
+     "z": 0.035,
+     "yaw": -0.35
+    },
+    "contact": "embrace",
+    "min_sep": 0.76,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.28
     }
    }
   },
@@ -2100,6 +3411,25 @@
      "duration": 5.733,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.41,
+     "z": 0.035,
+     "yaw": 0.35
+    },
+    "b": {
+     "x": 0.41,
+     "z": 0.035,
+     "yaw": -0.35
+    },
+    "contact": "embrace",
+    "min_sep": 0.76,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.28
+    }
    }
   },
   {
@@ -2129,6 +3459,25 @@
      "name": "Stirnkuss 6 · She Hug Kiss",
      "duration": 20.033,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.41,
+     "z": 0.035,
+     "yaw": 0.35
+    },
+    "b": {
+     "x": 0.41,
+     "z": 0.035,
+     "yaw": -0.35
+    },
+    "contact": "embrace",
+    "min_sep": 0.76,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.28
     }
    }
   },
@@ -2160,6 +3509,25 @@
      "duration": 9.533,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.41,
+     "z": 0.035,
+     "yaw": 0.35
+    },
+    "b": {
+     "x": 0.41,
+     "z": 0.035,
+     "yaw": -0.35
+    },
+    "contact": "embrace",
+    "min_sep": 0.76,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.28
+    }
    }
   },
   {
@@ -2189,6 +3557,25 @@
      "name": "Unerwünschte Umarmung 2 · She is surprised by the hug.",
      "duration": 10.2,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.5,
+     "z": 0.0,
+     "yaw": 0.29
+    },
+    "b": {
+     "x": 0.5,
+     "z": 0.0,
+     "yaw": -0.29
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -2220,6 +3607,25 @@
      "duration": 9.2,
      "role": "talk"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.5,
+     "z": 0.0,
+     "yaw": 0.29
+    },
+    "b": {
+     "x": 0.5,
+     "z": 0.0,
+     "yaw": -0.29
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -2249,6 +3655,25 @@
      "name": "Unerwünschte Umarmung 6 · She Clumsy (Listening)",
      "duration": 9.2,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.5,
+     "z": 0.0,
+     "yaw": 0.29
+    },
+    "b": {
+     "x": 0.5,
+     "z": 0.0,
+     "yaw": -0.29
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -2280,6 +3705,25 @@
      "duration": 4.467,
      "role": "talk"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.53,
+     "z": 0.0,
+     "yaw": 0.27
+    },
+    "b": {
+     "x": 0.53,
+     "z": 0.0,
+     "yaw": -0.27
+    },
+    "contact": "none",
+    "min_sep": 0.98,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -2309,6 +3753,25 @@
      "name": "Ablehnung 4 · She worried (Quiet)",
      "duration": 4.467,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.53,
+     "z": 0.0,
+     "yaw": 0.27
+    },
+    "b": {
+     "x": 0.53,
+     "z": 0.0,
+     "yaw": -0.27
+    },
+    "contact": "none",
+    "min_sep": 0.98,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -2340,6 +3803,25 @@
      "duration": 4.467,
      "role": "talk"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.53,
+     "z": 0.0,
+     "yaw": 0.27
+    },
+    "b": {
+     "x": 0.53,
+     "z": 0.0,
+     "yaw": -0.27
+    },
+    "contact": "none",
+    "min_sep": 0.98,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -2369,6 +3851,25 @@
      "name": "Ablehnung 12 · She turns her sad face (Talking)",
      "duration": 10.033,
      "role": "talk"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.53,
+     "z": 0.0,
+     "yaw": 0.27
+    },
+    "b": {
+     "x": 0.53,
+     "z": 0.0,
+     "yaw": -0.27
+    },
+    "contact": "none",
+    "min_sep": 0.98,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -2400,6 +3901,25 @@
      "duration": 10.033,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.53,
+     "z": 0.0,
+     "yaw": 0.27
+    },
+    "b": {
+     "x": 0.53,
+     "z": 0.0,
+     "yaw": -0.27
+    },
+    "contact": "none",
+    "min_sep": 0.98,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -2429,6 +3949,25 @@
      "name": "Ablehnung 11 · She turns her sad face (Listening)",
      "duration": 10.033,
      "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.53,
+     "z": 0.0,
+     "yaw": 0.27
+    },
+    "b": {
+     "x": 0.53,
+     "z": 0.0,
+     "yaw": -0.27
+    },
+    "contact": "none",
+    "min_sep": 0.98,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -2460,6 +3999,25 @@
      "duration": 6.367,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.53,
+     "z": 0.0,
+     "yaw": 0.27
+    },
+    "b": {
+     "x": 0.53,
+     "z": 0.0,
+     "yaw": -0.27
+    },
+    "contact": "none",
+    "min_sep": 0.98,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -2489,6 +4047,25 @@
      "name": "Begrüßung 2",
      "duration": 8.7,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.5,
+     "z": 0.0,
+     "yaw": 0.78
+    },
+    "b": {
+     "x": 0.5,
+     "z": 0.0,
+     "yaw": -0.78
+    },
+    "contact": "greeting",
+    "min_sep": 0.88,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.22
     }
    }
   },
@@ -2520,6 +4097,25 @@
      "duration": 6.7,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.5,
+     "z": 0.0,
+     "yaw": 0.78
+    },
+    "b": {
+     "x": 0.5,
+     "z": 0.0,
+     "yaw": -0.78
+    },
+    "contact": "greeting",
+    "min_sep": 0.88,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.22
+    }
    }
   },
   {
@@ -2549,6 +4145,25 @@
      "name": "Begrüßung 6",
      "duration": 5.033,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.5,
+     "z": 0.0,
+     "yaw": 0.78
+    },
+    "b": {
+     "x": 0.5,
+     "z": 0.0,
+     "yaw": -0.78
+    },
+    "contact": "greeting",
+    "min_sep": 0.88,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.22
     }
    }
   },
@@ -2580,6 +4195,25 @@
      "duration": 5.033,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.44,
+     "z": 0.02,
+     "yaw": 0.74
+    },
+    "b": {
+     "x": 0.44,
+     "z": 0.02,
+     "yaw": -0.74
+    },
+    "contact": "flirt",
+    "min_sep": 0.8,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.22
+    }
    }
   },
   {
@@ -2609,6 +4243,25 @@
      "name": "Sitzen",
      "duration": 8.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -2642,6 +4295,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -2671,6 +4343,25 @@
      "name": "Gesprächs-Idle 1",
      "duration": 24.6,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -2704,6 +4395,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -2733,6 +4443,25 @@
      "name": "Utopya Walk and Talk 2",
      "duration": 6.033,
      "role": "talk"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -2766,6 +4495,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -2795,6 +4543,25 @@
      "name": "STORMI Ruhe 1",
      "duration": 8.03,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -2828,6 +4595,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -2857,6 +4643,25 @@
      "name": "Strecken",
      "duration": 5.8,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -2890,6 +4695,25 @@
      "role": "talk"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -2919,6 +4743,25 @@
      "name": "Sitzen",
      "duration": 8.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -2952,6 +4795,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -2981,6 +4843,25 @@
      "name": "Gesprächs-Idle 1",
      "duration": 24.6,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3014,6 +4895,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3043,6 +4943,25 @@
      "name": "Utopya Walk and Talk 2",
      "duration": 6.033,
      "role": "talk"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3076,6 +4995,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3105,6 +5043,25 @@
      "name": "STORMI Ruhe 1",
      "duration": 8.03,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3138,6 +5095,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3167,6 +5143,25 @@
      "name": "Strecken",
      "duration": 5.8,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3200,6 +5195,25 @@
      "role": "talk"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3229,6 +5243,25 @@
      "name": "Sitzen",
      "duration": 8.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3262,6 +5295,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3291,6 +5343,25 @@
      "name": "Gesprächs-Idle 1",
      "duration": 24.6,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3324,6 +5395,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3353,6 +5443,25 @@
      "name": "Utopya Walk and Talk 2",
      "duration": 6.033,
      "role": "talk"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3386,6 +5495,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3415,6 +5543,25 @@
      "name": "STORMI Ruhe 1",
      "duration": 8.03,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3448,6 +5595,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3477,6 +5643,25 @@
      "name": "Strecken",
      "duration": 5.8,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3510,6 +5695,25 @@
      "role": "talk"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3539,6 +5743,25 @@
      "name": "Sitzen",
      "duration": 8.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3572,6 +5795,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3601,6 +5843,25 @@
      "name": "Gesprächs-Idle 1",
      "duration": 24.6,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3634,6 +5895,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3663,6 +5943,25 @@
      "name": "Utopya Walk and Talk 2",
      "duration": 6.033,
      "role": "talk"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3696,6 +5995,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3725,6 +6043,25 @@
      "name": "RASCGAL Sitzen 4",
      "duration": 7.7,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3758,6 +6095,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3787,6 +6143,25 @@
      "name": "Bodensitz 3 · TALK 2 (Normal)",
      "duration": 8.333,
      "role": "talk"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3820,6 +6195,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3849,6 +6243,25 @@
      "name": "Sitzen",
      "duration": 8.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3882,6 +6295,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3911,6 +6343,25 @@
      "name": "Schneidersitz",
      "duration": 3.03,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -3944,6 +6395,25 @@
      "role": "talk"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -3973,6 +6443,25 @@
      "name": "Sofaruhe 1",
      "duration": 18.067,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.55,
+     "z": 0.0,
+     "yaw": 0.24
+    },
+    "b": {
+     "x": 0.55,
+     "z": 0.0,
+     "yaw": -0.24
+    },
+    "contact": "none",
+    "min_sep": 0.92,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -4006,6 +6495,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -4035,6 +6543,25 @@
      "name": "Bettgespräch 1",
      "duration": 6.733,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -4068,6 +6595,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -4097,6 +6643,25 @@
      "name": "Freie Schlafschleife",
      "duration": 5.367,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -4130,6 +6695,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -4159,6 +6743,25 @@
      "name": "Bettgespräch 1",
      "duration": 6.733,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -4192,6 +6795,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -4221,6 +6843,25 @@
      "name": "Freie Schlafschleife",
      "duration": 5.367,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -4254,6 +6895,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -4283,6 +6943,25 @@
      "name": "Bettgespräch 1",
      "duration": 6.733,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -4316,6 +6995,25 @@
      "role": "act"
     }
    },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
+   },
    "primary_role": "phone"
   },
   {
@@ -4345,6 +7043,25 @@
      "name": "Freie Schlafschleife",
      "duration": 5.367,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    },
    "primary_role": "phone"
@@ -4377,6 +7094,25 @@
      "duration": 6.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.62,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.62,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.08,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -4406,6 +7142,25 @@
      "name": "Seitwärtsschritte",
      "duration": 5.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.62,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.62,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.08,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -4437,6 +7192,25 @@
      "duration": 5.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.62,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.62,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.08,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -4466,6 +7240,25 @@
      "name": "KS Tanz 2",
      "duration": 33.17,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.62,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.62,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.08,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -4497,6 +7290,25 @@
      "duration": 21.6,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.62,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.62,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.08,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -4526,6 +7338,25 @@
      "name": "KS Tanz 4",
      "duration": 27.57,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.62,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.62,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.08,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -4557,6 +7388,25 @@
      "duration": 38.67,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.62,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.62,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.08,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -4586,6 +7436,25 @@
      "name": "KS Tanz 6",
      "duration": 20.7,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.62,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.62,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.08,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -4617,6 +7486,25 @@
      "duration": 20.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.62,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.62,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.08,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -4646,6 +7534,25 @@
      "name": "Rap-Bewegung 2",
      "duration": 29.467,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.62,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.62,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.08,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -4677,6 +7584,25 @@
      "duration": 28.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.62,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.62,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.08,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -4706,6 +7632,25 @@
      "name": "Yoga",
      "duration": 12.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -4737,6 +7682,25 @@
      "duration": 12.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -4766,6 +7730,25 @@
      "name": "Yoga",
      "duration": 12.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -4797,6 +7780,25 @@
      "duration": 12.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -4826,6 +7828,25 @@
      "name": "Dehnung",
      "duration": 12.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -4857,6 +7878,25 @@
      "duration": 12.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -4886,6 +7926,25 @@
      "name": "Sportstunde 1",
      "duration": 10.433,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -4917,6 +7976,25 @@
      "duration": 4.9,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.06
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.06
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -4946,6 +8024,25 @@
      "name": "Schlafschleife",
      "duration": 4.033,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -4977,6 +8074,25 @@
      "duration": 4.033,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5006,6 +8122,25 @@
      "name": "Freie Schlafschleife",
      "duration": 5.367,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5037,6 +8172,25 @@
      "duration": 8.467,
      "role": "listen"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5066,6 +8220,25 @@
      "name": "Von Katze geweckt (Reden)",
      "duration": 11.367,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5097,6 +8270,25 @@
      "duration": 22.2,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5126,6 +8318,25 @@
      "name": "Aufwachen",
      "duration": 7.367,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5157,6 +8368,25 @@
      "duration": 6.733,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5186,6 +8416,25 @@
      "name": "Bettgespräch 4",
      "duration": 6.767,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5217,6 +8466,25 @@
      "duration": 8.367,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.48,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "min_sep": 0.86,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5246,6 +8514,25 @@
      "name": "Privatclip 2",
      "duration": 6.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5277,6 +8564,25 @@
      "duration": 6.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5306,6 +8612,25 @@
      "name": "Privatclip 6",
      "duration": 6.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5337,6 +8662,25 @@
      "duration": 6.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5366,6 +8710,25 @@
      "name": "Privatclip 10",
      "duration": 6.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5397,6 +8760,25 @@
      "duration": 6.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5426,6 +8808,25 @@
      "name": "Privatclip 14",
      "duration": 6.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5457,6 +8858,25 @@
      "duration": 6.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5486,6 +8906,25 @@
      "name": "Privatclip 18",
      "duration": 6.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5517,6 +8956,25 @@
      "duration": 6.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5546,6 +9004,25 @@
      "name": "Privatclip 22",
      "duration": 6.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5577,6 +9054,25 @@
      "duration": 6.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5606,6 +9102,25 @@
      "name": "Privatclip 26",
      "duration": 6.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5637,6 +9152,25 @@
      "duration": 6.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5666,6 +9200,25 @@
      "name": "Privatclip 30",
      "duration": 6.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5697,6 +9250,25 @@
      "duration": 6.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5726,6 +9298,25 @@
      "name": "Privatclip 34",
      "duration": 6.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   },
@@ -5757,6 +9348,25 @@
      "duration": 6.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5787,6 +9397,25 @@
      "duration": 6.0,
      "role": "act"
     }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    }
    }
   },
   {
@@ -5816,6 +9445,25 @@
      "name": "Privatclip 40",
      "duration": 6.0,
      "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.58,
+     "z": 0.0,
+     "yaw": 0.08
+    },
+    "b": {
+     "x": 0.58,
+     "z": 0.0,
+     "yaw": -0.08
+    },
+    "contact": "none",
+    "min_sep": 1.02,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
     }
    }
   }

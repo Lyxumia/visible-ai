@@ -15,7 +15,7 @@ from ipaddress import ip_address, ip_network
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB_BUILD = "mateo-v55"
+WEB_BUILD = "mateo-v56"
 DATA_DIR = Path(os.environ.get("VISIBLE_DATA", ROOT / "data")).resolve()
 CERT_DIR = DATA_DIR / "certs"
 MEDIA_DIR = DATA_DIR / "media"
@@ -328,6 +328,8 @@ DEFAULT_CONFIG["living"] = {
     "profiles": {},                # optional per-avatar overrides (chronotype, biases, habits)
     "ha_react": True,
     "chatter": True,
+    "duo_chat": True,               # autonome Gespräche zwischen den beiden Avataren
+    "duo_chat_frequency": "normal",  # rare | normal | frequent
     "home_assistant": {
         "enabled": False,
         "presence_entities": [],
@@ -336,25 +338,35 @@ DEFAULT_CONFIG["living"] = {
 }
 
 
-def active_persona(cfg: dict | None = None) -> dict:
-    """Selected avatar persona (name/voice/character) plus effective persisted values."""
+def persona_for(cfg: dict | None, avatar: str | None = None) -> dict:
+    """Effective persona for any avatar (defaults to the active avatar)."""
     cfg = cfg or load_config()
     p = cfg.get("personality") or {}
-    aid = str(cfg.get("active_avatar") or "mateo")
+    aid = str(avatar or cfg.get("active_avatar") or "mateo").strip().lower()
+    if aid == "jannik":
+        aid = "jannik_schumann"
     preset = (cfg.get("avatar_personas") or {}).get(aid) or {}
     out = dict(p)
     for key in ("name", "traits", "greeting", "voice", "voice_es", "tts_tempo", "rate", "flirt_intensity",
                 "speech_style", "likes", "dislikes", "flirt_style", "favorite_activity", "role", "age", "origin", "language"):
         if preset.get(key) not in (None, ""):
             out[key] = preset[key]
-    out.setdefault("name", "Mateo")
+    if not out.get("name"):
+        out["name"] = aid.replace("_", " ").title() or "Mateo"
     return out
 
 
-def persona_wake_words(cfg: dict | None = None) -> list[str]:
-    """Wake phrases for the currently selected avatar; no generic Mateo trigger for other avatars."""
+def active_persona(cfg: dict | None = None) -> dict:
+    """Selected avatar persona (name/voice/character) plus effective persisted values."""
     cfg = cfg or load_config()
-    name = str(active_persona(cfg).get("name") or "Mateo").strip() or "Mateo"
+    return persona_for(cfg, str(cfg.get("active_avatar") or "mateo"))
+
+
+def persona_wake_words(cfg: dict | None = None, avatar: str | None = None) -> list[str]:
+    """Wake phrases for an avatar (default: selected avatar); no generic Mateo trigger for other avatars."""
+    cfg = cfg or load_config()
+    persona = persona_for(cfg, avatar) if avatar else active_persona(cfg)
+    name = str(persona.get("name") or "Mateo").strip() or "Mateo"
     wake_cfg = cfg.get("wake") or {}
     configured = [str(w).strip() for w in (wake_cfg.get("words") or []) if str(w).strip()]
     mateo_defaults = {"mateo", "hey mateo", "hola mateo", "hallo mateo", "hi mateo"}
@@ -471,8 +483,10 @@ def load_config() -> dict:
         else:
             if cfg["living"].get("mode") not in ("manual", "living", "paused"):
                 cfg["living"]["mode"] = "manual"
-            for key in ("music", "shared", "ha_react", "chatter"):
+            for key in ("music", "shared", "ha_react", "chatter", "duo_chat"):
                 cfg["living"][key] = bool(cfg["living"].get(key, DEFAULT_CONFIG["living"][key]))
+            if cfg["living"].get("duo_chat_frequency") not in ("rare", "normal", "frequent"):
+                cfg["living"]["duo_chat_frequency"] = "normal"
             for key in ("playlists", "schedules", "profiles", "home_assistant"):
                 if not isinstance(cfg["living"].get(key), dict):
                     cfg["living"][key] = copy.deepcopy(DEFAULT_CONFIG["living"][key])

@@ -190,7 +190,7 @@ def split_language_spans(text: str) -> list[dict]:
 # ---------------------------------------------------------------------------
 # Engine helpers
 # ---------------------------------------------------------------------------
-def _piper_model(lang: str, prefer: str | None = None) -> Path | None:
+def _piper_model(lang: str, prefer: str | None = None, explicit_voice: str | None = None) -> Path | None:
     base = config.ASSETS_DIR / "voices" / lang
     if not base.exists():
         return None
@@ -223,9 +223,12 @@ def _piper_model(lang: str, prefer: str | None = None) -> Path | None:
     # Honour an explicitly configured Piper voice (personality.voice / voice_es) before defaults.
     # AVSpeech identifiers (not starting with "piper:") are ignored for Piper selection.
     try:
-        p_now = config.load_config().get("personality") or {}
-        key = "voice_es" if lang == "es" else "voice"
-        configured = str(p_now.get(key) or "").strip()
+        if explicit_voice is not None:
+            configured = str(explicit_voice or "").strip()
+        else:
+            p_now = config.load_config().get("personality") or {}
+            key = "voice_es" if lang == "es" else "voice"
+            configured = str(p_now.get(key) or "").strip()
         if configured.lower().startswith("piper:"):
             cname = configured.split(":", 1)[1].strip().lower()
             if cname.endswith(".onnx"):
@@ -287,7 +290,7 @@ def qwen_available() -> bool:
     return _qwen_python() is not None and _qwen_model_cached() and all(w.exists() and t.exists() for w, t in _QWEN_VOICES.values())
 
 
-def _qwen_enabled(cfg: dict | None = None) -> bool:
+def _qwen_enabled(cfg: dict | None = None, avatar: str | None = None) -> bool:
     if os.environ.get("VISIBLE_TTS_QWEN", "1").strip().lower() in ("0", "false", "off", "no"):
         return False
     cfg = cfg or config.load_config()
@@ -295,7 +298,8 @@ def _qwen_enabled(cfg: dict | None = None) -> bool:
         return False
     # The local Qwen reference voice is Mateo's clone. Other avatars must use
     # their own configured voice instead of sounding like Mateo.
-    if str(cfg.get("active_avatar") or "mateo") != "mateo":
+    av = str(avatar if avatar is not None else (cfg.get("active_avatar") or "mateo")).strip().lower()
+    if av != "mateo":
         return False
     return qwen_available()
 
@@ -1255,14 +1259,16 @@ _VOICE_DSP = {
 }
 
 
-def _active_avatar_key(cfg: dict | None = None) -> str:
+def _active_avatar_key(cfg: dict | None = None, avatar: str | None = None) -> str:
     cfg = cfg or {}
-    key = str(cfg.get("active_avatar") or "mateo").strip().lower()
+    key = str(avatar or cfg.get("active_avatar") or "mateo").strip().lower()
+    if key == "jannik":
+        key = "jannik_schumann"
     return key if key in _VOICE_DSP else "mateo"
 
 
-def _voice_dsp(cfg: dict | None = None) -> dict:
-    return dict(_VOICE_DSP.get(_active_avatar_key(cfg), _VOICE_DSP["mateo"]))
+def _voice_dsp(cfg: dict | None = None, avatar: str | None = None) -> dict:
+    return dict(_VOICE_DSP.get(_active_avatar_key(cfg, avatar), _VOICE_DSP["mateo"]))
 
 
 def _parse_style_segments(raw: str) -> list[dict]:
@@ -1380,9 +1386,9 @@ async def _apply_piper_fx(wav_path: Path, pitch_ratio: float, eq: str, style: st
     elif style == "emphasis":
         chain.append("equalizer=f=2600:t=q:w=0.9:g=2.6,equalizer=f=180:t=q:w=1:g=-0.8,volume=1.12")
     emo = str(emotion or "calm")
-    if emo in ("excited", "playful", "sassy"):
+    if emo in ("excited", "playful", "sassy", "happy", "flirty"):
         chain.append("equalizer=f=3200:t=q:w=1:g=1.2,volume=1.04")
-    elif emo in ("sweet", "concerned", "sleepy"):
+    elif emo in ("sweet", "concerned", "sleepy", "tired", "bored", "thoughtful", "shy", "clingy", "annoyed"):
         chain.append("equalizer=f=250:t=q:w=1:g=1.0,equalizer=f=4200:t=q:w=1:g=-1.2,volume=0.96")
     chain.append("alimiter=limit=0.95")
     filt = ",".join(chain)
@@ -1505,10 +1511,15 @@ async def synthesize(
     force_spanish: bool = False,
     engine: str | None = None,
     force_language: str | None = None,
+    avatar: str | None = None,
 ) -> dict:
-    """Synthesize text (possibly mixed German/Spanish + [[laugh]]/[[whisper]]/[[emphasis]]) into WAV + timeline."""
+    """Synthesize text (possibly mixed German/Spanish + [[laugh]]/[[whisper]]/[[emphasis]]) into WAV + timeline.
+
+    ``avatar`` selects the persona's own voice/tempo/DSP (primary or companion) without changing the active avatar.
+    """
     cfg = config.load_config()
-    p = cfg["personality"]
+    p = config.persona_for(cfg, avatar or str(cfg.get("active_avatar") or "mateo"))
+    voice_key = avatar or str(cfg.get("active_avatar") or "mateo")
     raw_text = str(text or "")
     segments = _parse_style_segments(raw_text)
     parts_text = [seg["text"].strip() for seg in segments if seg.get("text", "").strip()]
@@ -1521,15 +1532,17 @@ async def synthesize(
     accent = bool(cfg.get("spanish", {}).get("accent_spanish", True) if accent_spanish is None else accent_spanish)
     emo = emotion or (cfg.get("emotions", {}) or {}).get("current", "calm")
     eff_rate, pitch = clamp_voice(emo, base_rate, accent, base_pitch=base_pitch)
-    dsp = _voice_dsp(cfg)
+    dsp = _voice_dsp(cfg, voice_key)
     out_wav = Path(out_wav).resolve()
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
     de_voice = voice or p.get("voice") or "com.apple.voice.enhanced.de-DE.Yannick"
-    piper_de = _piper_model("de", prefer=dsp.get("base"))
-    piper_es = _piper_model("es")
     av = _av_helper()
-    qwen = _qwen_enabled(cfg) and engine not in ("piper", "av")
+    # Avatar persona voices may be Piper specs ("piper:de_DE-..."); those must never be sent to AVSpeech.
+    use_av_de = av is not None and not str(de_voice).lower().startswith("piper:")
+    piper_de = _piper_model("de", prefer=dsp.get("base"), explicit_voice=voice or p.get("voice"))
+    piper_es = _piper_model("es", explicit_voice=p.get("voice_es"))
+    qwen = _qwen_enabled(cfg, voice_key) and engine not in ("piper", "av")
     qwen_speed = 1.0
     if qwen:
         qwen_speed = max(0.90, min(1.18, 1.0 + (eff_rate - 0.48) * 1.2))
@@ -1602,7 +1615,7 @@ async def synthesize(
                     res = None
             if res is not None:
                 pass
-            elif lang == "de" and engine != "piper" and av is not None:
+            elif lang == "de" and engine != "piper" and use_av_de:
                 try:
                     res = await _synthesize_av(stext, wav_i, de_voice, eff_rate, pitch)
                 except Exception:

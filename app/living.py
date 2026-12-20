@@ -230,6 +230,8 @@ def living_config(cfg: dict | None = None) -> dict:
         "schedules": {},
         "ha_react": bool(lc.get("ha_react", True)),
         "chatter": bool(lc.get("chatter", True)),
+        "duo_chat": bool(lc.get("duo_chat", True)),
+        "duo_chat_frequency": str(lc.get("duo_chat_frequency") or "normal") if str(lc.get("duo_chat_frequency") or "normal") in ("rare", "normal", "frequent") else "normal",
         "home_assistant": {},
     }
     for key in ("playlists", "schedules"):
@@ -935,6 +937,7 @@ class LivingController:
                 "outfit": outfit_for(act, blk, comp, True),
                 "placement": placement, "pair_id": pair["id"] if pair else "",
                 "pair_kind": pair.get("kind") if pair else "",
+                "tuning": pair.get("tuning") if pair else None,
                 "shared": bool(shared), "sync": pair.get("sync", "start") if pair else "start",
                 "gaze": bool(pair.get("gaze", True)) if pair else True,
                 "emotion": _emotion_for(blk.get("phase", "leisure"), comp_prof),
@@ -946,7 +949,7 @@ class LivingController:
         def store_companion(payload: dict) -> None:
             self.companion_current = {k: payload.get(k) for k in (
                 "avatar", "id", "clip", "activity_name", "role", "scene", "effect", "outfit", "placement",
-                "pair_id", "pair_kind", "shared", "sync", "gaze", "started_at", "ends_at", "offset_sleep",
+                "pair_id", "pair_kind", "tuning", "shared", "sync", "gaze", "started_at", "ends_at", "offset_sleep",
                 "activity", "name", "duration", "hold_s")}
             self.companion_history.append(payload.get("id") or "")
             self.companion_history = self.companion_history[-30:]
@@ -1128,6 +1131,7 @@ def living_public_state(cfg: dict | None = None) -> dict:
         "companion": lc["companion"],
         "playlists": lc["playlists"], "schedules": lc["schedules"],
         "ha_react": lc["ha_react"], "home_assistant": lc["home_assistant"],
+        "duo_chat": lc.get("duo_chat", True), "duo_chat_frequency": lc.get("duo_chat_frequency", "normal"),
         "profiles": {aid: profile_for(aid, cfg) for aid in DEFAULT_LIVING_PROFILES if aid != "jannik_schumann"},
         "phases": PHASE_LABELS,
         "pair_count": pair_catalog()["count"],
@@ -1170,6 +1174,13 @@ def apply_living_update(payload: dict, cfg: dict | None = None) -> dict:
         lc["ha_react"] = bool(payload.get("ha_react"))
     if "chatter" in payload:
         lc["chatter"] = bool(payload.get("chatter"))
+    if "duo_chat" in payload:
+        lc["duo_chat"] = bool(payload.get("duo_chat"))
+    if "duo_chat_frequency" in payload:
+        freq = str(payload.get("duo_chat_frequency") or "").strip().lower()
+        if freq not in ("rare", "normal", "frequent"):
+            raise ValueError("Ungültige Gesprächshäufigkeit")
+        lc["duo_chat_frequency"] = freq
     if "home_assistant" in payload:
         raw = payload.get("home_assistant")
         if not isinstance(raw, dict):

@@ -265,7 +265,11 @@ class AdminEndpointTests(_Base):
         self.assertEqual(g2["settings"]["preferred"], "calm")
         self.assertEqual(g1["current_emotion"], "sassy")
         self.assertEqual(g2["current_emotion"], "calm")
-        self.assertEqual(len(g1["emotions"]), 9)
+        self.assertEqual(len(g1["emotions"]), len(emotions.EMOTIONS))
+        self.assertGreaterEqual(len(g1["emotions"]), 17)
+        ids = {m["id"] for m in g1["emotions"]}
+        for req in ("happy", "clingy", "playful", "tired", "bored", "thoughtful", "shy", "annoyed", "flirty"):
+            self.assertIn(req, ids)
         self.assertEqual({m["id"] for m in g1["modes"]}, {"auto", "preferred", "manual"})
 
 

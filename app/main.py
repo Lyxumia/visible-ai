@@ -33,7 +33,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile as StarletteUploadFile
 
-from . import __version__, config, db, emotions, groq_cloud, jannik, living as living_mod, security, spanish, tts, video, wake
+from . import __version__, config, db, duo, emotions, groq_cloud, jannik, living as living_mod, security, spanish, tts, video, wake
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -243,6 +243,10 @@ async def _maintenance_loop() -> None:
                     await session.maybe_living()
                 except Exception as exc:
                     LOG.debug("living loop: %s", exc)
+                try:
+                    await session.maybe_duo_chat()
+                except Exception as exc:
+                    LOG.debug("duo loop: %s", exc)
         except asyncio.CancelledError:
             raise
         except Exception as exc:
@@ -904,7 +908,19 @@ async def api_client_living(auth: dict = Depends(require_device_or_admin)):
         ctrl = living_mod.LivingController("")
         ctrl.sync_from_config()
         state = ctrl.snapshot()
-    return {"ok": True, "state": state, "config": living_mod.living_public_state(cfg)}
+    duo_state = None
+    if session is not None:
+        try:
+            duo_state = duo.public_state(cfg, persist=not getattr(session, "private_mode", False),
+                                         runtime=getattr(session, "_duo_runtime", None))
+        except Exception:
+            duo_state = None
+    else:
+        try:
+            duo_state = duo.public_state(cfg, persist=True)
+        except Exception:
+            duo_state = None
+    return {"ok": True, "state": state, "config": living_mod.living_public_state(cfg), "duo": duo_state}
 
 
 @app.post("/api/client/living")
@@ -2055,6 +2071,10 @@ async def websocket_endpoint(ws: WebSocket):
                 await conn.session.maybe_living()
             except Exception as exc:
                 LOG.debug("living ready tick: %s", exc)
+            try:
+                await conn.session.maybe_duo_chat()
+            except Exception as exc:
+                LOG.debug("duo ready tick: %s", exc)
             if conn.role == "device":
                 db.log_event("device_connected", {"device_id": conn.device_id, "name": conn.name, "platform": conn.platform, "mode": conn.effective_mode(), "profile": conn.profile})
                 await manager.broadcast_admins({"type": "device_connected", **{k: v for k, v in manager.device_list()[-1].items()}} if False else {"type": "device_connected", "device_id": conn.device_id, "name": conn.name, "platform": conn.platform, "mode": conn.effective_mode(), "profile": conn.profile})

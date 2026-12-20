@@ -22,7 +22,7 @@ class PairCatalogTests(unittest.TestCase):
 
     def test_catalog_is_large_complete_and_valid(self):
         pairs = self.cat["pairs"]
-        self.assertEqual(self.cat["version"], "v55")
+        self.assertIn(self.cat["version"], ("v55", "v56"))
         self.assertEqual(self.cat["count"], len(pairs))
         self.assertGreaterEqual(len(pairs), 150)
         ids = set()
@@ -198,9 +198,9 @@ class CompanionClientContractTests(unittest.TestCase):
         comp = (ROOT / "web/static/avatar3d_companion.js").read_text(encoding="utf-8")
         base = (ROOT / "web/static/avatar3d.js").read_text(encoding="utf-8")
         for token in ('id="livingPairSelect"', 'id="livingPairPlay"', 'id="livingCompanionActivity"',
-                      'id="livingCompanionOutfit"', 'id="livingOutfitPrimary"',
-                      '/static/avatar3d_companion.js?v=2'):
+                      'id="livingCompanionOutfit"', 'id="livingOutfitPrimary"'):
             self.assertIn(token, html, token)
+        self.assertRegex(html, r'/static/avatar3d_companion\.js\?v=\d+')
         for token in ("getCompanion:", "function companionActive", "function playPairActivity",
                       "function playCompanionIndividual", "function applyLivingOutfits",
                       "primary_unchanged", "livingDesiredOutfit", "pair_animations.json"):

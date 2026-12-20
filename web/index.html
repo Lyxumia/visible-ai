@@ -6,7 +6,7 @@
   <title>Mateo – Visible AI</title>
   <meta name="description" content="Mateo – dein persönlicher KI-Begleiter von Visible AI.">
   <meta name="theme-color" content="#0f0d0c">
-  <meta name="mateo-build" content="mateo-v55">
+  <meta name="mateo-build" content="mateo-v56">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/static/icons/icon-512.png">
-  <link rel="stylesheet" href="/static/styles.css?v=38">
+  <link rel="stylesheet" href="/static/styles.css?v=39">
 </head>
 <body>
 
@@ -476,6 +476,21 @@
           <button id="livingChatterSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Eigenständige Gespräche"></button>
         </div>
         <div class="row">
+          <div class="row-text"><span class="row-title">Autonome Avatar-Gespräche</span><span class="row-sub">Beide Avatare sprechen miteinander (lokales LLM, eigene Stimmen, im Privatmodus aus)</span></div>
+          <button id="livingDuoChatSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Autonome Avatar-Gespräche"></button>
+        </div>
+        <div class="persona-form living-form">
+          <label for="livingDuoChatFreq">Gesprächshäufigkeit (autonome Avatar-Gespräche)</label>
+          <select id="livingDuoChatFreq">
+            <option value="rare">Selten</option>
+            <option value="normal">Normal</option>
+            <option value="frequent">Häufig</option>
+          </select>
+          <p id="livingDuoStatus" class="hint">Stimmungen und Beziehung werden geladen …</p>
+          <div id="livingDuoLog" class="living-duo-log" aria-live="polite"></div>
+          <p class="hint">Beide Avatare sind einzeln ansprechbar: Nachricht mit Namen beginnen (z. B. „Colten, wie geht’s dir?“) – im Chat, per Sprache oder mit dem Wake-Namen des jeweiligen Avatars. Das Mikrofon wird dabei nie selbstständig aktiviert.</p>
+        </div>
+        <div class="row">
           <div class="row-text"><span class="row-title">Auf Anwesenheit &amp; Licht reagieren</span><span class="row-sub">Home Assistant optional, nur lesend – keine Gerätesteuerung</span></div>
           <button id="livingHaSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Home Assistant Reaktion"></button>
         </div>
@@ -553,8 +568,8 @@
 <script src="/static/jannik.js?v=12"></script>
 <script src="/static/vendor/three.min.js"></script>
 <script src="/static/vendor/GLTFLoader.js"></script>
-<script src="/static/avatar3d.js?v=24"></script>
-<script src="/static/avatar3d_companion.js?v=2"></script>
-<script src="/static/app.js?v=56"></script>
+<script src="/static/avatar3d.js?v=25"></script>
+<script src="/static/avatar3d_companion.js?v=3"></script>
+<script src="/static/app.js?v=57"></script>
 </body>
 </html>
