@@ -96,9 +96,20 @@ class ActivityCatalogTests(unittest.TestCase):
 
     def test_every_activity_has_category_and_unique_activation_words(self):
         categories = {c["id"] for c in self.catalog["categories"]}
-        self.assertEqual(len(categories), 8)
-        self.assertIn("bad", categories)
+        self.assertEqual(len(categories), 14)
+        for _cat in ("bad", "gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag"):
+            self.assertIn(_cat, categories)
         self.assertEqual(next(c for c in self.catalog["categories"] if c["id"] == "bad")["name"], "Bad & Pflege")
+        self.assertEqual(next(c for c in self.catalog["categories"] if c["id"] == "gespraech")["name"], "Gespräch & Kommunikation")
+        # Every non-private activity has a deliberate room/effect link.
+        for item in self.catalog["activities"]:
+            if item["private"]:
+                self.assertIsNone(item.get("scene"))
+                self.assertIsNone(item.get("effect"))
+            else:
+                self.assertIn(item.get("scene"), {"studio", "living", "sofa", "bedroom", "fitness", "bathroom"}, item["id"])
+                if item["category"] in ("fitness", "bad"):
+                    self.assertTrue(item.get("effect"), item["id"])
         owners = {}
         for item in self.catalog["activities"]:
             self.assertIn(item["category"], categories, item["id"])

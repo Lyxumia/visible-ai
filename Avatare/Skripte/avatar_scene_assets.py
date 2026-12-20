@@ -249,6 +249,7 @@ def build_animations(manifest: dict) -> None:
         for i, name in bone_nodes
     }
     cache: dict[str, list[dict]] = {}
+    clip_durations: dict[str, float] = {}
     for group, out_name, ordinal in CLIPS:
         package = SOURCE / APPROVED[group]
         cache.setdefault(group, _clip_candidates(package, reference))
@@ -287,11 +288,12 @@ def build_animations(manifest: dict) -> None:
                 anim["channels"].append({"sampler": len(anim["samplers"]) - 1,
                                          "target": {"node": node_i, "path": path}})
         doc["animations"].append(anim)
+        clip_durations[out_name] = round(duration, 3)
     _glb_save(SCENE_GLB, doc, bytes(binary))
     manifest["animations"] = {
         "file": SCENE_GLB.name,
         "bytes": SCENE_GLB.stat().st_size,
-        "clips": [{"name": n, "kind": g, "index": i} for g, n, i in CLIPS],
+        "clips": [{"name": n, "kind": g, "index": i, "duration": clip_durations[n]} for g, n, i in CLIPS],
         "channels_per_clip": len(doc["animations"][0]["channels"]),
         "source": {
             group: {"package": Path(APPROVED[group]).name, "sha256": _sha256(SOURCE / APPROVED[group])}

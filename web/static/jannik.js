@@ -207,15 +207,28 @@
   };
   Director.prototype.play = function (entry, now) {
     var clip = (entry && typeof entry.clip === 'string' && entry.clip) ? entry.clip : entry.id;
-    this.pending = { clip: clip, duration: entry.duration, expires: now + 90,
+    var duration = Math.max(0.1, Number(entry && entry.duration) || 6);
+    // Manual UI/voice activity selections start immediately, never waiting for a
+    // pending assistant turn or a silent replacement clip.
+    this.pending = null;
+    this._forceClip = true;
+    if (this.clip === clip) this.since = now;
+    this.action = { clip: clip, until: now + duration,
       scene: (entry && entry.scene) || '', effect: (entry && entry.effect) || '' };
+  };
+  Director.prototype.stop = function () {
+    this.pending = null;
     this.action = null;
+    this._forceClip = true;
+    this.since = -1e9;
   };
   Director.prototype.frame = function (now, phase, mouth, recording) {
     if (recording) this.action = null;
     if (this.pending && this.pending.expires < now) this.pending = null;
     var clip;
-    if (phase === 'speaking') clip = 'talk';
+    if (this.action && this.action.until <= now) this.action = null;
+    if (this.action) clip = this.action.clip;
+    else if (phase === 'speaking') clip = 'talk';
     else if (phase === 'thinking') clip = 'think';
     else if (recording) clip = 'listen';
     else {
@@ -228,11 +241,12 @@
       clip = this.action ? this.action.clip : phase === 'listening' ? 'listen' :
         ['stand', 'weight_shift', 'stand', 'relaxed'][Math.floor(now / 11) % 4];
     }
-    if (clip !== this.clip && (!this.previous || now - this.since >= .55)) {
+    if (clip !== this.clip && (this._forceClip || !this.previous || now - this.since >= .55)) {
       this.previous = { clip: this.clip, time: (now - this.since) % 3600 };
       this.clip = clip;
       this.since = now;
     }
+    this._forceClip = false;
     var elapsed = now - this.since;
     if (elapsed >= .55) this.previous = null;
     return { clip: this.clip, time: Math.min(elapsed, 3600), previous: this.previous,

@@ -29,6 +29,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from avatar_jannik_shoulder import _welded_graph
+from avatar_outfits import variant_outfits
 from avatar_registry import AVATARS
 from avatar_rig import rest_pair
 
@@ -138,43 +139,45 @@ def finish_avatar(avatar: str, textures_dir: Path, write: bool) -> bool:
         raise FileNotFoundError(master)
     bpy.ops.wm.open_mainfile(filepath=str(master), load_ui=False, use_scripts=False)
     body, armature = rest_pair(bpy.context.scene)
-    if armature.get(FINISH_TAG) and body.get(FINISH_TAG):
-        print(f"FINISH_SKIP {avatar}: {FINISH_TAG} bereits gespeichert", flush=True)
-        return False
     bones = {b.name for b in armature.data.bones if b.use_deform}
     variants = {o.get("visible_outfit_variant"): o for o in armature.children
                 if o.type == "MESH" and o.get("visible_outfit_variant")}
-    meshes = [body] + [variants[s] for s in OUTFITS if s in variants]
+    outfits = variant_outfits(armature)
+    meshes = [body] + [variants[s] for s in outfits if s in variants]
+    changed = any(not obj.get(FINISH_TAG) for obj in meshes)
     for obj in meshes:
         names = {g.name for g in obj.vertex_groups if g.name in bones}
         if not obj.get(FINISH_TAG):
             soften_joint_weights(obj, names)
             obj[FINISH_TAG] = True
         print(f"FINISH_WEIGHTS {avatar} {obj.name}: {len(obj.data.vertices)} vertices", flush=True)
-    for slot in OUTFITS:
+    for slot in outfits:
         obj = variants.get(slot)
-        png = textures_dir / f"{avatar}_{slot}.png"
         if obj is None:
             continue
-        if not png.is_file():
-            raise FileNotFoundError(f"Haar-Textur fehlt: {png}")
         if not obj.get("avatar_body_hair"):
+            png = textures_dir / f"{avatar}_{slot}.png"
+            if not png.is_file():
+                raise FileNotFoundError(f"Haar-Textur fehlt: {png}")
             mats = [m for m in obj.data.materials if m]
             if len(mats) != 1:
                 raise ValueError(f"{avatar}/{slot}: erwartet ein Material, gefunden {len(mats)}")
             old_name, size = replace_diffuse(mats[0], png)
             obj["avatar_body_hair"] = "painted_v1"
+            changed = True
             print(f"FINISH_HAIR {avatar}/{slot}: {old_name} {size[0]}x{size[1]}", flush=True)
     armature[FINISH_TAG] = "v1"
     body[FINISH_TAG] = True
     # No versioned .blend1 copies next to the single registered master.
     bpy.context.preferences.filepaths.save_version = 0
-    if write:
+    if write and changed:
         bpy.ops.wm.save_as_mainfile(filepath=str(master), check_existing=False)
         print(f"FINISH_SAVED {avatar}: {master}", flush=True)
+    elif not changed:
+        print(f"FINISH_NOOP {avatar}: {master}", flush=True)
     else:
         print(f"FINISH_DRY_RUN {avatar}: {master}", flush=True)
-    return True
+    return changed
 
 
 def main():

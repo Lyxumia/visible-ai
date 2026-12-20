@@ -74,7 +74,7 @@ SLOT_DIRS = {"alltag": "Alltag", "sport": "Sport", "nude": "Nude"}
 
 def original_diffuse(avatar: str, outfit: str) -> Path:
     base = Path.home() / "Documents" / "Electronic Arts" / "Die Sims 4" / "Avatare"
-    slot_dir = base / SOURCE_DIRS[avatar] / SLOT_DIRS[outfit]
+    slot_dir = base / SOURCE_DIRS[avatar] / SLOT_DIRS.get(outfit, outfit.capitalize())
     matches = sorted(slot_dir.glob(f"*_{outfit}_diffuse.png"))
     if len(matches) != 1:
         matches = sorted(slot_dir.glob("*_diffuse.png"))
@@ -396,12 +396,18 @@ def main():
     ap.add_argument("--include-axilla", action="store_true",
                     help="Zusätzlich die früheren gemalten Achselstriche auftragen")
     ap.add_argument("--avatars", nargs="*", default=list(AVATARS))
-    ap.add_argument("--outfits", nargs="*", default=list(OUTFITS))
+    ap.add_argument("--outfits", nargs="*", default=None,
+                    help="Outfit-Slots (Standard: alle vorhandenen GLB-Varianten)")
     args = ap.parse_args()
     for avatar in args.avatars:
         if avatar not in HAIR_RGB:
             raise SystemExit(f"Unbekannter Avatar: {avatar}")
-        for outfit in args.outfits:
+        outfits = args.outfits
+        if outfits is None:
+            found = sorted({p.stem[len(avatar) + 1:] for p in args.asset_dir.glob(f"{avatar}_*.glb")})
+            found = [slot for slot in found if slot and slot != "basis"]
+            outfits = found or list(OUTFITS)
+        for outfit in outfits:
             glb = args.asset_dir / f"{avatar}_{outfit}.glb"
             if not glb.is_file():
                 raise SystemExit(f"GLB fehlt: {glb}")

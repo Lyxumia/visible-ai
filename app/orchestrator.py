@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from . import config, db, emotions, groq_cloud, memory, security, spanish, tools as assistant_tools, tts, video, wake
+from . import config, db, emotions, groq_cloud, jannik, memory, security, spanish, tools as assistant_tools, tts, video, wake
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -478,7 +478,19 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True,
 
 
 _SCENE_LABELS = {"studio": "Studio", "living": "Wohnbereich mit Panoramafenster", "sofa": "auf dem Sofa",
-                 "bedroom": "im Schlafzimmer", "fitness": "im Fitnessbereich"}
+                 "bedroom": "im Schlafzimmer", "fitness": "im Fitnessbereich", "bathroom": "im Badezimmer"}
+
+
+def _scene_label(scene: str) -> str:
+    if scene in _SCENE_LABELS:
+        return _SCENE_LABELS[scene]
+    try:
+        for item in jannik.scene_metadata()[0]:
+            if item.get("id") == scene:
+                return str(item.get("name") or scene)
+    except Exception:
+        pass
+    return scene or "Studio"
 
 
 async def _make_proactive_text(session: "Session", cfg: dict) -> str:
@@ -509,7 +521,7 @@ async def _make_proactive_text(session: "Session", cfg: dict) -> str:
         like_item = re.split(r"[,;/]", str(prefs.get("likes")))[0].strip()[:60]
     elif likes:
         like_item = re.split(r"[,;/]", likes)[0].strip()[:60]
-    scene_label = _SCENE_LABELS.get(scene, "Studio")
+    scene_label = _scene_label(scene)
     if shower:
         scene_label = "unter der Dusche"
     if bool((cfg.get("proactive") or {}).get("use_llm", True)):
@@ -713,7 +725,8 @@ class Session:
         self.last_proactive = 0.0
         self.proactive_seq = 0
         self.proactive_inflight = False
-        self.client_context = {"scene": "studio", "shower": ""}
+        self.client_context = {"scene": "studio", "shower": "", "hands_free": False, "wake_auto": False,
+                               "mic_enabled": False, "work_mode": False, "avatar": ""}
         self.wake_cooldown_until = 0.0
         self.private_mode = False
         self.private_history: list[dict] = []
@@ -857,6 +870,9 @@ class Session:
     # ------------------------------------------------------------------ wake word
     async def on_wake_audio(self, pcm_b64: str) -> None:
         self._use_profile()
+        ctx = self.client_context or {}
+        if not ctx.get("hands_free") or not ctx.get("wake_auto") or not ctx.get("mic_enabled") or ctx.get("work_mode"):
+            return
         if not pcm_b64 or self.state != "idle" or self.wake_stream is None:
             return
         if self.task is not None and not self.task.done():
@@ -913,7 +929,9 @@ class Session:
                 cfg = dict(full_cfg.get("wake") or {})
                 words = config.persona_wake_words(full_cfg)
                 cfg["words"] = words
-                if not cfg.get("enabled", True) or time.time() < self.wake_cooldown_until:
+                ctx = self.client_context or {}
+                if (not ctx.get("hands_free") or not ctx.get("wake_auto") or not ctx.get("mic_enabled")
+                        or ctx.get("work_mode") or not cfg.get("enabled", True) or time.time() < self.wake_cooldown_until):
                     self._wake_queue.clear()
                     return
                 cand = self._wake_queue.pop(0)
@@ -962,9 +980,14 @@ class Session:
         except asyncio.CancelledError:
             raise
 
-    async def on_wake_state(self, passive: bool | None, listening: bool | None, reason: str | None = None) -> None:
+    async def on_wake_state(self, passive: bool | None, listening: bool | None, reason: str | None = None, flags: dict | None = None) -> None:
         self.conn.caps["wake_passive"] = bool(passive)
         self.conn.caps["wake_listening"] = bool(listening)
+        if isinstance(flags, dict):
+            for src, dst in (("handsFree", "hands_free"), ("wakeAuto", "wake_auto"),
+                             ("micEnabled", "mic_enabled"), ("workMode", "work_mode")):
+                if src in flags:
+                    self.client_context[dst] = bool(flags.get(src))
         log.info("WAKE state device=%s passive=%s listening=%s reason=%s", self.conn.device_id, passive, listening, reason)
         await self.manager.broadcast_admins({"type": "wake_state", "device_id": self.conn.device_id, "name": self.conn.name, "passive": passive, "listening": listening, "reason": reason})
 
@@ -1047,12 +1070,21 @@ class Session:
         if not isinstance(payload, dict):
             return
         scene = str(payload.get("scene") or "studio").lower()
-        if scene not in ("studio", "living", "sofa", "bedroom", "fitness", "bathroom"):
+        try:
+            allowed_scenes = jannik.allowed_scene_set()
+        except Exception:
+            allowed_scenes = frozenset(_SCENE_LABELS)
+        if scene not in allowed_scenes:
             scene = "studio"
         shower = str(payload.get("shower") or "").lower()
         if shower not in ("", "run", "hair", "soap", "rinse"):
             shower = ""
-        self.client_context = {"scene": scene, "shower": shower}
+        self.client_context = {"scene": scene, "shower": shower,
+                               "hands_free": bool(payload.get("handsFree")),
+                               "wake_auto": bool(payload.get("wakeAuto")),
+                               "mic_enabled": bool(payload.get("micEnabled")),
+                               "work_mode": bool(payload.get("workMode")),
+                               "avatar": str(payload.get("avatar") or "")}
 
     async def maybe_proactive(self, now: float | None = None) -> bool:
         """Proactively address the user when idle, based on persona, scene, time and memories."""

@@ -28,9 +28,23 @@ SCENE_CLIPS = {
     "rascgal_workout_01": 4.7, "rascgal_workout_02": 8.367, "rascgal_workout_03": 8.367,
     "ds_getready_01": 8.933, "ds_getready_02": 24.0, "ds_getready_03": 24.0,
 }
+SCENE_MANIFEST_PATH = config.WEB_DIR / "static/avatar3d/scenes/manifest.json"
+_SCENE_CLIPS_LIVE = None
 SCENE_METADATA = ("scene", "effect")
-ALLOWED_SCENES = frozenset(("fitness", "bathroom"))
-ALLOWED_EFFECTS = frozenset(("workout", "run", "hair", "soap", "rinse", "bath", "shave", "care"))
+# Fallback metadata; the live catalog (activities.json) is authoritative so a
+# newly imported scene/effect is accepted without touching server code.
+DEFAULT_SCENES = (
+    {"id": "studio", "name": "Studio", "sub": "Schlichter Podest"},
+    {"id": "living", "name": "Wohnbereich", "sub": "Panoramafenster & Warmlicht"},
+    {"id": "sofa", "name": "Sofa", "sub": "Gemütliche Sitzecke"},
+    {"id": "bedroom", "name": "Schlafzimmer", "sub": "Bett & Nachtlicht"},
+    {"id": "fitness", "name": "Fitnessstudio", "sub": "Hanteln, Geräte & Rubber Floor"},
+    {"id": "bathroom", "name": "Badezimmer", "sub": "Mosaik, Dusche & Badewanne"},
+)
+DEFAULT_EFFECTS = {"workout": "fitness", "run": "bathroom", "hair": "bathroom", "soap": "bathroom",
+                   "rinse": "bathroom", "bath": "bathroom", "shave": "bathroom", "care": "bathroom"}
+ALLOWED_SCENES = frozenset(item["id"] for item in DEFAULT_SCENES)
+ALLOWED_EFFECTS = frozenset(DEFAULT_EFFECTS)
 MOVEMENTS = {
     "stand": ("Ruhe", 8), "weight_shift": ("Gewicht verlagern", 8), "relaxed": ("Locker stehen", 8),
     "seated": ("Sitzen", 8), "crossleg": ("Schneidersitz", 3.03), "reclined": ("Liegen", 8),
@@ -113,6 +127,27 @@ _ACTIVITY_CATALOG = None
 _LIBRARY_CLIPS = None
 
 
+def scene_clips() -> dict:
+    """Scene-animation manifest; a newly imported scene clip is picked up here."""
+    global _SCENE_CLIPS_LIVE
+    if _SCENE_CLIPS_LIVE is None:
+        clips = {}
+        try:
+            raw = json.loads(SCENE_MANIFEST_PATH.read_text(encoding="utf-8"))
+            for item in (raw.get("animations") or {}).get("clips", []):
+                if not isinstance(item, dict):
+                    continue
+                name = str(item.get("name") or "")
+                dur = item.get("duration")
+                if not name or name in clips or type(dur) not in (int, float) or dur <= 0:
+                    raise ValueError(f"Ungültiger Szenen-Clip im Manifest: {item!r}")
+                clips[name] = float(dur)
+        except FileNotFoundError:
+            clips = dict(SCENE_CLIPS)
+        _SCENE_CLIPS_LIVE = clips
+    return _SCENE_CLIPS_LIVE
+
+
 def library_clips() -> dict:
     """Manifest of the audited animation library (clip name -> metadata)."""
     global _LIBRARY_CLIPS
@@ -145,8 +180,9 @@ def clip_duration(clip: str) -> float:
     library = library_clips()
     if clip in library:
         return float(library[clip]["duration"])
-    if clip in SCENE_CLIPS:
-        return float(SCENE_CLIPS[clip])
+    scene_map = scene_clips()
+    if clip in scene_map:
+        return float(scene_map[clip])
     if clip in BASE_CLIP_NAMES:
         return float(MOVEMENTS[clip][1])
     raise ValueError(f"Unbekannte Animationsquelle: {clip!r}")
@@ -175,12 +211,51 @@ def phrase_key(value) -> str:
     return " ".join(words).strip()
 
 
+def _scene_metadata(raw: dict) -> tuple[list[dict], dict[str, str]]:
+    """Scene/effect catalog; new scenes can be registered in activities.json."""
+    global ALLOWED_SCENES, ALLOWED_EFFECTS
+    raw_scenes = raw.get("scenes")
+    if isinstance(raw_scenes, list) and raw_scenes:
+        scenes = []
+        seen = set()
+        for item in raw_scenes:
+            if not isinstance(item, dict) or not item.get("id") or item["id"] in seen:
+                raise ValueError(f"Ungültige oder doppelte Szene im Katalog: {item!r}")
+            seen.add(item["id"])
+            scenes.append({"id": str(item["id"]), "name": str(item.get("name") or item["id"]),
+                           "sub": str(item.get("sub") or "")})
+    else:
+        scenes = [dict(item) for item in DEFAULT_SCENES]
+    raw_effects = raw.get("effects")
+    if isinstance(raw_effects, dict) and raw_effects:
+        effects = {str(k): str(v) for k, v in raw_effects.items() if k and v}
+        unknown = sorted(set(effects.values()) - {scene["id"] for scene in scenes})
+        if unknown:
+            raise ValueError(f"Effekt verweist auf unbekannte Szene: {unknown}")
+    else:
+        effects = dict(DEFAULT_EFFECTS)
+    ALLOWED_SCENES = frozenset(scene["id"] for scene in scenes)
+    ALLOWED_EFFECTS = frozenset(effects)
+    return scenes, effects
+
+
+def allowed_scene_set() -> frozenset:
+    _catalog()
+    return ALLOWED_SCENES
+
+
+def scene_metadata() -> tuple[list[dict], dict[str, str]]:
+    catalog = _catalog()
+    return [dict(x) for x in catalog["scenes"]], dict(catalog["effects"])
+
+
 def _catalog() -> dict:
     global _ACTIVITY_CATALOG
     if _ACTIVITY_CATALOG is not None:
         return _ACTIVITY_CATALOG
     raw = json.loads(ACTIVITY_CATALOG_PATH.read_text(encoding="utf-8"))
     categories = [dict(c) for c in raw.get("categories", []) if isinstance(c, dict) and c.get("id")]
+    scenes, effects = _scene_metadata(raw)
     valid_cats = {c["id"] for c in categories}
     entries = []
     seen = set()
@@ -196,7 +271,7 @@ def _catalog() -> dict:
         if bool(item.get("private")) != is_private:
             raise ValueError(f"Privat-Kennzeichnung passt nicht zu {cid}")
         clip = item.get("clip", cid)
-        valid_clips = set(BASE_CLIP_NAMES) | set(PRIVATE_MOVEMENTS) | set(SCENE_CLIPS) | set(library_clips())
+        valid_clips = set(BASE_CLIP_NAMES) | set(PRIVATE_MOVEMENTS) | set(scene_clips()) | set(library_clips())
         if not isinstance(clip, str) or clip not in valid_clips:
             raise ValueError(f"Unbekannte Animationsquelle für {cid}: {clip!r}")
         if bool(item.get("private")) != (clip in PRIVATE_MOVEMENTS):
@@ -240,7 +315,8 @@ def _catalog() -> dict:
             if key in owners and owners[key] != entry["id"]:
                 raise ValueError(f"Doppelter Standard-Sprachbefehl {phrase!r} für {entry['id']} und {owners[key]}")
             owners[key] = entry["id"]
-    _ACTIVITY_CATALOG = {"categories": categories, "activities": entries, "by_id": {e["id"]: e for e in entries}}
+    _ACTIVITY_CATALOG = {"categories": categories, "scenes": scenes, "effects": effects,
+                         "activities": entries, "by_id": {e["id"]: e for e in entries}}
     return _ACTIVITY_CATALOG
 
 
@@ -368,11 +444,14 @@ def gallery_config(overrides: dict | None = None):
             if key in a:
                 row[key] = a[key]
         return row
+    scenes, effects = scene_metadata()
     return {
         "avatars": avatars,
         "outfits": [{"id": key, "name": label} for key, label in OUTFITS.items()],
         "outfits_by_avatar": outfits_by_avatar,
         "bathroom_outfit": "basis",
+        "scenes": scenes,
+        "effects": effects,
         "activity_categories": activity_categories(),
         "movements": [public_entry(a) for a in activities if not a["private"]],
         "private_movements": [public_entry(a) for a in activities if a["private"]],
@@ -386,7 +465,7 @@ def _number(value, low, high):
 
 
 def _clip(payload, gallery=False):
-    valid = (CLIPS | BASE_CLIP_NAMES | set(SCENE_CLIPS) | set(library_clips())) if gallery else CLIPS
+    valid = (CLIPS | BASE_CLIP_NAMES | set(scene_clips()) | set(library_clips())) if gallery else CLIPS
     if not isinstance(payload, dict) or not isinstance(payload.get("clip"), str) or payload["clip"] not in valid:
         raise ValueError("Unknown animation")
     return {"clip": payload["clip"], "time": _number(payload.get("time"), 0, 3600)}

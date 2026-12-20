@@ -71,32 +71,38 @@
       {
         "name": "rascgal_workout_01",
         "kind": "workout",
-        "index": 0
+        "index": 0,
+        "duration": 4.7
       },
       {
         "name": "rascgal_workout_02",
         "kind": "workout",
-        "index": 1
+        "index": 1,
+        "duration": 8.367
       },
       {
         "name": "rascgal_workout_03",
         "kind": "workout",
-        "index": 2
+        "index": 2,
+        "duration": 8.367
       },
       {
         "name": "ds_getready_01",
         "kind": "getready",
-        "index": 0
+        "index": 0,
+        "duration": 8.933
       },
       {
         "name": "ds_getready_02",
         "kind": "getready",
-        "index": 1
+        "index": 1,
+        "duration": 24.0
       },
       {
         "name": "ds_getready_03",
         "kind": "getready",
-        "index": 2
+        "index": 2,
+        "duration": 24.0
       }
     ],
     "channels_per_clip": 555,

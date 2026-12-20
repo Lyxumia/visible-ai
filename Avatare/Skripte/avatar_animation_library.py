@@ -232,7 +232,7 @@ def build() -> None:
         for i, name in bone_nodes
     }
     manifest_clips = []
-    allowed_categories = {"grundhaltungen", "gesten", "sitzen", "fitness", "tanz", "ballett", "privat", "bad"}
+    allowed_categories = {"grundhaltungen", "gesten", "sitzen", "gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag", "fitness", "tanz", "ballett", "privat", "bad"}
     for item in spec:
         marker = (item["pkg"], int(item["low"], 16))
         clip = clips[marker]

@@ -99,29 +99,24 @@ def export_one(avatar: str, slot: str, outfit_id: str | None = None, out_dir: Pa
                 for slot_obj in body.material_slots:
                     slot_obj.link = "DATA"
                     slot_obj.material = original
-                # Use the finished Nude skin atlas (leg-hair densification and
-                # glute shade retouch) on the original material while keeping
-                # the original material/UV contract for the Base body.
-                nude_img = bpy.data.images.get("JannikSchumann_nude_diffuse.png")
-                if nude_img is not None and original.use_nodes:
-                    for node in original.node_tree.nodes:
-                        if (node.type == "TEX_IMAGE" and node.image
-                                and "diffuse" in node.image.name.lower()
-                                and "normal" not in node.image.name.lower()
-                                and "specular" not in node.image.name.lower()):
-                            node.image = nude_img
-        # Matthias' raw base texture still paints the black swim trunks; use the
-        # unclothed finished skin atlas for the privately selectable original
-        # model.  Keep the appended penile material's own cropped/tinted texture.
-        if avatar == "matthias_schweighoefer" and body is not None:
-            nude_img = bpy.data.images.get("MatthiasSchweighofer_nude_diffuse.png")
-            if nude_img is not None:
-                for mat in body.data.materials:
-                    if not mat or not mat.use_nodes or "penis" in mat.name.lower():
-                        continue
-                    for node in mat.node_tree.nodes:
-                        if node.type == "TEX_IMAGE" and node.image and "diffuse" in node.image.name.lower() and "normal" not in node.image.name.lower() and "specular" not in node.image.name.lower():
-                            node.image = nude_img
+        # For every avatar the original base material uses its old base atlas.
+        # The finished Nude atlas carries the current body optimizations (warm
+        # skin tone, painted arm/chest hair, dense leg texture and axilla groom);
+        # use it on the base body's non-penile material slots so Basis looks
+        # receive the same optimizations in every scene and animation.
+        nude_img = next((im for im in bpy.data.images
+                         if "nude" in im.name.lower() and "diffuse" in im.name.lower()
+                         and "normal" not in im.name.lower() and "specular" not in im.name.lower()), None)
+        if nude_img is not None and body is not None:
+            for mat in body.data.materials:
+                if not mat or not mat.use_nodes or "penis" in mat.name.lower():
+                    continue
+                for node in mat.node_tree.nodes:
+                    if (node.type == "TEX_IMAGE" and node.image
+                            and "diffuse" in node.image.name.lower()
+                            and "normal" not in node.image.name.lower()
+                            and "specular" not in node.image.name.lower()):
+                        node.image = nude_img
     # Select armature + the visible body/outfit mesh; export only selected objects.
     bpy.ops.object.select_all(action="DESELECT")
     armature.select_set(True)
@@ -173,11 +168,19 @@ def main() -> int:
                     help="Separate master set, including Mark, named <avatar>.blend")
     args = ap.parse_args(argv)
     avatars = list(AVATARS) if args.avatar == "all" else [args.avatar]
-    slots = list(DEFAULT_OUTFIT_IDS) if args.slot == "all" else [args.slot]
     if args.master_dir:
         for avatar in avatars:
             AVATARS[avatar] = (AVATARS[avatar][0], args.master_dir.resolve() / f"{avatar}.blend")
     for avatar in avatars:
+        if args.slot == "all":
+            # Discover every outfit variant actually present in the master so a
+            # newly imported outfit is exported without editing a slot list.
+            _label, master = AVATARS[avatar]
+            bpy.ops.wm.open_mainfile(filepath=str(master), load_ui=False, use_scripts=False)
+            _body, arm = rest_pair(bpy.context.scene)
+            slots = list(available_outfits(arm))
+        else:
+            slots = [args.slot]
         for slot in slots:
             try:
                 export_one(avatar, slot, args.outfit_id if args.avatar != "all" else None, args.out_dir)

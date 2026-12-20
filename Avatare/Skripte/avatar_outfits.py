@@ -10,6 +10,11 @@ def available_outfits(armature):
         obj.get(VARIANT) == slot for obj in armature.children)))
 
 
+def variant_outfits(armature):
+    """All non-basis outfit variants present in the master (incl. new imports)."""
+    return available_outfits(armature)[1:]
+
+
 def select_outfit(armature, slot):
     """Apply one outfit without restarting, duplicating or modifying the rig."""
     if slot not in available_outfits(armature):

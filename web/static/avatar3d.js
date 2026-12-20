@@ -44,12 +44,12 @@
     this.active = false; this.segments = []; this.epoch = undefined;
     this.director = root.JannikDirector ? new root.JannikDirector() : { frame: function () { return { clip: 'stand', time: 0, mouth: [0, 0, 0] }; } };
     this.avatar = ''; this.outfit = ''; this.view = 'full';
-    this.currentClip = ''; this.action = null; this.prevAction = null;
+    this.currentClip = ''; this.action = null; this.prevAction = null; this._lastDirectorAction = null;
     this.token = 0; this.anims = null; this.clipMap = {}; this.bones = {}; this.rest = {};
     this.lastT = 0; this.raf = 0; this.frames = 0; this.fpsSince = 0; this.fps = 0;
     this.privateOn = false; this.privatePromise = null; this.privateClips = [];
     this.modelCache = {}; this.modelCacheOrder = []; this.rawBaseMap = {}; this.restPos = {}; this._retarget = null; this._retargetClips = {}; this._retargetAvatar = '';
-    this.sceneGroups = {}; this.sceneName = 'studio'; this.sceneEffect = ''; this.gymT = 0; this.bathT = 0;
+    this.sceneGroups = {}; this.sceneName = 'studio'; this.sceneEffect = ''; this.gymT = 0; this.bathT = 0; this.lastSceneError = '';
     this.basisContext = false;
     this.pointer = { x: 0, y: 0 }; this._blinkT = 0; this._blinkNext = 2.4; this._blinkAmt = 0; this._doubleBlink = false;
     this._qualityChecked = 0; this._pixelRatio = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 1.5);
@@ -865,7 +865,7 @@
     this._prepareGround();
     this._applyFit();
     this.mixer = new T.AnimationMixer(this.root);
-    this.currentClip = ''; this.action = null; this.prevAction = null;
+    this.currentClip = ''; this.action = null; this.prevAction = null; this._lastDirectorAction = null;
     if (oldClip && this.clipMap[oldClip]) {
       this._play(oldClip, oldTime, 0.016);
       if (this.action && oldTime > 0) this.action.time = oldTime % Math.max(0.01, this.action.getClip().duration);
@@ -902,13 +902,24 @@
     this.camera.updateProjectionMatrix();
     if (this.virtualCylinder) this._applyOrbit();
   };
-  Avatar3DClient.prototype._play = function (name, time, dt) {
+  Avatar3DClient.prototype._play = function (name, time, dt, forceRestart) {
     var T = root.THREE;
     if (!this.mixer) return;
     var pose = homePose(this, name);
-    var clip = this.clipMap[pose === 'lying' ? 'breath' : name] || this.clipMap['stand'] || this.anims && this.anims[0];
-    if (!clip) return;
-    if (name !== this.currentClip || pose !== this._playingPose) {
+    var requested = this.clipMap[name];
+    if (!requested) {
+      // Never silently play stand or another animation when the mapped clip is absent.
+      this.missingClip = name;
+      this.lastClipError = 'Animation fehlt: ' + name;
+      this._err(new Error(this.lastClipError));
+      return;
+    }
+    this.missingClip = '';
+    this.lastClipError = '';
+    // Always play the requested, catalogued clip. Scene home poses only position/orient
+    // the avatar; they never silently substitute another animation.
+    var clip = requested;
+    if (name !== this.currentClip || pose !== this._playingPose || forceRestart) {
       if ((pose || this._playingPose) && pose !== this._playingPose) {
         this.mixer.stopAllAction();
         this.prevAction = this.action = null;
@@ -1061,7 +1072,10 @@
       var motion = frame.clip;
       if (self.sceneName === 'sofa' && !self.showerOn && !self.director.action &&
           /^(stand|weight_shift|relaxed|talk|listen|think)$/.test(motion)) motion = 'seated';
-      self._play(motion, frame.time, dt);
+      var nextActionObj = self.director ? self.director.action : null;
+      var forceRestart = !!(nextActionObj && nextActionObj !== self._lastDirectorAction);
+      self._lastDirectorAction = nextActionObj;
+      self._play(motion, frame.time, dt, forceRestart);
       if (self.mixer) { self._resetFaceForMixer(); self.mixer.update(dt); }
       self._applyFace(mouth, now - self.epoch, dt);
       self._groundPose();
@@ -1861,7 +1875,12 @@
     if (b.waterMat) b.waterMat.opacity = (active ? .86 : .74) + Math.sin(t * (active ? 2.4 : 1.1)) * (active ? .04 : .015);
   };
   Avatar3DClient.prototype.setScene = function (name) {
-    if (!this.sceneGroups || !this.sceneGroups[name]) name = 'studio';
+    if (!this.sceneGroups || !this.sceneGroups[name]) {
+      // Never silently replace an unknown/newly imported scene with the studio.
+      this.lastSceneError = 'missingScene:' + String(name || '');
+      return false;
+    }
+    this.lastSceneError = '';
     var previous = this.sceneName;
     var need = this.sceneEffect === 'workout' ? 'fitness' : (['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse'].indexOf(this.sceneEffect) >= 0 ? 'bathroom' : '');
     if (need && need !== name) this.setSceneEffect('');
@@ -1877,12 +1896,14 @@
     if (!homePose(this)) this._frame();
     this._applyRazor();
     if (this.active) this._sync();
+    return true;
   };
   Avatar3DClient.prototype.setAutoFrequency = function (seconds) { this.autoEvery = Math.max(5, Math.min(600, Number(seconds) || 30)); this.autoNext = 0; };
   Avatar3DClient.prototype.setPreferredActivity = function (id) {
     if (typeof id === 'string' && this.clipMap && this.clipMap[id]) this.preferredActivity = id;
   };
   Avatar3DClient.prototype._autoStep = function (clock, phase) {
+    var self = this;
     if (!this.autoOn || this.showerOn || !this.director) return;
     if (this.autoNext <= 0) { this.autoNext = clock + Math.max(8, this.autoEvery * 0.8) * (0.8 + Math.random() * 0.4); return; }
     if (clock < this.autoNext) return;
@@ -1891,13 +1912,14 @@
     var byScene = {
       living: ['stand', 'weight_shift', 'relaxed', 'greet', 'breath'],
       sofa: ['seated', 'arms_behind_head', 'reclined', 'crossleg'],
-      bedroom: ['reclined', 'breath', 'relaxed', 'sleep'],
+      bedroom: ['reclined', 'breath', 'relaxed'],
       fitness: ['stretch', 'calisthenics_flow', 'yoga_flow', 'balance_flow', 'stretch_flow'],
       bathroom: ['stand', 'relaxed', 'stretch', 'breath', 'think'],
       studio: ['stand', 'weight_shift', 'stretch', 'laugh', 'talk', 'breath']
     };
-    var list = (byScene[this.sceneName] || byScene.studio).slice();
+    var list = (byScene[this.sceneName] || byScene.studio).filter(function (id) { return !!self.clipMap[id]; });
     if (this.preferredActivity && this.clipMap[this.preferredActivity] && list.indexOf(this.preferredActivity) < 0 && (this.sceneName === 'studio' || this.preferredActivity === this.preferredActivity)) list.unshift(this.preferredActivity);
+    if (!list.length) return;
     var pick = list[Math.floor(Math.random() * list.length)];
     var dur = this.clipMap && this.clipMap[pick] ? this.clipMap[pick].duration : 4;
     this.director.play({ id: pick, duration: Math.min(8, dur) }, clock);

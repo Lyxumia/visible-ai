@@ -43,7 +43,7 @@ import numpy as np
 from mathutils import Matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from avatar_outfits import SLOTS
+from avatar_outfits import SLOTS, available_outfits
 from avatar_registry import AVATARS
 from avatar_rig import rest_pair
 from avatar_universal_finish import replace_diffuse
@@ -657,7 +657,7 @@ def finish_avatar(avatar, textures_dir, masks_dir, locks_per_side, write):
     remove_existing_hair(armature)
     mats = make_hair_materials(avatar, label)
     stats = {}
-    for slot in OUTFITS:
+    for slot in available_outfits(armature):
         src_obj = body if slot == "basis" else variants.get(slot)
         if src_obj is None:
             continue

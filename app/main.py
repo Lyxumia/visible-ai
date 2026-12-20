@@ -832,9 +832,22 @@ async def api_client_persona_activate(payload: dict, auth: dict = Depends(requir
             p[key] = preset[key]
     cfg["active_avatar"] = "jannik" if avatar == "jannik_schumann" else avatar
     config.save_config(cfg)
+    # Return the avatar-scoped conversation context so the client switches history,
+    # persona, wake words and voice together.
+    pid = _clean_profile_id(auth.get("profile"))
+    prev = db.get_active_profile()
+    if pid != prev:
+        db.set_active_profile(pid)
+    db.set_active_avatar(cfg["active_avatar"])
+    conv = db.active_conversation()
+    recent = [{"role": m["role"], "content": m["content"], "ts": m["created_at"]}
+              for m in db.get_messages(conv["id"], limit=24, ascending=True)]
+    if pid != prev:
+        db.set_active_profile(prev)
     db.log_event("persona_activated", {"avatar": avatar, "by": auth.get("role", "device")})
     return {"ok": True, "avatar": avatar, "active_avatar": cfg["active_avatar"],
-            "persona": _persona_fields(p), "wake_words": config.persona_wake_words(cfg)}
+            "persona": _persona_fields(p), "wake_words": config.persona_wake_words(cfg),
+            "conversation": {"id": conv["id"], "title": conv.get("title", "")}, "recent": recent}
 
 
 def _device_private(device_id):
@@ -2023,7 +2036,7 @@ async def websocket_endpoint(ws: WebSocket):
                 if isinstance(pcm, str):
                     await session.on_wake_audio(pcm)
             elif mtype == "wake_state":
-                await session.on_wake_state(msg.get("passive"), msg.get("listening"), msg.get("reason"))
+                await session.on_wake_state(msg.get("passive"), msg.get("listening"), msg.get("reason"), msg)
             elif mtype == "client_diag":
                 await session.on_client_diag(str(msg.get("event") or ""), msg.get("data") if isinstance(msg.get("data"), dict) else {})
             elif mtype == "client_context":

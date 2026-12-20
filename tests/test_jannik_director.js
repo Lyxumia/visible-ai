@@ -104,4 +104,14 @@ assert(dShave.frame(2, 'idle', [0, 0, 0], false).clip === 'think' && dShave.acti
 var dPlayScene = new api.Director();
 dPlayScene.play(allMoves.find(function (m) { return m.id === 'bad_shower'; }), 1);
 assert(dPlayScene.frame(2, 'idle', [0, 0, 0], false).clip === 'ds_getready_02' && dPlayScene.action.effect === 'run', 'manual play carries effect');
+
+// Manual play starts immediately even while assistant is thinking/speaking and can be stopped for room changes.
+var dManual = new api.Director();
+dManual.play({ id: 'fitness_squats', clip: 'eliza_squats', duration: 2, scene: 'fitness', effect: 'workout' }, 10);
+assert(dManual.frame(10.1, 'thinking', [0, 0, 0], false).clip === 'eliza_squats', 'manual play immediate during thinking');
+assert(dManual.frame(10.2, 'speaking', [4, 0, 0], false).clip === 'eliza_squats', 'manual play immediate during speaking');
+assert(dManual.action && dManual.action.effect === 'workout', 'manual play carries scene effect');
+dManual.stop();
+dManual.frame(10.3, 'idle', [0, 0, 0], false);
+assert(dManual.frame(11.0, 'idle', [0, 0, 0], false).clip !== 'eliza_squats', 'stop clears manual activity');
 if (typeof print === 'function') print('Jannik director checks passed');

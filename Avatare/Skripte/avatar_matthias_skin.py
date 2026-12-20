@@ -293,7 +293,11 @@ def main():
         if avatar not in AVATAR_CONFIG:
             raise SystemExit(f"Unbekannter Avatar: {avatar}")
         cfg = AVATAR_CONFIG[avatar]
-        for slot in OUTFITS:
+        found = sorted({p.stem[len(avatar) + 1:] for p in args.asset_dir.glob(f"{avatar}_*.glb")})
+        outfits = [slot for slot in found if slot and slot != "basis"]
+        if not outfits:
+            outfits = list(OUTFITS)
+        for slot in outfits:
             png = args.textures_dir / f"{avatar}_{slot}.png"
             if not png.is_file():
                 raise SystemExit(f"Textur fehlt: {png}")
@@ -312,13 +316,13 @@ def main():
         if args.masks_out is not None:
             args.masks_out.mkdir(parents=True, exist_ok=True)
             ref_rgb = np.array(Image.open(ref_path).convert("RGB"))
-            for slot in OUTFITS:
+            for slot in outfits:
                 pre = np.array(Image.open(args.textures_dir / f"{avatar}_{slot}.preleg.png").convert("RGB"))
                 diff = np.abs(pre.astype(np.int16) - ref_rgb.astype(np.int16)).max(axis=2)
                 mask = strict_skin_mask(pre) & (diff <= 24)
                 np.save(args.masks_out / f"{avatar}_{slot}.npy", mask.astype(np.uint8))
         hair_rgb = bh.HAIR_RGB[avatar]
-        for slot in OUTFITS:
+        for slot in outfits:
             png = args.textures_dir / f"{avatar}_{slot}.png"
             glb = args.asset_dir / f"{avatar}_{slot}.glb"
             if not glb.is_file():

@@ -37,7 +37,7 @@ import numpy as np
 from mathutils import Matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from avatar_outfits import SLOTS
+from avatar_outfits import SLOTS, available_outfits
 from avatar_registry import AVATARS
 from avatar_rig import rest_pair
 from avatar_axilla_hair3d import _erode3, mesh_arrays, vertex_weight_table
@@ -375,7 +375,7 @@ def finish_avatar(avatar, masks_dir, write):
                 if o.type == "MESH" and o.get("visible_outfit_variant")}
     remove_existing_leg_hair(armature)
     mats = make_leg_materials(avatar, label)
-    targets = [("basis", body)] + [(slot, variants.get(slot)) for slot in ("alltag", "sport", "nude")]
+    targets = [("basis", body)] + [(slot, variants.get(slot)) for slot in available_outfits(armature)[1:]]
     for slot, src_obj in targets:
         if src_obj is None:
             continue
