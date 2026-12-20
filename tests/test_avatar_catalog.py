@@ -541,8 +541,8 @@ class ActivityCatalogTests(unittest.TestCase):
         self.assertIn("smooth(0.055, 0.120, z) * (1.0 - smooth(0.760, 0.895, z))", skin)
         self.assertIn("_smooth(0.055, 0.120, z) * (1.0 - _smooth(0.760, 0.895, z))", legs)
         expected_leg = {
-            ("mark_phillips", "basis"): 58608, ("mark_phillips", "alltag"): 53940,
-            ("mark_phillips", "sport"): 51720, ("mark_phillips", "nude"): 58968,
+            ("mark_phillips", "basis"): 57144, ("mark_phillips", "alltag"): 53448,
+            ("mark_phillips", "sport"): 51516, ("mark_phillips", "nude"): 58068,
             ("colten_derozen", "basis"): 62184, ("colten_derozen", "alltag"): 50676,
             ("colten_derozen", "sport"): 53916, ("colten_derozen", "nude"): 58248,
             ("anton_drieger", "basis"): 51840, ("anton_drieger", "alltag"): 50592,
@@ -589,7 +589,7 @@ class ActivityCatalogTests(unittest.TestCase):
                 mat = doc["materials"][prim["material"]]
                 self.assertIn("Beinhaar 3D", mat.get("name", ""), path)
                 self.assertEqual(mat["pbrMetallicRoughness"].get("roughnessFactor"), 0.8, path)
-            # v46 reference counts. Demand at least double the actual skinned
+            # v52 reference counts (Mark leg-hair roots on genitals pruned). Demand at least double the actual skinned
             # strands on every slot, with an explicit upper mobile budget.
             self.assertEqual(total % 12, 0, path)
             self.assertGreaterEqual(total, verts, path)

@@ -112,6 +112,9 @@ def strict_skin_mask(rgb):
 def region_weight(p, kind):
     x, y, z = p
     ax = abs(x)
+    # Never project body hair onto the genitals (penis shaft/glans in rest pose).
+    if kind in ("legs", "chest") and ax < 0.050 and y < -0.025 and z > 0.780:
+        return 0.0, None
     if kind == "chest":
         if y > -0.012 or ax > 0.205 or z < 1.00 or z > 1.50:
             return 0.0, None

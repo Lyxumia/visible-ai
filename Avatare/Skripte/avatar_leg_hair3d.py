@@ -52,7 +52,7 @@ PALETTE_WEIGHTS = (0.26, 0.46, 0.28)
 # Individual, dense leg-hair profiles for all eight avatars (denser, longer,
 # varied growth flow by thigh/knee/calf; hair colour follows the avatar).
 PROFILES = {
-    "mark_phillips": {"rgb": (56, 40, 27), "density": 8800.0, "length": 1.16, "curl": 1.12, "radius": 1.08},
+    "mark_phillips": {"rgb": (97, 72, 52), "density": 8800.0, "length": 1.16, "curl": 1.12, "radius": 1.08},
     "colten_derozen": {"rgb": (42, 31, 23), "density": 9300.0, "length": 1.20, "curl": 1.18, "radius": 1.10},
     "anton_drieger": {"rgb": (78, 56, 36), "density": 9000.0, "length": 1.14, "curl": 1.06, "radius": 1.07},
     "jannik_schumann": {"rgb": (70, 49, 32), "density": 9600.0, "length": 1.22, "curl": 1.20, "radius": 1.12},
@@ -109,6 +109,9 @@ def make_leg_materials(avatar, label):
 def leg_weight(p):
     x, y, z = p
     if abs(x) > 0.245 or z < 0.050 or z > 0.895:
+        return 0.0
+    # Never grow leg hair on the genitals (penis/shaft/glans region in rest pose).
+    if abs(x) < 0.050 and y < -0.025 and z > 0.780:
         return 0.0
     return float(_smooth(0.055, 0.120, z) * (1.0 - _smooth(0.760, 0.895, z)))
 
