@@ -95,7 +95,11 @@ In v53 wurde die Pipeline korrigiert:
 
 ## 6. Deployment Spooky
 
-*(Ergebnisse werden nach dem Rollout ergänzt.)*
+- **Stage/Backup:** 15 Dateien (App `config.py`/`living.py`, Web-Shell/Service-Worker/Assets, `activities.json`, `library_manifest.json`, `animations_library.glb`, `library_clips.json`, Pipeline-Skript und Doku) per SHA-256-Manifest in `C:\Temp\v53-stage` verifiziert (Tar 31.703.040 Bytes, Quellsumme 31.672.430 Bytes); 14 bestehende Dateien nach `C:\Temp\backup-v53-vor-rollout` gesichert (`docs/ANIMATIONS2_BERICHT.md` war neu).
+- **Rollout:** Dienst `VisibleAI` gestoppt, Tar nach `C:\Program Files\VisibleAI` entpackt, Dienst gestartet; **`VERIFY total=15 bad=0`**, Dienst **Running**, `/api/health` `status=ok`, `web_build=mateo-v53`, `platform=Windows`, `tls=true`.
+- **Produktive Prüfung:** Statische Dateien `/`, `/sw.js`, `/static/app.js?v=54`, `/static/avatar3d.js?v=22`, `activities.json`, `library_manifest.json` und `animations_library.glb` **7/7 byteidentisch** zum lokalen Stand (GLB 29.751.048 Bytes, SHA-256 `de3d3adf…`); Katalog **481 öffentlich / 41 privat / 15 Kategorien**, 6 Szenen, 8 Effekte, alle öffentlichen Aktivitäten mit Szene; Living-API OK (`mode=living`, 13 Tagesplanblöcke); 24/24 öffentliche/Basis-Modellendpunkte bytegleich, Mark-Nude 403.
+- **Produktive UI (temporäres Gerät, mobiles 390×844, HTTPS/Tailscale):** Build `mateo-v53`, 8 Avatare, 481/41/15, Mark Alltag geladen; 5 repräsentative neue Clips (`a2_ouija_01` Studio, `a2_stehgespraech_01` Wohnbereich, `a2sit_sitzdialog_01` Sofa, `a2lie_aufwachen_01` Schlafzimmer, `a2_laufstil_01` Fitness/Workout) **5/5 OK**; Privatmodus: `basis` geladen, nach Ausschalten sofort `alltag`; `POST /api/client/persona/activate` im Testclient blockiert (1); 0 Page-Errors. Der produktive Living-Modus war bereits aktiv (`living`, Musik aus, 13 Tagesplanblöcke, aktuelle Aktivität `a2sit_sofaruhe_01`); die tatsächliche Living-Aktionswiedergabe wurde lokal bei allen 8 Avataren geprüft.
+- **Zustandswahrung/Aufräumen:** Temporäres Gerät gelöscht, Pairing widerrufen, `data/secrets.json`, `pairing_final.json` und `qr_final.png` aus dem Sicherungsordner wiederhergestellt; Temp-Stage, Temp-Skripte und Pairing-Sicherung auf dem Server entfernt (Rollback-Backup `C:\Temp\backup-v53-vor-rollout` belassen). Pre/Post identisch: **10 Geräte** (Hash `fd15dd7ec7308544`), `active_avatar=johnny_schwarz`, Pairing vorhanden/Code vorhanden, **6 Gespräche / 167 Nachrichten**, `living.mode=living`, `music=false`. Keine echten Chat-/Sprachnachrichten in der Produktion erzeugt.
 
 
 ## Anhang: Integrierte Quellpakete (57 Packages, 206 Clips)
@@ -166,3 +170,4 @@ In v53 wurde die Pipeline korrigiert:
 - Paar-/Dialog-Clips werden als Solo-Hälften auf einem Avatar dargestellt; ein zweiter synchronisierter Partner ist nicht Teil dieser Integration.
 - Für Clips mit Accessoires (Telefon, Buch, Tasse usw.) wurden keine neuen 3D-Requisiten erstellt; telefonierende Clips funktionieren als Gestik/Pantomime, reine Gegenstands-Pakete blieben ausgeschlossen.
 - Die Prüfung erfolgte lokal mit isoliertem `VISIBLE_DATA` und headless Edge/Chromium (SwiftShader); keine physische iPhone-/Windows-Geräteabnahme.
+- Im produktiven Temporär-Client wurde der bereits laufende Living-Zustand angezeigt, aber keine neue autonome Living-Aktion erzwungen; die Living-Aktionswiedergabe selbst wurde lokal 8/8 Avatare sowie mit neuer Playlist und neuem Tagesplan geprüft.
