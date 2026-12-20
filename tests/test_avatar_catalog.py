@@ -523,7 +523,10 @@ class ActivityCatalogTests(unittest.TestCase):
         self.assertIn('"jannik_schumann": {"tone": False, "warm": 0.95, "chest": 0.0, "legs": 88000.0}', skin)
         for _avatar in ("mark_phillips", "colten_derozen", "anton_drieger", "ian_francis",
                         "johnny_schwarz", "mateo_busch"):
-            self.assertIn(f'"{_avatar}": {{"tone": False, "warm":', skin)
+            if _avatar == "ian_francis":
+                self.assertIn(f'"{_avatar}": {{"tone": False, "warm":', skin)
+            else:
+                self.assertIn(f'"{_avatar}": {{"tone": False, "warm":', skin)
         self.assertIn("def warm_skin", skin)
         self.assertIn("strict_skin_mask", skin)
         self.assertIn("skin_ref_path", skin)
@@ -549,8 +552,8 @@ class ActivityCatalogTests(unittest.TestCase):
             ("anton_drieger", "sport"): 50220, ("anton_drieger", "nude"): 51516,
             ("jannik_schumann", "basis"): 65556, ("jannik_schumann", "alltag"): 35376,
             ("jannik_schumann", "sport"): 62808, ("jannik_schumann", "nude"): 66636,
-            ("ian_francis", "basis"): 57288, ("ian_francis", "alltag"): 55212,
-            ("ian_francis", "sport"): 54480, ("ian_francis", "nude"): 55872,
+            ("ian_francis", "basis"): 23412, ("ian_francis", "alltag"): 23028,
+            ("ian_francis", "sport"): 22716, ("ian_francis", "nude"): 23412,
             ("johnny_schwarz", "basis"): 55764, ("johnny_schwarz", "alltag"): 52764,
             ("johnny_schwarz", "sport"): 53280, ("johnny_schwarz", "nude"): 54468,
             ("mateo_busch", "basis"): 58200, ("mateo_busch", "alltag"): 55572,
@@ -594,7 +597,8 @@ class ActivityCatalogTests(unittest.TestCase):
             self.assertEqual(total % 12, 0, path)
             self.assertGreaterEqual(total, verts, path)
             self.assertLessEqual(total, verts, path)
-            self.assertGreater(total, 30000, path)  # dense 3D leg hair on every avatar/outfit
+            # v54: Ian's leg hair is deliberately lighter/sparser to match his torso tone.
+            self.assertGreater(total, 20000 if avatar == "ian_francis" else 30000, path)
         # The same penile mesh/material is attached to Matthias' Nude and Basis bodies.
         penis = (ROOT / "Avatare/Skripte/avatar_matthias_penis.py").read_text(encoding="utf-8")
         self.assertIn('("basis", base_obj)', penis)

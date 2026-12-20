@@ -102,13 +102,17 @@ class NightImprovementTests(unittest.TestCase):
                    "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
         hair_rgb = {m[0]: m[1:] for m in re.findall(r'"([a-z_]+)": \((\d+), (\d+), (\d+)\)', body_hair)}
         self.assertEqual(set(hair_rgb), set(avatars))
-        skin_cfg = {m[0]: m[1:] for m in re.findall(r'"([a-z_]+)": \{"tone": (?:True|False), "warm": ([0-9.]+), "chest": [0-9.]+, "legs": ([0-9.]+)\}', skin_src)}
+        skin_cfg = {m[0]: m[1:] for m in re.findall(r'"([a-z_]+)": \{"tone": (?:True|False), "warm": ([0-9.]+), "chest": [0-9.]+(?:, "legs": ([0-9.]+))?[^}]*\}', skin_src)}
         self.assertEqual(set(skin_cfg), set(avatars))
-        self.assertTrue(all(float(w) > 0 and float(l) >= 80000 for w, l in skin_cfg.values()))
+        for avatar, (w, l) in skin_cfg.items():
+            self.assertGreater(float(w), 0)
+            # v54: Ian's leg hair is lightened to match his torso tone.
+            self.assertGreaterEqual(float(l), 40000 if avatar == "ian_francis" else 80000)
         leg_profiles = {m[0]: m[1] for m in re.findall(r'"([a-z_]+)": \{"rgb": \(\d+, \d+, \d+\), "density": ([0-9.]+)', leg_src)}
         self.assertEqual(set(leg_profiles), set(avatars))
         self.assertEqual(len(set(leg_profiles.values())), len(avatars))
-        self.assertTrue(all(float(d) >= 8600 for d in leg_profiles.values()))
+        for avatar, d in leg_profiles.items():
+            self.assertGreaterEqual(float(d), 4000 if avatar == "ian_francis" else 8600)
         self.assertIn("v3_night", leg_src)
         for avatar in avatars:
             for outfit in ("basis", "alltag", "sport", "nude"):

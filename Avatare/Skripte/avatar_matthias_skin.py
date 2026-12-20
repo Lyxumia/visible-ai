@@ -47,7 +47,8 @@ AVATAR_CONFIG = {
     "colten_derozen": {"tone": False, "warm": 1.00, "chest": 0.0, "legs": 86000.0},
     "anton_drieger": {"tone": False, "warm": 0.82, "chest": 0.0, "legs": 84000.0},
     "jannik_schumann": {"tone": False, "warm": 0.95, "chest": 0.0, "legs": 88000.0},
-    "ian_francis": {"tone": False, "warm": 1.00, "chest": 0.0, "legs": 88000.0},
+    "ian_francis": {"tone": False, "warm": 1.00, "chest": 0.0, "legs": 46000.0,
+                    "leg_lift": 1.24, "leg_rgb": (88, 64, 46), "leg_alpha": 0.55},
     "johnny_schwarz": {"tone": False, "warm": 0.58, "chest": 0.0, "legs": 80000.0},
     "mateo_busch": {"tone": False, "warm": 0.68, "chest": 0.0, "legs": 80000.0},
     "matthias_schweighoefer": {"tone": True, "warm": 0.66, "chest": 14500.0, "legs": 90000.0},
@@ -140,8 +141,57 @@ def region_weight(p, kind):
     return 0.0, None
 
 
+def leg_region_mask(glb_path: Path, width: int, height: int) -> np.ndarray:
+    """Rasterise the exposed leg-skin UV triangles of a body GLB into a texel mask."""
+    doc, binary = bh.load_glb(glb_path)
+    prim = None
+    for mesh in doc.get("meshes", []):
+        if "AxillaHair" in mesh.get("name", "") or "LegHair" in mesh.get("name", ""):
+            continue
+        for cand in mesh.get("primitives", []):
+            mat = doc["materials"][cand["material"]]
+            if ("baseColorTexture" in mat.get("pbrMetallicRoughness", {})
+                    and "penis" not in mat.get("name", "").lower()):
+                prim = cand
+                break
+        if prim is not None:
+            break
+    if prim is None:
+        raise ValueError("no body primitive")
+    attrs = prim["attributes"]
+    pos_gltf = bh.read_float_accessor(doc, binary, attrs["POSITION"], 3)
+    pos = [(p[0], -p[2], p[1]) for p in pos_gltf]
+    uv = bh.read_float_accessor(doc, binary, attrs["TEXCOORD_0"], 2)
+    idx = bh.read_indices(doc, binary, prim["indices"])
+    mask_img = Image.new("L", (width, height), 0)
+    draw = ImageDraw.Draw(mask_img)
+    for i in range(0, len(idx) - 2, 3):
+        i0, i1, i2 = idx[i], idx[i + 1], idx[i + 2]
+        cen = tuple((pos[i0][k] + pos[i1][k] + pos[i2][k]) / 3.0 for k in range(3))
+        if region_weight(cen, "legs")[0] <= 0:
+            continue
+        poly = [(uv[j][0] * width, uv[j][1] * height) for j in (i0, i1, i2)]
+        draw.polygon(poly, fill=255)
+    return np.array(mask_img) > 0
+
+
+def lift_leg_skin(img, mask, gain):
+    """Lighten only leg skin texels toward the torso tone (cloth untouched)."""
+    if gain <= 1.0:
+        return img
+    a = np.array(img).astype(np.float32)
+    rgb = a[..., :3]
+    sel = mask & (a[..., 3] > 0) & strict_skin_mask(rgb.astype(np.uint8))
+    lifted = rgb * float(gain)
+    lifted = np.where(lifted > 235.0, 235.0 + (lifted - 235.0) * 0.35, lifted)
+    rgb2 = rgb.copy()
+    rgb2[sel] = np.clip(lifted[sel], 0, 255)
+    a[..., :3] = rgb2
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
 def paint_regions(glb_path: Path, png_path: Path, seed: int, hair_rgb, regions,
-                  skin_ref_path: Path | None = None):
+                  skin_ref_path: Path | None = None, leg_rgb=None, leg_alpha=1.0):
     base = Image.open(png_path).convert("RGBA")
     a = np.array(base)
     rgb = a[..., :3]
@@ -248,7 +298,7 @@ def paint_regions(glb_path: Path, png_path: Path, seed: int, hair_rgb, regions,
                     length_m = rng.triangular(0.0052, 0.019, 0.0115)
                     bend = rng.uniform(-0.24, 0.24)
                     shade = rng.uniform(0.76, 1.18)
-                    alpha = int(rng.uniform(100, 196) * (0.65 + 0.35 * wp) * 0.96)
+                    alpha = int(rng.uniform(100, 196) * (0.65 + 0.35 * wp) * 0.96 * leg_alpha)
                     width = 1 if rng.random() < 0.80 else 2
                 else:
                     fx = flow[0] + rng.gauss(0, 0.30)
@@ -273,9 +323,10 @@ def paint_regions(glb_path: Path, png_path: Path, seed: int, hair_rgb, regions,
                 x1, y1 = x0 + du * lpix, y0 + dv * lpix
                 xm = x0 + du * lpix * 0.5 - dv * lpix * bend
                 ym = y0 + dv * lpix * 0.5 + du * lpix * bend
-                hr = min(140, int(hair_rgb[0] * shade))
-                hg = min(96, int(hair_rgb[1] * shade))
-                hb = min(72, int(hair_rgb[2] * shade))
+                src_rgb = (leg_rgb or hair_rgb) if kind == "legs" else hair_rgb
+                hr = min(140, int(src_rgb[0] * shade))
+                hg = min(96, int(src_rgb[1] * shade))
+                hb = min(72, int(src_rgb[2] * shade))
                 draw.line([(x0, y0), (xm, ym), (x1, y1)], fill=(hr, hg, hb, alpha), width=width)
                 counts[kind] += 1
                 drawn += 1
@@ -312,6 +363,10 @@ def main():
                 staged = tone_skin(staged)
             if cfg.get("warm", 0) > 0:
                 staged = warm_skin(staged, cfg["warm"])
+            if cfg.get("leg_lift", 1.0) > 1.0:
+                glb = args.asset_dir / f"{avatar}_{slot}.glb"
+                if glb.is_file():
+                    staged = lift_leg_skin(staged, leg_region_mask(glb, *staged.size), cfg["leg_lift"])
             staged.save(png)
             # Phase-1 reference before any projected chest/leg strokes.
             Image.open(png).convert("RGBA").save(png.with_suffix(".preleg.png"))
@@ -334,7 +389,8 @@ def main():
             base_img.save(png)
             regions = [(k, cfg[k]) for k in ("chest", "legs") if cfg[k] > 0]
             paint_regions(glb, png, bh.seed_for(avatar, slot), hair_rgb, regions,
-                          skin_ref_path=ref_path if cfg["legs"] > 0 else None)
+                          skin_ref_path=ref_path if cfg["legs"] > 0 else None,
+                          leg_rgb=cfg.get("leg_rgb"), leg_alpha=cfg.get("leg_alpha", 1.0))
             print("SKIN_DONE", avatar, slot, flush=True)
 
 

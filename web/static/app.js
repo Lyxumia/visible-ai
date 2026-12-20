@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v53';
+  var CLIENT_BUILD = 'mateo-v54';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -6251,6 +6251,7 @@
         avatarOutfit: outfitForAvatar(settings.visualAvatar), controlOpen: !!State.ui.controlOpen, controlTab: State.ui.controlTab || 'avatar',
         scene3d: activeScene, shower: showerMode, cylinder: !!virtualCylinderOn, lastActivity: State.ui.lastActivityId || '',
         sceneEffect: (jannikPortrait && jannikPortrait.sceneEffect) || sceneEffectMode || '',
+        poseMetrics: (jannikPortrait && jannikPortrait.getPoseMetrics) ? jannikPortrait.getPoseMetrics() : null,
         lastSceneError: (jannikPortrait && jannikPortrait.lastSceneError) || '',
         showerOn: !!(jannikPortrait && jannikPortrait.showerOn),
         razorVisible: !!(jannikPortrait && jannikPortrait.razorGroup && jannikPortrait.razorGroup.visible),
