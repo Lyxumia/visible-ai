@@ -6,7 +6,7 @@
   <title>Mateo – Visible AI</title>
   <meta name="description" content="Mateo – dein persönlicher KI-Begleiter von Visible AI.">
   <meta name="theme-color" content="#0f0d0c">
-  <meta name="mateo-build" content="mateo-v51">
+  <meta name="mateo-build" content="mateo-v52">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/static/icons/icon-512.png">
-  <link rel="stylesheet" href="/static/styles.css?v=37">
+  <link rel="stylesheet" href="/static/styles.css?v=38">
 </head>
 <body>
 
@@ -408,11 +408,23 @@
       </div>
       <button id="controlClose" class="icon-btn" type="button" aria-label="Steuerung schließen"><svg class="ic" aria-hidden="true"><use xlink:href="#i-close"></use></svg></button>
     </header>
+    <div class="living-bar" id="livingBar">
+      <div class="living-bar-head">
+        <span class="living-label">Living Mode</span>
+        <span id="livingStatus" class="living-status" aria-live="polite">Manuell</span>
+      </div>
+      <div class="seg living-seg" id="livingModeSwitch" role="group" aria-label="Living Mode umschalten">
+        <button type="button" data-living-mode="manual" aria-pressed="true">Manuell</button>
+        <button type="button" data-living-mode="living" aria-pressed="false">Living Mode</button>
+        <button type="button" data-living-mode="paused" aria-pressed="false">Pausiert</button>
+      </div>
+    </div>
     <div class="control-tabs" role="tablist" aria-label="Steuerungsbereiche">
       <button class="control-tab" type="button" role="tab" id="tabAvatar" aria-controls="panelAvatar" aria-selected="true" data-control-tab="avatar">Avatar</button>
       <button class="control-tab" type="button" role="tab" id="tabOutfit" aria-controls="panelOutfit" aria-selected="false" data-control-tab="outfit">Outfit</button>
       <button class="control-tab" type="button" role="tab" id="tabActivities" aria-controls="panelActivities" aria-selected="false" data-control-tab="activities">Aktivitäten</button>
       <button class="control-tab" type="button" role="tab" id="tabScenes" aria-controls="panelScenes" aria-selected="false" data-control-tab="scenes">Szenen</button>
+      <button class="control-tab" type="button" role="tab" id="tabLiving" aria-controls="panelLiving" aria-selected="false" data-control-tab="living">Living</button>
     </div>
     <div class="sheet-body control-body">
       <section id="panelAvatar" class="control-panel" role="tabpanel" aria-labelledby="tabAvatar">
@@ -448,6 +460,42 @@
           <label class="cyl-slider-row" for="cylD"><span>Durchmesser</span><input id="cylD" type="range" min="0.9" max="2.6" step="0.05" value="1.24"></label>
           <label class="cyl-slider-row" for="cylLight"><span>Beleuchtung</span><input id="cylLight" type="range" min="0.4" max="2" step="0.1" value="1"></label>
         </div>
+      </section>
+      <section id="panelLiving" class="control-panel" role="tabpanel" aria-labelledby="tabLiving" hidden>
+        <div class="control-headline living-headline">
+          <div><strong id="livingPhase">Living Mode</strong><span id="livingMeta" class="control-meta">Manuell</span></div>
+          <span id="livingMusicBadge" class="pc-badge" hidden>Musik</span>
+        </div>
+        <p id="livingActivity" class="control-lead control-lead-tight">Aktiviere Living Mode, damit dein Avatar eigenständig durch den Tag geht.</p>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Musikmodus</span><span class="row-sub">Tanzen und rhythmische Bewegungen zur Musik (WebAudio-Takt)</span></div>
+          <button id="livingMusicSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Musikmodus"></button>
+        </div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Eigenständige Gespräche</span><span class="row-sub">Spontane Ansprachen passend zu Aktivität und Tageszeit (im Privatmodus aus)</span></div>
+          <button id="livingChatterSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Eigenständige Gespräche"></button>
+        </div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Auf Anwesenheit &amp; Licht reagieren</span><span class="row-sub">Home Assistant optional, nur lesend – keine Gerätesteuerung</span></div>
+          <button id="livingHaSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Home Assistant Reaktion"></button>
+        </div>
+        <p id="livingHaStatus" class="hint">Home Assistant nicht aktiv.</p>
+        <div class="persona-form living-form">
+          <label for="livingPlaylist">Eigene Playlist (Aktivitäts-IDs, Komma-getrennt – leer = Tagesplan)</label>
+          <input id="livingPlaylist" type="text" maxlength="900" autocomplete="off" placeholder="z. B. yoga_flow, ls_talk2_03, dance_groove">
+          <label for="livingMusicPlaylist">Musik-Playlist (Tanz-Clips, Komma-getrennt)</label>
+          <input id="livingMusicPlaylist" type="text" maxlength="900" autocomplete="off" placeholder="dance_groove, koya_dance_02, ks_dance_02">
+          <label for="livingCompanion">Mitbewohner / Companion</label>
+          <select id="livingCompanion"><option value="">Allein</option></select>
+          <label for="livingSchedule">Tagesplan (JSON, optional – leer = automatischer Tagesplan)</label>
+          <textarea id="livingSchedule" rows="3" maxlength="6000" autocomplete="off" placeholder='[{"start":"07:00","end":"08:00","phase":"hygiene","activities":["bad_shower"]}]'></textarea>
+        </div>
+        <div class="row-actions"><button id="btnLivingSave" class="btn btn-ghost btn-small" type="button">Living-Einstellungen speichern</button></div>
+        <p id="livingSaveStatus" class="hint"></p>
+        <h3 class="control-subtitle">Heutiger Tagesplan</h3>
+        <div id="livingPlan" class="living-plan"></div>
+        <h3 class="control-subtitle">Avatare &amp; gemeinsame Momente</h3>
+        <div id="livingCompanions" class="living-companions"></div>
       </section>
     </div>
   </aside>
@@ -493,7 +541,7 @@
 <script src="/static/jannik.js?v=12"></script>
 <script src="/static/vendor/three.min.js"></script>
 <script src="/static/vendor/GLTFLoader.js"></script>
-<script src="/static/avatar3d.js?v=20"></script>
-<script src="/static/app.js?v=52"></script>
+<script src="/static/avatar3d.js?v=21"></script>
+<script src="/static/app.js?v=53"></script>
 </body>
 </html>

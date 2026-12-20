@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from . import config, db, emotions, groq_cloud, jannik, memory, security, spanish, tools as assistant_tools, tts, video, wake
+from . import config, db, emotions, groq_cloud, jannik, living as living_mod, memory, security, spanish, tools as assistant_tools, tts, video, wake
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -524,6 +524,17 @@ async def _make_proactive_text(session: "Session", cfg: dict) -> str:
     scene_label = _scene_label(scene)
     if shower:
         scene_label = "unter der Dusche"
+    living = getattr(session, "living", None)
+    living_bits = ""
+    if living is not None and getattr(living, "mode", "") == "living":
+        snap = living.snapshot()
+        cur = snap.get("current") or {}
+        living_bits = f"Living Mode aktiv: {snap.get('phase_label') or snap.get('phase')}"
+        if cur.get("name"):
+            living_bits += f", gerade {cur.get('name')}"
+        if snap.get("ha", {}).get("summary"):
+            living_bits += f" ({snap.get('ha', {}).get('summary')})"
+        living_bits += ". "
     if bool((cfg.get("proactive") or {}).get("use_llm", True)):
         try:
             system = (
@@ -534,7 +545,7 @@ async def _make_proactive_text(session: "Session", cfg: dict) -> str:
                 "Keine Begrüßungsfloskeln wie Hallo, keine Fragenkette, keine Erklärung, kein Markdown, keine Emojis. "
                 "Du darfst selten [[laugh]] oder [[whisper]]...[[/whisper]] nutzen, aber nur wenn es passt."
             )
-            situ = f"Tageszeit: {daypart}. Szene: {scene_label}. "
+            situ = f"Tageszeit: {daypart}. Szene: {scene_label}. {living_bits}"
             if like_item:
                 situ += f"Nutzer mag: {like_item}. "
             if not getattr(session, "private_mode", False):
@@ -556,7 +567,14 @@ async def _make_proactive_text(session: "Session", cfg: dict) -> str:
         except Exception as exc:
             log.debug("proactive llm unavailable: %s", exc)
     # Deterministic fallback in persona voice; no external service needed.
-    if shower:
+    if living_bits:
+        cur = ((living.snapshot().get("current") or {}) if living is not None else {})
+        label = cur.get("name") or "meinem Tagesablauf"
+        options = [
+            f"Ich bin gerade mit {label} beschäftigt – magst du kurz dazukommen?",
+            f"Mein Tag läuft gerade ruhig weiter. Wie sieht deiner aus?",
+        ]
+    elif shower:
         options = ["Das Wasser fühlt sich gerade genau richtig an. Magst du kurz Gesellschaft leisten?",
                    "Ich bin unter der Dusche – ruf einfach, wenn du etwas brauchst."]
     elif scene == "sofa":
@@ -736,6 +754,9 @@ class Session:
         self.client_diag: list[dict] = []
         self._hist_anchor_id = 0
         self._hist_conv_id = ""
+        self.living = living_mod.LivingController(getattr(conn, "device_id", ""))
+        self._living_ha_at = 0.0
+        self._living_last_seq = 0
         try:
             self.wake_stream = wake.WakeStream()
         except Exception as exc:
@@ -791,7 +812,10 @@ class Session:
         self.private_mode = bool(enabled)
         if self.private_mode:
             self.private_history = []
+            self.living.ha_context = {"enabled": False, "connected": False, "presence": "unknown",
+                                      "dark": None, "light_on": None, "summary": "Privatmodus"}
         await self.send({"type": "private", "enabled": self.private_mode})
+        await self.send({"type": "living_state", **self.living.snapshot()})
         await self.manager.broadcast_admins({"type": "device_private", "device_id": self.conn.device_id, "name": self.conn.name, "private": self.private_mode})
 
     # ------------------------------------------------------------------ messaging helpers
@@ -843,6 +867,7 @@ class Session:
             "conversation_id": conv["id"],
             "recent": [{"role": m["role"], "content": m["content"], "ts": m["created_at"]} for m in db.get_messages(conv["id"], limit=24, ascending=True)],
             "client_defaults": cfg.get("client_defaults", {}),
+            "living": {**self.living.snapshot(), "config": living_mod.living_public_state(cfg)},
             "smart": groq_cloud.groq_cloud.brief_status(cfg),
         }
 
@@ -1085,12 +1110,83 @@ class Session:
                                "mic_enabled": bool(payload.get("micEnabled")),
                                "work_mode": bool(payload.get("workMode")),
                                "avatar": str(payload.get("avatar") or "")}
+        if payload.get("avatar"):
+            self.living.set_avatar(str(payload.get("avatar")))
+
+    # ------------------------------------------------------------------ Living Mode
+    async def set_living(self, payload: dict) -> None:
+        if not isinstance(payload, dict):
+            await self.send({"type": "error", "code": "living_invalid", "message": "Ungültige Living-Mode-Anfrage"})
+            return
+        cfg = config.load_config()
+        try:
+            living_mod.apply_living_update(payload, cfg)
+        except ValueError as exc:
+            await self.send({"type": "error", "code": "living_invalid", "message": str(exc)})
+            return
+        if payload.get("avatar"):
+            self.living.set_avatar(str(payload.get("avatar")))
+        self.living.sync_from_config()
+        if not self.private_mode:
+            await self.living.refresh_ha()
+        await self.broadcast_living_state()
+        if self.living.mode == "living" and self.state == "idle":
+            await self.maybe_living(force=bool(payload.get("mode") == "living" or payload.get("music")))
+
+    async def on_living_manual(self, payload: dict) -> None:
+        self.living.note_manual(activity=str(payload.get("activity") or "") or None)
+
+    async def on_living_interaction(self, payload: dict) -> None:
+        self.living.note_interaction()
+
+    async def broadcast_living_state(self) -> None:
+        for conn in list(self.manager.connections.values()):
+            if conn.role not in ("device", "admin_test") or not conn.session:
+                continue
+            sess = conn.session
+            sess.living.sync_from_config()
+            try:
+                await sess.send({"type": "living_state", **sess.living.snapshot()})
+            except Exception:
+                pass
+
+    async def maybe_living(self, now: float | None = None, force: bool = False) -> bool:
+        self.living.sync_from_config()
+        if self.living.mode != "living":
+            return False
+        t = float(now if now is not None else time.time())
+        if self.private_mode:
+            self.living.ha_context = {"enabled": False, "connected": False, "presence": "unknown",
+                                      "dark": None, "light_on": None, "summary": "Privatmodus"}
+        elif t - self._living_ha_at > 8.0:
+            self._living_ha_at = t
+            await self.living.refresh_ha()
+        busy = self.state != "idle" or (self.task is not None and not self.task.done()) or self.proactive_inflight
+        action = self.living.tick(t, busy=busy, private=self.private_mode, force=force)
+        if not action:
+            return False
+        if self.private_mode:
+            action["ha"] = dict(self.living.ha_context)
+        comp = self.living.companion_action(action, t)
+        if comp:
+            action["companion"] = comp
+        self._living_last_seq = int(action.get("seq") or 0)
+        await self.send(action)
+        await self.manager.broadcast_admins({"type": "living_action", "device_id": self.conn.device_id,
+                                             "avatar": action.get("avatar"), "id": action.get("id"),
+                                             "phase": action.get("phase"), "source": action.get("source"),
+                                             "private": self.private_mode})
+        return True
 
     async def maybe_proactive(self, now: float | None = None) -> bool:
         """Proactively address the user when idle, based on persona, scene, time and memories."""
         if self.state != "idle" or self.proactive_inflight or (self.task is not None and not self.task.done()):
             return False
         cfg = config.load_config()
+        if self.private_mode:
+            return False
+        if self.living.mode == "living" and not living_mod.living_config(cfg).get("chatter", True):
+            return False
         pc = cfg.get("proactive") or {}
         if not pc.get("enabled", True):
             return False
@@ -1125,6 +1221,8 @@ class Session:
 
     async def _run_wake_turn(self, tid: int, greet: str, is_wake: bool = True, proactive: bool = False) -> None:
         self._use_profile()
+        if is_wake and not proactive:
+            self.living.note_interaction()
         cfg = config.load_config()
         state = {"chunks": 0, "total_duration": 0.0}
         try:
@@ -1208,6 +1306,7 @@ class Session:
         if self._idle_handle:
             self._idle_handle.cancel(); self._idle_handle = None
         self.last_interaction = time.time()
+        self.living.note_interaction(self.last_interaction)
         cfg_now = config.load_config()
         self.emotion_settings = self._load_emotion_settings(cfg_now)
         if text:

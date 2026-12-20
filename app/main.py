@@ -33,7 +33,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile as StarletteUploadFile
 
-from . import __version__, config, db, emotions, groq_cloud, jannik, security, spanish, tts, video, wake
+from . import __version__, config, db, emotions, groq_cloud, jannik, living as living_mod, security, spanish, tts, video, wake
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -239,6 +239,10 @@ async def _maintenance_loop() -> None:
                     await session.maybe_proactive()
                 except Exception as exc:
                     LOG.debug("proactive loop: %s", exc)
+                try:
+                    await session.maybe_living()
+                except Exception as exc:
+                    LOG.debug("living loop: %s", exc)
         except asyncio.CancelledError:
             raise
         except Exception as exc:
@@ -738,6 +742,7 @@ async def api_client_config(response: Response, auth: dict = Depends(require_dev
         "persona": _persona_fields(active_persona),
         "avatar_personas": cfg.get("avatar_personas", {}),
         "proactive": cfg.get("proactive", {}),
+        "living": living_mod.living_public_state(cfg),
         "preferences": _profile_preferences(str(auth.get("profile") or auth.get("device_id") or "marco")),
         "wardrobe": cfg.get("wardrobe", {}),
         "client_defaults": cfg.get("client_defaults", {}),
@@ -883,6 +888,64 @@ async def api_avatar_3d_model(avatar: str, outfit: str, request: Request):
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Modell nicht gefunden")
     return FileResponse(str(path), media_type="model/gltf-binary", headers={"Cache-Control": "private, no-store"})
+
+
+@app.get("/api/client/living")
+async def api_client_living(auth: dict = Depends(require_device_or_admin)):
+    cfg = config.load_config()
+    session = None
+    for conn in list(manager.connections.values()):
+        if conn.session and auth.get("role") != "admin" and conn.device_id == auth.get("device_id"):
+            session = conn.session
+            break
+    if session is not None:
+        state = session.living.snapshot()
+    else:
+        ctrl = living_mod.LivingController("")
+        ctrl.sync_from_config()
+        state = ctrl.snapshot()
+    return {"ok": True, "state": state, "config": living_mod.living_public_state(cfg)}
+
+
+@app.post("/api/client/living")
+async def api_client_living_update(payload: dict, auth: dict = Depends(require_device_or_admin)):
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=422, detail="Ungültige Living-Mode-Anfrage")
+    cfg = config.load_config()
+    try:
+        living_mod.apply_living_update(payload, cfg)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from None
+    cfg = config.load_config()
+    state = None
+    for conn in list(manager.connections.values()):
+        if conn.role in ("device", "admin_test") and conn.session:
+            sess = conn.session
+            sess.living.sync_from_config()
+            if not sess.private_mode:
+                try:
+                    await sess.living.refresh_ha()
+                except Exception:
+                    pass
+            try:
+                await sess.send({"type": "living_state", **sess.living.snapshot()})
+            except Exception:
+                pass
+            if state is None:
+                state = sess.living.snapshot()
+            if sess.living.mode == "living" and sess.state == "idle":
+                try:
+                    await sess.maybe_living(force=bool(payload.get("mode") == "living" or payload.get("music")))
+                except Exception:
+                    pass
+    if state is None:
+        ctrl = living_mod.LivingController("")
+        ctrl.sync_from_config()
+        state = ctrl.snapshot()
+    if auth.get("role") != "admin":
+        db.log_event("living_updated", {"by": auth.get("role", "device"), "mode": payload.get("mode"),
+                                         "music": payload.get("music")})
+    return {"ok": True, "state": state, "config": living_mod.living_public_state(cfg)}
 
 
 @app.post("/api/client/proactive")
@@ -1988,6 +2051,10 @@ async def websocket_endpoint(ws: WebSocket):
             conn.session = Session(conn)
             db.set_active_profile(conn.profile)
             await _ws_send(ws, await conn.session.ready_payload())
+            try:
+                await conn.session.maybe_living()
+            except Exception as exc:
+                LOG.debug("living ready tick: %s", exc)
             if conn.role == "device":
                 db.log_event("device_connected", {"device_id": conn.device_id, "name": conn.name, "platform": conn.platform, "mode": conn.effective_mode(), "profile": conn.profile})
                 await manager.broadcast_admins({"type": "device_connected", **{k: v for k, v in manager.device_list()[-1].items()}} if False else {"type": "device_connected", "device_id": conn.device_id, "name": conn.name, "platform": conn.platform, "mode": conn.effective_mode(), "profile": conn.profile})
@@ -2041,6 +2108,12 @@ async def websocket_endpoint(ws: WebSocket):
                 await session.on_client_diag(str(msg.get("event") or ""), msg.get("data") if isinstance(msg.get("data"), dict) else {})
             elif mtype == "client_context":
                 await session.set_client_context(msg)
+            elif mtype == "set_living":
+                await session.set_living(msg)
+            elif mtype == "living_manual":
+                await session.on_living_manual(msg)
+            elif mtype == "living_interaction":
+                await session.on_living_interaction(msg)
             elif mtype == "simulate_wake" and conn.role == "admin_test":
                 await session._trigger_wake(str(msg.get("word") or "Mateo"), heard="(simuliert)", simulated=True)
             elif mtype == "spanish_practice":

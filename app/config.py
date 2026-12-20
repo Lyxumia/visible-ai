@@ -15,7 +15,7 @@ from ipaddress import ip_address, ip_network
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB_BUILD = "mateo-v51"
+WEB_BUILD = "mateo-v52"
 DATA_DIR = Path(os.environ.get("VISIBLE_DATA", ROOT / "data")).resolve()
 CERT_DIR = DATA_DIR / "certs"
 MEDIA_DIR = DATA_DIR / "media"
@@ -315,6 +315,26 @@ DEFAULT_CONFIG["proactive"] = {
     "use_llm": True,
 }
 
+# Living Mode: autonomous daily routine, playlists, shared moments and optional read-only HA context.
+DEFAULT_CONFIG["living"] = {
+    "mode": "manual",              # manual | living | paused
+    "music": False,
+    "music_bpm": 0,                # 0 = avatar profile tempo (music_bpm in living profiles)
+    "interaction_resume_s": 25,
+    "companion": "",
+    "shared": True,
+    "playlists": {},               # avatar -> [activity ids]; "<avatar>:music" or "music" for music mode
+    "schedules": {},               # avatar -> [{start,end,phase,label,scene,outfit,activities}]
+    "profiles": {},                # optional per-avatar overrides (chronotype, biases, habits)
+    "ha_react": True,
+    "chatter": True,
+    "home_assistant": {
+        "enabled": False,
+        "presence_entities": [],
+        "light_entities": [],
+    },
+}
+
 
 def active_persona(cfg: dict | None = None) -> dict:
     """Selected avatar persona (name/voice/character) plus effective persisted values."""
@@ -446,6 +466,16 @@ def load_config() -> dict:
                         "favorite_activity", "role", "age", "origin", "language"):
                 if preset.get(key) not in (None, ""):
                     cfg["personality"][key] = preset[key]
+        if not isinstance(cfg.get("living"), dict):
+            cfg["living"] = copy.deepcopy(DEFAULT_CONFIG["living"])
+        else:
+            if cfg["living"].get("mode") not in ("manual", "living", "paused"):
+                cfg["living"]["mode"] = "manual"
+            for key in ("music", "shared", "ha_react", "chatter"):
+                cfg["living"][key] = bool(cfg["living"].get(key, DEFAULT_CONFIG["living"][key]))
+            for key in ("playlists", "schedules", "profiles", "home_assistant"):
+                if not isinstance(cfg["living"].get(key), dict):
+                    cfg["living"][key] = copy.deepcopy(DEFAULT_CONFIG["living"][key])
         _migrate_legacy_language_defaults(cfg)
         return cfg
 

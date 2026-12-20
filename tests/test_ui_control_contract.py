@@ -42,9 +42,11 @@ class UiControlContractTests(unittest.TestCase):
         app = (ROOT / "web/static/app.js").read_text(encoding="utf-8")
         client = (ROOT / "web/static/avatar3d.js").read_text(encoding="utf-8")
         jannik = (ROOT / "web/static/jannik.js").read_text(encoding="utf-8")
-        # Manual, chat and voice paths all end in galleryAction('movement')->director.play/applyActivityEffect.
-        self.assertIn("jannikPortrait.director.play(move", app)
-        self.assertIn("applyActivityEffect(move)", app)
+        # Manual, chat and voice paths all end in galleryAction('movement')->startGalleryActivity->director.play/applyActivityEffect.
+        self.assertIn("function startGalleryActivity(move, opts)", app)
+        self.assertIn("jannikPortrait.director.play({ id: move.id, clip: move.clip || move.id", app)
+        self.assertIn("applyActivityEffect(moveWithScene)", app)
+        self.assertIn("return startGalleryActivity(move, { source: 'manual', toast: true })", app)
         self.assertIn("galleryAction('movement', 'seated')", app)
         self.assertIn("galleryAction('movement', 'reclined')", app)
         self.assertIn("galleryAction('movement', 'calisthenics_flow')", app)

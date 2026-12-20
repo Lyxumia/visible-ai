@@ -250,7 +250,7 @@ p { margin: 0; }
 .control-head .sheet-sub { display: none; }
 .control-sheet .control-head .icon-btn { width: 38px; height: 38px; }
 .control-tabs {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
   padding: 2px 12px 7px; flex: 0 0 auto; border-bottom: 1px solid var(--line);
 }
 .control-tab {
@@ -1273,3 +1273,27 @@ p { margin: 0; }
 .avatar-settings-grid select { min-width: 0; width: 100%; }
 .persona-form label { color: var(--muted, #b8b0aa); font-size: 13px; margin-top: 4px; }
 .proactive-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* Living Mode */
+.living-bar { padding: 2px 16px 8px calc(var(--sal) + 16px); }
+.living-bar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.living-label { font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--amber-2); }
+.living-status { font-size: 11.5px; color: var(--ink-3); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68%; }
+.living-seg { padding: 3px; border-radius: 13px; }
+.living-seg button { min-height: 34px; padding: 0 6px; font-size: 11.5px; font-weight: 600; }
+.living-seg button[data-living-mode="living"][aria-pressed="true"] { background: linear-gradient(135deg, #edb876, #cf8443); color: #23150a; }
+.living-seg button[data-living-mode="paused"][aria-pressed="true"] { background: rgba(242, 200, 143, .18); color: var(--amber-2); }
+.living-headline { margin-top: 2px; }
+.living-plan { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.living-plan-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(9, 7, 6, .32); border: 1px solid var(--line); font-size: 11.5px; color: var(--ink-2); }
+.living-plan-row.is-now { border-color: rgba(242, 200, 143, .45); background: rgba(52, 37, 24, .55); color: var(--amber-3); }
+.living-plan-time { flex: 0 0 auto; font-variant-numeric: tabular-nums; color: var(--amber-2); font-weight: 600; }
+.living-plan-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.living-plan-badge { flex: 0 0 auto; font-size: 10px; color: var(--ink-3); }
+.living-companions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.living-companion { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; background: rgba(9, 7, 6, .34); border: 1px solid var(--line); font-size: 10.5px; color: var(--ink-2); }
+.living-companion.is-active { border-color: rgba(242, 200, 143, .45); color: var(--amber-3); }
+.living-companion.is-shared { border-color: rgba(156, 201, 164, .45); color: #cfe8d4; }
+.living-form textarea { width: 100%; min-height: 64px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.35; border-radius: 12px; border: 1px solid var(--line); background: rgba(9, 7, 6, .45); color: var(--ink); padding: 8px 10px; }
+.living-form input, .living-form select { margin-bottom: 2px; }
+.living-music-badge { font-size: 10px; }

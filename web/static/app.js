@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v51';
+  var CLIENT_BUILD = 'mateo-v52';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -285,6 +285,13 @@
     playback: { videoPlaying: false, videoReady: false, startedAt: 0, endedAt: 0 },
     captions: { user: '', assistant: '' },
     ui: { settingsOpen: false, chatOpen: false, controlOpen: false, controlTab: 'avatar', activityCategory: 'all', activityEditing: null, lastActivityId: '', perm: null, returnFocus: null, confirmLogoutUntil: 0 },
+    living: {
+      mode: 'manual', music: false, phase: '', phaseLabel: '', current: null, next: null,
+      plan: [], playlist: [], musicPlaylist: [], companion: '', companions: [], ha: {},
+      config: null, profile: {}, updatedAt: 0, manualHoldUntil: 0, bpm: 104,
+      naturalTimer: 0, musicTimer: 0, musicCtx: null, musicGain: null,
+      lastActionSeq: 0, activeAction: null, loaded: false
+    },
     gallery: null,
     wardrobe: DEFAULT_WARDROBE.map(function (x) { return Object.assign({}, x); }),
     assets: { rigBase: '/static/avatar/mateo.jpg', poster: '/static/avatar/mateo.jpg', seated: null, standing: null, upper: null, leaning: null, side: null, shirtless: null, relaxed: null, boxers: null, swim: null, sleep: null, artistic: null, posterSet: false },
@@ -325,7 +332,11 @@
       'btnControl', 'btnPrivate', 'controlFabs', 'controlBackdrop', 'controlSheet', 'controlClose', 'controlSub', 'avatarCards',
       'outfitAvatarName', 'outfitStatus', 'outfitPrivateHint', 'outfitCards', 'quickPrivate',
       'activityCategories', 'activityList', 'sceneCards', 'showerModes', 'viewModes',
-      'toggleCylinder', 'cylH', 'cylD', 'cylLight'].forEach(function (id) { els[id] = $(id); });
+      'toggleCylinder', 'cylH', 'cylD', 'cylLight',
+      'livingBar', 'livingStatus', 'livingModeSwitch', 'livingPhase', 'livingMeta', 'livingActivity',
+      'livingMusicBadge', 'livingMusicSwitch', 'livingChatterSwitch', 'livingHaSwitch', 'livingHaStatus',
+      'livingPlaylist', 'livingMusicPlaylist', 'livingCompanion', 'livingSchedule', 'btnLivingSave',
+      'livingSaveStatus', 'livingPlan', 'livingCompanions'].forEach(function (id) { els[id] = $(id); });
     State.meterBars = els.voiceMeter ? els.voiceMeter.getElementsByTagName('i') : [];
   }
 
@@ -425,7 +436,7 @@
     closePanel(els.chatPanel, els.chatBackdrop);
   }
   function openControl(tab) {
-    if (tab && ['avatar', 'outfit', 'activities', 'scenes'].indexOf(tab) >= 0) State.ui.controlTab = tab;
+    if (tab && ['avatar', 'outfit', 'activities', 'scenes', 'living'].indexOf(tab) >= 0) State.ui.controlTab = tab;
     if (State.ui.settingsOpen) closeSettings();
     if (State.ui.chatOpen) closeChat();
     if (State.ui.controlOpen) { renderControl(); return; }
@@ -442,7 +453,7 @@
     closePanel(els.controlSheet, els.controlBackdrop);
   }
   function setControlTab(tab) {
-    if (['avatar', 'outfit', 'activities', 'scenes'].indexOf(tab) < 0) return;
+    if (['avatar', 'outfit', 'activities', 'scenes', 'living'].indexOf(tab) < 0) return;
     State.ui.controlTab = tab;
     renderControl();
   }
@@ -830,6 +841,8 @@
       case 'private': onPrivate(msg); break;
       case 'set_client': onSetClient(msg); break;
       case 'proactive': if (msg.text && State.captions && !State.captions.assistant) setAssistantCaption(String(msg.text)); break;
+      case 'living_state': applyLivingPayload(msg, false); break;
+      case 'living_action': onLivingAction(msg); break;
       default: break;
     }
   }
@@ -857,6 +870,7 @@
     if (msg.emotion) applyEmotion(msg.emotion);
     if (msg.wake) applyWakeInfo(msg.wake, true);
     if (msg.smart) applySmartInfo(msg.smart);
+    if (msg.living) { if (msg.living.config) State.living.config = msg.living.config; applyLivingPayload(msg.living, true); }
     if (msg.client_defaults) applyServerDefaults(msg.client_defaults, true);
     if (!State.hadSavedSettings && ((msg.wake && msg.wake.work_mode === true) || State.wake.work_mode_default === true)) settings.workMode = true;
     if (typeof msg.private === 'boolean') { State.isPrivate = msg.private; renderPrivate(); }
@@ -930,6 +944,10 @@
 
   function onServerError(msg) {
     var code = String(msg.code || '');
+    if (code === 'living_invalid') {
+      State.living.pendingSave = '';
+      if (els.livingSaveStatus) setText(els.livingSaveStatus, String(msg.message || 'Living-Einstellungen ungültig.'));
+    }
     if (code === 'auth' || code === 'unauthorized' || code === 'invalid_token' || code === 'pairing_required' || code === 'forbidden') {
       handleAuthFailure('Deine Sitzung ist abgelaufen. Bitte koppel das Gerät erneut.');
       return;
@@ -1793,11 +1811,15 @@
           }
           if (Array.isArray(d.wake_words) && d.wake_words.length) { State.wake.words = d.wake_words; renderWakeWords(); renderSettingsStatus(); }
           if (Array.isArray(d.recent)) { State.messages = []; loadHistory(d.recent); renderChat(true); }
+          if (State.living.mode === 'living') State.living.manualHoldUntil = Date.now() + livingResumeMs();
+          syncClientContext();
+          refreshLivingState();
         })
         .catch(function () {});
     }
     updateStageView();
     renderSettings();
+    renderLivingUI();
   }
 
   function galleryAction(key, value) {
@@ -1809,16 +1831,7 @@
       if (!move || (move.private && !State.isPrivate)) {
         showToast('Diese Bewegung ist gerade nicht verfügbar.'); return false;
       }
-      if (!jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined) {
-        showToast(effectiveMode() === 'server' ? 'Für Aktivitäten bitte Auto oder Lokal als Wiedergabe wählen.' : 'Das 3D-Livebild ist noch nicht bereit.');
-        return false;
-      }
-      jannikPortrait.director.play(move, performance.now() / 1000 - jannikPortrait.epoch);
-      applyActivityEffect(move);
-      State.ui.lastActivityId = move.id;
-      showToast(move.name, { ms: 1700 });
-      renderControl();
-      return true;
+      return startGalleryActivity(move, { source: 'manual', toast: true });
     }
     if (key === 'outfit') {
       var outVal = normalizeOutfitId(value);
@@ -1841,6 +1854,7 @@
         return true;
       }
       setAvatarOutfit(avId, outVal);
+      livingNoteManual('');
       showToast('Outfit: ' + outfitLabelFor(avId, outVal), { kind: 'ok', ms: 1600 });
     } else if (key === 'view' && (value === 'full' || value === 'portrait')) {
       settings.avatarView = value;
@@ -3395,6 +3409,7 @@
     updateStageView();
     renderPrivate();
     renderSettings();
+    renderLivingUI();
     if (State.ui.controlOpen) renderControl();
     if (changed && !reverted) showToast(enabled ? 'Privatmodus an – nichts wird gespeichert.' : 'Privatmodus aus – Gespräche werden wieder gespeichert.', { kind: enabled ? 'private' : 'ok' });
   }
@@ -3864,6 +3879,15 @@
       if (cfg.avatar_personas) State.avatarPersonas = cfg.avatar_personas;
       State.activeServerAvatar = cfg.active_avatar || 'mateo';
       if (cfg.proactive) State.proactive = Object.assign({}, State.proactive, cfg.proactive);
+      if (cfg.living) {
+        State.living.config = cfg.living;
+        if (!State.living.loaded) {
+          if (['manual', 'living', 'paused'].indexOf(cfg.living.mode) >= 0) State.living.mode = cfg.living.mode;
+          State.living.music = !!cfg.living.music;
+          State.living.loaded = true;
+        }
+        renderLivingUI();
+      }
       if (cfg.preferences) State.preferences = Object.assign({}, State.preferences, cfg.preferences);
       if (cfg.active_avatar && cfg.active_avatar !== settings.visualAvatar) {
         if (!State.hadSavedSettings) {
@@ -4065,7 +4089,7 @@
   function set3DScene(name, keepActivity) {
     if (knownSceneIds().indexOf(name) < 0) return;
     activeScene = name;
-    if (!keepActivity) stopCurrentActivity();
+    if (!keepActivity) { stopCurrentActivity(); livingNoteManual(''); }
     var fxMap = sceneEffectScenes();
     if (sceneEffectMode && fxMap[sceneEffectMode] && fxMap[sceneEffectMode] !== name) {
       sceneEffectMode = '';
@@ -4096,6 +4120,7 @@
   }
   function set3DShower(mode) {
     if (['', 'run', 'hair', 'soap', 'rinse'].indexOf(mode) < 0) mode = '';
+    if (mode) livingNoteManual(SHOWER_ACTIVITY_MODES[mode] || '');
     if (mode && activeScene !== 'bathroom') set3DScene('bathroom', true);
     showerMode = mode; sceneEffectMode = mode;
     if (!mode) {
@@ -4117,6 +4142,452 @@
     }
     var sel = document.getElementById('avatarShowerSelect'); if (sel && sel.value !== mode) sel.value = mode;
     syncClientContext();
+  }
+  /* =====================================================================
+   * 12b. Living Mode: autonome Tagespläne, Playlists, Musik & Interaktion
+   * ===================================================================== */
+  function livingConfig() { return (State.living && State.living.config) || {}; }
+  function livingResumeMs() {
+    var sec = Number(livingConfig().interaction_resume_s) || 25;
+    return Math.max(5000, Math.min(300000, sec * 1000));
+  }
+  function livingModeText(mode) {
+    return mode === 'living' ? 'Living Mode' : (mode === 'paused' ? 'Pausiert' : 'Manuell');
+  }
+  function livingResolveActivityList(text, musicOnly) {
+    var all = activityOptions().filter(function (a) { return !a.private; });
+    var tokens = String(text || '').split(/[,\n;]+/).map(function (x) { return x.trim(); }).filter(function (x) { return !!x; });
+    var out = [];
+    tokens.forEach(function (tok) {
+      var low = tok.toLowerCase();
+      var hit = all.find(function (a) {
+        return a.id.toLowerCase() === low || String(a.name || '').toLowerCase() === low ||
+          String(a.command || '').toLowerCase() === low;
+      });
+      var id = hit ? hit.id : tok;
+      if (musicOnly && hit && hit.category !== 'tanz') return;
+      if (out.indexOf(id) < 0) out.push(id);
+    });
+    return out;
+  }
+  function livingSend(payload, opts) {
+    opts = opts || {};
+    if (wsOpen() && State.ready) {
+      if (opts.ok) State.living.pendingSave = opts.ok;
+      sockSend(Object.assign({ type: 'set_living' }, payload));
+      return true;
+    }
+    return fetch('/api/client/living', {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store',
+      headers: authHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(payload)
+    }).then(function (r) { return r.ok ? r.json() : r.json().then(function (d) { throw new Error((d && d.detail) || ('HTTP ' + r.status)); }); })
+      .then(function (d) {
+        if (d && d.config) State.living.config = d.config;
+        if (d && d.state) applyLivingPayload(Object.assign({ type: 'living_state' }, d.state), false);
+        if (opts.ok) setText(els.livingSaveStatus, opts.ok);
+        return true;
+      }).catch(function (e) {
+        showToast('Living Mode: ' + (e && e.message ? e.message : 'Speichern fehlgeschlagen.'), { ms: 3600 });
+        if (els.livingSaveStatus) setText(els.livingSaveStatus, 'Speichern fehlgeschlagen.');
+        return false;
+      });
+  }
+  function refreshLivingState() {
+    if (!hasAuth()) return Promise.resolve(false);
+    return fetch('/api/client/living', { headers: authHeaders(), credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return false;
+        if (d.config) State.living.config = d.config;
+        if (d.state) applyLivingPayload(Object.assign({ type: 'living_state' }, d.state), false);
+        return true;
+      }).catch(function () { return false; });
+  }
+  function renderLivingBar() {
+    if (!els.livingModeSwitch) return;
+    var mode = State.living.mode || 'manual';
+    var btns = els.livingModeSwitch.querySelectorAll('[data-living-mode]');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-living-mode') === mode ? 'true' : 'false');
+    var txt = livingModeText(mode);
+    if (mode === 'living') {
+      txt = (State.living.music ? 'Musikmodus' : 'Aktiv') + (State.living.phaseLabel ? ' · ' + State.living.phaseLabel : '');
+      if (State.living.current && State.living.current.name) txt += ' · ' + State.living.current.name;
+    } else if (mode === 'paused') {
+      txt = 'Pausiert' + (State.living.phaseLabel ? ' · ' + State.living.phaseLabel : '');
+    } else {
+      txt = 'Manuell';
+    }
+    setText(els.livingStatus, txt);
+  }
+  function renderLivingUI() {
+    renderLivingBar();
+    var mode = State.living.mode || 'manual';
+    var cfg = livingConfig();
+    var phase = State.living.phaseLabel || State.living.phase || '–';
+    setText(els.livingPhase, phase);
+    var meta = livingModeText(mode);
+    if (mode === 'living' && State.living.music) meta += ' · Musikmodus';
+    if (State.living.next && State.living.next.start) meta += ' · danach ' + (State.living.next.label || State.living.next.phase) + ' um ' + State.living.next.start;
+    setText(els.livingMeta, meta);
+    var cur = State.living.current;
+    var actText = mode === 'manual'
+      ? 'Manuell: keine autonomen Aktivitäten. Wähle oben „Living Mode“ für einen eigenständigen Tagesablauf.'
+      : (cur && cur.name ? (cur.name + (cur.phase_label ? ' · ' + cur.phase_label : '') + (cur.shared_with ? ' · gemeinsam mit ' + (((State.living.companions || []).find(function (c) { return c.id === cur.shared_with; }) || {}).name || cur.shared_with) : '')) :
+        (mode === 'paused' ? 'Living Mode pausiert – manuelle Steuerung bleibt aktiv.' : 'Living Mode bereit – nächste Aktivität wird vorbereitet …'));
+    if (State.living.ha && State.living.ha.summary) actText += ' · HA: ' + State.living.ha.summary;
+    setText(els.livingActivity, actText);
+    show(els.livingMusicBadge, mode === 'living' && !!State.living.music);
+    setAttr(els.livingMusicSwitch, 'aria-checked', (mode === 'living' && State.living.music) ? 'true' : 'false');
+    setAttr(els.livingChatterSwitch, 'aria-checked', cfg.chatter !== false ? 'true' : 'false');
+    var haCfg = cfg.home_assistant || {};
+    setAttr(els.livingHaSwitch, 'aria-checked', haCfg.enabled && cfg.ha_react !== false ? 'true' : 'false');
+    setText(els.livingHaStatus, State.living.ha && State.living.ha.summary ? State.living.ha.summary : (haCfg.enabled ? 'Home Assistant aktiv – warte auf Zustand.' : 'Home Assistant nicht aktiv (optional in den Einstellungen/API konfigurierbar).'));
+    if (els.livingPlaylist && document.activeElement !== els.livingPlaylist) {
+      var pl = State.living.playlist && State.living.playlist.length ? State.living.playlist : (cfg.playlists && cfg.playlists[settings.visualAvatar]) || [];
+      els.livingPlaylist.value = pl.join(', ');
+    }
+    if (els.livingMusicPlaylist && document.activeElement !== els.livingMusicPlaylist) {
+      var mpl = State.living.musicPlaylist && State.living.musicPlaylist.length ? State.living.musicPlaylist : ((cfg.playlists && (cfg.playlists[settings.visualAvatar + ':music'] || cfg.playlists.music)) || []);
+      els.livingMusicPlaylist.value = mpl.join(', ');
+    }
+    if (els.livingCompanion) {
+      var sel = els.livingCompanion;
+      var avatars = galleryOptions('avatars').filter(function (a) { return a.id !== settings.visualAvatar; });
+      var sig = settings.visualAvatar + '|' + State.living.companion + '|' + avatars.map(function (a) { return a.id + ':' + a.name; }).join(',');
+      if (sel.dataset.sig !== sig) {
+        sel.dataset.sig = sig;
+        sel.innerHTML = '';
+        var none = makeEl('option', null, 'Allein'); none.value = ''; sel.appendChild(none);
+        avatars.forEach(function (a) {
+          var opt = makeEl('option', null, a.name); opt.value = a.id; sel.appendChild(opt);
+        });
+        sel.value = State.living.companion || '';
+      }
+    }
+    if (els.livingSchedule && document.activeElement !== els.livingSchedule) {
+      var sched = (cfg.schedules && cfg.schedules[settings.visualAvatar]) || [];
+      var schedSig = settings.visualAvatar + '|' + JSON.stringify(sched);
+      if (els.livingSchedule.dataset.sig !== schedSig) {
+        els.livingSchedule.dataset.sig = schedSig;
+        els.livingSchedule.value = sched.length ? JSON.stringify(sched.map(function (b) {
+          return { start: b.start, end: b.end, phase: b.phase, label: b.label, scene: b.scene, outfit: b.outfit, activities: b.activities };
+        }), null, 0) : '';
+      }
+    }
+    if (els.livingPlan) {
+      var plan = State.living.plan || [];
+      var planSig = settings.visualAvatar + '|' + (State.living.block ? State.living.block.start : '') + '|' + plan.map(function (b) { return [b.start, b.end, b.phase, b.label, b.scene, b.custom ? 1 : 0].join(':'); }).join('|');
+      if (els.livingPlan.dataset.sig !== planSig) {
+        els.livingPlan.dataset.sig = planSig;
+        els.livingPlan.innerHTML = '';
+        if (!plan.length) els.livingPlan.appendChild(makeEl('p', 'hint', 'Kein Tagesplan geladen.'));
+        else plan.forEach(function (b) {
+          var row = makeEl('div', 'living-plan-row' + (State.living.block && b.start === State.living.block.start && b.end === State.living.block.end ? ' is-now' : ''));
+          row.setAttribute('data-living-phase', b.phase);
+          row.appendChild(makeEl('span', 'living-plan-time', String(b.start || '') + '–' + String(b.end || '')));
+          row.appendChild(makeEl('span', 'living-plan-label', String(b.label || b.phase || '')));
+          if (b.custom) row.appendChild(makeEl('span', 'living-plan-badge', 'eigener Plan'));
+          els.livingPlan.appendChild(row);
+        });
+      }
+    }
+    if (els.livingCompanions) {
+      var comps = State.living.companions || [];
+      var compSig = settings.visualAvatar + '|' + State.living.companion + '|' + comps.map(function (c) { return [c.id, c.phase_label, c.shared ? 1 : 0].join(':'); }).join('|');
+      if (els.livingCompanions.dataset.sig !== compSig) {
+        els.livingCompanions.dataset.sig = compSig;
+        els.livingCompanions.innerHTML = '';
+        comps.forEach(function (c) {
+          var chip = makeEl('span', 'living-companion' + (c.id === settings.visualAvatar ? ' is-active' : '') + (c.shared ? ' is-shared' : ''));
+          chip.setAttribute('data-living-avatar', c.id);
+          chip.textContent = (c.name || c.id) + ' · ' + (c.phase_label || c.phase || '');
+          els.livingCompanions.appendChild(chip);
+        });
+      }
+    }
+  }
+  function livingSetMode(mode) {
+    if (['manual', 'living', 'paused'].indexOf(mode) < 0) return;
+    var prev = State.living.mode;
+    State.living.mode = mode;
+    if (mode !== 'living') {
+      stopLivingNatural();
+      livingMusicStop();
+      if (mode === 'manual' && State.living.activeAction && State.living.activeAction.source === 'living') {
+        stopCurrentActivity();
+        State.living.activeAction = null;
+        State.living.current = null;
+      }
+    } else if (prev !== 'living') {
+      State.living.manualHoldUntil = 0;
+      startLivingNatural();
+    }
+    renderLivingUI();
+    updateStatusPill();
+    livingSend({ mode: mode, avatar: settings.visualAvatar });
+  }
+  function livingSetMusic(enabled) {
+    var mode = State.living.mode || 'manual';
+    if (enabled && mode !== 'living') {
+      State.living.mode = 'living';
+      State.living.manualHoldUntil = 0;
+      renderLivingUI();
+      livingSend({ mode: 'living', music: true, avatar: settings.visualAvatar });
+    } else {
+      State.living.music = !!enabled;
+      if (!enabled) livingMusicStop();
+      renderLivingUI();
+      livingSend({ music: !!enabled, avatar: settings.visualAvatar });
+    }
+  }
+  function livingNoteManual(activity) {
+    if (State.living.mode !== 'living') return;
+    State.living.manualHoldUntil = Math.max(State.living.manualHoldUntil, Date.now() + livingResumeMs());
+    stopLivingNatural();
+    livingMusicStop();
+    if (wsOpen() && State.ready) sockSend({ type: 'living_manual', activity: activity || '' });
+    renderLivingBar();
+    if (State.ui.controlOpen && State.ui.controlTab === 'living') renderLivingUI();
+  }
+  function livingNoteInteraction() {
+    if (State.living.mode !== 'living') return;
+    State.living.manualHoldUntil = Math.max(State.living.manualHoldUntil, Date.now() + livingResumeMs());
+    stopLivingNatural();
+    livingMusicStop();
+    if (wsOpen() && State.ready) sockSend({ type: 'living_interaction' });
+    renderLivingBar();
+  }
+  function stopLivingNatural() {
+    if (State.living.naturalTimer) { clearTimeout(State.living.naturalTimer); State.living.naturalTimer = 0; }
+    if (jannikPortrait && typeof jannikPortrait.setLiving === 'function') jannikPortrait.setLiving(false);
+  }
+  function startLivingNatural() {
+    stopLivingNatural();
+    if (State.living.mode !== 'living') return;
+    if (jannikPortrait && typeof jannikPortrait.setLiving === 'function') {
+      var prof = State.living.profile || {};
+      jannikPortrait.setLiving(true, { phase: State.living.phase, energy: Number(prof.energy) || 0.6, bpm: State.living.bpm || 104 });
+    }
+    function schedule() {
+      if (State.living.mode !== 'living') { State.living.naturalTimer = 0; return; }
+      State.living.naturalTimer = setTimeout(naturalTick, 8000 + Math.random() * 9000);
+    }
+    function naturalTick() {
+      State.living.naturalTimer = 0;
+      if (State.living.mode !== 'living' || document.hidden) { schedule(); return; }
+      if (!jannikPortrait || !jannikPortrait.active || !jannikPortrait.director || jannikPortrait.epoch === undefined) { schedule(); return; }
+      var now = performance.now() / 1000 - jannikPortrait.epoch;
+      var act = jannikPortrait.director.action;
+      if (act && act.until > now) { schedule(); return; }
+      if (State.living.manualHoldUntil > Date.now()) { schedule(); return; }
+      if (Math.random() < 0.55) {
+        var phase = State.living.phase || 'leisure';
+        var ids = phase === 'wakeup' ? ['stretch', 'gaze', 'blink'] :
+          (phase === 'relaxation' || phase === 'sleep' || phase === 'wind_down' ? ['gaze', 'breath', 'think'] :
+            (phase === 'leisure' || phase === 'music' ? ['laugh', 'greet', 'stretch', 'gaze'] : ['gaze', 'think', 'stretch']));
+        var gid = ids[Math.floor(Math.random() * ids.length)];
+        var g = activityOptions().find(function (a) { return a.id === gid && !a.private; });
+        if (g) {
+          var dur = Math.min(3.2, Math.max(1.2, Number(g.duration) || 2.5));
+          jannikPortrait.director.play({ id: g.id, clip: g.clip || g.id, duration: dur, scene: activeScene, effect: sceneEffectMode }, now);
+          diag('living_natural', { gesture: g.id, phase: phase }, false);
+        }
+      }
+      schedule();
+    }
+    schedule();
+  }
+  function livingMusicStop() {
+    if (State.living.musicTimer) { clearInterval(State.living.musicTimer); State.living.musicTimer = 0; }
+    try {
+      if (State.living.musicGain) { State.living.musicGain.gain.setValueAtTime(0, State.living.musicCtx.currentTime); }
+    } catch (e) {}
+  }
+  function livingMusicStart(bpm, energy) {
+    if (State.living.musicTimer) return;
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!State.living.musicCtx) State.living.musicCtx = new Ctx();
+      var ctx = State.living.musicCtx;
+      if (ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e) {} }
+      if (!State.living.musicGain) {
+        State.living.musicGain = ctx.createGain();
+        State.living.musicGain.connect(ctx.destination);
+      }
+      try { State.living.musicGain.gain.cancelScheduledValues(ctx.currentTime); State.living.musicGain.gain.setValueAtTime(0.055, ctx.currentTime); } catch (e) {}
+      var beat = 0;
+      var tempo = Math.max(60, Math.min(180, Number(bpm) || 104));
+      var loud = Math.max(0.3, Math.min(1, Number(energy) || 0.65));
+      function hit(freq, start, dur, vol) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = freq < 180 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, start);
+        if (freq < 180) osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq * 0.45), start + dur);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(gain); gain.connect(State.living.musicGain);
+        osc.start(start); osc.stop(start + dur + 0.03);
+      }
+      function step() {
+        try {
+          if (!State.living.musicTimer) return;
+          var t = ctx.currentTime + 0.03;
+          var stepMs = 60000 / tempo / 2;
+          if (beat % 4 === 0) hit(82, t, 0.16, 0.42 * loud);
+          if (beat % 4 === 2) hit(62, t, 0.12, 0.28 * loud);
+          if (beat % 2 === 1) hit(880, t, 0.035, 0.10 * loud);
+          if (beat % 8 === 5) hit(440, t, 0.09, 0.08 * loud);
+          beat++;
+        } catch (e) {}
+      }
+      State.living.musicTimer = setInterval(step, Math.max(120, 60000 / tempo / 2));
+      step();
+    } catch (e) { logErr('living music', e); }
+  }
+  function applyLivingPayload(msg, fromReady) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.config) { State.living.config = msg.config; State.living.loaded = true; }
+    if (State.living.pendingSave) { if (els.livingSaveStatus) setText(els.livingSaveStatus, State.living.pendingSave); State.living.pendingSave = ''; }
+    if (msg.mode && ['manual', 'living', 'paused'].indexOf(msg.mode) >= 0) State.living.mode = msg.mode;
+    if (typeof msg.music === 'boolean') State.living.music = msg.music;
+    if (typeof msg.phase === 'string') State.living.phase = msg.phase;
+    if (typeof msg.phase_label === 'string') State.living.phaseLabel = msg.phase_label;
+    if (msg.block) State.living.block = msg.block;
+    if (msg.next !== undefined) State.living.next = msg.next;
+    if (msg.current !== undefined) State.living.current = msg.current;
+    if (Array.isArray(msg.plan)) State.living.plan = msg.plan;
+    if (Array.isArray(msg.playlist)) State.living.playlist = msg.playlist;
+    if (Array.isArray(msg.music_playlist)) State.living.musicPlaylist = msg.music_playlist;
+    if (typeof msg.companion === 'string') State.living.companion = msg.companion;
+    if (Array.isArray(msg.companions)) State.living.companions = msg.companions;
+    if (msg.ha && typeof msg.ha === 'object') State.living.ha = msg.ha;
+    if (msg.profile && typeof msg.profile === 'object') State.living.profile = msg.profile;
+    if (typeof msg.updated_at === 'number') State.living.updatedAt = msg.updated_at;
+    if (typeof msg.seq === 'number') State.living.lastActionSeq = Math.max(State.living.lastActionSeq, msg.seq);
+    if (typeof msg.bpm === 'number') State.living.bpm = msg.bpm;
+    if (State.living.mode !== 'living') {
+      stopLivingNatural();
+      livingMusicStop();
+      if (State.living.mode === 'manual' && State.living.activeAction && State.living.activeAction.source === 'living') {
+        stopCurrentActivity();
+        State.living.activeAction = null;
+        State.living.current = null;
+      }
+    } else if (State.living.music) {
+      livingMusicStart(State.living.bpm, (State.living.profile || {}).energy);
+    }
+    renderLivingUI();
+    updateStatusPill();
+  }
+  function startGalleryActivity(move, opts) {
+    opts = opts || {};
+    if (!move || (move.private && !State.isPrivate)) {
+      if (!opts.silent) showToast('Diese Bewegung ist gerade nicht verfügbar.');
+      return false;
+    }
+    if (!jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined) {
+      if (!opts.silent) showToast(effectiveMode() === 'server' ? 'Für Aktivitäten bitte Auto oder Lokal als Wiedergabe wählen.' : 'Das 3D-Livebild ist noch nicht bereit.');
+      return false;
+    }
+    var source = opts.source || 'manual';
+    if (source === 'living') {
+      if (State.living.mode !== 'living' || move.private) return false;
+      if (Date.now() < State.living.manualHoldUntil) return false;
+    } else {
+      livingNoteManual(move.id);
+    }
+    var scene = typeof opts.scene === 'string' && opts.scene ? opts.scene : (move.scene || '');
+    var effect = opts.effect !== undefined ? opts.effect : (move.effect || '');
+    var moveWithScene = Object.assign({}, move, { scene: scene, effect: effect });
+    applyActivityEffect(moveWithScene);
+    if (opts.outfit && (opts.outfit === 'alltag' || opts.outfit === 'sport') && !isBathroomBaseOnly()) {
+      if (outfitForAvatar(settings.visualAvatar) !== opts.outfit) {
+        setAvatarOutfit(settings.visualAvatar, opts.outfit);
+        saveSettings();
+        updateStageView();
+      }
+    }
+    var holdMs = opts.holdMs ? Math.max(300, Number(opts.holdMs)) : 0;
+    var dur = holdMs ? holdMs / 1000 : Math.max(0.1, Number(move.duration) || 6);
+    jannikPortrait.director.play({ id: move.id, clip: move.clip || move.id, duration: dur, scene: scene, effect: effect }, performance.now() / 1000 - jannikPortrait.epoch);
+    State.ui.lastActivityId = move.id;
+    if (opts.emotion) applyEmotion(opts.emotion);
+    if (source === 'living') {
+      State.living.activeAction = { id: move.id, source: 'living', until: Date.now() + dur * 1000 };
+      State.living.manualHoldUntil = 0;
+      if (opts.music) livingMusicStart(opts.bpm || State.living.bpm, (State.living.profile || {}).energy);
+      else livingMusicStop();
+      startLivingNatural();
+    } else {
+      if (State.living.mode === 'living') {
+        State.living.current = { id: move.id, clip: move.clip || move.id, name: move.name, scene: scene, effect: effect,
+          outfit: opts.outfit || '', phase: State.living.phase, phase_label: 'Manuell', shared: false, shared_with: '', music: false, source: 'manual' };
+        renderLivingUI();
+      }
+      if (opts.toast !== false) showToast(move.name, { ms: 1700 });
+    }
+    renderControl();
+    return true;
+  }
+  function onLivingAction(msg) {
+    if (!msg || typeof msg !== 'object' || !msg.id) return;
+    if (State.living.mode !== 'living') return;
+    if (Date.now() < State.living.manualHoldUntil) return;
+    if (State.rec || State.transcribing || isTurnActive() || State.sessionState === 'thinking' || State.sessionState === 'speaking') return;
+    var move = activityOptions().find(function (m) { return m.id === msg.id; });
+    if (!move || move.private) return;
+    State.living.current = {
+      id: msg.id, clip: msg.clip, name: msg.name || move.name, scene: msg.scene, effect: msg.effect,
+      outfit: msg.outfit, phase: msg.phase, phase_label: msg.phase_label, started_at: msg.started_at,
+      ends_at: msg.ends_at, shared: !!msg.shared, shared_with: msg.shared_with || '', music: !!msg.music,
+      bpm: msg.bpm, source: msg.source, seq: msg.seq
+    };
+    State.living.phase = msg.phase || State.living.phase;
+    State.living.phaseLabel = msg.phase_label || State.living.phaseLabel;
+    State.living.music = !!msg.music;
+    if (msg.bpm) State.living.bpm = msg.bpm;
+    if (msg.ha && typeof msg.ha === 'object') State.living.ha = msg.ha;
+    if (typeof msg.seq === 'number') State.living.lastActionSeq = Math.max(State.living.lastActionSeq, msg.seq);
+    var ok = startGalleryActivity(move, {
+      source: 'living', scene: msg.scene, effect: msg.effect, outfit: msg.outfit,
+      holdMs: (Number(msg.hold_s) || Number(msg.duration) || 8) * 1000,
+      emotion: msg.emotion, music: !!msg.music, bpm: msg.bpm, silent: true, toast: false
+    });
+    if (ok) {
+      diag('living_action', { id: msg.id, phase: msg.phase, scene: msg.scene, effect: msg.effect, shared: !!msg.shared }, false);
+      if (msg.shared && msg.companion && msg.companion.name) showToast('Gemeinsam mit ' + msg.companion.name + ': ' + move.name, { kind: 'ok', ms: 2200 });
+    }
+    renderLivingUI();
+    updateStatusPill();
+  }
+  function livingSaveSettings() {
+    var plText = els.livingPlaylist ? els.livingPlaylist.value : '';
+    var mplText = els.livingMusicPlaylist ? els.livingMusicPlaylist.value : '';
+    var schedText = els.livingSchedule ? String(els.livingSchedule.value || '').trim() : '';
+    var payload = {
+      avatar: settings.visualAvatar,
+      playlist: livingResolveActivityList(plText, false),
+      music_playlist: livingResolveActivityList(mplText, true),
+      companion: els.livingCompanion ? els.livingCompanion.value : (State.living.companion || '')
+    };
+    if (schedText) {
+      try {
+        var parsed = JSON.parse(schedText);
+        if (!Array.isArray(parsed)) throw new Error('Liste erwartet');
+        payload.schedule = parsed;
+      } catch (e) {
+        setText(els.livingSaveStatus, 'Tagesplan ist kein gültiges JSON.');
+        showToast('Tagesplan ist kein gültiges JSON.', { ms: 3200 });
+        return;
+      }
+    } else {
+      payload.schedule = [];
+    }
+    if (els.livingSaveStatus) setText(els.livingSaveStatus, 'Speichere …');
+    livingSend(payload, { ok: 'Living-Einstellungen gespeichert.' });
   }
   function renderProactive() {
     var sw = document.getElementById('proactiveSwitch');
@@ -4210,6 +4681,7 @@
     State.voice.pendingWakeCommand = null;
     if (!text && !image) return false;
     if (!wsOpen() || !State.ready) { showToast('Keine Verbindung zu Mateo – bitte warte einen Moment.'); return false; }
+    livingNoteInteraction();
     // Explicit animation/avatar/outfit commands win over scene shortcuts (e.g. "Setz dich in den Schneidersitz").
     if (!image && window.AvatarGalleryCommand) {
       var local = window.AvatarGalleryCommand(text, galleryOptions('avatars'), movementOptions(), activityOptions(), !!State.isPrivate, isBathroomBaseOnly());
@@ -4300,6 +4772,8 @@
       if (document.hidden) return { text: 'Pausiert', tone: 'idle', meter: false };
       return { text: 'Ich höre zu', tone: 'warm', meter: false };
     }
+    if (State.living.mode === 'living') return { text: (State.living.music ? 'Musikmodus' : 'Living Mode') + (State.living.phaseLabel ? ' · ' + State.living.phaseLabel : ''), tone: 'live', meter: false };
+    if (State.living.mode === 'paused') return { text: 'Living Mode pausiert', tone: 'idle', meter: false };
     if (!settings.micEnabled) return { text: 'Mikrofon aus', tone: 'off', meter: false };
     if (!settings.handsFree) return { text: 'Freisprechen aus · Mikrofon auf Tippen', tone: 'off', meter: false };
     return { text: 'Tippe zum Sprechen', tone: 'warm', meter: false };
@@ -4484,6 +4958,8 @@
     updateEngineChip();
     renderNotifStatus();
     renderSettings();
+    renderLivingBar();
+    if (State.ui.controlOpen && State.ui.controlTab === 'living') renderLivingUI();
   }
 
   /* ---- Profile/Wake-Chips im Settings-Sheet ---- */
@@ -4643,16 +5119,18 @@
       var tab = tabs[i].getAttribute('data-control-tab');
       tabs[i].setAttribute('aria-selected', tab === State.ui.controlTab ? 'true' : 'false');
     }
-    ['avatar', 'outfit', 'activities', 'scenes'].forEach(function (name) {
+    ['avatar', 'outfit', 'activities', 'scenes', 'living'].forEach(function (name) {
       var panel = document.getElementById('panel' + name.charAt(0).toUpperCase() + name.slice(1));
       if (!panel) return;
       if (name === State.ui.controlTab) panel.removeAttribute('hidden');
       else panel.setAttribute('hidden', '');
     });
+    renderLivingBar();
     if (State.ui.controlTab === 'avatar') renderAvatarPanel();
     else if (State.ui.controlTab === 'outfit') renderOutfitPanel();
     else if (State.ui.controlTab === 'activities') renderActivitiesPanel(false);
     else if (State.ui.controlTab === 'scenes') renderScenesPanel();
+    else if (State.ui.controlTab === 'living') renderLivingUI();
   }
 
   function renderAvatarPanel() {
@@ -5148,6 +5626,7 @@
     if (State.rec) { stopRecording(true); return; }
     if (State.transcribing) return;
     if (!hasAuth()) return;
+    livingNoteInteraction();
     if (!State.unlocked || !audioCtx) { showUnlockOverlay(State.unlocked ? 'resume' : 'start'); return; }
     ensureAudioRunning();
     var interrupting = isTurnActive() || State.playback.videoPlaying || State.sessionState === 'thinking' || State.sessionState === 'speaking';
@@ -5462,6 +5941,31 @@
       showToast('Spontane Ansprache gespeichert.', { kind: 'ok' });
     });
     on(document.getElementById('btnPrefsSave'), 'click', savePreferences);
+    on(els.livingModeSwitch, 'click', function (ev) {
+      var t = ev.target;
+      while (t && t !== els.livingModeSwitch) {
+        if (t.getAttribute && t.getAttribute('data-living-mode')) { livingSetMode(t.getAttribute('data-living-mode')); return; }
+        t = t.parentNode;
+      }
+    });
+    on(els.livingMusicSwitch, 'click', function () { livingSetMusic(!(State.living.mode === 'living' && State.living.music)); });
+    on(els.livingChatterSwitch, 'click', function () {
+      var cfg = livingConfig(); var next = !(cfg.chatter !== false);
+      cfg.chatter = next; renderLivingUI();
+      livingSend({ chatter: next, avatar: settings.visualAvatar });
+    });
+    on(els.livingHaSwitch, 'click', function () {
+      var cfg = livingConfig(); var ha = cfg.home_assistant || {}; var next = !(ha.enabled && cfg.ha_react !== false);
+      cfg.ha_react = next; cfg.home_assistant = Object.assign({}, ha, { enabled: next });
+      renderLivingUI();
+      livingSend({ ha_react: next, home_assistant: { enabled: next }, avatar: settings.visualAvatar });
+    });
+    on(els.livingCompanion, 'change', function () {
+      State.living.companion = els.livingCompanion.value || '';
+      renderLivingUI();
+      livingSend({ companion: State.living.companion, avatar: settings.visualAvatar });
+    });
+    on(els.btnLivingSave, 'click', livingSaveSettings);
     on(document.getElementById('toggleCylinder'), 'click', function () { virtualCylinderOn = !virtualCylinderOn; applyCylinder(); renderGalleryControls(); });
     on(document.getElementById('cylH'), 'input', function (ev) { cylinderH = Number(ev.target.value) || 2.3; applyCylinder(); });
     on(document.getElementById('cylD'), 'input', function (ev) { cylinderD = Number(ev.target.value) || 1.24; applyCylinder(); });
@@ -5585,6 +6089,7 @@
     renderPrivate();
     applyScene();
     renderEmotion();
+    renderLivingUI();
     renderProfiles();
     renderWakeWords();
     buildRig();
@@ -5751,6 +6256,14 @@
         bathFxVisible: !!(jannikPortrait && jannikPortrait.bathFx && jannikPortrait.bathFx.visible),
         sceneNames: jannikPortrait && jannikPortrait.sceneGroups ? Object.keys(jannikPortrait.sceneGroups) : [],
         galleryCounts: { avatars: galleryOptions('avatars').length, movements: galleryOptions('movements').length, privateMovements: galleryOptions('private_movements').length, categories: galleryOptions('activity_categories').length },
+        livingMode: State.living.mode, livingMusic: !!State.living.music, livingPhase: State.living.phase || '', livingPhaseLabel: State.living.phaseLabel || '',
+        livingActivity: State.living.current && State.living.current.id ? State.living.current.id : '', livingActivityName: State.living.current && State.living.current.name ? State.living.current.name : '',
+        livingPlanCount: (State.living.plan || []).length, livingManualHold: State.living.manualHoldUntil > Date.now(),
+        livingMusicOn: !!State.living.musicTimer, livingNatural: !!State.living.naturalTimer,
+        livingHa: State.living.ha || {}, livingCompanions: (State.living.companions || []).length,
+        livingShared: !!(State.living.current && State.living.current.shared), livingCompanion: State.living.companion || '',
+        livingPlaylist: (State.living.playlist || []).slice(), livingBpm: State.living.bpm || 0,
+        livingClient: !!(jannikPortrait && jannikPortrait.living),
         currentClip: jannikPortrait && jannikPortrait.currentClip ? jannikPortrait.currentClip : (jannikPortrait && jannikPortrait.director ? jannikPortrait.director.clip : ''),
         playingClip: jannikPortrait && jannikPortrait.action && jannikPortrait.action.getClip ? jannikPortrait.action.getClip().name : '',
         actionTime: jannikPortrait && jannikPortrait.action ? Number(jannikPortrait.action.time || 0) : 0,

@@ -50,6 +50,7 @@
     this.privateOn = false; this.privatePromise = null; this.privateClips = [];
     this.modelCache = {}; this.modelCacheOrder = []; this.rawBaseMap = {}; this.restPos = {}; this._retarget = null; this._retargetClips = {}; this._retargetAvatar = '';
     this.sceneGroups = {}; this.sceneName = 'studio'; this.sceneEffect = ''; this.gymT = 0; this.bathT = 0; this.lastSceneError = '';
+    this.living = false; this.livingOpts = {};
     this.basisContext = false;
     this.pointer = { x: 0, y: 0 }; this._blinkT = 0; this._blinkNext = 2.4; this._blinkAmt = 0; this._doubleBlink = false;
     this._qualityChecked = 0; this._pixelRatio = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 1.5);
@@ -931,13 +932,18 @@
       act.setLoop(T.LoopRepeat, Infinity);
       act.enabled = true;
       act.setEffectiveWeight(1);
-      if (this.prevAction && this.prevAction !== act) { act.crossFadeFrom(this.prevAction, 0.28, false); }
+      if (this.prevAction && this.prevAction !== act) { act.crossFadeFrom(this.prevAction, this.living ? 0.55 : 0.28, false); }
       act.play();
       this.action = act; this.currentClip = name;
     }
     if ((name.indexOf('ballet_') === 0 || name.indexOf('private_') === 0) && clip.duration > 0) {
       this.action.time = (time || 0) % clip.duration;
     }
+  };
+  Avatar3DClient.prototype.setLiving = function (active, opts) {
+    this.living = !!active;
+    this.livingOpts = opts || {};
+    if (!this.living) this.livingOpts = {};
   };
   Avatar3DClient.prototype._restAxisInParent = function (name, axis) {
     var T = root.THREE, b = this.bones && this.bones[name];
@@ -982,6 +988,11 @@
     var px = (this.pointer && this.pointer.x) || 0, py = (this.pointer && this.pointer.y) || 0;
     var gx = px * 0.075 + Math.sin(t * 0.37) * 0.035 + Math.sin(t * 1.27) * 0.012;
     var gy = py * 0.05 + Math.sin(t * 0.29 + 1.1) * 0.022;
+    if (this.living) {
+      // Living Mode: autonomous gaze drift and micro-saccades while nobody points at the canvas.
+      gx += Math.sin(t * 0.19 + 0.7) * 0.05 + Math.sin(t * 0.83) * 0.018;
+      gy += Math.sin(t * 0.23 + 1.9) * 0.024;
+    }
     ['b__L_Eye__', 'b__R_Eye__'].forEach(function (n) {
       if (b[n] && r[n]) {
         var ex = this._restAxisInParent(n, new T.Vector3(1, 0, 0));
@@ -1032,6 +1043,21 @@
     var headYaw = px * 0.12 + Math.sin(t * 0.31) * 0.018;
     var headPitch = -py * 0.075 + Math.sin(t * 0.24) * 0.012 + openAmt * 0.01;
     var headRoll = Math.sin(t * 0.17) * 0.015;
+    if (this.living) {
+      var lphase = (this.livingOpts && this.livingOpts.phase) || 'leisure';
+      var energy = Math.max(0.2, Math.min(1, Number(this.livingOpts && this.livingOpts.energy) || 0.6));
+      headYaw += Math.sin(t * 0.16 + 1.3) * (0.035 + energy * 0.025);
+      headPitch += Math.sin(t * 0.21 + 0.4) * 0.022;
+      headRoll += Math.sin(t * 0.13 + 2.1) * 0.028;
+      if (lphase === 'music') {
+        var bpm = Math.max(60, Math.min(180, Number(this.livingOpts && this.livingOpts.bpm) || 104));
+        var beatPhase = t * (bpm / 60) * Math.PI;
+        headPitch += Math.sin(beatPhase) * 0.035 * energy;
+        headRoll += Math.sin(beatPhase * 0.5) * 0.03 * energy;
+      } else if (lphase === 'sleep') {
+        headPitch += 0.05;
+      }
+    }
     var hq = new T.Quaternion().setFromEuler(new T.Euler(headPitch, headYaw, headRoll, 'YXZ'));
     if (b['b__Head__'] && r['b__Head__']) {
       b['b__Head__'].quaternion.premultiply(this._restGlobalDeltaInParent('b__Head__', hq));
