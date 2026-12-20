@@ -35,4 +35,9 @@
 
 ## 4. Deployment
 
-Wird nach dem Rollout ergänzt.
+Build `mateo-v61` (Code-Commit `086381e`) wurde am 20.12.2026 auf den Spooky-PC ausgerollt:
+
+- **Staging:** 20 geänderte/neue Dateien (App/Web inkl. `web/static/avatar3d.js`, alle 8 Basis-GLBs, Mateo-Nude-GLB, `avatar_basis_texture_v60.py`, `export_avatar3d_glb.py`, Doku) per SHA-256-Manifest `C:\Temp\v61_manifest.json` + `v61_stage.tar` (118.620.160 Bytes); `data/` und `activities.json` nicht angefasst.
+- **Rollout:** 19 bestehende Dateien nach `C:\Temp\backup-v61-vor-rollout` gesichert, Dienst `VisibleAI` gestoppt, Tar nach `C:\Program Files\VisibleAI` entpackt, Dienst gestartet (**Running**), **`VERIFY total=20 ok=20 bad=0`**; Temp-Dateien auf dem Server danach entfernt, Backup belassen.
+- **Produktionsprüfung:** `/api/health` `status=ok`, `web_build=mateo-v61`, `platform=Windows`, `tls=true`; `/`, `/sw.js`, `/static/app.js?v=62`, `/static/styles.css?v=43`, `/static/avatar3d.js?v=30` byteidentisch zum ausgerollten Stand; **24/24 öffentliche/Basis-Modelle** (inkl. aller 8 neuen Basis-GLBs) byteidentisch zu den ausgerollten Dateien; `/api/client/living` OK (`pair_count=192`, `mode=living`, Companion `johnny_schwarz`, Social-State vorhanden); unauthentifizierter Nude-Abruf 401 (Privatmodus-Schranke unverändert).
+- **Erhalt:** 12 Geräte (Hash `497d9960c29909c4`), kein Pairing; die Produktion wurde während der Entwicklungszeit offenbar aktiv genutzt (bei der Prüfung: `active_avatar=jannik`, `living.mode=living`, Companion `johnny_schwarz`, 10 Gespräche/168 Nachrichten; der frühere v60-Prüfstand hatte `mateo_busch`/`paused`/167). Das Deployment hat `data/` nicht verändert; kein temporäres Produktions-Pairing/keine physische Geräteabnahme in diesem Rollout.

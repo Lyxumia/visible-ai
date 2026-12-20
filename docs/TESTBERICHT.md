@@ -1145,3 +1145,26 @@ Screenshots in `docs/screenshots/`:
 - **Rollout:** 34 bestehende Dateien nach `C:\Temp\backup-v60-vor-rollout` gesichert, Dienst `VisibleAI` gestoppt, Tar nach `C:\Program Files\VisibleAI` entpackt, Dienst gestartet (**Running**), **`VERIFY total=37 ok=37 bad=0`**; Temp-Dateien auf dem Server entfernt, Backup belassen.
 - **Produktionsprüfung:** `/api/health` `status=ok`, `web_build=mateo-v60`, `platform=Windows`, `tls=true`; `/`, `/sw.js`, `/static/app.js?v=61`, `/static/styles.css?v=42`, `/static/avatar3d.js?v=29`, `/static/avatar3d_companion.js?v=7` byteidentisch zum Manifest; **24/24 öffentliche/Basis-Modelle** byteidentisch zu den lokalen GLBs; `/api/client/living` OK (`pair_count=192`, `mode=paused`, `companion=""`, Social-State vorhanden); unauthentifizierter Nude-Abruf 401 (Privatmodus-Schranke unverändert).
 - **Erhalt:** 12 Geräte (Hash `497d9960c29909c4`), `active_avatar=mateo_busch`, 10 Gespräche/167 Nachrichten, kein Pairing, `living.mode=paused`, `music=false`, Companion leer – vor/nach Deployment identisch; `config.json`-Hash `a6da5edf…` → `1727cd82…` beim Dienststart (Schlüsselwerte unverändert). Kein temporäres Produktions-Pairing/physische Geräteabnahme in diesem Rollout.
+
+
+## v61 (Build `mateo-v61`, 20.12.2026): Basis-Penisse, Eichel-Haare, TINISIMS Geste 2 – Deployment
+
+### 1. Ursachen und Korrekturen
+
+- **Basis-Export-Bug (Eichel-Haare + deformierte Penisse):** `export_avatar3d_glb.py` überschrieb beim Slot `basis` den Original-Basisatlas des Basis-Körpers mit dem Nude-Atlas. Basis-Körper und Nude-Variante haben unterschiedliche penile UV-Layouts; dadurch lagen Haarbereiche auf der Eichel und der Basis-Penis wirkte deformiert (besonders Colten/Mateo mit schwarzem Spalt). **Fix:** Basis nutzt wieder seinen ursprünglichen ersten Basisatlas (Nude-Override entfernt), alle **8 Basis-GLBs** neu exportiert.
+- **Basis-Atlas-Bereinigung:** Johnny Basis-Penis-Insel von gemalten Haarflächen befreit (Kopie der bereinigten Nude-Insel, identisches UV-Layout); Mateo Basis-Insel von kleinem Haar-Kritzel befreit; Mateo/Colten Basis-Atlas vom gemalten Leisten-Schatten befreit (erste Version sonst unverändert).
+- **Nude Mateo:** Restliche gemalte Eichel-/Schaft-Haare mit weicher Hautfläche + Donor-Struktur entfernt; die letzten 10 penisgewichteten 3D-Haarkarten im `LegHair`-Mesh entfernt. Jannik, Ian, Matthias, Colten, Johnny und Mateo haben damit **0** penis-/hodengewichtete 3D-Haarkarten in Basis/Nude.
+- **TINISIMS Geste 2:** Neuer Retarget-Nachschritt `_applyClipArmFixes` in `web/static/avatar3d.js`: rechter Oberarm (`b__R_UpperArm__`) wird für `tinisims_gesture_02` um −22° um die Vorwärtsachse des Charakters im Parent-Frame gedreht; gilt für Primär- und Companion-Skelett. Diagnose `_debugArmTorso`: vorher 0,055–0,083 m maximale Armeindringtiefe in 20–24 von 24 Zeitpunkten bei allen 8 Avataren, nachher **0,000 m / 0 innenliegende Armvertices** über 24 Zeitpunkte bei allen 8 Avataren.
+
+### 2. Tests und Sichtprüfung
+
+- **Python:** Kompletter Lauf **292/292 OK** (Basis-/Nude-Atlas-Hashes getrennt, Basis nutzt Originalatlas, Mateo-Basis/Nude-Bereinigung, 0 penisgewichtete 3D-Haarkarten für die sechs Avatare, TINISIMS-Armfix-Vertrag, Mark-/v54-Tests angepasst).
+- **Node/Syntax:** `node --check` und Web-Kopien OK.
+- **WebGL-Sichtprüfung (Edge/Chromium+SwiftShader, lokaler Testserver):** Basis-Nahaufnahmen aller 8 Avatare (erste-Version-Penis, keine Eichel-Haare, kein schwarzer Spalt, kein Leisten-Schatten), Nude-Nahaufnahmen Mateo/Colten/Jannik/Matthias (Front/links/rechts/unten: keine Haare an Eichel/Penis, keine 3D-Haare auf Hoden/Penis), TINISIMS Geste 2 für Mark/Mateo (rechter Arm sichtbar vor dem Bauch, kein Einsinken), 0 Page-Errors.
+
+### 3. Deployment Spooky
+
+- **Commit/Staging:** `086381e`; 20 Dateien (App/Web, alle 8 Basis-GLBs, Mateo-Nude-GLB, Skripte, Doku) per SHA-256-Manifest `C:\Temp\v61_manifest.json` + `v61_stage.tar` (118.620.160 Bytes); `data/`/`activities.json` nicht angefasst.
+- **Rollout:** 19 bestehende Dateien nach `C:\Temp\backup-v61-vor-rollout` gesichert, Dienst `VisibleAI` gestoppt/entpackt/gestartet (**Running**), **`VERIFY total=20 ok=20 bad=0`**; Temp-Dateien auf dem Server entfernt, Backup belassen.
+- **Produktionsprüfung:** `/api/health` `status=ok`, `web_build=mateo-v61`, `platform=Windows`, `tls=true`; statische Dateien `/`, `/sw.js`, `/static/app.js?v=62`, `/static/styles.css?v=43`, `/static/avatar3d.js?v=30` byteidentisch; **24/24 öffentliche/Basis-Modelle** byteidentisch zu den ausgerollten Dateien; `/api/client/living` OK (`pair_count=192`, `mode=living`, Companion `johnny_schwarz`, Social-State vorhanden); unauthentifizierter Nude-Abruf 401.
+- **Erhalt:** 12 Geräte (Hash `497d9960c29909c4`), kein Pairing; Produktion war während der Entwicklungszeit aktiv genutzt (Prüfstand: `active_avatar=jannik`, `living.mode=living`, Companion `johnny_schwarz`, 10 Gespräche/168 Nachrichten; früherer v60-Prüfstand `mateo_busch`/`paused`/167); `data/` wurde durch das Deployment nicht verändert. Kein temporäres Produktions-Pairing/keine physische Geräteabnahme in diesem Rollout.
