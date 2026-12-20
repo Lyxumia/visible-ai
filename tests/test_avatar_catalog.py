@@ -557,7 +557,7 @@ class ActivityCatalogTests(unittest.TestCase):
             ("johnny_schwarz", "basis"): 54324, ("johnny_schwarz", "alltag"): 52764,
             ("johnny_schwarz", "sport"): 53280, ("johnny_schwarz", "nude"): 54396,
             ("mateo_busch", "basis"): 58200, ("mateo_busch", "alltag"): 55572,
-            ("mateo_busch", "sport"): 55380, ("mateo_busch", "nude"): 55716,
+            ("mateo_busch", "sport"): 55380, ("mateo_busch", "nude"): 55596,
             ("matthias_schweighoefer", "basis"): 66108, ("matthias_schweighoefer", "alltag"): 37668,
             ("matthias_schweighoefer", "sport"): 63396, ("matthias_schweighoefer", "nude"): 65004,
         }

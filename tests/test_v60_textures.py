@@ -15,11 +15,11 @@ ROOT = Path(__file__).resolve().parent.parent
 RESTORED = ("mateo_busch", "matthias_schweighoefer", "johnny_schwarz",
             "ian_francis", "jannik_schumann", "colten_derozen")
 HAIR_TRIMMED = ("jannik_schumann", "ian_francis", "matthias_schweighoefer",
-                "colten_derozen", "johnny_schwarz")
+                "colten_derozen", "johnny_schwarz", "mateo_busch")
 ALL_AVATARS = RESTORED + ("mark_phillips", "anton_drieger")
 
-EXPECTED_ATLAS_PIXEL_SHA256 = {
-    "mateo_busch": "b9a001b5fb39da5db2d127f12e3d0af3535bc750528730eeb633b1852f356d1b",
+EXPECTED_NUDE_ATLAS_PIXEL_SHA256 = {
+    "mateo_busch": "50d51530cba86cbf1ed12f0c5b7f4574567cbf5c1f43252ed999a4172d5c7179",
     "matthias_schweighoefer": "d7653e02da17207514150361f118ebdb362c8dcd12d7e76a8561f444ecf8e819",
     "johnny_schwarz": "04e3981db8c1be0972f935d4030da8a5c7171d9361227aaba03a4b58e8cefeac",
     "ian_francis": "e7b46be98b4583f0371a2c3405301fd70e165d06df13505f8b7be60d8f02f4be",
@@ -27,6 +27,16 @@ EXPECTED_ATLAS_PIXEL_SHA256 = {
     "colten_derozen": "1a6ed6d1becead8b52c725d4fd1848c78c2b09b6ecc50a96b48c08c8fee7a364",
     "mark_phillips": "dba7f099453e33a3c32461b42b649925cfe216170c5cb46952d75dc7ba5db378",
     "anton_drieger": "86c91eef695532eec5ed8b1c8be44812ad3f48a715b2032dafdbb8f0cc6ccb04",
+}
+EXPECTED_BASIS_ATLAS_PIXEL_SHA256 = {
+    "mateo_busch": "a6203136819fc24481f2670c431dbbe4d95b52514a7e09cab8ba6451e7b49563",
+    "matthias_schweighoefer": "45474ddfc268ed598b9a2d26743a43999157d457bff1108e60541d807737ca0b",
+    "johnny_schwarz": "ddf2359b41848e0e5dee7d2f090bcc099a00f47e640fba4aa083e03e06e8a272",
+    "ian_francis": "cfc7039a0605e41af20aa99e321260412df9573172efa497e93c54aaedd57edf",
+    "jannik_schumann": "afc5ad7dc727459f06c60f23e96d425086436d97c3451c0e258759a0ff10554e",
+    "colten_derozen": "d081526a4e9b8ffef9c97c0f26951c1ec37e808a9a3ba38abbe7c905eebbc8cc",
+    "mark_phillips": "410f217b0560499ac90874f7fd9e0da43e30c33a7f8e45927a276f2e7d83995d",
+    "anton_drieger": "e309e9c20faf16d790e236832aaf6fed1b929ee2af6782f5bf21593d682335a2",
 }
 EXPECTED_PUBIC_REGION_SHA256 = {
     "mateo_busch": "351d4f29b9dbd5cb249b21dfca636e6aa04caae2400015d8c49a10bf72761a05",
@@ -51,7 +61,7 @@ EXPECTED_LEGHAIR_VERTS = {
     ("colten_derozen", "basis"): 62184,
     ("colten_derozen", "nude"): 58176,
     ("mateo_busch", "basis"): 58200,
-    ("mateo_busch", "nude"): 55716,
+    ("mateo_busch", "nude"): 55596,
 }
 
 
@@ -105,9 +115,10 @@ class TextureV60Tests(unittest.TestCase):
                       "_trim_hair_cards", "Penis", "Testicle", "exporter.export_one(av, slot)"):
             self.assertIn(token, src)
 
-    def test_all_eight_basis_and_nude_models_carry_expected_v60_atlases(self):
+    def test_all_eight_basis_and_nude_models_carry_expected_atlases(self):
         for av in ALL_AVATARS:
-            for slot in ("basis", "nude"):
+            for slot, expected in (("basis", EXPECTED_BASIS_ATLAS_PIXEL_SHA256[av]),
+                                   ("nude", EXPECTED_NUDE_ATLAS_PIXEL_SHA256[av])):
                 doc, imgs = _glb_images(ROOT / f"assets/avatar3d/{av}_{slot}.glb")
                 self.assertEqual(len(doc["meshes"]), 3, (av, slot))
                 self.assertGreaterEqual(len(doc["materials"]), 7, (av, slot))
@@ -116,11 +127,11 @@ class TextureV60Tests(unittest.TestCase):
                 self.assertEqual(img.size, (2048, 4096), (av, slot))
                 arr = np.asarray(img)
                 digest = hashlib.sha256(arr.tobytes()).hexdigest()
-                self.assertEqual(digest, EXPECTED_ATLAS_PIXEL_SHA256[av], (av, slot, name))
+                self.assertEqual(digest, expected, (av, slot, name))
 
     def test_pubic_hair_region_matches_original_masters_for_all_eight(self):
         for av in ALL_AVATARS:
-            doc, imgs = _glb_images(ROOT / f"assets/avatar3d/{av}_basis.glb")
+            doc, imgs = _glb_images(ROOT / f"assets/avatar3d/{av}_nude.glb")
             _name, raw = _body_diffuse(imgs)
             arr = np.asarray(Image.open(io.BytesIO(raw)).convert("RGBA"))
             region = arr[2840:3010, 180:410]
@@ -191,12 +202,13 @@ class TextureV60Tests(unittest.TestCase):
 
     def test_untouched_avatars_keep_original_hair_and_structure(self):
         for av in ("mark_phillips", "anton_drieger"):
-            for slot in ("basis", "nude"):
+            for slot, expected in (("basis", EXPECTED_BASIS_ATLAS_PIXEL_SHA256[av]),
+                                   ("nude", EXPECTED_NUDE_ATLAS_PIXEL_SHA256[av])):
                 doc, imgs = _glb_images(ROOT / f"assets/avatar3d/{av}_{slot}.glb")
                 self.assertEqual(len(doc["meshes"]), 3, (av, slot))
                 _name, raw = _body_diffuse(imgs)
                 arr = np.asarray(Image.open(io.BytesIO(raw)).convert("RGBA"))
-                self.assertEqual(hashlib.sha256(arr.tobytes()).hexdigest(), EXPECTED_ATLAS_PIXEL_SHA256[av], (av, slot))
+                self.assertEqual(hashlib.sha256(arr.tobytes()).hexdigest(), expected, (av, slot))
 
 
     def test_jannik_hand_and_foot_dorsal_hair(self):
@@ -208,11 +220,11 @@ class TextureV60Tests(unittest.TestCase):
             ("sport", "foot"): "fa4071d91bcb003e409af0863467147a0c1f803b37c6c81ccd3a5d852d9fae61",
         }
         rois = {"hand": (1040, 2860, 2048, 3190), "foot": (0, 3750, 1024, 4096)}
-        for slot in ("basis", "nude", "alltag", "sport"):
+        for slot in ("nude", "alltag", "sport"):
             doc, imgs = _glb_images(ROOT / f"assets/avatar3d/jannik_schumann_{slot}.glb")
             _name, raw = _body_diffuse(imgs)
             arr = np.asarray(Image.open(io.BytesIO(raw)).convert("RGBA"))
-            effective = "nude" if slot == "basis" else slot
+            effective = slot
             for region in ("hand", "foot"):
                 if effective == "alltag" and region == "foot":
                     continue  # Alltag trägt Schuhe; Fußrücken bleibt unverändert.
@@ -227,19 +239,36 @@ class TextureV60Tests(unittest.TestCase):
             arr = np.asarray(Image.open(io.BytesIO(raw)).convert("RGBA"))
             self.assertEqual(hashlib.sha256(arr.tobytes()).hexdigest(), digest, slot)
 
+    def test_tinisims_gesture_02_right_arm_clearance_fix(self):
+        js = (ROOT / "web/static/avatar3d.js").read_text(encoding="utf-8")
+        for token in ("_applyClipArmFixes", "tinisims_gesture_02", "-22 * Math.PI / 180",
+                      "b__R_UpperArm__", "_debugArmTorso"):
+            self.assertIn(token, js)
+        self.assertIn("cached = this._applyClipArmFixes(name, cached);", js)
+        raw = (ROOT / "web/static/avatar3d/animations_extra.glb").read_bytes()
+        off, doc = 12, None
+        while off < len(raw):
+            ln, kind = struct.unpack_from("<II", raw, off)
+            off += 8
+            chunk = raw[off:off + ln]
+            off += ln
+            if kind == 0x4E4F534A:
+                doc = json.loads(chunk.decode("utf-8"))
+        self.assertIn("tinisims_gesture_02", [a.get("name") for a in doc.get("animations", [])])
+
     def test_build_versions_v60(self):
         from app import config
-        self.assertEqual(config.WEB_BUILD, "mateo-v60")
+        self.assertEqual(config.WEB_BUILD, "mateo-v61")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v60';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v61';", app)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v60"', html)
+        self.assertIn('content="mateo-v61"', html)
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v60';", sw)
-        for tok in ("/static/app.js?v=61", "/static/avatar3d.js?v=29",
-                    "/static/avatar3d_companion.js?v=7", "/static/styles.css?v=42"):
+        self.assertIn("var VERSION = 'mateo-v61';", sw)
+        for tok in ("/static/app.js?v=62", "/static/avatar3d.js?v=30",
+                    "/static/avatar3d_companion.js?v=8", "/static/styles.css?v=43"):
             self.assertIn(tok, html)
             self.assertIn(tok, sw)
 

@@ -60,10 +60,10 @@ def _base_texture(doc, binary, skip=("Beinhaar", "Achselhaar")):
 
 class V54CorrectionTests(unittest.TestCase):
     def test_ian_leg_skin_matches_torso_tone_in_all_outfits(self):
-        for slot in ("alltag", "sport", "nude", "basis"):
+        for slot in ("alltag", "sport", "nude"):
             doc, binary = _load_glb(ROOT / f"assets/avatar3d/ian_francis_{slot}.glb")
             tex = _base_texture(doc, binary)
-            mesh_name = f"IanFrancis_{slot}" if slot != "basis" else "IanFrancis_Mesh"
+            mesh_name = f"IanFrancis_{slot}"
             mesh = next(m for m in doc["meshes"] if m.get("name") == mesh_name)
             prim = mesh["primitives"][0]
             pos = _accessor(doc, binary, prim["attributes"]["POSITION"])

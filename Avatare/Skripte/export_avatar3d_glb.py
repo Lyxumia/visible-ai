@@ -99,24 +99,11 @@ def export_one(avatar: str, slot: str, outfit_id: str | None = None, out_dir: Pa
                 for slot_obj in body.material_slots:
                     slot_obj.link = "DATA"
                     slot_obj.material = original
-        # For every avatar the original base material uses its old base atlas.
-        # The finished Nude atlas carries the current body optimizations (warm
-        # skin tone, painted arm/chest hair, dense leg texture and axilla groom);
-        # use it on the base body's non-penile material slots so Basis looks
-        # receive the same optimizations in every scene and animation.
-        nude_img = next((im for im in bpy.data.images
-                         if "nude" in im.name.lower() and "diffuse" in im.name.lower()
-                         and "normal" not in im.name.lower() and "specular" not in im.name.lower()), None)
-        if nude_img is not None and body is not None:
-            for mat in body.data.materials:
-                if not mat or not mat.use_nodes or "penis" in mat.name.lower():
-                    continue
-                for node in mat.node_tree.nodes:
-                    if (node.type == "TEX_IMAGE" and node.image
-                            and "diffuse" in node.image.name.lower()
-                            and "normal" not in node.image.name.lower()
-                            and "specular" not in node.image.name.lower()):
-                        node.image = nude_img
+        # Important (v61): keep the base body's own base atlas.  The base body
+        # mesh uses a different penile UV layout than the Nude variant; forcing
+        # the Nude atlas onto it deformed the Basis penis and mapped hair onto
+        # the glans.  The original base atlas is the first-version "Original"
+        # look and matches the base body's UVs exactly.
     # Select armature + the visible body/outfit mesh; export only selected objects.
     bpy.ops.object.select_all(action="DESELECT")
     armature.select_set(True)

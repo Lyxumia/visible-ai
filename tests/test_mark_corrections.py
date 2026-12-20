@@ -74,10 +74,10 @@ class MarkCorrectionTests(unittest.TestCase):
         self.assertEqual(int((island & glans_tip & (lum < 110)).sum()), 0)
         self.assertEqual(int((island & bottom_tip & (lum < 110)).sum()), 0)
 
-    def test_basis_and_nude_share_clean_texture_and_legs_match_torso_tone(self):
+    def test_nude_legs_match_torso_tone_and_basis_keeps_original_base_atlas(self):
         nude = _base_texture("nude")
         basis = _base_texture("basis")
-        self.assertTrue(np.array_equal(nude, basis), "basis must use the optimized nude atlas")
+        self.assertFalse(np.array_equal(nude, basis), "basis must keep its original first-version base atlas")
         torso = nude[1700:2700, 0:1024].mean(axis=(0, 1))
         legs = nude[3000:3900, 0:1024].mean(axis=(0, 1))
         lum = lambda rgb: float(rgb[0] * 0.299 + rgb[1] * 0.587 + rgb[2] * 0.114)

@@ -247,6 +247,7 @@
           cached = raw[name];
         }
         cached = this._neutralizeRootClip(cached);
+        cached = this._applyClipArmFixes(name, cached);
         this._retargetClips[name] = cached;
       }
       map[name] = cached;
@@ -2767,6 +2768,137 @@
     return out;
   };
   // Diagnostic pose renderer for visual QA (used by local tests/contact sheets).
+  // Per-clip arm clearance fixes (v61).  TINISIMS Geste 2 crosses the right arm
+  // tightly over the belly; the retargeted forearm/hand sank into the torso on
+  // all avatars.  Rotate the right upper arm 22 degrees outward around the
+  // character's forward axis (in the upper-arm parent's local frame, so the
+  // correction follows the leaning torso and applies to primary + companion).
+  Avatar3DClient.prototype._applyClipArmFixes = function (name, clip) {
+    if (!clip || name !== 'tinisims_gesture_02') return clip;
+    var T = root.THREE, sk = this._retarget;
+    if (!sk || !sk.tgtW0 || !sk.tgtRestPos || !sk.order) return clip;
+    var ri = sk.nameToIdx['b__R_UpperArm__'];
+    var li = sk.nameToIdx['b__L_UpperArm__'];
+    var pi = sk.nameToIdx['b__Pelvis__'];
+    var si = sk.nameToIdx['b__Spine2__'];
+    if (ri === undefined || li === undefined || pi === undefined || si === undefined) return clip;
+    var n = sk.names.length, wpos = new Array(n), wq = new Array(n);
+    for (var oi = 0; oi < sk.order.length; oi++) {
+      var i = sk.order[oi], p = sk.parentIdx[i];
+      wq[i] = new T.Quaternion(sk.tgtW0[i * 4], sk.tgtW0[i * 4 + 1], sk.tgtW0[i * 4 + 2], sk.tgtW0[i * 4 + 3]);
+      var lp = new T.Vector3(sk.tgtRestPos[i * 3], sk.tgtRestPos[i * 3 + 1], sk.tgtRestPos[i * 3 + 2]);
+      if (p >= 0 && wpos[p]) wpos[i] = wpos[p].clone().add(lp.applyQuaternion(wq[p]));
+      else wpos[i] = lp;
+    }
+    var up = wpos[si].clone().sub(wpos[pi]).normalize();
+    var right = wpos[ri].clone().sub(wpos[li]).normalize();
+    var fwd = up.clone().cross(right).normalize();
+    var parentIdx = sk.parentIdx[ri];
+    var parentQ = parentIdx >= 0 ? wq[parentIdx] : new T.Quaternion();
+    var axisLocal = fwd.applyQuaternion(parentQ.clone().invert()).normalize();
+    var qDelta = new T.Quaternion().setFromAxisAngle(axisLocal, -22 * Math.PI / 180);
+    var bname = 'b__R_UpperArm__';
+    var tracks = clip.tracks || [], out = null;
+    for (var ti = 0; ti < tracks.length; ti++) {
+      var tr = tracks[ti];
+      if (tr.name !== bname + '.quaternion' || !tr.values) continue;
+      var vals = new Float32Array(tr.values), qOld = new T.Quaternion(), qNew = new T.Quaternion();
+      for (var k = 0; k < vals.length; k += 4) {
+        qOld.set(vals[k], vals[k + 1], vals[k + 2], vals[k + 3]);
+        qNew.copy(qDelta).multiply(qOld).normalize();
+        vals[k] = qNew.x; vals[k + 1] = qNew.y; vals[k + 2] = qNew.z; vals[k + 3] = qNew.w;
+      }
+      if (!out) out = tracks.slice();
+      out[ti] = new T.QuaternionKeyframeTrack(tr.name, tr.times, vals);
+    }
+    if (!out) return clip;
+    return new T.AnimationClip(clip.name, clip.duration, out);
+  };
+  Avatar3DClient.prototype._debugArmTorso = function () {
+    var body = this.bodyMesh, T = root.THREE;
+    if (!body || !body.skeleton || !body.geometry) return null;
+    var geom = body.geometry, pos = geom.attributes.position, si = geom.attributes.skinIndex, sw = geom.attributes.skinWeight;
+    if (!pos || !si || !sw || !body.boneTransform) return null;
+    var bones = body.skeleton.bones || [], v = new T.Vector3();
+    var torso = [], arm = [];
+    var n = pos.count;
+    for (var i = 0; i < n; i++) {
+      var w0 = sw.getX(i), w1 = sw.getY(i), w2 = sw.getZ(i), w3 = sw.getW(i);
+      var j = si.getX(i), bw = w0;
+      if (w1 > bw) { bw = w1; j = si.getY(i); }
+      if (w2 > bw) { bw = w2; j = si.getZ(i); }
+      if (w3 > bw) { bw = w3; j = si.getW(i); }
+      var bn = (bones[j] && bones[j].name) || '';
+      var isTorso = /Pelvis|Spine|Neck|Head|Clavicle/.test(bn) && !/Arm|Hand/.test(bn);
+      var isArm = /^b__R_(UpperArm|Forearm|Hand)__$/.test(bn);
+      if (!isTorso && !isArm) continue;
+      body.boneTransform(i, v); v.applyMatrix4(body.matrixWorld);
+      if (isTorso) torso.push([v.x, v.y, v.z]);
+      else arm.push([v.x, v.y, v.z]);
+    }
+    if (!torso.length || !arm.length) return null;
+    var maxDepth = 0, inside = 0, worst = null, band = 0.055;
+    for (var a = 0; a < arm.length; a++) {
+      var p = arm[a];
+      var minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity, cnt = 0;
+      for (var b = 0; b < torso.length; b++) {
+        var q = torso[b];
+        if (Math.abs(q[1] - p[1]) > band) continue;
+        if (q[0] < minX) minX = q[0]; if (q[0] > maxX) maxX = q[0];
+        if (q[2] < minZ) minZ = q[2]; if (q[2] > maxZ) maxZ = q[2];
+        cnt++;
+      }
+      if (cnt < 4 || maxX - minX < 0.08 || maxZ - minZ < 0.06) continue;
+      var cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
+      var hx = (maxX - minX) / 2, hz = (maxZ - minZ) / 2;
+      var rx = (p[0] - cx) / hx, rz = (p[2] - cz) / hz;
+      var d = 1 - Math.sqrt(rx * rx + rz * rz);
+      if (d > 0.015) {
+        inside++;
+        var depth = d * Math.min(hx, hz);
+        if (depth > maxDepth) { maxDepth = depth; worst = [Math.round(p[0] * 1000) / 1000, Math.round(p[1] * 1000) / 1000, Math.round(p[2] * 1000) / 1000]; }
+      }
+    }
+    return { armVerts: arm.length, torsoVerts: torso.length, inside: inside,
+      maxDepth: Math.round(maxDepth * 1000) / 1000, worst: worst };
+  };
+  Avatar3DClient.prototype._debugApplyArmFix = function (fix) {
+    if (!fix || !this.bones) return;
+    var T = root.THREE, bones = this.bones;
+    var ru = bones['b__R_UpperArm__'], rf = bones['b__R_Forearm__'], lu = bones['b__L_UpperArm__'];
+    var pelvis = bones['b__Pelvis__'], spine2 = bones['b__Spine2__'] || bones['b__Spine1__'];
+    if (!ru || !rf || !lu || !pelvis || !spine2) return;
+    var pp = new T.Vector3(), sp = new T.Vector3(), lp = new T.Vector3(), rp = new T.Vector3();
+    pelvis.getWorldPosition(pp); spine2.getWorldPosition(sp);
+    lu.getWorldPosition(lp); ru.getWorldPosition(rp);
+    var up = sp.clone().sub(pp).normalize();
+    var right = rp.clone().sub(lp).normalize();
+    var fwd = up.clone().cross(right).normalize();
+    function worldRot(spec) {
+      var q = new T.Quaternion();
+      if (spec) {
+        var qx = new T.Quaternion().setFromAxisAngle(right, (Number(spec.x) || 0) * Math.PI / 180);
+        var qy = new T.Quaternion().setFromAxisAngle(up, (Number(spec.y) || 0) * Math.PI / 180);
+        var qz = new T.Quaternion().setFromAxisAngle(fwd, (Number(spec.z) || 0) * Math.PI / 180);
+        q.copy(qy).multiply(qx).multiply(qz);
+      }
+      return q;
+    }
+    function apply(bone, spec) {
+      if (!bone || !spec) return;
+      var q = worldRot(spec);
+      if (q.w === 1 && q.x === 0 && q.y === 0 && q.z === 0) return;
+      var pq = new T.Quaternion(); bone.parent.getWorldQuaternion(pq);
+      var ql = pq.clone().invert().multiply(q).multiply(pq);
+      bone.quaternion.premultiply(ql);
+      bone.updateMatrixWorld(true);
+    }
+    apply(ru, fix.upper);
+    apply(rf, fix.fore);
+    this.root.updateMatrixWorld(true);
+    if (this.bodyMesh && this.bodyMesh.skeleton && this.bodyMesh.skeleton.update) this.bodyMesh.skeleton.update();
+    if (this._updateArmFlex) this._updateArmFlex();
+  };
   Avatar3DClient.prototype.debugPose = function (name, scene, frac, opts) {
     opts = opts || {};
     if (!this.clipMap || !this.clipMap[name] || !this.sceneGroups || !this.sceneGroups[scene]) return null;
@@ -2785,6 +2917,8 @@
     this._debugYawOverride = opts.forceYaw != null ? Number(opts.forceYaw) : null;
     this._groundPose();
     this._debugYawOverride = null;
+    if (opts.armFix) this._debugApplyArmFix(opts.armFix);
+    var armTorso = this._debugArmTorso ? this._debugArmTorso() : null;
     if (opts.deltaY || opts.deltaZ || opts.deltaX) {
       this.root.position.y += Number(opts.deltaY) || 0;
       this.root.position.z += Number(opts.deltaZ) || 0;
@@ -2801,6 +2935,7 @@
     return { clip: name, scene: scene, pose: homePose(this, name), frac: f,
       metrics: this.getPoseMetrics ? this.getPoseMetrics() : null,
       analysis: this._debugBodyAnalysis ? this._debugBodyAnalysis() : null,
+      armTorso: armTorso,
       ground: this._lastGroundDebug || null };
   };
   Avatar3DClient.prototype._autoStep = function (clock, phase) {

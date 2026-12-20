@@ -67,6 +67,7 @@ HAIR_TRIM_AVATARS = (
     "matthias_schweighoefer",
     "colten_derozen",
     "johnny_schwarz",
+    "mateo_busch",
 )
 # Penile UV island shared by the Sims-4 nude atlases (x0, y0, x1, y1).
 ISLAND_ROI = (1015, 3195, 1530, 3720)
@@ -154,6 +155,29 @@ def _extract_from_master(master: Path, out_dir: Path) -> dict:
     return report
 
 
+def _extract_base_atlas(master: Path, out_path: Path):
+    """Extract the original base-material diffuse atlas (first-version Basis look)."""
+    import bpy
+    bpy.ops.wm.open_mainfile(filepath=str(master), load_ui=False, use_scripts=False)
+    for img in bpy.data.images:
+        n = img.name.lower()
+        if "diffuse" not in n or "normal" in n or "specular" in n:
+            continue
+        if any(k in n for k in ("nude", "penis", "alltag", "sport")):
+            continue
+        raw = img.packed_file.data if img.packed_file else b""
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        if raw[:8] == b"\x89PNG\r\n\x1a\n":
+            out_path.write_bytes(raw)
+        else:
+            img.filepath_raw = str(out_path)
+            img.file_format = "PNG"
+            img.save()
+        print("BASE_EXTRACT", master.name, img.name, out_path.stat().st_size, flush=True)
+        return
+    raise RuntimeError(f"Kein Basis-Diffusbild in {master}")
+
+
 def _dump_jannik_dorsal_polys(work_dir: Path, original_dir: Path):
     """Dump UV polygons of Jannik's dorsal hand/foot surfaces for the hair overlay."""
     import bpy
@@ -197,6 +221,7 @@ def extract(work_dir: Path, original_dir: Path):
         manifest["orig"][av] = _extract_from_master(orig_master, orig_dir)
         cur_master = _canonical_master_path(av)
         manifest["cur"][av] = _extract_from_master(cur_master, cur_dir)
+        _extract_base_atlas(orig_master, work_dir / "base" / f"{av}_base.png")
     _dump_jannik_dorsal_polys(work_dir, original_dir)
     (work_dir / "extract_v60.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -307,6 +332,60 @@ def _clean_matthias_penis_texture(img):
     return out
 
 
+def _clean_mateo_glans(rgb):
+    """Replace the residual painted hair smudges on Mateo's glans/shaft with smooth skin."""
+    import cv2
+    import numpy as np
+
+    out = rgb.copy()
+    cx, cy, rx, ry = 1390, 3460, 86, 76
+    pad = 50
+    x0, y0 = max(0, cx - rx - pad), max(0, cy - ry - pad)
+    x1, y1 = min(out.shape[1], cx + rx + pad), min(out.shape[0], cy + ry + pad)
+    crop = out[y0:y1, x0:x1].astype(np.float32)
+    h, w = crop.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    ellipse = (((xx - (cx - x0)) / rx) ** 2 + ((yy - (cy - y0)) / ry) ** 2) <= 1.0
+    gray = cv2.cvtColor(crop.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
+    clean = (~ellipse) & (gray > np.percentile(gray[~ellipse], 45))
+    xn = (xx - w / 2) / (w / 2)
+    yn = (yy - h / 2) / (h / 2)
+
+    def feats(x, y):
+        arr = []
+        for d in range(4):
+            for i in range(d + 1):
+                arr.append((x ** (d - i)) * (y ** i))
+        return np.stack(arr, axis=-1)
+
+    A = feats(xn[clean], yn[clean])
+    target = np.zeros_like(crop)
+    for c in range(3):
+        vals = crop[..., c][clean]
+        keep = np.ones(len(vals), bool)
+        for _ in range(4):
+            coef = np.linalg.lstsq(A[keep], vals[keep], rcond=None)[0]
+            pred = A @ coef
+            err = np.abs(pred - vals)
+            keep = err < max(3.0, np.percentile(err, 85) * 1.4)
+            if keep.sum() < 300:
+                break
+        target[..., c] = np.tensordot(feats(xn, yn), coef, axes=([-1], [0]))
+    target = np.clip(target, 0, 255)
+    donor = out[3500:3580, 1220:1300].astype(np.float32)
+    dres = donor - cv2.GaussianBlur(donor, (0, 0), 5)
+    grain = np.zeros_like(crop)
+    dh, dw = dres.shape[:2]
+    for ty in range(0, h, dh):
+        for tx in range(0, w, dw):
+            dy, dx = min(dh, h - ty), min(dw, w - tx)
+            grain[ty:ty + dy, tx:tx + dx] = dres[:dy, :dx]
+    fill = np.clip(target + grain * 0.7, 0, 255)
+    mask = cv2.GaussianBlur(ellipse.astype(np.float32), (0, 0), 14.0)[..., None]
+    out[y0:y1, x0:x1] = np.clip(crop * (1 - mask) + fill * mask, 0, 255).astype(np.uint8)
+    return out
+
+
 def _smooth_window(y, a0, a1, b0, b1):
     if y <= a0 or y >= b1:
         return 0.0
@@ -389,6 +468,67 @@ def _apply_dorsal_hair(rgb, hand_alpha, foot_alpha, apply_hand=True, apply_foot=
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
+def _clean_base_atlases(work_dir: Path):
+    """Clean the penile hair on the two base atlases that carry it (Johnny, Mateo)."""
+    import cv2
+    import numpy as np
+    from PIL import Image
+
+    work_dir = Path(work_dir)
+    base_dir = work_dir / "base"
+    out_dir = work_dir / "out"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    report = {}
+    # Johnny: base atlas shares the Nude penile UV layout; use the cleaned Nude island.
+    jb_path = base_dir / "johnny_schwarz_base.png"
+    jn_path = out_dir / "johnny_schwarz_nude_v60.png"
+    if jb_path.is_file() and jn_path.is_file():
+        jb = np.asarray(Image.open(jb_path).convert("RGBA")).copy()
+        jn = np.asarray(Image.open(jn_path).convert("RGBA"))
+        x0, y0, x1, y1 = ISLAND_ROI
+        jb[y0:y1, x0:x1] = jn[y0:y1, x0:x1]
+        out = out_dir / "johnny_schwarz_base_v61.png"
+        Image.fromarray(jb, "RGBA").save(out)
+        report["johnny_schwarz"] = str(out)
+    # Mateo: remove the small painted hair scribble on the old-layout base penile island
+    # and the painted groin shadow (first-version base atlas, body region unchanged).
+    mb_path = base_dir / "mateo_busch_base.png"
+    if mb_path.is_file():
+        mb = np.asarray(Image.open(mb_path).convert("RGBA")).copy()
+        mb[..., :3] = _remove_groin_shadow(mb[..., :3], SHADOW_ROI["mateo_busch"])
+        rgb = mb[..., :3].copy()
+        x0, y0, x1, y1 = 1330, 3320, 1520, 3530
+        roi = rgb[y0:y1, x0:x1].copy()
+        skin = roi.max(2) > 20
+        gray = cv2.cvtColor(roi, cv2.COLOR_RGB2GRAY).astype(np.float32)
+        med = cv2.medianBlur(gray.astype(np.uint8), 15).astype(np.float32)
+        mask = (skin & ((med - gray) > 5.0)).astype(np.uint8)
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+        mask = cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+        mask &= skin.astype(np.uint8)
+        inp = cv2.inpaint(roi, mask * 255, 4, cv2.INPAINT_TELEA)
+        rng = np.random.RandomState(9)
+        grain = cv2.GaussianBlur(rng.normal(0, 1.8, roi.shape[:2]).astype(np.float32), (0, 0), 0.7)
+        m = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 1.0)[..., None]
+        res = np.clip(inp.astype(np.float32) + grain[..., None] * m, 0, 255)
+        res = np.clip(roi.astype(np.float32) * (1 - m) + res * m, 0, 255).astype(np.uint8)
+        res[~skin] = roi[~skin]
+        rgb[y0:y1, x0:x1] = res
+        mb[..., :3] = rgb
+        out = out_dir / "mateo_busch_base_v61.png"
+        Image.fromarray(mb, "RGBA").save(out)
+        report["mateo_busch"] = str(out)
+    # Colten: same painted groin shadow on the first-version base atlas.
+    cb_path = base_dir / "colten_derozen_base.png"
+    if cb_path.is_file():
+        cb = np.asarray(Image.open(cb_path).convert("RGBA")).copy()
+        cb[..., :3] = _remove_groin_shadow(cb[..., :3], SHADOW_ROI["colten_derozen"])
+        out = out_dir / "colten_derozen_base_v61.png"
+        Image.fromarray(cb, "RGBA").save(out)
+        report["colten_derozen"] = str(out)
+    return report
+
+
 def texture(work_dir: Path):
     import numpy as np
     from PIL import Image
@@ -417,6 +557,8 @@ def texture(work_dir: Path):
                 new[y0:y1, x0:x1] = cur[y0:y1, x0:x1]
             if av in SHADOW_ROI:
                 new[..., :3] = _remove_groin_shadow(new[..., :3], SHADOW_ROI[av])
+            if av == "mateo_busch":
+                new[..., :3] = _clean_mateo_glans(new[..., :3])
             hand_alpha = foot_alpha = None
             if av == "jannik_schumann":
                 polys_path = work_dir / JANNIK_DORSAL_POLYS
@@ -467,6 +609,9 @@ def texture(work_dir: Path):
             p_out = out_dir / "matthias_penis_v60.png"
             Image.fromarray(p_new, "RGB").save(p_out)
             report[av]["penis"] = str(p_out)
+    base_report = _clean_base_atlases(work_dir)
+    for av, path in base_report.items():
+        report.setdefault(av, {})["base_cleaned"] = path
     (out_dir / "texture_v60.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print("TEXTURE_OK", len(report), "avatars ->", out_dir, flush=True)
 
@@ -494,6 +639,16 @@ def _find_outfit_image(slot: str):
         if slot in n and "diffuse" in n and "normal" not in n and "specular" not in n:
             return img
     raise RuntimeError(f"Outfit-Bild {slot} im Master nicht gefunden")
+
+
+def _find_base_image():
+    import bpy
+    for img in bpy.data.images:
+        n = img.name.lower()
+        if "diffuse" in n and "normal" not in n and "specular" not in n and not any(
+                k in n for k in ("nude", "penis", "alltag", "sport")):
+            return img
+    raise RuntimeError("Basis-Diffusbild im Master nicht gefunden")
 
 
 def _replace_image(old, new_path: Path):
@@ -607,6 +762,9 @@ def apply(work_dir: Path, original_dir: Path, only: list[str] | None = None):
                 raise FileNotFoundError(p_png)
             old_p = _find_image("penis")
             users += _replace_image(old_p, p_png)
+        base_png = out_dir / f"{av}_base_v61.png"
+        if base_png.is_file():
+            users += _replace_image(_find_base_image(), base_png)
         extra_slots = list(SHADOW_EXTRA_ROI.get(av, {}).keys())
         if av == "jannik_schumann":
             extra_slots = ["alltag", "sport"]

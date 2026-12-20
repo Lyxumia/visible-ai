@@ -169,11 +169,28 @@ class SceneAndAtlasGeneralizationTests(unittest.TestCase):
             return binary[start:start + view["byteLength"]]
         raise AssertionError(f"Keine Basistextur in {path}")
 
-    def test_basis_receives_same_optimized_atlas_as_nude_for_all_avatars(self):
+    def test_basis_uses_original_base_atlas_and_nude_uses_nude_atlas_for_all_avatars(self):
         for aid in self.AVATARS:
             basis = self._base_color_bytes(ROOT / f"assets/avatar3d/{aid}_basis.glb")
             nude = self._base_color_bytes(ROOT / f"assets/avatar3d/{aid}_nude.glb")
-            self.assertEqual(basis, nude, aid)
+            self.assertNotEqual(basis, nude, aid)
+            # Basis must keep the base body's own first-version atlas; the Nude atlas
+            # has a different penile UV layout and deformed the Basis penis in v51-v60.
+            bdoc, _ = self._glb(ROOT / f"assets/avatar3d/{aid}_basis.glb")
+            ndoc, _ = self._glb(ROOT / f"assets/avatar3d/{aid}_nude.glb")
+            def diffuse_name(doc):
+                for mat in doc.get("materials", []):
+                    pbr = mat.get("pbrMetallicRoughness", {})
+                    tex = pbr.get("baseColorTexture")
+                    if not tex or "Achselhaar" in mat.get("name", "") or "Beinhaar" in mat.get("name", ""):
+                        continue
+                    return doc["images"][doc["textures"][tex["index"]]["source"]].get("name", "")
+                return ""
+            self.assertNotIn("nude", diffuse_name(bdoc).lower(), aid)
+            self.assertIn("nude", diffuse_name(ndoc).lower(), aid)
+        exporter = (ROOT / "Avatare/Skripte/export_avatar3d_glb.py").read_text(encoding="utf-8")
+        self.assertIn("keep the base body's own base atlas", exporter)
+        self.assertNotIn("use it on the base body's non-penile material slots", exporter)
 
     def test_new_outfits_and_scenes_are_discovered_dynamically(self):
         from app import jannik
