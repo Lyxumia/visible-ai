@@ -56,7 +56,7 @@ class ActivityCatalogTests(unittest.TestCase):
             self.assertEqual(len(names), len(set(names)), f"duplicate clip in {rel}")
             expected.extend(names)
         self.assertEqual(len(expected), len(set(expected)), "clip duplicates across packages")
-        self.assertEqual(len(expected), 316)
+        self.assertEqual(len(expected), 522)
         # Every active clip is reachable through the catalog. The raw legacy `crossleg`
         # clip stays retired in favour of rascgal_sit_10; every imported library clip
         # has exactly one unique, meaningful activity mapping.
@@ -67,11 +67,11 @@ class ActivityCatalogTests(unittest.TestCase):
             used.setdefault(clip, []).append(item["id"])
         self.assertEqual(sorted(used), sorted(set(expected) - {"crossleg"}), "catalog must cover every active clip")
         self.assertEqual(len(self.ids), len(set(self.ids)))
-        self.assertEqual(len(self.ids), 316)
-        self.assertEqual(len(used), 315)
+        self.assertEqual(len(self.ids), 522)
+        self.assertEqual(len(used), 521)
         self.assertEqual(sorted(used["rascgal_sit_10"]), ["crossleg", "rascgal_sit_10"])
         library_names = set(glb_animation_names(ROOT / "web/static/avatar3d/animations_library.glb"))
-        self.assertEqual(len(library_names), 188)
+        self.assertEqual(len(library_names), 394)
         for name in library_names:
             self.assertEqual(len(used[name]), 1, f"library clip {name} must map to exactly one activity: {used.get(name)}")
         by_id = {a["id"]: a for a in self.catalog["activities"]}
@@ -96,8 +96,8 @@ class ActivityCatalogTests(unittest.TestCase):
 
     def test_every_activity_has_category_and_unique_activation_words(self):
         categories = {c["id"] for c in self.catalog["categories"]}
-        self.assertEqual(len(categories), 14)
-        for _cat in ("bad", "gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag"):
+        self.assertEqual(len(categories), 15)
+        for _cat in ("bad", "gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag", "fantasie"):
             self.assertIn(_cat, categories)
         self.assertEqual(next(c for c in self.catalog["categories"] if c["id"] == "bad")["name"], "Bad & Pflege")
         self.assertEqual(next(c for c in self.catalog["categories"] if c["id"] == "gespraech")["name"], "Gespräch & Kommunikation")
@@ -137,7 +137,7 @@ class ActivityCatalogTests(unittest.TestCase):
         for av in ids:
             for slug in ("alltag", "sport", "nude", "basis"):
                 self.assertTrue((ROOT / f"assets/avatar3d/{av}_{slug}.glb").is_file(), (av, slug))
-        self.assertEqual(len(cfg["movements"]), 275)
+        self.assertEqual(len(cfg["movements"]), 481)
         self.assertEqual(len(cfg["private_movements"]), 41)
         self.assertEqual(cfg["bathroom_outfit"], "basis")
         self.assertEqual({m["category"] for m in cfg["movements"]} | {"privat"},

@@ -12,11 +12,11 @@ class UiControlContractTests(unittest.TestCase):
     def test_all_chooseable_activities_have_unique_clip_and_room_link(self):
         catalog = json.loads((ROOT / "web/static/avatar3d/activities.json").read_text(encoding="utf-8"))
         cats = [c["id"] for c in catalog["categories"]]
-        self.assertEqual(len(cats), 14)
-        for cat in ("gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag"):
+        self.assertEqual(len(cats), 15)
+        for cat in ("gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag", "fantasie"):
             self.assertIn(cat, cats)
         public = [a for a in catalog["activities"] if not a["private"]]
-        self.assertEqual(len(public), 275)
+        self.assertEqual(len(public), 481)
         scenes = {"studio", "living", "sofa", "bedroom", "fitness", "bathroom"}
         for a in public:
             self.assertIn(a.get("scene"), scenes, a["id"])

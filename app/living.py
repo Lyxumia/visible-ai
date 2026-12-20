@@ -35,40 +35,63 @@ PHASE_LABELS = {
 }
 
 PHASE_POOLS: dict[str, list[str]] = {
-    "wakeup": ["ls_waking_up_01", "ls_waking_up_03", "ls_waking_up_06", "ls_waking_up_07", "reclined"],
+    "wakeup": ["ls_waking_up_01", "ls_waking_up_03", "ls_waking_up_06", "ls_waking_up_07", "reclined",
+               "a2lie_aufwachen_02", "a2lie_aufwachen_04", "a2lie_aufwachen_05", "a2lie_aufwachen_06"],
     "hygiene": ["bad_shower", "bad_hair", "bad_care", "bad_shave", "ls_date_mirror",
                 "bad_choosing_clothes", "bad_stubble_check_02"],
     "breakfast": ["ls_conversation_sit_01", "ls_conversation_sit_05", "ls_talk2_03",
-                  "ls_talk2_02", "ls_sit_chair_04", "ls_sit_chair_06", "utopya_walktalk_01"],
+                  "ls_talk2_02", "ls_sit_chair_04", "ls_sit_chair_06", "utopya_walktalk_01",
+                  "a2_stehgespraech_01", "a2_stehgespraech_zwei_01", "a2_alltagsgespraech_04",
+                  "a2sit_sitzgespraech_01", "a2sit_sofagespraech_01"],
     "sport": ["yoga_flow", "calisthenics_flow", "stretch_flow", "balance_flow",
               "fitness_dumbbell", "fitness_curl_sitting", "fitness_deadlift",
-              "fitness_squats", "fitness_curl_talking"],
+              "fitness_squats", "fitness_curl_talking",
+              "a2_laufstil_01", "a2_sportstunde_01", "a2_actionsprung_01"],
     "leisure": ["utopya_walktalk_01", "utopya_walktalk_02", "utopya_walktalk_03",
                 "ls_conversation_sit_03", "ls_talk2_06", "dance_groove",
-                "ls_phone2_05", "ls_phone_talk1_05", "seated", "stretch"],
+                "ls_phone2_05", "ls_phone_talk1_05", "seated", "stretch",
+                "a2_tanzimprovisation_01", "a2_rapbewegung_01", "a2_stehgespraech_02",
+                "a2_gefuehlsgespraech_01", "a2_ausdrucksgeste_01", "a2_begruessung_01",
+                "a2_gehvariante_01", "a2_spaziergang_01", "a2_telefonat_01"],
     "relaxation": ["seated", "arms_behind_head", "stormi_idle_01", "stormi_idle_02",
                    "ls_sit_chair_02", "ls_sit_floor_01", "ls_phone2_04",
-                   "ls_phone2_07", "breath", "reclined"],
+                   "ls_phone2_07", "breath", "reclined",
+                   "a2sit_sitzdialog_01", "a2sit_sofaplausch_01", "a2sit_sofaruhe_01",
+                   "a2sit_sitznickerchen_01", "a2sit_trost_01", "a2_emotion_07"],
     "dinner": ["ls_conversation_sit_02", "ls_conversation_sit_07", "ls_talk2_03",
-               "ls_phone_talk1_02", "ls_confessing_14", "seated", "utopya_walktalk_07"],
-    "wind_down": ["ls_phone2_04", "ls_phone2_07", "reclined", "breath", "relaxed"],
-    "sleep": ["reclined", "ls_waking_up_01"],
-    "quiet": ["reclined", "seated", "relaxed", "breath", "stormi_idle_01", "ls_phone2_07"],
+               "ls_phone_talk1_02", "ls_confessing_14", "seated", "utopya_walktalk_07",
+               "a2_stehgespraech_03", "a2_paargespraech_01", "a2sit_sofagespraech_02",
+               "a2sit_sitzgespraech_02", "a2_gefuehlsgespraech_02"],
+    "wind_down": ["ls_phone2_04", "ls_phone2_07", "reclined", "breath", "relaxed",
+                  "a2lie_bettgespraech_01", "a2lie_bettgefuehl_01", "a2_emotion_06",
+                  "a2sit_sofagespraech_03", "a2_handygespraech_01"],
+    "sleep": ["reclined", "ls_waking_up_01", "a2lie_aufwachen_01", "a2lie_aufwachen_03",
+              "a2lie_unruhiger_schlaf_01"],
+    "quiet": ["reclined", "seated", "relaxed", "breath", "stormi_idle_01", "ls_phone2_07",
+              "a2sit_sofaruhe_02", "a2sit_sitznickerchen_01", "a2_emotion_07",
+              "a2_stehmonolog_01", "a2_knien_02"],
 }
 
 # Shared activity pools for two or more avatars doing something together.
 SHARED_POOLS: dict[str, list[str]] = {
-    "breakfast": ["ls_conversation_sit_01", "ls_talk2_03", "ls_conversation_sit_05", "utopya_walktalk_01"],
-    "sport": ["yoga_flow", "stretch_flow", "balance_flow", "calisthenics_flow"],
-    "leisure": ["utopya_walktalk_01", "utopya_walktalk_02", "dance_groove", "ls_talk2_06", "seated"],
-    "relaxation": ["seated", "stormi_idle_01", "ls_conversation_sit_02", "ls_sit_floor_01"],
-    "dinner": ["ls_conversation_sit_02", "ls_talk2_03", "ls_conversation_sit_07"],
-    "music": ["dance_groove", "dance_step_touch", "koya_dance_02", "ks_dance_02"],
+    "breakfast": ["ls_conversation_sit_01", "ls_talk2_03", "ls_conversation_sit_05", "utopya_walktalk_01",
+                  "a2_dialog_zwei_01", "a2sit_sitzgespraech_01"],
+    "sport": ["yoga_flow", "stretch_flow", "balance_flow", "calisthenics_flow",
+              "a2_sportstunde_01", "a2_laufstil_01"],
+    "leisure": ["utopya_walktalk_01", "utopya_walktalk_02", "dance_groove", "ls_talk2_06", "seated",
+                "a2_dialog_zwei_02", "a2_stehgespraech_02", "a2_tanzimprovisation_01"],
+    "relaxation": ["seated", "stormi_idle_01", "ls_conversation_sit_02", "ls_sit_floor_01",
+                   "a2sit_sofaplausch_01", "a2sit_sitzdialog_01"],
+    "dinner": ["ls_conversation_sit_02", "ls_talk2_03", "ls_conversation_sit_07",
+               "a2_paargespraech_01", "a2sit_sofagespraech_02"],
+    "music": ["dance_groove", "dance_step_touch", "koya_dance_02", "ks_dance_02",
+              "a2_tanzimprovisation_01", "a2_tanzimprovisation_02", "a2_rapbewegung_01"],
 }
 
 DEFAULT_MUSIC_PLAYLIST = [
     "dance_groove", "dance_step_touch", "koya_dance_02", "koya_dance_03",
     "ks_dance_02", "koya_dance_04", "ks_dance_04", "koya_dance_06",
+    "a2_tanzimprovisation_01", "a2_tanzimprovisation_02", "a2_rapbewegung_01", "a2_rapbewegung_02",
 ]
 
 DEFAULT_LIVING_PROFILES: dict[str, dict[str, Any]] = {
@@ -174,6 +197,7 @@ CATEGORY_KEYWORDS = {
     "bad": ("pflege", "dusche", "bad", "wellness"),
     "telefon": ("telefon", "handy", "call"),
     "ballett": ("ballett", "tanz", "elegant"),
+    "fantasie": ("fantasie", "mystik", "ouija", "geister", "grusel"),
 }
 
 MOOD_BY_PHASE = {

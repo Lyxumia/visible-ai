@@ -4700,5 +4700,4949 @@
    "Walk and Talk Nummer 7",
    "Utopya Nummer 7"
   ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Gestures Animations #1.package",
+  "low": "0xdbbd2858",
+  "key": [
+   0,
+   3217462088,
+   3686606936
+  ],
+  "label": "1",
+  "pose": "Purpura Sims:PosePack_202207152255070594_set_1",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 175,
+  "hash": "0334c6097561b4afcfb487ba52b9e9766cf968b7ee864e506c7d5215980a66fd",
+  "id": "a2_ausdrucksgeste_01",
+  "clip": "a2_ausdrucksgeste_01",
+  "name": "Ausdrucksgeste 1",
+  "category": "gesten",
+  "command": "Zeig Ausdrucksgeste 1",
+  "alternatives": [
+   "Ausdrucksgeste 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Gestures Animations #1.package",
+  "low": "0xdbbd285b",
+  "key": [
+   0,
+   3217462088,
+   3686606939
+  ],
+  "label": "2",
+  "pose": "Purpura Sims:PosePack_202207152255070594_set_2",
+  "dur": 2.367,
+  "ticks": 71,
+  "bones": 175,
+  "hash": "5a046d48a8ba6c75bf564d924cc709602dac6ca8567e5a3cc7a5aa84debc2c78",
+  "id": "a2_ausdrucksgeste_02",
+  "clip": "a2_ausdrucksgeste_02",
+  "name": "Ausdrucksgeste 2",
+  "category": "gesten",
+  "command": "Zeig Ausdrucksgeste 2",
+  "alternatives": [
+   "Ausdrucksgeste 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Gestures Animations #1.package",
+  "low": "0xdbbd285a",
+  "key": [
+   0,
+   3217462088,
+   3686606938
+  ],
+  "label": "3",
+  "pose": "Purpura Sims:PosePack_202207152255070594_set_3",
+  "dur": 3.033,
+  "ticks": 91,
+  "bones": 175,
+  "hash": "d5e9a00f13292dec2eb67037b3c9e6092d4bcf93ec330b51ba7e57234966163c",
+  "id": "a2_ausdrucksgeste_03",
+  "clip": "a2_ausdrucksgeste_03",
+  "name": "Ausdrucksgeste 3",
+  "category": "gesten",
+  "command": "Zeig Ausdrucksgeste 3",
+  "alternatives": [
+   "Ausdrucksgeste 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Gestures Animations #1.package",
+  "low": "0xdbbd285d",
+  "key": [
+   0,
+   3217462088,
+   3686606941
+  ],
+  "label": "4",
+  "pose": "Purpura Sims:PosePack_202207152255070594_set_4",
+  "dur": 3.367,
+  "ticks": 101,
+  "bones": 175,
+  "hash": "3bd4026b659e53836b70170551d1afdcf1e3c691c8bbfbb415ab52ca5e797fe5",
+  "id": "a2_ausdrucksgeste_04",
+  "clip": "a2_ausdrucksgeste_04",
+  "name": "Ausdrucksgeste 4",
+  "category": "gesten",
+  "command": "Zeig Ausdrucksgeste 4",
+  "alternatives": [
+   "Ausdrucksgeste 4"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Gestures Animations #1.package",
+  "low": "0xdbbd285c",
+  "key": [
+   0,
+   3217462088,
+   3686606940
+  ],
+  "label": "5",
+  "pose": "Purpura Sims:PosePack_202207152255070594_set_5",
+  "dur": 3.367,
+  "ticks": 101,
+  "bones": 175,
+  "hash": "36483d128057339c0972617099a79e45c168230fa4911d2ffdb23e4ca578a939",
+  "id": "a2_ausdrucksgeste_05",
+  "clip": "a2_ausdrucksgeste_05",
+  "name": "Ausdrucksgeste 5",
+  "category": "gesten",
+  "command": "Zeig Ausdrucksgeste 5",
+  "alternatives": [
+   "Ausdrucksgeste 5"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Gestures Animations #1.package",
+  "low": "0xdbbd285f",
+  "key": [
+   0,
+   3217462088,
+   3686606943
+  ],
+  "label": "6",
+  "pose": "Purpura Sims:PosePack_202207152255070594_set_6",
+  "dur": 3.367,
+  "ticks": 101,
+  "bones": 175,
+  "hash": "6046e24a46b6bad93f008162de2d1e86945c90e610d5340a9c3d3cb664cc7124",
+  "id": "a2_ausdrucksgeste_06",
+  "clip": "a2_ausdrucksgeste_06",
+  "name": "Ausdrucksgeste 6",
+  "category": "gesten",
+  "command": "Zeig Ausdrucksgeste 6",
+  "alternatives": [
+   "Ausdrucksgeste 6"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Gestures Animations #1.package",
+  "low": "0xdbbd285e",
+  "key": [
+   0,
+   3217462088,
+   3686606942
+  ],
+  "label": "7",
+  "pose": "Purpura Sims:PosePack_202207152255070594_set_7",
+  "dur": 3.7,
+  "ticks": 111,
+  "bones": 175,
+  "hash": "e79912d746e40635fba4e23d04665c4ca3217096f7764014224cdc739681a7e4",
+  "id": "a2_ausdrucksgeste_07",
+  "clip": "a2_ausdrucksgeste_07",
+  "name": "Ausdrucksgeste 7",
+  "category": "gesten",
+  "command": "Zeig Ausdrucksgeste 7",
+  "alternatives": [
+   "Ausdrucksgeste 7"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Gestures Animations #1.package",
+  "low": "0xdbbd2851",
+  "key": [
+   0,
+   3217462088,
+   3686606929
+  ],
+  "label": "8",
+  "pose": "Purpura Sims:PosePack_202207152255070594_set_8",
+  "dur": 10.7,
+  "ticks": 321,
+  "bones": 175,
+  "hash": "537d717a1cd99f4f6b0c6d53e06ac83df5561a19c514cc61238b4bdb95d505e5",
+  "id": "a2_ausdrucksgeste_08",
+  "clip": "a2_ausdrucksgeste_08",
+  "name": "Ausdrucksgeste 8",
+  "category": "gesten",
+  "command": "Zeig Ausdrucksgeste 8",
+  "alternatives": [
+   "Ausdrucksgeste 8"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Gestures Animations #1.package",
+  "low": "0xdbbd2850",
+  "key": [
+   0,
+   3217462088,
+   3686606928
+  ],
+  "label": "9",
+  "pose": "Purpura Sims:PosePack_202207152255070594_set_9",
+  "dur": 3.7,
+  "ticks": 111,
+  "bones": 175,
+  "hash": "70c83b44a3a42ff2e0dc8b47b194d72b33a0d687f7717de373fd1a67aee998b3",
+  "id": "a2_ausdrucksgeste_09",
+  "clip": "a2_ausdrucksgeste_09",
+  "name": "Ausdrucksgeste 9",
+  "category": "gesten",
+  "command": "Zeig Ausdrucksgeste 9",
+  "alternatives": [
+   "Ausdrucksgeste 9"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Gestures Animations #1.package",
+  "low": "0x626b8db8",
+  "key": [
+   0,
+   2610207949,
+   1651215800
+  ],
+  "label": "10",
+  "pose": "Purpura Sims:PosePack_202207152255070594_set_10",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 175,
+  "hash": "60874ab8636e4a9c4cc425d804322050093aed605d2d65bbc50a6780ce48dee2",
+  "id": "a2_ausdrucksgeste_10",
+  "clip": "a2_ausdrucksgeste_10",
+  "name": "Ausdrucksgeste 10",
+  "category": "gesten",
+  "command": "Zeig Ausdrucksgeste 10",
+  "alternatives": [
+   "Ausdrucksgeste 10"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Gestures Animations #1.package",
+  "low": "0x626b8db9",
+  "key": [
+   0,
+   2610207949,
+   1651215801
+  ],
+  "label": "11",
+  "pose": "Purpura Sims:PosePack_202207152255070594_set_11",
+  "dur": 2.7,
+  "ticks": 81,
+  "bones": 175,
+  "hash": "0fc8f4ee5f439e8c695be8a8438553d737a1f2352364da679052c7b061fe7b60",
+  "id": "a2_ausdrucksgeste_11",
+  "clip": "a2_ausdrucksgeste_11",
+  "name": "Ausdrucksgeste 11",
+  "category": "gesten",
+  "command": "Zeig Ausdrucksgeste 11",
+  "alternatives": [
+   "Ausdrucksgeste 11"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Gestures Animations #1.package",
+  "low": "0x626b8dba",
+  "key": [
+   0,
+   2610207949,
+   1651215802
+  ],
+  "label": "12",
+  "pose": "Purpura Sims:PosePack_202207152255070594_set_12",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 175,
+  "hash": "4026d6d8c493ded7366dff84f466014eaabc8886636ca888441a421fae408d36",
+  "id": "a2_ausdrucksgeste_12",
+  "clip": "a2_ausdrucksgeste_12",
+  "name": "Ausdrucksgeste 12",
+  "category": "gesten",
+  "command": "Zeig Ausdrucksgeste 12",
+  "alternatives": [
+   "Ausdrucksgeste 12"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "hxs emotions.package",
+  "low": "0x8cc5c7b0",
+  "key": [
+   0,
+   1976979507,
+   2361771952
+  ],
+  "label": "1",
+  "pose": "heyxsabrina:PosePack_202609302228079951_set_1",
+  "dur": 6.567,
+  "ticks": 197,
+  "bones": 102,
+  "hash": "fc9feef68a1d865fc02d89c482c4b995e07ce8f5ec54b8edf3058d625cdb9e09",
+  "id": "a2_emotion_01",
+  "clip": "a2_emotion_01",
+  "name": "Ärgerlich",
+  "category": "emotionen",
+  "command": "Zeig Ärgerlich",
+  "alternatives": [
+   "Ärgerlich"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "hxs emotions.package",
+  "low": "0x8cc5c7b3",
+  "key": [
+   0,
+   1976979507,
+   2361771955
+  ],
+  "label": "2",
+  "pose": "heyxsabrina:PosePack_202609302228079951_set_2",
+  "dur": 18.2,
+  "ticks": 546,
+  "bones": 102,
+  "hash": "8492da71a9ad1524523c50599970916d18cdf94a95f43f6a313f52f644e211a9",
+  "id": "a2_emotion_02",
+  "clip": "a2_emotion_02",
+  "name": "Enttäuscht",
+  "category": "emotionen",
+  "command": "Zeig Enttäuscht",
+  "alternatives": [
+   "Enttäuscht"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "hxs emotions.package",
+  "low": "0x8cc5c7b2",
+  "key": [
+   0,
+   1976979507,
+   2361771954
+  ],
+  "label": "3",
+  "pose": "heyxsabrina:PosePack_202609302228079951_set_3",
+  "dur": 4.2,
+  "ticks": 126,
+  "bones": 102,
+  "hash": "0f0f7927bf0f52c5edba891a4de40f87c3603134c2fc196966105a97a9dc310b",
+  "id": "a2_emotion_03",
+  "clip": "a2_emotion_03",
+  "name": "Pfft",
+  "category": "emotionen",
+  "command": "Zeig Pfft",
+  "alternatives": [
+   "Pfft"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "hxs emotions.package",
+  "low": "0x8cc5c7b5",
+  "key": [
+   0,
+   1976979507,
+   2361771957
+  ],
+  "label": "4",
+  "pose": "heyxsabrina:PosePack_202609302228079951_set_4",
+  "dur": 5.367,
+  "ticks": 161,
+  "bones": 102,
+  "hash": "b0e5d4fbab225e169f31fa2405cab19736c72cfaf68e317fbaeb4594f69f3d9f",
+  "id": "a2_emotion_04",
+  "clip": "a2_emotion_04",
+  "name": "Urteilend",
+  "category": "emotionen",
+  "command": "Zeig Urteilend",
+  "alternatives": [
+   "Urteilend"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "hxs emotions.package",
+  "low": "0x8cc5c7b4",
+  "key": [
+   0,
+   1976979507,
+   2361771956
+  ],
+  "label": "5",
+  "pose": "heyxsabrina:PosePack_202609302228079951_set_5",
+  "dur": 5.367,
+  "ticks": 161,
+  "bones": 102,
+  "hash": "99c7fd0bc59efa2b44fb8fe92a81d7fe0061d5373ab6995bc2b7dadb7180ceda",
+  "id": "a2_emotion_05",
+  "clip": "a2_emotion_05",
+  "name": "Verwirrt",
+  "category": "emotionen",
+  "command": "Zeig Verwirrt",
+  "alternatives": [
+   "Verwirrt"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "hxs emotions.package",
+  "low": "0x8cc5c7b7",
+  "key": [
+   0,
+   1976979507,
+   2361771959
+  ],
+  "label": "6",
+  "pose": "heyxsabrina:PosePack_202609302228079951_set_6",
+  "dur": 16.7,
+  "ticks": 501,
+  "bones": 102,
+  "hash": "f5904c5f94b95bc932cb76c71dad764ad89d97602a865d7f934f0ba343f71e81",
+  "id": "a2_emotion_06",
+  "clip": "a2_emotion_06",
+  "name": "Bedrückt",
+  "category": "emotionen",
+  "command": "Zeig Bedrückt",
+  "alternatives": [
+   "Bedrückt"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "hxs emotions.package",
+  "low": "0x8cc5c7b6",
+  "key": [
+   0,
+   1976979507,
+   2361771958
+  ],
+  "label": "7",
+  "pose": "heyxsabrina:PosePack_202609302228079951_set_7",
+  "dur": 20.033,
+  "ticks": 601,
+  "bones": 102,
+  "hash": "f6b2e6fa279afd082e79a62c04acfa82730126362d286cd8a8653caf489cf41f",
+  "id": "a2_emotion_07",
+  "clip": "a2_emotion_07",
+  "name": "Nachdenklich",
+  "category": "emotionen",
+  "command": "Zeig Nachdenklich",
+  "alternatives": [
+   "Nachdenklich"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "hxs emotions.package",
+  "low": "0x8cc5c7b9",
+  "key": [
+   0,
+   1976979507,
+   2361771961
+  ],
+  "label": "8",
+  "pose": "heyxsabrina:PosePack_202609302228079951_set_8",
+  "dur": 20.033,
+  "ticks": 601,
+  "bones": 102,
+  "hash": "bdce8febff6d8cbcb109257ef4235c0e12ea969ec8024b86208d42e666f61251",
+  "id": "a2_emotion_08",
+  "clip": "a2_emotion_08",
+  "name": "Erkenntnis",
+  "category": "emotionen",
+  "command": "Zeig Erkenntnis",
+  "alternatives": [
+   "Erkenntnis"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] HURT Animation Pack (UPDATED!).package",
+  "low": "0xdc903c12",
+  "key": [
+   0,
+   1455752577,
+   3700440082
+  ],
+  "label": "1",
+  "pose": "RASCGAL:PosePack_202205141827208068_set_1",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 96,
+  "hash": "a17639c79b72790a4657b3c4af114bc55dd1280a03f5f729833760d7799ac8da",
+  "id": "a2_verletzung_01",
+  "clip": "a2_verletzung_01",
+  "name": "Mund abwischen 1",
+  "category": "emotionen",
+  "command": "Zeig Mund abwischen 1",
+  "alternatives": [
+   "Mund abwischen 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] HURT Animation Pack (UPDATED!).package",
+  "low": "0xdc903c11",
+  "key": [
+   0,
+   1455752577,
+   3700440081
+  ],
+  "label": "2",
+  "pose": "RASCGAL:PosePack_202205141827208068_set_2",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 96,
+  "hash": "382b54d728aa55719a45f318e31b8ea7b5b0ab659a3adc53d9b1668a51fc7ad2",
+  "id": "a2_verletzung_02",
+  "clip": "a2_verletzung_02",
+  "name": "Mund abwischen 2",
+  "category": "emotionen",
+  "command": "Zeig Mund abwischen 2",
+  "alternatives": [
+   "Mund abwischen 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] HURT Animation Pack (UPDATED!).package",
+  "low": "0xdc903c10",
+  "key": [
+   0,
+   1455752577,
+   3700440080
+  ],
+  "label": "3",
+  "pose": "RASCGAL:PosePack_202205141827208068_set_3",
+  "dur": 4.7,
+  "ticks": 141,
+  "bones": 96,
+  "hash": "e17950475e9e1306ad9d3434d49e911a934d35f84217c19d0a0dc7f704fbccaf",
+  "id": "a2_verletzung_03",
+  "clip": "a2_verletzung_03",
+  "name": "Nase prüfen 1",
+  "category": "emotionen",
+  "command": "Zeig Nase prüfen 1",
+  "alternatives": [
+   "Nase prüfen 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] HURT Animation Pack (UPDATED!).package",
+  "low": "0xdc903c17",
+  "key": [
+   0,
+   1455752577,
+   3700440087
+  ],
+  "label": "4",
+  "pose": "RASCGAL:PosePack_202205141827208068_set_4",
+  "dur": 6.7,
+  "ticks": 201,
+  "bones": 96,
+  "hash": "f5eedea61db5a548fab97885a31572cae93da9805fcb993538d56b6347fd1bc1",
+  "id": "a2_verletzung_04",
+  "clip": "a2_verletzung_04",
+  "name": "Nase prüfen 2",
+  "category": "emotionen",
+  "command": "Zeig Nase prüfen 2",
+  "alternatives": [
+   "Nase prüfen 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] HURT Animation Pack (UPDATED!).package",
+  "low": "0xdc903c16",
+  "key": [
+   0,
+   1455752577,
+   3700440086
+  ],
+  "label": "5",
+  "pose": "RASCGAL:PosePack_202205141827208068_set_5",
+  "dur": 10.033,
+  "ticks": 301,
+  "bones": 96,
+  "hash": "2c47078ddb37e2b10fbc7ec9674df36e19f2b5063b4f6fa7f2ec63e8e2f8d20a",
+  "id": "a2_verletzung_05",
+  "clip": "a2_verletzung_05",
+  "name": "Verletzter Arm (Dialog)",
+  "category": "emotionen",
+  "command": "Zeig Verletzter Arm (Dialog)",
+  "alternatives": [
+   "Verletzter Arm (Dialog)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] HURT Animation Pack (UPDATED!).package",
+  "low": "0xdc903c15",
+  "key": [
+   0,
+   1455752577,
+   3700440085
+  ],
+  "label": "6",
+  "pose": "RASCGAL:PosePack_202205141827208068_set_6",
+  "dur": 9.7,
+  "ticks": 291,
+  "bones": 96,
+  "hash": "e2f447c78c0cfe13c83e089af6f4c93fc4aa692e3ef24e7c5cb145bb416a5c3c",
+  "id": "a2_verletzung_06",
+  "clip": "a2_verletzung_06",
+  "name": "Verletzter Arm (still)",
+  "category": "emotionen",
+  "command": "Zeig Verletzter Arm (still)",
+  "alternatives": [
+   "Verletzter Arm (still)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] GREETING Animation Pack (UPDATED!).package",
+  "low": "0x46a7f27e",
+  "key": [
+   0,
+   26745297,
+   1185411710
+  ],
+  "label": "1",
+  "pose": "RASCGAL:PosePack_202107311450168647_set_1",
+  "dur": 5.367,
+  "ticks": 161,
+  "bones": 96,
+  "hash": "1f5868fec0b89ed51380e20ba5d13b767cefeed62952798809fd0628fb2b74d0",
+  "id": "a2_begruessung_01",
+  "clip": "a2_begruessung_01",
+  "name": "Begrüßung 1",
+  "category": "gesten",
+  "command": "Zeig Begrüßung 1",
+  "alternatives": [
+   "Begrüßung 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] GREETING Animation Pack (UPDATED!).package",
+  "low": "0x46a7f27d",
+  "key": [
+   0,
+   26745297,
+   1185411709
+  ],
+  "label": "2",
+  "pose": "RASCGAL:PosePack_202107311450168647_set_2",
+  "dur": 8.7,
+  "ticks": 261,
+  "bones": 96,
+  "hash": "94eaa214dbec6101dc665e751c567eb500e73d6c687cf8a96cca25f00f2f10ae",
+  "id": "a2_begruessung_02",
+  "clip": "a2_begruessung_02",
+  "name": "Begrüßung 2",
+  "category": "gesten",
+  "command": "Zeig Begrüßung 2",
+  "alternatives": [
+   "Begrüßung 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] GREETING Animation Pack (UPDATED!).package",
+  "low": "0x46a7f27c",
+  "key": [
+   0,
+   26745297,
+   1185411708
+  ],
+  "label": "3",
+  "pose": "RASCGAL:PosePack_202107311450168647_set_3",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 96,
+  "hash": "fe866dcc9140d267e960b2f8ed9be709d6a3d0fef78457bbb81b504943018987",
+  "id": "a2_begruessung_03",
+  "clip": "a2_begruessung_03",
+  "name": "Begrüßung 3",
+  "category": "gesten",
+  "command": "Zeig Begrüßung 3",
+  "alternatives": [
+   "Begrüßung 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] GREETING Animation Pack (UPDATED!).package",
+  "low": "0x46a7f27b",
+  "key": [
+   0,
+   26745297,
+   1185411707
+  ],
+  "label": "4",
+  "pose": "RASCGAL:PosePack_202107311450168647_set_4",
+  "dur": 6.7,
+  "ticks": 201,
+  "bones": 96,
+  "hash": "18eb5d06cad3fee28047c2ed1e8f1b59e2d2f8daef987618fccb587d98a3c9de",
+  "id": "a2_begruessung_04",
+  "clip": "a2_begruessung_04",
+  "name": "Begrüßung 4",
+  "category": "gesten",
+  "command": "Zeig Begrüßung 4",
+  "alternatives": [
+   "Begrüßung 4"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] GREETING Animation Pack (UPDATED!).package",
+  "low": "0x46a7f27a",
+  "key": [
+   0,
+   26745297,
+   1185411706
+  ],
+  "label": "5",
+  "pose": "RASCGAL:PosePack_202107311450168647_set_5",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 96,
+  "hash": "ac821714afbf779fd3ff1aa8a547c59d9e843552a0fe4212718ffc9301c21f93",
+  "id": "a2_begruessung_05",
+  "clip": "a2_begruessung_05",
+  "name": "Begrüßung 5",
+  "category": "gesten",
+  "command": "Zeig Begrüßung 5",
+  "alternatives": [
+   "Begrüßung 5"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] GREETING Animation Pack (UPDATED!).package",
+  "low": "0x46a7f279",
+  "key": [
+   0,
+   26745297,
+   1185411705
+  ],
+  "label": "6",
+  "pose": "RASCGAL:PosePack_202107311450168647_set_6",
+  "dur": 5.033,
+  "ticks": 151,
+  "bones": 96,
+  "hash": "8b749b5f46f6a4ccffb951d15895e16f8e6dac25470f6784636a395f0aa3ddb7",
+  "id": "a2_begruessung_06",
+  "clip": "a2_begruessung_06",
+  "name": "Begrüßung 6",
+  "category": "gesten",
+  "command": "Zeig Begrüßung 6",
+  "alternatives": [
+   "Begrüßung 6"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] COMFORT Animation Pack.package",
+  "low": "0x720824cb",
+  "key": [
+   0,
+   461730231,
+   1913136331
+  ],
+  "label": "1",
+  "pose": "RASCGAL:PosePack_202205152008173805_set_1",
+  "dur": 7.033,
+  "ticks": 211,
+  "bones": 96,
+  "hash": "6a75d114145b339cbf45e84096a613242175f2845ead0c5d830086b9c9a2c931",
+  "id": "a2sit_trost_01",
+  "clip": "a2sit_trost_01",
+  "name": "Trost spenden (still)",
+  "category": "beziehung",
+  "command": "Zeig Trost spenden (still)",
+  "alternatives": [
+   "Trost spenden (still)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] COMFORT Animation Pack.package",
+  "low": "0x720824c8",
+  "key": [
+   0,
+   461730231,
+   1913136328
+  ],
+  "label": "2",
+  "pose": "RASCGAL:PosePack_202205152008173805_set_2",
+  "dur": 7.033,
+  "ticks": 211,
+  "bones": 96,
+  "hash": "aece7221608d79f10e1347d3bbef1d875734e369d34eb0f2b337fb5a5d5f6918",
+  "id": "a2sit_trost_02",
+  "clip": "a2sit_trost_02",
+  "name": "Trost annehmen",
+  "category": "beziehung",
+  "command": "Zeig Trost annehmen",
+  "alternatives": [
+   "Trost annehmen"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] COMFORT Animation Pack.package",
+  "low": "0x720824c9",
+  "key": [
+   0,
+   461730231,
+   1913136329
+  ],
+  "label": "3",
+  "pose": "RASCGAL:PosePack_202205152008173805_set_3",
+  "dur": 7.033,
+  "ticks": 211,
+  "bones": 96,
+  "hash": "56c1d3bdb22c39820ae3813ff5ddbeaba36fe8837906c8d3cd33e0e0c1b2322d",
+  "id": "a2sit_trost_03",
+  "clip": "a2sit_trost_03",
+  "name": "Trost spenden (Dialog)",
+  "category": "beziehung",
+  "command": "Zeig Trost spenden (Dialog)",
+  "alternatives": [
+   "Trost spenden (Dialog)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] Kneeling Animation Pack.package",
+  "low": "0x380fe6fa",
+  "key": [
+   0,
+   3700585146,
+   940566266
+  ],
+  "label": "1",
+  "pose": "RASCGAL:PosePack_202102102016235652_set_1",
+  "dur": 16.7,
+  "ticks": 501,
+  "bones": 96,
+  "hash": "77e4b2ddbe3b60388739278a2f2550db9c6e2d17ed8907a58e8741c3c68cc9e7",
+  "id": "a2_knien_01",
+  "clip": "a2_knien_01",
+  "name": "Knien und Aufstehen 1",
+  "category": "gesten",
+  "command": "Zeig Knien und Aufstehen 1",
+  "alternatives": [
+   "Knien und Aufstehen 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] Kneeling Animation Pack.package",
+  "low": "0x380fe6f9",
+  "key": [
+   0,
+   3700585146,
+   940566265
+  ],
+  "label": "2",
+  "pose": "RASCGAL:PosePack_202102102016235652_set_2",
+  "dur": 6.7,
+  "ticks": 201,
+  "bones": 96,
+  "hash": "27f81987d3c6b19b999c81d41f8e5bb023607963320624fd76614e1f12137d50",
+  "id": "a2_knien_02",
+  "clip": "a2_knien_02",
+  "name": "Knien ruhig 1",
+  "category": "gesten",
+  "command": "Zeig Knien ruhig 1",
+  "alternatives": [
+   "Knien ruhig 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] Kneeling Animation Pack.package",
+  "low": "0x380fe6f8",
+  "key": [
+   0,
+   3700585146,
+   940566264
+  ],
+  "label": "3",
+  "pose": "RASCGAL:PosePack_202102102016235652_set_3",
+  "dur": 8.7,
+  "ticks": 261,
+  "bones": 96,
+  "hash": "86394c03bdd7c015e6385d376e875245c15eef6b31aafe53994b80cd6b69ec40",
+  "id": "a2_knien_03",
+  "clip": "a2_knien_03",
+  "name": "Knien und sprechen 1",
+  "category": "gesten",
+  "command": "Zeig Knien und sprechen 1",
+  "alternatives": [
+   "Knien und sprechen 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] Kneeling Animation Pack.package",
+  "low": "0x380fe6ff",
+  "key": [
+   0,
+   3700585146,
+   940566271
+  ],
+  "label": "4",
+  "pose": "RASCGAL:PosePack_202102102016235652_set_4",
+  "dur": 16.7,
+  "ticks": 501,
+  "bones": 96,
+  "hash": "782ca6f526e78f4ab8be8cee1e33d055928e915bf92ca69e0fadb09ad932efce",
+  "id": "a2_knien_04",
+  "clip": "a2_knien_04",
+  "name": "Knien und Aufstehen 2",
+  "category": "gesten",
+  "command": "Zeig Knien und Aufstehen 2",
+  "alternatives": [
+   "Knien und Aufstehen 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] Kneeling Animation Pack.package",
+  "low": "0x380fe6fe",
+  "key": [
+   0,
+   3700585146,
+   940566270
+  ],
+  "label": "5",
+  "pose": "RASCGAL:PosePack_202102102016235652_set_5",
+  "dur": 6.367,
+  "ticks": 191,
+  "bones": 96,
+  "hash": "6f4929969d2f9be03d9c01b875d2cf62627a0568842017c195eb452a86731d8e",
+  "id": "a2_knien_05",
+  "clip": "a2_knien_05",
+  "name": "Knien – Hand auf der Brust",
+  "category": "gesten",
+  "command": "Zeig Knien – Hand auf der Brust",
+  "alternatives": [
+   "Knien – Hand auf der Brust"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] Kneeling Animation Pack.package",
+  "low": "0x380fe6fd",
+  "key": [
+   0,
+   3700585146,
+   940566269
+  ],
+  "label": "6",
+  "pose": "RASCGAL:PosePack_202102102016235652_set_6",
+  "dur": 8.7,
+  "ticks": 261,
+  "bones": 96,
+  "hash": "36802ac02c9afa7ab9590e24a45751523a361339f1fca01fe039511560195ce0",
+  "id": "a2_knien_06",
+  "clip": "a2_knien_06",
+  "name": "Knien ruhig 2",
+  "category": "gesten",
+  "command": "Zeig Knien ruhig 2",
+  "alternatives": [
+   "Knien ruhig 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] Kneeling Animation Pack.package",
+  "low": "0x380fe6fc",
+  "key": [
+   0,
+   3700585146,
+   940566268
+  ],
+  "label": "7",
+  "pose": "RASCGAL:PosePack_202102102016235652_set_7",
+  "dur": 16.7,
+  "ticks": 501,
+  "bones": 96,
+  "hash": "187faf8a6536f2c7cbc449e3fadbe0769a187488696577bed9d7df30fd4bdce8",
+  "id": "a2_knien_07",
+  "clip": "a2_knien_07",
+  "name": "Knien und sprechen 2",
+  "category": "gesten",
+  "command": "Zeig Knien und sprechen 2",
+  "alternatives": [
+   "Knien und sprechen 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] Kneeling Animation Pack.package",
+  "low": "0x380fe6f3",
+  "key": [
+   0,
+   3700585146,
+   940566259
+  ],
+  "label": "8",
+  "pose": "RASCGAL:PosePack_202102102016235652_set_8",
+  "dur": 6.7,
+  "ticks": 201,
+  "bones": 96,
+  "hash": "2f89b8c9c799e2beec69b198febfc753c6eb4a1612ce9e20a560b526ceb05668",
+  "id": "a2_knien_08",
+  "clip": "a2_knien_08",
+  "name": "Knien und Aufstehen 3",
+  "category": "gesten",
+  "command": "Zeig Knien und Aufstehen 3",
+  "alternatives": [
+   "Knien und Aufstehen 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[RASCGAL] Kneeling Animation Pack.package",
+  "low": "0x380fe6f2",
+  "key": [
+   0,
+   3700585146,
+   940566258
+  ],
+  "label": "9",
+  "pose": "RASCGAL:PosePack_202102102016235652_set_9",
+  "dur": 8.7,
+  "ticks": 261,
+  "bones": 96,
+  "hash": "9e5cf09bf3f03fa1fc2171ec262bc7d66be7611d49f70669076b66a0a8f31f07",
+  "id": "a2_knien_09",
+  "clip": "a2_knien_09",
+  "name": "Knien – Hände gefaltet",
+  "category": "gesten",
+  "command": "Zeig Knien – Hände gefaltet",
+  "alternatives": [
+   "Knien – Hände gefaltet"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Laugh #1 Animation Pack.package",
+  "low": "0xb484d117",
+  "key": [
+   0,
+   3058045994,
+   3028603159
+  ],
+  "label": "1",
+  "pose": "Purpura Sims:PosePack_202203120259390380_set_1",
+  "dur": 2.033,
+  "ticks": 61,
+  "bones": 175,
+  "hash": "28fb95cb5f8c5f44c3ccdbe5431bac7f56004fa6cce8a139f33e30ef02b781f5",
+  "id": "a2_lachen_01",
+  "clip": "a2_lachen_01",
+  "name": "Kichern",
+  "category": "emotionen",
+  "command": "Zeig Kichern",
+  "alternatives": [
+   "Kichern"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Laugh #1 Animation Pack.package",
+  "low": "0xb484d114",
+  "key": [
+   0,
+   3058045994,
+   3028603156
+  ],
+  "label": "2",
+  "pose": "Purpura Sims:PosePack_202203120259390380_set_2",
+  "dur": 5.867,
+  "ticks": 176,
+  "bones": 175,
+  "hash": "7093e5f4ea9f778cc4e3628567779991a62c17af64e48648d65b7d480cbcb095",
+  "id": "a2_lachen_02",
+  "clip": "a2_lachen_02",
+  "name": "Laut lachen",
+  "category": "emotionen",
+  "command": "Zeig Laut lachen",
+  "alternatives": [
+   "Laut lachen"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[AC] Worry.package",
+  "low": "0x4ecd398e",
+  "key": [
+   0,
+   2842420561,
+   1322072462
+  ],
+  "label": "1",
+  "pose": "AELCHERRY:PosePack_202208251309090625_set_1",
+  "dur": 27.833,
+  "ticks": 835,
+  "bones": 164,
+  "hash": "0e069dc0542786541883d0df8c80b535de8f7ede8095a19015d6493dfce49035",
+  "id": "a2_sorge_01",
+  "clip": "a2_sorge_01",
+  "name": "Sich sorgen",
+  "category": "emotionen",
+  "command": "Zeig Sich sorgen",
+  "alternatives": [
+   "Sich sorgen"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Simsation_EmotionalSupport.package",
+  "low": "0xbfed675b",
+  "key": [
+   0,
+   3369754650,
+   3220006747
+  ],
+  "label": "13",
+  "pose": "Simsation:PosePack_202610151431386098_set_13",
+  "dur": 10.033,
+  "ticks": 301,
+  "bones": 96,
+  "hash": "2326c59f8c0910846e6d3c6ac71da8812b1c25e000ded6ce2d38cac38f1a14cc",
+  "id": "a2_mitgefuehl_01",
+  "clip": "a2_mitgefuehl_01",
+  "name": "Mitgefühl 1",
+  "category": "emotionen",
+  "command": "Zeig Mitgefühl 1",
+  "alternatives": [
+   "Mitgefühl 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Simsation_EmotionalSupport.package",
+  "low": "0xbfed675c",
+  "key": [
+   0,
+   3369754650,
+   3220006748
+  ],
+  "label": "14",
+  "pose": "Simsation:PosePack_202610151431386098_set_14",
+  "dur": 10.033,
+  "ticks": 301,
+  "bones": 96,
+  "hash": "899fce09ff4816135675add5c44274c1d74a3629752ba04b7216404b3039981b",
+  "id": "a2_mitgefuehl_02",
+  "clip": "a2_mitgefuehl_02",
+  "name": "Mitgefühl 2",
+  "category": "emotionen",
+  "command": "Zeig Mitgefühl 2",
+  "alternatives": [
+   "Mitgefühl 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[E404P] People Conversations.package",
+  "low": "0x61a5d52c",
+  "key": [
+   0,
+   4228675169,
+   1638257964
+  ],
+  "label": "1",
+  "pose": "Error404Phillips:PosePack_202408222149551625_set_1",
+  "dur": 24.6,
+  "ticks": 738,
+  "bones": 101,
+  "hash": "ab34a27646770975bef0f92e29f280d610ea3beca916417983e7a5890e7f89de",
+  "id": "a2_alltagsgespraech_01",
+  "clip": "a2_alltagsgespraech_01",
+  "name": "Gesprächs-Idle 1",
+  "category": "gespraech",
+  "command": "Zeig Gesprächs-Idle 1",
+  "alternatives": [
+   "Gesprächs-Idle 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[E404P] People Conversations.package",
+  "low": "0x61a5d52f",
+  "key": [
+   0,
+   4228675169,
+   1638257967
+  ],
+  "label": "2",
+  "pose": "Error404Phillips:PosePack_202408222149551625_set_2",
+  "dur": 29.5,
+  "ticks": 885,
+  "bones": 101,
+  "hash": "84e9b13f773bfa1088020a284135d7b211baf8a6ebdd41c585063329ca2cb374",
+  "id": "a2_alltagsgespraech_02",
+  "clip": "a2_alltagsgespraech_02",
+  "name": "Gesprächs-Idle 2",
+  "category": "gespraech",
+  "command": "Zeig Gesprächs-Idle 2",
+  "alternatives": [
+   "Gesprächs-Idle 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[E404P] People Conversations.package",
+  "low": "0x61a5d52e",
+  "key": [
+   0,
+   4228675169,
+   1638257966
+  ],
+  "label": "3",
+  "pose": "Error404Phillips:PosePack_202408222149551625_set_3",
+  "dur": 14.4,
+  "ticks": 432,
+  "bones": 101,
+  "hash": "6c94621a99b06ccee9a116028dc01f20016cc1afc63d6a17a639b3c8ac3c4de7",
+  "id": "a2_alltagsgespraech_03",
+  "clip": "a2_alltagsgespraech_03",
+  "name": "Gesprächs-Idle 3",
+  "category": "gespraech",
+  "command": "Zeig Gesprächs-Idle 3",
+  "alternatives": [
+   "Gesprächs-Idle 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[E404P] People Conversations.package",
+  "low": "0x61a5d529",
+  "key": [
+   0,
+   4228675169,
+   1638257961
+  ],
+  "label": "4",
+  "pose": "Error404Phillips:PosePack_202408222149551625_set_4",
+  "dur": 25.967,
+  "ticks": 779,
+  "bones": 101,
+  "hash": "4b307f524830c5ff3e6bb6890af1dbb93362e1a3f9037a38736dab8b494e465e",
+  "id": "a2_alltagsgespraech_04",
+  "clip": "a2_alltagsgespraech_04",
+  "name": "Gespräch – Sagen",
+  "category": "gespraech",
+  "command": "Zeig Gespräch – Sagen",
+  "alternatives": [
+   "Gespräch – Sagen"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[E404P] People Conversations.package",
+  "low": "0x61a5d528",
+  "key": [
+   0,
+   4228675169,
+   1638257960
+  ],
+  "label": "5",
+  "pose": "Error404Phillips:PosePack_202408222149551625_set_5",
+  "dur": 23.9,
+  "ticks": 717,
+  "bones": 101,
+  "hash": "a755a71a051a3d8938071db94e77ba31fa33725afceed53683fc6eee17e8aa64",
+  "id": "a2_alltagsgespraech_05",
+  "clip": "a2_alltagsgespraech_05",
+  "name": "Gespräch – Locker 1",
+  "category": "gespraech",
+  "command": "Zeig Gespräch – Locker 1",
+  "alternatives": [
+   "Gespräch – Locker 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[E404P] People Conversations.package",
+  "low": "0x61a5d52b",
+  "key": [
+   0,
+   4228675169,
+   1638257963
+  ],
+  "label": "6",
+  "pose": "Error404Phillips:PosePack_202408222149551625_set_6",
+  "dur": 18.333,
+  "ticks": 550,
+  "bones": 101,
+  "hash": "0457a0436c0d5bb67fe944eb411e5a8f16e1fef04c908d5a67537015b5a01693",
+  "id": "a2_alltagsgespraech_06",
+  "clip": "a2_alltagsgespraech_06",
+  "name": "Gespräch – Erklären",
+  "category": "gespraech",
+  "command": "Zeig Gespräch – Erklären",
+  "alternatives": [
+   "Gespräch – Erklären"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[E404P] People Conversations.package",
+  "low": "0x61a5d52a",
+  "key": [
+   0,
+   4228675169,
+   1638257962
+  ],
+  "label": "7",
+  "pose": "Error404Phillips:PosePack_202408222149551625_set_7",
+  "dur": 19.0,
+  "ticks": 570,
+  "bones": 101,
+  "hash": "44ca1fbd06f3fbf236cf105db3505515e742247bd3470c55976275be8a076228",
+  "id": "a2_alltagsgespraech_07",
+  "clip": "a2_alltagsgespraech_07",
+  "name": "Gespräch – Locker 2",
+  "category": "gespraech",
+  "command": "Zeig Gespräch – Locker 2",
+  "alternatives": [
+   "Gespräch – Locker 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[E404P] People Conversations.package",
+  "low": "0x61a5d525",
+  "key": [
+   0,
+   4228675169,
+   1638257957
+  ],
+  "label": "8",
+  "pose": "Error404Phillips:PosePack_202408222149551625_set_8",
+  "dur": 19.967,
+  "ticks": 599,
+  "bones": 101,
+  "hash": "0f2c50f85fc46ccaa2d2e1145d2ce7129334f50d9adbf992b6e6fa0e6c7528aa",
+  "id": "a2_alltagsgespraech_08",
+  "clip": "a2_alltagsgespraech_08",
+  "name": "Gespräch – Hallo",
+  "category": "gespraech",
+  "command": "Zeig Gespräch – Hallo",
+  "alternatives": [
+   "Gespräch – Hallo"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[E404P] Rappin.package",
+  "low": "0xa03d87ce",
+  "key": [
+   0,
+   2463165564,
+   2688387022
+  ],
+  "label": "1",
+  "pose": "Error404Phillips:PosePack_202408222222569158_set_1",
+  "dur": 30.633,
+  "ticks": 919,
+  "bones": 101,
+  "hash": "cad73e897db669ed770bf9c126aafdb68d5c58391fedf5307b1a9e55e1fb0f62",
+  "id": "a2_rapbewegung_01",
+  "clip": "a2_rapbewegung_01",
+  "name": "Rap-Bewegung 1",
+  "category": "tanz",
+  "command": "Zeig Rap-Bewegung 1",
+  "alternatives": [
+   "Rap-Bewegung 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[E404P] Rappin.package",
+  "low": "0xa03d87cd",
+  "key": [
+   0,
+   2463165564,
+   2688387021
+  ],
+  "label": "2",
+  "pose": "Error404Phillips:PosePack_202408222222569158_set_2",
+  "dur": 29.467,
+  "ticks": 884,
+  "bones": 101,
+  "hash": "f912ce2c16fa9260635c90097db2ab250c3b11c9204e510ce015978cb4d8357b",
+  "id": "a2_rapbewegung_02",
+  "clip": "a2_rapbewegung_02",
+  "name": "Rap-Bewegung 2",
+  "category": "tanz",
+  "command": "Zeig Rap-Bewegung 2",
+  "alternatives": [
+   "Rap-Bewegung 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[E404P] Rappin.package",
+  "low": "0xa03d87cc",
+  "key": [
+   0,
+   2463165564,
+   2688387020
+  ],
+  "label": "3",
+  "pose": "Error404Phillips:PosePack_202408222222569158_set_3",
+  "dur": 30.467,
+  "ticks": 914,
+  "bones": 101,
+  "hash": "cb2701f3c7dfb08d3624f9a3022e70f1dac2f5d7ab0de232a4f7a62421b11fc3",
+  "id": "a2_rapbewegung_03",
+  "clip": "a2_rapbewegung_03",
+  "name": "Rap-Bewegung 3",
+  "category": "tanz",
+  "command": "Zeig Rap-Bewegung 3",
+  "alternatives": [
+   "Rap-Bewegung 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[E404P] Rappin.package",
+  "low": "0xa03d87cb",
+  "key": [
+   0,
+   2463165564,
+   2688387019
+  ],
+  "label": "4",
+  "pose": "Error404Phillips:PosePack_202408222222569158_set_4",
+  "dur": 28.0,
+  "ticks": 840,
+  "bones": 101,
+  "hash": "adf690c5930d401784217f8f7d7b696108f3511f6cdaa91c34d5ef2a4f697fb0",
+  "id": "a2_rapbewegung_04",
+  "clip": "a2_rapbewegung_04",
+  "name": "Rap-Bewegung 4",
+  "category": "tanz",
+  "command": "Zeig Rap-Bewegung 4",
+  "alternatives": [
+   "Rap-Bewegung 4"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Animation Pack #20.package",
+  "low": "0x8fecc89d",
+  "key": [
+   0,
+   1583110875,
+   2414659741
+  ],
+  "label": "1",
+  "pose": "{SovaSims}:PosePack_202110132335503280_set_1",
+  "dur": 10.0,
+  "ticks": 300,
+  "bones": 175,
+  "hash": "03620590b2a1bf389cec7463ffd23ec8e643a9a8f5625e8c6a8191b4bc411361",
+  "id": "a2_entschuldigung_01",
+  "clip": "a2_entschuldigung_01",
+  "name": "Entschuldigung",
+  "category": "gespraech",
+  "command": "Zeig Entschuldigung",
+  "alternatives": [
+   "Entschuldigung"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Animation Pack #20.package",
+  "low": "0x8fecc89e",
+  "key": [
+   0,
+   1583110875,
+   2414659742
+  ],
+  "label": "2",
+  "pose": "{SovaSims}:PosePack_202110132335503280_set_2",
+  "dur": 5.833,
+  "ticks": 175,
+  "bones": 175,
+  "hash": "c86e6a0901cd787ad7a014755d3139ba0141a3062413e108c05af3184b64cd5c",
+  "id": "a2_entschuldigung_02",
+  "clip": "a2_entschuldigung_02",
+  "name": "Zuhören 1",
+  "category": "gespraech",
+  "command": "Zeig Zuhören 1",
+  "alternatives": [
+   "Zuhören 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Animation Pack #20.package",
+  "low": "0x8fecc89f",
+  "key": [
+   0,
+   1583110875,
+   2414659743
+  ],
+  "label": "3",
+  "pose": "{SovaSims}:PosePack_202110132335503280_set_3",
+  "dur": 5.0,
+  "ticks": 150,
+  "bones": 175,
+  "hash": "ab657645b93621cdf83d0a4d498db08fc7cc0d3e10b14fff4655074fe03b87e0",
+  "id": "a2_entschuldigung_03",
+  "clip": "a2_entschuldigung_03",
+  "name": "Ratlos",
+  "category": "gespraech",
+  "command": "Zeig Ratlos",
+  "alternatives": [
+   "Ratlos"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Animation Pack #20.package",
+  "low": "0x8fecc898",
+  "key": [
+   0,
+   1583110875,
+   2414659736
+  ],
+  "label": "4",
+  "pose": "{SovaSims}:PosePack_202110132335503280_set_4",
+  "dur": 5.0,
+  "ticks": 150,
+  "bones": 175,
+  "hash": "5475a2694bea5fddf524f414b250e1dac0553ebec9b2ef28ebb63205ebeab3df",
+  "id": "a2_entschuldigung_04",
+  "clip": "a2_entschuldigung_04",
+  "name": "Zuhören 2",
+  "category": "gespraech",
+  "command": "Zeig Zuhören 2",
+  "alternatives": [
+   "Zuhören 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Animation Pack #20.package",
+  "low": "0x8fecc899",
+  "key": [
+   0,
+   1583110875,
+   2414659737
+  ],
+  "label": "5",
+  "pose": "{SovaSims}:PosePack_202110132335503280_set_5",
+  "dur": 10.0,
+  "ticks": 300,
+  "bones": 175,
+  "hash": "5734dc97eb10def819c17c74d4573848871cd4ca4b28d2ec790174d7386521d3",
+  "id": "a2_entschuldigung_05",
+  "clip": "a2_entschuldigung_05",
+  "name": "Enttäuschung",
+  "category": "gespraech",
+  "command": "Zeig Enttäuschung",
+  "alternatives": [
+   "Enttäuschung"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Animation Pack #20.package",
+  "low": "0x8fecc89a",
+  "key": [
+   0,
+   1583110875,
+   2414659738
+  ],
+  "label": "6",
+  "pose": "{SovaSims}:PosePack_202110132335503280_set_6",
+  "dur": 10.0,
+  "ticks": 300,
+  "bones": 175,
+  "hash": "89111e974a1cd6c113ee141a2fcb1495db338c91ca0bc73cc7bd7babe5ac00bc",
+  "id": "a2_entschuldigung_06",
+  "clip": "a2_entschuldigung_06",
+  "name": "Zuhören 3",
+  "category": "gespraech",
+  "command": "Zeig Zuhören 3",
+  "alternatives": [
+   "Zuhören 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[Purpura Sims] Flirty Greeting (Gift).package",
+  "low": "0x1985c9d8",
+  "key": [
+   0,
+   1328247235,
+   428198360
+  ],
+  "label": "1",
+  "pose": "Purpura Sims:PosePack_202203172210532417_set_1",
+  "dur": 6.367,
+  "ticks": 191,
+  "bones": 175,
+  "hash": "8ef5400bf33e8470d5278d603b0f0b6300f5e2f7c1f5ac08326fea5a77c0a542",
+  "id": "a2_flirtgruss_01",
+  "clip": "a2_flirtgruss_01",
+  "name": "Flirtende Begrüßung",
+  "category": "gesten",
+  "command": "Zeig Flirtende Begrüßung",
+  "alternatives": [
+   "Flirtende Begrüßung"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x434b4a8b",
+  "key": [
+   0,
+   2233881677,
+   1129007755
+  ],
+  "label": "1",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_1",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 85,
+  "hash": "117a3967af658f40565f8830ddf626650c2d9159927d5bdf457c0acacea285ed",
+  "id": "a2_ouija_01",
+  "clip": "a2_ouija_01",
+  "name": "Ouija – Zuhören 1 (Blick nach unten)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Zuhören 1 (Blick nach unten)",
+  "alternatives": [
+   "Ouija – Zuhören 1 (Blick nach unten)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x434b4a89",
+  "key": [
+   0,
+   2233881677,
+   1129007753
+  ],
+  "label": "3",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_3",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 96,
+  "hash": "2a39ad6cc7423a832d9777db7a24c072f6b2a9d3b2ac451235287f43b38b3d41",
+  "id": "a2_ouija_02",
+  "clip": "a2_ouija_02",
+  "name": "Ouija – Zuhören 2 (Blick zur Seite)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Zuhören 2 (Blick zur Seite)",
+  "alternatives": [
+   "Ouija – Zuhören 2 (Blick zur Seite)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x434b4a8e",
+  "key": [
+   0,
+   2233881677,
+   1129007758
+  ],
+  "label": "4",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_4",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 96,
+  "hash": "af8cb3d94fadc973f0868b525d73b3f21922ee3b6f20a837b7f05d5641bbfe03",
+  "id": "a2_ouija_03",
+  "clip": "a2_ouija_03",
+  "name": "Ouija – Zuhören 3 (Blick nach rechts)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Zuhören 3 (Blick nach rechts)",
+  "alternatives": [
+   "Ouija – Zuhören 3 (Blick nach rechts)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x434b4a8f",
+  "key": [
+   0,
+   2233881677,
+   1129007759
+  ],
+  "label": "5",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_5",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 96,
+  "hash": "a37ee93d97d12cdbc3e9f5029293c177ea715ed73703f2fd605f581bb533457b",
+  "id": "a2_ouija_04",
+  "clip": "a2_ouija_04",
+  "name": "Ouija – Zuhören 4 (ängstlich)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Zuhören 4 (ängstlich)",
+  "alternatives": [
+   "Ouija – Zuhören 4 (ängstlich)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x434b4a8c",
+  "key": [
+   0,
+   2233881677,
+   1129007756
+  ],
+  "label": "6",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_6",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 96,
+  "hash": "14afb9d9bbf3d164485e2a769c4443dbaaa64f762417e90c5c91539d7f95a0b7",
+  "id": "a2_ouija_05",
+  "clip": "a2_ouija_05",
+  "name": "Ouija – Sprechen 1 (neutral)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Sprechen 1 (neutral)",
+  "alternatives": [
+   "Ouija – Sprechen 1 (neutral)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x434b4a8d",
+  "key": [
+   0,
+   2233881677,
+   1129007757
+  ],
+  "label": "7",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_7",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 96,
+  "hash": "b2302fece8e9df9eac11bcb98cd512fa9ea77af0fa2ed8db9b2f9ff296701850",
+  "id": "a2_ouija_06",
+  "clip": "a2_ouija_06",
+  "name": "Ouija – Sprechen 2 (Blick zur Seite)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Sprechen 2 (Blick zur Seite)",
+  "alternatives": [
+   "Ouija – Sprechen 2 (Blick zur Seite)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x434b4a82",
+  "key": [
+   0,
+   2233881677,
+   1129007746
+  ],
+  "label": "8",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_8",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 96,
+  "hash": "7c90b89f470c7e3be5a5e43791a4626d4a0862c970856c3e93aea66ea52aefcb",
+  "id": "a2_ouija_07",
+  "clip": "a2_ouija_07",
+  "name": "Ouija – Sprechen 3 (neutral)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Sprechen 3 (neutral)",
+  "alternatives": [
+   "Ouija – Sprechen 3 (neutral)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x434b4a83",
+  "key": [
+   0,
+   2233881677,
+   1129007747
+  ],
+  "label": "9",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_9",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 96,
+  "hash": "bbd48f3efe49a96076e96ad33ef8c55fa0ead240d59ed89d4aeeabb531b2a354",
+  "id": "a2_ouija_08",
+  "clip": "a2_ouija_08",
+  "name": "Ouija – Sprechen 4 (ängstlich)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Sprechen 4 (ängstlich)",
+  "alternatives": [
+   "Ouija – Sprechen 4 (ängstlich)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x58efaa01",
+  "key": [
+   0,
+   2339097161,
+   1492101633
+  ],
+  "label": "10",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_10",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 96,
+  "hash": "f2ea3e04d25bad768b9caaa988e7428236a6cb0a68c8c40938238da5ea4a557f",
+  "id": "a2_ouija_09",
+  "clip": "a2_ouija_09",
+  "name": "Ouija – Erschrocken 1 (verwirrt)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Erschrocken 1 (verwirrt)",
+  "alternatives": [
+   "Ouija – Erschrocken 1 (verwirrt)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x58efaa00",
+  "key": [
+   0,
+   2339097161,
+   1492101632
+  ],
+  "label": "11",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_11",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 96,
+  "hash": "066ccf0fa67a70de8113a0126f6bb75badc055bb88506442d4e8825bbac8a5f0",
+  "id": "a2_ouija_10",
+  "clip": "a2_ouija_10",
+  "name": "Ouija – Erschrocken 2 (mit Tafel)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Erschrocken 2 (mit Tafel)",
+  "alternatives": [
+   "Ouija – Erschrocken 2 (mit Tafel)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x58efaa03",
+  "key": [
+   0,
+   2339097161,
+   1492101635
+  ],
+  "label": "12",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_12",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 96,
+  "hash": "af6032ba1dd9c43549b794461ff074dd9f7160419f6138507692935a680e6946",
+  "id": "a2_ouija_11",
+  "clip": "a2_ouija_11",
+  "name": "Ouija – Wahnsinnig 3 (freudig)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Wahnsinnig 3 (freudig)",
+  "alternatives": [
+   "Ouija – Wahnsinnig 3 (freudig)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x58efaa02",
+  "key": [
+   0,
+   2339097161,
+   1492101634
+  ],
+  "label": "13",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_13",
+  "dur": 4.367,
+  "ticks": 131,
+  "bones": 96,
+  "hash": "c5a1566e65d9e6dea987a727da0af9aee7121fd41ffba52b3593f770e4878b07",
+  "id": "a2_ouija_12",
+  "clip": "a2_ouija_12",
+  "name": "Ouija – Erschrocken 4 (sehr ängstlich)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Erschrocken 4 (sehr ängstlich)",
+  "alternatives": [
+   "Ouija – Erschrocken 4 (sehr ängstlich)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x58efaa05",
+  "key": [
+   0,
+   2339097161,
+   1492101637
+  ],
+  "label": "14",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_14",
+  "dur": 5.867,
+  "ticks": 176,
+  "bones": 96,
+  "hash": "576b44d089f5d5a805ef45323279e44793a198f9edace8c0857e7f4cf48388cc",
+  "id": "a2_ouija_13",
+  "clip": "a2_ouija_13",
+  "name": "Ouija – Blick auf die Tafel (entsetzt)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Blick auf die Tafel (entsetzt)",
+  "alternatives": [
+   "Ouija – Blick auf die Tafel (entsetzt)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Angelic Cookie - Ouija MEGA Pack Animation.package",
+  "low": "0x58efaa04",
+  "key": [
+   0,
+   2339097161,
+   1492101636
+  ],
+  "label": "15",
+  "pose": "Angelic Cookie TV:PosePack_202109111806401186_set_15",
+  "dur": 6.7,
+  "ticks": 201,
+  "bones": 96,
+  "hash": "1edf8f57cb02e42686d66248fd4c0fb6c6d84ead754267e5f00f0ee42005767b",
+  "id": "a2_ouija_14",
+  "clip": "a2_ouija_14",
+  "name": "Ouija – Angegriffen (gestoßen)",
+  "category": "fantasie",
+  "command": "Zeig Ouija – Angegriffen (gestoßen)",
+  "alternatives": [
+   "Ouija – Angegriffen (gestoßen)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Animation Pack #42.package",
+  "low": "0xd2de26dc",
+  "key": [
+   0,
+   1333303466,
+   3537774300
+  ],
+  "label": "1",
+  "pose": "{SovaSims}:PosePack_202211081900327932_set_1",
+  "dur": 8.367,
+  "ticks": 251,
+  "bones": 175,
+  "hash": "3e8e2301fe4417ad99978513646992e9f1ca30b3cab5ebc6ea4d9973dedfc4a8",
+  "id": "a2lie_bettgefuehl_01",
+  "clip": "a2lie_bettgefuehl_01",
+  "name": "Bettgefühl 1",
+  "category": "emotionen",
+  "command": "Zeig Bettgefühl 1",
+  "alternatives": [
+   "Bettgefühl 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Animation Pack #42.package",
+  "low": "0xd2de26df",
+  "key": [
+   0,
+   1333303466,
+   3537774303
+  ],
+  "label": "2",
+  "pose": "{SovaSims}:PosePack_202211081900327932_set_2",
+  "dur": 8.367,
+  "ticks": 251,
+  "bones": 175,
+  "hash": "666c28da978a9e747d1a33db4ff90ed634bfa2abb3ae7773e1714e7504f91d63",
+  "id": "a2lie_bettgefuehl_02",
+  "clip": "a2lie_bettgefuehl_02",
+  "name": "Bettgefühl 2",
+  "category": "emotionen",
+  "command": "Zeig Bettgefühl 2",
+  "alternatives": [
+   "Bettgefühl 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Animation Pack #42.package",
+  "low": "0xd2de26de",
+  "key": [
+   0,
+   1333303466,
+   3537774302
+  ],
+  "label": "3",
+  "pose": "{SovaSims}:PosePack_202211081900327932_set_3",
+  "dur": 6.7,
+  "ticks": 201,
+  "bones": 175,
+  "hash": "76af05ce03435434a0b5c9d95d95f7deac336808ccf05a60aabbaefaa52fe325",
+  "id": "a2lie_bettgefuehl_03",
+  "clip": "a2lie_bettgefuehl_03",
+  "name": "Bettgefühl 3",
+  "category": "emotionen",
+  "command": "Zeig Bettgefühl 3",
+  "alternatives": [
+   "Bettgefühl 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Animation Pack #42.package",
+  "low": "0xd2de26d9",
+  "key": [
+   0,
+   1333303466,
+   3537774297
+  ],
+  "label": "4",
+  "pose": "{SovaSims}:PosePack_202211081900327932_set_4",
+  "dur": 6.7,
+  "ticks": 201,
+  "bones": 175,
+  "hash": "805be4083cfa3079765ea8d60cfad3366042ecaa0597ace5e3c7d207100fd7b7",
+  "id": "a2lie_bettgefuehl_04",
+  "clip": "a2lie_bettgefuehl_04",
+  "name": "Bettgefühl 4",
+  "category": "emotionen",
+  "command": "Zeig Bettgefühl 4",
+  "alternatives": [
+   "Bettgefühl 4"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Exclusive Animation Pack #23.package",
+  "low": "0xe23184c7",
+  "key": [
+   0,
+   831039553,
+   3794896071
+  ],
+  "label": "1",
+  "pose": "{SovaSims}:PosePack_202206302140228388_set_1",
+  "dur": 18.367,
+  "ticks": 551,
+  "bones": 175,
+  "hash": "aa650d81eeadbdaa76e6f97c2f84d82b81c1e59d2c59c115784402f000ec2575",
+  "id": "a2_bitte_geh_nicht_01",
+  "clip": "a2_bitte_geh_nicht_01",
+  "name": "Bleib bei mir 1",
+  "category": "emotionen",
+  "command": "Zeig Bleib bei mir 1",
+  "alternatives": [
+   "Bleib bei mir 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Exclusive Animation Pack #23.package",
+  "low": "0xe23184c4",
+  "key": [
+   0,
+   831039553,
+   3794896068
+  ],
+  "label": "2",
+  "pose": "{SovaSims}:PosePack_202206302140228388_set_2",
+  "dur": 18.367,
+  "ticks": 551,
+  "bones": 175,
+  "hash": "fd5592ff7e132d7bd2d2a2388516093e3f151886084e9d7355840cb07d705b5f",
+  "id": "a2_bitte_geh_nicht_02",
+  "clip": "a2_bitte_geh_nicht_02",
+  "name": "Bleib bei mir 2",
+  "category": "emotionen",
+  "command": "Zeig Bleib bei mir 2",
+  "alternatives": [
+   "Bleib bei mir 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Exclusive Animation Pack #23.package",
+  "low": "0xe23184c5",
+  "key": [
+   0,
+   831039553,
+   3794896069
+  ],
+  "label": "3",
+  "pose": "{SovaSims}:PosePack_202206302140228388_set_3",
+  "dur": 18.367,
+  "ticks": 551,
+  "bones": 175,
+  "hash": "77c604f98b502c60af04d84793910980d6005c252d2d9f0c97936620e6b8be28",
+  "id": "a2_bitte_geh_nicht_03",
+  "clip": "a2_bitte_geh_nicht_03",
+  "name": "Bleib bei mir 3",
+  "category": "emotionen",
+  "command": "Zeig Bleib bei mir 3",
+  "alternatives": [
+   "Bleib bei mir 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "{SovaSims} - Exclusive Animation Pack #23.package",
+  "low": "0xe23184c2",
+  "key": [
+   0,
+   831039553,
+   3794896066
+  ],
+  "label": "4",
+  "pose": "{SovaSims}:PosePack_202206302140228388_set_4",
+  "dur": 18.367,
+  "ticks": 551,
+  "bones": 175,
+  "hash": "6b58690d01240fc219fdf8d5e6ff6befc275fb67f39b269ca74955db52e89d2b",
+  "id": "a2_bitte_geh_nicht_04",
+  "clip": "a2_bitte_geh_nicht_04",
+  "name": "Bleib bei mir 4",
+  "category": "emotionen",
+  "command": "Zeig Bleib bei mir 4",
+  "alternatives": [
+   "Bleib bei mir 4"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #35.package",
+  "low": "0xbc766bec",
+  "key": [
+   0,
+   2047296381,
+   3161877484
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202207032252435763_set_1",
+  "dur": 27.5,
+  "ticks": 825,
+  "bones": 175,
+  "hash": "4a47f6e53892cdece0ebaa814f6552adfcbb938852bc5ecfc603423c0855a86f",
+  "id": "a2sit_traurige_unterstuetzung_01",
+  "clip": "a2sit_traurige_unterstuetzung_01",
+  "name": "Traurige Unterstützung 1",
+  "category": "beziehung",
+  "command": "Zeig Traurige Unterstützung 1",
+  "alternatives": [
+   "Traurige Unterstützung 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #35.package",
+  "low": "0xbc766bef",
+  "key": [
+   0,
+   2047296381,
+   3161877487
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202207032252435763_set_2",
+  "dur": 27.5,
+  "ticks": 825,
+  "bones": 175,
+  "hash": "a8ef2525e6d8e3212046db3d2b620e68aead60d3a507baff79cc8c2d79eb44e3",
+  "id": "a2sit_traurige_unterstuetzung_02",
+  "clip": "a2sit_traurige_unterstuetzung_02",
+  "name": "Traurige Unterstützung 2",
+  "category": "beziehung",
+  "command": "Zeig Traurige Unterstützung 2",
+  "alternatives": [
+   "Traurige Unterstützung 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #37.package",
+  "low": "0xa72f0cc7",
+  "key": [
+   0,
+   3786998604,
+   2804878535
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202207221946524590_set_1",
+  "dur": 33.367,
+  "ticks": 1001,
+  "bones": 175,
+  "hash": "244bb2c85840328ef99ffd0a5e5c858282f05b50326a2551fbab618b22433674",
+  "id": "a2sit_bankgespraech_01",
+  "clip": "a2sit_bankgespraech_01",
+  "name": "Bankgespräch 1",
+  "category": "sitzen",
+  "command": "Zeig Bankgespräch 1",
+  "alternatives": [
+   "Bankgespräch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #37.package",
+  "low": "0xa72f0cc5",
+  "key": [
+   0,
+   3786998604,
+   2804878533
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202207221946524590_set_3",
+  "dur": 33.367,
+  "ticks": 1001,
+  "bones": 175,
+  "hash": "a6d716424ca04a51bbddae06a68500c837cc36ad8b2529cc207329f60c513ce3",
+  "id": "a2sit_bankgespraech_02",
+  "clip": "a2sit_bankgespraech_02",
+  "name": "Bankgespräch 2",
+  "category": "sitzen",
+  "command": "Zeig Bankgespräch 2",
+  "alternatives": [
+   "Bankgespräch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_AnimationPack_Standing Talk .package",
+  "low": "0x13bb021",
+  "key": [
+   0,
+   2887419246,
+   20688929
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202007052151234598_set_1",
+  "dur": 6.8,
+  "ticks": 204,
+  "bones": 175,
+  "hash": "84338f414f1c7d6d53b35af9b14213e827947dc5991aa0f0c17c6005c084c526",
+  "id": "a2_stehgespraech_01",
+  "clip": "a2_stehgespraech_01",
+  "name": "Stehgespräch 1",
+  "category": "gespraech",
+  "command": "Zeig Stehgespräch 1",
+  "alternatives": [
+   "Stehgespräch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_AnimationPack_Standing Talk .package",
+  "low": "0x13bb022",
+  "key": [
+   0,
+   2887419246,
+   20688930
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202007052151234598_set_2",
+  "dur": 6.8,
+  "ticks": 204,
+  "bones": 175,
+  "hash": "71bf9ddd4ee38cc1a1b11e6a3423c877162ce91cb210544a39b51378f4190cd0",
+  "id": "a2_stehgespraech_02",
+  "clip": "a2_stehgespraech_02",
+  "name": "Stehgespräch 2",
+  "category": "gespraech",
+  "command": "Zeig Stehgespräch 2",
+  "alternatives": [
+   "Stehgespräch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_AnimationPack_Standing Talk .package",
+  "low": "0x13bb023",
+  "key": [
+   0,
+   2887419246,
+   20688931
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202007052151234598_set_3",
+  "dur": 6.8,
+  "ticks": 204,
+  "bones": 175,
+  "hash": "e1f35aa5f4c615616eb368a05c713698b5c9c4c703224116635265538e95acac",
+  "id": "a2_stehgespraech_03",
+  "clip": "a2_stehgespraech_03",
+  "name": "Stehgespräch 3",
+  "category": "gespraech",
+  "command": "Zeig Stehgespräch 3",
+  "alternatives": [
+   "Stehgespräch 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_AnimationPack_Standing Talk .package",
+  "low": "0x13bb024",
+  "key": [
+   0,
+   2887419246,
+   20688932
+  ],
+  "label": "4",
+  "pose": "Grindana:PosePack_202007052151234598_set_4",
+  "dur": 6.8,
+  "ticks": 204,
+  "bones": 175,
+  "hash": "8cefa9a5bc9c2ba706ad396603ab868e2448fba3df56244d276ca4ff43468753",
+  "id": "a2_stehgespraech_04",
+  "clip": "a2_stehgespraech_04",
+  "name": "Stehgespräch 4",
+  "category": "gespraech",
+  "command": "Zeig Stehgespräch 4",
+  "alternatives": [
+   "Stehgespräch 4"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_Animated pack standing talk#2.package",
+  "low": "0xe88d9902",
+  "key": [
+   0,
+   746208686,
+   3901593858
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202103202041312024_set_1",
+  "dur": 6.833,
+  "ticks": 205,
+  "bones": 175,
+  "hash": "a27c48a9a2bcc0024769d5aec313e944245eae31d4a9d108966f8badc8a52305",
+  "id": "a2_stehgespraech_zwei_01",
+  "clip": "a2_stehgespraech_zwei_01",
+  "name": "Stehgespräch Zwei 1",
+  "category": "gespraech",
+  "command": "Zeig Stehgespräch Zwei 1",
+  "alternatives": [
+   "Stehgespräch Zwei 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_Animated pack standing talk#2.package",
+  "low": "0xe88d9901",
+  "key": [
+   0,
+   746208686,
+   3901593857
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202103202041312024_set_2",
+  "dur": 6.833,
+  "ticks": 205,
+  "bones": 175,
+  "hash": "fc977369eb631b4a8ddc3f2ca123a9d990c4b3ef1120e735f26d3314254a569f",
+  "id": "a2_stehgespraech_zwei_02",
+  "clip": "a2_stehgespraech_zwei_02",
+  "name": "Stehgespräch Zwei 2",
+  "category": "gespraech",
+  "command": "Zeig Stehgespräch Zwei 2",
+  "alternatives": [
+   "Stehgespräch Zwei 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_Animated pack standing talk#2.package",
+  "low": "0xe88d9900",
+  "key": [
+   0,
+   746208686,
+   3901593856
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202103202041312024_set_3",
+  "dur": 6.767,
+  "ticks": 203,
+  "bones": 175,
+  "hash": "69165ae7f9180eb37d282cdb1c3dee8118b2d37ee9072a3f24684679ddcad06b",
+  "id": "a2_stehgespraech_zwei_03",
+  "clip": "a2_stehgespraech_zwei_03",
+  "name": "Stehgespräch Zwei 3",
+  "category": "gespraech",
+  "command": "Zeig Stehgespräch Zwei 3",
+  "alternatives": [
+   "Stehgespräch Zwei 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_AnimationPack v3.package",
+  "low": "0xa7115496",
+  "key": [
+   0,
+   1672421174,
+   2802930838
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202005082011435653_set_1",
+  "dur": 6.8,
+  "ticks": 204,
+  "bones": 175,
+  "hash": "ac8b59194925498b069964554e712bbb5e157484ad2fefbefd4ea3f59a279c28",
+  "id": "a2sit_sitzgespraech_01",
+  "clip": "a2sit_sitzgespraech_01",
+  "name": "Sitzgespräch 1",
+  "category": "gespraech",
+  "command": "Zeig Sitzgespräch 1",
+  "alternatives": [
+   "Sitzgespräch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_AnimationPack v3.package",
+  "low": "0xa7115495",
+  "key": [
+   0,
+   1672421174,
+   2802930837
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202005082011435653_set_2",
+  "dur": 6.8,
+  "ticks": 204,
+  "bones": 175,
+  "hash": "51e76506f388a2ace64a6fe6d39004930894eb5fb9e63ad42018a8aaab3d7e5c",
+  "id": "a2sit_sitzgespraech_02",
+  "clip": "a2sit_sitzgespraech_02",
+  "name": "Sitzgespräch 2",
+  "category": "gespraech",
+  "command": "Zeig Sitzgespräch 2",
+  "alternatives": [
+   "Sitzgespräch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_AnimationPack v3.package",
+  "low": "0xa7115494",
+  "key": [
+   0,
+   1672421174,
+   2802930836
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202005082011435653_set_3",
+  "dur": 6.767,
+  "ticks": 203,
+  "bones": 175,
+  "hash": "734ccc9657251d9ef795cb924fda1fd5a9b6b73b76d0426e07d1c6272627e4fe",
+  "id": "a2sit_sitzgespraech_03",
+  "clip": "a2sit_sitzgespraech_03",
+  "name": "Sitzgespräch 3",
+  "category": "gespraech",
+  "command": "Zeig Sitzgespräch 3",
+  "alternatives": [
+   "Sitzgespräch 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_AnimationPack v3.package",
+  "low": "0xa7115493",
+  "key": [
+   0,
+   1672421174,
+   2802930835
+  ],
+  "label": "4",
+  "pose": "Grindana:PosePack_202005082011435653_set_4",
+  "dur": 6.767,
+  "ticks": 203,
+  "bones": 175,
+  "hash": "e7379f973fe7d0d0aa59841594fb4b6195c646fcc9627572b01952a8f85f28e8",
+  "id": "a2sit_sitzgespraech_04",
+  "clip": "a2sit_sitzgespraech_04",
+  "name": "Sitzgespräch 4",
+  "category": "gespraech",
+  "command": "Zeig Sitzgespräch 4",
+  "alternatives": [
+   "Sitzgespräch 4"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animations_pack Emotion.package",
+  "low": "0xadc65336",
+  "key": [
+   0,
+   741304419,
+   2915455798
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202104102049137003_set_1",
+  "dur": 6.733,
+  "ticks": 202,
+  "bones": 164,
+  "hash": "799ae48b7b415da29167d2ea06ea18fbf22c0b018a071d1549a53e35060cca6d",
+  "id": "a2_gefuehlsgespraech_01",
+  "clip": "a2_gefuehlsgespraech_01",
+  "name": "Gefühlsgespräch 1",
+  "category": "gespraech",
+  "command": "Zeig Gefühlsgespräch 1",
+  "alternatives": [
+   "Gefühlsgespräch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animations_pack Emotion.package",
+  "low": "0xadc65335",
+  "key": [
+   0,
+   741304419,
+   2915455797
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202104102049137003_set_2",
+  "dur": 6.733,
+  "ticks": 202,
+  "bones": 164,
+  "hash": "4c758b1ee628274340b762863d9cab6b150a51bf522054aa31c2d548b42dcf6a",
+  "id": "a2_gefuehlsgespraech_02",
+  "clip": "a2_gefuehlsgespraech_02",
+  "name": "Gefühlsgespräch 2",
+  "category": "gespraech",
+  "command": "Zeig Gefühlsgespräch 2",
+  "alternatives": [
+   "Gefühlsgespräch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animations_pack Emotion.package",
+  "low": "0xadc65334",
+  "key": [
+   0,
+   741304419,
+   2915455796
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202104102049137003_set_3",
+  "dur": 7.5,
+  "ticks": 225,
+  "bones": 164,
+  "hash": "6bead1f047eab6a57eec1625e5f1bcee2033b49515a9222e8f2ef09c4e17e642",
+  "id": "a2_gefuehlsgespraech_03",
+  "clip": "a2_gefuehlsgespraech_03",
+  "name": "Gefühlsgespräch 3",
+  "category": "gespraech",
+  "command": "Zeig Gefühlsgespräch 3",
+  "alternatives": [
+   "Gefühlsgespräch 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack_Speaks standing up.package",
+  "low": "0x3d599a4d",
+  "key": [
+   0,
+   2404802491,
+   1029282381
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202209281830356049_set_1",
+  "dur": 18.367,
+  "ticks": 551,
+  "bones": 82,
+  "hash": "6fe6592978ca62399e0516c9857ecd7c276b610efeef5ef077eb1e23b14913dc",
+  "id": "a2_stehmonolog_01",
+  "clip": "a2_stehmonolog_01",
+  "name": "Stehmonolog 1",
+  "category": "gespraech",
+  "command": "Zeig Stehmonolog 1",
+  "alternatives": [
+   "Stehmonolog 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack_Speaks standing up.package",
+  "low": "0x3d599a4e",
+  "key": [
+   0,
+   2404802491,
+   1029282382
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202209281830356049_set_2",
+  "dur": 18.367,
+  "ticks": 551,
+  "bones": 82,
+  "hash": "9f9b27eb4bde4f779ffb0a76c42c4c54d13312293989591e2bdf51470428e538",
+  "id": "a2_stehmonolog_02",
+  "clip": "a2_stehmonolog_02",
+  "name": "Stehmonolog 2",
+  "category": "gespraech",
+  "command": "Zeig Stehmonolog 2",
+  "alternatives": [
+   "Stehmonolog 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack_Speaks standing up.package",
+  "low": "0x3d599a4f",
+  "key": [
+   0,
+   2404802491,
+   1029282383
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202209281830356049_set_3",
+  "dur": 16.033,
+  "ticks": 481,
+  "bones": 82,
+  "hash": "7a49553a230e2b42601892a127cc2599351d3f3cc9c338663b33d9becc2c853b",
+  "id": "a2_stehmonolog_03",
+  "clip": "a2_stehmonolog_03",
+  "name": "Stehmonolog 3",
+  "category": "gespraech",
+  "command": "Zeig Stehmonolog 3",
+  "alternatives": [
+   "Stehmonolog 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #54.package",
+  "low": "0x2d393cdd",
+  "key": [
+   0,
+   3669183573,
+   758725853
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202212301456231529_set_1",
+  "dur": 13.467,
+  "ticks": 404,
+  "bones": 175,
+  "hash": "0115795eddbe0b46383e98546d2fac634bb0a1bca2fe7e094690019b7668ce10",
+  "id": "a2_ausdrucksgespraech_01",
+  "clip": "a2_ausdrucksgespraech_01",
+  "name": "Ausdrucksgespräch 1",
+  "category": "gespraech",
+  "command": "Zeig Ausdrucksgespräch 1",
+  "alternatives": [
+   "Ausdrucksgespräch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #54.package",
+  "low": "0x2d393cde",
+  "key": [
+   0,
+   3669183573,
+   758725854
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202212301456231529_set_2",
+  "dur": 13.467,
+  "ticks": 404,
+  "bones": 175,
+  "hash": "ff0880fb44915cee97a49ab92c2ff1adab88b80d9ab07bb9d244036435ffaadc",
+  "id": "a2_ausdrucksgespraech_02",
+  "clip": "a2_ausdrucksgespraech_02",
+  "name": "Ausdrucksgespräch 2",
+  "category": "gespraech",
+  "command": "Zeig Ausdrucksgespräch 2",
+  "alternatives": [
+   "Ausdrucksgespräch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #54.package",
+  "low": "0x2d393cdf",
+  "key": [
+   0,
+   3669183573,
+   758725855
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202212301456231529_set_3",
+  "dur": 10.3,
+  "ticks": 309,
+  "bones": 175,
+  "hash": "7809b801b83f6a9d3a12ba923456be9472298c0f842ccf4c831b694abc4165bf",
+  "id": "a2_ausdrucksgespraech_03",
+  "clip": "a2_ausdrucksgespraech_03",
+  "name": "Ausdrucksgespräch 3",
+  "category": "gespraech",
+  "command": "Zeig Ausdrucksgespräch 3",
+  "alternatives": [
+   "Ausdrucksgespräch 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #50.package",
+  "low": "0xb298669d",
+  "key": [
+   0,
+   3267928394,
+   2996332189
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202211181412422027_set_1",
+  "dur": 20.7,
+  "ticks": 621,
+  "bones": 82,
+  "hash": "074b604df97b19a2bb945a5956b35d7b375c7cea441b3899cf7b5c1d341d857c",
+  "id": "a2_gespraech_winken_01",
+  "clip": "a2_gespraech_winken_01",
+  "name": "Gespräch mit Winken 1",
+  "category": "gespraech",
+  "command": "Zeig Gespräch mit Winken 1",
+  "alternatives": [
+   "Gespräch mit Winken 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #50.package",
+  "low": "0xb298669e",
+  "key": [
+   0,
+   3267928394,
+   2996332190
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202211181412422027_set_2",
+  "dur": 10.7,
+  "ticks": 321,
+  "bones": 82,
+  "hash": "78b72de148b766b9ed47234418cb0686f95f4d57a2fe7f57ecf5b9b71f02882b",
+  "id": "a2_gespraech_winken_02",
+  "clip": "a2_gespraech_winken_02",
+  "name": "Gespräch mit Winken 2",
+  "category": "gespraech",
+  "command": "Zeig Gespräch mit Winken 2",
+  "alternatives": [
+   "Gespräch mit Winken 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #50.package",
+  "low": "0xb298669f",
+  "key": [
+   0,
+   3267928394,
+   2996332191
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202211181412422027_set_3",
+  "dur": 10.7,
+  "ticks": 321,
+  "bones": 82,
+  "hash": "7adbfb4454fc051639b160ebc499e6b2c764f24258974dd561fce813d4fd7615",
+  "id": "a2_gespraech_winken_03",
+  "clip": "a2_gespraech_winken_03",
+  "name": "Gespräch mit Winken 3",
+  "category": "gespraech",
+  "command": "Zeig Gespräch mit Winken 3",
+  "alternatives": [
+   "Gespräch mit Winken 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #53.package",
+  "low": "0x918addd8",
+  "key": [
+   0,
+   2388264992,
+   2441797080
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202212181911399903_set_1",
+  "dur": 18.467,
+  "ticks": 554,
+  "bones": 175,
+  "hash": "926f6fcab9a98d64301de3306010f6fa054c38e73b8bb3dfb22229af62b71345",
+  "id": "a2_nahgespraech_01",
+  "clip": "a2_nahgespraech_01",
+  "name": "Nahgespräch 1",
+  "category": "gespraech",
+  "command": "Zeig Nahgespräch 1",
+  "alternatives": [
+   "Nahgespräch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #53.package",
+  "low": "0x918adddb",
+  "key": [
+   0,
+   2388264992,
+   2441797083
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202212181911399903_set_2",
+  "dur": 18.467,
+  "ticks": 554,
+  "bones": 175,
+  "hash": "797377369fd1ff62180f6fff7701e12cb0fbc5e1b8686aae3bb90fd6b52871bc",
+  "id": "a2_nahgespraech_02",
+  "clip": "a2_nahgespraech_02",
+  "name": "Nahgespräch 2",
+  "category": "gespraech",
+  "command": "Zeig Nahgespräch 2",
+  "alternatives": [
+   "Nahgespräch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #53.package",
+  "low": "0x918addda",
+  "key": [
+   0,
+   2388264992,
+   2441797082
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202212181911399903_set_3",
+  "dur": 18.433,
+  "ticks": 553,
+  "bones": 175,
+  "hash": "a2d039b7885366545f94707baa72be93f2d438e3c17aa7c157199581118145af",
+  "id": "a2_nahgespraech_03",
+  "clip": "a2_nahgespraech_03",
+  "name": "Nahgespräch 3",
+  "category": "gespraech",
+  "command": "Zeig Nahgespräch 3",
+  "alternatives": [
+   "Nahgespräch 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #45.package",
+  "low": "0x4140623b",
+  "key": [
+   0,
+   1629084911,
+   1094738491
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202209111519028045_set_1",
+  "dur": 23.433,
+  "ticks": 703,
+  "bones": 175,
+  "hash": "b622bb4586159b57c5fa568291ef2320086b065b08ab77fc0f32e8537846618f",
+  "id": "a2_paargespraech_01",
+  "clip": "a2_paargespraech_01",
+  "name": "Paargespräch 1",
+  "category": "gespraech",
+  "command": "Zeig Paargespräch 1",
+  "alternatives": [
+   "Paargespräch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #45.package",
+  "low": "0x41406238",
+  "key": [
+   0,
+   1629084911,
+   1094738488
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202209111519028045_set_2",
+  "dur": 23.433,
+  "ticks": 703,
+  "bones": 175,
+  "hash": "698771e8b038bb9a5e09c7c12128fa09f3ca10092ddfe633b97c2f856958ad27",
+  "id": "a2_paargespraech_02",
+  "clip": "a2_paargespraech_02",
+  "name": "Paargespräch 2",
+  "category": "gespraech",
+  "command": "Zeig Paargespräch 2",
+  "alternatives": [
+   "Paargespräch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #45.package",
+  "low": "0x41406239",
+  "key": [
+   0,
+   1629084911,
+   1094738489
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202209111519028045_set_3",
+  "dur": 23.433,
+  "ticks": 703,
+  "bones": 175,
+  "hash": "501cfb4da2f8465d3c6550a8eb35141a3c6e69e801d4c73b8cbe7198b03540b1",
+  "id": "a2_paargespraech_03",
+  "clip": "a2_paargespraech_03",
+  "name": "Paargespräch 3",
+  "category": "gespraech",
+  "command": "Zeig Paargespräch 3",
+  "alternatives": [
+   "Paargespräch 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animated conversation pack for two.package",
+  "low": "0x1f16f18d",
+  "key": [
+   0,
+   2554064995,
+   521597325
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202104052035459509_set_1",
+  "dur": 16.467,
+  "ticks": 494,
+  "bones": 164,
+  "hash": "8f1400f577a7e37eff54d57e4b51f0147c6a9ec8c67154c6cb051bcaddecca17",
+  "id": "a2_dialog_zwei_01",
+  "clip": "a2_dialog_zwei_01",
+  "name": "Dialog für zwei 1",
+  "category": "gespraech",
+  "command": "Zeig Dialog für zwei 1",
+  "alternatives": [
+   "Dialog für zwei 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animated conversation pack for two.package",
+  "low": "0x1f16f18e",
+  "key": [
+   0,
+   2554064995,
+   521597326
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202104052035459509_set_2",
+  "dur": 16.467,
+  "ticks": 494,
+  "bones": 175,
+  "hash": "d332e59f8eb25c59af7299ba10e50a042db375863e9163b40e7e03a15d82a845",
+  "id": "a2_dialog_zwei_02",
+  "clip": "a2_dialog_zwei_02",
+  "name": "Dialog für zwei 2",
+  "category": "gespraech",
+  "command": "Zeig Dialog für zwei 2",
+  "alternatives": [
+   "Dialog für zwei 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animated conversation pack for two.package",
+  "low": "0x1f16f18f",
+  "key": [
+   0,
+   2554064995,
+   521597327
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202104052035459509_set_3",
+  "dur": 16.467,
+  "ticks": 494,
+  "bones": 164,
+  "hash": "d7e39e8d4cf030662d2f01a4ce5c3cdefd9c2ac51f777aa71053415a4866d6e0",
+  "id": "a2_dialog_zwei_03",
+  "clip": "a2_dialog_zwei_03",
+  "name": "Dialog für zwei 3",
+  "category": "gespraech",
+  "command": "Zeig Dialog für zwei 3",
+  "alternatives": [
+   "Dialog für zwei 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animated conversation pack for two.package",
+  "low": "0x1f16f188",
+  "key": [
+   0,
+   2554064995,
+   521597320
+  ],
+  "label": "4",
+  "pose": "Grindana:PosePack_202104052035459509_set_4",
+  "dur": 16.467,
+  "ticks": 494,
+  "bones": 175,
+  "hash": "dc3ee3462e93ee601d580368d20ab40a749266e7d27ed68ae15c60a62810ab02",
+  "id": "a2_dialog_zwei_04",
+  "clip": "a2_dialog_zwei_04",
+  "name": "Dialog für zwei 4",
+  "category": "gespraech",
+  "command": "Zeig Dialog für zwei 4",
+  "alternatives": [
+   "Dialog für zwei 4"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation Pack sitting conversation.package",
+  "low": "0x17efcb11",
+  "key": [
+   0,
+   256261757,
+   401591057
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202210052156398535_set_2",
+  "dur": 20.7,
+  "ticks": 621,
+  "bones": 82,
+  "hash": "d676b4e4a7424eb206af3d8a7a6b238d8491b15dadbcaa295ad4c646ca879884",
+  "id": "a2sit_sitzdialog_01",
+  "clip": "a2sit_sitzdialog_01",
+  "name": "Sitzdialog 1",
+  "category": "gespraech",
+  "command": "Zeig Sitzdialog 1",
+  "alternatives": [
+   "Sitzdialog 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation Pack sitting conversation.package",
+  "low": "0x17efcb10",
+  "key": [
+   0,
+   256261757,
+   401591056
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202210052156398535_set_3",
+  "dur": 20.7,
+  "ticks": 621,
+  "bones": 82,
+  "hash": "fb7f1bef413dac0915e0fec8ba9ba87cdb111b6ece168991197eeab2e2621ba4",
+  "id": "a2sit_sitzdialog_02",
+  "clip": "a2sit_sitzdialog_02",
+  "name": "Sitzdialog 2",
+  "category": "gespraech",
+  "command": "Zeig Sitzdialog 2",
+  "alternatives": [
+   "Sitzdialog 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation Pack sitting conversation.package",
+  "low": "0x17efcb16",
+  "key": [
+   0,
+   256261757,
+   401591062
+  ],
+  "label": "5",
+  "pose": "Grindana:PosePack_202210052156398535_set_5",
+  "dur": 23.367,
+  "ticks": 701,
+  "bones": 82,
+  "hash": "fa7522fa79b9e23c3c7375d8d03bd433a11c5a6b301b35c2e80b00135fd0e669",
+  "id": "a2sit_sitzdialog_03",
+  "clip": "a2sit_sitzdialog_03",
+  "name": "Sitzdialog 3",
+  "category": "gespraech",
+  "command": "Zeig Sitzdialog 3",
+  "alternatives": [
+   "Sitzdialog 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation Pack sitting conversation.package",
+  "low": "0x17efcb15",
+  "key": [
+   0,
+   256261757,
+   401591061
+  ],
+  "label": "6",
+  "pose": "Grindana:PosePack_202210052156398535_set_6",
+  "dur": 23.367,
+  "ticks": 701,
+  "bones": 82,
+  "hash": "c1b863c4c724c36d937a41c77d9518ddab10b9f3f44948bb9ba3b74e8cb4377f",
+  "id": "a2sit_sitzdialog_04",
+  "clip": "a2sit_sitzdialog_04",
+  "name": "Sitzdialog 4",
+  "category": "gespraech",
+  "command": "Zeig Sitzdialog 4",
+  "alternatives": [
+   "Sitzdialog 4"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animated conversation pack on the couch.package",
+  "low": "0xa730f521",
+  "key": [
+   0,
+   4108629633,
+   2805003553
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202104202353008859_set_1",
+  "dur": 8.533,
+  "ticks": 256,
+  "bones": 175,
+  "hash": "455d9bbf7ca042553cd122c10b44787c66ec03cb5d3ef968b5c80f436ab3811b",
+  "id": "a2sit_sofagespraech_01",
+  "clip": "a2sit_sofagespraech_01",
+  "name": "Sofagespräch 1",
+  "category": "gespraech",
+  "command": "Zeig Sofagespräch 1",
+  "alternatives": [
+   "Sofagespräch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animated conversation pack on the couch.package",
+  "low": "0xa730f522",
+  "key": [
+   0,
+   4108629633,
+   2805003554
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202104202353008859_set_2",
+  "dur": 8.533,
+  "ticks": 256,
+  "bones": 164,
+  "hash": "d2db34d29f18c87226bdf5aa1a7f40d0ec0f236c0e3eba0dd6c2bf3d4faca1ae",
+  "id": "a2sit_sofagespraech_02",
+  "clip": "a2sit_sofagespraech_02",
+  "name": "Sofagespräch 2",
+  "category": "gespraech",
+  "command": "Zeig Sofagespräch 2",
+  "alternatives": [
+   "Sofagespräch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animated conversation pack on the couch.package",
+  "low": "0xa730f523",
+  "key": [
+   0,
+   4108629633,
+   2805003555
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202104202353008859_set_3",
+  "dur": 8.533,
+  "ticks": 256,
+  "bones": 175,
+  "hash": "6d8d0d07174dc051adb5b651a6595b332e52da1c3547043298f4eb78a282b6f2",
+  "id": "a2sit_sofagespraech_03",
+  "clip": "a2sit_sofagespraech_03",
+  "name": "Sofagespräch 3",
+  "category": "gespraech",
+  "command": "Zeig Sofagespräch 3",
+  "alternatives": [
+   "Sofagespräch 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animated conversation pack on the couch.package",
+  "low": "0xa730f524",
+  "key": [
+   0,
+   4108629633,
+   2805003556
+  ],
+  "label": "4",
+  "pose": "Grindana:PosePack_202104202353008859_set_4",
+  "dur": 8.533,
+  "ticks": 256,
+  "bones": 164,
+  "hash": "e9bb2226ea02cb23ad8fdc2a0754cec913a0303e8902eb03823902e6d4b91cc1",
+  "id": "a2sit_sofagespraech_04",
+  "clip": "a2sit_sofagespraech_04",
+  "name": "Sofagespräch 4",
+  "category": "gespraech",
+  "command": "Zeig Sofagespräch 4",
+  "alternatives": [
+   "Sofagespräch 4"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_animated pac on the couch.package",
+  "low": "0x34243577",
+  "key": [
+   0,
+   536406854,
+   874788215
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202103071700281389_set_1",
+  "dur": 7.433,
+  "ticks": 223,
+  "bones": 175,
+  "hash": "c10ec722270335439f0b5d39b0a268493684997c1c774e9e295680d10ab8cf7c",
+  "id": "a2sit_sofaplausch_01",
+  "clip": "a2sit_sofaplausch_01",
+  "name": "Sofaplausch 1",
+  "category": "gespraech",
+  "command": "Zeig Sofaplausch 1",
+  "alternatives": [
+   "Sofaplausch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_animated pac on the couch.package",
+  "low": "0x34243575",
+  "key": [
+   0,
+   536406854,
+   874788213
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202103071700281389_set_3",
+  "dur": 6.933,
+  "ticks": 208,
+  "bones": 175,
+  "hash": "bb7001ae854ba6fb33bc6b698e0e1bc35573bcf138c1b60743d0dc6eacfa7edb",
+  "id": "a2sit_sofaplausch_02",
+  "clip": "a2sit_sofaplausch_02",
+  "name": "Sofaplausch 2",
+  "category": "gespraech",
+  "command": "Zeig Sofaplausch 2",
+  "alternatives": [
+   "Sofaplausch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_animated pac on the couch.package",
+  "low": "0x34243573",
+  "key": [
+   0,
+   536406854,
+   874788211
+  ],
+  "label": "5",
+  "pose": "Grindana:PosePack_202103071700281389_set_5",
+  "dur": 6.933,
+  "ticks": 208,
+  "bones": 175,
+  "hash": "0a4a7ffe9d8782cd71a7a7fe3187befe1fcbffdd69f26d48be31cdf374cca3f3",
+  "id": "a2sit_sofaplausch_03",
+  "clip": "a2sit_sofaplausch_03",
+  "name": "Sofaplausch 3",
+  "category": "gespraech",
+  "command": "Zeig Sofaplausch 3",
+  "alternatives": [
+   "Sofaplausch 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_animated pac on the couch.package",
+  "low": "0x34243571",
+  "key": [
+   0,
+   536406854,
+   874788209
+  ],
+  "label": "7",
+  "pose": "Grindana:PosePack_202103071700281389_set_7",
+  "dur": 7.5,
+  "ticks": 225,
+  "bones": 175,
+  "hash": "fd2cc327a5f676a0f3b2b24bcea399b9d18efbb357c7bd431cc03d67cb1e45bc",
+  "id": "a2sit_sofaplausch_04",
+  "clip": "a2sit_sofaplausch_04",
+  "name": "Sofaplausch 4",
+  "category": "gespraech",
+  "command": "Zeig Sofaplausch 4",
+  "alternatives": [
+   "Sofaplausch 4"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "SimsBerrry Couple Sofa talk.package",
+  "low": "0x7d2248b8",
+  "key": [
+   0,
+   4136841331,
+   2099398840
+  ],
+  "label": "1",
+  "pose": "SimsBerrry:PosePack_202207111500173892_set_1",
+  "dur": 43.367,
+  "ticks": 1301,
+  "bones": 175,
+  "hash": "65e691c58bd90fea3af834f2edd02536e06b15e5cb77b88dd073ced0a0b24bd7",
+  "id": "a2sit_sofaunterhaltung_01",
+  "clip": "a2sit_sofaunterhaltung_01",
+  "name": "Sofaunterhaltung 1",
+  "category": "gespraech",
+  "command": "Zeig Sofaunterhaltung 1",
+  "alternatives": [
+   "Sofaunterhaltung 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "SimsBerrry Couple Sofa talk.package",
+  "low": "0x7d2248bb",
+  "key": [
+   0,
+   4136841331,
+   2099398843
+  ],
+  "label": "2",
+  "pose": "SimsBerrry:PosePack_202207111500173892_set_2",
+  "dur": 43.367,
+  "ticks": 1301,
+  "bones": 175,
+  "hash": "44bee916c9d53f8236b35e9e76fa79305fc587a997c60e4725dfae2594553bfd",
+  "id": "a2sit_sofaunterhaltung_02",
+  "clip": "a2sit_sofaunterhaltung_02",
+  "name": "Sofaunterhaltung 2",
+  "category": "gespraech",
+  "command": "Zeig Sofaunterhaltung 2",
+  "alternatives": [
+   "Sofaunterhaltung 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_Animation package on the bed.package",
+  "low": "0xc0f6218f",
+  "key": [
+   0,
+   535928503,
+   3237355919
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202005311707592642_set_1",
+  "dur": 6.733,
+  "ticks": 202,
+  "bones": 175,
+  "hash": "f5768a974cc51ea0fff8b9acd50266c06e4735e0ff5140cd9ae837d415e7e243",
+  "id": "a2lie_bettgespraech_01",
+  "clip": "a2lie_bettgespraech_01",
+  "name": "Bettgespräch 1",
+  "category": "gespraech",
+  "command": "Zeig Bettgespräch 1",
+  "alternatives": [
+   "Bettgespräch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_Animation package on the bed.package",
+  "low": "0xc0f6218c",
+  "key": [
+   0,
+   535928503,
+   3237355916
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202005311707592642_set_2",
+  "dur": 6.733,
+  "ticks": 202,
+  "bones": 175,
+  "hash": "b9e17bd1489310aed3ae2725e6a77ac5abbc49be6cc05a896fb9583629c820fb",
+  "id": "a2lie_bettgespraech_02",
+  "clip": "a2lie_bettgespraech_02",
+  "name": "Bettgespräch 2",
+  "category": "gespraech",
+  "command": "Zeig Bettgespräch 2",
+  "alternatives": [
+   "Bettgespräch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_Animation package on the bed.package",
+  "low": "0xc0f62188",
+  "key": [
+   0,
+   535928503,
+   3237355912
+  ],
+  "label": "6",
+  "pose": "Grindana:PosePack_202005311707592642_set_6",
+  "dur": 6.767,
+  "ticks": 203,
+  "bones": 164,
+  "hash": "2077786ac3f91407119fa338d1de97b9996e31e2f7a609793d54d537e53f99cf",
+  "id": "a2lie_bettgespraech_03",
+  "clip": "a2lie_bettgespraech_03",
+  "name": "Bettgespräch 3",
+  "category": "gespraech",
+  "command": "Zeig Bettgespräch 3",
+  "alternatives": [
+   "Bettgespräch 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_Animation package on the bed.package",
+  "low": "0xc0f62189",
+  "key": [
+   0,
+   535928503,
+   3237355913
+  ],
+  "label": "7",
+  "pose": "Grindana:PosePack_202005311707592642_set_7",
+  "dur": 6.767,
+  "ticks": 203,
+  "bones": 164,
+  "hash": "ff09071aa8bc9750bedea1533a1de186dc8c5834224f52e16ec14a1c71d23127",
+  "id": "a2lie_bettgespraech_04",
+  "clip": "a2lie_bettgespraech_04",
+  "name": "Bettgespräch 4",
+  "category": "gespraech",
+  "command": "Zeig Bettgespräch 4",
+  "alternatives": [
+   "Bettgespräch 4"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Edward_Ferso_Mocap_Animations_Pack_1.package",
+  "low": "0xa9de7799",
+  "key": [
+   0,
+   3636744523,
+   2849929113
+  ],
+  "label": "1",
+  "pose": "Edward:PosePack_202201030343081521_set_1",
+  "dur": 2.833,
+  "ticks": 85,
+  "bones": 106,
+  "hash": "b26b1b105e4d29b6de22dec058321acbad4d2a05833ab540c49a82f6e88dd3d8",
+  "id": "a2_bewegung_01",
+  "clip": "a2_bewegung_01",
+  "name": "Laufen",
+  "category": "unterwegs",
+  "command": "Zeig Laufen",
+  "alternatives": [
+   "Laufen"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Edward_Ferso_Mocap_Animations_Pack_1.package",
+  "low": "0xa9de779a",
+  "key": [
+   0,
+   3636744523,
+   2849929114
+  ],
+  "label": "2",
+  "pose": "Edward:PosePack_202201030343081521_set_2",
+  "dur": 4.967,
+  "ticks": 149,
+  "bones": 102,
+  "hash": "86b096edafbf69130ef6eced6d73a17ec9362f8efe278f40a4a03280e7e82b33",
+  "id": "a2_bewegung_02",
+  "clip": "a2_bewegung_02",
+  "name": "Gehen",
+  "category": "unterwegs",
+  "command": "Zeig Gehen",
+  "alternatives": [
+   "Gehen"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Edward_Ferso_Mocap_Animations_Pack_1.package",
+  "low": "0xa9de779b",
+  "key": [
+   0,
+   3636744523,
+   2849929115
+  ],
+  "label": "3",
+  "pose": "Edward:PosePack_202201030343081521_set_3",
+  "dur": 4.967,
+  "ticks": 149,
+  "bones": 102,
+  "hash": "ac4388a0171267d57820586bdf3f317aaa881cbf6943374dc094777203cd39a7",
+  "id": "a2_bewegung_03",
+  "clip": "a2_bewegung_03",
+  "name": "Schnell gehen",
+  "category": "unterwegs",
+  "command": "Zeig Schnell gehen",
+  "alternatives": [
+   "Schnell gehen"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Edward_Ferso_Mocap_Animations_Pack_1.package",
+  "low": "0xa9de779c",
+  "key": [
+   0,
+   3636744523,
+   2849929116
+  ],
+  "label": "4",
+  "pose": "Edward:PosePack_202201030343081521_set_4",
+  "dur": 4.033,
+  "ticks": 121,
+  "bones": 102,
+  "hash": "49ca1277a1c2b531638c2f0be2af16db444f6f6ec2ddbc1b7d057f104ec0a00f",
+  "id": "a2_bewegung_04",
+  "clip": "a2_bewegung_04",
+  "name": "Gehen mit Rundblick",
+  "category": "unterwegs",
+  "command": "Zeig Gehen mit Rundblick",
+  "alternatives": [
+   "Gehen mit Rundblick"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack Walking_ 10 animations.package",
+  "low": "0xeeb8aeea",
+  "key": [
+   0,
+   2027363987,
+   4005080810
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202211071812523143_set_1",
+  "dur": 5.7,
+  "ticks": 171,
+  "bones": 82,
+  "hash": "acddb034ecc7416821130cef7599a4e018cbeacf8a96068c4ef05e2d504a29dd",
+  "id": "a2_gehvariante_01",
+  "clip": "a2_gehvariante_01",
+  "name": "Gehvariante 1",
+  "category": "unterwegs",
+  "command": "Zeig Gehvariante 1",
+  "alternatives": [
+   "Gehvariante 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack Walking_ 10 animations.package",
+  "low": "0xeeb8aee8",
+  "key": [
+   0,
+   2027363987,
+   4005080808
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202211071812523143_set_3",
+  "dur": 5.867,
+  "ticks": 176,
+  "bones": 82,
+  "hash": "2fef31eb60fc8606b58ff96b8e4b6f6786eb02519f8f3b29a8647673f3fb9b8b",
+  "id": "a2_gehvariante_02",
+  "clip": "a2_gehvariante_02",
+  "name": "Gehvariante 2",
+  "category": "unterwegs",
+  "command": "Zeig Gehvariante 2",
+  "alternatives": [
+   "Gehvariante 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack Walking_ 10 animations.package",
+  "low": "0xeeb8aeed",
+  "key": [
+   0,
+   2027363987,
+   4005080813
+  ],
+  "label": "6",
+  "pose": "Grindana:PosePack_202211071812523143_set_6",
+  "dur": 9.033,
+  "ticks": 271,
+  "bones": 82,
+  "hash": "19d27776c7ae7ee5b1c75b900947cfd09072542b689f3752b603ddc676f8274a",
+  "id": "a2_gehvariante_03",
+  "clip": "a2_gehvariante_03",
+  "name": "Gehvariante 3",
+  "category": "unterwegs",
+  "command": "Zeig Gehvariante 3",
+  "alternatives": [
+   "Gehvariante 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack_Walking.package",
+  "low": "0xf5fa2702",
+  "key": [
+   0,
+   692376479,
+   4126811906
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202209142233132788_set_1",
+  "dur": 4.2,
+  "ticks": 126,
+  "bones": 164,
+  "hash": "f00bd172b7dee4ca4bfa28bd8f8d3143c01b42cc34471f2a2c0a53ba56eb4592",
+  "id": "a2_spaziergang_01",
+  "clip": "a2_spaziergang_01",
+  "name": "Spaziergang 1",
+  "category": "unterwegs",
+  "command": "Zeig Spaziergang 1",
+  "alternatives": [
+   "Spaziergang 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack_Walking.package",
+  "low": "0xf5fa2701",
+  "key": [
+   0,
+   692376479,
+   4126811905
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202209142233132788_set_2",
+  "dur": 5.7,
+  "ticks": 171,
+  "bones": 164,
+  "hash": "8f0924ecae4eea87543e317111eea4a5c4ac1b963af54fb00bbd97df9af14a97",
+  "id": "a2_spaziergang_02",
+  "clip": "a2_spaziergang_02",
+  "name": "Spaziergang 2",
+  "category": "unterwegs",
+  "command": "Zeig Spaziergang 2",
+  "alternatives": [
+   "Spaziergang 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack_Walking.package",
+  "low": "0xf5fa2700",
+  "key": [
+   0,
+   692376479,
+   4126811904
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202209142233132788_set_3",
+  "dur": 3.567,
+  "ticks": 107,
+  "bones": 164,
+  "hash": "16f9d59f61c228482231467153a9e1eb05ef9af3c99c3a02dc0af40800214c95",
+  "id": "a2_spaziergang_03",
+  "clip": "a2_spaziergang_03",
+  "name": "Spaziergang 3",
+  "category": "unterwegs",
+  "command": "Zeig Spaziergang 3",
+  "alternatives": [
+   "Spaziergang 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animation pack walk.package",
+  "low": "0xae2eabbd",
+  "key": [
+   0,
+   2721895297,
+   2922294205
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202103262014172690_set_1",
+  "dur": 6.833,
+  "ticks": 205,
+  "bones": 175,
+  "hash": "7a16c4a996bded3f4ef1fe2465ed89583f145a6b65d2eb39b82c5fdd752e0721",
+  "id": "a2_gehgespraech_01",
+  "clip": "a2_gehgespraech_01",
+  "name": "Gehgespräch 1",
+  "category": "unterwegs",
+  "command": "Zeig Gehgespräch 1",
+  "alternatives": [
+   "Gehgespräch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animation pack walk.package",
+  "low": "0xae2eabbe",
+  "key": [
+   0,
+   2721895297,
+   2922294206
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202103262014172690_set_2",
+  "dur": 8.433,
+  "ticks": 253,
+  "bones": 175,
+  "hash": "57dba28db7e82218a37221c9c47a33b2f32d7b787a96850ea50d6e8b14414116",
+  "id": "a2_gehgespraech_02",
+  "clip": "a2_gehgespraech_02",
+  "name": "Gehgespräch 2",
+  "category": "unterwegs",
+  "command": "Zeig Gehgespräch 2",
+  "alternatives": [
+   "Gehgespräch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animation pack walk.package",
+  "low": "0xae2eabbf",
+  "key": [
+   0,
+   2721895297,
+   2922294207
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202103262014172690_set_3",
+  "dur": 8.433,
+  "ticks": 253,
+  "bones": 175,
+  "hash": "a8240fe5160e666e4d0b518eb97abde5ca5c24449fa3db701759b7408af65708",
+  "id": "a2_gehgespraech_03",
+  "clip": "a2_gehgespraech_03",
+  "name": "Gehgespräch 3",
+  "category": "unterwegs",
+  "command": "Zeig Gehgespräch 3",
+  "alternatives": [
+   "Gehgespräch 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Walk Animations Collection.package",
+  "low": "0x7ef65e0e",
+  "key": [
+   0,
+   2789886746,
+   2130075150
+  ],
+  "label": "1",
+  "pose": "Nadeno4ic:PosePack_202102171521058142_set_1",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 111,
+  "hash": "6c80922144d64ff85ea83463bca4afc61a7da13445f5d2915ea17f5697f3a456",
+  "id": "a2_gehstil_01",
+  "clip": "a2_gehstil_01",
+  "name": "Gehstil 1",
+  "category": "unterwegs",
+  "command": "Zeig Gehstil 1",
+  "alternatives": [
+   "Gehstil 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Walk Animations Collection.package",
+  "low": "0x7ef65e0d",
+  "key": [
+   0,
+   2789886746,
+   2130075149
+  ],
+  "label": "2",
+  "pose": "Nadeno4ic:PosePack_202102171521058142_set_2",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 111,
+  "hash": "711de159d8823ee3ccf8f31bcfaf0b6788dc63ec8664228112d55ac58363b2ad",
+  "id": "a2_gehstil_02",
+  "clip": "a2_gehstil_02",
+  "name": "Gehstil 2",
+  "category": "unterwegs",
+  "command": "Zeig Gehstil 2",
+  "alternatives": [
+   "Gehstil 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Walk Animations Collection.package",
+  "low": "0x7ef65e0c",
+  "key": [
+   0,
+   2789886746,
+   2130075148
+  ],
+  "label": "3",
+  "pose": "Nadeno4ic:PosePack_202102171521058142_set_3",
+  "dur": 6.033,
+  "ticks": 181,
+  "bones": 111,
+  "hash": "017e9f17af4b41e4455e46f76e8c18be95f8dc7b7a71dc7dcda33e094c5ec7a9",
+  "id": "a2_gehstil_03",
+  "clip": "a2_gehstil_03",
+  "name": "Gehstil 3",
+  "category": "unterwegs",
+  "command": "Zeig Gehstil 3",
+  "alternatives": [
+   "Gehstil 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_AnimationPack_gait with turns.package",
+  "low": "0x2ff611ab",
+  "key": [
+   0,
+   4101419494,
+   804655531
+  ],
+  "label": "1",
+  "pose": "Gvini:PosePack_202102141644269041_set_1",
+  "dur": 6.533,
+  "ticks": 196,
+  "bones": 175,
+  "hash": "b53b944ec7966bb658b86e3915291e218c3021c6bdc822faa4129f070eda9dfe",
+  "id": "a2_gehdrehung_01",
+  "clip": "a2_gehdrehung_01",
+  "name": "Gehdrehung 1",
+  "category": "unterwegs",
+  "command": "Zeig Gehdrehung 1",
+  "alternatives": [
+   "Gehdrehung 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_AnimationPack_gait with turns.package",
+  "low": "0x2ff611a8",
+  "key": [
+   0,
+   4101419494,
+   804655528
+  ],
+  "label": "2",
+  "pose": "Gvini:PosePack_202102141644269041_set_2",
+  "dur": 6.533,
+  "ticks": 196,
+  "bones": 175,
+  "hash": "6ca4ea565e2b7e0ad34ab2960aa8528c68b698261c75b19d782fcf6c9d50ec0c",
+  "id": "a2_gehdrehung_02",
+  "clip": "a2_gehdrehung_02",
+  "name": "Gehdrehung 2",
+  "category": "unterwegs",
+  "command": "Zeig Gehdrehung 2",
+  "alternatives": [
+   "Gehdrehung 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_AnimationPack_gait with turns.package",
+  "low": "0x2ff611a9",
+  "key": [
+   0,
+   4101419494,
+   804655529
+  ],
+  "label": "3",
+  "pose": "Gvini:PosePack_202102141644269041_set_3",
+  "dur": 5.433,
+  "ticks": 163,
+  "bones": 175,
+  "hash": "fa71964bfa2d72963267744a748fce3f17a477f3109ff2d39a32ebe814888fe1",
+  "id": "a2_gehdrehung_03",
+  "clip": "a2_gehdrehung_03",
+  "name": "Gehdrehung 3",
+  "category": "unterwegs",
+  "command": "Zeig Gehdrehung 3",
+  "alternatives": [
+   "Gehdrehung 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindan_Animation pack walk together.package",
+  "low": "0xd8fabf3c",
+  "key": [
+   0,
+   2472612585,
+   3640311612
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202102201909030808_set_1",
+  "dur": 8.4,
+  "ticks": 252,
+  "bones": 175,
+  "hash": "0a34a0ecf5d8772257151783cde3762ab2a08fc424ae01b4f6796a7533a6adc8",
+  "id": "a2_gemeinsam_gehen_01",
+  "clip": "a2_gemeinsam_gehen_01",
+  "name": "Gemeinsam gehen 1",
+  "category": "unterwegs",
+  "command": "Zeig Gemeinsam gehen 1",
+  "alternatives": [
+   "Gemeinsam gehen 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindan_Animation pack walk together.package",
+  "low": "0xd8fabf3f",
+  "key": [
+   0,
+   2472612585,
+   3640311615
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202102201909030808_set_2",
+  "dur": 8.4,
+  "ticks": 252,
+  "bones": 175,
+  "hash": "5d8149233c673b73752e2aff8511be17969f5fd08946f2a849f6c1b4c885b1fc",
+  "id": "a2_gemeinsam_gehen_02",
+  "clip": "a2_gemeinsam_gehen_02",
+  "name": "Gemeinsam gehen 2",
+  "category": "unterwegs",
+  "command": "Zeig Gemeinsam gehen 2",
+  "alternatives": [
+   "Gemeinsam gehen 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindan_Animation pack walk together.package",
+  "low": "0xd8fabf3e",
+  "key": [
+   0,
+   2472612585,
+   3640311614
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202102201909030808_set_3",
+  "dur": 8.4,
+  "ticks": 252,
+  "bones": 175,
+  "hash": "f6d33aa1bc1ffd4b915b24b661903ab04192432f1624428de3e21af44c362e48",
+  "id": "a2_gemeinsam_gehen_03",
+  "clip": "a2_gemeinsam_gehen_03",
+  "name": "Gemeinsam gehen 3",
+  "category": "unterwegs",
+  "command": "Zeig Gemeinsam gehen 3",
+  "alternatives": [
+   "Gemeinsam gehen 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_running animation.package",
+  "low": "0xe9f977fc",
+  "key": [
+   0,
+   771566477,
+   3925440508
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202103101522234780_set_1",
+  "dur": 4.9,
+  "ticks": 147,
+  "bones": 175,
+  "hash": "b0b190c65d1b0fed6dcccab00b3cb4c691f12e85599c522a32d154b3bfea2cb5",
+  "id": "a2_laufstil_01",
+  "clip": "a2_laufstil_01",
+  "name": "Laufstil 1",
+  "category": "fitness",
+  "command": "Zeig Laufstil 1",
+  "alternatives": [
+   "Laufstil 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_running animation.package",
+  "low": "0xe9f977ff",
+  "key": [
+   0,
+   771566477,
+   3925440511
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202103101522234780_set_2",
+  "dur": 4.2,
+  "ticks": 126,
+  "bones": 175,
+  "hash": "5dbc6c4668461bebbbb6d85d33bf6bc2b713ee83f42c4687142aa0ddc301d8a9",
+  "id": "a2_laufstil_02",
+  "clip": "a2_laufstil_02",
+  "name": "Laufstil 2",
+  "category": "fitness",
+  "command": "Zeig Laufstil 2",
+  "alternatives": [
+   "Laufstil 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindana_running animation.package",
+  "low": "0xe9f977fe",
+  "key": [
+   0,
+   771566477,
+   3925440510
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202103101522234780_set_3",
+  "dur": 4.1,
+  "ticks": 123,
+  "bones": 175,
+  "hash": "240449290dd4c244b7411e258c210b515eb59cdcba600df3e7df5e0365c2e252",
+  "id": "a2_laufstil_03",
+  "clip": "a2_laufstil_03",
+  "name": "Laufstil 3",
+  "category": "fitness",
+  "command": "Zeig Laufstil 3",
+  "alternatives": [
+   "Laufstil 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #47.package",
+  "low": "0x18f16b24",
+  "key": [
+   0,
+   558574055,
+   418474788
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202210211456442344_set_1",
+  "dur": 21.367,
+  "ticks": 641,
+  "bones": 82,
+  "hash": "3f128c3c7b7158599ad71b6e3bb68cd06be36506a2ab8e72ca8ffb58eea19180",
+  "id": "a2_laufstrecke_01",
+  "clip": "a2_laufstrecke_01",
+  "name": "Laufstrecke 1",
+  "category": "unterwegs",
+  "command": "Zeig Laufstrecke 1",
+  "alternatives": [
+   "Laufstrecke 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #47.package",
+  "low": "0x18f16b27",
+  "key": [
+   0,
+   558574055,
+   418474791
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202210211456442344_set_2",
+  "dur": 14.367,
+  "ticks": 431,
+  "bones": 82,
+  "hash": "b23d888a818daa3694c89d04e797f5869ae6aed58442fa7db4fbba396d246483",
+  "id": "a2_laufstrecke_02",
+  "clip": "a2_laufstrecke_02",
+  "name": "Laufstrecke 2",
+  "category": "unterwegs",
+  "command": "Zeig Laufstrecke 2",
+  "alternatives": [
+   "Laufstrecke 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack for a physical education lesson.package",
+  "low": "0x51033fdd",
+  "key": [
+   0,
+   939844946,
+   1359167453
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202204212311047164_set_1",
+  "dur": 10.433,
+  "ticks": 313,
+  "bones": 175,
+  "hash": "ecc7282b719b4d1e53939163161bcdc96b5b8cc686ba836ae10e639c3238a5f5",
+  "id": "a2_sportstunde_01",
+  "clip": "a2_sportstunde_01",
+  "name": "Sportstunde 1",
+  "category": "fitness",
+  "command": "Zeig Sportstunde 1",
+  "alternatives": [
+   "Sportstunde 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack for a physical education lesson.package",
+  "low": "0x51033fde",
+  "key": [
+   0,
+   939844946,
+   1359167454
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202204212311047164_set_2",
+  "dur": 11.267,
+  "ticks": 338,
+  "bones": 175,
+  "hash": "f13d42562eafcefe66e4c74e1ed1baa966e5f345681f3a84a672f6f4af73da69",
+  "id": "a2_sportstunde_02",
+  "clip": "a2_sportstunde_02",
+  "name": "Sportstunde 2",
+  "category": "fitness",
+  "command": "Zeig Sportstunde 2",
+  "alternatives": [
+   "Sportstunde 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Steven_Studios_Action_Jumps.package",
+  "low": "0x235fc668",
+  "key": [
+   0,
+   1858992497,
+   593479272
+  ],
+  "label": "1",
+  "pose": "Steven Studios:PosePack_202103261621553882_set_1",
+  "dur": 5.567,
+  "ticks": 167,
+  "bones": 82,
+  "hash": "cf0e35fe21983f9809305c0570c0b346820c93d6ae6c487e4a30e1e04f8516f3",
+  "id": "a2_actionsprung_01",
+  "clip": "a2_actionsprung_01",
+  "name": "Actionsprung 1",
+  "category": "fitness",
+  "command": "Zeig Actionsprung 1",
+  "alternatives": [
+   "Actionsprung 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Steven_Studios_Action_Jumps.package",
+  "low": "0x235fc66b",
+  "key": [
+   0,
+   1858992497,
+   593479275
+  ],
+  "label": "2",
+  "pose": "Steven Studios:PosePack_202103261621553882_set_2",
+  "dur": 9.2,
+  "ticks": 276,
+  "bones": 82,
+  "hash": "673853066d988fc7ebad2f2e9e46bdb5379f044ee0bee86b5619eef0c8b4633f",
+  "id": "a2_actionsprung_02",
+  "clip": "a2_actionsprung_02",
+  "name": "Actionsprung 2",
+  "category": "fitness",
+  "command": "Zeig Actionsprung 2",
+  "alternatives": [
+   "Actionsprung 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_dancing 3 animations.package",
+  "low": "0x491131de",
+  "key": [
+   0,
+   4031077088,
+   1225863646
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202211121543491621_set_1",
+  "dur": 20.7,
+  "ticks": 621,
+  "bones": 82,
+  "hash": "2ac9a67580d2e7281200f5a1b81cde7907515df62ff771d7b696853e9aaec057",
+  "id": "a2_tanzimprovisation_01",
+  "clip": "a2_tanzimprovisation_01",
+  "name": "Tanzimprovisation 1",
+  "category": "tanz",
+  "command": "Zeig Tanzimprovisation 1",
+  "alternatives": [
+   "Tanzimprovisation 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_dancing 3 animations.package",
+  "low": "0x491131dd",
+  "key": [
+   0,
+   4031077088,
+   1225863645
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202211121543491621_set_2",
+  "dur": 20.0,
+  "ticks": 600,
+  "bones": 82,
+  "hash": "277c1c7b3d44e05f3af38d5ed0b4ce00f4d2cf4a7059c31182ea6ce0ae57d311",
+  "id": "a2_tanzimprovisation_02",
+  "clip": "a2_tanzimprovisation_02",
+  "name": "Tanzimprovisation 2",
+  "category": "tanz",
+  "command": "Zeig Tanzimprovisation 2",
+  "alternatives": [
+   "Tanzimprovisation 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_animated pack talking on the phone.package",
+  "low": "0x7c40c750",
+  "key": [
+   0,
+   1610233212,
+   2084620112
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202210181607002366_set_1",
+  "dur": 17.367,
+  "ticks": 521,
+  "bones": 84,
+  "hash": "4575da24c8875829ffe4f083477bbcc5ec5e1cb9e5f6d4f51cd816bb4d69b415",
+  "id": "a2_telefonat_01",
+  "clip": "a2_telefonat_01",
+  "name": "Telefonat 1",
+  "category": "telefon",
+  "command": "Zeig Telefonat 1",
+  "alternatives": [
+   "Telefonat 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_animated pack talking on the phone.package",
+  "low": "0x7c40c753",
+  "key": [
+   0,
+   1610233212,
+   2084620115
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202210181607002366_set_2",
+  "dur": 17.367,
+  "ticks": 521,
+  "bones": 84,
+  "hash": "7d24f63160d99d81cc0a991cca5996fb70aa5ca5c4805e0a3d5eabc203743c63",
+  "id": "a2_telefonat_02",
+  "clip": "a2_telefonat_02",
+  "name": "Telefonat 2",
+  "category": "telefon",
+  "command": "Zeig Telefonat 2",
+  "alternatives": [
+   "Telefonat 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_animated pack talking on the phone.package",
+  "low": "0x7c40c752",
+  "key": [
+   0,
+   1610233212,
+   2084620114
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202210181607002366_set_3",
+  "dur": 32.033,
+  "ticks": 961,
+  "bones": 82,
+  "hash": "42d974e4a49d0bf55dacc0ced160201179349fb3659fb171ac2c1ec6c0999543",
+  "id": "a2_telefonat_03",
+  "clip": "a2_telefonat_03",
+  "name": "Telefonat 3",
+  "category": "telefon",
+  "command": "Zeig Telefonat 3",
+  "alternatives": [
+   "Telefonat 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindan_Animation pack with a phone.package",
+  "low": "0xc4a41297",
+  "key": [
+   0,
+   514418568,
+   3299086999
+  ],
+  "label": "1",
+  "pose": "Gvini:PosePack_202102162210037808_set_1",
+  "dur": 6.833,
+  "ticks": 205,
+  "bones": 175,
+  "hash": "1aee2a64a1954c4b18b3cf06bb1df8793c96dfee8882182f1e9e1a19a3cdba9f",
+  "id": "a2_handynutzung_01",
+  "clip": "a2_handynutzung_01",
+  "name": "Handynutzung 1",
+  "category": "telefon",
+  "command": "Zeig Handynutzung 1",
+  "alternatives": [
+   "Handynutzung 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindan_Animation pack with a phone.package",
+  "low": "0xc4a41294",
+  "key": [
+   0,
+   514418568,
+   3299086996
+  ],
+  "label": "2",
+  "pose": "Gvini:PosePack_202102162210037808_set_2",
+  "dur": 8.467,
+  "ticks": 254,
+  "bones": 175,
+  "hash": "6db98cc8c807ea129e38b48cb5f1eae8385c19daae4298fc09ec29c4f10d97c6",
+  "id": "a2_handynutzung_02",
+  "clip": "a2_handynutzung_02",
+  "name": "Handynutzung 2",
+  "category": "telefon",
+  "command": "Zeig Handynutzung 2",
+  "alternatives": [
+   "Handynutzung 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindan_Animation pack with a phone.package",
+  "low": "0xc4a41295",
+  "key": [
+   0,
+   514418568,
+   3299086997
+  ],
+  "label": "3",
+  "pose": "Gvini:PosePack_202102162210037808_set_3",
+  "dur": 7.033,
+  "ticks": 211,
+  "bones": 175,
+  "hash": "e86f89267799bc8e852c74e487966b825c0240a068d819018cacc6ff73a462c9",
+  "id": "a2_handynutzung_03",
+  "clip": "a2_handynutzung_03",
+  "name": "Handynutzung 3",
+  "category": "telefon",
+  "command": "Zeig Handynutzung 3",
+  "alternatives": [
+   "Handynutzung 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animation Pack#9.package",
+  "low": "0xd57b62a4",
+  "key": [
+   0,
+   3876264895,
+   3581633188
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202108292359507129_set_1",
+  "dur": 10.5,
+  "ticks": 315,
+  "bones": 175,
+  "hash": "eadfa1df2647a31e3335d11f76c9461402531681b715e2c285aebcbfb64593d1",
+  "id": "a2_handy_gespraech_01",
+  "clip": "a2_handy_gespraech_01",
+  "name": "Handy und Gespräch 1",
+  "category": "telefon",
+  "command": "Zeig Handy und Gespräch 1",
+  "alternatives": [
+   "Handy und Gespräch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animation Pack#9.package",
+  "low": "0xd57b62a7",
+  "key": [
+   0,
+   3876264895,
+   3581633191
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202108292359507129_set_2",
+  "dur": 7.8,
+  "ticks": 234,
+  "bones": 175,
+  "hash": "245ba8e1f83ff901a107aa885f964af8e2de9d35c61baab89a8c600064d901bb",
+  "id": "a2_handy_gespraech_02",
+  "clip": "a2_handy_gespraech_02",
+  "name": "Handy und Gespräch 2",
+  "category": "telefon",
+  "command": "Zeig Handy und Gespräch 2",
+  "alternatives": [
+   "Handy und Gespräch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animation Pack#9.package",
+  "low": "0xd57b62a6",
+  "key": [
+   0,
+   3876264895,
+   3581633190
+  ],
+  "label": "3",
+  "pose": "Grindana:PosePack_202108292359507129_set_3",
+  "dur": 7.8,
+  "ticks": 234,
+  "bones": 175,
+  "hash": "67367b20726b3703b48403a9184b543d35226e684e6e319badc6638e24c20483",
+  "id": "a2_handy_gespraech_03",
+  "clip": "a2_handy_gespraech_03",
+  "name": "Handy und Gespräch 3",
+  "category": "telefon",
+  "command": "Zeig Handy und Gespräch 3",
+  "alternatives": [
+   "Handy und Gespräch 3"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #42.package",
+  "low": "0x64d08a03",
+  "key": [
+   0,
+   2353973876,
+   1691388419
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202208221558570889_set_1",
+  "dur": 14.433,
+  "ticks": 433,
+  "bones": 175,
+  "hash": "b74b1ec2493913a959a9a1dd01053cddda2873c7d11b8aec5ca5540d4c24f820",
+  "id": "a2_handygespraech_01",
+  "clip": "a2_handygespraech_01",
+  "name": "Handygespräch 1",
+  "category": "telefon",
+  "command": "Zeig Handygespräch 1",
+  "alternatives": [
+   "Handygespräch 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #42.package",
+  "low": "0x64d08a00",
+  "key": [
+   0,
+   2353973876,
+   1691388416
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202208221558570889_set_2",
+  "dur": 23.067,
+  "ticks": 692,
+  "bones": 175,
+  "hash": "1829b3c4677fabe2efe58314be516a89cdcc51f05bef981d7966074d4e3bc8b6",
+  "id": "a2_handygespraech_02",
+  "clip": "a2_handygespraech_02",
+  "name": "Handygespräch 2",
+  "category": "telefon",
+  "command": "Zeig Handygespräch 2",
+  "alternatives": [
+   "Handygespräch 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #30.package",
+  "low": "0x29db56fd",
+  "key": [
+   0,
+   3196271857,
+   702240509
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202205151859235792_set_1",
+  "dur": 19.2,
+  "ticks": 576,
+  "bones": 175,
+  "hash": "230a6c8907b78c8daf928e26af931fb4f0f78d1fe6df1fd800f934b132129ba7",
+  "id": "a2_handy_umsehen_01",
+  "clip": "a2_handy_umsehen_01",
+  "name": "Handy und Umsehen 1",
+  "category": "telefon",
+  "command": "Zeig Handy und Umsehen 1",
+  "alternatives": [
+   "Handy und Umsehen 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free/GD_Animation pack #30.package",
+  "low": "0x29db56fe",
+  "key": [
+   0,
+   3196271857,
+   702240510
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202205151859235792_set_2",
+  "dur": 11.433,
+  "ticks": 343,
+  "bones": 175,
+  "hash": "25f9e818953c661f8cf7b54db93606a10d66edf407169bc6c4a2aa36a764c8de",
+  "id": "a2_handy_umsehen_02",
+  "clip": "a2_handy_umsehen_02",
+  "name": "Handy und Umsehen 2",
+  "category": "telefon",
+  "command": "Zeig Handy und Umsehen 2",
+  "alternatives": [
+   "Handy und Umsehen 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "ARCHIVE:046_answers_calls_in_the_reception_area__DOWNLOAD_/GD_Animation pack answers calls in the reception area.package",
+  "low": "0x6da1b0eb",
+  "key": [
+   0,
+   788261060,
+   1839313131
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202109090044594481_set_1",
+  "dur": 33.667,
+  "ticks": 1010,
+  "bones": 175,
+  "hash": "3fd16a148b93b014d1f443a578c63fce7a6223af084be1d2964a32eab72b6f18",
+  "id": "a2_anruf_annehmen_01",
+  "clip": "a2_anruf_annehmen_01",
+  "name": "Anruf annehmen 1",
+  "category": "telefon",
+  "command": "Zeig Anruf annehmen 1",
+  "alternatives": [
+   "Anruf annehmen 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindan_Animation Pack walking with phone.package",
+  "low": "0x736696ed",
+  "key": [
+   0,
+   3779267885,
+   1936103149
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202103121953245660_set_1",
+  "dur": 10.833,
+  "ticks": 325,
+  "bones": 175,
+  "hash": "8ae83ccb66a21a7debb76ba4116d7d7345342d2a10b634223c91700fddbd4f3a",
+  "id": "a2_gehen_mit_handy_01",
+  "clip": "a2_gehen_mit_handy_01",
+  "name": "Gehen mit Handy 1",
+  "category": "telefon",
+  "command": "Zeig Gehen mit Handy 1",
+  "alternatives": [
+   "Gehen mit Handy 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindan_Animation Pack walking with phone.package",
+  "low": "0x736696ee",
+  "key": [
+   0,
+   3779267885,
+   1936103150
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202103121953245660_set_2",
+  "dur": 7.733,
+  "ticks": 232,
+  "bones": 175,
+  "hash": "bec76ed2d19efde7579eabaac6a4d1923a7a81cb79d1ce4ff3d9bc8fbce5a36d",
+  "id": "a2_gehen_mit_handy_02",
+  "clip": "a2_gehen_mit_handy_02",
+  "name": "Gehen mit Handy 2",
+  "category": "telefon",
+  "command": "Zeig Gehen mit Handy 2",
+  "alternatives": [
+   "Gehen mit Handy 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[DebugGod] wake up animation pack.package",
+  "low": "0xa680e944",
+  "key": [
+   0,
+   3418499811,
+   2793466180
+  ],
+  "label": "1",
+  "pose": "debuggod:PosePack_202609221617187545_set_1",
+  "dur": 4.033,
+  "ticks": 121,
+  "bones": 102,
+  "hash": "2ee1a4f6e78ef9d1ba14bd10cdf20aefea5c8b04b1a10641312f9e214cd92218",
+  "id": "a2lie_aufwachen_01",
+  "clip": "a2lie_aufwachen_01",
+  "name": "Schlafschleife",
+  "category": "alltag",
+  "command": "Zeig Schlafschleife",
+  "alternatives": [
+   "Schlafschleife"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[DebugGod] wake up animation pack.package",
+  "low": "0xa680e947",
+  "key": [
+   0,
+   3418499811,
+   2793466183
+  ],
+  "label": "2",
+  "pose": "debuggod:PosePack_202609221617187545_set_2",
+  "dur": 18.033,
+  "ticks": 541,
+  "bones": 102,
+  "hash": "00f5a4015766b52f7957fa1478a002646e2eedc29ffb7c63a0ffa75c96604773",
+  "id": "a2lie_aufwachen_02",
+  "clip": "a2lie_aufwachen_02",
+  "name": "Genervt aufwachen",
+  "category": "alltag",
+  "command": "Zeig Genervt aufwachen",
+  "alternatives": [
+   "Genervt aufwachen"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[DebugGod] wake up animation pack.package",
+  "low": "0xa680e946",
+  "key": [
+   0,
+   3418499811,
+   2793466182
+  ],
+  "label": "3",
+  "pose": "debuggod:PosePack_202609221617187545_set_3",
+  "dur": 5.367,
+  "ticks": 161,
+  "bones": 102,
+  "hash": "2a5b3c730a8d0c15bcab590e7afa878cc9e8107ec08a04f3db4941f1ec8ccf9d",
+  "id": "a2lie_aufwachen_03",
+  "clip": "a2lie_aufwachen_03",
+  "name": "Freie Schlafschleife",
+  "category": "alltag",
+  "command": "Zeig Freie Schlafschleife",
+  "alternatives": [
+   "Freie Schlafschleife"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[DebugGod] wake up animation pack.package",
+  "low": "0xa680e941",
+  "key": [
+   0,
+   3418499811,
+   2793466177
+  ],
+  "label": "4",
+  "pose": "debuggod:PosePack_202609221617187545_set_4",
+  "dur": 7.367,
+  "ticks": 221,
+  "bones": 102,
+  "hash": "db55f2347be4172e0a2d6041cb87a0e9db1acb986b518d1329e48f13bb8ebbca",
+  "id": "a2lie_aufwachen_04",
+  "clip": "a2lie_aufwachen_04",
+  "name": "Aufwachen",
+  "category": "alltag",
+  "command": "Zeig Aufwachen",
+  "alternatives": [
+   "Aufwachen"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[DebugGod] wake up animation pack.package",
+  "low": "0xa680e940",
+  "key": [
+   0,
+   3418499811,
+   2793466176
+  ],
+  "label": "5",
+  "pose": "debuggod:PosePack_202609221617187545_set_5",
+  "dur": 11.367,
+  "ticks": 341,
+  "bones": 102,
+  "hash": "45578721ab398779f5deb79094064204a5e4fde222eb76d14a107994b9c615e6",
+  "id": "a2lie_aufwachen_05",
+  "clip": "a2lie_aufwachen_05",
+  "name": "Von Katze geweckt",
+  "category": "alltag",
+  "command": "Zeig Von Katze geweckt",
+  "alternatives": [
+   "Von Katze geweckt"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "[DebugGod] wake up animation pack.package",
+  "low": "0xa680e943",
+  "key": [
+   0,
+   3418499811,
+   2793466179
+  ],
+  "label": "6",
+  "pose": "debuggod:PosePack_202609221617187545_set_6",
+  "dur": 11.367,
+  "ticks": 341,
+  "bones": 102,
+  "hash": "752d15c619dea656f4914661de356187ca8cf6b21f0e963a8bf88be8ead3ae62",
+  "id": "a2lie_aufwachen_06",
+  "clip": "a2lie_aufwachen_06",
+  "name": "Von Katze geweckt (Reden)",
+  "category": "alltag",
+  "command": "Zeig Von Katze geweckt (Reden)",
+  "alternatives": [
+   "Von Katze geweckt (Reden)"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Meraki_SeatedNap Override.package",
+  "low": "0x59980d5a",
+  "key": [
+   0,
+   2772915532,
+   1503137114
+  ],
+  "label": "1",
+  "pose": "Meraki:PosePack_202304231153094388_set_1",
+  "dur": 3.833,
+  "ticks": 115,
+  "bones": 97,
+  "hash": "8b173e19a27fd590c5a885761422765d555f9c405a8c290e12f70484241c1059",
+  "id": "a2sit_sitznickerchen_01",
+  "clip": "a2sit_sitznickerchen_01",
+  "name": "Sitzendes Nickerchen",
+  "category": "sitzen",
+  "command": "Zeig Sitzendes Nickerchen",
+  "alternatives": [
+   "Sitzendes Nickerchen"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/Grindan_Animation pack restless sleep.package",
+  "low": "0x1fe5e4e0",
+  "key": [
+   0,
+   912681056,
+   535160032
+  ],
+  "label": "1",
+  "pose": "Gvini:PosePack_202102191644262785_set_1",
+  "dur": 27.567,
+  "ticks": 827,
+  "bones": 175,
+  "hash": "5f63e1ee26e1694da123b36553cb998d0fe619f44445c3aa6cc8196ce1c7f4f8",
+  "id": "a2lie_unruhiger_schlaf_01",
+  "clip": "a2lie_unruhiger_schlaf_01",
+  "name": "Unruhiger Schlaf",
+  "category": "alltag",
+  "command": "Zeig Unruhiger Schlaf",
+  "alternatives": [
+   "Unruhiger Schlaf"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "ARCHIVE:006_Animation_pack__28/GD_Animations pack #28.package",
+  "low": "0xe3a2eb64",
+  "key": [
+   0,
+   823359774,
+   3819105124
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202204262355276872_set_1",
+  "dur": 32.8,
+  "ticks": 984,
+  "bones": 175,
+  "hash": "2b20d3beae5364a5d9b3aeb708d517bbaef7dc8b21c86ba297ada6ac809213d7",
+  "id": "a2lie_handy_im_bett_01",
+  "clip": "a2lie_handy_im_bett_01",
+  "name": "Handy im Bett 1",
+  "category": "alltag",
+  "command": "Zeig Handy im Bett 1",
+  "alternatives": [
+   "Handy im Bett 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "ARCHIVE:006_Animation_pack__28/GD_Animations pack #28.package",
+  "low": "0xe3a2eb67",
+  "key": [
+   0,
+   823359774,
+   3819105127
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202204262355276872_set_2",
+  "dur": 22.2,
+  "ticks": 666,
+  "bones": 175,
+  "hash": "f58622401fc89f0f5d12c6897f2b82dab1d2d4875f603eab032091f579ef231f",
+  "id": "a2lie_handy_im_bett_02",
+  "clip": "a2lie_handy_im_bett_02",
+  "name": "Handy im Bett 2",
+  "category": "alltag",
+  "command": "Zeig Handy im Bett 2",
+  "alternatives": [
+   "Handy im Bett 2"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animation pack on the couch.package",
+  "low": "0xc477da0f",
+  "key": [
+   0,
+   1175328121,
+   3296188943
+  ],
+  "label": "1",
+  "pose": "Grindana:PosePack_202110231812324695_set_1",
+  "dur": 18.067,
+  "ticks": 542,
+  "bones": 175,
+  "hash": "b02af1fb6974113f255c67b3a582ba4f0f11cfa0648d3e25b5a239b53e734722",
+  "id": "a2sit_sofaruhe_01",
+  "clip": "a2sit_sofaruhe_01",
+  "name": "Sofaruhe 1",
+  "category": "sitzen",
+  "command": "Zeig Sofaruhe 1",
+  "alternatives": [
+   "Sofaruhe 1"
+  ]
+ },
+ {
+  "source": "animations2",
+  "pkg": "Foxsi animation pack The Sims 4 Free 2021/GD_Animation pack on the couch.package",
+  "low": "0xc477da0c",
+  "key": [
+   0,
+   1175328121,
+   3296188940
+  ],
+  "label": "2",
+  "pose": "Grindana:PosePack_202110231812324695_set_2",
+  "dur": 18.067,
+  "ticks": 542,
+  "bones": 175,
+  "hash": "bfeb5fec3a50bee865bb0fac487275e147e9e02a6e1eed735c8953625fb41538",
+  "id": "a2sit_sofaruhe_02",
+  "clip": "a2sit_sofaruhe_02",
+  "name": "Sofaruhe 2",
+  "category": "sitzen",
+  "command": "Zeig Sofaruhe 2",
+  "alternatives": [
+   "Sofaruhe 2"
+  ]
  }
 ]

@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v52';
+  var CLIENT_BUILD = 'mateo-v53';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -1609,7 +1609,8 @@
         { id: 'emotionen', name: 'Emotionen & Reaktionen' }, { id: 'unterwegs', name: 'Gehen & Bewegung' },
         { id: 'alltag', name: 'Alltag & Aufwachen' }, { id: 'fitness', name: 'Fitness & Yoga' },
         { id: 'tanz', name: 'Tanz' }, { id: 'ballett', name: 'Ballett' },
-        { id: 'bad', name: 'Bad & Pflege' }, { id: 'privat', name: 'Privat · Nur im Privatmodus', private: true }];
+        { id: 'bad', name: 'Bad & Pflege' }, { id: 'fantasie', name: 'Fantasie & Mystik' },
+        { id: 'privat', name: 'Privat · Nur im Privatmodus', private: true }];
     }
     return cats.filter(function (c) { return c && c.id && !(c.private && !State.isPrivate); });
   }

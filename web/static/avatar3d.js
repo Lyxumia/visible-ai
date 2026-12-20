@@ -675,12 +675,13 @@
   function homePose(client, name) {
     if (client.showerOn || !/^(living|sofa|bedroom)$/.test(client.sceneName)) return '';
     if (/^(reclined|sleep)$/.test(name)) return 'lying';
+    if (/^a2lie_/.test(name)) return 'flat';
     if (/^(crossleg|rascgal_sit_(?:0[126]|1[0-8]))$/.test(name)) return 'folded';
-    if (/^(seated|arms_behind_head|(?:stormi|rascgal)_sit_\d+)$/.test(name)) return 'seat';
+    if (/^(seated|arms_behind_head|(?:stormi|rascgal)_sit_\d+)$/.test(name) || /^a2sit_/.test(name)) return 'seat';
     return 'floor';
   }
   Avatar3DClient.prototype._homeCamera = function (pose, bed, z, width, height) {
-    var cam = this.camera, lying = pose === 'lying', close = this.view === 'portrait';
+    var cam = this.camera, lying = pose === 'lying' || pose === 'flat', close = this.view === 'portrait';
     var head = this.bones.b__Head__, aspect = cam.aspect;
     var target = this._homeTarget || (this._homeTarget = new root.THREE.Vector3());
     target.set(0, lying ? (bed ? .68 : .58) : height * .51, z);
@@ -700,12 +701,12 @@
     if (!body || !body.skeleton || !this.groundIndices || !this.root) return;
     var T = root.THREE, v = this._groundVec || (this._groundVec = new T.Vector3());
     var pose = homePose(this, this.currentClip), bed = this.sceneName === 'bedroom';
-    var lying = pose === 'lying', seated = pose === 'seat', cylinder = this.virtualCylinder;
+    var lying = pose === 'lying', lyingLike = lying || pose === 'flat', seated = pose === 'seat', cylinder = this.virtualCylinder;
     var group = pose && this.sceneGroups[this.sceneName], support = group && group.userData.support;
     var scale = this.root.scale.x, seatMin = Infinity;
     var across = !bed && /^rascgal_sit_0[126]$/.test(this.currentClip);
     if (pose || this._homeActive) {
-      this.root.rotation.set(lying ? -Math.PI / 2 : 0, (lying && !bed) || across ? Math.PI / 2 : 0, 0, 'YXZ');
+      this.root.rotation.set(lying ? -Math.PI / 2 : 0, ((lying && !bed) || across) ? Math.PI / 2 : 0, 0, 'YXZ');
       scale = cylinder && pose ? Math.min(this.cylH / 2.05, this.cylD / (pose === 'floor' ? 1.25 : bed ? 3.32 : 2.94)) : scale;
       if (pose) this.root.scale.setScalar(scale);
       this._homeActive = !!pose;
@@ -744,7 +745,7 @@
     if (support) {
       // Transform the furniture and its occupant together on the turntable.
       var center = bed ? -1.50 : -1.13, edge = bed ? -.40 : -.68;
-      var base = bed ? .55 : .44, raised = lying || pose === 'folded';
+      var base = bed ? .55 : .44, raised = lyingLike || pose === 'folded';
       var offset = cylinder ? -center : 0;
       group.scale.setScalar(scale);
       group.position.set(0, cylinder ? floor : 0, offset * scale);
@@ -760,7 +761,7 @@
       support.scale.y = surface / base;
       var shade = group.userData.shade;
       shade.visible = pose !== 'floor';
-      shade.scale.set(lying && !bed ? 2.5 : 1, lying && bed ? 3.2 : 1, 1);
+      shade.scale.set(lyingLike && !bed ? 2.5 : 1, lyingLike && bed ? 3.2 : 1, 1);
       shade.position.z = seated ? edge - .29 : center;
       if (raised) {
         dy = (cylinder ? floor : 0) + surface * scale - minY;

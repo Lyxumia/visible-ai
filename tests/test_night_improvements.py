@@ -43,10 +43,10 @@ def accessor(doc, binary, idx):
 class NightImprovementTests(unittest.TestCase):
     def test_library_manifest_and_all_clips_catalogued(self):
         manifest = json.loads((ROOT / "web/static/avatar3d/library_manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["clip_count"], 188)
-        self.assertEqual(len(manifest["clips"]), 188)
-        self.assertEqual(len({c["name"] for c in manifest["clips"]}), 188)
-        self.assertEqual(manifest["channels_per_clip"], 555)
+        self.assertEqual(manifest["clip_count"], 394)
+        self.assertEqual(len(manifest["clips"]), 394)
+        self.assertEqual(len({c["name"] for c in manifest["clips"]}), 394)
+        self.assertEqual(manifest["channels_per_clip"], 200)
         self.assertTrue(manifest["diagnostics"]["all_planned_clips_found"])
         self.assertEqual(len(manifest["diagnostics"]["rejected_clips"]), 11)
         self.assertEqual(manifest["diagnostics"]["static_skipped_count"], 14)

@@ -96,6 +96,10 @@
       "name": "Bad & Pflege"
     },
     {
+      "id": "fantasie",
+      "name": "Fantasie & Mystik"
+    },
+    {
       "id": "privat",
       "name": "Privat · Nur im Privatmodus",
       "private": true
@@ -4712,6 +4716,2691 @@
       ],
       "private": false,
       "scene": "living"
+    },
+    {
+      "id": "a2_ausdrucksgeste_01",
+      "clip": "a2_ausdrucksgeste_01",
+      "name": "Ausdrucksgeste 1",
+      "category": "gesten",
+      "duration": 6.033,
+      "command": "Zeig Ausdrucksgeste 1",
+      "alternatives": [
+        "Ausdrucksgeste 1"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ausdrucksgeste_02",
+      "clip": "a2_ausdrucksgeste_02",
+      "name": "Ausdrucksgeste 2",
+      "category": "gesten",
+      "duration": 2.367,
+      "command": "Zeig Ausdrucksgeste 2",
+      "alternatives": [
+        "Ausdrucksgeste 2"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ausdrucksgeste_03",
+      "clip": "a2_ausdrucksgeste_03",
+      "name": "Ausdrucksgeste 3",
+      "category": "gesten",
+      "duration": 3.033,
+      "command": "Zeig Ausdrucksgeste 3",
+      "alternatives": [
+        "Ausdrucksgeste 3"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ausdrucksgeste_04",
+      "clip": "a2_ausdrucksgeste_04",
+      "name": "Ausdrucksgeste 4",
+      "category": "gesten",
+      "duration": 3.367,
+      "command": "Zeig Ausdrucksgeste 4",
+      "alternatives": [
+        "Ausdrucksgeste 4"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ausdrucksgeste_05",
+      "clip": "a2_ausdrucksgeste_05",
+      "name": "Ausdrucksgeste 5",
+      "category": "gesten",
+      "duration": 3.367,
+      "command": "Zeig Ausdrucksgeste 5",
+      "alternatives": [
+        "Ausdrucksgeste 5"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ausdrucksgeste_06",
+      "clip": "a2_ausdrucksgeste_06",
+      "name": "Ausdrucksgeste 6",
+      "category": "gesten",
+      "duration": 3.367,
+      "command": "Zeig Ausdrucksgeste 6",
+      "alternatives": [
+        "Ausdrucksgeste 6"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ausdrucksgeste_07",
+      "clip": "a2_ausdrucksgeste_07",
+      "name": "Ausdrucksgeste 7",
+      "category": "gesten",
+      "duration": 3.7,
+      "command": "Zeig Ausdrucksgeste 7",
+      "alternatives": [
+        "Ausdrucksgeste 7"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ausdrucksgeste_08",
+      "clip": "a2_ausdrucksgeste_08",
+      "name": "Ausdrucksgeste 8",
+      "category": "gesten",
+      "duration": 10.7,
+      "command": "Zeig Ausdrucksgeste 8",
+      "alternatives": [
+        "Ausdrucksgeste 8"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ausdrucksgeste_09",
+      "clip": "a2_ausdrucksgeste_09",
+      "name": "Ausdrucksgeste 9",
+      "category": "gesten",
+      "duration": 3.7,
+      "command": "Zeig Ausdrucksgeste 9",
+      "alternatives": [
+        "Ausdrucksgeste 9"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ausdrucksgeste_10",
+      "clip": "a2_ausdrucksgeste_10",
+      "name": "Ausdrucksgeste 10",
+      "category": "gesten",
+      "duration": 4.367,
+      "command": "Zeig Ausdrucksgeste 10",
+      "alternatives": [
+        "Ausdrucksgeste 10"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ausdrucksgeste_11",
+      "clip": "a2_ausdrucksgeste_11",
+      "name": "Ausdrucksgeste 11",
+      "category": "gesten",
+      "duration": 2.7,
+      "command": "Zeig Ausdrucksgeste 11",
+      "alternatives": [
+        "Ausdrucksgeste 11"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ausdrucksgeste_12",
+      "clip": "a2_ausdrucksgeste_12",
+      "name": "Ausdrucksgeste 12",
+      "category": "gesten",
+      "duration": 4.367,
+      "command": "Zeig Ausdrucksgeste 12",
+      "alternatives": [
+        "Ausdrucksgeste 12"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_emotion_01",
+      "clip": "a2_emotion_01",
+      "name": "Ärgerlich",
+      "category": "emotionen",
+      "duration": 6.567,
+      "command": "Zeig Ärgerlich",
+      "alternatives": [
+        "Ärgerlich"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_emotion_02",
+      "clip": "a2_emotion_02",
+      "name": "Enttäuscht",
+      "category": "emotionen",
+      "duration": 18.2,
+      "command": "Zeig Enttäuscht",
+      "alternatives": [
+        "Enttäuscht"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_emotion_03",
+      "clip": "a2_emotion_03",
+      "name": "Pfft",
+      "category": "emotionen",
+      "duration": 4.2,
+      "command": "Zeig Pfft",
+      "alternatives": [
+        "Pfft"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_emotion_04",
+      "clip": "a2_emotion_04",
+      "name": "Urteilend",
+      "category": "emotionen",
+      "duration": 5.367,
+      "command": "Zeig Urteilend",
+      "alternatives": [
+        "Urteilend"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_emotion_05",
+      "clip": "a2_emotion_05",
+      "name": "Verwirrt",
+      "category": "emotionen",
+      "duration": 5.367,
+      "command": "Zeig Verwirrt",
+      "alternatives": [
+        "Verwirrt"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_emotion_06",
+      "clip": "a2_emotion_06",
+      "name": "Bedrückt",
+      "category": "emotionen",
+      "duration": 16.7,
+      "command": "Zeig Bedrückt",
+      "alternatives": [
+        "Bedrückt"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_emotion_07",
+      "clip": "a2_emotion_07",
+      "name": "Nachdenklich",
+      "category": "emotionen",
+      "duration": 20.033,
+      "command": "Zeig Nachdenklich",
+      "alternatives": [
+        "Nachdenklich"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_emotion_08",
+      "clip": "a2_emotion_08",
+      "name": "Erkenntnis",
+      "category": "emotionen",
+      "duration": 20.033,
+      "command": "Zeig Erkenntnis",
+      "alternatives": [
+        "Erkenntnis"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_verletzung_01",
+      "clip": "a2_verletzung_01",
+      "name": "Mund abwischen 1",
+      "category": "emotionen",
+      "duration": 5.033,
+      "command": "Zeig Mund abwischen 1",
+      "alternatives": [
+        "Mund abwischen 1"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_verletzung_02",
+      "clip": "a2_verletzung_02",
+      "name": "Mund abwischen 2",
+      "category": "emotionen",
+      "duration": 4.367,
+      "command": "Zeig Mund abwischen 2",
+      "alternatives": [
+        "Mund abwischen 2"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_verletzung_03",
+      "clip": "a2_verletzung_03",
+      "name": "Nase prüfen 1",
+      "category": "emotionen",
+      "duration": 4.7,
+      "command": "Zeig Nase prüfen 1",
+      "alternatives": [
+        "Nase prüfen 1"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_verletzung_04",
+      "clip": "a2_verletzung_04",
+      "name": "Nase prüfen 2",
+      "category": "emotionen",
+      "duration": 6.7,
+      "command": "Zeig Nase prüfen 2",
+      "alternatives": [
+        "Nase prüfen 2"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_verletzung_05",
+      "clip": "a2_verletzung_05",
+      "name": "Verletzter Arm (Dialog)",
+      "category": "emotionen",
+      "duration": 10.033,
+      "command": "Zeig Verletzter Arm (Dialog)",
+      "alternatives": [
+        "Verletzter Arm (Dialog)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_verletzung_06",
+      "clip": "a2_verletzung_06",
+      "name": "Verletzter Arm (still)",
+      "category": "emotionen",
+      "duration": 9.7,
+      "command": "Zeig Verletzter Arm (still)",
+      "alternatives": [
+        "Verletzter Arm (still)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_begruessung_01",
+      "clip": "a2_begruessung_01",
+      "name": "Begrüßung 1",
+      "category": "gesten",
+      "duration": 5.367,
+      "command": "Zeig Begrüßung 1",
+      "alternatives": [
+        "Begrüßung 1"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_begruessung_02",
+      "clip": "a2_begruessung_02",
+      "name": "Begrüßung 2",
+      "category": "gesten",
+      "duration": 8.7,
+      "command": "Zeig Begrüßung 2",
+      "alternatives": [
+        "Begrüßung 2"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_begruessung_03",
+      "clip": "a2_begruessung_03",
+      "name": "Begrüßung 3",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Begrüßung 3",
+      "alternatives": [
+        "Begrüßung 3"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_begruessung_04",
+      "clip": "a2_begruessung_04",
+      "name": "Begrüßung 4",
+      "category": "gesten",
+      "duration": 6.7,
+      "command": "Zeig Begrüßung 4",
+      "alternatives": [
+        "Begrüßung 4"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_begruessung_05",
+      "clip": "a2_begruessung_05",
+      "name": "Begrüßung 5",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Begrüßung 5",
+      "alternatives": [
+        "Begrüßung 5"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_begruessung_06",
+      "clip": "a2_begruessung_06",
+      "name": "Begrüßung 6",
+      "category": "gesten",
+      "duration": 5.033,
+      "command": "Zeig Begrüßung 6",
+      "alternatives": [
+        "Begrüßung 6"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2sit_trost_01",
+      "clip": "a2sit_trost_01",
+      "name": "Trost spenden (still)",
+      "category": "beziehung",
+      "duration": 7.033,
+      "command": "Zeig Trost spenden (still)",
+      "alternatives": [
+        "Trost spenden (still)"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_trost_02",
+      "clip": "a2sit_trost_02",
+      "name": "Trost annehmen",
+      "category": "beziehung",
+      "duration": 7.033,
+      "command": "Zeig Trost annehmen",
+      "alternatives": [
+        "Trost annehmen"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_trost_03",
+      "clip": "a2sit_trost_03",
+      "name": "Trost spenden (Dialog)",
+      "category": "beziehung",
+      "duration": 7.033,
+      "command": "Zeig Trost spenden (Dialog)",
+      "alternatives": [
+        "Trost spenden (Dialog)"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2_knien_01",
+      "clip": "a2_knien_01",
+      "name": "Knien und Aufstehen 1",
+      "category": "gesten",
+      "duration": 16.7,
+      "command": "Zeig Knien und Aufstehen 1",
+      "alternatives": [
+        "Knien und Aufstehen 1"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_knien_02",
+      "clip": "a2_knien_02",
+      "name": "Knien ruhig 1",
+      "category": "gesten",
+      "duration": 6.7,
+      "command": "Zeig Knien ruhig 1",
+      "alternatives": [
+        "Knien ruhig 1"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_knien_03",
+      "clip": "a2_knien_03",
+      "name": "Knien und sprechen 1",
+      "category": "gesten",
+      "duration": 8.7,
+      "command": "Zeig Knien und sprechen 1",
+      "alternatives": [
+        "Knien und sprechen 1"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_knien_04",
+      "clip": "a2_knien_04",
+      "name": "Knien und Aufstehen 2",
+      "category": "gesten",
+      "duration": 16.7,
+      "command": "Zeig Knien und Aufstehen 2",
+      "alternatives": [
+        "Knien und Aufstehen 2"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_knien_05",
+      "clip": "a2_knien_05",
+      "name": "Knien – Hand auf der Brust",
+      "category": "gesten",
+      "duration": 6.367,
+      "command": "Zeig Knien – Hand auf der Brust",
+      "alternatives": [
+        "Knien – Hand auf der Brust"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_knien_06",
+      "clip": "a2_knien_06",
+      "name": "Knien ruhig 2",
+      "category": "gesten",
+      "duration": 8.7,
+      "command": "Zeig Knien ruhig 2",
+      "alternatives": [
+        "Knien ruhig 2"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_knien_07",
+      "clip": "a2_knien_07",
+      "name": "Knien und sprechen 2",
+      "category": "gesten",
+      "duration": 16.7,
+      "command": "Zeig Knien und sprechen 2",
+      "alternatives": [
+        "Knien und sprechen 2"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_knien_08",
+      "clip": "a2_knien_08",
+      "name": "Knien und Aufstehen 3",
+      "category": "gesten",
+      "duration": 6.7,
+      "command": "Zeig Knien und Aufstehen 3",
+      "alternatives": [
+        "Knien und Aufstehen 3"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_knien_09",
+      "clip": "a2_knien_09",
+      "name": "Knien – Hände gefaltet",
+      "category": "gesten",
+      "duration": 8.7,
+      "command": "Zeig Knien – Hände gefaltet",
+      "alternatives": [
+        "Knien – Hände gefaltet"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_lachen_01",
+      "clip": "a2_lachen_01",
+      "name": "Kichern",
+      "category": "emotionen",
+      "duration": 2.033,
+      "command": "Zeig Kichern",
+      "alternatives": [
+        "Kichern"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_lachen_02",
+      "clip": "a2_lachen_02",
+      "name": "Laut lachen",
+      "category": "emotionen",
+      "duration": 5.867,
+      "command": "Zeig Laut lachen",
+      "alternatives": [
+        "Laut lachen"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_sorge_01",
+      "clip": "a2_sorge_01",
+      "name": "Sich sorgen",
+      "category": "emotionen",
+      "duration": 27.833,
+      "command": "Zeig Sich sorgen",
+      "alternatives": [
+        "Sich sorgen"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_mitgefuehl_01",
+      "clip": "a2_mitgefuehl_01",
+      "name": "Mitgefühl 1",
+      "category": "emotionen",
+      "duration": 10.033,
+      "command": "Zeig Mitgefühl 1",
+      "alternatives": [
+        "Mitgefühl 1"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_mitgefuehl_02",
+      "clip": "a2_mitgefuehl_02",
+      "name": "Mitgefühl 2",
+      "category": "emotionen",
+      "duration": 10.033,
+      "command": "Zeig Mitgefühl 2",
+      "alternatives": [
+        "Mitgefühl 2"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_alltagsgespraech_01",
+      "clip": "a2_alltagsgespraech_01",
+      "name": "Gesprächs-Idle 1",
+      "category": "gespraech",
+      "duration": 24.6,
+      "command": "Zeig Gesprächs-Idle 1",
+      "alternatives": [
+        "Gesprächs-Idle 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_alltagsgespraech_02",
+      "clip": "a2_alltagsgespraech_02",
+      "name": "Gesprächs-Idle 2",
+      "category": "gespraech",
+      "duration": 29.5,
+      "command": "Zeig Gesprächs-Idle 2",
+      "alternatives": [
+        "Gesprächs-Idle 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_alltagsgespraech_03",
+      "clip": "a2_alltagsgespraech_03",
+      "name": "Gesprächs-Idle 3",
+      "category": "gespraech",
+      "duration": 14.4,
+      "command": "Zeig Gesprächs-Idle 3",
+      "alternatives": [
+        "Gesprächs-Idle 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_alltagsgespraech_04",
+      "clip": "a2_alltagsgespraech_04",
+      "name": "Gespräch – Sagen",
+      "category": "gespraech",
+      "duration": 25.967,
+      "command": "Zeig Gespräch – Sagen",
+      "alternatives": [
+        "Gespräch – Sagen"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_alltagsgespraech_05",
+      "clip": "a2_alltagsgespraech_05",
+      "name": "Gespräch – Locker 1",
+      "category": "gespraech",
+      "duration": 23.9,
+      "command": "Zeig Gespräch – Locker 1",
+      "alternatives": [
+        "Gespräch – Locker 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_alltagsgespraech_06",
+      "clip": "a2_alltagsgespraech_06",
+      "name": "Gespräch – Erklären",
+      "category": "gespraech",
+      "duration": 18.333,
+      "command": "Zeig Gespräch – Erklären",
+      "alternatives": [
+        "Gespräch – Erklären"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_alltagsgespraech_07",
+      "clip": "a2_alltagsgespraech_07",
+      "name": "Gespräch – Locker 2",
+      "category": "gespraech",
+      "duration": 19.0,
+      "command": "Zeig Gespräch – Locker 2",
+      "alternatives": [
+        "Gespräch – Locker 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_alltagsgespraech_08",
+      "clip": "a2_alltagsgespraech_08",
+      "name": "Gespräch – Hallo",
+      "category": "gespraech",
+      "duration": 19.967,
+      "command": "Zeig Gespräch – Hallo",
+      "alternatives": [
+        "Gespräch – Hallo"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_rapbewegung_01",
+      "clip": "a2_rapbewegung_01",
+      "name": "Rap-Bewegung 1",
+      "category": "tanz",
+      "duration": 30.633,
+      "command": "Zeig Rap-Bewegung 1",
+      "alternatives": [
+        "Rap-Bewegung 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_rapbewegung_02",
+      "clip": "a2_rapbewegung_02",
+      "name": "Rap-Bewegung 2",
+      "category": "tanz",
+      "duration": 29.467,
+      "command": "Zeig Rap-Bewegung 2",
+      "alternatives": [
+        "Rap-Bewegung 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_rapbewegung_03",
+      "clip": "a2_rapbewegung_03",
+      "name": "Rap-Bewegung 3",
+      "category": "tanz",
+      "duration": 30.467,
+      "command": "Zeig Rap-Bewegung 3",
+      "alternatives": [
+        "Rap-Bewegung 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_rapbewegung_04",
+      "clip": "a2_rapbewegung_04",
+      "name": "Rap-Bewegung 4",
+      "category": "tanz",
+      "duration": 28.0,
+      "command": "Zeig Rap-Bewegung 4",
+      "alternatives": [
+        "Rap-Bewegung 4"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_entschuldigung_01",
+      "clip": "a2_entschuldigung_01",
+      "name": "Entschuldigung",
+      "category": "gespraech",
+      "duration": 10.0,
+      "command": "Zeig Entschuldigung",
+      "alternatives": [
+        "Entschuldigung"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_entschuldigung_02",
+      "clip": "a2_entschuldigung_02",
+      "name": "Zuhören 1",
+      "category": "gespraech",
+      "duration": 5.833,
+      "command": "Zeig Zuhören 1",
+      "alternatives": [
+        "Zuhören 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_entschuldigung_03",
+      "clip": "a2_entschuldigung_03",
+      "name": "Ratlos",
+      "category": "gespraech",
+      "duration": 5.0,
+      "command": "Zeig Ratlos",
+      "alternatives": [
+        "Ratlos"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_entschuldigung_04",
+      "clip": "a2_entschuldigung_04",
+      "name": "Zuhören 2",
+      "category": "gespraech",
+      "duration": 5.0,
+      "command": "Zeig Zuhören 2",
+      "alternatives": [
+        "Zuhören 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_entschuldigung_05",
+      "clip": "a2_entschuldigung_05",
+      "name": "Enttäuschung",
+      "category": "gespraech",
+      "duration": 10.0,
+      "command": "Zeig Enttäuschung",
+      "alternatives": [
+        "Enttäuschung"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_entschuldigung_06",
+      "clip": "a2_entschuldigung_06",
+      "name": "Zuhören 3",
+      "category": "gespraech",
+      "duration": 10.0,
+      "command": "Zeig Zuhören 3",
+      "alternatives": [
+        "Zuhören 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_flirtgruss_01",
+      "clip": "a2_flirtgruss_01",
+      "name": "Flirtende Begrüßung",
+      "category": "gesten",
+      "duration": 6.367,
+      "command": "Zeig Flirtende Begrüßung",
+      "alternatives": [
+        "Flirtende Begrüßung"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_01",
+      "clip": "a2_ouija_01",
+      "name": "Ouija – Zuhören 1 (Blick nach unten)",
+      "category": "fantasie",
+      "duration": 4.367,
+      "command": "Zeig Ouija – Zuhören 1 (Blick nach unten)",
+      "alternatives": [
+        "Ouija – Zuhören 1 (Blick nach unten)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_02",
+      "clip": "a2_ouija_02",
+      "name": "Ouija – Zuhören 2 (Blick zur Seite)",
+      "category": "fantasie",
+      "duration": 4.367,
+      "command": "Zeig Ouija – Zuhören 2 (Blick zur Seite)",
+      "alternatives": [
+        "Ouija – Zuhören 2 (Blick zur Seite)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_03",
+      "clip": "a2_ouija_03",
+      "name": "Ouija – Zuhören 3 (Blick nach rechts)",
+      "category": "fantasie",
+      "duration": 4.367,
+      "command": "Zeig Ouija – Zuhören 3 (Blick nach rechts)",
+      "alternatives": [
+        "Ouija – Zuhören 3 (Blick nach rechts)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_04",
+      "clip": "a2_ouija_04",
+      "name": "Ouija – Zuhören 4 (ängstlich)",
+      "category": "fantasie",
+      "duration": 4.367,
+      "command": "Zeig Ouija – Zuhören 4 (ängstlich)",
+      "alternatives": [
+        "Ouija – Zuhören 4 (ängstlich)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_05",
+      "clip": "a2_ouija_05",
+      "name": "Ouija – Sprechen 1 (neutral)",
+      "category": "fantasie",
+      "duration": 4.367,
+      "command": "Zeig Ouija – Sprechen 1 (neutral)",
+      "alternatives": [
+        "Ouija – Sprechen 1 (neutral)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_06",
+      "clip": "a2_ouija_06",
+      "name": "Ouija – Sprechen 2 (Blick zur Seite)",
+      "category": "fantasie",
+      "duration": 4.367,
+      "command": "Zeig Ouija – Sprechen 2 (Blick zur Seite)",
+      "alternatives": [
+        "Ouija – Sprechen 2 (Blick zur Seite)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_07",
+      "clip": "a2_ouija_07",
+      "name": "Ouija – Sprechen 3 (neutral)",
+      "category": "fantasie",
+      "duration": 4.367,
+      "command": "Zeig Ouija – Sprechen 3 (neutral)",
+      "alternatives": [
+        "Ouija – Sprechen 3 (neutral)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_08",
+      "clip": "a2_ouija_08",
+      "name": "Ouija – Sprechen 4 (ängstlich)",
+      "category": "fantasie",
+      "duration": 4.367,
+      "command": "Zeig Ouija – Sprechen 4 (ängstlich)",
+      "alternatives": [
+        "Ouija – Sprechen 4 (ängstlich)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_09",
+      "clip": "a2_ouija_09",
+      "name": "Ouija – Erschrocken 1 (verwirrt)",
+      "category": "fantasie",
+      "duration": 4.367,
+      "command": "Zeig Ouija – Erschrocken 1 (verwirrt)",
+      "alternatives": [
+        "Ouija – Erschrocken 1 (verwirrt)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_10",
+      "clip": "a2_ouija_10",
+      "name": "Ouija – Erschrocken 2 (mit Tafel)",
+      "category": "fantasie",
+      "duration": 4.367,
+      "command": "Zeig Ouija – Erschrocken 2 (mit Tafel)",
+      "alternatives": [
+        "Ouija – Erschrocken 2 (mit Tafel)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_11",
+      "clip": "a2_ouija_11",
+      "name": "Ouija – Wahnsinnig 3 (freudig)",
+      "category": "fantasie",
+      "duration": 4.367,
+      "command": "Zeig Ouija – Wahnsinnig 3 (freudig)",
+      "alternatives": [
+        "Ouija – Wahnsinnig 3 (freudig)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_12",
+      "clip": "a2_ouija_12",
+      "name": "Ouija – Erschrocken 4 (sehr ängstlich)",
+      "category": "fantasie",
+      "duration": 4.367,
+      "command": "Zeig Ouija – Erschrocken 4 (sehr ängstlich)",
+      "alternatives": [
+        "Ouija – Erschrocken 4 (sehr ängstlich)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_13",
+      "clip": "a2_ouija_13",
+      "name": "Ouija – Blick auf die Tafel (entsetzt)",
+      "category": "fantasie",
+      "duration": 5.867,
+      "command": "Zeig Ouija – Blick auf die Tafel (entsetzt)",
+      "alternatives": [
+        "Ouija – Blick auf die Tafel (entsetzt)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_ouija_14",
+      "clip": "a2_ouija_14",
+      "name": "Ouija – Angegriffen (gestoßen)",
+      "category": "fantasie",
+      "duration": 6.7,
+      "command": "Zeig Ouija – Angegriffen (gestoßen)",
+      "alternatives": [
+        "Ouija – Angegriffen (gestoßen)"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2lie_bettgefuehl_01",
+      "clip": "a2lie_bettgefuehl_01",
+      "name": "Bettgefühl 1",
+      "category": "emotionen",
+      "duration": 8.367,
+      "command": "Zeig Bettgefühl 1",
+      "alternatives": [
+        "Bettgefühl 1"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_bettgefuehl_02",
+      "clip": "a2lie_bettgefuehl_02",
+      "name": "Bettgefühl 2",
+      "category": "emotionen",
+      "duration": 8.367,
+      "command": "Zeig Bettgefühl 2",
+      "alternatives": [
+        "Bettgefühl 2"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_bettgefuehl_03",
+      "clip": "a2lie_bettgefuehl_03",
+      "name": "Bettgefühl 3",
+      "category": "emotionen",
+      "duration": 6.7,
+      "command": "Zeig Bettgefühl 3",
+      "alternatives": [
+        "Bettgefühl 3"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_bettgefuehl_04",
+      "clip": "a2lie_bettgefuehl_04",
+      "name": "Bettgefühl 4",
+      "category": "emotionen",
+      "duration": 6.7,
+      "command": "Zeig Bettgefühl 4",
+      "alternatives": [
+        "Bettgefühl 4"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2_bitte_geh_nicht_01",
+      "clip": "a2_bitte_geh_nicht_01",
+      "name": "Bleib bei mir 1",
+      "category": "emotionen",
+      "duration": 18.367,
+      "command": "Zeig Bleib bei mir 1",
+      "alternatives": [
+        "Bleib bei mir 1"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_bitte_geh_nicht_02",
+      "clip": "a2_bitte_geh_nicht_02",
+      "name": "Bleib bei mir 2",
+      "category": "emotionen",
+      "duration": 18.367,
+      "command": "Zeig Bleib bei mir 2",
+      "alternatives": [
+        "Bleib bei mir 2"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_bitte_geh_nicht_03",
+      "clip": "a2_bitte_geh_nicht_03",
+      "name": "Bleib bei mir 3",
+      "category": "emotionen",
+      "duration": 18.367,
+      "command": "Zeig Bleib bei mir 3",
+      "alternatives": [
+        "Bleib bei mir 3"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2_bitte_geh_nicht_04",
+      "clip": "a2_bitte_geh_nicht_04",
+      "name": "Bleib bei mir 4",
+      "category": "emotionen",
+      "duration": 18.367,
+      "command": "Zeig Bleib bei mir 4",
+      "alternatives": [
+        "Bleib bei mir 4"
+      ],
+      "private": false,
+      "scene": "studio"
+    },
+    {
+      "id": "a2sit_traurige_unterstuetzung_01",
+      "clip": "a2sit_traurige_unterstuetzung_01",
+      "name": "Traurige Unterstützung 1",
+      "category": "beziehung",
+      "duration": 27.5,
+      "command": "Zeig Traurige Unterstützung 1",
+      "alternatives": [
+        "Traurige Unterstützung 1"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_traurige_unterstuetzung_02",
+      "clip": "a2sit_traurige_unterstuetzung_02",
+      "name": "Traurige Unterstützung 2",
+      "category": "beziehung",
+      "duration": 27.5,
+      "command": "Zeig Traurige Unterstützung 2",
+      "alternatives": [
+        "Traurige Unterstützung 2"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_bankgespraech_01",
+      "clip": "a2sit_bankgespraech_01",
+      "name": "Bankgespräch 1",
+      "category": "sitzen",
+      "duration": 33.367,
+      "command": "Zeig Bankgespräch 1",
+      "alternatives": [
+        "Bankgespräch 1"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_bankgespraech_02",
+      "clip": "a2sit_bankgespraech_02",
+      "name": "Bankgespräch 2",
+      "category": "sitzen",
+      "duration": 33.367,
+      "command": "Zeig Bankgespräch 2",
+      "alternatives": [
+        "Bankgespräch 2"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2_stehgespraech_01",
+      "clip": "a2_stehgespraech_01",
+      "name": "Stehgespräch 1",
+      "category": "gespraech",
+      "duration": 6.8,
+      "command": "Zeig Stehgespräch 1",
+      "alternatives": [
+        "Stehgespräch 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_stehgespraech_02",
+      "clip": "a2_stehgespraech_02",
+      "name": "Stehgespräch 2",
+      "category": "gespraech",
+      "duration": 6.8,
+      "command": "Zeig Stehgespräch 2",
+      "alternatives": [
+        "Stehgespräch 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_stehgespraech_03",
+      "clip": "a2_stehgespraech_03",
+      "name": "Stehgespräch 3",
+      "category": "gespraech",
+      "duration": 6.8,
+      "command": "Zeig Stehgespräch 3",
+      "alternatives": [
+        "Stehgespräch 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_stehgespraech_04",
+      "clip": "a2_stehgespraech_04",
+      "name": "Stehgespräch 4",
+      "category": "gespraech",
+      "duration": 6.8,
+      "command": "Zeig Stehgespräch 4",
+      "alternatives": [
+        "Stehgespräch 4"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_stehgespraech_zwei_01",
+      "clip": "a2_stehgespraech_zwei_01",
+      "name": "Stehgespräch Zwei 1",
+      "category": "gespraech",
+      "duration": 6.833,
+      "command": "Zeig Stehgespräch Zwei 1",
+      "alternatives": [
+        "Stehgespräch Zwei 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_stehgespraech_zwei_02",
+      "clip": "a2_stehgespraech_zwei_02",
+      "name": "Stehgespräch Zwei 2",
+      "category": "gespraech",
+      "duration": 6.833,
+      "command": "Zeig Stehgespräch Zwei 2",
+      "alternatives": [
+        "Stehgespräch Zwei 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_stehgespraech_zwei_03",
+      "clip": "a2_stehgespraech_zwei_03",
+      "name": "Stehgespräch Zwei 3",
+      "category": "gespraech",
+      "duration": 6.767,
+      "command": "Zeig Stehgespräch Zwei 3",
+      "alternatives": [
+        "Stehgespräch Zwei 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2sit_sitzgespraech_01",
+      "clip": "a2sit_sitzgespraech_01",
+      "name": "Sitzgespräch 1",
+      "category": "gespraech",
+      "duration": 6.8,
+      "command": "Zeig Sitzgespräch 1",
+      "alternatives": [
+        "Sitzgespräch 1"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sitzgespraech_02",
+      "clip": "a2sit_sitzgespraech_02",
+      "name": "Sitzgespräch 2",
+      "category": "gespraech",
+      "duration": 6.8,
+      "command": "Zeig Sitzgespräch 2",
+      "alternatives": [
+        "Sitzgespräch 2"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sitzgespraech_03",
+      "clip": "a2sit_sitzgespraech_03",
+      "name": "Sitzgespräch 3",
+      "category": "gespraech",
+      "duration": 6.767,
+      "command": "Zeig Sitzgespräch 3",
+      "alternatives": [
+        "Sitzgespräch 3"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sitzgespraech_04",
+      "clip": "a2sit_sitzgespraech_04",
+      "name": "Sitzgespräch 4",
+      "category": "gespraech",
+      "duration": 6.767,
+      "command": "Zeig Sitzgespräch 4",
+      "alternatives": [
+        "Sitzgespräch 4"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2_gefuehlsgespraech_01",
+      "clip": "a2_gefuehlsgespraech_01",
+      "name": "Gefühlsgespräch 1",
+      "category": "gespraech",
+      "duration": 6.733,
+      "command": "Zeig Gefühlsgespräch 1",
+      "alternatives": [
+        "Gefühlsgespräch 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gefuehlsgespraech_02",
+      "clip": "a2_gefuehlsgespraech_02",
+      "name": "Gefühlsgespräch 2",
+      "category": "gespraech",
+      "duration": 6.733,
+      "command": "Zeig Gefühlsgespräch 2",
+      "alternatives": [
+        "Gefühlsgespräch 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gefuehlsgespraech_03",
+      "clip": "a2_gefuehlsgespraech_03",
+      "name": "Gefühlsgespräch 3",
+      "category": "gespraech",
+      "duration": 7.5,
+      "command": "Zeig Gefühlsgespräch 3",
+      "alternatives": [
+        "Gefühlsgespräch 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_stehmonolog_01",
+      "clip": "a2_stehmonolog_01",
+      "name": "Stehmonolog 1",
+      "category": "gespraech",
+      "duration": 18.367,
+      "command": "Zeig Stehmonolog 1",
+      "alternatives": [
+        "Stehmonolog 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_stehmonolog_02",
+      "clip": "a2_stehmonolog_02",
+      "name": "Stehmonolog 2",
+      "category": "gespraech",
+      "duration": 18.367,
+      "command": "Zeig Stehmonolog 2",
+      "alternatives": [
+        "Stehmonolog 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_stehmonolog_03",
+      "clip": "a2_stehmonolog_03",
+      "name": "Stehmonolog 3",
+      "category": "gespraech",
+      "duration": 16.033,
+      "command": "Zeig Stehmonolog 3",
+      "alternatives": [
+        "Stehmonolog 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_ausdrucksgespraech_01",
+      "clip": "a2_ausdrucksgespraech_01",
+      "name": "Ausdrucksgespräch 1",
+      "category": "gespraech",
+      "duration": 13.467,
+      "command": "Zeig Ausdrucksgespräch 1",
+      "alternatives": [
+        "Ausdrucksgespräch 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_ausdrucksgespraech_02",
+      "clip": "a2_ausdrucksgespraech_02",
+      "name": "Ausdrucksgespräch 2",
+      "category": "gespraech",
+      "duration": 13.467,
+      "command": "Zeig Ausdrucksgespräch 2",
+      "alternatives": [
+        "Ausdrucksgespräch 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_ausdrucksgespraech_03",
+      "clip": "a2_ausdrucksgespraech_03",
+      "name": "Ausdrucksgespräch 3",
+      "category": "gespraech",
+      "duration": 10.3,
+      "command": "Zeig Ausdrucksgespräch 3",
+      "alternatives": [
+        "Ausdrucksgespräch 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gespraech_winken_01",
+      "clip": "a2_gespraech_winken_01",
+      "name": "Gespräch mit Winken 1",
+      "category": "gespraech",
+      "duration": 20.7,
+      "command": "Zeig Gespräch mit Winken 1",
+      "alternatives": [
+        "Gespräch mit Winken 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gespraech_winken_02",
+      "clip": "a2_gespraech_winken_02",
+      "name": "Gespräch mit Winken 2",
+      "category": "gespraech",
+      "duration": 10.7,
+      "command": "Zeig Gespräch mit Winken 2",
+      "alternatives": [
+        "Gespräch mit Winken 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gespraech_winken_03",
+      "clip": "a2_gespraech_winken_03",
+      "name": "Gespräch mit Winken 3",
+      "category": "gespraech",
+      "duration": 10.7,
+      "command": "Zeig Gespräch mit Winken 3",
+      "alternatives": [
+        "Gespräch mit Winken 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_nahgespraech_01",
+      "clip": "a2_nahgespraech_01",
+      "name": "Nahgespräch 1",
+      "category": "gespraech",
+      "duration": 18.467,
+      "command": "Zeig Nahgespräch 1",
+      "alternatives": [
+        "Nahgespräch 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_nahgespraech_02",
+      "clip": "a2_nahgespraech_02",
+      "name": "Nahgespräch 2",
+      "category": "gespraech",
+      "duration": 18.467,
+      "command": "Zeig Nahgespräch 2",
+      "alternatives": [
+        "Nahgespräch 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_nahgespraech_03",
+      "clip": "a2_nahgespraech_03",
+      "name": "Nahgespräch 3",
+      "category": "gespraech",
+      "duration": 18.433,
+      "command": "Zeig Nahgespräch 3",
+      "alternatives": [
+        "Nahgespräch 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_paargespraech_01",
+      "clip": "a2_paargespraech_01",
+      "name": "Paargespräch 1",
+      "category": "gespraech",
+      "duration": 23.433,
+      "command": "Zeig Paargespräch 1",
+      "alternatives": [
+        "Paargespräch 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_paargespraech_02",
+      "clip": "a2_paargespraech_02",
+      "name": "Paargespräch 2",
+      "category": "gespraech",
+      "duration": 23.433,
+      "command": "Zeig Paargespräch 2",
+      "alternatives": [
+        "Paargespräch 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_paargespraech_03",
+      "clip": "a2_paargespraech_03",
+      "name": "Paargespräch 3",
+      "category": "gespraech",
+      "duration": 23.433,
+      "command": "Zeig Paargespräch 3",
+      "alternatives": [
+        "Paargespräch 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_dialog_zwei_01",
+      "clip": "a2_dialog_zwei_01",
+      "name": "Dialog für zwei 1",
+      "category": "gespraech",
+      "duration": 16.467,
+      "command": "Zeig Dialog für zwei 1",
+      "alternatives": [
+        "Dialog für zwei 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_dialog_zwei_02",
+      "clip": "a2_dialog_zwei_02",
+      "name": "Dialog für zwei 2",
+      "category": "gespraech",
+      "duration": 16.467,
+      "command": "Zeig Dialog für zwei 2",
+      "alternatives": [
+        "Dialog für zwei 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_dialog_zwei_03",
+      "clip": "a2_dialog_zwei_03",
+      "name": "Dialog für zwei 3",
+      "category": "gespraech",
+      "duration": 16.467,
+      "command": "Zeig Dialog für zwei 3",
+      "alternatives": [
+        "Dialog für zwei 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_dialog_zwei_04",
+      "clip": "a2_dialog_zwei_04",
+      "name": "Dialog für zwei 4",
+      "category": "gespraech",
+      "duration": 16.467,
+      "command": "Zeig Dialog für zwei 4",
+      "alternatives": [
+        "Dialog für zwei 4"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2sit_sitzdialog_01",
+      "clip": "a2sit_sitzdialog_01",
+      "name": "Sitzdialog 1",
+      "category": "gespraech",
+      "duration": 20.7,
+      "command": "Zeig Sitzdialog 1",
+      "alternatives": [
+        "Sitzdialog 1"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sitzdialog_02",
+      "clip": "a2sit_sitzdialog_02",
+      "name": "Sitzdialog 2",
+      "category": "gespraech",
+      "duration": 20.7,
+      "command": "Zeig Sitzdialog 2",
+      "alternatives": [
+        "Sitzdialog 2"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sitzdialog_03",
+      "clip": "a2sit_sitzdialog_03",
+      "name": "Sitzdialog 3",
+      "category": "gespraech",
+      "duration": 23.367,
+      "command": "Zeig Sitzdialog 3",
+      "alternatives": [
+        "Sitzdialog 3"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sitzdialog_04",
+      "clip": "a2sit_sitzdialog_04",
+      "name": "Sitzdialog 4",
+      "category": "gespraech",
+      "duration": 23.367,
+      "command": "Zeig Sitzdialog 4",
+      "alternatives": [
+        "Sitzdialog 4"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sofagespraech_01",
+      "clip": "a2sit_sofagespraech_01",
+      "name": "Sofagespräch 1",
+      "category": "gespraech",
+      "duration": 8.533,
+      "command": "Zeig Sofagespräch 1",
+      "alternatives": [
+        "Sofagespräch 1"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sofagespraech_02",
+      "clip": "a2sit_sofagespraech_02",
+      "name": "Sofagespräch 2",
+      "category": "gespraech",
+      "duration": 8.533,
+      "command": "Zeig Sofagespräch 2",
+      "alternatives": [
+        "Sofagespräch 2"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sofagespraech_03",
+      "clip": "a2sit_sofagespraech_03",
+      "name": "Sofagespräch 3",
+      "category": "gespraech",
+      "duration": 8.533,
+      "command": "Zeig Sofagespräch 3",
+      "alternatives": [
+        "Sofagespräch 3"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sofagespraech_04",
+      "clip": "a2sit_sofagespraech_04",
+      "name": "Sofagespräch 4",
+      "category": "gespraech",
+      "duration": 8.533,
+      "command": "Zeig Sofagespräch 4",
+      "alternatives": [
+        "Sofagespräch 4"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sofaplausch_01",
+      "clip": "a2sit_sofaplausch_01",
+      "name": "Sofaplausch 1",
+      "category": "gespraech",
+      "duration": 7.433,
+      "command": "Zeig Sofaplausch 1",
+      "alternatives": [
+        "Sofaplausch 1"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sofaplausch_02",
+      "clip": "a2sit_sofaplausch_02",
+      "name": "Sofaplausch 2",
+      "category": "gespraech",
+      "duration": 6.933,
+      "command": "Zeig Sofaplausch 2",
+      "alternatives": [
+        "Sofaplausch 2"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sofaplausch_03",
+      "clip": "a2sit_sofaplausch_03",
+      "name": "Sofaplausch 3",
+      "category": "gespraech",
+      "duration": 6.933,
+      "command": "Zeig Sofaplausch 3",
+      "alternatives": [
+        "Sofaplausch 3"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sofaplausch_04",
+      "clip": "a2sit_sofaplausch_04",
+      "name": "Sofaplausch 4",
+      "category": "gespraech",
+      "duration": 7.5,
+      "command": "Zeig Sofaplausch 4",
+      "alternatives": [
+        "Sofaplausch 4"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sofaunterhaltung_01",
+      "clip": "a2sit_sofaunterhaltung_01",
+      "name": "Sofaunterhaltung 1",
+      "category": "gespraech",
+      "duration": 43.367,
+      "command": "Zeig Sofaunterhaltung 1",
+      "alternatives": [
+        "Sofaunterhaltung 1"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sofaunterhaltung_02",
+      "clip": "a2sit_sofaunterhaltung_02",
+      "name": "Sofaunterhaltung 2",
+      "category": "gespraech",
+      "duration": 43.367,
+      "command": "Zeig Sofaunterhaltung 2",
+      "alternatives": [
+        "Sofaunterhaltung 2"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2lie_bettgespraech_01",
+      "clip": "a2lie_bettgespraech_01",
+      "name": "Bettgespräch 1",
+      "category": "gespraech",
+      "duration": 6.733,
+      "command": "Zeig Bettgespräch 1",
+      "alternatives": [
+        "Bettgespräch 1"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_bettgespraech_02",
+      "clip": "a2lie_bettgespraech_02",
+      "name": "Bettgespräch 2",
+      "category": "gespraech",
+      "duration": 6.733,
+      "command": "Zeig Bettgespräch 2",
+      "alternatives": [
+        "Bettgespräch 2"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_bettgespraech_03",
+      "clip": "a2lie_bettgespraech_03",
+      "name": "Bettgespräch 3",
+      "category": "gespraech",
+      "duration": 6.767,
+      "command": "Zeig Bettgespräch 3",
+      "alternatives": [
+        "Bettgespräch 3"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_bettgespraech_04",
+      "clip": "a2lie_bettgespraech_04",
+      "name": "Bettgespräch 4",
+      "category": "gespraech",
+      "duration": 6.767,
+      "command": "Zeig Bettgespräch 4",
+      "alternatives": [
+        "Bettgespräch 4"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2_bewegung_01",
+      "clip": "a2_bewegung_01",
+      "name": "Laufen",
+      "category": "unterwegs",
+      "duration": 2.833,
+      "command": "Zeig Laufen",
+      "alternatives": [
+        "Laufen"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_bewegung_02",
+      "clip": "a2_bewegung_02",
+      "name": "Gehen",
+      "category": "unterwegs",
+      "duration": 4.967,
+      "command": "Zeig Gehen",
+      "alternatives": [
+        "Gehen"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_bewegung_03",
+      "clip": "a2_bewegung_03",
+      "name": "Schnell gehen",
+      "category": "unterwegs",
+      "duration": 4.967,
+      "command": "Zeig Schnell gehen",
+      "alternatives": [
+        "Schnell gehen"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_bewegung_04",
+      "clip": "a2_bewegung_04",
+      "name": "Gehen mit Rundblick",
+      "category": "unterwegs",
+      "duration": 4.033,
+      "command": "Zeig Gehen mit Rundblick",
+      "alternatives": [
+        "Gehen mit Rundblick"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehvariante_01",
+      "clip": "a2_gehvariante_01",
+      "name": "Gehvariante 1",
+      "category": "unterwegs",
+      "duration": 5.7,
+      "command": "Zeig Gehvariante 1",
+      "alternatives": [
+        "Gehvariante 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehvariante_02",
+      "clip": "a2_gehvariante_02",
+      "name": "Gehvariante 2",
+      "category": "unterwegs",
+      "duration": 5.867,
+      "command": "Zeig Gehvariante 2",
+      "alternatives": [
+        "Gehvariante 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehvariante_03",
+      "clip": "a2_gehvariante_03",
+      "name": "Gehvariante 3",
+      "category": "unterwegs",
+      "duration": 9.033,
+      "command": "Zeig Gehvariante 3",
+      "alternatives": [
+        "Gehvariante 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_spaziergang_01",
+      "clip": "a2_spaziergang_01",
+      "name": "Spaziergang 1",
+      "category": "unterwegs",
+      "duration": 4.2,
+      "command": "Zeig Spaziergang 1",
+      "alternatives": [
+        "Spaziergang 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_spaziergang_02",
+      "clip": "a2_spaziergang_02",
+      "name": "Spaziergang 2",
+      "category": "unterwegs",
+      "duration": 5.7,
+      "command": "Zeig Spaziergang 2",
+      "alternatives": [
+        "Spaziergang 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_spaziergang_03",
+      "clip": "a2_spaziergang_03",
+      "name": "Spaziergang 3",
+      "category": "unterwegs",
+      "duration": 3.567,
+      "command": "Zeig Spaziergang 3",
+      "alternatives": [
+        "Spaziergang 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehgespraech_01",
+      "clip": "a2_gehgespraech_01",
+      "name": "Gehgespräch 1",
+      "category": "unterwegs",
+      "duration": 6.833,
+      "command": "Zeig Gehgespräch 1",
+      "alternatives": [
+        "Gehgespräch 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehgespraech_02",
+      "clip": "a2_gehgespraech_02",
+      "name": "Gehgespräch 2",
+      "category": "unterwegs",
+      "duration": 8.433,
+      "command": "Zeig Gehgespräch 2",
+      "alternatives": [
+        "Gehgespräch 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehgespraech_03",
+      "clip": "a2_gehgespraech_03",
+      "name": "Gehgespräch 3",
+      "category": "unterwegs",
+      "duration": 8.433,
+      "command": "Zeig Gehgespräch 3",
+      "alternatives": [
+        "Gehgespräch 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehstil_01",
+      "clip": "a2_gehstil_01",
+      "name": "Gehstil 1",
+      "category": "unterwegs",
+      "duration": 6.033,
+      "command": "Zeig Gehstil 1",
+      "alternatives": [
+        "Gehstil 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehstil_02",
+      "clip": "a2_gehstil_02",
+      "name": "Gehstil 2",
+      "category": "unterwegs",
+      "duration": 6.033,
+      "command": "Zeig Gehstil 2",
+      "alternatives": [
+        "Gehstil 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehstil_03",
+      "clip": "a2_gehstil_03",
+      "name": "Gehstil 3",
+      "category": "unterwegs",
+      "duration": 6.033,
+      "command": "Zeig Gehstil 3",
+      "alternatives": [
+        "Gehstil 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehdrehung_01",
+      "clip": "a2_gehdrehung_01",
+      "name": "Gehdrehung 1",
+      "category": "unterwegs",
+      "duration": 6.533,
+      "command": "Zeig Gehdrehung 1",
+      "alternatives": [
+        "Gehdrehung 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehdrehung_02",
+      "clip": "a2_gehdrehung_02",
+      "name": "Gehdrehung 2",
+      "category": "unterwegs",
+      "duration": 6.533,
+      "command": "Zeig Gehdrehung 2",
+      "alternatives": [
+        "Gehdrehung 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehdrehung_03",
+      "clip": "a2_gehdrehung_03",
+      "name": "Gehdrehung 3",
+      "category": "unterwegs",
+      "duration": 5.433,
+      "command": "Zeig Gehdrehung 3",
+      "alternatives": [
+        "Gehdrehung 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gemeinsam_gehen_01",
+      "clip": "a2_gemeinsam_gehen_01",
+      "name": "Gemeinsam gehen 1",
+      "category": "unterwegs",
+      "duration": 8.4,
+      "command": "Zeig Gemeinsam gehen 1",
+      "alternatives": [
+        "Gemeinsam gehen 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gemeinsam_gehen_02",
+      "clip": "a2_gemeinsam_gehen_02",
+      "name": "Gemeinsam gehen 2",
+      "category": "unterwegs",
+      "duration": 8.4,
+      "command": "Zeig Gemeinsam gehen 2",
+      "alternatives": [
+        "Gemeinsam gehen 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gemeinsam_gehen_03",
+      "clip": "a2_gemeinsam_gehen_03",
+      "name": "Gemeinsam gehen 3",
+      "category": "unterwegs",
+      "duration": 8.4,
+      "command": "Zeig Gemeinsam gehen 3",
+      "alternatives": [
+        "Gemeinsam gehen 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_laufstil_01",
+      "clip": "a2_laufstil_01",
+      "name": "Laufstil 1",
+      "category": "fitness",
+      "duration": 4.9,
+      "command": "Zeig Laufstil 1",
+      "alternatives": [
+        "Laufstil 1"
+      ],
+      "private": false,
+      "scene": "fitness",
+      "effect": "workout"
+    },
+    {
+      "id": "a2_laufstil_02",
+      "clip": "a2_laufstil_02",
+      "name": "Laufstil 2",
+      "category": "fitness",
+      "duration": 4.2,
+      "command": "Zeig Laufstil 2",
+      "alternatives": [
+        "Laufstil 2"
+      ],
+      "private": false,
+      "scene": "fitness",
+      "effect": "workout"
+    },
+    {
+      "id": "a2_laufstil_03",
+      "clip": "a2_laufstil_03",
+      "name": "Laufstil 3",
+      "category": "fitness",
+      "duration": 4.1,
+      "command": "Zeig Laufstil 3",
+      "alternatives": [
+        "Laufstil 3"
+      ],
+      "private": false,
+      "scene": "fitness",
+      "effect": "workout"
+    },
+    {
+      "id": "a2_laufstrecke_01",
+      "clip": "a2_laufstrecke_01",
+      "name": "Laufstrecke 1",
+      "category": "unterwegs",
+      "duration": 21.367,
+      "command": "Zeig Laufstrecke 1",
+      "alternatives": [
+        "Laufstrecke 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_laufstrecke_02",
+      "clip": "a2_laufstrecke_02",
+      "name": "Laufstrecke 2",
+      "category": "unterwegs",
+      "duration": 14.367,
+      "command": "Zeig Laufstrecke 2",
+      "alternatives": [
+        "Laufstrecke 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_sportstunde_01",
+      "clip": "a2_sportstunde_01",
+      "name": "Sportstunde 1",
+      "category": "fitness",
+      "duration": 10.433,
+      "command": "Zeig Sportstunde 1",
+      "alternatives": [
+        "Sportstunde 1"
+      ],
+      "private": false,
+      "scene": "fitness",
+      "effect": "workout"
+    },
+    {
+      "id": "a2_sportstunde_02",
+      "clip": "a2_sportstunde_02",
+      "name": "Sportstunde 2",
+      "category": "fitness",
+      "duration": 11.267,
+      "command": "Zeig Sportstunde 2",
+      "alternatives": [
+        "Sportstunde 2"
+      ],
+      "private": false,
+      "scene": "fitness",
+      "effect": "workout"
+    },
+    {
+      "id": "a2_actionsprung_01",
+      "clip": "a2_actionsprung_01",
+      "name": "Actionsprung 1",
+      "category": "fitness",
+      "duration": 5.567,
+      "command": "Zeig Actionsprung 1",
+      "alternatives": [
+        "Actionsprung 1"
+      ],
+      "private": false,
+      "scene": "fitness",
+      "effect": "workout"
+    },
+    {
+      "id": "a2_actionsprung_02",
+      "clip": "a2_actionsprung_02",
+      "name": "Actionsprung 2",
+      "category": "fitness",
+      "duration": 9.2,
+      "command": "Zeig Actionsprung 2",
+      "alternatives": [
+        "Actionsprung 2"
+      ],
+      "private": false,
+      "scene": "fitness",
+      "effect": "workout"
+    },
+    {
+      "id": "a2_tanzimprovisation_01",
+      "clip": "a2_tanzimprovisation_01",
+      "name": "Tanzimprovisation 1",
+      "category": "tanz",
+      "duration": 20.7,
+      "command": "Zeig Tanzimprovisation 1",
+      "alternatives": [
+        "Tanzimprovisation 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_tanzimprovisation_02",
+      "clip": "a2_tanzimprovisation_02",
+      "name": "Tanzimprovisation 2",
+      "category": "tanz",
+      "duration": 20.0,
+      "command": "Zeig Tanzimprovisation 2",
+      "alternatives": [
+        "Tanzimprovisation 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_telefonat_01",
+      "clip": "a2_telefonat_01",
+      "name": "Telefonat 1",
+      "category": "telefon",
+      "duration": 17.367,
+      "command": "Zeig Telefonat 1",
+      "alternatives": [
+        "Telefonat 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_telefonat_02",
+      "clip": "a2_telefonat_02",
+      "name": "Telefonat 2",
+      "category": "telefon",
+      "duration": 17.367,
+      "command": "Zeig Telefonat 2",
+      "alternatives": [
+        "Telefonat 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_telefonat_03",
+      "clip": "a2_telefonat_03",
+      "name": "Telefonat 3",
+      "category": "telefon",
+      "duration": 32.033,
+      "command": "Zeig Telefonat 3",
+      "alternatives": [
+        "Telefonat 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_handynutzung_01",
+      "clip": "a2_handynutzung_01",
+      "name": "Handynutzung 1",
+      "category": "telefon",
+      "duration": 6.833,
+      "command": "Zeig Handynutzung 1",
+      "alternatives": [
+        "Handynutzung 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_handynutzung_02",
+      "clip": "a2_handynutzung_02",
+      "name": "Handynutzung 2",
+      "category": "telefon",
+      "duration": 8.467,
+      "command": "Zeig Handynutzung 2",
+      "alternatives": [
+        "Handynutzung 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_handynutzung_03",
+      "clip": "a2_handynutzung_03",
+      "name": "Handynutzung 3",
+      "category": "telefon",
+      "duration": 7.033,
+      "command": "Zeig Handynutzung 3",
+      "alternatives": [
+        "Handynutzung 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_handy_gespraech_01",
+      "clip": "a2_handy_gespraech_01",
+      "name": "Handy und Gespräch 1",
+      "category": "telefon",
+      "duration": 10.5,
+      "command": "Zeig Handy und Gespräch 1",
+      "alternatives": [
+        "Handy und Gespräch 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_handy_gespraech_02",
+      "clip": "a2_handy_gespraech_02",
+      "name": "Handy und Gespräch 2",
+      "category": "telefon",
+      "duration": 7.8,
+      "command": "Zeig Handy und Gespräch 2",
+      "alternatives": [
+        "Handy und Gespräch 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_handy_gespraech_03",
+      "clip": "a2_handy_gespraech_03",
+      "name": "Handy und Gespräch 3",
+      "category": "telefon",
+      "duration": 7.8,
+      "command": "Zeig Handy und Gespräch 3",
+      "alternatives": [
+        "Handy und Gespräch 3"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_handygespraech_01",
+      "clip": "a2_handygespraech_01",
+      "name": "Handygespräch 1",
+      "category": "telefon",
+      "duration": 14.433,
+      "command": "Zeig Handygespräch 1",
+      "alternatives": [
+        "Handygespräch 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_handygespraech_02",
+      "clip": "a2_handygespraech_02",
+      "name": "Handygespräch 2",
+      "category": "telefon",
+      "duration": 23.067,
+      "command": "Zeig Handygespräch 2",
+      "alternatives": [
+        "Handygespräch 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_handy_umsehen_01",
+      "clip": "a2_handy_umsehen_01",
+      "name": "Handy und Umsehen 1",
+      "category": "telefon",
+      "duration": 19.2,
+      "command": "Zeig Handy und Umsehen 1",
+      "alternatives": [
+        "Handy und Umsehen 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_handy_umsehen_02",
+      "clip": "a2_handy_umsehen_02",
+      "name": "Handy und Umsehen 2",
+      "category": "telefon",
+      "duration": 11.433,
+      "command": "Zeig Handy und Umsehen 2",
+      "alternatives": [
+        "Handy und Umsehen 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_anruf_annehmen_01",
+      "clip": "a2_anruf_annehmen_01",
+      "name": "Anruf annehmen 1",
+      "category": "telefon",
+      "duration": 33.667,
+      "command": "Zeig Anruf annehmen 1",
+      "alternatives": [
+        "Anruf annehmen 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehen_mit_handy_01",
+      "clip": "a2_gehen_mit_handy_01",
+      "name": "Gehen mit Handy 1",
+      "category": "telefon",
+      "duration": 10.833,
+      "command": "Zeig Gehen mit Handy 1",
+      "alternatives": [
+        "Gehen mit Handy 1"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2_gehen_mit_handy_02",
+      "clip": "a2_gehen_mit_handy_02",
+      "name": "Gehen mit Handy 2",
+      "category": "telefon",
+      "duration": 7.733,
+      "command": "Zeig Gehen mit Handy 2",
+      "alternatives": [
+        "Gehen mit Handy 2"
+      ],
+      "private": false,
+      "scene": "living"
+    },
+    {
+      "id": "a2lie_aufwachen_01",
+      "clip": "a2lie_aufwachen_01",
+      "name": "Schlafschleife",
+      "category": "alltag",
+      "duration": 4.033,
+      "command": "Zeig Schlafschleife",
+      "alternatives": [
+        "Schlafschleife"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_aufwachen_02",
+      "clip": "a2lie_aufwachen_02",
+      "name": "Genervt aufwachen",
+      "category": "alltag",
+      "duration": 18.033,
+      "command": "Zeig Genervt aufwachen",
+      "alternatives": [
+        "Genervt aufwachen"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_aufwachen_03",
+      "clip": "a2lie_aufwachen_03",
+      "name": "Freie Schlafschleife",
+      "category": "alltag",
+      "duration": 5.367,
+      "command": "Zeig Freie Schlafschleife",
+      "alternatives": [
+        "Freie Schlafschleife"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_aufwachen_04",
+      "clip": "a2lie_aufwachen_04",
+      "name": "Aufwachen",
+      "category": "alltag",
+      "duration": 7.367,
+      "command": "Zeig Aufwachen",
+      "alternatives": [
+        "Aufwachen"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_aufwachen_05",
+      "clip": "a2lie_aufwachen_05",
+      "name": "Von Katze geweckt",
+      "category": "alltag",
+      "duration": 11.367,
+      "command": "Zeig Von Katze geweckt",
+      "alternatives": [
+        "Von Katze geweckt"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_aufwachen_06",
+      "clip": "a2lie_aufwachen_06",
+      "name": "Von Katze geweckt (Reden)",
+      "category": "alltag",
+      "duration": 11.367,
+      "command": "Zeig Von Katze geweckt (Reden)",
+      "alternatives": [
+        "Von Katze geweckt (Reden)"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2sit_sitznickerchen_01",
+      "clip": "a2sit_sitznickerchen_01",
+      "name": "Sitzendes Nickerchen",
+      "category": "sitzen",
+      "duration": 3.833,
+      "command": "Zeig Sitzendes Nickerchen",
+      "alternatives": [
+        "Sitzendes Nickerchen"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2lie_unruhiger_schlaf_01",
+      "clip": "a2lie_unruhiger_schlaf_01",
+      "name": "Unruhiger Schlaf",
+      "category": "alltag",
+      "duration": 27.567,
+      "command": "Zeig Unruhiger Schlaf",
+      "alternatives": [
+        "Unruhiger Schlaf"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_handy_im_bett_01",
+      "clip": "a2lie_handy_im_bett_01",
+      "name": "Handy im Bett 1",
+      "category": "alltag",
+      "duration": 32.8,
+      "command": "Zeig Handy im Bett 1",
+      "alternatives": [
+        "Handy im Bett 1"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2lie_handy_im_bett_02",
+      "clip": "a2lie_handy_im_bett_02",
+      "name": "Handy im Bett 2",
+      "category": "alltag",
+      "duration": 22.2,
+      "command": "Zeig Handy im Bett 2",
+      "alternatives": [
+        "Handy im Bett 2"
+      ],
+      "private": false,
+      "scene": "bedroom"
+    },
+    {
+      "id": "a2sit_sofaruhe_01",
+      "clip": "a2sit_sofaruhe_01",
+      "name": "Sofaruhe 1",
+      "category": "sitzen",
+      "duration": 18.067,
+      "command": "Zeig Sofaruhe 1",
+      "alternatives": [
+        "Sofaruhe 1"
+      ],
+      "private": false,
+      "scene": "sofa"
+    },
+    {
+      "id": "a2sit_sofaruhe_02",
+      "clip": "a2sit_sofaruhe_02",
+      "name": "Sofaruhe 2",
+      "category": "sitzen",
+      "duration": 18.067,
+      "command": "Zeig Sofaruhe 2",
+      "alternatives": [
+        "Sofaruhe 2"
+      ],
+      "private": false,
+      "scene": "sofa"
     }
   ]
 }
