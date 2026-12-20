@@ -38,4 +38,10 @@ Neues reproduzierbares Skript `Avatare/Skripte/avatar_basis_texture_v60.py` mit 
 
 ## 4. Deployment
 
-Wird nach der Freigabe-/Deployment-Prüfung ergänzt.
+Build `mateo-v60` (Code-Commit `11c894c`, enthält zusätzlich den bisher nicht deployten v59-Stand) wurde am 20.12.2026 auf den Spooky-PC ausgerollt:
+
+- **Staging:** 37 Dateien (App inkl. `app/social.py`, Web-Shell/Assets, 19 neu exportierte GLBs, v60-Skript, Doku) als SHA-256-Manifest `v60_manifest.json` + `v60_stage.tar` (245.667.840 Bytes); `activities.json` und `data/` wurden nicht angefasst.
+- **Rollout:** 34 bestehende Dateien nach `C:\Temp\backup-v60-vor-rollout` gesichert, Dienst `VisibleAI` gestoppt, Tar in `C:\Program Files\VisibleAI` entpackt, Dienst gestartet (**Running**), **`VERIFY total=37 ok=37 bad=0`**; Temp-Dateien auf dem Server danach entfernt.
+- **Produktionsprüfung:** `/api/health` `status=ok`, `web_build=mateo-v60`, `platform=Windows`, `tls=true`; statische Dateien `/`, `/sw.js`, `/static/app.js?v=61`, `/static/styles.css?v=42`, `/static/avatar3d.js?v=29`, `/static/avatar3d_companion.js?v=7` byteidentisch zum Manifest; **24/24 öffentliche/Basis-Modelle** byteidentisch zu den lokalen GLBs; `/api/client/living` OK (`pair_count=192`, `mode=paused`, `companion=""`, Social-State vorhanden); unauthentifizierter Nude-Abruf 401 (Privatmodus-Schranke unverändert).
+- **Erhalt:** 12 Geräte (Hash `497d9960c29909c4`), `active_avatar=mateo_busch`, 10 Gespräche/167 Nachrichten, kein Pairing, `living.mode=paused`, `music=false`, Companion leer – vor und nach dem Deployment identisch. `config.json`-Hash änderte sich beim Dienststart von `a6da5edf…` auf `1727cd82…` (Schlüsselwerte unverändert).
+- **Grenzen:** Kein temporäres Produktions-Pairing/keine physische Geräteabnahme in diesem Rollout; die visuelle Prüfung erfolgte lokal im WebGL-Client (Edge/Chromium+SwiftShader) und über Textur-Kontaktbögen.

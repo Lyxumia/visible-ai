@@ -33,4 +33,4 @@
 - Kein TV-Szenen-Asset vorhanden, daher wird „Fernsehen“ nicht als gemeinsame Aktivität angeboten.
 - Paar-Tuning bleibt kuratierte Offsets/Bounding-Boxen, keine Physik; einzelne Sofa-Übergangsclips haben verbleibende weiche Polsterkontakte (siehe `docs/SITZ_BETT_KORREKTUR_V59.md`).
 - Die Rückkehr-Begrüßung nutzt bei tatsächlichen Ereignissen das lokale LLM; ohne Ereignisse wird bewusst die deterministische generische Begrüßung verwendet, um erfundene Erinnerungen auszuschließen.
-- Deployment erfolgt nicht eigenmächtig; Build `mateo-v59` ist lokal fertig getestet und deploymentbereit.
+- Deployment: v59 wurde nicht separat, sondern gemeinsam mit v60 als Build `mateo-v60` am 20.12.2026 auf Spooky ausgerollt (Details im v60-Abschnitt von `docs/TESTBERICHT.md`).
