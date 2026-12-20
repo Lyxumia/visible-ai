@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v56';
+  var CLIENT_BUILD = 'mateo-v58';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -6743,6 +6743,13 @@
   // Read-only diagnostics hook for automated UI tests (no mutation surface).
   try {
     window.__mateoDiag = function () { return State.diag.events.slice(); };
+    window.__mateoDebugFurnitureScan = function (clips, scene, fracs, actor) {
+      try {
+        if (!jannikPortrait) return null;
+        if (actor === 'companion') return jannikPortrait.scanCompanionFurniture ? jannikPortrait.scanCompanionFurniture(clips, scene, fracs) : null;
+        return jannikPortrait.scanFurniture ? jannikPortrait.scanFurniture(clips, scene, fracs) : null;
+      } catch (e) { return { error: String(e && e.message || e) }; }
+    };
     window.__mateoDebug = function () {
       return {
         build: CLIENT_BUILD, visualAvatar: settings.visualAvatar, avatar3dMigrated: !!settings.avatar3dMigrated, outputMode: settings.outputMode,

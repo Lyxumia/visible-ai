@@ -554,7 +554,8 @@
     this._restoreCompanionLegFold(comp);
     comp.root.position.set(0, 0, 0);
     var rotX = pose === 'bed_lie' ? -Math.PI / 2 : 0;
-    comp.root.rotation.set(rotX, pose === 'bed_lie' ? 0 : (info.yaw || 0), 0, 'YXZ');
+    var duoYaw0 = this._duoB.yaw || 0;
+    comp.root.rotation.set(rotX, pose === 'bed_lie' ? duoYaw0 : ((info.yaw || 0) + duoYaw0), 0, 'YXZ');
     comp.root.scale.setScalar(1);
     comp.root.updateMatrixWorld(true);
     this._updateCompanionArmFlex(comp);
@@ -596,12 +597,12 @@
       var sink = 0.015;
       if (!info.feet) {
         var foldAngle = 0, foldSign = 1, foldOk = false;
-        for (var pass = 0; pass < 9; pass++) {
+        for (var pass = 0; pass < 14; pass++) {
           measure();
           var sc = regionMin(comp.seatIndices, 0.78, 1.12);
           var excess = (sc - b.minY) - (top - sink - floor);
           if (excess <= 0.012) break;
-          var nextAngle = clamp(foldAngle + excess / 1.6, 0, 0.62);
+          var nextAngle = clamp(foldAngle + excess / 1.35, 0, 0.95);
           if (nextAngle <= 0.004) break;
           if (!foldOk) {
             this._restoreCompanionLegFold(comp);
@@ -645,15 +646,16 @@
       var torsoYb = regionMin(comp.torsoIndices, 0.78, 1.58);
       var uprightBed = (hv.y - pv.y) > 0.25 && (pv.y - b.minY) > 0.45;
       if (uprightBed) {
-        var bedEdgeZ = -0.60;
+        var bedEdgeZ = -0.40;
+        var bedSeatY = regionMin(comp.seatIndices, 0.78, 1.12);
         comp.root.position.x = -pv.x;
-        comp.root.position.y = floor - b.minY;
+        comp.root.position.y = Math.max(top - 0.015 - bedSeatY, floor - b.minY);
         comp.root.position.z = bedEdgeZ - pv.z;
         focusZ = bedEdgeZ;
       } else if ((torsoYb - b.minY) > 0.25) {
         comp.root.position.x = (info.x || 0) - (b.minX + b.maxX) / 2;
         comp.root.position.y = top + 0.003 - torsoYb;
-        comp.root.position.z = (edgeZ + 0.04) - b.maxZ;
+        comp.root.position.z = centerZ - (b.minZ + b.maxZ) / 2;
         focusZ = -0.92;
       } else {
         comp.root.position.x = (info.x || 0) - (b.minX + b.maxX) / 2;
@@ -662,6 +664,21 @@
         focusZ = centerZ;
       }
     } else {
+      if (!comp._furnitureIdx || comp._furnitureIdxBody !== body) {
+        var fp0 = body.geometry.attributes.position, fn0 = fp0.count, fidx0 = [];
+        for (var fi0 = 0; fi0 < fn0; fi0++) { if (fp0.getY(fi0) <= 1.08 || fi0 % 6 === 0) fidx0.push(fi0); }
+        comp._furnitureIdx = fidx0;
+        comp._furnitureIdxBody = body;
+      }
+      var fv = new T.Vector3();
+      b.minX = b.minY = b.minZ = Infinity;
+      b.maxX = b.maxY = b.maxZ = -Infinity;
+      for (var fk0 = 0; fk0 < comp._furnitureIdx.length; fk0++) {
+        body.boneTransform(comp._furnitureIdx[fk0], fv); fv.applyMatrix4(body.matrixWorld);
+        if (fv.x < b.minX) b.minX = fv.x; if (fv.x > b.maxX) b.maxX = fv.x;
+        if (fv.y < b.minY) b.minY = fv.y; if (fv.y > b.maxY) b.maxY = fv.y;
+        if (fv.z < b.minZ) b.minZ = fv.z; if (fv.z > b.maxZ) b.maxZ = fv.z;
+      }
       comp.root.position.x = -pv.x;
       comp.root.position.y = floor - b.minY;
       var frontZ = Math.max(0, edgeZ + 0.10 - b.minZ);
@@ -670,7 +687,108 @@
     }
     comp.root.position.x += this._duoB.x;
     comp.root.position.z += this._duoB.z || 0;
-    comp.root.rotation.y += this._duoB.yaw;
+    var baseRootZ = comp.root.position.z;
+    // v57: same anti-sink resolver as the primary actor (no body/leg penetration into sofa or bed).
+    if ((pose === 'seat' || pose === 'folded' || pose === 'sofa_lie' || pose === 'bed_flat' || pose === 'bed_lie') && I.furniturePenetration) {
+      if (!comp._furnitureIdx || comp._furnitureIdxBody !== body) {
+        var fp = body.geometry.attributes.position, fn = fp.count, fidx = [];
+        for (var fi = 0; fi < fn; fi++) { if (fp.getY(fi) <= 1.08 || fi % 6 === 0) fidx.push(fi); }
+        comp._furnitureIdx = fidx;
+        comp._furnitureIdxBody = body;
+      }
+      var furScene = bed ? 'bedroom' : 'sofa';
+      var guard = 0, boundsDirty = false, lieFoldDone = false, seatShiftTotal = 0, bedShiftTotal = 0;
+      comp.root.updateMatrixWorld(true);
+      if (body.skeleton.update) body.skeleton.update();
+      var pen = I.furniturePenetration(body, comp._furnitureIdx, furScene, floor);
+      while (pen && pen.body && pen.body.depth > 0.012 && guard++ < 6) {
+        var w = pen.body;
+        if (pose === 'seat' || pose === 'folded') {
+          if (w.region === 'sofa_back') {
+            var fwd = Math.min(0.18, (-1.56) - w.z + 0.015);
+            if (fwd > 0.002) comp.root.position.z += fwd;
+            else comp.root.position.y += Math.max(0.002, 0.443 - w.y);
+          } else if (w.region === 'sofa_arm') {
+            var inward = (w.x >= 0 ? -1 : 1) * Math.min(0.12, w.depth + 0.015);
+            comp.root.position.x += inward;
+            if (guard >= 3) comp.root.position.y += Math.max(0.002, 0.443 - w.y);
+          } else if (w.y < 0.32 && w.z > -1.12 && seatShiftTotal < 0.34) {
+            var sh = Math.min(0.32, (-0.665) - w.z + 0.012, 0.34 - seatShiftTotal);
+            if (sh > 0.002) { comp.root.position.z += sh; seatShiftTotal += sh; }
+            else comp.root.position.y += Math.max(0.002, 0.443 - w.y);
+          } else {
+            comp.root.position.y += Math.max(0.002, 0.443 - w.y);
+          }
+        } else if (pose === 'sofa_lie') {
+          if (w.restY < 0.95 && !lieFoldDone && w.region !== 'sofa_back') {
+            var bestA = 0, bestS = 0, bestD = w.depth;
+            var fcache = this._sofaFoldCache || (this._sofaFoldCache = {});
+            var fkey = clip || '';
+            var fc = fcache[fkey];
+            if (fc && !fc.fail) {
+              this._restoreCompanionLegFold(comp);
+              if (this._applyCompanionLegFold(comp, fc.a, fc.s)) {
+                comp.root.updateMatrixWorld(true); if (body.skeleton.update) body.skeleton.update();
+                var pc = I.furniturePenetration(body, comp._furnitureIdx, 'sofa', floor);
+                var dc = pc && pc.body ? pc.body.depth : 0;
+                if (dc <= 0.012) { bestA = fc.a; bestS = fc.s; bestD = dc; }
+                else this._restoreCompanionLegFold(comp);
+              }
+            }
+            if (!bestS && !(fc && fc.fail)) {
+              var cands = [0.3, 0.45, 0.6, 0.75, 0.9, 1.05];
+              for (var si = 0; si < 2 && bestD > 0.012; si++) {
+                var sgn = si === 0 ? 1 : -1;
+                for (var ci = 0; ci < cands.length; ci++) {
+                  this._restoreCompanionLegFold(comp);
+                  if (!this._applyCompanionLegFold(comp, cands[ci], sgn)) continue;
+                  comp.root.updateMatrixWorld(true); if (body.skeleton.update) body.skeleton.update();
+                  var p2 = I.furniturePenetration(body, comp._furnitureIdx, 'sofa', floor);
+                  var d2 = p2 && p2.body ? p2.body.depth : 0;
+                  if (d2 < bestD - 0.006) { bestD = d2; bestA = cands[ci]; bestS = sgn; if (d2 <= 0.012) break; }
+                }
+              }
+              if (bestS) fcache[fkey] = { a: bestA, s: bestS };
+              else fcache[fkey] = { fail: true };
+            }
+            this._restoreCompanionLegFold(comp);
+            if (bestS) {
+              this._applyCompanionLegFold(comp, bestA, bestS);
+              lieFoldDone = true; boundsDirty = true;
+            } else {
+              comp.root.position.y += Math.max(0.002, 0.443 - w.y);
+            }
+          } else {
+            comp.root.position.y += Math.max(0.002, 0.443 - w.y);
+          }
+        } else {
+          if (w.z > -1.45 && bedShiftTotal < 0.36) {
+            var bsh = Math.min(0.32, (-0.355) - w.z + 0.01, 0.36 - bedShiftTotal);
+            if (bsh > 0.002) { comp.root.position.z += bsh; bedShiftTotal += bsh; }
+            else comp.root.position.y += Math.max(0.002, 0.553 - w.y);
+          } else {
+            comp.root.position.y += Math.max(0.002, 0.553 - w.y);
+          }
+        }
+        comp.root.updateMatrixWorld(true);
+        if (body.skeleton.update) body.skeleton.update();
+        pen = I.furniturePenetration(body, comp._furnitureIdx, furScene, floor);
+      }
+      if (pen && pen.floor && pen.floor.depth > 0.012) {
+        comp.root.position.y += pen.floor.depth + 0.002;
+        comp.root.updateMatrixWorld(true);
+        if (body.skeleton.update) body.skeleton.update();
+        pen = I.furniturePenetration(body, comp._furnitureIdx, furScene, floor);
+      }
+      focusZ += comp.root.position.z - baseRootZ;
+      if (boundsDirty) {
+        var keepPos = comp.root.position.clone();
+        comp.root.position.set(0, 0, 0);
+        comp.root.updateMatrixWorld(true); if (body.skeleton.update) body.skeleton.update();
+        measure();
+        comp.root.position.copy(keepPos);
+      }
+    }
     comp.root.updateMatrixWorld(true);
     if (body.skeleton.update) body.skeleton.update();
     comp._lastBounds = {
@@ -883,6 +1001,62 @@
     cam.position.set(Math.sin(yaw) * Math.cos(angle), Math.sin(angle), Math.cos(yaw) * Math.cos(angle))
       .multiplyScalar(dist).add(target);
     cam.lookAt(target); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+  };
+  A.prototype.scanCompanionFurniture = function (clips, scene, fracs) {
+    var comp = this.companion;
+    if (!comp || !comp.root || !comp.bodyMesh || !comp.mixer || !comp.clipMap || !this.sceneGroups || !this.sceneGroups[scene]) return [];
+    fracs = (Array.isArray(fracs) && fracs.length ? fracs : [0.15, 0.4, 0.65, 0.9]);
+    var prevScene = this.sceneName, prevClip = comp.currentClip, prevTime = comp.action ? comp.action.time : 0;
+    var prevA = { x: this._duoA.x, z: this._duoA.z, yaw: this._duoA.yaw },
+      prevB = { x: this._duoB.x, z: this._duoB.z, yaw: this._duoB.yaw };
+    this.setScene(scene);
+    this._duoA.x = 0; this._duoA.z = 0; this._duoA.yaw = 0;
+    this._duoB.x = 0; this._duoB.z = 0; this._duoB.yaw = 0;
+    if (!comp._furnitureIdx || comp._furnitureIdxBody !== comp.bodyMesh) {
+      var pos = comp.bodyMesh.geometry.attributes.position, n = pos.count, idx = [];
+      for (var i = 0; i < n; i++) { if (pos.getY(i) <= 1.08 || i % 6 === 0) idx.push(i); }
+      comp._furnitureIdx = idx;
+      comp._furnitureIdxBody = comp.bodyMesh;
+    }
+    var floor = this._groundY(), out = [];
+    for (var ci = 0; ci < clips.length; ci++) {
+      var name = clips[ci];
+      if (!comp.clipMap[name]) { out.push({ clip: name, missing: true }); continue; }
+      this._restoreCompanionLegFold(comp);
+      comp.mixer.stopAllAction();
+      comp.action = null; comp.prevAction = null; comp.currentClip = ''; comp._playingPose = '';
+      this._playCompanion(name, 0, true);
+      if (!comp.action || comp.currentClip !== name) { out.push({ clip: name, missing: true }); continue; }
+      var dur = Math.max(0.05, comp.clipMap[name].duration || 1), bodyMax = null, legsMax = null, floorMax = null, worstAt = null;
+      for (var fi = 0; fi < fracs.length; fi++) {
+        var frac = fracs[fi];
+        this._restoreCompanionLegFold(comp);
+        comp.action.time = Math.max(0, Math.min(dur - 0.001, dur * frac));
+        comp.mixer.update(0);
+        this._groundCompanionPose(comp, name);
+        comp.root.updateMatrixWorld(true);
+        var m = I.furniturePenetration ? I.furniturePenetration(comp.bodyMesh, comp._furnitureIdx, scene, floor) : null;
+        if (!m) continue;
+        if (m.body && (!bodyMax || m.body.depth > bodyMax.depth)) { bodyMax = m.body; worstAt = frac; }
+        if (m.legs && (!legsMax || m.legs.depth > legsMax.depth)) legsMax = m.legs;
+        if (m.floor && (!floorMax || m.floor.depth > floorMax.depth)) floorMax = m.floor;
+      }
+      var info = this._poseInfoFor(name);
+      out.push({ clip: name, pose: info.type || '', dur: Math.round(dur * 1000) / 1000,
+        body: bodyMax, legs: legsMax, floor: floorMax, worstAt: worstAt });
+    }
+    this._restoreCompanionLegFold(comp);
+    comp.mixer.stopAllAction();
+    comp.action = null; comp.prevAction = null; comp.currentClip = ''; comp._playingPose = '';
+    this._duoA.x = prevA.x; this._duoA.z = prevA.z; this._duoA.yaw = prevA.yaw;
+    this._duoB.x = prevB.x; this._duoB.z = prevB.z; this._duoB.yaw = prevB.yaw;
+    if (prevScene && this.sceneGroups[prevScene]) this.setScene(prevScene);
+    if (prevClip && comp.clipMap[prevClip] && comp.mixer) {
+      this._playCompanion(prevClip, 0, true);
+      if (comp.action) { comp.action.time = Math.max(0, prevTime || 0); comp.mixer.update(0); }
+      this._groundCompanionPose(comp, prevClip);
+    }
+    return out;
   };
   A.prototype.getCompanionMetrics = function () {
     var comp = this.companion;

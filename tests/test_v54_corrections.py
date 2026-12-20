@@ -131,8 +131,10 @@ class V54CorrectionTests(unittest.TestCase):
         self.assertIn("var centerZ = bed ? -1.50 : -1.13;", js)
         self.assertIn("support.scale.set(1, 1, 1);", js)
         for needle in ("_groundFurniturePose", "SEAT_TUNING", "SOFA_LIE", "_applyLegFold",
-                       "'ls_rejection_14': {z: -1.00, feet: true}", "uprightBed", "camZoom"):
+                       "uprightBed", "camZoom"):
             self.assertIn(needle, js)
+        # v57: ls_rejection_14 is a standing clip and is placed in front of the sofa instead of inside it.
+        self.assertIn("furniturePenetration", js)
 
 
 if __name__ == "__main__":
