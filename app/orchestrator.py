@@ -1167,9 +1167,10 @@ class Session:
             return False
         if self.private_mode:
             action["ha"] = dict(self.living.ha_context)
-        comp = self.living.companion_action(action, t)
-        if comp:
-            action["companion"] = comp
+        if not action.get("companion"):
+            comp = self.living.companion_action(action, t)
+            if comp:
+                action["companion"] = comp
         self._living_last_seq = int(action.get("seq") or 0)
         await self.send(action)
         await self.manager.broadcast_admins({"type": "living_action", "device_id": self.conn.device_id,

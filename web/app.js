@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v54';
+  var CLIENT_BUILD = 'mateo-v55';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -157,7 +157,7 @@
     outputMode: 'auto', displayMode: 'auto', autoPerspective: true,
     wakeLock: true, wakeAuto: true, workMode: false,
     scene: 'living', timeMood: 'auto', outfit: '', visualAvatar: 'mateo_busch',
-    avatarOutfit: 'alltag', avatarView: 'full', outfitsByAvatar: {}, avatar3dMigrated: false
+    avatarOutfit: 'alltag', avatarView: 'full', outfitsByAvatar: {}, livingOutfits: {}, avatar3dMigrated: false
   };
   var DEFAULT_MOTION = { tilt: 0.35, sway: 0.30, nod: 0.25, blink_ms: 4200, gaze: 0.30, energy: 0.35, lean: 0.15, smile: 0.45 };
 
@@ -194,6 +194,14 @@
     settings.avatarOutfit = normalizeOutfitId(settings.avatarOutfit);
     if ((settings.avatarOutfit === 'nude' || settings.avatarOutfit === 'basis') && !runtimePrivate) settings.avatarOutfit = 'alltag';
     if (!settings.outfitsByAvatar || typeof settings.outfitsByAvatar !== 'object' || Array.isArray(settings.outfitsByAvatar)) settings.outfitsByAvatar = {};
+    if (!settings.livingOutfits || typeof settings.livingOutfits !== 'object' || Array.isArray(settings.livingOutfits)) settings.livingOutfits = {};
+    Object.keys(settings.livingOutfits).forEach(function (aid) {
+      var raw = settings.livingOutfits[aid];
+      if (raw !== '' && raw !== 'alltag' && raw !== 'sport' && raw !== 'nude' && raw !== 'privat' && raw !== 'basis' && raw !== 'original') { delete settings.livingOutfits[aid]; return; }
+      if (!raw) { delete settings.livingOutfits[aid]; return; }
+      var val = normalizeOutfitId(raw);
+      settings.livingOutfits[aid] = (val === 'nude' || val === 'basis') && !runtimePrivate ? '' : val;
+    });
     Object.keys(settings.outfitsByAvatar).forEach(function (aid) {
       var raw = settings.outfitsByAvatar[aid];
       if (raw !== 'alltag' && raw !== 'sport' && raw !== 'nude' && raw !== 'privat' && raw !== 'basis' && raw !== 'original') { delete settings.outfitsByAvatar[aid]; return; }
@@ -227,6 +235,12 @@
     Object.keys(settings.outfitsByAvatar || {}).forEach(function (aid) {
       var val = settings.outfitsByAvatar[aid];
       out.outfitsByAvatar[aid] = (val === 'privat' || val === 'nude' || val === 'basis') ? 'alltag' : val;
+    });
+    out.livingOutfits = {};
+    Object.keys(settings.livingOutfits || {}).forEach(function (aid) {
+      var val = settings.livingOutfits[aid];
+      if (!val) return;
+      out.livingOutfits[aid] = (val === 'privat' || val === 'nude' || val === 'basis') ? '' : val;
     });
     if (PRIVATE_LOOK_IDS.indexOf(out.displayMode) >= 0) {
       out.displayMode = 'standing';
@@ -290,7 +304,8 @@
       plan: [], playlist: [], musicPlaylist: [], companion: '', companions: [], ha: {},
       config: null, profile: {}, updatedAt: 0, manualHoldUntil: 0, bpm: 104,
       naturalTimer: 0, musicTimer: 0, musicCtx: null, musicGain: null,
-      lastActionSeq: 0, activeAction: null, loaded: false
+      lastActionSeq: 0, activeAction: null, loaded: false,
+      pairs: [], pairIndex: {}, pairCount: 0, pairLoaded: false, pair: '', companionCurrent: null
     },
     gallery: null,
     wardrobe: DEFAULT_WARDROBE.map(function (x) { return Object.assign({}, x); }),
@@ -336,7 +351,8 @@
       'livingBar', 'livingStatus', 'livingModeSwitch', 'livingPhase', 'livingMeta', 'livingActivity',
       'livingMusicBadge', 'livingMusicSwitch', 'livingChatterSwitch', 'livingHaSwitch', 'livingHaStatus',
       'livingPlaylist', 'livingMusicPlaylist', 'livingCompanion', 'livingSchedule', 'btnLivingSave',
-      'livingSaveStatus', 'livingPlan', 'livingCompanions'].forEach(function (id) { els[id] = $(id); });
+      'livingSaveStatus', 'livingPlan', 'livingCompanions', 'livingOutfitPrimary', 'livingCompanionOutfit',
+      'livingPairSelect', 'livingPairPlay', 'livingCompanionPlay', 'livingCompanionActivity'].forEach(function (id) { els[id] = $(id); });
     State.meterBars = els.voiceMeter ? els.voiceMeter.getElementsByTagName('i') : [];
   }
 
@@ -888,6 +904,7 @@
     updateAll();
     if (State.token && !State.cookieAuth) syncSessionCookie();
     scheduleAssetPrefetch();
+    loadPairCatalog();
     if (State.voice.mode === 'passive' || State.voice.mode === 'active') { syncVoiceRuntime(); sendWakeState('ready'); }
     else reconcileVoice('ready');
     syncClientContext();
@@ -1664,7 +1681,7 @@
     if (isBathroomBaseOnly()) return;
     value = normalizeOutfitId(value);
     if ((value === 'nude' || value === 'basis') && !State.isPrivate) return;
-    settings.avatarOutfit = value;
+    if (!avatarId || avatarId === settings.visualAvatar) settings.avatarOutfit = value;
     if (!settings.outfitsByAvatar || typeof settings.outfitsByAvatar !== 'object') settings.outfitsByAvatar = {};
     if (avatarId) settings.outfitsByAvatar[avatarId] = value;
     saveSettings();
@@ -1733,6 +1750,13 @@
             var bathOnly = isBathroomBaseOnly();
             var outfit = bathOnly ? 'basis' : outfitForAvatar(settings.visualAvatar);
             return { avatar: settings.visualAvatar, outfit: outfit, view: settings.avatarView, private: !!State.isPrivate, bathroom: bathOnly };
+          },
+          getCompanion: function () {
+            if (!companionActive()) return null;
+            var cid = State.living.companion;
+            var bathOnly = isBathroomBaseOnly();
+            var cout = bathOnly ? 'basis' : outfitForAvatar(cid);
+            return { avatar: cid, outfit: cout, private: !!State.isPrivate, active: true, bathroom: bathOnly, fallbackOutfit: 'alltag' };
           },
           visible: on3DVisible,
           loading: on3DLoading,
@@ -3382,6 +3406,7 @@
     }
     loadPreferences();
     fetchConfig();
+    loadPairCatalog();
     showToast('Profil aktiv: ' + (State.profile.name || State.profile.id), { kind: 'ok' });
   }
 
@@ -3391,8 +3416,14 @@
     State.isPrivate = enabled;
     runtimePrivate = enabled;
     if (!enabled) {
+      State.living.pair = '';
+      State.living.companionCurrent = null;
+      if (jannikPortrait && jannikPortrait.setCompanionAction) jannikPortrait.setCompanionAction(null);
+      if (jannikPortrait && jannikPortrait.director && typeof jannikPortrait.director.stop === 'function') jannikPortrait.director.stop();
+      State.ui.lastActivityId = '';
       if (settings.avatarOutfit === 'nude' || settings.avatarOutfit === 'privat' || settings.avatarOutfit === 'basis') settings.avatarOutfit = 'alltag';
       Object.keys(settings.outfitsByAvatar || {}).forEach(function (aid) { if (settings.outfitsByAvatar[aid] === 'nude' || settings.outfitsByAvatar[aid] === 'privat' || settings.outfitsByAvatar[aid] === 'basis') settings.outfitsByAvatar[aid] = 'alltag'; });
+      Object.keys(settings.livingOutfits || {}).forEach(function (aid) { if (settings.livingOutfits[aid] === 'nude' || settings.livingOutfits[aid] === 'privat' || settings.livingOutfits[aid] === 'basis') delete settings.livingOutfits[aid]; });
       saveSettings();
     }
     var reverted = false;
@@ -4147,6 +4178,140 @@
   /* =====================================================================
    * 12b. Living Mode: autonome Tagespläne, Playlists, Musik & Interaktion
    * ===================================================================== */
+  function loadPairCatalog() {
+    if (State.living.pairLoaded || State.living.pairLoading) return;
+    State.living.pairLoading = true;
+    fetch('/static/avatar3d/pair_animations.json', { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        State.living.pairLoading = false;
+        if (!data || !Array.isArray(data.pairs)) return;
+        State.living.pairs = data.pairs;
+        State.living.pairIndex = data.activity_index || {};
+        State.living.pairCount = data.count || data.pairs.length;
+        State.living.pairLoaded = true;
+        renderLivingUI();
+      }).catch(function () { State.living.pairLoading = false; });
+  }
+  function companionAvatar() { return (State.living && State.living.companion) || ''; }
+  function companionActive() {
+    var cid = companionAvatar();
+    return !!cid && cid !== settings.visualAvatar && settings.visualAvatar !== 'mateo' &&
+      settings.visualAvatar !== 'jannik' && effectiveMode() !== 'server' && State.unlocked && !document.hidden;
+  }
+  function pairById(id) {
+    var list = (State.living && State.living.pairs) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function pairOutfitsCompatible(pair) {
+    if (!pair) return false;
+    if (pair.private && !State.isPrivate) return false;
+    if (pair.private) {
+      var a = outfitForAvatar(settings.visualAvatar), b = outfitForAvatar(companionAvatar());
+      if (a !== 'basis' && a !== 'nude' && b !== 'basis' && b !== 'nude') return false;
+    }
+    return true;
+  }
+  function pairCompatible(pair, scene, move) {
+    if (!pair || !pairOutfitsCompatible(pair)) return false;
+    var sc = scene || activeScene;
+    if (pair.scene && sc && pair.scene !== sc && !(move && move.scene === pair.scene)) return false;
+    return true;
+  }
+  function livingDesiredOutfit(avatarId, serverOutfit) {
+    if (!avatarId) return 'alltag';
+    var override = settings.livingOutfits && settings.livingOutfits[avatarId];
+    if (override) {
+      if ((override === 'nude' || override === 'basis') && !State.isPrivate) override = '';
+      else if (outfitOptionsForAvatar(avatarId).some(function (o) { return o.id === override; })) return override;
+    }
+    var so = normalizeOutfitId(serverOutfit || 'alltag');
+    if ((so === 'nude' || so === 'basis') && !State.isPrivate) so = 'alltag';
+    if (!outfitOptionsForAvatar(avatarId).some(function (o) { return o.id === so; })) so = 'alltag';
+    return so;
+  }
+  function applyLivingOutfits(primaryServer, compServer) {
+    var a = livingDesiredOutfit(settings.visualAvatar, primaryServer);
+    if (outfitForAvatar(settings.visualAvatar) !== a && !isBathroomBaseOnly()) setAvatarOutfit(settings.visualAvatar, a);
+    var cid = companionAvatar();
+    if (cid) {
+      var b = livingDesiredOutfit(cid, compServer);
+      if (outfitForAvatar(cid) !== b && !isBathroomBaseOnly()) setAvatarOutfit(cid, b);
+    }
+    saveSettings();
+    updateStageView();
+  }
+  function availablePairsForUI() {
+    var pairs = (State.living && State.living.pairs) || [];
+    var scene = activeScene;
+    var publicScene = pairs.filter(function (p) { return !p.private && p.scene === scene; });
+    if (!publicScene.length) publicScene = pairs.filter(function (p) { return !p.private; });
+    var out = publicScene.slice();
+    if (State.isPrivate) {
+      var priv = pairs.filter(function (p) { return p.private && pairOutfitsCompatible(p); });
+      out = out.concat(priv);
+    }
+    return out;
+  }
+  function playPairActivity(pair, opts) {
+    opts = opts || {};
+    if (!pair || !jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined) {
+      if (!opts.silent) showToast('Das 3D-Livebild ist noch nicht bereit.');
+      return false;
+    }
+    if (!companionActive()) { if (!opts.silent) showToast('Wähle zuerst einen Companion.'); return false; }
+    if (!pairOutfitsCompatible(pair)) {
+      if (!opts.silent) showToast(pair.private ? 'Diese Paaranimation ist nur im Privatmodus verfügbar.' : 'Diese Paaranimation ist gerade nicht verfügbar.');
+      return false;
+    }
+    var source = opts.source || 'manual';
+    if (source === 'living') {
+      if (State.living.mode !== 'living') return false;
+    } else {
+      livingNoteManual(pair.id);
+    }
+    var scene = pair.scene || activeScene;
+    if (knownSceneIds().indexOf(scene) >= 0) set3DScene(scene, true);
+    sceneEffectMode = scene === 'fitness' ? 'workout' : '';
+    showerMode = '';
+    if (jannikPortrait && jannikPortrait.setSceneEffect) jannikPortrait.setSceneEffect(sceneEffectMode);
+    applyLivingOutfits(opts.primaryOutfit || '', opts.companionOutfit || '');
+    var holdMs = opts.holdMs || Math.max(3000, Math.min(30000, Math.max(Number(pair.roles.a.duration) || 8, Number(pair.roles.b.duration) || 8) * 1000));
+    var ok = jannikPortrait.playPair(pair, { holdMs: holdMs, swap: !!opts.swap, emotion: opts.emotion || '' });
+    if (!ok) return false;
+    State.ui.lastActivityId = pair.roles.a.activity;
+    State.living.pair = pair.id;
+    State.living.companionCurrent = { avatar: companionAvatar(), id: pair.roles.b.activity, clip: pair.roles.b.clip,
+      pair_id: pair.id, placement: pair.placement, shared: true, activity_name: pair.roles.b.name || pair.name,
+      role: pair.roles.b.role || 'act', duration: pair.roles.b.duration || 8, hold_s: holdMs / 1000 };
+    if (opts.emotion) applyEmotion(opts.emotion);
+    if (source === 'living') {
+      State.living.activeAction = { id: pair.id, source: 'living', until: Date.now() + holdMs };
+      State.living.manualHoldUntil = 0;
+      if (opts.music) livingMusicStart(opts.bpm || State.living.bpm, (State.living.profile || {}).energy);
+      else livingMusicStop();
+      startLivingNatural();
+    } else if (opts.toast !== false) {
+      showToast(pair.name + ' · gemeinsam', { kind: 'ok', ms: 1800 });
+    }
+    renderLivingUI();
+    renderControl();
+    return true;
+  }
+  function playCompanionIndividual(activity) {
+    if (!activity || !companionActive()) { showToast('Wähle zuerst einen Companion.'); return false; }
+    if (!jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined) { showToast('Das 3D-Livebild ist noch nicht bereit.'); return false; }
+    if (activity.private && !State.isPrivate) { showToast('Diese Aktivität ist nur im Privatmodus verfügbar.'); return false; }
+    livingNoteManual(activity.id);
+    jannikPortrait.playCompanionActivity(activity, { duration: Math.max(2, Math.min(30, Number(activity.duration) || 8)), placement: 'parallel', gaze: true, scene: activeScene });
+    State.living.pair = '';
+    State.living.companionCurrent = { avatar: companionAvatar(), id: activity.id, clip: activity.clip || activity.id,
+      pair_id: '', placement: 'parallel', shared: false, activity_name: activity.name || activity.id, role: 'act' };
+    showToast('Companion: ' + activity.name, { ms: 1600 });
+    renderLivingUI();
+    return true;
+  }
   function livingConfig() { return (State.living && State.living.config) || {}; }
   function livingResumeMs() {
     var sec = Number(livingConfig().interaction_resume_s) || 25;
@@ -4263,6 +4428,57 @@
           var opt = makeEl('option', null, a.name); opt.value = a.id; sel.appendChild(opt);
         });
         sel.value = State.living.companion || '';
+      }
+    }
+    function fillLivingOutfitSelect(sel, avatarId, enabled) {
+      if (!sel) return;
+      var cur = (settings.livingOutfits && settings.livingOutfits[avatarId]) || '';
+      var opts = [['', 'Auto (Tagesplan)'], ['alltag', 'Alltag'], ['sport', 'Sport'], ['basis', 'Basis (Privatmodus)'], ['nude', 'Nude (Privatmodus)']];
+      var sig = avatarId + '|' + State.isPrivate + '|' + cur + '|' + enabled;
+      if (sel.dataset.sig !== sig) {
+        sel.dataset.sig = sig;
+        sel.innerHTML = '';
+        opts.forEach(function (o) {
+          var opt = makeEl('option', null, o[1]); opt.value = o[0];
+          if ((o[0] === 'basis' || o[0] === 'nude') && !State.isPrivate) opt.disabled = true;
+          sel.appendChild(opt);
+        });
+        sel.value = cur;
+      }
+      sel.disabled = !enabled;
+    }
+    fillLivingOutfitSelect(els.livingOutfitPrimary, settings.visualAvatar, true);
+    fillLivingOutfitSelect(els.livingCompanionOutfit, companionAvatar() || settings.visualAvatar, !!companionAvatar());
+    if (els.livingPairSelect) {
+      var pairList = availablePairsForUI();
+      var pSig = State.isPrivate + '|' + activeScene + '|' + (State.living.pair || '') + '|' + pairList.map(function (p) { return p.id; }).join(',');
+      if (els.livingPairSelect.dataset.sig !== pSig) {
+        els.livingPairSelect.dataset.sig = pSig;
+        els.livingPairSelect.innerHTML = '';
+        var p0 = makeEl('option', null, pairList.length ? ('Paaranimation wählen (' + pairList.length + ')') : 'Keine Paaranimationen geladen'); p0.value = '';
+        els.livingPairSelect.appendChild(p0);
+        pairList.forEach(function (p) {
+          var opt = makeEl('option', null, (p.private ? '🔒 ' : '') + p.name + ' · ' + p.scene + ' · ' + p.kind);
+          opt.value = p.id; els.livingPairSelect.appendChild(opt);
+        });
+      }
+      var wantPair = State.living.pair && pairList.some(function (p) { return p.id === State.living.pair; }) ? State.living.pair : '';
+      if (els.livingPairSelect.value !== wantPair) els.livingPairSelect.value = wantPair;
+    }
+    if (els.livingCompanionActivity) {
+      var acts = activityOptions().filter(function (a) { return State.isPrivate || !a.private; });
+      var aSig = State.isPrivate + '|' + activeScene + '|' + acts.length + '|' + (State.ui.lastActivityId || '');
+      if (els.livingCompanionActivity.dataset.sig !== aSig) {
+        els.livingCompanionActivity.dataset.sig = aSig;
+        els.livingCompanionActivity.innerHTML = '';
+        var a0 = makeEl('option', null, 'Aktivität wählen …'); a0.value = ''; els.livingCompanionActivity.appendChild(a0);
+        acts.slice().sort(function (a, b) {
+          var sa = (a.scene === activeScene ? 0 : 1), sb = (b.scene === activeScene ? 0 : 1);
+          return sa - sb || String(a.name || a.id).localeCompare(String(b.name || b.id));
+        }).forEach(function (a) {
+          var opt = makeEl('option', null, (a.private ? '🔒 ' : '') + (a.name || a.id));
+          opt.value = a.id; els.livingCompanionActivity.appendChild(opt);
+        });
       }
     }
     if (els.livingSchedule && document.activeElement !== els.livingSchedule) {
@@ -4494,6 +4710,20 @@
       return false;
     }
     var source = opts.source || 'manual';
+    if (source !== 'living' && !opts.noPair && companionActive() && !opts.pairHandled &&
+        State.living.pairIndex && State.living.pairIndex[move.id]) {
+      var pairCands = State.living.pairIndex[move.id].map(pairById).filter(function (p) {
+        if (!pairCompatible(p, move.scene || activeScene, move)) return false;
+        if (move.private && !p.private) return false;
+        if (!move.private && p.private) return false;
+        return true;
+      });
+      if (pairCands.length) {
+        var chosenPair = pairCands.find(function (p) { return p.roles.a.activity === move.id; }) || pairCands[0];
+        var swapPair = chosenPair.roles.a.activity !== move.id;
+        return playPairActivity(chosenPair, { swap: swapPair, source: 'manual', emotion: opts.emotion, primaryOutfit: opts.outfit });
+      }
+    }
     if (source === 'living') {
       if (State.living.mode !== 'living' || move.private) return false;
       if (Date.now() < State.living.manualHoldUntil) return false;
@@ -4538,28 +4768,66 @@
     if (State.living.mode !== 'living') return;
     if (Date.now() < State.living.manualHoldUntil) return;
     if (State.rec || State.transcribing || isTurnActive() || State.sessionState === 'thinking' || State.sessionState === 'speaking') return;
+    var comp = (msg.companion && typeof msg.companion === 'object') ? msg.companion : null;
+    if (msg.primary_unchanged) {
+      if (comp && companionActive() && jannikPortrait) {
+        var chold = Math.max(0.5, Number(comp.hold_s) || Number(comp.duration) || 8);
+        jannikPortrait.setCompanionAction({
+          clip: comp.clip, activityId: comp.id, name: comp.activity_name || comp.name || comp.id,
+          role: comp.role || 'act', duration: chold, placement: comp.placement || 'parallel',
+          gaze: comp.gaze !== false, pairId: comp.pair_id || '', scene: comp.scene || activeScene,
+          emotion: comp.emotion || ''
+        });
+        State.living.companionCurrent = comp;
+        State.living.pair = comp.pair_id || '';
+        State.living.lastActionSeq = Math.max(State.living.lastActionSeq, Number(msg.seq) || 0);
+        if (comp.activity_name) showToast('Companion: ' + comp.activity_name, { ms: 1600 });
+        renderLivingUI();
+        updateStatusPill();
+      }
+      return;
+    }
     var move = activityOptions().find(function (m) { return m.id === msg.id; });
     if (!move || move.private) return;
     State.living.current = {
       id: msg.id, clip: msg.clip, name: msg.name || move.name, scene: msg.scene, effect: msg.effect,
       outfit: msg.outfit, phase: msg.phase, phase_label: msg.phase_label, started_at: msg.started_at,
       ends_at: msg.ends_at, shared: !!msg.shared, shared_with: msg.shared_with || '', music: !!msg.music,
-      bpm: msg.bpm, source: msg.source, seq: msg.seq
+      bpm: msg.bpm, source: msg.source, seq: msg.seq, pair_id: msg.pair_id || ''
     };
+    State.living.companionCurrent = comp;
+    State.living.pair = (comp && comp.pair_id) || msg.pair_id || '';
     State.living.phase = msg.phase || State.living.phase;
     State.living.phaseLabel = msg.phase_label || State.living.phaseLabel;
     State.living.music = !!msg.music;
     if (msg.bpm) State.living.bpm = msg.bpm;
     if (msg.ha && typeof msg.ha === 'object') State.living.ha = msg.ha;
     if (typeof msg.seq === 'number') State.living.lastActionSeq = Math.max(State.living.lastActionSeq, msg.seq);
+    var holdSec = Math.max(0.5, Number(msg.hold_s) || Number(msg.duration) || 8);
+    var primaryOutfit = livingDesiredOutfit(settings.visualAvatar, msg.outfit);
+    var compOutfit = comp ? livingDesiredOutfit(comp.avatar, comp.outfit) : '';
+    if (comp) applyLivingOutfits(msg.outfit, comp.outfit || '');
+    else applyLivingOutfits(msg.outfit, '');
     var ok = startGalleryActivity(move, {
-      source: 'living', scene: msg.scene, effect: msg.effect, outfit: msg.outfit,
-      holdMs: (Number(msg.hold_s) || Number(msg.duration) || 8) * 1000,
-      emotion: msg.emotion, music: !!msg.music, bpm: msg.bpm, silent: true, toast: false
+      source: 'living', scene: msg.scene, effect: msg.effect, outfit: primaryOutfit,
+      holdMs: holdSec * 1000, emotion: msg.emotion, music: !!msg.music, bpm: msg.bpm,
+      silent: true, toast: false, noPair: true
     });
-    if (ok) {
+    if (ok && comp && companionActive() && jannikPortrait) {
+      jannikPortrait.setCompanionAction({
+        clip: comp.clip, activityId: comp.id, name: comp.activity_name || comp.name || comp.id,
+        role: comp.role || 'act', duration: holdSec, placement: comp.placement || 'parallel',
+        gaze: comp.gaze !== false, pairId: comp.pair_id || '', scene: comp.scene || msg.scene || activeScene,
+        emotion: comp.emotion || ''
+      });
+      if (comp.pair_id) {
+        showToast('Gemeinsam mit ' + (comp.name || comp.avatar) + ': ' + (move.name || move.id), { kind: 'ok', ms: 2200 });
+      }
+      diag('living_action', { id: msg.id, phase: msg.phase, scene: msg.scene, effect: msg.effect,
+        shared: !!msg.shared, companion: comp.avatar, companion_clip: comp.clip, pair_id: comp.pair_id || '' }, false);
+    } else if (ok && jannikPortrait) {
+      jannikPortrait.setCompanionAction(null);
       diag('living_action', { id: msg.id, phase: msg.phase, scene: msg.scene, effect: msg.effect, shared: !!msg.shared }, false);
-      if (msg.shared && msg.companion && msg.companion.name) showToast('Gemeinsam mit ' + msg.companion.name + ': ' + move.name, { kind: 'ok', ms: 2200 });
     }
     renderLivingUI();
     updateStatusPill();
@@ -5963,8 +6231,43 @@
     });
     on(els.livingCompanion, 'change', function () {
       State.living.companion = els.livingCompanion.value || '';
+      State.living.pair = '';
+      State.living.companionCurrent = null;
+      if (jannikPortrait && jannikPortrait.setCompanionAction) jannikPortrait.setCompanionAction(null);
       renderLivingUI();
       livingSend({ companion: State.living.companion, avatar: settings.visualAvatar });
+    });
+    on(els.livingOutfitPrimary, 'change', function () {
+      var val = els.livingOutfitPrimary.value || '';
+      if (!settings.livingOutfits) settings.livingOutfits = {};
+      if (val) settings.livingOutfits[settings.visualAvatar] = val; else delete settings.livingOutfits[settings.visualAvatar];
+      if (val && (val === 'nude' || val === 'basis') && !State.isPrivate) return renderLivingUI();
+      if (val) setAvatarOutfit(settings.visualAvatar, val);
+      saveSettings(); livingNoteManual(''); updateStageView(); renderLivingUI();
+    });
+    on(els.livingCompanionOutfit, 'change', function () {
+      var cid = companionAvatar(); if (!cid) return;
+      var val = els.livingCompanionOutfit.value || '';
+      if (!settings.livingOutfits) settings.livingOutfits = {};
+      if (val) settings.livingOutfits[cid] = val; else delete settings.livingOutfits[cid];
+      if (val && (val === 'nude' || val === 'basis') && !State.isPrivate) return renderLivingUI();
+      if (val) setAvatarOutfit(cid, val);
+      saveSettings(); livingNoteManual(''); updateStageView(); renderLivingUI();
+    });
+    on(els.livingPairSelect, 'change', function () {
+      State.living.pair = els.livingPairSelect.value || '';
+      renderLivingUI();
+    });
+    on(els.livingPairPlay, 'click', function () {
+      var pair = pairById(els.livingPairSelect ? els.livingPairSelect.value : State.living.pair);
+      if (!pair) { showToast('Bitte zuerst eine Paaranimation wählen.'); return; }
+      playPairActivity(pair, { source: 'manual' });
+    });
+    on(els.livingCompanionPlay, 'click', function () {
+      var id = els.livingCompanionActivity ? els.livingCompanionActivity.value : '';
+      var act = activityOptions().find(function (a) { return a.id === id; });
+      if (!act) { showToast('Bitte zuerst eine Companion-Aktivität wählen.'); return; }
+      playCompanionIndividual(act);
     });
     on(els.btnLivingSave, 'click', livingSaveSettings);
     on(document.getElementById('toggleCylinder'), 'click', function () { virtualCylinderOn = !virtualCylinderOn; applyCylinder(); renderGalleryControls(); });
@@ -6252,6 +6555,11 @@
         scene3d: activeScene, shower: showerMode, cylinder: !!virtualCylinderOn, lastActivity: State.ui.lastActivityId || '',
         sceneEffect: (jannikPortrait && jannikPortrait.sceneEffect) || sceneEffectMode || '',
         poseMetrics: (jannikPortrait && jannikPortrait.getPoseMetrics) ? jannikPortrait.getPoseMetrics() : null,
+        companion: (jannikPortrait && jannikPortrait.getCompanionMetrics) ? jannikPortrait.getCompanionMetrics() : null,
+        duo: (jannikPortrait && jannikPortrait.getDuoMetrics) ? jannikPortrait.getDuoMetrics() : null,
+        livingCompanionCurrent: State.living.companionCurrent || null,
+        livingPair: State.living.pair || '', livingPairCount: State.living.pairCount || 0,
+        livingPairsLoaded: !!State.living.pairLoaded,
         lastSceneError: (jannikPortrait && jannikPortrait.lastSceneError) || '',
         showerOn: !!(jannikPortrait && jannikPortrait.showerOn),
         razorVisible: !!(jannikPortrait && jannikPortrait.razorGroup && jannikPortrait.razorGroup.visible),

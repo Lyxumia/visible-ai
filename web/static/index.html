@@ -6,7 +6,7 @@
   <title>Mateo – Visible AI</title>
   <meta name="description" content="Mateo – dein persönlicher KI-Begleiter von Visible AI.">
   <meta name="theme-color" content="#0f0d0c">
-  <meta name="mateo-build" content="mateo-v54">
+  <meta name="mateo-build" content="mateo-v55">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -487,6 +487,18 @@
           <input id="livingMusicPlaylist" type="text" maxlength="900" autocomplete="off" placeholder="dance_groove, koya_dance_02, ks_dance_02">
           <label for="livingCompanion">Mitbewohner / Companion</label>
           <select id="livingCompanion"><option value="">Allein</option></select>
+          <label for="livingOutfitPrimary">Outfit Avatar (Auto = Tagesplan; Basis/Nude nur im Privatmodus)</label>
+          <select id="livingOutfitPrimary"><option value="">Auto (Tagesplan)</option></select>
+          <label for="livingCompanionOutfit">Outfit Companion (Auto = Tagesplan; Basis/Nude nur im Privatmodus)</label>
+          <select id="livingCompanionOutfit"><option value="">Auto (Tagesplan)</option></select>
+          <label for="livingPairSelect">Gemeinsame Paaranimation (synchron für beide Avatare)</label>
+          <select id="livingPairSelect"><option value="">Keine Paaranimation ausgewählt</option></select>
+          <div class="row-actions">
+            <button id="livingPairPlay" class="btn btn-ghost btn-small" type="button">Gemeinsam abspielen</button>
+            <button id="livingCompanionPlay" class="btn btn-ghost btn-small" type="button">Companion-Aktivität</button>
+          </div>
+          <label for="livingCompanionActivity">Eigene Aktivität für Companion (individuell)</label>
+          <select id="livingCompanionActivity"><option value="">Aktivität wählen …</option></select>
           <label for="livingSchedule">Tagesplan (JSON, optional – leer = automatischer Tagesplan)</label>
           <textarea id="livingSchedule" rows="3" maxlength="6000" autocomplete="off" placeholder='[{"start":"07:00","end":"08:00","phase":"hygiene","activities":["bad_shower"]}]'></textarea>
         </div>
@@ -541,7 +553,8 @@
 <script src="/static/jannik.js?v=12"></script>
 <script src="/static/vendor/three.min.js"></script>
 <script src="/static/vendor/GLTFLoader.js"></script>
-<script src="/static/avatar3d.js?v=23"></script>
-<script src="/static/app.js?v=55"></script>
+<script src="/static/avatar3d.js?v=24"></script>
+<script src="/static/avatar3d_companion.js?v=2"></script>
+<script src="/static/app.js?v=56"></script>
 </body>
 </html>

@@ -56,6 +56,7 @@
     this._qualityChecked = 0; this._pixelRatio = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 1.5);
     this.broken = false;
     this._loadingNow = false; this._retryCount = 0; this._retryAt = 0; this._animsRetryAt = 0;
+    if (this._companionInit) this._companionInit();
     this._init();
   }
   Avatar3DClient.prototype._init = function () {
@@ -125,6 +126,7 @@
             .then(function () { return loadPack('/static/avatar3d/animations_library.glb'); })
             .then(function () {
               if (self.loadedAvatar) self._rebuildClipMap();
+              if (self._rebuildCompanionClips) self._rebuildCompanionClips();
               resolve(self.anims);
             });
         }, reject);
@@ -142,6 +144,7 @@
     if (!this.clipMap) this.clipMap = {};
     var wasPrivate = this.currentClip && this.currentClip.indexOf('private_') === 0;
     if (this.loadedAvatar) this._rebuildClipMap();
+    if (this._rebuildCompanionClips) this._rebuildCompanionClips();
     if (!this.privateOn && wasPrivate) {
       this.currentClip = '';
       if (this.action) { try { this.action.stop(); } catch (e) {} }
@@ -464,6 +467,7 @@
         }
       }
     }
+    if (this._syncCompanion) this._syncCompanion();
     if (view !== this.view) this.setView(view);
     if (!/^[a-z_]+$/.test(avatar || '') || !/^(alltag|sport|nude|privat|basis)$/.test(outfit || '')) return;
     if ((outfit === 'nude' || outfit === 'basis') && !this.privateOn
@@ -720,7 +724,7 @@
     if (client.sceneName === 'sofa') {
       if (SOFA_LIE.has(name)) return {type: 'sofa_lie', yaw: 0};
       var sitting = /^a2sit_/.test(name) || /^(seated|arms_behind_head|crossleg)$/.test(name) ||
-        /^rascgal_sit_/.test(name) || /^stormi_sit_/.test(name) ||
+        /^rascgal_sit_/.test(name) || /^stormi_sit_/.test(name) || /^ls_conversation_sit_/.test(name) ||
         /^ls_confessing_(?:0[1-9]|1[0-3]|16|17)$/.test(name) ||
         /^ls_rejection_(?:0[3-5]|09|1[124])$/.test(name) || /^ls_sit_chair_/.test(name);
       if (sitting) {
@@ -969,6 +973,11 @@
       if (contact) { contact.visible = true; contact.position.z = focusZ; }
     }
     this.root.updateMatrixWorld(true);
+    this._lastBounds = {
+      minX: bounds.minX + this.root.position.x, maxX: bounds.maxX + this.root.position.x,
+      minY: bounds.minY + this.root.position.y, maxY: bounds.maxY + this.root.position.y,
+      minZ: bounds.minZ + this.root.position.z, maxZ: bounds.maxZ + this.root.position.z
+    };
     this._homeCamera(camPose, bed, focusZ, bounds.maxX - bounds.minX, bounds.maxY + this.root.position.y, camZoom);
   };
   Avatar3DClient.prototype._groundPose = function () {
@@ -1063,6 +1072,7 @@
     }
     this.root.position.x += dx; this.root.position.y += dy; this.root.position.z += dz;
     this.root.updateMatrixWorld(true);
+    this._lastBounds = { minX: minX + dx, maxX: maxX + dx, minY: floor, maxY: maxY + dy, minZ: minZ + dz, maxZ: maxZ + dz };
     if (support && !cylinder) {
       this._homeCamera(pose, bed, focusZ, maxX - minX, maxY + dy);
       return;
@@ -1311,6 +1321,8 @@
     var px = (this.pointer && this.pointer.x) || 0, py = (this.pointer && this.pointer.y) || 0;
     var gx = px * 0.075 + Math.sin(t * 0.37) * 0.035 + Math.sin(t * 1.27) * 0.012;
     var gy = py * 0.05 + Math.sin(t * 0.29 + 1.1) * 0.022;
+    var partnerGaze = this._partnerGaze ? this._partnerGaze(false) : null;
+    if (partnerGaze) { gx += partnerGaze.yaw * 0.42; gy += partnerGaze.pitch * 0.42; }
     if (this.living) {
       // Living Mode: autonomous gaze drift and micro-saccades while nobody points at the canvas.
       gx += Math.sin(t * 0.19 + 0.7) * 0.05 + Math.sin(t * 0.83) * 0.018;
@@ -1365,6 +1377,7 @@
     // Subtle head/neck follow + breathing nod, additive on the current animation.
     var headYaw = px * 0.12 + Math.sin(t * 0.31) * 0.018;
     var headPitch = -py * 0.075 + Math.sin(t * 0.24) * 0.012 + openAmt * 0.01;
+    if (partnerGaze) { headYaw += partnerGaze.yaw; headPitch += partnerGaze.pitch; }
     var headRoll = Math.sin(t * 0.17) * 0.015;
     if (this.living) {
       var lphase = (this.livingOpts && this.livingOpts.phase) || 'leisure';
@@ -1428,6 +1441,7 @@
       if (self.mixer) { self._resetFaceForMixer(); self.mixer.update(dt); }
       self._applyFace(mouth, now - self.epoch, dt);
       self._groundPose();
+      if (self._stepCompanion) self._stepCompanion(now, dt);
       if (self.showerOn) self._showerStep(dt);
       self._sceneStep(dt);
       if (self.virtualCylinder) self._applyOrbit();
@@ -2244,6 +2258,7 @@
     this._groundPose();
     if (!homePose(this)) this._frame();
     this._applyRazor();
+    if (this._onSceneChange) this._onSceneChange(name);
     if (this.active) this._sync();
     return true;
   };
@@ -2381,4 +2396,5 @@
     this.camera.lookAt(0, cy, 0);
   };
   root.Avatar3DClient = Avatar3DClient;
+  root.Avatar3DInternals = { poseFor: poseFor, homePose: homePose };
 })(typeof window !== 'undefined' ? window : globalThis);

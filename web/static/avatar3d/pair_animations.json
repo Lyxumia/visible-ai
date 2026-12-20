@@ -1,0 +1,6732 @@
+{
+ "version": "v55",
+ "count": 192,
+ "pairs": [
+  {
+   "id": "pair_conversation_sit_01",
+   "name": "Sitzgespräch 1",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_01",
+     "clip": "ls_conversation_sit_01",
+     "name": "Gespräch im Sitzen 1 · Man 2 (Talking/Serious)",
+     "duration": 6.067,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_04",
+     "clip": "ls_conversation_sit_04",
+     "name": "Gespräch im Sitzen 4 · Man 2 (Listening/Serious)",
+     "duration": 6.067,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_conversation_sit_02",
+   "name": "Sitzgespräch 2",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_09",
+     "clip": "ls_conversation_sit_09",
+     "name": "Gespräch im Sitzen 9 · Man 2 - (Talking 2/Serious)",
+     "duration": 6.1,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_04",
+     "clip": "ls_conversation_sit_04",
+     "name": "Gespräch im Sitzen 4 · Man 2 (Listening/Serious)",
+     "duration": 6.067,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_conversation_sit_03",
+   "name": "Sitzgespräch 3",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_01",
+     "clip": "ls_conversation_sit_01",
+     "name": "Gespräch im Sitzen 1 · Man 2 (Talking/Serious)",
+     "duration": 6.067,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_08",
+     "clip": "ls_conversation_sit_08",
+     "name": "Gespräch im Sitzen 8 · Man 2 - (Listening 2/Serious)",
+     "duration": 6.1,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_conversation_sit_04",
+   "name": "Sitzgespräch 4",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_05",
+     "clip": "ls_conversation_sit_05",
+     "name": "Gespräch im Sitzen 5 · Man 1 (Talking/Normal)",
+     "duration": 11.767,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_07",
+     "clip": "ls_conversation_sit_07",
+     "name": "Gespräch im Sitzen 7 · Man 1 (Listening/Normal)",
+     "duration": 11.767,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_conversation_sit_05",
+   "name": "Sitzgespräch 5",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_06",
+     "clip": "ls_conversation_sit_06",
+     "name": "Gespräch im Sitzen 6 · Women 1 (Talking/Normal)",
+     "duration": 11.767,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_02",
+     "clip": "ls_conversation_sit_02",
+     "name": "Gespräch im Sitzen 2 · Women 1 (Listening/Normal)",
+     "duration": 11.767,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_conversation_sit_06",
+   "name": "Sitzgespräch 6",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_10",
+     "clip": "ls_conversation_sit_10",
+     "name": "Gespräch im Sitzen 10 · Women 3 (Talking/Worried)",
+     "duration": 11.5,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_11",
+     "clip": "ls_conversation_sit_11",
+     "name": "Gespräch im Sitzen 11 · Women 3 (Listening/Worried)",
+     "duration": 11.5,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_conversation_sit_07",
+   "name": "Sitzgespräch 7",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_12",
+     "clip": "ls_conversation_sit_12",
+     "name": "Gespräch im Sitzen 12 · Women 2 (Talking/Serious)",
+     "duration": 6.1,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_13",
+     "clip": "ls_conversation_sit_13",
+     "name": "Gespräch im Sitzen 13 · Women 2 (Listening/Serious)",
+     "duration": 6.067,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_conversation_sit_08",
+   "name": "Sitzgespräch 8",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_14",
+     "clip": "ls_conversation_sit_14",
+     "name": "Gespräch im Sitzen 14 · Man 3 (Talking/Worried)",
+     "duration": 11.5,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_15",
+     "clip": "ls_conversation_sit_15",
+     "name": "Gespräch im Sitzen 15 · Man 3 (Listening/Worried)",
+     "duration": 11.5,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_conversation_sit_09",
+   "name": "Sitzgespräch 9",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_03",
+     "clip": "ls_conversation_sit_03",
+     "name": "Gespräch im Sitzen 3 · Man 2 (Look Serious)",
+     "duration": 7.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_04",
+     "clip": "ls_conversation_sit_04",
+     "name": "Gespräch im Sitzen 4 · Man 2 (Listening/Serious)",
+     "duration": 6.067,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_talk2_01",
+   "name": "Gesprächspack 1",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_02",
+     "clip": "ls_talk2_02",
+     "name": "Gesprächspack 2 2 · Normal Talk",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_04",
+     "clip": "ls_talk2_04",
+     "name": "Gesprächspack 2 4 · Normal Listen",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_talk2_02",
+   "name": "Gesprächspack 2",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_03",
+     "clip": "ls_talk2_03",
+     "name": "Gesprächspack 2 3 · Happy Talk",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_06",
+     "clip": "ls_talk2_06",
+     "name": "Gesprächspack 2 6 · Happy Listen",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_talk2_03",
+   "name": "Gesprächspack 3",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_05",
+     "clip": "ls_talk2_05",
+     "name": "Gesprächspack 2 5 · Angry Talk",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_08",
+     "clip": "ls_talk2_08",
+     "name": "Gesprächspack 2 8 · Angry Listen",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_talk2_04",
+   "name": "Gesprächspack 4",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_07",
+     "clip": "ls_talk2_07",
+     "name": "Gesprächspack 2 7 · Sad Talk",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_10",
+     "clip": "ls_talk2_10",
+     "name": "Gesprächspack 2 10 · Sad Listen",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_talk2_05",
+   "name": "Gesprächspack 5",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_09",
+     "clip": "ls_talk2_09",
+     "name": "Gesprächspack 2 9 · Scared Talk",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_01",
+     "clip": "ls_talk2_01",
+     "name": "Gesprächspack 2 1 · Scared Listen",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_sit_chair_01",
+   "name": "Stuhlsitz-Gespräch 1",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_04",
+     "clip": "ls_sit_chair_04",
+     "name": "Stuhlsitz 4 · NORMAL 1 [TALK]",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_chair_07",
+     "clip": "ls_sit_chair_07",
+     "name": "Stuhlsitz 7 · NORMAL 1 [LISTEN]",
+     "duration": 8.0,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_sit_chair_02",
+   "name": "Stuhlsitz-Gespräch 2",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_06",
+     "clip": "ls_sit_chair_06",
+     "name": "Stuhlsitz 6 · NORMAL 2 [TALK]",
+     "duration": 6.967,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_chair_09",
+     "clip": "ls_sit_chair_09",
+     "name": "Stuhlsitz 9 · NORMAL 2 [LISTEN]",
+     "duration": 6.967,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_sit_chair_03",
+   "name": "Stuhlsitz-Gespräch 3",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_08",
+     "clip": "ls_sit_chair_08",
+     "name": "Stuhlsitz 8 · NORMAL 3 [TALK]",
+     "duration": 7.967,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_chair_02",
+     "clip": "ls_sit_chair_02",
+     "name": "Stuhlsitz 2 · NORMAL 3 [LISTEN]",
+     "duration": 7.967,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_sit_chair_04",
+   "name": "Stuhlsitz-Gespräch 4",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_03",
+     "clip": "ls_sit_chair_03",
+     "name": "Stuhlsitz 3 · BAD BOY [TALK]",
+     "duration": 8.533,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_chair_05",
+     "clip": "ls_sit_chair_05",
+     "name": "Stuhlsitz 5 · BAD BOY [LISTEN]",
+     "duration": 8.533,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_sit_chair_05",
+   "name": "Stuhlsitz-Gespräch 5",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_01",
+     "clip": "ls_sit_chair_01",
+     "name": "Stuhlsitz 1 · SAD [TALK]",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_chair_10",
+     "clip": "ls_sit_chair_10",
+     "name": "Stuhlsitz 10 · SAD [LISTEN]",
+     "duration": 8.0,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_sit_floor_01",
+   "name": "Bodensitz-Gespräch 1",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "floor_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_sit_floor_01",
+     "clip": "ls_sit_floor_01",
+     "name": "Bodensitz 1 · TALK 1 (Sad)",
+     "duration": 8.567,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_02",
+     "clip": "ls_sit_floor_02",
+     "name": "Bodensitz 2 · LISTEN 1 (Sad)",
+     "duration": 8.567,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_sit_floor_02",
+   "name": "Bodensitz-Gespräch 2",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "floor_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_sit_floor_03",
+     "clip": "ls_sit_floor_03",
+     "name": "Bodensitz 3 · TALK 2 (Normal)",
+     "duration": 8.333,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_04",
+     "clip": "ls_sit_floor_04",
+     "name": "Bodensitz 4 · LISTEN 2 (Normal)",
+     "duration": 8.333,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_sit_floor_03",
+   "name": "Bodensitz-Gespräch 3",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "floor_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_sit_floor_05",
+     "clip": "ls_sit_floor_05",
+     "name": "Bodensitz 5 · TALK 3 (Crossed Legs)",
+     "duration": 6.367,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_06",
+     "clip": "ls_sit_floor_06",
+     "name": "Bodensitz 6 · LISTEN 3 (Crossed Legs)",
+     "duration": 6.367,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_sit_floor_04",
+   "name": "Bodensitz-Gespräch 4",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "floor_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_sit_floor_07",
+     "clip": "ls_sit_floor_07",
+     "name": "Bodensitz 7 · TALK 4 (Kneeling)",
+     "duration": 6.667,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_08",
+     "clip": "ls_sit_floor_08",
+     "name": "Bodensitz 8 · LISTEN 4 (Kneeling)",
+     "duration": 6.667,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_sofa_01",
+   "name": "Sofa-Gespräch 1",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2sit_sitzgespraech_01",
+     "clip": "a2sit_sitzgespraech_01",
+     "name": "Sitzgespräch 1",
+     "duration": 6.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sitzgespraech_02",
+     "clip": "a2sit_sitzgespraech_02",
+     "name": "Sitzgespräch 2",
+     "duration": 6.8,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_sofa_02",
+   "name": "Sofa-Gespräch 2",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2sit_sitzgespraech_03",
+     "clip": "a2sit_sitzgespraech_03",
+     "name": "Sitzgespräch 3",
+     "duration": 6.767,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sitzgespraech_04",
+     "clip": "a2sit_sitzgespraech_04",
+     "name": "Sitzgespräch 4",
+     "duration": 6.767,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_sofa_03",
+   "name": "Sofa-Gespräch 3",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2sit_sofagespraech_01",
+     "clip": "a2sit_sofagespraech_01",
+     "name": "Sofagespräch 1",
+     "duration": 8.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofagespraech_02",
+     "clip": "a2sit_sofagespraech_02",
+     "name": "Sofagespräch 2",
+     "duration": 8.533,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_sofa_04",
+   "name": "Sofa-Gespräch 4",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2sit_sofagespraech_03",
+     "clip": "a2sit_sofagespraech_03",
+     "name": "Sofagespräch 3",
+     "duration": 8.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofagespraech_04",
+     "clip": "a2sit_sofagespraech_04",
+     "name": "Sofagespräch 4",
+     "duration": 8.533,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_sofa_05",
+   "name": "Sofa-Gespräch 5",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2sit_sofaplausch_01",
+     "clip": "a2sit_sofaplausch_01",
+     "name": "Sofaplausch 1",
+     "duration": 7.433,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofaplausch_02",
+     "clip": "a2sit_sofaplausch_02",
+     "name": "Sofaplausch 2",
+     "duration": 6.933,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_sofa_06",
+   "name": "Sofa-Gespräch 6",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2sit_sofaplausch_03",
+     "clip": "a2sit_sofaplausch_03",
+     "name": "Sofaplausch 3",
+     "duration": 6.933,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofaplausch_04",
+     "clip": "a2sit_sofaplausch_04",
+     "name": "Sofaplausch 4",
+     "duration": 7.5,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_sofa_07",
+   "name": "Sofa-Gespräch 7",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2sit_sitzdialog_01",
+     "clip": "a2sit_sitzdialog_01",
+     "name": "Sitzdialog 1",
+     "duration": 20.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sitzdialog_02",
+     "clip": "a2sit_sitzdialog_02",
+     "name": "Sitzdialog 2",
+     "duration": 20.7,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_sofa_08",
+   "name": "Sofa-Gespräch 8",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2sit_sitzdialog_03",
+     "clip": "a2sit_sitzdialog_03",
+     "name": "Sitzdialog 3",
+     "duration": 23.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sitzdialog_04",
+     "clip": "a2sit_sitzdialog_04",
+     "name": "Sitzdialog 4",
+     "duration": 23.367,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_sofa_09",
+   "name": "Sofa-Gespräch 9",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2sit_bankgespraech_01",
+     "clip": "a2sit_bankgespraech_01",
+     "name": "Bankgespräch 1",
+     "duration": 33.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_bankgespraech_02",
+     "clip": "a2sit_bankgespraech_02",
+     "name": "Bankgespräch 2",
+     "duration": 33.367,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_sofa_10",
+   "name": "Sofa-Gespräch 10",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2sit_trost_01",
+     "clip": "a2sit_trost_01",
+     "name": "Trost spenden (still)",
+     "duration": 7.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_trost_02",
+     "clip": "a2sit_trost_02",
+     "name": "Trost annehmen",
+     "duration": 7.033,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_sofa_11",
+   "name": "Sofa-Gespräch 11",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2sit_trost_03",
+     "clip": "a2sit_trost_03",
+     "name": "Trost spenden (Dialog)",
+     "duration": 7.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_trost_02",
+     "clip": "a2sit_trost_02",
+     "name": "Trost annehmen",
+     "duration": 7.033,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_sofa_12",
+   "name": "Sofa-Gespräch 12",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2sit_traurige_unterstuetzung_01",
+     "clip": "a2sit_traurige_unterstuetzung_01",
+     "name": "Traurige Unterstützung 1",
+     "duration": 27.5,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_traurige_unterstuetzung_02",
+     "clip": "a2sit_traurige_unterstuetzung_02",
+     "name": "Traurige Unterstützung 2",
+     "duration": 27.5,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_01",
+   "name": "Gespräch 1",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_stehgespraech_01",
+     "clip": "a2_stehgespraech_01",
+     "name": "Stehgespräch 1",
+     "duration": 6.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_stehgespraech_02",
+     "clip": "a2_stehgespraech_02",
+     "name": "Stehgespräch 2",
+     "duration": 6.8,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_02",
+   "name": "Gespräch 2",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_stehgespraech_03",
+     "clip": "a2_stehgespraech_03",
+     "name": "Stehgespräch 3",
+     "duration": 6.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_stehgespraech_04",
+     "clip": "a2_stehgespraech_04",
+     "name": "Stehgespräch 4",
+     "duration": 6.8,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_03",
+   "name": "Gespräch 3",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_stehgespraech_zwei_01",
+     "clip": "a2_stehgespraech_zwei_01",
+     "name": "Stehgespräch Zwei 1",
+     "duration": 6.833,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_stehgespraech_zwei_02",
+     "clip": "a2_stehgespraech_zwei_02",
+     "name": "Stehgespräch Zwei 2",
+     "duration": 6.833,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_04",
+   "name": "Gespräch 4",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_stehgespraech_zwei_02",
+     "clip": "a2_stehgespraech_zwei_02",
+     "name": "Stehgespräch Zwei 2",
+     "duration": 6.833,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_stehgespraech_zwei_03",
+     "clip": "a2_stehgespraech_zwei_03",
+     "name": "Stehgespräch Zwei 3",
+     "duration": 6.767,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_05",
+   "name": "Gespräch 5",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_gefuehlsgespraech_01",
+     "clip": "a2_gefuehlsgespraech_01",
+     "name": "Gefühlsgespräch 1",
+     "duration": 6.733,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_gefuehlsgespraech_02",
+     "clip": "a2_gefuehlsgespraech_02",
+     "name": "Gefühlsgespräch 2",
+     "duration": 6.733,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_06",
+   "name": "Gespräch 6",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_gefuehlsgespraech_02",
+     "clip": "a2_gefuehlsgespraech_02",
+     "name": "Gefühlsgespräch 2",
+     "duration": 6.733,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_gefuehlsgespraech_03",
+     "clip": "a2_gefuehlsgespraech_03",
+     "name": "Gefühlsgespräch 3",
+     "duration": 7.5,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_07",
+   "name": "Gespräch 7",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_ausdrucksgespraech_01",
+     "clip": "a2_ausdrucksgespraech_01",
+     "name": "Ausdrucksgespräch 1",
+     "duration": 13.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_ausdrucksgespraech_02",
+     "clip": "a2_ausdrucksgespraech_02",
+     "name": "Ausdrucksgespräch 2",
+     "duration": 13.467,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_08",
+   "name": "Gespräch 8",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_ausdrucksgespraech_02",
+     "clip": "a2_ausdrucksgespraech_02",
+     "name": "Ausdrucksgespräch 2",
+     "duration": 13.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_ausdrucksgespraech_03",
+     "clip": "a2_ausdrucksgespraech_03",
+     "name": "Ausdrucksgespräch 3",
+     "duration": 10.3,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_09",
+   "name": "Gespräch 9",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_nahgespraech_01",
+     "clip": "a2_nahgespraech_01",
+     "name": "Nahgespräch 1",
+     "duration": 18.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_nahgespraech_02",
+     "clip": "a2_nahgespraech_02",
+     "name": "Nahgespräch 2",
+     "duration": 18.467,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_10",
+   "name": "Gespräch 10",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_nahgespraech_02",
+     "clip": "a2_nahgespraech_02",
+     "name": "Nahgespräch 2",
+     "duration": 18.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_nahgespraech_03",
+     "clip": "a2_nahgespraech_03",
+     "name": "Nahgespräch 3",
+     "duration": 18.433,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_11",
+   "name": "Gespräch 11",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_entschuldigung_01",
+     "clip": "a2_entschuldigung_01",
+     "name": "Entschuldigung",
+     "duration": 10.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_entschuldigung_02",
+     "clip": "a2_entschuldigung_02",
+     "name": "Zuhören 1",
+     "duration": 5.833,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_12",
+   "name": "Gespräch 12",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_entschuldigung_01",
+     "clip": "a2_entschuldigung_01",
+     "name": "Entschuldigung",
+     "duration": 10.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_entschuldigung_04",
+     "clip": "a2_entschuldigung_04",
+     "name": "Zuhören 2",
+     "duration": 5.0,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_13",
+   "name": "Gespräch 13",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_entschuldigung_05",
+     "clip": "a2_entschuldigung_05",
+     "name": "Enttäuschung",
+     "duration": 10.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_entschuldigung_06",
+     "clip": "a2_entschuldigung_06",
+     "name": "Zuhören 3",
+     "duration": 10.0,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_14",
+   "name": "Gespräch 14",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_alltagsgespraech_04",
+     "clip": "a2_alltagsgespraech_04",
+     "name": "Gespräch – Sagen",
+     "duration": 25.967,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2_alltagsgespraech_01",
+     "clip": "a2_alltagsgespraech_01",
+     "name": "Gesprächs-Idle 1",
+     "duration": 24.6,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_15",
+   "name": "Gespräch 15",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_alltagsgespraech_05",
+     "clip": "a2_alltagsgespraech_05",
+     "name": "Gespräch – Locker 1",
+     "duration": 23.9,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_alltagsgespraech_02",
+     "clip": "a2_alltagsgespraech_02",
+     "name": "Gesprächs-Idle 2",
+     "duration": 29.5,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_16",
+   "name": "Gespräch 16",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_alltagsgespraech_06",
+     "clip": "a2_alltagsgespraech_06",
+     "name": "Gespräch – Erklären",
+     "duration": 18.333,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2_alltagsgespraech_03",
+     "clip": "a2_alltagsgespraech_03",
+     "name": "Gesprächs-Idle 3",
+     "duration": 14.4,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_17",
+   "name": "Gespräch 17",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_alltagsgespraech_07",
+     "clip": "a2_alltagsgespraech_07",
+     "name": "Gespräch – Locker 2",
+     "duration": 19.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_alltagsgespraech_08",
+     "clip": "a2_alltagsgespraech_08",
+     "name": "Gespräch – Hallo",
+     "duration": 19.967,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_18",
+   "name": "Gespräch 18",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_gespraech_winken_01",
+     "clip": "a2_gespraech_winken_01",
+     "name": "Gespräch mit Winken 1",
+     "duration": 20.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_gespraech_winken_02",
+     "clip": "a2_gespraech_winken_02",
+     "name": "Gespräch mit Winken 2",
+     "duration": 10.7,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_19",
+   "name": "Gespräch 19",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_gespraech_winken_02",
+     "clip": "a2_gespraech_winken_02",
+     "name": "Gespräch mit Winken 2",
+     "duration": 10.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_gespraech_winken_03",
+     "clip": "a2_gespraech_winken_03",
+     "name": "Gespräch mit Winken 3",
+     "duration": 10.7,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_20",
+   "name": "Gespräch 20",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_dialog_zwei_01",
+     "clip": "a2_dialog_zwei_01",
+     "name": "Dialog für zwei 1",
+     "duration": 16.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_dialog_zwei_02",
+     "clip": "a2_dialog_zwei_02",
+     "name": "Dialog für zwei 2",
+     "duration": 16.467,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_21",
+   "name": "Gespräch 21",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_dialog_zwei_03",
+     "clip": "a2_dialog_zwei_03",
+     "name": "Dialog für zwei 3",
+     "duration": 16.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_dialog_zwei_04",
+     "clip": "a2_dialog_zwei_04",
+     "name": "Dialog für zwei 4",
+     "duration": 16.467,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_22",
+   "name": "Gespräch 22",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_paargespraech_01",
+     "clip": "a2_paargespraech_01",
+     "name": "Paargespräch 1",
+     "duration": 23.433,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_paargespraech_02",
+     "clip": "a2_paargespraech_02",
+     "name": "Paargespräch 2",
+     "duration": 23.433,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_23",
+   "name": "Gespräch 23",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_paargespraech_02",
+     "clip": "a2_paargespraech_02",
+     "name": "Paargespräch 2",
+     "duration": 23.433,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_paargespraech_03",
+     "clip": "a2_paargespraech_03",
+     "name": "Paargespräch 3",
+     "duration": 23.433,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_24",
+   "name": "Gespräch 24",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_handy_gespraech_01",
+     "clip": "a2_handy_gespraech_01",
+     "name": "Handy und Gespräch 1",
+     "duration": 10.5,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_handy_gespraech_02",
+     "clip": "a2_handy_gespraech_02",
+     "name": "Handy und Gespräch 2",
+     "duration": 7.8,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_living_dialog_25",
+   "name": "Gespräch 25",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_handygespraech_01",
+     "clip": "a2_handygespraech_01",
+     "name": "Handygespräch 1",
+     "duration": 14.433,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_handygespraech_02",
+     "clip": "a2_handygespraech_02",
+     "name": "Handygespräch 2",
+     "duration": 23.067,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_01",
+   "name": "Umarmung",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_01",
+     "clip": "ls_confessing_01",
+     "name": "Geständnis 1 · He Hug",
+     "duration": 4.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_confessing_02",
+     "clip": "ls_confessing_02",
+     "name": "Geständnis 2 · She Hug",
+     "duration": 4.7,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_02",
+   "name": "Kuss",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_03",
+     "clip": "ls_confessing_03",
+     "name": "Geständnis 3 · He Kiss",
+     "duration": 8.733,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_confessing_04",
+     "clip": "ls_confessing_04",
+     "name": "Geständnis 4 · She Kiss",
+     "duration": 8.733,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_03",
+   "name": "Hand an der Wange",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_05",
+     "clip": "ls_confessing_05",
+     "name": "Geständnis 5 · He Hand On Face (Listening)",
+     "duration": 5.033,
+     "role": "listen"
+    },
+    "b": {
+     "activity": "ls_confessing_08",
+     "clip": "ls_confessing_08",
+     "name": "Geständnis 8 · She Hand On Face (Talking)",
+     "duration": 5.033,
+     "role": "talk"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_04",
+   "name": "Hand an der Wange 2",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_06",
+     "clip": "ls_confessing_06",
+     "name": "Geständnis 6 · She Hand On Face (Listening)",
+     "duration": 5.033,
+     "role": "listen"
+    },
+    "b": {
+     "activity": "ls_confessing_07",
+     "clip": "ls_confessing_07",
+     "name": "Geständnis 7 · He Hand On Face (Talking)",
+     "duration": 5.033,
+     "role": "talk"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_05",
+   "name": "Glückliches Gespräch",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_09",
+     "clip": "ls_confessing_09",
+     "name": "Geständnis 9 · She Happy (Talk)",
+     "duration": 5.367,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_confessing_12",
+     "clip": "ls_confessing_12",
+     "name": "Geständnis 12 · He Happy (Listen)",
+     "duration": 5.367,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_06",
+   "name": "Glückliches Gespräch 2",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_10",
+     "clip": "ls_confessing_10",
+     "name": "Geständnis 10 · He Happy (Talk)",
+     "duration": 5.367,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_confessing_11",
+     "clip": "ls_confessing_11",
+     "name": "Geständnis 11 · She Happy (Listen)",
+     "duration": 5.367,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_07",
+   "name": "Geständnis",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_13",
+     "clip": "ls_confessing_13",
+     "name": "Geständnis 13 · She Sitting Nervous",
+     "duration": 8.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_confessing_17",
+     "clip": "ls_confessing_17",
+     "name": "Geständnis 17 · He Grabs",
+     "duration": 7.8,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_08",
+   "name": "Geständnis 2",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_16",
+     "clip": "ls_confessing_16",
+     "name": "Geständnis 16 · She Confesses",
+     "duration": 7.8,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_confessing_17",
+     "clip": "ls_confessing_17",
+     "name": "Geständnis 17 · He Grabs",
+     "duration": 7.8,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_09",
+   "name": "Stirnkuss Umarmung",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_forehead_kiss_01",
+     "clip": "ls_forehead_kiss_01",
+     "name": "Stirnkuss 1 · He Hug (Talking)",
+     "duration": 5.733,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_forehead_kiss_02",
+     "clip": "ls_forehead_kiss_02",
+     "name": "Stirnkuss 2 · She Hug (Talking)",
+     "duration": 5.733,
+     "role": "talk"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_10",
+   "name": "Stirnkuss Zuhören",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_forehead_kiss_03",
+     "clip": "ls_forehead_kiss_03",
+     "name": "Stirnkuss 3 · He Hug (Listening)",
+     "duration": 5.733,
+     "role": "listen"
+    },
+    "b": {
+     "activity": "ls_forehead_kiss_04",
+     "clip": "ls_forehead_kiss_04",
+     "name": "Stirnkuss 4 · She Hug (Listening)",
+     "duration": 5.733,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_11",
+   "name": "Stirnkuss",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_forehead_kiss_05",
+     "clip": "ls_forehead_kiss_05",
+     "name": "Stirnkuss 5 · He Hug Kiss",
+     "duration": 20.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_forehead_kiss_06",
+     "clip": "ls_forehead_kiss_06",
+     "name": "Stirnkuss 6 · She Hug Kiss",
+     "duration": 20.033,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_12",
+   "name": "Stirnkuss zart",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_forehead_kiss_07",
+     "clip": "ls_forehead_kiss_07",
+     "name": "Stirnkuss 7 · He Hug Kiss On The Forehead",
+     "duration": 9.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_forehead_kiss_08",
+     "clip": "ls_forehead_kiss_08",
+     "name": "Stirnkuss 8 · She Hug Kiss On The Forehead",
+     "duration": 9.533,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_13",
+   "name": "Unerwartete Umarmung",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_unwanted_hug_01",
+     "clip": "ls_unwanted_hug_01",
+     "name": "Unerwünschte Umarmung 1 · He approaches and hugs her.",
+     "duration": 10.2,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_unwanted_hug_02",
+     "clip": "ls_unwanted_hug_02",
+     "name": "Unerwünschte Umarmung 2 · She is surprised by the hug.",
+     "duration": 10.2,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_14",
+   "name": "Unbehagen",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_unwanted_hug_03",
+     "clip": "ls_unwanted_hug_03",
+     "name": "Unerwünschte Umarmung 3 · He Unwanted (Speaking)",
+     "duration": 9.2,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_unwanted_hug_05",
+     "clip": "ls_unwanted_hug_05",
+     "name": "Unerwünschte Umarmung 5 · She Clumsy (Talking)",
+     "duration": 9.2,
+     "role": "talk"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_15",
+   "name": "Unbehagen 2",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_unwanted_hug_04",
+     "clip": "ls_unwanted_hug_04",
+     "name": "Unerwünschte Umarmung 4 · He Unwanted (Listening)",
+     "duration": 9.2,
+     "role": "listen"
+    },
+    "b": {
+     "activity": "ls_unwanted_hug_06",
+     "clip": "ls_unwanted_hug_06",
+     "name": "Unerwünschte Umarmung 6 · She Clumsy (Listening)",
+     "duration": 9.2,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_16",
+   "name": "Ablehnung",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_rejection_01",
+     "clip": "ls_rejection_01",
+     "name": "Ablehnung 1 · He rejects (Speaking)",
+     "duration": 10.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_rejection_03",
+     "clip": "ls_rejection_03",
+     "name": "Ablehnung 3 · She worried (Talking)",
+     "duration": 4.467,
+     "role": "talk"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_17",
+   "name": "Ablehnung ruhig",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_rejection_01",
+     "clip": "ls_rejection_01",
+     "name": "Ablehnung 1 · He rejects (Speaking)",
+     "duration": 10.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_rejection_04",
+     "clip": "ls_rejection_04",
+     "name": "Ablehnung 4 · She worried (Quiet)",
+     "duration": 4.467,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_18",
+   "name": "Ablehnung zuhören",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_rejection_02",
+     "clip": "ls_rejection_02",
+     "name": "Ablehnung 2 · He rejects (Listening)",
+     "duration": 8.1,
+     "role": "listen"
+    },
+    "b": {
+     "activity": "ls_rejection_03",
+     "clip": "ls_rejection_03",
+     "name": "Ablehnung 3 · She worried (Talking)",
+     "duration": 4.467,
+     "role": "talk"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_19",
+   "name": "Trauriges Gespräch",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_rejection_06",
+     "clip": "ls_rejection_06",
+     "name": "Ablehnung 6 · He Lying Down Looks",
+     "duration": 4.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_rejection_12",
+     "clip": "ls_rejection_12",
+     "name": "Ablehnung 12 · She turns her sad face (Talking)",
+     "duration": 10.033,
+     "role": "talk"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_20",
+   "name": "Trauriges Gespräch 2",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_rejection_07",
+     "clip": "ls_rejection_07",
+     "name": "Ablehnung 7 · He lying sad (Talking)",
+     "duration": 4.467,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_rejection_11",
+     "clip": "ls_rejection_11",
+     "name": "Ablehnung 11 · She turns her sad face (Listening)",
+     "duration": 10.033,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_21",
+   "name": "Trauriges Gespräch 3",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_rejection_08",
+     "clip": "ls_rejection_08",
+     "name": "Ablehnung 8 · He lying sad (Quiet)",
+     "duration": 4.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_rejection_11",
+     "clip": "ls_rejection_11",
+     "name": "Ablehnung 11 · She turns her sad face (Listening)",
+     "duration": 10.033,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_22",
+   "name": "Abschied",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_rejection_13",
+     "clip": "ls_rejection_13",
+     "name": "Ablehnung 13 · He angry watches her go",
+     "duration": 6.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_rejection_14",
+     "clip": "ls_rejection_14",
+     "name": "Ablehnung 14 · She sad gets up and leaves",
+     "duration": 6.367,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_23",
+   "name": "Begrüßung 1",
+   "scene": "living",
+   "kind": "couple",
+   "placement": "face_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_begruessung_01",
+     "clip": "a2_begruessung_01",
+     "name": "Begrüßung 1",
+     "duration": 5.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_begruessung_02",
+     "clip": "a2_begruessung_02",
+     "name": "Begrüßung 2",
+     "duration": 8.7,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_24",
+   "name": "Begrüßung 2",
+   "scene": "living",
+   "kind": "couple",
+   "placement": "face_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_begruessung_03",
+     "clip": "a2_begruessung_03",
+     "name": "Begrüßung 3",
+     "duration": 5.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_begruessung_04",
+     "clip": "a2_begruessung_04",
+     "name": "Begrüßung 4",
+     "duration": 6.7,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_25",
+   "name": "Begrüßung 3",
+   "scene": "living",
+   "kind": "couple",
+   "placement": "face_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_begruessung_05",
+     "clip": "a2_begruessung_05",
+     "name": "Begrüßung 5",
+     "duration": 5.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_begruessung_06",
+     "clip": "a2_begruessung_06",
+     "name": "Begrüßung 6",
+     "duration": 5.033,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_relation_26",
+   "name": "Flirtende Begrüßung",
+   "scene": "living",
+   "kind": "couple",
+   "placement": "face_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_flirtgruss_01",
+     "clip": "a2_flirtgruss_01",
+     "name": "Flirtende Begrüßung",
+     "duration": 6.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_begruessung_03",
+     "clip": "a2_begruessung_03",
+     "name": "Begrüßung 3",
+     "duration": 5.033,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_phone_01",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_02",
+     "clip": "ls_phone_talk1_02",
+     "name": "Telefonat 1 2 · Chatting (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "seated",
+     "clip": "seated",
+     "name": "Sitzen",
+     "duration": 8.0,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_02",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_02",
+     "clip": "ls_phone_talk1_02",
+     "name": "Telefonat 1 2 · Chatting (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "stormi_idle_01",
+     "clip": "stormi_idle_01",
+     "name": "STORMI Ruhe 1",
+     "duration": 8.03,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_03",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_02",
+     "clip": "ls_phone_talk1_02",
+     "name": "Telefonat 1 2 · Chatting (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2_alltagsgespraech_01",
+     "clip": "a2_alltagsgespraech_01",
+     "name": "Gesprächs-Idle 1",
+     "duration": 24.6,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_04",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_02",
+     "clip": "ls_phone_talk1_02",
+     "name": "Telefonat 1 2 · Chatting (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "stretch",
+     "clip": "stretch",
+     "name": "Strecken",
+     "duration": 5.8,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_05",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_02",
+     "clip": "ls_phone_talk1_02",
+     "name": "Telefonat 1 2 · Chatting (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "utopya_walktalk_02",
+     "clip": "utopya_walktalk_02",
+     "name": "Utopya Walk and Talk 2",
+     "duration": 6.033,
+     "role": "talk"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_06",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_06",
+     "clip": "ls_phone_talk1_06",
+     "name": "Telefonat 1 6 · Happy #1 (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "seated",
+     "clip": "seated",
+     "name": "Sitzen",
+     "duration": 8.0,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_07",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_06",
+     "clip": "ls_phone_talk1_06",
+     "name": "Telefonat 1 6 · Happy #1 (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "stormi_idle_01",
+     "clip": "stormi_idle_01",
+     "name": "STORMI Ruhe 1",
+     "duration": 8.03,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_08",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_06",
+     "clip": "ls_phone_talk1_06",
+     "name": "Telefonat 1 6 · Happy #1 (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2_alltagsgespraech_01",
+     "clip": "a2_alltagsgespraech_01",
+     "name": "Gesprächs-Idle 1",
+     "duration": 24.6,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_09",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_06",
+     "clip": "ls_phone_talk1_06",
+     "name": "Telefonat 1 6 · Happy #1 (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "stretch",
+     "clip": "stretch",
+     "name": "Strecken",
+     "duration": 5.8,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_10",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_06",
+     "clip": "ls_phone_talk1_06",
+     "name": "Telefonat 1 6 · Happy #1 (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "utopya_walktalk_02",
+     "clip": "utopya_walktalk_02",
+     "name": "Utopya Walk and Talk 2",
+     "duration": 6.033,
+     "role": "talk"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_11",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_09",
+     "clip": "ls_phone_talk1_09",
+     "name": "Telefonat 1 9 · Happy #2 (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "seated",
+     "clip": "seated",
+     "name": "Sitzen",
+     "duration": 8.0,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_12",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_09",
+     "clip": "ls_phone_talk1_09",
+     "name": "Telefonat 1 9 · Happy #2 (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "stormi_idle_01",
+     "clip": "stormi_idle_01",
+     "name": "STORMI Ruhe 1",
+     "duration": 8.03,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_13",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_09",
+     "clip": "ls_phone_talk1_09",
+     "name": "Telefonat 1 9 · Happy #2 (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2_alltagsgespraech_01",
+     "clip": "a2_alltagsgespraech_01",
+     "name": "Gesprächs-Idle 1",
+     "duration": 24.6,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_14",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_09",
+     "clip": "ls_phone_talk1_09",
+     "name": "Telefonat 1 9 · Happy #2 (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "stretch",
+     "clip": "stretch",
+     "name": "Strecken",
+     "duration": 5.8,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_15",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone_talk1_09",
+     "clip": "ls_phone_talk1_09",
+     "name": "Telefonat 1 9 · Happy #2 (Talking)",
+     "duration": 6.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "utopya_walktalk_02",
+     "clip": "utopya_walktalk_02",
+     "name": "Utopya Walk and Talk 2",
+     "duration": 6.033,
+     "role": "talk"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_16",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_05",
+     "clip": "ls_phone2_05",
+     "name": "Handy-Szene 2 5 · Looking nails with phone (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "seated",
+     "clip": "seated",
+     "name": "Sitzen",
+     "duration": 8.0,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_17",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_05",
+     "clip": "ls_phone2_05",
+     "name": "Handy-Szene 2 5 · Looking nails with phone (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "stormi_idle_01",
+     "clip": "stormi_idle_01",
+     "name": "STORMI Ruhe 1",
+     "duration": 8.03,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_18",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_05",
+     "clip": "ls_phone2_05",
+     "name": "Handy-Szene 2 5 · Looking nails with phone (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2_alltagsgespraech_01",
+     "clip": "a2_alltagsgespraech_01",
+     "name": "Gesprächs-Idle 1",
+     "duration": 24.6,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_19",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_05",
+     "clip": "ls_phone2_05",
+     "name": "Handy-Szene 2 5 · Looking nails with phone (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "stretch",
+     "clip": "stretch",
+     "name": "Strecken",
+     "duration": 5.8,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_20",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_05",
+     "clip": "ls_phone2_05",
+     "name": "Handy-Szene 2 5 · Looking nails with phone (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "utopya_walktalk_02",
+     "clip": "utopya_walktalk_02",
+     "name": "Utopya Walk and Talk 2",
+     "duration": 6.033,
+     "role": "talk"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_21",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_telefonat_01",
+     "clip": "a2_telefonat_01",
+     "name": "Telefonat 1",
+     "duration": 17.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "seated",
+     "clip": "seated",
+     "name": "Sitzen",
+     "duration": 8.0,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_22",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_telefonat_01",
+     "clip": "a2_telefonat_01",
+     "name": "Telefonat 1",
+     "duration": 17.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "stormi_idle_01",
+     "clip": "stormi_idle_01",
+     "name": "STORMI Ruhe 1",
+     "duration": 8.03,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_23",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_telefonat_01",
+     "clip": "a2_telefonat_01",
+     "name": "Telefonat 1",
+     "duration": 17.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_alltagsgespraech_01",
+     "clip": "a2_alltagsgespraech_01",
+     "name": "Gesprächs-Idle 1",
+     "duration": 24.6,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_24",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_telefonat_01",
+     "clip": "a2_telefonat_01",
+     "name": "Telefonat 1",
+     "duration": 17.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "stretch",
+     "clip": "stretch",
+     "name": "Strecken",
+     "duration": 5.8,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_25",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_telefonat_01",
+     "clip": "a2_telefonat_01",
+     "name": "Telefonat 1",
+     "duration": 17.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "utopya_walktalk_02",
+     "clip": "utopya_walktalk_02",
+     "name": "Utopya Walk and Talk 2",
+     "duration": 6.033,
+     "role": "talk"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_26",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_handynutzung_01",
+     "clip": "a2_handynutzung_01",
+     "name": "Handynutzung 1",
+     "duration": 6.833,
+     "role": "act"
+    },
+    "b": {
+     "activity": "seated",
+     "clip": "seated",
+     "name": "Sitzen",
+     "duration": 8.0,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_27",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_handynutzung_01",
+     "clip": "a2_handynutzung_01",
+     "name": "Handynutzung 1",
+     "duration": 6.833,
+     "role": "act"
+    },
+    "b": {
+     "activity": "stormi_idle_01",
+     "clip": "stormi_idle_01",
+     "name": "STORMI Ruhe 1",
+     "duration": 8.03,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_28",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_handynutzung_01",
+     "clip": "a2_handynutzung_01",
+     "name": "Handynutzung 1",
+     "duration": 6.833,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_alltagsgespraech_01",
+     "clip": "a2_alltagsgespraech_01",
+     "name": "Gesprächs-Idle 1",
+     "duration": 24.6,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_29",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_handynutzung_01",
+     "clip": "a2_handynutzung_01",
+     "name": "Handynutzung 1",
+     "duration": 6.833,
+     "role": "act"
+    },
+    "b": {
+     "activity": "stretch",
+     "clip": "stretch",
+     "name": "Strecken",
+     "duration": 5.8,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_30",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_handynutzung_01",
+     "clip": "a2_handynutzung_01",
+     "name": "Handynutzung 1",
+     "duration": 6.833,
+     "role": "act"
+    },
+    "b": {
+     "activity": "utopya_walktalk_02",
+     "clip": "utopya_walktalk_02",
+     "name": "Utopya Walk and Talk 2",
+     "duration": 6.033,
+     "role": "talk"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_31",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_anruf_annehmen_01",
+     "clip": "a2_anruf_annehmen_01",
+     "name": "Anruf annehmen 1",
+     "duration": 33.667,
+     "role": "act"
+    },
+    "b": {
+     "activity": "seated",
+     "clip": "seated",
+     "name": "Sitzen",
+     "duration": 8.0,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_32",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_anruf_annehmen_01",
+     "clip": "a2_anruf_annehmen_01",
+     "name": "Anruf annehmen 1",
+     "duration": 33.667,
+     "role": "act"
+    },
+    "b": {
+     "activity": "stormi_idle_01",
+     "clip": "stormi_idle_01",
+     "name": "STORMI Ruhe 1",
+     "duration": 8.03,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_33",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_anruf_annehmen_01",
+     "clip": "a2_anruf_annehmen_01",
+     "name": "Anruf annehmen 1",
+     "duration": 33.667,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_alltagsgespraech_01",
+     "clip": "a2_alltagsgespraech_01",
+     "name": "Gesprächs-Idle 1",
+     "duration": 24.6,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_34",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_anruf_annehmen_01",
+     "clip": "a2_anruf_annehmen_01",
+     "name": "Anruf annehmen 1",
+     "duration": 33.667,
+     "role": "act"
+    },
+    "b": {
+     "activity": "stretch",
+     "clip": "stretch",
+     "name": "Strecken",
+     "duration": 5.8,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_35",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "living",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_anruf_annehmen_01",
+     "clip": "a2_anruf_annehmen_01",
+     "name": "Anruf annehmen 1",
+     "duration": 33.667,
+     "role": "act"
+    },
+    "b": {
+     "activity": "utopya_walktalk_02",
+     "clip": "utopya_walktalk_02",
+     "name": "Utopya Walk and Talk 2",
+     "duration": 6.033,
+     "role": "talk"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_36",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "sofa",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_05",
+     "clip": "ls_phone2_05",
+     "name": "Handy-Szene 2 5 · Looking nails with phone (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "seated",
+     "clip": "seated",
+     "name": "Sitzen",
+     "duration": 8.0,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_37",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "sofa",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_05",
+     "clip": "ls_phone2_05",
+     "name": "Handy-Szene 2 5 · Looking nails with phone (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "rascgal_sit_04",
+     "clip": "rascgal_sit_04",
+     "name": "RASCGAL Sitzen 4",
+     "duration": 7.7,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_38",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "sofa",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_05",
+     "clip": "ls_phone2_05",
+     "name": "Handy-Szene 2 5 · Looking nails with phone (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "crossleg",
+     "clip": "rascgal_sit_10",
+     "name": "Schneidersitz",
+     "duration": 3.03,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_39",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "sofa",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_05",
+     "clip": "ls_phone2_05",
+     "name": "Handy-Szene 2 5 · Looking nails with phone (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_03",
+     "clip": "ls_sit_floor_03",
+     "name": "Bodensitz 3 · TALK 2 (Normal)",
+     "duration": 8.333,
+     "role": "talk"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_40",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "sofa",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_05",
+     "clip": "ls_phone2_05",
+     "name": "Handy-Szene 2 5 · Looking nails with phone (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2sit_sofaruhe_01",
+     "clip": "a2sit_sofaruhe_01",
+     "name": "Sofaruhe 1",
+     "duration": 18.067,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_41",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "sofa",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_08",
+     "clip": "ls_phone2_08",
+     "name": "Handy-Szene 2 8 · Turns off and Look",
+     "duration": 5.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "seated",
+     "clip": "seated",
+     "name": "Sitzen",
+     "duration": 8.0,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_42",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "sofa",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_08",
+     "clip": "ls_phone2_08",
+     "name": "Handy-Szene 2 8 · Turns off and Look",
+     "duration": 5.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "rascgal_sit_04",
+     "clip": "rascgal_sit_04",
+     "name": "RASCGAL Sitzen 4",
+     "duration": 7.7,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_43",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "sofa",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_08",
+     "clip": "ls_phone2_08",
+     "name": "Handy-Szene 2 8 · Turns off and Look",
+     "duration": 5.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "crossleg",
+     "clip": "rascgal_sit_10",
+     "name": "Schneidersitz",
+     "duration": 3.03,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_44",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "sofa",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_08",
+     "clip": "ls_phone2_08",
+     "name": "Handy-Szene 2 8 · Turns off and Look",
+     "duration": 5.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_sit_floor_03",
+     "clip": "ls_sit_floor_03",
+     "name": "Bodensitz 3 · TALK 2 (Normal)",
+     "duration": 8.333,
+     "role": "talk"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_45",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "sofa",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_08",
+     "clip": "ls_phone2_08",
+     "name": "Handy-Szene 2 8 · Turns off and Look",
+     "duration": 5.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofaruhe_01",
+     "clip": "a2sit_sofaruhe_01",
+     "name": "Sofaruhe 1",
+     "duration": 18.067,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_46",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "bedroom",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_06",
+     "clip": "ls_phone2_06",
+     "name": "Handy-Szene 2 6 · Lying in Bed #1 (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "reclined",
+     "clip": "reclined",
+     "name": "Liegen",
+     "duration": 8.0,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_47",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "bedroom",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_06",
+     "clip": "ls_phone2_06",
+     "name": "Handy-Szene 2 6 · Lying in Bed #1 (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2lie_bettgespraech_01",
+     "clip": "a2lie_bettgespraech_01",
+     "name": "Bettgespräch 1",
+     "duration": 6.733,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_48",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "bedroom",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_06",
+     "clip": "ls_phone2_06",
+     "name": "Handy-Szene 2 6 · Lying in Bed #1 (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2lie_bettgefuehl_01",
+     "clip": "a2lie_bettgefuehl_01",
+     "name": "Bettgefühl 1",
+     "duration": 8.367,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_49",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "bedroom",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_06",
+     "clip": "ls_phone2_06",
+     "name": "Handy-Szene 2 6 · Lying in Bed #1 (Talking)",
+     "duration": 8.0,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2lie_aufwachen_03",
+     "clip": "a2lie_aufwachen_03",
+     "name": "Freie Schlafschleife",
+     "duration": 5.367,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_50",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "bedroom",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_10",
+     "clip": "ls_phone2_10",
+     "name": "Handy-Szene 2 10 · Bored in bed (Talking)",
+     "duration": 6.867,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "reclined",
+     "clip": "reclined",
+     "name": "Liegen",
+     "duration": 8.0,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_51",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "bedroom",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_10",
+     "clip": "ls_phone2_10",
+     "name": "Handy-Szene 2 10 · Bored in bed (Talking)",
+     "duration": 6.867,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2lie_bettgespraech_01",
+     "clip": "a2lie_bettgespraech_01",
+     "name": "Bettgespräch 1",
+     "duration": 6.733,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_52",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "bedroom",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_10",
+     "clip": "ls_phone2_10",
+     "name": "Handy-Szene 2 10 · Bored in bed (Talking)",
+     "duration": 6.867,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2lie_bettgefuehl_01",
+     "clip": "a2lie_bettgefuehl_01",
+     "name": "Bettgefühl 1",
+     "duration": 8.367,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_53",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "bedroom",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_phone2_10",
+     "clip": "ls_phone2_10",
+     "name": "Handy-Szene 2 10 · Bored in bed (Talking)",
+     "duration": 6.867,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2lie_aufwachen_03",
+     "clip": "a2lie_aufwachen_03",
+     "name": "Freie Schlafschleife",
+     "duration": 5.367,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_54",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "bedroom",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_handy_im_bett_01",
+     "clip": "a2lie_handy_im_bett_01",
+     "name": "Handy im Bett 1",
+     "duration": 32.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "reclined",
+     "clip": "reclined",
+     "name": "Liegen",
+     "duration": 8.0,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_55",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "bedroom",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_handy_im_bett_01",
+     "clip": "a2lie_handy_im_bett_01",
+     "name": "Handy im Bett 1",
+     "duration": 32.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_bettgespraech_01",
+     "clip": "a2lie_bettgespraech_01",
+     "name": "Bettgespräch 1",
+     "duration": 6.733,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_56",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "bedroom",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_handy_im_bett_01",
+     "clip": "a2lie_handy_im_bett_01",
+     "name": "Handy im Bett 1",
+     "duration": 32.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_bettgefuehl_01",
+     "clip": "a2lie_bettgefuehl_01",
+     "name": "Bettgefühl 1",
+     "duration": 8.367,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_phone_57",
+   "name": "Telefonat & eigene Beschäftigung",
+   "scene": "bedroom",
+   "kind": "parallel",
+   "placement": "parallel",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_handy_im_bett_01",
+     "clip": "a2lie_handy_im_bett_01",
+     "name": "Handy im Bett 1",
+     "duration": 32.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_aufwachen_03",
+     "clip": "a2lie_aufwachen_03",
+     "name": "Freie Schlafschleife",
+     "duration": 5.367,
+     "role": "act"
+    }
+   },
+   "primary_role": "phone"
+  },
+  {
+   "id": "pair_dance_01",
+   "name": "Gemeinsamer Tanz 1",
+   "scene": "living",
+   "kind": "dance",
+   "placement": "dance_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "dance_groove",
+     "clip": "dance_groove",
+     "name": "Tanzen",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "dance_groove",
+     "clip": "dance_groove",
+     "name": "Tanzen",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_dance_02",
+   "name": "Gemeinsamer Tanz 2",
+   "scene": "living",
+   "kind": "dance",
+   "placement": "dance_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "dance_step_touch",
+     "clip": "dance_step_touch",
+     "name": "Seitwärtsschritte",
+     "duration": 5.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "dance_step_touch",
+     "clip": "dance_step_touch",
+     "name": "Seitwärtsschritte",
+     "duration": 5.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_dance_03",
+   "name": "Gemeinsamer Tanz 3",
+   "scene": "living",
+   "kind": "dance",
+   "placement": "dance_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "dance_groove",
+     "clip": "dance_groove",
+     "name": "Tanzen",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "dance_step_touch",
+     "clip": "dance_step_touch",
+     "name": "Seitwärtsschritte",
+     "duration": 5.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_dance_04",
+   "name": "Gemeinsamer Tanz 4",
+   "scene": "living",
+   "kind": "dance",
+   "placement": "dance_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "koya_dance_02",
+     "clip": "koya_dance_02",
+     "name": "KOYA Tanz 2",
+     "duration": 17.4,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ks_dance_02",
+     "clip": "ks_dance_02",
+     "name": "KS Tanz 2",
+     "duration": 33.17,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_dance_05",
+   "name": "Gemeinsamer Tanz 5",
+   "scene": "living",
+   "kind": "dance",
+   "placement": "dance_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "koya_dance_03",
+     "clip": "koya_dance_03",
+     "name": "KOYA Tanz 3",
+     "duration": 21.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ks_dance_03",
+     "clip": "ks_dance_03",
+     "name": "KS Tanz 3",
+     "duration": 21.6,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_dance_06",
+   "name": "Gemeinsamer Tanz 6",
+   "scene": "living",
+   "kind": "dance",
+   "placement": "dance_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "koya_dance_04",
+     "clip": "koya_dance_04",
+     "name": "KOYA Tanz 4",
+     "duration": 14.4,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ks_dance_04",
+     "clip": "ks_dance_04",
+     "name": "KS Tanz 4",
+     "duration": 27.57,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_dance_07",
+   "name": "Gemeinsamer Tanz 7",
+   "scene": "living",
+   "kind": "dance",
+   "placement": "dance_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "koya_dance_05",
+     "clip": "koya_dance_05",
+     "name": "KOYA Tanz 5",
+     "duration": 40.87,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ks_dance_05",
+     "clip": "ks_dance_05",
+     "name": "KS Tanz 5",
+     "duration": 38.67,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_dance_08",
+   "name": "Gemeinsamer Tanz 8",
+   "scene": "living",
+   "kind": "dance",
+   "placement": "dance_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "koya_dance_06",
+     "clip": "koya_dance_06",
+     "name": "KOYA Tanz 6",
+     "duration": 33.27,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ks_dance_06",
+     "clip": "ks_dance_06",
+     "name": "KS Tanz 6",
+     "duration": 20.7,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_dance_09",
+   "name": "Gemeinsamer Tanz 9",
+   "scene": "living",
+   "kind": "dance",
+   "placement": "dance_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_tanzimprovisation_01",
+     "clip": "a2_tanzimprovisation_01",
+     "name": "Tanzimprovisation 1",
+     "duration": 20.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_tanzimprovisation_02",
+     "clip": "a2_tanzimprovisation_02",
+     "name": "Tanzimprovisation 2",
+     "duration": 20.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_dance_10",
+   "name": "Gemeinsamer Tanz 10",
+   "scene": "living",
+   "kind": "dance",
+   "placement": "dance_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_rapbewegung_01",
+     "clip": "a2_rapbewegung_01",
+     "name": "Rap-Bewegung 1",
+     "duration": 30.633,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_rapbewegung_02",
+     "clip": "a2_rapbewegung_02",
+     "name": "Rap-Bewegung 2",
+     "duration": 29.467,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_dance_11",
+   "name": "Gemeinsamer Tanz 11",
+   "scene": "living",
+   "kind": "dance",
+   "placement": "dance_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_rapbewegung_03",
+     "clip": "a2_rapbewegung_03",
+     "name": "Rap-Bewegung 3",
+     "duration": 30.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_rapbewegung_04",
+     "clip": "a2_rapbewegung_04",
+     "name": "Rap-Bewegung 4",
+     "duration": 28.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_fitness_01",
+   "name": "Gemeinsames Training 1",
+   "scene": "fitness",
+   "kind": "fitness",
+   "placement": "fitness_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "yoga_flow",
+     "clip": "yoga_flow",
+     "name": "Yoga",
+     "duration": 12.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "yoga_flow",
+     "clip": "yoga_flow",
+     "name": "Yoga",
+     "duration": 12.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_fitness_02",
+   "name": "Gemeinsames Training 2",
+   "scene": "fitness",
+   "kind": "fitness",
+   "placement": "fitness_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "yoga_flow",
+     "clip": "yoga_flow",
+     "name": "Yoga",
+     "duration": 12.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "stretch_flow",
+     "clip": "stretch_flow",
+     "name": "Dehnung",
+     "duration": 12.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_fitness_03",
+   "name": "Gemeinsames Training 3",
+   "scene": "fitness",
+   "kind": "fitness",
+   "placement": "fitness_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "calisthenics_flow",
+     "clip": "calisthenics_flow",
+     "name": "Gymnastik",
+     "duration": 12.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "yoga_flow",
+     "clip": "yoga_flow",
+     "name": "Yoga",
+     "duration": 12.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_fitness_04",
+   "name": "Gemeinsames Training 4",
+   "scene": "fitness",
+   "kind": "fitness",
+   "placement": "fitness_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "balance_flow",
+     "clip": "balance_flow",
+     "name": "Gleichgewicht",
+     "duration": 12.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "stretch_flow",
+     "clip": "stretch_flow",
+     "name": "Dehnung",
+     "duration": 12.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_fitness_05",
+   "name": "Gemeinsames Training 5",
+   "scene": "fitness",
+   "kind": "fitness",
+   "placement": "fitness_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "stretch_flow",
+     "clip": "stretch_flow",
+     "name": "Dehnung",
+     "duration": 12.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "stretch_flow",
+     "clip": "stretch_flow",
+     "name": "Dehnung",
+     "duration": 12.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_fitness_06",
+   "name": "Gemeinsames Training 6",
+   "scene": "fitness",
+   "kind": "fitness",
+   "placement": "fitness_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_sportstunde_01",
+     "clip": "a2_sportstunde_01",
+     "name": "Sportstunde 1",
+     "duration": 10.433,
+     "role": "act"
+    },
+    "b": {
+     "activity": "calisthenics_flow",
+     "clip": "calisthenics_flow",
+     "name": "Gymnastik",
+     "duration": 12.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_fitness_07",
+   "name": "Gemeinsames Training 7",
+   "scene": "fitness",
+   "kind": "fitness",
+   "placement": "fitness_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_laufstil_01",
+     "clip": "a2_laufstil_01",
+     "name": "Laufstil 1",
+     "duration": 4.9,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_sportstunde_01",
+     "clip": "a2_sportstunde_01",
+     "name": "Sportstunde 1",
+     "duration": 10.433,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_fitness_08",
+   "name": "Gemeinsames Training 8",
+   "scene": "fitness",
+   "kind": "fitness",
+   "placement": "fitness_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2_actionsprung_01",
+     "clip": "a2_actionsprung_01",
+     "name": "Actionsprung 1",
+     "duration": 5.567,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_laufstil_01",
+     "clip": "a2_laufstil_01",
+     "name": "Laufstil 1",
+     "duration": 4.9,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_bed_01",
+   "name": "Bett-Paar 1",
+   "scene": "bedroom",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_aufwachen_01",
+     "clip": "a2lie_aufwachen_01",
+     "name": "Schlafschleife",
+     "duration": 4.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_aufwachen_01",
+     "clip": "a2lie_aufwachen_01",
+     "name": "Schlafschleife",
+     "duration": 4.033,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_bed_02",
+   "name": "Bett-Paar 2",
+   "scene": "bedroom",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_unruhiger_schlaf_01",
+     "clip": "a2lie_unruhiger_schlaf_01",
+     "name": "Unruhiger Schlaf",
+     "duration": 27.567,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_aufwachen_01",
+     "clip": "a2lie_aufwachen_01",
+     "name": "Schlafschleife",
+     "duration": 4.033,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_bed_03",
+   "name": "Bett-Paar 3",
+   "scene": "bedroom",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_aufwachen_01",
+     "clip": "a2lie_aufwachen_01",
+     "name": "Schlafschleife",
+     "duration": 4.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_aufwachen_03",
+     "clip": "a2lie_aufwachen_03",
+     "name": "Freie Schlafschleife",
+     "duration": 5.367,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_bed_04",
+   "name": "Bett-Paar 4",
+   "scene": "bedroom",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "ls_waking_up_04",
+     "clip": "ls_waking_up_04",
+     "name": "Aufwachen 4 · She talking",
+     "duration": 8.467,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_waking_up_05",
+     "clip": "ls_waking_up_05",
+     "name": "Aufwachen 5 · She listening",
+     "duration": 8.467,
+     "role": "listen"
+    }
+   }
+  },
+  {
+   "id": "pair_bed_05",
+   "name": "Bett-Paar 5",
+   "scene": "bedroom",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_aufwachen_04",
+     "clip": "a2lie_aufwachen_04",
+     "name": "Aufwachen",
+     "duration": 7.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_aufwachen_06",
+     "clip": "a2lie_aufwachen_06",
+     "name": "Von Katze geweckt (Reden)",
+     "duration": 11.367,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_bed_06",
+   "name": "Bett-Paar 6",
+   "scene": "bedroom",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_handy_im_bett_01",
+     "clip": "a2lie_handy_im_bett_01",
+     "name": "Handy im Bett 1",
+     "duration": 32.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_handy_im_bett_02",
+     "clip": "a2lie_handy_im_bett_02",
+     "name": "Handy im Bett 2",
+     "duration": 22.2,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_bed_07",
+   "name": "Bett-Paar 7",
+   "scene": "bedroom",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_aufwachen_03",
+     "clip": "a2lie_aufwachen_03",
+     "name": "Freie Schlafschleife",
+     "duration": 5.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_aufwachen_04",
+     "clip": "a2lie_aufwachen_04",
+     "name": "Aufwachen",
+     "duration": 7.367,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_bed_08",
+   "name": "Bett-Paar 8",
+   "scene": "bedroom",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_bettgespraech_01",
+     "clip": "a2lie_bettgespraech_01",
+     "name": "Bettgespräch 1",
+     "duration": 6.733,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_bettgespraech_02",
+     "clip": "a2lie_bettgespraech_02",
+     "name": "Bettgespräch 2",
+     "duration": 6.733,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_bed_09",
+   "name": "Bett-Paar 9",
+   "scene": "bedroom",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_bettgespraech_03",
+     "clip": "a2lie_bettgespraech_03",
+     "name": "Bettgespräch 3",
+     "duration": 6.767,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_bettgespraech_04",
+     "clip": "a2lie_bettgespraech_04",
+     "name": "Bettgespräch 4",
+     "duration": 6.767,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_bed_10",
+   "name": "Bett-Paar 10",
+   "scene": "bedroom",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "alltag",
+    "sport"
+   ],
+   "private": false,
+   "roles": {
+    "a": {
+     "activity": "a2lie_bettgefuehl_01",
+     "clip": "a2lie_bettgefuehl_01",
+     "name": "Bettgefühl 1",
+     "duration": 8.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_bettgefuehl_02",
+     "clip": "a2lie_bettgefuehl_02",
+     "name": "Bettgefühl 2",
+     "duration": 8.367,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_01",
+   "name": "Privates Paar 1",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_01",
+     "clip": "private_01",
+     "name": "Privatclip 1",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_02",
+     "clip": "private_02",
+     "name": "Privatclip 2",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_02",
+   "name": "Privates Paar 2",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_03",
+     "clip": "private_03",
+     "name": "Privatclip 3",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_04",
+     "clip": "private_04",
+     "name": "Privatclip 4",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_03",
+   "name": "Privates Paar 3",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_05",
+     "clip": "private_05",
+     "name": "Privatclip 5",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_06",
+     "clip": "private_06",
+     "name": "Privatclip 6",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_04",
+   "name": "Privates Paar 4",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_07",
+     "clip": "private_07",
+     "name": "Privatclip 7",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_08",
+     "clip": "private_08",
+     "name": "Privatclip 8",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_05",
+   "name": "Privates Paar 5",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_09",
+     "clip": "private_09",
+     "name": "Privatclip 9",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_10",
+     "clip": "private_10",
+     "name": "Privatclip 10",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_06",
+   "name": "Privates Paar 6",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_11",
+     "clip": "private_11",
+     "name": "Privatclip 11",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_12",
+     "clip": "private_12",
+     "name": "Privatclip 12",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_07",
+   "name": "Privates Paar 7",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_13",
+     "clip": "private_13",
+     "name": "Privatclip 13",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_14",
+     "clip": "private_14",
+     "name": "Privatclip 14",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_08",
+   "name": "Privates Paar 8",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_15",
+     "clip": "private_15",
+     "name": "Privatclip 15",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_16",
+     "clip": "private_16",
+     "name": "Privatclip 16",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_09",
+   "name": "Privates Paar 9",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_17",
+     "clip": "private_17",
+     "name": "Privatclip 17",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_18",
+     "clip": "private_18",
+     "name": "Privatclip 18",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_10",
+   "name": "Privates Paar 10",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_19",
+     "clip": "private_19",
+     "name": "Privatclip 19",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_20",
+     "clip": "private_20",
+     "name": "Privatclip 20",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_11",
+   "name": "Privates Paar 11",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_21",
+     "clip": "private_21",
+     "name": "Privatclip 21",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_22",
+     "clip": "private_22",
+     "name": "Privatclip 22",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_12",
+   "name": "Privates Paar 12",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_23",
+     "clip": "private_23",
+     "name": "Privatclip 23",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_24",
+     "clip": "private_24",
+     "name": "Privatclip 24",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_13",
+   "name": "Privates Paar 13",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_25",
+     "clip": "private_25",
+     "name": "Privatclip 25",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_26",
+     "clip": "private_26",
+     "name": "Privatclip 26",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_14",
+   "name": "Privates Paar 14",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_27",
+     "clip": "private_27",
+     "name": "Privatclip 27",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_28",
+     "clip": "private_28",
+     "name": "Privatclip 28",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_15",
+   "name": "Privates Paar 15",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_29",
+     "clip": "private_29",
+     "name": "Privatclip 29",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_30",
+     "clip": "private_30",
+     "name": "Privatclip 30",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_16",
+   "name": "Privates Paar 16",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_31",
+     "clip": "private_31",
+     "name": "Privatclip 31",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_32",
+     "clip": "private_32",
+     "name": "Privatclip 32",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_17",
+   "name": "Privates Paar 17",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_33",
+     "clip": "private_33",
+     "name": "Privatclip 33",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_34",
+     "clip": "private_34",
+     "name": "Privatclip 34",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_18",
+   "name": "Privates Paar 18",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_35",
+     "clip": "private_35",
+     "name": "Privatclip 35",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_36",
+     "clip": "private_36",
+     "name": "Privatclip 36",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_19",
+   "name": "Privates Paar 19",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_37",
+     "clip": "private_37",
+     "name": "Privatclip 37",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_38",
+     "clip": "private_38",
+     "name": "Privatclip 38",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  },
+  {
+   "id": "pair_private_20",
+   "name": "Privates Paar 20",
+   "scene": "studio",
+   "kind": "private",
+   "placement": "studio_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": [
+    "basis",
+    "nude"
+   ],
+   "private": true,
+   "roles": {
+    "a": {
+     "activity": "private_39",
+     "clip": "private_39",
+     "name": "Privatclip 39",
+     "duration": 6.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "private_40",
+     "clip": "private_40",
+     "name": "Privatclip 40",
+     "duration": 6.0,
+     "role": "act"
+    }
+   }
+  }
+ ],
+ "activity_index": {
+  "ls_conversation_sit_01": [
+   "pair_conversation_sit_01",
+   "pair_conversation_sit_03"
+  ],
+  "ls_conversation_sit_04": [
+   "pair_conversation_sit_01",
+   "pair_conversation_sit_02",
+   "pair_conversation_sit_09"
+  ],
+  "ls_conversation_sit_09": [
+   "pair_conversation_sit_02"
+  ],
+  "ls_conversation_sit_08": [
+   "pair_conversation_sit_03"
+  ],
+  "ls_conversation_sit_05": [
+   "pair_conversation_sit_04"
+  ],
+  "ls_conversation_sit_07": [
+   "pair_conversation_sit_04"
+  ],
+  "ls_conversation_sit_06": [
+   "pair_conversation_sit_05"
+  ],
+  "ls_conversation_sit_02": [
+   "pair_conversation_sit_05"
+  ],
+  "ls_conversation_sit_10": [
+   "pair_conversation_sit_06"
+  ],
+  "ls_conversation_sit_11": [
+   "pair_conversation_sit_06"
+  ],
+  "ls_conversation_sit_12": [
+   "pair_conversation_sit_07"
+  ],
+  "ls_conversation_sit_13": [
+   "pair_conversation_sit_07"
+  ],
+  "ls_conversation_sit_14": [
+   "pair_conversation_sit_08"
+  ],
+  "ls_conversation_sit_15": [
+   "pair_conversation_sit_08"
+  ],
+  "ls_conversation_sit_03": [
+   "pair_conversation_sit_09"
+  ],
+  "ls_talk2_02": [
+   "pair_talk2_01"
+  ],
+  "ls_talk2_04": [
+   "pair_talk2_01"
+  ],
+  "ls_talk2_03": [
+   "pair_talk2_02"
+  ],
+  "ls_talk2_06": [
+   "pair_talk2_02"
+  ],
+  "ls_talk2_05": [
+   "pair_talk2_03"
+  ],
+  "ls_talk2_08": [
+   "pair_talk2_03"
+  ],
+  "ls_talk2_07": [
+   "pair_talk2_04"
+  ],
+  "ls_talk2_10": [
+   "pair_talk2_04"
+  ],
+  "ls_talk2_09": [
+   "pair_talk2_05"
+  ],
+  "ls_talk2_01": [
+   "pair_talk2_05"
+  ],
+  "ls_sit_chair_04": [
+   "pair_sit_chair_01"
+  ],
+  "ls_sit_chair_07": [
+   "pair_sit_chair_01"
+  ],
+  "ls_sit_chair_06": [
+   "pair_sit_chair_02"
+  ],
+  "ls_sit_chair_09": [
+   "pair_sit_chair_02"
+  ],
+  "ls_sit_chair_08": [
+   "pair_sit_chair_03"
+  ],
+  "ls_sit_chair_02": [
+   "pair_sit_chair_03"
+  ],
+  "ls_sit_chair_03": [
+   "pair_sit_chair_04"
+  ],
+  "ls_sit_chair_05": [
+   "pair_sit_chair_04"
+  ],
+  "ls_sit_chair_01": [
+   "pair_sit_chair_05"
+  ],
+  "ls_sit_chair_10": [
+   "pair_sit_chair_05"
+  ],
+  "ls_sit_floor_01": [
+   "pair_sit_floor_01"
+  ],
+  "ls_sit_floor_02": [
+   "pair_sit_floor_01"
+  ],
+  "ls_sit_floor_03": [
+   "pair_sit_floor_02",
+   "pair_phone_39",
+   "pair_phone_44"
+  ],
+  "ls_sit_floor_04": [
+   "pair_sit_floor_02"
+  ],
+  "ls_sit_floor_05": [
+   "pair_sit_floor_03"
+  ],
+  "ls_sit_floor_06": [
+   "pair_sit_floor_03"
+  ],
+  "ls_sit_floor_07": [
+   "pair_sit_floor_04"
+  ],
+  "ls_sit_floor_08": [
+   "pair_sit_floor_04"
+  ],
+  "a2sit_sitzgespraech_01": [
+   "pair_sofa_01"
+  ],
+  "a2sit_sitzgespraech_02": [
+   "pair_sofa_01"
+  ],
+  "a2sit_sitzgespraech_03": [
+   "pair_sofa_02"
+  ],
+  "a2sit_sitzgespraech_04": [
+   "pair_sofa_02"
+  ],
+  "a2sit_sofagespraech_01": [
+   "pair_sofa_03"
+  ],
+  "a2sit_sofagespraech_02": [
+   "pair_sofa_03"
+  ],
+  "a2sit_sofagespraech_03": [
+   "pair_sofa_04"
+  ],
+  "a2sit_sofagespraech_04": [
+   "pair_sofa_04"
+  ],
+  "a2sit_sofaplausch_01": [
+   "pair_sofa_05"
+  ],
+  "a2sit_sofaplausch_02": [
+   "pair_sofa_05"
+  ],
+  "a2sit_sofaplausch_03": [
+   "pair_sofa_06"
+  ],
+  "a2sit_sofaplausch_04": [
+   "pair_sofa_06"
+  ],
+  "a2sit_sitzdialog_01": [
+   "pair_sofa_07"
+  ],
+  "a2sit_sitzdialog_02": [
+   "pair_sofa_07"
+  ],
+  "a2sit_sitzdialog_03": [
+   "pair_sofa_08"
+  ],
+  "a2sit_sitzdialog_04": [
+   "pair_sofa_08"
+  ],
+  "a2sit_bankgespraech_01": [
+   "pair_sofa_09"
+  ],
+  "a2sit_bankgespraech_02": [
+   "pair_sofa_09"
+  ],
+  "a2sit_trost_01": [
+   "pair_sofa_10"
+  ],
+  "a2sit_trost_02": [
+   "pair_sofa_10",
+   "pair_sofa_11"
+  ],
+  "a2sit_trost_03": [
+   "pair_sofa_11"
+  ],
+  "a2sit_traurige_unterstuetzung_01": [
+   "pair_sofa_12"
+  ],
+  "a2sit_traurige_unterstuetzung_02": [
+   "pair_sofa_12"
+  ],
+  "a2_stehgespraech_01": [
+   "pair_living_dialog_01"
+  ],
+  "a2_stehgespraech_02": [
+   "pair_living_dialog_01"
+  ],
+  "a2_stehgespraech_03": [
+   "pair_living_dialog_02"
+  ],
+  "a2_stehgespraech_04": [
+   "pair_living_dialog_02"
+  ],
+  "a2_stehgespraech_zwei_01": [
+   "pair_living_dialog_03"
+  ],
+  "a2_stehgespraech_zwei_02": [
+   "pair_living_dialog_03",
+   "pair_living_dialog_04"
+  ],
+  "a2_stehgespraech_zwei_03": [
+   "pair_living_dialog_04"
+  ],
+  "a2_gefuehlsgespraech_01": [
+   "pair_living_dialog_05"
+  ],
+  "a2_gefuehlsgespraech_02": [
+   "pair_living_dialog_05",
+   "pair_living_dialog_06"
+  ],
+  "a2_gefuehlsgespraech_03": [
+   "pair_living_dialog_06"
+  ],
+  "a2_ausdrucksgespraech_01": [
+   "pair_living_dialog_07"
+  ],
+  "a2_ausdrucksgespraech_02": [
+   "pair_living_dialog_07",
+   "pair_living_dialog_08"
+  ],
+  "a2_ausdrucksgespraech_03": [
+   "pair_living_dialog_08"
+  ],
+  "a2_nahgespraech_01": [
+   "pair_living_dialog_09"
+  ],
+  "a2_nahgespraech_02": [
+   "pair_living_dialog_09",
+   "pair_living_dialog_10"
+  ],
+  "a2_nahgespraech_03": [
+   "pair_living_dialog_10"
+  ],
+  "a2_entschuldigung_01": [
+   "pair_living_dialog_11",
+   "pair_living_dialog_12"
+  ],
+  "a2_entschuldigung_02": [
+   "pair_living_dialog_11"
+  ],
+  "a2_entschuldigung_04": [
+   "pair_living_dialog_12"
+  ],
+  "a2_entschuldigung_05": [
+   "pair_living_dialog_13"
+  ],
+  "a2_entschuldigung_06": [
+   "pair_living_dialog_13"
+  ],
+  "a2_alltagsgespraech_04": [
+   "pair_living_dialog_14"
+  ],
+  "a2_alltagsgespraech_01": [
+   "pair_living_dialog_14",
+   "pair_phone_03",
+   "pair_phone_08",
+   "pair_phone_13",
+   "pair_phone_18",
+   "pair_phone_23",
+   "pair_phone_28",
+   "pair_phone_33"
+  ],
+  "a2_alltagsgespraech_05": [
+   "pair_living_dialog_15"
+  ],
+  "a2_alltagsgespraech_02": [
+   "pair_living_dialog_15"
+  ],
+  "a2_alltagsgespraech_06": [
+   "pair_living_dialog_16"
+  ],
+  "a2_alltagsgespraech_03": [
+   "pair_living_dialog_16"
+  ],
+  "a2_alltagsgespraech_07": [
+   "pair_living_dialog_17"
+  ],
+  "a2_alltagsgespraech_08": [
+   "pair_living_dialog_17"
+  ],
+  "a2_gespraech_winken_01": [
+   "pair_living_dialog_18"
+  ],
+  "a2_gespraech_winken_02": [
+   "pair_living_dialog_18",
+   "pair_living_dialog_19"
+  ],
+  "a2_gespraech_winken_03": [
+   "pair_living_dialog_19"
+  ],
+  "a2_dialog_zwei_01": [
+   "pair_living_dialog_20"
+  ],
+  "a2_dialog_zwei_02": [
+   "pair_living_dialog_20"
+  ],
+  "a2_dialog_zwei_03": [
+   "pair_living_dialog_21"
+  ],
+  "a2_dialog_zwei_04": [
+   "pair_living_dialog_21"
+  ],
+  "a2_paargespraech_01": [
+   "pair_living_dialog_22"
+  ],
+  "a2_paargespraech_02": [
+   "pair_living_dialog_22",
+   "pair_living_dialog_23"
+  ],
+  "a2_paargespraech_03": [
+   "pair_living_dialog_23"
+  ],
+  "a2_handy_gespraech_01": [
+   "pair_living_dialog_24"
+  ],
+  "a2_handy_gespraech_02": [
+   "pair_living_dialog_24"
+  ],
+  "a2_handygespraech_01": [
+   "pair_living_dialog_25"
+  ],
+  "a2_handygespraech_02": [
+   "pair_living_dialog_25"
+  ],
+  "ls_confessing_01": [
+   "pair_relation_01"
+  ],
+  "ls_confessing_02": [
+   "pair_relation_01"
+  ],
+  "ls_confessing_03": [
+   "pair_relation_02"
+  ],
+  "ls_confessing_04": [
+   "pair_relation_02"
+  ],
+  "ls_confessing_05": [
+   "pair_relation_03"
+  ],
+  "ls_confessing_08": [
+   "pair_relation_03"
+  ],
+  "ls_confessing_06": [
+   "pair_relation_04"
+  ],
+  "ls_confessing_07": [
+   "pair_relation_04"
+  ],
+  "ls_confessing_09": [
+   "pair_relation_05"
+  ],
+  "ls_confessing_12": [
+   "pair_relation_05"
+  ],
+  "ls_confessing_10": [
+   "pair_relation_06"
+  ],
+  "ls_confessing_11": [
+   "pair_relation_06"
+  ],
+  "ls_confessing_13": [
+   "pair_relation_07"
+  ],
+  "ls_confessing_17": [
+   "pair_relation_07",
+   "pair_relation_08"
+  ],
+  "ls_confessing_16": [
+   "pair_relation_08"
+  ],
+  "ls_forehead_kiss_01": [
+   "pair_relation_09"
+  ],
+  "ls_forehead_kiss_02": [
+   "pair_relation_09"
+  ],
+  "ls_forehead_kiss_03": [
+   "pair_relation_10"
+  ],
+  "ls_forehead_kiss_04": [
+   "pair_relation_10"
+  ],
+  "ls_forehead_kiss_05": [
+   "pair_relation_11"
+  ],
+  "ls_forehead_kiss_06": [
+   "pair_relation_11"
+  ],
+  "ls_forehead_kiss_07": [
+   "pair_relation_12"
+  ],
+  "ls_forehead_kiss_08": [
+   "pair_relation_12"
+  ],
+  "ls_unwanted_hug_01": [
+   "pair_relation_13"
+  ],
+  "ls_unwanted_hug_02": [
+   "pair_relation_13"
+  ],
+  "ls_unwanted_hug_03": [
+   "pair_relation_14"
+  ],
+  "ls_unwanted_hug_05": [
+   "pair_relation_14"
+  ],
+  "ls_unwanted_hug_04": [
+   "pair_relation_15"
+  ],
+  "ls_unwanted_hug_06": [
+   "pair_relation_15"
+  ],
+  "ls_rejection_01": [
+   "pair_relation_16",
+   "pair_relation_17"
+  ],
+  "ls_rejection_03": [
+   "pair_relation_16",
+   "pair_relation_18"
+  ],
+  "ls_rejection_04": [
+   "pair_relation_17"
+  ],
+  "ls_rejection_02": [
+   "pair_relation_18"
+  ],
+  "ls_rejection_06": [
+   "pair_relation_19"
+  ],
+  "ls_rejection_12": [
+   "pair_relation_19"
+  ],
+  "ls_rejection_07": [
+   "pair_relation_20"
+  ],
+  "ls_rejection_11": [
+   "pair_relation_20",
+   "pair_relation_21"
+  ],
+  "ls_rejection_08": [
+   "pair_relation_21"
+  ],
+  "ls_rejection_13": [
+   "pair_relation_22"
+  ],
+  "ls_rejection_14": [
+   "pair_relation_22"
+  ],
+  "a2_begruessung_01": [
+   "pair_relation_23"
+  ],
+  "a2_begruessung_02": [
+   "pair_relation_23"
+  ],
+  "a2_begruessung_03": [
+   "pair_relation_24",
+   "pair_relation_26"
+  ],
+  "a2_begruessung_04": [
+   "pair_relation_24"
+  ],
+  "a2_begruessung_05": [
+   "pair_relation_25"
+  ],
+  "a2_begruessung_06": [
+   "pair_relation_25"
+  ],
+  "a2_flirtgruss_01": [
+   "pair_relation_26"
+  ],
+  "ls_phone_talk1_02": [
+   "pair_phone_01",
+   "pair_phone_02",
+   "pair_phone_03",
+   "pair_phone_04",
+   "pair_phone_05"
+  ],
+  "seated": [
+   "pair_phone_01",
+   "pair_phone_06",
+   "pair_phone_11",
+   "pair_phone_16",
+   "pair_phone_21",
+   "pair_phone_26",
+   "pair_phone_31",
+   "pair_phone_36",
+   "pair_phone_41"
+  ],
+  "stormi_idle_01": [
+   "pair_phone_02",
+   "pair_phone_07",
+   "pair_phone_12",
+   "pair_phone_17",
+   "pair_phone_22",
+   "pair_phone_27",
+   "pair_phone_32"
+  ],
+  "stretch": [
+   "pair_phone_04",
+   "pair_phone_09",
+   "pair_phone_14",
+   "pair_phone_19",
+   "pair_phone_24",
+   "pair_phone_29",
+   "pair_phone_34"
+  ],
+  "utopya_walktalk_02": [
+   "pair_phone_05",
+   "pair_phone_10",
+   "pair_phone_15",
+   "pair_phone_20",
+   "pair_phone_25",
+   "pair_phone_30",
+   "pair_phone_35"
+  ],
+  "ls_phone_talk1_06": [
+   "pair_phone_06",
+   "pair_phone_07",
+   "pair_phone_08",
+   "pair_phone_09",
+   "pair_phone_10"
+  ],
+  "ls_phone_talk1_09": [
+   "pair_phone_11",
+   "pair_phone_12",
+   "pair_phone_13",
+   "pair_phone_14",
+   "pair_phone_15"
+  ],
+  "ls_phone2_05": [
+   "pair_phone_16",
+   "pair_phone_17",
+   "pair_phone_18",
+   "pair_phone_19",
+   "pair_phone_20",
+   "pair_phone_36",
+   "pair_phone_37",
+   "pair_phone_38",
+   "pair_phone_39",
+   "pair_phone_40"
+  ],
+  "a2_telefonat_01": [
+   "pair_phone_21",
+   "pair_phone_22",
+   "pair_phone_23",
+   "pair_phone_24",
+   "pair_phone_25"
+  ],
+  "a2_handynutzung_01": [
+   "pair_phone_26",
+   "pair_phone_27",
+   "pair_phone_28",
+   "pair_phone_29",
+   "pair_phone_30"
+  ],
+  "a2_anruf_annehmen_01": [
+   "pair_phone_31",
+   "pair_phone_32",
+   "pair_phone_33",
+   "pair_phone_34",
+   "pair_phone_35"
+  ],
+  "rascgal_sit_04": [
+   "pair_phone_37",
+   "pair_phone_42"
+  ],
+  "crossleg": [
+   "pair_phone_38",
+   "pair_phone_43"
+  ],
+  "a2sit_sofaruhe_01": [
+   "pair_phone_40",
+   "pair_phone_45"
+  ],
+  "ls_phone2_08": [
+   "pair_phone_41",
+   "pair_phone_42",
+   "pair_phone_43",
+   "pair_phone_44",
+   "pair_phone_45"
+  ],
+  "ls_phone2_06": [
+   "pair_phone_46",
+   "pair_phone_47",
+   "pair_phone_48",
+   "pair_phone_49"
+  ],
+  "reclined": [
+   "pair_phone_46",
+   "pair_phone_50",
+   "pair_phone_54"
+  ],
+  "a2lie_bettgespraech_01": [
+   "pair_phone_47",
+   "pair_phone_51",
+   "pair_phone_55",
+   "pair_bed_08"
+  ],
+  "a2lie_bettgefuehl_01": [
+   "pair_phone_48",
+   "pair_phone_52",
+   "pair_phone_56",
+   "pair_bed_10"
+  ],
+  "a2lie_aufwachen_03": [
+   "pair_phone_49",
+   "pair_phone_53",
+   "pair_phone_57",
+   "pair_bed_03",
+   "pair_bed_07"
+  ],
+  "ls_phone2_10": [
+   "pair_phone_50",
+   "pair_phone_51",
+   "pair_phone_52",
+   "pair_phone_53"
+  ],
+  "a2lie_handy_im_bett_01": [
+   "pair_phone_54",
+   "pair_phone_55",
+   "pair_phone_56",
+   "pair_phone_57",
+   "pair_bed_06"
+  ],
+  "dance_groove": [
+   "pair_dance_01",
+   "pair_dance_03"
+  ],
+  "dance_step_touch": [
+   "pair_dance_02",
+   "pair_dance_03"
+  ],
+  "koya_dance_02": [
+   "pair_dance_04"
+  ],
+  "ks_dance_02": [
+   "pair_dance_04"
+  ],
+  "koya_dance_03": [
+   "pair_dance_05"
+  ],
+  "ks_dance_03": [
+   "pair_dance_05"
+  ],
+  "koya_dance_04": [
+   "pair_dance_06"
+  ],
+  "ks_dance_04": [
+   "pair_dance_06"
+  ],
+  "koya_dance_05": [
+   "pair_dance_07"
+  ],
+  "ks_dance_05": [
+   "pair_dance_07"
+  ],
+  "koya_dance_06": [
+   "pair_dance_08"
+  ],
+  "ks_dance_06": [
+   "pair_dance_08"
+  ],
+  "a2_tanzimprovisation_01": [
+   "pair_dance_09"
+  ],
+  "a2_tanzimprovisation_02": [
+   "pair_dance_09"
+  ],
+  "a2_rapbewegung_01": [
+   "pair_dance_10"
+  ],
+  "a2_rapbewegung_02": [
+   "pair_dance_10"
+  ],
+  "a2_rapbewegung_03": [
+   "pair_dance_11"
+  ],
+  "a2_rapbewegung_04": [
+   "pair_dance_11"
+  ],
+  "yoga_flow": [
+   "pair_fitness_01",
+   "pair_fitness_02",
+   "pair_fitness_03"
+  ],
+  "stretch_flow": [
+   "pair_fitness_02",
+   "pair_fitness_04",
+   "pair_fitness_05"
+  ],
+  "calisthenics_flow": [
+   "pair_fitness_03",
+   "pair_fitness_06"
+  ],
+  "balance_flow": [
+   "pair_fitness_04"
+  ],
+  "a2_sportstunde_01": [
+   "pair_fitness_06",
+   "pair_fitness_07"
+  ],
+  "a2_laufstil_01": [
+   "pair_fitness_07",
+   "pair_fitness_08"
+  ],
+  "a2_actionsprung_01": [
+   "pair_fitness_08"
+  ],
+  "a2lie_aufwachen_01": [
+   "pair_bed_01",
+   "pair_bed_02",
+   "pair_bed_03"
+  ],
+  "a2lie_unruhiger_schlaf_01": [
+   "pair_bed_02"
+  ],
+  "ls_waking_up_04": [
+   "pair_bed_04"
+  ],
+  "ls_waking_up_05": [
+   "pair_bed_04"
+  ],
+  "a2lie_aufwachen_04": [
+   "pair_bed_05",
+   "pair_bed_07"
+  ],
+  "a2lie_aufwachen_06": [
+   "pair_bed_05"
+  ],
+  "a2lie_handy_im_bett_02": [
+   "pair_bed_06"
+  ],
+  "a2lie_bettgespraech_02": [
+   "pair_bed_08"
+  ],
+  "a2lie_bettgespraech_03": [
+   "pair_bed_09"
+  ],
+  "a2lie_bettgespraech_04": [
+   "pair_bed_09"
+  ],
+  "a2lie_bettgefuehl_02": [
+   "pair_bed_10"
+  ],
+  "private_01": [
+   "pair_private_01"
+  ],
+  "private_02": [
+   "pair_private_01"
+  ],
+  "private_03": [
+   "pair_private_02"
+  ],
+  "private_04": [
+   "pair_private_02"
+  ],
+  "private_05": [
+   "pair_private_03"
+  ],
+  "private_06": [
+   "pair_private_03"
+  ],
+  "private_07": [
+   "pair_private_04"
+  ],
+  "private_08": [
+   "pair_private_04"
+  ],
+  "private_09": [
+   "pair_private_05"
+  ],
+  "private_10": [
+   "pair_private_05"
+  ],
+  "private_11": [
+   "pair_private_06"
+  ],
+  "private_12": [
+   "pair_private_06"
+  ],
+  "private_13": [
+   "pair_private_07"
+  ],
+  "private_14": [
+   "pair_private_07"
+  ],
+  "private_15": [
+   "pair_private_08"
+  ],
+  "private_16": [
+   "pair_private_08"
+  ],
+  "private_17": [
+   "pair_private_09"
+  ],
+  "private_18": [
+   "pair_private_09"
+  ],
+  "private_19": [
+   "pair_private_10"
+  ],
+  "private_20": [
+   "pair_private_10"
+  ],
+  "private_21": [
+   "pair_private_11"
+  ],
+  "private_22": [
+   "pair_private_11"
+  ],
+  "private_23": [
+   "pair_private_12"
+  ],
+  "private_24": [
+   "pair_private_12"
+  ],
+  "private_25": [
+   "pair_private_13"
+  ],
+  "private_26": [
+   "pair_private_13"
+  ],
+  "private_27": [
+   "pair_private_14"
+  ],
+  "private_28": [
+   "pair_private_14"
+  ],
+  "private_29": [
+   "pair_private_15"
+  ],
+  "private_30": [
+   "pair_private_15"
+  ],
+  "private_31": [
+   "pair_private_16"
+  ],
+  "private_32": [
+   "pair_private_16"
+  ],
+  "private_33": [
+   "pair_private_17"
+  ],
+  "private_34": [
+   "pair_private_17"
+  ],
+  "private_35": [
+   "pair_private_18"
+  ],
+  "private_36": [
+   "pair_private_18"
+  ],
+  "private_37": [
+   "pair_private_19"
+  ],
+  "private_38": [
+   "pair_private_19"
+  ],
+  "private_39": [
+   "pair_private_20"
+  ],
+  "private_40": [
+   "pair_private_20"
+  ]
+ },
+ "kinds": [
+  "bed",
+  "couple",
+  "dance",
+  "dialog",
+  "fitness",
+  "parallel",
+  "private"
+ ],
+ "placements": [
+  "bed_pair",
+  "dance_pair",
+  "face_pair",
+  "fitness_pair",
+  "floor_pair",
+  "parallel",
+  "sofa_pair",
+  "standing_pair",
+  "studio_pair"
+ ]
+}
