@@ -431,5 +431,18 @@
    27
   ]
  },
- "visual_evidence_local_dir": "$TMPDIR/hair_v66 (lokal, nicht versioniert)"
+ "visual_evidence_local_dir": "$TMPDIR/hair_v66 (lokal, nicht versioniert)",
+ "deployment": {
+  "date": "2026-12-21",
+  "build": "mateo-v66",
+  "commit": "cc4ed53",
+  "server": "Spooky (Windows)",
+  "files": 43,
+  "stage_tar_bytes": 323082240,
+  "deploy_verify": "total=43 ok=43 bad=0",
+  "health_web_build": "mateo-v66",
+  "models_byte_identical": "24/24 public+basis",
+  "state": "13 devices, 10 conversations, 174 messages, active_avatar=jannik, living mode unchanged",
+  "backup": "C:\\\\Temp\\\\backup-v66-vor-rollout"
+ }
 }

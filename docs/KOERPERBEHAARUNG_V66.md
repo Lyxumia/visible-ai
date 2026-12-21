@@ -90,9 +90,15 @@ Playwright WebKit 27.2, Viewport 390×844 CSS-Pixel, Device-Scale-Factor 3 (Canv
 - Node-Tests (`test_arm_flex.js`, `test_avatar_cache.js`, `test_furniture_penetration.js`, `test_jannik_director.js`, `test_mouth_patch.js`, `test_eye_animation.js`) und `node --check` aller geänderten Web-Dateien OK.
 - Reproduzierbarkeit: Ein kompletter Neu-Lauf von `avatar_hair_v66.py --build` gegen die gesicherten v65-Referenzatlanten erzeugte alle 32 Atlanten byteidentisch zu den ausgelieferten GLB-Texturen.
 
-## 4. Deployment
+## 4. Deployment Spooky (21.12.2026, Build `mateo-v66`)
 
-Wird nach dem Rollout auf Spooky ergänzt (Build `mateo-v66`).
+- **Freigabe:** „installiere das fertige Ergebnis auf dem Spooky-PC und prüfe den Produktivbetrieb … Danach Deploy.“
+- **Commit/Staging:** Code- und Doku-Commit `cc4ed53`; **43 Dateien** per SHA-256-Manifest (`C:\Temp\v66_manifest.json`): 32 Avatar-GLBs, `app/config.py`, `web/index.html`, `web/sw.js`, `web/app.js`, `web/static/index.html`, `web/static/app.js`, `web/static/avatar3d.js`, `Avatare/Skripte/avatar_hair_v66.py`, `docs/KOERPERBEHAARUNG_V66.md`, `docs/body_hair_v66_metrics.json`, `docs/TESTBERICHT.md`; Tar `v66_stage.tar` 323.082.240 Bytes. `data/`, Secrets, Zertifikate und Pairing-Dateien waren nicht Teil des Stagings.
+- **Rollout:** 40 bereits vorhandene Dateien wurden nach `C:\Temp\backup-v66-vor-rollout` gesichert, 3 neue kamen hinzu; Dienst `VisibleAI` gestoppt, Tar nach `C:\Program Files\VisibleAI` entpackt, `app/__pycache__` vor dem Start entfernt (verhindert den v65-Beobachtungsfall mit veraltetem `config.pyc`), Dienst gestartet → **Running**; **`VERIFY total=43 ok=43 bad=0`**.
+- **Produktionsprüfung (`remote_verify_v66.py`):** `/api/health` `status=ok`, `web_build=mateo-v66`, `platform=Windows`, `tls=true`; `/`, `/sw.js`, `/static/app.js?v=67`, `/static/avatar3d.js?v=33` byteidentisch zu Manifest und Deployment; `styles.css?v=45`, `activities.json`, `private_clips.json`, `pair_animations.json` byteidentisch zu Deployment; **24/24 öffentliche/Basis-Modelle** (`alltag`, `sport`, `basis` aller acht Avatare) byteidentisch zu den ausgerollten GLBs; `animations_private.glb` unverändert 24.563.156 Bytes / SHA-256 identisch, ohne Anmeldung **401**; `mark_phillips/nude` ohne Anmeldung **401**, mit Admin-Token **200** (Privatmodus-Schranke funktioniert); `/api/client/living` `ok=true`, `pair_count=212`, `mode=living`.
+- **Zustand vor/nach:** 13 Geräte (Hash `eb955c17cce8c13d`), 10 Gespräche, 174 Nachrichten, `active_avatar=jannik`, `living.mode=living`, Musik aus, Companion leer, `config.json`-SHA-256 `ebc9bbd8…` unverändert – keine Nutzerdaten verändert.
+- **Aufräumen:** Temporäre Stage-Dateien und Remote-Skripte auf dem Server entfernt, Rollback-Backup `C:\Temp\backup-v66-vor-rollout` belassen.
+- **Grenze:** Die Produktionsprüfung erfolgte über HTTPS-API, Byte-/Manifest-Vergleich und die zuvor lokal visuell geprüften, byteidentischen Modelle/Assets; eine physische iPhone-13-/Windows-Bildschirmabnahme steht aus.
 
 ## 5. Ehrliche Grenzen
 
