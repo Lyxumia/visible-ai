@@ -373,5 +373,56 @@
   "Ruheliegen nutzen zwei parallele Einzelclips; es gibt kein synchrones Liegepaar.",
   "Die 6 unzugeordneten Importclips bleiben ehrlich als unassigned (u. a. fehlende Toilette/Kind-Avatar) erhalten.",
   "Die bestehende Akzeptanzsuite endet im langen WS-Lauf weiterhin mit 1011-Keepalive-Timeout (28/29 technische Checks bestanden)."
- ]
+ ],
+ "feature_commit": "8cadc84",
+ "deployment": {
+  "status": "deployed",
+  "host": "Spooky (Windows)",
+  "service": "VisibleAI Running",
+  "build": "mateo-v70",
+  "date": "2026-12-21",
+  "commit": "8cadc84",
+  "files": 30,
+  "tar_bytes": 7936000,
+  "backup": "C:\\Temp\\backup-v70-vor-rollout",
+  "backed_up_existing": 17,
+  "new_files": 13,
+  "verify": "30/30 ok, 0 bad",
+  "health": {
+   "status": "ok",
+   "web_build": "mateo-v70",
+   "platform": "Windows",
+   "tls": true
+  },
+  "static_verified": "15/15 SHA-256-identisch (u. a. /, /sw.js, app.js?v=72, avatar3d.js?v=38, avatar3d_props.js?v=3, avatar3d_companion.js?v=15, styles.css?v=49, activities.json, prop_bindings.json, kitchen_computer_manifest.json, animations_v70.glb)",
+  "gallery_prod": {
+   "movements": 547,
+   "private": 122,
+   "categories": 18,
+   "scenes": 9,
+   "sections": 9,
+   "props": 84,
+   "bath_anchors": 17,
+   "unassigned": 26,
+   "wellness_ids": 13,
+   "import_ids": 53,
+   "pair_count": 65,
+   "pair_version": "v70"
+  },
+  "existing_models": "24/24 öffentliche/Basis-Modelle byteidentisch; animations_private.glb unverändert (unauth 401/Admin 200); Sauna-Gate: basis scene/context=sauna 200, alltag/sport/nude 403",
+  "state_preserved": {
+   "active_avatar": "johnny_schwarz",
+   "living_mode": "living",
+   "living_music": false,
+   "companion": "jannik_schumann",
+   "devices": 13,
+   "conversations": 10,
+   "messages": 176,
+   "memories": 0,
+   "config_sha256_same": true,
+   "secrets_sha256_same": true,
+   "pairing_files": true
+  },
+  "note": "data/ nicht im Paket; temporäre Stage-/Skriptdateien auf Spooky entfernt, Backup belassen; keine physische Geräteabnahme."
+ }
 }

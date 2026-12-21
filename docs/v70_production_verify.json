@@ -1,0 +1,522 @@
+{
+ "version": "v70",
+ "build": "mateo-v70",
+ "deployed_at": "2026-12-21",
+ "commit": "8cadc84",
+ "health": {
+  "status": "ok",
+  "web_build": "mateo-v70",
+  "platform": "Windows",
+  "tls": true,
+  "pairing_required": true
+ },
+ "static": {
+  "/": {
+   "status": 200,
+   "bytes": 45420,
+   "sha256": "666f5736d3bb90ab103ee7fc09e3528d00508b9ba7bc3d4b3e7daa4843e4864c",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 45420
+  },
+  "/sw.js": {
+   "status": 200,
+   "bytes": 8281,
+   "sha256": "07dc0cb7132a17fda7907ec3762c7b7d8ec05670e29eda1f6aca03abbda98480",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 8281
+  },
+  "/static/app.js?v=72": {
+   "status": 200,
+   "bytes": 418161,
+   "sha256": "1258101853c18fc2216b022a0094f08b2299369d63e905ec35811814002865d5",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 418161
+  },
+  "/static/jannik.js?v=16": {
+   "status": 200,
+   "bytes": 16069,
+   "sha256": "5af0ee5439bac1de775f3697986abb22d0d6fbbae3c7dab3e738c4f6fe3e4afd",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 16069
+  },
+  "/static/avatar3d.js?v=38": {
+   "status": 200,
+   "bytes": 271114,
+   "sha256": "d45de15325d5227d6db13e6012e09f882b0eeafc363da079fb0c1160453d3f28",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 271114
+  },
+  "/static/avatar3d_props.js?v=3": {
+   "status": 200,
+   "bytes": 96641,
+   "sha256": "4905faf717e099ef80e98f21ead3b0a3ae35836c4c494aacdf55c6b3ac81f6b8",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 96641
+  },
+  "/static/avatar3d_companion.js?v=15": {
+   "status": 200,
+   "bytes": 80825,
+   "sha256": "dced433fc903cd727875ab7ed5518c903c0db9a78020d97a1461496f4cf8637f",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 80825
+  },
+  "/static/styles.css?v=49": {
+   "status": 200,
+   "bytes": 110662,
+   "sha256": "6b3f103a3b68fad8cbce09e2f83db0bfab76316fa71f5aba6703f6bc5416c4bf",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 110662
+  },
+  "/static/avatar3d/activities.json": {
+   "status": 200,
+   "bytes": 734396,
+   "sha256": "d0f095e625d68736de24c6615a44e6f5c019574eb865027761cf505e93c1caf1",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 734396
+  },
+  "/static/avatar3d/prop_bindings.json": {
+   "status": 200,
+   "bytes": 69857,
+   "sha256": "1efa4f804feb809424081151acc013cd7172c7752bc8aa7d7a1bc42b719526ce",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 69857
+  },
+  "/static/avatar3d/pair_animations.json": {
+   "status": 200,
+   "bytes": 127373,
+   "sha256": "515fa30efcf5ef9d5909d67db9544fae1bb7e438458354ae419b3a65569dd44e",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 127373
+  },
+  "/static/avatar3d/private_clips.json": {
+   "status": 200,
+   "bytes": 68750,
+   "sha256": "525b16d625c53e9fc717a984941d36d3e0b895ce0b77bc896baf0273f9814de5",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 68750
+  },
+  "/static/avatar3d/curated_manifest.json": {
+   "status": 200,
+   "bytes": 26862,
+   "sha256": "a7bbee617183c305e20550f5eeb358ee3fc7d2c7a81daf30c442bc25e840ec0f",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 26862
+  },
+  "/static/avatar3d/kitchen_computer_manifest.json": {
+   "status": 200,
+   "bytes": 49711,
+   "sha256": "10f078d49650607be7c9f927d180239a4c92e46c7a1bdeb5712036e4061598e6",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 49711
+  },
+  "/static/avatar3d/animations_v70.glb": {
+   "status": 200,
+   "bytes": 4879148,
+   "sha256": "6649dda806e68db4e173294fffe49af591ec75fd674a6f2ef29fb2d27a23b5a8",
+   "matches_deployed": true,
+   "matches_local": true,
+   "local_bytes": 4879148
+  }
+ },
+ "gallery": {
+  "status": 200,
+  "movements": 547,
+  "private": 122,
+  "categories": 18,
+  "sections": [
+   "alltag",
+   "kueche",
+   "buero",
+   "wellness",
+   "sport",
+   "unterhaltung",
+   "ruhe",
+   "unassigned",
+   "private"
+  ],
+  "scenes": [
+   "studio",
+   "living",
+   "sofa",
+   "bedroom",
+   "fitness",
+   "bathroom",
+   "kitchen",
+   "study",
+   "sauna"
+  ],
+  "effects": {
+   "workout": "fitness",
+   "run": "bathroom",
+   "hair": "bathroom",
+   "soap": "bathroom",
+   "rinse": "bathroom",
+   "bath": "bathroom",
+   "shave": "bathroom",
+   "care": "bathroom",
+   "brush": "bathroom",
+   "cook": "kitchen",
+   "sauna": "sauna",
+   "aufguss": "sauna"
+  },
+  "sauna_outfit": "basis",
+  "sauna_required_outfit": "basis",
+  "bathroom_outfit": "basis",
+  "prop_mapped": 84,
+  "bath_mapped": 17,
+  "unassigned": 26,
+  "wellness_ids": [
+   "w70_sauna_sit_calm",
+   "w70_sauna_sit_relax",
+   "w70_sauna_water_silent",
+   "w70_sauna_water_talk",
+   "w70_sauna_aufguss_silent",
+   "w70_sauna_aufguss_talk",
+   "w70_rest_stretch",
+   "w70_lounge_rest",
+   "w70_lounge_calm",
+   "w70_lounge_wrap",
+   "w70_sauna_bank_talk_a",
+   "w70_sauna_bank_talk_b",
+   "w70_cool_down"
+  ],
+  "import_ids": 53
+ },
+ "living": {
+  "status": 200,
+  "pair_count": 65,
+  "pair_version": "v70",
+  "state_mode": "living",
+  "state_companion": "jannik_schumann",
+  "state_music": false
+ },
+ "models_summary": {
+  "total": 24,
+  "ok": 24,
+  "mismatches": [],
+  "models": {
+   "mateo_busch/alltag": {
+    "status": 200,
+    "bytes": 8292616,
+    "sha256": "4efe7839d51b147d11561e7e8f0af8e36d3d2e972c84693eb28cdb98a6a131f1",
+    "matches_local": true,
+    "local_bytes": 8292616
+   },
+   "mateo_busch/sport": {
+    "status": 200,
+    "bytes": 9009464,
+    "sha256": "c5a6b8f6804df813befe16e4727d7e618b28b2e78212f0126c04b8800f1e9834",
+    "matches_local": true,
+    "local_bytes": 9009464
+   },
+   "mateo_busch/basis": {
+    "status": 200,
+    "bytes": 11468612,
+    "sha256": "cbc78131767e23d98816ffcf4b3ed3ebcf054a1000d57c5f537b4c15dd1b2abc",
+    "matches_local": true,
+    "local_bytes": 11468612
+   },
+   "mark_phillips/alltag": {
+    "status": 200,
+    "bytes": 7977068,
+    "sha256": "d0ccd236b6cabd6441faa657bd8c76b9aad7057011bf7ab8293104d054e50063",
+    "matches_local": true,
+    "local_bytes": 7977068
+   },
+   "mark_phillips/sport": {
+    "status": 200,
+    "bytes": 10535144,
+    "sha256": "f3cc4e86c4f8a22e56bfaa89c57f35ff68086e186fe2ea25f470dcf6aa130dc3",
+    "matches_local": true,
+    "local_bytes": 10535144
+   },
+   "mark_phillips/basis": {
+    "status": 200,
+    "bytes": 8837072,
+    "sha256": "24346782ee5341b9652add6822d27c7e75cd7beb61e11dfd89a804090c6a970c",
+    "matches_local": true,
+    "local_bytes": 8837072
+   },
+   "jannik_schumann/alltag": {
+    "status": 200,
+    "bytes": 9707132,
+    "sha256": "1284ce205624d11c389d63956a7d6663c65a42c3d81d1e26c4badffae6929268",
+    "matches_local": true,
+    "local_bytes": 9707132
+   },
+   "jannik_schumann/sport": {
+    "status": 200,
+    "bytes": 9318176,
+    "sha256": "4c62e17e304f858b2d1983f2be16ce3e4ceeb9a11caa2f0cae9aa2b49fea2119",
+    "matches_local": true,
+    "local_bytes": 9318176
+   },
+   "jannik_schumann/basis": {
+    "status": 200,
+    "bytes": 10754184,
+    "sha256": "3d630843859d19581e12c2c9e0e51e2b7a329ed8aef61c3eeaa5af73c577be52",
+    "matches_local": true,
+    "local_bytes": 10754184
+   },
+   "colten_derozen/alltag": {
+    "status": 200,
+    "bytes": 8908764,
+    "sha256": "71c71fd8377520a7caf857c2d20596fd24723ad082c0f28ccba30083bcdc2c4f",
+    "matches_local": true,
+    "local_bytes": 8908764
+   },
+   "colten_derozen/sport": {
+    "status": 200,
+    "bytes": 8677040,
+    "sha256": "2127474f2a0ca9ae535c0e12b3b1c402f6865814910033b27c9196c0101d844f",
+    "matches_local": true,
+    "local_bytes": 8677040
+   },
+   "colten_derozen/basis": {
+    "status": 200,
+    "bytes": 9697792,
+    "sha256": "554337dd2390d321ea08afe8506d7fe6f7adf3cc3475ce394079d12b319e04de",
+    "matches_local": true,
+    "local_bytes": 9697792
+   },
+   "anton_drieger/alltag": {
+    "status": 200,
+    "bytes": 12873612,
+    "sha256": "9c9d03189e4ce24537ec410dd1b3da731bb8cb60aca0e00400f5c86c939fc377",
+    "matches_local": true,
+    "local_bytes": 12873612
+   },
+   "anton_drieger/sport": {
+    "status": 200,
+    "bytes": 12375840,
+    "sha256": "ff03db061309b8f52b78820729d1252a4f8b27d895c7a398a9b7c2d0877c2987",
+    "matches_local": true,
+    "local_bytes": 12375840
+   },
+   "anton_drieger/basis": {
+    "status": 200,
+    "bytes": 10009760,
+    "sha256": "75464d43f0d2db0de483cdba8634a72daeae617b5d1333d5d88ff2023c8b8553",
+    "matches_local": true,
+    "local_bytes": 10009760
+   },
+   "ian_francis/alltag": {
+    "status": 200,
+    "bytes": 11326344,
+    "sha256": "d43290d3b034c434fcab0508246149541f1ef0c8982a999a5c5a932e999e4dfe",
+    "matches_local": true,
+    "local_bytes": 11326344
+   },
+   "ian_francis/sport": {
+    "status": 200,
+    "bytes": 8024172,
+    "sha256": "906ad965b044b5da517ff6c789524e0534dc7ecbfd933c63993ca0707ed60eaa",
+    "matches_local": true,
+    "local_bytes": 8024172
+   },
+   "ian_francis/basis": {
+    "status": 200,
+    "bytes": 7945944,
+    "sha256": "fe87b4623ebde68ac281b4293390cb491bf674761de65f54d19364bfdc6b2f35",
+    "matches_local": true,
+    "local_bytes": 7945944
+   },
+   "johnny_schwarz/alltag": {
+    "status": 200,
+    "bytes": 13559008,
+    "sha256": "a81cda72221e250e6212050ddea10c03a042d411e29458618361526e27a125e2",
+    "matches_local": true,
+    "local_bytes": 13559008
+   },
+   "johnny_schwarz/sport": {
+    "status": 200,
+    "bytes": 11439620,
+    "sha256": "bb70d9034282107f73d98bc321606c6d0f4e83ca73be9ddd176af53eee682387",
+    "matches_local": true,
+    "local_bytes": 11439620
+   },
+   "johnny_schwarz/basis": {
+    "status": 200,
+    "bytes": 13949968,
+    "sha256": "e1329d45e9768e8577712704b6f4bc8cc0bbc910b8f5a332259173c5eaa7c8d7",
+    "matches_local": true,
+    "local_bytes": 13949968
+   },
+   "matthias_schweighoefer/alltag": {
+    "status": 200,
+    "bytes": 7420840,
+    "sha256": "b134568775bb87732e271debefdf174474b738aad0d397fd8f11c62a20d47fb8",
+    "matches_local": true,
+    "local_bytes": 7420840
+   },
+   "matthias_schweighoefer/sport": {
+    "status": 200,
+    "bytes": 8406164,
+    "sha256": "f9beaa29d93a75ffaf6ce97d1c7c05db69e4fb04b806fe6487194044be840799",
+    "matches_local": true,
+    "local_bytes": 8406164
+   },
+   "matthias_schweighoefer/basis": {
+    "status": 200,
+    "bytes": 10369576,
+    "sha256": "1fe08d3c40ffb09d4cf312c41982e29e7062b839dadf7d7bf42bf79cebcdcd1a",
+    "matches_local": true,
+    "local_bytes": 10369576
+   }
+  }
+ },
+ "private_glb": {
+  "unauth": 401,
+  "admin": {
+   "status": 200,
+   "bytes": 24563156,
+   "sha256": "32f793a41ee52fca862da8516159cdadf208674e94335469363cbb32d412b81c"
+  },
+  "unchanged_vs_local": true,
+  "bytes": 24563156
+ },
+ "mark_nude": {
+  "admin": 200,
+  "unauth": 401
+ },
+ "sauna_access": {
+  "basis": {
+   "scene_sauna_status": 200,
+   "hash_matches_basis": true
+  },
+  "alltag": {
+   "scene_sauna_status": 403
+  },
+  "sport": {
+   "scene_sauna_status": 403
+  },
+  "nude": {
+   "scene_sauna_status": 403
+  },
+  "basis_context_sauna": {
+   "status": 200,
+   "hash_matches_basis": true
+  }
+ },
+ "state_pre": {
+  "config_sha256": "e40afe16f3bdceece94d7e731ff867e22ed3204af00f0057266c1b2e66e33fac",
+  "secrets_sha256": "8029fb15930ed79828ad43f796678bf7fc76bea7c8e5559f77790b47d7689a41",
+  "active_avatar": "johnny_schwarz",
+  "living": {
+   "mode": "living",
+   "music": false,
+   "companion": "jannik_schumann"
+  },
+  "counts": {
+   "devices": 13,
+   "conversations": 10,
+   "messages": 176,
+   "memories": 0
+  },
+  "pairing_files": {
+   "pairing_final.json": true,
+   "qr_final.png": true
+  }
+ },
+ "state_post": {
+  "config_sha256": "e40afe16f3bdceece94d7e731ff867e22ed3204af00f0057266c1b2e66e33fac",
+  "secrets_sha256": "8029fb15930ed79828ad43f796678bf7fc76bea7c8e5559f77790b47d7689a41",
+  "active_avatar": "johnny_schwarz",
+  "living": {
+   "mode": "living",
+   "music": false,
+   "companion": "jannik_schumann"
+  },
+  "counts": {
+   "devices": 13,
+   "conversations": 10,
+   "messages": 176,
+   "memories": 0
+  },
+  "devices_hash": "a51d8b629cd952d4",
+  "pairing_files": {
+   "pairing_final.json": true,
+   "qr_final.png": true
+  }
+ },
+ "state_preserved": {
+  "active_avatar": true,
+  "living": true,
+  "devices": true,
+  "conversations": true,
+  "messages": true,
+  "memories": true,
+  "config_sha256_same": true,
+  "secrets_sha256_same": true,
+  "pairing_files": true,
+  "devices_count_unchanged": true,
+  "devices_hash_note": "Device-ID-Hash nur post-deploy erfasst; data/ war nicht Teil des Deployments, Geräteanzahl/Gespräche/Nachrichten/config-/secrets-Hash vor/nach identisch."
+ },
+ "config": {
+  "active_avatar": "johnny_schwarz",
+  "living_mode": "living",
+  "living_music": false,
+  "living_companion": "jannik_schumann"
+ },
+ "deployment": {
+  "files": 30,
+  "verify": {
+   "total": 30,
+   "ok": 30,
+   "bad": []
+  },
+  "backup": "C:\\Temp\\backup-v70-vor-rollout",
+  "backed_up_existing": 17,
+  "new_files": 13,
+  "service": "VisibleAI Running",
+  "ok": true,
+  "tar_bytes": 7936000
+ },
+ "manifest_files": [
+  "app/config.py",
+  "app/jannik.py",
+  "app/living.py",
+  "app/main.py",
+  "web/app.js",
+  "web/index.html",
+  "web/sw.js",
+  "web/static/app.js",
+  "web/static/index.html",
+  "web/static/avatar3d.js",
+  "web/static/avatar3d_props.js",
+  "web/static/avatar3d_companion.js",
+  "web/static/avatar3d/activities.json",
+  "web/static/avatar3d/curated_manifest.json",
+  "web/static/avatar3d/pair_animations.json",
+  "web/static/avatar3d/private_clips.json",
+  "web/static/avatar3d/prop_bindings.json",
+  "web/static/avatar3d/kitchen_computer_manifest.json",
+  "web/static/avatar3d/animations_v70.glb",
+  "docs/V70_SAUNA_WELLNESS.md",
+  "docs/v70_acceptance.json",
+  "docs/v70_import_report.json",
+  "docs/v70_library_report.json",
+  "docs/v70_performance.json",
+  "docs/v70_prop_report.json",
+  "docs/v70_visual_verification.json",
+  "docs/v70_wellness_report.json",
+  "tools/build_v70_import.py",
+  "tools/build_v70_kitchen.py",
+  "tests/test_v70_wellness.py"
+ ],
+ "notes": "Deployment per scp nach C:\\Temp, Dienst VisibleAI gestoppt/entpackt/__pycache__ entfernt/gestartet, 30/30 Dateien inkl. animations_v70.glb SHA-256-verifiziert, temporäre Stage-/Skriptdateien anschließend entfernt, data/ unangetastet, bestehende 24/24 Modelle und animations_private.glb unverändert, keine physische Geräteabnahme."
+}
