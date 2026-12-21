@@ -83,7 +83,12 @@
     }
     var avatar = String(spec.avatar || '');
     if (!/^[a-z_]+$/.test(avatar)) { this._hideCompanion(); return; }
-    var baseArea = this.sceneName === 'bathroom' || this.sceneName === 'sauna' || !!this.showerOn;
+    // v71: basis/hallway context is per companion avatar (apartment room), not
+    // inherited from the primary scene; isolated mode still passes spec.bathroom.
+    var compCtx = String(spec.context || (spec.room === 'sauna' ? 'sauna' : (spec.room === 'bathroom' ? 'bathroom' : '')) || '');
+    if (!compCtx && spec.bathroom) compCtx = this.sceneName === 'sauna' ? 'sauna' : 'bathroom';
+    var baseArea = !!(spec.bathroom || compCtx === 'sauna' || compCtx === 'bathroom'
+      || spec.room === 'sauna' || spec.room === 'bathroom');
     var outfit = spec.outfit || 'alltag';
     if (outfit === 'privat') outfit = 'nude';
     if (baseArea) outfit = 'basis';
@@ -97,14 +102,14 @@
       this._disposeCompanion();
     }
     if (!this.companion) {
-      var want = avatar + '|' + outfit;
-      if (!this.compLoading || this._compWant !== want) this._loadCompanionModel(avatar, outfit);
+      var want = avatar + '|' + outfit + '|' + compCtx;
+      if ((!this.compLoading || this._compWant !== want) && this._compCanLoad(want)) this._loadCompanionModel(avatar, outfit, compCtx);
       this.duo.active = false;
       return;
     }
-    if (this.companion.avatar !== avatar || this.companion.outfit !== outfit) {
-      var want2 = avatar + '|' + outfit;
-      if (!this.compLoading || this._compWant !== want2) this._loadCompanionModel(avatar, outfit);
+    if (this.companion.avatar !== avatar || this.companion.outfit !== outfit || (this.companion.modelContext || '') !== compCtx) {
+      var want2 = avatar + '|' + outfit + '|' + compCtx;
+      if ((!this.compLoading || this._compWant !== want2) && this._compCanLoad(want2)) this._loadCompanionModel(avatar, outfit, compCtx);
       if (this.companion && this.companion.root) this.companion.root.visible = false;
       this.duo.active = false;
       return;
@@ -125,6 +130,9 @@
     this.companion = null;
     this.compLoading = false;
     this._compWant = '';
+    this._compFailKey = '';
+    this._compRetryAt = 0;
+    this._compRetryCount = 0;
     this._compForceRestart = false;
     this._pairSync = null;
     this.duo.active = false;
@@ -133,12 +141,17 @@
     this._duoB = { x: 0, z: 0, yaw: 0 };
     if (this._hideActorProp) this._hideActorProp('companion');
   };
-  A.prototype._loadCompanionModel = function (avatar, outfit) {
+  A.prototype._compCanLoad = function (want) {
+    if (this._compFailKey !== want) return true;
+    var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    return !this._compRetryAt || now >= this._compRetryAt;
+  };
+  A.prototype._loadCompanionModel = function (avatar, outfit, compCtx) {
     var self = this, token = ++this.companionToken;
     this.compLoading = true;
-    this._compWant = avatar + '|' + outfit;
+    var ctx = String(compCtx || '');
+    this._compWant = avatar + '|' + outfit + '|' + ctx;
     var file = (outfit === 'nude' || outfit === 'privat') ? 'nude' : outfit;
-    var ctx = this.sceneName === 'sauna' ? 'sauna' : ((outfit === 'basis' && this.basisContext) ? 'bathroom' : '');
     var ver = '';
     if (typeof document !== 'undefined' && document.querySelector) {
       var meta = document.querySelector('meta[name="mateo-build"]');
@@ -152,7 +165,7 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.arrayBuffer();
     }).then(function (buf) {
-      var basisOk = self.basisContext || self.sceneName === 'sauna';
+      var basisOk = ctx === 'sauna' || ctx === 'bathroom' || self.basisContext || self.sceneName === 'sauna';
       if ((outfit === 'nude' || outfit === 'basis') && !self.privateOn && !(outfit === 'basis' && basisOk)) return null;
       self._cacheBuffer(url, buf);
       return buf;
@@ -166,11 +179,17 @@
       if (!gltf || token !== self.companionToken) return null;
       return animPromise.then(function () {
         if (token !== self.companionToken) return;
+        self._compRetryCount = 0; self._compRetryAt = 0; self._compFailKey = '';
         self._installCompanion(gltf, avatar, outfit);
+        if (self.companion) self.companion.modelContext = ctx;
       });
     }).catch(function (e) {
       if (token !== self.companionToken) return;
       self.compLoading = false;
+      self._compRetryCount = (self._compRetryCount || 0) + 1;
+      var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+      self._compRetryAt = now + Math.min(5000, 700 * Math.pow(1.8, Math.min(5, self._compRetryCount)));
+      self._compFailKey = self._compWant;
       self._err(e);
     });
   };

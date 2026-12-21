@@ -337,7 +337,7 @@ class LivingSyncV67Tests(unittest.TestCase):
                 found_parallel = True
                 self.assertFalse(comp.get("pair_id"))
                 self.assertEqual(comp["placement"], "parallel")
-                self.assertEqual(comp["scene"], act["scene"])
+                self.assertIn(comp["scene"], jannik.allowed_scene_set())
                 self.assertFalse(comp["shared"])
             if found_parallel:
                 # Simulate the companion finishing early; controller emits a companion-only update.
@@ -459,16 +459,16 @@ class UiV67ContractTests(unittest.TestCase):
 
     def test_versions_and_copy_sync(self):
         from app import config as cfg
-        self.assertEqual(cfg.WEB_BUILD, "mateo-v70")
+        self.assertEqual(cfg.WEB_BUILD, "mateo-v71")
         for a, b in (("web/app.js", "web/static/app.js"), ("web/index.html", "web/static/index.html"),
                      ("web/styles.css", "web/static/styles.css")):
             self.assertEqual((ROOT / a).read_text(encoding="utf-8"), (ROOT / b).read_text(encoding="utf-8"), a)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn('content="mateo-v70"', html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v70';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var VERSION = 'mateo-v70';", sw)
-        for token in ("/static/app.js?v=72", "/static/avatar3d.js?v=38", "/static/avatar3d_companion.js?v=15", "/static/styles.css?v=49"):
+        self.assertIn('content="mateo-v71"', html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v71';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
+        self.assertIn("var VERSION = 'mateo-v71';", sw)
+        for token in ("/static/app.js?v=73", "/static/avatar3d.js?v=39", "/static/avatar3d_companion.js?v=16", "/static/styles.css?v=50"):
             self.assertIn(token, html)
             self.assertIn(token, sw)
 

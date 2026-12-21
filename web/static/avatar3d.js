@@ -445,11 +445,22 @@
     this._sync();
   };
   Avatar3DClient.prototype._inBathroomContext = function (pose) {
-    // In bathroom/shower scenes every avatar uses only its original base model.
+    // In bathroom/shower/sauna scenes every avatar uses only its original base model.
     var effect = this.sceneEffect || '';
-    return !!(pose && (pose.bathroom || pose.shower || pose.context === 'bathroom'))
+    var pRoom = String((pose && (pose.room || pose.scene)) || '');
+    return !!(pose && (pose.bathroom || pose.shower || pose.context === 'bathroom' || pose.context === 'sauna'
+      || pRoom === 'bathroom' || pRoom === 'sauna'))
       || this.sceneName === 'bathroom' || this.sceneName === 'sauna' || !!this.showerOn
       || ['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse', 'brush', 'sauna', 'aufguss'].indexOf(effect) >= 0;
+  };
+  Avatar3DClient.prototype._actorModelContext = function (pose, basisContext) {
+    var pRoom = String((pose && (pose.room || pose.scene)) || '');
+    var ctx = String((pose && pose.context) || '');
+    if (ctx) return ctx;
+    if (pRoom === 'sauna' || this.sceneName === 'sauna') return 'sauna';
+    if (basisContext) return 'bathroom';
+    if (pRoom === 'bathroom') return 'bathroom';
+    return '';
   };
   Avatar3DClient.prototype._sync = function () {
     if (this.broken || !this.active || !this.options.getPose) return;
@@ -457,6 +468,7 @@
     var avatar = p.avatar, view = p.view || 'full';
     var basisContext = this._inBathroomContext(p);
     this.basisContext = basisContext;
+    this._modelContext = this._actorModelContext(p, basisContext);
     var outfit = basisContext ? 'basis' : p.outfit;
     if (!!p.private !== this.privateOn) {
       this.privateOn = !!p.private;
@@ -534,9 +546,7 @@
   Avatar3DClient.prototype._loadModel = function (avatar, outfit, sameAvatar) {
     var self = this, token = ++this.token;
     var file = (outfit === 'privat' || outfit === 'nude') ? 'nude' : outfit;
-    var url = avatarModelUrl(avatar, file,
-      (outfit === 'basis' && this.basisContext) ? (this.sceneName === 'sauna' ? 'sauna' : 'bathroom')
-        : (this.sceneName === 'sauna' ? 'sauna' : ''));
+    var url = avatarModelUrl(avatar, file, this._modelContext || '');
     var headers = this.options.authHeaders ? this.options.authHeaders() : {};
     this._loadingNow = true;
     this._notifyLoading(true, avatar);
@@ -3303,19 +3313,22 @@
       bx(g, 2.16, .10, .10, -1.15, FY + 2.17, 0.365, woodDark, darkOpt);
       bx(g, 2.16, .075, .105, -1.15, FY + .040, 0.365, woodDark, darkOpt);
       bx(g, .055, 2.02, .06, -2.02, FY + 1.11, 0.375, frameOpt, woodOpt);
-      bx(g, .055, 2.02, .06, -0.28, FY + 1.11, 0.375, frameOpt, woodOpt);
-      bx(g, 1.72, .05, .06, -1.15, FY + 1.62, 0.375, frameOpt, woodOpt);
+      // v71: zur begehbaren Sauna bleibt rechts eine echte Türöffnung (x -0,93..-0,16) frei.
+      bx(g, .055, 2.02, .06, -0.955, FY + 1.11, 0.375, frameOpt, woodOpt);
+      bx(g, .98, .05, .06, -1.57, FY + 1.62, 0.375, frameOpt, woodOpt);
       var glassMat = new T.MeshPhysicalMaterial({ color: new T.Color(0xcfe6e8).convertSRGBToLinear(),
         transparent: true, opacity: .11, roughness: .06, metalness: .0, clearcoat: 1, clearcoatRoughness: .05,
         depthWrite: false, side: T.DoubleSide });
-      var glassPane = new T.Mesh(new T.BoxGeometry(2.04, 2.00, .014), glassMat);
-      glassPane.position.set(-1.15, FY + 1.10, 0.365); g.add(glassPane);
+      var glassPane = new T.Mesh(new T.BoxGeometry(1.22, 2.00, .014), glassMat);
+      glassPane.position.set(-1.59, FY + 1.10, 0.365); g.add(glassPane);
       // subtle reflection diagonal strip on the glass (adds depth without extra cost)
-      var sheen = new T.Mesh(new T.PlaneGeometry(.10, 1.72), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .08, depthWrite: false }));
-      sheen.position.set(-1.52, FY + 1.14, 0.374); sheen.rotation.y = -.28; sheen.rotation.z = .22; g.add(sheen);
+      var sheen = new T.Mesh(new T.PlaneGeometry(.085, 1.72), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .08, depthWrite: false }));
+      sheen.position.set(-1.72, FY + 1.14, 0.374); sheen.rotation.y = -.28; sheen.rotation.z = .22; g.add(sheen);
+      // Türgriff an der freien Glaskante, Schwelle und dezenter Rahmen.
       cyl(g, .014, .016, .34, -0.205, FY + 1.05, 0.42, brass, metalOpt, 12);
       cyl(g, .022, .026, .035, -0.205, FY + 1.05, 0.405, brass, metalOpt, 12);
-      [-.26, -.68].forEach(function (hy) { bx(g, .035, .085, .032, -0.075, FY + 1.11 + hy, 0.406, steel, metalOpt); });
+      [-.26, -.68].forEach(function (hy) { bx(g, .035, .085, .032, -0.185, FY + 1.11 + hy, 0.406, steel, metalOpt); });
+      bx(g, .76, .018, .10, -0.545, FY + .006, 0.365, 0x7e5a3e, { roughness: .7 });
 
       // lower bench: slatted top at topY, front apron and supports
       function benchTop(b, boards) {
@@ -3505,6 +3518,98 @@
       };
       self._sauna = { geometry: SM, floorY: FY, lowerBench: LB, upperBench: UB, loungers: LGS };
       collapseUnitBoxes(g);
+    });
+
+    // v71: begehbare Wohnung – Flur, Wände mit echten Türöffnungen, Schilder,
+    // Bodentextur und dynamische Raumlichter. Die Raumgruppen selbst bleiben
+    // unverändert und werden nur im Apartment-Modus auf den Grundriss gesetzt.
+    addGroup('apartment', function (g) {
+      var L = root.__MATEO_APARTMENT_LAYOUT || null;
+      if (!L || !L.corridor) return;
+      var C = L.corridor, FY = L.floorY || .0155;
+      var x0 = C.x0, x1 = C.x1, z0 = C.z0, z1 = C.z1, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+      var wood = 0x6b4a35, woodDark = 0x3a2a21, stone = 0x9a8f80, brass = 0xc8ae78;
+      // Große Bodenplatte unter der gesamten Wohnung verhindert Lücken zwischen Modulen.
+      bx(g, 27.6, .045, 14.9, -2.75, -.035, 7.65, 0x272423, { roughness: .9 });
+      // Flurboden aus langen Dielen + läuferartiger Teppich.
+      bx(g, x1 - x0, .038, z1 - z0, cx, .014, cz, 0x6a503d, { roughness: .78 });
+      for (var px = x0 + .55; px < x1; px += .92) bx(g, .012, .004, z1 - z0 - .08, px, FY + .004, cz, 0x4b3526, { roughness: .85 });
+      bx(g, 8.6, .012, .82, -2.4, FY + .006, cz, 0x71655a, { roughness: .96 });
+      bx(g, 8.25, .004, .64, -2.4, FY + .014, cz, 0x8f8274, { roughness: .96 });
+      // Wände am Flur (Segmente aus dem gemeinsamen Layout, Öffnungen bleiben frei).
+      (L.obstacles || []).forEach(function (o) {
+        if (!/^hall_[ns]_/.test(o.label || '')) return;
+        var w = o.x1 - o.x0, d = o.z1 - o.z0, mx = (o.x0 + o.x1) / 2, mz = (o.z0 + o.z1) / 2;
+        bx(g, w, 2.32, d, mx, FY + 1.16, mz, 0x3a312b, { roughness: .84 });
+        bx(g, w + .02, .055, d + .03, mx, FY + 2.34, mz, wood, { roughness: .62 });
+        bx(g, w, .075, d + .025, mx, FY + .055, mz, 0x29231f, { roughness: .7 });
+      });
+      // Türrahmen, Schwellen und Raumschilder an den Fluröffnungen.
+      (L.doors || []).forEach(function (d) {
+        var op = d.opening || [0, 0]; var ox0 = op[0], ox1 = op[1], oxm = (ox0 + ox1) / 2;
+        var north = d.side === 'north'; var wz = north ? z0 : z1;
+        [ox0, ox1].forEach(function (dx) {
+          bx(g, .08, 2.32, .13, dx, FY + 1.16, wz, wood, { roughness: .58 });
+          bx(g, .09, .055, .15, dx, FY + 2.34, wz, brass, { metalness: .55, roughness: .32 });
+        });
+        bx(g, ox1 - ox0, .08, .13, oxm, FY + 2.30, wz, wood, { roughness: .58 });
+        bx(g, ox1 - ox0, .018, .20, oxm, FY + .012, wz, 0xa89a88, { roughness: .5 });
+        // schmaler Lichtspalt/Glasscheibe neben der Tür für moderne Optik
+        var room = (L.rooms || {})[d.room] || {};
+        var label = room.name || d.room;
+        try {
+          var tex = canvasTex(256, 48, function (c, w, h) {
+            c.fillStyle = '#1b1815'; c.fillRect(0, 0, w, h);
+            c.strokeStyle = 'rgba(200,174,120,.55)'; c.lineWidth = 2; c.strokeRect(2, 2, w - 4, h - 4);
+            c.fillStyle = '#f0e6d6'; c.font = '600 19px -apple-system, Arial, sans-serif';
+            c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, w / 2, h / 2 + 1);
+          });
+          var sign = new T.Mesh(new T.PlaneGeometry(.72, .135), new T.MeshBasicMaterial({ map: tex, toneMapped: false }));
+          sign.position.set(oxm, FY + 2.47, wz + (north ? .062 : -.062));
+          if (!north) sign.rotation.y = Math.PI;
+          g.add(sign);
+        } catch (e) {}
+      });
+      // Dezente Flurleuchten und dynamische Raumlampen (Intensität folgt der Tageszeit).
+      var roomLights = {};
+      var lamps = (L.lighting || {}).roomLamps || {};
+      Object.keys(lamps).forEach(function (rid) {
+        var cfg = lamps[rid] || {};
+        var pl = new T.PointLight(Number(cfg.color) || 0xffd3a0, rid === 'hallway' ? .38 : .30, rid === 'hallway' ? 9.5 : 6.2, 1.6);
+        pl.position.set(Number(cfg.x) || 0, Number(cfg.y) || 2.1, Number(cfg.z) || 5.3);
+        g.add(pl); roomLights[rid] = pl;
+      });
+      // sichtbare Lampenkörper im Flur (3 Pendel/Strip-Leuchten, sehr leicht)
+      [-10.2, -3.1, 4.0, 7.9].forEach(function (lx) {
+        bx(g, 1.15, .035, .12, lx, FY + 2.42, cz, 0xffe2ba, { emissive: 0xffc986, emissiveIntensity: .55, roughness: .45 });
+      });
+      // v71 Mobil-Detailbudget: vereinfachte farbige Raumflächen + Namen für die
+      // Übersicht auf leistungsbegrenzten Geräten (Desktop behält das volle 3D-Overview).
+      var pads = new T.Group(); pads.visible = false; g.add(pads);
+      var padColors = { living: 0x3f5357, bedroom: 0x5a4235, kitchen: 0x40544c, study: 0x4a463f, sauna: 0x7a5637, fitness: 0x37424b, bathroom: 0x3c4d60 };
+      (L.walkable || []).forEach(function (rg) {
+        if (!rg || rg.label === 'hallway') return;
+        var rw = Math.max(.2, rg.x1 - rg.x0 - .12), rd = Math.max(.2, rg.z1 - rg.z0 - .12);
+        var rmx = (rg.x0 + rg.x1) / 2, rmz = (rg.z0 + rg.z1) / 2;
+        bx(pads, rw, .014, rd, rmx, .022, rmz, padColors[rg.label] || 0x3f4548, { roughness: .88 });
+        var room = (L.rooms || {})[rg.label] || {}; var label = room.name || rg.label;
+        if (canvasTex) {
+          try {
+            var tex = canvasTex(512, 96, function (c, w, h) {
+              c.clearRect(0, 0, w, h);
+              c.fillStyle = 'rgba(18,16,15,.82)'; c.fillRect(0, 0, w, h);
+              c.strokeStyle = 'rgba(200,174,120,.7)'; c.lineWidth = 4; c.strokeRect(4, 4, w - 8, h - 8);
+              c.fillStyle = '#f4ead9'; c.font = '700 40px -apple-system, Arial, sans-serif';
+              c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, w / 2, h / 2 + 2);
+            });
+            var sm = new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: T.DoubleSide });
+            var sign = new T.Mesh(new T.PlaneGeometry(2.1, .394), sm);
+            sign.rotation.x = -Math.PI / 2; sign.position.set(rmx, .036, rmz);
+            pads.add(sign);
+          } catch (e) {}
+        }
+      });
+      self._apartmentShell = { group: g, roomLights: roomLights, floorY: FY, overviewPads: pads };
     });
 
     this.sceneName = 'studio';

@@ -94,7 +94,9 @@ class DualLivingTests(unittest.TestCase):
             self.assertTrue(comp["clip"])
             self.assertIn(comp["id"], living._public_catalog(), (a, b, comp["id"]))
             self.assertIn(act["scene"], jannik.allowed_scene_set())
-            self.assertEqual(comp["scene"], act["scene"], (a, b))
+            self.assertIn(comp["scene"], jannik.allowed_scene_set(), (a, b))
+            if act.get("shared"):
+                self.assertEqual(comp["scene"], act["scene"], (a, b))
             self.assertIn(comp["placement"], {"sofa_pair", "floor_pair", "bed_pair", "dance_pair",
                                               "face_pair", "studio_pair", "fitness_pair", "parallel",
                                               "standing_pair", "kitchen_sink_pair", "nook_pair",

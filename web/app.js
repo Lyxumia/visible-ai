@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v70';
+  var CLIENT_BUILD = 'mateo-v71';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -157,7 +157,8 @@
     outputMode: 'auto', displayMode: 'auto', autoPerspective: true,
     wakeLock: true, wakeAuto: true, workMode: false,
     scene: 'living', timeMood: 'auto', outfit: '', visualAvatar: 'mateo_busch',
-    avatarOutfit: 'alltag', avatarView: 'full', outfitsByAvatar: {}, livingOutfits: {}, avatar3dMigrated: false, scene3dAuto: false
+    avatarOutfit: 'alltag', avatarView: 'full', outfitsByAvatar: {}, livingOutfits: {}, avatar3dMigrated: false, scene3dAuto: false,
+    apartmentWorld: true, cameraMode: 'auto', ambientSound: true
   };
   var DEFAULT_MOTION = { tilt: 0.35, sway: 0.30, nod: 0.25, blink_ms: 4200, gaze: 0.30, energy: 0.35, lean: 0.15, smile: 0.45 };
 
@@ -179,6 +180,36 @@
   var ALL_OUTFIT_IDS = ['freizeit', 'shirtless', 'relaxed', 'boxers', 'swim', 'sleep', 'artistic'];
   var runtimePrivate = false;
   var activeScene = 'studio', showerMode = '', sceneEffectMode = '';
+  var APARTMENT_SCENE_ROOM = { living: 'living', sofa: 'living', studio: 'living', bedroom: 'bedroom', kitchen: 'kitchen', study: 'study', sauna: 'sauna', fitness: 'fitness', bathroom: 'bathroom' };
+  var APARTMENT_ROOM_SCENE = { living: 'living', bedroom: 'bedroom', kitchen: 'kitchen', study: 'study', sauna: 'sauna', fitness: 'fitness', bathroom: 'bathroom' };
+  function apartmentLayout() { return (State && State.world && State.world.layout) || (typeof window !== 'undefined' && window.__MATEO_APARTMENT_LAYOUT) || null; }
+  function roomForScene(scene) { return APARTMENT_SCENE_ROOM[String(scene || 'living')] || 'living'; }
+  function sceneForRoom(room) { return APARTMENT_ROOM_SCENE[String(room || 'living')] || 'living'; }
+  function apartmentRoomDef(room) { var L = apartmentLayout(); return (L && L.rooms && L.rooms[room]) || null; }
+  function apartmentLocalToWorld(room, x, z, yaw) {
+    var rd = apartmentRoomDef(room) || { offset: { x: 0, z: 0 }, yaw: 0 };
+    var th = Number(rd.yaw) || 0, ox = Number((rd.offset || {}).x) || 0, oz = Number((rd.offset || {}).z) || 0;
+    var c = Math.cos(th), sn = Math.sin(th);
+    return { x: ox + x * c + z * sn, z: oz - x * sn + z * c, yaw: (Number(yaw) || 0) + th };
+  }
+  function apartmentWorldEnabled() {
+    return !!settings.apartmentWorld && !!jannikPortrait && typeof jannikPortrait.setApartmentMode === 'function';
+  }
+  function worldActorState(actorKey) { return State.world.actors[actorKey === 'companion' ? 'companion' : 'primary']; }
+  function worldDefaultTarget(room, fallbackX, fallbackZ) {
+    var rd = apartmentRoomDef(room);
+    var t = (rd && rd.default_target_local) || { x: fallbackX || 0, z: fallbackZ || 0 };
+    return apartmentLocalToWorld(room, Number(t.x) || 0, Number(t.z) || 0, 0);
+  }
+  function apartmentLinkRoutePoints(route) {
+    var out = [];
+    (route || []).forEach(function (p) {
+      var x = Number(p && p.x != null ? p.x : (p && p[0] != null ? p[0] : NaN));
+      var z = Number(p && p.z != null ? p.z : (p && p[1] != null ? p[1] : NaN));
+      if (isFinite(x) && isFinite(z)) out.push({ x: x, z: z });
+    });
+    return out;
+  }
 
   function normalizeOutfitId(value) {
     if (value === 'nude' || value === 'privat') return 'nude';
@@ -198,6 +229,37 @@
   }
   function isBaseOnlyScene(scene) {
     return scene === 'bathroom' || scene === 'sauna';
+  }
+  function isApartmentActorInArea(avatarId, saunaOnly) {
+    try {
+      if (!(settings && settings.apartmentWorld && State && State.world && State.world.actors)) return null;
+      var key = (companionAvatar && companionAvatar() && avatarId === companionAvatar()) ? 'companion' : 'primary';
+      var a = State.world.actors[key] || {};
+      var room = a.room || (key === 'primary' ? roomForScene(activeScene) : 'living');
+      if (!room) return null;
+      if (saunaOnly) return room === 'sauna';
+      return room === 'sauna' || room === 'bathroom';
+    } catch (e) { return null; }
+  }
+  function isApartmentActorSauna(avatarId) {
+    var r = isApartmentActorInArea(avatarId, true); return r == null ? isSaunaArea() : !!r;
+  }
+  function isApartmentActorBaseOnly(avatarId) {
+    var r = isApartmentActorInArea(avatarId, false); return r == null ? isBaseModelOnlyArea() : !!r;
+  }
+  function apartmentActorRoom(avatarId) {
+    try {
+      if (!(settings && settings.apartmentWorld && State.world && State.world.enabled)) return '';
+      var key = (companionAvatar && companionAvatar() && avatarId === companionAvatar()) ? 'companion' : 'primary';
+      return (State.world.actors[key] || {}).room || '';
+    } catch (e) { return ''; }
+  }
+  function apartmentActorContext(avatarId, room) {
+    if (!(settings && settings.apartmentWorld && State.world && State.world.enabled)) return '';
+    room = room || apartmentActorRoom(avatarId);
+    if (room === 'sauna') return 'sauna';
+    if (room === 'bathroom') return 'bathroom';
+    return '';
   }
   function sanitizeSettings() {
     if (typeof settings.visualAvatar !== 'string' || !/^[a-z_]{1,30}$/.test(settings.visualAvatar)) settings.visualAvatar = 'mateo';
@@ -222,9 +284,11 @@
     if (DISPLAY_MODES.indexOf(settings.displayMode) < 0 && LOOK_PERSPECTIVES.indexOf(settings.displayMode) < 0) settings.displayMode = 'auto';
     if (SCENES.indexOf(settings.scene) < 0) settings.scene = 'living';
     if (MOODS.indexOf(settings.timeMood) < 0) settings.timeMood = 'auto';
-    ['handsFree', 'bargeIn', 'captions', 'micEnabled', 'cameraEnabled', 'autoPerspective', 'wakeLock', 'wakeAuto', 'workMode', 'avatar3dMigrated', 'scene3dAuto'].forEach(function (k) {
+    ['handsFree', 'bargeIn', 'captions', 'micEnabled', 'cameraEnabled', 'autoPerspective', 'wakeLock', 'wakeAuto', 'workMode', 'avatar3dMigrated', 'scene3dAuto',
+       'apartmentWorld', 'ambientSound'].forEach(function (k) {
       settings[k] = !!settings[k];
     });
+    if (['auto', 'follow_primary', 'follow_companion', 'fixed_room', 'overview'].indexOf(settings.cameraMode) < 0) settings.cameraMode = 'auto';
     if (typeof settings.outfit !== 'string') settings.outfit = '';
     if (settings.outfit && ALL_OUTFIT_IDS.indexOf(settings.outfit) < 0) settings.outfit = 'freizeit';
     // Freizügige Looks werden nie aus dem Speicher wiederhergestellt – sie erfordern immer den explizit
@@ -315,6 +379,16 @@
     playback: { videoPlaying: false, videoReady: false, startedAt: 0, endedAt: 0 },
     captions: { user: '', assistant: '' },
     ui: { settingsOpen: false, chatOpen: false, controlOpen: false, controlTab: 'avatars', activityCategory: 'all', activityType: 'all', activityQuery: '', activityTarget: 'primary', activityEditMode: false, activityEditing: null, lastActivityId: '', perm: null, returnFocus: null, confirmLogoutUntil: 0 },
+    world: {
+      enabled: false, layout: (typeof window !== 'undefined' && window.__MATEO_APARTMENT_LAYOUT) || null,
+      actors: {
+        primary: { avatar: '', room: 'living', x: 1.5, z: 11.17, status: 'idle', activity: '', activity_name: '', target_room: 'living', target_activity: '', outfit: '', mood: '', social: '', path: [], pending: 0 },
+        companion: { avatar: '', room: 'living', x: 2.4, z: 10.7, status: 'off', activity: '', activity_name: '', target_room: 'living', target_activity: '', outfit: '', mood: '', social: '', path: [], pending: 0 }
+      },
+      focusRoom: 'living', cameraMode: 'auto', dayPhase: '', dayHour: -1,
+      audio: { ctx: null, source: null, gain: null, playing: false },
+      skipTravel: false, travelToken: 0, pendingLiving: null, lastLightAt: 0
+    },
     living: {
       mode: 'manual', music: false, phase: '', phaseLabel: '', current: null, next: null,
       plan: [], playlist: [], musicPlaylist: [], companion: '', companions: [], ha: {},
@@ -378,7 +452,8 @@
       'presentAvatars', 'companionRemove', 'companionOutfitBlock', 'companionOutfitName', 'companionOutfitStatus',
       'companionOutfitCards', 'activitySearch', 'activityTypeFilters', 'sharedActivities', 'activityTarget',
       'activityEditToggle', 'sceneAutoBtn', 'currentSceneName', 'currentSceneMeta', 'livingNowStrip',
-      'controlGrab', 'controlHead', 'controlTabs', 'activityCategorySelect'].forEach(function (id) { els[id] = $(id); });
+      'controlGrab', 'controlHead', 'controlTabs', 'activityCategorySelect',
+      'worldOverview', 'cameraModeSeg', 'ambientSoundSwitch', 'apartmentToggleBtn', 'lightStatus'].forEach(function (id) { els[id] = $(id); });
     State.meterBars = els.voiceMeter ? els.voiceMeter.getElementsByTagName('i') : [];
   }
 
@@ -702,6 +777,7 @@
     reconcileVoice('unlock');
     applyWakeLock();
     tryPlayWakeVideo();
+    if (settings.ambientSound) updateAmbientAudio();
     updateAll();
   }
 
@@ -1959,7 +2035,12 @@
   }
 
   function outfitOptionsForAvatar(avatarId) {
-    if (isBathroomBaseOnly()) return [{ id: 'basis', name: 'Original (Basis)', private_only: false, bathroom_only: true }];
+    var aptBath = false;
+    if (settings && settings.apartmentWorld && State && State.world && State.world.actors) {
+      var _k = (companionAvatar && companionAvatar() && avatarId === companionAvatar()) ? 'companion' : 'primary';
+      aptBath = ((State.world.actors[_k] || {}).room === 'bathroom');
+    }
+    if (isBathroomBaseOnly() && !(settings && settings.apartmentWorld && State.world && State.world.enabled) || aptBath) return [{ id: 'basis', name: 'Original (Basis)', private_only: false, bathroom_only: true }];
     var map = State.gallery && State.gallery.outfits_by_avatar;
     var list = map && Array.isArray(map[avatarId]) ? map[avatarId].slice() : null;
     if (!list || !list.length) {
@@ -1982,7 +2063,9 @@
   }
 
   function outfitForAvatar(avatarId) {
-    if (isBaseModelOnlyArea()) return 'basis';
+    if (settings && settings.apartmentWorld && State.world && State.world.enabled) {
+      if (isApartmentActorBaseOnly(avatarId)) return 'basis';
+    } else if (isBaseModelOnlyArea()) return 'basis';
     var map = settings.outfitsByAvatar || {};
     // Runtime precedence: explicit NUDE-requirement lock > manual choice for
     // this avatar > explicit Living outfit choice > automatic Living outfit >
@@ -2167,16 +2250,20 @@
           state: portraitState,
           authHeaders: authHeaders,
           getPose: function () {
-            var bathOnly = isBaseModelOnlyArea();
+            var aptMode = !!(settings.apartmentWorld && State.world && State.world.enabled);
+            var bathOnly = aptMode ? isApartmentActorBaseOnly(settings.visualAvatar) : isBaseModelOnlyArea();
             var outfit = bathOnly ? 'basis' : outfitForAvatar(settings.visualAvatar);
-            return { avatar: settings.visualAvatar, outfit: outfit, view: settings.avatarView, private: !!State.isPrivate, bathroom: bathOnly };
+            var pRoom = apartmentActorRoom(settings.visualAvatar);
+            return { avatar: settings.visualAvatar, outfit: outfit, view: settings.avatarView, private: !!State.isPrivate, bathroom: bathOnly, room: pRoom, context: apartmentActorContext(settings.visualAvatar, pRoom) };
           },
           getCompanion: function () {
             if (!companionActive()) return null;
             var cid = State.living.companion;
-            var bathOnly = isBaseModelOnlyArea();
+            var aptMode = !!(settings.apartmentWorld && State.world && State.world.enabled);
+            var bathOnly = aptMode ? isApartmentActorBaseOnly(cid) : isBaseModelOnlyArea();
             var cout = bathOnly ? 'basis' : outfitForAvatar(cid);
-            return { avatar: cid, outfit: cout, private: !!State.isPrivate, active: true, bathroom: bathOnly, fallbackOutfit: 'alltag' };
+            var cRoom = apartmentActorRoom(cid);
+            return { avatar: cid, outfit: cout, private: !!State.isPrivate, active: true, bathroom: bathOnly, room: cRoom, context: apartmentActorContext(cid, cRoom), fallbackOutfit: 'alltag' };
           },
           visible: on3DVisible,
           loading: on3DLoading,
@@ -2217,6 +2304,7 @@
     setAttr(els.stage, 'data-avatar-view', jannikVisible ? (settings.visualAvatar === 'jannik' ? 'portrait' : settings.avatarView) : '');
     setAttr(document.getElementById('jannikPortrait'), 'aria-label', avatar ? avatar.name + ' · 3D' : '3D-Avatar');
     if (jannikVisible && rig) rig.setActive(false);
+    if (jannikVisible && kind === 'webgl') { try { maybeResumeStoredApartmentActivities(); } catch (e) {} }
   }
 
   function endActivityForRequiredOutfit(avatarId, newValue) {
@@ -2262,13 +2350,14 @@
   function applyLivingOutfitChoice(avatarId, value) {
     if (!avatarId) return false;
     var val = value ? normalizeOutfitId(value) : '';
-    if (isSaunaArea() && val === 'basis') {
+    var saunaActor = isApartmentActorSauna(avatarId);
+    if (saunaActor && val === 'basis') {
       showToast('Sauna-Basismodell ist für den gesamten Sauna- und Wellnessbereich aktiv.', { kind: 'ok', ms: 2200 });
       renderLivingUI(); if (State.ui.controlOpen) renderControl();
       return true;
     }
     var leftSauna = false;
-    if (isSaunaArea() && val !== 'basis') {
+    if (saunaActor && val !== 'basis') {
       if (val && !outfitOptionsForAvatar(avatarId).some(function (o) { return o.id === val; })) {
         showToast('Dieser Look ist für diesen Avatar nicht verfügbar.'); renderLivingUI(); return false;
       }
@@ -2394,8 +2483,8 @@
     }
     if (key === 'outfit') {
       var outVal = normalizeOutfitId(value);
-      var bathOnly = isBathroomBaseOnly();
-      var saunaArea = isSaunaArea();
+      var bathOnly = (settings && settings.apartmentWorld && State.world && State.world.enabled) ? ((State.world.actors.primary || {}).room === 'bathroom') : isBathroomBaseOnly();
+      var saunaArea = (settings && settings.apartmentWorld && State.world && State.world.enabled) ? ((State.world.actors.primary || {}).room === 'sauna') : isSaunaArea();
       if (saunaArea && outVal === 'basis') {
         showToast('Sauna-Basismodell ist für den gesamten Sauna- und Wellnessbereich aktiv.', { kind: 'ok', ms: 2000 });
         renderControl();
@@ -4478,6 +4567,7 @@
         }
         renderLivingUI();
       }
+      if (cfg.apartment) applyServerApartmentState(cfg.apartment);
       if (cfg.preferences) State.preferences = Object.assign({}, State.preferences, cfg.preferences);
       if (cfg.active_avatar && cfg.active_avatar !== settings.visualAvatar) {
         if (!State.hadSavedSettings) {
@@ -4661,13 +4751,39 @@
   }
   function apply3DSceneAndShower() {
     if (!jannikPortrait) return;
-    if (typeof jannikPortrait.setScene === 'function') jannikPortrait.setScene(activeScene);
+    if (settings.ambientSound && State.unlocked) updateAmbientAudio();
+    if (settings.apartmentWorld && typeof jannikPortrait.setApartmentMode === 'function') {
+      if (!jannikPortrait.apartmentMode) jannikPortrait.setApartmentMode(true);
+      State.world.enabled = true;
+      var startRoom = roomForScene(activeScene);
+      State.world.actors.primary.avatar = settings.visualAvatar;
+      if (!State.world.actors.primary.room) {
+        State.world.actors.primary.room = startRoom;
+        var dp = worldDefaultTarget(startRoom, 0, 0);
+        State.world.actors.primary.x = dp.x; State.world.actors.primary.z = dp.z;
+      }
+      if (!State.world.actors.primary.target_room) State.world.actors.primary.target_room = State.world.actors.primary.room;
+      jannikPortrait.setApartmentActorRoom('primary', State.world.actors.primary.room, activeScene);
+      if (companionAvatar()) {
+        State.world.actors.companion.avatar = companionAvatar();
+        if (!State.world.actors.companion.room) State.world.actors.companion.room = 'living';
+        jannikPortrait.setApartmentActorRoom('companion', State.world.actors.companion.room, sceneForRoom(State.world.actors.companion.room));
+      }
+      if (typeof jannikPortrait.setScene === 'function') jannikPortrait.setScene(activeScene);
+      applyWorldCameraMode();
+      applyWorldDayLight(true);
+    } else {
+      if (jannikPortrait.apartmentMode) jannikPortrait.setApartmentMode(false);
+      State.world.enabled = false;
+      if (typeof jannikPortrait.setScene === 'function') jannikPortrait.setScene(activeScene);
+    }
     var fx = sceneEffectMode || showerMode;
     if (typeof jannikPortrait.setSceneEffect === 'function') jannikPortrait.setSceneEffect(fx);
     else if (typeof jannikPortrait.startShower === 'function') {
       if (fx && SHOWER_EFFECTS.indexOf(fx) >= 0) jannikPortrait.startShower(fx);
       else if (jannikPortrait.showerOn) jannikPortrait.stopShower();
     }
+    renderWorldPanel();
   }
   var SHOWER_ACTIVITY_MODES = { run: 'bad_shower', hair: 'bad_hair', soap: 'bad_shower', rinse: 'bad_shower' };
   function stopCurrentActivity() {
@@ -4677,6 +4793,548 @@
     }
     State.ui.lastActivityId = '';
   }
+  /* =====================================================================
+   * 12a. v71 Begehbare Wohnung: Navigation, Gehen, Kamera, Tageslicht, Audio
+   * ===================================================================== */
+  var worldGridCache = null;
+  function worldGrid() {
+    if (worldGridCache) return worldGridCache;
+    var L = apartmentLayout(); if (!L) return null;
+    var walk = L.walk || {}, cell = Number(walk.grid_cell || 0.15), clearance = Number(walk.clearance || 0.14);
+    var regs = (L.walkable || []).filter(function (r) { return !r.soft; });
+    var obs = L.obstacles || [];
+    var x0 = Math.min.apply(null, regs.map(function (r) { return r.x0; }));
+    var x1 = Math.max.apply(null, regs.map(function (r) { return r.x1; }));
+    var z0 = Math.min.apply(null, regs.map(function (r) { return r.z0; }));
+    var z1 = Math.max.apply(null, regs.map(function (r) { return r.z1; }));
+    var nx = Math.ceil((x1 - x0) / cell), nz = Math.ceil((z1 - z0) / cell);
+    function inR(x, z, r, m) { m = m || 0; return x >= r.x0 - m && x <= r.x1 + m && z >= r.z0 - m && z <= r.z1 + m; }
+    function walkable(x, z) {
+      for (var i = 0; i < obs.length; i++) if (inR(x, z, obs[i], clearance)) return false;
+      for (var j = 0; j < regs.length; j++) if (inR(x, z, regs[j], 0)) return true;
+      return false;
+    }
+    function center(ix, iz) { return [x0 + (ix + 0.5) * cell, z0 + (iz + 0.5) * cell]; }
+    function cellOf(x, z) { return [Math.floor((x - x0) / cell), Math.floor((z - z0) / cell)]; }
+    function nearest(x, z) {
+      var c = cellOf(x, z);
+      if (c[0] >= 0 && c[0] < nx && c[1] >= 0 && c[1] < nz) {
+        var p = center(c[0], c[1]); if (walkable(p[0], p[1])) return c;
+      }
+      var best = null, bd = 1e9;
+      for (var iz = 0; iz < nz; iz++) for (var ix = 0; ix < nx; ix++) {
+        var q = center(ix, iz); if (!walkable(q[0], q[1])) continue;
+        var d = (q[0] - x) * (q[0] - x) + (q[1] - z) * (q[1] - z);
+        if (d < bd) { bd = d; best = [ix, iz]; }
+      }
+      return best;
+    }
+    worldGridCache = { L: L, walk: walk, cell: cell, x0: x0, z0: z0, nx: nx, nz: nz, walkable: walkable, center: center, cellOf: cellOf, nearest: nearest, cache: {} };
+    return worldGridCache;
+  }
+  function worldLineClear(g, x0, z0, x1, z1) {
+    var n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 0.05));
+    for (var i = 0; i <= n; i++) { var t = i / n; if (!g.walkable(x0 + (x1 - x0) * t, z0 + (z1 - z0) * t)) return false; }
+    return true;
+  }
+  function worldSimplify(g, pts) {
+    if (pts.length <= 2) return pts;
+    var out = [pts[0]], i = 0;
+    while (i < pts.length - 1) {
+      var j = pts.length - 1;
+      while (j > i + 1 && !worldLineClear(g, pts[i][0], pts[i][1], pts[j][0], pts[j][1])) j--;
+      out.push(pts[j]); i = j;
+    }
+    return out;
+  }
+  function worldAstar(g, start, goal) {
+    var key = start[0] + ',' + start[1] + '>' + goal[0] + ',' + goal[1];
+    if (g.cache[key]) return g.cache[key];
+    function h(a) { return Math.hypot(a[0] - goal[0], a[1] - goal[1]); }
+    var open = [[h(start), start]], came = {}, gs = {}; gs[start.join()] = 0;
+    var dirs = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.4142],[1,-1,1.4142],[-1,1,1.4142],[-1,-1,1.4142]];
+    var endKey = goal.join(), found = false, safety = 0;
+    while (open.length && safety++ < 20000) {
+      var bestI = 0; for (var oi = 1; oi < open.length; oi++) if (open[oi][0] < open[bestI][0]) bestI = oi;
+      var cur = open.splice(bestI, 1)[0][1];
+      if (cur[0] === goal[0] && cur[1] === goal[1]) { found = true; break; }
+      var base = gs[cur.join()] || 0;
+      for (var d = 0; d < dirs.length; d++) {
+        var nx = cur[0] + dirs[d][0], nz = cur[1] + dirs[d][1];
+        if (nx < 0 || nx >= g.nx || nz < 0 || nz >= g.nz) continue;
+        var nc = g.center(nx, nz); if (!g.walkable(nc[0], nc[1])) continue;
+        if (dirs[d][0] && dirs[d][1]) {
+          var c1 = g.center(cur[0] + dirs[d][0], cur[1]), c2 = g.center(cur[0], cur[1] + dirs[d][1]);
+          if (!g.walkable(c1[0], c1[1]) || !g.walkable(c2[0], c2[1])) continue;
+        }
+        var ng = base + dirs[d][2], nk = nx + ',' + nz;
+        if (ng < (gs[nk] == null ? 1e18 : gs[nk])) {
+          gs[nk] = ng; came[nk] = cur; open.push([ng + h([nx, nz]), [nx, nz]]);
+        }
+      }
+    }
+    if (!found) return [];
+    var path = [goal], k = goal.join();
+    while (k !== start.join()) { var prev = came[k]; if (!prev) break; path.push(prev); k = prev.join(); }
+    path.reverse();
+    if (Object.keys(g.cache).length > 500) g.cache = {};
+    g.cache[key] = path; return path;
+  }
+  function worldPlanRoute(startX, startZ, tx, tz) {
+    var g = worldGrid(); if (!g) return null;
+    var sc = g.nearest(startX, startZ), tc = g.nearest(tx, tz);
+    if (!sc || !tc) return null;
+    var cells = worldAstar(g, sc, tc);
+    var pts = cells.length ? cells.map(function (c) { return g.center(c[0], c[1]); }) : [[startX, startZ], [tx, tz]];
+    if (g.walkable(startX, startZ)) pts.unshift([startX, startZ]);
+    if (g.walkable(tx, tz)) pts.push([tx, tz]);
+    pts = worldSimplify(g, pts);
+    var clean = [];
+    pts.forEach(function (p) { if (!clean.length || Math.hypot(p[0] - clean[clean.length - 1][0], p[1] - clean[clean.length - 1][1]) > 1e-4) clean.push(p); });
+    var len = 0; for (var i = 1; i < clean.length; i++) len += Math.hypot(clean[i][0] - clean[i - 1][0], clean[i][1] - clean[i - 1][1]);
+    var wcfg = g.walk || {}, wn = wcfg.normal || {};
+    var baseSpeed = Number(wcfg.speed || wn.speed || 0.811), rate = Number(wcfg.rate || wn.rate || 1);
+    var speed = baseSpeed * rate;
+    return { route: clean.map(function (p) { return { x: p[0], z: p[1] }; }), target: [tx, tz], length_m: len, speed_mps: speed, rate: rate, travel_s: len / speed };
+  }
+  function worldTargetForActivity(room, activityId, clip, scene) {
+    var man = (jannikPortrait && jannikPortrait._propManifest) || {};
+    var a = null;
+    if (room === 'bathroom') {
+      a = (man.bath_anchors || {})[activityId] || (man.bath_anchors || {})[clip] || null;
+    } else {
+      var anchors = (man.scene_anchors || {})[room] || {};
+      a = anchors[clip] || anchors[activityId] || null;
+    }
+    if (a && isFinite(Number(a.x)) && isFinite(Number(a.z))) {
+      return apartmentLocalToWorld(room, Number(a.x), Number(a.z), Number(a.yaw) || 0);
+    }
+    return worldDefaultTarget(room, 0, 0);
+  }
+  function worldActorCurrentPos(actorKey) {
+    var a = actorKey === 'companion' ? State.world.actors.companion : State.world.actors.primary;
+    if (jannikPortrait && typeof jannikPortrait.getApartmentMetrics === 'function') {
+      var m = jannikPortrait.getApartmentMetrics();
+      if (m && m.active) {
+        var arr = actorKey === 'companion' ? m.companionPos : m.primaryPos;
+        if (arr && arr.length === 3 && !m.walking && !m.companionWalking) { a.x = arr[0]; a.z = arr[2]; }
+        if (!a.room || a.room === 'living') {
+          a.room = actorKey === 'companion' ? (m.companionRoom || a.room) : (m.primaryRoom || a.room);
+        }
+      }
+    }
+    return { x: Number(a.x) || 0, z: Number(a.z) || 0, room: a.room || 'living' };
+  }
+  function worldPlanManual(actorKey, scene, activityId, clip, roomOverride) {
+    var room = roomOverride || roomForScene(scene);
+    var tp = worldTargetForActivity(room, activityId, clip || activityId, scene);
+    var cur = worldActorCurrentPos(actorKey);
+    var route = worldPlanRoute(cur.x, cur.z, tp.x, tp.z);
+    if (!route) return null;
+    var actor = actorKey === 'companion' ? State.world.actors.companion : State.world.actors.primary;
+    var av = actorKey === 'companion' ? companionAvatar() : settings.visualAvatar;
+    var wasActive = actorKey === 'companion'
+      ? !!(jannikPortrait && jannikPortrait.compAction && jannikPortrait.compAction.clip)
+      : !!(jannikPortrait && jannikPortrait.director && jannikPortrait.director.action);
+    return {
+      avatar: av, from_room: cur.room, to_room: room, scene: scene, from: [cur.x, cur.z],
+      target: route.target, route: route.route, length_m: route.length_m, speed_mps: route.speed_mps, rate: route.rate || 1,
+      travel_s: route.travel_s + (wasActive ? Number((apartmentLayout().walk || {}).stand_up_s || 0.55) : 0),
+      stand_up_s: wasActive ? Number((apartmentLayout().walk || {}).stand_up_s || 0.55) : 0,
+      clip: clip || activityId, activity_id: activityId, activity_name: '', outfit: '', shared: false, pair_id: '', role: actorKey
+    };
+  }
+  function worldMarkActorPlan(actorKey, plan, msg) {
+    var st = actorKey === 'companion' ? State.world.actors.companion : State.world.actors.primary;
+    if (!st) return;
+    st.avatar = plan.avatar || (actorKey === 'companion' ? companionAvatar() : settings.visualAvatar);
+    st.from_room = plan.from_room || st.room;
+    st.room = plan.to_room || roomForScene(plan.scene);
+    st.target_room = st.room;
+    st.target_x = plan.target ? plan.target[0] : st.x;
+    st.target_z = plan.target ? plan.target[1] : st.z;
+    st.target_activity = plan.activity_id || (msg && msg.id) || '';
+    st.activity = plan.activity_id || (msg && msg.id) || '';
+    st.activity_name = plan.activity_name || (msg && msg.name) || '';
+    st.status = 'walking';
+    st.path = apartmentLinkRoutePoints(plan.route);
+    st.pending = 1;
+    st.outfit = plan.outfit || st.outfit;
+    st.shared_with = plan.shared ? (actorKey === 'companion' ? settings.visualAvatar : companionAvatar()) : '';
+    st.social = plan.pair_id ? 'pair' : (plan.shared ? 'together' : '');
+    st.pair_id = plan.pair_id || '';
+    if (msg && msg.world) {
+      st.mood = (msg.emotion && msg.emotion.id) || '';
+      st.seq = msg.world.seq || msg.seq || 0;
+    }
+    renderWorldPanel();
+  }
+  function worldTravelActors(plans, msg, done) {
+    if (!apartmentWorldEnabled()) { if (done) done(); return false; }
+    var token = ++State.world.travelToken;
+    var allKeys = Object.keys(plans || {}).filter(function (k) { return plans[k]; });
+    var keys = allKeys.filter(function (k) { return !(plans[k] && (plans[k].unchanged || plans[k].skipped)); });
+    // Mark unchanged companion/primary actors in place without restarting their clip.
+    allKeys.forEach(function (k) {
+      var pl = plans[k];
+      if (pl && (pl.unchanged || pl.skipped)) {
+        var st = k === 'companion' ? State.world.actors.companion : State.world.actors.primary;
+        st.avatar = pl.avatar || st.avatar; st.room = pl.to_room || st.room; st.target_room = st.room;
+        st.activity = pl.activity_id || st.activity; st.activity_name = pl.activity_name || st.activity_name || st.activity;
+        st.status = 'activity';
+        if (k === 'companion' && jannikPortrait && jannikPortrait.setApartmentActorRoom) {
+          jannikPortrait.setApartmentActorRoom('companion', st.room, pl.scene || sceneForRoom(st.room));
+        }
+      }
+    });
+    if (!keys.length) { if (done) done(); return false; }
+    var pending = keys.length;
+    // Stop the previous primary activity cleanly; companion old action is stopped only if it travels.
+    if (plans.primary) {
+      stopCurrentActivity();
+    }
+    if (plans.companion && jannikPortrait && jannikPortrait.setCompanionAction) {
+      try { jannikPortrait.setCompanionAction(null); } catch (e) {}
+    }
+    keys.forEach(function (actorKey) {
+      var plan = plans[actorKey];
+      worldMarkActorPlan(actorKey, plan, msg);
+      var route = apartmentLinkRoutePoints(plan.route);
+      var target = plan.target || (route.length ? route[route.length - 1] : null);
+      var opts = {
+        route: route, target: target,
+        toRoom: plan.to_room || roomForScene(plan.scene), scene: plan.scene || sceneForRoom(plan.to_room),
+        speed: plan.speed_mps || undefined, rate: plan.rate || 1,
+        standUpS: plan.stand_up_s != null ? Number(plan.stand_up_s) : undefined,
+        activityId: plan.activity_id || '',
+        onArrive: function () {
+          if (token !== State.world.travelToken) { return; }
+          var st = actorKey === 'companion' ? State.world.actors.companion : State.world.actors.primary;
+          st.status = 'activity'; st.room = plan.to_room || roomForScene(plan.scene);
+          st.x = target ? target[0] : st.x; st.z = target ? target[1] : st.z;
+          st.target_room = st.room; st.pending = 0;
+          pending--;
+          if (actorKey === 'primary' && jannikPortrait && jannikPortrait.setApartmentActorRoom) {
+            try { jannikPortrait.setApartmentActorRoom('primary', st.room, plan.scene || sceneForRoom(st.room)); } catch (e) {}
+            State.world.focusRoom = st.room;
+          }
+          if (actorKey === 'companion' && jannikPortrait && jannikPortrait.setApartmentActorRoom) {
+            try { jannikPortrait.setApartmentActorRoom('companion', st.room, plan.scene || sceneForRoom(st.room)); } catch (e) {}
+          }
+          applyWorldDayLight(false);
+          renderWorldPanel();
+          if (pending <= 0) { if (done) done(); }
+        }
+      };
+      try { jannikPortrait.apartmentStartWalk(actorKey, opts); }
+      catch (e) { opts.onArrive(); }
+    });
+    return true;
+  }
+  function worldHandleLiving(msg) {
+    var w = msg && msg.world;
+    var plans = {};
+    if (!msg.primary_unchanged) {
+      if (w && w.primary && !w.primary.skipped) plans.primary = w.primary;
+      else if (apartmentWorldEnabled()) plans.primary = worldPlanManual('primary', msg.scene || activeScene, msg.id, msg.clip || msg.id);
+    }
+    var compMeta = msg && msg.companion;
+    if (compMeta && typeof compMeta === 'object' && compMeta.id) {
+      if (w && w.companion) plans.companion = w.companion;
+      else if (apartmentWorldEnabled()) plans.companion = worldPlanManual('companion', compMeta.scene || msg.scene || activeScene, compMeta.id, compMeta.clip || compMeta.id);
+    }
+    if (!plans.primary && !plans.companion) return false;
+    return worldTravelActors(plans, msg, function () {
+      if (State.living.mode !== 'living') return;
+      State.world.skipTravel = true;
+      try { onLivingAction(Object.assign({}, msg, { __worldArrived: true })); }
+      finally { State.world.skipTravel = false; }
+    });
+  }
+  function worldPlanManualPair(pair, swap) {
+    var room = roomForScene(pair.scene || 'living');
+    var pr = swap ? pair.roles.b : pair.roles.a, cr = swap ? pair.roles.a : pair.roles.b;
+    var scene = pair.scene || 'living';
+    function rolePlan(actorKey, role, av) {
+      var tp = worldTargetForActivity(room, role.activity, role.clip || role.activity, room);
+      var cur = worldActorCurrentPos(actorKey);
+      var route = worldPlanRoute(cur.x, cur.z, tp.x, tp.z); if (!route) return null;
+      var st = actorKey === 'companion' ? State.living.companionCurrent : State.living.current;
+      return { avatar: av, from_room: cur.room, to_room: room, scene: scene, from: [cur.x, cur.z], target: route.target,
+        route: route.route, length_m: route.length_m, speed_mps: route.speed_mps, rate: route.rate || 1,
+        travel_s: route.travel_s + (st && st.id ? Number((apartmentLayout().walk || {}).stand_up_s || 0.55) : 0),
+        stand_up_s: (st && st.id) ? Number((apartmentLayout().walk || {}).stand_up_s || 0.55) : 0,
+        clip: role.clip || role.activity, activity_id: role.activity, activity_name: pair.name || '', outfit: '', shared: true, pair_id: pair.id, role: actorKey };
+    }
+    var plans = { primary: rolePlan('primary', pr, settings.visualAvatar) };
+    if (companionActive()) plans.companion = rolePlan('companion', cr, companionAvatar());
+    return plans;
+  }
+  function currentHourFloat() { var d = new Date(); return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600; }
+  function applyWorldCameraMode() {
+    if (!jannikPortrait || typeof jannikPortrait.setApartmentCameraMode !== 'function') return;
+    var mode = settings.cameraMode || State.world.cameraMode || 'auto';
+    if (mode === 'follow_companion' && !companionActive()) mode = 'follow_primary';
+    if (mode === 'fixed_room') {
+      if (typeof jannikPortrait.setApartmentFocus === 'function') jannikPortrait.setApartmentFocus(State.world.focusRoom || roomForScene(activeScene));
+    }
+    jannikPortrait.setApartmentCameraMode(mode);
+    State.world.cameraMode = settings.cameraMode || 'auto';
+  }
+  function applyWorldDayLight(force) {
+    if (!jannikPortrait || typeof jannikPortrait.setApartmentDayLight !== 'function' || !jannikPortrait.apartmentMode) return;
+    var h = currentHourFloat();
+    var now = Date.now();
+    if (!force && State.world.dayHour >= 0 && Math.abs(h - State.world.dayHour) < 0.01 && (now - (State.world.lastLightAt || 0)) < 55000) return;
+    var occ = [];
+    if (State.world.actors.primary.room) occ.push(State.world.actors.primary.room);
+    if (State.world.actors.companion.avatar && State.world.actors.companion.room) occ.push(State.world.actors.companion.room);
+    var res = jannikPortrait.setApartmentDayLight(h, occ);
+    State.world.dayHour = h; State.world.lastLightAt = now;
+    if (res) {
+      State.world.dayPhase = res.phase;
+      var labels = { morning: 'Morgendliches Licht', day: 'Tageslicht', evening: 'Abendstimmung', night: 'Nachtbeleuchtung' };
+      setText(els.lightStatus, (labels[res.phase] || res.phase) + ' · lokale Uhrzeit ' + String(Math.floor(h)).padStart(2, '0') + ':' + String(Math.floor((h % 1) * 60)).padStart(2, '0'));
+    }
+  }
+  function worldPhaseLabel(phase) {
+    return ({ morning: 'Morgendliches Licht', day: 'Tageslicht', evening: 'Abendstimmung', night: 'Nachtbeleuchtung' })[phase] || 'Tageslicht';
+  }
+  function worldApplyApartmentMode() {
+    if (!jannikPortrait || typeof jannikPortrait.setApartmentMode !== 'function') return;
+    var on = !!settings.apartmentWorld;
+    if (on) {
+      jannikPortrait.setApartmentMode(true);
+      var room = roomForScene(activeScene);
+      State.world.enabled = true;
+      State.world.focusRoom = State.world.focusRoom || room;
+      State.world.actors.primary.avatar = State.world.actors.primary.avatar || settings.visualAvatar;
+      State.world.actors.primary.room = State.world.actors.primary.room || room;
+      if (companionAvatar()) {
+        State.world.actors.companion.avatar = companionAvatar();
+        if (State.world.actors.companion.room === undefined || !State.world.actors.companion.room) State.world.actors.companion.room = 'living';
+      }
+      jannikPortrait.setApartmentActorRoom('primary', State.world.actors.primary.room || room, activeScene);
+      if (companionAvatar() && State.world.actors.companion.room) jannikPortrait.setApartmentActorRoom('companion', State.world.actors.companion.room, sceneForRoom(State.world.actors.companion.room));
+      jannikPortrait.setScene(activeScene);
+      applyWorldCameraMode();
+      applyWorldDayLight(true);
+    } else {
+      State.world.enabled = false;
+      if (jannikPortrait.apartmentMode) jannikPortrait.setApartmentMode(false);
+      if (typeof jannikPortrait.setScene === 'function') jannikPortrait.setScene(activeScene);
+      var fx = sceneEffectMode || showerMode;
+      if (typeof jannikPortrait.setSceneEffect === 'function') jannikPortrait.setSceneEffect(fx);
+    }
+    renderWorldPanel();
+  }
+  function syncWorldClientActorPositions() {
+    if (!apartmentWorldEnabled() || !jannikPortrait || typeof jannikPortrait.getApartmentMetrics !== 'function') return;
+    var m = jannikPortrait.getApartmentMetrics(); if (!m || !m.active) return;
+    var pa = State.world.actors.primary, ca = State.world.actors.companion;
+    pa.avatar = settings.visualAvatar; pa.room = m.primaryRoom || pa.room;
+    if (m.primaryPos && !m.walking) { pa.x = m.primaryPos[0]; pa.z = m.primaryPos[2]; }
+    if (m.stage !== 'walking' && !m.walking && pa.status === 'walking') pa.status = 'activity';
+    if (pa.avatar) { try { pa.outfit = outfitForAvatar(pa.avatar); } catch (e) {} }
+    ca.avatar = companionAvatar();
+    if (ca.avatar) {
+      ca.room = m.companionRoom || ca.room || 'living';
+      if (m.companionPos && !m.companionWalking) { ca.x = m.companionPos[0]; ca.z = m.companionPos[2]; }
+      if (ca.status === 'off') ca.status = (State.living.companionCurrent && State.living.companionCurrent.id) ? 'activity' : 'idle';
+      try { ca.outfit = outfitForAvatar(ca.avatar); } catch (e2) {}
+    } else { ca.status = 'off'; ca.avatar = ''; ca.room = 'living'; }
+  }
+  function maybeResumeStoredApartmentActivities() {
+    if (!apartmentWorldEnabled() || State.living.mode === 'living' || State.isPrivate) return;
+    var ap = State.world.storedApartment; if (!ap || !ap.actors || !ap.updated_at) return;
+    if (Date.now() - Number(ap.updated_at) * 1000 > 15 * 60 * 1000) return;
+    var p = ap.actors.primary || {}, c = ap.actors.companion || {};
+    if (!p.activity && !c.activity) return;
+    if (!jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined) {
+      if (!State.world.resumeRetryTimer) {
+        State.world.resumeRetryTimer = setTimeout(function () {
+          State.world.resumeRetryTimer = 0;
+          try { maybeResumeStoredApartmentActivities(); } catch (e) {}
+        }, 350);
+      }
+      return;
+    }
+    var key = String(p.activity || '') + '|' + String(p.room || '') + '|' + String(c.activity || '') + '|' + String(c.room || '') + '|' + String(ap.updated_at);
+    if (State.world.lastResumeKey === key) return;
+    var move = p.activity ? activityOptions().find(function (m) { return m.id === p.activity; }) : null;
+    var resumed = false;
+    if (move && !move.private && !move.incompatible && (State.ui.lastActivityId || '') !== move.id) {
+      var r = roomForScene(p.room || p.scene || 'living');
+      var resumeScene = move.scene && roomForScene(move.scene) === r ? move.scene : sceneForRoom(r);
+      State.world.focusRoom = r; State.world.actors.primary.room = r;
+      if (typeof jannikPortrait.setApartmentActorRoom === 'function') jannikPortrait.setApartmentActorRoom('primary', r, resumeScene);
+      State.world.skipTravel = true;
+      try {
+        resumed = !!startGalleryActivity(move, { source: 'manual', __worldArrived: true, noPair: true, toast: false, silent: true, scene: resumeScene });
+      } finally { State.world.skipTravel = false; }
+    }
+    var cmove = c.activity ? activityOptions().find(function (m) { return m.id === c.activity; }) : null;
+    if (cmove && companionActive() && !cmove.private && !cmove.incompatible) {
+      var cr2 = roomForScene(c.room || c.scene || 'living');
+      var compResumeScene = cmove.scene && roomForScene(cmove.scene) === cr2 ? cmove.scene : sceneForRoom(cr2);
+      if (typeof jannikPortrait.setApartmentActorRoom === 'function') jannikPortrait.setApartmentActorRoom('companion', cr2, compResumeScene);
+      jannikPortrait.playCompanionActivity(cmove, { duration: Math.max(2, Number(cmove.duration) || 8), placement: 'parallel', gaze: true, scene: compResumeScene });
+      resumed = true;
+    }
+    if (resumed) State.world.lastResumeKey = key;
+  }
+  function applyServerApartmentState(ap) {
+    if (!ap || !ap.actors) return;
+    State.world.storedApartment = ap;
+    ['primary', 'companion'].forEach(function (key) {
+      var src = ap.actors[key]; if (!src) return;
+      var dst = State.world.actors[key];
+      ['avatar', 'room', 'x', 'z', 'status', 'activity', 'activity_name', 'target_room', 'target_activity', 'outfit', 'mood', 'social', 'pair_id', 'used_items', 'arrive_at', 'updated_at'].forEach(function (k) {
+        if (src[k] !== undefined) dst[k] = src[k];
+      });
+      if (src.room) { dst.target_room = src.target_room || src.room; }
+    });
+    if (ap.encounters) State.world.encounters = ap.encounters.slice(-12);
+    if (ap.habits) State.world.habits = ap.habits;
+    State.world.day = ap.day || State.world.day;
+    if (apartmentWorldEnabled()) {
+      if (State.world.actors.primary.room) jannikPortrait.setApartmentActorRoom('primary', State.world.actors.primary.room, activeScene);
+      if (companionAvatar() && State.world.actors.companion.room) jannikPortrait.setApartmentActorRoom('companion', State.world.actors.companion.room, sceneForRoom(State.world.actors.companion.room));
+    }
+    renderWorldPanel();
+    try { maybeResumeStoredApartmentActivities(); } catch (e) {}
+  }
+  var apartmentSyncTimer = 0;
+  function syncApartmentServerState() {
+    if (!settings.apartmentWorld || !State.world || !State.world.enabled) return;
+    try { syncWorldClientActorPositions(); } catch (e) {}
+    if (apartmentSyncTimer) return;
+    apartmentSyncTimer = setTimeout(function () {
+      apartmentSyncTimer = 0;
+      if (!hasAuth() || !settings.apartmentWorld) return;
+      var p = State.world.actors.primary, c = State.world.actors.companion;
+      var body = { actors: { primary: { avatar: p.avatar || settings.visualAvatar, room: p.room || 'living', activity: p.activity || '',
+          activity_name: p.activity_name || '', outfit: p.outfit || '', mood: p.mood || '', social: p.social || '', pair_id: p.pair_id || '' },
+        companion: { avatar: companionAvatar() || '', room: c.room || 'living', activity: c.activity || '', activity_name: c.activity_name || '',
+          outfit: c.outfit || '', mood: c.mood || '', social: c.social || '', pair_id: c.pair_id || '' } } };
+      fetch('/api/client/apartment', { method: 'POST', headers: authHeaders({ 'Content-Type': 'application/json' }), credentials: 'same-origin',
+        body: JSON.stringify(body) }).catch(function () {});
+    }, 700);
+  }
+  function renderWorldPanel() {
+    syncWorldClientActorPositions();
+    var host = els.worldOverview; if (!host) return;
+    var L = apartmentLayout();
+    if (!L) { host.innerHTML = ''; return; }
+    var p = State.world.actors.primary, c = State.world.actors.companion;
+    var canComp = !!companionAvatar();
+    function roomName(id) { var rd = L.rooms && L.rooms[id]; return rd ? rd.name : (id || '–'); }
+    function actorLine(label, a, active) {
+      if (!a || !a.avatar || (label === 'Companion' && !canComp)) return '';
+      var act = a.status === 'walking' ? (a.activity_name || a.activity || 'geht') : (a.activity_name || a.activity || 'frei');
+      var target = a.status === 'walking' && a.target_room ? ' → ' + roomName(a.target_room) : '';
+      return '<div class="world-actor-line' + (active ? ' is-primary' : '') + '"><span class="wa-tag">' + label + '</span><strong>' +
+        escapeHtml(avatarDisplayName(a.avatar)) + '</strong><span class="wa-room">' + escapeHtml(roomName(a.room) + target) + '</span><span class="wa-act">' +
+        escapeHtml(act) + '</span></div>';
+    }
+    var actorsHtml = '<div class="world-actors">' + actorLine('Hauptavatar', p, true) + actorLine('Companion', c, false) + '</div>';
+    var roomsHtml = '';
+    (L.room_order || []).forEach(function (rid) {
+      var rd = L.rooms[rid] || {};
+      var occ = [];
+      if (p.avatar && p.room === rid) occ.push('Haupt');
+      if (canComp && c.avatar && c.room === rid) occ.push('Companion');
+      roomsHtml += '<button type="button" class="world-room-card' + (occ.length ? ' is-occupied' : '') + (State.world.focusRoom === rid ? ' is-focus' : '') +
+        '" data-world-room="' + rid + '"><span class="wr-name">' + escapeHtml(rd.name || rid) + '</span><span class="wr-sub">' + escapeHtml(rd.sub || '') +
+        '</span>' + (occ.length ? '<span class="pc-badge">' + occ.join(' · ') + '</span>' : '') + '</button>';
+    });
+    var phaseTxt = worldPhaseLabel(State.world.dayPhase);
+    var camName = (L.camera.modes.find(function (m) { return m.id === (settings.cameraMode || 'auto'); }) || {}).name || 'Auto';
+    host.innerHTML = '<div class="world-head"><strong>Wohnung · 7 Räume & Flur</strong><span class="control-meta">' + escapeHtml(phaseTxt) + ' · Kamera: ' + escapeHtml(camName) + '</span></div>' +
+      actorsHtml + '<div class="world-room-grid">' + roomsHtml + '</div>';
+    Array.prototype.forEach.call(host.querySelectorAll('[data-world-room]'), function (btn) {
+      on(btn, 'click', function () {
+        var rid = btn.getAttribute('data-world-room');
+        State.world.focusRoom = rid;
+        if (['auto', 'follow_primary', 'follow_companion'].indexOf(settings.cameraMode || 'auto') >= 0) { settings.cameraMode = 'fixed_room'; saveSettings(); }
+        if (typeof jannikPortrait.setApartmentFocus === 'function') jannikPortrait.setApartmentFocus(rid);
+        applyWorldCameraMode();
+        renderWorldPanel();
+      });
+    });
+  }
+  function escapeHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function renderCameraModes() {
+    var host = els.cameraModeSeg; if (!host) return;
+    var L = apartmentLayout(); if (!L) return;
+    var modes = (L.camera && L.camera.modes) || [];
+    var sig = (settings.cameraMode || 'auto') + '|' + modes.map(function (m) { return m.id + ':' + m.name; }).join(',');
+    if (host.dataset.sig !== sig) {
+      host.dataset.sig = sig; host.innerHTML = '';
+      modes.forEach(function (m) {
+        var btn = makeEl('button', null, m.name); btn.type = 'button';
+        btn.setAttribute('data-camera-mode', m.id);
+        btn.setAttribute('aria-pressed', (settings.cameraMode || 'auto') === m.id ? 'true' : 'false');
+        on(btn, 'click', function () {
+          settings.cameraMode = m.id; saveSettings();
+          applyWorldCameraMode(); renderCameraModes(); renderWorldPanel();
+          if (m.id === 'overview') showToast('Wohnungsübersicht – alle sieben Räume und der Flur.', { ms: 2200 });
+        });
+        host.appendChild(btn);
+      });
+    }
+    Array.prototype.forEach.call(host.querySelectorAll('[data-camera-mode]'), function (b) {
+      b.setAttribute('aria-pressed', (b.getAttribute('data-camera-mode') === (settings.cameraMode || 'auto')) ? 'true' : 'false');
+    });
+    if (els.ambientSoundSwitch) setAttr(els.ambientSoundSwitch, 'aria-checked', settings.ambientSound ? 'true' : 'false');
+    if (els.apartmentToggleBtn) {
+      setAttr(els.apartmentToggleBtn, 'aria-pressed', settings.apartmentWorld ? 'true' : 'false');
+      setText(els.apartmentToggleBtn, settings.apartmentWorld ? 'Wohnung aktiv' : 'Einzelraum');
+    }
+  }
+  function ensureAmbientAudio() {
+    var A = State.world.audio;
+    if (A.ctx) return A;
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return A;
+    try {
+      var ctx = new Ctx();
+      var len = Math.floor(ctx.sampleRate * 4.0);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var data = buf.getChannelData(0), last = 0;
+      for (var i = 0; i < len; i++) {
+        var w = Math.random() * 2 - 1;
+        last = (last + 0.018 * w) / 1.018; // weiches braunes Rauschen
+        var roomTone = Math.sin(i / ctx.sampleRate * Math.PI * 2 * 56) * 0.045 + Math.sin(i / ctx.sampleRate * Math.PI * 2 * 84) * 0.022;
+        data[i] = (last * 2.8 + roomTone) * 0.55;
+      }
+      var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      var filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 380; filt.Q.value = 0.4;
+      var gain = ctx.createGain(); gain.gain.value = 0.0001;
+      src.connect(filt); filt.connect(gain); gain.connect(ctx.destination);
+      src.start(0);
+      A.ctx = ctx; A.source = src; A.gain = gain; A.playing = false;
+    } catch (e) {}
+    return A;
+  }
+  function updateAmbientAudio() {
+    var A = State.world.audio;
+    var want = !!settings.ambientSound && !!State.unlocked && !document.hidden;
+    if (want) {
+      A = ensureAmbientAudio();
+      if (!A.ctx) return;
+      try {
+        if (A.ctx.state === 'suspended') A.ctx.resume();
+        var target = Number((apartmentLayout() && apartmentLayout().lighting && apartmentLayout().lighting.ambientSound && apartmentLayout().lighting.ambientSound.gain) || 0.018);
+        A.gain.gain.cancelScheduledValues(A.ctx.currentTime);
+        A.gain.gain.setTargetAtTime(target, A.ctx.currentTime, 0.8);
+        A.playing = true;
+      } catch (e) {}
+    } else if (A.ctx && A.gain) {
+      try { A.gain.gain.setTargetAtTime(0.0001, A.ctx.currentTime, 0.4); A.playing = false; } catch (e) {}
+    }
+  }
+
   function set3DScene(name, keepActivity, opts) {
     opts = opts || {};
     if (knownSceneIds().indexOf(name) < 0) return;
@@ -4687,6 +5345,15 @@
     var leavingSauna = prevScene === 'sauna' && name !== 'sauna';
     if (leavingSauna) clearSaunaOutfitLocks();
     activeScene = name;
+    if (apartmentWorldEnabled()) {
+      State.world.focusRoom = roomForScene(name);
+      var wroom = roomForScene(name);
+      State.world.actors.primary.room = wroom;
+      State.world.actors.primary.target_room = wroom;
+      if (typeof jannikPortrait.setApartmentActorRoom === 'function') jannikPortrait.setApartmentActorRoom('primary', wroom, name);
+      if (typeof jannikPortrait.setApartmentFocus === 'function') jannikPortrait.setApartmentFocus(wroom);
+      applyWorldCameraMode(); applyWorldDayLight(false);
+    }
     if (!keepActivity) { stopCurrentActivity(); livingNoteManual(''); }
     var fxMap = sceneEffectScenes();
     if (sceneEffectMode && fxMap[sceneEffectMode] && fxMap[sceneEffectMode] !== name) {
@@ -4956,8 +5623,32 @@
       livingNoteManual(pair.id);
     }
     var scene = pair.scene || activeScene;
+    if (apartmentWorldEnabled() && !opts.__worldArrived && !State.world.skipTravel) {
+      var pairPlans = worldPlanManualPair(pair, swap);
+      if (pairPlans && pairPlans.primary) {
+        worldTravelActors(pairPlans, pair, function () {
+          State.world.skipTravel = true;
+          try { playPairActivity(pair, Object.assign({}, opts, { __worldArrived: true })); }
+          finally { State.world.skipTravel = false; }
+        });
+        return true;
+      }
+    }
     if (knownSceneIds().indexOf(scene) >= 0) set3DScene(scene, true, { silent: true });
     sceneEffectMode = scene === 'fitness' ? 'workout' : '';
+    if (apartmentWorldEnabled() && jannikPortrait && typeof jannikPortrait.setApartmentActorRoom === 'function') {
+      var pairRoom = roomForScene(scene);
+      State.world.focusRoom = pairRoom;
+      State.world.actors.primary.room = pairRoom; State.world.actors.primary.target_room = pairRoom;
+      State.world.actors.primary.activity = pr.activity; State.world.actors.primary.activity_name = pr.name || pair.name;
+      State.world.actors.primary.status = 'activity'; State.world.actors.primary.pair_id = pair.id; State.world.actors.primary.social = 'pair';
+      State.world.actors.companion.room = pairRoom; State.world.actors.companion.target_room = pairRoom;
+      State.world.actors.companion.activity = cr.activity; State.world.actors.companion.activity_name = cr.name || pair.name;
+      State.world.actors.companion.status = 'activity'; State.world.actors.companion.pair_id = pair.id; State.world.actors.companion.social = 'pair';
+      jannikPortrait.setApartmentActorRoom('primary', pairRoom, scene);
+      jannikPortrait.setApartmentActorRoom('companion', pairRoom, scene);
+      renderWorldPanel();
+    }
     showerMode = '';
     if (jannikPortrait && jannikPortrait.setSceneEffect) jannikPortrait.setSceneEffect(sceneEffectMode);
     clearRequiredOutfits(Object.keys(State.requiredOutfits || {}));
@@ -4991,9 +5682,11 @@
     }
     renderLivingUI();
     renderControl();
+    if (apartmentWorldEnabled()) syncApartmentServerState();
     return true;
   }
-  function playCompanionIndividual(activity) {
+  function playCompanionIndividual(activity, opts) {
+    opts = opts || {};
     stopDuoAudio('activity');
     if (!activity || !companionActive()) { showToast('Wähle zuerst einen Companion.'); return false; }
     if (!jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined) { showToast('Das 3D-Livebild ist noch nicht bereit.'); return false; }
@@ -5012,11 +5705,31 @@
         showToast('NUDE-Modell ist für diesen Avatar nicht verfügbar.', { ms: 3600 }); return false;
       }
     }
+    var compScene = activity.scene || activeScene;
+    if (apartmentWorldEnabled() && !opts.__worldArrived && !State.world.skipTravel) {
+      var cplan = worldPlanManual('companion', compScene, activity.id, activity.clip || activity.id);
+      if (cplan) {
+        worldTravelActors({ companion: cplan }, { id: activity.id, name: activity.name }, function () {
+          State.world.skipTravel = true;
+          try { playCompanionIndividual(activity, Object.assign({}, opts, { __worldArrived: true })); }
+          finally { State.world.skipTravel = false; }
+        });
+        return true;
+      }
+    }
     livingNoteManual(activity.id);
-    jannikPortrait.playCompanionActivity(activity, { duration: dur, placement: 'parallel', gaze: true, scene: activeScene });
+    jannikPortrait.playCompanionActivity(activity, { duration: dur, placement: 'parallel', gaze: true, scene: compScene });
     State.living.pair = '';
     State.living.companionCurrent = { avatar: companionAvatar(), id: activity.id, clip: activity.clip || activity.id,
       pair_id: '', placement: 'parallel', shared: false, activity_name: activity.name || activity.id, role: 'act' };
+    if (apartmentWorldEnabled() && typeof jannikPortrait.setApartmentActorRoom === 'function') {
+      var cr = roomForScene(compScene);
+      jannikPortrait.setApartmentActorRoom('companion', cr, compScene);
+      State.world.actors.companion.room = cr; State.world.actors.companion.target_room = cr;
+      State.world.actors.companion.activity = activity.id; State.world.actors.companion.activity_name = activity.name || activity.id;
+      State.world.actors.companion.status = 'activity'; State.world.actors.companion.outfit = outfitForAvatar(companionAvatar());
+      renderWorldPanel(); syncApartmentServerState();
+    }
     showToast('Companion: ' + activity.name, { ms: 1600 });
     renderLivingUI();
     return true;
@@ -5531,6 +6244,7 @@
     if (typeof msg.updated_at === 'number') State.living.updatedAt = msg.updated_at;
     if (typeof msg.seq === 'number') State.living.lastActionSeq = Math.max(State.living.lastActionSeq, msg.seq);
     if (typeof msg.bpm === 'number') State.living.bpm = msg.bpm;
+    if (msg.apartment) applyServerApartmentState(msg.apartment);
     if (State.living.mode !== 'living') {
       stopLivingNatural();
       livingMusicStop();
@@ -5606,6 +6320,25 @@
     }
     var scene = typeof opts.scene === 'string' && opts.scene ? opts.scene : (move.scene || '');
     var effect = opts.effect !== undefined ? opts.effect : (move.effect || '');
+    if (apartmentWorldEnabled() && !opts.__worldArrived && !State.world.skipTravel && targetAvatar === settings.visualAvatar) {
+      var walkScene = scene || sceneForRoom(State.world.actors.primary.room || 'living');
+      var walkPlan = worldPlanManual('primary', walkScene, move.id, move.clip || move.id);
+      if (walkPlan) {
+        worldTravelActors({ primary: walkPlan }, move, function () {
+          startGalleryActivity(move, Object.assign({}, opts, { __worldArrived: true }));
+        });
+        return true;
+      }
+    }
+    if (apartmentWorldEnabled() && opts.__worldArrived) {
+      State.world.actors.primary.activity = move.id; State.world.actors.primary.activity_name = move.name || move.id;
+      State.world.actors.primary.room = roomForScene(scene || activeScene); State.world.actors.primary.target_room = State.world.actors.primary.room;
+      State.world.actors.primary.status = 'activity'; State.world.actors.primary.target_activity = move.id;
+      State.world.actors.primary.outfit = outfitForAvatar(settings.visualAvatar);
+      State.world.actors.primary.mood = opts.emotion || '';
+      State.world.focusRoom = State.world.actors.primary.room;
+      renderWorldPanel(); syncApartmentServerState();
+    }
     var moveWithScene = Object.assign({}, move, { scene: scene, effect: effect });
     applyActivityEffect(moveWithScene);
     if (opts.outfit && (opts.outfit === 'alltag' || opts.outfit === 'sport') && !isBaseModelOnlyArea() && !isBaseOnlyScene(scene)) {
@@ -5662,10 +6395,14 @@
     if (State.living.mode !== 'living') return;
     if (Date.now() < State.living.manualHoldUntil) return;
     if (State.rec || State.transcribing || isTurnActive() || State.sessionState === 'thinking' || State.sessionState === 'speaking') return;
+    if (apartmentWorldEnabled() && !msg.__worldArrived && !State.world.skipTravel) {
+      if (worldHandleLiving(msg)) return;
+    }
     var comp = (msg.companion && typeof msg.companion === 'object') ? msg.companion : null;
     if (msg.primary_unchanged) {
       if (comp && companionActive() && jannikPortrait) {
         var chold = Math.max(0.5, Number(comp.hold_s) || Number(comp.duration) || 8);
+        var cStart0 = Number(comp.started_at != null ? comp.started_at : comp.startedAt);
         var compAct = activityById(comp.id);
         if (compAct && compAct.incompatible) { renderLivingUI(); return; }
         var compReq = (compAct && requiredOutfitForActivity(compAct)) || comp.required_outfit || '';
@@ -5680,14 +6417,26 @@
           clip: comp.clip, activityId: comp.id, name: comp.activity_name || comp.name || comp.id,
           role: comp.role || 'act', duration: chold, placement: comp.placement || 'parallel',
           gaze: comp.gaze !== false, pairId: comp.pair_id || '', scene: comp.scene || activeScene,
-          emotion: comp.emotion || '', tuning: comp.tuning || null
+          emotion: comp.emotion || '', tuning: comp.tuning || null,
+          startedAt: (isFinite(cStart0) && cStart0 > 0) ? cStart0 : undefined,
+          startAt: (isFinite(cStart0) && cStart0 > 0) ? cStart0 : undefined
         });
+        if (apartmentWorldEnabled() && typeof jannikPortrait.setApartmentActorRoom === 'function') {
+          var cRoom = roomForScene(comp.scene || activeScene);
+          State.world.actors.companion.room = cRoom; State.world.actors.companion.target_room = cRoom;
+          State.world.actors.companion.activity = comp.id; State.world.actors.companion.activity_name = comp.activity_name || comp.name || comp.id;
+          State.world.actors.companion.status = 'activity'; State.world.actors.companion.outfit = comp.outfit || '';
+          State.world.actors.companion.shared_with = comp.shared ? settings.visualAvatar : '';
+          jannikPortrait.setApartmentActorRoom('companion', cRoom, comp.scene || sceneForRoom(cRoom));
+          renderWorldPanel();
+        }
         State.living.companionCurrent = comp;
         State.living.pair = comp.pair_id || '';
         State.living.lastActionSeq = Math.max(State.living.lastActionSeq, Number(msg.seq) || 0);
         if (comp.activity_name) showToast('Companion: ' + comp.activity_name, { ms: 1600 });
         renderLivingUI();
         updateStatusPill();
+        if (apartmentWorldEnabled()) syncApartmentServerState();
       }
       return;
     }
@@ -5743,12 +6492,24 @@
       variants: msg.variants || [], sessionGroup: msg.session_group || ''
     });
     if (ok && comp && companionActive() && jannikPortrait) {
+      if (apartmentWorldEnabled() && typeof jannikPortrait.setApartmentActorRoom === 'function') {
+        var cRoom2 = roomForScene(comp.scene || msg.scene || activeScene);
+        jannikPortrait.setApartmentActorRoom('companion', cRoom2, comp.scene || msg.scene || activeScene);
+        State.world.actors.companion.room = cRoom2; State.world.actors.companion.target_room = cRoom2;
+        State.world.actors.companion.activity = comp.id; State.world.actors.companion.activity_name = comp.activity_name || comp.name || comp.id;
+        State.world.actors.companion.status = 'activity'; State.world.actors.companion.outfit = comp.outfit || '';
+        State.world.actors.companion.shared_with = (comp.shared || pairId) ? settings.visualAvatar : '';
+        State.world.actors.companion.pair_id = pairId || '';
+      }
+      var compHold = Math.max(0.5, Number(comp.hold_s) || holdSec);
+      var cStart = Number(comp.started_at != null ? comp.started_at : comp.startedAt);
+      if (!isFinite(cStart) || cStart <= 0 || cStart < syncLocal - 300) cStart = syncLocal;
       jannikPortrait.setCompanionAction({
         clip: comp.clip, activityId: comp.id, name: comp.activity_name || comp.name || comp.id,
-        role: comp.role || 'act', duration: holdSec, placement: comp.placement || 'parallel',
+        role: comp.role || 'act', duration: compHold, placement: comp.placement || 'parallel',
         gaze: comp.gaze !== false, pairId: pairId, scene: comp.scene || msg.scene || activeScene,
         emotion: comp.emotion || '', tuning: comp.tuning || null,
-        startedAt: syncLocal, startAt: syncLocal
+        startedAt: cStart, startAt: cStart
       });
       if (pairId) {
         jannikPortrait._pairSync = { pairId: pairId, startedAt: syncLocal, companionStartedAt: syncLocal,
@@ -5768,6 +6529,7 @@
     }
     renderLivingUI();
     updateStatusPill();
+    if (apartmentWorldEnabled()) syncApartmentServerState();
   }
   function livingSaveSettings() {
     var plText = els.livingPlaylist ? els.livingPlaylist.value : '';
@@ -6612,6 +7374,8 @@
       var el = els[pair[0]];
       if (el && document.activeElement !== el) el.value = pair[1];
     });
+    renderCameraModes();
+    renderWorldPanel();
   }
 
   function activityEntrySignature(all) {
@@ -7591,6 +8355,19 @@
         if (item[1] === 'avatar') renderGalleryControls();
       });
     });
+    if (els.ambientSoundSwitch) on(els.ambientSoundSwitch, 'click', function () {
+      settings.ambientSound = !settings.ambientSound; saveSettings();
+      updateAmbientAudio(); renderCameraModes();
+      showToast(settings.ambientSound ? 'Umgebungsgeräusche eingeschaltet.' : 'Umgebungsgeräusche ausgeschaltet.', { ms: 1800 });
+    });
+    if (els.apartmentToggleBtn) on(els.apartmentToggleBtn, 'click', function () {
+      settings.apartmentWorld = !settings.apartmentWorld; saveSettings();
+      if (settings.apartmentWorld) { State.world.focusRoom = roomForScene(activeScene); State.world.actors.primary.room = State.world.actors.primary.room || State.world.focusRoom; }
+      worldApplyApartmentMode();
+      applyWorldCameraMode(); renderCameraModes();
+      if (State.ui.controlOpen) renderControl();
+      showToast(settings.apartmentWorld ? 'Begehbare Wohnung aktiviert.' : 'Einzelraum-Ansicht aktiviert.', { ms: 1800 });
+    });
     on(document.getElementById('quickPrivate'), 'click', togglePrivate);
     on(els.btnPrivate, 'click', togglePrivate);
     on(els.btnControl, 'click', function () { openControl(); });
@@ -7840,7 +8617,7 @@
     /* Erste Nutzer-Geste: AudioContext wecken, Wake-Lock-Video ggf. starten */
     var gestureHandler = function () {
       if (State.unlocked && audioCtx && audioCtx.state !== 'running') { ensureAudioRunning(); }
-      if (State.unlocked) { applyWakeLock(); tryPlayWakeVideo(); }
+      if (State.unlocked) { applyWakeLock(); tryPlayWakeVideo(); if (settings.ambientSound) updateAmbientAudio(); }
     };
     on(document, 'pointerdown', gestureHandler, true);
     on(document, 'touchstart', gestureHandler, true);
@@ -7870,6 +8647,8 @@
     setInterval(activeWindowTick, 1000);
     setInterval(function () { if (settings.timeMood === 'auto') applyScene(); }, 600000);
     setInterval(function () { if (settings.scene3dAuto && !document.hidden) applyAutoScene(false); }, 300000);
+    setInterval(function () { if (settings.apartmentWorld) applyWorldDayLight(false); }, 60000);
+    setInterval(function () { if (settings.apartmentWorld && State.ui.controlOpen && State.ui.controlTab === 'environment') renderWorldPanel(); }, 2500);
 
     // UI-Zustand periodisch nachziehen (leichte Timer für relative Statusanzeigen)
     setInterval(function () {
@@ -8026,6 +8805,26 @@
     window.__mateoDebugClient = function () {
       try { return jannikPortrait || null; } catch (e) { return null; }
     };
+    window.__mateoDebugWorld = function () {
+      try {
+        try { syncWorldClientActorPositions(); } catch (e0) {}
+        var m = (jannikPortrait && typeof jannikPortrait.getApartmentMetrics === 'function') ? jannikPortrait.getApartmentMetrics() : { active: false };
+        return { enabled: !!(settings.apartmentWorld && jannikPortrait && jannikPortrait.apartmentMode), settings: { apartmentWorld: !!settings.apartmentWorld, cameraMode: settings.cameraMode || 'auto', ambientSound: !!settings.ambientSound },
+          state: JSON.parse(JSON.stringify(State.world.actors)), focusRoom: State.world.focusRoom, cameraMode: State.world.cameraMode,
+          dayPhase: State.world.dayPhase, dayHour: State.world.dayHour, audioPlaying: !!(State.world.audio && State.world.audio.playing),
+          metrics: m, gridReady: !!worldGridCache };
+      } catch (e) { return { error: String(e && e.message || e) }; }
+    };
+    window.__mateoDebugWorldTravel = function (actorKey, roomOrScene) {
+      try {
+        if (!apartmentWorldEnabled()) return { ok: false, reason: 'apartmentWorld off' };
+        var plan = worldPlanManual(actorKey || 'primary', roomOrScene || 'living', '', '');
+        if (!plan) return { ok: false, reason: 'no route' };
+        var plans = {}; plans[actorKey || 'primary'] = plan;
+        worldTravelActors(plans, null, function () { renderWorldPanel(); });
+        return { ok: true, plan: plan };
+      } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+    };
     window.__mateoDebugProps = function () {
       try { return jannikPortrait && jannikPortrait.getPropMetrics ? jannikPortrait.getPropMetrics() : null; } catch (e) { return null; }
     };
@@ -8064,6 +8863,8 @@
         gallerySections: galleryOptions('library_sections').map(function (x) { return x.id; }),
         unassignedCount: galleryOptions('movements').filter(function (m) { return m.section === 'unassigned'; }).length,
         scene3d: activeScene, shower: showerMode, cylinder: !!virtualCylinderOn, lastActivity: State.ui.lastActivityId || '',
+        apartmentWorld: !!(settings.apartmentWorld && jannikPortrait && jannikPortrait.apartmentMode),
+        world: (function () { try { return window.__mateoDebugWorld ? window.__mateoDebugWorld() : null; } catch (e) { return null; } })(),
         sceneEffect: (jannikPortrait && jannikPortrait.sceneEffect) || sceneEffectMode || '',
         poseMetrics: (jannikPortrait && jannikPortrait.getPoseMetrics) ? jannikPortrait.getPoseMetrics() : null,
         companion: (jannikPortrait && jannikPortrait.getCompanionMetrics) ? jannikPortrait.getCompanionMetrics() : null,

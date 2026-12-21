@@ -16,7 +16,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from . import config, emotions, homeassistant, jannik
+from . import apartment, config, emotions, homeassistant, jannik
 
 LIVING_MODES = ("manual", "living", "paused")
 
@@ -312,7 +312,7 @@ def profile_for(avatar: str | None, cfg: dict | None = None) -> dict:
     custom = (lc.get("profiles") or {}).get(aid) if isinstance(lc.get("profiles"), dict) else None
     if isinstance(custom, dict):
         for key, value in custom.items():
-            if key in ("category_bias", "phase_bias") and isinstance(value, dict):
+            if key in ("category_bias", "phase_bias", "room_bias") and isinstance(value, dict):
                 base[key] = {**base.get(key, {}), **value}
             elif key in ("traits", "habits") and isinstance(value, list):
                 base[key] = [str(x) for x in value]
@@ -741,6 +741,117 @@ def choose_pair_for_focus(phase: str, music: bool, rng: random.Random, preferred
     return rng.choice(cand)
 
 
+# v71: individuelle Wohnungs-Gewohnheiten – Raumvorlieben je Avatar (konfigurierbar
+# über cfg.living.profiles[avatar].room_bias und durch Verlauf/Daten persistiert).
+DEFAULT_ROOM_BIAS: dict[str, dict[str, float]] = {
+    "mateo": {"living": 1.45, "kitchen": 1.30, "study": 1.00, "sauna": 1.10, "bathroom": 0.75, "bedroom": 0.70, "fitness": 0.65},
+    "jannik_schumann": {"study": 1.55, "living": 1.20, "bedroom": 0.85, "kitchen": 0.90, "sauna": 1.00, "bathroom": 0.70, "fitness": 0.80},
+    "mark_phillips": {"fitness": 1.85, "living": 1.10, "kitchen": 1.00, "study": 0.70, "sauna": 1.00, "bathroom": 0.78, "bedroom": 0.68},
+    "colten_derozen": {"living": 1.65, "kitchen": 0.95, "fitness": 1.15, "study": 0.62, "sauna": 0.85, "bathroom": 0.70, "bedroom": 0.68},
+    "anton_drieger": {"kitchen": 1.55, "living": 1.30, "study": 0.92, "sauna": 1.00, "bathroom": 0.80, "bedroom": 0.70, "fitness": 0.80},
+    "ian_francis": {"fitness": 1.75, "living": 1.20, "kitchen": 0.95, "study": 0.80, "sauna": 1.00, "bathroom": 0.78, "bedroom": 0.68},
+    "johnny_schwarz": {"kitchen": 1.35, "living": 1.40, "study": 0.85, "fitness": 0.82, "sauna": 0.92, "bathroom": 0.72, "bedroom": 0.65},
+    "matthias_schweighoefer": {"study": 1.25, "kitchen": 1.22, "living": 1.32, "sauna": 1.08, "bathroom": 0.80, "bedroom": 0.75, "fitness": 0.82},
+}
+PHASE_ROOMS: dict[str, tuple[str, ...]] = {
+    "wakeup": ("bedroom", "living"),
+    "hygiene": ("bathroom", "bedroom"),
+    "breakfast": ("kitchen", "living"),
+    "sport": ("fitness", "living"),
+    "work": ("study", "kitchen", "living"),
+    "lunch": ("kitchen", "living"),
+    "household": ("kitchen", "living"),
+    "wellness": ("sauna", "bathroom"),
+    "relaxation": ("living", "bedroom", "study"),
+    "dinner": ("kitchen", "living"),
+    "leisure": ("living", "kitchen", "study", "fitness", "sauna"),
+    "wind_down": ("bedroom", "living"),
+    "sleep": ("bedroom",),
+    "quiet": ("living", "bedroom", "study"),
+    "music": ("living",),
+}
+
+
+def _room_bias_for(avatar: str, cfg: dict) -> dict[str, float]:
+    prof = profile_for(avatar, cfg)
+    base = dict(DEFAULT_ROOM_BIAS.get(_norm_avatar(avatar), DEFAULT_ROOM_BIAS["mateo"]))
+    custom = prof.get("room_bias")
+    if isinstance(custom, dict):
+        for k, v in custom.items():
+            try:
+                base[str(k)] = float(v)
+            except Exception:
+                pass
+    return base
+
+
+def choose_companion_room(avatar: str, block: dict, cfg: dict, primary_scene: str,
+                          rng: random.Random) -> str:
+    """Pick an independent room for the companion based on own habits/profile.
+
+    The primary avatar's room is still allowed but deliberately down-weighted, so
+    both avatars are often in different rooms while shared plans remain possible.
+    """
+    phase = block.get("phase", "leisure")
+    choices = list(PHASE_ROOMS.get(phase, tuple(apartment.ROOM_ORDER)))
+    primary_room = apartment.room_for_scene(primary_scene)
+    bias = _room_bias_for(avatar, cfg)
+    weights = []
+    for room in choices:
+        w = max(0.05, float(bias.get(room, 0.6)))
+        if room == primary_room:
+            w *= 0.34
+        # avoid the exact room of the primary twice in a row for an independent avatar
+        weights.append(w)
+    total = sum(weights)
+    pick = rng.uniform(0, total if total > 0 else 1)
+    acc = 0.0
+    for room, w in zip(choices, weights):
+        acc += w
+        if pick <= acc:
+            return room
+    return choices[-1]
+
+
+def choose_room_activity(avatar: str, block: dict, cfg: dict, now: datetime, room: str,
+                         history: list[str] | None = None, exclude: set[str] | None = None,
+                         rng: random.Random | None = None) -> dict | None:
+    """Choose a public activity matching an independent room/phase/habit."""
+    catalog = _public_catalog()
+    prof = profile_for(avatar, cfg)
+    rng = rng or random.Random()
+    exclude = exclude or set()
+    history = list(history or [])
+    pool = [a for a in catalog.values()
+            if not a.get("private") and a.get("id") not in exclude
+            and apartment.room_for_scene(a.get("scene")) == room]
+    if room == "living":
+        pool = [a for a in pool if a.get("scene") in ("living", "sofa")]
+    if not pool:
+        pool = [catalog[i] for i in ("stand", "relaxed", "seated", "breath") if i in catalog and i not in exclude]
+    if not pool:
+        return None
+    scored = []
+    for item in pool:
+        score = _score_activity(item, block, prof, avatar, history, now, music=False)
+        # phase/room preference: reward calm activities at night and movement in daytime
+        hour = now.hour
+        if hour >= 22 or hour < 6:
+            if item.get("motion", {}).get("intensity") == "ruhig":
+                score *= 1.18
+        scored.append((item, max(0.001, score) * rng.uniform(0.72, 1.28)))
+    total = sum(x for _, x in scored)
+    pick = rng.uniform(0, total)
+    acc = 0.0
+    chosen = scored[-1][0]
+    for item, score in scored:
+        acc += score
+        if pick <= acc:
+            chosen = item
+            break
+    return chosen
+
+
 def choose_scene_activity(avatar: str, block: dict, cfg: dict, now: datetime, scene: str,
                           history: list[str] | None = None, exclude: set[str] | None = None,
                           rng: random.Random | None = None,
@@ -1027,6 +1138,15 @@ class LivingController:
         self.recent_modes: list[str] = []
         self.last_scene: str = ""
         self.last_scene_switch_at: float = 0.0
+        try:
+            st0 = apartment.load_state()
+            if st0:
+                av0 = _norm_avatar(cfg.get("active_avatar"))
+                h0 = ((st0.get("history") or {}).get(av0) or {}).get("activities") or []
+                if h0:
+                    self.history = [str(x) for x in h0[-12:]]
+        except Exception:
+            pass
 
     def _plan(self, now: datetime | None = None) -> list[dict]:
         cfg = config.load_config()
@@ -1107,8 +1227,20 @@ class LivingController:
             "social_plan": dict(self.social_plan) if self.social_plan else None,
             "recent_modes": self.recent_modes[-8:],
             "recent_pairs": self.recent_pairs[-8:],
+            "apartment": apartment.public_state(now),
             "updated_at": now, "seq": self.seq,
         }
+
+    def _attach_world(self, action: dict, cfg: dict, now: float, primary_unchanged: bool = False) -> dict:
+        if not action:
+            return action
+        try:
+            comp = living_config(cfg).get("companion") or ""
+            action["world"] = apartment.apply_action(action, self.avatar, comp, now=now,
+                                                      primary_unchanged=primary_unchanged)
+        except Exception:
+            pass
+        return action
 
     def companion_snapshots(self, now: datetime | None = None, cfg: dict | None = None) -> list[dict]:
         cfg = cfg or config.load_config()
@@ -1358,18 +1490,28 @@ class LivingController:
         if not primary_due and comp_due and comp:
             scene = (cur or {}).get("scene") or block.get("scene") or "living"
             excl = {cur.get("id")} if cur else set()
-            cact = choose_scene_activity(comp, comp_block, cfg, dt, scene,
-                                         history=self.companion_history, exclude=excl, rng=rng)
+            comp_scene = scene
+            cact = None
+            if scene == "bathroom" or phase == "wellness":
+                cact = choose_scene_activity(comp, comp_block, cfg, dt, scene,
+                                             history=self.companion_history, exclude=excl, rng=rng)
+            else:
+                croom = choose_companion_room(comp, comp_block, cfg, scene, rng)
+                cact = choose_room_activity(comp, comp_block, cfg, dt, croom,
+                                            history=self.companion_history, exclude=excl, rng=rng)
+                comp_scene = (cact.get("scene") if cact else "") or apartment.scene_for_room(croom)
             if cact is None:
                 return None
             payload = make_companion_payload(cact, comp_block, placement="parallel",
-                                             primary_activity=(cur or {}).get("id", ""), scene_override=scene)
+                                             primary_activity=(cur or {}).get("id", ""),
+                                             scene_override=comp_scene,
+                                             hold_s=(max(46.0, min(120.0, _hold_seconds(cact, comp_block, comp_prof, False))) if scene != "bathroom" else None))
             store_companion(payload)
             action = build_primary_action(catalog.get((cur or {}).get("id"), cact), scene,
                                           (cur or {}).get("effect", ""), (cur or {}).get("outfit", "alltag"),
                                           max(0.1, float((cur or {}).get("ends_at", now)) - now),
                                           shared=False, companion_payload=payload, primary_unchanged=True)
-            return action
+            return self._attach_world(action, cfg, now, primary_unchanged=True)
 
         # Primary due: choose primary activity and coordinated companion plan.
         # A fresh social-life plan decides between shared activity, parallel/individual
@@ -1527,22 +1669,38 @@ class LivingController:
                     comp_payload["ends_at"] = ccur.get("ends_at", now)
                     comp_payload["shared"] = False
                     self.companion_current = comp_payload
+                elif (ccur and now < float(ccur.get("ends_at") or 0) and not force and not shared):
+                    # v71: primary changes its activity/room while the companion is still
+                    # busy in its own activity – keep the companion exactly where it is.
+                    comp_payload = dict(ccur)
+                    comp_payload["shared"] = False
+                    comp_payload["started_at"] = float(ccur.get("started_at") or now)
+                    comp_payload["ends_at"] = float(ccur.get("ends_at") or now)
+                    if comp_payload.get("id"):
+                        self.companion_current = comp_payload
                 else:
                     cblk = comp_block
                     if plan_meta and social_mode in ("rest", "withdraw") and comp_block.get("phase") not in ("sleep", "wakeup"):
                         cblk = {**comp_block, "phase": "quiet", "label": "Ruhige Zeit"}
-                    comp_pool = None
-                    if phase == "wellness" and scene == "sauna":
-                        comp_pool = WELLNESS_SAUNA_POOL if wellness_step == "sauna" else WELLNESS_REST_POOL
-                    cact = choose_scene_activity(comp, cblk, cfg, dt, scene,
-                                                 history=self.companion_history, exclude={activity["id"]}, rng=rng,
-                                                 pool_override=comp_pool)
+                    comp_scene = scene
+                    if scene == "bathroom" or phase == "wellness":
+                        comp_pool = None
+                        if phase == "wellness" and scene == "sauna":
+                            comp_pool = WELLNESS_SAUNA_POOL if wellness_step == "sauna" else WELLNESS_REST_POOL
+                        cact = choose_scene_activity(comp, cblk, cfg, dt, scene,
+                                                     history=self.companion_history, exclude={activity["id"]}, rng=rng,
+                                                     pool_override=comp_pool)
+                    else:
+                        croom = choose_companion_room(comp, cblk, cfg, scene, rng)
+                        cact = choose_room_activity(comp, cblk, cfg, dt, croom,
+                                                    history=self.companion_history, exclude={activity["id"]}, rng=rng)
+                        comp_scene = (cact.get("scene") if cact else "") or apartment.scene_for_room(croom)
                     if cact is None:
                         cact = catalog.get("stand") or activity
                     comp_payload = make_companion_payload(cact, comp_block, placement="parallel",
                                                           shared=False, primary_activity=activity["id"],
-                                                          scene_override=scene,
-                                                          hold_s=hold_s if phase == "wellness" else None)
+                                                          scene_override=comp_scene,
+                                                          hold_s=(hold_s if phase == "wellness" else None))
                     store_companion(comp_payload)
             action = build_primary_action(activity, scene, effect, outfit, hold_s, shared=False,
                                           companion_payload=comp_payload)
@@ -1577,7 +1735,7 @@ class LivingController:
         self.history.append(action["id"])
         self.history = self.history[-30:]
         self.last_tick = now
-        return action
+        return self._attach_world(action, cfg, now)
 
     def companion_action(self, action: dict, now: float | None = None) -> dict | None:
         """Describe the companion's matching activity for a shared moment (no extra server push)."""

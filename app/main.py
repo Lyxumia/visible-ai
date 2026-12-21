@@ -751,6 +751,7 @@ async def api_client_config(response: Response, auth: dict = Depends(require_dev
         "avatar_personas": cfg.get("avatar_personas", {}),
         "proactive": cfg.get("proactive", {}),
         "living": living_mod.living_public_state(cfg),
+        "apartment": __import__("app.apartment", fromlist=["public_state"]).public_state(),
         "preferences": _profile_preferences(str(auth.get("profile") or auth.get("device_id") or "marco")),
         "wardrobe": cfg.get("wardrobe", {}),
         "client_defaults": cfg.get("client_defaults", {}),
@@ -906,6 +907,15 @@ async def api_avatar_3d_model(avatar: str, outfit: str, request: Request):
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Modell nicht gefunden")
     return FileResponse(str(path), media_type="model/gltf-binary", headers={"Cache-Control": "private, no-store"})
+
+
+@app.post("/api/client/apartment")
+async def api_client_apartment(payload: dict, auth: dict = Depends(require_device_or_admin)):
+    try:
+        state = __import__("app.apartment", fromlist=["record_presence"]).record_presence(payload)
+        return {"ok": True, "apartment": state}
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail="Wohnungszustand konnte nicht gespeichert werden") from exc
 
 
 @app.get("/api/client/living")

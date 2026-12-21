@@ -1737,3 +1737,29 @@ p { margin: 0; }
   #activityCategories.category-grid { display: none; }
   .activity-tools { position: static; z-index: auto; margin-bottom: 2px; }
 }
+
+/* v71: begehbare Wohnung – Raumübersicht, Aufenthaltsorte & Kameramodi */
+.world-block { margin-top: 10px; }
+.world-overview { margin-top: 8px; }
+.world-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 10px; margin-bottom: 8px; }
+.world-head strong { font-size: 13px; color: var(--ink, #f1ece4); }
+.world-actors { display: grid; gap: 6px; margin-bottom: 9px; }
+.world-actor-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 7px 9px; border: 1px solid rgba(255,255,255,.09); border-radius: 10px; background: rgba(255,255,255,.035); font-size: 12px; line-height: 1.3; }
+.world-actor-line.is-primary { border-color: rgba(200,174,120,.36); }
+.world-actor-line .wa-tag { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: rgba(241,236,228,.58); }
+.world-actor-line strong { font-size: 12px; }
+.world-actor-line .wa-room { color: #e6c999; }
+.world-actor-line .wa-act { color: rgba(241,236,228,.78); overflow-wrap: anywhere; }
+.world-room-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.world-room-card { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 7px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.035); color: inherit; font: inherit; cursor: pointer; position: relative; }
+.world-room-card:hover, .world-room-card:focus-visible { border-color: rgba(200,174,120,.55); background: rgba(200,174,120,.09); }
+.world-room-card.is-focus { border-color: rgba(200,174,120,.62); box-shadow: inset 0 0 0 1px rgba(200,174,120,.22); }
+.world-room-card.is-occupied { background: rgba(90,125,112,.16); }
+.world-room-card .wr-name { font-size: 12px; font-weight: 600; }
+.world-room-card .wr-sub { font-size: 10px; line-height: 1.25; color: rgba(241,236,228,.55); }
+.world-room-card .pc-badge { margin-top: 3px; font-size: 9px; padding: 1px 5px; }
+#cameraModeSeg { margin-bottom: 8px; }
+@media (max-width: 430px) {
+  .world-room-grid { grid-template-columns: 1fr; }
+  .world-actor-line { font-size: 11px; }
+}

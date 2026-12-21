@@ -420,8 +420,9 @@ class V70ClientContractTests(unittest.TestCase):
                       "if (isBathroomBaseOnly() || isSaunaArea() || isBaseOnlyScene(sceneHint)) return;",
                       "if (isSaunaArea()) return 'basis';",
                       "if (isBaseModelOnlyArea()) return 'basis';",
-                      "if (isSaunaArea() && val === 'basis')",
-                      "if (isSaunaArea() && val !== 'basis')",
+                      "var saunaActor = isApartmentActorSauna(avatarId);",
+                      "if (saunaActor && val === 'basis')",
+                      "if (saunaActor && val !== 'basis')",
                       "endSaunaStayForOutfit(outVal);", "leftSaunaVoice = true;",
                       "Sauna-Basismodell ist für den gesamten Sauna- und Wellnessbereich aktiv.",
                       "Wechsel beendet den Saunaaufenthalt",
@@ -447,18 +448,18 @@ class V70ClientContractTests(unittest.TestCase):
             self.assertIn(token, self.app, token)
 
     def test_sauna_scene_geometry_fx_camera_and_base_model_requests_in_client(self):
-        for token in ("addGroup('sauna'", "saunaSeats", "glassPane.position.set(-1.15, FY + 1.10, 0.365)",
+        for token in ("addGroup('sauna'", "saunaSeats", "glassPane.position.set(-1.59, FY + 1.10, 0.365)",
                       "new T.MeshPhysicalMaterial", "aufguss", "saunaStep", "_saunaStep",
                       "function furniturePenetration", "_viewCamElev", "_viewFocusY",
-                      "this.sceneName === 'sauna'", "outfit === 'basis' && this.basisContext",
-                      "this.sceneName === 'sauna' ? 'sauna' : 'bathroom'"):
+                      "this.sceneName === 'sauna'", "_actorModelContext", "_modelContext",
+                      "pose.context === 'sauna'", "pRoom === 'sauna'"):
             self.assertIn(token, self.base, token)
         for token in ("SAUNA_GEOMETRY", "sauna_bucket", "sauna_ladle", "loungers",
                       "sauna_lower_bench", "PAIR_STATION_CLIPS", "_syncStationSeats",
                       "getSceneFitMetrics", "_sceneAnchorsManifest", "saunaSeats"):
             self.assertIn(token, self.props, token)
-        for token in ("sceneName === 'sauna'", "baseArea", "ctx = this.sceneName === 'sauna' ? 'sauna'",
-                      "scene === 'kitchen' || scene === 'study' || scene === 'sauna'"):
+        for token in ("compCtx", "baseArea", "per companion avatar", "spec.room === 'sauna'",
+                      "scene === 'kitchen' || scene === 'study' || scene === 'sauna'", "_compCanLoad"):
             self.assertIn(token, self.comp, token)
         # No alternate sauna GLB or external network request is introduced.
         self.assertIn("animations_v70.glb", self.base)
@@ -472,12 +473,12 @@ class V70ClientContractTests(unittest.TestCase):
         self.assertIn('data-control-tab="environment"', self.html)
         self.assertIn("iconSauna", self.app) if "iconSauna" in self.app else None
         self.assertIn("sauna", self.app)
-        self.assertIn('content="mateo-v70"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v70';", self.app)
-        self.assertIn("var VERSION = 'mateo-v70';", self.sw)
-        for tok in ("/static/app.js?v=72", "/static/jannik.js?v=16", "/static/avatar3d.js?v=38",
-                    "/static/avatar3d_props.js?v=3", "/static/avatar3d_companion.js?v=15",
-                    "/static/styles.css?v=49"):
+        self.assertIn('content="mateo-v71"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v71';", self.app)
+        self.assertIn("var VERSION = 'mateo-v71';", self.sw)
+        for tok in ("/static/app.js?v=73", "/static/jannik.js?v=16", "/static/avatar3d.js?v=39",
+                    "/static/avatar3d_props.js?v=3", "/static/avatar3d_companion.js?v=16",
+                    "/static/styles.css?v=50"):
             self.assertIn(tok, self.html, tok)
             self.assertIn(tok, self.sw, tok)
         self.assertIn("animations_v70.glb", self.sw)

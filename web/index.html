@@ -6,7 +6,7 @@
   <title>Mateo – Visible AI</title>
   <meta name="description" content="Mateo – dein persönlicher KI-Begleiter von Visible AI.">
   <meta name="theme-color" content="#0f0d0c">
-  <meta name="mateo-build" content="mateo-v70">
+  <meta name="mateo-build" content="mateo-v71">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/static/icons/icon-512.png">
-  <link rel="stylesheet" href="/static/styles.css?v=49">
+  <link rel="stylesheet" href="/static/styles.css?v=50">
 </head>
 <body>
 
@@ -574,12 +574,25 @@
           </div>
           <button id="sceneAutoBtn" type="button" class="btn btn-ghost btn-small" aria-pressed="false">Automatisch</button>
         </div>
+        <div class="panel-block world-block">
+          <div class="control-headline">
+            <div><strong>Wohnung &amp; Aufenthaltsorte</strong><span id="lightStatus" class="control-meta">Tageslicht</span></div>
+            <button id="apartmentToggleBtn" type="button" class="btn btn-ghost btn-small" aria-pressed="true">Wohnung aktiv</button>
+          </div>
+          <div id="worldOverview" class="world-overview" aria-live="polite"></div>
+        </div>
         <h3 class="control-subtitle">Szene</h3>
         <div id="sceneCards" class="pick-grid scene-grid"></div>
         <h3 class="control-subtitle">Dusche</h3>
         <div id="showerModes" class="seg wrap" role="group" aria-label="Dusche"></div>
         <h3 class="control-subtitle">Ansicht</h3>
         <div id="viewModes" class="seg" role="group" aria-label="Ansicht"></div>
+        <h3 class="control-subtitle">Kamera</h3>
+        <div id="cameraModeSeg" class="seg wrap" role="group" aria-label="Kameramodus"></div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Umgebungsgeräusche</span><span class="row-sub">Dezente lokale Raumatmosphäre · jederzeit abschaltbar</span></div>
+          <button id="ambientSoundSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Umgebungsgeräusche"></button>
+        </div>
         <details class="sheet-details env-details">
           <summary>MATEO-VIEW-Zylinder</summary>
           <div class="cylinder-box">
@@ -626,11 +639,13 @@
 
 <script src="/static/rig.js?v=24"></script>
 <script src="/static/jannik.js?v=16"></script>
+<script src="/static/avatar3d_layout.js?v=1"></script>
 <script src="/static/vendor/three.min.js"></script>
 <script src="/static/vendor/GLTFLoader.js"></script>
-<script src="/static/avatar3d.js?v=38"></script>
+<script src="/static/avatar3d.js?v=39"></script>
 <script src="/static/avatar3d_props.js?v=3"></script>
-<script src="/static/avatar3d_companion.js?v=15"></script>
-<script src="/static/app.js?v=72"></script>
+<script src="/static/avatar3d_companion.js?v=16"></script>
+<script src="/static/avatar3d_apartment.js?v=1"></script>
+<script src="/static/app.js?v=73"></script>
 </body>
 </html>

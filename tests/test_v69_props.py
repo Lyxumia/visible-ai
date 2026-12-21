@@ -297,22 +297,22 @@ class LivingV69Tests(unittest.TestCase):
 
 class BuildV69Tests(unittest.TestCase):
     def test_build_versions_assets_and_copy_sync(self):
-        self.assertEqual(config.WEB_BUILD, "mateo-v70")
+        self.assertEqual(config.WEB_BUILD, "mateo-v71")
         html = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (WEB / "static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v70"', html)
+        self.assertIn('content="mateo-v71"', html)
         app = (WEB / "app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (WEB / "static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v70';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v71';", app)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v70';", sw)
-        for tok in ("/static/app.js?v=72", "/static/jannik.js?v=16", "/static/avatar3d.js?v=38",
-                    "/static/avatar3d_props.js?v=3", "/static/avatar3d_companion.js?v=15",
-                    "/static/styles.css?v=49", "/static/avatar3d/prop_bindings.json"):
+        self.assertIn("var VERSION = 'mateo-v71';", sw)
+        for tok in ("/static/app.js?v=73", "/static/jannik.js?v=16", "/static/avatar3d.js?v=39",
+                    "/static/avatar3d_props.js?v=3", "/static/avatar3d_companion.js?v=16",
+                    "/static/styles.css?v=50", "/static/avatar3d/prop_bindings.json"):
             self.assertIn(tok, sw, tok)
-        for tok in ("/static/app.js?v=72", "/static/jannik.js?v=16", "/static/avatar3d.js?v=38",
-                    "/static/avatar3d_props.js?v=3", "/static/avatar3d_companion.js?v=15",
-                    "/static/styles.css?v=49"):
+        for tok in ("/static/app.js?v=73", "/static/jannik.js?v=16", "/static/avatar3d.js?v=39",
+                    "/static/avatar3d_props.js?v=3", "/static/avatar3d_companion.js?v=16",
+                    "/static/styles.css?v=50"):
             self.assertIn(tok, html, tok)
         self.assertEqual((WEB / "styles.css").read_bytes(), (WEB / "static/styles.css").read_bytes())
 
