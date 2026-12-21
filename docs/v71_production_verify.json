@@ -1,0 +1,347 @@
+{
+ "version": "v71",
+ "build": "mateo-v71",
+ "deployed_at": "2026-12-21",
+ "commit": "d1e67423001360edf85811e3aa53b4fdf358e80f",
+ "health": {
+  "status": "ok",
+  "web_build": "mateo-v71",
+  "platform": "Windows",
+  "tls": true,
+  "pairing_required": true
+ },
+ "checks": {
+  "health_ok": true,
+  "deployed_files_ok": true,
+  "static_ok": true,
+  "apartment_config_ok": true,
+  "gallery_ok": true,
+  "apartment_post_ok": true,
+  "gates_ok": true,
+  "protected_assets_ok": true,
+  "state_preserved_ok": true
+ },
+ "deployed_files": {
+  "total": 28,
+  "ok": 28,
+  "bad": []
+ },
+ "static": {
+  "/": {
+   "status": 200,
+   "bytes": 46504,
+   "sha256": "097be07af2f46c4df7b12f17de4b862771f199bf45a6fadb9721e6b77eb1c526",
+   "matches": true
+  },
+  "/sw.js": {
+   "status": 200,
+   "bytes": 8393,
+   "sha256": "569f878e635470206ea4ffdac2cc99cee7cedacbee2879585961263a4ca009d8",
+   "matches": true
+  },
+  "/static/app.js?v=73": {
+   "status": 200,
+   "bytes": 468360,
+   "sha256": "08b7bc8579d92e3a7d0bde2be50b4f724b724fa3028944fc246b69b91746461f",
+   "matches": true
+  },
+  "/static/jannik.js?v=16": {
+   "status": 200,
+   "bytes": 16069,
+   "sha256": "5af0ee5439bac1de775f3697986abb22d0d6fbbae3c7dab3e738c4f6fe3e4afd",
+   "matches": true
+  },
+  "/static/avatar3d_layout.js?v=1": {
+   "status": 200,
+   "bytes": 12792,
+   "sha256": "b9a05f0854643d1c318bb60e3b29f42c0fbed62eaf289284c423353848b4f0c1",
+   "matches": true
+  },
+  "/static/avatar3d.js?v=39": {
+   "status": 200,
+   "bytes": 277825,
+   "sha256": "971b493ad180ee1eaced5884481ad9941648b5839a42182094e793bfc89fd24b",
+   "matches": true
+  },
+  "/static/avatar3d_apartment.js?v=1": {
+   "status": 200,
+   "bytes": 43522,
+   "sha256": "bde19ea792c6826e192aeafed9d4932b8c5690eb4f4c71a188be35847498c0fe",
+   "matches": true
+  },
+  "/static/avatar3d_props.js?v=3": {
+   "status": 200,
+   "bytes": 96641,
+   "sha256": "4905faf717e099ef80e98f21ead3b0a3ae35836c4c494aacdf55c6b3ac81f6b8",
+   "matches": true
+  },
+  "/static/avatar3d_companion.js?v=16": {
+   "status": 200,
+   "bytes": 82173,
+   "sha256": "6a5cc71b38a3c1e508a603687e1f2c8e2c85d16c18b015beb682c37a75f33e61",
+   "matches": true
+  },
+  "/static/styles.css?v=50": {
+   "status": 200,
+   "bytes": 112809,
+   "sha256": "2c0852eda7dc2dff34bb22a327b5f3551ec65a68eb023cbaeaca6797e41f17f2",
+   "matches": true
+  },
+  "/static/avatar3d/apartment.json": {
+   "status": 200,
+   "bytes": 12678,
+   "sha256": "61fda17b05ce03242d9ad87092d34e0e1dfe5b51a9667882caef59ff4c028664",
+   "matches": true
+  },
+  "/static/avatar3d/activities.json": {
+   "status": 200,
+   "bytes": 734396,
+   "sha256": "d0f095e625d68736de24c6615a44e6f5c019574eb865027761cf505e93c1caf1",
+   "matches": true
+  },
+  "/static/avatar3d/prop_bindings.json": {
+   "status": 200,
+   "bytes": 69857,
+   "sha256": "1efa4f804feb809424081151acc013cd7172c7752bc8aa7d7a1bc42b719526ce",
+   "matches": true
+  },
+  "/static/avatar3d/pair_animations.json": {
+   "status": 200,
+   "bytes": 127373,
+   "sha256": "515fa30efcf5ef9d5909d67db9544fae1bb7e438458354ae419b3a65569dd44e",
+   "matches": true
+  },
+  "/static/avatar3d/kitchen_computer_manifest.json": {
+   "status": 200,
+   "bytes": 49711,
+   "sha256": "10f078d49650607be7c9f927d180239a4c92e46c7a1bdeb5712036e4061598e6",
+   "matches": true
+  },
+  "/static/avatar3d/animations_v70.glb": {
+   "status": 200,
+   "bytes": 4879148,
+   "sha256": "6649dda806e68db4e173294fffe49af591ec75fd674a6f2ef29fb2d27a23b5a8",
+   "matches": true
+  }
+ },
+ "apartment": {
+  "status": 200,
+  "version": "v71",
+  "enabled": true,
+  "camera_modes": [
+   "auto",
+   "follow_primary",
+   "follow_companion",
+   "fixed_room",
+   "overview"
+  ]
+ },
+ "living": {
+  "status": 200,
+  "pair_count": 65,
+  "pair_version": "v70",
+  "mode": "living",
+  "companion": "jannik_schumann",
+  "music": false
+ },
+ "gallery": {
+  "status": 200,
+  "movements": 547,
+  "private": 122,
+  "categories": 18,
+  "scenes": 9,
+  "effects": 12,
+  "sauna_outfit": "basis",
+  "sauna_required_outfit": "basis",
+  "bathroom_outfit": "basis",
+  "outfits_by_avatar": {
+   "mark_phillips": 4,
+   "colten_derozen": 4,
+   "anton_drieger": 4,
+   "jannik_schumann": 4,
+   "ian_francis": 4,
+   "johnny_schwarz": 4,
+   "mateo_busch": 4,
+   "matthias_schweighoefer": 4
+  }
+ },
+ "apartment_post": {
+  "status": 200,
+  "ok": true
+ },
+ "gates": {
+  "basis_context_sauna": {
+   "status": 200,
+   "ok": true,
+   "bytes": 11468612,
+   "sha256": "cbc78131767e23d98816ffcf4b3ed3ebcf054a1000d57c5f537b4c15dd1b2abc"
+  },
+  "alltag_scene_sauna": {
+   "status": 403,
+   "ok": true,
+   "bytes": 38,
+   "sha256": ""
+  },
+  "sport_scene_sauna": {
+   "status": 403,
+   "ok": true,
+   "bytes": 38,
+   "sha256": ""
+  },
+  "nude_scene_sauna": {
+   "status": 403,
+   "ok": true,
+   "bytes": 38,
+   "sha256": ""
+  },
+  "private_unauth": {
+   "status": 401,
+   "ok": true
+  },
+  "private_admin": {
+   "status": 200,
+   "ok": true,
+   "bytes": 24563156,
+   "sha256": "32f793a41ee52fca862da8516159cdadf208674e94335469363cbb32d412b81c"
+  }
+ },
+ "protected": {
+  "unchanged": true,
+  "changed": [],
+  "private_glb": {
+   "exists": true,
+   "sha256": "32f793a41ee52fca862da8516159cdadf208674e94335469363cbb32d412b81c",
+   "bytes": 24563156
+  },
+  "v70_glb": {
+   "exists": false,
+   "sha256": "",
+   "bytes": 0
+  }
+ },
+ "state_pre": {
+  "config_sha256": "e40afe16f3bdceece94d7e731ff867e22ed3204af00f0057266c1b2e66e33fac",
+  "secrets_sha256": "8029fb15930ed79828ad43f796678bf7fc76bea7c8e5559f77790b47d7689a41",
+  "active_avatar": "johnny_schwarz",
+  "living": {
+   "mode": "living",
+   "music": false,
+   "companion": "jannik_schumann"
+  },
+  "counts": {
+   "devices": 13,
+   "conversations": 10,
+   "messages": 177,
+   "memories": 0
+  },
+  "pairing_files": {
+   "pairing_final.json": true,
+   "qr_final.png": true
+  }
+ },
+ "state_post": {
+  "config_sha256": "e40afe16f3bdceece94d7e731ff867e22ed3204af00f0057266c1b2e66e33fac",
+  "secrets_sha256": "8029fb15930ed79828ad43f796678bf7fc76bea7c8e5559f77790b47d7689a41",
+  "active_avatar": "johnny_schwarz",
+  "living": {
+   "mode": "living",
+   "music": false,
+   "companion": "jannik_schumann"
+  },
+  "counts": {
+   "devices": 13,
+   "conversations": 10,
+   "messages": 177,
+   "memories": 0
+  },
+  "pairing_files": {
+   "pairing_final.json": true,
+   "qr_final.png": true
+  }
+ },
+ "state_preserved": {
+  "config_sha256_same": true,
+  "secrets_sha256_same": true,
+  "active_avatar_same": true,
+  "living_same": true,
+  "counts_same": true,
+  "pairing_files_same": true
+ },
+ "deployment": {
+  "files": 28,
+  "verify": {
+   "total": 28,
+   "ok": 28,
+   "bad": []
+  },
+  "backup": "C:\\Temp\\backup-v71-vor-rollout",
+  "backed_up_existing": 14,
+  "new_files": 14,
+  "service": "VisibleAI Running",
+  "tar_bytes": 2283520,
+  "ok": true
+ },
+ "manifest_files": [
+  "app/apartment.py",
+  "app/config.py",
+  "app/living.py",
+  "app/main.py",
+  "tests/test_sanierung_v62.py",
+  "tests/test_v55_duo.py",
+  "tests/test_v56_duo_chat.py",
+  "tests/test_v57_furniture.py",
+  "tests/test_v59_social.py",
+  "tests/test_v60_textures.py",
+  "tests/test_v67_library.py",
+  "tests/test_v68_corrections.py",
+  "tests/test_v69_props.py",
+  "tests/test_v70_wellness.py",
+  "tests/test_v71_apartment.py",
+  "tools/build_v71_apartment.py",
+  "web/app.js",
+  "web/index.html",
+  "web/static/app.js",
+  "web/static/avatar3d.js",
+  "web/static/avatar3d/apartment.json",
+  "web/static/avatar3d_apartment.js",
+  "web/static/avatar3d_companion.js",
+  "web/static/avatar3d_layout.js",
+  "web/static/index.html",
+  "web/static/styles.css",
+  "web/styles.css",
+  "web/sw.js"
+ ],
+ "manifest_sha256": {
+  "app/apartment.py": "1bd772501812123b592bfa391c881cd3c74c005f79d20141bc4e4e58db677475",
+  "app/config.py": "040d5a164a98d7e06db5d4ccd4e6421f3d308b05a086641f781546b0d0f20de3",
+  "app/living.py": "79d78f4e821adbc4407f56e5db9f2b85f075f944b822989b2027341cc1086bfa",
+  "app/main.py": "4a72f7caf619fca1641c69397fbd5fb1d8d46365e37b88e7b7090015b73c982b",
+  "tests/test_sanierung_v62.py": "5766684ed1f31a876f97810d81c9a8679ae8e4ad39b8261331150f0a1a9e47bd",
+  "tests/test_v55_duo.py": "eead5ada020e2efd840ae798787bf8c756d8bf960426e17a25d433319d406dab",
+  "tests/test_v56_duo_chat.py": "34175183d5b2a6a73ba64b59044c4e8b8ba4e05f80ff8917adca93610b0fd2e2",
+  "tests/test_v57_furniture.py": "963a5f0c31c06259be332e3358c6fff1a145ec743ae16aa626d7c7389f2fad48",
+  "tests/test_v59_social.py": "978e943219af65cd13e0d22fa43e765c391d13168a4348064abd6ef9ffdd8069",
+  "tests/test_v60_textures.py": "92258c9b256c04c5f08ad43c9a932c9ae04aaed02a60ee54bebc088f9f36f949",
+  "tests/test_v67_library.py": "ffb10c1f0c4706fe536e9edd212f8e210f644b4c3786e27270863ae48fb13623",
+  "tests/test_v68_corrections.py": "273722a00c4120474abeccb4e6f88f8efea71c427a0aa253d9dbc9c037990dd4",
+  "tests/test_v69_props.py": "b562b75d8ef799757d34f84ac01280dd1d86a2340d7351011e61f3a8c7da4caa",
+  "tests/test_v70_wellness.py": "9d882f5282edf100d8584442413bf94d0d06c328879f5e25eadfcfd63bb78393",
+  "tests/test_v71_apartment.py": "e2828657e3607b3824fa34787d1b226c197a850440f1a82bf13b8c0fdfebe682",
+  "tools/build_v71_apartment.py": "896454640d15c0ac7d28d6b973e17dcaa12a2f11c749483ba62c1fb2386529af",
+  "web/app.js": "08b7bc8579d92e3a7d0bde2be50b4f724b724fa3028944fc246b69b91746461f",
+  "web/index.html": "097be07af2f46c4df7b12f17de4b862771f199bf45a6fadb9721e6b77eb1c526",
+  "web/static/app.js": "08b7bc8579d92e3a7d0bde2be50b4f724b724fa3028944fc246b69b91746461f",
+  "web/static/avatar3d.js": "971b493ad180ee1eaced5884481ad9941648b5839a42182094e793bfc89fd24b",
+  "web/static/avatar3d/apartment.json": "61fda17b05ce03242d9ad87092d34e0e1dfe5b51a9667882caef59ff4c028664",
+  "web/static/avatar3d_apartment.js": "bde19ea792c6826e192aeafed9d4932b8c5690eb4f4c71a188be35847498c0fe",
+  "web/static/avatar3d_companion.js": "6a5cc71b38a3c1e508a603687e1f2c8e2c85d16c18b015beb682c37a75f33e61",
+  "web/static/avatar3d_layout.js": "b9a05f0854643d1c318bb60e3b29f42c0fbed62eaf289284c423353848b4f0c1",
+  "web/static/index.html": "097be07af2f46c4df7b12f17de4b862771f199bf45a6fadb9721e6b77eb1c526",
+  "web/static/styles.css": "2c0852eda7dc2dff34bb22a327b5f3551ec65a68eb023cbaeaca6797e41f17f2",
+  "web/styles.css": "2c0852eda7dc2dff34bb22a327b5f3551ec65a68eb023cbaeaca6797e41f17f2",
+  "web/sw.js": "569f878e635470206ea4ffdac2cc99cee7cedacbee2879585961263a4ca009d8"
+ },
+ "notes": "Deployment per scp nach C:\\Temp, 28 geänderte/neue Dateien (14 bestehende nach C:\\Temp\\backup-v71-vor-rollout gesichert, 14 neu), Dienst VisibleAI gestoppt/entpackt/app\\__pycache__ entfernt/gestartet. data/ nicht im Paket; bestehende Modelle/GLBs nicht Teil des Deployments. Verify per HTTPS/API auf 127.0.0.1:8443 mit Admin-Token (nicht im Bericht); POST /api/client/apartment mit leerem Payload als sicherer Endpunkt-Check ohne Zustandsänderung.",
+ "branch": "opencode/v62-fix",
+ "date": "2026-12-21"
+}

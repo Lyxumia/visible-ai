@@ -1,0 +1,470 @@
+{
+ "version": "v71",
+ "build": "mateo-v71",
+ "date": "2026-12-21",
+ "baseline": "v70 (78791f5)",
+ "layout": {
+  "source": "web/static/avatar3d/apartment.json + web/static/avatar3d_layout.js (generiert aus tools/build_v71_apartment.py)",
+  "sha256_json": "61fda17b05ce03242d9ad87092d34e0e1dfe5b51a9667882caef59ff4c028664",
+  "sha256_js": "b9a05f0854643d1c318bb60e3b29f42c0fbed62eaf289284c423353848b4f0c1",
+  "rooms": [
+   {
+    "id": "living",
+    "name": "Wohnzimmer",
+    "scene": [
+     "living",
+     "sofa",
+     "studio"
+    ],
+    "offset": {
+     "x": 1.5,
+     "z": 11.07
+    },
+    "yaw": 3.141592653589793,
+    "size_m": [
+     10.6,
+     7.55
+    ],
+    "door_local": {
+     "x": 0.0,
+     "z": 4.25
+    }
+   },
+   {
+    "id": "bedroom",
+    "name": "Schlafzimmer",
+    "scene": [
+     "bedroom"
+    ],
+    "offset": {
+     "x": -10.0,
+     "z": 11.07
+    },
+    "yaw": 3.141592653589793,
+    "size_m": [
+     10.6,
+     7.55
+    ],
+    "door_local": {
+     "x": 0.0,
+     "z": 4.25
+    }
+   },
+   {
+    "id": "kitchen",
+    "name": "Küche & Essbereich",
+    "scene": [
+     "kitchen"
+    ],
+    "offset": {
+     "x": -10.0,
+     "z": 2.9
+    },
+    "yaw": 0.0,
+    "size_m": [
+     6.5,
+     3.0
+    ],
+    "door_local": {
+     "x": 0.9,
+     "z": 1.28
+    }
+   },
+   {
+    "id": "study",
+    "name": "Arbeitszimmer",
+    "scene": [
+     "study"
+    ],
+    "offset": {
+     "x": -3.2,
+     "z": 2.9
+    },
+    "yaw": 0.0,
+    "size_m": [
+     4.4,
+     3.0
+    ],
+    "door_local": {
+     "x": 0.0,
+     "z": 1.25
+    }
+   },
+   {
+    "id": "sauna",
+    "name": "Sauna & Wellness",
+    "scene": [
+     "sauna"
+    ],
+    "offset": {
+     "x": 2.0,
+     "z": 3.08
+    },
+    "yaw": 0.0,
+    "size_m": [
+     4.5,
+     2.87
+    ],
+    "door_local": {
+     "x": -1.0,
+     "z": 1.15
+    }
+   },
+   {
+    "id": "fitness",
+    "name": "Fitnessbereich",
+    "scene": [
+     "fitness"
+    ],
+    "offset": {
+     "x": 5.8,
+     "z": 3.85
+    },
+    "yaw": 0.0,
+    "size_m": [
+     1.1,
+     1.1
+    ],
+    "door_local": {
+     "x": 0.0,
+     "z": 0.46
+    }
+   },
+   {
+    "id": "bathroom",
+    "name": "Badezimmer",
+    "scene": [
+     "bathroom"
+    ],
+    "offset": {
+     "x": 8.7,
+     "z": 3.02
+    },
+    "yaw": 0.0,
+    "size_m": [
+     2.5,
+     2.12
+    ],
+    "door_local": {
+     "x": 0.0,
+     "z": 1.18
+    }
+   }
+  ],
+  "corridor": {
+   "x0": -15.5,
+   "x1": 10.1,
+   "z0": 4.4,
+   "z1": 6.2,
+   "hallZ": 5.3
+  },
+  "doors": [
+   {
+    "room": "kitchen",
+    "point": [
+     -9.1,
+     5.3
+    ],
+    "opening": [
+     -9.6,
+     -8.6
+    ],
+    "side": "north"
+   },
+   {
+    "room": "study",
+    "point": [
+     -3.2,
+     5.3
+    ],
+    "opening": [
+     -3.7,
+     -2.7
+    ],
+    "side": "north"
+   },
+   {
+    "room": "sauna",
+    "point": [
+     2.0,
+     5.3
+    ],
+    "opening": [
+     -0.2,
+     4.2
+    ],
+    "side": "north"
+   },
+   {
+    "room": "fitness",
+    "point": [
+     5.8,
+     5.3
+    ],
+    "opening": [
+     5.2,
+     6.4
+    ],
+    "side": "north"
+   },
+   {
+    "room": "bathroom",
+    "point": [
+     8.7,
+     5.3
+    ],
+    "opening": [
+     8.2,
+     9.2
+    ],
+    "side": "north"
+   },
+   {
+    "room": "bedroom",
+    "point": [
+     -10.0,
+     5.3
+    ],
+    "opening": [
+     -10.6,
+     -9.4
+    ],
+    "side": "south"
+   },
+   {
+    "room": "living",
+    "point": [
+     1.5,
+     5.3
+    ],
+    "opening": [
+     0.7,
+     2.3
+    ],
+    "side": "south"
+   }
+  ],
+  "walkable_regions": 8,
+  "obstacles": 34,
+  "reused_assets": "Bestehende v70-Szenengruppen (living/sofa, bedroom, kitchen, study, sauna, fitness, bathroom) auf gemeinsamen Grundriss gesetzt; keine zusätzlichen Modelle/Texturen/GLBs; einziges neues Geometrie-Detail: freie Türöffnung in der Sauna-Glasfront + Apartment-Flur/Shell."
+ },
+ "navigation": {
+  "method": "2D-Raster 0,15 m, Hindernisaufweitung 0,14 m, 8-Nachbar-A*, Sichtlinien-Vereinfachung, 42/42 gerichtete Raum-zu-Raum-Routen kollisionsfrei durch Flur (Unit-Tests)",
+  "walk_clip": {
+   "clip": "a2_bewegung_02",
+   "speed": 0.811,
+   "rate": 1.65,
+   "label": "Gehen"
+  },
+  "effective_speed_mps": 1.338,
+  "stand_up_s": 0.55,
+  "arrive_blend_s": 0.48,
+  "turn_rate_rad_s": 4.2,
+  "collision_guards": "Wände/Türen/Möbel als Hindernisse; Avatare auf begehbaren Regionen; gleiche Anker werden für unabhängige Avatare auseinandergezogen; Paare behalten Tuning/Kontaktkorrektur."
+ },
+ "actors": {
+  "count": 2,
+  "state_file": "data/apartment_state.json",
+  "persisted_fields": [
+   "avatar",
+   "room",
+   "x",
+   "z",
+   "status",
+   "activity",
+   "activity_name",
+   "target_room",
+   "target_activity",
+   "outfit",
+   "mood",
+   "social",
+   "pair_id",
+   "used_items",
+   "updated_at",
+   "history(activity/room counts, by_day)",
+   "encounters",
+   "stats"
+  ],
+  "independence": "Companion wählt Raum über Profil-room_bias + Tagesphase + Historie; Hauptavatarwechsel lässt laufende Companion-Aktion/Raum unverändert; unabhängige Räume im Living Mode und manuell."
+ },
+ "outfits": {
+  "sauna_rule": "pro Avatar im Raum sauna/bathroom basis; Companion in anderem Raum behält gespeicherten Look; gespeicherte Outfits bleiben erhalten; unzulässige Auswahl beendet Saunaaufenthalt geordnet; Backend-Gate unverändert."
+ },
+ "camera": {
+  "overview": {
+   "pos": [
+    -2.8,
+    34.0,
+    34.0
+   ],
+   "target": [
+    -2.8,
+    0.4,
+    7.2
+   ],
+   "fov": 45,
+   "far": 160
+  },
+  "smoothing": 3.6,
+  "modes": [
+   {
+    "id": "auto",
+    "name": "Auto (gemeinsam)"
+   },
+   {
+    "id": "follow_primary",
+    "name": "Hauptavatar folgen"
+   },
+   {
+    "id": "follow_companion",
+    "name": "Companion folgen"
+   },
+   {
+    "id": "fixed_room",
+    "name": "Fester Raum"
+   },
+   {
+    "id": "overview",
+    "name": "Wohnungsübersicht"
+   }
+  ],
+  "fixed_room_sauna_fitness": "Sauna und Fitness nutzen in fixed_room ihre Frontpresets aus dem Flur (Dächer/Türschilder würden eine steile Draufsicht blockieren); übrige Räume nutzen die eingepasste Raumübersicht."
+ },
+ "lighting": {
+  "phases": {
+   "morning": {
+    "start": 6,
+    "end": 10,
+    "ambient": 0.74,
+    "key": 0.92,
+    "keyColor": "#fff0dc",
+    "fill": 0.48,
+    "rim": 0.4,
+    "bg": "#d7e3ec",
+    "exposure": 1.03
+   },
+   "day": {
+    "start": 10,
+    "end": 17,
+    "ambient": 0.82,
+    "key": 1.04,
+    "keyColor": "#fff8ee",
+    "fill": 0.52,
+    "rim": 0.44,
+    "bg": "#c8d9e6",
+    "exposure": 1.04
+   },
+   "evening": {
+    "start": 17,
+    "end": 21,
+    "ambient": 0.5,
+    "key": 0.55,
+    "keyColor": "#ffb37a",
+    "fill": 0.28,
+    "rim": 0.24,
+    "bg": "#6b4a55",
+    "exposure": 0.96
+   },
+   "night": {
+    "start": 21,
+    "end": 6,
+    "ambient": 0.26,
+    "key": 0.12,
+    "keyColor": "#7e95bd",
+    "fill": 0.1,
+    "rim": 0.16,
+    "bg": "#0b1320",
+    "exposure": 0.86
+   }
+  },
+  "roomLamps": {
+   "living": {
+    "x": 1.5,
+    "y": 2.2,
+    "z": 10.4,
+    "color": 16762250
+   },
+   "bedroom": {
+    "x": -10.0,
+    "y": 2.1,
+    "z": 10.5,
+    "color": 16760704
+   },
+   "kitchen": {
+    "x": -9.2,
+    "y": 2.25,
+    "z": 2.6,
+    "color": 16765856
+   },
+   "study": {
+    "x": -3.2,
+    "y": 2.15,
+    "z": 2.4,
+    "color": 16763022
+   },
+   "sauna": {
+    "x": 1.2,
+    "y": 2.0,
+    "z": 2.6,
+    "color": 16754784
+   },
+   "fitness": {
+    "x": 5.8,
+    "y": 2.0,
+    "z": 3.7,
+    "color": 16764826
+   },
+   "bathroom": {
+    "x": 8.7,
+    "y": 2.05,
+    "z": 3.0,
+    "color": 16766382
+   },
+   "hallway": {
+    "x": -2.8,
+    "y": 2.25,
+    "z": 5.3,
+    "color": 16768440
+   }
+  },
+  "ambientSound": {
+   "default": true,
+   "gain": 0.018,
+   "label": "Dezente Umgebungsgeräusche"
+  }
+ },
+ "preserved": {
+  "activities": 669,
+  "public": 547,
+  "private": 122,
+  "pairs": 65,
+  "scenes": 9,
+  "effects": 12,
+  "properties_count": 84
+ },
+ "limitations": [
+  "Keine physische iPhone-/Windows-Abnahme; Headless-Edge/WebKit-Emulation.",
+  "Keine Physik-Engine; 2D-Raster-Navigation, offene Türdurchgänge ohne schließende Türflügel.",
+  "Bekannte gelegentliche Sofa-Sitzfehler zurückgestellt, sofern Fortbewegung nicht blockiert.",
+  "30-Minuten-Test mit konfiguriertem realen 30-Minuten-Tagesplan (10 Blöcke × 4 min) statt 24-h-Dauerlauf."
+ ],
+ "mobile_overview": {
+  "simplified": true,
+  "when": "low-memory/iPhone/Android (_propLow) und Kamera=overview",
+  "result": "7 farbige Raumflächen + Namen + Flur + Avatare statt 7 detaillierter Raumgruppen; Desktop bleibt volles 3D-Overview.",
+  "measured_webkit_390x844": {
+   "calls_before": 731,
+   "calls_after": 127,
+   "avg_fps_before": 21.0,
+   "avg_fps_after": 57.2
+  }
+ },
+ "fixed_bugs_in_verification": [
+  "v70-Grounding setzte die Raumgruppe living/bedroom auf den Ursprung -> Möbel/Floor verschwanden in der Wohnung; behoben durch Wiederherstellung der Raumtransformationen nach origGround/origGroundComp.",
+  "Companion-Modellkontext nutzte die Primärszene -> allein in Sauna/Bad 403-Schleife (4822 Requests); behoben durch Raum/Kontext pro Avatar und Retry-Backoff.",
+  "Folgekamera stand bei Eck-Ankern hinter der Flurwand; behoben durch Raum-Clamp (außer Sauna/Fitness mit voller Fluröffnung) und feste Sauna-/Fitness-Presets.",
+  "record_presence behielt alte scene bei manuellem Raumwechsel und Resume wartete nicht auf das 3D-Bild; behoben (Szenenableitung aus Raum, Resume-Retry und __worldArrived)."
+ ],
+ "commit": "d1e67423001360edf85811e3aa53b4fdf358e80f",
+ "branch": "opencode/v62-fix"
+}

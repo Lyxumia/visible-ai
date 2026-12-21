@@ -1,0 +1,116 @@
+{
+ "version": "v71",
+ "pre": {
+  "avatar": "matthias_schweighoefer",
+  "companion": "mateo_busch",
+  "loadedOutfit": "sport",
+  "companionLoadedOutfit": "alltag",
+  "storedOutfits": {
+   "matthias_schweighoefer": "sport"
+  },
+  "autoOutfits": {},
+  "primaryRoom": "living",
+  "companionRoom": "living",
+  "walking": false,
+  "scene3d": "studio",
+  "clip": "stand",
+  "clipError": "",
+  "worldPrimaryActivity": "",
+  "worldPrimaryRoom": "living",
+  "worldCompanionActivity": "",
+  "worldCompanionRoom": "living"
+ },
+ "sauna_basis_state": {
+  "avatar": "matthias_schweighoefer",
+  "companion": "mateo_busch",
+  "loadedOutfit": "basis",
+  "companionLoadedOutfit": "alltag",
+  "storedOutfits": {
+   "matthias_schweighoefer": "sport"
+  },
+  "autoOutfits": {},
+  "primaryRoom": "sauna",
+  "companionRoom": "living",
+  "walking": false,
+  "scene3d": "sauna",
+  "clip": "seated",
+  "clipError": "",
+  "worldPrimaryActivity": "w70_sauna_sit_calm",
+  "worldPrimaryRoom": "sauna",
+  "worldCompanionActivity": "",
+  "worldCompanionRoom": "living"
+ },
+ "sauna_entered": true,
+ "incompatible_left_state": {
+  "avatar": "matthias_schweighoefer",
+  "companion": "mateo_busch",
+  "loadedOutfit": "basis",
+  "companionLoadedOutfit": "alltag",
+  "storedOutfits": {
+   "matthias_schweighoefer": "alltag"
+  },
+  "autoOutfits": {},
+  "primaryRoom": "living",
+  "companionRoom": "living",
+  "walking": false,
+  "scene3d": "studio",
+  "clip": "weight_shift",
+  "clipError": "",
+  "worldPrimaryActivity": "w70_sauna_sit_calm",
+  "worldPrimaryRoom": "living",
+  "worldCompanionActivity": "",
+  "worldCompanionRoom": "living"
+ },
+ "sauna_second_state": {
+  "avatar": "matthias_schweighoefer",
+  "companion": "mateo_busch",
+  "loadedOutfit": "basis",
+  "companionLoadedOutfit": "alltag",
+  "storedOutfits": {
+   "matthias_schweighoefer": "sport"
+  },
+  "autoOutfits": {},
+  "primaryRoom": "sauna",
+  "companionRoom": "living",
+  "walking": false,
+  "scene3d": "sauna",
+  "clip": "seated",
+  "clipError": "",
+  "worldPrimaryActivity": "w70_sauna_sit_calm",
+  "worldPrimaryRoom": "sauna",
+  "worldCompanionActivity": "",
+  "worldCompanionRoom": "living"
+ },
+ "normal_leave_restored": {
+  "avatar": "matthias_schweighoefer",
+  "companion": "mateo_busch",
+  "loadedOutfit": "sport",
+  "companionLoadedOutfit": "alltag",
+  "storedOutfits": {
+   "matthias_schweighoefer": "sport"
+  },
+  "autoOutfits": {},
+  "primaryRoom": "living",
+  "companionRoom": "living",
+  "walking": false,
+  "scene3d": "living",
+  "clip": "ls_phone_talk1_02",
+  "clipError": "",
+  "worldPrimaryActivity": "ls_phone_talk1_02",
+  "worldPrimaryRoom": "living",
+  "worldCompanionActivity": "",
+  "worldCompanionRoom": "living"
+ },
+ "normal_leave_ok": true,
+ "backend_gate": {
+  "sauna_basis": 200,
+  "sauna_alltag": 403,
+  "sauna_sport": 403,
+  "sauna_nude": 403,
+  "context_basis": 200
+ },
+ "errors": [],
+ "commit": "d1e67423001360edf85811e3aa53b4fdf358e80f",
+ "branch": "opencode/v62-fix",
+ "date": "2026-12-21"
+}

@@ -1,0 +1,47 @@
+{
+ "version": "v71",
+ "pair": "pair_apple_snack_02",
+ "ok": true,
+ "cards": 65,
+ "shared": true,
+ "pairActive": "pair_apple_snack_02",
+ "primaryRoom": "kitchen",
+ "companionRoom": "kitchen",
+ "primaryClip": "k70_apple_03",
+ "companionClip": "k70_apple_04",
+ "worldP": [
+  "kitchen",
+  "k70_apple_03"
+ ],
+ "worldC": [
+  "kitchen",
+  "k70_apple_04"
+ ],
+ "requests": [
+  {
+   "path": "model/matthias_schweighoefer/alltag",
+   "q": "v=mateo-v71",
+   "status": 200
+  },
+  {
+   "path": "model/mateo_busch/alltag",
+   "q": "v=mateo-v71",
+   "status": 200
+  },
+  {
+   "path": "model/matthias_schweighoefer/sport",
+   "q": "v=mateo-v71",
+   "status": 200
+  },
+  {
+   "path": "model/mateo_busch/sport",
+   "q": "v=mateo-v71",
+   "status": 200
+  }
+ ],
+ "errors": [],
+ "console_errors": [],
+ "commit": "d1e67423001360edf85811e3aa53b4fdf358e80f",
+ "branch": "opencode/v62-fix",
+ "date": "2026-12-21"
+}

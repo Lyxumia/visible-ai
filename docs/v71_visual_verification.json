@@ -1,0 +1,3750 @@
+{
+ "version": "v71",
+ "avatar": "matthias_schweighoefer",
+ "companion": "mateo_busch",
+ "transitions": [
+  {
+   "room": "living",
+   "activity": "ls_phone_talk1_02",
+   "samples": [
+    {
+     "t": 0.19,
+     "pos": [
+      1.626,
+      -0.05,
+      11.174
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    }
+   ],
+   "phases": [
+    "walk",
+    "arrived"
+   ],
+   "clips": [
+    "a2_bewegung_02"
+   ],
+   "started": 1797889534.7066472,
+   "arrived": true,
+   "elapsed_s": 0.4,
+   "walking_samples": 1,
+   "final_room": "living",
+   "final_scene": "living",
+   "loadedOutfit": "alltag",
+   "compRoom": "living",
+   "compOutfit": "alltag",
+   "errors": 0,
+   "fixed_camera": [
+    1.4,
+    18,
+    0.77
+   ]
+  },
+  {
+   "room": "study",
+   "activity": "k70_laptop_desk",
+   "samples": [
+    {
+     "t": 0.19,
+     "pos": [
+      1.658,
+      -0.026,
+      11.029
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.38,
+     "pos": [
+      1.663,
+      -0.027,
+      10.946
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.58,
+     "pos": [
+      1.643,
+      0.005,
+      10.81
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.77,
+     "pos": [
+      1.605,
+      -0.061,
+      10.546
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.96,
+     "pos": [
+      1.569,
+      -0.046,
+      10.303
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.15,
+     "pos": [
+      1.53,
+      -0.02,
+      10.038
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.34,
+     "pos": [
+      1.494,
+      -0.072,
+      9.796
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.54,
+     "pos": [
+      1.455,
+      -0.057,
+      9.531
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.73,
+     "pos": [
+      1.42,
+      -0.025,
+      9.288
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.92,
+     "pos": [
+      1.381,
+      -0.082,
+      9.023
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.11,
+     "pos": [
+      1.345,
+      -0.07,
+      8.78
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.3,
+     "pos": [
+      1.306,
+      -0.043,
+      8.516
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.49,
+     "pos": [
+      1.27,
+      -0.088,
+      8.274
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.69,
+     "pos": [
+      1.231,
+      -0.075,
+      8.008
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.87,
+     "pos": [
+      1.196,
+      -0.055,
+      7.766
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.07,
+     "pos": [
+      1.16,
+      -0.012,
+      7.523
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.26,
+     "pos": [
+      1.121,
+      -0.03,
+      7.258
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.45,
+     "pos": [
+      1.082,
+      -0.017,
+      6.995
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.64,
+     "pos": [
+      1.046,
+      -0.022,
+      6.75
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.84,
+     "pos": [
+      1.007,
+      -0.053,
+      6.486
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.03,
+     "pos": [
+      0.972,
+      -0.038,
+      6.243
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.22,
+     "pos": [
+      0.933,
+      -0.049,
+      5.978
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.42,
+     "pos": [
+      0.862,
+      -0.064,
+      5.903
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.61,
+     "pos": [
+      0.692,
+      -0.047,
+      5.844
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.8,
+     "pos": [
+      0.459,
+      -0.06,
+      5.764
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.0,
+     "pos": [
+      0.207,
+      -0.079,
+      5.676
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.19,
+     "pos": [
+      -0.046,
+      -0.062,
+      5.589
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.38,
+     "pos": [
+      -0.278,
+      -0.079,
+      5.508
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.57,
+     "pos": [
+      -0.531,
+      -0.083,
+      5.421
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.76,
+     "pos": [
+      -0.763,
+      -0.067,
+      5.341
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.97,
+     "pos": [
+      -1.016,
+      0.006,
+      5.253
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.16,
+     "pos": [
+      -1.269,
+      -0.043,
+      5.166
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.35,
+     "pos": [
+      -1.522,
+      -0.026,
+      5.078
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.54,
+     "pos": [
+      -1.754,
+      -0.001,
+      4.998
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.74,
+     "pos": [
+      -2.007,
+      -0.066,
+      4.91
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.93,
+     "pos": [
+      -2.239,
+      -0.046,
+      4.83
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.12,
+     "pos": [
+      -2.491,
+      -0.019,
+      4.742
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.31,
+     "pos": [
+      -2.723,
+      -0.072,
+      4.662
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.5,
+     "pos": [
+      -2.974,
+      -0.06,
+      4.575
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.7,
+     "pos": [
+      -2.996,
+      -0.034,
+      4.491
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.89,
+     "pos": [
+      -3.05,
+      -0.089,
+      4.274
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.08,
+     "pos": [
+      -3.11,
+      -0.074,
+      4.036
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.27,
+     "pos": [
+      -3.175,
+      -0.039,
+      3.776
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.47,
+     "pos": [
+      -3.234,
+      -0.093,
+      3.538
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.66,
+     "pos": [
+      -3.269,
+      -0.079,
+      3.341
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.85,
+     "pos": [
+      -3.23,
+      -0.057,
+      3.1
+     ],
+     "room": "living",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    }
+   ],
+   "phases": [
+    "walk",
+    "arrived"
+   ],
+   "clips": [
+    "a2_bewegung_02"
+   ],
+   "started": 1797889540.77142,
+   "arrived": true,
+   "elapsed_s": 9.0,
+   "walking_samples": 46,
+   "final_room": "study",
+   "final_scene": "study",
+   "loadedOutfit": "alltag",
+   "compRoom": "living",
+   "compOutfit": "alltag",
+   "errors": 0,
+   "fixed_camera": [
+    -3.2,
+    8.07,
+    6.83
+   ]
+  },
+  {
+   "room": "kitchen",
+   "activity": "k70_cook_idle",
+   "samples": [
+    {
+     "t": 0.19,
+     "pos": [
+      -3.223,
+      -0.025,
+      3.059
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.39,
+     "pos": [
+      -3.238,
+      -0.017,
+      3.151
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.58,
+     "pos": [
+      -3.252,
+      0.015,
+      3.236
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.77,
+     "pos": [
+      -3.3,
+      -0.052,
+      3.485
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.96,
+     "pos": [
+      -3.353,
+      -0.037,
+      3.725
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.15,
+     "pos": [
+      -3.411,
+      -0.006,
+      3.986
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.35,
+     "pos": [
+      -3.464,
+      -0.061,
+      4.226
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.54,
+     "pos": [
+      -3.522,
+      -0.047,
+      4.487
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.73,
+     "pos": [
+      -3.575,
+      -0.015,
+      4.725
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.92,
+     "pos": [
+      -3.669,
+      -0.074,
+      4.722
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.11,
+     "pos": [
+      -3.827,
+      -0.061,
+      4.718
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.3,
+     "pos": [
+      -4.095,
+      -0.027,
+      4.711
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.49,
+     "pos": [
+      -4.338,
+      -0.079,
+      4.704
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.69,
+     "pos": [
+      -4.608,
+      -0.067,
+      4.696
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.88,
+     "pos": [
+      -4.853,
+      -0.045,
+      4.69
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.07,
+     "pos": [
+      -5.118,
+      -0.005,
+      4.682
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.26,
+     "pos": [
+      -5.365,
+      -0.022,
+      4.675
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.45,
+     "pos": [
+      -5.611,
+      -0.009,
+      4.668
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.64,
+     "pos": [
+      -5.878,
+      -0.005,
+      4.661
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.83,
+     "pos": [
+      -6.123,
+      -0.048,
+      4.654
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.02,
+     "pos": [
+      -6.391,
+      -0.029,
+      4.647
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.24,
+     "pos": [
+      -6.657,
+      -0.014,
+      4.639
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.43,
+     "pos": [
+      -6.926,
+      -0.059,
+      4.632
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.62,
+     "pos": [
+      -7.194,
+      -0.045,
+      4.624
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.81,
+     "pos": [
+      -7.437,
+      -0.022,
+      4.618
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.0,
+     "pos": [
+      -7.706,
+      -0.07,
+      4.61
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.19,
+     "pos": [
+      -7.95,
+      -0.058,
+      4.603
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.39,
+     "pos": [
+      -8.219,
+      -0.044,
+      4.596
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.57,
+     "pos": [
+      -8.464,
+      -0.077,
+      4.589
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.76,
+     "pos": [
+      -8.709,
+      -0.065,
+      4.582
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.95,
+     "pos": [
+      -8.975,
+      -0.0,
+      4.574
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.14,
+     "pos": [
+      -8.981,
+      -0.012,
+      4.489
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.33,
+     "pos": [
+      -8.99,
+      -0.019,
+      4.353
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.53,
+     "pos": [
+      -9.006,
+      -0.006,
+      4.108
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.72,
+     "pos": [
+      -9.024,
+      -0.023,
+      3.84
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.91,
+     "pos": [
+      -9.04,
+      -0.042,
+      3.595
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.1,
+     "pos": [
+      -9.058,
+      -0.027,
+      3.328
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.29,
+     "pos": [
+      -9.074,
+      -0.044,
+      3.084
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.49,
+     "pos": [
+      -9.092,
+      -0.054,
+      2.816
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.68,
+     "pos": [
+      -9.109,
+      -0.036,
+      2.572
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.87,
+     "pos": [
+      -9.131,
+      -0.06,
+      2.325
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.05,
+     "pos": [
+      -9.218,
+      -0.069,
+      2.32
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.25,
+     "pos": [
+      -9.347,
+      -0.054,
+      2.314
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.44,
+     "pos": [
+      -9.614,
+      -0.072,
+      2.301
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.63,
+     "pos": [
+      -9.86,
+      -0.073,
+      2.289
+     ],
+     "room": "study",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    }
+   ],
+   "phases": [
+    "walk",
+    "arrived"
+   ],
+   "clips": [
+    "a2_bewegung_02"
+   ],
+   "started": 1797889555.388128,
+   "arrived": true,
+   "elapsed_s": 8.8,
+   "walking_samples": 45,
+   "final_room": "kitchen",
+   "final_scene": "kitchen",
+   "loadedOutfit": "alltag",
+   "compRoom": "living",
+   "compOutfit": "alltag",
+   "errors": 0,
+   "fixed_camera": [
+    -9.31,
+    11.33,
+    8.56
+   ]
+  },
+  {
+   "room": "sauna",
+   "activity": "w70_sauna_sit_calm",
+   "samples": [
+    {
+     "t": 0.19,
+     "pos": [
+      -9.925,
+      -0.009,
+      2.302
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.38,
+     "pos": [
+      -9.751,
+      -0.017,
+      2.307
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.58,
+     "pos": [
+      -9.484,
+      0.01,
+      2.314
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.77,
+     "pos": [
+      -9.216,
+      -0.056,
+      2.322
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.97,
+     "pos": [
+      -9.118,
+      -0.036,
+      2.379
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.16,
+     "pos": [
+      -9.107,
+      -0.008,
+      2.472
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.35,
+     "pos": [
+      -9.075,
+      -0.061,
+      2.722
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.55,
+     "pos": [
+      -9.045,
+      -0.05,
+      2.963
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.74,
+     "pos": [
+      -9.012,
+      -0.017,
+      3.231
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.93,
+     "pos": [
+      -8.981,
+      -0.078,
+      3.473
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.12,
+     "pos": [
+      -8.948,
+      -0.062,
+      3.74
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.31,
+     "pos": [
+      -8.918,
+      -0.028,
+      3.984
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.5,
+     "pos": [
+      -8.884,
+      -0.082,
+      4.249
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.69,
+     "pos": [
+      -8.854,
+      -0.069,
+      4.493
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.89,
+     "pos": [
+      -8.813,
+      -0.045,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.08,
+     "pos": [
+      -8.727,
+      0.017,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.27,
+     "pos": [
+      -8.564,
+      -0.024,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.46,
+     "pos": [
+      -8.318,
+      -0.014,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.65,
+     "pos": [
+      -8.05,
+      0.005,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.84,
+     "pos": [
+      -7.803,
+      -0.05,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.04,
+     "pos": [
+      -7.536,
+      -0.033,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.23,
+     "pos": [
+      -7.29,
+      -0.012,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.42,
+     "pos": [
+      -7.022,
+      -0.058,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.61,
+     "pos": [
+      -6.779,
+      -0.047,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.8,
+     "pos": [
+      -6.51,
+      -0.022,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.99,
+     "pos": [
+      -6.265,
+      -0.071,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.19,
+     "pos": [
+      -5.996,
+      -0.058,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.38,
+     "pos": [
+      -5.751,
+      -0.037,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.57,
+     "pos": [
+      -5.483,
+      -0.077,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.76,
+     "pos": [
+      -5.238,
+      -0.065,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.95,
+     "pos": [
+      -4.971,
+      -0.001,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.14,
+     "pos": [
+      -4.726,
+      -0.012,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.33,
+     "pos": [
+      -4.46,
+      -0.019,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.53,
+     "pos": [
+      -4.212,
+      -0.006,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.72,
+     "pos": [
+      -3.946,
+      -0.026,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.91,
+     "pos": [
+      -3.7,
+      -0.042,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.11,
+     "pos": [
+      -3.432,
+      -0.033,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.3,
+     "pos": [
+      -3.164,
+      -0.018,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.49,
+     "pos": [
+      -2.919,
+      -0.058,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.69,
+     "pos": [
+      -2.651,
+      -0.044,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.88,
+     "pos": [
+      -2.406,
+      -0.028,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.07,
+     "pos": [
+      -2.14,
+      -0.07,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.26,
+     "pos": [
+      -1.893,
+      -0.058,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.45,
+     "pos": [
+      -1.626,
+      -0.049,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.64,
+     "pos": [
+      -1.38,
+      -0.077,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.83,
+     "pos": [
+      -1.112,
+      -0.064,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 9.03,
+     "pos": [
+      -0.867,
+      0.001,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 9.22,
+     "pos": [
+      -0.601,
+      -0.024,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 9.41,
+     "pos": [
+      -0.356,
+      -0.019,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 9.6,
+     "pos": [
+      -0.088,
+      -0.005,
+      4.725
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 9.79,
+     "pos": [
+      0.06,
+      -0.028,
+      4.694
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 9.99,
+     "pos": [
+      0.218,
+      -0.041,
+      4.556
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 10.18,
+     "pos": [
+      0.403,
+      -0.026,
+      4.394
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 10.37,
+     "pos": [
+      0.604,
+      -0.053,
+      4.218
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 10.56,
+     "pos": [
+      0.789,
+      -0.053,
+      4.057
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 10.75,
+     "pos": [
+      0.988,
+      -0.036,
+      3.882
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 10.94,
+     "pos": [
+      1.175,
+      -0.064,
+      3.719
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 11.13,
+     "pos": [
+      1.225,
+      -0.064,
+      3.605
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 11.33,
+     "pos": [
+      1.225,
+      -0.05,
+      3.403
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 11.52,
+     "pos": [
+      1.225,
+      -0.088,
+      3.136
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 11.71,
+     "pos": [
+      1.162,
+      -0.072,
+      3.062
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 11.9,
+     "pos": [
+      1.041,
+      -0.051,
+      3.038
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 12.09,
+     "pos": [
+      0.801,
+      0.018,
+      2.99
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 12.28,
+     "pos": [
+      0.54,
+      -0.033,
+      2.938
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 12.48,
+     "pos": [
+      0.47,
+      -0.017,
+      2.862
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 12.67,
+     "pos": [
+      0.459,
+      0.01,
+      2.727
+     ],
+     "room": "kitchen",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    }
+   ],
+   "phases": [
+    "walk",
+    "arrived"
+   ],
+   "clips": [
+    "a2_bewegung_02"
+   ],
+   "started": 1797889569.737482,
+   "arrived": true,
+   "elapsed_s": 12.9,
+   "walking_samples": 66,
+   "final_room": "sauna",
+   "final_scene": "sauna",
+   "loadedOutfit": "basis",
+   "compRoom": "living",
+   "compOutfit": "alltag",
+   "errors": 0,
+   "fixed_camera": [
+    0.22,
+    2.24,
+    5.61
+   ]
+  },
+  {
+   "room": "fitness",
+   "activity": "yoga_flow",
+   "samples": [
+    {
+     "t": 0.19,
+     "pos": [
+      0.483,
+      -0.009,
+      2.928
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.38,
+     "pos": [
+      0.57,
+      -0.016,
+      2.963
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.57,
+     "pos": [
+      0.785,
+      0.01,
+      3.049
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.77,
+     "pos": [
+      1.035,
+      -0.056,
+      3.149
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.96,
+     "pos": [
+      1.234,
+      -0.036,
+      3.236
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.15,
+     "pos": [
+      1.372,
+      -0.008,
+      3.393
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.34,
+     "pos": [
+      1.533,
+      -0.061,
+      3.577
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.54,
+     "pos": [
+      1.71,
+      -0.05,
+      3.78
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.73,
+     "pos": [
+      1.872,
+      -0.022,
+      3.964
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.92,
+     "pos": [
+      2.048,
+      -0.078,
+      4.165
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.11,
+     "pos": [
+      2.209,
+      -0.063,
+      4.35
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.3,
+     "pos": [
+      2.334,
+      -0.028,
+      4.431
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.49,
+     "pos": [
+      2.549,
+      -0.083,
+      4.451
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.69,
+     "pos": [
+      2.815,
+      -0.069,
+      4.476
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.88,
+     "pos": [
+      3.06,
+      -0.047,
+      4.5
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.07,
+     "pos": [
+      3.324,
+      0.02,
+      4.525
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.26,
+     "pos": [
+      3.57,
+      -0.025,
+      4.548
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.45,
+     "pos": [
+      3.837,
+      -0.012,
+      4.574
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.64,
+     "pos": [
+      4.08,
+      0.012,
+      4.597
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.84,
+     "pos": [
+      4.348,
+      -0.05,
+      4.622
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.03,
+     "pos": [
+      4.591,
+      -0.036,
+      4.646
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.22,
+     "pos": [
+      4.858,
+      -0.012,
+      4.671
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.41,
+     "pos": [
+      5.102,
+      -0.06,
+      4.694
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.6,
+     "pos": [
+      5.347,
+      -0.047,
+      4.718
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.79,
+     "pos": [
+      5.452,
+      -0.016,
+      4.665
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.99,
+     "pos": [
+      5.515,
+      -0.071,
+      4.526
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.18,
+     "pos": [
+      5.616,
+      -0.059,
+      4.305
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.37,
+     "pos": [
+      5.727,
+      -0.038,
+      4.061
+     ],
+     "room": "sauna",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    }
+   ],
+   "phases": [
+    "walk",
+    "arrived"
+   ],
+   "clips": [
+    "a2_bewegung_02"
+   ],
+   "started": 1797889588.170605,
+   "arrived": true,
+   "elapsed_s": 5.6,
+   "walking_samples": 28,
+   "final_room": "fitness",
+   "final_scene": "fitness",
+   "loadedOutfit": "alltag",
+   "compRoom": "living",
+   "compOutfit": "alltag",
+   "errors": 0,
+   "fixed_camera": [
+    5.8,
+    1.99,
+    5.2
+   ]
+  },
+  {
+   "room": "bathroom",
+   "activity": "bad_bath",
+   "samples": [
+    {
+     "t": 0.19,
+     "pos": [
+      5.932,
+      -0.01,
+      4.07
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.38,
+     "pos": [
+      6.069,
+      -0.011,
+      4.299
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.58,
+     "pos": [
+      6.196,
+      0.016,
+      4.509
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.77,
+     "pos": [
+      6.331,
+      -0.05,
+      4.725
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.96,
+     "pos": [
+      6.416,
+      -0.031,
+      4.719
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.15,
+     "pos": [
+      6.639,
+      -0.002,
+      4.704
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.34,
+     "pos": [
+      6.885,
+      -0.055,
+      4.688
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.53,
+     "pos": [
+      7.13,
+      -0.046,
+      4.671
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      7.396,
+      -0.016,
+      4.654
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.92,
+     "pos": [
+      7.664,
+      -0.072,
+      4.636
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.11,
+     "pos": [
+      7.906,
+      -0.058,
+      4.62
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.3,
+     "pos": [
+      8.176,
+      -0.022,
+      4.602
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.49,
+     "pos": [
+      8.419,
+      -0.077,
+      4.585
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.69,
+     "pos": [
+      8.595,
+      -0.064,
+      4.541
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.88,
+     "pos": [
+      8.659,
+      -0.04,
+      4.429
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.07,
+     "pos": [
+      8.791,
+      0.022,
+      4.196
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.27,
+     "pos": [
+      8.913,
+      -0.019,
+      3.983
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.46,
+     "pos": [
+      9.046,
+      -0.007,
+      3.751
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.65,
+     "pos": [
+      9.175,
+      0.008,
+      3.522
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.84,
+     "pos": [
+      9.166,
+      -0.044,
+      3.382
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.04,
+     "pos": [
+      9.15,
+      -0.026,
+      3.112
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.23,
+     "pos": [
+      9.135,
+      -0.008,
+      2.868
+     ],
+     "room": "fitness",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    }
+   ],
+   "phases": [
+    "walk",
+    "arrived"
+   ],
+   "clips": [
+    "a2_bewegung_02"
+   ],
+   "started": 1797889599.320721,
+   "arrived": true,
+   "elapsed_s": 4.4,
+   "walking_samples": 22,
+   "final_room": "bathroom",
+   "final_scene": "bathroom",
+   "loadedOutfit": "basis",
+   "compRoom": "living",
+   "compOutfit": "alltag",
+   "errors": 0,
+   "fixed_camera": [
+    8.7,
+    4.83,
+    5.38
+   ]
+  },
+  {
+   "room": "bedroom",
+   "activity": "reclined",
+   "samples": [
+    {
+     "t": 0.19,
+     "pos": [
+      8.481,
+      -0.009,
+      2.859
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.39,
+     "pos": [
+      8.244,
+      -0.016,
+      2.98
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.58,
+     "pos": [
+      8.024,
+      0.01,
+      3.091
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.77,
+     "pos": [
+      7.787,
+      -0.056,
+      3.211
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 0.96,
+     "pos": [
+      7.566,
+      -0.036,
+      3.323
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.15,
+     "pos": [
+      7.329,
+      -0.008,
+      3.443
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.34,
+     "pos": [
+      7.108,
+      -0.062,
+      3.555
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.54,
+     "pos": [
+      6.87,
+      -0.05,
+      3.675
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.73,
+     "pos": [
+      6.653,
+      -0.023,
+      3.785
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 1.92,
+     "pos": [
+      6.414,
+      -0.079,
+      3.906
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.11,
+     "pos": [
+      6.196,
+      -0.063,
+      4.017
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.3,
+     "pos": [
+      5.955,
+      -0.037,
+      4.139
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.49,
+     "pos": [
+      5.737,
+      -0.086,
+      4.249
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.68,
+     "pos": [
+      5.517,
+      -0.069,
+      4.361
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 2.88,
+     "pos": [
+      5.278,
+      -0.05,
+      4.482
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.07,
+     "pos": [
+      5.039,
+      0.031,
+      4.603
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.26,
+     "pos": [
+      4.82,
+      -0.031,
+      4.714
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.45,
+     "pos": [
+      4.582,
+      -0.017,
+      4.834
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.65,
+     "pos": [
+      4.364,
+      0.014,
+      4.945
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 3.85,
+     "pos": [
+      4.126,
+      -0.053,
+      5.065
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.04,
+     "pos": [
+      3.887,
+      -0.037,
+      5.186
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.23,
+     "pos": [
+      3.649,
+      -0.009,
+      5.307
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.42,
+     "pos": [
+      3.428,
+      -0.062,
+      5.419
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.61,
+     "pos": [
+      3.209,
+      -0.048,
+      5.53
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 4.8,
+     "pos": [
+      2.97,
+      -0.014,
+      5.651
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.0,
+     "pos": [
+      2.751,
+      -0.076,
+      5.761
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.19,
+     "pos": [
+      2.514,
+      -0.06,
+      5.881
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.38,
+     "pos": [
+      2.295,
+      -0.025,
+      5.993
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.58,
+     "pos": [
+      2.057,
+      -0.078,
+      6.113
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.77,
+     "pos": [
+      1.817,
+      -0.066,
+      6.234
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 5.96,
+     "pos": [
+      1.599,
+      -0.045,
+      6.345
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.15,
+     "pos": [
+      1.359,
+      -0.006,
+      6.467
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.35,
+     "pos": [
+      1.14,
+      -0.021,
+      6.577
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.54,
+     "pos": [
+      0.901,
+      -0.007,
+      6.699
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.73,
+     "pos": [
+      0.682,
+      -0.01,
+      6.809
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 6.92,
+     "pos": [
+      0.445,
+      -0.044,
+      6.93
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.12,
+     "pos": [
+      0.225,
+      -0.029,
+      7.041
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.31,
+     "pos": [
+      -0.012,
+      -0.037,
+      7.161
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.5,
+     "pos": [
+      -0.253,
+      -0.054,
+      7.283
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.7,
+     "pos": [
+      -0.47,
+      -0.037,
+      7.393
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 7.89,
+     "pos": [
+      -0.71,
+      -0.054,
+      7.515
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.08,
+     "pos": [
+      -0.929,
+      -0.069,
+      7.626
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.27,
+     "pos": [
+      -1.168,
+      -0.053,
+      7.747
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.47,
+     "pos": [
+      -1.385,
+      -0.063,
+      7.857
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.66,
+     "pos": [
+      -1.625,
+      -0.073,
+      7.978
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 8.85,
+     "pos": [
+      -1.863,
+      -0.054,
+      8.099
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 9.04,
+     "pos": [
+      -2.081,
+      0.015,
+      8.209
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 9.24,
+     "pos": [
+      -2.321,
+      -0.034,
+      8.331
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 9.43,
+     "pos": [
+      -2.539,
+      -0.016,
+      8.441
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 9.62,
+     "pos": [
+      -2.779,
+      0.007,
+      8.563
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 9.81,
+     "pos": [
+      -2.998,
+      -0.053,
+      8.674
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 10.0,
+     "pos": [
+      -3.237,
+      -0.036,
+      8.795
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 10.19,
+     "pos": [
+      -3.454,
+      -0.02,
+      8.905
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 10.39,
+     "pos": [
+      -3.695,
+      -0.063,
+      9.026
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 10.58,
+     "pos": [
+      -3.913,
+      -0.05,
+      9.137
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 10.77,
+     "pos": [
+      -4.15,
+      -0.025,
+      9.257
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 10.96,
+     "pos": [
+      -4.371,
+      -0.077,
+      9.369
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 11.15,
+     "pos": [
+      -4.609,
+      -0.064,
+      9.489
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 11.34,
+     "pos": [
+      -4.829,
+      -0.037,
+      9.601
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 11.54,
+     "pos": [
+      -5.067,
+      -0.084,
+      9.721
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 11.73,
+     "pos": [
+      -5.284,
+      -0.068,
+      9.831
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 11.92,
+     "pos": [
+      -5.523,
+      -0.048,
+      9.953
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 12.11,
+     "pos": [
+      -5.742,
+      0.031,
+      10.063
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 12.3,
+     "pos": [
+      -5.982,
+      -0.026,
+      10.185
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 12.49,
+     "pos": [
+      -6.2,
+      -0.017,
+      10.295
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 12.69,
+     "pos": [
+      -6.44,
+      0.016,
+      10.417
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 12.88,
+     "pos": [
+      -6.659,
+      -0.053,
+      10.528
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 13.07,
+     "pos": [
+      -6.898,
+      -0.037,
+      10.649
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 13.26,
+     "pos": [
+      -7.115,
+      -0.003,
+      10.759
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 13.45,
+     "pos": [
+      -7.353,
+      -0.062,
+      10.879
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 13.64,
+     "pos": [
+      -7.573,
+      -0.048,
+      10.991
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 13.84,
+     "pos": [
+      -7.811,
+      -0.015,
+      11.111
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 14.03,
+     "pos": [
+      -8.031,
+      -0.076,
+      11.223
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 14.22,
+     "pos": [
+      -8.27,
+      -0.06,
+      11.344
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 14.41,
+     "pos": [
+      -8.489,
+      -0.026,
+      11.455
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 14.6,
+     "pos": [
+      -8.726,
+      -0.079,
+      11.575
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 14.79,
+     "pos": [
+      -8.946,
+      -0.068,
+      11.686
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 14.98,
+     "pos": [
+      -9.185,
+      -0.045,
+      11.807
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 15.18,
+     "pos": [
+      -9.403,
+      0,
+      11.918
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 15.37,
+     "pos": [
+      -9.643,
+      -0.021,
+      12.039
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    },
+    {
+     "t": 15.56,
+     "pos": [
+      -9.861,
+      -0.009,
+      12.15
+     ],
+     "room": "bathroom",
+     "clip": "a2_bewegung_02",
+     "phase": "walk"
+    }
+   ],
+   "phases": [
+    "walk",
+    "arrived"
+   ],
+   "clips": [
+    "a2_bewegung_02"
+   ],
+   "started": 1797889609.33615,
+   "arrived": true,
+   "elapsed_s": 15.7,
+   "walking_samples": 81,
+   "final_room": "bedroom",
+   "final_scene": "bedroom",
+   "loadedOutfit": "alltag",
+   "compRoom": "living",
+   "compOutfit": "alltag",
+   "errors": 0,
+   "fixed_camera": [
+    -10,
+    17.65,
+    0.99
+   ]
+  }
+ ],
+ "layout_route_samples": 289,
+ "walk_phases_observed": {
+  "living": [
+   "walk",
+   "arrived"
+  ],
+  "study": [
+   "walk",
+   "arrived"
+  ],
+  "kitchen": [
+   "walk",
+   "arrived"
+  ],
+  "sauna": [
+   "walk",
+   "arrived"
+  ],
+  "fitness": [
+   "walk",
+   "arrived"
+  ],
+  "bathroom": [
+   "walk",
+   "arrived"
+  ],
+  "bedroom": [
+   "walk",
+   "arrived"
+  ]
+ },
+ "walk_clips_observed": {
+  "living": [
+   "a2_bewegung_02"
+  ],
+  "study": [
+   "a2_bewegung_02"
+  ],
+  "kitchen": [
+   "a2_bewegung_02"
+  ],
+  "sauna": [
+   "a2_bewegung_02"
+  ],
+  "fitness": [
+   "a2_bewegung_02"
+  ],
+  "bathroom": [
+   "a2_bewegung_02"
+  ],
+  "bedroom": [
+   "a2_bewegung_02"
+  ]
+ },
+ "camera_modes": [
+  {
+   "requested": "auto",
+   "effective": "follow_primary",
+   "visibleRooms": [
+    "bedroom",
+    "hallway"
+   ],
+   "cameraPos": [
+    -10,
+    1.48,
+    9.39
+   ]
+  },
+  {
+   "requested": "follow_primary",
+   "effective": "follow_primary",
+   "visibleRooms": [
+    "bedroom",
+    "hallway"
+   ],
+   "cameraPos": [
+    -10,
+    1.47,
+    9.4
+   ]
+  },
+  {
+   "requested": "follow_companion",
+   "effective": "follow_companion",
+   "visibleRooms": [
+    "living",
+    "hallway"
+   ],
+   "cameraPos": [
+    -0.74,
+    1.58,
+    8.26
+   ]
+  },
+  {
+   "requested": "fixed_room",
+   "effective": "fixed_room",
+   "visibleRooms": [
+    "bedroom",
+    "hallway"
+   ],
+   "cameraPos": [
+    -8.12,
+    14.84,
+    2.24
+   ]
+  },
+  {
+   "requested": "overview",
+   "effective": "overview",
+   "visibleRooms": [
+    "living",
+    "bedroom",
+    "kitchen",
+    "study",
+    "sauna",
+    "fitness",
+    "bathroom",
+    "hallway"
+   ],
+   "cameraPos": [
+    -3.88,
+    32.31,
+    29.36
+   ]
+  }
+ ],
+ "overview": {
+  "captured": true,
+  "metrics": {
+   "visibleRooms": [
+    "living",
+    "bedroom",
+    "kitchen",
+    "study",
+    "sauna",
+    "fitness",
+    "bathroom",
+    "hallway"
+   ],
+   "visibleGroups": [
+    "living",
+    "bedroom",
+    "fitness",
+    "bathroom",
+    "kitchen",
+    "study",
+    "sauna",
+    "apartment"
+   ],
+   "calls": 733,
+   "triangles": 132733,
+   "cameraModeEffective": "overview"
+  }
+ },
+ "world_panel_text": "Wohnung · 7 Räume & Flur\nNachtbeleuchtung · Kamera: Wohnungsübersicht\nHAUPTAVATAR\nMatthias Schweighöfer\nSchlafzimmer\nLiegen\nCOMPANION\nMateo Busch\nWohnzimmer\nfrei\nWohnzimmer\nSofa, Couchtisch & Panoramafenster\nCompanion\nSchlafzimmer\nBett, Nachttische & Leselicht\nHaupt\nKüche & Essbereich\nInsel, Spüle, Herd, Esstisch & Frühstücksecke\nArbeitszimmer\nSchreibtisch, Monitor, Laptop & Bücherregal\nSauna & Wellness\nHolzsauna, Aufguss & zwei Wellnessliegen\nFitnessbereich\nMatte, Hanteln, Rudergerät & Bike\nBadezimmer\nBadewanne, Dusche & Waschtisch",
+ "lighting": [
+  {
+   "phase": "morning",
+   "hour": 8.0,
+   "result": {
+    "phase": "morning",
+    "hour": 8,
+    "ambient": 0.74,
+    "roomLights": 8
+   },
+   "bg": "d7e3ec"
+  },
+  {
+   "phase": "day",
+   "hour": 13.0,
+   "result": {
+    "phase": "day",
+    "hour": 13,
+    "ambient": 0.82,
+    "roomLights": 8
+   },
+   "bg": "c8d9e6"
+  },
+  {
+   "phase": "evening",
+   "hour": 18.5,
+   "result": {
+    "phase": "evening",
+    "hour": 18.5,
+    "ambient": 0.5,
+    "roomLights": 8
+   },
+   "bg": "6b4a55"
+  },
+  {
+   "phase": "night",
+   "hour": 23.0,
+   "result": {
+    "phase": "night",
+    "hour": 23,
+    "ambient": 0.26,
+    "roomLights": 8
+   },
+   "bg": "0b1320"
+  }
+ ],
+ "camera_trace": [
+  [
+   -4.53,
+   28.01,
+   29.17
+  ],
+  [
+   -5.99,
+   20.95,
+   23.5
+  ],
+  [
+   -7.05,
+   15.85,
+   19.4
+  ],
+  [
+   -7.93,
+   11.58,
+   15.97
+  ],
+  [
+   -8.48,
+   8.95,
+   13.86
+  ],
+  [
+   -8.87,
+   7.04,
+   12.33
+  ],
+  [
+   -9.16,
+   5.64,
+   11.2
+  ],
+  [
+   -9.38,
+   4.58,
+   10.35
+  ],
+  [
+   -9.54,
+   3.81,
+   9.73
+  ],
+  [
+   -9.66,
+   3.23,
+   9.27
+  ],
+  [
+   -9.75,
+   2.81,
+   8.92
+  ],
+  [
+   -9.81,
+   2.49,
+   8.67
+  ],
+  [
+   -9.86,
+   2.26,
+   8.49
+  ],
+  [
+   -9.9,
+   2.06,
+   8.32
+  ],
+  [
+   -9.93,
+   1.94,
+   8.22
+  ],
+  [
+   -9.95,
+   1.85,
+   8.15
+  ],
+  [
+   -9.96,
+   1.78,
+   8.1
+  ],
+  [
+   -9.97,
+   1.73,
+   8.06
+  ],
+  [
+   -9.98,
+   1.7,
+   8.03
+  ],
+  [
+   -9.98,
+   1.67,
+   8.01
+  ]
+ ],
+ "ambient_audio": {
+  "before": true,
+  "after_toggle_off": false,
+  "toggle_aria": "false",
+  "after_toggle_on": true
+ },
+ "model_requests": [
+  "model/matthias_schweighoefer/alltag",
+  "model/mateo_busch/alltag",
+  "model/matthias_schweighoefer/sport",
+  "model/mateo_busch/sport",
+  "model/matthias_schweighoefer/basis",
+  "model/matthias_schweighoefer/basis"
+ ],
+ "errors": [],
+ "console_errors": [],
+ "screenshots": [
+  "activity_bathroom.png",
+  "activity_bedroom.png",
+  "activity_fitness.png",
+  "activity_kitchen.png",
+  "activity_living.png",
+  "activity_sauna.png",
+  "activity_study.png",
+  "diag_after.png",
+  "diag_after_force.png",
+  "diag_auto_living.png",
+  "diag_auto_living2.png",
+  "diag_fixed_living.png",
+  "diag_fixed_living_day.png",
+  "diag_ov_boot.png",
+  "diag_ov_day.png",
+  "diag_overview2.png",
+  "lighting_day.png",
+  "lighting_evening.png",
+  "lighting_morning.png",
+  "lighting_night.png",
+  "overview_day.png",
+  "overview_day_crop.png",
+  "overview_inspect.png",
+  "overview_sofa_on.png",
+  "regress_both_sauna.png",
+  "regress_companion_left_sauna.png",
+  "regress_companion_sauna_primary_living.png",
+  "regress_ctx_10.png",
+  "regress_ctx_3.png",
+  "regress_primary_left_comp_sauna.png",
+  "regress_primary_living_comp_sauna.png",
+  "room_bathroom.png",
+  "room_bedroom.png",
+  "room_fitness.png",
+  "room_kitchen.png",
+  "room_living.png",
+  "room_sauna.png",
+  "room_study.png",
+  "sauna_cam_A.png",
+  "sauna_cam_B.png",
+  "sauna_cam_C.png",
+  "sauna_cam_D.png",
+  "ui_environment_panel.png"
+ ],
+ "commit": "d1e67423001360edf85811e3aa53b4fdf358e80f",
+ "branch": "opencode/v62-fix",
+ "date": "2026-12-21"
+}

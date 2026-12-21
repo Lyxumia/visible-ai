@@ -1,0 +1,462 @@
+{
+ "version": "v71",
+ "scenario": "manual UI: companion alone in sauna, primary living; primary sauna & leave; companion leaves",
+ "phases": {
+  "companion_sauna": {
+   "ok": true,
+   "reached": true,
+   "state": {
+    "pRoom": "living",
+    "pAct": "a2sit_sofagespraech_01",
+    "cRoom": "sauna",
+    "cAct": "w70_sauna_sit_calm",
+    "pwalk": false,
+    "cwalk": false,
+    "pOutfit": "alltag",
+    "cOutfit": "basis",
+    "pLoaded": "matthias_schweighoefer",
+    "cLoaded": null,
+    "scene": "sofa",
+    "cScene": null,
+    "storedOutfits": {},
+    "calls": 29,
+    "tris": 13172,
+    "camera": [
+     "follow_primary",
+     [
+      1.5,
+      1.61,
+      9
+     ]
+    ],
+    "epsErr": "",
+    "clipErr": "",
+    "worldP": [
+     "living",
+     "a2sit_sofagespraech_01"
+    ],
+    "worldC": [
+     "sauna",
+     "w70_sauna_sit_calm"
+    ]
+   },
+   "req_n": 5
+  },
+  "primary_living_comp_sauna": {
+   "ok": true,
+   "reached": true,
+   "state": {
+    "pRoom": "living",
+    "pAct": "ls_phone_talk1_02",
+    "cRoom": "sauna",
+    "cAct": "w70_sauna_sit_calm",
+    "pwalk": false,
+    "cwalk": false,
+    "pOutfit": "alltag",
+    "cOutfit": "basis",
+    "pLoaded": "matthias_schweighoefer",
+    "cLoaded": null,
+    "scene": "living",
+    "cScene": null,
+    "storedOutfits": {},
+    "calls": 26,
+    "tris": 11708,
+    "camera": [
+     "follow_primary",
+     [
+      1.5,
+      1.61,
+      7.98
+     ]
+    ],
+    "epsErr": "",
+    "clipErr": "",
+    "worldP": [
+     "living",
+     "ls_phone_talk1_02"
+    ],
+    "worldC": [
+     "sauna",
+     "w70_sauna_sit_calm"
+    ]
+   },
+   "req_n": 5
+  },
+  "both_sauna": {
+   "ok": true,
+   "reached": true,
+   "state": {
+    "pRoom": "sauna",
+    "pAct": "w70_sauna_sit_calm",
+    "cRoom": "sauna",
+    "cAct": "w70_sauna_sit_calm",
+    "pwalk": false,
+    "cwalk": false,
+    "pOutfit": "basis",
+    "cOutfit": "basis",
+    "pLoaded": "matthias_schweighoefer",
+    "cLoaded": null,
+    "scene": "sauna",
+    "cScene": null,
+    "storedOutfits": {},
+    "calls": 76,
+    "tris": 193533,
+    "camera": [
+     "follow_primary",
+     [
+      0.84,
+      1.87,
+      5.88
+     ]
+    ],
+    "epsErr": "",
+    "clipErr": "",
+    "worldP": [
+     "sauna",
+     "w70_sauna_sit_calm"
+    ],
+    "worldC": [
+     "sauna",
+     "w70_sauna_sit_calm"
+    ]
+   },
+   "req_n": 6
+  },
+  "primary_left_comp_sauna": {
+   "ok": true,
+   "reached": true,
+   "state": {
+    "pRoom": "living",
+    "pAct": "ls_phone_talk1_02",
+    "cRoom": "sauna",
+    "cAct": "w70_sauna_sit_calm",
+    "pwalk": false,
+    "cwalk": false,
+    "pOutfit": "alltag",
+    "cOutfit": "basis",
+    "pLoaded": "matthias_schweighoefer",
+    "cLoaded": null,
+    "scene": "living",
+    "cScene": null,
+    "storedOutfits": {},
+    "calls": 26,
+    "tris": 11708,
+    "camera": [
+     "follow_primary",
+     [
+      1.5,
+      1.61,
+      7.98
+     ]
+    ],
+    "epsErr": "",
+    "clipErr": "",
+    "worldP": [
+     "living",
+     "ls_phone_talk1_02"
+    ],
+    "worldC": [
+     "sauna",
+     "w70_sauna_sit_calm"
+    ]
+   },
+   "req_n": 6
+  },
+  "companion_left_sauna": {
+   "ok": true,
+   "reached": true,
+   "state": {
+    "pRoom": "living",
+    "pAct": "ls_phone_talk1_02",
+    "cRoom": "living",
+    "cAct": "ls_phone_talk1_02",
+    "pwalk": false,
+    "cwalk": false,
+    "pOutfit": "alltag",
+    "cOutfit": "alltag",
+    "pLoaded": "matthias_schweighoefer",
+    "cLoaded": null,
+    "scene": "living",
+    "cScene": null,
+    "storedOutfits": {},
+    "calls": 28,
+    "tris": 77727,
+    "camera": [
+     "follow_primary",
+     [
+      1.5,
+      1.61,
+      7.98
+     ]
+    ],
+    "epsErr": "",
+    "clipErr": "",
+    "worldP": [
+     "living",
+     "ls_phone_talk1_02"
+    ],
+    "worldC": [
+     "living",
+     "ls_phone_talk1_02"
+    ]
+   },
+   "req_n": 6
+  }
+ },
+ "requests": [
+  {
+   "t": 8765.68,
+   "path": "model/matthias_schweighoefer/alltag",
+   "q": "v=mateo-v71",
+   "status": 200
+  },
+  {
+   "t": 8767.18,
+   "path": "model/mateo_busch/alltag",
+   "q": "v=mateo-v71",
+   "status": 200
+  },
+  {
+   "t": 8767.18,
+   "path": "model/matthias_schweighoefer/sport",
+   "q": "v=mateo-v71",
+   "status": 200
+  },
+  {
+   "t": 8768.25,
+   "path": "model/mateo_busch/sport",
+   "q": "v=mateo-v71",
+   "status": 200
+  },
+  {
+   "t": 8779.12,
+   "path": "model/mateo_busch/basis",
+   "q": "v=mateo-v71&context=sauna",
+   "status": 200
+  },
+  {
+   "t": 8797.62,
+   "path": "model/matthias_schweighoefer/basis",
+   "q": "v=mateo-v71&context=sauna",
+   "status": 200
+  }
+ ],
+ "summary": {
+  "requests": 6,
+  "status_403": 0,
+  "errors": 0,
+  "console_errors": 0,
+  "paths": [
+   [
+    "model/mateo_busch/alltag",
+    "v=mateo-v71",
+    200
+   ],
+   [
+    "model/mateo_busch/basis",
+    "v=mateo-v71&context=sauna",
+    200
+   ],
+   [
+    "model/mateo_busch/sport",
+    "v=mateo-v71",
+    200
+   ],
+   [
+    "model/matthias_schweighoefer/alltag",
+    "v=mateo-v71",
+    200
+   ],
+   [
+    "model/matthias_schweighoefer/basis",
+    "v=mateo-v71&context=sauna",
+    200
+   ],
+   [
+    "model/matthias_schweighoefer/sport",
+    "v=mateo-v71",
+    200
+   ]
+  ],
+  "comp_sauna_state": {
+   "pRoom": "living",
+   "pAct": "a2sit_sofagespraech_01",
+   "cRoom": "sauna",
+   "cAct": "w70_sauna_sit_calm",
+   "pwalk": false,
+   "cwalk": false,
+   "pOutfit": "alltag",
+   "cOutfit": "basis",
+   "pLoaded": "matthias_schweighoefer",
+   "cLoaded": null,
+   "scene": "sofa",
+   "cScene": null,
+   "storedOutfits": {},
+   "calls": 29,
+   "tris": 13172,
+   "camera": [
+    "follow_primary",
+    [
+     1.5,
+     1.61,
+     9
+    ]
+   ],
+   "epsErr": "",
+   "clipErr": "",
+   "worldP": [
+    "living",
+    "a2sit_sofagespraech_01"
+   ],
+   "worldC": [
+    "sauna",
+    "w70_sauna_sit_calm"
+   ]
+  },
+  "primary_living_state": {
+   "pRoom": "living",
+   "pAct": "ls_phone_talk1_02",
+   "cRoom": "sauna",
+   "cAct": "w70_sauna_sit_calm",
+   "pwalk": false,
+   "cwalk": false,
+   "pOutfit": "alltag",
+   "cOutfit": "basis",
+   "pLoaded": "matthias_schweighoefer",
+   "cLoaded": null,
+   "scene": "living",
+   "cScene": null,
+   "storedOutfits": {},
+   "calls": 26,
+   "tris": 11708,
+   "camera": [
+    "follow_primary",
+    [
+     1.5,
+     1.61,
+     7.98
+    ]
+   ],
+   "epsErr": "",
+   "clipErr": "",
+   "worldP": [
+    "living",
+    "ls_phone_talk1_02"
+   ],
+   "worldC": [
+    "sauna",
+    "w70_sauna_sit_calm"
+   ]
+  },
+  "both_sauna_state": {
+   "pRoom": "sauna",
+   "pAct": "w70_sauna_sit_calm",
+   "cRoom": "sauna",
+   "cAct": "w70_sauna_sit_calm",
+   "pwalk": false,
+   "cwalk": false,
+   "pOutfit": "basis",
+   "cOutfit": "basis",
+   "pLoaded": "matthias_schweighoefer",
+   "cLoaded": null,
+   "scene": "sauna",
+   "cScene": null,
+   "storedOutfits": {},
+   "calls": 76,
+   "tris": 193533,
+   "camera": [
+    "follow_primary",
+    [
+     0.84,
+     1.87,
+     5.88
+    ]
+   ],
+   "epsErr": "",
+   "clipErr": "",
+   "worldP": [
+    "sauna",
+    "w70_sauna_sit_calm"
+   ],
+   "worldC": [
+    "sauna",
+    "w70_sauna_sit_calm"
+   ]
+  },
+  "primary_left_state": {
+   "pRoom": "living",
+   "pAct": "ls_phone_talk1_02",
+   "cRoom": "sauna",
+   "cAct": "w70_sauna_sit_calm",
+   "pwalk": false,
+   "cwalk": false,
+   "pOutfit": "alltag",
+   "cOutfit": "basis",
+   "pLoaded": "matthias_schweighoefer",
+   "cLoaded": null,
+   "scene": "living",
+   "cScene": null,
+   "storedOutfits": {},
+   "calls": 26,
+   "tris": 11708,
+   "camera": [
+    "follow_primary",
+    [
+     1.5,
+     1.61,
+     7.98
+    ]
+   ],
+   "epsErr": "",
+   "clipErr": "",
+   "worldP": [
+    "living",
+    "ls_phone_talk1_02"
+   ],
+   "worldC": [
+    "sauna",
+    "w70_sauna_sit_calm"
+   ]
+  },
+  "comp_left_state": {
+   "pRoom": "living",
+   "pAct": "ls_phone_talk1_02",
+   "cRoom": "living",
+   "cAct": "ls_phone_talk1_02",
+   "pwalk": false,
+   "cwalk": false,
+   "pOutfit": "alltag",
+   "cOutfit": "alltag",
+   "pLoaded": "matthias_schweighoefer",
+   "cLoaded": null,
+   "scene": "living",
+   "cScene": null,
+   "storedOutfits": {},
+   "calls": 28,
+   "tris": 77727,
+   "camera": [
+    "follow_primary",
+    [
+     1.5,
+     1.61,
+     7.98
+    ]
+   ],
+   "epsErr": "",
+   "clipErr": "",
+   "worldP": [
+    "living",
+    "ls_phone_talk1_02"
+   ],
+   "worldC": [
+    "living",
+    "ls_phone_talk1_02"
+   ]
+  }
+ },
+ "errors": [],
+ "console_errors": [],
+ "commit": "d1e67423001360edf85811e3aa53b4fdf358e80f",
+ "branch": "opencode/v62-fix",
+ "date": "2026-12-21"
+}

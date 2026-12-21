@@ -1,0 +1,388 @@
+{
+ "version": "v71",
+ "pair_test": {
+  "chosen": "pair_bed_talk_01",
+  "active": true,
+  "pair": "pair_bed_talk_01",
+  "pairSync": {
+   "now": 23.336000000000002,
+   "pairId": "pair_bed_talk_01",
+   "startedAt": 22.109333333333336,
+   "duration": 6.733,
+   "primaryClip": "a2lie_bettgespraech_01",
+   "companionClip": "a2lie_bettgespraech_02",
+   "primaryActionTime": 1.2159999999999975,
+   "companionActionTime": 1.2159999999999975,
+   "primaryElapsed": 1.227,
+   "companionElapsed": 1.227,
+   "drift": 0,
+   "startSkew": 0,
+   "primaryActive": true,
+   "companionActive": true,
+   "placement": "bed_pair",
+   "companionLoaded": true
+  },
+  "primaryRoom": "bedroom",
+  "companionRoom": "bedroom",
+  "loadedOutfit": "alltag",
+  "compLoadedOutfit": "alltag",
+  "primaryClip": "a2lie_bettgespraech_01",
+  "compClip": "a2lie_bettgespraech_02"
+ },
+ "pair_ok": true,
+ "persistence": {
+  "before": {
+   "state": {
+    "primary": {
+     "avatar": "matthias_schweighoefer",
+     "room": "study",
+     "x": -3.2,
+     "z": 2.92,
+     "status": "activity",
+     "activity": "k70_laptop_desk",
+     "activity_name": "Laptop am Schreibtisch · tippen",
+     "target_room": "study",
+     "target_activity": "k70_laptop_desk",
+     "outfit": "alltag",
+     "mood": "",
+     "social": "",
+     "path": [
+      {
+       "x": -9.575,
+       "z": 11.325
+      },
+      {
+       "x": -9.575,
+       "z": 5.925000000000001
+      },
+      {
+       "x": -3.4250000000000007,
+       "z": 4.575
+      },
+      {
+       "x": -3.2750000000000004,
+       "z": 3.375
+      }
+     ],
+     "pending": 0,
+     "from_room": "bedroom",
+     "target_x": -3.2,
+     "target_z": 2.92,
+     "shared_with": "",
+     "pair_id": ""
+    },
+    "companion": {
+     "avatar": "mateo_busch",
+     "room": "bedroom",
+     "x": -10,
+     "z": 11.07,
+     "status": "activity",
+     "activity": "a2lie_bettgespraech_02",
+     "activity_name": "Bettgespräch 2",
+     "target_room": "bedroom",
+     "target_activity": "a2lie_bettgespraech_02",
+     "outfit": "alltag",
+     "mood": "",
+     "social": "pair",
+     "path": [
+      {
+       "x": 0.9250000000000007,
+       "z": 10.575
+      },
+      {
+       "x": 0.9250000000000007,
+       "z": 5.925000000000001
+      },
+      {
+       "x": -9.575,
+       "z": 5.925000000000001
+      },
+      {
+       "x": -10.025,
+       "z": 11.325
+      }
+     ],
+     "pending": 0,
+     "from_room": "living",
+     "target_x": -10,
+     "target_z": 12.22,
+     "shared_with": "matthias_schweighoefer",
+     "pair_id": "pair_bed_talk_01"
+    }
+   },
+   "loadedOutfit": "alltag",
+   "clip": "k70_laptop_desk",
+   "primaryRoom": "study"
+  },
+  "after": {
+   "state": {
+    "primary": {
+     "avatar": "matthias_schweighoefer",
+     "room": "study",
+     "x": -3.2,
+     "z": 2.92,
+     "status": "activity",
+     "activity": "k70_laptop_desk",
+     "activity_name": "Laptop am Schreibtisch · tippen",
+     "target_room": "study",
+     "target_activity": "k70_laptop_desk",
+     "outfit": "alltag",
+     "mood": "",
+     "social": "pair",
+     "path": [],
+     "pending": 0,
+     "pair_id": "pair_bed_talk_01",
+     "used_items": [],
+     "updated_at": 1797890053.048148
+    },
+    "companion": {
+     "avatar": "mateo_busch",
+     "room": "bedroom",
+     "x": -10,
+     "z": 11.763,
+     "status": "activity",
+     "activity": "a2lie_bettgespraech_02",
+     "activity_name": "Bettgespräch 2",
+     "target_room": "bedroom",
+     "target_activity": "a2lie_bettgespraech_02",
+     "outfit": "alltag",
+     "mood": "",
+     "social": "pair",
+     "path": [],
+     "pending": 0,
+     "pair_id": "pair_bed_talk_01",
+     "used_items": [],
+     "updated_at": 1797890053.048148
+    }
+   },
+   "loadedOutfit": "alltag",
+   "clip": "k70_laptop_desk",
+   "primaryRoom": "study",
+   "scene": "study"
+  },
+  "server": {
+   "version": "v71",
+   "enabled": true,
+   "stored": true,
+   "day": "2026-12-21",
+   "updated_at": 1797890061.743967,
+   "actors": {
+    "primary": {
+     "avatar": "matthias_schweighoefer",
+     "room": "study",
+     "x": -3.2,
+     "z": 2.92,
+     "status": "activity",
+     "activity": "k70_laptop_desk",
+     "clip": "a2lie_bettgespraech_01",
+     "activity_name": "Laptop am Schreibtisch · tippen",
+     "scene": "study",
+     "target_room": "study",
+     "target_x": -3.2,
+     "target_z": 2.92,
+     "target_activity": "k70_laptop_desk",
+     "outfit": "alltag",
+     "mood": "",
+     "social": "pair",
+     "pair_id": "pair_bed_talk_01",
+     "used_items": [],
+     "history_index": 0,
+     "updated_at": 1797890061.743967
+    },
+    "companion": {
+     "avatar": "mateo_busch",
+     "room": "bedroom",
+     "x": -10,
+     "z": 12.22,
+     "status": "activity",
+     "activity": "a2lie_bettgespraech_02",
+     "clip": "a2lie_bettgespraech_02",
+     "activity_name": "Bettgespräch 2",
+     "scene": "bedroom",
+     "target_room": "bedroom",
+     "target_x": -10,
+     "target_z": 12.22,
+     "target_activity": "a2lie_bettgespraech_02",
+     "outfit": "alltag",
+     "mood": "",
+     "social": "pair",
+     "pair_id": "pair_bed_talk_01",
+     "used_items": [],
+     "history_index": 0,
+     "updated_at": 1797890061.743967
+    }
+   },
+   "rooms": [
+    {
+     "id": "living",
+     "name": "Wohnzimmer",
+     "sub": "Sofa, Couchtisch & Panoramafenster",
+     "occupied": []
+    },
+    {
+     "id": "bedroom",
+     "name": "Schlafzimmer",
+     "sub": "Bett, Nachttische & Leselicht",
+     "occupied": [
+      {
+       "actor": "companion",
+       "avatar": "mateo_busch",
+       "activity": "a2lie_bettgespraech_02",
+       "activity_name": "Bettgespräch 2",
+       "status": "activity"
+      }
+     ]
+    },
+    {
+     "id": "kitchen",
+     "name": "Küche & Essbereich",
+     "sub": "Insel, Spüle, Herd, Esstisch & Frühstücksecke",
+     "occupied": []
+    },
+    {
+     "id": "study",
+     "name": "Arbeitszimmer",
+     "sub": "Schreibtisch, Monitor, Laptop & Bücherregal",
+     "occupied": [
+      {
+       "actor": "primary",
+       "avatar": "matthias_schweighoefer",
+       "activity": "k70_laptop_desk",
+       "activity_name": "Laptop am Schreibtisch · tippen",
+       "status": "activity"
+      }
+     ]
+    },
+    {
+     "id": "sauna",
+     "name": "Sauna & Wellness",
+     "sub": "Holzsauna, Aufguss & zwei Wellnessliegen",
+     "occupied": []
+    },
+    {
+     "id": "fitness",
+     "name": "Fitnessbereich",
+     "sub": "Matte, Hanteln, Rudergerät & Bike",
+     "occupied": []
+    },
+    {
+     "id": "bathroom",
+     "name": "Badezimmer",
+     "sub": "Badewanne, Dusche & Waschtisch",
+     "occupied": []
+    }
+   ],
+   "encounters": [],
+   "history": {
+    "matthias_schweighoefer": {
+     "activities": [
+      "a2lie_bettgespraech_01",
+      "k70_laptop_desk"
+     ],
+     "rooms": [
+      "bedroom",
+      "study"
+     ],
+     "counts": {
+      "a2lie_bettgespraech_01": 1,
+      "k70_laptop_desk": 1
+     },
+     "room_counts": {
+      "bedroom": 1,
+      "study": 1
+     },
+     "by_day": {
+      "2026-12-21": {
+       "bedroom": 1,
+       "study": 1
+      }
+     }
+    },
+    "mateo_busch": {
+     "activities": [
+      "a2lie_bettgespraech_02"
+     ],
+     "rooms": [
+      "bedroom"
+     ],
+     "counts": {
+      "a2lie_bettgespraech_02": 1
+     },
+     "room_counts": {
+      "bedroom": 1
+     },
+     "by_day": {
+      "2026-12-21": {
+       "bedroom": 1
+      }
+     }
+    }
+   },
+   "habits": {
+    "matthias_schweighoefer": {
+     "top_activities": [
+      "a2lie_bettgespraech_01",
+      "k70_laptop_desk"
+     ],
+     "top_rooms": [
+      "bedroom",
+      "study"
+     ],
+     "activity_counts": {
+      "a2lie_bettgespraech_01": 1,
+      "k70_laptop_desk": 1
+     },
+     "room_counts": {
+      "bedroom": 1,
+      "study": 1
+     }
+    },
+    "mateo_busch": {
+     "top_activities": [
+      "a2lie_bettgespraech_02"
+     ],
+     "top_rooms": [
+      "bedroom"
+     ],
+     "activity_counts": {
+      "a2lie_bettgespraech_02": 1
+     },
+     "room_counts": {
+      "bedroom": 1
+     }
+    }
+   },
+   "stats": {
+    "actions": 0,
+    "shared_actions": 0,
+    "room_changes": 0
+   },
+   "camera_modes": [
+    {
+     "id": "auto",
+     "name": "Auto (gemeinsam)"
+    },
+    {
+     "id": "follow_primary",
+     "name": "Hauptavatar folgen"
+    },
+    {
+     "id": "follow_companion",
+     "name": "Companion folgen"
+    },
+    {
+     "id": "fixed_room",
+     "name": "Fester Raum"
+    },
+    {
+     "id": "overview",
+     "name": "Wohnungsübersicht"
+    }
+   ]
+  }
+ },
+ "errors": [],
+ "commit": "d1e67423001360edf85811e3aa53b4fdf358e80f",
+ "branch": "opencode/v62-fix",
+ "date": "2026-12-21"
+}
