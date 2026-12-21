@@ -104,6 +104,24 @@ def export_one(avatar: str, slot: str, outfit_id: str | None = None, out_dir: Pa
         # the Nude atlas onto it deformed the Basis penis and mapped hair onto
         # the glans.  The original base atlas is the first-version "Original"
         # look and matches the base body's UVs exactly.
+        # Exception (v62): Matthias' old base atlas contains painted black
+        # shorts.  His Basis must stay unclothed (origin look), so only his
+        # non-penile body material uses the cleaned Nude atlas; the separate
+        # penis material keeps its cleaned penis texture.
+        if avatar == "matthias_schweighoefer" and body is not None:
+            nude_img = next((im for im in bpy.data.images
+                             if "nude" in im.name.lower() and "diffuse" in im.name.lower()
+                             and "normal" not in im.name.lower() and "specular" not in im.name.lower()), None)
+            if nude_img is not None:
+                for mat in body.data.materials:
+                    if not mat or not mat.use_nodes or "penis" in mat.name.lower():
+                        continue
+                    for node in mat.node_tree.nodes:
+                        if (node.type == "TEX_IMAGE" and node.image
+                                and "diffuse" in node.image.name.lower()
+                                and "normal" not in node.image.name.lower()
+                                and "specular" not in node.image.name.lower()):
+                            node.image = nude_img
     # Select armature + the visible body/outfit mesh; export only selected objects.
     bpy.ops.object.select_all(action="DESELECT")
     armature.select_set(True)

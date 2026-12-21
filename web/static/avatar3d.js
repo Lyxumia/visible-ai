@@ -768,7 +768,7 @@
   function poseFor(client, name) {
     if (client.showerOn || !/^(living|sofa|bedroom)$/.test(client.sceneName)) return {type: ''};
     if (client.sceneName === 'bedroom') {
-      if (name === 'reclined') return {type: 'bed_edge', yaw: 0};
+      if (name === 'reclined') return {type: 'bed_flat', yaw: 0};
       if (/^ls_waking_up_(?:02|04|05)$/.test(name)) return {type: 'bed_floor', yaw: Math.PI};
       if (/^a2lie_bettgefuehl_0[1-4]$/.test(name) || /^a2lie_bettgespraech_0[12]$/.test(name)) return {type: 'bed_hang', yaw: 0};
       if (/^a2lie_bettgespraech_0[34]$/.test(name)) return {type: 'bed_floor', yaw: 0};
@@ -1700,8 +1700,12 @@
     var clip = requested;
     if (name !== this.currentClip || pose !== this._playingPose || forceRestart) {
       if ((pose || this._playingPose) && pose !== this._playingPose) {
-        this.mixer.stopAllAction();
-        this.prevAction = this.action = null;
+        // Living Mode blends across pose families instead of cutting hard; manual
+        // jumps keep the shorter crossfade and reset stale actions.
+        if (!this.living) {
+          this.mixer.stopAllAction();
+          this.prevAction = this.action = null;
+        }
       }
       this._playingPose = pose;
       if (this.action) this.prevAction = this.action;
@@ -1710,7 +1714,9 @@
       act.setLoop(T.LoopRepeat, Infinity);
       act.enabled = true;
       act.setEffectiveWeight(1);
-      if (this.prevAction && this.prevAction !== act) { act.crossFadeFrom(this.prevAction, this.living ? 0.55 : 0.28, false); }
+      if (this.prevAction && this.prevAction !== act) {
+        act.crossFadeFrom(this.prevAction, this.living ? 0.70 : 0.32, false);
+      }
       act.play();
       this.action = act; this.currentClip = name;
     }
@@ -2768,10 +2774,10 @@
     return out;
   };
   // Diagnostic pose renderer for visual QA (used by local tests/contact sheets).
-  // Per-clip arm clearance fixes (v61).  TINISIMS Geste 2 crosses the right arm
-  // tightly over the belly; the retargeted forearm/hand sank into the torso on
-  // all avatars.  Rotate the right upper arm 22 degrees outward around the
-  // character's forward axis (in the upper-arm parent's local frame, so the
+  // Per-clip arm clearance fixes (v61/v62).  TINISIMS Geste 2 crosses both arms
+  // tightly over the belly; the retargeted forearms/hands sank into the torso.
+  // Rotate both upper arms 28 degrees outward around the character's forward
+  // axis (mirrored signs, in each upper-arm parent's local frame, so the
   // correction follows the leaning torso and applies to primary + companion).
   Avatar3DClient.prototype._applyClipArmFixes = function (name, clip) {
     if (!clip || name !== 'tinisims_gesture_02') return clip;
@@ -2793,26 +2799,93 @@
     var up = wpos[si].clone().sub(wpos[pi]).normalize();
     var right = wpos[ri].clone().sub(wpos[li]).normalize();
     var fwd = up.clone().cross(right).normalize();
-    var parentIdx = sk.parentIdx[ri];
-    var parentQ = parentIdx >= 0 ? wq[parentIdx] : new T.Quaternion();
-    var axisLocal = fwd.applyQuaternion(parentQ.clone().invert()).normalize();
-    var qDelta = new T.Quaternion().setFromAxisAngle(axisLocal, -22 * Math.PI / 180);
-    var bname = 'b__R_UpperArm__';
+    var bnames = ['b__R_UpperArm__', 'b__L_UpperArm__'];
+    var angles = [-28 * Math.PI / 180, 28 * Math.PI / 180];
     var tracks = clip.tracks || [], out = null;
-    for (var ti = 0; ti < tracks.length; ti++) {
-      var tr = tracks[ti];
-      if (tr.name !== bname + '.quaternion' || !tr.values) continue;
-      var vals = new Float32Array(tr.values), qOld = new T.Quaternion(), qNew = new T.Quaternion();
-      for (var k = 0; k < vals.length; k += 4) {
-        qOld.set(vals[k], vals[k + 1], vals[k + 2], vals[k + 3]);
-        qNew.copy(qDelta).multiply(qOld).normalize();
-        vals[k] = qNew.x; vals[k + 1] = qNew.y; vals[k + 2] = qNew.z; vals[k + 3] = qNew.w;
+    for (var bi = 0; bi < bnames.length; bi++) {
+      var bname = bnames[bi];
+      var biIdx = sk.nameToIdx[bname];
+      if (biIdx === undefined) continue;
+      var bParent = sk.parentIdx[biIdx];
+      var bParentQ = bParent >= 0 ? wq[bParent] : new T.Quaternion();
+      var bAxis = fwd.clone().applyQuaternion(bParentQ.clone().invert()).normalize();
+      var qDeltaB = new T.Quaternion().setFromAxisAngle(bAxis, angles[bi]);
+      for (var ti = 0; ti < tracks.length; ti++) {
+        var tr = tracks[ti];
+        if (tr.name !== bname + '.quaternion' || !tr.values) continue;
+        var vals = new Float32Array(tr.values), qOld = new T.Quaternion(), qNew = new T.Quaternion();
+        for (var k = 0; k < vals.length; k += 4) {
+          qOld.set(vals[k], vals[k + 1], vals[k + 2], vals[k + 3]);
+          qNew.copy(qDeltaB).multiply(qOld).normalize();
+          vals[k] = qNew.x; vals[k + 1] = qNew.y; vals[k + 2] = qNew.z; vals[k + 3] = qNew.w;
+        }
+        if (!out) out = tracks.slice();
+        out[ti] = new T.QuaternionKeyframeTrack(tr.name, tr.times, vals);
       }
-      if (!out) out = tracks.slice();
-      out[ti] = new T.QuaternionKeyframeTrack(tr.name, tr.times, vals);
     }
     if (!out) return clip;
     return new T.AnimationClip(clip.name, clip.duration, out);
+  };
+  Avatar3DClient.prototype._debugArmTorsoRay = function () {
+    var body = this.bodyMesh, T = root.THREE;
+    if (!body || !body.skeleton || !body.geometry) return null;
+    var geom = body.geometry, pos = geom.attributes.position, si = geom.attributes.skinIndex, sw = geom.attributes.skinWeight;
+    if (!pos || !si || !sw || !body.boneTransform) return null;
+    var bones = body.skeleton.bones || [], v = new T.Vector3();
+    var n = pos.count, world = new Array(n), kind = new Uint8Array(n); // 1 torso, 2 right arm, 3 left arm
+    for (var i = 0; i < n; i++) {
+      var w0 = sw.getX(i), w1 = sw.getY(i), w2 = sw.getZ(i), w3 = sw.getW(i);
+      var j = si.getX(i), bw = w0;
+      if (w1 > bw) { bw = w1; j = si.getY(i); }
+      if (w2 > bw) { bw = w2; j = si.getZ(i); }
+      if (w3 > bw) { bw = w3; j = si.getW(i); }
+      var bn = (bones[j] && bones[j].name) || '';
+      if (/Pelvis|Spine|Neck|Chest/.test(bn) && !/Arm|Hand|Clavicle/.test(bn)) kind[i] = 1;
+      else if (/^b__R_(UpperArm|Forearm|Hand)__$/.test(bn)) kind[i] = 2;
+      else if (/^b__L_(UpperArm|Forearm|Hand)__$/.test(bn)) kind[i] = 3;
+      if (!kind[i]) continue;
+      body.boneTransform(i, v); v.applyMatrix4(body.matrixWorld);
+      world[i] = [v.x, v.y, v.z];
+    }
+    var idx = geom.index ? geom.index.array : null;
+    var triCount = idx ? Math.floor(idx.length / 3) : Math.floor(n / 3);
+    var torso = [], right = [], left = [];
+    for (var t = 0; t < triCount; t++) {
+      var a = idx ? idx[t * 3] : t * 3, b = idx ? idx[t * 3 + 1] : t * 3 + 1, c = idx ? idx[t * 3 + 2] : t * 3 + 2;
+      if (kind[a] === 1 && kind[b] === 1 && kind[c] === 1) torso.push([world[a], world[b], world[c]]);
+    }
+    for (var q = 0; q < n; q++) {
+      if (kind[q] === 2) right.push(world[q]);
+      else if (kind[q] === 3) left.push(world[q]);
+    }
+    function inside(p) {
+      // Ray along +X; count triangle crossings using barycentric coordinates in YZ.
+      var py = p[1], pz = p[2], cnt = 0;
+      for (var ti = 0; ti < torso.length; ti++) {
+        var tr = torso[ti], A = tr[0], B = tr[1], C = tr[2];
+        var minY = Math.min(A[1], B[1], C[1]), maxY = Math.max(A[1], B[1], C[1]);
+        if (py < minY || py > maxY) continue;
+        var minZ = Math.min(A[2], B[2], C[2]), maxZ = Math.max(A[2], B[2], C[2]);
+        if (pz < minZ || pz > maxZ) continue;
+        var d = (B[2] - C[2]) * (A[1] - C[1]) + (C[1] - B[1]) * (A[2] - C[2]);
+        if (Math.abs(d) < 1e-12) continue;
+        var u = ((B[2] - C[2]) * (py - C[1]) + (C[1] - B[1]) * (pz - C[2])) / d;
+        if (u < 0 || u > 1) continue;
+        var w = ((C[2] - A[2]) * (py - C[1]) + (A[1] - C[1]) * (pz - C[2])) / d;
+        if (w < 0 || u + w > 1) continue;
+        var x = u * A[0] + w * B[0] + (1 - u - w) * C[0];
+        if (x > p[0]) cnt++;
+      }
+      return (cnt % 2) === 1;
+    }
+    function countInside(list) {
+      var ins = 0, worst = null;
+      for (var k = 0; k < list.length; k++) {
+        if (inside(list[k])) { ins++; if (!worst) worst = list[k].map(function (x) { return Math.round(x * 1000) / 1000; }); }
+      }
+      return { armVerts: list.length, inside: ins, worst: worst };
+    }
+    return { torsoTris: torso.length, right: countInside(right), left: countInside(left) };
   };
   Avatar3DClient.prototype._debugArmTorso = function () {
     var body = this.bodyMesh, T = root.THREE;
@@ -2919,6 +2992,7 @@
     this._debugYawOverride = null;
     if (opts.armFix) this._debugApplyArmFix(opts.armFix);
     var armTorso = this._debugArmTorso ? this._debugArmTorso() : null;
+    var armTorsoRay = (opts.armRay && this._debugArmTorsoRay) ? this._debugArmTorsoRay() : null;
     if (opts.deltaY || opts.deltaZ || opts.deltaX) {
       this.root.position.y += Number(opts.deltaY) || 0;
       this.root.position.z += Number(opts.deltaZ) || 0;
@@ -2936,6 +3010,7 @@
       metrics: this.getPoseMetrics ? this.getPoseMetrics() : null,
       analysis: this._debugBodyAnalysis ? this._debugBodyAnalysis() : null,
       armTorso: armTorso,
+      armTorsoRay: armTorsoRay,
       ground: this._lastGroundDebug || null };
   };
   Avatar3DClient.prototype._autoStep = function (clock, phase) {

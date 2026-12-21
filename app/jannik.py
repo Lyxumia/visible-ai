@@ -303,9 +303,13 @@ def _catalog() -> dict:
             entry["effect"] = effect
         entries.append(entry)
     expected = set(MOVEMENTS) | set(PRIVATE_MOVEMENTS)
-    if seen != expected:
-        missing = sorted(expected - seen)
-        raise ValueError(f"Animationskatalog unvollständig: {missing[:5]} ({len(missing)} fehlen)")
+    # Sanierung v62: the active catalog is a reviewed subset; archived clips stay
+    # available in activities_archive_v62.json and are not offered or selectable.
+    if not seen:
+        raise ValueError("Animationskatalog ist leer")
+    if not seen <= expected:
+        unknown = sorted(seen - expected)
+        raise ValueError(f"Unbekannte Aktivitäts-IDs im Katalog: {unknown[:5]}")
     owners = {}
     for entry in entries:
         for phrase in [entry["default_command"], *entry["default_alternatives"]]:

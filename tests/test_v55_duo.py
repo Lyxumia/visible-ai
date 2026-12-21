@@ -48,7 +48,7 @@ class PairCatalogTests(unittest.TestCase):
                 self.assertNotIn("nude", p["outfits"])
         for kind in ("dialog", "couple", "dance", "parallel", "fitness", "bed", "private"):
             self.assertIn(kind, kinds)
-        for placement in ("sofa_pair", "bed_pair", "dance_pair", "parallel", "floor_pair", "standing_pair"):
+        for placement in ("sofa_pair", "bed_pair", "dance_pair", "parallel", "standing_pair", "face_pair", "fitness_pair"):
             self.assertIn(placement, self.cat["placements"])
         self.assertEqual(self.cat["activity_index"], {k: v for k, v in self.cat["activity_index"].items() if v})
 

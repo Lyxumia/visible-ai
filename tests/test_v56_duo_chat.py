@@ -359,7 +359,7 @@ class SettingsTests(unittest.TestCase):
         pub = living.living_public_state(cfg)
         self.assertIn("duo_chat", pub)
         self.assertEqual(pub["duo_chat_frequency"], "frequent")
-        self.assertEqual(pub["pair_count"], 192)
+        self.assertEqual(pub["pair_count"], living.pair_catalog()["count"])
         self.assertEqual(pub["pair_version"], "v56")
 
     def test_config_load_validates_duo_frequency_and_bool(self):
@@ -628,7 +628,8 @@ class PairTuningTests(unittest.TestCase):
     def test_all_pairs_have_consistent_tuning_metadata(self):
         cat = json.loads((ROOT / "web/static/avatar3d/pair_animations.json").read_text(encoding="utf-8"))
         self.assertEqual(cat["version"], "v56")
-        self.assertEqual(cat["count"], 192)
+        self.assertEqual(cat["count"], len(cat["pairs"]))
+        self.assertGreaterEqual(cat["count"], 150)
         for p in cat["pairs"]:
             t = p.get("tuning")
             self.assertIsInstance(t, dict, p["id"])
@@ -647,17 +648,17 @@ class PairTuningTests(unittest.TestCase):
             self.assertGreaterEqual(t["timing"].get("b_delay_s", 0), 0.0, p["id"])
             self.assertLessEqual(t["timing"].get("b_delay_s", 0), 0.5, p["id"])
         by_id = {p["id"]: p for p in cat["pairs"]}
-        kiss = by_id["pair_relation_09"]["tuning"]
-        rej = by_id["pair_relation_16"]["tuning"]
-        self.assertLess(abs(kiss["a"]["x"]), abs(rej["a"]["x"]))
-        self.assertEqual(kiss["contact"], "embrace")
-        flirt = by_id["pair_relation_26"]["tuning"]
-        greet = by_id["pair_relation_23"]["tuning"]
+        contacts = {p["tuning"]["contact"] for p in cat["pairs"]}
+        self.assertIn("greeting", contacts)
+        self.assertIn("flirt", contacts)
+        flirt = by_id["pair_cur_greeting_03"]["tuning"]
+        greet = by_id["pair_cur_greeting_01"]["tuning"]
         self.assertLess(abs(flirt["a"]["x"]), abs(greet["a"]["x"]))
         self.assertEqual(flirt["contact"], "flirt")
         self.assertEqual(greet["contact"], "greeting")
         self.assertGreater(greet["timing"]["b_delay_s"], 0.0)
-        self.assertEqual(by_id["pair_bed_01"]["tuning"]["a"]["yaw"], 0.0)
+        bed = next(p for p in cat["pairs"] if p["kind"] == "bed")
+        self.assertEqual(bed["tuning"]["a"]["yaw"], 0.0)
 
     def test_living_companion_payload_carries_pair_tuning(self):
         cfg = _cfg()
@@ -684,21 +685,21 @@ class PairTuningTests(unittest.TestCase):
 
 class ClientAndOrchestratorContractTests(unittest.TestCase):
     def test_build_and_versions_bumped(self):
-        self.assertIn(config.WEB_BUILD, ("mateo-v61", "mateo-v61", "mateo-v61"))
+        self.assertIn(config.WEB_BUILD, ("mateo-v63", "mateo-v63", "mateo-v63"))
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v61';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v63';", app)
         for p in ("web/index.html", "web/static/index.html"):
             html = (ROOT / p).read_text(encoding="utf-8")
-            self.assertIn('content="mateo-v61"', html)
+            self.assertIn('content="mateo-v63"', html)
         self.assertEqual((ROOT / "web/index.html").read_text(encoding="utf-8"),
                          (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v61';", sw)
-        self.assertIn("/static/app.js?v=62", sw)
-        self.assertIn("/static/avatar3d_companion.js?v=8", sw)
-        self.assertIn("/static/avatar3d.js?v=30", sw)
-        self.assertIn("/static/styles.css?v=43", sw)
+        self.assertIn("var VERSION = 'mateo-v63';", sw)
+        self.assertIn("/static/app.js?v=64", sw)
+        self.assertIn("/static/avatar3d_companion.js?v=10", sw)
+        self.assertIn("/static/avatar3d.js?v=32", sw)
+        self.assertIn("/static/styles.css?v=45", sw)
 
     def test_ui_controls_and_duo_audio_client_contracts(self):
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")

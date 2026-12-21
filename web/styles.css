@@ -1309,3 +1309,172 @@ p { margin: 0; }
 .living-social-line.is-activity { background: rgba(160,230,170,.08); }
 .living-social-line.is-greeting { background: rgba(255,210,140,.09); }
 .living-social-line strong { color: var(--accent, #ffcf9e); font-weight: 600; }
+
+/* ============================================================================
+ * SANIERUNG v62 – ruhigere, iPhone-freundliche Oberfläche
+ * Avatar im Zentrum, eine aufgeräumte Dock-Leiste, technische Optionen unter
+ * „Erweitert“, kompakte Aktivitäten ohne Befehls-/Editor-Rauschen.
+ * ========================================================================== */
+:root {
+  --dock-h: 74px;
+  --dock-bottom: calc(var(--sab) + 10px);
+  --sheet-max: min(84dvh, 760px);
+}
+.bottom-stack { bottom: calc(var(--sab) + 100px); }
+.controls {
+  gap: 4px; padding: 7px 10px; border-radius: 34px;
+  max-width: calc(100% - 16px);
+  background: linear-gradient(180deg, rgba(42, 33, 27, .80), rgba(18, 14, 12, .92));
+  border: 1px solid rgba(255, 226, 196, .16);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 240, 220, .09);
+}
+.controls > * { margin: 0; }
+.ctl {
+  width: 50px; height: 50px; border-radius: 17px;
+  background: rgba(255, 236, 214, .055);
+}
+.ctl .ic { width: 22px; height: 22px; }
+.mic-btn { width: 66px; height: 66px; margin: 0 2px; }
+.mic-btn .ic-mic { width: 28px; height: 28px; }
+.control-fabs {
+  position: static; top: auto; left: auto; z-index: auto;
+  display: flex; align-items: center; gap: 4px; max-width: none;
+  padding: 0; pointer-events: auto;
+}
+.control-fab {
+  min-height: 46px; padding: 0 12px; gap: 6px; border-radius: 16px;
+  background: rgba(255, 236, 214, .055); border: 1px solid transparent;
+  box-shadow: none; font-size: 12px; font-weight: 650;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.control-fab .ic { width: 19px; height: 19px; }
+.control-fab-private { padding: 0 11px; }
+.control-fab-private[aria-pressed="true"] {
+  background: linear-gradient(135deg, #f6d3a3, #d98b4a); color: #23150a;
+  border-color: rgba(255, 236, 210, .72); box-shadow: 0 6px 18px rgba(0, 0, 0, .32);
+}
+.control-fab-private[aria-pressed="true"] .ic { color: #23150a; }
+.control-fab:active, .ctl:active { -webkit-transform: scale(.94); transform: scale(.94); }
+
+/* Kompakte Steuerung: mehr Höhe für Aktivitäten, klare Karten */
+.sheet.control-sheet {
+  width: min(100%, 520px);
+  max-height: var(--sheet-max);
+  border-radius: 28px 28px 0 0;
+}
+.sheet { max-height: min(90dvh, 880px); }
+.control-tabs {
+  gap: 5px; padding: 4px 14px 9px; border-bottom: 1px solid var(--line);
+}
+.control-tab {
+  min-height: 42px; border-radius: 13px; font-size: 12px;
+}
+.living-bar {
+  margin: 0 12px 10px; padding: 12px 12px 11px;
+  border-radius: 20px; border: 1px solid var(--line);
+  background: linear-gradient(165deg, rgba(60, 44, 32, .62), rgba(20, 15, 12, .55));
+}
+.living-bar-head { margin-bottom: 8px; }
+.living-label { font-size: 11.5px; letter-spacing: .1em; }
+.living-status { font-size: 12px; color: var(--ink-2); max-width: 66%; }
+.living-seg { padding: 4px; border-radius: 15px; background: rgba(8, 6, 5, .55); }
+.living-seg button { min-height: 40px; font-size: 12.5px; border-radius: 12px; }
+.control-body { padding: 12px 14px calc(var(--sab) + 22px); }
+.control-panel { gap: 10px; }
+.control-sheet .pick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.control-sheet .outfit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.control-sheet .pick-card {
+  min-height: 56px; padding: 10px 8px; border-radius: 15px;
+  background: rgba(255, 236, 214, .055);
+}
+.control-sheet .pick-card .pc-title { font-size: 12.5px; }
+.control-sheet .chip-btn { min-height: 36px; padding: 0 12px; font-size: 11.5px; border-radius: 12px; }
+
+/* Aktivitäten: Titel + Dauer, Sprachbefehle/Editor nur auf Wunsch */
+.activity-list { gap: 8px; }
+.activity-group { gap: 6px; }
+.activity-group-title { padding: 6px 2px 3px; font-size: 10.5px; letter-spacing: .8px; }
+.activity-item {
+  padding: 2px 6px 2px 4px; border-radius: 14px; background: rgba(255, 236, 214, .04);
+}
+.activity-main { min-height: 48px; padding: 6px 8px; gap: 2px; }
+.activity-title { font-size: 13.5px; font-weight: 640; }
+.activity-meta { font-size: 10.5px; color: var(--ink-4); }
+.activity-edit {
+  min-height: 38px; min-width: 40px; padding: 0 8px; border-radius: 11px;
+  font-size: 10px; color: var(--ink-3); background: transparent; border-color: transparent;
+}
+.activity-edit:active { background: rgba(255, 236, 214, .09); }
+.activity-item:not(.is-editing) .activity-command { display: none; }
+
+/* Einstellungen: „Erweitert“ als aufklappbarer Bereich */
+.sheet-details {
+  margin: 10px 0 4px; padding: 0; border-radius: 20px;
+  border: 1px solid var(--line); background: rgba(9, 7, 6, .28);
+  overflow: hidden;
+}
+.sheet-details > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  min-height: 56px; padding: 12px 16px; color: var(--ink-2);
+  font-size: 13.5px; font-weight: 640; letter-spacing: .1px;
+}
+.sheet-details > summary::-webkit-details-marker { display: none; }
+.sheet-details > summary::after {
+  content: '›'; margin-left: 12px; font-size: 22px; line-height: 1; color: var(--amber-2);
+  -webkit-transition: -webkit-transform .2s var(--ease); transition: transform .2s var(--ease);
+}
+.sheet-details[open] > summary { color: var(--amber-3); border-bottom: 1px solid var(--line); }
+.sheet-details[open] > summary::after { -webkit-transform: rotate(90deg); transform: rotate(90deg); }
+.sheet-details > .sheet-section { padding-left: 14px; padding-right: 14px; }
+.sheet-details > .sheet-section:first-of-type { border-top: none; }
+.sheet-details .row { min-height: 54px; }
+.sheet-details .persona-form input, .sheet-details .persona-form select { min-height: 44px; font-size: 16px; }
+
+/* Weniger visuelles Rauschen im Alltag */
+.chip-emotion { display: none; }
+.stage-shade {
+  background:
+    radial-gradient(120% 78% at 50% 32%, rgba(15, 13, 12, 0) 52%, rgba(15, 13, 12, .20) 84%, rgba(15, 13, 12, .50) 100%),
+    linear-gradient(to bottom, rgba(15, 13, 12, .42) 0%, rgba(15, 13, 12, 0) 12%, rgba(15, 13, 12, 0) 70%, rgba(15, 13, 12, .34) 89%, rgba(15, 13, 12, .62) 100%);
+}
+
+/* Querformat: Dock bleibt als schmale Schiene rechts, Schnellschalter untereinander */
+@media (orientation: landscape) {
+  .controls { gap: 4px; padding: calc(var(--sat) + 8px) calc(var(--sar) + 7px) calc(var(--sab) + 8px) 7px; }
+  .control-fabs { flex-direction: column; gap: 4px; }
+  .control-fab { width: 52px; min-height: 46px; padding: 0; justify-content: center; }
+  .control-fab span { display: none; }
+  .control-fab .ic { width: 20px; height: 20px; }
+  .mic-btn { width: 58px; height: 58px; margin: 6px 0; }
+  .ctl { width: 48px; height: 48px; }
+  .sheet.control-sheet { max-height: min(86dvh, 560px); }
+  .bottom-stack { bottom: calc(var(--sab) + 10px); }
+}
+@media (orientation: portrait) and (max-width: 380px) {
+  .ctl { width: 46px; height: 46px; }
+  .mic-btn { width: 60px; height: 60px; }
+  .control-fab { padding: 0 9px; font-size: 11px; }
+  .control-fab .ic { width: 17px; height: 17px; }
+}
+
+/* v62 Feinschliff nach Sichtprüfung: schlanke Topbar, scrollbare Kategorien, ruhige Aktivitäten */
+@media (max-width: 560px) {
+  .topbar { gap: 6px; }
+  .brand-name { font-size: 22px; }
+  .top-chips .chip-mode { display: none; }
+  .status-pill { max-width: 46vw; }
+  .top-chips { margin-left: 0; }
+}
+#activityCategories {
+  flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain; padding: 2px 2px 6px; margin: 0 -2px;
+  scrollbar-width: none;
+}
+#activityCategories::-webkit-scrollbar { display: none; }
+#activityCategories .chip-btn { flex: 0 0 auto; white-space: nowrap; }
+.activity-edit {
+  width: 34px; min-width: 34px; padding: 0; font-size: 17px; line-height: 1;
+  color: var(--ink-4); background: transparent; border-color: transparent;
+}
+.living-details { margin: 4px 0 2px; }
+.living-details > summary { min-height: 48px; font-size: 12.5px; }

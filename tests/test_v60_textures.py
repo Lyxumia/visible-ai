@@ -23,14 +23,14 @@ EXPECTED_NUDE_ATLAS_PIXEL_SHA256 = {
     "matthias_schweighoefer": "d7653e02da17207514150361f118ebdb362c8dcd12d7e76a8561f444ecf8e819",
     "johnny_schwarz": "04e3981db8c1be0972f935d4030da8a5c7171d9361227aaba03a4b58e8cefeac",
     "ian_francis": "e7b46be98b4583f0371a2c3405301fd70e165d06df13505f8b7be60d8f02f4be",
-    "jannik_schumann": "88b3d86c2f15234c7cda71f0fd1244b6cb824687b34efc08eacb49ec5f47eecc",
+    "jannik_schumann": "523e3433d2e231011ab429bc3bf6790a6f94ec27558b3f6aced662e4094537ce",
     "colten_derozen": "1a6ed6d1becead8b52c725d4fd1848c78c2b09b6ecc50a96b48c08c8fee7a364",
     "mark_phillips": "dba7f099453e33a3c32461b42b649925cfe216170c5cb46952d75dc7ba5db378",
-    "anton_drieger": "86c91eef695532eec5ed8b1c8be44812ad3f48a715b2032dafdbb8f0cc6ccb04",
+    "anton_drieger": "6bdc000e84c912f233f65200d40a4f4456005fc245fc3576f31743d04fe8703d",
 }
 EXPECTED_BASIS_ATLAS_PIXEL_SHA256 = {
     "mateo_busch": "a6203136819fc24481f2670c431dbbe4d95b52514a7e09cab8ba6451e7b49563",
-    "matthias_schweighoefer": "45474ddfc268ed598b9a2d26743a43999157d457bff1108e60541d807737ca0b",
+    "matthias_schweighoefer": "d7653e02da17207514150361f118ebdb362c8dcd12d7e76a8561f444ecf8e819",
     "johnny_schwarz": "ddf2359b41848e0e5dee7d2f090bcc099a00f47e640fba4aa083e03e06e8a272",
     "ian_francis": "cfc7039a0605e41af20aa99e321260412df9573172efa497e93c54aaedd57edf",
     "jannik_schumann": "afc5ad7dc727459f06c60f23e96d425086436d97c3451c0e258759a0ff10554e",
@@ -50,18 +50,22 @@ EXPECTED_PUBIC_REGION_SHA256 = {
 }
 EXPECTED_MATTHIAS_PENIS_SHA256 = "0ad0a4d859fefad8b841a9be71a5fb5bfa651c0fd39da5572668f39f0cba0a25"
 EXPECTED_LEGHAIR_VERTS = {
-    ("jannik_schumann", "basis"): 65556,
+    ("jannik_schumann", "basis"): 64380,
     ("jannik_schumann", "nude"): 66180,
-    ("matthias_schweighoefer", "basis"): 66108,
-    ("matthias_schweighoefer", "nude"): 65004,
-    ("johnny_schwarz", "basis"): 54324,
-    ("johnny_schwarz", "nude"): 54396,
+    ("matthias_schweighoefer", "basis"): 64500,
+    ("matthias_schweighoefer", "nude"): 64680,
+    ("johnny_schwarz", "basis"): 53976,
+    ("johnny_schwarz", "nude"): 54036,
     ("ian_francis", "basis"): 23340,
-    ("ian_francis", "nude"): 23388,
-    ("colten_derozen", "basis"): 62184,
-    ("colten_derozen", "nude"): 58176,
-    ("mateo_busch", "basis"): 58200,
-    ("mateo_busch", "nude"): 55596,
+    ("ian_francis", "nude"): 23376,
+    ("ian_francis", "alltag"): 22956,
+    ("colten_derozen", "basis"): 60816,
+    ("colten_derozen", "nude"): 58128,
+    ("mateo_busch", "basis"): 56916,
+    ("mateo_busch", "nude"): 55548,
+    ("mark_phillips", "basis"): 57108,
+    ("anton_drieger", "basis"): 51480,
+    ("anton_drieger", "nude"): 51444,
 }
 
 
@@ -213,7 +217,7 @@ class TextureV60Tests(unittest.TestCase):
 
     def test_jannik_hand_and_foot_dorsal_hair(self):
         expected = {
-            ("nude", "hand"): "5606f417364f02eac9e9b03a215b6478dcbde2f5df376d3570c9768dc08a33fc",
+            ("nude", "hand"): "b0a47c91912969c956ff0787246f163deb3bd058b0243bb06dcd79e9a6f234b8",
             ("nude", "foot"): "61e1d835b3c6354cfe83f1f4616f0c8f06cfe321b28cadb29387f07ddf0542c5",
             ("alltag", "hand"): "6856223f2a8db1b2a9a0d98023778ad083207acf40f48469933789ff70ae0b1e",
             ("sport", "hand"): "42b3f14781bcb019319d1a9bd44c8d7b690d10d41467f4872d790ef1fc1aadfb",
@@ -241,8 +245,9 @@ class TextureV60Tests(unittest.TestCase):
 
     def test_tinisims_gesture_02_right_arm_clearance_fix(self):
         js = (ROOT / "web/static/avatar3d.js").read_text(encoding="utf-8")
-        for token in ("_applyClipArmFixes", "tinisims_gesture_02", "-22 * Math.PI / 180",
-                      "b__R_UpperArm__", "_debugArmTorso"):
+        for token in ("_applyClipArmFixes", "tinisims_gesture_02", "-28 * Math.PI / 180",
+                      "28 * Math.PI / 180", "b__R_UpperArm__", "b__L_UpperArm__",
+                      "_debugArmTorso", "_debugArmTorsoRay"):
             self.assertIn(token, js)
         self.assertIn("cached = this._applyClipArmFixes(name, cached);", js)
         raw = (ROOT / "web/static/avatar3d/animations_extra.glb").read_bytes()
@@ -258,17 +263,17 @@ class TextureV60Tests(unittest.TestCase):
 
     def test_build_versions_v60(self):
         from app import config
-        self.assertEqual(config.WEB_BUILD, "mateo-v61")
+        self.assertEqual(config.WEB_BUILD, "mateo-v63")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v61';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v63';", app)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v61"', html)
+        self.assertIn('content="mateo-v63"', html)
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v61';", sw)
-        for tok in ("/static/app.js?v=62", "/static/avatar3d.js?v=30",
-                    "/static/avatar3d_companion.js?v=8", "/static/styles.css?v=43"):
+        self.assertIn("var VERSION = 'mateo-v63';", sw)
+        for tok in ("/static/app.js?v=64", "/static/avatar3d.js?v=32",
+                    "/static/avatar3d_companion.js?v=10", "/static/styles.css?v=45"):
             self.assertIn(tok, html)
             self.assertIn(tok, sw)
 

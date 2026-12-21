@@ -12,11 +12,11 @@ class UiControlContractTests(unittest.TestCase):
     def test_all_chooseable_activities_have_unique_clip_and_room_link(self):
         catalog = json.loads((ROOT / "web/static/avatar3d/activities.json").read_text(encoding="utf-8"))
         cats = [c["id"] for c in catalog["categories"]]
-        self.assertEqual(len(cats), 15)
-        for cat in ("gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag", "fantasie"):
+        self.assertEqual(len(cats), 14)
+        for cat in ("gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag"):
             self.assertIn(cat, cats)
         public = [a for a in catalog["activities"] if not a["private"]]
-        self.assertEqual(len(public), 481)
+        self.assertEqual(len(public), 91)
         scenes = {"studio", "living", "sofa", "bedroom", "fitness", "bathroom"}
         for a in public:
             self.assertIn(a.get("scene"), scenes, a["id"])
@@ -27,16 +27,26 @@ class UiControlContractTests(unittest.TestCase):
             if a["category"] == "fitness":
                 self.assertEqual(a.get("scene"), "fitness", a["id"])
                 self.assertEqual(a.get("effect"), "workout", a["id"])
-        # thematic separation of the newly imported packs
+        # Sanierung v62: active offering is a reviewed 105-clip subset; the full v53
+        # catalogue (481 public) is archived, not deleted.
+        archive = json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))
+        self.assertEqual(len([a for a in archive["activities"] if not a["private"]]), 481)
+        manifest = json.loads((ROOT / "web/static/avatar3d/curated_manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["active_public"], 91)
+        self.assertEqual(manifest["archived_public"], 390)
         byid = {a["id"]: a for a in catalog["activities"]}
         self.assertEqual(byid["ls_conversation_sit_01"]["category"], "gespraech")
-        self.assertEqual(byid["ls_confessing_01"]["category"], "beziehung")
-        self.assertEqual(byid["ls_phone2_01"]["category"], "telefon")
+        self.assertEqual(byid["ls_confessing_14"]["category"], "beziehung")
+        self.assertEqual(byid["ls_phone_talk1_02"]["category"], "telefon")
         self.assertEqual(byid["ls_emotions_01"]["category"], "emotionen")
-        self.assertEqual(byid["utopya_walktalk_10"]["category"], "unterwegs")
+        self.assertEqual(byid["utopya_walktalk_01"]["category"], "unterwegs")
         self.assertEqual(byid["ls_waking_up_01"]["category"], "alltag")
         self.assertEqual(byid["ls_waking_up_01"]["scene"], "bedroom")
         self.assertEqual(byid["reclined"]["scene"], "bedroom")
+        archived = set(manifest["archived_public_ids"])
+        self.assertEqual(len(archived), 390)
+        self.assertTrue(archived.isdisjoint({a["id"] for a in catalog["activities"] if not a["private"]}))
+        self.assertIn("a2_actionsprung_01", archived)
 
     def test_app_uses_single_central_activity_control_and_no_silent_fallback(self):
         app = (ROOT / "web/static/app.js").read_text(encoding="utf-8")
@@ -173,7 +183,12 @@ class SceneAndAtlasGeneralizationTests(unittest.TestCase):
         for aid in self.AVATARS:
             basis = self._base_color_bytes(ROOT / f"assets/avatar3d/{aid}_basis.glb")
             nude = self._base_color_bytes(ROOT / f"assets/avatar3d/{aid}_nude.glb")
-            self.assertNotEqual(basis, nude, aid)
+            if aid == "matthias_schweighoefer":
+                # v62: Matthias' original base atlas carries painted black shorts; his
+                # Basis body uses the cleaned Nude body atlas (penis material stays separate).
+                self.assertEqual(basis, nude, aid)
+            else:
+                self.assertNotEqual(basis, nude, aid)
             # Basis must keep the base body's own first-version atlas; the Nude atlas
             # has a different penile UV layout and deformed the Basis penis in v51-v60.
             bdoc, _ = self._glb(ROOT / f"assets/avatar3d/{aid}_basis.glb")
@@ -186,7 +201,8 @@ class SceneAndAtlasGeneralizationTests(unittest.TestCase):
                         continue
                     return doc["images"][doc["textures"][tex["index"]]["source"]].get("name", "")
                 return ""
-            self.assertNotIn("nude", diffuse_name(bdoc).lower(), aid)
+            if aid != "matthias_schweighoefer":
+                self.assertNotIn("nude", diffuse_name(bdoc).lower(), aid)
             self.assertIn("nude", diffuse_name(ndoc).lower(), aid)
         exporter = (ROOT / "Avatare/Skripte/export_avatar3d_glb.py").read_text(encoding="utf-8")
         self.assertIn("keep the base body's own base atlas", exporter)

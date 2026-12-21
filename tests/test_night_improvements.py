@@ -51,12 +51,15 @@ class NightImprovementTests(unittest.TestCase):
         self.assertEqual(len(manifest["diagnostics"]["rejected_clips"]), 11)
         self.assertEqual(manifest["diagnostics"]["static_skipped_count"], 14)
         self.assertEqual(manifest["diagnostics"]["unmapped_compatible_clips"], [])
-        catalog = json.loads((ROOT / "web/static/avatar3d/activities.json").read_text(encoding="utf-8"))
+        archive = json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))
         by_clip = {}
-        for a in catalog["activities"]:
+        for a in archive["activities"]:
             by_clip.setdefault(a.get("clip", a["id"]), []).append(a["id"])
         for clip in manifest["clips"]:
             self.assertEqual(len(by_clip[clip["name"]]), 1, clip["name"])
+        active = json.loads((ROOT / "web/static/avatar3d/activities.json").read_text(encoding="utf-8"))
+        active_ids = {a["id"] for a in active["activities"]}
+        self.assertTrue(active_ids <= {a["id"] for a in archive["activities"]})
         source = (ROOT / "Avatare/Skripte/avatar_animation_library.py").read_text(encoding="utf-8")
         for token in ("dedupe_normalized_full_channel_hash", "skip_static_ticks_le_2", "_clip_hash", "full-bone"):
             pass

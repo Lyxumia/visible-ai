@@ -8,20 +8,20 @@
  */
 'use strict';
 
-var VERSION = 'mateo-v61';
+var VERSION = 'mateo-v63';
 var CACHE_STATIC = 'mateo-static-' + VERSION;
 var CACHE_PAGES = 'mateo-pages-' + VERSION;
 
 var CORE = [
-  '/static/app.js?v=62',
+  '/static/app.js?v=64',
   '/static/jannik.js?v=12',
   '/static/vendor/three.min.js',
   '/static/vendor/GLTFLoader.js',
-  '/static/avatar3d.js?v=30',
-  '/static/avatar3d_companion.js?v=8',
+  '/static/avatar3d.js?v=32',
+  '/static/avatar3d_companion.js?v=10',
   '/static/avatar3d/pair_animations.json',
   '/static/rig.js?v=24',
-  '/static/styles.css?v=43',
+  '/static/styles.css?v=45',
   '/manifest.webmanifest',
   '/static/rig/atlas.json',
   '/static/avatar/mateo.jpg',
@@ -80,12 +80,11 @@ self.addEventListener('activate', function (event) {
         if (!hadOld) return null;
         // Upgrade von einer alten Shell (z. B. v21/v28/v35): offene PWAs/Fenster automatisch neu laden.
         return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clients) {
+          // Sanierung v62: never force-navigate an open tab from the service worker
+          // (that interrupted running animations/turns). Clients switch once, calmly,
+          // when their build differs and no turn is active.
           return Promise.all(clients.map(function (client) {
             try { client.postMessage({ type: 'sw-activated', version: VERSION }); } catch (e) {}
-            try {
-              var nav = client.navigate(client.url);
-              if (nav && nav.catch) nav.catch(function () {});
-            } catch (e) {}
             return null;
           }));
         });

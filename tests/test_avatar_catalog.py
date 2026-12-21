@@ -57,24 +57,31 @@ class ActivityCatalogTests(unittest.TestCase):
             expected.extend(names)
         self.assertEqual(len(expected), len(set(expected)), "clip duplicates across packages")
         self.assertEqual(len(expected), 522)
-        # Every active clip is reachable through the catalog. The raw legacy `crossleg`
-        # clip stays retired in favour of rascgal_sit_10; every imported library clip
-        # has exactly one unique, meaningful activity mapping.
+        # Sanierung v62: the full v53 catalogue is archived; the active catalogue is a
+        # reviewed subset (105 public + 41 private) whose clips all exist in the packs.
+        archive = json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(archive["activities"]), 522)
         used = {}
-        for item in self.catalog["activities"]:
+        for item in archive["activities"]:
             clip = item.get("clip", item["id"])
             self.assertIn(clip, expected, item["id"])
             used.setdefault(clip, []).append(item["id"])
-        self.assertEqual(sorted(used), sorted(set(expected) - {"crossleg"}), "catalog must cover every active clip")
+        self.assertEqual(sorted(used), sorted(set(expected) - {"crossleg"}), "archive must cover every clip")
         self.assertEqual(len(self.ids), len(set(self.ids)))
-        self.assertEqual(len(self.ids), 522)
-        self.assertEqual(len(used), 521)
-        self.assertEqual(sorted(used["rascgal_sit_10"]), ["crossleg", "rascgal_sit_10"])
+        self.assertEqual(len(self.ids), 132)
+        self.assertEqual(len([a for a in self.catalog["activities"] if not a["private"]]), 91)
+        active_used = {}
+        for item in self.catalog["activities"]:
+            clip = item.get("clip", item["id"])
+            self.assertIn(clip, expected, item["id"])
+            active_used.setdefault(clip, []).append(item["id"])
+        self.assertEqual(sorted(active_used["rascgal_sit_10"]), ["crossleg"])
         library_names = set(glb_animation_names(ROOT / "web/static/avatar3d/animations_library.glb"))
         self.assertEqual(len(library_names), 394)
         for name in library_names:
             self.assertEqual(len(used[name]), 1, f"library clip {name} must map to exactly one activity: {used.get(name)}")
-        by_id = {a["id"]: a for a in self.catalog["activities"]}
+        by_id = {a["id"]: a for a in archive["activities"]}
+        active_by_id = {a["id"]: a for a in self.catalog["activities"]}
         self.assertEqual(by_id["bad_shower"]["clip"], "ds_getready_shower")
         self.assertEqual(by_id["bad_hair"]["clip"], "ls_date_brushing_hair")
         self.assertEqual(by_id["bad_bath"]["clip"], "ls_date_bathtub_talk")
@@ -85,19 +92,19 @@ class ActivityCatalogTests(unittest.TestCase):
         self.assertEqual(by_id["bad_stubble_check_02"]["clip"], "ds_getready_need_shave_02")
         self.assertEqual(by_id["bad_shaving"]["clip"], "ls_date_shaving")
         self.assertEqual(by_id["bad_leg_waxing"]["clip"], "ls_date_leg_waxing")
-        self.assertEqual(by_id["bad_mirror"]["clip"] if "bad_mirror" in by_id else by_id["ls_date_mirror"]["clip"], "ls_date_mirror")
+        self.assertEqual(by_id["ls_date_mirror"]["clip"], "ls_date_mirror")
         self.assertEqual(by_id["fitness_dumbbell"]["clip"], "rascgal_workout_03")
         self.assertEqual(by_id["fitness_curl_sitting"]["clip"], "rascgal_workout_01")
         self.assertEqual(by_id["fitness_curl_talking"]["clip"], "rascgal_workout_02")
         self.assertEqual(by_id["fitness_deadlift"]["clip"], "eliza_deadlift")
         self.assertEqual(by_id["fitness_squats"]["clip"], "eliza_squats")
         for retired in ("bad_soap", "bad_rinse", "fitness_kettlebell", "fitness_circuit"):
-            self.assertNotIn(retired, by_id)
+            self.assertNotIn(retired, active_by_id)
 
     def test_every_activity_has_category_and_unique_activation_words(self):
         categories = {c["id"] for c in self.catalog["categories"]}
-        self.assertEqual(len(categories), 15)
-        for _cat in ("bad", "gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag", "fantasie"):
+        self.assertEqual(len(categories), 14)
+        for _cat in ("bad", "gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag"):
             self.assertIn(_cat, categories)
         self.assertEqual(next(c for c in self.catalog["categories"] if c["id"] == "bad")["name"], "Bad & Pflege")
         self.assertEqual(next(c for c in self.catalog["categories"] if c["id"] == "gespraech")["name"], "Gespräch & Kommunikation")
@@ -137,7 +144,7 @@ class ActivityCatalogTests(unittest.TestCase):
         for av in ids:
             for slug in ("alltag", "sport", "nude", "basis"):
                 self.assertTrue((ROOT / f"assets/avatar3d/{av}_{slug}.glb").is_file(), (av, slug))
-        self.assertEqual(len(cfg["movements"]), 481)
+        self.assertEqual(len(cfg["movements"]), 91)
         self.assertEqual(len(cfg["private_movements"]), 41)
         self.assertEqual(cfg["bathroom_outfit"], "basis")
         self.assertEqual({m["category"] for m in cfg["movements"]} | {"privat"},
@@ -160,29 +167,26 @@ class ActivityCatalogTests(unittest.TestCase):
         # every original animation keeps its own clip.
         remapped = {k: v["clip"] for k, v in by_id.items() if v.get("clip") and v["clip"] != k}
         expected_remap = {
-            "crossleg": "rascgal_sit_10", "fitness_dumbbell": "rascgal_workout_03",
+            "crossleg": "rascgal_sit_10",
             "bad_shower": "ds_getready_shower", "bad_hair": "ls_date_brushing_hair",
-            "bad_bath": "ls_date_bathtub_talk", "bad_shave": "ds_getready_02",
-            "bad_shave_talk": "ds_getready_03", "bad_care": "ds_getready_01",
-            "bad_stubble_check_01": "ds_getready_need_shave_01",
-            "bad_stubble_check_02": "ds_getready_need_shave_02",
+            "bad_bath": "ls_date_bathtub_talk",
             "bad_choosing_clothes": "ls_date_choosing_clothes",
-            "bad_leg_waxing": "ls_date_leg_waxing",
-            "bad_shaving": "ls_date_shaving",
-            "bad_bathtub_phone": "ls_date_bathtub_text",
-            "bad_bathtub_relax": "ls_date_bathtub_listen",
-            "fitness_curl_sitting": "rascgal_workout_01",
-            "fitness_curl_talking": "rascgal_workout_02",
             "fitness_deadlift": "eliza_deadlift",
             "fitness_squats": "eliza_squats",
         }
+        for archived_id in ("bad_stubble_check_01", "bad_stubble_check_02", "bad_leg_waxing",
+                            "bad_shaving", "bad_bathtub_phone", "bad_bathtub_relax",
+                            "bad_shave", "bad_shave_talk", "bad_care",
+                            "fitness_curl_sitting", "fitness_curl_talking", "fitness_dumbbell"):
+            self.assertNotIn(archived_id, by_id)
         self.assertEqual({k: v for k, v in remapped.items() if k in expected_remap}, expected_remap)
         self.assertEqual(set(remapped) - set(expected_remap), set())
-        self.assertEqual(by_id["rascgal_sit_10"]["name"], "RASCGAL Sitzen 10")
+        archive_by_id = {a["id"]: a for a in json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))["activities"]}
+        self.assertEqual(archive_by_id["rascgal_sit_10"]["name"], "RASCGAL Sitzen 10")
         clean = jannik.effective_activities({})
         clean_by_id = {a["id"]: a for a in clean}
         self.assertEqual(clean_by_id["crossleg"]["clip"], "rascgal_sit_10")
-        self.assertEqual(clean_by_id["rascgal_sit_10"]["clip"], "rascgal_sit_10")
+        self.assertNotIn("rascgal_sit_10", clean_by_id)
         cfg = jannik.gallery_config({})
         move = next(m for m in cfg["movements"] if m["id"] == "crossleg")
         self.assertEqual((move["name"], move["clip"], move["duration"], move["command"]),
@@ -216,17 +220,10 @@ class ActivityCatalogTests(unittest.TestCase):
         effects = {"workout", "run", "hair", "soap", "rinse", "bath", "shave", "care"}
         by_id = {a["id"]: a for a in self.catalog["activities"]}
         expected = {
-            "fitness_dumbbell": ("fitness", "workout"),
-            "fitness_curl_sitting": ("fitness", "workout"),
-            "fitness_curl_talking": ("fitness", "workout"),
             "fitness_deadlift": ("fitness", "workout"),
             "fitness_squats": ("fitness", "workout"),
             "bad_shower": ("bathroom", "run"), "bad_hair": ("bathroom", "hair"),
-            "bad_bath": ("bathroom", "bath"), "bad_bathtub_phone": ("bathroom", "bath"),
-            "bad_bathtub_relax": ("bathroom", "bath"), "bad_shave": ("bathroom", "shave"),
-            "bad_shave_talk": ("bathroom", "shave"), "bad_shaving": ("bathroom", "shave"),
-            "bad_care": ("bathroom", "care"), "bad_stubble_check_01": ("bathroom", "care"),
-            "bad_stubble_check_02": ("bathroom", "care"), "bad_leg_waxing": ("bathroom", "care"),
+            "bad_bath": ("bathroom", "bath"),
             "bad_choosing_clothes": ("bathroom", "care"),
         }
         for cid, (scene, effect) in expected.items():
@@ -254,7 +251,7 @@ class ActivityCatalogTests(unittest.TestCase):
         self.assertEqual({by_id[cid]["scene"] for cid in expected}, scene_ids)
         self.assertTrue({by_id[cid]["effect"] for cid in expected}
                         <= effects | {"workout"})
-        self.assertTrue({"workout", "run", "hair", "bath", "shave", "care"}
+        self.assertTrue({"workout", "run", "hair", "bath", "care"}
                         <= {by_id[cid]["effect"] for cid in expected})
         self.assertEqual({by_id[cid]["scene"] for cid in expected}, {"fitness", "bathroom"})
         # Invalid scene/effect metadata is rejected by catalog validation.
@@ -544,22 +541,22 @@ class ActivityCatalogTests(unittest.TestCase):
         self.assertIn("smooth(0.055, 0.120, z) * (1.0 - smooth(0.760, 0.895, z))", skin)
         self.assertIn("_smooth(0.055, 0.120, z) * (1.0 - _smooth(0.760, 0.895, z))", legs)
         expected_leg = {
-            ("mark_phillips", "basis"): 57144, ("mark_phillips", "alltag"): 53448,
+            ("mark_phillips", "basis"): 57108, ("mark_phillips", "alltag"): 53448,
             ("mark_phillips", "sport"): 51516, ("mark_phillips", "nude"): 58068,
-            ("colten_derozen", "basis"): 62184, ("colten_derozen", "alltag"): 50676,
-            ("colten_derozen", "sport"): 53916, ("colten_derozen", "nude"): 58176,
-            ("anton_drieger", "basis"): 51840, ("anton_drieger", "alltag"): 50592,
-            ("anton_drieger", "sport"): 50220, ("anton_drieger", "nude"): 51516,
-            ("jannik_schumann", "basis"): 65556, ("jannik_schumann", "alltag"): 35376,
+            ("colten_derozen", "basis"): 60816, ("colten_derozen", "alltag"): 50676,
+            ("colten_derozen", "sport"): 53916, ("colten_derozen", "nude"): 58128,
+            ("anton_drieger", "basis"): 51480, ("anton_drieger", "alltag"): 50592,
+            ("anton_drieger", "sport"): 50220, ("anton_drieger", "nude"): 51444,
+            ("jannik_schumann", "basis"): 64380, ("jannik_schumann", "alltag"): 35376,
             ("jannik_schumann", "sport"): 62808, ("jannik_schumann", "nude"): 66180,
             ("ian_francis", "basis"): 23340, ("ian_francis", "alltag"): 22956,
-            ("ian_francis", "sport"): 22716, ("ian_francis", "nude"): 23388,
-            ("johnny_schwarz", "basis"): 54324, ("johnny_schwarz", "alltag"): 52764,
-            ("johnny_schwarz", "sport"): 53280, ("johnny_schwarz", "nude"): 54396,
-            ("mateo_busch", "basis"): 58200, ("mateo_busch", "alltag"): 55572,
-            ("mateo_busch", "sport"): 55380, ("mateo_busch", "nude"): 55596,
-            ("matthias_schweighoefer", "basis"): 66108, ("matthias_schweighoefer", "alltag"): 37668,
-            ("matthias_schweighoefer", "sport"): 63396, ("matthias_schweighoefer", "nude"): 65004,
+            ("ian_francis", "sport"): 22716, ("ian_francis", "nude"): 23376,
+            ("johnny_schwarz", "basis"): 53976, ("johnny_schwarz", "alltag"): 52500,
+            ("johnny_schwarz", "sport"): 52920, ("johnny_schwarz", "nude"): 54036,
+            ("mateo_busch", "basis"): 56916, ("mateo_busch", "alltag"): 55572,
+            ("mateo_busch", "sport"): 55368, ("mateo_busch", "nude"): 55548,
+            ("matthias_schweighoefer", "basis"): 64500, ("matthias_schweighoefer", "alltag"): 37668,
+            ("matthias_schweighoefer", "sport"): 63324, ("matthias_schweighoefer", "nude"): 64680,
         }
         for (avatar, outfit), verts in expected_leg.items():
             path = ROOT / f"assets/avatar3d/{avatar}_{outfit}.glb"

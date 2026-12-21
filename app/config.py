@@ -15,7 +15,7 @@ from ipaddress import ip_address, ip_network
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB_BUILD = "mateo-v61"
+WEB_BUILD = "mateo-v63"
 DATA_DIR = Path(os.environ.get("VISIBLE_DATA", ROOT / "data")).resolve()
 CERT_DIR = DATA_DIR / "certs"
 MEDIA_DIR = DATA_DIR / "media"
@@ -320,7 +320,7 @@ DEFAULT_CONFIG["living"] = {
     "mode": "manual",              # manual | living | paused
     "music": False,
     "music_bpm": 0,                # 0 = avatar profile tempo (music_bpm in living profiles)
-    "interaction_resume_s": 25,
+    "interaction_resume_s": 8,
     "companion": "",
     "shared": True,
     "playlists": {},               # avatar -> [activity ids]; "<avatar>:music" or "music" for music mode

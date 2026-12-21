@@ -96,8 +96,9 @@ def build():
             gaze=True, outfits=None, extra=None):
         if pid in seen:
             return
+        # Sanierung v62: pairs whose activities were archived are not offered.
         if aid_a not in by_id or aid_b not in by_id:
-            raise KeyError((pid, aid_a, aid_b))
+            return
         a, b = by_id[aid_a], by_id[aid_b]
         if bool(a.get("private")) != bool(private) or bool(b.get("private")) != bool(private):
             raise ValueError(f"private mismatch {pid}")
@@ -278,6 +279,48 @@ def build():
     ]
     for i, (a, b) in enumerate(sleep_sets, 1):
         add(f"pair_bed_{i:02d}", f"Bett-Paar {i}", "bedroom", "bed", "bed_pair", a, b, sync="start", gaze=False)
+
+    # --- Curated v62 pairs derived from the active catalog ------------------------
+    def active(cat=None, scene=None, private=False):
+        return [a["id"] for a in activities
+                if bool(a.get("private")) == bool(private)
+                and (cat is None or a.get("category") == cat)
+                and (scene is None or a.get("scene") == scene)]
+
+    def pair_cycle(prefix, label, scene, kind, placement, ids, *, sync="start", gaze=True):
+        # Keep the pair offering compact: neighbouring curated clips, never a full cross product.
+        n = 0
+        for i in range(len(ids)):
+            for step in ((1,) if len(ids) < 6 else (1, 2)):
+                j = (i + step) % len(ids)
+                if i == j:
+                    continue
+                n += 1
+                add(f"{prefix}_{n:02d}", f"{label} {n}", scene, kind, placement, ids[i], ids[j],
+                    sync=sync, gaze=gaze)
+
+    pair_cycle("pair_cur_sofa_dialog", "Sofa-Gespräch", "sofa", "dialog", "sofa_pair",
+               active("gespraech", "sofa"))
+    pair_cycle("pair_cur_living_dialog", "Gespräch", "living", "dialog", "standing_pair",
+               active("gespraech", "living"))
+    pair_cycle("pair_cur_bed_dialog", "Bettgespräch", "bedroom", "bed", "bed_pair",
+               active("gespraech", "bedroom") + active("alltag", "bedroom") + ["reclined"],
+               sync="start", gaze=False)
+    pair_cycle("pair_cur_sofa_sit", "Sofa-Paar", "sofa", "couple", "sofa_pair",
+               active("sitzen", "sofa") + active("beziehung", "sofa"))
+    pair_cycle("pair_cur_relation", "Nähe", "sofa", "couple", "sofa_pair",
+               active("beziehung", "sofa"))
+    pair_cycle("pair_cur_fitness", "Training", "fitness", "fitness", "fitness_pair",
+               active("fitness"), gaze=False)
+    pair_cycle("pair_cur_dance", "Tanz", "living", "dance", "dance_pair",
+               active("tanz"), gaze=False)
+    pair_cycle("pair_cur_phone", "Telefon & Beschäftigung", "living", "parallel", "parallel",
+               active("telefon", "living")[:4] + ["seated", "stretch", "utopya_walktalk_01"])
+    pair_cycle("pair_cur_bed", "Bett", "bedroom", "bed", "bed_pair",
+               active("alltag", "bedroom") + ["reclined"], sync="start", gaze=False)
+    for n, (a, b) in enumerate([("greet", "a2_begruessung_01"), ("greet", "farewell"),
+                                ("a2_begruessung_01", "a2_flirtgruss_01")], 1):
+        add(f"pair_cur_greeting_{n:02d}", f"Begrüßung {n}", "studio", "couple", "face_pair", a, b)
 
     # --- Private pairs (only with private mode + basis/nude) ---------------------
     priv = [a["id"] for a in activities if a.get("private")]

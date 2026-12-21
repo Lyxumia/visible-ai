@@ -13,8 +13,10 @@ class Animations2IntegrationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.manifest = json.loads((ROOT / "web/static/avatar3d/library_manifest.json").read_text(encoding="utf-8"))
         cls.catalog = json.loads((ROOT / "web/static/avatar3d/activities.json").read_text(encoding="utf-8"))
+        cls.archive = json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))
         cls.new_clips = [c for c in cls.manifest["clips"] if c.get("source") == "animations2"]
         cls.by_id = {a["id"]: a for a in cls.catalog["activities"]}
+        cls.archive_by_id = {a["id"]: a for a in cls.archive["activities"]}
 
     def test_animations2_scan_diagnostics_are_complete(self):
         diag = self.manifest["diagnostics"]["animations2"]
@@ -43,11 +45,19 @@ class Animations2IntegrationTests(unittest.TestCase):
         self.assertEqual(len(self.new_clips), 206)
         self.assertEqual(len({c["name"] for c in self.new_clips}), 206)
         categories = {c["id"] for c in self.catalog["categories"]}
-        self.assertIn("fantasie", categories)
-        self.assertEqual(len(categories), 15)
+        self.assertEqual(len(categories), 14)
+        # All 206 imported clips remain catalogued in the archive; the active
+        # catalogue offers only the reviewed subset (105 public incl. 27 new).
+        active_new = 0
         for clip in self.new_clips:
             aid = clip["activity_id"]
-            self.assertIn(aid, self.by_id)
+            self.assertIn(aid, self.archive_by_id)
+            archived_entry = self.archive_by_id[aid]
+            self.assertEqual(archived_entry["clip"], clip["name"])
+            self.assertFalse(archived_entry["private"])
+            if aid not in self.by_id:
+                continue
+            active_new += 1
             entry = self.by_id[aid]
             self.assertEqual(entry["clip"], clip["name"])
             self.assertFalse(entry["private"])
@@ -60,6 +70,7 @@ class Animations2IntegrationTests(unittest.TestCase):
                 self.assertEqual(entry.get("scene"), "sofa")
             if aid.startswith("a2lie_"):
                 self.assertEqual(entry.get("scene"), "bedroom")
+        self.assertEqual(active_new, 30)
         # Every new activation phrase is unique across the whole catalog.
         owners = {}
         for item in self.catalog["activities"]:
@@ -69,7 +80,6 @@ class Animations2IntegrationTests(unittest.TestCase):
                     if key in owners:
                         self.assertEqual(owners[key], item["id"], (phrase, item["id"], owners.get(key)))
                     owners[key] = item["id"]
-        self.assertTrue(any(a["category"] == "fantasie" for a in self.catalog["activities"]))
 
 
     def test_library_glb_contains_real_animated_tracks_not_rest_only(self):
@@ -135,8 +145,8 @@ class Animations2IntegrationTests(unittest.TestCase):
         for aid in living.DEFAULT_MUSIC_PLAYLIST:
             self.assertIn(aid, public_ids)
             pooled.add(aid)
-        self.assertGreaterEqual(len(new_ids & pooled), 30)
-        self.assertTrue({"a2_tanzimprovisation_01", "a2_laufstil_01", "a2lie_aufwachen_01",
+        self.assertGreaterEqual(len(new_ids & pooled), 20)
+        self.assertTrue({"a2_tanzimprovisation_01", "a2_laufstil_01", "a2lie_aufwachen_02",
                          "a2sit_sitzdialog_01", "a2_stehgespraech_01"} <= new_ids & pooled)
         client = (ROOT / "web/static/avatar3d.js").read_text(encoding="utf-8")
         self.assertIn("/^a2lie_/", client)

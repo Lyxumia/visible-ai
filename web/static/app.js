@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v61';
+  var CLIENT_BUILD = 'mateo-v63';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -304,7 +304,7 @@
       plan: [], playlist: [], musicPlaylist: [], companion: '', companions: [], ha: {},
       config: null, profile: {}, updatedAt: 0, manualHoldUntil: 0, bpm: 104,
       naturalTimer: 0, musicTimer: 0, musicCtx: null, musicGain: null,
-      lastActionSeq: 0, activeAction: null, loaded: false,
+      lastActionSeq: 0, activeAction: null, loaded: false, modeWanted: '', modeHoldUntil: 0,
       pairs: [], pairIndex: {}, pairCount: 0, pairLoaded: false, pair: '', companionCurrent: null
     },
     duo: { convId: '', sources: [], log: [], state: null, companionEmotion: null, speaking: '', lastSpeech: null },
@@ -872,6 +872,19 @@
     }
   }
 
+  function applyServerModePref(pref) {
+    if (OUTPUT_MODES.indexOf(pref) < 0) return;
+    var now = Date.now();
+    if (State.server.modeWanted && pref === State.server.modeWanted) {
+      State.server.modePref = pref; State.server.modeWanted = ''; State.server.modeHoldUntil = 0;
+      if (settings.outputMode !== pref) { settings.outputMode = pref; saveSettings(); }
+      return;
+    }
+    if (State.server.modeHoldUntil && now < State.server.modeHoldUntil) return;
+    State.server.modePref = pref;
+    if (settings.outputMode !== pref) { settings.outputMode = pref; saveSettings(); }
+  }
+
   function onReady(msg) {
     if (checkWebBuild(msg.web_build)) return;
     State.ready = true;
@@ -884,10 +897,9 @@
     if (msg.name) setPersonalityName(msg.name);
     if (msg.greeting) State.personality.greeting = String(msg.greeting);
     if (msg.mode) State.server.mode = msg.mode;
-    if (msg.mode_pref) {
-      var pref = OUTPUT_MODES.indexOf(msg.mode_pref) >= 0 ? msg.mode_pref : 'auto';
-      State.server.modePref = pref;
-      if (settings.outputMode !== pref) { settings.outputMode = pref; saveSettings(); }
+    if (msg.mode_pref) applyServerModePref(msg.mode_pref);
+    if (OUTPUT_MODES.indexOf(settings.outputMode) >= 0 && State.server.modePref !== settings.outputMode) {
+      sockSend({ type: 'set_mode', mode: settings.outputMode });
     }
     State.server.capabilities = msg.capabilities || {};
     if (msg.display) State.server.display = msg.display;
@@ -895,7 +907,13 @@
     if (msg.emotion) applyEmotion(msg.emotion);
     if (msg.wake) applyWakeInfo(msg.wake, true);
     if (msg.smart) applySmartInfo(msg.smart);
-    if (msg.living) { if (msg.living.config) State.living.config = msg.living.config; applyLivingPayload(msg.living, true); }
+    if (msg.living) {
+      if (msg.living.config) State.living.config = msg.living.config;
+      applyLivingPayload(msg.living, true);
+      if (State.living.modeWanted && State.living.mode === State.living.modeWanted) {
+        sockSend({ type: 'set_living', mode: State.living.modeWanted, avatar: settings.visualAvatar });
+      }
+    }
     if (msg.duo) { State.duo.state = msg.duo; if (Array.isArray(msg.duo_log)) State.duo.log = msg.duo_log.slice(-12); renderDuoUI(); }
     if (msg.social) { State.social.state = msg.social; if (Array.isArray(msg.social_log)) State.social.feed = msg.social_log.slice(-12); else if (Array.isArray(msg.social.feed)) State.social.feed = msg.social.feed.slice(-12); renderSocialUI(); }
     if (msg.client_defaults) applyServerDefaults(msg.client_defaults, true);
@@ -985,10 +1003,7 @@
 
   function onMode(msg) {
     if (msg.mode) State.server.mode = msg.mode;
-    if (msg.mode_pref) {
-      State.server.modePref = msg.mode_pref;
-      if (OUTPUT_MODES.indexOf(msg.mode_pref) >= 0 && settings.outputMode !== msg.mode_pref) { settings.outputMode = msg.mode_pref; saveSettings(); }
-    }
+    if (msg.mode_pref) applyServerModePref(msg.mode_pref);
     updateAll();
   }
 
@@ -1848,6 +1863,7 @@
     diag('turn_finished', { reason: reason || '', mode: State.voice.mode, snapshot: diagSnapshot() }, false);
     deliverPendingWakeCommand();
     updateStageView();
+    if (typeof resumeLivingAfterTurn === 'function') resumeLivingAfterTurn();
     updateAll();
   }
 
@@ -1966,15 +1982,22 @@
     jannikVisible = true;
     updateStageView();
   }
+  var loadingOverlayTimer = 0;
   function on3DLoading(loading, avatarId) {
     var el = document.getElementById('avatarLoading');
     var txt = document.getElementById('avatarLoadingText');
+    if (!el) return;
     if (loading) {
-      var entry = visualAvatarOptions().find(function (a) { return a.id === (avatarId || settings.visualAvatar); });
-      setText(txt, (entry ? entry.name : 'Avatar') + ' wird geladen …');
-      show(el, true);
-      setAttr(els.stage, 'data-avatar-loading', '1');
+      if (loadingOverlayTimer) return;
+      loadingOverlayTimer = setTimeout(function () {
+        loadingOverlayTimer = 0;
+        var entry = visualAvatarOptions().find(function (a) { return a.id === (avatarId || settings.visualAvatar); });
+        setText(txt, (entry ? entry.name : 'Avatar') + ' wird geladen …');
+        show(el, true);
+        setAttr(els.stage, 'data-avatar-loading', '1');
+      }, 280);
     } else {
+      if (loadingOverlayTimer) { clearTimeout(loadingOverlayTimer); loadingOverlayTimer = 0; }
       show(el, false);
       setAttr(els.stage, 'data-avatar-loading', '0');
     }
@@ -4808,6 +4831,8 @@
     if (['manual', 'living', 'paused'].indexOf(mode) < 0) return;
     var prev = State.living.mode;
     State.living.mode = mode;
+    State.living.modeWanted = mode;
+    State.living.modeHoldUntil = Date.now() + 6000;
     if (mode !== 'living') {
       stopLivingNatural();
       livingMusicStop();
@@ -4822,7 +4847,12 @@
     }
     renderLivingUI();
     updateStatusPill();
-    livingSend({ mode: mode, avatar: settings.visualAvatar });
+    var sent = livingSend({ mode: mode, avatar: settings.visualAvatar });
+    if (sent && typeof sent.then === 'function') {
+      sent.then(function (ok) {
+        if (!ok) { State.living.modeWanted = ''; State.living.modeHoldUntil = 0; refreshLivingState(); }
+      });
+    }
   }
   function livingSetMusic(enabled) {
     var mode = State.living.mode || 'manual';
@@ -4849,11 +4879,30 @@
   }
   function livingNoteInteraction() {
     if (State.living.mode !== 'living') return;
-    State.living.manualHoldUntil = Math.max(State.living.manualHoldUntil, Date.now() + livingResumeMs());
+    // Keep the current activity in memory; the server pauses autonomous changes
+    // briefly and the client resumes the interrupted activity after the turn.
     stopLivingNatural();
     livingMusicStop();
     if (wsOpen() && State.ready) sockSend({ type: 'living_interaction' });
     renderLivingBar();
+  }
+  function resumeLivingAfterTurn() {
+    if (State.living.mode !== 'living' || State.isPrivate || document.hidden) return;
+    if (Date.now() < State.living.manualHoldUntil) return;
+    if (!jannikPortrait || !jannikPortrait.active || !jannikPortrait.director || jannikPortrait.epoch === undefined) return;
+    var cur = State.living.current;
+    if (!cur || !cur.id) return;
+    var move = activityOptions().find(function (a) { return a.id === cur.id && !a.private; });
+    if (!move) return;
+    var now = performance.now() / 1000 - (jannikPortrait.epoch || 0);
+    var act = jannikPortrait.director.action;
+    if (act && act.until > now) return;
+    var remaining = 6;
+    if (cur.ends_at) remaining = Math.max(1, Math.min(20, Number(cur.ends_at) - Date.now() / 1000));
+    jannikPortrait.director.play({ id: move.id, clip: move.clip || move.id, duration: remaining,
+      scene: cur.scene || move.scene, effect: cur.effect || move.effect }, now);
+    startLivingNatural();
+    renderLivingUI();
   }
   function stopLivingNatural() {
     if (State.living.naturalTimer) { clearTimeout(State.living.naturalTimer); State.living.naturalTimer = 0; }
@@ -4949,7 +4998,15 @@
     if (!msg || typeof msg !== 'object') return;
     if (msg.config) { State.living.config = msg.config; State.living.loaded = true; }
     if (State.living.pendingSave) { if (els.livingSaveStatus) setText(els.livingSaveStatus, State.living.pendingSave); State.living.pendingSave = ''; }
-    if (msg.mode && ['manual', 'living', 'paused'].indexOf(msg.mode) >= 0) State.living.mode = msg.mode;
+    if (msg.mode && ['manual', 'living', 'paused'].indexOf(msg.mode) >= 0) {
+      var nowMode = Date.now();
+      if (State.living.modeWanted && msg.mode === State.living.modeWanted) {
+        State.living.mode = msg.mode;
+        State.living.modeWanted = ''; State.living.modeHoldUntil = 0;
+      } else if (!(State.living.modeHoldUntil && nowMode < State.living.modeHoldUntil)) {
+        State.living.mode = msg.mode;
+      }
+    }
     if (typeof msg.music === 'boolean') State.living.music = msg.music;
     if (typeof msg.phase === 'string') State.living.phase = msg.phase;
     if (typeof msg.phase_label === 'string') State.living.phaseLabel = msg.phase_label;
@@ -5027,6 +5084,7 @@
     var dur = holdMs ? holdMs / 1000 : Math.max(0.1, Number(move.duration) || 6);
     jannikPortrait.director.play({ id: move.id, clip: move.clip || move.id, duration: dur, scene: scene, effect: effect }, performance.now() / 1000 - jannikPortrait.epoch);
     State.ui.lastActivityId = move.id;
+    syncClientContext();
     if (opts.emotion) applyEmotion(opts.emotion);
     if (source === 'living') {
       State.living.activeAction = { id: move.id, source: 'living', until: Date.now() + dur * 1000 };
@@ -5919,14 +5977,13 @@
     var meta = [];
     if (entry.duration) meta.push(Math.round(Number(entry.duration)) + ' s');
     if (entry.private) meta.push('Privat');
-    meta.push('Befehl: ' + (entry.command || entry.name));
     main.appendChild(makeEl('span', 'activity-meta', meta.join(' · ')));
     on(main, 'click', function () {
       var ok = galleryAction('movement', entry.id);
       if (ok && State.ui.controlOpen) closeControl();
     });
     item.appendChild(main);
-    var editBtn = makeEl('button', 'activity-edit', editing ? 'Schließen' : 'Wörter');
+    var editBtn = makeEl('button', 'activity-edit', editing ? '×' : '⋯');
     editBtn.type = 'button';
     editBtn.setAttribute('aria-label', editing ? 'Bearbeitung schließen' : 'Aktivierungswörter für ' + entry.name + ' bearbeiten');
     on(editBtn, 'click', function (ev) {
@@ -6325,7 +6382,10 @@
     if (settings.outputMode === mode) return;
     settings.outputMode = mode; saveSettings();
     State.server.modePref = mode;
+    State.server.modeWanted = mode;
+    State.server.modeHoldUntil = Date.now() + 6000;
     var sent = sockSend({ type: 'set_mode', mode: mode });
+    if (!sent) { State.server.modeWanted = ''; State.server.modeHoldUntil = 0; }
     renderSettings(); updateAll();
     if (mode === 'auto') showToast('Wiedergabe: Automatisch – der Server wählt den passenden Modus.', { ms: 2600 });
     else if (mode === 'client') showToast('Wiedergabe: Lokal – Mateo spricht live auf diesem Gerät.', { ms: 2600 });
@@ -6863,6 +6923,9 @@
     };
     window.__mateoDebugResume = function () {
       try { if (jannikPortrait && jannikPortrait.setDebugPaused) jannikPortrait.setDebugPaused(false); return true; } catch (e) { return false; }
+    };
+    window.__mateoDebugResumeLiving = function () {
+      try { resumeLivingAfterTurn(); return true; } catch (e) { return false; }
     };
     window.__mateoDebugFurnitureScan = function (clips, scene, fracs, actor) {
       try {
