@@ -84,7 +84,11 @@ Fazit: keine messbare FPS-/Cache-Regression; die Bad-Szene ist durch die kompakt
 
 ## 9. Deployment auf Spooky (Produktion)
 
-*(wird nach dem Rollout mit den tatsächlichen Werten ergänzt)*
+- **Stand:** Branch `opencode/v62-fix`, Feature-Commit `20d0b05`; vorherige Produktion `mateo-v68`. Rollout am 21.12.2026 auf dem Windows-Host Spooky per scp/`C:\Temp`-Stage, SHA-256-Manifest und Remote-Python-Skript; `docs/v69_production_verify.json`.
+- **Rollout:** 28 Dateien (App `config.py`/`jannik.py`/`living.py`, Web/PWA inkl. neuem `avatar3d_props.js` und `prop_bindings.json`, Kataloge, Doku, Generator-/Testdateien) als Tar (2.744.320 B) gestaged; 18 vorhandene Zieldateien nach `C:\Temp\backup-v69-vor-rollout` gesichert; Dienst `VisibleAI` gestoppt, Tar entpackt, `app\__pycache__` entfernt, Dienst gestartet → **Running**; **`VERIFY total=28 ok=28 bad=0`**. `data/` (Secrets, Geräte, DB, Pairing) war nicht im Paket. Temporäre Stage-/Skripte danach entfernt, Backup belassen.
+- **Produktionsprüfung (`docs/v69_production_verify.json`):** `/api/health` `status=ok`, `web_build=mateo-v69`, `platform=Windows`, `tls=true`. 13/13 statische URLs (`/`, `/sw.js`, `app.js?v=70`, `jannik.js?v=14`, `avatar3d.js?v=36`, `avatar3d_props.js?v=1`, `avatar3d_companion.js?v=13`, `styles.css?v=47`, Aktivitätskatalog, `prop_bindings.json`, Paar-/Private-/Curated-Manifeste) Status 200 und SHA-256-identisch zu lokal/Deployment. Katalog **481 öffentlich / 122 privat / 15 Kategorien / 6 Bereiche**, 43 Requisiten-Bindings (42 Smartphone + 1 Haarbürste), 14 Bad-Anker, 20 unassigned, 9 Effekte inkl. `brush`. `/api/client/living` `pair_version=v69`. 24/24 öffentliche/Basis-Modelle byteidentisch; `animations_private.glb` unverändert (24.563.156 B, SHA identisch, unauth 401/Admin 200); Mark-Nude Admin 200/unauth 401.
+- **Zustand vor/nach:** 13 Geräte (Hash `a51d8b629cd952d4`), 10 Gespräche, 176 Nachrichten, 0 Erinnerungen, `active_avatar=johnny_schwarz`, Living `mode=manual`, `music=false`, Companion `jannik_schumann`, Pairing-Dateien vorhanden, `secrets.json` unverändert, `config.json`-SHA-256 `08eb6321…` vor/nach identisch; `data/` wurde nicht verändert.
+- **Grenzen:** Produktionsprüfung per HTTPS/API/Admin/SHA-Manifest und SSH auf dem Server, keine physische iPhone-/Windows-Bedienabnahme.
 
 ## 10. Ehrliche Grenzen und offene Punkte
 
