@@ -1,5 +1,5 @@
 {
- "version": "v69",
+ "version": "v70",
  "categories": [
   {
    "id": "grundhaltungen",
@@ -61,12 +61,36 @@
    "id": "nude",
    "name": "NUDE · nur Privatmodus",
    "private": true
+  },
+  {
+   "id": "kueche",
+   "name": "Küche & Essen"
+  },
+  {
+   "id": "buero",
+   "name": "Arbeit & Computer"
+  },
+  {
+   "id": "wellness",
+   "name": "Sauna & Wellness"
   }
  ],
  "library_sections": [
   {
    "id": "alltag",
    "name": "Alltag & Entspannung"
+  },
+  {
+   "id": "kueche",
+   "name": "Küche & Essbereich"
+  },
+  {
+   "id": "buero",
+   "name": "Arbeitszimmer & Computer"
+  },
+  {
+   "id": "wellness",
+   "name": "Sauna & Wellness"
   },
   {
    "id": "sport",
@@ -120,6 +144,21 @@
    "id": "bathroom",
    "name": "Badezimmer",
    "sub": "Mosaik, Dusche & Badewanne"
+  },
+  {
+   "id": "kitchen",
+   "name": "Küche & Essbereich",
+   "sub": "Insel, Herd, Spüle & Esstisch"
+  },
+  {
+   "id": "study",
+   "name": "Arbeitszimmer",
+   "sub": "Schreibtisch, Monitor & Bücherregal"
+  },
+  {
+   "id": "sauna",
+   "name": "Sauna & Wellness",
+   "sub": "Holzsauna, Aufguss & zwei Wellnessliegen"
   }
  ],
  "effects": {
@@ -131,7 +170,10 @@
   "bath": "bathroom",
   "shave": "bathroom",
   "care": "bathroom",
-  "brush": "bathroom"
+  "brush": "bathroom",
+  "cook": "kitchen",
+  "sauna": "sauna",
+  "aufguss": "sauna"
  },
  "activities": [
   {
@@ -21942,6 +21984,4196 @@
     "smartphone",
     "bett",
     "lesen"
+   ]
+  },
+  {
+   "id": "k70_dishes_01",
+   "clip": "k70_dishes_01",
+   "name": "Geschirr spülen 1",
+   "category": "kueche",
+   "duration": 3.667,
+   "command": "Zeig Geschirr spülen 1",
+   "alternatives": [
+    "Geschirr spülen 1",
+    "Aktiviere Geschirr spülen 1",
+    "Starte Geschirr spülen 1"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Cleaning Dishes",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "(SkyaSims) Cleaning Animations (FIXED).package",
+   "resource_id": "k70_dishes_01",
+   "source_key": "",
+   "source_pose": "SkyaSims:PosePack_202308111430373864_set_1",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Spüle",
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.016,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Küchenreinigung",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "sink",
+    "label": "Spüle & Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "geschirr",
+    "spülen",
+    "schwamm",
+    "teller",
+    "sponge"
+   ],
+   "prop_binding": {
+    "label": "Schwamm",
+    "station": "sink",
+    "type": "sponge",
+    "mode": "wipe",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_dishes_02",
+   "clip": "k70_dishes_02",
+   "name": "Geschirr spülen 2",
+   "category": "kueche",
+   "duration": 3.667,
+   "command": "Zeig Geschirr spülen 2",
+   "alternatives": [
+    "Geschirr spülen 2",
+    "Aktiviere Geschirr spülen 2",
+    "Starte Geschirr spülen 2"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Cleaning Dishes",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "(SkyaSims) Cleaning Animations (FIXED).package",
+   "resource_id": "k70_dishes_02",
+   "source_key": "",
+   "source_pose": "SkyaSims:PosePack_202308111430373864_set_2",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Spüle",
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.016,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Küchenreinigung",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "sink",
+    "label": "Spüle & Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "geschirr",
+    "spülen",
+    "schwamm",
+    "teller",
+    "sponge"
+   ],
+   "prop_binding": {
+    "label": "Schwamm",
+    "station": "sink",
+    "type": "sponge",
+    "mode": "wipe",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_counter_clean_01",
+   "clip": "k70_counter_clean_01",
+   "name": "Arbeitsplatte wischen 1",
+   "category": "kueche",
+   "duration": 3.367,
+   "command": "Zeig Arbeitsplatte wischen 1",
+   "alternatives": [
+    "Arbeitsplatte wischen 1",
+    "Aktiviere Arbeitsplatte wischen 1",
+    "Starte Arbeitsplatte wischen 1"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Cleaning Kitchen Countertop",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "(SkyaSims) Cleaning Animations (FIXED).package",
+   "resource_id": "k70_counter_clean_01",
+   "source_key": "",
+   "source_pose": "SkyaSims:PosePack_202308111430373864_set_3",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.062,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Küchenreinigung",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "counter",
+    "label": "Kücheninsel & Arbeitsplatte"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "putzen",
+    "wischen",
+    "geschirrtuch",
+    "schwamm",
+    "dishcloth"
+   ],
+   "prop_binding": {
+    "label": "Geschirrtuch",
+    "station": "counter",
+    "type": "dishcloth",
+    "mode": "wipe",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_counter_clean_02",
+   "clip": "k70_counter_clean_02",
+   "name": "Arbeitsplatte wischen 2",
+   "category": "kueche",
+   "duration": 3.367,
+   "command": "Zeig Arbeitsplatte wischen 2",
+   "alternatives": [
+    "Arbeitsplatte wischen 2",
+    "Aktiviere Arbeitsplatte wischen 2",
+    "Starte Arbeitsplatte wischen 2"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Cleaning Kitchen Countertop",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "(SkyaSims) Cleaning Animations (FIXED).package",
+   "resource_id": "k70_counter_clean_02",
+   "source_key": "",
+   "source_pose": "SkyaSims:PosePack_202308111430373864_set_4",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.055,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Küchenreinigung",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "counter",
+    "label": "Kücheninsel & Arbeitsplatte"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "putzen",
+    "wischen",
+    "geschirrtuch",
+    "schwamm",
+    "dishcloth"
+   ],
+   "prop_binding": {
+    "label": "Geschirrtuch",
+    "station": "counter",
+    "type": "dishcloth",
+    "mode": "wipe",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_cook_idle",
+   "clip": "k70_cook_idle",
+   "name": "Kochen am Herd · ruhig",
+   "category": "kueche",
+   "duration": 10.033,
+   "command": "Zeig Kochen am Herd · ruhig",
+   "alternatives": [
+    "Kochen am Herd · ruhig",
+    "Aktiviere Kochen am Herd · ruhig",
+    "Starte Kochen am Herd · ruhig"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "effect": "cook",
+   "section": "kueche",
+   "original_name": "Cook idle",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "SimsBerrry Cooking Animation.package",
+   "resource_id": "k70_cook_idle",
+   "source_key": "",
+   "source_pose": "SimsBerrry:PosePack_202202281122452092_set_1",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kochfeld",
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.028,
+    "root_travel": 0.006,
+    "traveling": false
+   },
+   "family": "Kochen & Zubereiten",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "stove",
+    "label": "Kochfeld & Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "kochen",
+    "wohnung",
+    "herd",
+    "topf",
+    "pfanne",
+    "kochlöffel",
+    "ladle"
+   ],
+   "prop_binding": {
+    "label": "Kochlöffel",
+    "station": "stove",
+    "type": "ladle",
+    "mode": "stir",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_cook_talk",
+   "clip": "k70_cook_talk",
+   "name": "Kochen am Herd · erzählen",
+   "category": "kueche",
+   "duration": 10.033,
+   "command": "Zeig Kochen am Herd · erzählen",
+   "alternatives": [
+    "Kochen am Herd · erzählen",
+    "Aktiviere Kochen am Herd · erzählen",
+    "Starte Kochen am Herd · erzählen"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "effect": "cook",
+   "section": "kueche",
+   "original_name": "Cook talk",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "SimsBerrry Cooking Animation.package",
+   "resource_id": "k70_cook_talk",
+   "source_key": "",
+   "source_pose": "SimsBerrry:PosePack_202202281122452092_set_2",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kochfeld",
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.026,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Kochen & Zubereiten",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "stove",
+    "label": "Kochfeld & Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "kochen",
+    "wohnung",
+    "herd",
+    "topf",
+    "pfanne",
+    "kochlöffel",
+    "ladle"
+   ],
+   "prop_binding": {
+    "label": "Kochlöffel",
+    "station": "stove",
+    "type": "ladle",
+    "mode": "stir",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_cook_idle_left",
+   "clip": "k70_cook_idle_left",
+   "name": "Kochen · links · ruhig",
+   "category": "kueche",
+   "duration": 10.033,
+   "command": "Zeig Kochen · links · ruhig",
+   "alternatives": [
+    "Kochen · links · ruhig",
+    "Aktiviere Kochen · links · ruhig",
+    "Starte Kochen · links · ruhig"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "effect": "cook",
+   "section": "kueche",
+   "original_name": "Cook idle (left)",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "SimsBerrry Cooking Animation.package",
+   "resource_id": "k70_cook_idle_left",
+   "source_key": "",
+   "source_pose": "SimsBerrry:PosePack_202202281122452092_set_3",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kochfeld",
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.026,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Kochen & Zubereiten",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "stove",
+    "label": "Kochfeld & Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "kochen",
+    "wohnung",
+    "herd",
+    "topf",
+    "pfanne",
+    "kochlöffel",
+    "ladle"
+   ],
+   "prop_binding": {
+    "label": "Kochlöffel",
+    "station": "stove",
+    "type": "ladle",
+    "mode": "stir",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_cook_talk_left",
+   "clip": "k70_cook_talk_left",
+   "name": "Kochen · links · erzählen",
+   "category": "kueche",
+   "duration": 10.033,
+   "command": "Zeig Kochen · links · erzählen",
+   "alternatives": [
+    "Kochen · links · erzählen",
+    "Aktiviere Kochen · links · erzählen",
+    "Starte Kochen · links · erzählen"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "effect": "cook",
+   "section": "kueche",
+   "original_name": "Cook talk (left)",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "SimsBerrry Cooking Animation.package",
+   "resource_id": "k70_cook_talk_left",
+   "source_key": "",
+   "source_pose": "SimsBerrry:PosePack_202202281122452092_set_4",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kochfeld",
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.028,
+    "root_travel": 0.005,
+    "traveling": false
+   },
+   "family": "Kochen & Zubereiten",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "stove",
+    "label": "Kochfeld & Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "kochen",
+    "wohnung",
+    "herd",
+    "topf",
+    "pfanne",
+    "kochlöffel",
+    "ladle"
+   ],
+   "prop_binding": {
+    "label": "Kochlöffel",
+    "station": "stove",
+    "type": "ladle",
+    "mode": "stir",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_cook_idle_right",
+   "clip": "k70_cook_idle_right",
+   "name": "Kochen · rechts · ruhig",
+   "category": "kueche",
+   "duration": 10.033,
+   "command": "Zeig Kochen · rechts · ruhig",
+   "alternatives": [
+    "Kochen · rechts · ruhig",
+    "Aktiviere Kochen · rechts · ruhig",
+    "Starte Kochen · rechts · ruhig"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "effect": "cook",
+   "section": "kueche",
+   "original_name": "Cook idle (right)",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "SimsBerrry Cooking Animation.package",
+   "resource_id": "k70_cook_idle_right",
+   "source_key": "",
+   "source_pose": "SimsBerrry:PosePack_202202281122452092_set_5",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kochfeld",
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.026,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Kochen & Zubereiten",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "stove",
+    "label": "Kochfeld & Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "kochen",
+    "wohnung",
+    "herd",
+    "topf",
+    "pfanne",
+    "kochlöffel",
+    "ladle"
+   ],
+   "prop_binding": {
+    "label": "Kochlöffel",
+    "station": "stove",
+    "type": "ladle",
+    "mode": "stir",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_cook_talk_right",
+   "clip": "k70_cook_talk_right",
+   "name": "Kochen · rechts · erzählen",
+   "category": "kueche",
+   "duration": 10.033,
+   "command": "Zeig Kochen · rechts · erzählen",
+   "alternatives": [
+    "Kochen · rechts · erzählen",
+    "Aktiviere Kochen · rechts · erzählen",
+    "Starte Kochen · rechts · erzählen"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "effect": "cook",
+   "section": "kueche",
+   "original_name": "Cook talk (right)",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "SimsBerrry Cooking Animation.package",
+   "resource_id": "k70_cook_talk_right",
+   "source_key": "",
+   "source_pose": "SimsBerrry:PosePack_202202281122452092_set_6",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kochfeld",
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.026,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Kochen & Zubereiten",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "stove",
+    "label": "Kochfeld & Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "kochen",
+    "wohnung",
+    "herd",
+    "topf",
+    "pfanne",
+    "kochlöffel",
+    "ladle"
+   ],
+   "prop_binding": {
+    "label": "Kochlöffel",
+    "station": "stove",
+    "type": "ladle",
+    "mode": "stir",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_cut_idle",
+   "clip": "k70_cut_idle",
+   "name": "Gemüse schneiden · ruhig",
+   "category": "kueche",
+   "duration": 10.033,
+   "command": "Zeig Gemüse schneiden · ruhig",
+   "alternatives": [
+    "Gemüse schneiden · ruhig",
+    "Aktiviere Gemüse schneiden · ruhig",
+    "Starte Gemüse schneiden · ruhig"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Cut idle",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "SimsBerrry Cooking Animation.package",
+   "resource_id": "k70_cut_idle",
+   "source_key": "",
+   "source_pose": "SimsBerrry:PosePack_202202281122452092_set_7",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Schneidebrett",
+    "Kücheninsel",
+    "Messer"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.01,
+    "traveling": false
+   },
+   "family": "Kochen & Zubereiten",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "prep_cut",
+    "label": "Schneidebrett & Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "kochen",
+    "wohnung",
+    "schneiden",
+    "messer",
+    "schneidebrett",
+    "gemüse",
+    "knife"
+   ],
+   "prop_binding": {
+    "label": "Küchenmesser",
+    "station": "prep_cut",
+    "type": "knife",
+    "mode": "chop",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_cut_talk",
+   "clip": "k70_cut_talk",
+   "name": "Gemüse schneiden · erzählen",
+   "category": "kueche",
+   "duration": 10.033,
+   "command": "Zeig Gemüse schneiden · erzählen",
+   "alternatives": [
+    "Gemüse schneiden · erzählen",
+    "Aktiviere Gemüse schneiden · erzählen",
+    "Starte Gemüse schneiden · erzählen"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Cut talk",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "SimsBerrry Cooking Animation.package",
+   "resource_id": "k70_cut_talk",
+   "source_key": "",
+   "source_pose": "SimsBerrry:PosePack_202202281122452092_set_8",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Schneidebrett",
+    "Kücheninsel",
+    "Messer"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.01,
+    "traveling": false
+   },
+   "family": "Kochen & Zubereiten",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "prep_cut",
+    "label": "Schneidebrett & Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "kochen",
+    "wohnung",
+    "schneiden",
+    "messer",
+    "schneidebrett",
+    "gemüse",
+    "knife"
+   ],
+   "prop_binding": {
+    "label": "Küchenmesser",
+    "station": "prep_cut",
+    "type": "knife",
+    "mode": "chop",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_mix_idle",
+   "clip": "k70_mix_idle",
+   "name": "Schüssel rühren · ruhig",
+   "category": "kueche",
+   "duration": 10.033,
+   "command": "Zeig Schüssel rühren · ruhig",
+   "alternatives": [
+    "Schüssel rühren · ruhig",
+    "Aktiviere Schüssel rühren · ruhig",
+    "Starte Schüssel rühren · ruhig"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Mix bowl idle",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "SimsBerrry Cooking Animation.package",
+   "resource_id": "k70_mix_idle",
+   "source_key": "",
+   "source_pose": "SimsBerrry:PosePack_202202281122452092_set_9",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kücheninsel",
+    "Schüssel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.017,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Kochen & Zubereiten",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "prep_mix",
+    "label": "Kücheninsel & Schüssel"
+   },
+   "activity_tags": [
+    "küche",
+    "kochen",
+    "wohnung",
+    "rühren",
+    "schüssel",
+    "löffel",
+    "spoon"
+   ],
+   "prop_binding": {
+    "label": "Rührlöffel",
+    "station": "prep_mix",
+    "type": "spoon",
+    "mode": "stir",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_mix_talk",
+   "clip": "k70_mix_talk",
+   "name": "Schüssel rühren · erzählen",
+   "category": "kueche",
+   "duration": 10.033,
+   "command": "Zeig Schüssel rühren · erzählen",
+   "alternatives": [
+    "Schüssel rühren · erzählen",
+    "Aktiviere Schüssel rühren · erzählen",
+    "Starte Schüssel rühren · erzählen"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Mix bowl talk",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "SimsBerrry Cooking Animation.package",
+   "resource_id": "k70_mix_talk",
+   "source_key": "",
+   "source_pose": "SimsBerrry:PosePack_202202281122452092_set_10",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kücheninsel",
+    "Schüssel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.017,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Kochen & Zubereiten",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "prep_mix",
+    "label": "Kücheninsel & Schüssel"
+   },
+   "activity_tags": [
+    "küche",
+    "kochen",
+    "wohnung",
+    "rühren",
+    "schüssel",
+    "löffel",
+    "spoon"
+   ],
+   "prop_binding": {
+    "label": "Rührlöffel",
+    "station": "prep_mix",
+    "type": "spoon",
+    "mode": "stir",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_wash_talk_girl",
+   "clip": "k70_wash_talk_girl",
+   "name": "Geschirr spülen & plaudern · Rolle A",
+   "category": "kueche",
+   "duration": 32.233,
+   "command": "Zeig Geschirr spülen & plaudern · Rolle A",
+   "alternatives": [
+    "Geschirr spülen & plaudern · Rolle A",
+    "Aktiviere Geschirr spülen & plaudern · Rolle A",
+    "Starte Geschirr spülen & plaudern · Rolle A"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Girl",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "GD_Animated pack conversation while washing dishes.package",
+   "resource_id": "k70_wash_talk_girl",
+   "source_key": "",
+   "source_pose": "Grindana:PosePack_202106300020481827_set_2",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Spüle",
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.006,
+    "root_travel": 0.003,
+    "traveling": false
+   },
+   "family": "Küchengespräche",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "sink",
+    "label": "Spüle & Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "geschirr",
+    "spülen",
+    "gespräch",
+    "schwamm",
+    "teller",
+    "sponge"
+   ],
+   "prop_binding": {
+    "label": "Schwamm",
+    "station": "sink",
+    "type": "sponge",
+    "mode": "wipe",
+    "hand": "R"
+   },
+   "shared_capable": true,
+   "paired": true
+  },
+  {
+   "id": "k70_wash_talk_guy",
+   "clip": "k70_wash_talk_guy",
+   "name": "Geschirr spülen & plaudern · Rolle B",
+   "category": "kueche",
+   "duration": 32.233,
+   "command": "Zeig Geschirr spülen & plaudern · Rolle B",
+   "alternatives": [
+    "Geschirr spülen & plaudern · Rolle B",
+    "Aktiviere Geschirr spülen & plaudern · Rolle B",
+    "Starte Geschirr spülen & plaudern · Rolle B"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Guy",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "GD_Animated pack conversation while washing dishes.package",
+   "resource_id": "k70_wash_talk_guy",
+   "source_key": "",
+   "source_pose": "Grindana:PosePack_202106300020481827_set_1",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Spüle",
+    "Kücheninsel",
+    "Geschirrtuch"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.093,
+    "root_travel": 2.466,
+    "traveling": true
+   },
+   "family": "Küchengespräche",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "sink",
+    "label": "Spüle & Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "geschirr",
+    "spülen",
+    "gespräch",
+    "geschirrtuch",
+    "teller",
+    "dishcloth"
+   ],
+   "prop_binding": {
+    "label": "Geschirrtuch",
+    "station": "sink",
+    "type": "dishcloth",
+    "mode": "wipe",
+    "hand": "R"
+   },
+   "shared_capable": true,
+   "paired": true
+  },
+  {
+   "id": "k70_island_stand_01",
+   "clip": "k70_island_stand_01",
+   "name": "Kücheninsel · Stehgespräch 1",
+   "category": "kueche",
+   "duration": 6.7,
+   "command": "Zeig Kücheninsel · Stehgespräch 1",
+   "alternatives": [
+    "Kücheninsel · Stehgespräch 1",
+    "Aktiviere Kücheninsel · Stehgespräch 1",
+    "Starte Kücheninsel · Stehgespräch 1"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Talking In The Kitchen_counter standing",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "[TINISIMS] Talking in the Kitchen Animation Pack (UPDATED).package",
+   "resource_id": "k70_island_stand_01",
+   "source_key": "",
+   "source_pose": "TiniSims:PosePack_202402252059056680_set_2",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.035,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Kücheninsel-Gespräche",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "island",
+    "label": "Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "kücheninsel",
+    "gespräch",
+    "reden"
+   ]
+  },
+  {
+   "id": "k70_island_stand_02",
+   "clip": "k70_island_stand_02",
+   "name": "Kücheninsel · Stehgespräch 2",
+   "category": "kueche",
+   "duration": 7.8,
+   "command": "Zeig Kücheninsel · Stehgespräch 2",
+   "alternatives": [
+    "Kücheninsel · Stehgespräch 2",
+    "Aktiviere Kücheninsel · Stehgespräch 2",
+    "Starte Kücheninsel · Stehgespräch 2"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Talking In The Kitchen_counter standing II",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "[TINISIMS] Talking in the Kitchen Animation Pack (UPDATED).package",
+   "resource_id": "k70_island_stand_02",
+   "source_key": "",
+   "source_pose": "TiniSims:PosePack_202402252059056680_set_1",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.003,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Kücheninsel-Gespräche",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "island",
+    "label": "Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "kücheninsel",
+    "gespräch",
+    "reden"
+   ]
+  },
+  {
+   "id": "k70_island_rested",
+   "clip": "k70_island_rested",
+   "name": "Kücheninsel · angelehnt plaudern",
+   "category": "kueche",
+   "duration": 7.0,
+   "command": "Zeig Kücheninsel · angelehnt plaudern",
+   "alternatives": [
+    "Kücheninsel · angelehnt plaudern",
+    "Aktiviere Kücheninsel · angelehnt plaudern",
+    "Starte Kücheninsel · angelehnt plaudern"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Talking In The Kitchen_counter rested",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "[TINISIMS] Talking in the Kitchen Animation Pack (UPDATED).package",
+   "resource_id": "k70_island_rested",
+   "source_key": "",
+   "source_pose": "TiniSims:PosePack_202402252059056680_set_4",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.023,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Kücheninsel-Gespräche",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "island",
+    "label": "Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "kücheninsel",
+    "gespräch",
+    "reden"
+   ]
+  },
+  {
+   "id": "k70_island_sit",
+   "clip": "k70_island_sit",
+   "name": "Kücheninsel · Sitzgespräch",
+   "category": "kueche",
+   "duration": 8.367,
+   "command": "Zeig Kücheninsel · Sitzgespräch",
+   "alternatives": [
+    "Kücheninsel · Sitzgespräch",
+    "Aktiviere Kücheninsel · Sitzgespräch",
+    "Starte Kücheninsel · Sitzgespräch"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Talking In The Kitchen_counter sitting",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "[TINISIMS] Talking in the Kitchen Animation Pack (UPDATED).package",
+   "resource_id": "k70_island_sit",
+   "source_key": "",
+   "source_pose": "TiniSims:PosePack_202402252059056680_set_3",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Kücheninsel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.016,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Kücheninsel-Gespräche",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "island",
+    "label": "Kücheninsel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "kücheninsel",
+    "gespräch",
+    "reden"
+   ]
+  },
+  {
+   "id": "k70_tea_pour_talk",
+   "clip": "k70_tea_pour_talk",
+   "name": "Tee eingießen · erzählen",
+   "category": "kueche",
+   "duration": 9.033,
+   "command": "Zeig Tee eingießen · erzählen",
+   "alternatives": [
+    "Tee eingießen · erzählen",
+    "Aktiviere Tee eingießen · erzählen",
+    "Starte Tee eingießen · erzählen"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Holding a teapot talking",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "YS_It's Time For Tea(FREE).package",
+   "resource_id": "k70_tea_pour_talk",
+   "source_key": "",
+   "source_pose": "Yulya Simulya:PosePack_202012131555382241_set_1",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Esstisch",
+    "Stühle",
+    "Teekanne"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.003,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Tee & Tafel",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "dining",
+    "label": "Esstisch & Teekanne"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "tee",
+    "teekanne",
+    "eingießen",
+    "kaffee",
+    "teapot"
+   ],
+   "prop_binding": {
+    "label": "Teekanne",
+    "station": "dining",
+    "type": "teapot",
+    "mode": "pour",
+    "hand": "both",
+    "lane": "both"
+   }
+  },
+  {
+   "id": "k70_tea_pour_silent",
+   "clip": "k70_tea_pour_silent",
+   "name": "Tee eingießen · still",
+   "category": "kueche",
+   "duration": 9.033,
+   "command": "Zeig Tee eingießen · still",
+   "alternatives": [
+    "Tee eingießen · still",
+    "Aktiviere Tee eingießen · still",
+    "Starte Tee eingießen · still"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Holding a teapot silent",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "YS_It's Time For Tea(FREE).package",
+   "resource_id": "k70_tea_pour_silent",
+   "source_key": "",
+   "source_pose": "Yulya Simulya:PosePack_202012131555382241_set_2",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Esstisch",
+    "Stühle",
+    "Teekanne"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.003,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Tee & Tafel",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "dining",
+    "label": "Esstisch & Teekanne"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "tee",
+    "teekanne",
+    "eingießen",
+    "kaffee",
+    "teapot"
+   ],
+   "prop_binding": {
+    "label": "Teekanne",
+    "station": "dining",
+    "type": "teapot",
+    "mode": "pour",
+    "hand": "both",
+    "lane": "both"
+   }
+  },
+  {
+   "id": "k70_tea_sip_talk",
+   "clip": "k70_tea_sip_talk",
+   "name": "Tee trinken · erzählen",
+   "category": "kueche",
+   "duration": 14.7,
+   "command": "Zeig Tee trinken · erzählen",
+   "alternatives": [
+    "Tee trinken · erzählen",
+    "Aktiviere Tee trinken · erzählen",
+    "Starte Tee trinken · erzählen"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Sitting at the table drinking and talking",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "YS_It's Time For Tea(FREE).package",
+   "resource_id": "k70_tea_sip_talk",
+   "source_key": "",
+   "source_pose": "Yulya Simulya:PosePack_202012131555382241_set_3",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Esstisch",
+    "Stühle",
+    "Teetasse"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Tee & Tafel",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "dining",
+    "label": "Esstisch & Tasse"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "tee",
+    "tasse",
+    "trinken",
+    "frühstück",
+    "teacup"
+   ],
+   "prop_binding": {
+    "label": "Teetasse",
+    "station": "dining",
+    "type": "teacup",
+    "mode": "sip",
+    "hand": "L"
+   }
+  },
+  {
+   "id": "k70_tea_sip_silent",
+   "clip": "k70_tea_sip_silent",
+   "name": "Tee trinken · still",
+   "category": "kueche",
+   "duration": 18.367,
+   "command": "Zeig Tee trinken · still",
+   "alternatives": [
+    "Tee trinken · still",
+    "Aktiviere Tee trinken · still",
+    "Starte Tee trinken · still"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "Sitting at the table drinking silent",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "YS_It's Time For Tea(FREE).package",
+   "resource_id": "k70_tea_sip_silent",
+   "source_key": "",
+   "source_pose": "Yulya Simulya:PosePack_202012131555382241_set_4",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Esstisch",
+    "Stühle",
+    "Teetasse"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Tee & Tafel",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "dining",
+    "label": "Esstisch & Tasse"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "tee",
+    "tasse",
+    "trinken",
+    "frühstück",
+    "teacup"
+   ],
+   "prop_binding": {
+    "label": "Teetasse",
+    "station": "dining",
+    "type": "teacup",
+    "mode": "sip",
+    "hand": "L"
+   }
+  },
+  {
+   "id": "k70_cereal_choke",
+   "clip": "k70_cereal_choke",
+   "name": "Beim Frühstück verschlucken",
+   "category": "kueche",
+   "duration": 17.367,
+   "command": "Zeig Beim Frühstück verschlucken",
+   "alternatives": [
+    "Beim Frühstück verschlucken",
+    "Aktiviere Beim Frühstück verschlucken",
+    "Starte Beim Frühstück verschlucken"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "2) Choking on cereal",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 128 by Sim Eliza (Eating Animations).package",
+   "resource_id": "k70_cereal_choke",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202411151753103266_set_5",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Esstisch",
+    "Stühle"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.014,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "family": "Frühstück & Tisch",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "dining",
+    "label": "Esstisch & Frühstück"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "frühstück",
+    "schüssel",
+    "verschlucken"
+   ]
+  },
+  {
+   "id": "k70_bowl_drink",
+   "clip": "k70_bowl_drink",
+   "name": "Aus der Schüssel trinken",
+   "category": "kueche",
+   "duration": 13.367,
+   "command": "Zeig Aus der Schüssel trinken",
+   "alternatives": [
+    "Aus der Schüssel trinken",
+    "Aktiviere Aus der Schüssel trinken",
+    "Starte Aus der Schüssel trinken"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "2) Adult drinking from a bowl",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 104 - Eating animations by Sim Eliza.package",
+   "resource_id": "k70_bowl_drink",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202405262232008607_set_3",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Frühstücksecke",
+    "Sitzkissen",
+    "Schüssel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Brust",
+    "static_pose": true,
+    "mean_speed": 0.027,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Aus der Schüssel essen",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "nook",
+    "label": "Frühstücksecke & Schüssel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "schüssel",
+    "trinken",
+    "löffel",
+    "frühstück",
+    "bowl"
+   ],
+   "prop_binding": {
+    "label": "Schüssel",
+    "station": "nook",
+    "type": "bowl",
+    "mode": "drink",
+    "hand": "both",
+    "lane": "both"
+   }
+  },
+  {
+   "id": "k70_bowl_eat_01",
+   "clip": "k70_bowl_eat_01",
+   "name": "Aus der Schüssel essen 1",
+   "category": "kueche",
+   "duration": 7.7,
+   "command": "Zeig Aus der Schüssel essen 1",
+   "alternatives": [
+    "Aus der Schüssel essen 1",
+    "Aktiviere Aus der Schüssel essen 1",
+    "Starte Aus der Schüssel essen 1"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "4) Adult eating from a bowl Version 1",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 104 - Eating animations by Sim Eliza.package",
+   "resource_id": "k70_bowl_eat_01",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202405262232008607_set_5",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Frühstücksecke",
+    "Sitzkissen",
+    "Schüssel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.016,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Aus der Schüssel essen",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "nook",
+    "label": "Frühstücksecke & Schüssel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "schüssel",
+    "trinken",
+    "löffel",
+    "frühstück",
+    "bowl"
+   ],
+   "prop_binding": {
+    "label": "Schüssel",
+    "station": "nook",
+    "type": "bowl",
+    "mode": "hold",
+    "hand": "L"
+   }
+  },
+  {
+   "id": "k70_bowl_eat_02",
+   "clip": "k70_bowl_eat_02",
+   "name": "Aus der Schüssel essen 2",
+   "category": "kueche",
+   "duration": 7.7,
+   "command": "Zeig Aus der Schüssel essen 2",
+   "alternatives": [
+    "Aus der Schüssel essen 2",
+    "Aktiviere Aus der Schüssel essen 2",
+    "Starte Aus der Schüssel essen 2"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "5) Adult eating from a bowl Version 2",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 104 - Eating animations by Sim Eliza.package",
+   "resource_id": "k70_bowl_eat_02",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202405262232008607_set_6",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Frühstücksecke",
+    "Sitzkissen",
+    "Schüssel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Aus der Schüssel essen",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "nook",
+    "label": "Frühstücksecke & Schüssel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "schüssel",
+    "trinken",
+    "löffel",
+    "frühstück",
+    "bowl"
+   ],
+   "prop_binding": {
+    "label": "Schüssel",
+    "station": "nook",
+    "type": "bowl",
+    "mode": "hold",
+    "hand": "L"
+   }
+  },
+  {
+   "id": "k70_apple_01",
+   "clip": "k70_apple_01",
+   "name": "Apfelpause · aufrecht 1",
+   "category": "kueche",
+   "duration": 16.7,
+   "command": "Zeig Apfelpause · aufrecht 1",
+   "alternatives": [
+    "Apfelpause · aufrecht 1",
+    "Aktiviere Apfelpause · aufrecht 1",
+    "Starte Apfelpause · aufrecht 1"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "1.1) Two people eating apples",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 128 by Sim Eliza (Eating Animations).package",
+   "resource_id": "k70_apple_01",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202411151753103266_set_1",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Frühstücksecke",
+    "Sitzkissen",
+    "Apfel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.03,
+    "root_travel": 0.007,
+    "traveling": false
+   },
+   "family": "Apfelpause",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "nook",
+    "label": "Frühstücksecke & Apfel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "apfel",
+    "frühstück",
+    "obst",
+    "apple"
+   ],
+   "prop_binding": {
+    "label": "Apfel",
+    "station": "nook",
+    "type": "apple",
+    "mode": "eat",
+    "hand": "R"
+   },
+   "shared_capable": true,
+   "paired": true
+  },
+  {
+   "id": "k70_apple_02",
+   "clip": "k70_apple_02",
+   "name": "Apfelpause · am Boden 1",
+   "category": "kueche",
+   "duration": 16.7,
+   "command": "Zeig Apfelpause · am Boden 1",
+   "alternatives": [
+    "Apfelpause · am Boden 1",
+    "Aktiviere Apfelpause · am Boden 1",
+    "Starte Apfelpause · am Boden 1"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "1.2) Two people eating apples",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 128 by Sim Eliza (Eating Animations).package",
+   "resource_id": "k70_apple_02",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202411151753103266_set_2",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Frühstücksecke",
+    "Sitzkissen",
+    "Apfel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Apfelpause",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "nook",
+    "label": "Frühstücksecke & Apfel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "apfel",
+    "frühstück",
+    "obst",
+    "apple"
+   ],
+   "prop_binding": {
+    "label": "Apfel",
+    "station": "nook",
+    "type": "apple",
+    "mode": "eat",
+    "hand": "R"
+   },
+   "shared_capable": true,
+   "paired": true
+  },
+  {
+   "id": "k70_apple_03",
+   "clip": "k70_apple_03",
+   "name": "Apfelpause · aufrecht 2",
+   "category": "kueche",
+   "duration": 16.7,
+   "command": "Zeig Apfelpause · aufrecht 2",
+   "alternatives": [
+    "Apfelpause · aufrecht 2",
+    "Aktiviere Apfelpause · aufrecht 2",
+    "Starte Apfelpause · aufrecht 2"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "1.3) Two people eating apples",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 128 by Sim Eliza (Eating Animations).package",
+   "resource_id": "k70_apple_03",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202411151753103266_set_3",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Frühstücksecke",
+    "Sitzkissen",
+    "Apfel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.007,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Apfelpause",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "nook",
+    "label": "Frühstücksecke & Apfel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "apfel",
+    "frühstück",
+    "obst",
+    "apple"
+   ],
+   "prop_binding": {
+    "label": "Apfel",
+    "station": "nook",
+    "type": "apple",
+    "mode": "eat",
+    "hand": "R"
+   },
+   "shared_capable": true,
+   "paired": true
+  },
+  {
+   "id": "k70_apple_04",
+   "clip": "k70_apple_04",
+   "name": "Apfelpause · am Boden 2",
+   "category": "kueche",
+   "duration": 16.7,
+   "command": "Zeig Apfelpause · am Boden 2",
+   "alternatives": [
+    "Apfelpause · am Boden 2",
+    "Aktiviere Apfelpause · am Boden 2",
+    "Starte Apfelpause · am Boden 2"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "kueche",
+   "original_name": "1.4) Two people eating apples",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 128 by Sim Eliza (Eating Animations).package",
+   "resource_id": "k70_apple_04",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202411151753103266_set_4",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Frühstücksecke",
+    "Sitzkissen",
+    "Apfel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.004,
+    "root_travel": 0.002,
+    "traveling": false
+   },
+   "family": "Apfelpause",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "nook",
+    "label": "Frühstücksecke & Apfel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "apfel",
+    "frühstück",
+    "obst",
+    "apple"
+   ],
+   "prop_binding": {
+    "label": "Apfel",
+    "station": "nook",
+    "type": "apple",
+    "mode": "eat",
+    "hand": "R"
+   },
+   "shared_capable": true,
+   "paired": true
+  },
+  {
+   "id": "k70_laptop_bed_movie_01",
+   "clip": "k70_laptop_bed_movie_01",
+   "name": "Laptop im Bett · Film schauen",
+   "category": "buero",
+   "duration": 20.033,
+   "command": "Zeig Laptop im Bett · Film schauen",
+   "alternatives": [
+    "Laptop im Bett · Film schauen",
+    "Aktiviere Laptop im Bett · Film schauen",
+    "Starte Laptop im Bett · Film schauen"
+   ],
+   "private": false,
+   "scene": "bedroom",
+   "section": "buero",
+   "original_name": "1) Open laptop and watch a movie (Laying On The Bed)",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack - Laptop Animations By Sim Eliza.package",
+   "resource_id": "k70_laptop_bed_movie_01",
+   "source_key": "",
+   "source_pose": "Gaming Simmer:PosePack_202110242214313517_set_1",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Bett",
+    "Laptop"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.023,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Laptop & Arbeiten",
+   "environment_binding": {
+    "scene": "bedroom",
+    "slot": "bed",
+    "label": "Bett & Laptop"
+   },
+   "activity_tags": [
+    "büro",
+    "computer",
+    "arbeit",
+    "laptop",
+    "bett",
+    "film",
+    "tippen",
+    "bildschirm"
+   ],
+   "prop_binding": {
+    "label": "Laptop",
+    "station": "bed",
+    "type": "laptop",
+    "mode": "lap",
+    "screen": "movie",
+    "hand": ""
+   }
+  },
+  {
+   "id": "k70_laptop_bed_movie_close",
+   "clip": "k70_laptop_bed_movie_close",
+   "name": "Laptop im Bett · Film & zuklappen",
+   "category": "buero",
+   "duration": 41.367,
+   "command": "Zeig Laptop im Bett · Film & zuklappen",
+   "alternatives": [
+    "Laptop im Bett · Film & zuklappen",
+    "Aktiviere Laptop im Bett · Film & zuklappen",
+    "Starte Laptop im Bett · Film & zuklappen"
+   ],
+   "private": false,
+   "scene": "bedroom",
+   "section": "buero",
+   "original_name": "2) Open laptop and watch a movie and then closes the laptop (Laying On The Bed)",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack - Laptop Animations By Sim Eliza.package",
+   "resource_id": "k70_laptop_bed_movie_close",
+   "source_key": "",
+   "source_pose": "Gaming Simmer:PosePack_202110242214313517_set_4",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Bett",
+    "Laptop"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.013,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Laptop & Arbeiten",
+   "environment_binding": {
+    "scene": "bedroom",
+    "slot": "bed",
+    "label": "Bett & Laptop"
+   },
+   "activity_tags": [
+    "büro",
+    "computer",
+    "arbeit",
+    "laptop",
+    "bett",
+    "film",
+    "tippen",
+    "bildschirm"
+   ],
+   "prop_binding": {
+    "label": "Laptop",
+    "station": "bed",
+    "type": "laptop",
+    "mode": "lap",
+    "screen": "movie",
+    "hand": ""
+   }
+  },
+  {
+   "id": "k70_laptop_bed_typing",
+   "clip": "k70_laptop_bed_typing",
+   "name": "Laptop im Bett · tippen",
+   "category": "buero",
+   "duration": 20.033,
+   "command": "Zeig Laptop im Bett · tippen",
+   "alternatives": [
+    "Laptop im Bett · tippen",
+    "Aktiviere Laptop im Bett · tippen",
+    "Starte Laptop im Bett · tippen"
+   ],
+   "private": false,
+   "scene": "bedroom",
+   "section": "buero",
+   "original_name": "3) Open laptop and starts typing (Laying On The Bed)",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack - Laptop Animations By Sim Eliza.package",
+   "resource_id": "k70_laptop_bed_typing",
+   "source_key": "",
+   "source_pose": "Gaming Simmer:PosePack_202110242214313517_set_7",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Bett",
+    "Laptop"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.025,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Laptop & Arbeiten",
+   "environment_binding": {
+    "scene": "bedroom",
+    "slot": "bed",
+    "label": "Bett & Laptop"
+   },
+   "activity_tags": [
+    "büro",
+    "computer",
+    "arbeit",
+    "laptop",
+    "bett",
+    "film",
+    "tippen",
+    "bildschirm"
+   ],
+   "prop_binding": {
+    "label": "Laptop",
+    "station": "bed",
+    "type": "laptop",
+    "mode": "lap",
+    "screen": "work",
+    "hand": ""
+   }
+  },
+  {
+   "id": "k70_laptop_bed_typing_close",
+   "clip": "k70_laptop_bed_typing_close",
+   "name": "Laptop im Bett · tippen & zuklappen",
+   "category": "buero",
+   "duration": 41.367,
+   "command": "Zeig Laptop im Bett · tippen & zuklappen",
+   "alternatives": [
+    "Laptop im Bett · tippen & zuklappen",
+    "Aktiviere Laptop im Bett · tippen & zuklappen",
+    "Starte Laptop im Bett · tippen & zuklappen"
+   ],
+   "private": false,
+   "scene": "bedroom",
+   "section": "buero",
+   "original_name": "4) Open laptop and starts typing and then closes the laptop (Laying On The Bed)",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack - Laptop Animations By Sim Eliza.package",
+   "resource_id": "k70_laptop_bed_typing_close",
+   "source_key": "",
+   "source_pose": "Gaming Simmer:PosePack_202110242214313517_set_10",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Bett",
+    "Laptop"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Laptop & Arbeiten",
+   "environment_binding": {
+    "scene": "bedroom",
+    "slot": "bed",
+    "label": "Bett & Laptop"
+   },
+   "activity_tags": [
+    "büro",
+    "computer",
+    "arbeit",
+    "laptop",
+    "bett",
+    "film",
+    "tippen",
+    "bildschirm"
+   ],
+   "prop_binding": {
+    "label": "Laptop",
+    "station": "bed",
+    "type": "laptop",
+    "mode": "lap",
+    "screen": "work",
+    "hand": ""
+   }
+  },
+  {
+   "id": "k70_laptop_desk",
+   "clip": "k70_laptop_desk",
+   "name": "Laptop am Schreibtisch · tippen",
+   "category": "buero",
+   "duration": 31.367,
+   "command": "Zeig Laptop am Schreibtisch · tippen",
+   "alternatives": [
+    "Laptop am Schreibtisch · tippen",
+    "Aktiviere Laptop am Schreibtisch · tippen",
+    "Starte Laptop am Schreibtisch · tippen"
+   ],
+   "private": false,
+   "scene": "study",
+   "section": "buero",
+   "original_name": "5) Open laptop and starts typing and then closes the laptop (Sitting At A Desk)",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack - Laptop Animations By Sim Eliza.package",
+   "resource_id": "k70_laptop_desk",
+   "source_key": "",
+   "source_pose": "Gaming Simmer:PosePack_202110242214313517_set_13",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Schreibtisch",
+    "Bürostuhl",
+    "Laptop"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Laptop & Arbeiten",
+   "environment_binding": {
+    "scene": "study",
+    "slot": "desk",
+    "label": "Schreibtisch & Laptop"
+   },
+   "activity_tags": [
+    "büro",
+    "computer",
+    "arbeit",
+    "laptop",
+    "schreibtisch",
+    "tippen",
+    "bildschirm"
+   ],
+   "prop_binding": {
+    "label": "Laptop",
+    "station": "desk",
+    "type": "laptop",
+    "mode": "desk",
+    "screen": "work",
+    "hand": ""
+   }
+  },
+  {
+   "id": "k70_pc_help_a",
+   "clip": "k70_pc_help_a",
+   "name": "Computerhilfe · helfende Person",
+   "category": "buero",
+   "duration": 10.033,
+   "command": "Zeig Computerhilfe · helfende Person",
+   "alternatives": [
+    "Computerhilfe · helfende Person",
+    "Aktiviere Computerhilfe · helfende Person",
+    "Starte Computerhilfe · helfende Person"
+   ],
+   "private": false,
+   "scene": "study",
+   "section": "buero",
+   "original_name": "Sim A",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "[SL] Help At The Computer.package",
+   "resource_id": "k70_pc_help_a",
+   "source_key": "",
+   "source_pose": "simsie_loux:PosePack_202505061639492805_set_1",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Schreibtisch",
+    "Bürostuhl",
+    "Monitor"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.035,
+    "root_travel": 0.078,
+    "traveling": false
+   },
+   "family": "Computerhilfe",
+   "environment_binding": {
+    "scene": "study",
+    "slot": "desk",
+    "label": "Schreibtisch & Monitor"
+   },
+   "activity_tags": [
+    "büro",
+    "computer",
+    "arbeit",
+    "hilfe",
+    "monitor",
+    "erklären",
+    "bildschirm"
+   ],
+   "shared_capable": true,
+   "paired": true
+  },
+  {
+   "id": "k70_pc_help_b",
+   "clip": "k70_pc_help_b",
+   "name": "Computerhilfe · am Computer",
+   "category": "buero",
+   "duration": 10.033,
+   "command": "Zeig Computerhilfe · am Computer",
+   "alternatives": [
+    "Computerhilfe · am Computer",
+    "Aktiviere Computerhilfe · am Computer",
+    "Starte Computerhilfe · am Computer"
+   ],
+   "private": false,
+   "scene": "study",
+   "section": "buero",
+   "original_name": "Sim B",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "[SL] Help At The Computer.package",
+   "resource_id": "k70_pc_help_b",
+   "source_key": "",
+   "source_pose": "simsie_loux:PosePack_202505061639492805_set_2",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Schreibtisch",
+    "Bürostuhl",
+    "Monitor",
+    "Maus"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.002,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Computerhilfe",
+   "environment_binding": {
+    "scene": "study",
+    "slot": "desk",
+    "label": "Schreibtisch & Monitor"
+   },
+   "activity_tags": [
+    "büro",
+    "computer",
+    "arbeit",
+    "monitor",
+    "stuhl",
+    "denken",
+    "bildschirm"
+   ],
+   "shared_capable": true,
+   "paired": true
+  },
+  {
+   "id": "k70_crouch_sprint",
+   "clip": "k70_crouch_sprint",
+   "name": "Start & Sprint",
+   "category": "unterwegs",
+   "duration": 4.767,
+   "command": "Zeig Start & Sprint",
+   "alternatives": [
+    "Start & Sprint",
+    "Aktiviere Start & Sprint",
+    "Starte Start & Sprint"
+   ],
+   "private": false,
+   "scene": "living",
+   "section": "sport",
+   "original_name": "Crouch Start and Sprint",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "WalksSkipJump_WTS2.package",
+   "resource_id": "k70_crouch_sprint",
+   "source_key": "",
+   "source_pose": "WTS2:PosePack_202107301312211766_set_1",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Freie Wohnfläche"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "aktiv",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 1.274,
+    "root_travel": 4.967,
+    "traveling": true
+   },
+   "family": "Bewegung & Sprünge",
+   "environment_binding": {
+    "scene": "living",
+    "slot": "floor",
+    "label": "Wohnbereich · freie Fläche"
+   },
+   "activity_tags": [
+    "bewegung",
+    "gehen",
+    "sprung",
+    "sport"
+   ]
+  },
+  {
+   "id": "k70_stomp_walk",
+   "clip": "k70_stomp_walk",
+   "name": "Stampfender Gang",
+   "category": "unterwegs",
+   "duration": 3.8,
+   "command": "Zeig Stampfender Gang",
+   "alternatives": [
+    "Stampfender Gang",
+    "Aktiviere Stampfender Gang",
+    "Starte Stampfender Gang"
+   ],
+   "private": false,
+   "scene": "living",
+   "section": "sport",
+   "original_name": "Stomping and Walking",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "WalksSkipJump_WTS2.package",
+   "resource_id": "k70_stomp_walk",
+   "source_key": "",
+   "source_pose": "WTS2:PosePack_202107301312211766_set_2",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Freie Wohnfläche"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "aktiv",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.92,
+    "root_travel": 3.131,
+    "traveling": true
+   },
+   "family": "Bewegung & Sprünge",
+   "environment_binding": {
+    "scene": "living",
+    "slot": "floor",
+    "label": "Wohnbereich · freie Fläche"
+   },
+   "activity_tags": [
+    "bewegung",
+    "gehen",
+    "sprung",
+    "sport"
+   ]
+  },
+  {
+   "id": "k70_skip",
+   "clip": "k70_skip",
+   "name": "Hüpfender Gang",
+   "category": "unterwegs",
+   "duration": 4.6,
+   "command": "Zeig Hüpfender Gang",
+   "alternatives": [
+    "Hüpfender Gang",
+    "Aktiviere Hüpfender Gang",
+    "Starte Hüpfender Gang"
+   ],
+   "private": false,
+   "scene": "living",
+   "section": "sport",
+   "original_name": "Skipping",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "WalksSkipJump_WTS2.package",
+   "resource_id": "k70_skip",
+   "source_key": "",
+   "source_pose": "WTS2:PosePack_202107301312211766_set_3",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Freie Wohnfläche"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "aktiv",
+    "arm": "Bauch",
+    "static_pose": false,
+    "mean_speed": 1.615,
+    "root_travel": 4.126,
+    "traveling": true
+   },
+   "family": "Bewegung & Sprünge",
+   "environment_binding": {
+    "scene": "living",
+    "slot": "floor",
+    "label": "Wohnbereich · freie Fläche"
+   },
+   "activity_tags": [
+    "bewegung",
+    "gehen",
+    "sprung",
+    "sport"
+   ]
+  },
+  {
+   "id": "k70_sad_walk",
+   "clip": "k70_sad_walk",
+   "name": "Trauriger Gang",
+   "category": "unterwegs",
+   "duration": 4.1,
+   "command": "Zeig Trauriger Gang",
+   "alternatives": [
+    "Trauriger Gang",
+    "Aktiviere Trauriger Gang",
+    "Starte Trauriger Gang"
+   ],
+   "private": false,
+   "scene": "living",
+   "section": "sport",
+   "original_name": "Sad Walking",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "WalksSkipJump_WTS2.package",
+   "resource_id": "k70_sad_walk",
+   "source_key": "",
+   "source_pose": "WTS2:PosePack_202107301312211766_set_4",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Freie Wohnfläche"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "aktiv",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.776,
+    "root_travel": 2.964,
+    "traveling": true
+   },
+   "family": "Bewegung & Sprünge",
+   "environment_binding": {
+    "scene": "living",
+    "slot": "floor",
+    "label": "Wohnbereich · freie Fläche"
+   },
+   "activity_tags": [
+    "bewegung",
+    "gehen",
+    "sprung",
+    "sport"
+   ]
+  },
+  {
+   "id": "k70_step_down_walk",
+   "clip": "k70_step_down_walk",
+   "name": "Schritt über Hindernis",
+   "category": "unterwegs",
+   "duration": 4.8,
+   "command": "Zeig Schritt über Hindernis",
+   "alternatives": [
+    "Schritt über Hindernis",
+    "Aktiviere Schritt über Hindernis",
+    "Starte Schritt über Hindernis"
+   ],
+   "private": false,
+   "scene": "living",
+   "section": "sport",
+   "original_name": "Walking on Top of Object then Stepping Down",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "WalksSkipJump_WTS2.package",
+   "resource_id": "k70_step_down_walk",
+   "source_key": "",
+   "source_pose": "WTS2:PosePack_202107301312211766_set_5",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Freie Wohnfläche"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "aktiv",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 1.011,
+    "root_travel": 3.981,
+    "traveling": true
+   },
+   "family": "Bewegung & Sprünge",
+   "environment_binding": {
+    "scene": "living",
+    "slot": "floor",
+    "label": "Wohnbereich · freie Fläche"
+   },
+   "activity_tags": [
+    "bewegung",
+    "gehen",
+    "sprung",
+    "sport"
+   ]
+  },
+  {
+   "id": "k70_jump_object",
+   "clip": "k70_jump_object",
+   "name": "Sprung über Hindernis",
+   "category": "unterwegs",
+   "duration": 4.7,
+   "command": "Zeig Sprung über Hindernis",
+   "alternatives": [
+    "Sprung über Hindernis",
+    "Aktiviere Sprung über Hindernis",
+    "Starte Sprung über Hindernis"
+   ],
+   "private": false,
+   "scene": "living",
+   "section": "sport",
+   "original_name": "Jumping Over Object",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "WalksSkipJump_WTS2.package",
+   "resource_id": "k70_jump_object",
+   "source_key": "",
+   "source_pose": "WTS2:PosePack_202107301312211766_set_6",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Freie Wohnfläche"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "aktiv",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 1.208,
+    "root_travel": 3.771,
+    "traveling": true
+   },
+   "family": "Bewegung & Sprünge",
+   "environment_binding": {
+    "scene": "living",
+    "slot": "floor",
+    "label": "Wohnbereich · freie Fläche"
+   },
+   "activity_tags": [
+    "bewegung",
+    "gehen",
+    "sprung",
+    "sport"
+   ]
+  },
+  {
+   "id": "k70_clean_bathtub",
+   "clip": "k70_clean_bathtub",
+   "name": "Badewanne reinigen",
+   "category": "bad",
+   "duration": 5.333,
+   "command": "Zeig Badewanne reinigen",
+   "alternatives": [
+    "Badewanne reinigen",
+    "Aktiviere Badewanne reinigen",
+    "Starte Badewanne reinigen"
+   ],
+   "private": false,
+   "scene": "bathroom",
+   "effect": "care",
+   "section": "alltag",
+   "original_name": "Cleaning Bathtub",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "(SkyaSims) Cleaning Animations (FIXED).package",
+   "resource_id": "k70_clean_bathtub",
+   "source_key": "",
+   "source_pose": "SkyaSims:PosePack_202308111430373864_set_6",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Badewanne",
+    "Schwamm"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.09,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Badreinigung",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "tub_clean",
+    "label": "Badewanne & Reinigung"
+   },
+   "activity_tags": [
+    "bad",
+    "putzen",
+    "badewanne",
+    "schwamm",
+    "geschirrtuch",
+    "sponge"
+   ],
+   "prop_binding": {
+    "label": "Schwamm",
+    "station": "tub_clean",
+    "type": "sponge",
+    "mode": "wipe",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "k70_bed_eat_force",
+   "clip": "k70_bed_eat_force",
+   "name": "Essen im Bett · zögerlich",
+   "category": "kueche",
+   "duration": 10.367,
+   "command": "Zeig Essen im Bett · zögerlich",
+   "alternatives": [
+    "Essen im Bett · zögerlich",
+    "Aktiviere Essen im Bett · zögerlich",
+    "Starte Essen im Bett · zögerlich"
+   ],
+   "private": false,
+   "scene": "bedroom",
+   "section": "kueche",
+   "original_name": "1.1) Sitting on a bed forcing themself to eat",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 88 by Sim Eliza (Tray Animations).package",
+   "resource_id": "k70_bed_eat_force",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202402252024415537_set_1",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Bett",
+    "Schüssel"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.009,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Aus der Schüssel essen",
+   "environment_binding": {
+    "scene": "bedroom",
+    "slot": "bed",
+    "label": "Bett & Schüssel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "bett",
+    "schüssel",
+    "löffel",
+    "bowl"
+   ],
+   "prop_binding": {
+    "label": "Schüssel",
+    "station": "bed",
+    "type": "bowl",
+    "mode": "hold",
+    "hand": "L"
+   }
+  },
+  {
+   "id": "k70_clean_toilet",
+   "clip": "k70_clean_toilet",
+   "name": "Toilette reinigen",
+   "category": "bad",
+   "duration": 2.1,
+   "command": "Zeig Toilette reinigen",
+   "alternatives": [
+    "Toilette reinigen",
+    "Aktiviere Toilette reinigen",
+    "Starte Toilette reinigen"
+   ],
+   "private": false,
+   "scene": "bathroom",
+   "effect": "care",
+   "section": "unassigned",
+   "original_name": "Cleaning Toilet",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "(SkyaSims) Cleaning Animations (FIXED).package",
+   "resource_id": "k70_clean_toilet",
+   "source_key": "",
+   "source_pose": "SkyaSims:PosePack_202308111430373864_set_5",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Badezimmer"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.087,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Badreinigung",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "bathroom_front",
+    "label": "Badezimmer"
+   },
+   "activity_tags": [
+    "bad",
+    "putzen",
+    "toilette",
+    "unzugeordnet"
+   ],
+   "unassigned_reason": "Kein WC in der Badezimmer-Szene vorhanden; Animation bleibt erhalten und einzeln startbar."
+  },
+  {
+   "id": "k70_bowl_give_01",
+   "clip": "k70_bowl_give_01",
+   "name": "Schüssel an Kind reichen 1",
+   "category": "kueche",
+   "duration": 11.7,
+   "command": "Zeig Schüssel an Kind reichen 1",
+   "alternatives": [
+    "Schüssel an Kind reichen 1",
+    "Aktiviere Schüssel an Kind reichen 1",
+    "Starte Schüssel an Kind reichen 1"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "unassigned",
+   "original_name": "1.1) Adult giving a child a bowl",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 104 - Eating animations by Sim Eliza.package",
+   "resource_id": "k70_bowl_give_01",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202405262232008607_set_1",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Frühstücksecke",
+    "Sitzkissen"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "Bauch",
+    "static_pose": false,
+    "mean_speed": 0.065,
+    "root_travel": 0.127,
+    "traveling": false
+   },
+   "family": "Frühstücksecke & Kinderrolle",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "nook",
+    "label": "Frühstücksecke & Schüssel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "schüssel",
+    "kind",
+    "unzugeordnet"
+   ],
+   "unassigned_reason": "Erwachsenen-Kind-Übergabe ohne Kind-Avatar im Bestand; keine künstliche Rollenzuordnung."
+  },
+  {
+   "id": "k70_bowl_give_02",
+   "clip": "k70_bowl_give_02",
+   "name": "Schüssel an Kind reichen 2",
+   "category": "kueche",
+   "duration": 11.7,
+   "command": "Zeig Schüssel an Kind reichen 2",
+   "alternatives": [
+    "Schüssel an Kind reichen 2",
+    "Aktiviere Schüssel an Kind reichen 2",
+    "Starte Schüssel an Kind reichen 2"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "unassigned",
+   "original_name": "1.2) Adult giving a child a bowl",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 104 - Eating animations by Sim Eliza.package",
+   "resource_id": "k70_bowl_give_02",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202405262232008607_set_2",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Frühstücksecke",
+    "Sitzkissen"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "family": "Frühstücksecke & Kinderrolle",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "nook",
+    "label": "Frühstücksecke & Schüssel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "schüssel",
+    "kind",
+    "unzugeordnet"
+   ],
+   "unassigned_reason": "Erwachsenen-Kind-Übergabe ohne Kind-Avatar im Bestand; keine künstliche Rollenzuordnung."
+  },
+  {
+   "id": "k70_bowl_drink_child",
+   "clip": "k70_bowl_drink_child",
+   "name": "Kind trinkt aus Schüssel",
+   "category": "kueche",
+   "duration": 10.033,
+   "command": "Zeig Kind trinkt aus Schüssel",
+   "alternatives": [
+    "Kind trinkt aus Schüssel",
+    "Aktiviere Kind trinkt aus Schüssel",
+    "Starte Kind trinkt aus Schüssel"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "unassigned",
+   "original_name": "3) Child drinking from a bowl",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 104 - Eating animations by Sim Eliza.package",
+   "resource_id": "k70_bowl_drink_child",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202405262232008607_set_4",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Frühstücksecke",
+    "Sitzkissen"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Kopf",
+    "static_pose": true,
+    "mean_speed": 0.022,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Frühstücksecke & Kinderrolle",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "nook",
+    "label": "Frühstücksecke & Schüssel"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "schüssel",
+    "kind",
+    "trinken",
+    "unzugeordnet"
+   ],
+   "unassigned_reason": "Kinderperspektive; die acht Avatare sind erwachsene Figuren – Clip bleibt erhalten."
+  },
+  {
+   "id": "k70_tray_walk_collapse",
+   "clip": "k70_tray_walk_collapse",
+   "name": "Tablett tragen & stürzen",
+   "category": "kueche",
+   "duration": 8.367,
+   "command": "Zeig Tablett tragen & stürzen",
+   "alternatives": [
+    "Tablett tragen & stürzen",
+    "Aktiviere Tablett tragen & stürzen",
+    "Starte Tablett tragen & stürzen"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "unassigned",
+   "original_name": "2.1) Walking with a tray and collapses",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 88 by Sim Eliza (Tray Animations).package",
+   "resource_id": "k70_tray_walk_collapse",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202402252024415537_set_3",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Freie Küchenfläche"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "stehend",
+    "intensity": "aktiv",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.591,
+    "root_travel": 4.694,
+    "traveling": true
+   },
+   "family": "Tablett & Aufräumen",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "aisle",
+    "label": "Küche · freie Fläche"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "tablett",
+    "sturz",
+    "unzugeordnet"
+   ],
+   "unassigned_reason": "Dramatische Tablett-Sturzsequenz ohne sicheren Ablageplatz; nicht in den Alltag übernommen."
+  },
+  {
+   "id": "k70_sweep_plate",
+   "clip": "k70_sweep_plate",
+   "name": "Zerbrochenen Teller kehren",
+   "category": "kueche",
+   "duration": 21.7,
+   "command": "Zeig Zerbrochenen Teller kehren",
+   "alternatives": [
+    "Zerbrochenen Teller kehren",
+    "Aktiviere Zerbrochenen Teller kehren",
+    "Starte Zerbrochenen Teller kehren"
+   ],
+   "private": false,
+   "scene": "kitchen",
+   "section": "unassigned",
+   "original_name": "3.1) Sweeping up a broken plate",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Sims-4-Paket",
+   "source_package": "Animation Pack 88 by Sim Eliza (Tray Animations).package",
+   "resource_id": "k70_sweep_plate",
+   "source_key": "",
+   "source_pose": "Eliza:PosePack_202402252024415537_set_5",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Freie Küchenfläche"
+   ],
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.027,
+    "root_travel": 0.02,
+    "traveling": false
+   },
+   "family": "Tablett & Aufräumen",
+   "environment_binding": {
+    "scene": "kitchen",
+    "slot": "aisle",
+    "label": "Küche · freie Fläche"
+   },
+   "activity_tags": [
+    "küche",
+    "essen",
+    "wohnung",
+    "kehren",
+    "teller",
+    "unzugeordnet"
+   ],
+   "unassigned_reason": "Kehren eines zerbrochenen Tellers benötigt Kehrset/Scherben; kein künstliches Requisit zugeordnet."
+  },
+  {
+   "id": "w70_sauna_sit_calm",
+   "clip": "seated",
+   "name": "Saunabank · ruhig sitzen",
+   "category": "wellness",
+   "duration": 8.0,
+   "command": "Zeig Saunabank · ruhig sitzen",
+   "alternatives": [
+    "Saunabank · ruhig sitzen",
+    "Aktiviere Saunabank · ruhig sitzen",
+    "Starte Saunabank · ruhig sitzen"
+   ],
+   "private": false,
+   "scene": "sauna",
+   "effect": "sauna",
+   "section": "wellness",
+   "original_name": "Sitzen",
+   "original_name_source": "Bestandsaktivität (wiederverwendet)",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "resource_id": "seated",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Saunabank",
+    "Handtuch"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.001,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Saunabank",
+   "environment_binding": {
+    "scene": "sauna",
+    "slot": "sauna_bench_lower",
+    "label": "Saunakabine · untere Holzbank"
+   },
+   "activity_tags": [
+    "sauna",
+    "wellness",
+    "sitzen",
+    "entspannen",
+    "basis",
+    "handtuch",
+    "towel"
+   ],
+   "prop_binding": {
+    "label": "Handtuch",
+    "station": "sauna_bench_lower",
+    "type": "towel",
+    "mode": "hold",
+    "hand": "L"
+   }
+  },
+  {
+   "id": "w70_sauna_sit_relax",
+   "clip": "rascgal_sit_04",
+   "name": "Saunabank · entspannt auf der oberen Bank",
+   "category": "wellness",
+   "duration": 7.7,
+   "command": "Zeig Saunabank · entspannt auf der oberen Bank",
+   "alternatives": [
+    "Saunabank · entspannt auf der oberen Bank",
+    "Aktiviere Saunabank · entspannt auf der oberen Bank",
+    "Starte Saunabank · entspannt auf der oberen Bank"
+   ],
+   "private": false,
+   "scene": "sauna",
+   "effect": "sauna",
+   "section": "wellness",
+   "original_name": "Sitzsequenz 3 · ruhige sitzende Pose",
+   "original_name_source": "Bestandsaktivität (wiederverwendet)",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "resource_id": "rascgal_sit_04",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Saunabank",
+    "Handtuch"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.001,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Saunabank",
+   "environment_binding": {
+    "scene": "sauna",
+    "slot": "sauna_bench_upper",
+    "label": "Saunakabine · obere Holzbank"
+   },
+   "activity_tags": [
+    "sauna",
+    "wellness",
+    "sitzen",
+    "entspannen",
+    "basis",
+    "handtuch",
+    "obere_bank",
+    "towel"
+   ],
+   "prop_binding": {
+    "label": "Handtuch",
+    "station": "sauna_bench_upper",
+    "type": "towel",
+    "mode": "hold",
+    "hand": "L"
+   }
+  },
+  {
+   "id": "w70_sauna_water_silent",
+   "clip": "k70_tea_sip_silent",
+   "name": "Sauna · Wasser trinken",
+   "category": "wellness",
+   "duration": 18.367,
+   "command": "Zeig Sauna · Wasser trinken",
+   "alternatives": [
+    "Sauna · Wasser trinken",
+    "Aktiviere Sauna · Wasser trinken",
+    "Starte Sauna · Wasser trinken"
+   ],
+   "private": false,
+   "scene": "sauna",
+   "effect": "sauna",
+   "section": "wellness",
+   "original_name": "Sitting at the table drinking silent",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "source_package": "YS_It's Time For Tea(FREE).package",
+   "resource_id": "k70_tea_sip_silent",
+   "source_pose": "Yulya Simulya:PosePack_202012131555382241_set_4",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Saunabank",
+    "Trinkglas"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Saunabank",
+   "environment_binding": {
+    "scene": "sauna",
+    "slot": "sauna_bench_lower",
+    "label": "Saunakabine · Trinkglas"
+   },
+   "activity_tags": [
+    "sauna",
+    "wellness",
+    "sitzen",
+    "entspannen",
+    "basis",
+    "trinkglas",
+    "wasser",
+    "trinken",
+    "glass"
+   ],
+   "prop_binding": {
+    "label": "Trinkglas",
+    "station": "sauna_bench_lower",
+    "type": "glass",
+    "mode": "sip",
+    "hand": "L"
+   }
+  },
+  {
+   "id": "w70_sauna_water_talk",
+   "clip": "k70_tea_sip_talk",
+   "name": "Sauna · Wasser trinken & plaudern",
+   "category": "wellness",
+   "duration": 14.7,
+   "command": "Zeig Sauna · Wasser trinken & plaudern",
+   "alternatives": [
+    "Sauna · Wasser trinken & plaudern",
+    "Aktiviere Sauna · Wasser trinken & plaudern",
+    "Starte Sauna · Wasser trinken & plaudern"
+   ],
+   "private": false,
+   "scene": "sauna",
+   "effect": "sauna",
+   "section": "wellness",
+   "original_name": "Sitting at the table drinking and talking",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "source_package": "YS_It's Time For Tea(FREE).package",
+   "resource_id": "k70_tea_sip_talk",
+   "source_pose": "Yulya Simulya:PosePack_202012131555382241_set_3",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Saunabank",
+    "Trinkglas"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Saunabank",
+   "environment_binding": {
+    "scene": "sauna",
+    "slot": "sauna_bench_lower",
+    "label": "Saunakabine · Trinkglas"
+   },
+   "activity_tags": [
+    "sauna",
+    "wellness",
+    "sitzen",
+    "entspannen",
+    "basis",
+    "trinkglas",
+    "wasser",
+    "trinken",
+    "gespraech",
+    "glass"
+   ],
+   "prop_binding": {
+    "label": "Trinkglas",
+    "station": "sauna_bench_lower",
+    "type": "glass",
+    "mode": "sip",
+    "hand": "L"
+   }
+  },
+  {
+   "id": "w70_sauna_aufguss_silent",
+   "clip": "k70_tea_pour_silent",
+   "name": "Aufguss geben · still",
+   "category": "wellness",
+   "duration": 9.033,
+   "command": "Zeig Aufguss geben · still",
+   "alternatives": [
+    "Aufguss geben · still",
+    "Aktiviere Aufguss geben · still",
+    "Starte Aufguss geben · still"
+   ],
+   "private": false,
+   "scene": "sauna",
+   "effect": "aufguss",
+   "section": "wellness",
+   "original_name": "Holding a teapot silent",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "source_package": "YS_It's Time For Tea(FREE).package",
+   "resource_id": "k70_tea_pour_silent",
+   "source_pose": "Yulya Simulya:PosePack_202012131555382241_set_2",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Saunaofen",
+    "Saunakübel",
+    "Aufgusskelle"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.003,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Aufguss",
+   "environment_binding": {
+    "scene": "sauna",
+    "slot": "sauna_stove",
+    "label": "Saunakabine · Saunaofen & Aufguss"
+   },
+   "activity_tags": [
+    "sauna",
+    "wellness",
+    "aufguss",
+    "dampf",
+    "hitze",
+    "saunakuebel",
+    "aufgusskelle",
+    "basis",
+    "sauna_bucket",
+    "sauna_ladle"
+   ],
+   "prop_binding": {
+    "label": "Saunakübel",
+    "station": "sauna_stove",
+    "type": "sauna_bucket",
+    "mode": "hold",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "w70_sauna_aufguss_talk",
+   "clip": "k70_tea_pour_talk",
+   "name": "Aufguss geben & erzählen",
+   "category": "wellness",
+   "duration": 9.033,
+   "command": "Zeig Aufguss geben & erzählen",
+   "alternatives": [
+    "Aufguss geben & erzählen",
+    "Aktiviere Aufguss geben & erzählen",
+    "Starte Aufguss geben & erzählen"
+   ],
+   "private": false,
+   "scene": "sauna",
+   "effect": "aufguss",
+   "section": "wellness",
+   "original_name": "Holding a teapot talking",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "source_package": "YS_It's Time For Tea(FREE).package",
+   "resource_id": "k70_tea_pour_talk",
+   "source_pose": "Yulya Simulya:PosePack_202012131555382241_set_1",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Saunaofen",
+    "Saunakübel",
+    "Aufgusskelle"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.003,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Aufguss",
+   "environment_binding": {
+    "scene": "sauna",
+    "slot": "sauna_stove",
+    "label": "Saunakabine · Saunaofen & Aufguss"
+   },
+   "activity_tags": [
+    "sauna",
+    "wellness",
+    "aufguss",
+    "dampf",
+    "hitze",
+    "saunakuebel",
+    "aufgusskelle",
+    "basis",
+    "gespraech",
+    "sauna_bucket",
+    "sauna_ladle"
+   ],
+   "prop_binding": {
+    "label": "Saunakübel",
+    "station": "sauna_stove",
+    "type": "sauna_bucket",
+    "mode": "hold",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "w70_rest_stretch",
+   "clip": "stretch",
+   "name": "Im Ruhebereich strecken",
+   "category": "wellness",
+   "duration": 5.8,
+   "command": "Zeig Im Ruhebereich strecken",
+   "alternatives": [
+    "Im Ruhebereich strecken",
+    "Aktiviere Im Ruhebereich strecken",
+    "Starte Im Ruhebereich strecken"
+   ],
+   "private": false,
+   "scene": "sauna",
+   "effect": "sauna",
+   "section": "wellness",
+   "original_name": "Strecken",
+   "original_name_source": "Bestandsaktivität (wiederverwendet)",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "resource_id": "stretch",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Ruhebereich",
+    "Handtuch"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "aktiv",
+    "arm": "erhoben",
+    "static_pose": false,
+    "mean_speed": 0.137,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Ruhebereich",
+   "environment_binding": {
+    "scene": "sauna",
+    "slot": "rest_floor",
+    "label": "Ruhebereich · Bewegung"
+   },
+   "activity_tags": [
+    "sauna",
+    "wellness",
+    "ruhe",
+    "liegen",
+    "entspannen",
+    "basis",
+    "strecken",
+    "handtuch",
+    "towel"
+   ],
+   "prop_binding": {
+    "label": "Handtuch",
+    "station": "rest_floor",
+    "type": "towel",
+    "mode": "hold",
+    "hand": "R"
+   }
+  },
+  {
+   "id": "w70_lounge_rest",
+   "clip": "a2lie_aufwachen_03",
+   "name": "Wellnessliege · ruhen",
+   "category": "wellness",
+   "duration": 5.367,
+   "command": "Zeig Wellnessliege · ruhen",
+   "alternatives": [
+    "Wellnessliege · ruhen",
+    "Aktiviere Wellnessliege · ruhen",
+    "Starte Wellnessliege · ruhen"
+   ],
+   "private": false,
+   "scene": "sauna",
+   "effect": "sauna",
+   "section": "wellness",
+   "original_name": "Freie Schlafschleife",
+   "original_name_source": "Bestandsaktivität (wiederverwendet)",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "source_package": "[DebugGod] wake up animation pack.package",
+   "resource_id": "2a5b3c730a8d0c15bcab590e7afa878cc9e8107ec08a04f3db4941f1ec8ccf9d",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Wellnessliege"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.001,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Wellnessliege",
+   "environment_binding": {
+    "scene": "sauna",
+    "slot": "wellness_lounger",
+    "label": "Ruhebereich · Wellnessliege"
+   },
+   "activity_tags": [
+    "sauna",
+    "wellness",
+    "ruhe",
+    "liegen",
+    "entspannen",
+    "basis",
+    "atmen"
+   ]
+  },
+  {
+   "id": "w70_lounge_calm",
+   "clip": "a2lie_aufwachen_01",
+   "name": "Wellnessliege · entspannen",
+   "category": "wellness",
+   "duration": 4.033,
+   "command": "Zeig Wellnessliege · entspannen",
+   "alternatives": [
+    "Wellnessliege · entspannen",
+    "Aktiviere Wellnessliege · entspannen",
+    "Starte Wellnessliege · entspannen"
+   ],
+   "private": false,
+   "scene": "sauna",
+   "effect": "sauna",
+   "section": "wellness",
+   "original_name": "Schlafschleife",
+   "original_name_source": "Bestandsaktivität (wiederverwendet)",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "source_package": "[DebugGod] wake up animation pack.package",
+   "resource_id": "2ee1a4f6e78ef9d1ba14bd10cdf20aefea5c8b04b1a10641312f9e214cd92218",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Wellnessliege"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.001,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Wellnessliege",
+   "environment_binding": {
+    "scene": "sauna",
+    "slot": "wellness_lounger",
+    "label": "Ruhebereich · Wellnessliege"
+   },
+   "activity_tags": [
+    "sauna",
+    "wellness",
+    "ruhe",
+    "liegen",
+    "entspannen",
+    "basis"
+   ]
+  },
+  {
+   "id": "w70_lounge_wrap",
+   "clip": "a2lie_aufwachen_05",
+   "name": "Wellnessliege · sanft ruhen",
+   "category": "wellness",
+   "duration": 11.367,
+   "command": "Zeig Wellnessliege · sanft ruhen",
+   "alternatives": [
+    "Wellnessliege · sanft ruhen",
+    "Aktiviere Wellnessliege · sanft ruhen",
+    "Starte Wellnessliege · sanft ruhen"
+   ],
+   "private": false,
+   "scene": "sauna",
+   "effect": "sauna",
+   "section": "wellness",
+   "original_name": "Von Katze geweckt",
+   "original_name_source": "Bestandsaktivität (wiederverwendet)",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "source_package": "[DebugGod] wake up animation pack.package",
+   "resource_id": "45578721ab398779f5deb79094064204a5e4fde222eb76d14a107994b9c615e6",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Wellnessliege"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.019,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Wellnessliege",
+   "environment_binding": {
+    "scene": "sauna",
+    "slot": "wellness_lounger",
+    "label": "Ruhebereich · Wellnessliege"
+   },
+   "activity_tags": [
+    "sauna",
+    "wellness",
+    "ruhe",
+    "liegen",
+    "entspannen",
+    "basis"
+   ]
+  },
+  {
+   "id": "w70_sauna_bank_talk_a",
+   "clip": "a2sit_sitzgespraech_01",
+   "name": "Saunabank · Gespräch A",
+   "category": "wellness",
+   "duration": 6.8,
+   "command": "Zeig Saunabank · Gespräch A",
+   "alternatives": [
+    "Saunabank · Gespräch A",
+    "Aktiviere Saunabank · Gespräch A",
+    "Starte Saunabank · Gespräch A"
+   ],
+   "private": false,
+   "scene": "sauna",
+   "effect": "sauna",
+   "section": "wellness",
+   "original_name": "Sitzgespräch 1",
+   "original_name_source": "Bestandsaktivität (wiederverwendet)",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "source_package": "Grindana_AnimationPack v3.package",
+   "resource_id": "ac8b59194925498b069964554e712bbb5e157484ad2fefbefd4ea3f59a279c28",
+   "participants": 2,
+   "group": "pair",
+   "furniture": [
+    "Saunabank"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.004,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Saunagespräche",
+   "environment_binding": {
+    "scene": "sauna",
+    "slot": "sauna_bench_lower",
+    "label": "Saunakabine · Holzbank"
+   },
+   "activity_tags": [
+    "sauna",
+    "wellness",
+    "gespraech",
+    "reden",
+    "basis",
+    "bankgespraech"
+   ],
+   "paired": true,
+   "shared_capable": true
+  },
+  {
+   "id": "w70_sauna_bank_talk_b",
+   "clip": "a2sit_sitzgespraech_02",
+   "name": "Saunabank · Gespräch B",
+   "category": "wellness",
+   "duration": 6.8,
+   "command": "Zeig Saunabank · Gespräch B",
+   "alternatives": [
+    "Saunabank · Gespräch B",
+    "Aktiviere Saunabank · Gespräch B",
+    "Starte Saunabank · Gespräch B"
+   ],
+   "private": false,
+   "scene": "sauna",
+   "effect": "sauna",
+   "section": "wellness",
+   "original_name": "Sitzgespräch 2",
+   "original_name_source": "Bestandsaktivität (wiederverwendet)",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "source_package": "Grindana_AnimationPack v3.package",
+   "resource_id": "51e76506f388a2ace64a6fe6d39004930894eb5fb9e63ad42018a8aaab3d7e5c",
+   "participants": 2,
+   "group": "pair",
+   "furniture": [
+    "Saunabank"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.005,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Saunagespräche",
+   "environment_binding": {
+    "scene": "sauna",
+    "slot": "sauna_bench_lower",
+    "label": "Saunakabine · Holzbank"
+   },
+   "activity_tags": [
+    "sauna",
+    "wellness",
+    "gespraech",
+    "reden",
+    "basis",
+    "bankgespraech"
+   ],
+   "paired": true,
+   "shared_capable": true
+  },
+  {
+   "id": "w70_cool_down",
+   "clip": "ds_getready_shower",
+   "name": "Abkühlung · Duschen",
+   "category": "wellness",
+   "duration": 15.6,
+   "command": "Zeig Abkühlung · Duschen",
+   "alternatives": [
+    "Abkühlung · Duschen",
+    "Aktiviere Abkühlung · Duschen",
+    "Starte Abkühlung · Duschen"
+   ],
+   "private": false,
+   "scene": "bathroom",
+   "effect": "run",
+   "section": "wellness",
+   "original_name": "SHOWER",
+   "original_name_source": "Sims-4-Paketlabel",
+   "source": "Bestandsanimation (wiederverwendet)",
+   "source_package": "DS_GETREADYANIMATIONPACK.package.crdownload",
+   "resource_id": "bfdfb1b34b47ed1104ad570184c9caa3c5182f4a654edd8be33809f15369dad8",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [
+    "Dusche"
+   ],
+   "outfits": [
+    "basis"
+   ],
+   "required_outfit": "basis",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "aktiv",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.152,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "Abkühlung",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "shower",
+    "label": "Dusche · Abkühlung"
+   },
+   "activity_tags": [
+    "wellness",
+    "sauna",
+    "abkuehlung",
+    "dusche",
+    "wasser",
+    "basis"
    ]
   },
   {

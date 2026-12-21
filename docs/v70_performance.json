@@ -1,0 +1,493 @@
+{
+ "version": "v70",
+ "build": "mateo-v70",
+ "method": "Lokaler isolierter Testserver (Port 51146, v70), Edge/Chromium headless 1440×900, 12 Proben à 140 ms je Fall; zusätzlich WebKit 390×844 iPhone-13-Emulation; Headless-Werte, keine physische Geräteabnahme. Vergleichswerte v69 aus docs/v69_performance.json (gleiche Edge/WebKit-Methodik, isolierter Server).",
+ "desktop_edge": {
+  "build": "mateo-v70",
+  "errors": [],
+  "network_after_load": {
+   "count": 102,
+   "total_transfer": 120112820,
+   "by": {
+    "scripts": 1631707,
+    "json": 210325,
+    "glb": 97995536,
+    "other": 20275252
+   }
+  },
+  "cases": {
+   "idle_living": {
+    "avg_fps": 60.3,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 61,
+    "samples": 12,
+    "calls": 21,
+    "triangles": 13302,
+    "scene": "living"
+   },
+   "phone": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 30,
+    "triangles": 13660,
+    "scene": "living"
+   },
+   "bath": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 90,
+    "triangles": 66244,
+    "scene": "bathroom"
+   },
+   "idle_kitchen": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 107,
+    "triangles": 18710,
+    "scene": "kitchen"
+   },
+   "idle_study": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 86,
+    "triangles": 17320,
+    "scene": "study"
+   },
+   "idle_sauna": {
+    "avg_fps": 59.0,
+    "median_fps": 60.0,
+    "min_fps": 57,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 89,
+    "triangles": 65238,
+    "scene": "sauna"
+   },
+   "kitchen_dishes": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 106,
+    "triangles": 16788,
+    "scene": "kitchen"
+   },
+   "study_laptop": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 90,
+    "triangles": 17282,
+    "scene": "study"
+   },
+   "sauna_sit": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 51,
+    "triangles": 61110,
+    "scene": "sauna"
+   },
+   "sauna_aufguss": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 70,
+    "triangles": 62930,
+    "scene": "sauna"
+   },
+   "sauna_lounge": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 58,
+    "triangles": 61236,
+    "scene": "sauna"
+   },
+   "cool_down": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 93,
+    "triangles": 67916,
+    "scene": "bathroom"
+   }
+  }
+ },
+ "mobile_webkit": {
+  "engine": "webkit",
+  "viewport": [
+   390,
+   844
+  ],
+  "dpr": 3,
+  "low_quality": true,
+  "cases": {
+   "idle_studio": {
+    "avg_fps": 60.5,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 62,
+    "samples": 12,
+    "calls": 4,
+    "triangles": 12130
+   },
+   "idle_living": {
+    "avg_fps": 60.3,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 64,
+    "samples": 12,
+    "calls": 21,
+    "triangles": 13302
+   },
+   "idle_kitchen": {
+    "avg_fps": 60.5,
+    "median_fps": 60.5,
+    "min_fps": 60,
+    "max_fps": 61,
+    "samples": 12,
+    "calls": 107,
+    "triangles": 18710
+   },
+   "idle_study": {
+    "avg_fps": 60.7,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 62,
+    "samples": 12,
+    "calls": 86,
+    "triangles": 17320
+   },
+   "idle_sauna": {
+    "avg_fps": 58.7,
+    "median_fps": 60.0,
+    "min_fps": 52,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 66,
+    "triangles": 61726
+   },
+   "idle_bathroom": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 71,
+    "triangles": 63684
+   },
+   "phone": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 30,
+    "triangles": 13592
+   },
+   "bath": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 86,
+    "triangles": 64888
+   },
+   "kitchen_dishes": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 106,
+    "triangles": 16788
+   },
+   "study_laptop": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 90,
+    "triangles": 17282
+   },
+   "sauna_sit": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 51,
+    "triangles": 60678
+   },
+   "sauna_aufguss": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 70,
+    "triangles": 62498
+   },
+   "sauna_lounge": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 58,
+    "triangles": 60804
+   },
+   "cool_down": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 93,
+    "triangles": 66548
+   }
+  },
+  "errors": [
+   "console:WebSocket connection to 'wss://127.0.0.1:51146/ws' failed: WebSocket is closed before the connection is established."
+  ]
+ },
+ "worst_case_avatar_sauna_sit": {
+  "mateo_busch": {
+   "outfit": "basis",
+   "calls": 54,
+   "triangles": 136593,
+   "geometries": 46,
+   "textures": 14
+  },
+  "mark_phillips": {
+   "outfit": "basis",
+   "calls": 54,
+   "triangles": 89109,
+   "geometries": 49,
+   "textures": 18
+  },
+  "jannik_schumann": {
+   "outfit": "basis",
+   "calls": 54,
+   "triangles": 98189,
+   "geometries": 49,
+   "textures": 22
+  },
+  "colten_derozen": {
+   "outfit": "basis",
+   "calls": 54,
+   "triangles": 99354,
+   "geometries": 49,
+   "textures": 26
+  },
+  "anton_drieger": {
+   "outfit": "basis",
+   "calls": 54,
+   "triangles": 74526,
+   "geometries": 49,
+   "textures": 30
+  },
+  "ian_francis": {
+   "outfit": "basis",
+   "calls": 54,
+   "triangles": 73775,
+   "geometries": 49,
+   "textures": 34
+  },
+  "johnny_schwarz": {
+   "outfit": "basis",
+   "calls": 54,
+   "triangles": 157521,
+   "geometries": 49,
+   "textures": 38
+  },
+  "matthias_schweighoefer": {
+   "outfit": "basis",
+   "calls": 55,
+   "triangles": 61158,
+   "geometries": 55,
+   "textures": 44
+  }
+ },
+ "comparison_vs_v69": {
+  "reference": "docs/v69_performance.json (Headless Edge/WebKit, isolierter Server)",
+  "v69_desktop_edge": {
+   "idle_living": {
+    "avg_fps": 60,
+    "calls": 7,
+    "triangles": 67061,
+    "scene": "studio"
+   },
+   "phone_activity": {
+    "avg_fps": 60,
+    "calls": 33,
+    "triangles": 68591,
+    "scene": "living"
+   },
+   "bath_activity": {
+    "avg_fps": 60,
+    "calls": 90,
+    "triangles": 141719,
+    "scene": "bathroom"
+   }
+  },
+  "v70_desktop_edge": {
+   "idle_living": {
+    "avg_fps": 60.3,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 61,
+    "samples": 12,
+    "calls": 21,
+    "triangles": 13302,
+    "scene": "living"
+   },
+   "phone": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 30,
+    "triangles": 13660,
+    "scene": "living"
+   },
+   "bath": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 90,
+    "triangles": 66244,
+    "scene": "bathroom"
+   },
+   "idle_kitchen": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 107,
+    "triangles": 18710,
+    "scene": "kitchen"
+   },
+   "idle_study": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 86,
+    "triangles": 17320,
+    "scene": "study"
+   },
+   "idle_sauna": {
+    "avg_fps": 59.0,
+    "median_fps": 60.0,
+    "min_fps": 57,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 89,
+    "triangles": 65238,
+    "scene": "sauna"
+   },
+   "kitchen_dishes": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 106,
+    "triangles": 16788,
+    "scene": "kitchen"
+   },
+   "study_laptop": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 90,
+    "triangles": 17282,
+    "scene": "study"
+   },
+   "sauna_sit": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 51,
+    "triangles": 61110,
+    "scene": "sauna"
+   },
+   "sauna_aufguss": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 70,
+    "triangles": 62930,
+    "scene": "sauna"
+   },
+   "sauna_lounge": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 58,
+    "triangles": 61236,
+    "scene": "sauna"
+   },
+   "cool_down": {
+    "avg_fps": 60.0,
+    "median_fps": 60.0,
+    "min_fps": 60,
+    "max_fps": 60,
+    "samples": 12,
+    "calls": 93,
+    "triangles": 67916,
+    "scene": "bathroom"
+   }
+  },
+  "notes": [
+   "v69 hatte 6 Szenen (studio/living/sofa/bedroom/fitness/bathroom); v70 ergänzt kitchen/study/sauna und behält alle v69-Funktionen.",
+   "Alle v70-Desktop- und WebKit-Fälle erreichen 60 FPS (Median 60; gelegentliche Einzelausreißer nach unten/oben in Headless-SwiftShader).",
+   "v70 Network-after-load 120.112.820 B umfasst den frischen ungecachten Transfer inkl. bestehender Animations-GLBs und des neuen animations_v70.glb (4.879.148 B); v69-Wert 20.451.530 B stammt aus dem v69-Lauf mit anderem Cache-/Szenenzustand und ist kein 1:1-Transfervergleich.",
+   "Neue Szenen (Desktop Edge): kitchen idle 107 Calls/18.710 Dreiecke, study idle 86/17.320, sauna idle 89/65.238; Aktivitäten kitchen_dishes 106/16.788, study_laptop 90/17.282, sauna_sit 51/61.110, sauna_aufguss 70/62.930, sauna_lounge 58/61.236, cool_down 93/67.916.",
+   "Mobile WebKit lowQuality=true: alle Fälle 60 FPS im Median; sauna idle 66 Calls/61.726 Dreiecke (avg 58,7 FPS), sauna_sit 51/60.678, sauna_aufguss 70/62.498, kitchen_dishes 107/18.710, study_laptop 90/17.282, phone 30/13.592, bath 86/64.888.",
+   "Modell-Cache unverändert Desktop 12 / iPhone-4GB 4; keine neuen Texturen/Modelle für die Sauna (nur wiederverwendete Animationsclips + prozedurale Geometrie).",
+   "Headless-SwiftShader-Messungen, keine physische Geräteabnahme; Vergleichswerte v69 aus dokumentiertem Lauf, unterschiedliche Avatar-/Szenenzusammensetzung möglich."
+  ]
+ }
+}

@@ -31,9 +31,9 @@ class LivingCatalogTests(unittest.TestCase):
             profiles[aid] = (prof.get("chronotype"), prof.get("energy"), prof.get("favorite_activity"))
             plan = living.day_plan(aid, cfg)
             phases = {b["phase"] for b in plan}
-            for required in ("wakeup", "hygiene", "breakfast", "sport", "leisure", "relaxation", "wind_down", "sleep"):
+            for required in ("wakeup", "hygiene", "breakfast", "sport", "wellness", "leisure", "relaxation", "wind_down", "sleep"):
                 self.assertIn(required, phases, aid)
-            self.assertEqual(len(plan), 13, aid)
+            self.assertEqual(len(plan), 14, aid)
             # Every activity in every block exists, is public, and carries scene metadata.
             catalog = {a["id"]: a for a in jannik.effective_activities()}
             for block in plan:
@@ -118,7 +118,7 @@ class LivingCatalogTests(unittest.TestCase):
         self.assertIsNotNone(action)
         self.assertEqual(action["type"], "living_action")
         self.assertFalse(action["private_safe"] is False)
-        self.assertIn(action["scene"], {"living", "sofa", "studio", "bedroom", "fitness", "bathroom"})
+        self.assertIn(action["scene"], {"living", "sofa", "studio", "bedroom", "fitness", "bathroom", "kitchen", "study", "sauna"})
         self.assertTrue(action["clip"])
         # Repeated ticks before end do not produce a new action (no rapid loop).
         self.assertIsNone(ctrl.tick(now=ts + 0.2))

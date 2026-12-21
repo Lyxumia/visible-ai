@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v69';
+  var CLIENT_BUILD = 'mateo-v70';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -185,9 +185,19 @@
     if (value === 'basis' || value === 'original') return 'basis';
     return value === 'sport' ? 'sport' : 'alltag';
   }
+  var saunaReturnScene = 'living';
   function isBathroomBaseOnly() {
     return activeScene === 'bathroom' || !!showerMode ||
       ['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse', 'brush'].indexOf(sceneEffectMode) >= 0;
+  }
+  function isSaunaArea() {
+    return activeScene === 'sauna' || sceneEffectMode === 'sauna' || sceneEffectMode === 'aufguss';
+  }
+  function isBaseModelOnlyArea() {
+    return isBathroomBaseOnly() || isSaunaArea();
+  }
+  function isBaseOnlyScene(scene) {
+    return scene === 'bathroom' || scene === 'sauna';
   }
   function sanitizeSettings() {
     if (typeof settings.visualAvatar !== 'string' || !/^[a-z_]{1,30}$/.test(settings.visualAvatar)) settings.visualAvatar = 'mateo';
@@ -1972,7 +1982,7 @@
   }
 
   function outfitForAvatar(avatarId) {
-    if (isBathroomBaseOnly()) return 'basis';
+    if (isBaseModelOnlyArea()) return 'basis';
     var map = settings.outfitsByAvatar || {};
     // Runtime precedence: explicit NUDE-requirement lock > manual choice for
     // this avatar > explicit Living outfit choice > automatic Living outfit >
@@ -2022,11 +2032,11 @@
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
-  function requiredOutfitAllowed(avatarId, req) {
+  function requiredOutfitAllowed(avatarId, req, allowBase) {
     if (!req) return true;
     if (!avatarId) return false;
     if (req === 'nude' && !State.isPrivate) return false;
-    if (req === 'basis' && !State.isPrivate && !isBathroomBaseOnly()) return false;
+    if (req === 'basis' && !State.isPrivate && !allowBase && !isBaseModelOnlyArea()) return false;
     return outfitOptionsForAvatar(avatarId).some(function (o) { return o.id === req; });
   }
   function clearRequiredOutfits(avatarIds) {
@@ -2047,14 +2057,16 @@
       var aid = ids[i], spec = map[aid];
       if (!spec || !spec.outfit) continue;
       var reqOutfit = normalizeOutfitId(spec.outfit);
-      if (!requiredOutfitAllowed(aid, reqOutfit)) return false;
+      var allowBase = !!(meta && (meta.area === 'sauna' || meta.allowBase));
+      if (!requiredOutfitAllowed(aid, reqOutfit, allowBase)) return false;
     }
     clearRequiredOutfits(ids);
     var token = Date.now() + ':' + Math.random();
     ids.forEach(function (aid) {
       var spec = map[aid], reqOutfit = normalizeOutfitId(spec.outfit);
       if (!reqOutfit) return;
-      var entry = { outfit: reqOutfit, activityId: spec.activityId || '', pairId: spec.pairId || '', token: token, until: Date.now() + Math.max(500, ms || 8000) };
+      var entry = { outfit: reqOutfit, activityId: spec.activityId || '', pairId: spec.pairId || '',
+        area: (meta && meta.area) || spec.area || '', token: token, until: Date.now() + Math.max(500, ms || 8000) };
       entry.timer = setTimeout(function () {
         var cur = State.requiredOutfits && State.requiredOutfits[aid];
         if (!cur || cur.token !== token) return;
@@ -2062,7 +2074,8 @@
         updateStageView();
         if (State.ui.controlOpen) renderControl();
         renderLivingUI();
-        showToast('Modellvoraussetzung beendet – vorheriger Look wiederhergestellt.', { kind: 'ok', ms: 2200 });
+        if (isBaseModelOnlyArea()) showToast('Aktivität beendet – das Basismodell bleibt in der Sauna aktiv.', { kind: 'ok', ms: 2400 });
+        else showToast('Modellvoraussetzung beendet – vorheriger Look wiederhergestellt.', { kind: 'ok', ms: 2200 });
       }, Math.max(500, ms || 8000));
       State.requiredOutfits[aid] = entry;
     });
@@ -2070,6 +2083,13 @@
     if (State.ui.controlOpen) renderControl();
     renderLivingUI();
     return true;
+  }
+  function clearSaunaOutfitLocks() {
+    var ids = Object.keys(State.requiredOutfits || {}).filter(function (aid) {
+      var cur = State.requiredOutfits[aid];
+      return cur && (cur.outfit === 'basis' || cur.area === 'sauna');
+    });
+    if (ids.length) clearRequiredOutfits(ids);
   }
   function requiredOutfitsForRoles(primaryId, companionId, primaryActivity, companionActivity) {
     var out = {};
@@ -2147,14 +2167,14 @@
           state: portraitState,
           authHeaders: authHeaders,
           getPose: function () {
-            var bathOnly = isBathroomBaseOnly();
+            var bathOnly = isBaseModelOnlyArea();
             var outfit = bathOnly ? 'basis' : outfitForAvatar(settings.visualAvatar);
             return { avatar: settings.visualAvatar, outfit: outfit, view: settings.avatarView, private: !!State.isPrivate, bathroom: bathOnly };
           },
           getCompanion: function () {
             if (!companionActive()) return null;
             var cid = State.living.companion;
-            var bathOnly = isBathroomBaseOnly();
+            var bathOnly = isBaseModelOnlyArea();
             var cout = bathOnly ? 'basis' : outfitForAvatar(cid);
             return { avatar: cid, outfit: cout, private: !!State.isPrivate, active: true, bathroom: bathOnly, fallbackOutfit: 'alltag' };
           },
@@ -2225,9 +2245,40 @@
     var ids = avatarIds || Object.keys(State.requiredOutfits || {});
     if (ids.length) clearRequiredOutfits(ids);
   }
+  function endSaunaStayForOutfit(nextOutfit) {
+    if (!isSaunaArea()) return false;
+    stopDuoAudio('outfit_requirement');
+    clearSaunaOutfitLocks();
+    stopCurrentActivity();
+    if (jannikPortrait && jannikPortrait.setCompanionAction) jannikPortrait.setCompanionAction(null);
+    if (jannikPortrait && jannikPortrait.director && typeof jannikPortrait.director.stop === 'function') jannikPortrait.director.stop();
+    State.living.current = null; State.living.pair = ''; State.living.companionCurrent = null;
+    State.living.activeAction = null; State.ui.lastActivityId = '';
+    var back = (saunaReturnScene && saunaReturnScene !== 'sauna' && knownSceneIds().indexOf(saunaReturnScene) >= 0) ? saunaReturnScene : 'living';
+    set3DScene(back, false, { silent: true, fromSaunaOutfit: true });
+    clearRequiredOutfits(Object.keys(State.requiredOutfits || {}));
+    return back;
+  }
   function applyLivingOutfitChoice(avatarId, value) {
     if (!avatarId) return false;
     var val = value ? normalizeOutfitId(value) : '';
+    if (isSaunaArea() && val === 'basis') {
+      showToast('Sauna-Basismodell ist für den gesamten Sauna- und Wellnessbereich aktiv.', { kind: 'ok', ms: 2200 });
+      renderLivingUI(); if (State.ui.controlOpen) renderControl();
+      return true;
+    }
+    var leftSauna = false;
+    if (isSaunaArea() && val !== 'basis') {
+      if (val && !outfitOptionsForAvatar(avatarId).some(function (o) { return o.id === val; })) {
+        showToast('Dieser Look ist für diesen Avatar nicht verfügbar.'); renderLivingUI(); return false;
+      }
+      if (val === 'nude' && !State.isPrivate) {
+        showToast('Nude ist nur im ausdrücklich aktivierten Privatmodus verfügbar.', { ms: 3600 });
+        renderLivingUI(); return false;
+      }
+      endSaunaStayForOutfit(val);
+      leftSauna = true;
+    }
     if (!val) {
       if (settings.livingOutfits) delete settings.livingOutfits[avatarId];
       if (settings.outfitsByAvatar) delete settings.outfitsByAvatar[avatarId];
@@ -2243,7 +2294,7 @@
     if (!outfitOptionsForAvatar(avatarId).some(function (o) { return o.id === val; })) {
       showToast('Dieser Look ist für diesen Avatar nicht verfügbar.'); renderLivingUI(); return false;
     }
-    if ((val === 'nude' || val === 'basis') && !State.isPrivate) {
+    if ((val === 'nude' || val === 'basis') && !State.isPrivate && !(val === 'basis' && isBaseModelOnlyArea())) {
       showToast((val === 'basis' ? 'Das Basismodell' : 'Nude') + ' ist nur im ausdrücklich aktivierten Privatmodus verfügbar.', { ms: 3600 });
       renderLivingUI(); return false;
     }
@@ -2261,7 +2312,7 @@
     updateStageView();
     renderLivingUI();
     if (State.ui.controlOpen) renderControl();
-    showToast('Outfit · ' + avatarDisplayName(avatarId) + ': ' + outfitLabelFor(avatarId, val), { kind: 'ok', ms: 1600 });
+    showToast((leftSauna ? 'Sauna verlassen · ' : 'Outfit · ') + avatarDisplayName(avatarId) + ': ' + outfitLabelFor(avatarId, val), { kind: 'ok', ms: leftSauna ? 2600 : 1600 });
     return true;
   }
   function selectVisualAvatar(id) {
@@ -2344,11 +2395,17 @@
     if (key === 'outfit') {
       var outVal = normalizeOutfitId(value);
       var bathOnly = isBathroomBaseOnly();
+      var saunaArea = isSaunaArea();
+      if (saunaArea && outVal === 'basis') {
+        showToast('Sauna-Basismodell ist für den gesamten Sauna- und Wellnessbereich aktiv.', { kind: 'ok', ms: 2000 });
+        renderControl();
+        return true;
+      }
       if (bathOnly && outVal !== 'basis') {
         showToast('Im Badezimmer und unter der Dusche ist nur das Basismodell (Basis) verfügbar.', { ms: 3600 });
         return false;
       }
-      if ((outVal === 'nude' || outVal === 'basis') && !State.isPrivate && !(outVal === 'basis' && bathOnly)) {
+      if ((outVal === 'nude' || outVal === 'basis') && !State.isPrivate && !(outVal === 'basis' && (bathOnly || saunaArea))) {
         showToast((outVal === 'basis' ? 'Das ursprüngliche Basismodell' : 'Nude') + ' ist nur im ausdrücklich aktivierten Privatmodus verfügbar.', { ms: 3600 });
         return false;
       }
@@ -2356,17 +2413,19 @@
       if (!outfitOptionsForAvatar(avId).some(function (o) { return o.id === outVal; })) {
         showToast('Dieser Look ist für diesen Avatar nicht verfügbar.'); return false;
       }
+      var leftSaunaVoice = false;
+      if (saunaArea && outVal !== 'basis') { endSaunaStayForOutfit(outVal); leftSaunaVoice = true; }
       if (State.requiredOutfits && State.requiredOutfits[avId]) {
         if (endActivityForRequiredOutfit(avId, outVal)) { renderControl(); return false; }
       }
-      if (outfitForAvatar(avId) === outVal && jannikVisible) {
+      if (outfitForAvatar(avId) === outVal && jannikVisible && !leftSaunaVoice) {
         showToast('Outfit: ' + outfitLabelFor(avId, outVal) + ' ist bereits aktiv.', { kind: 'ok', ms: 1500 });
         renderControl();
         return true;
       }
       setAvatarOutfit(avId, outVal);
       livingNoteManual('');
-      showToast('Outfit: ' + outfitLabelFor(avId, outVal), { kind: 'ok', ms: 1600 });
+      showToast((leftSaunaVoice ? 'Sauna verlassen · Outfit: ' : 'Outfit: ') + outfitLabelFor(avId, outVal), { kind: 'ok', ms: leftSaunaVoice ? 2400 : 1600 });
     } else if (key === 'view' && (value === 'full' || value === 'portrait')) {
       settings.avatarView = value;
     } else if (key !== 'outfit') {
@@ -4567,7 +4626,7 @@
     renderCaptions();
   }
 
-  var SCENE_EFFECT_SCENES = { workout: 'fitness', run: 'bathroom', hair: 'bathroom', soap: 'bathroom', rinse: 'bathroom', bath: 'bathroom', shave: 'bathroom', care: 'bathroom', brush: 'bathroom' };
+  var SCENE_EFFECT_SCENES = { workout: 'fitness', run: 'bathroom', hair: 'bathroom', soap: 'bathroom', rinse: 'bathroom', bath: 'bathroom', shave: 'bathroom', care: 'bathroom', brush: 'bathroom', cook: 'kitchen', sauna: 'sauna', aufguss: 'sauna' };
   var SHOWER_EFFECTS = ['run', 'hair', 'soap', 'rinse'];
   function sceneEffectScenes() {
     var map = {};
@@ -4618,8 +4677,15 @@
     }
     State.ui.lastActivityId = '';
   }
-  function set3DScene(name, keepActivity) {
+  function set3DScene(name, keepActivity, opts) {
+    opts = opts || {};
     if (knownSceneIds().indexOf(name) < 0) return;
+    var prevScene = activeScene;
+    if (prevScene !== 'sauna' && name === 'sauna') {
+      saunaReturnScene = (prevScene && prevScene !== 'sauna' && knownSceneIds().indexOf(prevScene) >= 0) ? prevScene : 'living';
+    }
+    var leavingSauna = prevScene === 'sauna' && name !== 'sauna';
+    if (leavingSauna) clearSaunaOutfitLocks();
     activeScene = name;
     if (!keepActivity) { stopCurrentActivity(); livingNoteManual(''); }
     var fxMap = sceneEffectScenes();
@@ -4630,6 +4696,10 @@
     }
     if (jannikPortrait && typeof jannikPortrait.setScene === 'function') jannikPortrait.setScene(name);
     var sel = document.getElementById('avatarSceneSelect'); if (sel && sel.value !== name) sel.value = name;
+    if (leavingSauna && !opts.silent) {
+      showToast('Sauna verlassen – zuvor gewähltes Outfit wiederhergestellt.', { kind: 'ok', ms: 2600 });
+    }
+    if (typeof updateStageView === 'function') updateStageView();
     if (State.ui && State.ui.controlOpen) renderControl();
     syncClientContext();
   }
@@ -4656,8 +4726,8 @@
     var effect = (move && typeof move.effect === 'string') ? move.effect : '';
     var scene = (move && typeof move.scene === 'string') ? move.scene : '';
     var fxScenes = sceneEffectScenes();
-    if (scene) set3DScene(scene, true);
-    else if (effect && fxScenes[effect]) set3DScene(fxScenes[effect], true);
+    if (scene) set3DScene(scene, true, { silent: true });
+    else if (effect && fxScenes[effect]) set3DScene(fxScenes[effect], true, { silent: true });
     sceneEffectMode = effect;
     var showerFx = SHOWER_EFFECTS.indexOf(effect) >= 0;
     showerMode = showerFx ? effect : '';
@@ -4769,10 +4839,17 @@
   function pairOutfitsCompatible(pair) {
     if (!pair) return false;
     if (pair.incompatible || pairRoleIncompatible(pair.roles.a) || pairRoleIncompatible(pair.roles.b)) return false;
+    var pairBaseScene = isBaseOnlyScene(pair.scene);
+    // The whole sauna scene (and the bathroom shower) is base-model-only; basis
+    // is therefore permitted for both roles without the private mode.
+    function permitted(req) {
+      if (!req) return true;
+      if (req === 'nude') return !!State.isPrivate;
+      if (req === 'basis') return !!State.isPrivate || pairBaseScene || isBaseModelOnlyArea();
+      return false;
+    }
     if (pair.private) {
       if (!State.isPrivate) return false;
-      // Private joint clips require both avatars in private-capable looks
-      // allowed by the pair metadata (basis/nude); public catalogue has none.
       var allowed = Array.isArray(pair.outfits_detail) ? pair.outfits_detail : ['basis', 'nude'];
       var a = pairRoleRequiredOutfit(pair.roles.a) || outfitForAvatar(settings.visualAvatar);
       var b = pairRoleRequiredOutfit(pair.roles.b) || outfitForAvatar(companionAvatar());
@@ -4780,10 +4857,10 @@
     }
     var list = (pair.outfits === 'all') ? ['alltag', 'sport', 'nude', 'basis'] :
       (Array.isArray(pair.outfits) ? pair.outfits : (pair.outfits_detail || ['alltag', 'sport', 'nude', 'basis']));
-    // A binding NUDE requirement auto-activates the required model variant when permitted.
     var rpa = pairRoleRequiredOutfit(pair.roles.a), rpb = pairRoleRequiredOutfit(pair.roles.b);
-    if ((rpa || rpb) && !State.isPrivate) return false;
-    var oa = rpa || outfitForAvatar(settings.visualAvatar), ob = rpb || outfitForAvatar(companionAvatar());
+    if ((rpa && !permitted(rpa)) || (rpb && !permitted(rpb))) return false;
+    var oa = rpa || (pairBaseScene ? 'basis' : outfitForAvatar(settings.visualAvatar));
+    var ob = rpb || (pairBaseScene ? 'basis' : outfitForAvatar(companionAvatar()));
     return list.indexOf(oa) >= 0 && list.indexOf(ob) >= 0;
   }
   function pairCompatible(pair, scene, move) {
@@ -4794,6 +4871,7 @@
   }
   function livingDesiredOutfit(avatarId, serverOutfit) {
     if (!avatarId) return 'alltag';
+    if (isSaunaArea()) return 'basis';
     var override = settings.livingOutfits && settings.livingOutfits[avatarId];
     if (override) {
       if ((override === 'nude' || override === 'basis') && !State.isPrivate) override = '';
@@ -4813,8 +4891,10 @@
     if (opts.some(function (o) { return o.id === cur; }) && !((cur === 'nude' || cur === 'basis') && !State.isPrivate)) return cur;
     return livingDesiredOutfit(avatarId, 'alltag');
   }
-  function applyLivingOutfits(primaryServer, compServer) {
-    if (isBathroomBaseOnly()) return;
+  function applyLivingOutfits(primaryServer, compServer, sceneHint) {
+    // During a sauna stay (and in the bathroom) automatic outfit changes are
+    // suppressed completely; the scene keeps both avatars in their base model.
+    if (isBathroomBaseOnly() || isSaunaArea() || isBaseOnlyScene(sceneHint)) return;
     // Automatic Living outfits are stored separately and never overwrite an
     // explicit per-avatar choice, an active Living override or a NUDE lock.
     function setAuto(aid, serverOutfit) {
@@ -4864,7 +4944,7 @@
     var reqIds = Object.keys(reqMap);
     for (var ri = 0; ri < reqIds.length; ri++) {
       var rspec = reqMap[reqIds[ri]];
-      if (!requiredOutfitAllowed(reqIds[ri], rspec.outfit)) {
+      if (!requiredOutfitAllowed(reqIds[ri], rspec.outfit, isBaseOnlyScene(pair.scene))) {
         if (!opts.silent) showToast('Diese Paaranimation benötigt für einen Avatar das NUDE-Modell (nur im Privatmodus verfügbar).', { ms: 3600 });
         return false;
       }
@@ -4876,13 +4956,13 @@
       livingNoteManual(pair.id);
     }
     var scene = pair.scene || activeScene;
-    if (knownSceneIds().indexOf(scene) >= 0) set3DScene(scene, true);
+    if (knownSceneIds().indexOf(scene) >= 0) set3DScene(scene, true, { silent: true });
     sceneEffectMode = scene === 'fitness' ? 'workout' : '';
     showerMode = '';
     if (jannikPortrait && jannikPortrait.setSceneEffect) jannikPortrait.setSceneEffect(sceneEffectMode);
     clearRequiredOutfits(Object.keys(State.requiredOutfits || {}));
     applyLivingOutfits(opts.primaryOutfit || '', opts.companionOutfit || '');
-    if (!beginRequiredOutfits(reqMap, holdMs, { pairId: pair.id })) {
+    if (!beginRequiredOutfits(reqMap, holdMs, { pairId: pair.id, area: pair.scene === 'sauna' ? 'sauna' : '' })) {
       if (!opts.silent) showToast('NUDE-Modell für diese Paaranimation nicht verfügbar.', { ms: 3600 });
       return false;
     }
@@ -4922,13 +5002,13 @@
     var cid = companionAvatar();
     var dur = Math.max(2, Math.min(30, Number(activity.duration) || 8));
     var req = requiredOutfitForActivity(activity);
-    if (req && !requiredOutfitAllowed(cid, req)) {
+    if (req && !requiredOutfitAllowed(cid, req, isBaseOnlyScene(activity.scene) || isBaseOnlyScene(activeScene))) {
       showToast('Diese Aktivität benötigt für den zweiten Avatar das NUDE-Modell (nur im Privatmodus verfügbar).', { ms: 3600 });
       return false;
     }
     if (req) {
       clearRequiredOutfits([cid]);
-      if (!beginRequiredOutfits((function () { var m = {}; m[cid] = { outfit: req, activityId: activity.id }; return m; })(), dur * 1000)) {
+      if (!beginRequiredOutfits((function () { var m = {}; m[cid] = { outfit: req, activityId: activity.id }; return m; })(), dur * 1000, { area: (activity.scene === 'sauna' || activeScene === 'sauna') ? 'sauna' : '' })) {
         showToast('NUDE-Modell ist für diesen Avatar nicht verfügbar.', { ms: 3600 }); return false;
       }
     }
@@ -5097,18 +5177,20 @@
     function fillLivingOutfitSelect(sel, avatarId, enabled) {
       if (!sel) return;
       var req = State.requiredOutfits && State.requiredOutfits[avatarId];
+      var saunaArea = isSaunaArea(), bathOnly = isBathroomBaseOnly(), baseOnly = saunaArea || bathOnly;
       var cur = req ? req.outfit : ((settings.livingOutfits && settings.livingOutfits[avatarId]) ||
         (settings.outfitsByAvatar && settings.outfitsByAvatar[avatarId]) || '');
       if ((cur === 'nude' || cur === 'basis') && !State.isPrivate) cur = '';
-      if (isBathroomBaseOnly()) cur = 'basis';
-      var opts = [['', 'Auto (Tagesplan)'], ['alltag', 'Alltag'], ['sport', 'Sport'], ['basis', 'Basis (Privatmodus)'], ['nude', 'Nude (Privatmodus)']];
-      var sig = avatarId + '|' + State.isPrivate + '|' + cur + '|' + enabled + '|' + (req ? req.outfit : '');
+      if (baseOnly) cur = 'basis';
+      var opts = [['', 'Auto (Tagesplan)'], ['alltag', 'Alltag'], ['sport', 'Sport'],
+        ['basis', baseOnly ? 'Basis (Sauna/Bad)' : 'Basis (Privatmodus)'], ['nude', 'Nude (Privatmodus)']];
+      var sig = avatarId + '|' + State.isPrivate + '|' + cur + '|' + enabled + '|' + (req ? req.outfit : '') + '|' + baseOnly;
       if (sel.dataset.sig !== sig) {
         sel.dataset.sig = sig;
         sel.innerHTML = '';
         opts.forEach(function (o) {
           var opt = makeEl('option', null, o[1]); opt.value = o[0];
-          if ((o[0] === 'basis' || o[0] === 'nude') && !State.isPrivate) opt.disabled = true;
+          if ((o[0] === 'nude' && !State.isPrivate) || (o[0] === 'basis' && !State.isPrivate && !baseOnly)) opt.disabled = true;
           sel.appendChild(opt);
         });
         sel.value = cur;
@@ -5474,8 +5556,9 @@
       return false;
     }
     var targetAvatar = opts.targetAvatar || settings.visualAvatar;
+    var targetSceneHint = (typeof opts.scene === 'string' && opts.scene) ? opts.scene : (move.scene || '');
     var requiredOutfit = requiredOutfitForActivity(move);
-    if (requiredOutfit && !requiredOutfitAllowed(targetAvatar, requiredOutfit)) {
+    if (requiredOutfit && !requiredOutfitAllowed(targetAvatar, requiredOutfit, isBaseOnlyScene(targetSceneHint))) {
       if (!opts.silent) showToast('Diese Aktivität benötigt das NUDE-Modell (nur im Privatmodus verfügbar).', { ms: 3600 });
       return false;
     }
@@ -5525,18 +5608,19 @@
     var effect = opts.effect !== undefined ? opts.effect : (move.effect || '');
     var moveWithScene = Object.assign({}, move, { scene: scene, effect: effect });
     applyActivityEffect(moveWithScene);
-    if (opts.outfit && (opts.outfit === 'alltag' || opts.outfit === 'sport') && !isBathroomBaseOnly()) {
+    if (opts.outfit && (opts.outfit === 'alltag' || opts.outfit === 'sport') && !isBaseModelOnlyArea() && !isBaseOnlyScene(scene)) {
       // Automatic playback outfit only – never overwrite an explicit manual choice.
       State.autoOutfits[targetAvatar] = opts.outfit;
     }
     var holdMs = opts.holdMs ? Math.max(300, Number(opts.holdMs)) : 0;
     var dur = holdMs ? holdMs / 1000 : Math.max(0.1, Number(move.duration) || 6);
+    var reqArea = (scene === 'sauna' || activeScene === 'sauna') ? 'sauna' : '';
     if (!opts.preserveRequired) {
       clearRequiredOutfits([targetAvatar]);
       if (requiredOutfit) {
         var reqSpec = {};
         reqSpec[targetAvatar] = { outfit: requiredOutfit, activityId: move.id };
-        if (!beginRequiredOutfits(reqSpec, dur * 1000)) {
+        if (!beginRequiredOutfits(reqSpec, dur * 1000, { activityId: move.id, area: reqArea })) {
           if (!opts.silent) showToast('NUDE-Modell ist für diesen Avatar nicht verfügbar.', { ms: 3600 });
           return false;
         }
@@ -5544,7 +5628,7 @@
     } else if (requiredOutfit && !(State.requiredOutfits && State.requiredOutfits[targetAvatar])) {
       var reqSpec2 = {};
       reqSpec2[targetAvatar] = { outfit: requiredOutfit, activityId: move.id };
-      if (!beginRequiredOutfits(reqSpec2, dur * 1000)) return false;
+      if (!beginRequiredOutfits(reqSpec2, dur * 1000, { activityId: move.id, area: reqArea })) return false;
     }
     var startAt = (opts.startAt !== undefined && opts.startAt !== null) ? Number(opts.startAt) : avatarClientClock();
     jannikPortrait.director.play({ id: move.id, clip: move.clip || move.id, duration: dur, scene: scene, effect: effect,
@@ -5586,10 +5670,11 @@
         if (compAct && compAct.incompatible) { renderLivingUI(); return; }
         var compReq = (compAct && requiredOutfitForActivity(compAct)) || comp.required_outfit || '';
         if (compReq) {
-          if (!requiredOutfitAllowed(companionAvatar(), compReq)) return;
+          var compSceneNow = (comp && comp.scene) || msg.scene || activeScene;
+          if (!requiredOutfitAllowed(companionAvatar(), compReq, isBaseOnlyScene(compSceneNow))) return;
           clearRequiredOutfits([companionAvatar()]);
           var compMap = {}; compMap[companionAvatar()] = { outfit: compReq, activityId: comp.id, pairId: comp.pair_id || '' };
-          if (!beginRequiredOutfits(compMap, chold * 1000)) return;
+          if (!beginRequiredOutfits(compMap, chold * 1000, { area: compSceneNow === 'sauna' ? 'sauna' : '' })) return;
         }
         jannikPortrait.setCompanionAction({
           clip: comp.clip, activityId: comp.id, name: comp.activity_name || comp.name || comp.id,
@@ -5637,15 +5722,17 @@
     var cReq = comp ? ((compAct && requiredOutfitForActivity(compAct)) || comp.required_outfit || '') : '';
     if (comp && cReq) reqMap[companionAvatar()] = { outfit: normalizeOutfitId(cReq), activityId: comp.id, pairId: pairId };
     var rids = Object.keys(reqMap);
+    var actionScene = msg.scene || (msg.effect && sceneEffectScenes()[msg.effect]) || activeScene;
+    var actionBaseArea = isBaseOnlyScene(actionScene);
     for (var rq = 0; rq < rids.length; rq++) {
-      if (!requiredOutfitAllowed(rids[rq], reqMap[rids[rq]].outfit)) {
+      if (!requiredOutfitAllowed(rids[rq], reqMap[rids[rq]].outfit, actionBaseArea)) {
         renderLivingUI(); return;
       }
     }
     clearRequiredOutfits(Object.keys(State.requiredOutfits || {}));
-    if (comp) applyLivingOutfits(msg.outfit, comp.outfit || '');
-    else applyLivingOutfits(msg.outfit, '');
-    if (rids.length && !beginRequiredOutfits(reqMap, holdSec * 1000, { pairId: pairId })) {
+    if (comp) applyLivingOutfits(msg.outfit, comp.outfit || '', actionScene);
+    else applyLivingOutfits(msg.outfit, '', actionScene);
+    if (rids.length && !beginRequiredOutfits(reqMap, holdSec * 1000, { pairId: pairId, area: actionScene === 'sauna' ? 'sauna' : '' })) {
       renderLivingUI(); return;
     }
     var ok = startGalleryActivity(move, {
@@ -5803,7 +5890,7 @@
     livingNoteInteraction();
     // Explicit animation/avatar/outfit commands win over scene shortcuts (e.g. "Setz dich in den Schneidersitz").
     if (!image && window.AvatarGalleryCommand) {
-      var local = window.AvatarGalleryCommand(text, galleryOptions('avatars'), movementOptions(), activityOptions(), !!State.isPrivate, isBathroomBaseOnly());
+      var local = window.AvatarGalleryCommand(text, galleryOptions('avatars'), movementOptions(), activityOptions(), !!State.isPrivate, isBaseModelOnlyArea());
       if (local && (local.key === 'avatar' || local.key === 'private' || local.key === 'movement' || galleryActiveAvatar())) {
         if (galleryAction(local.key, local.value) !== false) return true;
       }
@@ -6191,7 +6278,10 @@
     { id: 'sofa', name: 'Sofa', sub: 'Gemütliche Sitzecke' },
     { id: 'bedroom', name: 'Schlafzimmer', sub: 'Bett & Nachtlicht' },
     { id: 'fitness', name: 'Fitnessstudio', sub: 'Hanteln, Geräte & Rubber Floor' },
-    { id: 'bathroom', name: 'Badezimmer', sub: 'Mosaik, Dusche & Badewanne' }
+    { id: 'bathroom', name: 'Badezimmer', sub: 'Mosaik, Dusche & Badewanne' },
+    { id: 'kitchen', name: 'Küche & Essbereich', sub: 'Insel, Herd, Spüle & Esstisch' },
+    { id: 'study', name: 'Arbeitszimmer', sub: 'Schreibtisch, Monitor & Bücherregal' },
+    { id: 'sauna', name: 'Sauna & Wellness', sub: 'Holzsauna, Aufguss & zwei Wellnessliegen' }
   ];
   var SHOWER_MODES_UI = [
     { id: '', name: 'Aus' }, { id: 'run', name: 'Duschen' }, { id: 'hair', name: 'Haare waschen' },
@@ -6283,10 +6373,14 @@
     var list = is3D ? outfitOptionsForAvatar(avatarId) : [];
     var current = is3D ? outfitForAvatar(avatarId) : '';
     var reqLock = State.requiredOutfits && State.requiredOutfits[avatarId];
-    if (nameEl) setText(nameEl, (roleLabel ? roleLabel + ' · ' : '') + avatarDisplayName(avatarId) + ' · Outfit');
-    if (statusEl) setText(statusEl, is3D ? ('Aktiv: ' + outfitLabelFor(avatarId, current) + (isBathroomBaseOnly() ? ' · Badezimmer-Basismodell' : '') + (reqLock ? ' · NUDE-Pflicht aktiv (gesperrt bis Aktivitätsende)' : '')) : 'Kein 3D-Avatar gewählt');
     var bathOnly = isBathroomBaseOnly();
-    var sig = avatarId + '|' + settings.visualAvatar + '|' + State.isPrivate + '|' + current + '|' + is3D + '|' + JSON.stringify(list) + '|' + bathOnly + '|' + effectiveMode() + '|' + JSON.stringify(reqLock || null);
+    var saunaArea = isSaunaArea();
+    var baseOnly = bathOnly || saunaArea;
+    if (nameEl) setText(nameEl, (roleLabel ? roleLabel + ' · ' : '') + avatarDisplayName(avatarId) + ' · Outfit');
+    if (statusEl) setText(statusEl, is3D ? ('Aktiv: ' + outfitLabelFor(avatarId, current) +
+      (saunaArea ? ' · Sauna-Basismodell (gesamter Bereich)' : (bathOnly ? ' · Badezimmer-Basismodell' : '')) +
+      (reqLock ? (reqLock.outfit === 'basis' ? ' · Basismodell aktiv' : ' · NUDE-Pflicht aktiv (gesperrt bis Aktivitätsende)') : '')) : 'Kein 3D-Avatar gewählt');
+    var sig = avatarId + '|' + settings.visualAvatar + '|' + State.isPrivate + '|' + current + '|' + is3D + '|' + JSON.stringify(list) + '|' + bathOnly + '|' + saunaArea + '|' + effectiveMode() + '|' + JSON.stringify(reqLock || null);
     if (host.dataset.sig === sig) return;
     host.dataset.sig = sig;
     host.innerHTML = '';
@@ -6295,7 +6389,7 @@
       return;
     }
     list.forEach(function (look) {
-      var locked = !!look.private_only && !State.isPrivate && !(bathOnly && look.id === 'basis');
+      var locked = !!look.private_only && !State.isPrivate && !(baseOnly && look.id === 'basis');
       var active = look.id === current;
       var btn = makeEl('button', 'pick-card outfit-card' + (active ? ' is-active' : '') + (locked ? ' is-locked' : ''));
       btn.type = 'button';
@@ -6304,11 +6398,14 @@
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       btn.appendChild(makeEl('span', 'pc-title', look.name));
       btn.appendChild(makeEl('span', 'pc-sub', look.bathroom_only ? 'Badezimmer & Dusche · Basismodell' :
+        (saunaArea && look.id === 'basis' ? 'Sauna & Wellness · Basismodell' :
+        (saunaArea && !locked ? 'Wechsel beendet den Saunaaufenthalt' :
         (locked ? (look.id === 'basis' ? 'Basismodell · nur im Privatmodus' : 'Nur im Privatmodus verfügbar') :
-          (look.id === 'nude' ? 'Geschützter Look · Privatmodus aktiv' : (look.id === 'basis' ? 'Ursprüngliches Basismodell · Privat' : (look.id === 'sport' ? 'Sportlicher Look' : 'Alltagslook'))))));
+          (look.id === 'nude' ? 'Geschützter Look · Privatmodus aktiv' : (look.id === 'basis' ? 'Ursprüngliches Basismodell · Privat' : (look.id === 'sport' ? 'Sportlicher Look' : 'Alltagslook'))))))));
       var badges = makeEl('span', 'pc-badges');
       if (look.bathroom_only) badges.appendChild(makeEl('span', 'pc-badge', 'Badezimmer'));
-      else if (reqLock) badges.appendChild(makeEl('span', 'pc-badge is-lock', active ? 'NUDE-Pflicht · aktiv' : 'NUDE-Pflicht · Wechsel beendet Aktivität'));
+      else if (saunaArea && look.id === 'basis') badges.appendChild(makeEl('span', 'pc-badge', active ? 'Sauna-Basis · aktiv' : 'Sauna-Basis'));
+      else if (reqLock) badges.appendChild(makeEl('span', 'pc-badge is-lock', reqLock.outfit === 'basis' ? 'Basismodell · aktiv' : (active ? 'NUDE-Pflicht · aktiv' : 'NUDE-Pflicht · Wechsel beendet Aktivität')));
       else if (locked) badges.appendChild(makeEl('span', 'pc-badge is-lock', 'Gesperrt · Privat'));
       else if (active) badges.appendChild(makeEl('span', 'pc-badge', 'Getragen'));
       if (badges.children.length) btn.appendChild(badges);
@@ -6328,7 +6425,13 @@
     if (!outfitOptionsForAvatar(avatarId).some(function (o) { return o.id === value; })) {
       showToast('Dieser Look ist für diesen Avatar nicht verfügbar.'); return false;
     }
-    if ((value === 'nude' || value === 'basis') && !State.isPrivate) {
+    var saunaArea = isSaunaArea();
+    if (saunaArea && value === 'basis') {
+      showToast('Sauna-Basismodell ist für den gesamten Sauna- und Wellnessbereich aktiv.', { kind: 'ok', ms: 2000 });
+      renderControl();
+      return true;
+    }
+    if ((value === 'nude' || value === 'basis') && !State.isPrivate && !(value === 'basis' && (isBathroomBaseOnly() || saunaArea))) {
       showToast((value === 'basis' ? 'Das ursprüngliche Basismodell' : 'Nude') + ' ist nur im ausdrücklich aktivierten Privatmodus verfügbar.', { ms: 3600 });
       return false;
     }
@@ -6336,17 +6439,22 @@
       showToast('Im Badezimmer und unter der Dusche ist nur das Basismodell (Basis) verfügbar.', { ms: 3600 });
       return false;
     }
+    var leftSauna = false;
+    if (saunaArea && value !== 'basis') {
+      endSaunaStayForOutfit(value);
+      leftSauna = true;
+    }
     if (State.requiredOutfits && State.requiredOutfits[avatarId]) {
       if (endActivityForRequiredOutfit(avatarId, value)) { renderControl(); return false; }
     }
-    if (outfitForAvatar(avatarId) === value) { renderControl(); return true; }
+    if (outfitForAvatar(avatarId) === value && !leftSauna) { renderControl(); return true; }
     setAvatarOutfit(avatarId, value);
     saveSettings();
     // Outfitwechsel lassen eine laufende Aktivität und den zweiten Avatar unangetastet.
     updateStageView();
     renderControl();
     renderLivingUI();
-    showToast('Outfit · ' + avatarDisplayName(avatarId) + ': ' + outfitLabelFor(avatarId, value), { kind: 'ok', ms: 1600 });
+    showToast((leftSauna ? 'Sauna verlassen · Outfit · ' : 'Outfit · ') + avatarDisplayName(avatarId) + ': ' + outfitLabelFor(avatarId, value), { kind: 'ok', ms: leftSauna ? 2600 : 1600 });
     return true;
   }
   function renderControl() {
@@ -6416,11 +6524,13 @@
     if (els.outfitPrivateHint) {
       setText(els.outfitPrivateHint, !is3D
         ? 'Wähle einen 3D-Avatar, um dessen Looks zu wechseln. 2D Mateo nutzt die Foto-Garderobe in den Einstellungen.'
-        : (isBathroomBaseOnly()
-          ? 'Badezimmer & Dusche: Für beide Avatare ist ausschließlich das Basismodell (Basis) verfügbar.'
-          : (State.isPrivate
-            ? 'Privatmodus aktiv: Alle Looks einschließlich Nude und Basismodell sind wählbar; Gespräche werden nicht gespeichert.'
-            : 'Nude und das Basismodell sind nur im ausdrücklich aktivierten Privatmodus verfügbar. Jeder Avatar trägt sein Outfit separat.')));
+        : (isSaunaArea()
+          ? 'Sauna & Wellness: Der gesamte Bereich ist auf das Basismodell (Basis) aller Avatare festgelegt. Die Wahl eines anderen Looks beendet den Saunaaufenthalt und stellt danach das gewählte Outfit wieder her.'
+          : (isBathroomBaseOnly()
+            ? 'Badezimmer & Dusche: Für beide Avatare ist ausschließlich das Basismodell (Basis) verfügbar.'
+            : (State.isPrivate
+              ? 'Privatmodus aktiv: Alle Looks einschließlich Nude und Basismodell sind wählbar; Gespräche werden nicht gespeichert.'
+              : 'Nude und das Basismodell sind nur im ausdrücklich aktivierten Privatmodus verfügbar. Jeder Avatar trägt sein Outfit separat.'))));
     }
     renderOutfitHost(settings.visualAvatar, els.outfitCards, els.outfitAvatarName, els.outfitStatus, 'Hauptavatar');
     var cid = companionAvatar();
@@ -6561,7 +6671,7 @@
     if (entry.scene) bits.push(activitySceneLabel(entry.scene));
     bits.push((entry.participants || 1) + (entry.participants === 1 ? ' Avatar' : ' Avatare'));
     bits.push(activityOutfitSummary(entry));
-    if (requiredOutfitForActivity(entry)) bits.push('NUDE-Modell erforderlich');
+    if (requiredOutfitForActivity(entry)) bits.push(requiredOutfitForActivity(entry) === 'basis' ? 'Basismodell erforderlich' : 'NUDE-Modell erforderlich');
     if (entry.incompatible) bits.push('technisch inkompatibel');
     return bits.join(' · ');
   }
@@ -6874,7 +6984,7 @@
     main.setAttribute('aria-label', entry.incompatible ? ('Aktivität ' + entry.name + ' technisch nicht ausführbar') : ('Aktivität ' + entry.name + ' starten'));
     main.appendChild(makeEl('span', 'activity-title', entry.name));
     if (reqLook) {
-      var reqBadge = makeEl('span', 'pc-badge is-lock', 'NUDE · Modellpflicht');
+      var reqBadge = makeEl('span', 'pc-badge is-lock', reqLook === 'basis' ? 'Basis · Modellpflicht' : 'NUDE · Modellpflicht');
       main.appendChild(reqBadge);
     }
     if (entry.incompatible) {
@@ -6885,11 +6995,35 @@
     var envLabel = entry.environment_binding && entry.environment_binding.label ? String(entry.environment_binding.label) : '';
     if (propLabel || envLabel) {
       var actBadges = makeEl('span', 'activity-badges');
+      function propIcon(type) {
+        if (type === 'smartphone') return '📱';
+        if (type === 'hairbrush') return '🪮';
+        if (type === 'sponge' || type === 'dishcloth') return '🧽';
+        if (type === 'plate' || type === 'bowl' || type === 'teacup') return '🍽️';
+        if (type === 'knife' || type === 'ladle' || type === 'spoon') return '🍴';
+        if (type === 'teapot') return '🫖';
+        if (type === 'apple' || type === 'food') return '🍎';
+        if (type === 'laptop') return '💻';
+        if (type === 'towel') return '🧺';
+        if (type === 'glass') return '🥛';
+        if (type === 'sauna_bucket') return '🪣';
+        if (type === 'sauna_ladle') return '🥄';
+        return '🧰';
+      }
+      function envIcon(env, sceneName) {
+        var slot = (env && env.slot) || '';
+        if (/bath|tub_clean|bathroom/.test(slot) || sceneName === 'bathroom') return '🛁';
+        if (/bed/.test(slot) || sceneName === 'bedroom') return '🛏️';
+        if (sceneName === 'study' || slot === 'desk') return '💻';
+        if (sceneName === 'sauna' || /sauna|stove|lounger|rest_floor|wellness/.test(slot)) return '🧖';
+        if (sceneName === 'kitchen' || /sink|stove|prep|island|dining|nook|counter|aisle/.test(slot)) return '🍳';
+        return '🏠';
+      }
       if (propLabel) {
         var pbText = propLabel + (entry.prop_binding.transfer === 'drop' ? ' · Ablegen' : (entry.prop_binding.mode === 'call' ? ' · Anruf' : ''));
-        actBadges.appendChild(makeEl('span', 'pc-badge is-prop', '📱 ' + pbText));
+        actBadges.appendChild(makeEl('span', 'pc-badge is-prop', propIcon(entry.prop_binding.type) + ' ' + pbText));
       }
-      if (envLabel) actBadges.appendChild(makeEl('span', 'pc-badge is-env', '🛁 ' + envLabel));
+      if (envLabel) actBadges.appendChild(makeEl('span', 'pc-badge is-env', envIcon(entry.environment_binding, entry.scene) + ' ' + envLabel));
       main.appendChild(actBadges);
     }
     var meta = activityMetaLine(entry);
@@ -7883,14 +8017,23 @@
     window.__mateoDebugResume = function () {
       try { if (jannikPortrait && jannikPortrait.setDebugPaused) jannikPortrait.setDebugPaused(false); return true; } catch (e) { return false; }
     };
+    window.__mateoDebugResetCamera = function () {
+      try { if (jannikPortrait) jannikPortrait._camDist = 0; return true; } catch (e) { return false; }
+    };
     window.__mateoDebugResumeLiving = function () {
       try { resumeLivingAfterTurn(); return true; } catch (e) { return false; }
+    };
+    window.__mateoDebugClient = function () {
+      try { return jannikPortrait || null; } catch (e) { return null; }
     };
     window.__mateoDebugProps = function () {
       try { return jannikPortrait && jannikPortrait.getPropMetrics ? jannikPortrait.getPropMetrics() : null; } catch (e) { return null; }
     };
     window.__mateoDebugBathFit = function (actor) {
       try { return jannikPortrait && jannikPortrait.getBathFitMetrics ? jannikPortrait.getBathFitMetrics(actor || 'primary') : null; } catch (e) { return null; }
+    };
+    window.__mateoDebugSceneFit = function (actor) {
+      try { return jannikPortrait && jannikPortrait.getSceneFitMetrics ? jannikPortrait.getSceneFitMetrics(actor || 'primary') : null; } catch (e) { return null; }
     };
     window.__mateoDebugFurnitureScan = function (clips, scene, fracs, actor) {
       try {
@@ -7987,6 +8130,11 @@
         cylD: jannikPortrait && jannikPortrait.cylD ? jannikPortrait.cylD : 0,
         rootScale: jannikPortrait && jannikPortrait.root ? Math.round(jannikPortrait.root.scale.x * 1000) / 1000 : 0,
         cameraPos: jannikPortrait && jannikPortrait.camera ? [Math.round(jannikPortrait.camera.position.x*100)/100, Math.round(jannikPortrait.camera.position.y*100)/100, Math.round(jannikPortrait.camera.position.z*100)/100] : null,
+        cameraDist: jannikPortrait && jannikPortrait._camDist != null ? Math.round(jannikPortrait._camDist*100)/100 : 0,
+        cameraMinDist: jannikPortrait && jannikPortrait._camMinDist != null ? Math.round(jannikPortrait._camMinDist*100)/100 : 0,
+        cameraFocus: jannikPortrait ? [Math.round((jannikPortrait._viewFocusX || 0)*100)/100, Math.round((jannikPortrait._viewFocusZ || 0)*100)/100, Math.round((jannikPortrait._viewCamYaw || 0)*100)/100] : null,
+        lastBounds: jannikPortrait && jannikPortrait._lastBounds ? jannikPortrait._lastBounds : null,
+        sceneAnchor: jannikPortrait && jannikPortrait._sceneAnchorCurrent ? { key: jannikPortrait._sceneAnchorCurrent.key, x: jannikPortrait._sceneAnchorCurrent.x, z: jannikPortrait._sceneAnchorCurrent.z, yaw: jannikPortrait._sceneAnchorCurrent.yaw } : null,
         cameraAspect: jannikPortrait && jannikPortrait.camera ? Math.round(jannikPortrait.camera.aspect*1000)/1000 : 0,
         view: jannikPortrait && jannikPortrait.view ? jannikPortrait.view : '',
         rigPersp: rig ? rig.persp : null, rigBaseUrl: rig ? rig.baseUrl : null, rigSprites: rig && rig.sprites ? Object.keys(rig.sprites).length : 0, rigLoaded: !!(rig && rig.loaded), rigAtlasUrl: rig ? rig.atlasUrl : null,

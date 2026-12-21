@@ -24,13 +24,17 @@ LIVING_MODES = ("manual", "living", "paused")
 PHASE_LABELS = {
     "wakeup": "Aufwachen",
     "hygiene": "Körperpflege & Duschen",
-    "breakfast": "Frühstück & Plaudern",
+    "breakfast": "Frühstück & Kaffee",
     "sport": "Sport & Bewegung",
+    "work": "Computerarbeit & Fokus",
+    "lunch": "Mittagessen & Küche",
+    "household": "Haushalt & Küchenvorbereitung",
     "leisure": "Freizeit & Unternehmung",
     "relaxation": "Entspannung",
-    "dinner": "Abendessen & Gespräch",
+    "dinner": "Abendessen & Kochen",
     "wind_down": "Zur Ruhe kommen",
     "sleep": "Schlafen",
+    "wellness": "Sauna & Wellness",
     "music": "Musikmodus",
     "quiet": "Ruhige Zeit",
 }
@@ -42,12 +46,35 @@ PHASE_POOLS: dict[str, list[str]] = {
     "hygiene": ["bad_shower", "bad_hair", "bad_bath", "bad_bathtub_relax",
                 "bad_bathtub_phone", "bad_care", "bad_shave", "bad_shave_talk",
                 "bad_stubble_check_01", "bad_stubble_check_02", "ls_date_mirror",
-                "bad_shaving", "bad_leg_waxing", "bad_choosing_clothes"],
-    "breakfast": ["ls_conversation_sit_01", "ls_conversation_sit_05", "ls_talk2_03",
+                "bad_shaving", "bad_leg_waxing", "bad_choosing_clothes", "k70_clean_bathtub"],
+    "breakfast": ["k70_tea_sip_talk", "k70_tea_sip_silent", "k70_bowl_eat_01", "k70_bowl_eat_02",
+                  "k70_bowl_drink", "k70_apple_01", "k70_apple_02", "k70_apple_03", "k70_apple_04",
+                  "k70_island_sit", "k70_island_stand_02", "k70_island_rested",
+                  "k70_cook_idle", "k70_cook_talk", "k70_mix_idle", "k70_cut_idle",
+                  "k70_tea_pour_talk", "k70_tea_pour_silent",
+                  "ls_conversation_sit_01", "ls_conversation_sit_05", "ls_talk2_03",
                   "ls_talk2_02", "a2sit_sitzgespraech_01", "utopya_walktalk_01",
                   "a2_stehgespraech_01", "a2_alltagsgespraech_04",
                   "a2sit_sitzgespraech_01", "a2sit_sofagespraech_01",
                   "a2_handynutzung_01", "ls_phone_talk1_04"],
+    # v70: daytime home office (study) and work breaks at the desk.
+    "work": ["k70_laptop_desk", "k70_pc_help_b", "k70_pc_help_a"],
+    # v70: midday lunch in the kitchen/dining area.
+    "lunch": ["k70_cook_idle", "k70_cook_talk", "k70_cook_idle_left", "k70_cook_talk_left",
+              "k70_cook_idle_right", "k70_cook_talk_right", "k70_cut_idle", "k70_cut_talk",
+              "k70_mix_idle", "k70_mix_talk", "k70_island_sit", "k70_island_stand_01",
+              "k70_island_stand_02", "k70_island_rested", "k70_tea_sip_talk", "k70_tea_sip_silent",
+              "k70_tea_pour_talk", "k70_tea_pour_silent", "k70_bowl_eat_01", "k70_bowl_eat_02",
+              "k70_bowl_drink", "k70_apple_01", "k70_apple_02", "k70_apple_03", "k70_apple_04",
+              "k70_dishes_01", "k70_dishes_02", "k70_counter_clean_01", "k70_counter_clean_02",
+              "k70_wash_talk_girl", "k70_wash_talk_guy", "k70_cereal_choke"],
+    # v70: daytime household & kitchen preparation (also includes cleaning).
+    "household": ["k70_dishes_01", "k70_dishes_02", "k70_counter_clean_01", "k70_counter_clean_02",
+                  "k70_wash_talk_girl", "k70_wash_talk_guy", "k70_cook_idle", "k70_cook_talk",
+                  "k70_cook_idle_left", "k70_cook_talk_left", "k70_cook_idle_right", "k70_cook_talk_right",
+                  "k70_cut_idle", "k70_cut_talk", "k70_mix_idle", "k70_mix_talk",
+                  "k70_island_sit", "k70_island_stand_01", "k70_island_stand_02", "k70_island_rested",
+                  "k70_tea_sip_talk", "k70_tea_sip_silent"],
     "sport": ["yoga_flow", "calisthenics_flow", "stretch_flow", "balance_flow",
               "fitness_dumbbell", "fitness_curl_sitting", "fitness_curl_talking",
               "fitness_deadlift", "fitness_squats", "a2_laufstil_01", "a2_laufstil_02",
@@ -72,7 +99,15 @@ PHASE_POOLS: dict[str, list[str]] = {
                    "a2sit_sitzdialog_01", "a2sit_sofaplausch_01", "a2sit_sofaruhe_01",
                    "a2sit_sofaruhe_02", "a2sit_trost_01", "a2_emotion_06",
                    "bad_bath", "bad_bathtub_relax", "bad_bathtub_phone", "bad_care", "ls_date_mirror"],
-    "dinner": ["ls_conversation_sit_02", "ls_conversation_sit_07", "ls_talk2_03",
+    "dinner": ["k70_cook_idle", "k70_cook_talk", "k70_cook_idle_left", "k70_cook_talk_left",
+               "k70_cook_idle_right", "k70_cook_talk_right", "k70_cut_idle", "k70_cut_talk",
+               "k70_mix_idle", "k70_mix_talk", "k70_island_sit", "k70_island_stand_01",
+               "k70_island_stand_02", "k70_island_rested", "k70_tea_sip_talk", "k70_tea_sip_silent",
+               "k70_tea_pour_talk", "k70_tea_pour_silent", "k70_bowl_eat_01", "k70_bowl_eat_02",
+               "k70_bowl_drink", "k70_apple_01", "k70_apple_02", "k70_apple_03", "k70_apple_04",
+               "k70_dishes_01", "k70_dishes_02", "k70_counter_clean_01", "k70_counter_clean_02",
+               "k70_wash_talk_girl", "k70_wash_talk_guy",
+               "ls_conversation_sit_02", "ls_conversation_sit_07", "ls_talk2_03",
                "ls_phone_talk1_02", "ls_confessing_14", "seated", "utopya_walktalk_07",
                "a2_stehgespraech_01", "a2sit_sofagespraech_02",
                "a2sit_sitzgespraech_02", "a2_gefuehlsgespraech_01",
@@ -89,6 +124,21 @@ PHASE_POOLS: dict[str, list[str]] = {
               "ls_phone2_07"],
 }
 
+# v70 sauna/wellness sequence pools: visit (bench / water / Aufguss) ->
+# cooling under the existing shower -> rest on the two wellness loungers.
+# Only public clips from the audited catalogue are listed; pair roles are
+# selected separately from the genuine pair catalogue.
+WELLNESS_SAUNA_POOL = [
+    "w70_sauna_sit_calm", "w70_sauna_sit_relax", "w70_sauna_water_silent",
+    "w70_sauna_water_talk", "w70_sauna_aufguss_silent", "w70_sauna_aufguss_talk",
+]
+WELLNESS_REST_POOL = [
+    "w70_lounge_rest", "w70_lounge_calm", "w70_lounge_wrap", "w70_rest_stretch",
+]
+WELLNESS_COOL_POOL = ["w70_cool_down"]
+WELLNESS_POOL = WELLNESS_SAUNA_POOL + WELLNESS_COOL_POOL + WELLNESS_REST_POOL
+PHASE_POOLS["wellness"] = list(WELLNESS_POOL)
+
 # Shared activity pools are derived from the curated pair catalogue below
 # (only genuine complementary pair clips; no synthetic solo combinations).
 # Kept as a module-level mapping for callers/tests and filled after pair_catalog().
@@ -103,72 +153,72 @@ DEFAULT_LIVING_PROFILES: dict[str, dict[str, Any]] = {
     "mateo": {
         "chronotype": "balanced", "energy": 0.70, "sociability": 0.80,
         "traits": ["warm", "social", "music", "cooking"],
-        "category_bias": {"gespraech": 1.45, "emotionen": 1.2, "tanz": 1.25, "telefon": 1.1, "beziehung": 1.1, "sitzen": 1.15},
-        "phase_bias": {"breakfast": 1.2, "dinner": 1.25, "relaxation": 1.1},
+        "category_bias": {"gespraech": 1.45, "emotionen": 1.2, "tanz": 1.25, "telefon": 1.1, "beziehung": 1.1, "sitzen": 1.15, "kueche": 1.35, "buero": 1.1},
+        "phase_bias": {"breakfast": 1.3, "lunch": 1.25, "dinner": 1.3, "household": 1.2, "work": 1.1, "relaxation": 1.1},
         "habits": ["coffee_talk", "evening_music"], "favorite_activity": "relaxed",
         "music_bpm": 102, "music_energy": 0.7,
     },
     "jannik": {
         "chronotype": "early", "energy": 0.48, "sociability": 0.50,
         "traits": ["calm", "creative", "music", "gentle"],
-        "category_bias": {"sitzen": 1.4, "gespraech": 1.25, "ballett": 1.2, "emotionen": 1.15, "tanz": 0.85, "fitness": 0.9, "telefon": 0.85},
-        "phase_bias": {"wind_down": 1.35, "relaxation": 1.25, "breakfast": 1.1},
+        "category_bias": {"sitzen": 1.4, "gespraech": 1.25, "ballett": 1.2, "emotionen": 1.15, "tanz": 0.85, "fitness": 0.9, "telefon": 0.85, "kueche": 1.05, "buero": 1.35},
+        "phase_bias": {"wind_down": 1.35, "relaxation": 1.25, "breakfast": 1.15, "work": 1.25, "lunch": 1.1},
         "habits": ["quiet_music", "morning_stretch"], "favorite_activity": "listen",
         "music_bpm": 88, "music_energy": 0.4,
     },
     "mark_phillips": {
         "chronotype": "early", "energy": 0.86, "sociability": 0.62,
         "traits": ["sporty", "direct", "nature", "cooking"],
-        "category_bias": {"fitness": 1.9, "unterwegs": 1.3, "gesten": 1.1, "sitzen": 0.9, "tanz": 0.75, "telefon": 0.85},
-        "phase_bias": {"sport": 1.5, "leisure": 1.15},
+        "category_bias": {"fitness": 1.9, "unterwegs": 1.3, "gesten": 1.1, "sitzen": 0.9, "tanz": 0.75, "telefon": 0.85, "kueche": 1.25, "buero": 0.95},
+        "phase_bias": {"sport": 1.5, "leisure": 1.15, "breakfast": 1.2, "work": 0.95},
         "habits": ["morning_sport", "nature_walk"], "favorite_activity": "stretch",
         "music_bpm": 112, "music_energy": 0.75,
     },
     "colten_derozen": {
         "chronotype": "late", "energy": 0.90, "sociability": 0.95,
         "traits": ["playful", "music", "dance", "spontaneous"],
-        "category_bias": {"tanz": 2.1, "gespraech": 1.3, "telefon": 1.25, "emotionen": 1.15, "sitzen": 0.9},
-        "phase_bias": {"leisure": 1.4, "wind_down": 1.2},
+        "category_bias": {"tanz": 2.1, "gespraech": 1.3, "telefon": 1.25, "emotionen": 1.15, "sitzen": 0.9, "kueche": 0.95, "buero": 0.8},
+        "phase_bias": {"leisure": 1.4, "wind_down": 1.2, "work": 0.8},
         "habits": ["dance_breaks", "late_music"], "favorite_activity": "dance_groove",
         "music_bpm": 118, "music_energy": 0.95,
     },
     "anton_drieger": {
         "chronotype": "balanced", "energy": 0.66, "sociability": 0.90,
         "traits": ["warm", "family", "talk", "cooking"],
-        "category_bias": {"gespraech": 1.55, "beziehung": 1.45, "tanz": 1.15, "fitness": 1.0, "telefon": 1.1},
-        "phase_bias": {"breakfast": 1.25, "dinner": 1.35, "relaxation": 1.15},
+        "category_bias": {"gespraech": 1.55, "beziehung": 1.45, "tanz": 1.15, "fitness": 1.0, "telefon": 1.1, "kueche": 1.45, "buero": 1.0},
+        "phase_bias": {"breakfast": 1.35, "lunch": 1.3, "dinner": 1.4, "household": 1.25, "work": 1.0, "relaxation": 1.15},
         "habits": ["long_breakfast", "family_call"], "favorite_activity": "relaxed",
         "music_bpm": 98, "music_energy": 0.62,
     },
     "ian_francis": {
         "chronotype": "early", "energy": 0.84, "sociability": 0.68,
         "traits": ["active", "sporty", "direct", "travel"],
-        "category_bias": {"fitness": 1.75, "unterwegs": 1.45, "gespraech": 1.1, "ballett": 0.9, "sitzen": 0.9},
-        "phase_bias": {"sport": 1.45, "leisure": 1.2},
+        "category_bias": {"fitness": 1.75, "unterwegs": 1.45, "gespraech": 1.1, "ballett": 0.9, "sitzen": 0.9, "kueche": 1.05, "buero": 0.9},
+        "phase_bias": {"sport": 1.45, "leisure": 1.2, "work": 0.9},
         "habits": ["morning_workout", "evening_walk"], "favorite_activity": "calisthenics_flow",
         "music_bpm": 116, "music_energy": 0.82,
     },
     "johnny_schwarz": {
         "chronotype": "late", "energy": 0.72, "sociability": 0.88,
         "traits": ["funny", "music", "cafe", "playful"],
-        "category_bias": {"tanz": 1.55, "telefon": 1.35, "gespraech": 1.35, "emotionen": 1.25, "sitzen": 1.0},
-        "phase_bias": {"leisure": 1.3, "breakfast": 1.15},
+        "category_bias": {"tanz": 1.55, "telefon": 1.35, "gespraech": 1.35, "emotionen": 1.25, "sitzen": 1.0, "kueche": 1.1, "buero": 0.95},
+        "phase_bias": {"leisure": 1.3, "breakfast": 1.2, "work": 0.95},
         "habits": ["coffee_talk", "music_break"], "favorite_activity": "talk",
         "music_bpm": 108, "music_energy": 0.72,
     },
     "mateo_busch": {
         "chronotype": "balanced", "energy": 0.72, "sociability": 0.86,
         "traits": ["warm", "music", "sea", "cooking"],
-        "category_bias": {"gespraech": 1.45, "sitzen": 1.3, "tanz": 1.25, "unterwegs": 1.2, "telefon": 1.0},
-        "phase_bias": {"breakfast": 1.2, "relaxation": 1.2, "leisure": 1.15},
+        "category_bias": {"gespraech": 1.45, "sitzen": 1.3, "tanz": 1.25, "unterwegs": 1.2, "telefon": 1.0, "kueche": 1.3, "buero": 1.05},
+        "phase_bias": {"breakfast": 1.25, "lunch": 1.2, "dinner": 1.2, "household": 1.15, "relaxation": 1.2, "leisure": 1.15},
         "habits": ["sunset_walk", "evening_music"], "favorite_activity": "seated",
         "music_bpm": 100, "music_energy": 0.65,
     },
     "matthias_schweighoefer": {
         "chronotype": "balanced", "energy": 0.62, "sociability": 0.82,
         "traits": ["charismatic", "cinema", "coffee", "talk"],
-        "category_bias": {"gespraech": 1.45, "sitzen": 1.35, "telefon": 1.15, "tanz": 1.0, "fitness": 0.95},
-        "phase_bias": {"dinner": 1.3, "relaxation": 1.25, "breakfast": 1.15},
+        "category_bias": {"gespraech": 1.45, "sitzen": 1.35, "telefon": 1.15, "tanz": 1.0, "fitness": 0.95, "kueche": 1.2, "buero": 1.15},
+        "phase_bias": {"dinner": 1.35, "lunch": 1.2, "breakfast": 1.2, "work": 1.1, "relaxation": 1.25},
         "habits": ["coffee_talk", "evening_talk"], "favorite_activity": "relaxed",
         "music_bpm": 96, "music_energy": 0.55,
     },
@@ -176,7 +226,7 @@ DEFAULT_LIVING_PROFILES: dict[str, dict[str, Any]] = {
 DEFAULT_LIVING_PROFILES["jannik_schumann"] = dict(DEFAULT_LIVING_PROFILES["jannik"])
 
 HABIT_PHASES = {
-    "coffee_talk": {"breakfast": 1.25, "dinner": 1.15},
+    "coffee_talk": {"breakfast": 1.3, "lunch": 1.1, "dinner": 1.15},
     "evening_music": {"leisure": 1.15, "wind_down": 1.1},
     "quiet_music": {"relaxation": 1.2, "wind_down": 1.15},
     "morning_stretch": {"wakeup": 1.2, "sport": 1.15},
@@ -203,10 +253,13 @@ CATEGORY_KEYWORDS = {
     "telefon": ("telefon", "handy", "call"),
     "ballett": ("ballett", "tanz", "elegant"),
     "fantasie": ("fantasie", "mystik", "ouija", "geister", "grusel"),
+    "kueche": ("küche", "kueche", "essen", "kochen", "frühstück", "kaffee", "tee", "geschirr"),
+    "buero": ("büro", "buero", "arbeit", "computer", "laptop", "schreibtisch", "monitor"),
 }
 
 MOOD_BY_PHASE = {
     "wakeup": "calm", "hygiene": "calm", "breakfast": "happy", "sport": "energetic",
+    "work": "calm", "lunch": "happy", "household": "happy",
     "leisure": "happy", "relaxation": "calm", "dinner": "warm", "wind_down": "calm",
     "sleep": "calm", "music": "playful", "quiet": "calm",
 }
@@ -303,14 +356,17 @@ def _default_plan(avatar: str, cfg: dict, now: datetime | None = None) -> list[d
         ("hygiene", wake + 45, wake + 105),
         ("breakfast", wake + 105, wake + 195),
         ("sport", wake + 195, wake + 285),
-        ("leisure", wake + 285, 13 * 60 + shift),
-        ("relaxation", 13 * 60 + shift, 14 * 60 + shift),
-        ("leisure", 14 * 60 + shift, 17 * 60 + shift),
+        # v70: morning home office in the study, midday lunch/cooking, afternoon
+        # household & kitchen prep; fixed evening blocks keep the 13-block plan.
+        ("work", wake + 285, 13 * 60 + shift),
+        ("lunch", 13 * 60 + shift, 14 * 60 + shift),
+        ("household", 14 * 60 + shift, 16 * 60 + shift),
+        # v70: afternoon sauna/wellness session (sauna -> cooling -> rest).
+        ("wellness", 16 * 60 + shift, 17 * 60 + shift),
         ("relaxation", 17 * 60 + shift, 18 * 60 + shift),
         ("dinner", 18 * 60 + shift, 19 * 60 + 30 + shift),
         ("leisure", 19 * 60 + 30 + shift, 21 * 60 + shift),
-        # v69: evening relaxation alternates into the bathroom for bath/wind-down;
-        # daytime relaxation blocks stay on the sofa.
+        # v69: evening relaxation alternates into the bathroom for bath/wind-down.
         ("relaxation", 21 * 60 + shift, 22 * 60 + shift),
         ("wind_down", 22 * 60 + shift, sleep),
         ("sleep", sleep, wake + 1440),
@@ -319,16 +375,23 @@ def _default_plan(avatar: str, cfg: dict, now: datetime | None = None) -> list[d
     for phase, start, end in blocks:
         if end <= start:
             continue
-        outfit = "sport" if phase == "sport" else "alltag"
+        outfit = "sport" if phase == "sport" else ("basis" if phase == "wellness" else "alltag")
         scene = {
-            "wakeup": "bedroom", "hygiene": "bathroom", "breakfast": "living",
-            "sport": "fitness", "leisure": "living", "relaxation": "sofa",
-            "dinner": "living", "wind_down": "bedroom", "sleep": "bedroom",
+            "wakeup": "bedroom", "hygiene": "bathroom", "breakfast": "kitchen",
+            "sport": "fitness", "work": "study", "lunch": "kitchen",
+            "household": "kitchen", "wellness": "sauna", "leisure": "living",
+            "relaxation": "sofa", "dinner": "kitchen", "wind_down": "bedroom", "sleep": "bedroom",
         }.get(phase, "living")
         label = PHASE_LABELS.get(phase, phase)
         if phase == "relaxation" and start >= 20 * 60:
             scene = "bathroom"
             label = "Abendbad & Entspannung"
+        elif phase == "breakfast":
+            label = "Frühstück & Kaffee"
+        elif phase == "dinner":
+            label = "Abendessen & Kochen"
+        elif phase == "wellness":
+            label = "Sauna, Aufguss, Abkühlung & Ruhe"
         plan.append({
             "phase": phase, "label": label,
             "start_min": start % 1440, "end_min": end % 1440,
@@ -361,9 +424,13 @@ def _normalize_custom_schedule(avatar: str, raw: Any, cfg: dict) -> list[dict]:
         scene = str(item.get("scene") or "")
         if scene not in jannik.allowed_scene_set():
             scene = "living"
-        outfit = str(item.get("outfit") or ("sport" if phase == "sport" else "alltag"))
-        if outfit not in ("alltag", "sport"):
+        outfit = str(item.get("outfit") or ("sport" if phase == "sport" else ("basis" if phase == "wellness" else "alltag")))
+        if outfit not in ("alltag", "sport", "basis"):
             outfit = "alltag"
+        if outfit == "basis" and scene not in ("sauna", "bathroom"):
+            outfit = "alltag"
+        if scene == "sauna":
+            outfit = "basis"
         out.append({
             "phase": phase, "label": str(item.get("label") or PHASE_LABELS.get(phase, phase))[:60],
             "start_min": start, "end_min": end, "start": _hhmm(start), "end": _hhmm(end),
@@ -556,8 +623,12 @@ def _derive_shared_pools() -> dict[str, list[str]]:
         if ids:
             out[phase] = ids
 
-    add("breakfast", ("dialog", "couple"), ("living", "sofa"))
-    add("dinner", ("dialog", "couple"), ("living", "sofa"))
+    add("breakfast", ("dialog", "couple"), ("living", "sofa", "kitchen"))
+    add("lunch", ("dialog", "couple"), ("living", "sofa", "kitchen"))
+    add("dinner", ("dialog", "couple"), ("living", "sofa", "kitchen"))
+    add("household", ("dialog", "couple"), ("kitchen",))
+    add("work", ("dialog", "couple"), ("study",))
+    add("wellness", ("dialog", "couple"), ("sauna",))
     add("leisure", ("dialog", "couple"), ("living", "sofa"))
     add("relaxation", ("dialog", "couple"), ("sofa", "bedroom"))
     add("quiet", ("dialog", "couple"), ("sofa", "bedroom"))
@@ -623,8 +694,12 @@ def choose_pair_for(phase: str, music: bool, rng: random.Random, preferred_scene
         cand = [p for p in pairs if p.get("kind") in ("bed", "couple", "dialog") and p.get("scene") == "bedroom"]
     elif phase == "sport":
         cand = [p for p in pairs if p.get("kind") == "fitness"]
-    elif phase in ("breakfast", "dinner"):
-        cand = [p for p in pairs if p.get("kind") in ("dialog", "couple") and p.get("scene") in ("living", "sofa")]
+    elif phase == "work":
+        cand = [p for p in pairs if p.get("kind") in ("dialog", "couple") and p.get("scene") == "study"]
+    elif phase == "wellness":
+        cand = [p for p in pairs if p.get("kind") in ("dialog", "couple") and p.get("scene") == "sauna"]
+    elif phase in ("breakfast", "lunch", "dinner", "household"):
+        cand = [p for p in pairs if p.get("kind") in ("dialog", "couple") and p.get("scene") in ("living", "sofa", "kitchen")]
     elif phase == "relaxation":
         cand = [p for p in pairs if p.get("scene") in ("sofa", "bedroom") and p.get("kind") in ("dialog", "couple")]
     elif phase == "quiet":
@@ -668,7 +743,8 @@ def choose_pair_for_focus(phase: str, music: bool, rng: random.Random, preferred
 
 def choose_scene_activity(avatar: str, block: dict, cfg: dict, now: datetime, scene: str,
                           history: list[str] | None = None, exclude: set[str] | None = None,
-                          rng: random.Random | None = None) -> dict | None:
+                          rng: random.Random | None = None,
+                          pool_override: list[str] | None = None) -> dict | None:
     """Pick an independent public activity for a companion inside the primary scene."""
     catalog = _public_catalog()
     prof = profile_for(avatar, cfg)
@@ -676,7 +752,9 @@ def choose_scene_activity(avatar: str, block: dict, cfg: dict, now: datetime, sc
     exclude = exclude or set()
     phase = block.get("phase", "leisure")
     pool = []
-    if scene == "bathroom" and phase not in ("sleep", "wakeup"):
+    if pool_override:
+        pool = [catalog[i] for i in pool_override if i in catalog and i not in exclude]
+    if scene == "bathroom" and phase not in ("sleep", "wakeup") and not pool:
         # Keep the second avatar clear of the tub/shower station while still
         # present in the room; no duplicate bath anchors or shower on the companion.
         safe = ("stand", "relaxed", "weight_shift", "breath", "think", "talk", "listen", "greet")
@@ -686,6 +764,9 @@ def choose_scene_activity(avatar: str, block: dict, cfg: dict, now: datetime, sc
     if not pool and phase == "quiet":
         pool = [catalog[i] for i in PHASE_POOLS.get("quiet", [])
                 if i in catalog and catalog[i].get("scene") == scene and i not in exclude]
+    if not pool and scene == "sauna":
+        pool = [catalog[i] for i in (WELLNESS_SAUNA_POOL + WELLNESS_REST_POOL)
+                if i in catalog and i not in exclude]
     if not pool:
         pool = [a for a in catalog.values() if a.get("scene") == scene and a["id"] not in exclude]
     if not pool:
@@ -846,7 +927,7 @@ def _hold_seconds(activity: dict, block: dict, prof: dict, music: bool) -> float
         return max(24.0, min(60.0, base * 2.2))
     energy = float(prof.get("energy", 0.65) or 0.65)
     session = 34.0 + min(base, 25.0) * 2.0 + energy * 30.0
-    if activity.get("scene") == "bathroom" or activity.get("prop_binding") or activity.get("category") == "fitness":
+    if activity.get("scene") in ("bathroom", "kitchen", "study") or activity.get("prop_binding") or activity.get("category") == "fitness":
         session += 8.0
     return max(28.0, min(118.0, session))
 
@@ -1155,7 +1236,8 @@ class LivingController:
             if (blk.get("phase") == "sport" or act.get("category") == "fitness"
                     or act.get("scene") == "fitness"):
                 base = "sport"
-            if act.get("scene") == "bathroom" or eff in ("run", "hair", "soap", "rinse", "bath", "shave", "care"):
+            if (blk.get("phase") == "wellness" or act.get("scene") in ("bathroom", "sauna")
+                    or eff in ("run", "hair", "soap", "rinse", "bath", "shave", "care", "sauna", "aufguss")):
                 base = "basis"
             return base
 
@@ -1179,6 +1261,8 @@ class LivingController:
                 eff = eff or "workout"
             persona = ((cfg.get("avatar_personas") or {}).get(comp) or {}).get("name", comp)
             req_outfit = (role or {}).get("required_outfit") or act.get("required_outfit") or ""
+            if scene == "sauna":
+                req_outfit = "basis"
             payload = {
                 "avatar": comp, "name": persona,
                 "id": act_id, "activity": primary_activity if shared else act_id,
@@ -1230,13 +1314,16 @@ class LivingController:
                 action["shared"] = bool(cur.get("shared"))
                 action["shared_with"] = cur.get("shared_with", "")
                 return action
+            if scene == "sauna" or activity.get("required_outfit") == "basis":
+                outfit = "basis"
             action = {
                 "type": "living_action", "seq": self.seq,
                 "source": source or ("music" if self.music else ("shared" if shared else "schedule")),
                 "id": activity["id"], "clip": activity.get("clip") or activity["id"], "name": activity.get("name"),
                 "duration": float(activity.get("duration") or 8.0), "hold_s": round(hold_s, 2),
                 "scene": scene, "effect": effect, "outfit": outfit,
-                **({"required_outfit": outfit} if (pair and ((pair.get("roles", {}).get("a") or {}).get("required_outfit"))) else {}),
+                **({"required_outfit": "basis"} if (scene == "sauna" or activity.get("required_outfit") == "basis"
+                    or (pair and ((pair.get("roles", {}).get("a") or {}).get("required_outfit") == "basis"))) else {}),
                 "phase": phase, "phase_label": "Musikmodus" if self.music else block.get("label", phase),
                 "started_at": now, "ends_at": now + hold_s,
                 "sync_started_at": now,
@@ -1288,23 +1375,45 @@ class LivingController:
         # A fresh social-life plan decides between shared activity, parallel/individual
         # time, deliberate withdrawal and genuine rest.  Without a plan (legacy/direct
         # controller use) the balanced personality-weighted behaviour stays available.
+        wellness_step = ""
+        if phase == "wellness" and not self.music:
+            if cur and cur.get("phase") == phase and cur.get("wellness_step") in ("sauna", "cooling", "rest"):
+                wellness_step = {"sauna": "cooling", "cooling": "rest", "rest": "sauna"}.get(cur.get("wellness_step"), "sauna")
+            else:
+                wellness_step = "sauna"
         quiet_all = [i for i in PHASE_POOLS.get("quiet", []) if i in catalog]
         pref_scene_q = (cur or {}).get("scene") or block.get("scene") or ""
-        quiet_same = [i for i in quiet_all if catalog[i].get("scene") == pref_scene_q]
-        if not quiet_same:
-            quiet_same = [i for i in quiet_all if catalog[i].get("scene") != "studio"] or quiet_all
+        quiet_scene_same = [i for i in quiet_all if catalog[i].get("scene") == pref_scene_q]
+        quiet_same = quiet_scene_same or [i for i in quiet_all if catalog[i].get("scene") != "studio"] or quiet_all
         pool_override = quiet_same if (plan_meta and social_mode in ("rest", "withdraw")) else None
-        chosen, _legacy_shared = choose_activity(
-            self.avatar, block, cfg, dt, history=self.history, music=self.music,
-            ha=self.ha_context, companion=(comp or None), rng=rng,
-            force_shared=False if plan_meta else None, pool_override=pool_override,
-            preferred_scene=(cur or {}).get("scene") or block.get("scene") or "")
+        if plan_meta and social_mode in ("rest", "withdraw") and pref_scene_q and not quiet_scene_same:
+            same_scene = [i for i in catalog if catalog[i].get("scene") == pref_scene_q]
+            if same_scene:
+                pool_override = same_scene
+        pref_scene_now = block.get("scene") or "living" if (not cur or cur.get("phase") != block.get("phase")) else ((cur or {}).get("scene") or block.get("scene") or "living")
+        if phase == "wellness" and not self.music:
+            if wellness_step == "cooling":
+                chosen = catalog.get("w70_cool_down") or catalog.get("bad_shower")
+            else:
+                wpool = WELLNESS_SAUNA_POOL if wellness_step == "sauna" else WELLNESS_REST_POOL
+                wpool = [i for i in wpool if i in catalog]
+                chosen, _legacy_shared = choose_activity(
+                    self.avatar, block, cfg, dt, history=self.history, music=False,
+                    ha=self.ha_context, companion=(comp or None), rng=rng,
+                    force_shared=False, pool_override=wpool, preferred_scene="sauna")
+        else:
+            chosen, _legacy_shared = choose_activity(
+                self.avatar, block, cfg, dt, history=self.history, music=self.music,
+                ha=self.ha_context, companion=(comp or None), rng=rng,
+                force_shared=False if plan_meta else None, pool_override=pool_override,
+                preferred_scene=pref_scene_now)
         # Keep both actors visible in Living Mode: avoid shower clips that hide the companion.
         shower_ids = {"bad_shower"}
         # Only actual shower effects hide the companion (avatar3d.client showerOn).
         # Bathing/care/brush keep both avatars visible in the bathroom.
         shower_effects = {"run", "soap", "rinse", "hair"}
-        if comp and (chosen.get("id") in shower_ids or (chosen.get("effect") or "") in shower_effects):
+        if (comp and not (phase == "wellness" and wellness_step == "cooling")
+                and (chosen.get("id") in shower_ids or (chosen.get("effect") or "") in shower_effects)):
             pool = [catalog[i] for i in PHASE_POOLS.get(block.get("phase", "hygiene"), [])
                     if i in catalog and i not in shower_ids and (catalog[i].get("effect") or "") not in shower_effects]
             if pool:
@@ -1315,13 +1424,13 @@ class LivingController:
         keep_sleep_comp = bool(comp and ccur and now < float(ccur.get("ends_at") or 0)
                                and ccur.get("offset_sleep") and phase == "sleep"
                                and ccur.get("scene") == "bedroom" and not force)
-        if comp and not keep_sleep_comp:
+        if comp and not keep_sleep_comp and not (phase == "wellness" and wellness_step == "cooling"):
             comp_phase = comp_block.get("phase", "leisure")
             asleep_mismatch = ((block.get("phase") == "sleep" and comp_phase not in ("sleep", "wakeup", "wind_down"))
                                or (comp_phase == "sleep" and block.get("phase") not in ("sleep", "wakeup", "wind_down")))
             pref_scene = (cur or {}).get("scene") or ""
             if not asleep_mismatch:
-                scene_pref = pref_scene or block.get("scene") or "living"
+                scene_pref = ("sauna" if phase == "wellness" else (pref_scene or block.get("scene") or "living"))
                 if self.music:
                     pair = choose_pair_for("music", True, rng, preferred_scene=scene_pref,
                                            exclude_ids=set(self.recent_pairs[-4:]))
@@ -1366,6 +1475,11 @@ class LivingController:
             if lc.get("social_life", True) and phase != "sleep":
                 hold_s = min(90.0, max(hold_s, 52.0 if plan_meta else 46.0))
             offset_sleep = False  # shared pairs always start and finish on the same time base
+            if phase == "wellness":
+                if wellness_step == "rest":
+                    hold_s = min(100.0, max(52.0, hold_s))
+                else:
+                    hold_s = min(92.0, max(48.0, hold_s))
             comp_hold = hold_s
             comp_payload = make_companion_payload(comp_activity, comp_block, pair=pair, role=role_b,
                                                   placement=pair.get("placement", "parallel"), shared=True,
@@ -1395,6 +1509,13 @@ class LivingController:
                 hold_s = min(100.0, max(35.0, hold_s * 1.05))
             elif lc.get("social_life", True) and phase != "sleep":
                 hold_s = min(118.0, max(hold_s, 42.0))
+            if phase == "wellness":
+                if wellness_step == "cooling":
+                    hold_s = min(38.0, max(22.0, hold_s * 0.40))
+                elif wellness_step == "sauna":
+                    hold_s = min(84.0, max(48.0, hold_s))
+                else:
+                    hold_s = min(102.0, max(52.0, hold_s * 1.05))
             outfit = outfit_for(activity, block, self.avatar, False)
             comp_payload = None
             if comp:
@@ -1410,16 +1531,23 @@ class LivingController:
                     cblk = comp_block
                     if plan_meta and social_mode in ("rest", "withdraw") and comp_block.get("phase") not in ("sleep", "wakeup"):
                         cblk = {**comp_block, "phase": "quiet", "label": "Ruhige Zeit"}
+                    comp_pool = None
+                    if phase == "wellness" and scene == "sauna":
+                        comp_pool = WELLNESS_SAUNA_POOL if wellness_step == "sauna" else WELLNESS_REST_POOL
                     cact = choose_scene_activity(comp, cblk, cfg, dt, scene,
-                                                 history=self.companion_history, exclude={activity["id"]}, rng=rng)
+                                                 history=self.companion_history, exclude={activity["id"]}, rng=rng,
+                                                 pool_override=comp_pool)
                     if cact is None:
                         cact = catalog.get("stand") or activity
                     comp_payload = make_companion_payload(cact, comp_block, placement="parallel",
                                                           shared=False, primary_activity=activity["id"],
-                                                          scene_override=scene)
+                                                          scene_override=scene,
+                                                          hold_s=hold_s if phase == "wellness" else None)
                     store_companion(comp_payload)
             action = build_primary_action(activity, scene, effect, outfit, hold_s, shared=False,
                                           companion_payload=comp_payload)
+        if wellness_step:
+            action["wellness_step"] = wellness_step
         if action.get("pair_id"):
             self.recent_pairs.append(action["pair_id"])
             self.recent_pairs = self.recent_pairs[-12:]
@@ -1438,7 +1566,8 @@ class LivingController:
             self.last_scene = scene_now
         self.current = {k: action[k] for k in ("id", "clip", "name", "scene", "effect", "outfit", "phase",
                                                "phase_label", "started_at", "ends_at", "shared", "shared_with",
-                                               "music", "bpm", "source", "seq", "variants", "session_group") if k in action}
+                                               "music", "bpm", "source", "seq", "variants", "session_group",
+                                               "wellness_step", "required_outfit") if k in action}
         if action.get("pair_id"):
             self.current["pair_id"] = action["pair_id"]
         if plan_meta:

@@ -100,7 +100,7 @@ class PrivateXxxTests(unittest.TestCase):
         priv = [a for a in self.catalog["activities"] if a.get("private")]
         pub = [a for a in self.catalog["activities"] if not a.get("private")]
         self.assertEqual(len(priv), 122)
-        self.assertEqual(len(pub), 481)
+        self.assertEqual(len(pub), 547)
         self.assertEqual({a["id"] for a in priv}, set(jannik.PRIVATE_MOVEMENTS))
         self.assertEqual(len(jannik.PRIVATE_MOVEMENTS), 122)
         for a in priv:
@@ -117,7 +117,7 @@ class PrivateXxxTests(unittest.TestCase):
             self.assertEqual(jannik.clip_duration(pid), float(dur))
         # Private entries never leak into public gallery/config surfaces.
         cfg = jannik.gallery_config({})
-        self.assertEqual(len(cfg["movements"]), 481)
+        self.assertEqual(len(cfg["movements"]), 547)
         self.assertEqual(len(cfg["private_movements"]), 122)
         public_ids = {m["id"] for m in cfg["movements"]}
         self.assertTrue(public_ids.isdisjoint(set(jannik.PRIVATE_MOVEMENTS)))
@@ -129,7 +129,12 @@ class PrivateXxxTests(unittest.TestCase):
         self.assertEqual([p for p in pairs if p.get("private")], [])
         acts = {a["id"]: a for a in self.catalog["activities"]}
         for pair in pairs:
-            self.assertEqual(pair["outfits"], "all")
+            if pair.get("scene") == "sauna":
+                self.assertEqual(pair["outfits"], ["basis"])
+                self.assertEqual(pair["roles"]["a"].get("required_outfit"), "basis")
+                self.assertEqual(pair["roles"]["b"].get("required_outfit"), "basis")
+            else:
+                self.assertEqual(pair["outfits"], "all")
             self.assertEqual(pair["participants"], 2)
             for role in ("a", "b"):
                 self.assertFalse(acts[pair["roles"][role]["activity"]]["private"], pair["id"])

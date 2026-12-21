@@ -125,6 +125,7 @@
           loadPack('/static/avatar3d/animations_extra.glb')
             .then(function () { return loadPack('/static/avatar3d/animations_scenes.glb'); })
             .then(function () { return loadPack('/static/avatar3d/animations_library.glb'); })
+            .then(function () { return loadPack('/static/avatar3d/animations_v70.glb'); })
             .then(function () {
               if (self.loadedAvatar) self._rebuildClipMap();
               if (self._rebuildCompanionClips) self._rebuildCompanionClips();
@@ -447,8 +448,8 @@
     // In bathroom/shower scenes every avatar uses only its original base model.
     var effect = this.sceneEffect || '';
     return !!(pose && (pose.bathroom || pose.shower || pose.context === 'bathroom'))
-      || this.sceneName === 'bathroom' || !!this.showerOn
-      || ['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse', 'brush'].indexOf(effect) >= 0;
+      || this.sceneName === 'bathroom' || this.sceneName === 'sauna' || !!this.showerOn
+      || ['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse', 'brush', 'sauna', 'aufguss'].indexOf(effect) >= 0;
   };
   Avatar3DClient.prototype._sync = function () {
     if (this.broken || !this.active || !this.options.getPose) return;
@@ -533,7 +534,9 @@
   Avatar3DClient.prototype._loadModel = function (avatar, outfit, sameAvatar) {
     var self = this, token = ++this.token;
     var file = (outfit === 'privat' || outfit === 'nude') ? 'nude' : outfit;
-    var url = avatarModelUrl(avatar, file, (outfit === 'basis' && this.basisContext) ? 'bathroom' : '');
+    var url = avatarModelUrl(avatar, file,
+      (outfit === 'basis' && this.basisContext) ? (this.sceneName === 'sauna' ? 'sauna' : 'bathroom')
+        : (this.sceneName === 'sauna' ? 'sauna' : ''));
     var headers = this.options.authHeaders ? this.options.authHeaders() : {};
     this._loadingNow = true;
     this._notifyLoading(true, avatar);
@@ -604,6 +607,7 @@
       case 'studio': return 0.02;
       case 'living': case 'sofa': case 'bedroom': return 0.0055;
       case 'bathroom': return 0.0155;
+      case 'kitchen': case 'study': case 'sauna': return 0.0155;
       case 'fitness': return 0.021;
       default: return 0.0005;
     }
@@ -648,8 +652,9 @@
           if (wv > bw) { bw = wv; bj = si.getComponent ? si.getComponent(k, w) : si.array[k * 4 + w]; }
         }
         var bn = (bones[bj] && bones[bj].name) || '';
-        if (/Pelvis/.test(bn) && sy >= 0.76 && sy <= 1.08 && (k % 2 === 0 || sy < 0.86)) butt.push(k);
-        if (/Thigh/.test(bn) && sy >= 0.50 && sy <= 0.80 && k % 2 === 0) thigh.push(k);
+        var crotch = sx < 0.085 && sz > 0.055 && sy < 0.86;
+        if (/Pelvis/.test(bn) && sy >= 0.76 && sy <= 1.08 && !crotch && (k % 2 === 0 || sy < 0.86)) butt.push(k);
+        if (/Thigh/.test(bn) && sy >= 0.50 && sy <= 0.80 && !crotch && k % 2 === 0) thigh.push(k);
         if (/(Spine|Chest|Neck|Pelvis)/.test(bn) && sy >= 0.78 && sy <= 1.58 && sx <= 0.22 && k % 2 === 0) {
           torso.push(k);
           if (sz <= 0.05) back.push(k);
@@ -682,8 +687,17 @@
     for (var iter = 0; iter < 4; iter++) {
       cam.fov = 32;
       var lift = Number(this._viewCamLift) || 0;
-      cam.position.set(fx, cy + 0.06 + lift, fz + dist);
-      cam.lookAt(fx, cy + lift * 0.25, fz);
+      var reqYaw = Number(this._viewCamYaw) || 0;
+      var reqElev = Number(this._viewCamElev) || 0;
+      if (reqElev > 0.001) {
+        var fyElev = this._viewFocusY != null ? Number(this._viewFocusY) : (floor + 0.62);
+        var hd = Math.cos(reqElev) * dist;
+        cam.position.set(fx + Math.sin(reqYaw) * hd, fyElev + Math.sin(reqElev) * dist, fz + Math.cos(reqYaw) * hd);
+        cam.lookAt(fx, fyElev, fz);
+      } else {
+        cam.position.set(fx + Math.sin(reqYaw) * dist, cy + 0.06 + lift, fz + Math.cos(reqYaw) * dist);
+        cam.lookAt(fx, cy + lift * 0.25, fz);
+      }
       cam.updateMatrixWorld(true);
       cam.updateProjectionMatrix();
       var worst = 0;
@@ -710,9 +724,20 @@
     var cy = this._camBaseY != null ? this._camBaseY : 0.96;
     var fx = Number(this._viewFocusX) || 0, fz = Number(this._viewFocusZ) || 0;
     var lift = Number(this._viewCamLift) || 0;
+    var cyaw = Number(this._viewCamYaw) || 0;
+    var cele = Number(this._viewCamElev) || 0;
     this.camera.fov = 32;
-    this.camera.position.set(fx, cy + 0.06 + lift, fz + this._camDist);
-    this.camera.lookAt(fx, cy + lift * 0.25, fz);
+    if (cele > 0.001) {
+      var fyE = this._viewFocusY != null ? Number(this._viewFocusY) : (floor + 0.62);
+      var hdE = Math.cos(cele) * this._camDist;
+      this.camera.position.set(fx + Math.sin(cyaw) * hdE, fyE + Math.sin(cele) * this._camDist,
+        fz + Math.cos(cyaw) * hdE);
+      this.camera.lookAt(fx, fyE, fz);
+    } else {
+      this.camera.position.set(fx + Math.sin(cyaw) * this._camDist, cy + 0.06 + lift,
+        fz + Math.cos(cyaw) * this._camDist);
+      this.camera.lookAt(fx, cy + lift * 0.25, fz);
+    }
     this.camera.updateMatrixWorld(true);
   };
   // Same shoulder-to-wrist reach as the Blender LOC_DIFF driver. Use
@@ -788,6 +813,8 @@
   function poseFor(client, name) {
     if (client.showerOn || !/^(living|sofa|bedroom)$/.test(client.sceneName)) return {type: ''};
     if (client.sceneName === 'bedroom') {
+      if (/^k70_laptop_bed_/.test(name)) return {type: 'bed_hang', yaw: 0};
+      if (name === 'k70_bed_eat_force') return {type: 'bed_hang', yaw: 0};
       if (name === 'reclined') return {type: 'bed_flat', yaw: 0};
       if (/^ls_waking_up_(?:02|04|05)$/.test(name)) return {type: 'bed_floor', yaw: Math.PI};
       if (/^a2lie_bettgefuehl_0[1-4]$/.test(name) || /^a2lie_bettgespraech_0[12]$/.test(name)) return {type: 'bed_hang', yaw: 0};
@@ -1323,12 +1350,24 @@
     var bathAnchor = (!this.virtualCylinder && this.sceneName === 'bathroom' && this._bathAnchorFor)
       ? this._bathAnchorFor(this.currentClip, this.sceneEffect || '') : null;
     this._bathAnchorCurrent = bathAnchor;
+    var sceneAnchor = (!this.virtualCylinder && bathAnchor == null && this._sceneAnchorFor)
+      ? this._sceneAnchorFor(this.currentClip, 'primary') : null;
+    this._sceneAnchorCurrent = sceneAnchor;
     if (bathAnchor) {
       this._viewFocusX = bathAnchor.focusX != null ? Number(bathAnchor.focusX) : Number(bathAnchor.x) || 0;
       this._viewFocusZ = bathAnchor.focusZ != null ? Number(bathAnchor.focusZ) : Number(bathAnchor.z) || 0;
       this._viewCamLift = bathAnchor.slot === 'tub' ? 0.50 : 0;
+      this._viewCamYaw = 0; this._viewCamElev = 0; this._viewFocusY = null;
+    } else if (sceneAnchor) {
+      this._viewFocusX = sceneAnchor.focusX != null ? Number(sceneAnchor.focusX) : Number(sceneAnchor.x) || 0;
+      this._viewFocusZ = sceneAnchor.focusZ != null ? Number(sceneAnchor.focusZ) : Number(sceneAnchor.z) || 0;
+      this._viewCamLift = Number(sceneAnchor.camLift) || 0;
+      this._viewCamYaw = Number(sceneAnchor.camYaw) || 0;
+      this._viewCamElev = Number(sceneAnchor.camElev) || 0;
+      this._viewFocusY = sceneAnchor.focusY != null ? Number(sceneAnchor.focusY) : null;
     } else {
-      this._viewFocusX = 0; this._viewFocusZ = 0; this._viewCamLift = 0;
+      this._viewFocusX = 0; this._viewFocusZ = 0; this._viewCamLift = 0; this._viewCamYaw = 0;
+      this._viewCamElev = 0; this._viewFocusY = null;
     }
     var lying = pose === 'bed_lie', lyingLike = lying || pose === 'bed_flat' || pose === 'sofa_lie';
     var seated = pose === 'seat', cylinder = this.virtualCylinder;
@@ -1343,6 +1382,9 @@
     }
     if (bathAnchor) {
       this.root.rotation.set(0, Number(bathAnchor.yaw) || 0, 0, 'YXZ');
+      this._homeActive = false;
+    } else if (sceneAnchor) {
+      this.root.rotation.set(0, Number(sceneAnchor.yaw) || 0, 0, 'YXZ');
       this._homeActive = false;
     }
     this.root.updateMatrixWorld(true);
@@ -1374,6 +1416,8 @@
     var floor = this._groundY();
     if (this.showerOn) floor = 0.07;
     else if (bathAnchor && bathAnchor.slot === 'tub') floor = 0.110;
+    if (bathAnchor && bathAnchor.floorY != null) floor = Number(bathAnchor.floorY);
+    if (sceneAnchor && sceneAnchor.floorY != null) floor = Number(sceneAnchor.floorY);
     var dy = floor - minY, dx = 0, dz = 0;
     // Keep the pelvis over the pedestal/mat centre even if a source clip carries
     // lateral pelvis/scene offsets; vertical pose motion stays untouched.
@@ -1383,6 +1427,7 @@
       pelvis.getWorldPosition(pv);
       dx = -pv.x; dz = -pv.z;
       if (bathAnchor) { dx += Number(bathAnchor.x) || 0; dz += Number(bathAnchor.z) || 0; }
+      if (sceneAnchor) { dx += Number(sceneAnchor.x) || 0; dz += Number(sceneAnchor.z) || 0; }
     }
     var focusZ = 0;
     if (support) {
@@ -1724,16 +1769,26 @@
     } else {
       this._camBaseY = this.showerOn ? 1.14 : 0.96;
       var floor = this._groundY();
+      var ffx = Number(this._viewFocusX) || 0, ffz = Number(this._viewFocusZ) || 0;
+      var flift = Number(this._viewCamLift) || 0, fyaw = Number(this._viewCamYaw) || 0;
       var stand = this.showerOn
-        ? { minX: -0.56, maxX: 0.56, minY: floor, maxY: 2.30, minZ: -0.56, maxZ: 0.56 }
-        : { minX: -0.34, maxX: 0.34, minY: floor, maxY: 1.93, minZ: -0.24, maxZ: 0.34 };
+        ? { minX: ffx - 0.56, maxX: ffx + 0.56, minY: floor, maxY: 2.30, minZ: ffz - 0.56, maxZ: ffz + 0.56 }
+        : { minX: ffx - 0.34, maxX: ffx + 0.34, minY: floor, maxY: 1.93, minZ: ffz - 0.24, maxZ: ffz + 0.34 };
       this._camMinDist = this._requiredCameraDist(stand, 0.90, 0.88);
       this._camDist = this._camMinDist;
       this.camera.fov = 32;
-      var ffx = Number(this._viewFocusX) || 0, ffz = Number(this._viewFocusZ) || 0;
-      var flift = Number(this._viewCamLift) || 0;
-      this.camera.position.set(ffx, this._camBaseY + 0.06 + flift, ffz + this._camDist);
-      this.camera.lookAt(ffx, this._camBaseY + flift * 0.25, ffz);
+      var felev = Number(this._viewCamElev) || 0;
+      if (felev > 0.001) {
+        var ffy = this._viewFocusY != null ? Number(this._viewFocusY) : (floor + 0.62);
+        var fhd = Math.cos(felev) * this._camDist;
+        this.camera.position.set(ffx + Math.sin(fyaw) * fhd, ffy + Math.sin(felev) * this._camDist,
+          ffz + Math.cos(fyaw) * fhd);
+        this.camera.lookAt(ffx, ffy, ffz);
+      } else {
+        this.camera.position.set(ffx + Math.sin(fyaw) * this._camDist, this._camBaseY + 0.06 + flift,
+          ffz + Math.cos(fyaw) * this._camDist);
+        this.camera.lookAt(ffx, this._camBaseY + flift * 0.25, ffz);
+      }
     }
     this.camera.updateProjectionMatrix();
     if (this.virtualCylinder) this._applyOrbit();
@@ -2198,6 +2253,58 @@
     function floorTextured(g, radius, file, rx, ry, fallback, opts) {
       var m = new T.Mesh(new T.CylinderGeometry(radius, radius, .025, 48), texMat(file, rx, ry, fallback, opts));
       m.position.y = -.012; g.add(m); return m;
+    }
+    var _unitBox = new T.BoxGeometry(1, 1, 1), _matCache = {}, _duskTex = null;
+    function sharedMat(color, opts) {
+      var key = String(color) + '|' + JSON.stringify(opts || {});
+      if (!_matCache[key]) _matCache[key] = mat(color, opts);
+      return _matCache[key];
+    }
+    function bx(g, w, h, d, x, y, z, color, opts, ry) {
+      var m = new T.Mesh(_unitBox, color && color.isMaterial ? color : sharedMat(color, opts));
+      m.position.set(x, y, z); m.scale.set(w, h, d); if (ry) m.rotation.y = ry; g.add(m); return m;
+    }
+    // Collapse all static unit-box meshes with the same material into one
+    // InstancedMesh (huge draw-call reduction for the detailed kitchen/study).
+    function collapseUnitBoxes(g) {
+      var buckets = {}, order = [], remove = [];
+      g.children.forEach(function (m) {
+        if (!m.isMesh || m.geometry !== _unitBox || !m.material || Array.isArray(m.material) || m.userData.keep) return;
+        var key = m.material.uuid;
+        if (!buckets[key]) { buckets[key] = { mat: m.material, meshes: [] }; order.push(key); }
+        buckets[key].meshes.push(m); remove.push(m);
+      });
+      remove.forEach(function (m) { g.remove(m); });
+      order.forEach(function (key) {
+        var b = buckets[key], inst = new T.InstancedMesh(_unitBox, b.mat, b.meshes.length);
+        var mat4 = new T.Matrix4();
+        b.meshes.forEach(function (m, i) { m.updateMatrix(); inst.setMatrixAt(i, m.matrix); });
+        inst.instanceMatrix.needsUpdate = true; inst.frustumCulled = false; g.add(inst);
+      });
+    }
+    function duskWindowTexture() {
+      if (_duskTex) return _duskTex;
+      _duskTex = canvasTex(768, 320, function (ctx, w, h) {
+        var sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#263a59'); sky.addColorStop(.52, '#7a87a4');
+        sky.addColorStop(.82, '#e6a383'); sky.addColorStop(1, '#ffc98f');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+        var seed = 4711;
+        function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
+        ['#71647a', '#414255', '#202836'].forEach(function (tone, layer) {
+          for (var x = 0; x < w;) {
+            var bw = 14 + Math.floor(rnd() * 44), top = h * (.48 + layer * .10) - rnd() * 72;
+            ctx.fillStyle = tone; ctx.fillRect(x, top, bw, h - top);
+            ctx.fillRect(x + 3, top - 5, Math.max(4, bw * .42), 7);
+            for (var yy = top + 8; yy < h; yy += 9) for (var xx = x + 3; xx < x + bw - 3; xx += 7) {
+              if (rnd() < .20) { ctx.fillStyle = rnd() < .55 ? '#ffd79f' : '#f7b97f'; ctx.fillRect(xx, yy, 3, 3); }
+            }
+            x += bw + 1;
+          }
+        });
+        ctx.fillStyle = 'rgba(23,30,42,.35)'; ctx.fillRect(0, h * .86, w, h * .14);
+      });
+      return _duskTex;
     }
     function shadow(g, x, z, rx, rz, opacity) {
       var c = document.createElement('canvas'); c.width = c.height = 64; var cx = c.getContext('2d');
@@ -2739,6 +2846,667 @@
       };
     });
 
+    addGroup('kitchen', function (g) {
+      var SC = (root.__MATEO_SCENE_CONST && root.__MATEO_SCENE_CONST.kitchen && root.__MATEO_SCENE_CONST.kitchen.geometry) || {};
+      var IS = SC.island || { x: -0.80, z: 0.03, w: 2.85, d: 0.78, topY: 0.955 };
+      var TOP = IS.topY || 0.955, FY = SC.floorY || 0.0155;
+      var low = self._propLow;
+      var wood = 0x6b4a35, woodDark = 0x3b2a21, teal = 0x315854, tealLt = 0x3f6a64, stone = 0xe7e0d2;
+      var brass = 0xc8ae78, chrome = 0xcdd7de, steel = 0xb7c2c9, black = 0x181c20;
+      var stoneOpt = { roughness: .30, metalness: .04 }, woodOpt = { roughness: .62, metalness: .03 };
+      var metalOpt = { roughness: .26, metalness: .78 };
+      var DH = TOP - 0.955;
+      // --- floor, warm wood room & dusk window -----------------------------
+      bx(g, 6.9, .031, 3.26, 0.65, 0, -0.165, 0x5d4333, { roughness: .72 });
+      for (var plank = -2; plank <= 4; plank++) bx(g, .012, .002, 3.18, plank * 1.02, FY + .001, -0.165, 0x3f2c22, { roughness: .8 });
+      bx(g, 2.25, .014, 1.52, 1.85, FY + .007, 0.14, 0x8d7b6a, { roughness: .95 });
+      bx(g, 2.05, .003, 1.32, 1.85, FY + .0155, 0.14, 0xa99786, { roughness: .95 });
+      bx(g, 1.05, .012, .62, -0.05, FY + .006, 0.75, 0x8c7c69, { roughness: .95 });
+      bx(g, 1.56, .018, 1.26, 3.25, FY + .009, -0.52, 0x365b59, { roughness: .95 });
+      bx(g, 1.32, .004, 1.02, 3.25, FY + .019, -0.52, 0xb88b63, { roughness: .96 });
+      // back wall, panel trim and big dusk panorama window
+      bx(g, 6.95, 2.62, .08, 0.65, 1.31, -1.82, 0x2b2420, { roughness: .86 });
+      bx(g, 6.95, .10, .10, 0.65, 2.60, -1.81, 0x3c3029, { roughness: .7 });
+      bx(g, 6.95, .09, .10, 0.65, FY + .045, -1.77, 0x43332b, { roughness: .65 });
+      for (var slat = -2; slat <= 0; slat++) bx(g, .07, 2.4, .03, slat * .52 - 0.3, 1.3, -1.77, woodDark, { roughness: .85 });
+      var winPane = new T.Mesh(new T.PlaneGeometry(2.72, 1.34), new T.MeshBasicMaterial({ map: duskWindowTexture(), toneMapped: false }));
+      winPane.position.set(2.34, 1.60, -1.762); g.add(winPane);
+      bx(g, 2.82, .05, .07, 2.34, 2.285, -1.755, woodDark);
+      bx(g, 2.82, .05, .07, 2.34, .915, -1.755, woodDark);
+      [0.955, 1.648, 3.032, 3.725].forEach(function (x) { bx(g, .05, 1.40, .07, x, 1.60, -1.755, woodDark); });
+      bx(g, 2.42, .035, .05, 2.34, 1.60, -1.755, woodDark);
+      // --- back kitchen run (cabinets, oven/stove, hood, fridge, coffee) ---
+      var RUNC_H = TOP - .045 - FY, RUNC_CY = FY + RUNC_H / 2;
+      bx(g, 3.06, RUNC_H, .58, -0.80, RUNC_CY, -1.45, teal, { roughness: .52 });
+      for (var cd = 0; cd < 5; cd++) {
+        var cx = -2.05 + cd * .59;
+        bx(g, .54, RUNC_H - .12, .026, cx, FY + .055 + (RUNC_H - .12) / 2, -1.148, tealLt, { roughness: .58 });
+        bx(g, .18, .018, .035, cx, TOP - .18, -1.12, brass, metalOpt);
+        bx(g, .016, .16, .03, cx + .21, RUNC_CY, -1.125, brass, metalOpt);
+      }
+      bx(g, 3.12, .045, .64, -0.80, TOP - .0225, -1.43, stone, stoneOpt);
+      bx(g, 3.06, .52, .026, -0.80, TOP + .30, -1.752, 0x9daea8, { roughness: .38 });
+      bx(g, 3.06, .018, .034, -0.80, TOP + .55, -1.735, brass, metalOpt);
+      // back wall oven + cooktop + extractor hood
+      bx(g, .61, .58, .035, -0.55, TOP - .27, -1.122, 0x111519, { roughness: .16, metalness: .5 });
+      bx(g, .54, .022, .026, -0.55, TOP - .10, -1.095, chrome, metalOpt);
+      for (var kn = -1; kn <= 1; kn++) {
+        var knob = cyl(g, .018, .018, .022, -0.55 + kn * .11, TOP - .055, -1.09, steel, metalOpt, 12);
+        knob.rotation.x = Math.PI / 2;
+      }
+      bx(g, .62, .048, .02, -0.55, TOP - .55, -1.10, 0x24292e, { roughness: .4, metalness: .3 });
+      bx(g, .66, .014, .52, -0.55, TOP + .006, -1.43, 0x12161a, { roughness: .24, metalness: .35 });
+      [[-0.70, -1.53], [-0.40, -1.53], [-0.70, -1.31], [-0.40, -1.31]].forEach(function (bp) {
+        var ring = new T.Mesh(new T.TorusGeometry(.065, .006, 5, 18), sharedMat(0x2b3238, metalOpt));
+        ring.rotation.x = Math.PI / 2; ring.position.set(bp[0], TOP + .015, bp[1]); g.add(ring);
+      });
+      // frying pan on the range
+      cyl(g, .128, .120, .034, -0.55, TOP + .028, -1.42, 0x22282d, { roughness: .36, metalness: .55 }, 20);
+      bx(g, .026, .022, .23, -0.55, TOP + .036, -1.25, 0x5a3826, { roughness: .5 });
+      cyl(g, .035, .045, .012, -0.55, TOP + .048, -1.42, 0x8a5a36, { roughness: .5 }, 14);
+      bx(g, .68, .16, .42, -0.55, 1.98, -1.54, steel, metalOpt);
+      bx(g, .30, .55, .24, -0.55, 2.33, -1.62, steel, metalOpt);
+      bx(g, .50, .022, .26, -0.55, 1.895, -1.50, 0xfff0cf, { emissive: 0xffcf87, emissiveIntensity: .55, roughness: .5 });
+      // upper cabinets, under-cabinet glow, shelf items
+      bx(g, 2.12, .72, .34, -0.45, 1.73, -1.64, wood, woodOpt);
+      for (var ud = 0; ud < 3; ud++) {
+        bx(g, .66, .62, .02, -1.16 + ud * .71, 1.73, -1.46, 0x7d5a42, woodOpt);
+        bx(g, .022, .14, .028, -0.86 + ud * .71, 1.73, -1.435, brass, metalOpt);
+      }
+      bx(g, 2.06, .018, .06, -0.45, 1.365, -1.47, 0xffe7be, { emissive: 0xffcf8a, emissiveIntensity: .8, roughness: .5 });
+      // fridge
+      bx(g, .72, 1.95, .66, 0.86, FY + .975, -1.42, 0xb4bec5, { roughness: .30, metalness: .58 });
+      bx(g, .70, .012, .66, 0.86, FY + 1.32, -1.42, 0x7b878f, { roughness: .35, metalness: .5 });
+      [0.58, 0.61].forEach(function (x) { bx(g, .025, .82, .035, x, FY + .78, -1.075, 0x9aa5ad, metalOpt); });
+      bx(g, .025, .025, .035, 0.595, FY + 1.72, -1.075, chrome, metalOpt);
+      [[0.72, 1.54, 0xd9735f], [0.90, 1.66, 0xe8c66b], [1.02, 1.48, 0x6ea7b5]].forEach(function (m) {
+        bx(g, .07, .07, .012, m[0], FY + m[1], -1.086, m[2], { roughness: .7 });
+      });
+      // coffee machine, cup, kettle, utensil crock, jars, canisters
+      bx(g, .24, .31, .25, 0.08, TOP + .155, -1.42, 0x24282c, { roughness: .38, metalness: .32 });
+      bx(g, .22, .035, .23, 0.08, TOP + .325, -1.42, 0x3c4348, { roughness: .35, metalness: .35 });
+      bx(g, .15, .07, .012, 0.08, TOP + .245, -1.29, 0x0f171b, { roughness: .3 });
+      bx(g, .105, .036, .008, 0.08, TOP + .248, -1.282, 0x78d4e6, { emissive: 0x35a9cc, emissiveIntensity: .85, roughness: .4 });
+      bx(g, .23, .028, .18, 0.08, TOP + .014, -1.31, 0x8f9aa2, metalOpt);
+      cyl(g, .035, .030, .068, 0.08, TOP + .048, -1.265, 0xf1ece2, { roughness: .35 }, 14);
+      cyl(g, .029, .028, .006, 0.08, TOP + .083, -1.265, 0x4a2e20, { roughness: .35 }, 14);
+      cyl(g, .074, .082, .115, -1.30, TOP + .058, -1.42, steel, metalOpt, 18);
+      cyl(g, .030, .056, .04, -1.30, TOP + .132, -1.42, 0x8f9aa2, metalOpt, 14);
+      bx(g, .13, .02, .025, -1.30, TOP + .145, -1.42, 0x23292d, { roughness: .5 });
+      cylBetween(g, -1.30, TOP + .10, -1.49, -1.25, TOP + .13, -1.52, .018, steel, metalOpt, 10);
+      cyl(g, .064, .055, .13, -2.17, TOP + .066, -1.38, 0xd9d0c0, { roughness: .5 }, 16);
+      [-0.035, 0, 0.04].forEach(function (dx, i) { cylBetween(g, -2.17 + dx, TOP + .10, -1.38, -2.17 + dx * 1.6, TOP + .19 + i * .02, -1.39, .008, 0x4a3527, { roughness: .55 }, 6); });
+      [[-2.34, .18, 0xd7b487], [-2.21, .14, 0xc47d54], [-2.08, .17, 0x7e9b77]].forEach(function (j) {
+        cyl(g, .050, .055, j[1], j[0], TOP + j[1] / 2 + .005, -1.59, 0xdde5e2, { roughness: .2, metalness: .05, transparent: true, opacity: .82 }, 14);
+        cyl(g, .041, .041, j[1] * .55, j[0], TOP + j[1] * .28 + .008, -1.59, j[2], { roughness: .7 }, 12);
+        cyl(g, .052, .052, .018, j[0], TOP + j[1] + .012, -1.59, brass, metalOpt, 14);
+      });
+      // --- island (base, stone top, sink, faucet, dishes, cook pot, board, bowl)
+      var ISL_H = TOP - .05 - FY, ISL_CY = FY + ISL_H / 2;
+      bx(g, 2.85, ISL_H, .68, -0.80, ISL_CY, 0.03, 0x2d4a47, { roughness: .52 });
+      [-1.83, -1.08, -0.33, 0.42].forEach(function (x) {
+        bx(g, .64, ISL_H - .14, .024, x, FY + .06 + (ISL_H - .14) / 2, 0.382, 0x385d58, { roughness: .56 });
+        bx(g, .21, .018, .032, x, TOP - .19, 0.404, brass, metalOpt);
+      });
+      bx(g, 2.96, .05, .80, -0.80, TOP - .025, 0.03, stone, stoneOpt);
+      // sink inset and faucet
+      bx(g, .60, .014, .38, -1.85, TOP + .002, -0.225, 0x9ba8af, metalOpt);
+      bx(g, .51, .006, .29, -1.85, TOP + .011, -0.225, 0x223339, { roughness: .35, metalness: .4 });
+      bx(g, .44, .002, .22, -1.85, TOP + .015, -0.225, 0x4a8a93, { roughness: .08, metalness: .2 });
+      cyl(g, .024, .030, .045, -2.14, TOP + .024, -0.225, chrome, metalOpt, 14);
+      cylBetween(g, -2.14, TOP + .03, -0.225, -2.14, TOP + .36, -0.225, .017, chrome, metalOpt, 12);
+      cylBetween(g, -2.14, TOP + .36, -0.225, -2.07, TOP + .415, -0.225, .016, chrome, metalOpt, 12);
+      cylBetween(g, -2.07, TOP + .415, -0.225, -1.99, TOP + .37, -0.225, .015, chrome, metalOpt, 12);
+      cylBetween(g, -1.99, TOP + .37, -0.225, -1.97, TOP + .28, -0.225, .014, chrome, metalOpt, 12);
+      cylBetween(g, -2.19, TOP + .10, -0.225, -2.09, TOP + .10, -0.225, .011, brass, metalOpt, 10);
+      // dish rack with upright plates
+      bx(g, .36, .022, .26, -1.40, TOP + .012, -0.25, wood, woodOpt);
+      [-1.47, -1.39, -1.31].forEach(function (x) {
+        var pl = cyl(g, .088, .088, .011, x, TOP + .105, -0.25, 0xf3efe7, { roughness: .35 }, 20);
+        pl.rotation.x = Math.PI / 2;
+      });
+      bx(g, .10, .07, .07, -1.62, TOP + .038, -0.30, 0x6b8794, { roughness: .6 });
+      // induction plate + pot on island cook station
+      bx(g, .50, .008, .36, -0.05, TOP + .005, -0.225, 0x181c20, { roughness: .34, metalness: .3 });
+      cyl(g, .128, .118, .14, -0.05, TOP + .078, -0.225, steel, metalOpt, 22);
+      cyl(g, .112, .112, .010, -0.05, TOP + .150, -0.225, 0x9a633c, { roughness: .35 }, 22);
+      [-1, 1].forEach(function (sx) { bx(g, .035, .022, .075, -0.05 + sx * .15, TOP + .10, -0.225, 0x3a4045, metalOpt); });
+      cyl(g, .10, .10, .012, 0.22, TOP + .045, -0.095, 0x2a3035, { roughness: .3, metalness: .5 }, 18);
+      // cutting board, vegetables, knife block
+      bx(g, .42, .024, .28, -0.56, TOP + .012, -0.20, 0x9d6f45, { roughness: .62 }, .07);
+      ball(g, .034, -0.61, TOP + .046, -0.22, 0xc54e3f, { roughness: .5 });
+      ball(g, .030, -0.53, TOP + .044, -0.17, 0x7f9c4d, { roughness: .55 }, 1.2, .8, 1.2);
+      bx(g, .11, .012, .035, -0.48, TOP + .032, -0.25, 0xd7a65b, { roughness: .65 });
+      bx(g, .12, .055, .07, 0.10, TOP + .038, -0.33, 0x4e3a2e, { roughness: .5 });
+      [-0.035, 0, 0.035].forEach(function (dx) { bx(g, .012, .11, .02, 0.10 + dx, TOP + .10, -0.33, 0xbfc7cc, metalOpt); });
+      // mixing bowl with ingredients on island
+      cyl(g, .112, .078, .092, 0.36, TOP + .052, -0.18, 0xeee8dc, { roughness: .3 }, 22);
+      cyl(g, .094, .074, .014, 0.36, TOP + .078, -0.18, 0xd9bd8a, { roughness: .6 }, 20);
+      cylBetween(g, 0.36, TOP + .07, -0.18, 0.31, TOP + .19, -0.24, .011, wood, woodOpt, 8);
+      [[0.50, -0.17, 0xc45a43], [0.55, -0.10, 0xb8a14a]].forEach(function (f) { ball(g, .036, f[0], TOP + .038, f[1], f[2], { roughness: .5 }); });
+      // island herb pot, cloth stack, juicer
+      cyl(g, .055, .045, .10, -1.05, TOP + .05, -0.12, 0xd9d1c3, { roughness: .5 }, 14);
+      for (var hl = 0; hl < 4; hl++) ball(g, .045, -1.05 + Math.cos(hl * 1.6) * .035, TOP + .14 + (hl % 2) * .025, -0.12 + Math.sin(hl * 1.6) * .03, 0x5b865d, { roughness: .8 }, .8, 1.2, .8);
+      bx(g, .18, .022, .13, -0.95, TOP + .013, -0.30, 0xd8c9b4, { roughness: .95 });
+      bx(g, .18, .020, .13, -0.95, TOP + .034, -0.30, 0x9cb6ac, { roughness: .95 });
+      // bar stool at island end
+      var STY = 0.528, STX = 1.03, STZ = 0.58;
+      cyl(g, .18, .185, .06, STX, STY - .03, STZ, 0x3f6d66, { roughness: .72 }, 22);
+      cyl(g, .165, .165, .022, STX, STY - .062, STZ, woodDark, { roughness: .6 }, 20);
+      [[-.13, -.12], [.13, -.12], [-.13, .12], [.13, .12]].forEach(function (p) {
+        cylBetween(g, STX + p[0], STY - .06, STZ + p[1], STX + p[0] * 1.15, FY, STZ + p[1] * 1.15, .015, woodDark, { roughness: .55 }, 8);
+      });
+      var footRing = new T.Mesh(new T.TorusGeometry(.145, .009, 5, 18), sharedMat(brass, metalOpt));
+      footRing.rotation.x = Math.PI / 2; footRing.position.set(STX, .19, STZ); g.add(footRing);
+      // --- dining table, two chairs, place settings, teapot & fruit bowl ----
+      var DT = 0.775, TZ = 0.38, DX = 2.02, DW = 1.04;
+      bx(g, DW, .034, .80, DX, DT - .017, TZ, wood, woodOpt);
+      bx(g, DW - .10, .07, .05, DX, DT - .065, TZ, 0x4f382b, woodOpt);
+      [[DX - DW / 2 + .09, TZ - .30], [DX + DW / 2 - .09, TZ - .30],
+       [DX - DW / 2 + .09, TZ + .30], [DX + DW / 2 - .09, TZ + .30]].forEach(function (p) {
+        bx(g, .06, DT - FY, .06, p[0], FY + (DT - FY) / 2, p[1], 0x4b3428, woodOpt);
+      });
+      bx(g, .36, .008, .86, DX, DT + .004, TZ, 0x8b5d52, { roughness: .94 });
+      [DX - .30, DX + .30].forEach(function (cx) {
+        var pz = TZ - .34;
+        cyl(g, .105, .105, .012, cx, DT + .012, pz, 0xf4f0e8, { roughness: .32 }, 20);
+        cyl(g, .076, .076, .004, cx, DT + .020, pz, 0xe7e1d5, { roughness: .4 }, 16);
+        bx(g, .014, .006, .16, cx - .14, DT + .009, pz, 0xc6ced4, metalOpt);
+        bx(g, .014, .006, .16, cx + .14, DT + .009, pz, 0xc6ced4, metalOpt);
+        cyl(g, .034, .028, .095, cx + .19, DT + .048, pz + .06, 0xd9e7ea, { roughness: .12, metalness: .04, transparent: true, opacity: .42 }, 14);
+      });
+      // teapot, cup and fruit bowl in the table centre
+      var TCZ = TZ + .02;
+      ball(g, .085, DX + .02, DT + .085, TCZ, 0xeee8dc, { roughness: .3 }, 1.15, .9, 1.15);
+      cyl(g, .040, .054, .035, DX + .02, DT + .172, TCZ, 0xd9d2c5, { roughness: .35 }, 14);
+      ball(g, .016, DX + .02, DT + .20, TCZ, brass, metalOpt);
+      cylBetween(g, DX + .11, DT + .11, TCZ, DX + .19, DT + .17, TCZ, .022, 0xeee8dc, { roughness: .3 }, 10);
+      var th = new T.Mesh(new T.TorusGeometry(.062, .013, 6, 18), sharedMat(0xeee8dc, { roughness: .32 }));
+      th.position.set(DX - .08, DT + .095, TCZ); g.add(th);
+      cyl(g, .045, .040, .055, DX - .27, DT + .028, TCZ + .14, 0xf2ede4, { roughness: .33 }, 14);
+      cyl(g, .105, .072, .048, DX + .31, DT + .024, TCZ + .14, 0xd6c4ad, { roughness: .45 }, 18);
+      [[DX + .26, TCZ + .18, 0xb54c3d], [DX + .34, TCZ + .19, 0xc98545], [DX + .30, TCZ + .11, 0x9aa34a]].forEach(function (f) { ball(g, .036, f[0], DT + .068, f[1], f[2], { roughness: .5 }); });
+      cyl(g, .028, .035, .10, DX + .03, DT + .05, TCZ + .26, 0xe4ddd1, { roughness: .4 }, 12);
+      ball(g, .038, DX + .03, DT + .13, TCZ + .26, 0x6c9470, { roughness: .8 }, .9, .8, .9);
+      // two wooden chairs with teal seat pads (backrests on the far side)
+      self._kitchenChairSeats = [];
+      [DX - .30, DX + .30].forEach(function (cx) {
+        var sb = bx(g, .44, .058, .43, cx, 0.451, -0.42, wood, woodOpt); sb.userData.keep = true;
+        var sp = bx(g, .40, .03, .39, cx, 0.495, -0.42, 0x3d6660, { roughness: .78 }); sp.userData.keep = true;
+        self._kitchenChairSeats.push({ x: cx, parts: [{ m: sb, y: 0.451 }, { m: sp, y: 0.495 }] });
+        [[-.18, -.61], [.18, -.61], [-.18, -.23], [.18, -.23]].forEach(function (p) {
+          bx(g, .045, .48, .045, cx + p[0], .24, p[1], 0x4d3629, woodOpt);
+        });
+        bx(g, .045, .52, .05, cx - .19, 0.74, -0.63, 0x4d3629, woodOpt);
+        bx(g, .045, .52, .05, cx + .19, 0.74, -0.63, 0x4d3629, woodOpt);
+        bx(g, .38, .42, .035, cx, 0.76, -0.635, 0x573d2e, woodOpt);
+        bx(g, .32, .30, .018, cx, 0.76, -0.612, 0x3a5f5a, { roughness: .8 });
+        bx(g, .38, .045, .04, cx, .955, -0.63, 0x4f382b, woodOpt);
+      });
+      // --- breakfast nook: cushions, fruit tray, lamp & plant ---------------
+      [[2.76, 0x3d6660], [3.24, 0x8f6e58], [3.70, 0x4f7770]].forEach(function (c) {
+        bx(g, .43, .04, .43, c[0], FY + .02, -0.52, c[1], { roughness: .94 });
+        bx(g, .36, .036, .36, c[0], FY + .044, -0.52, c[1] === 0x8f6e58 ? 0x9b7a63 : 0x55817a, { roughness: .94 });
+      });
+      cyl(g, .19, .165, .035, 3.24, FY + .028, -0.04, 0xb78a5d, { roughness: .62 }, 22);
+      [[3.18, -0.03, 0xb8493a], [3.29, -0.02, 0xc69445], [3.23, -0.10, 0x8ca14d]].forEach(function (f) { ball(g, .042, f[0], FY + .086, f[1], f[2], { roughness: .5 }); });
+      // floor lamp and plant in the nook corner
+      cyl(g, .17, .20, .035, 3.84, FY + .018, -1.38, 0x302724, { roughness: .6 }, 20);
+      cylBetween(g, 3.84, FY + .03, -1.38, 3.84, 1.46, -1.38, .017, brass, metalOpt, 10);
+      cyl(g, .16, .22, .25, 3.84, 1.56, -1.38, 0xffe0b4, { emissive: 0xffc27a, emissiveIntensity: .95, roughness: .5 }, 24);
+      plant(g, 2.52, -1.40);
+      cyl(g, .085, .065, .17, 2.52, .10, -1.40, 0xc6b8a3, { roughness: .55 }, 14);
+      // pendant lights above island and dining table
+      [[-1.48, 0.05], [-0.80, 0.03], [-0.10, 0.05], [1.85, 0.10]].forEach(function (p) {
+        cylBetween(g, p[0], 2.45, p[1], p[0], 2.02, p[1], .008, 0x2a2220, { roughness: .5 }, 6);
+        cyl(g, .055, .17, .13, p[0], 1.97, p[1], 0x2f4d4b, { roughness: .4, metalness: .35 }, 18);
+        ball(g, .038, p[0], 1.89, p[1], 0xffe5ba, { emissive: 0xffc77f, emissiveIntensity: 1.0, roughness: .4 }, 1, 1.1, 1);
+      });
+      // warm room lighting
+      var l1 = new T.PointLight(0xffd7a3, .55, 5.2); l1.position.set(1.85, 2.02, 0.55); g.add(l1);
+      var l2 = new T.PointLight(0xffd1a0, .42, 4.2); l2.position.set(-0.72, 1.95, 0.18); g.add(l2);
+      var l3 = new T.PointLight(0xffc98f, .34, 3.0); l3.position.set(3.75, 1.10, -1.05); g.add(l3);
+      // steam above the cooking pot (cheap Points, visible with effect 'cook')
+      var kfx = new T.Group(); kfx.visible = false; g.add(kfx);
+      var stex = radialSprite(64, 'rgba(255,255,255,.52)', 'rgba(255,255,255,.18)', 'rgba(255,255,255,0)');
+      var skN = low ? 20 : 30, skp = new Float32Array(skN * 3);
+      for (var si = 0; si < skN; si++) {
+        skp[si * 3] = -0.05 + (Math.random() - .5) * .22;
+        skp[si * 3 + 1] = TOP + .15 + Math.random() * .42;
+        skp[si * 3 + 2] = -0.225 + (Math.random() - .5) * .20;
+      }
+      var skg = new T.BufferGeometry(); skg.setAttribute('position', new T.BufferAttribute(skp, 3));
+      var steam = new T.Points(skg, new T.PointsMaterial({ map: stex, color: 0xffffff, size: .24, transparent: true, opacity: .30, depthWrite: false }));
+      kfx.add(steam);
+      self._kitchenFx = { group: kfx, steam: steam, baseY: TOP + .15, topY: TOP + .62 };
+      g.userData.surfaces = {
+        island_top: { y: TOP }, sink: { x: -1.85, y: TOP, z: -0.225 },
+        dining_top: { x: 1.85, y: DT, z: 0.18 }, nook: { x: 3.25, y: FY + 0.040, z: -0.52 }
+      };
+      collapseUnitBoxes(g);
+      self._kitchen = { geometry: SC, topY: TOP, floorY: FY };
+    });
+
+    addGroup('study', function (g) {
+      var SG = (root.__MATEO_SCENE_CONST && root.__MATEO_SCENE_CONST.study && root.__MATEO_SCENE_CONST.study.geometry) || {};
+      var DESK = SG.desk || { x: 0.0, z: -0.55, w: 2.05, d: 0.75, topY: 0.76 };
+      var CHAIR = SG.chair || { x: 0.0, z: 0.02, seatY: 0.44 };
+      var FY = SG.floorY || 0.0155, DTOP = DESK.topY || 0.76;
+      var low = self._propLow;
+      var wood = 0x6b4a35, woodDark = 0x3a2a21, teal = 0x355753, stone = 0xd9d3c7;
+      var brass = 0xc8ae78, chrome = 0xcdd7de, black = 0x1b1f24, steel = 0xaeb9c1;
+      var woodOpt = { roughness: .62, metalness: .03 }, metalOpt = { roughness: .26, metalness: .78 };
+      // floor, rug, back wall & window
+      bx(g, 4.8, .031, 3.26, 0.0, 0, -0.165, 0x5c4232, { roughness: .72 });
+      for (var plank = -2; plank <= 2; plank++) bx(g, .012, .002, 3.18, plank * .92, FY + .001, -0.165, 0x3e2b21, { roughness: .8 });
+      bx(g, 3.10, .016, 2.00, 0.0, FY + .008, -0.30, 0x76685c, { roughness: .95 });
+      bx(g, 2.88, .004, 1.80, 0.0, FY + .018, -0.30, 0x9a8a78, { roughness: .95 });
+      bx(g, 4.82, 2.62, .08, 0.0, 1.31, -1.82, 0x2a2420, { roughness: .86 });
+      bx(g, 4.82, .10, .10, 0.0, 2.60, -1.81, 0x3c3029, { roughness: .7 });
+      bx(g, 4.82, .09, .10, 0.0, FY + .045, -1.77, 0x43332b, { roughness: .65 });
+      var winPane = new T.Mesh(new T.PlaneGeometry(1.86, 1.24), new T.MeshBasicMaterial({ map: duskWindowTexture(), toneMapped: false }));
+      winPane.position.set(-0.36, 1.63, -1.762); g.add(winPane);
+      bx(g, 1.96, .05, .07, -0.36, 2.275, -1.755, woodDark);
+      bx(g, 1.96, .05, .07, -0.36, .985, -1.755, woodDark);
+      [-1.29, -0.36, 0.57].forEach(function (x) { bx(g, .05, 1.32, .07, x, 1.63, -1.755, woodDark); });
+      bx(g, 1.70, .035, .05, -0.36, 1.63, -1.755, woodDark);
+      // pin board left of window
+      bx(g, 1.12, .78, .035, -1.60, 1.58, -1.75, 0x2f2823, { roughness: .7 });
+      bx(g, 1.02, .68, .018, -1.60, 1.58, -1.72, 0x8f7b63, { roughness: .95 });
+      [[-1.90, 1.76, 0xf1e5c9, .03], [-1.56, 1.70, 0xdde7d4, -.04], [-1.76, 1.42, 0xe7d5c0, .02], [-1.42, 1.45, 0xf0dfcc, .05]].forEach(function (n) {
+        bx(g, .23, .20, .006, n[0], n[1], -1.705, n[2], { roughness: .9 }, n[3]);
+      });
+      // bookshelf right of window
+      var BS = SG.bookshelf || { x: 1.48, z: -1.60, w: 0.95, h: 2.08 };
+      bx(g, BS.w, BS.h, .34, BS.x + .22, FY + BS.h / 2, BS.z, 0x4c3629, woodOpt);
+      bx(g, BS.w - .08, BS.h - .12, .025, BS.x + .22, FY + BS.h / 2, BS.z + .17, 0x2c211c, { roughness: .8 });
+      for (var sh = 0; sh < 4; sh++) bx(g, BS.w - .10, .035, .30, BS.x + .22, FY + .36 + sh * .47, BS.z + .04, wood, woodOpt);
+      var bookCols = [0x8d4b3f, 0x446a63, 0xc7a770, 0x5b6382, 0x8e7b6c, 0xd8cfbd, 0x7b4e57, 0x3e5d50];
+      var seedB = 91;
+      function rb() { seedB = seedB * 48271 % 2147483647; return seedB / 2147483647; }
+      for (var row = 0; row < 4; row++) {
+        var baseY = FY + .39 + row * .47, bx0 = BS.x - .18;
+        for (var bi = 0; bi < 7; bi++) {
+          var bw = .045 + Math.floor(rb() * 3) * .018, bh = .21 + rb() * .10;
+          if (row === 2 && bi > 3) continue;
+          bx(g, bw, bh, .18, bx0 + bi * .105, baseY + bh / 2, BS.z + .08, bookCols[(bi + row * 2) % bookCols.length], { roughness: .82 });
+          if (rb() < .3) bx(g, bw * .66, .022, .16, bx0 + bi * .105, baseY + bh + .011, BS.z + .08, 0xe9dfc6, { roughness: .85 });
+        }
+        if (row === 2) {
+          bx(g, .24, .16, .20, BS.x + .42, baseY + .08, BS.z + .08, 0x8a674c, { roughness: .7 });
+          ball(g, .085, BS.x + .66, baseY + .11, BS.z + .08, 0x5e8a63, { roughness: .85 }, .9, 1.0, .9);
+          cyl(g, .055, .047, .11, BS.x + .66, baseY + .035, BS.z + .08, 0xd8d0c2, { roughness: .5 }, 12);
+        }
+      }
+      // desk: walnut top, steel legs, drawers, desk mat, monitor/keyboard/mouse
+      bx(g, DESK.w, .048, DESK.d, DESK.x, DTOP - .024, DESK.z, wood, woodOpt);
+      bx(g, DESK.w - .06, .06, .05, DESK.x, DTOP - .07, DESK.z - DESK.d / 2 + .06, 0x4c3528, woodOpt);
+      [-1, 1].forEach(function (sx) {
+        var lx = DESK.x + sx * (DESK.w / 2 - .08), lz = DESK.z - DESK.d / 2 + .08;
+        bx(g, .055, DTOP - .05, .055, lx, FY + (DTOP - .05) / 2, lz, 0x2a3035, metalOpt);
+        bx(g, .055, DTOP - .05, .055, lx, FY + (DTOP - .05) / 2, DESK.z + DESK.d / 2 - .08, 0x2a3035, metalOpt);
+        bx(g, .05, .04, DESK.d - .16, lx, DTOP - .075, DESK.z, 0x394147, metalOpt);
+      });
+      bx(g, .44, .50, .58, DESK.x + DESK.w / 2 - .28, FY + .31, DESK.z + .02, 0x4a3529, woodOpt);
+      for (var dr = 0; dr < 3; dr++) {
+        bx(g, .40, .13, .025, DESK.x + DESK.w / 2 - .28, FY + .16 + dr * .155, DESK.z + .315, 0x5c4130, woodOpt);
+        bx(g, .13, .018, .03, DESK.x + DESK.w / 2 - .28, FY + .19 + dr * .155, DESK.z + .335, brass, metalOpt);
+      }
+      bx(g, .96, .006, .48, DESK.x + .02, DTOP + .003, DESK.z + .12, 0x2c3438, { roughness: .8 });
+      // monitor screen (lit canvas; updated by prop system)
+      var MC = SG.monitor || { x: 0.08, z: -0.56, y: DTOP, yaw: 0.10 };
+      bx(g, .26, .022, .19, MC.x, DTOP + .011, MC.z + .02, 0x252b30, metalOpt);
+      bx(g, .045, .21, .035, MC.x, DTOP + .115, MC.z + .02, 0x2b3238, metalOpt);
+      var mframe = bx(g, .67, .405, .036, MC.x, DTOP + .40, MC.z, 0x14181c, { roughness: .32, metalness: .35 });
+      mframe.rotation.y = MC.yaw || 0;
+      var mc = document.createElement('canvas'); mc.width = 384; mc.height = 216;
+      var mctx = mc.getContext('2d');
+      mctx.fillStyle = '#0f1720'; mctx.fillRect(0, 0, 384, 216);
+      mctx.fillStyle = '#8fd3e8'; mctx.font = '600 16px -apple-system, Arial, sans-serif'; mctx.fillText('Arbeitszimmer · Monitor', 18, 32);
+      var mtex = new T.CanvasTexture(mc); if (T.sRGBEncoding !== undefined) mtex.encoding = T.sRGBEncoding;
+      mtex.minFilter = T.LinearFilter; mtex.generateMipmaps = false;
+      var mscreen = new T.Mesh(new T.PlaneGeometry(.615, .345), new T.MeshBasicMaterial({ map: mtex, toneMapped: false }));
+      mscreen.position.set(MC.x, DTOP + .40, MC.z + .021);
+      mscreen.rotation.y = MC.yaw || 0; g.add(mscreen);
+      // keyboard, mouse, mouse pad, notebook, pen cup, mug, desk lamp
+      bx(g, .46, .018, .145, 0.06, DTOP + .012, -0.24, 0x20262b, { roughness: .45, metalness: .2 });
+      for (var kr = 0; kr < 3; kr++) bx(g, .41, .005, .012, 0.06, DTOP + .023, -0.283 + kr * .04, 0x3d464e, { roughness: .7 });
+      bx(g, .27, .004, .21, .40, DTOP + .006, -0.23, 0x1e2c33, { roughness: .85 });
+      var mouse = ball(g, .036, .40, DTOP + .032, -0.23, 0xd9dee2, { roughness: .35, metalness: .1 }, 1.15, .72, 1.52);
+      bx(g, .23, .028, .30, -0.63, DTOP + .018, -0.22, 0xd9cdb8, { roughness: .85 }, -.12);
+      bx(g, .02, .008, .15, -0.57, DTOP + .04, -0.20, 0x2c3a44, { roughness: .5 }, -.12);
+      cyl(g, .045, .040, .095, -0.86, DTOP + .062, -0.30, 0xe7e2d8, { roughness: .35 }, 14);
+      cyl(g, .036, .034, .004, -0.86, DTOP + .111, -0.30, 0x3a2418, { roughness: .35 }, 14);
+      var mh = new T.Mesh(new T.TorusGeometry(.032, .008, 5, 14), sharedMat(0xe7e2d8, { roughness: .35 }));
+      mh.position.set(-0.815, DTOP + .067, -0.30); mh.rotation.y = Math.PI / 2; g.add(mh);
+      cyl(g, .040, .040, .09, -0.90, DTOP + .065, -0.66, 0x5b6f75, { roughness: .5 }, 12);
+      [-.035, -.012, .012, .036].forEach(function (dx) { cylBetween(g, -0.90 + dx, DTOP + .08, -0.66, -0.90 + dx * 1.5, DTOP + .23, -0.67, .006, 0xd0a14d, { roughness: .5 }, 6); });
+      // articulated desk lamp (left corner) with warm glow
+      cyl(g, .10, .11, .025, -0.82, DTOP + .014, -0.70, 0x262c30, metalOpt, 18);
+      cylBetween(g, -0.82, DTOP + .03, -0.70, -0.71, DTOP + .36, -0.66, .014, brass, metalOpt, 10);
+      cylBetween(g, -0.71, DTOP + .36, -0.66, -0.50, DTOP + .49, -0.56, .013, brass, metalOpt, 10);
+      var shade = new T.Mesh(new T.CylinderGeometry(.045, .14, .12, 18, 1, true), new T.MeshStandardMaterial({ color: new T.Color(0x2f4a47).convertSRGBToLinear(), roughness: .45, metalness: .3 }));
+      shade.position.set(-0.46, DTOP + .44, -0.55); shade.rotation.z = .55; g.add(shade);
+      ball(g, .036, -0.44, DTOP + .40, -0.55, 0xffe0b0, { emissive: 0xffbf72, emissiveIntensity: 1.0, roughness: .4 });
+      var dlight = new T.PointLight(0xffcc8a, .46, 2.4); dlight.position.set(-0.42, DTOP + .40, -0.46); g.add(dlight);
+      self._studyDesk = { monitorCanvas: mc, monitorCtx: mctx, monitorTex: mtex, monitorMat: mscreen.material,
+        monitorX: MC.x, monitorZ: MC.z, monitorY: DTOP + .40, deskTopY: DTOP, deskZ: DESK.z };
+      // ergonomic office chair (seat top matches seated anchor; 5-star base, gas lift, armrests, mesh back)
+      var CHX = CHAIR.x, CHZ = CHAIR.z, SEAT = CHAIR.seatY || 0.44;
+      for (var st = 0; st < 5; st++) {
+        var sa = st * Math.PI * 2 / 5 + .3;
+        cylBetween(g, CHX, FY + .055, CHZ, CHX + Math.cos(sa) * .30, FY + .035, CHZ + Math.sin(sa) * .30, .020, 0x262c31, { roughness: .4, metalness: .45 }, 8);
+        ball(g, .032, CHX + Math.cos(sa) * .30, FY + .032, CHZ + Math.sin(sa) * .30, 0x15191c, { roughness: .5 });
+      }
+      cyl(g, .036, .044, .37, CHX, FY + .24, CHZ, 0x333a40, metalOpt, 14);
+      var studySeatA = bx(g, .46, .075, .45, CHX, SEAT - .042, CHZ, 0x3c6260, { roughness: .82 }); studySeatA.userData.keep = true;
+      var studySeatB = bx(g, .42, .035, .41, CHX, SEAT - .004, CHZ, 0x4c7672, { roughness: .86 }); studySeatB.userData.keep = true;
+      self._studyChairSeat = { parts: [{ m: studySeatA, y: SEAT - .042 }, { m: studySeatB, y: SEAT - .004 }], top: SEAT + .0135, base: SEAT };
+      // backrest: slim frame + mesh panel behind the seated avatar (toward camera)
+      bx(g, .045, .62, .045, CHX, FY + .60, CHZ + .27, 0x2e343a, metalOpt);
+      bx(g, .46, .055, .055, CHX, SEAT + .03, CHZ + .255, 0x2e343a, metalOpt);
+      var backFrame = bx(g, .44, .56, .035, CHX, SEAT + .34, CHZ + .275, 0x30383d, { roughness: .45, metalness: .35 });
+      backFrame.rotation.x = -.08;
+      var backMesh = bx(g, .40, .50, .012, CHX, SEAT + .34, CHZ + .295, 0x4f6d6b, { roughness: .9 });
+      backMesh.rotation.x = -.08;
+      [-1, 1].forEach(function (sx) {
+        bx(g, .04, .19, .04, CHX + sx * .25, SEAT + .14, CHZ + .02, 0x2c3237, metalOpt);
+        bx(g, .055, .035, .24, CHX + sx * .25, SEAT + .235, CHZ + .01, 0x2c3237, metalOpt);
+      });
+      // side cabinet, floor lamp, plant, extra books/binders
+      bx(g, .52, .62, .46, -1.88, FY + .31, -1.28, 0x4d372a, woodOpt);
+      for (var sd = 0; sd < 2; sd++) {
+        bx(g, .46, .27, .02, -1.88, FY + .17 + sd * .30, -1.04, 0x5f4432, woodOpt);
+        bx(g, .12, .018, .03, -1.88, FY + .20 + sd * .30, -1.02, brass, metalOpt);
+      }
+      cyl(g, .035, .045, .30, -1.88, FY + .77, -1.28, 0x4c7b59, { roughness: .85 }, 12);
+      for (var pl = 0; pl < 4; pl++) ball(g, .12, -1.88 + Math.cos(pl * 1.5) * .08, FY + .98 + (pl % 2) * .10, -1.28 + Math.sin(pl * 1.5) * .07, 0x5e8f63, { roughness: .85 }, .65, 1.05, .45);
+      // corner floor lamp
+      cyl(g, .16, .19, .035, 1.93, FY + .018, -1.34, 0x2e2621, { roughness: .6 }, 20);
+      cylBetween(g, 1.93, FY + .03, -1.34, 1.93, 1.42, -1.34, .016, brass, metalOpt, 10);
+      cyl(g, .16, .22, .25, 1.93, 1.52, -1.34, 0xffe0b4, { emissive: 0xffc27a, emissiveIntensity: .95, roughness: .5 }, 22);
+      // wall clock / frames on left wall area and desk plant
+      cyl(g, .105, .105, .022, -0.36, 2.06, -1.62, 0xebe4d7, { roughness: .45 }, 22).rotation.x = Math.PI / 2;
+      var warmStudy = new T.PointLight(0xffd0a0, .42, 4.4); warmStudy.position.set(1.75, 1.8, -0.75); g.add(warmStudy);
+      var coolStudy = new T.PointLight(0xa9d4e8, .30, 3.4); coolStudy.position.set(-0.30, 1.45, -1.05); g.add(coolStudy);
+      g.userData.surfaces = { desk: { y: DTOP, z: DESK.z }, chair: { x: CHX, z: CHZ, y: SEAT } };
+      collapseUnitBoxes(g);
+      self._study = { geometry: SG, deskTopY: DTOP, floorY: FY };
+    });
+
+    addGroup('sauna', function (g) {
+      var SM = (root.__MATEO_SCENE_CONST && root.__MATEO_SCENE_CONST.sauna && root.__MATEO_SCENE_CONST.sauna.geometry) || {};
+      var FY = SM.floorY || 0.0155;
+      var CB = SM.cabin || { x0: -2.22, x1: -0.08, z0: -1.66, z1: 0.38, h: 2.22, glassZ: 0.39 };
+      var LB = SM.lowerBench || { x: -1.16, z: -0.79, w: 1.78, d: 0.78, topY: 0.38 };
+      var UB = SM.upperBench || { x: -1.16, z: -1.27, w: 1.78, d: 0.48, topY: 0.745 };
+      var STV = SM.stove || { x: -0.34, z: -0.26, radius: 0.19, topY: 0.74 };
+      var LGS = SM.loungers || [{ id: 'loungerA', x: 0.64, z: 0.08, w: 0.86, len: 2.12, topY: 0.50 },
+                                { id: 'loungerB', x: 1.64, z: 0.08, w: 0.86, len: 2.12, topY: 0.50 }];
+      var STB = SM.sideTable || { x: 2.24, z: -0.62, y: 0.54, r: 0.14 };
+      var SEATDEF = SM.seats || {
+        lowerA: { x: -1.55, z: -0.59, anchorZ: -0.47, topY: 0.38, floorY: 0.0155 }, lowerB: { x: -0.77, z: -0.59, anchorZ: -0.47, topY: 0.38, floorY: 0.0155 },
+        upperA: { x: -1.55, z: -1.17, anchorZ: -1.08, topY: 0.745, floorY: 0.41 }, upperB: { x: -0.77, z: -1.17, anchorZ: -1.08, topY: 0.745, floorY: 0.41 }
+      };
+      var low = !!self._propLow;
+      // restrained spa palette (few shared materials -> few draw calls after instancing)
+      var wood = 0x9c6a43, woodDark = 0x4a3325, woodWarm = 0x7b5135, teak = 0xb08055;
+      var slate = 0x3f464a, stone = 0x30363a, stoneLight = 0x6a6f71, cream = 0xe8dfd0;
+      var sage = 0x6f8f86, sageDark = 0x4d6b64, steel = 0xaeb8c0, brass = 0xc8ae78;
+      var woodOpt = { roughness: .66, metalness: .02 }, darkOpt = { roughness: .76 };
+      var metalOpt = { roughness: .28, metalness: .76 };
+      var warmStrip = { emissive: 0xffb468, emissiveIntensity: .92, roughness: .5 };
+      var rgbSeed = 4711;
+      function rnd() { rgbSeed = rgbSeed * 48271 % 2147483647; return rgbSeed / 2147483647; }
+
+      // --- floor, back wall and warm plaster behind the rest area ----------
+      bx(g, 4.94, .04, 3.26, 0.02, FY - .02, -0.20, slate, { roughness: .84 });
+      // slightly lighter slate strip in the rest zone (flush with floor)
+      bx(g, 2.15, .006, 2.80, 1.22, FY - .004, -0.10, 0x4a5256, { roughness: .78 });
+      bx(g, 4.96, 2.68, .10, 0.02, FY + 1.34, -1.745, 0x23272a, { roughness: .86 });
+      bx(g, 4.96, .08, .13, 0.02, FY + 2.69, -1.72, 0x34393c, { roughness: .72 });
+      // vertical cedar slat feature wall (rest area, right half)
+      var slatStep = low ? .115 : .084;
+      for (var sx = 0.10; sx <= 2.33; sx += slatStep) {
+        bx(g, .058, 2.16, .038, sx, FY + 1.14, -1.665, (Math.round(sx / slatStep) % 2) ? 0x956340 : 0x7c5336, woodOpt);
+      }
+      // recessed horizontal warm light bar above the slats, plus a slim vertical strip
+      bx(g, 2.22, .030, .024, 1.20, FY + 2.255, -1.642, 0xffd39a, warmStrip);
+      bx(g, .018, 1.86, .020, 1.23, FY + 1.29, -1.635, 0xffcf92, warmStrip);
+      // stone accent strips separating sauna cabin and rest zone
+      bx(g, .045, 2.20, .12, 0.065, FY + 1.10, -1.665, stoneLight, { roughness: .55 });
+
+      // --- sauna cabin: wood-lined interior, tiered benches, glass front ----
+      // interior lining + slats
+      bx(g, 2.18, 2.22, .055, -1.15, FY + 1.11, -1.60, woodDark, darkOpt);
+      bx(g, .055, 2.22, 2.04, -2.165, FY + 1.11, -0.64, woodDark, darkOpt);
+      bx(g, .055, 2.22, 2.04, -0.145, FY + 1.11, -0.64, woodDark, darkOpt);
+      for (var cx = -2.10; cx <= -0.20; cx += (low ? .125 : .096)) {
+        bx(g, .052, 1.97, .030, cx, FY + 1.12, -1.566, (Math.round((cx + 2.1) / .1) % 2) ? wood : 0x8a5a38, woodOpt);
+      }
+      for (var cz = -1.50; cz <= 0.24; cz += (low ? .18 : .135)) {
+        bx(g, .030, 1.98, .052, -2.132, FY + 1.12, cz, 0x8a5a38, woodOpt);
+        bx(g, .030, 1.98, .052, -0.178, FY + 1.12, cz, 0x8a5a38, woodOpt);
+      }
+      // roof slab, ceiling beams and indirect light strip above the cabin
+      bx(g, 2.24, .06, 2.10, -1.15, FY + 2.245, -0.64, 0x3f2b20, darkOpt);
+      bx(g, 2.20, .055, .10, -1.15, FY + 2.16, 0.34, woodDark, darkOpt);
+      bx(g, 2.06, .026, .032, -1.15, FY + 2.145, -1.53, 0xffcf92, warmStrip);
+      // flush teak duckboard slats inside the cabin
+      for (var dx = -2.02; dx <= -0.18; dx += (low ? .19 : .155)) {
+        bx(g, .115, .010, 1.74, dx, FY - .005, -0.63, dx < -1.1 ? teak : 0x9a6b44, woodOpt);
+      }
+      // glass front, timber frame and door handle
+      var frameOpt = woodOpt;
+      bx(g, .10, 2.22, .10, -2.185, FY + 1.11, 0.365, woodDark, darkOpt);
+      bx(g, .10, 2.22, .10, -0.115, FY + 1.11, 0.365, woodDark, darkOpt);
+      bx(g, 2.16, .10, .10, -1.15, FY + 2.17, 0.365, woodDark, darkOpt);
+      bx(g, 2.16, .075, .105, -1.15, FY + .040, 0.365, woodDark, darkOpt);
+      bx(g, .055, 2.02, .06, -2.02, FY + 1.11, 0.375, frameOpt, woodOpt);
+      bx(g, .055, 2.02, .06, -0.28, FY + 1.11, 0.375, frameOpt, woodOpt);
+      bx(g, 1.72, .05, .06, -1.15, FY + 1.62, 0.375, frameOpt, woodOpt);
+      var glassMat = new T.MeshPhysicalMaterial({ color: new T.Color(0xcfe6e8).convertSRGBToLinear(),
+        transparent: true, opacity: .11, roughness: .06, metalness: .0, clearcoat: 1, clearcoatRoughness: .05,
+        depthWrite: false, side: T.DoubleSide });
+      var glassPane = new T.Mesh(new T.BoxGeometry(2.04, 2.00, .014), glassMat);
+      glassPane.position.set(-1.15, FY + 1.10, 0.365); g.add(glassPane);
+      // subtle reflection diagonal strip on the glass (adds depth without extra cost)
+      var sheen = new T.Mesh(new T.PlaneGeometry(.10, 1.72), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .08, depthWrite: false }));
+      sheen.position.set(-1.52, FY + 1.14, 0.374); sheen.rotation.y = -.28; sheen.rotation.z = .22; g.add(sheen);
+      cyl(g, .014, .016, .34, -0.205, FY + 1.05, 0.42, brass, metalOpt, 12);
+      cyl(g, .022, .026, .035, -0.205, FY + 1.05, 0.405, brass, metalOpt, 12);
+      [-.26, -.68].forEach(function (hy) { bx(g, .035, .085, .032, -0.075, FY + 1.11 + hy, 0.406, steel, metalOpt); });
+
+      // lower bench: slatted top at topY, front apron and supports
+      function benchTop(b, boards) {
+        var gap = .009, depth = (b.d - gap * (boards - 1)) / boards;
+        for (var i = 0; i < boards; i++) {
+          var z = b.z - b.d / 2 + depth / 2 + i * (depth + gap);
+          bx(g, b.w, .046, depth, b.x, b.topY - .023, z, i % 2 ? teak : 0xaa7850, woodOpt);
+        }
+        bx(g, b.w, .072, .032, b.x, b.topY - .095, b.z + b.d / 2 - .016, woodWarm, woodOpt);
+      }
+      benchTop(LB, low ? 4 : 5);
+      bx(g, .07, LB.topY - .06, LB.d - .06, LB.x - LB.w / 2 + .08, FY + (LB.topY - .06) / 2, LB.z, woodDark, darkOpt);
+      bx(g, .07, LB.topY - .06, LB.d - .06, LB.x + LB.w / 2 - .08, FY + (LB.topY - .06) / 2, LB.z, woodDark, darkOpt);
+      bx(g, LB.w - .20, .055, .06, LB.x, LB.topY - .085, LB.z - LB.d / 2 + .05, woodWarm, woodOpt);
+      // thin warm LED strip under the lower bench front lip
+      bx(g, LB.w - .28, .022, .020, LB.x, LB.topY - .074, LB.z + LB.d / 2 + .004, 0xffcf92, { emissive: 0xffb25e, emissiveIntensity: .65, roughness: .5 });
+      // upper bench (deeper back tier)
+      benchTop(UB, low ? 4 : 5);
+      bx(g, .07, UB.topY - .06, UB.d - .05, UB.x - UB.w / 2 + .08, FY + (UB.topY - .06) / 2, UB.z, woodDark, darkOpt);
+      bx(g, .07, UB.topY - .06, UB.d - .05, UB.x + UB.w / 2 - .08, FY + (UB.topY - .06) / 2, UB.z, woodDark, darkOpt);
+      bx(g, .07, .22, UB.d - .06, UB.x, UB.topY - .13, UB.z, woodDark, darkOpt);
+      // backrest slats above the upper bench
+      bx(g, UB.w, .48, .055, UB.x, UB.topY + .24, UB.z - UB.d / 2 + .015, 0x8a5a38, woodOpt);
+      for (var br = 0; br < 3; br++) bx(g, UB.w - .12, .018, .028, UB.x, UB.topY + .10 + br * .13, UB.z - UB.d / 2 + .052, 0xffcf92, { emissive: 0xffb468, emissiveIntensity: .46, roughness: .5 });
+      // thin folding seat/towel pads, moved in Y to each avatar's actual contact height
+      self._saunaSeats = {};
+      Object.keys(SEATDEF).forEach(function (slot) {
+        var sd = SEATDEF[slot], upper = slot.indexOf('upper') === 0;
+        var pad = new T.Mesh(new T.BoxGeometry(upper ? .56 : .58, 1, upper ? .28 : .38),
+          sharedMat(upper ? 0xd8cfbf : 0xe3d9c9, { roughness: .95 }));
+        pad.scale.y = .03;
+        pad.position.set(sd.x, sd.topY + .015, sd.z); g.add(pad);
+        self._saunaSeats[slot] = { mesh: pad, baseY: sd.topY + .015, benchTop: sd.topY, baseThick: .03 };
+      });
+      // folded towel stack on the free upper bench end (right, near the stove side)
+      [0, 1, 2].forEach(function (ti) {
+        bx(g, .19, .026, .24, -0.36, UB.topY + .014 + ti * .026, -1.34, ti === 1 ? 0xd7cdbd : cream, { roughness: .95 });
+      });
+      bx(g, .196, .012, .245, -0.36, UB.topY + .075, -1.34, sage, { roughness: .92 });
+
+      // --- sauna stove: slate plinth, stone basket, glowing core, guard -----
+      cyl(g, STV.radius + .025, STV.radius + .04, .055, STV.x, FY + .0275, STV.z, stone, { roughness: .66 }, 20);
+      cyl(g, .175, .205, .16, STV.x, FY + .135, STV.z, 0x292e31, { roughness: .4, metalness: .42 }, 20);
+      cyl(g, .205, .225, .045, STV.x, FY + .238, STV.z, steel, metalOpt, 20);
+      // glowing heater core (emissive material kept for flicker in _saunaStep)
+      var heatCoreMat = new T.MeshStandardMaterial({ color: new T.Color(0x6b2d17).convertSRGBToLinear(),
+        emissive: new T.Color(0xff6b2a).convertSRGBToLinear(), emissiveIntensity: .85, roughness: .62 });
+      var heatCore = new T.Mesh(new T.CylinderGeometry(.148, .170, .16, 18), heatCoreMat);
+      heatCore.position.set(STV.x, FY + .36, STV.z); g.add(heatCore);
+      // stones (single InstancedMesh -> one draw call)
+      var stoneGeo = new T.DodecahedronGeometry(.046, 0), stoneMat = sharedMat(0x5c6164, { roughness: .88 });
+      var stN = low ? 11 : 16, stones = new T.InstancedMesh(stoneGeo, stoneMat, stN);
+      var stM = new T.Matrix4(), stQ = new T.Quaternion(), stP = new T.Vector3(), stS = new T.Vector3();
+      for (var st = 0; st < stN; st++) {
+        var ang = rnd() * Math.PI * 2, rad = .035 + rnd() * .125;
+        stP.set(STV.x + Math.cos(ang) * rad, FY + .465 + rnd() * .075, STV.z + Math.sin(ang) * rad);
+        stQ.setFromEuler(new T.Euler(rnd() * 2, rnd() * 3, rnd() * 2));
+        var sc = .78 + rnd() * .45; stS.set(sc * (0.9 + rnd() * .3), sc * (0.7 + rnd() * .35), sc);
+        stM.compose(stP, stQ, stS); stones.setMatrixAt(st, stM);
+      }
+      stones.instanceMatrix.needsUpdate = true; g.add(stones);
+      var basketRim = new T.Mesh(new T.TorusGeometry(.185, .013, 6, 24), sharedMat(steel, metalOpt));
+      basketRim.rotation.x = Math.PI / 2; basketRim.position.set(STV.x, FY + .535, STV.z); g.add(basketRim);
+      // slim steel guard rails at the front/sides of the heater
+      [-1, 1].forEach(function (gx) {
+        cylBetween(g, STV.x + gx * .25, FY + .05, STV.z + .17, STV.x + gx * .25, FY + .62, STV.z + .17, .010, steel, metalOpt, 8);
+        cylBetween(g, STV.x + gx * .25, FY + .62, STV.z + .17, STV.x + gx * .25, FY + .62, STV.z - .17, .010, steel, metalOpt, 8);
+        cylBetween(g, STV.x + gx * .25, FY + .62, STV.z - .17, STV.x + gx * .25, FY + .05, STV.z - .17, .010, steel, metalOpt, 8);
+      });
+      cylBetween(g, STV.x - .25, FY + .50, STV.z + .17, STV.x + .25, FY + .50, STV.z + .17, .009, steel, metalOpt, 8);
+      var heaterLight = new T.PointLight(0xff8f4f, .62, 3.1); heaterLight.position.set(STV.x, FY + .62, STV.z + .08); g.add(heaterLight);
+
+      // static sauna bucket + Aufgusskelle on the floor beside the heater
+      var BX = (SM.bucket && SM.bucket.x) || -0.68, BZ = (SM.bucket && SM.bucket.z) || 0.02;
+      cyl(g, .108, .092, .170, BX, FY + .085, BZ, 0x9b6d43, { roughness: .64 }, 20);
+      cyl(g, .092, .092, .014, BX, FY + .012, BZ, 0x7a5435, { roughness: .68 }, 18);
+      cyl(g, .096, .096, .005, BX, FY + .158, BZ, 0x6c9ba4, { roughness: .12, transparent: true, opacity: .55, depthWrite: false }, 18);
+      [FY + .055, FY + .135].forEach(function (by) {
+        var band = new T.Mesh(new T.TorusGeometry(.102, .007, 6, 22), sharedMat(steel, metalOpt));
+        band.rotation.x = Math.PI / 2; band.position.set(BX, by, BZ); g.add(band);
+      });
+      var bhandle = new T.Mesh(new T.TorusGeometry(.070, .007, 6, 18, Math.PI), sharedMat(steel, metalOpt));
+      bhandle.position.set(BX, FY + .165, BZ); g.add(bhandle);
+      cylBetween(g, BX - .02, FY + .175, BZ - .07, BX - .22, FY + .30, BZ - .10, .011, woodWarm, woodOpt, 8);
+      var scoop = ball(g, 1, BX - .235, FY + .308, BZ - .105, steel, metalOpt, .048, .022, .058);
+      scoop.rotation.z = .25;
+
+      // --- adjacent rest area: two padded wellness loungers ---------------
+      LGS.forEach(function (L, li) {
+        var x = L.x, z = L.z, w = L.w, len = L.len, top = Number(L.topY) || .50;
+        [-1, 1].forEach(function (side) {
+          bx(g, .052, .065, len - .06, x + side * (w / 2 - .03), top - .115, z, woodWarm, woodOpt);
+        });
+        // cross slats under the cushion
+        for (var k = 0; k < 6; k++) bx(g, w - .08, .028, .085, x, top - .098, z - len / 2 + .17 + k * ((len - .34) / 5), teak, woodOpt);
+        // four tapered legs
+        [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sz) {
+          bx(g, .055, top - .10 - FY, .060, x + sx * (w / 2 - .085), FY + (top - .10 - FY) / 2, z + sz * (len / 2 - .14), woodDark, darkOpt);
+        }); });
+        // thick upholstered cushion, top exactly at topY (contact surface)
+        bx(g, w - .055, .078, len - .09, x, top - .039, z, li === 0 ? cream : 0xa9b8ae, { roughness: .92 });
+        // colour piping along the two long sides (flat, never above contact surface)
+        [-1, 1].forEach(function (side) { bx(g, .018, .055, len - .14, x + side * (w / 2 - .035), top - .050, z, sage, { roughness: .92 }); });
+        // small rolled towel at the far end (clear of the lying body footprint)
+        var roll = cyl(g, .045, .045, .26, x, top + .052, z + len / 2 - .11, cream, { roughness: .95 }, 14);
+        roll.rotation.z = Math.PI / 2;
+        bx(g, .262, .014, .06, x, top + .052, z + len / 2 - .11, sage, { roughness: .92 });
+      });
+      // shelf with towels/votives above the loungers
+      bx(g, 2.02, .045, .20, 1.24, FY + 1.36, -1.52, woodDark, darkOpt);
+      [0.48, 0.72, 0.96].forEach(function (tx) {
+        var rollT = cyl(g, .060, .060, .20, tx, FY + 1.45, -1.50, cream, { roughness: .95 }, 14);
+        rollT.rotation.x = Math.PI / 2; rollT.rotation.z = Math.PI / 2;
+        bx(g, .208, .018, .064, tx, FY + 1.45, -1.50, sage, { roughness: .92 });
+      });
+      [1.36, 1.62, 1.86].forEach(function (tx, vi) {
+        cyl(g, .038, .042, .075 + vi * .012, tx, FY + 1.42 + vi * .006, -1.50, 0xf1e9db, { roughness: .8 }, 12);
+        ball(g, .020, tx, FY + 1.474 + vi * .006, -1.50, 0xffce8e, { emissive: 0xffa54e, emissiveIntensity: .9, roughness: .5 });
+      });
+      var shelfGlow = new T.PointLight(0xffc27a, .38, 2.8); shelfGlow.position.set(1.24, FY + 1.75, -1.25); g.add(shelfGlow);
+
+      // side table with carafe, drinking glasses, folded towels and lantern
+      var tbx = STB.x, tbz = STB.z, tby = Number(STB.y) || .54, tbr = Number(STB.r) || .16;
+      cyl(g, tbr * .90, tbr * .96, .035, tbx, tby - .0175, tbz, stone, { roughness: .5 }, 24);
+      cyl(g, .022, .032, tby - .035 - FY, tbx, FY + (tby - .035 - FY) / 2, tbz, 0x2a3034, metalOpt, 12);
+      cyl(g, tbr * .60, tbr * .68, .022, tbx, FY + .011, tbz, 0x2a3034, metalOpt, 20);
+      // carafe + two glasses + small candle
+      cyl(g, .045, .060, .18, tbx - .055, tby + .092, tbz - .02, 0xd8eef1, { roughness: .08, transparent: true, opacity: .42, depthWrite: false }, 16);
+      cyl(g, .032, .045, .09, tbx - .055, tby + .048, tbz - .02, 0x8ecbd4, { roughness: .1, transparent: true, opacity: .55, depthWrite: false }, 14);
+      cyl(g, .038, .044, .035, tbx - .055, tby + .195, tbz - .02, 0xcfe2e5, { roughness: .12, transparent: true, opacity: .5 }, 14);
+      [[0.075, .035], [0.065, -.065]].forEach(function (gp) {
+        cyl(g, .030, .025, .095, tbx + gp[0], tby + .049, tbz + gp[1], 0xd8eef1, { roughness: .08, transparent: true, opacity: .40, depthWrite: false }, 14);
+        cyl(g, .025, .022, .060, tbx + gp[0], tby + .033, tbz + gp[1], 0x8ecbd4, { roughness: .1, transparent: true, opacity: .55, depthWrite: false }, 12);
+      });
+      cyl(g, .042, .048, .052, tbx - .105, tby + .030, tbz - .115, 0x9c7b54, { roughness: .55 }, 14);
+      ball(g, .023, tbx - .105, tby + .061, tbz - .115, 0xffce8e, { emissive: 0xffa54e, emissiveIntensity: 1.0, roughness: .5 });
+      var candleLight = new T.PointLight(0xffb56a, .30, 2.2); candleLight.position.set(tbx - .11, tby + .09, tbz - .12); g.add(candleLight);
+      // folded towels on the table's lower shelf (decorative)
+      bx(g, .16, .026, .13, tbx + .01, FY + .30, tbz + .015, cream, { roughness: .95 });
+      bx(g, .16, .012, .13, tbx + .01, FY + .321, tbz + .015, sage, { roughness: .95 });
+      // tall rest-area plant
+      cyl(g, .105, .080, .22, 2.23, FY + .11, 1.09, 0x32383a, { roughness: .7 }, 18);
+      cyl(g, .017, .022, .46, 2.23, FY + .43, 1.09, 0x664c35, { roughness: .88 }, 8);
+      for (var pl = 0; pl < 5; pl++) {
+        var la = pl * 1.25, lr = .10 + (pl % 2) * .045;
+        var leaf = ball(g, 1, 2.23 + Math.cos(la) * lr, FY + .62 + (pl % 3) * .09, 1.09 + Math.sin(la) * lr * .72,
+          0x5e8668, { roughness: .86 }, .085, .026, .050);
+        leaf.rotation.y = la; leaf.rotation.z = .34 * (pl % 2 ? 1 : -1);
+      }
+
+      // warm cabin lighting + rest-area lamps (small count, no shadows)
+      var cabinLightA = new T.PointLight(0xffbf7a, .55, 4.3); cabinLightA.position.set(-1.25, FY + 1.98, -0.42); g.add(cabinLightA);
+      var cabinLightB = new T.PointLight(0xffa45e, .34, 2.7); cabinLightB.position.set(-0.55, FY + 1.35, 0.04); g.add(cabinLightB);
+      var restLight = new T.PointLight(0xffcf9f, .42, 4.6); restLight.position.set(1.50, FY + 1.94, -0.65); g.add(restLight);
+      var restCool = new T.PointLight(0xa9d7dd, .20, 3.2); restCool.position.set(0.36, FY + 1.22, 0.82); g.add(restCool);
+
+      // --- subtle heat/steam particles + aufguss burst (two Points systems) --
+      var stex = radialSprite(64, 'rgba(255,255,255,.46)', 'rgba(255,255,255,.15)', 'rgba(255,255,255,0)');
+      function makeSteam(count, size, spreadX, spreadZ, cy, cz, baseY, topY, warm) {
+        var pos = new Float32Array(count * 3);
+        for (var i = 0; i < count; i++) {
+          pos[i * 3] = cy + (Math.random() - .5) * spreadX;
+          pos[i * 3 + 1] = baseY + Math.random() * (topY - baseY);
+          pos[i * 3 + 2] = cz + (Math.random() - .5) * spreadZ;
+        }
+        var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+        var mat = new T.PointsMaterial({ map: stex, color: warm ? 0xfff2df : 0xffffff, size: size, transparent: true,
+          opacity: .10, depthWrite: false, blending: T.NormalBlending });
+        var pts = new T.Points(geo, mat); g.add(pts); return pts;
+      }
+      var ambN = low ? 26 : 46;
+      var ambientSteam = makeSteam(ambN, low ? .42 : .38, 1.45, 1.15, -0.95, -0.55, 0.60, 2.02, true);
+      var burstN = low ? 24 : 54;
+      var aufgussSteam = makeSteam(burstN, low ? .48 : .44, .36, .36, STV.x, STV.z, 0.62, 1.92, true);
+      aufgussSteam.visible = false;
+      self._saunaFx = { ambient: ambientSteam, burst: aufgussSteam, base: { x: -0.95, z: -0.55, y: 0.60, top: 2.02 },
+        burstBase: { x: STV.x, z: STV.z, y: 0.62, top: 1.92 }, heaterLight: heaterLight, heatCoreMat: heatCoreMat,
+        warmStrip: warmStrip, ambientBaseOpacity: low ? .09 : .11 };
+
+      g.userData.surfaces = {
+        lower_bench: { x: LB.x, y: LB.topY, z: LB.z, w: LB.w, d: LB.d },
+        upper_bench: { x: UB.x, y: UB.topY, z: UB.z, w: UB.w, d: UB.d },
+        stove: { x: STV.x, y: STV.topY, z: STV.z, r: STV.radius },
+        loungerA: { x: LGS[0].x, y: LGS[0].topY, z: LGS[0].z, w: LGS[0].w, l: LGS[0].len },
+        loungerB: { x: LGS[1].x, y: LGS[1].topY, z: LGS[1].z, w: LGS[1].w, l: LGS[1].len },
+        side_table: { x: STB.x, y: STB.y, z: STB.z, r: STB.r }
+      };
+      self._sauna = { geometry: SM, floorY: FY, lowerBench: LB, upperBench: UB, loungers: LGS };
+      collapseUnitBoxes(g);
+    });
+
     this.sceneName = 'studio';
   };
   Avatar3DClient.prototype._buildRazor = function () {
@@ -2771,8 +3539,9 @@
     g.visible = true;
   };
   Avatar3DClient.prototype.setSceneEffect = function (effect) {
-    if (['', 'workout', 'run', 'hair', 'soap', 'rinse', 'bath', 'shave', 'care', 'brush'].indexOf(effect) < 0) effect = '';
+    if (['', 'workout', 'run', 'hair', 'soap', 'rinse', 'bath', 'shave', 'care', 'brush', 'cook', 'sauna', 'aufguss'].indexOf(effect) < 0) effect = '';
     this.sceneEffect = effect;
+    if (effect === 'sauna' || effect === 'aufguss') this._saunaT = 0;
     var shower = (effect === 'run' || effect === 'hair' || effect === 'soap' || effect === 'rinse');
     if (shower) {
       if (!this.showerOn || this.showerMode !== effect) this.startShower(effect);
@@ -2807,6 +3576,9 @@
     var bath = this.sceneGroups && this.sceneGroups.bathroom;
     if (bath && bath.visible) this._bathStep(dt);
     if (this.razorGroup) this._applyRazor();
+    if (this._stepStationProps) this._stepStationProps(dt);
+    var sauna = this.sceneGroups && this.sceneGroups.sauna;
+    if (sauna && sauna.visible && this._saunaStep) this._saunaStep(dt);
   };
   Avatar3DClient.prototype._gymStep = function (dt) {
     var gym = this._gym; if (!gym) return;
@@ -2877,6 +3649,59 @@
       b.waterMat.opacity = base + Math.sin(t * (active ? 2.1 : .95)) * (active ? .035 : .016);
     }
   };
+  Avatar3DClient.prototype._saunaStep = function (dt) {
+    var sg = this.sceneGroups && this.sceneGroups.sauna;
+    if (!sg || !sg.visible) return;
+    var fx = this._saunaFx;
+    if (!fx) return;
+    this._saunaT = (this._saunaT || 0) + Math.max(0, dt || 0);
+    var t = this._saunaT || 0;
+    var burstOn = this.sceneEffect === 'aufguss';
+    var active = burstOn || this.sceneEffect === 'sauna';
+    // Ambient heat haze/steam: always present, subtly stronger while sauna runs.
+    var amb = fx.ambient;
+    if (amb) {
+      var aa = amb.geometry.attributes.position.array, A = fx.base;
+      for (var i = 0; i < aa.length; i += 3) {
+        aa[i + 1] += dt * ((active ? .115 : .070) + ((i / 3) % 5) * .007);
+        aa[i] += Math.sin((t + i) * .42) * dt * .014;
+        if (aa[i + 1] > A.top) {
+          aa[i + 1] = A.y + Math.random() * .12;
+          aa[i] = A.x + (Math.random() - .5) * 1.45;
+          aa[i + 2] = A.z + (Math.random() - .5) * 1.15;
+        }
+      }
+      amb.geometry.attributes.position.needsUpdate = true;
+      amb.material.opacity = fx.ambientBaseOpacity + Math.sin(t * .7) * .012 + (active ? .022 : 0);
+    }
+    // Aufguss burst: denser swirling steam plume above the heater stones.
+    var bst = fx.burst;
+    if (bst) {
+      var ba = bst.geometry.attributes.position.array, B = fx.burstBase;
+      if (burstOn) {
+        bst.visible = true;
+        for (var j = 0; j < ba.length; j += 3) {
+          ba[j + 1] += dt * (.36 + ((j / 3) % 4) * .055);
+          var ph = (t * .9 + j * 1.7);
+          ba[j] += Math.sin(ph) * dt * .075;
+          ba[j + 2] += Math.cos(ph * .8) * dt * .050;
+          if (ba[j + 1] > B.top) {
+            var an = Math.random() * Math.PI * 2, rr = Math.random() * .10;
+            ba[j] = B.x + Math.cos(an) * rr; ba[j + 1] = B.y + Math.random() * .10; ba[j + 2] = B.z + Math.sin(an) * rr;
+          }
+        }
+        bst.geometry.attributes.position.needsUpdate = true;
+        bst.material.opacity = .22 + Math.sin(t * 2.3) * .035;
+      } else {
+        bst.material.opacity = Math.max(0, (bst.material.opacity || 0) - dt * .55);
+        if (bst.material.opacity <= .012) bst.visible = false;
+      }
+    }
+    var warm = .52 + Math.sin(t * 1.6) * .05 + Math.sin(t * 3.7) * .02;
+    if (burstOn) warm += .34 + Math.sin(t * 5.2) * .08;
+    if (fx.heaterLight) fx.heaterLight.intensity = warm;
+    if (fx.heatCoreMat) fx.heatCoreMat.emissiveIntensity = (burstOn ? 1.45 : .88) + Math.sin(t * 2.0) * .10;
+  };
   Avatar3DClient.prototype.setScene = function (name) {
     if (!this.sceneGroups || !this.sceneGroups[name]) {
       // Never silently replace an unknown/newly imported scene with the studio.
@@ -2885,7 +3710,10 @@
     }
     this.lastSceneError = '';
     var previous = this.sceneName;
-    var need = this.sceneEffect === 'workout' ? 'fitness' : (['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse', 'brush'].indexOf(this.sceneEffect) >= 0 ? 'bathroom' : '');
+    var need = this.sceneEffect === 'workout' ? 'fitness' :
+      (this.sceneEffect === 'cook' ? 'kitchen' :
+      (['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse', 'brush'].indexOf(this.sceneEffect) >= 0 ? 'bathroom' :
+      (['sauna', 'aufguss'].indexOf(this.sceneEffect) >= 0 ? 'sauna' : '')));
     if (need && need !== name) this.setSceneEffect('');
     this.sceneName = name;
     var groups = this.sceneGroups || {};
@@ -2893,10 +3721,16 @@
     if (this.bathFx && name !== 'bathroom') this.bathFx.visible = false;
     else if (this.bathFx) this.bathFx.visible = (this.sceneEffect === 'bath' || this.sceneEffect === 'care');
     if (this.razorGroup) this.razorGroup.visible = false;
-    if (name !== 'bathroom') {
-      this._viewFocusX = 0; this._viewFocusZ = 0; this._viewCamLift = 0; this._bathAnchorCurrent = null;
+    if (name !== 'bathroom') this._bathAnchorCurrent = null;
+    if (name !== 'bathroom' && name !== 'kitchen' && name !== 'study' && name !== 'sauna') {
+      this._viewFocusX = 0; this._viewFocusZ = 0; this._viewCamLift = 0; this._viewCamYaw = 0;
+      this._viewCamElev = 0; this._viewFocusY = null;
+    }
+    this._sceneAnchorCurrent = null;
+    if (name !== 'kitchen' && name !== 'study' && name !== 'sauna') {
       if (this._hideActorProp) { this._hideActorProp('primary'); this._hideActorProp('companion'); }
     }
+    if (name === 'sauna') this._saunaT = 0;
     this._applyFit();
     if (previous !== name && this.root) this._frame();
     this._groundPose();
@@ -3213,6 +4047,9 @@
       bedroom: ['reclined', 'breath', 'relaxed'],
       fitness: ['stretch', 'calisthenics_flow', 'yoga_flow', 'balance_flow', 'stretch_flow'],
       bathroom: ['stand', 'relaxed', 'stretch', 'breath', 'think'],
+      kitchen: ['k70_island_stand_02', 'k70_counter_clean_01', 'k70_tea_sip_silent', 'stand', 'relaxed'],
+      study: ['k70_laptop_desk', 'k70_pc_help_b', 'stand', 'relaxed'],
+      sauna: ['seated', 'rascgal_sit_04', 'reclined', 'a2lie_bettgefuehl_01', 'stand'],
       studio: ['stand', 'weight_shift', 'stretch', 'laugh', 'talk', 'breath']
     };
     var list = (byScene[this.sceneName] || byScene.studio).filter(function (id) { return !!self.clipMap[id]; });

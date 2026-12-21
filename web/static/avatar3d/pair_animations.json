@@ -1,6 +1,6 @@
 {
- "version": "v69",
- "count": 60,
+ "version": "v70",
+ "count": 65,
  "method": "Nur belegte komplementäre Rollen-/Partnerclips; keine synthetischen Einzelclip-Kombinationen, keine privaten Paare.",
  "pairs": [
   {
@@ -5931,6 +5931,315 @@
     },
     "contacts": {}
    }
+  },
+  {
+   "id": "pair_wash_dishes_talk",
+   "name": "Geschirr spülen & unterhalten",
+   "family": "Küchengespräche",
+   "scene": "kitchen",
+   "kind": "dialog",
+   "placement": "kitchen_sink_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pack_role_labels",
+   "furniture": [
+    "Spüle",
+    "Kücheninsel"
+   ],
+   "roles": {
+    "a": {
+     "activity": "k70_wash_talk_girl",
+     "clip": "k70_wash_talk_girl",
+     "name": "Geschirr spülen & plaudern · Rolle A",
+     "duration": 32.233,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "k70_wash_talk_guy",
+     "clip": "k70_wash_talk_guy",
+     "name": "Geschirr spülen & plaudern · Rolle B",
+     "duration": 32.233,
+     "role": "talk"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.55,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "scene_anchors": true
+   }
+  },
+  {
+   "id": "pair_pc_help",
+   "name": "Computerhilfe am Schreibtisch",
+   "family": "Computerhilfe",
+   "scene": "study",
+   "kind": "dialog",
+   "placement": "study_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pack_role_labels",
+   "furniture": [
+    "Schreibtisch",
+    "Bürostuhl",
+    "Monitor"
+   ],
+   "roles": {
+    "a": {
+     "activity": "k70_pc_help_a",
+     "clip": "k70_pc_help_a",
+     "name": "Computerhilfe · helfende Person",
+     "duration": 10.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "k70_pc_help_b",
+     "clip": "k70_pc_help_b",
+     "name": "Computerhilfe · am Computer",
+     "duration": 10.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.55,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "scene_anchors": true
+   }
+  },
+  {
+   "id": "pair_apple_snack_01",
+   "name": "Gemeinsam Äpfel essen 1",
+   "family": "Apfelpause",
+   "scene": "kitchen",
+   "kind": "dialog",
+   "placement": "nook_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pack_role_labels",
+   "furniture": [
+    "Frühstücksecke",
+    "Sitzkissen"
+   ],
+   "roles": {
+    "a": {
+     "activity": "k70_apple_01",
+     "clip": "k70_apple_01",
+     "name": "Apfelpause · aufrecht 1",
+     "duration": 16.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "k70_apple_02",
+     "clip": "k70_apple_02",
+     "name": "Apfelpause · am Boden 1",
+     "duration": 16.7,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.72,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "scene_anchors": true
+   }
+  },
+  {
+   "id": "pair_apple_snack_02",
+   "name": "Gemeinsam Äpfel essen 2",
+   "family": "Apfelpause",
+   "scene": "kitchen",
+   "kind": "dialog",
+   "placement": "nook_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pack_role_labels",
+   "furniture": [
+    "Frühstücksecke",
+    "Sitzkissen"
+   ],
+   "roles": {
+    "a": {
+     "activity": "k70_apple_03",
+     "clip": "k70_apple_03",
+     "name": "Apfelpause · aufrecht 2",
+     "duration": 16.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "k70_apple_04",
+     "clip": "k70_apple_04",
+     "name": "Apfelpause · am Boden 2",
+     "duration": 16.7,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.72,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "scene_anchors": true
+   }
+  },
+  {
+   "id": "pair_sauna_bank_talk",
+   "name": "Saunabank · Gespräch",
+   "family": "Saunagespräche",
+   "scene": "sauna",
+   "kind": "dialog",
+   "placement": "sauna_bench_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": [
+    "basis"
+   ],
+   "outfits_detail": [
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Saunakabine",
+    "Holzbank"
+   ],
+   "roles": {
+    "a": {
+     "activity": "w70_sauna_bank_talk_a",
+     "clip": "a2sit_sitzgespraech_01",
+     "name": "Saunabank · Gespräch A",
+     "duration": 6.8,
+     "role": "talk",
+     "required_outfit": "basis"
+    },
+    "b": {
+     "activity": "w70_sauna_bank_talk_b",
+     "clip": "a2sit_sitzgespraech_02",
+     "name": "Saunabank · Gespräch B",
+     "duration": 6.8,
+     "role": "talk",
+     "required_outfit": "basis"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.7,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "scene_anchors": true
+   },
+   "required_outfit": "basis",
+   "base_only": true
   }
  ],
  "activity_index": {
@@ -6283,20 +6592,54 @@
   ],
   "ls_talk2_10": [
    "pair_talk2_04"
+  ],
+  "k70_wash_talk_girl": [
+   "pair_wash_dishes_talk"
+  ],
+  "k70_wash_talk_guy": [
+   "pair_wash_dishes_talk"
+  ],
+  "k70_pc_help_a": [
+   "pair_pc_help"
+  ],
+  "k70_pc_help_b": [
+   "pair_pc_help"
+  ],
+  "k70_apple_01": [
+   "pair_apple_snack_01"
+  ],
+  "k70_apple_02": [
+   "pair_apple_snack_01"
+  ],
+  "k70_apple_03": [
+   "pair_apple_snack_02"
+  ],
+  "k70_apple_04": [
+   "pair_apple_snack_02"
+  ],
+  "w70_sauna_bank_talk_a": [
+   "pair_sauna_bank_talk"
+  ],
+  "w70_sauna_bank_talk_b": [
+   "pair_sauna_bank_talk"
   ]
  },
  "families": [
+  "Apfelpause",
   "Aufblicken",
   "Ausdrucksgespräche",
   "Bankgespräche",
   "Begrüßungen",
   "Bettgespräche",
   "Bodensitz-Gespräche",
+  "Computerhilfe",
   "Dialoge für zwei",
   "Emotionen",
   "Gefühlsgespräche",
+  "Küchengespräche",
   "Nahgespräche",
   "Paargespräche",
+  "Saunagespräche",
   "Sitzdialoge",
   "Sitzgespräche",
   "Sitzgespräche [LS]",
@@ -6319,8 +6662,12 @@
   "bed_pair",
   "face_pair",
   "floor_pair",
+  "kitchen_sink_pair",
+  "nook_pair",
+  "sauna_bench_pair",
   "sofa_pair",
-  "standing_pair"
+  "standing_pair",
+  "study_pair"
  ],
  "outfits_compatibility": "all",
  "outfits_detail": [

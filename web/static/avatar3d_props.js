@@ -31,7 +31,9 @@
     bad_shaving: { slot: 'sink', x: -0.72, z: 0.20, yaw: -0.12, focusX: -0.80, focusZ: 0.08 },
     ls_date_mirror: { slot: 'sink', x: -0.72, z: 0.20, yaw: -0.12, focusX: -0.80, focusZ: 0.08 },
     bad_leg_waxing: { slot: 'stool', x: -0.22, z: 0.58, yaw: 0.15, focusX: -0.24, focusZ: 0.36, seatTopY: 0.50 },
-    bad_choosing_clothes: { slot: 'clothes', x: 0.30, z: 0.54, yaw: 0.10, focusX: 0.20, focusZ: 0.30 }
+    bad_choosing_clothes: { slot: 'clothes', x: 0.30, z: 0.54, yaw: 0.10, focusX: 0.20, focusZ: 0.30 },
+    k70_clean_bathtub: { slot: 'tub_clean', x: 0.62, z: 0.58, yaw: 0.1608, focusX: 0.50, focusZ: 0.18, floorY: 0.0155 },
+    k70_clean_toilet: { slot: 'bathroom_front', x: -0.18, z: 0.58, yaw: 0.04, focusX: -0.18, focusZ: 0.24, floorY: 0.0155 }
   };
   var BATH_FALLBACK = { slot: 'front', x: 0.12, z: 0.52, yaw: 0, focusX: 0.08, focusZ: 0.24 };
   var BATH_CLIP_IDS = {
@@ -39,15 +41,87 @@
     ls_date_bathtub_text: 'bad_bathtub_phone', ls_date_brushing_hair: 'bad_hair', ds_getready_01: 'bad_care',
     ds_getready_02: 'bad_shave', ds_getready_03: 'bad_shave_talk', ds_getready_need_shave_01: 'bad_stubble_check_01',
     ds_getready_need_shave_02: 'bad_stubble_check_02', ls_date_shaving: 'bad_shaving',
-    ls_date_mirror: 'ls_date_mirror', ls_date_leg_waxing: 'bad_leg_waxing', ls_date_choosing_clothes: 'bad_choosing_clothes'
+    ls_date_mirror: 'ls_date_mirror', ls_date_leg_waxing: 'bad_leg_waxing', ls_date_choosing_clothes: 'bad_choosing_clothes',
+    k70_clean_bathtub: 'k70_clean_bathtub', k70_clean_toilet: 'k70_clean_toilet'
   };
   var COMPANION_SPOTS = {
-    tub: { x: 0.02, z: 0.62, yaw: 0.14 }, sink: { x: 0.36, z: 0.46, yaw: -0.10 },
+    tub: { x: 0.02, z: 0.62, yaw: 0.14 }, tub_clean: { x: 0.28, z: 0.62, yaw: -0.08 },
+    sink: { x: 0.36, z: 0.46, yaw: -0.10 },
     stool: { x: 0.64, z: 0.46, yaw: -0.16 }, clothes: { x: -0.62, z: 0.46, yaw: 0.12 },
     shower: { x: 0.46, z: 0.56, yaw: -0.12 }, front: { x: -0.40, z: 0.56, yaw: 0.10 }
   };
   root.__MATEO_BATH_CONST = { geometry: BATH_GEOMETRY, anchors: BATH_ANCHORS, fallback: BATH_FALLBACK, clipIds: BATH_CLIP_IDS };
   root.Avatar3DBath = root.__MATEO_BATH_CONST;
+
+  // v70 scene constants (kept in sync with prop_bindings.json via build_v70_kitchen.py).
+  var KITCHEN_GEOMETRY = {
+    floorY: 0.0155,
+    room: { x0: -2.75, x1: 4.05, z0: -1.78, z1: 1.45 },
+    island: { x: -0.80, z: 0.03, w: 2.85, d: 0.78, topY: 0.995 },
+    counterRun: { x: -0.80, z: -1.45, w: 3.0, d: 0.62, topY: 0.995 },
+    fridge: { x: 0.86, z: -1.405, w: 0.72, d: 0.67, h: 1.95 },
+    sink: { x: -1.85, z: -0.225, topY: 0.995 }, cooktop: { x: -0.05, z: -0.225, topY: 0.995 },
+    prep: { x: -0.56, z: -0.20, topY: 0.995 }, mixStation: { x: 0.36, z: -0.18, topY: 0.995 },
+    wipeStation: { x: -1.05, z: -0.20, topY: 0.995 }, islandStool: { x: 1.03, z: 0.58, seatY: 0.528 },
+    dining: { x: 2.02, z: 0.38, w: 1.04, d: 0.80, topY: 0.775, thick: 0.034 },
+    chairs: [{ x: 1.72, z: -0.42, seatY: 0.48, yaw: 0 }, { x: 2.32, z: -0.42, seatY: 0.48, yaw: 0 }],
+    nook: { x: 3.24, z: -0.52, cushionTop: 0.040 },
+    nookSeats: [{ x: 2.76, z: -0.52 }, { x: 3.70, z: -0.52 }, { x: 3.24, z: -0.52 }]
+  };
+  var STUDY_GEOMETRY = {
+    floorY: 0.0155,
+    room: { x0: -2.35, x1: 2.35, z0: -1.78, z1: 1.45 },
+    desk: { x: 0.0, z: -0.55, w: 2.05, d: 0.75, topY: 0.76 },
+    chair: { x: 0.0, z: 0.02, seatY: 0.44 },
+    monitor: { x: 0.08, z: -0.56, y: 0.76, yaw: 0.10 },
+    laptop: { x: 0.0, z: -0.33, y: 0.76 },
+    bookshelf: { x: 1.48, z: -1.60, w: 0.95, h: 2.08 }
+  };
+  var SAUNA_GEOMETRY = {
+    floorY: 0.0155,
+    room: { x0: -2.35, x1: 2.38, z0: -1.72, z1: 1.32 },
+    cabin: { x0: -2.22, x1: -0.08, z0: -1.66, z1: 0.38, h: 2.22, glassZ: 0.39 },
+    lowerBench: { x: -1.16, z: -0.79, w: 1.78, d: 0.78, topY: 0.38 },
+    upperBench: { x: -1.16, z: -1.27, w: 1.78, d: 0.48, topY: 0.745 },
+    seats: {
+      lowerA: { x: -1.55, z: -0.59, anchorZ: -0.47, topY: 0.38, floorY: 0.0155, tier: 'lower' },
+      lowerB: { x: -0.77, z: -0.59, anchorZ: -0.47, topY: 0.38, floorY: 0.0155, tier: 'lower' },
+      upperA: { x: -1.55, z: -1.17, anchorZ: -1.08, topY: 0.745, floorY: 0.41, tier: 'upper' },
+      upperB: { x: -0.77, z: -1.17, anchorZ: -1.08, topY: 0.745, floorY: 0.41, tier: 'upper' }
+    },
+    stove: { x: -0.34, z: -0.26, radius: 0.19, topY: 0.74 },
+    bucket: { x: -0.68, z: 0.02, y: 0.02 },
+    loungers: [
+      { id: 'loungerA', x: 0.64, z: 0.08, w: 0.86, len: 2.12, topY: 0.50 },
+      { id: 'loungerB', x: 1.64, z: 0.08, w: 0.86, len: 2.12, topY: 0.50 }
+    ],
+    sideTable: { x: 2.24, z: -0.62, y: 0.54, r: 0.14 }
+  };
+  var SCENE_DEFAULTS = {
+    kitchen: {
+      primary: { x: 1.95, z: 0.82, yaw: 0.0, focusX: 1.85, focusZ: 0.32 },
+      companion: { x: 1.05, z: 0.62, yaw: 0.0, focusX: 1.45, focusZ: 0.22 }
+    },
+    study: {
+      primary: { x: 0.28, z: 0.86, yaw: 0.0, focusX: 0.05, focusZ: -0.25, camYaw: 0.85 },
+      companion: { x: -0.68, z: 0.62, yaw: 0.0, focusX: 0.05, focusZ: -0.20, camYaw: 0.85 }
+    },
+    sauna: {
+      primary: { x: -0.16, z: 0.78, yaw: 0.0, focusX: -0.30, focusZ: 0.02, camYaw: 0.10, camLift: 0.05 },
+      companion: { x: 0.36, z: 0.74, yaw: 0.0, focusX: -0.10, focusZ: -0.05, camYaw: 0.10, camLift: 0.05 }
+    }
+  };
+  var PAIR_STATION_CLIPS = {
+    k70_wash_talk_girl: 1, k70_wash_talk_guy: 1, k70_pc_help_a: 1, k70_pc_help_b: 1,
+    k70_apple_01: 1, k70_apple_02: 1, k70_apple_03: 1, k70_apple_04: 1,
+    a2sit_sitzgespraech_01: 1, a2sit_sitzgespraech_02: 1
+  };
+  root.__MATEO_SCENE_CONST = {
+    kitchen: { geometry: KITCHEN_GEOMETRY, defaults: SCENE_DEFAULTS.kitchen },
+    study: { geometry: STUDY_GEOMETRY, defaults: SCENE_DEFAULTS.study },
+    sauna: { geometry: SAUNA_GEOMETRY, defaults: SCENE_DEFAULTS.sauna }
+  };
+  root.Avatar3DScenes = root.__MATEO_SCENE_CONST;
 
   var MANIFEST_URL = '/static/avatar3d/prop_bindings.json';
   var _manifestCache = null;
@@ -69,6 +143,9 @@
       if (doc.bath_geometry) {
         self._bathGeometry = doc.bath_geometry;
       }
+      self._sceneGeometry = Object.assign({ kitchen: KITCHEN_GEOMETRY, study: STUDY_GEOMETRY, sauna: SAUNA_GEOMETRY }, doc.scene_geometry || {});
+      self._sceneAnchorsManifest = doc.scene_anchors || {};
+      self._sceneDefaultsManifest = Object.assign({}, SCENE_DEFAULTS, doc.scene_defaults || {});
       self._bathClipIds = Object.assign({}, BATH_CLIP_IDS, doc.bath_clip_index || {});
       return doc;
     });
@@ -83,7 +160,11 @@
     this._bathGeometry = BATH_GEOMETRY;
     this._bathClipIds = BATH_CLIP_IDS;
     this._bathAnchorCurrent = null;
-    this._viewFocusX = 0; this._viewFocusZ = 0; this._viewCamLift = 0;
+    this._sceneAnchorCurrent = null;
+    this._sceneGeometry = { kitchen: KITCHEN_GEOMETRY, study: STUDY_GEOMETRY, sauna: SAUNA_GEOMETRY };
+    this._sceneAnchorsManifest = {};
+    this._sceneDefaultsManifest = SCENE_DEFAULTS;
+    this._viewFocusX = 0; this._viewFocusZ = 0; this._viewCamLift = 0; this._viewCamYaw = 0;
     var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? String(navigator.userAgent) : '';
     var mem = (typeof navigator !== 'undefined' && Number(navigator.deviceMemory)) || 0;
     this._propLow = /iPhone|iPod|Android/i.test(ua) || (mem > 0 && mem <= 4);
@@ -105,6 +186,34 @@
     var prim = this._bathAnchorCurrent;
     var slot = prim && prim.slot ? prim.slot : 'front';
     return COMPANION_SPOTS[slot] || COMPANION_SPOTS.front;
+  };
+  function _sceneAnchorObj(a, key) {
+    if (!a) return null;
+    return { key: key || '_default', x: Number(a.x) || 0, z: Number(a.z) || 0,
+             yaw: Number(a.yaw) || 0, focusX: Number(a.focusX != null ? a.focusX : a.x) || 0,
+             focusZ: Number(a.focusZ != null ? a.focusZ : a.z) || 0,
+             camYaw: Number(a.camYaw) || 0, camLift: Number(a.camLift) || 0,
+             camElev: Number(a.camElev) || 0, focusY: a.focusY != null ? Number(a.focusY) : null,
+             floorY: a.floorY != null ? Number(a.floorY) : null,
+             seatTop: a.seatTop != null ? Number(a.seatTop) : null,
+             seatSlot: a.seatSlot || null };
+  }
+  A.prototype._sceneAnchorFor = function (clip, actorKey) {
+    var scene = this.sceneName;
+    if (scene !== 'kitchen' && scene !== 'study' && scene !== 'sauna') return null;
+    var anchors = (this._sceneAnchorsManifest && this._sceneAnchorsManifest[scene]) || {};
+    var defaults = (this._sceneDefaultsManifest && this._sceneDefaultsManifest[scene]) || SCENE_DEFAULTS[scene] || {};
+    if (actorKey === 'companion') {
+      if (!(PAIR_STATION_CLIPS[clip] && anchors[clip])) {
+        var own = anchors[clip];
+        if (own && own.companion) return _sceneAnchorObj(own.companion, clip);
+        var cd = defaults.companion || defaults.primary || null;
+        return cd ? _sceneAnchorObj(cd, '_companion') : null;
+      }
+    }
+    var a = anchors[clip] || defaults.primary || null;
+    if (!a) return null;
+    return _sceneAnchorObj(a, clip in anchors ? clip : '_default');
   };
   A.prototype._propBindingFor = function (clip, activityId) {
     var doc = this._propManifest;
@@ -519,6 +628,7 @@
 
   A.prototype._updateActorProp = function (actorKey, clip, activityId, ctx) {
     ctx = ctx || {};
+    if (this._syncStationSeats) this._syncStationSeats();
     if (this.virtualCylinder || this.showerCompanionHidden) {
       this._hideActorProp(actorKey); return;
     }
@@ -534,6 +644,9 @@
     var st = this._propState[actorKey] || (this._propState[actorKey] = {});
     if (!ref) { this._hideActorProp(actorKey); st.clip = ''; return; }
     var b = ref.binding, type = b.type;
+    if (b.hand_props || type === 'laptop' || GENERIC_PROP_TYPES[type]) {
+      return this._updateGenericProps(actorKey, actor, ref, ctx);
+    }
     if (type !== 'smartphone' && type !== 'hairbrush') { this._hideActorProp(actorKey); return; }
     if (type === 'hairbrush' && this.sceneName !== 'bathroom') { this._hideActorProp(actorKey); return; }
     var rig = this._propRigFor(actorKey, type);
@@ -724,6 +837,512 @@
     function toCamFor(p) { var v = camPos.clone().sub(p); if (v.lengthSq() < 1e-8) return new T.Vector3(0, 0, 1); return v.normalize(); }
   };
 
+  /* ---------------------------------------------------------- v70 prop kit
+   * Reusable hand/station props for kitchen, dining and study clips.  All
+   * geometries and materials are created once and shared between actors. */
+  var GENERIC_PROP_TYPES = {
+    sponge: 1, dishcloth: 1, plate: 1, knife: 1, ladle: 1, spoon: 1, bowl: 1,
+    teacup: 1, teapot: 1, apple: 1, food: 1, laptop: 1,
+    towel: 1, glass: 1, sauna_bucket: 1, sauna_ladle: 1
+  };
+  function _quatBasisZ(zdir, yhint) {
+    var T = root.THREE, z = zdir.clone();
+    if (z.lengthSq() < 1e-8) z.set(0, 0, 1);
+    z.normalize();
+    var y = yhint.clone();
+    y.addScaledVector(z, -y.dot(z));
+    if (y.lengthSq() < 1e-6) {
+      y.set(0, 1, 0); y.addScaledVector(z, -y.dot(z));
+      if (y.lengthSq() < 1e-6) { y.set(1, 0, 0); y.addScaledVector(z, -y.dot(z)); }
+    }
+    y.normalize();
+    var x = new T.Vector3().crossVectors(y, z).normalize();
+    return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z));
+  }
+  function _screenDraw(ctx, w, h, kind, t, title) {
+    ctx.save();
+    if (kind === 'movie') {
+      var g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#13202e'); g.addColorStop(.55, '#b4564d'); g.addColorStop(.72, '#e4a16f'); g.addColorStop(1, '#10131c');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(10,13,18,.55)'; ctx.fillRect(0, 0, w, h * .13);
+      ctx.fillStyle = '#f2eee6'; ctx.font = '700 ' + Math.round(w * .055) + 'px -apple-system, Arial, sans-serif';
+      ctx.fillText(title || 'Abendfilm · simuliert', w * .06, h * .09);
+      ctx.fillStyle = 'rgba(12,17,24,.72)'; ctx.fillRect(0, h * .78, w, h * .22);
+      var prog = (t * .06) % 1;
+      ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(w * .06, h * .9, w * .88, h * .025);
+      ctx.fillStyle = '#e99662'; ctx.fillRect(w * .06, h * .9, w * .88 * prog, h * .025);
+      ctx.fillStyle = 'rgba(255,255,255,.86)'; ctx.beginPath(); ctx.arc(w * .5, h * .855, w * .036, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#141a22'; ctx.beginPath(); ctx.moveTo(w * .49, h * .842); ctx.lineTo(w * .49, h * .868); ctx.lineTo(w * .515, h * .855); ctx.fill();
+    } else {
+      ctx.fillStyle = '#111922'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#1b2633'; ctx.fillRect(0, 0, w, h * .12);
+      ctx.fillStyle = '#8fd3e8'; ctx.font = '700 ' + Math.round(w * .05) + 'px -apple-system, Arial, sans-serif';
+      ctx.fillText(title || (kind === 'help' ? 'Hilfe · Team-Editor (simuliert)' : 'Notizen · simuliert'), w * .05, h * .082);
+      ctx.fillStyle = '#243244'; ctx.fillRect(w * .05, h * .16, w * .36, h * .72);
+      var ln = Math.floor(h * .72 / 26);
+      for (var i = 0; i < ln; i++) {
+        var y = h * .20 + i * 26;
+        ctx.fillStyle = i === 0 ? '#e7c27d' : (i % 5 === 0 ? '#82b8cf' : '#4b627a');
+        ctx.fillRect(w * .075, y, (i % 3 === 0 ? .23 : (i % 3 === 1 ? .18 : .27)) * w, 6);
+        if (i < 3 || i % 4 === 0) { ctx.fillStyle = '#8fd3a4'; ctx.fillRect(w * .30, y, .055 * w, 6); }
+      }
+      ctx.fillStyle = '#182230'; ctx.fillRect(w * .44, h * .16, w * .51, h * .72);
+      for (var j = 0; j < 8; j++) {
+        ctx.fillStyle = j % 3 === 0 ? '#f0b07d' : '#587089';
+        ctx.fillRect(w * .47 + (j % 2) * w * .12, h * .21 + j * 22, w * (.16 + (j % 3) * .07), 6);
+      }
+      var blink = Math.floor(t * 1.7) % 2 === 0;
+      ctx.fillStyle = blink ? '#e7f4ff' : '#30506a';
+      ctx.fillRect(w * .075 + w * .09, h * .20 + 3 * 26, 4, 12);
+      ctx.fillStyle = '#6dd6a0'; ctx.fillRect(w * .06, h * .92, w * .30, 5);
+      ctx.fillStyle = '#7f8da0'; ctx.font = '500 ' + Math.round(w * .035) + 'px -apple-system, Arial, sans-serif';
+      ctx.fillText(kind === 'help' ? 'Schritt erklärt · keine echte Verbindung' : 'Autosave · lokal simuliert', w * .06, h * .955);
+    }
+    ctx.restore();
+  }
+  A.prototype._ensurePropTemplate = function (type) {
+    var sh = this._getPropShared();
+    if (!sh.templates) sh.templates = {};
+    if (sh.templates[type]) return sh.templates[type];
+    if (!sh.propMats) sh.propMats = {};
+    var T = root.THREE, mats = sh.propMats, g = new T.Group(); g.visible = false;
+    function M(hex, opts) {
+      var key = hex + '|' + JSON.stringify(opts || {});
+      if (!mats[key]) mats[key] = new T.MeshStandardMaterial(Object.assign({
+        color: new T.Color(hex).convertSRGBToLinear(), roughness: .55, metalness: .06 }, opts || {}));
+      return mats[key];
+    }
+    function add(geo, mat, x, y, z, rx, ry, rz, sx, sy, sz) {
+      var m = new T.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0);
+      if (rx || ry || rz) m.rotation.set(rx || 0, ry || 0, rz || 0);
+      if (sx != null) m.scale.set(sx, sy, sz);
+      g.add(m); return m;
+    }
+    function localBetween(ax, ay, az, bx, by, bz, r1, r2, mat, seg) {
+      var A = new T.Vector3(ax, ay, az), B = new T.Vector3(bx, by, bz), d = B.clone().sub(A), len = d.length();
+      var geo = new T.CylinderGeometry(r2 == null ? r1 : r2, r1, len, seg || 10);
+      var m = new T.Mesh(geo, mat); m.position.copy(A).add(B).multiplyScalar(.5);
+      m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); g.add(m); return m;
+    }
+    if (type === 'sponge') {
+      add(new T.BoxGeometry(.086, .036, .032), M(0xf0c968, { roughness: .92 }), 0, 0, 0);
+      add(new T.BoxGeometry(.086, .012, .032), M(0x4d8055, { roughness: .96 }), 0, .022, 0);
+    } else if (type === 'dishcloth') {
+      add(new T.BoxGeometry(.125, .020, .105), M(0x6fa6a0, { roughness: .95 }), 0, 0, 0);
+      add(new T.BoxGeometry(.125, .007, .032), M(0xc8d9d3, { roughness: .95 }), 0, .012, .016);
+      add(new T.BoxGeometry(.125, .007, .022), M(0x4b7f7b, { roughness: .95 }), 0, .012, -.022);
+    } else if (type === 'plate') {
+      add(new T.CylinderGeometry(.105, .085, .012, 22), M(0xf4f0e7, { roughness: .30 }), 0, 0, 0);
+      add(new T.CylinderGeometry(.073, .073, .004, 18), M(0xdfd8cb, { roughness: .38 }), 0, .006, 0);
+      add(new T.TorusGeometry(.100, .005, 5, 22), M(0xd2c8b7, { roughness: .35 }), 0, .006, 0, Math.PI / 2, 0, 0);
+    } else if (type === 'knife') {
+      add(new T.BoxGeometry(.026, .032, .115), M(0x4d3627, { roughness: .55 }), 0, 0, -.015);
+      add(new T.BoxGeometry(.031, .038, .016), M(0xb9c3c9, { roughness: .28, metalness: .78 }), 0, 0, .048);
+      add(new T.BoxGeometry(.008, .040, .17), M(0xd2dae0, { roughness: .22, metalness: .84 }), 0, 0, .138);
+      add(new T.BoxGeometry(.009, .008, .16), M(0xeef3f6, { roughness: .18, metalness: .88 }), 0, -.020, .136);
+    } else if (type === 'ladle' || type === 'spoon') {
+      var big = type === 'ladle';
+      add(new T.CylinderGeometry(big ? .009 : .007, big ? .010 : .008, big ? .23 : .18, 9), M(0xb7c2c9, { roughness: .26, metalness: .78 }), 0, 0, big ? .065 : .045, Math.PI / 2, 0, 0);
+      add(new T.BoxGeometry(big ? .024 : .020, big ? .024 : .020, .055), M(0x4f3a2d, { roughness: .6 }), 0, 0, big ? -.045 : -.04);
+      add(new T.SphereGeometry(big ? .043 : .031, 10, 8), M(0xcfd7dc, { roughness: .24, metalness: .8 }), 0, 0, big ? .205 : .155, 0, 0, 0, 1, big ? .58 : .55, big ? 1.25 : 1.25);
+    } else if (type === 'bowl') {
+      add(new T.CylinderGeometry(.112, .070, .078, 20), M(0xeee8dc, { roughness: .32 }), 0, 0, 0);
+      add(new T.TorusGeometry(.110, .007, 6, 22), M(0xe3dccf, { roughness: .30 }), 0, .039, 0, Math.PI / 2, 0, 0);
+      add(new T.CylinderGeometry(.094, .094, .006, 18), M(0xd4a24e, { roughness: .62 }), 0, .034, 0);
+    } else if (type === 'teacup') {
+      add(new T.CylinderGeometry(.041, .031, .062, 16), M(0xf2ede3, { roughness: .30 }), 0, 0, 0);
+      add(new T.CylinderGeometry(.035, .035, .004, 14), M(0x8d5a2c, { roughness: .35 }), 0, .030, 0);
+      add(new T.TorusGeometry(.026, .006, 6, 12), M(0xf2ede3, { roughness: .30 }), .052, 0, 0);
+      add(new T.CylinderGeometry(.043, .043, .005, 16), M(0xd8cfc0, { roughness: .35 }), 0, -.032, 0);
+    } else if (type === 'teapot') {
+      add(new T.SphereGeometry(.092, 18, 12), M(0xf0ebe0, { roughness: .28 }), 0, .005, 0, 0, 0, 0, 1, .88, 1.03);
+      add(new T.CylinderGeometry(.044, .038, .016, 16), M(0xe3dbcd, { roughness: .32 }), 0, .086, 0);
+      add(new T.SphereGeometry(.016, 10, 8), M(0xc7a06a, { roughness: .4, metalness: .3 }), 0, .101, 0);
+      add(new T.CylinderGeometry(.010, .024, .10, 10), M(0xeee8dc, { roughness: .3 }), 0, .042, .105, .86, 0, 0);
+      add(new T.CylinderGeometry(.006, .011, .045, 8), M(0xeee8dc, { roughness: .3 }), 0, .078, .168, 1.1, 0, 0);
+      add(new T.TorusGeometry(.056, .012, 7, 18), M(0xeee8dc, { roughness: .3 }), -.086, .038, 0, 0, Math.PI / 2, 0);
+      add(new T.CylinderGeometry(.093, .093, .018, 18), M(0x4f7a75, { roughness: .35 }), 0, .020, 0);
+    } else if (type === 'apple' || type === 'food') {
+      var col = type === 'apple' ? 0xb64c3e : 0xcb6e3e;
+      add(new T.SphereGeometry(.045, 14, 10), M(col, { roughness: .5 }), 0, 0, 0, 0, 0, 0, 1, .92, 1);
+      add(new T.CylinderGeometry(.003, .004, .028, 6), M(0x5b3d27, { roughness: .7 }), 0, .048, 0);
+      add(new T.BoxGeometry(.026, .005, .014), M(0x4f7f4a, { roughness: .8 }), .016, .049, 0, 0, .5, .3);
+    } else if (type === 'towel') {
+      // folded soft sauna towel with a woven sage stripe (reusable in both hands)
+      add(new T.BoxGeometry(.205, .042, .135), M(0xe9e1d2, { roughness: .96 }), 0, 0, 0);
+      add(new T.BoxGeometry(.185, .018, .120), M(0xf1eadf, { roughness: .96 }), 0, .028, .004);
+      add(new T.BoxGeometry(.186, .007, .028), M(0x6f8f86, { roughness: .93 }), 0, .040, .030);
+      add(new T.BoxGeometry(.186, .007, .028), M(0x6f8f86, { roughness: .93 }), 0, .040, -.030);
+    } else if (type === 'glass') {
+      // modern drinking glass with water (transparent shell + tinted water)
+      add(new T.CylinderGeometry(.032, .026, .102, 16), M(0xd8eef1, { roughness: .08, metalness: .02, transparent: true, opacity: .34, depthWrite: false }), 0, 0, 0);
+      add(new T.CylinderGeometry(.027, .027, .008, 14), M(0xc3d8dc, { roughness: .12, transparent: true, opacity: .62 }), 0, -.047, 0);
+      add(new T.CylinderGeometry(.026, .023, .062, 14), M(0x8ecbd4, { roughness: .10, transparent: true, opacity: .58, depthWrite: false }), 0, -.012, 0);
+      add(new T.TorusGeometry(.030, .0035, 5, 16), M(0xe6f4f6, { roughness: .10, transparent: true, opacity: .62 }), 0, .050, 0, Math.PI / 2, 0, 0);
+    } else if (type === 'sauna_bucket') {
+      // wooden sauna bucket (origin at the top handle, body hangs below for hand carry)
+      add(new T.CylinderGeometry(.108, .092, .170, 18, 1, true), M(0x9b6d43, { roughness: .62, side: T.DoubleSide }), 0, -.118, 0);
+      add(new T.CylinderGeometry(.092, .092, .012, 18), M(0x7a5435, { roughness: .68 }), 0, -.201, 0);
+      add(new T.CylinderGeometry(.096, .096, .004, 18), M(0x6c9ba4, { roughness: .12, transparent: true, opacity: .55, depthWrite: false }), 0, -.032, 0);
+      add(new T.TorusGeometry(.101, .0075, 6, 22), M(0x8e979e, { roughness: .3, metalness: .72 }), 0, -.068, 0, Math.PI / 2, 0, 0);
+      add(new T.TorusGeometry(.097, .0075, 6, 22), M(0x8e979e, { roughness: .3, metalness: .72 }), 0, -.155, 0, Math.PI / 2, 0, 0);
+      add(new T.TorusGeometry(.070, .006, 6, 18, Math.PI), M(0x8e979e, { roughness: .32, metalness: .7 }), 0, -.028, 0, 0, 0, 0);
+      add(new T.CylinderGeometry(.010, .012, .13, 8), M(0xb7c2c9, { roughness: .26, metalness: .75 }), 0, -.045, 0, 1.35, 0, 0);
+    } else if (type === 'sauna_ladle') {
+      // wooden-handled Aufgusskelle with stainless scoop; +Z points to the scoop
+      add(new T.CylinderGeometry(.011, .014, .32, 10), M(0x7b5335, { roughness: .58 }), 0, 0, 0, Math.PI / 2, 0, 0);
+      add(new T.CylinderGeometry(.015, .013, .055, 10), M(0x4f3827, { roughness: .62 }), 0, 0, -.135, Math.PI / 2, 0, 0);
+      add(new T.CylinderGeometry(.014, .016, .045, 10), M(0x9eabb3, { roughness: .28, metalness: .78 }), 0, 0, .145, Math.PI / 2, 0, 0);
+      add(new T.SphereGeometry(.052, 14, 10), M(0xcbd5dc, { roughness: .22, metalness: .82 }), 0, -.006, .205, 0, 0, 0, 1, .62, 1.22);
+      add(new T.CylinderGeometry(.038, .028, .026, 12), M(0xb8c4cc, { roughness: .24, metalness: .8 }), 0, -.004, .200, Math.PI / 2, 0, 0);
+    } else {
+      return null;
+    }
+    sh.templates[type] = g;
+    return g;
+  };
+  A.prototype._templateRigFor = function (actorKey, type) {
+    var key = actorKey + ':' + type;
+    if (!this._propRigs[key]) {
+      var tpl = this._ensurePropTemplate(type);
+      var g = tpl.clone(true); g.visible = false;
+      this.scene.add(g);
+      this._propRigs[key] = { group: g, actor: actorKey, type: type };
+    }
+    return this._propRigs[key];
+  };
+  A.prototype._laptopRigFor = function (actorKey) {
+    var key = actorKey + ':laptop';
+    if (this._propRigs[key]) return this._propRigs[key];
+    var T = root.THREE, sh = this._getPropShared(), low = !!this._propLow;
+    if (!sh.laptopMats) {
+      sh.laptopMats = {
+        body: new T.MeshStandardMaterial({ color: new T.Color(0x3a4249).convertSRGBToLinear(), roughness: .34, metalness: .55 }),
+        base: new T.MeshStandardMaterial({ color: new T.Color(0x22282d).convertSRGBToLinear(), roughness: .45, metalness: .35 }),
+        keys: new T.MeshStandardMaterial({ color: new T.Color(0x11161a).convertSRGBToLinear(), roughness: .72 }),
+        touch: new T.MeshStandardMaterial({ color: new T.Color(0x454f57).convertSRGBToLinear(), roughness: .4, metalness: .25 })
+      };
+    }
+    if (!sh.laptopGeos) {
+      sh.laptopGeos = {
+        base: new T.BoxGeometry(.345, .018, .235),
+        keys: new T.BoxGeometry(.295, .002, .115),
+        touch: new T.BoxGeometry(.085, .003, .052),
+        hinge: new T.CylinderGeometry(.009, .009, .30, 10),
+        lid: new T.BoxGeometry(.345, .215, .010),
+        screen: new T.PlaneGeometry(.315, .185)
+      };
+    }
+    var mg = sh.laptopMats, mgs = sh.laptopGeos, g = new T.Group(); g.visible = false;
+    var base = new T.Mesh(mgs.base, mg.body); g.add(base);
+    var keys = new T.Mesh(mgs.keys, mg.keys); keys.position.set(0, .010, .030); g.add(keys);
+    var touch = new T.Mesh(mgs.touch, mg.touch); touch.position.set(0, .0105, .086); g.add(touch);
+    var hinge = new T.Mesh(mgs.hinge, mg.body); hinge.rotation.z = Math.PI / 2; hinge.position.set(0, .010, -.106); g.add(hinge);
+    var lid = new T.Group(); lid.position.set(0, .012, -.106); lid.rotation.x = -.30; g.add(lid);
+    var lidMesh = new T.Mesh(mgs.lid, mg.body); lidMesh.position.set(0, .105, -.006); lid.add(lidMesh);
+    var cw = low ? 192 : 320, ch = low ? 120 : 200;
+    var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    var ctx = c.getContext('2d');
+    var tex = new T.CanvasTexture(c);
+    if (T.sRGBEncoding !== undefined) tex.encoding = T.sRGBEncoding;
+    tex.minFilter = T.LinearFilter; tex.magFilter = T.LinearFilter; tex.generateMipmaps = false;
+    var sm = new T.MeshBasicMaterial({ map: tex, toneMapped: false });
+    var scr = new T.Mesh(mgs.screen, sm); scr.position.set(0, .105, .0005); lid.add(scr);
+    this.scene.add(g);
+    var rig = { group: g, actor: actorKey, type: 'laptop', lid: lid, canvas: c, ctx: ctx, tex: tex,
+      screenMat: sm, cw: cw, ch: ch, drawKind: '', lastDraw: -999, lastBlink: -1 };
+    this._propRigs[key] = rig;
+    return rig;
+  };
+  A.prototype._updateLaptopScreen = function (rig, kind, t) {
+    var nowMs = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    if (rig.drawKind === kind && nowMs - rig.lastDraw < (this._propLow ? 620 : 420)) return;
+    rig.drawKind = kind; rig.lastDraw = nowMs;
+    _screenDraw(rig.ctx, rig.cw, rig.ch, kind, t || 0, rig.title || '');
+    rig.tex.needsUpdate = true;
+  };
+  A.prototype._updateGenericProps = function (actorKey, actor, ref, ctx) {
+    ctx = ctx || {};
+    var T = root.THREE, b = ref.binding, clip = ctx.clip || this.currentClip || '';
+    if (!actor || !actor.root || !actor.root.visible) { this._hideActorProp(actorKey); return; }
+    var rootObj = actor.root;
+    var stKey = actorKey + ':' + ref.key + ':' + clip;
+    var st = this._propState[actorKey] || (this._propState[actorKey] = {});
+    if (st.key !== stKey) { st.key = stKey; st.age = 0; st.surface = null; st.clip = clip; }
+    var now = ctx.now != null ? ctx.now : (typeof performance !== 'undefined' ? performance.now() / 1000 : Date.now() / 1000);
+    var dt = ctx.dt != null ? ctx.dt : 0.016;
+    st.age = (st.age || 0) + dt;
+    var action = actorKey === 'companion' ? (actor.action || null) : this.action;
+    if (action && action.time != null) {
+      var dur = Math.max(.1, Number((action.getClip && action.getClip().duration) || 1));
+      st.clipTime = Number(action.time || 0) % dur; st.clipDur = dur;
+    } else { st.clipTime = 0; st.clipDur = Math.max(.1, Number(clipDurationFallback(ref)) || 1); }
+    // hide all generic rigs of this actor; only active specs are shown below
+    var rigs = this._propRigs || {};
+    Object.keys(rigs).forEach(function (k) { if (k.indexOf(actorKey + ':') === 0 && rigs[k].group) rigs[k].group.visible = false; });
+    var specs = (b.hand_props && b.hand_props.length) ? b.hand_props :
+      (b.type === 'laptop' ? [{ type: 'laptop', mode: b.mode || 'desk', screen: b.screen || 'work', label: b.label || 'Laptop' }] : []);
+    if (!specs.length) { this._hideActorProp(actorKey); return; }
+    if (this.showerOn && actorKey === 'primary') { this._hideActorProp(actorKey); return; }
+    var worldUp = new T.Vector3(0, 1, 0);
+    var camPos = this.camera ? this.camera.position.clone() : new T.Vector3(0, 1.4, 4.2);
+    var rootQ = rootObj.getWorldQuaternion(new T.Quaternion());
+    var rootFwd = new T.Vector3(0, 0, 1).applyQuaternion(rootQ); rootFwd.y = 0;
+    if (rootFwd.lengthSq() < 1e-6) rootFwd.set(0, 0, 1); rootFwd.normalize();
+    var rootRight = new T.Vector3().crossVectors(rootFwd, worldUp).normalize();
+    var firstDebug = null, items = [];
+    var self = this, sc = smooth(Math.min(1, (st.age || 0) / 0.20));
+    if (sc < 0.05) sc = 0.05;
+    specs.forEach(function (spec, idx) {
+      var type = spec.type;
+      if (!GENERIC_PROP_TYPES[type]) return;
+      var pos = new T.Vector3(), quat = new T.Quaternion(), handDist = null, facing = null, rig = null;
+      var kind = spec.screen || 'work', lbl = spec.label || type;
+      if (type === 'laptop') {
+        rig = self._laptopRigFor(actorKey);
+        if (spec.mode === 'desk') {
+          var lap = (self._sceneGeometry && self._sceneGeometry.study && self._sceneGeometry.study.laptop) || { x: 0, z: -0.33, y: .735 };
+          var deskTop = (self._sceneGeometry && self._sceneGeometry.study && self._sceneGeometry.study.desk && self._sceneGeometry.study.desk.topY) || .735;
+          pos.set(lap.x || 0, deskTop + .010, lap.z != null ? lap.z : -0.33);
+          quat = _quatBasisZ(new T.Vector3(0, 0, 1), worldUp);
+          handDist = null;
+        } else {
+          // on the lap / bed: follow hands and chest, screen tilted up toward face & camera
+          var hl = wp(actor.bones && actor.bones['b__L_Hand__']), hr = wp(actor.bones && actor.bones['b__R_Hand__']);
+          var pv = wp(actor.bones && actor.bones['b__Pelvis__']);
+          var sp = wp(actor.bones && (actor.bones['b__Spine2__'] || actor.bones['b__Spine1__'])) || pv;
+          var hd = wp(actor.bones && actor.bones['b__Head__']);
+          if (!hl || !hr || !pv) return;
+          var mid = hl.clone().add(hr).multiplyScalar(.5);
+          var toCam = camPos.clone().sub(mid); toCam.y = 0; if (toCam.lengthSq() < 1e-5) toCam.set(0, 0, 1); toCam.normalize();
+          var basePos = mid.clone().lerp(sp, .10);
+          pos.copy(basePos).addScaledVector(worldUp, .010).addScaledVector(toCam, -.020);
+          quat = _quatBasisZ(toCam, worldUp);
+          handDist = Math.round(pos.distanceTo(mid) * 1000) / 1000;
+          self._laptopTitle = kind === 'movie' ? 'Abendfilm · simuliert' : 'Notizen · simuliert';
+        }
+        rig.group.position.copy(pos); rig.group.quaternion.copy(quat);
+        rig.group.scale.setScalar((spec.mode === 'desk' ? 1.06 : 1.0) * sc);
+        rig.group.visible = true; rig.group.updateMatrixWorld(true);
+        rig.title = kind === 'movie' ? 'Abendfilm · simuliert' : (spec.mode === 'desk' ? 'Notizen · Editor · simuliert' : 'Notizen · simuliert');
+        self._updateLaptopScreen(rig, kind, st.age || 0);
+        var nrm = new T.Vector3(0, 0, 1).applyQuaternion(quat);
+        facing = Math.round(nrm.dot(camPos.clone().sub(pos).normalize()) * 100) / 100;
+      } else {
+        rig = self._templateRigFor(actorKey, type);
+        var handSpec = spec.hand || 'R';
+        var hf = null, hfL = null, hfR = null, midPalm = null;
+        if (handSpec === 'both') {
+          hfL = handFrame(actor, 'L'); hfR = handFrame(actor, 'R');
+          if (!hfL || !hfR) return;
+          midPalm = hfL.palm.clone().add(hfR.palm).multiplyScalar(.5);
+          handDist = Math.round(Math.min(midPalm.distanceTo(hfL.wrist), midPalm.distanceTo(hfR.wrist)) * 1000) / 1000;
+          if (type === 'teapot') {
+            pos.copy(midPalm).addScaledVector(worldUp, .042).addScaledVector(rootFwd, .012);
+            quat = _quatBasisZ(rootFwd, worldUp);
+            if (spec.mode === 'pour') quat.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), .30));
+          } else if (type === 'bowl') {
+            pos.copy(midPalm).addScaledVector(worldUp, .015).addScaledVector(rootFwd, .030);
+            quat = _quatBasisZ(rootFwd, worldUp);
+            if (spec.mode === 'drink') quat.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), -.42));
+          } else {
+            pos.copy(midPalm).addScaledVector(worldUp, .03).addScaledVector(rootFwd, .015);
+            quat = _quatBasisZ(rootFwd, worldUp);
+          }
+        } else {
+          hf = handFrame(actor, handSpec === 'L' ? 'L' : 'R');
+          if (!hf) return;
+          handDist = Math.round(hf.palm.distanceTo(hf.wrist) * 1000) / 1000;
+          var fwd = hf.fwd, palmN = hf.palmN, palm = hf.palm, up = worldUp;
+          if (type === 'sponge') {
+            pos.copy(palm).addScaledVector(palmN, .024).addScaledVector(fwd, .008);
+            quat = _quatBasisZ(fwd, palmN);
+          } else if (type === 'dishcloth') {
+            pos.copy(palm).addScaledVector(palmN, .020).addScaledVector(fwd, .024);
+            quat = _quatBasisZ(fwd, palmN);
+          } else if (type === 'plate') {
+            pos.copy(palm).addScaledVector(palmN, .032).addScaledVector(fwd, .024);
+            quat = _quatBasisZ(fwd, palmN);
+          } else if (type === 'knife') {
+            var zd = fwd.clone().addScaledVector(up, -.34).normalize();
+            pos.copy(palm).addScaledVector(fwd, .032).addScaledVector(palmN, .012).addScaledVector(up, -.008);
+            quat = _quatBasisZ(zd, up);
+          } else if (type === 'ladle' || type === 'spoon') {
+            var zdl = fwd.clone().addScaledVector(up, -.70).normalize();
+            pos.copy(palm).addScaledVector(fwd, .022).addScaledVector(palmN, .012).addScaledVector(up, -.012);
+            quat = _quatBasisZ(zdl, palmN);
+          } else if (type === 'bowl') {
+            pos.copy(palm).addScaledVector(up, .032).addScaledVector(palmN, .020).addScaledVector(fwd, .012);
+            quat = _quatBasisZ(rootFwd, up);
+          } else if (type === 'teacup') {
+            pos.copy(palm).addScaledVector(up, .034).addScaledVector(palmN, .012).addScaledVector(fwd, .006);
+            quat = _quatBasisZ(rootFwd, up);
+            if (spec.mode === 'sip') quat.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), -.18));
+          } else if (type === 'apple' || type === 'food') {
+            pos.copy(palm).addScaledVector(palmN, .046).addScaledVector(fwd, .012).addScaledVector(up, .012);
+            quat = _quatBasisZ(rootFwd, up);
+          } else if (type === 'towel') {
+            pos.copy(palm).addScaledVector(palmN, .026).addScaledVector(fwd, .014).addScaledVector(up, .016);
+            quat = _quatBasisZ(fwd, up);
+            if (spec.mode === 'hold') quat.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), .12));
+          } else if (type === 'glass') {
+            pos.copy(palm).addScaledVector(up, .036).addScaledVector(palmN, .012).addScaledVector(fwd, .006);
+            quat = _quatBasisZ(rootFwd, up);
+            if (spec.mode === 'sip') quat.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), -.20));
+          } else if (type === 'sauna_bucket') {
+            pos.copy(palm).addScaledVector(palmN, .018).addScaledVector(up, -.006).addScaledVector(fwd, .010);
+            quat = _quatBasisZ(rootFwd, up);
+          } else if (type === 'sauna_ladle') {
+            var zla = fwd.clone().addScaledVector(up, -.52).normalize();
+            pos.copy(palm).addScaledVector(fwd, .026).addScaledVector(palmN, .012).addScaledVector(up, .006);
+            quat = _quatBasisZ(zla, palmN);
+          } else {
+            pos.copy(palm);
+          }
+          // palm distance is the actual grip lever; report palm distance for verification
+          handDist = Math.round(pos.distanceTo(palm) * 1000) / 1000;
+        }
+        rig.group.position.copy(pos); rig.group.quaternion.copy(quat);
+        rig.group.scale.setScalar(sc);
+        rig.group.visible = true; rig.group.updateMatrixWorld(true);
+        var nrm2 = new T.Vector3(0, 0, 1).applyQuaternion(quat);
+        facing = Math.round(nrm2.dot(camPos.clone().sub(pos).normalize()) * 100) / 100;
+      }
+      var dbg = {
+        type: type, activity: ref.key, clip: clip, mode: spec.mode || b.mode || '', screen: kind,
+        hand: spec.hand || '', label: lbl, visible: true, handPropCount: specs.length,
+        station: b.station || '', position: [Math.round(pos.x * 1000) / 1000, Math.round(pos.y * 1000) / 1000, Math.round(pos.z * 1000) / 1000],
+        handDistance: handDist, screenFacingCamera: facing, age: Math.round((st.age || 0) * 100) / 100
+      };
+      items.push(dbg); if (!firstDebug) firstDebug = dbg;
+    });
+    this._propGaze[actorKey] = null;
+    this._propDebug[actorKey] = firstDebug ? Object.assign(firstDebug, { items: items }) : null;
+  };
+  function clipDurationFallback(ref) {
+    var d = ref && ref.binding && ref.binding.duration;
+    return d || 8.0;
+  }
+  A.prototype._actorSeatContact = function (actor) {
+    var body = actor && actor.bodyMesh;
+    if (!body || !body.geometry || !actor.seatIndices || !actor.seatIndices.length) return null;
+    var T = root.THREE, v = new T.Vector3(), pos = body.geometry.attributes.position, best = Infinity;
+    for (var j = 0; j < actor.seatIndices.length; j++) {
+      var vi = actor.seatIndices[j], ry = pos.getY(vi);
+      if (ry < 0.78 || ry > 1.12) continue;
+      body.boneTransform(vi, v); v.applyMatrix4(body.matrixWorld);
+      if (v.y < best) best = v.y;
+    }
+    return isFinite(best) ? best : null;
+  };
+  A.prototype._syncStationSeats = function () {
+    var chairs = this._kitchenChairSeats || [];
+    if (chairs.length) {
+      chairs.forEach(function (c) { c.parts.forEach(function (p) { p.m.position.y = p.y; }); });
+      if (this.sceneName === 'kitchen') {
+        var comp = this.companion;
+        var actors = [['primary', this], ['companion', comp]];
+        for (var ai = 0; ai < actors.length; ai++) {
+          var act = actors[ai][1];
+          if (!act || !act.bones) continue;
+          var clip = ai === 0 ? this.currentClip : (act.currentClip || (this.compAction && this.compAction.clip) || '');
+          var anch = this._sceneAnchorsManifest && this._sceneAnchorsManifest.kitchen && this._sceneAnchorsManifest.kitchen[clip];
+          if (ai === 1 && !(this.duo && this.duo.active)) continue;
+          if (!anch || anch.seatTop == null) continue;
+          var contact = this._actorSeatContact(act);
+          if (contact == null) continue;
+          var best = null, bd = 9;
+          chairs.forEach(function (c) { var d = Math.abs((Number(c.x) || 0) - (Number(anch.x) || 0)); if (d < bd) { bd = d; best = c; } });
+          if (best) {
+            var shift = contact - 0.51;
+            best.parts.forEach(function (p) { p.m.position.y = p.y + shift; });
+          }
+        }
+      }
+    }
+    var sd = this._studyChairSeat;
+    if (sd) {
+      sd.parts.forEach(function (p) { p.m.position.y = p.y; });
+      if (this.sceneName === 'study') {
+        var sel = null;
+        var anchorsS = (this._sceneAnchorsManifest && this._sceneAnchorsManifest.study) || {};
+        var pc = this.currentClip || '';
+        if (anchorsS[pc] && anchorsS[pc].seatTop != null) sel = this;
+        else if (this.companion && this.duo && this.duo.active) {
+          var cc = this.companion.currentClip || (this.compAction && this.compAction.clip) || '';
+          if (anchorsS[cc] && anchorsS[cc].seatTop != null) sel = this.companion;
+        }
+        if (sel) {
+          var c2 = this._actorSeatContact(sel);
+          if (c2 != null) {
+            var d2 = c2 - 0.4535;
+            sd.parts.forEach(function (p) { p.m.position.y = p.y + d2; });
+          }
+        }
+      }
+    }
+    // v70 sauna: thin towel/seat pads follow the actual buttock contact of
+    // each avatar on the two-tier wooden benches (wood structure stays fixed).
+    var sauna = this._saunaSeats;
+    if (sauna) {
+      Object.keys(sauna).forEach(function (k) { var pad = sauna[k]; if (pad && pad.mesh) { pad.mesh.position.y = pad.baseY; pad.mesh.scale.y = pad.baseThick || .03; } });
+      if (this.sceneName === 'sauna') {
+        var anchorsSa = (this._sceneAnchorsManifest && this._sceneAnchorsManifest.sauna) || {};
+        var actorsSa = [['primary', this], ['companion', this.companion]];
+        for (var si = 0; si < actorsSa.length; si++) {
+          var actSa = actorsSa[si][1];
+          if (!actSa || !actSa.bones) continue;
+          if (si === 1 && !(this.duo && this.duo.active)) continue;
+          var clipSa = si === 0 ? this.currentClip : (actSa.currentClip || (this.compAction && this.compAction.clip) || '');
+          if (!clipSa) continue;
+          var ownSa = anchorsSa[clipSa];
+          if (!ownSa) continue;
+          var anchSa = ownSa;
+          if (si === 1 && !PAIR_STATION_CLIPS[clipSa] && ownSa.companion) anchSa = ownSa.companion;
+          var slotSa = anchSa && anchSa.seatSlot;
+          var padSa = slotSa && sauna[slotSa];
+          if (!padSa) continue;
+          var contactSa = this._actorSeatContact(actSa);
+          if (contactSa == null) continue;
+          var benchTopSa = padSa.benchTop != null ? padSa.benchTop : padSa.baseY;
+          var thickSa = Math.max(0.015, Math.min(0.13, contactSa - benchTopSa));
+          padSa.mesh.scale.y = thickSa;
+          padSa.mesh.position.y = benchTopSa + thickSa / 2;
+        }
+      }
+    }
+  };
+  A.prototype._stepStationProps = function (dt) {
+    var now = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
+    var fx = this._kitchenFx, kg = this.sceneGroups && this.sceneGroups.kitchen;
+    if (fx && kg && kg.visible) {
+      var active = this.sceneEffect === 'cook';
+      if (fx.group.visible !== active) fx.group.visible = active;
+      if (active) {
+        var arr = fx.steam.geometry.attributes.position.array;
+        for (var i = 0; i < arr.length; i += 3) {
+          arr[i + 1] += dt * (0.11 + ((i / 3) % 5) * .012);
+          arr[i] += Math.sin((now + i) * .8) * dt * .012;
+          if (arr[i + 1] > fx.topY) { arr[i + 1] = fx.baseY; arr[i] = -0.05 + (Math.random() - .5) * .18; arr[i + 2] = -0.225 + (Math.random() - .5) * .16; }
+        }
+        fx.steam.geometry.attributes.position.needsUpdate = true;
+        fx.steam.material.opacity = .24 + Math.sin(now * 1.4) * .04;
+      }
+    }
+    var sd = this._studyDesk, sg = this.sceneGroups && this.sceneGroups.study;
+    if (sd && sd.monitorCtx && sg && sg.visible) {
+      var clip = this.currentClip || '';
+      var kind = /k70_pc_help/.test(clip) ? 'help' : (/k70_laptop_desk/.test(clip) ? 'work' : 'idle');
+      if (this._monitorKind !== kind || !this._monitorDrawAt || now - this._monitorDrawAt >= .55) {
+        this._monitorKind = kind; this._monitorDrawAt = now;
+        _screenDraw(sd.monitorCtx, sd.monitorCanvas.width, sd.monitorCanvas.height, kind === 'help' ? 'help' : 'work', now,
+          kind === 'help' ? 'Team-Editor · Hilfe (simuliert)' : (kind === 'idle' ? 'Arbeitszimmer · Monitor (simuliert)' : 'Editor · Notizen (simuliert)'));
+        sd.monitorTex.needsUpdate = true;
+      }
+    }
+  };
+
   A.prototype.getBathFitMetrics = function (actorKey) {
     if (this.sceneName !== 'bathroom') return null;
     var isComp = actorKey === 'companion';
@@ -752,7 +1371,7 @@
       if (v.y < minY) minY = v.y;
       if (v.y > maxY) maxY = v.y;
       if (v.y < floor - 0.02) { floorPts++; floorDepth = Math.max(floorDepth, floor - v.y); }
-      if (slot !== 'tub') continue;
+      if (slot !== 'tub' && slot !== 'tub_clean') continue;
       // test actual body surface against the hollow oval shell (below rim)
       if (v.y < 0.045 || v.y > topY + 0.025) continue;
       checked++;
@@ -779,6 +1398,140 @@
       floorPoints: floorPts, wallHits: wallHits, maxWall: Math.round(maxWall * 10000) / 10000, worstWall: worst,
       outsideBelowRim: outside, farOutsideBelowRim: farOutside, rimContact: outerHits,
       bounds: actor._lastBounds || null
+    };
+  };
+
+  A.prototype.getSceneFitMetrics = function (actorKey) {
+    var scene = this.sceneName;
+    if (scene !== 'kitchen' && scene !== 'study' && scene !== 'sauna') return null;
+    var isComp = actorKey === 'companion';
+    var actor = isComp ? this.companion : this;
+    var rootObj = isComp ? (actor && actor.root) : this.root;
+    if (!actor || !actor.bodyMesh || !rootObj || !rootObj.visible) return null;
+    var body = actor.bodyMesh, idx = actor.groundIndices;
+    if (!body || !body.skeleton || !idx) return null;
+    var T = root.THREE, v = new T.Vector3(), pos = body.geometry.attributes.position;
+    var floor = this._groundY();
+    var anchor = isComp ? this._sceneAnchorCurrentComp : this._sceneAnchorCurrent;
+    if (anchor && anchor.floorY != null) floor = Number(anchor.floorY);
+    var geo = this._sceneGeometry || {};
+    var boxes = [], FY = 0.0155, TOP = 1.035, DT = 0.76, DZ = 0.26, DTOP = 0.76, DS = null;
+    if (scene === 'kitchen') {
+      var K = geo.kitchen || KITCHEN_GEOMETRY;
+      FY = K.floorY || 0.0155;
+      var IS = K.island || { x: -0.8, z: 0.03, w: 2.85, d: 0.78, topY: 0.995 };
+      TOP = IS.topY || 1.035;
+      var DD = K.dining || { x: 1.85, z: 0.26, w: 1.22, d: 0.80, topY: 0.76 };
+      DT = DD.topY || 0.76; DZ = DD.z != null ? DD.z : 0.26;
+      boxes.push({ name: 'island_body', x0: IS.x - IS.w / 2, x1: IS.x + IS.w / 2, y0: FY, y1: TOP - .045, z0: IS.z - IS.d / 2, z1: IS.z + IS.d / 2 });
+      boxes.push({ name: 'island_top', x0: IS.x - IS.w / 2 - .05, x1: IS.x + IS.w / 2 + .05, y0: TOP - .05, y1: TOP, z0: IS.z - IS.d / 2 - .02, z1: IS.z + IS.d / 2 + .02 });
+      boxes.push({ name: 'back_run', x0: -2.40, x1: 0.65, y0: FY, y1: TOP, z0: -1.78, z1: -1.13 });
+      boxes.push({ name: 'fridge', x0: 0.50, x1: 1.23, y0: FY, y1: 1.98, z0: -1.78, z1: -1.06 });
+      boxes.push({ name: 'dining_top', x0: DD.x - DD.w / 2 + .04, x1: DD.x + DD.w / 2 - .04, y0: DT - (DD.thick || .034), y1: DT + .006, z0: DZ - DD.d / 2 + .04, z1: DZ + DD.d / 2 - .04 });
+    } else if (scene === 'sauna') {
+      var SN = geo.sauna || SAUNA_GEOMETRY;
+      FY = SN.floorY || 0.0155;
+      var CB = SN.cabin || { x0: -2.22, x1: -0.08, z0: -1.66, z1: 0.26, h: 2.22, glassZ: 0.27 };
+      var LB = SN.lowerBench || { x: -1.16, z: -0.93, w: 1.78, d: 0.48, topY: 0.455 };
+      var UB = SN.upperBench || { x: -1.16, z: -1.24, w: 1.78, d: 0.38, topY: 0.865 };
+      var STV = SN.stove || { x: -0.42, z: -0.28, radius: 0.23 };
+      boxes.push({ name: 'sauna_rest_wall', x0: -2.35, x1: 2.38, y0: FY, y1: 2.60, z0: -1.80, z1: -1.64 });
+      boxes.push({ name: 'sauna_cabin_back', x0: CB.x0, x1: CB.x1, y0: FY, y1: CB.h, z0: CB.z0 - .06, z1: CB.z0 + .04 });
+      boxes.push({ name: 'sauna_cabin_left', x0: CB.x0 - .08, x1: CB.x0 + .04, y0: FY, y1: CB.h, z0: CB.z0, z1: CB.z1 });
+      boxes.push({ name: 'sauna_cabin_right', x0: CB.x1 - .04, x1: CB.x1 + .08, y0: FY, y1: CB.h, z0: CB.z0, z1: CB.z1 });
+      boxes.push({ name: 'sauna_glass_front', x0: CB.x0, x1: CB.x1, y0: FY, y1: CB.h, z0: CB.glassZ - .025, z1: CB.glassZ + .03 });
+      boxes.push({ name: 'sauna_stove', x0: STV.x - STV.radius, x1: STV.x + STV.radius, y0: FY, y1: 0.76,
+                   z0: STV.z - STV.radius, z1: STV.z + STV.radius });
+      boxes.push({ name: 'sauna_lower_bench', x0: LB.x - LB.w / 2, x1: LB.x + LB.w / 2, y0: FY, y1: LB.topY - .015,
+                   z0: LB.z - LB.d / 2, z1: LB.z + LB.d / 2 });
+      boxes.push({ name: 'sauna_upper_bench', x0: UB.x - UB.w / 2, x1: UB.x + UB.w / 2, y0: FY, y1: UB.topY - .015,
+                   z0: UB.z - UB.d / 2, z1: UB.z + UB.d / 2 });
+      (SN.loungers || []).forEach(function (lg) {
+        boxes.push({ name: 'wellness_' + (lg.id || 'lounger'), x0: lg.x - lg.w / 2, x1: lg.x + lg.w / 2,
+                     y0: FY, y1: (Number(lg.topY) || .50) - .008, z0: lg.z - lg.len / 2, z1: lg.z + lg.len / 2 });
+      });
+      var STB = SN.sideTable;
+      if (STB) boxes.push({ name: 'wellness_side_table', x0: STB.x - STB.r, x1: STB.x + STB.r,
+                            y0: FY, y1: (Number(STB.y) || .54) - .01, z0: STB.z - STB.r, z1: STB.z + STB.r });
+    } else {
+      var S = geo.study || STUDY_GEOMETRY;
+      FY = S.floorY || 0.0155;
+      DS = S.desk || { x: 0, z: -0.55, w: 2.05, d: 0.75, topY: 0.76 };
+      DTOP = DS.topY || 0.76;
+      boxes.push({ name: 'desk_top', x0: DS.x - DS.w / 2 + .03, x1: DS.x + DS.w / 2 - .03, y0: DTOP - .048, y1: DTOP, z0: DS.z - DS.d / 2 + .03, z1: DS.z + DS.d / 2 - .03 });
+      boxes.push({ name: 'bookshelf', x0: 0.93, x1: 1.97, y0: FY, y1: 2.12, z0: -1.80, z1: -1.37 });
+    }
+    var minY = Infinity, maxY = -Infinity, minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    var floorHits = 0, floorWorst = 0;
+    var hits = {};
+    var extraIdx = actor._furnitureIdx || (actor === this && this._furnitureIdx) || null;
+    function scanIndex(vi) {
+      body.boneTransform(vi, v); v.applyMatrix4(body.matrixWorld);
+      if (v.y < minY) minY = v.y; if (v.y > maxY) maxY = v.y;
+      if (v.x < minX) minX = v.x; if (v.x > maxX) maxX = v.x;
+      if (v.z < minZ) minZ = v.z; if (v.z > maxZ) maxZ = v.z;
+      if (v.y < floor - 0.018) { floorHits++; if (floor - v.y > floorWorst) floorWorst = floor - v.y; }
+      for (var bi = 0; bi < boxes.length; bi++) {
+        var b = boxes[bi], m = 0.02;
+        // recessed sink cutout in the island top is free space above the basin
+        if ((b.name === 'island_top' || b.name === 'island_body') && v.x > -2.16 && v.x < -1.54 && v.z > -0.42 && v.z < -0.03 && v.y > 0.90) continue;
+        if (v.x > b.x0 + m && v.x < b.x1 - m && v.z > b.z0 + m && v.z < b.z1 - m && v.y > b.y0 + m && v.y < b.y1 - m) {
+          var depth = Math.min(v.x - b.x0, b.x1 - v.x, v.z - b.z0, b.z1 - v.z, v.y - b.y0, b.y1 - v.y);
+          var cur = hits[b.name];
+          if (!cur || depth > cur.depth) hits[b.name] = { depth: Math.round(depth * 1000) / 1000,
+            point: [Math.round(v.x * 1000) / 1000, Math.round(v.y * 1000) / 1000, Math.round(v.z * 1000) / 1000], restY: Math.round(pos.getY(vi) * 1000) / 1000 };
+        }
+      }
+    }
+    for (var i = 0; i < idx.length; i++) scanIndex(idx[i]);
+    if (extraIdx && extraIdx.length) for (var ei = 0; ei < extraIdx.length; ei++) scanIndex(extraIdx[ei]);
+    // seat contact (butt + thighs) with the same definition as getPoseMetrics
+    var seatContact = Infinity;
+    var sIdx = actor.seatIndices && actor.seatIndices.length ? actor.seatIndices : idx;
+    for (var j = 0; j < sIdx.length; j++) {
+      var si = sIdx[j], ry = pos.getY(si);
+      if (ry < 0.78 || ry > 1.12) continue;
+      body.boneTransform(si, v); v.applyMatrix4(body.matrixWorld);
+      if (v.y < seatContact) seatContact = v.y;
+    }
+    var pv = new T.Vector3();
+    if (actor.bones && actor.bones['b__Pelvis__']) actor.bones['b__Pelvis__'].getWorldPosition(pv);
+    var actualSeatTop = null;
+    if (anchor && anchor.seatTop != null) {
+      if (scene === 'kitchen' && this._kitchenChairSeats && this._kitchenChairSeats.length) {
+        var bc = null, bcd = 9;
+        this._kitchenChairSeats.forEach(function (c) { var dd = Math.abs((Number(c.x) || 0) - (Number(anchor.x) || 0)); if (dd < bcd) { bcd = dd; bc = c; } });
+        if (bc) actualSeatTop = bc.parts[1].m.position.y + 0.015;
+      } else if (scene === 'study' && this._studyChairSeat) {
+        actualSeatTop = this._studyChairSeat.parts[1].m.position.y + 0.0175;
+      } else if (scene === 'sauna') {
+        if (this._saunaSeats && this._saunaSeats[anchor.seatSlot]) {
+          var spad = this._saunaSeats[anchor.seatSlot];
+          actualSeatTop = spad.mesh.position.y + (spad.mesh.scale.y || 0.03) * 0.5;
+        } else if (/^lounger/.test(String(anchor.seatSlot || ''))) {
+          var SNG = geo.sauna || SAUNA_GEOMETRY;
+          var lgs = SNG.loungers || [];
+          for (var li = 0; li < lgs.length; li++) if (lgs[li].id === anchor.seatSlot) actualSeatTop = Number(lgs[li].topY) || 0.50;
+        }
+      }
+    }
+    return {
+      scene: scene, actor: isComp ? 'companion' : 'primary', clip: (isComp && actor.currentClip) || this.currentClip || '',
+      anchor: anchor ? { key: anchor.key || '', x: anchor.x, z: anchor.z, yaw: anchor.yaw, seatTop: anchor.seatTop != null ? anchor.seatTop : null } : null,
+      floor: Math.round(floor * 10000) / 10000, baseFloor: Math.round(FY * 10000) / 10000,
+      minY: Math.round(minY * 10000) / 10000, maxY: Math.round(maxY * 10000) / 10000,
+      minX: Math.round(minX * 1000) / 1000, maxX: Math.round(maxX * 1000) / 1000,
+      minZ: Math.round(minZ * 1000) / 1000, maxZ: Math.round(maxZ * 1000) / 1000,
+      floorMinGap: Math.round((minY - floor) * 10000) / 10000, floorHits: floorHits,
+      floorMaxDepth: Math.round(floorWorst * 1000) / 1000,
+      seatContactY: isFinite(seatContact) ? Math.round(seatContact * 1000) / 1000 : null,
+      seatTarget: anchor && anchor.seatTop != null ? Number(anchor.seatTop) : null,
+      seatGap: (isFinite(seatContact) && anchor && anchor.seatTop != null) ? Math.round((seatContact - Number(anchor.seatTop)) * 1000) / 1000 : null,
+      seatActualTop: actualSeatTop != null ? Math.round(actualSeatTop * 1000) / 1000 : null,
+      seatGapActual: (actualSeatTop != null && isFinite(seatContact)) ? Math.round((seatContact - actualSeatTop) * 1000) / 1000 : null,
+      pelvis: [Math.round(pv.x * 1000) / 1000, Math.round(pv.y * 1000) / 1000, Math.round(pv.z * 1000) / 1000],
+      collisions: hits, collisionCount: Object.keys(hits).length,
+      topY: scene === 'kitchen' ? TOP : DTOP
     };
   };
 

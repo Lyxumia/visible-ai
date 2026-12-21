@@ -1,0 +1,6349 @@
+{
+ "version": "v69",
+ "count": 60,
+ "method": "Nur belegte komplementäre Rollen-/Partnerclips; keine synthetischen Einzelclip-Kombinationen, keine privaten Paare.",
+ "pairs": [
+  {
+   "id": "pair_conversation_sit_01",
+   "name": "Sitzgespräch 1",
+   "family": "Sitzgespräche [LS]",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_01",
+     "clip": "ls_conversation_sit_01",
+     "name": "Sitzgespräch · Mann 2 spricht ernst",
+     "duration": 6.067,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_04",
+     "clip": "ls_conversation_sit_04",
+     "name": "Sitzgespräch · Mann 2 hört zu ernst",
+     "duration": 6.067,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2246
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.3354
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.795,
+      0.797,
+      0.799
+     ],
+     "head_distance": [
+      0.722,
+      0.725,
+      0.728
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_conversation_sit_02",
+   "name": "Sitzgespräch 2",
+   "family": "Sitzgespräche [LS]",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_05",
+     "clip": "ls_conversation_sit_05",
+     "name": "Sitzgespräch · Mann 1 spricht normal",
+     "duration": 11.767,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_04",
+     "clip": "ls_conversation_sit_04",
+     "name": "Sitzgespräch · Mann 2 hört zu ernst",
+     "duration": 6.067,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.999
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.3354
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.838,
+      0.843,
+      0.848
+     ],
+     "head_distance": [
+      0.829,
+      0.839,
+      0.849
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_conversation_sit_03",
+   "name": "Sitzgespräch 3",
+   "family": "Sitzgespräche [LS]",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_01",
+     "clip": "ls_conversation_sit_01",
+     "name": "Sitzgespräch · Mann 2 spricht ernst",
+     "duration": 6.067,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_07",
+     "clip": "ls_conversation_sit_07",
+     "name": "Sitzgespräch · Mann 1 hört zu normal",
+     "duration": 11.767,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2246
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": 0.439
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.794,
+      0.804,
+      0.813
+     ],
+     "head_distance": [
+      0.721,
+      0.744,
+      0.765
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_conversation_sit_04",
+   "name": "Sitzgespräch 4",
+   "family": "Sitzgespräche [LS]",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_05",
+     "clip": "ls_conversation_sit_05",
+     "name": "Sitzgespräch · Mann 1 spricht normal",
+     "duration": 11.767,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_07",
+     "clip": "ls_conversation_sit_07",
+     "name": "Sitzgespräch · Mann 1 hört zu normal",
+     "duration": 11.767,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.999
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": 0.439
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.837,
+      0.841,
+      0.844
+     ],
+     "head_distance": [
+      0.81,
+      0.818,
+      0.824
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_conversation_sit_05",
+   "name": "Sitzgespräch 5",
+   "family": "Sitzgespräche [LS]",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_06",
+     "clip": "ls_conversation_sit_06",
+     "name": "Sitzgespräch · Frau 1 spricht normal",
+     "duration": 11.767,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_02",
+     "clip": "ls_conversation_sit_02",
+     "name": "Sitzgespräch · Frau 1 hört zu normal",
+     "duration": 11.767,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": -0.0092
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.5692
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.848,
+      0.848,
+      0.849
+     ],
+     "head_distance": [
+      0.838,
+      0.84,
+      0.842
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_conversation_sit_06",
+   "name": "Sitzgespräch 6",
+   "family": "Sitzgespräche [LS]",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_09",
+     "clip": "ls_conversation_sit_09",
+     "name": "Sitzgespräch · Mann 2 spricht 2 ernst",
+     "duration": 6.1,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_08",
+     "clip": "ls_conversation_sit_08",
+     "name": "Sitzgespräch · Mann 2 hört zu 2 ernst",
+     "duration": 6.1,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2246
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.3354
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.798,
+      0.8,
+      0.801
+     ],
+     "head_distance": [
+      0.727,
+      0.732,
+      0.734
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_conversation_sit_07",
+   "name": "Sitzgespräch 7",
+   "family": "Sitzgespräche [LS]",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_10",
+     "clip": "ls_conversation_sit_10",
+     "name": "Sitzgespräch · Frau 3 spricht besorgt",
+     "duration": 11.5,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_11",
+     "clip": "ls_conversation_sit_11",
+     "name": "Sitzgespräch · Frau 3 hört zu besorgt",
+     "duration": 11.5,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": -0.2906
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.8506
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.844,
+      0.848,
+      0.853
+     ],
+     "head_distance": [
+      0.828,
+      0.835,
+      0.845
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_conversation_sit_08",
+   "name": "Sitzgespräch 8",
+   "family": "Sitzgespräche [LS]",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_12",
+     "clip": "ls_conversation_sit_12",
+     "name": "Sitzgespräch · Frau 2 spricht ernst",
+     "duration": 6.1,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_13",
+     "clip": "ls_conversation_sit_13",
+     "name": "Sitzgespräch · Frau 2 hört zu ernst",
+     "duration": 6.067,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": -0.2949
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.8564
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.828,
+      0.831,
+      0.836
+     ],
+     "head_distance": [
+      0.782,
+      0.79,
+      0.799
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_conversation_sit_09",
+   "name": "Sitzgespräch 9",
+   "family": "Sitzgespräche [LS]",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_14",
+     "clip": "ls_conversation_sit_14",
+     "name": "Sitzgespräch · Mann 3 spricht besorgt",
+     "duration": 11.5,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_15",
+     "clip": "ls_conversation_sit_15",
+     "name": "Sitzgespräch · Mann 3 hört zu besorgt",
+     "duration": 11.5,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.6254
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": 0.0654
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.84,
+      0.845,
+      0.855
+     ],
+     "head_distance": [
+      0.819,
+      0.832,
+      0.855
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_talk2_01",
+   "name": "Stehgespräch [LS] 1",
+   "family": "Stehgespräche [LS]",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_02",
+     "clip": "ls_talk2_02",
+     "name": "Stehgespräch · Normales Sprechen",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_04",
+     "clip": "ls_talk2_04",
+     "name": "Stehgespräch · Normales Zuhören",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.996
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.004
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.893,
+      0.898,
+      0.902
+     ],
+     "head_distance": [
+      0.888,
+      0.9,
+      0.906
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_talk2_02",
+   "name": "Stehgespräch [LS] 2",
+   "family": "Stehgespräche [LS]",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_03",
+     "clip": "ls_talk2_03",
+     "name": "Stehgespräch · Fröhliches Sprechen",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_06",
+     "clip": "ls_talk2_06",
+     "name": "Stehgespräch · Fröhliches Zuhören",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.996
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.004
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.893,
+      0.898,
+      0.902
+     ],
+     "head_distance": [
+      0.888,
+      0.9,
+      0.906
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_talk2_03",
+   "name": "Stehgespräch [LS] 3",
+   "family": "Stehgespräche [LS]",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": false,
+   "evidence": "role_labels",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_05",
+     "clip": "ls_talk2_05",
+     "name": "Stehgespräch · Verärgertes Sprechen",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_08",
+     "clip": "ls_talk2_08",
+     "name": "Stehgespräch · Verärgertes Zuhören",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.996
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.004
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.893,
+      0.898,
+      0.902
+     ],
+     "head_distance": [
+      0.888,
+      0.9,
+      0.906
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_talk2_04",
+   "name": "Stehgespräch [LS] 4",
+   "family": "Stehgespräche [LS]",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": false,
+   "evidence": "role_labels",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_07",
+     "clip": "ls_talk2_07",
+     "name": "Stehgespräch · Trauriges Sprechen",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_10",
+     "clip": "ls_talk2_10",
+     "name": "Stehgespräch · Trauriges Zuhören",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.996
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.004
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.893,
+      0.898,
+      0.902
+     ],
+     "head_distance": [
+      0.888,
+      0.9,
+      0.906
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_talk2_05",
+   "name": "Stehgespräch [LS] 5",
+   "family": "Stehgespräche [LS]",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": false,
+   "evidence": "role_labels",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_09",
+     "clip": "ls_talk2_09",
+     "name": "Stehgespräch · Ängstliches Sprechen",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_01",
+     "clip": "ls_talk2_01",
+     "name": "Stehgespräch · Ängstliches Zuhören",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.996
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.004
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.893,
+      0.898,
+      0.902
+     ],
+     "head_distance": [
+      0.888,
+      0.9,
+      0.906
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sit_chair_01",
+   "name": "Stuhlsitz-Gespräch 1 · traurig",
+   "family": "Stuhlsitz-Gespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": false,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_01",
+     "clip": "ls_sit_chair_01",
+     "name": "Stuhlsitz 01 · Traurig (Sprechen)",
+     "duration": 8.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_sit_chair_10",
+     "clip": "ls_sit_chair_10",
+     "name": "Stuhlsitz 10 · Traurig (Zuhören)",
+     "duration": 8.0,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2872
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.2728
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.862,
+      0.869,
+      0.872
+     ],
+     "head_distance": [
+      0.858,
+      0.873,
+      0.881
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sit_chair_02",
+   "name": "Stuhlsitz-Gespräch 2 · selbstsicher",
+   "family": "Stuhlsitz-Gespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_03",
+     "clip": "ls_sit_chair_03",
+     "name": "Stuhlsitz 03 · Selbstsicher (Sprechen)",
+     "duration": 8.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_sit_chair_05",
+     "clip": "ls_sit_chair_05",
+     "name": "Stuhlsitz 05 · Selbstsicher (Zuhören)",
+     "duration": 8.533,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.8455
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": 0.2855
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.921,
+      0.925,
+      0.928
+     ],
+     "head_distance": [
+      0.988,
+      0.996,
+      1.001
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sit_chair_03",
+   "name": "Stuhlsitz-Gespräch 3 · normal 1",
+   "family": "Stuhlsitz-Gespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_04",
+     "clip": "ls_sit_chair_04",
+     "name": "Stuhlsitz 04 · Normal 1 (Sprechen)",
+     "duration": 8.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_sit_chair_07",
+     "clip": "ls_sit_chair_07",
+     "name": "Stuhlsitz 07 · Normal 1 (Zuhören)",
+     "duration": 8.0,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.5,
+     "z": 0.0,
+     "yaw": 0.209
+    },
+    "b": {
+     "x": 0.5,
+     "z": 0.0,
+     "yaw": -0.351
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 1.0
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "chest_distance": [
+      0.95,
+      0.958,
+      0.965
+     ],
+     "head_distance": [
+      0.896,
+      0.911,
+      0.927
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sit_chair_04",
+   "name": "Stuhlsitz-Gespräch 4 · normal 2",
+   "family": "Stuhlsitz-Gespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_06",
+     "clip": "ls_sit_chair_06",
+     "name": "Stuhlsitz 06 · Normal 2 (Sprechen)",
+     "duration": 6.967,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_sit_chair_09",
+     "clip": "ls_sit_chair_09",
+     "name": "Stuhlsitz 09 · Normal 2 (Zuhören)",
+     "duration": 6.967,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2079
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.3521
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.84,
+      0.851,
+      0.86
+     ],
+     "head_distance": [
+      0.818,
+      0.842,
+      0.861
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sit_chair_05",
+   "name": "Stuhlsitz-Gespräch 5 · normal 3",
+   "family": "Stuhlsitz-Gespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_08",
+     "clip": "ls_sit_chair_08",
+     "name": "Stuhlsitz 08 · Normal 3 (Sprechen)",
+     "duration": 7.967,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_sit_chair_02",
+     "clip": "ls_sit_chair_02",
+     "name": "Stuhlsitz 02 · Normal 3 (Zuhören)",
+     "duration": 7.967,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.3951
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.1649
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.75,
+      0.754,
+      0.758
+     ],
+     "head_distance": [
+      0.641,
+      0.648,
+      0.655
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sit_floor_01",
+   "name": "Bodensitz-Gespräch 1 · traurig",
+   "family": "Bodensitz-Gespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "floor_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": false,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_sit_floor_01",
+     "clip": "ls_sit_floor_01",
+     "name": "Bodensitz · Gespräch 1 (traurig)",
+     "duration": 8.567,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_02",
+     "clip": "ls_sit_floor_02",
+     "name": "Bodensitz · Zuhören 1 (traurig)",
+     "duration": 8.567,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.53,
+     "z": 0.0,
+     "yaw": 0.9946
+    },
+    "b": {
+     "x": 0.53,
+     "z": 0.0,
+     "yaw": -1.0454
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.02,
+     "b": -1.02
+    },
+    "min_sep": 1.06
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      1.06,
+      1.06,
+      1.06
+     ],
+     "chest_distance": [
+      1.051,
+      1.051,
+      1.051
+     ],
+     "head_distance": [
+      1.041,
+      1.044,
+      1.045
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.852,
+     "alignment_b": 0.852
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sit_floor_02",
+   "name": "Bodensitz-Gespräch 2 · normal",
+   "family": "Bodensitz-Gespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "floor_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_sit_floor_03",
+     "clip": "ls_sit_floor_03",
+     "name": "Bodensitz · Gespräch 2 (normal)",
+     "duration": 8.333,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_04",
+     "clip": "ls_sit_floor_04",
+     "name": "Bodensitz · Zuhören 2 (normal)",
+     "duration": 8.333,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.9566
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -1.0833
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.02,
+     "b": -1.02
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.863,
+      0.866,
+      0.869
+     ],
+     "head_distance": [
+      0.854,
+      0.866,
+      0.88
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.852,
+     "alignment_b": 0.852
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sit_floor_03",
+   "name": "Bodensitz-Gespräch 3 · Schneidersitz",
+   "family": "Bodensitz-Gespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "floor_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_sit_floor_05",
+     "clip": "ls_sit_floor_05",
+     "name": "Bodensitz · Gespräch 3 (Schneidersitz)",
+     "duration": 6.367,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_06",
+     "clip": "ls_sit_floor_06",
+     "name": "Bodensitz · Zuhören 3 (Schneidersitz)",
+     "duration": 6.367,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.54,
+     "z": 0.0,
+     "yaw": 1.0093
+    },
+    "b": {
+     "x": 0.54,
+     "z": 0.0,
+     "yaw": -1.0307
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.02,
+     "b": -1.02
+    },
+    "min_sep": 1.08
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      1.08,
+      1.08,
+      1.08
+     ],
+     "chest_distance": [
+      0.998,
+      1.012,
+      1.027
+     ],
+     "head_distance": [
+      0.913,
+      0.939,
+      0.97
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.852,
+     "alignment_b": 0.852
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sit_floor_04",
+   "name": "Bodensitz-Gespräch 4 · kniend",
+   "family": "Bodensitz-Gespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "floor_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_sit_floor_07",
+     "clip": "ls_sit_floor_07",
+     "name": "Bodensitz · Gespräch 4 (kniend)",
+     "duration": 6.667,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_08",
+     "clip": "ls_sit_floor_08",
+     "name": "Bodensitz · Zuhören 4 (kniend)",
+     "duration": 6.667,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": -2.1217
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": 2.1215
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.02,
+     "b": -1.02
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.86,
+      0.877,
+      0.89
+     ],
+     "head_distance": [
+      0.855,
+      0.899,
+      0.931
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.852,
+     "alignment_b": 0.852
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_emotions_no_no",
+   "name": "Emotionen · Nein-Sagen",
+   "family": "Emotionen",
+   "scene": "studio",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Freie Studiofläche"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_emotions_04",
+     "clip": "ls_emotions_04",
+     "name": "Emotionen · Nein-Sagen (Sprechen)",
+     "duration": 11.067,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_emotions_01",
+     "clip": "ls_emotions_01",
+     "name": "Emotionen · Nein-Sagen (Zuhören)",
+     "duration": 11.067,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 1.0001
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -0.9999
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.843,
+      0.86,
+      0.9
+     ],
+     "head_distance": [
+      0.777,
+      0.816,
+      0.905
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_look_up_01",
+   "name": "Aufblicken · Gespräch",
+   "family": "Aufblicken",
+   "scene": "studio",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Freie Studiofläche"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_look_up_01",
+     "clip": "ls_look_up_01",
+     "name": "Aufblicken · Sprechen",
+     "duration": 6.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_look_up_02",
+     "clip": "ls_look_up_02",
+     "name": "Aufblicken · Zuhören",
+     "duration": 6.533,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9962
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.0038
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.932,
+      0.939,
+      0.945
+     ],
+     "head_distance": [
+      0.994,
+      1.009,
+      1.024
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_forehead_kiss_01",
+   "name": "Stirnkuss 1 · umarmt, spricht",
+   "family": "Stirnkuss",
+   "scene": "living",
+   "kind": "couple",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_forehead_kiss_01",
+     "clip": "ls_forehead_kiss_01",
+     "name": "Stirnkuss · Er umarmt (spricht)",
+     "duration": 5.733,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_forehead_kiss_04",
+     "clip": "ls_forehead_kiss_04",
+     "name": "Stirnkuss · Sie umarmt (hört zu)",
+     "duration": 5.733,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.175,
+     "z": 0.0,
+     "yaw": 1.5709
+    },
+    "b": {
+     "x": 0.175,
+     "z": 0.0,
+     "yaw": 1.5978
+    },
+    "head_contact": "embrace",
+    "contact": "embrace",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.5708,
+     "b": -1.5708
+    },
+    "min_sep": 0.35,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Pelvis__",
+      "point": "pelvis",
+      "region": "upper",
+      "radius": 0.21,
+      "offset_local": [
+       -0.192,
+       -0.033,
+       -0.079
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Neck__",
+      "point": "neck",
+      "region": "upper",
+      "radius": 0.145,
+      "offset_local": [
+       0.022,
+       0.001,
+       -0.143
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "embrace",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "embrace",
+     "pelvis_distance": [
+      0.351,
+      0.351,
+      0.351
+     ],
+     "chest_distance": [
+      0.341,
+      0.345,
+      0.348
+     ],
+     "head_distance": [
+      0.337,
+      0.344,
+      0.35
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 1.0,
+     "alignment_b": 1.0,
+     "hand_gap_a_upper": [
+      -0.034,
+      -0.029,
+      -0.025
+     ],
+     "hand_gap_b_upper": [
+      0.025,
+      0.026,
+      0.028
+     ]
+    },
+    "contacts": {
+     "a_upper": {
+      "hand": "r",
+      "target": "pelvis",
+      "mean_gap": -0.029,
+      "gap_range": [
+       -0.034,
+       -0.025
+      ]
+     },
+     "b_upper": {
+      "hand": "l",
+      "target": "neck",
+      "mean_gap": 0.026,
+      "gap_range": [
+       0.025,
+       0.028
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "pair_forehead_kiss_02",
+   "name": "Stirnkuss 2 · umarmt, hört zu",
+   "family": "Stirnkuss",
+   "scene": "living",
+   "kind": "couple",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_forehead_kiss_03",
+     "clip": "ls_forehead_kiss_03",
+     "name": "Stirnkuss · Er umarmt (hört zu)",
+     "duration": 5.733,
+     "role": "listen"
+    },
+    "b": {
+     "activity": "ls_forehead_kiss_02",
+     "clip": "ls_forehead_kiss_02",
+     "name": "Stirnkuss · Sie umarmt (spricht)",
+     "duration": 5.733,
+     "role": "talk"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.175,
+     "z": 0.0,
+     "yaw": 1.5709
+    },
+    "b": {
+     "x": 0.175,
+     "z": 0.0,
+     "yaw": 1.5978
+    },
+    "head_contact": "embrace",
+    "contact": "embrace",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.5708,
+     "b": -1.5708
+    },
+    "min_sep": 0.35,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Pelvis__",
+      "point": "pelvis",
+      "region": "upper",
+      "radius": 0.21,
+      "offset_local": [
+       -0.192,
+       -0.033,
+       -0.079
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Neck__",
+      "point": "neck",
+      "region": "upper",
+      "radius": 0.145,
+      "offset_local": [
+       0.022,
+       0.001,
+       -0.143
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "embrace",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "embrace",
+     "pelvis_distance": [
+      0.351,
+      0.351,
+      0.351
+     ],
+     "chest_distance": [
+      0.341,
+      0.345,
+      0.348
+     ],
+     "head_distance": [
+      0.337,
+      0.344,
+      0.35
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 1.0,
+     "alignment_b": 1.0,
+     "hand_gap_a_upper": [
+      -0.034,
+      -0.029,
+      -0.025
+     ],
+     "hand_gap_b_upper": [
+      0.025,
+      0.026,
+      0.028
+     ]
+    },
+    "contacts": {
+     "a_upper": {
+      "hand": "r",
+      "target": "pelvis",
+      "mean_gap": -0.029,
+      "gap_range": [
+       -0.034,
+       -0.025
+      ]
+     },
+     "b_upper": {
+      "hand": "l",
+      "target": "neck",
+      "mean_gap": 0.026,
+      "gap_range": [
+       0.025,
+       0.028
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "pair_forehead_kiss_03",
+   "name": "Stirnkuss 3 · Kuss",
+   "family": "Stirnkuss",
+   "scene": "living",
+   "kind": "couple",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_forehead_kiss_05",
+     "clip": "ls_forehead_kiss_05",
+     "name": "Stirnkuss · Er umarmt und küsst",
+     "duration": 20.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_forehead_kiss_06",
+     "clip": "ls_forehead_kiss_06",
+     "name": "Stirnkuss · Sie umarmt und küsst",
+     "duration": 20.033,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.175,
+     "z": 0.0,
+     "yaw": 1.5714
+    },
+    "b": {
+     "x": 0.175,
+     "z": 0.0,
+     "yaw": 1.5772
+    },
+    "head_contact": "kiss",
+    "contact": "kiss",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.5708,
+     "b": -1.5708
+    },
+    "min_sep": 0.35,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Pelvis__",
+      "point": "pelvis",
+      "region": "torso",
+      "radius": 0.21,
+      "offset_local": [
+       -0.193,
+       -0.045,
+       -0.071
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Neck__",
+      "point": "neck",
+      "region": "upper",
+      "radius": 0.145,
+      "offset_local": [
+       0.094,
+       -0.003,
+       -0.11
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "kiss",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "kiss",
+     "pelvis_distance": [
+      0.351,
+      0.351,
+      0.352
+     ],
+     "chest_distance": [
+      0.328,
+      0.33,
+      0.349
+     ],
+     "head_distance": [
+      0.308,
+      0.311,
+      0.35
+     ],
+     "core_penetration_max": 0.012,
+     "head_penetration_max": 0.0,
+     "alignment_a": 1.0,
+     "alignment_b": 1.0,
+     "hand_gap_a_torso": [
+      -0.053,
+      -0.047,
+      -0.019
+     ],
+     "hand_gap_b_upper": [
+      -0.039,
+      -0.033,
+      0.026
+     ]
+    },
+    "contacts": {
+     "a_torso": {
+      "hand": "r",
+      "target": "pelvis",
+      "mean_gap": -0.047,
+      "gap_range": [
+       -0.053,
+       -0.014
+      ]
+     },
+     "b_upper": {
+      "hand": "l",
+      "target": "neck",
+      "mean_gap": -0.033,
+      "gap_range": [
+       -0.039,
+       0.026
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "pair_forehead_kiss_04",
+   "name": "Stirnkuss 4 · Stirnkuss",
+   "family": "Stirnkuss",
+   "scene": "living",
+   "kind": "couple",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_forehead_kiss_07",
+     "clip": "ls_forehead_kiss_07",
+     "name": "Stirnkuss · Er küsst die Stirn",
+     "duration": 9.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_forehead_kiss_08",
+     "clip": "ls_forehead_kiss_08",
+     "name": "Stirnkuss · Sie küsst die Stirn",
+     "duration": 9.533,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.175,
+     "z": 0.0,
+     "yaw": 1.5712
+    },
+    "b": {
+     "x": 0.175,
+     "z": 0.0,
+     "yaw": 1.5958
+    },
+    "head_contact": "kiss",
+    "contact": "kiss",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.5708,
+     "b": -1.5708
+    },
+    "min_sep": 0.35,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Pelvis__",
+      "point": "pelvis",
+      "region": "torso",
+      "radius": 0.21,
+      "offset_local": [
+       -0.189,
+       -0.026,
+       -0.088
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Spine2__",
+      "point": "chest",
+      "region": "upper",
+      "radius": 0.225,
+      "offset_local": [
+       0.02,
+       0.126,
+       -0.185
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "kiss",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "kiss",
+     "pelvis_distance": [
+      0.351,
+      0.353,
+      0.354
+     ],
+     "chest_distance": [
+      0.334,
+      0.34,
+      0.348
+     ],
+     "head_distance": [
+      0.315,
+      0.328,
+      0.348
+     ],
+     "core_penetration_max": 0.006,
+     "head_penetration_max": 0.0,
+     "alignment_a": 1.0,
+     "alignment_b": 1.0,
+     "hand_gap_a_torso": [
+      -0.043,
+      -0.037,
+      -0.024
+     ],
+     "hand_gap_b_upper": [
+      0.013,
+      0.018,
+      0.028
+     ]
+    },
+    "contacts": {
+     "a_torso": {
+      "hand": "r",
+      "target": "pelvis",
+      "mean_gap": -0.037,
+      "gap_range": [
+       -0.043,
+       -0.024
+      ]
+     },
+     "b_upper": {
+      "hand": "l",
+      "target": "chest",
+      "mean_gap": 0.018,
+      "gap_range": [
+       0.013,
+       0.036
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "pair_confessing_01",
+   "name": "Vertraulichkeit · Umarmung",
+   "family": "Vertraulichkeiten",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_01",
+     "clip": "ls_confessing_01",
+     "name": "Vertraulichkeit · Er umarmt",
+     "duration": 4.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_confessing_02",
+     "clip": "ls_confessing_02",
+     "name": "Vertraulichkeit · Sie umarmt",
+     "duration": 4.7,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.26,
+     "z": 0.0,
+     "yaw": -0.2352
+    },
+    "b": {
+     "x": -0.26,
+     "z": 0.0,
+     "yaw": 0.1168
+    },
+    "head_contact": "embrace_side",
+    "contact": "embrace",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": -0.2,
+     "b": 0.12
+    },
+    "min_sep": 0.52,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target_actor": "b",
+      "bone": "b__Spine1__",
+      "point": "spine",
+      "region": "upper",
+      "radius": 0.215,
+      "offset_local": [
+       0.046,
+       -0.104,
+       -0.182
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Spine1__",
+      "point": "spine",
+      "region": "upper",
+      "radius": 0.215,
+      "offset_local": [
+       -0.114,
+       0.166,
+       -0.075
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "embrace",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "embrace",
+     "pelvis_distance": [
+      0.52,
+      0.52,
+      0.52
+     ],
+     "chest_distance": [
+      0.39,
+      0.393,
+      0.395
+     ],
+     "head_distance": [
+      0.228,
+      0.234,
+      0.24
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.199,
+     "alignment_b": 0.12,
+     "hand_gap_a_upper": [
+      -0.158,
+      -0.152,
+      -0.148
+     ],
+     "hand_gap_b_upper": [
+      -0.145,
+      -0.142,
+      -0.14
+     ]
+    },
+    "contacts": {
+     "a_upper": {
+      "hand": "l",
+      "target": "spine",
+      "mean_gap": -0.152,
+      "gap_range": [
+       -0.158,
+       -0.148
+      ]
+     },
+     "b_upper": {
+      "hand": "l",
+      "target": "spine",
+      "mean_gap": -0.142,
+      "gap_range": [
+       -0.145,
+       -0.14
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "pair_confessing_02",
+   "name": "Vertraulichkeit · Kuss",
+   "family": "Vertraulichkeiten",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_03",
+     "clip": "ls_confessing_03",
+     "name": "Vertraulichkeit · Er küsst",
+     "duration": 8.733,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_confessing_04",
+     "clip": "ls_confessing_04",
+     "name": "Vertraulichkeit · Sie küsst",
+     "duration": 8.733,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.26,
+     "z": 0.0,
+     "yaw": -0.2066
+    },
+    "b": {
+     "x": -0.26,
+     "z": 0.0,
+     "yaw": 0.1642
+    },
+    "head_contact": "kiss_side",
+    "contact": "kiss",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": -0.05,
+     "b": 0.12
+    },
+    "min_sep": 0.52,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target_actor": "b",
+      "bone": "b__Head__",
+      "point": "head",
+      "region": "head",
+      "radius": 0.165,
+      "offset_local": [
+       0.134,
+       -0.091,
+       0.033
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "kiss",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "kiss",
+     "pelvis_distance": [
+      0.52,
+      0.52,
+      0.52
+     ],
+     "chest_distance": [
+      0.433,
+      0.437,
+      0.472
+     ],
+     "head_distance": [
+      0.326,
+      0.334,
+      0.405
+     ],
+     "core_penetration_max": 0.013,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.05,
+     "alignment_b": 0.12,
+     "hand_gap_a_head": [
+      -0.066,
+      -0.03,
+      -0.02
+     ]
+    },
+    "contacts": {
+     "a_head": {
+      "hand": "l",
+      "target": "head",
+      "mean_gap": -0.03,
+      "gap_range": [
+       -0.066,
+       -0.02
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "pair_confessing_03",
+   "name": "Vertraulichkeit · Hand am Gesicht",
+   "family": "Vertraulichkeiten",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_07",
+     "clip": "ls_confessing_07",
+     "name": "Vertraulichkeit · Er hält die Hand am Gesicht (spricht)",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_confessing_06",
+     "clip": "ls_confessing_06",
+     "name": "Vertraulichkeit · Sie hält die Hand am Gesicht (hört zu)",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.22,
+     "z": 0.0,
+     "yaw": -0.2423
+    },
+    "b": {
+     "x": -0.22,
+     "z": 0.0,
+     "yaw": -0.1072
+    },
+    "contact": "hand_face",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": -0.16,
+     "b": 0.06
+    },
+    "min_sep": 0.44,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target_actor": "b",
+      "bone": "b__Head__",
+      "point": "head",
+      "region": "head",
+      "radius": 0.165,
+      "offset_local": [
+       -0.073,
+       -0.144,
+       -0.033
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "hand_face",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "hand_face",
+     "pelvis_distance": [
+      0.44,
+      0.44,
+      0.44
+     ],
+     "chest_distance": [
+      0.399,
+      0.4,
+      0.401
+     ],
+     "head_distance": [
+      0.333,
+      0.334,
+      0.336
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.159,
+     "alignment_b": 0.06,
+     "hand_gap_a_head": [
+      -0.054,
+      -0.053,
+      -0.053
+     ]
+    },
+    "contacts": {
+     "a_head": {
+      "hand": "l",
+      "target": "head",
+      "mean_gap": -0.053,
+      "gap_range": [
+       -0.054,
+       -0.053
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "pair_confessing_04",
+   "name": "Vertraulichkeit · Hand am Gesicht 2",
+   "family": "Vertraulichkeiten",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_08",
+     "clip": "ls_confessing_08",
+     "name": "Vertraulichkeit · Sie hält die Hand am Gesicht (spricht)",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_confessing_05",
+     "clip": "ls_confessing_05",
+     "name": "Vertraulichkeit · Er hält die Hand am Gesicht (hört zu)",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.21,
+     "z": 0.0,
+     "yaw": -0.0672
+    },
+    "b": {
+     "x": 0.21,
+     "z": 0.0,
+     "yaw": -0.1823
+    },
+    "contact": "hand_face",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.1,
+     "b": -0.1
+    },
+    "min_sep": 0.42,
+    "contact_plan": [
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Head__",
+      "point": "head",
+      "region": "head",
+      "radius": 0.165,
+      "offset_local": [
+       -0.092,
+       -0.137,
+       0.007
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "hand_face",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "hand_face",
+     "pelvis_distance": [
+      0.42,
+      0.42,
+      0.42
+     ],
+     "chest_distance": [
+      0.381,
+      0.382,
+      0.383
+     ],
+     "head_distance": [
+      0.317,
+      0.318,
+      0.32
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.1,
+     "alignment_b": 0.1,
+     "hand_gap_b_head": [
+      -0.048,
+      -0.048,
+      -0.047
+     ]
+    },
+    "contacts": {
+     "b_head": {
+      "hand": "l",
+      "target": "head",
+      "mean_gap": -0.048,
+      "gap_range": [
+       -0.048,
+       -0.047
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "pair_confessing_05",
+   "name": "Vertraulichkeit · Fröhliches Gespräch",
+   "family": "Vertraulichkeiten",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_10",
+     "clip": "ls_confessing_10",
+     "name": "Vertraulichkeit · Er freut sich (spricht)",
+     "duration": 5.367,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_confessing_11",
+     "clip": "ls_confessing_11",
+     "name": "Vertraulichkeit · Sie freut sich (hört zu)",
+     "duration": 5.367,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2636
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.2771
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.853,
+      0.853,
+      0.853
+     ],
+     "head_distance": [
+      0.865,
+      0.866,
+      0.867
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_confessing_06",
+   "name": "Vertraulichkeit · Fröhliches Gespräch 2",
+   "family": "Vertraulichkeiten",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "role_labels",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_09",
+     "clip": "ls_confessing_09",
+     "name": "Vertraulichkeit · Sie freut sich (spricht)",
+     "duration": 5.367,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_confessing_12",
+     "clip": "ls_confessing_12",
+     "name": "Vertraulichkeit · Er freut sich (hört zu)",
+     "duration": 5.367,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2829
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.2964
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.82,
+      0.82,
+      0.82
+     ],
+     "head_distance": [
+      0.756,
+      0.757,
+      0.758
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_trost_01",
+   "name": "Trost · Still",
+   "family": "Trost",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2sit_trost_01",
+     "clip": "a2sit_trost_01",
+     "name": "Trost spenden (still)",
+     "duration": 7.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2sit_trost_02",
+     "clip": "a2sit_trost_02",
+     "name": "Trost annehmen",
+     "duration": 7.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.22,
+     "z": 0.0,
+     "yaw": 0.3324
+    },
+    "b": {
+     "x": -0.22,
+     "z": 0.0,
+     "yaw": 0.6524
+    },
+    "contact": "comfort",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": -0.2,
+     "b": 0.12
+    },
+    "min_sep": 0.44,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__L_UpperArm__",
+      "point": "upper_l",
+      "region": "shoulder",
+      "radius": 0.17,
+      "offset_local": [
+       -0.122,
+       -0.078,
+       0.088
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Spine2__",
+      "point": "chest",
+      "region": "self_chest",
+      "radius": 0.225,
+      "offset_local": [
+       -0.218,
+       -0.03,
+       0.047
+      ],
+      "max_angle_deg": 45
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "comfort",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "comfort",
+     "pelvis_distance": [
+      0.44,
+      0.44,
+      0.44
+     ],
+     "chest_distance": [
+      0.426,
+      0.427,
+      0.428
+     ],
+     "head_distance": [
+      0.406,
+      0.408,
+      0.41
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.199,
+     "alignment_b": 0.12,
+     "hand_gap_a_shoulder": [
+      0.07,
+      0.174,
+      0.33
+     ],
+     "hand_gap_b_self_chest": [
+      0.09,
+      0.156,
+      0.169
+     ]
+    },
+    "contacts": {
+     "a_shoulder": {
+      "hand": "r",
+      "target": "upper_l",
+      "mean_gap": 0.174,
+      "gap_range": [
+       0.07,
+       0.33
+      ]
+     },
+     "b_self_chest": {
+      "hand": "r",
+      "target": "chest",
+      "mean_gap": 0.156,
+      "gap_range": [
+       0.09,
+       0.225
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "pair_trost_02",
+   "name": "Trost · Dialog",
+   "family": "Trost",
+   "scene": "sofa",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2sit_trost_03",
+     "clip": "a2sit_trost_03",
+     "name": "Trost spenden (Dialog)",
+     "duration": 7.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2sit_trost_02",
+     "clip": "a2sit_trost_02",
+     "name": "Trost annehmen",
+     "duration": 7.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.25,
+     "z": 0.0,
+     "yaw": 0.0925
+    },
+    "b": {
+     "x": 0.25,
+     "z": 0.0,
+     "yaw": 0.3324
+    },
+    "contact": "comfort",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.12,
+     "b": -0.2
+    },
+    "min_sep": 0.5,
+    "contact_plan": [
+     {
+      "actor": "b",
+      "hand": "r",
+      "target_actor": "a",
+      "bone": "b__L_UpperArm__",
+      "point": "upper_l",
+      "region": "shoulder",
+      "radius": 0.17,
+      "offset_local": [
+       -0.017,
+       0.02,
+       -0.168
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "a",
+      "bone": "b__Spine2__",
+      "point": "chest",
+      "region": "self_chest",
+      "radius": 0.225,
+      "offset_local": [
+       -0.046,
+       -0.008,
+       0.22
+      ],
+      "max_angle_deg": 45
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "comfort",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "comfort",
+     "pelvis_distance": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "chest_distance": [
+      0.521,
+      0.522,
+      0.523
+     ],
+     "head_distance": [
+      0.582,
+      0.587,
+      0.591
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.12,
+     "alignment_b": 0.199,
+     "hand_gap_b_shoulder": [
+      -0.122,
+      -0.018,
+      0.166
+     ],
+     "hand_gap_a_self_chest": [
+      0.022,
+      0.022,
+      0.022
+     ]
+    },
+    "contacts": {
+     "b_shoulder": {
+      "hand": "r",
+      "target": "upper_l",
+      "mean_gap": -0.018,
+      "gap_range": [
+       -0.122,
+       0.166
+      ]
+     },
+     "a_self_chest": {
+      "hand": "r",
+      "target": "chest",
+      "mean_gap": 0.022,
+      "gap_range": [
+       0.022,
+       0.022
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "pair_bank_01",
+   "name": "Bankgespräch 1",
+   "family": "Bankgespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2sit_bankgespraech_01",
+     "clip": "a2sit_bankgespraech_01",
+     "name": "Bankgespräch 1",
+     "duration": 33.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_bankgespraech_02",
+     "clip": "a2sit_bankgespraech_02",
+     "name": "Bankgespräch 2",
+     "duration": 33.367,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.46,
+     "z": 0.0,
+     "yaw": -0.9079
+    },
+    "b": {
+     "x": 0.46,
+     "z": 0.0,
+     "yaw": -0.2908
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.92
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.921,
+      0.921,
+      0.921
+     ],
+     "chest_distance": [
+      0.992,
+      1.0,
+      1.017
+     ],
+     "head_distance": [
+      1.016,
+      1.04,
+      1.059
+     ],
+     "core_penetration_max": 0.006,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sofa_01",
+   "name": "Sitzgespräch 1",
+   "family": "Sitzgespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2sit_sitzgespraech_01",
+     "clip": "a2sit_sitzgespraech_01",
+     "name": "Sitzgespräch 1",
+     "duration": 6.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sitzgespraech_02",
+     "clip": "a2sit_sitzgespraech_02",
+     "name": "Sitzgespräch 2",
+     "duration": 6.8,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.5625
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": 0.0024
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.853,
+      0.859,
+      0.862
+     ],
+     "head_distance": [
+      0.842,
+      0.85,
+      0.857
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sofa_02",
+   "name": "Sitzgespräch 2",
+   "family": "Sitzgespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2sit_sitzgespraech_03",
+     "clip": "a2sit_sitzgespraech_03",
+     "name": "Sitzgespräch 3",
+     "duration": 6.767,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sitzgespraech_04",
+     "clip": "a2sit_sitzgespraech_04",
+     "name": "Sitzgespräch 4",
+     "duration": 6.767,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.3958
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.1642
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.883,
+      0.885,
+      0.887
+     ],
+     "head_distance": [
+      0.887,
+      0.892,
+      0.898
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sofa_talk_01",
+   "name": "Sofagespräch 1",
+   "family": "Sofagespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2sit_sofagespraech_01",
+     "clip": "a2sit_sofagespraech_01",
+     "name": "Sofagespräch 1",
+     "duration": 8.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofagespraech_02",
+     "clip": "a2sit_sofagespraech_02",
+     "name": "Sofagespräch 2",
+     "duration": 8.533,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.4454
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.6415
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.861
+     ],
+     "chest_distance": [
+      0.852,
+      0.859,
+      0.868
+     ],
+     "head_distance": [
+      0.855,
+      0.869,
+      0.883
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sofa_talk_02",
+   "name": "Sofagespräch 2",
+   "family": "Sofagespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2sit_sofagespraech_03",
+     "clip": "a2sit_sofagespraech_03",
+     "name": "Sofagespräch 3",
+     "duration": 8.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofagespraech_04",
+     "clip": "a2sit_sofagespraech_04",
+     "name": "Sofagespräch 4",
+     "duration": 8.533,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.4455
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.6415
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.861
+     ],
+     "chest_distance": [
+      0.852,
+      0.859,
+      0.868
+     ],
+     "head_distance": [
+      0.855,
+      0.869,
+      0.883
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sitzdialog_01",
+   "name": "Sitzdialog 1",
+   "family": "Sitzdialoge",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2sit_sitzdialog_01",
+     "clip": "a2sit_sitzdialog_01",
+     "name": "Sitzdialog 1",
+     "duration": 20.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sitzdialog_02",
+     "clip": "a2sit_sitzdialog_02",
+     "name": "Sitzdialog 2",
+     "duration": 20.7,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.0681
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.4919
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.838,
+      0.892,
+      0.923
+     ],
+     "head_distance": [
+      0.784,
+      0.879,
+      0.939
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sitzdialog_02",
+   "name": "Sitzdialog 2",
+   "family": "Sitzdialoge",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2sit_sitzdialog_03",
+     "clip": "a2sit_sitzdialog_03",
+     "name": "Sitzdialog 3",
+     "duration": 23.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sitzdialog_04",
+     "clip": "a2sit_sitzdialog_04",
+     "name": "Sitzdialog 4",
+     "duration": 23.367,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.49,
+     "z": 0.0,
+     "yaw": 0.0719
+    },
+    "b": {
+     "x": 0.49,
+     "z": 0.0,
+     "yaw": -0.4881
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.98
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.98,
+      0.98,
+      0.98
+     ],
+     "chest_distance": [
+      0.927,
+      0.995,
+      1.041
+     ],
+     "head_distance": [
+      0.847,
+      0.962,
+      1.04
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sofaplausch_01",
+   "name": "Sofaplausch 1",
+   "family": "Sofaplausch",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2sit_sofaplausch_01",
+     "clip": "a2sit_sofaplausch_01",
+     "name": "Sofaplausch 1",
+     "duration": 7.433,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofaplausch_02",
+     "clip": "a2sit_sofaplausch_02",
+     "name": "Sofaplausch 2",
+     "duration": 6.933,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.49,
+     "z": 0.0,
+     "yaw": 0.2648
+    },
+    "b": {
+     "x": 0.49,
+     "z": 0.0,
+     "yaw": -0.2955
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.98
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.98,
+      0.98,
+      0.98
+     ],
+     "chest_distance": [
+      0.984,
+      1.001,
+      1.011
+     ],
+     "head_distance": [
+      0.994,
+      1.019,
+      1.036
+     ],
+     "core_penetration_max": 0.012,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_sofaplausch_02",
+   "name": "Sofaplausch 2",
+   "family": "Sofaplausch",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2sit_sofaplausch_03",
+     "clip": "a2sit_sofaplausch_03",
+     "name": "Sofaplausch 3",
+     "duration": 6.933,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofaplausch_04",
+     "clip": "a2sit_sofaplausch_04",
+     "name": "Sofaplausch 4",
+     "duration": 7.5,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.49,
+     "z": 0.0,
+     "yaw": 0.2645
+    },
+    "b": {
+     "x": 0.49,
+     "z": 0.0,
+     "yaw": -0.2958
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.98
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.98,
+      0.98,
+      0.98
+     ],
+     "chest_distance": [
+      0.95,
+      0.97,
+      0.989
+     ],
+     "head_distance": [
+      0.946,
+      0.978,
+      1.009
+     ],
+     "core_penetration_max": 0.012,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_bed_talk_01",
+   "name": "Bettgespräch 1",
+   "family": "Bettgespräche",
+   "scene": "bedroom",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Bett"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2lie_bettgespraech_01",
+     "clip": "a2lie_bettgespraech_01",
+     "name": "Bettgespräch 1",
+     "duration": 6.733,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_bettgespraech_02",
+     "clip": "a2lie_bettgespraech_02",
+     "name": "Bettgespräch 2",
+     "duration": 6.733,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.0351,
+     "b": 0.0351
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "bed",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "bed",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "head_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.035,
+     "alignment_b": -0.035
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_bed_talk_02",
+   "name": "Bettgespräch 2",
+   "family": "Bettgespräche",
+   "scene": "bedroom",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "sync": "start",
+   "gaze": false,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Bett"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2lie_bettgespraech_03",
+     "clip": "a2lie_bettgespraech_03",
+     "name": "Bettgespräch 3",
+     "duration": 6.767,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_bettgespraech_04",
+     "clip": "a2lie_bettgespraech_04",
+     "name": "Bettgespräch 4",
+     "duration": 6.767,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.0118,
+     "b": 0.0118
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "bed",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "bed",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "head_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.012,
+     "alignment_b": -0.012
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_standing_01",
+   "name": "Stehgespräch 1",
+   "family": "Stehgespräche",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2_stehgespraech_01",
+     "clip": "a2_stehgespraech_01",
+     "name": "Stehgespräch 1",
+     "duration": 6.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_stehgespraech_02",
+     "clip": "a2_stehgespraech_02",
+     "name": "Stehgespräch 2",
+     "duration": 6.8,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9464
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.0536
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.893,
+      0.897,
+      0.9
+     ],
+     "head_distance": [
+      0.873,
+      0.876,
+      0.882
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_standing_02",
+   "name": "Stehgespräch 2",
+   "family": "Stehgespräche",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2_stehgespraech_03",
+     "clip": "a2_stehgespraech_03",
+     "name": "Stehgespräch 3",
+     "duration": 6.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_stehgespraech_04",
+     "clip": "a2_stehgespraech_04",
+     "name": "Stehgespräch 4",
+     "duration": 6.8,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9744
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.0256
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.892,
+      0.896,
+      0.9
+     ],
+     "head_distance": [
+      0.896,
+      0.903,
+      0.911
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_standing_zwei_01",
+   "name": "Stehgespräch Zwei",
+   "family": "Stehgespräche Zwei",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2_stehgespraech_zwei_01",
+     "clip": "a2_stehgespraech_zwei_01",
+     "name": "Stehgespräch Zwei 1",
+     "duration": 6.833,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_stehgespraech_zwei_02",
+     "clip": "a2_stehgespraech_zwei_02",
+     "name": "Stehgespräch Zwei 2",
+     "duration": 6.833,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 1.0102
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -0.9898
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.894,
+      0.896,
+      0.9
+     ],
+     "head_distance": [
+      0.861,
+      0.866,
+      0.875
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_feeling_01",
+   "name": "Gefühlsgespräch 1",
+   "family": "Gefühlsgespräche",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2_gefuehlsgespraech_01",
+     "clip": "a2_gefuehlsgespraech_01",
+     "name": "Gefühlsgespräch 1",
+     "duration": 6.733,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_gefuehlsgespraech_02",
+     "clip": "a2_gefuehlsgespraech_02",
+     "name": "Gefühlsgespräch 2",
+     "duration": 6.733,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9595
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.04
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.883,
+      0.922,
+      0.96
+     ],
+     "head_distance": [
+      0.862,
+      0.929,
+      0.995
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_expression_01",
+   "name": "Ausdrucksgespräch 1",
+   "family": "Ausdrucksgespräche",
+   "scene": "sofa",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Sofa"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2_ausdrucksgespraech_01",
+     "clip": "a2_ausdrucksgespraech_01",
+     "name": "Ausdrucksgespräch 1",
+     "duration": 13.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_ausdrucksgespraech_02",
+     "clip": "a2_ausdrucksgespraech_02",
+     "name": "Ausdrucksgespräch 2",
+     "duration": 13.467,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.303
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.257
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.832,
+      0.834,
+      0.838
+     ],
+     "head_distance": [
+      0.797,
+      0.799,
+      0.803
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_close_01",
+   "name": "Nahgespräch 1",
+   "family": "Nahgespräche",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2_nahgespraech_01",
+     "clip": "a2_nahgespraech_01",
+     "name": "Nahgespräch 1",
+     "duration": 18.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_nahgespraech_02",
+     "clip": "a2_nahgespraech_02",
+     "name": "Nahgespräch 2",
+     "duration": 18.467,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 1.0293
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.1954
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.905,
+      0.905,
+      0.906
+     ],
+     "chest_distance": [
+      0.798,
+      0.86,
+      0.904
+     ],
+     "head_distance": [
+      0.636,
+      0.77,
+      0.863
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_couple_talk_01",
+   "name": "Paargespräch 1",
+   "family": "Paargespräche",
+   "scene": "living",
+   "kind": "couple",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2_paargespraech_01",
+     "clip": "a2_paargespraech_01",
+     "name": "Paargespräch 1",
+     "duration": 23.433,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_paargespraech_02",
+     "clip": "a2_paargespraech_02",
+     "name": "Paargespräch 2",
+     "duration": 23.433,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.42,
+     "z": 0.0,
+     "yaw": 0.783
+    },
+    "b": {
+     "x": 0.42,
+     "z": 0.0,
+     "yaw": -0.7917
+    },
+    "contact": "close",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.9,
+     "b": -0.9
+    },
+    "min_sep": 0.84
+   },
+   "spatial": {
+    "intent": "close_dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "close_dialog",
+     "pelvis_distance": [
+      0.842,
+      0.842,
+      0.842
+     ],
+     "chest_distance": [
+      0.803,
+      0.826,
+      0.841
+     ],
+     "head_distance": [
+      0.732,
+      0.779,
+      0.814
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.783,
+     "alignment_b": 0.783
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_dialog_two_01",
+   "name": "Dialog für zwei 1",
+   "family": "Dialoge für zwei",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2_dialog_zwei_01",
+     "clip": "a2_dialog_zwei_01",
+     "name": "Dialog für zwei 1",
+     "duration": 16.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_dialog_zwei_02",
+     "clip": "a2_dialog_zwei_02",
+     "name": "Dialog für zwei 2",
+     "duration": 16.467,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9597
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": 2.1437
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.902,
+      0.902,
+      0.902
+     ],
+     "chest_distance": [
+      0.9,
+      0.906,
+      0.912
+     ],
+     "head_distance": [
+      0.874,
+      0.889,
+      0.903
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_dialog_two_02",
+   "name": "Dialog für zwei 2",
+   "family": "Dialoge für zwei",
+   "scene": "living",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Wohnbereich (freie Fläche)"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2_dialog_zwei_03",
+     "clip": "a2_dialog_zwei_03",
+     "name": "Dialog für zwei 3",
+     "duration": 16.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_dialog_zwei_04",
+     "clip": "a2_dialog_zwei_04",
+     "name": "Dialog für zwei 4",
+     "duration": 16.467,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9597
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": 2.1437
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.902,
+      0.902,
+      0.902
+     ],
+     "chest_distance": [
+      0.899,
+      0.906,
+      0.912
+     ],
+     "head_distance": [
+      0.874,
+      0.889,
+      0.903
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_greeting_01",
+   "name": "Begrüßung 1",
+   "family": "Begrüßungen",
+   "scene": "studio",
+   "kind": "couple",
+   "placement": "face_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Freie Studiofläche"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2_begruessung_01",
+     "clip": "a2_begruessung_01",
+     "name": "Begrüßung 1",
+     "duration": 5.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_begruessung_02",
+     "clip": "a2_begruessung_02",
+     "name": "Begrüßung 2 · freundlich",
+     "duration": 8.7,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9979
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -0.8755
+    },
+    "contact": "greeting",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.05,
+     "b": -1.05
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "greeting",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "greeting",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.879,
+      0.902,
+      0.918
+     ],
+     "head_distance": [
+      0.861,
+      0.895,
+      0.919
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.867,
+     "alignment_b": 0.867
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_greeting_02",
+   "name": "Begrüßung 2",
+   "family": "Begrüßungen",
+   "scene": "studio",
+   "kind": "couple",
+   "placement": "face_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Freie Studiofläche"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2_begruessung_03",
+     "clip": "a2_begruessung_03",
+     "name": "Begrüßung 3 · kurz",
+     "duration": 5.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_begruessung_04",
+     "clip": "a2_begruessung_04",
+     "name": "Begrüßung 4 · herzlich",
+     "duration": 6.7,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 1.0769
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -0.7573
+    },
+    "contact": "greeting",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.05,
+     "b": -1.05
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "greeting",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "greeting",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.928,
+      0.936,
+      0.949
+     ],
+     "head_distance": [
+      0.928,
+      0.937,
+      0.954
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.867,
+     "alignment_b": 0.867
+    },
+    "contacts": {}
+   }
+  },
+  {
+   "id": "pair_greeting_03",
+   "name": "Begrüßung 3",
+   "family": "Begrüßungen",
+   "scene": "studio",
+   "kind": "couple",
+   "placement": "face_pair",
+   "sync": "start",
+   "gaze": true,
+   "outfits": "all",
+   "outfits_detail": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "private": false,
+   "participants": 2,
+   "positive": true,
+   "evidence": "same_pose_pack",
+   "furniture": [
+    "Freie Studiofläche"
+   ],
+   "roles": {
+    "a": {
+     "activity": "a2_begruessung_05",
+     "clip": "a2_begruessung_05",
+     "name": "Begrüßung 5 · lässig",
+     "duration": 5.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_begruessung_06",
+     "clip": "a2_begruessung_06",
+     "name": "Begrüßung 6 · winkend",
+     "duration": 5.033,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 1.0766
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.0839
+    },
+    "contact": "greeting",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.05,
+     "b": -1.05
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "greeting",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "greeting",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.929,
+      0.933,
+      0.938
+     ],
+     "head_distance": [
+      0.924,
+      0.93,
+      0.936
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.867,
+     "alignment_b": 0.867
+    },
+    "contacts": {}
+   }
+  }
+ ],
+ "activity_index": {
+  "a2_ausdrucksgespraech_01": [
+   "pair_expression_01"
+  ],
+  "a2_ausdrucksgespraech_02": [
+   "pair_expression_01"
+  ],
+  "a2_begruessung_01": [
+   "pair_greeting_01"
+  ],
+  "a2_begruessung_02": [
+   "pair_greeting_01"
+  ],
+  "a2_begruessung_03": [
+   "pair_greeting_02"
+  ],
+  "a2_begruessung_04": [
+   "pair_greeting_02"
+  ],
+  "a2_begruessung_05": [
+   "pair_greeting_03"
+  ],
+  "a2_begruessung_06": [
+   "pair_greeting_03"
+  ],
+  "a2_dialog_zwei_01": [
+   "pair_dialog_two_01"
+  ],
+  "a2_dialog_zwei_02": [
+   "pair_dialog_two_01"
+  ],
+  "a2_dialog_zwei_03": [
+   "pair_dialog_two_02"
+  ],
+  "a2_dialog_zwei_04": [
+   "pair_dialog_two_02"
+  ],
+  "a2_gefuehlsgespraech_01": [
+   "pair_feeling_01"
+  ],
+  "a2_gefuehlsgespraech_02": [
+   "pair_feeling_01"
+  ],
+  "a2_nahgespraech_01": [
+   "pair_close_01"
+  ],
+  "a2_nahgespraech_02": [
+   "pair_close_01"
+  ],
+  "a2_paargespraech_01": [
+   "pair_couple_talk_01"
+  ],
+  "a2_paargespraech_02": [
+   "pair_couple_talk_01"
+  ],
+  "a2_stehgespraech_01": [
+   "pair_standing_01"
+  ],
+  "a2_stehgespraech_02": [
+   "pair_standing_01"
+  ],
+  "a2_stehgespraech_03": [
+   "pair_standing_02"
+  ],
+  "a2_stehgespraech_04": [
+   "pair_standing_02"
+  ],
+  "a2_stehgespraech_zwei_01": [
+   "pair_standing_zwei_01"
+  ],
+  "a2_stehgespraech_zwei_02": [
+   "pair_standing_zwei_01"
+  ],
+  "a2lie_bettgespraech_01": [
+   "pair_bed_talk_01"
+  ],
+  "a2lie_bettgespraech_02": [
+   "pair_bed_talk_01"
+  ],
+  "a2lie_bettgespraech_03": [
+   "pair_bed_talk_02"
+  ],
+  "a2lie_bettgespraech_04": [
+   "pair_bed_talk_02"
+  ],
+  "a2sit_bankgespraech_01": [
+   "pair_bank_01"
+  ],
+  "a2sit_bankgespraech_02": [
+   "pair_bank_01"
+  ],
+  "a2sit_sitzdialog_01": [
+   "pair_sitzdialog_01"
+  ],
+  "a2sit_sitzdialog_02": [
+   "pair_sitzdialog_01"
+  ],
+  "a2sit_sitzdialog_03": [
+   "pair_sitzdialog_02"
+  ],
+  "a2sit_sitzdialog_04": [
+   "pair_sitzdialog_02"
+  ],
+  "a2sit_sitzgespraech_01": [
+   "pair_sofa_01"
+  ],
+  "a2sit_sitzgespraech_02": [
+   "pair_sofa_01"
+  ],
+  "a2sit_sitzgespraech_03": [
+   "pair_sofa_02"
+  ],
+  "a2sit_sitzgespraech_04": [
+   "pair_sofa_02"
+  ],
+  "a2sit_sofagespraech_01": [
+   "pair_sofa_talk_01"
+  ],
+  "a2sit_sofagespraech_02": [
+   "pair_sofa_talk_01"
+  ],
+  "a2sit_sofagespraech_03": [
+   "pair_sofa_talk_02"
+  ],
+  "a2sit_sofagespraech_04": [
+   "pair_sofa_talk_02"
+  ],
+  "a2sit_sofaplausch_01": [
+   "pair_sofaplausch_01"
+  ],
+  "a2sit_sofaplausch_02": [
+   "pair_sofaplausch_01"
+  ],
+  "a2sit_sofaplausch_03": [
+   "pair_sofaplausch_02"
+  ],
+  "a2sit_sofaplausch_04": [
+   "pair_sofaplausch_02"
+  ],
+  "a2sit_trost_01": [
+   "pair_trost_01"
+  ],
+  "a2sit_trost_02": [
+   "pair_trost_01",
+   "pair_trost_02"
+  ],
+  "a2sit_trost_03": [
+   "pair_trost_02"
+  ],
+  "ls_confessing_01": [
+   "pair_confessing_01"
+  ],
+  "ls_confessing_02": [
+   "pair_confessing_01"
+  ],
+  "ls_confessing_03": [
+   "pair_confessing_02"
+  ],
+  "ls_confessing_04": [
+   "pair_confessing_02"
+  ],
+  "ls_confessing_05": [
+   "pair_confessing_04"
+  ],
+  "ls_confessing_06": [
+   "pair_confessing_03"
+  ],
+  "ls_confessing_07": [
+   "pair_confessing_03"
+  ],
+  "ls_confessing_08": [
+   "pair_confessing_04"
+  ],
+  "ls_confessing_09": [
+   "pair_confessing_06"
+  ],
+  "ls_confessing_10": [
+   "pair_confessing_05"
+  ],
+  "ls_confessing_11": [
+   "pair_confessing_05"
+  ],
+  "ls_confessing_12": [
+   "pair_confessing_06"
+  ],
+  "ls_conversation_sit_01": [
+   "pair_conversation_sit_01",
+   "pair_conversation_sit_03"
+  ],
+  "ls_conversation_sit_02": [
+   "pair_conversation_sit_05"
+  ],
+  "ls_conversation_sit_04": [
+   "pair_conversation_sit_01",
+   "pair_conversation_sit_02"
+  ],
+  "ls_conversation_sit_05": [
+   "pair_conversation_sit_02",
+   "pair_conversation_sit_04"
+  ],
+  "ls_conversation_sit_06": [
+   "pair_conversation_sit_05"
+  ],
+  "ls_conversation_sit_07": [
+   "pair_conversation_sit_03",
+   "pair_conversation_sit_04"
+  ],
+  "ls_conversation_sit_08": [
+   "pair_conversation_sit_06"
+  ],
+  "ls_conversation_sit_09": [
+   "pair_conversation_sit_06"
+  ],
+  "ls_conversation_sit_10": [
+   "pair_conversation_sit_07"
+  ],
+  "ls_conversation_sit_11": [
+   "pair_conversation_sit_07"
+  ],
+  "ls_conversation_sit_12": [
+   "pair_conversation_sit_08"
+  ],
+  "ls_conversation_sit_13": [
+   "pair_conversation_sit_08"
+  ],
+  "ls_conversation_sit_14": [
+   "pair_conversation_sit_09"
+  ],
+  "ls_conversation_sit_15": [
+   "pair_conversation_sit_09"
+  ],
+  "ls_emotions_01": [
+   "pair_emotions_no_no"
+  ],
+  "ls_emotions_04": [
+   "pair_emotions_no_no"
+  ],
+  "ls_forehead_kiss_01": [
+   "pair_forehead_kiss_01"
+  ],
+  "ls_forehead_kiss_02": [
+   "pair_forehead_kiss_02"
+  ],
+  "ls_forehead_kiss_03": [
+   "pair_forehead_kiss_02"
+  ],
+  "ls_forehead_kiss_04": [
+   "pair_forehead_kiss_01"
+  ],
+  "ls_forehead_kiss_05": [
+   "pair_forehead_kiss_03"
+  ],
+  "ls_forehead_kiss_06": [
+   "pair_forehead_kiss_03"
+  ],
+  "ls_forehead_kiss_07": [
+   "pair_forehead_kiss_04"
+  ],
+  "ls_forehead_kiss_08": [
+   "pair_forehead_kiss_04"
+  ],
+  "ls_look_up_01": [
+   "pair_look_up_01"
+  ],
+  "ls_look_up_02": [
+   "pair_look_up_01"
+  ],
+  "ls_sit_chair_01": [
+   "pair_sit_chair_01"
+  ],
+  "ls_sit_chair_02": [
+   "pair_sit_chair_05"
+  ],
+  "ls_sit_chair_03": [
+   "pair_sit_chair_02"
+  ],
+  "ls_sit_chair_04": [
+   "pair_sit_chair_03"
+  ],
+  "ls_sit_chair_05": [
+   "pair_sit_chair_02"
+  ],
+  "ls_sit_chair_06": [
+   "pair_sit_chair_04"
+  ],
+  "ls_sit_chair_07": [
+   "pair_sit_chair_03"
+  ],
+  "ls_sit_chair_08": [
+   "pair_sit_chair_05"
+  ],
+  "ls_sit_chair_09": [
+   "pair_sit_chair_04"
+  ],
+  "ls_sit_chair_10": [
+   "pair_sit_chair_01"
+  ],
+  "ls_sit_floor_01": [
+   "pair_sit_floor_01"
+  ],
+  "ls_sit_floor_02": [
+   "pair_sit_floor_01"
+  ],
+  "ls_sit_floor_03": [
+   "pair_sit_floor_02"
+  ],
+  "ls_sit_floor_04": [
+   "pair_sit_floor_02"
+  ],
+  "ls_sit_floor_05": [
+   "pair_sit_floor_03"
+  ],
+  "ls_sit_floor_06": [
+   "pair_sit_floor_03"
+  ],
+  "ls_sit_floor_07": [
+   "pair_sit_floor_04"
+  ],
+  "ls_sit_floor_08": [
+   "pair_sit_floor_04"
+  ],
+  "ls_talk2_01": [
+   "pair_talk2_05"
+  ],
+  "ls_talk2_02": [
+   "pair_talk2_01"
+  ],
+  "ls_talk2_03": [
+   "pair_talk2_02"
+  ],
+  "ls_talk2_04": [
+   "pair_talk2_01"
+  ],
+  "ls_talk2_05": [
+   "pair_talk2_03"
+  ],
+  "ls_talk2_06": [
+   "pair_talk2_02"
+  ],
+  "ls_talk2_07": [
+   "pair_talk2_04"
+  ],
+  "ls_talk2_08": [
+   "pair_talk2_03"
+  ],
+  "ls_talk2_09": [
+   "pair_talk2_05"
+  ],
+  "ls_talk2_10": [
+   "pair_talk2_04"
+  ]
+ },
+ "families": [
+  "Aufblicken",
+  "Ausdrucksgespräche",
+  "Bankgespräche",
+  "Begrüßungen",
+  "Bettgespräche",
+  "Bodensitz-Gespräche",
+  "Dialoge für zwei",
+  "Emotionen",
+  "Gefühlsgespräche",
+  "Nahgespräche",
+  "Paargespräche",
+  "Sitzdialoge",
+  "Sitzgespräche",
+  "Sitzgespräche [LS]",
+  "Sofagespräche",
+  "Sofaplausch",
+  "Stehgespräche",
+  "Stehgespräche Zwei",
+  "Stehgespräche [LS]",
+  "Stirnkuss",
+  "Stuhlsitz-Gespräche",
+  "Trost",
+  "Vertraulichkeiten"
+ ],
+ "kinds": [
+  "bed",
+  "couple",
+  "dialog"
+ ],
+ "placements": [
+  "bed_pair",
+  "face_pair",
+  "floor_pair",
+  "sofa_pair",
+  "standing_pair"
+ ],
+ "outfits_compatibility": "all",
+ "outfits_detail": [
+  "alltag",
+  "sport",
+  "nude",
+  "basis"
+ ],
+ "private_pairs": 0,
+ "spatial_correction": {
+  "version": "v68",
+  "method": "per-pair skeleton/contact/scale analysis; family intents; runtime two-bone IK contact plan",
+  "intents": {
+   "dialog": 44,
+   "embrace": 3,
+   "kiss": 3,
+   "hand_face": 2,
+   "comfort": 2,
+   "bed": 2,
+   "close_dialog": 1,
+   "greeting": 3
+  },
+  "with_contact_plan": 10,
+  "pair_count": 60
+ }
+}

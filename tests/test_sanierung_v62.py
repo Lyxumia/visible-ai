@@ -22,17 +22,20 @@ class CuratedOfferingTests(unittest.TestCase):
 
     def test_archive_keeps_full_catalogue_and_active_set_is_reviewed_subset(self):
         self.assertEqual(len(self.archive["activities"]), 603)
-        self.assertEqual(len(self.active["activities"]), 603)
+        self.assertEqual(len(self.active["activities"]), 669)
         public = [a for a in self.active["activities"] if not a["private"]]
         private = [a for a in self.active["activities"] if a["private"]]
-        self.assertEqual(len(public), 481)
+        self.assertEqual(len(public), 547)
         self.assertEqual(len(private), 122)
-        self.assertEqual(self.manifest["active_public"], 481)
+        self.assertEqual(self.manifest["active_public"], 547)
         self.assertEqual(self.manifest["active_private"], 122)
         self.assertEqual(self.manifest["archived_public"], 0)
         archived_ids = set(self.manifest["archived_public_ids"])
         self.assertEqual(len(archived_ids), 0)
-        self.assertTrue({a["id"] for a in self.active["activities"]} == {a["id"] for a in self.archive["activities"]})
+        # v69 archive baseline is fully preserved; v70 adds 66 public activities on top.
+        self.assertTrue({a["id"] for a in self.archive["activities"]} <= {a["id"] for a in self.active["activities"]})
+        new_public = {a["id"] for a in self.active["activities"] if not a["private"]} - {a["id"] for a in self.archive["activities"] if not a["private"]}
+        self.assertEqual(len(new_public), 66)
         # v68 restores every supported public archive clip (including previously
         # archived ones); unclear clips stay available in the unassigned section.
         for restored in ("fitness_dumbbell", "ballet_pose_04", "stormi_idle_01",
@@ -62,7 +65,8 @@ class CuratedOfferingTests(unittest.TestCase):
                 self.assertEqual(item.get("scene"), "bathroom")
             # Bedroom is reserved for lying/sleeping clips; no standing/dance there.
             if item.get("scene") == "bedroom":
-                self.assertTrue(item["id"].startswith(("a2lie_", "ls_waking_up_")) or item["id"] == "reclined", item["id"])
+                self.assertTrue(item["id"].startswith(("a2lie_", "ls_waking_up_", "k70_laptop_bed_", "k70_bed_eat_"))
+                                or item["id"] == "reclined", item["id"])
         # Active command phrases resolve unambiguously.
         owners = {}
         for item in self.active["activities"]:
@@ -83,12 +87,15 @@ class CuratedOfferingTests(unittest.TestCase):
             self.assertIn(aid, public_ids)
             self.assertEqual(self.by_id[aid]["category"], "tanz")
         pairs = json.loads((ROOT / "web/static/avatar3d/pair_animations.json").read_text(encoding="utf-8"))
-        self.assertEqual(pairs["count"], 60)
-        self.assertEqual(pairs["version"], "v69")
+        self.assertEqual(pairs["count"], 65)
+        self.assertEqual(pairs["version"], "v70")
         pair_roles = set()
         for pair in pairs["pairs"]:
             self.assertFalse(pair["private"], pair["id"])
-            self.assertEqual(pair["outfits"], "all")
+            if pair.get("scene") == "sauna":
+                self.assertEqual(pair["outfits"], ["basis"])
+            else:
+                self.assertEqual(pair["outfits"], "all")
             self.assertEqual(pair["participants"], 2)
             for role in ("a", "b"):
                 aid = pair["roles"][role]["activity"]
@@ -152,7 +159,7 @@ class UiAndLiveStabilityTests(unittest.TestCase):
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
         self.assertNotIn("client.navigate", sw)
         self.assertIn("sw-activated", sw)
-        self.assertIn("VERSION = 'mateo-v69'", sw)
+        self.assertIn("VERSION = 'mateo-v70'", sw)
 
 
 if __name__ == "__main__":

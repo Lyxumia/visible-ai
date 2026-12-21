@@ -83,9 +83,11 @@
     }
     var avatar = String(spec.avatar || '');
     if (!/^[a-z_]+$/.test(avatar)) { this._hideCompanion(); return; }
+    var baseArea = this.sceneName === 'bathroom' || this.sceneName === 'sauna' || !!this.showerOn;
     var outfit = spec.outfit || 'alltag';
     if (outfit === 'privat') outfit = 'nude';
-    if ((outfit === 'nude' || outfit === 'basis') && !this.privateOn && !(outfit === 'basis' && spec.bathroom)) {
+    if (baseArea) outfit = 'basis';
+    if ((outfit === 'nude' || outfit === 'basis') && !this.privateOn && !(outfit === 'basis' && (spec.bathroom || baseArea))) {
       outfit = spec.fallbackOutfit || 'alltag';
     }
     if (!/^(alltag|sport|nude|basis)$/.test(outfit)) outfit = 'alltag';
@@ -136,7 +138,7 @@
     this.compLoading = true;
     this._compWant = avatar + '|' + outfit;
     var file = (outfit === 'nude' || outfit === 'privat') ? 'nude' : outfit;
-    var ctx = (outfit === 'basis' && this.basisContext) ? 'bathroom' : '';
+    var ctx = this.sceneName === 'sauna' ? 'sauna' : ((outfit === 'basis' && this.basisContext) ? 'bathroom' : '');
     var ver = '';
     if (typeof document !== 'undefined' && document.querySelector) {
       var meta = document.querySelector('meta[name="mateo-build"]');
@@ -150,7 +152,8 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.arrayBuffer();
     }).then(function (buf) {
-      if ((outfit === 'nude' || outfit === 'basis') && !self.privateOn && !(outfit === 'basis' && self.basisContext)) return null;
+      var basisOk = self.basisContext || self.sceneName === 'sauna';
+      if ((outfit === 'nude' || outfit === 'basis') && !self.privateOn && !(outfit === 'basis' && basisOk)) return null;
       self._cacheBuffer(url, buf);
       return buf;
     });
@@ -516,7 +519,9 @@
   A.prototype._duoOffsets = function (placement, scene, poseA, poseB, gaze, tuning) {
     var xA, zA = 0, xB, zB = 0, yawA, yawB;
     var lieA = poseA === 'sofa_lie', lieB = poseB === 'sofa_lie';
-    if (placement === 'sofa_pair') {
+    if (scene === 'kitchen' || scene === 'study' || scene === 'sauna') {
+      xA = 0; xB = 0; zA = 0; zB = 0; yawA = 0; yawB = 0;
+    } else if (placement === 'sofa_pair') {
       xA = -0.55; xB = 0.55; yawA = 0.24; yawB = -0.24;
     } else if (placement === 'floor_pair') {
       xA = -0.58; xB = 0.58; yawA = 0.30; yawB = -0.30;
@@ -743,6 +748,27 @@
     var focusZ = 0, camPose = pose, camZoom = 1;
     var startPen = null, finalPen = null, guard = 0, foldUsed = false, debugDy = 0, debugDz = 0;
 
+    var sceneAnchor = (!this.virtualCylinder && (this.sceneName === 'kitchen' || this.sceneName === 'study' || this.sceneName === 'sauna') && this._sceneAnchorFor)
+      ? this._sceneAnchorFor(clip, 'companion') : null;
+    this._sceneAnchorCurrentComp = sceneAnchor;
+    if (sceneAnchor) {
+      var sFloor = sceneAnchor.floorY != null ? Number(sceneAnchor.floorY) : floor;
+      comp.root.rotation.set(0, Number(sceneAnchor.yaw) || 0, 0, 'YXZ');
+      comp.root.position.set(0, 0, 0); upd();
+      var sb = boundsOf(idx);
+      comp.root.position.y = sFloor - sb.minY; upd();
+      var spv = bonePos('b__Pelvis__') || new T.Vector3();
+      comp.root.position.x = (Number(sceneAnchor.x) || 0) - spv.x;
+      comp.root.position.z = (Number(sceneAnchor.z) || 0) - spv.z;
+      upd();
+      focusZ = Number(sceneAnchor.focusZ != null ? sceneAnchor.focusZ : sceneAnchor.z) || 0;
+      comp._poseType = '';
+      comp._focusZ = focusZ;
+      comp._lastBounds = boundsOf(idx);
+      comp._groundKey = 'anchor|' + clip + '|' + this.sceneName; comp._groundPrevValid = true; comp._groundBlend = null;
+      this._restoreCompanionLegFold(comp, true);
+      return;
+    }
     if (pose === 'seat' || pose === 'folded') {
       var sink = 0.012;
       var by = minYOf(butt); if (by == null) by = minYOf(idx);
@@ -1353,7 +1379,7 @@
     if (this.root) {
       this.root.position.x += this._duoA.x;
       this.root.position.z += this._duoA.z;
-      if (!poseA) this.root.rotation.y = this._duoA.yaw;
+      if (!poseA && !this._sceneAnchorCurrent) this.root.rotation.y = this._duoA.yaw;
       else this.root.rotation.y += this._duoA.yaw;
       this.root.updateMatrixWorld(true);
       if (this.bodyMesh && this.bodyMesh.skeleton && this.bodyMesh.skeleton.update) this.bodyMesh.skeleton.update();
@@ -1401,9 +1427,13 @@
     var target = this._duoCamTarget || (this._duoCamTarget = new T.Vector3());
     var tY = lying ? (bed ? Math.min(0.74, Math.max(0.52, cy)) : Math.min(0.64, Math.max(0.46, cy)))
       : clamp(cy, 0.62, 1.05);
-    target.set(cx * 0.35, tY, lying ? cz : cz + 0.04);
-    var angle = lying ? (bed ? 0.87 : 0.43) : 0.24;
-    var yaw = lying && bed ? 0.28 : (this.sceneName === 'living' ? -0.11 : 0.07);
+    var anchoredPair = (this.sceneName === 'kitchen' || this.sceneName === 'study' || this.sceneName === 'sauna');
+    if (anchoredPair) target.set(cx, tY, cz + 0.04);
+    else target.set(cx * 0.35, tY, lying ? cz : cz + 0.04);
+    var angle = lying ? (bed ? 0.87 : 0.43) : (anchoredPair ? 0.20 : 0.24);
+    var yaw = lying && bed ? 0.28 : (this.sceneName === 'living' ? -0.11 : (anchoredPair ? 0.0 : 0.07));
+    if (this._sceneAnchorCurrent && this._sceneAnchorCurrent.camYaw) yaw = Number(this._sceneAnchorCurrent.camYaw);
+    else if (this._sceneAnchorCurrentComp && this._sceneAnchorCurrentComp.camYaw) yaw = Number(this._sceneAnchorCurrentComp.camYaw);
     var aspect = cam.aspect || 0.75;
     var dist = Math.max(lying ? 3.5 : 3.6, height * 2.32, (width + 0.34) * 2 / aspect * 1.03);
     if (this.view === 'portrait') dist = Math.max(dist, 3.9);

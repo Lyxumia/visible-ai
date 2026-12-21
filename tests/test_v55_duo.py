@@ -22,9 +22,9 @@ class PairCatalogTests(unittest.TestCase):
 
     def test_catalog_is_large_complete_and_valid(self):
         pairs = self.cat["pairs"]
-        self.assertEqual(self.cat["version"], "v69")
+        self.assertEqual(self.cat["version"], "v70")
         self.assertEqual(self.cat["count"], len(pairs))
-        self.assertEqual(len(pairs), 60)
+        self.assertEqual(len(pairs), 65)
         ids = set()
         scenes = jannik.allowed_scene_set()
         kinds = set()
@@ -42,12 +42,17 @@ class PairCatalogTests(unittest.TestCase):
                 self.assertTrue(r["clip"])
                 self.assertGreater(float(r["duration"]), 0)
             self.assertFalse(p.get("private"), p["id"])
-            self.assertEqual(p["outfits"], "all")
-            self.assertIn("nude", p["outfits_detail"])
-            self.assertIn("basis", p["outfits_detail"])
+            if p.get("scene") == "sauna":
+                self.assertEqual(p["outfits"], ["basis"])
+                self.assertEqual(p["outfits_detail"], ["basis"])
+            else:
+                self.assertEqual(p["outfits"], "all")
+                self.assertIn("nude", p["outfits_detail"])
+                self.assertIn("basis", p["outfits_detail"])
         self.assertEqual(self.cat["private_pairs"], 0)
         self.assertEqual(kinds, {"dialog", "couple", "bed"})
-        for placement in ("sofa_pair", "bed_pair", "floor_pair", "standing_pair", "face_pair"):
+        for placement in ("sofa_pair", "bed_pair", "floor_pair", "standing_pair", "face_pair",
+                          "kitchen_sink_pair", "nook_pair", "study_pair", "sauna_bench_pair"):
             self.assertIn(placement, self.cat["placements"])
         self.assertEqual(self.cat["activity_index"], {k: v for k, v in self.cat["activity_index"].items() if v})
 
@@ -92,7 +97,8 @@ class DualLivingTests(unittest.TestCase):
             self.assertEqual(comp["scene"], act["scene"], (a, b))
             self.assertIn(comp["placement"], {"sofa_pair", "floor_pair", "bed_pair", "dance_pair",
                                               "face_pair", "studio_pair", "fitness_pair", "parallel",
-                                              "standing_pair"})
+                                              "standing_pair", "kitchen_sink_pair", "nook_pair",
+                                              "study_pair", "sauna_bench_pair"})
             self.assertNotEqual(act["outfit"], "nude")
             self.assertNotEqual(comp["outfit"], "nude")
             checked += 1
@@ -172,7 +178,10 @@ class DualLivingTests(unittest.TestCase):
         self.assertEqual(priv, [])
         acts = {a["id"]: a for a in jannik.effective_activities()}
         for p in pairs:
-            self.assertEqual(p["outfits"], "all")
+            if p.get("scene") == "sauna":
+                self.assertEqual(p["outfits"], ["basis"])
+            else:
+                self.assertEqual(p["outfits"], "all")
             self.assertTrue(all(not acts[p["roles"][r]["activity"]].get("private") for r in ("a", "b")))
         # Even with private=True the autonomous Living tick only emits public activities/outfits.
         ts = datetime(2026, 12, 20, 15, 0).timestamp()

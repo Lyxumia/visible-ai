@@ -360,7 +360,7 @@ class SettingsTests(unittest.TestCase):
         self.assertIn("duo_chat", pub)
         self.assertEqual(pub["duo_chat_frequency"], "frequent")
         self.assertEqual(pub["pair_count"], living.pair_catalog()["count"])
-        self.assertEqual(pub["pair_version"], "v69")
+        self.assertEqual(pub["pair_version"], "v70")
 
     def test_config_load_validates_duo_frequency_and_bool(self):
         with tempfile.TemporaryDirectory() as td, mock.patch.object(config, "CONFIG_PATH", Path(td) / "config.json"), \
@@ -627,9 +627,9 @@ class ConversationEngineTests(unittest.TestCase):
 class PairTuningTests(unittest.TestCase):
     def test_all_pairs_have_consistent_tuning_metadata(self):
         cat = json.loads((ROOT / "web/static/avatar3d/pair_animations.json").read_text(encoding="utf-8"))
-        self.assertEqual(cat["version"], "v69")
+        self.assertEqual(cat["version"], "v70")
         self.assertEqual(cat["count"], len(cat["pairs"]))
-        self.assertEqual(cat["count"], 60)
+        self.assertEqual(cat["count"], 65)
         for p in cat["pairs"]:
             t = p.get("tuning")
             self.assertIsInstance(t, dict, p["id"])
@@ -641,8 +641,13 @@ class PairTuningTests(unittest.TestCase):
                 self.assertLessEqual(abs(r["x"]), 1.15, p["id"])
                 self.assertLessEqual(abs(r["z"]), 0.35, p["id"])
                 self.assertLessEqual(abs(r["yaw"]), 3.1416, p["id"])
-            self.assertNotEqual(t["a"]["x"], t["b"]["x"], p["id"])
-            self.assertAlmostEqual(abs(t["a"]["x"] - t["b"]["x"]), t.get("min_sep", 0), delta=0.03, msg=p["id"])
+            if not t.get("scene_anchors"):
+                self.assertNotEqual(t["a"]["x"], t["b"]["x"], p["id"])
+                self.assertAlmostEqual(abs(t["a"]["x"] - t["b"]["x"]), t.get("min_sep", 0), delta=0.03, msg=p["id"])
+            else:
+                # v70 kitchen/study/sauna pairs use per-scene station anchors instead of world offsets.
+                self.assertEqual(t["a"], {"x": 0.0, "z": 0.0, "yaw": 0.0}, p["id"])
+                self.assertEqual(t["b"], {"x": 0.0, "z": 0.0, "yaw": 0.0}, p["id"])
             self.assertGreaterEqual(t.get("min_sep", 0), 0.35, p["id"])
             self.assertIn(t.get("contact"), {"none", "close", "embrace", "greeting", "kiss", "bed", "hand_face", "comfort"}, p["id"])
             self.assertIn("timing", t)
@@ -688,21 +693,21 @@ class PairTuningTests(unittest.TestCase):
 
 class ClientAndOrchestratorContractTests(unittest.TestCase):
     def test_build_and_versions_bumped(self):
-        self.assertEqual(config.WEB_BUILD, "mateo-v69")
+        self.assertEqual(config.WEB_BUILD, "mateo-v70")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v69';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v70';", app)
         for p in ("web/index.html", "web/static/index.html"):
             html = (ROOT / p).read_text(encoding="utf-8")
-            self.assertIn('content="mateo-v69"', html)
+            self.assertIn('content="mateo-v70"', html)
         self.assertEqual((ROOT / "web/index.html").read_text(encoding="utf-8"),
                          (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v69';", sw)
-        self.assertIn("/static/app.js?v=70", sw)
-        self.assertIn("/static/avatar3d_companion.js?v=13", sw)
-        self.assertIn("/static/avatar3d.js?v=36", sw)
-        self.assertIn("/static/styles.css?v=47", sw)
+        self.assertIn("var VERSION = 'mateo-v70';", sw)
+        self.assertIn("/static/app.js?v=72", sw)
+        self.assertIn("/static/avatar3d_companion.js?v=15", sw)
+        self.assertIn("/static/avatar3d.js?v=38", sw)
+        self.assertIn("/static/styles.css?v=49", sw)
 
     def test_ui_controls_and_duo_audio_client_contracts(self):
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")

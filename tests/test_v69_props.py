@@ -28,16 +28,16 @@ class PropBindingV69Tests(unittest.TestCase):
     def setUpClass(cls):
         cls.catalog = json.loads((WEB / "static/avatar3d/activities.json").read_text(encoding="utf-8"))
         cls.manifest = json.loads((WEB / "static/avatar3d/prop_bindings.json").read_text(encoding="utf-8"))
-        cls.report = json.loads((ROOT / "docs/v69_prop_report.json").read_text(encoding="utf-8"))
+        cls.report = json.loads((ROOT / "docs/v70_prop_report.json").read_text(encoding="utf-8"))
         cls.by_id = {a["id"]: a for a in cls.catalog["activities"]}
         cls.public_ids = {a["id"] for a in cls.catalog["activities"] if not a.get("private")}
 
     def test_library_integrity_preserved_and_metadata_attached(self):
-        self.assertEqual(self.catalog["version"], "v69")
-        self.assertEqual(len(self.catalog["activities"]), 603)
-        self.assertEqual(len(self.public_ids), 481)
+        self.assertEqual(self.catalog["version"], "v70")
+        self.assertEqual(len(self.catalog["activities"]), 669)
+        self.assertEqual(len(self.public_ids), 547)
         self.assertEqual(len([a for a in self.catalog["activities"] if a.get("private")]), 122)
-        self.assertEqual(len([a for a in self.catalog["activities"] if a.get("section") == "unassigned"]), 20)
+        self.assertEqual(len([a for a in self.catalog["activities"] if a.get("section") == "unassigned"]), 26)
         # No private entry carries prop/bath metadata or source leaks.
         for a in self.catalog["activities"]:
             if a.get("private"):
@@ -46,7 +46,8 @@ class PropBindingV69Tests(unittest.TestCase):
                 self.assertEqual(a.get("category"), "nude")
         # All mapped entries are public, valid and mirrored in prop_bindings.json.
         bindings = self.manifest["bindings"]
-        self.assertEqual(len(bindings), 43)
+        self.assertEqual(len(bindings), 84)
+        self.assertEqual(self.report["bindings_total"], 84)
         self.assertEqual(self.report["smartphone_mapped"], 42)
         self.assertEqual(self.report["hairbrush_mapped"], 1)
         for aid, b in bindings.items():
@@ -94,9 +95,9 @@ class PropBindingV69Tests(unittest.TestCase):
     def test_bath_anchors_and_geometry_are_complete_for_all_bath_clips(self):
         bath_ids = {a["id"] for a in self.catalog["activities"]
                     if not a.get("private") and a.get("scene") == "bathroom"}
-        self.assertEqual(len(bath_ids), 14)
+        self.assertEqual(len(bath_ids), 17)
         self.assertEqual(set(self.manifest["bath_anchors"]), bath_ids)
-        self.assertEqual(self.report["bath_anchors"], 14)
+        self.assertEqual(self.report["bath_anchors"], 17)
         geo = self.manifest["bath_geometry"]
         tub = geo["tub"]
         self.assertGreaterEqual(tub["outerRx"] * 2, 1.70)  # realistic adult bathtub length
@@ -104,7 +105,7 @@ class PropBindingV69Tests(unittest.TestCase):
         self.assertGreater(tub["innerRx"], 0.78)
         self.assertGreater(tub["rimY"] - tub["waterY"], 0.10)
         slots = {a["slot"] for a in self.manifest["bath_anchors"].values()}
-        self.assertEqual(slots, {"tub", "shower", "sink", "stool", "clothes"})
+        self.assertEqual(slots, {"tub", "shower", "sink", "stool", "clothes", "tub_clean", "bathroom_front"})
         for aid in ("bad_bath", "bad_bathtub_relax", "bad_bathtub_phone"):
             a = self.manifest["bath_anchors"][aid]
             self.assertEqual(a["slot"], "tub")
@@ -136,7 +137,7 @@ class PropBindingV69Tests(unittest.TestCase):
         self.assertIn("sh.low ? 192 : 256", src)
         self.assertIn("this._propLow ? 0.26 : 0.13", src)
         html = (WEB / "index.html").read_text(encoding="utf-8")
-        self.assertIn("/static/avatar3d_props.js?v=1", html)
+        self.assertIn("/static/avatar3d_props.js?v=3", html)
         self.assertEqual(html, (WEB / "static/index.html").read_text(encoding="utf-8"))
         # Companion integration for concurrent multi-avatar props.
         comp = (WEB / "static/avatar3d_companion.js").read_text(encoding="utf-8")
@@ -208,7 +209,9 @@ class LivingV69Tests(unittest.TestCase):
                     "a2lie_handy_im_bett_01", "a2_anruf_annehmen_01", "a2_gehen_mit_handy_01"):
             self.assertTrue(any(aid in ids for ids in living.PHASE_POOLS.values()), aid)
         plan = living.day_plan("mark_phillips", cfg)
-        self.assertEqual(len(plan), 13)
+        self.assertEqual(len(plan), 14)
+        self.assertTrue(any(b["phase"] == "wellness" for b in plan))
+        self.assertTrue(any(b["phase"] == "lunch" for b in plan))
         relaxation = [b for b in plan if b["phase"] == "relaxation"]
         self.assertGreaterEqual(len(relaxation), 2)
         self.assertTrue(any(b["scene"] == "bathroom" for b in relaxation))
@@ -294,22 +297,22 @@ class LivingV69Tests(unittest.TestCase):
 
 class BuildV69Tests(unittest.TestCase):
     def test_build_versions_assets_and_copy_sync(self):
-        self.assertEqual(config.WEB_BUILD, "mateo-v69")
+        self.assertEqual(config.WEB_BUILD, "mateo-v70")
         html = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (WEB / "static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v69"', html)
+        self.assertIn('content="mateo-v70"', html)
         app = (WEB / "app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (WEB / "static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v69';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v70';", app)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v69';", sw)
-        for tok in ("/static/app.js?v=70", "/static/jannik.js?v=14", "/static/avatar3d.js?v=36",
-                    "/static/avatar3d_props.js?v=1", "/static/avatar3d_companion.js?v=13",
-                    "/static/styles.css?v=47", "/static/avatar3d/prop_bindings.json"):
+        self.assertIn("var VERSION = 'mateo-v70';", sw)
+        for tok in ("/static/app.js?v=72", "/static/jannik.js?v=16", "/static/avatar3d.js?v=38",
+                    "/static/avatar3d_props.js?v=3", "/static/avatar3d_companion.js?v=15",
+                    "/static/styles.css?v=49", "/static/avatar3d/prop_bindings.json"):
             self.assertIn(tok, sw, tok)
-        for tok in ("/static/app.js?v=70", "/static/jannik.js?v=14", "/static/avatar3d.js?v=36",
-                    "/static/avatar3d_props.js?v=1", "/static/avatar3d_companion.js?v=13",
-                    "/static/styles.css?v=47"):
+        for tok in ("/static/app.js?v=72", "/static/jannik.js?v=16", "/static/avatar3d.js?v=38",
+                    "/static/avatar3d_props.js?v=3", "/static/avatar3d_companion.js?v=15",
+                    "/static/styles.css?v=49"):
             self.assertIn(tok, html, tok)
         self.assertEqual((WEB / "styles.css").read_bytes(), (WEB / "static/styles.css").read_bytes())
 

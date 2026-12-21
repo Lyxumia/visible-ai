@@ -881,6 +881,13 @@ def _bathroom_model_context(request: Request) -> bool:
             or shower in ("1", "true", "yes", "run", "hair", "soap", "rinse"))
 
 
+def _sauna_model_context(request: Request) -> bool:
+    """The whole sauna/wellness scene is strictly base-model-only (basis)."""
+    qp = request.query_params
+    return (str(qp.get("scene") or "").strip().lower() == "sauna"
+            or str(qp.get("context") or "").strip().lower() == "sauna")
+
+
 @app.get("/api/avatar/3d/model/{avatar}/{outfit}")
 async def api_avatar_3d_model(avatar: str, outfit: str, request: Request):
     auth = await run_in_threadpool(lambda: _device_auth(request, touch=False))
@@ -888,7 +895,10 @@ async def api_avatar_3d_model(avatar: str, outfit: str, request: Request):
         raise HTTPException(status_code=401, detail="Authentifizierung erforderlich")
     if avatar not in jannik.AVATARS or outfit not in ("alltag", "sport", "nude", "basis"):
         raise HTTPException(status_code=404, detail="Modell nicht gefunden")
-    bathroom_basis = outfit == "basis" and _bathroom_model_context(request)
+    sauna_ctx = _sauna_model_context(request)
+    if sauna_ctx and outfit != "basis":
+        raise HTTPException(status_code=403, detail="Sauna nur mit Basismodell")
+    bathroom_basis = outfit == "basis" and (_bathroom_model_context(request) or sauna_ctx)
     if (outfit in ("nude", "basis") and auth.get("role") != "admin"
             and not _device_private(auth.get("device_id")) and not bathroom_basis):
         raise HTTPException(status_code=403, detail="Privatmodus erforderlich")

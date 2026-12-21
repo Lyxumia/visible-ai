@@ -47,16 +47,23 @@ class ActivityCatalogTests(unittest.TestCase):
         self.ids = [a["id"] for a in self.catalog["activities"]]
 
     def test_catalog_covers_all_animation_packages_without_duplicates(self):
-        expected = []
-        for rel in ("web/static/avatar3d/animations.glb", "web/static/avatar3d/animations_extra.glb",
-                    "web/static/avatar3d/animations_scenes.glb",
-                    "web/static/avatar3d/animations_library.glb",
-                    "assets/avatar3d/animations_private.glb"):
+        base_packs = ("web/static/avatar3d/animations.glb", "web/static/avatar3d/animations_extra.glb",
+                      "web/static/avatar3d/animations_scenes.glb",
+                      "web/static/avatar3d/animations_library.glb",
+                      "assets/avatar3d/animations_private.glb")
+        expected_base = []
+        for rel in base_packs:
             names = glb_animation_names(ROOT / rel)
             self.assertEqual(len(names), len(set(names)), f"duplicate clip in {rel}")
-            expected.extend(names)
-        self.assertEqual(len(expected), len(set(expected)), "clip duplicates across packages")
-        self.assertEqual(len(expected), 603)
+            expected_base.extend(names)
+        self.assertEqual(len(expected_base), len(set(expected_base)), "clip duplicates across packages")
+        self.assertEqual(len(expected_base), 603)
+        v70_names = glb_animation_names(ROOT / "web/static/avatar3d/animations_v70.glb")
+        self.assertEqual(len(v70_names), len(set(v70_names)))
+        self.assertEqual(len(v70_names), 53)
+        expected = list(dict.fromkeys(expected_base + v70_names))
+        self.assertEqual(len(expected), 656)
+        self.assertFalse(set(expected_base) & set(v70_names))
         # Sanierung v62: the full v53 catalogue is archived; the active catalogue is a
         # reviewed subset (105 public + 41 private) whose clips all exist in the packs.
         archive = json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))
@@ -64,12 +71,12 @@ class ActivityCatalogTests(unittest.TestCase):
         used = {}
         for item in archive["activities"]:
             clip = item.get("clip", item["id"])
-            self.assertIn(clip, expected, item["id"])
+            self.assertIn(clip, expected_base, item["id"])
             used.setdefault(clip, []).append(item["id"])
-        self.assertEqual(sorted(used), sorted(set(expected) - {"crossleg"}), "archive must cover every clip")
+        self.assertEqual(sorted(used), sorted(set(expected_base) - {"crossleg"}), "archive must cover every clip")
         self.assertEqual(len(self.ids), len(set(self.ids)))
-        self.assertEqual(len(self.ids), 603)
-        self.assertEqual(len([a for a in self.catalog["activities"] if not a["private"]]), 481)
+        self.assertEqual(len(self.ids), 669)
+        self.assertEqual(len([a for a in self.catalog["activities"] if not a["private"]]), 547)
         self.assertEqual(len([a for a in self.catalog["activities"] if a["private"]]), 122)
         active_used = {}
         for item in self.catalog["activities"]:
@@ -106,8 +113,8 @@ class ActivityCatalogTests(unittest.TestCase):
 
     def test_every_activity_has_category_and_unique_activation_words(self):
         categories = {c["id"] for c in self.catalog["categories"]}
-        self.assertEqual(len(categories), 15)
-        for _cat in ("bad", "gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag"):
+        self.assertEqual(len(categories), 18)
+        for _cat in ("bad", "gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag", "kueche", "buero", "wellness"):
             self.assertIn(_cat, categories)
         self.assertEqual(next(c for c in self.catalog["categories"] if c["id"] == "bad")["name"], "Bad & Pflege")
         self.assertEqual(next(c for c in self.catalog["categories"] if c["id"] == "gespraech")["name"], "Gespräch & Kommunikation")
@@ -117,9 +124,12 @@ class ActivityCatalogTests(unittest.TestCase):
                 self.assertIsNone(item.get("scene"))
                 self.assertIsNone(item.get("effect"))
             else:
-                self.assertIn(item.get("scene"), {"studio", "living", "sofa", "bedroom", "fitness", "bathroom"}, item["id"])
+                self.assertIn(item.get("scene"), {"studio", "living", "sofa", "bedroom", "fitness", "bathroom", "kitchen", "study", "sauna"}, item["id"])
                 if item["category"] in ("fitness", "bad"):
                     self.assertTrue(item.get("effect"), item["id"])
+                if item.get("scene") == "sauna" or item["id"].startswith("w70_"):
+                    self.assertEqual(item.get("required_outfit"), "basis", item["id"])
+                    self.assertEqual(item.get("outfits"), ["basis"], item["id"])
         owners = {}
         for item in self.catalog["activities"]:
             self.assertIn(item["category"], categories, item["id"])
@@ -150,9 +160,11 @@ class ActivityCatalogTests(unittest.TestCase):
         for av in ids:
             for slug in ("alltag", "sport", "nude", "basis"):
                 self.assertTrue((ROOT / f"assets/avatar3d/{av}_{slug}.glb").is_file(), (av, slug))
-        self.assertEqual(len(cfg["movements"]), 481)
+        self.assertEqual(len(cfg["movements"]), 547)
         self.assertEqual(len(cfg["private_movements"]), 122)
         self.assertEqual(cfg["bathroom_outfit"], "basis")
+        self.assertEqual(cfg["sauna_outfit"], "basis")
+        self.assertEqual(cfg["sauna_required_outfit"], "basis")
         self.assertEqual({m["category"] for m in cfg["movements"]} | {"nude"},
                          {c["id"] for c in cfg["activity_categories"]})
         self.assertTrue(all(m.get("required_outfit") == "nude" for m in cfg["private_movements"]))
@@ -195,7 +207,11 @@ class ActivityCatalogTests(unittest.TestCase):
                             "fitness_curl_sitting", "fitness_curl_talking", "fitness_dumbbell"):
             self.assertIn(restored_id, by_id)
         self.assertEqual({k: v for k, v in remapped.items() if k in expected_remap}, expected_remap)
-        self.assertEqual(set(remapped) - set(expected_remap), set())
+        sauna_remaps = {k: v for k, v in remapped.items() if k.startswith("w70_")}
+        self.assertEqual(len(sauna_remaps), 13)
+        for k in sauna_remaps:
+            self.assertNotIn(k, expected_remap)
+        self.assertEqual(set(remapped) - set(expected_remap) - set(sauna_remaps), set())
         archive_by_id = {a["id"]: a for a in json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))["activities"]}
         self.assertEqual(archive_by_id["rascgal_sit_10"]["name"], "RASCGAL Sitzen 10")
         clean = jannik.effective_activities({})

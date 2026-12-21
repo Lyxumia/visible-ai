@@ -59,7 +59,7 @@ class NightImprovementTests(unittest.TestCase):
             self.assertEqual(len(by_clip[clip["name"]]), 1, clip["name"])
         active = json.loads((ROOT / "web/static/avatar3d/activities.json").read_text(encoding="utf-8"))
         active_ids = {a["id"] for a in active["activities"]}
-        self.assertTrue(active_ids <= {a["id"] for a in archive["activities"]})
+        self.assertTrue({a["id"] for a in archive["activities"]} <= active_ids)
         source = (ROOT / "Avatare/Skripte/avatar_animation_library.py").read_text(encoding="utf-8")
         for token in ("dedupe_normalized_full_channel_hash", "skip_static_ticks_le_2", "_clip_hash", "full-bone"):
             pass

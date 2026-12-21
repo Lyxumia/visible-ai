@@ -1,0 +1,233 @@
+{
+ "version": "v70",
+ "build": "mateo-v70",
+ "method": "Echte WebGL-Renderings auf lokalem isoliertem Testserver (VISIBLE_DATA=$TMPDIR/v69_data, VISIBLE_AVATARS_3D=1, Port 51146): Edge/Chromium headless 1440×900 (Desktop), WebKit 390×844 DPR3 iPhone-13-Emulation (Mobil); lokale Screenshots/Kontaktbögen unter $TMPDIR/v70_*, keine dauerhaften Bilddaten im Repo, keine physische Geräteabnahme.",
+ "sauna_matrix": {
+  "avatars": [
+   "mateo_busch",
+   "mark_phillips",
+   "jannik_schumann",
+   "colten_derozen",
+   "anton_drieger",
+   "ian_francis",
+   "johnny_schwarz",
+   "matthias_schweighoefer"
+  ],
+  "activities": [
+   "w70_cool_down",
+   "w70_lounge_calm",
+   "w70_lounge_rest",
+   "w70_lounge_wrap",
+   "w70_rest_stretch",
+   "w70_sauna_aufguss_silent",
+   "w70_sauna_aufguss_talk",
+   "w70_sauna_bank_talk_a",
+   "w70_sauna_bank_talk_b",
+   "w70_sauna_sit_calm",
+   "w70_sauna_sit_relax",
+   "w70_sauna_water_silent",
+   "w70_sauna_water_talk"
+  ],
+  "fractions": [
+   0.25,
+   0.5,
+   0.75
+  ],
+  "samples": 312,
+  "errors": 0,
+  "outfit_not_basis": 0,
+  "collisions": 0,
+  "floor_hits": 0,
+  "floor_min_gap_range_m": [
+   0.0,
+   0.0
+  ],
+  "seat_gap_by_activity_m": {
+   "w70_lounge_calm": [
+    0.014,
+    0.057
+   ],
+   "w70_lounge_rest": [
+    0.002,
+    0.011
+   ],
+   "w70_lounge_wrap": [
+    0.002,
+    0.004
+   ],
+   "w70_sauna_bank_talk_a": [
+    0.0,
+    0.0
+   ],
+   "w70_sauna_bank_talk_b": [
+    0.0,
+    0.0
+   ],
+   "w70_sauna_sit_calm": [
+    -0.0,
+    -0.0
+   ],
+   "w70_sauna_sit_relax": [
+    0.0,
+    0.0
+   ],
+   "w70_sauna_water_silent": [
+    0.0,
+    0.0
+   ],
+   "w70_sauna_water_talk": [
+    0.0,
+    0.0
+   ]
+  },
+  "prop_samples": 168,
+  "prop_visible": 168,
+  "prop_max_hand_distance_m": 0.045,
+  "cool_down_wall_hits": 0,
+  "cool_down_min_y_range": [
+   0.015,
+   0.016
+  ],
+  "page_errors": []
+ },
+ "kitchen_study_import_matrix": {
+  "avatars": [
+   "mateo_busch",
+   "mark_phillips",
+   "jannik_schumann",
+   "colten_derozen",
+   "anton_drieger",
+   "ian_francis",
+   "johnny_schwarz",
+   "matthias_schweighoefer"
+  ],
+  "activities": 53,
+  "fractions": [
+   0.25,
+   0.5,
+   0.75
+  ],
+  "samples": 1272,
+  "errors": 0,
+  "collisions": 0,
+  "floor_hits": 0,
+  "prop_hand_distance_violations": 0,
+  "page_errors": []
+ },
+ "contact_sheets": {
+  "avatars": 8,
+  "activities": 13,
+  "screenshots": 104,
+  "sheets": 8,
+  "path": "$TMPDIR/v70_contact/",
+  "result": "alle 104 Einzelbilder als 8 Kontaktbögen (je Avatar 13 Aktivitäten) gesichtet; Basismodell, Requisiten, Sitz-/Liegepositionen und Sauna/Ruhebereich sichtbar, keine sichtbaren Clipping-/Schwebe-Auffälligkeiten"
+ },
+ "pair_sauna_bank_talk": {
+  "test": "$TMPDIR/v70_pair_sauna.py (echter UI-Klick auf gemeinsame Aktivität pair_sauna_bank_talk)",
+  "scene3d": "sauna",
+  "loadedOutfit": "basis",
+  "companionLoadedOutfit": "basis",
+  "pairSync": {
+   "pairId": "pair_sauna_bank_talk",
+   "primaryClip": "a2sit_sitzgespraech_01",
+   "companionClip": "a2sit_sitzgespraech_02",
+   "drift": 0,
+   "startSkew": 0,
+   "primaryActionTime": 2.784,
+   "companionActionTime": 2.784
+  },
+  "primary_fit": {
+   "anchor": {
+    "x": -1.55,
+    "z": -0.47,
+    "seatGapActual": 0,
+    "floorMinGap": 0,
+    "collisions": {}
+   },
+   "seatActualTop": 0.465
+  },
+  "companion_fit": {
+   "anchor": {
+    "x": -0.77,
+    "z": -0.47,
+    "seatGapActual": 0,
+    "floorMinGap": 0,
+    "collisions": {}
+   },
+   "seatActualTop": 0.406
+  },
+  "page_errors": []
+ },
+ "outfit_ui_verification": {
+  "method": "Edge/Chromium headless, echte UI-Klicks auf Outfit-Karten und Szenenwechsel, isolierter Testserver",
+  "cases": [
+   "Sauna betreten aus Studio/Living mit Hauptavatar sport + Companion alltag -> beide basis, gespeicherte Outfits sport/alltag unverändert",
+   "Sauna normal verlassen -> sport/alltag wiederhergestellt",
+   "Inkompatibles Hauptavatar-Outfit alltag in Sauna -> Sauna beendet, Rückkehrzone, alltag aktiv, Aktivität gestoppt",
+   "Inkompatibles Companion-Outfit sport -> Sauna beendet, sport aktiv",
+   "Paar pair_sauna_bank_talk mit inkompatibler Outfitwahl -> Paar beendet, vorheriger Look wiederhergestellt",
+   "Backend: basis context/scene=sauna 200; alltag/sport/nude sauna 403; basis studio (ohne Privatmodus) 403; basis bathroom 200"
+  ],
+  "page_errors": []
+ },
+ "living_mode_verification": {
+  "method": "Edge/Chromium headless, erzwungener Wellness-Zeitplan über /api/client/living, echte UI",
+  "sequence": [
+   {
+    "step": "sauna",
+    "primary": "w70_sauna_water_silent",
+    "companion": "w70_sauna_aufguss_silent",
+    "scene": "sauna",
+    "outfits": "basis/basis"
+   },
+   {
+    "step": "cooling",
+    "primary": "w70_cool_down",
+    "scene": "bathroom",
+    "outfits": "basis/basis"
+   },
+   {
+    "step": "rest",
+    "primary": "Lounge-Clip (w70_lounge_*)",
+    "companion": "Lounge-Clip (w70_lounge_*)",
+    "scene": "sauna",
+    "outfits": "basis/basis"
+   },
+   {
+    "step": "sauna",
+    "scene": "sauna",
+    "outfits": "basis/basis"
+   }
+  ],
+  "stored_outfits_after": "sport/alltag erhalten (autoOutfits {})",
+  "page_errors": []
+ },
+ "mobile_webkit": {
+  "engine": "webkit",
+  "viewport": [
+   390,
+   844
+  ],
+  "dpr": 3,
+  "low_quality": true,
+  "scene_card_sauna": true,
+  "horizontal_overflow": false,
+  "sauna_auto_outfit": "basis",
+  "activity_started": "w70_sauna_sit_calm",
+  "fps_samples": {
+   "idle_sauna_avg": 58.7,
+   "sauna_sit_avg": 60.0,
+   "sauna_aufguss_avg": 60.0,
+   "sauna_lounge_avg": 60.0
+  },
+  "page_errors": [
+   "nur WebSocket-close beim Teardown (kein Page-Error)"
+  ]
+ },
+ "performance_reference": "docs/v70_performance.json",
+ "limits": [
+  "Headless-SwiftShader-Werte, keine physische iPhone-13-/Windows-Abnahme.",
+  "Sitzflächen-/Liegekontakte sind geometrisch gemessen (Boden 0, Kollisionen 0, Sitzlücken 0–0,057 m); die 0,057-m-Restdifferenz bei einer seitlichen Liegepose ist durch tiefer aufliegende Körperteile (Schulter/Beine) bedingt, nicht durch Schweben.",
+  "Requisiten sind prozedurale Platzhalter (Handtuch/Glas/Kübel/Kelle), keine Fototexturen."
+ ]
+}

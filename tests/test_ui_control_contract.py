@@ -12,12 +12,12 @@ class UiControlContractTests(unittest.TestCase):
     def test_all_chooseable_activities_have_unique_clip_and_room_link(self):
         catalog = json.loads((ROOT / "web/static/avatar3d/activities.json").read_text(encoding="utf-8"))
         cats = [c["id"] for c in catalog["categories"]]
-        self.assertEqual(len(cats), 15)
-        for cat in ("gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag"):
+        self.assertEqual(len(cats), 18)
+        for cat in ("gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag", "kueche", "buero", "wellness"):
             self.assertIn(cat, cats)
         public = [a for a in catalog["activities"] if not a["private"]]
-        self.assertEqual(len(public), 481)
-        scenes = {"studio", "living", "sofa", "bedroom", "fitness", "bathroom"}
+        self.assertEqual(len(public), 547)
+        scenes = {"studio", "living", "sofa", "bedroom", "fitness", "bathroom", "kitchen", "study", "sauna"}
         for a in public:
             self.assertIn(a.get("scene"), scenes, a["id"])
             if a["category"] in ("fitness", "bad"):
@@ -32,7 +32,7 @@ class UiControlContractTests(unittest.TestCase):
         archive = json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))
         self.assertEqual(len([a for a in archive["activities"] if not a["private"]]), 481)
         manifest = json.loads((ROOT / "web/static/avatar3d/curated_manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["active_public"], 481)
+        self.assertEqual(manifest["active_public"], 547)
         self.assertEqual(manifest["archived_public"], 0)
         byid = {a["id"]: a for a in catalog["activities"]}
         self.assertEqual(byid["ls_conversation_sit_01"]["category"], "gespraech")
@@ -213,7 +213,7 @@ class SceneAndAtlasGeneralizationTests(unittest.TestCase):
         from app import jannik
         catalog = json.loads((ROOT / "web/static/avatar3d/activities.json").read_text(encoding="utf-8"))
         self.assertEqual([s["id"] for s in catalog["scenes"]],
-                         ["studio", "living", "sofa", "bedroom", "fitness", "bathroom"])
+                         ["studio", "living", "sofa", "bedroom", "fitness", "bathroom", "kitchen", "study", "sauna"])
         self.assertEqual(catalog["effects"]["workout"], "fitness")
         self.assertEqual(catalog["effects"]["care"], "bathroom")
         scenes, effects = jannik.scene_metadata()

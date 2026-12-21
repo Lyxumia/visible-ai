@@ -1,0 +1,377 @@
+{
+ "version": "v70",
+ "build": "mateo-v70",
+ "baseline_version": "v69",
+ "baseline_commit": "4023099",
+ "date": "2026-12-21",
+ "branch": "opencode/v62-fix",
+ "scope": {
+  "kitchen_dining_and_study_import": {
+   "source_folder": "Animation_Kueche_Computer (lokal, 12 Dateien)",
+   "clip_resources": 66,
+   "imported_useful": 53,
+   "skipped_static_or_stub": 7,
+   "duplicates": 6,
+   "rejected_incompatible": 0,
+   "glb": "web/static/avatar3d/animations_v70.glb",
+   "glb_bytes": 4879148,
+   "glb_sha256": "6649dda806e68db4e173294fffe49af591ec75fd674a6f2ef29fb2d27a23b5a8",
+   "manifest": "web/static/avatar3d/kitchen_computer_manifest.json",
+   "imported_activities": 53,
+   "scenes": {
+    "kitchen": 37,
+    "bedroom": 5,
+    "study": 3,
+    "living": 6,
+    "bathroom": 2
+   },
+   "categories": {
+    "kueche": 38,
+    "buero": 7,
+    "unterwegs": 6,
+    "bad": 2
+   },
+   "sections": {
+    "kueche": 33,
+    "buero": 7,
+    "sport": 6,
+    "alltag": 1,
+    "unassigned": 6
+   },
+   "unassigned": 6
+  },
+  "sauna_wellness_area": {
+   "scene": "sauna",
+   "scene_name": "Sauna & Wellness",
+   "scene_type": "Holzsauna + angrenzender Ruhebereich",
+   "cabin": {
+    "x0": -2.22,
+    "x1": -0.08,
+    "z0": -1.66,
+    "z1": 0.38,
+    "h": 2.22,
+    "glassZ": 0.39
+   },
+   "benches": {
+    "lower": {
+     "x": -1.16,
+     "z": -0.79,
+     "w": 1.78,
+     "d": 0.78,
+     "topY": 0.38
+    },
+    "upper": {
+     "x": -1.16,
+     "z": -1.27,
+     "w": 1.78,
+     "d": 0.48,
+     "topY": 0.745
+    }
+   },
+   "stove": {
+    "x": -0.34,
+    "z": -0.26,
+    "radius": 0.19,
+    "topY": 0.74
+   },
+   "glass_front_z": 0.39,
+   "loungers": [
+    {
+     "id": "loungerA",
+     "x": 0.64,
+     "z": 0.08,
+     "w": 0.86,
+     "len": 2.12,
+     "topY": 0.5
+    },
+    {
+     "id": "loungerB",
+     "x": 1.64,
+     "z": 0.08,
+     "w": 0.86,
+     "len": 2.12,
+     "topY": 0.5
+    }
+   ],
+   "effects": [
+    "sauna (dezente Dampf-/Wärme-Atmosphäre)",
+    "aufguss (zusätzlicher Dampfstoß am Ofen)"
+   ],
+   "lighting": "indirekte warme Saunabeleuchtung + kühleres Ruhebereichslicht, Heizglühen",
+   "activities": 13,
+   "activity_ids": [
+    "w70_sauna_sit_calm",
+    "w70_sauna_sit_relax",
+    "w70_sauna_water_silent",
+    "w70_sauna_water_talk",
+    "w70_sauna_aufguss_silent",
+    "w70_sauna_aufguss_talk",
+    "w70_rest_stretch",
+    "w70_lounge_rest",
+    "w70_lounge_calm",
+    "w70_lounge_wrap",
+    "w70_sauna_bank_talk_a",
+    "w70_sauna_bank_talk_b",
+    "w70_cool_down"
+   ],
+   "wellness_pool": [
+    "w70_sauna_sit_calm",
+    "w70_sauna_sit_relax",
+    "w70_sauna_water_silent",
+    "w70_sauna_water_talk",
+    "w70_sauna_aufguss_silent",
+    "w70_sauna_aufguss_talk",
+    "w70_cool_down",
+    "w70_lounge_rest",
+    "w70_lounge_calm",
+    "w70_lounge_wrap",
+    "w70_rest_stretch"
+   ],
+   "pair": "pair_sauna_bank_talk (einziger echter komplementärer Saunabank-Dialog; keine synthetischen Liegepaare)",
+   "shared_loungers": "zwei parallele Einzelaktivitäten auf den Liegen (kein erfundenes Paar-Clip)",
+   "props": {
+    "reusable_prop_types": [
+     "towel",
+     "glass",
+     "sauna_bucket",
+     "sauna_ladle"
+    ],
+    "wellness_bindings": 7,
+    "total_bindings": 84
+   },
+   "bath_cooling_anchor": "w70_cool_down nutzt die bestehende Dusche (bath_anchors, 17 Bad-Anker inkl. neuer Bad-Clips)"
+  }
+ },
+ "catalog": {
+  "active_total": 669,
+  "active_public": 547,
+  "active_private": 122,
+  "categories": 18,
+  "library_sections": 9,
+  "scenes": 9,
+  "effects": 12,
+  "pairs": 65,
+  "pair_families": 27,
+  "pair_placements": [
+   "bed_pair",
+   "face_pair",
+   "floor_pair",
+   "kitchen_sink_pair",
+   "nook_pair",
+   "sauna_bench_pair",
+   "sofa_pair",
+   "standing_pair",
+   "study_pair"
+  ],
+  "props_bindings": 84,
+  "bath_anchors": 17,
+  "required_basis_total": 13,
+  "v69_public_preserved": 481,
+  "v69_private_preserved": 122,
+  "unassigned": 26
+ },
+ "outfit_rules": {
+  "rule": "Der gesamte Sauna-/Wellnessbereich ist ausschließlich mit dem Basismodell (basis) jedes Avatars nutzbar; Alltag/Sport/Nude sind in der Sauna unzulässig.",
+  "activation": "Betreten der Sauna aktiviert für Hauptavatar und Companion automatisch basis; automatische Outfit-Wechsel sind während des Saunaaufenthalts unterdrückt.",
+  "storage": "Gespeicherte Outfits (outfitsByAvatar/livingOutfits) werden während der Sauna nicht überschrieben; nach geordnetem Verlassen wird der zuvor gewählte Look wiederhergestellt.",
+  "incompatible_choice": "Manuelle Auswahl eines nicht-basis-Looks beendet den Saunaaufenthalt geordnet (Aktivität/Paar/Locks stoppen), kehrt zur vorherigen Szene (saunaReturnScene) zurück und wendet den gewählten Look an.",
+  "living_mode": "Auch im autonomen Living Mode sind Sauna/Abkühlung/Ruhe und Sauna-Paare auf basis festgelegt; die Sequenz erzwingt basis für beide Avatare.",
+  "backend": "GET /api/avatar/3d/model/{avatar}/{outfit} mit scene=sauna oder context=sauna erlaubt ausschließlich basis (auch Admin/Privatmodus: andere Looks -> 403); basis ist dort ohne Privatmodus erlaubt; bestehende Bad-/Studio-Regeln unverändert.",
+  "browser_evidence": {
+   "enter_sauna_primary_sport_companion_alltag": "beide basis geladen; outfitsByAvatar bleibt sport/alltag; Verlassen stellt sport/alltag wieder her",
+   "incompatible_primary_alltag": "Sauna beendet, zurück zur Rückkehrszene, alltag angewendet, Aktivität gestoppt",
+   "incompatible_companion_sport": "Sauna beendet, sport angewendet",
+   "pair_incompatible_choice": "Paar beendet und vorheriger Look wiederhergestellt",
+   "ui": "Basis-Karten/badges zeigen Sauna-Basismodell; unzulässige Karten erklären Wechsel beendet den Saunaaufenthalt"
+  }
+ },
+ "living_mode": {
+  "phases": [
+   "wakeup",
+   "hygiene",
+   "breakfast",
+   "sport",
+   "work",
+   "lunch",
+   "household",
+   "wellness",
+   "relaxation",
+   "relaxation (Abendbad)",
+   "dinner",
+   "leisure",
+   "wind_down",
+   "sleep"
+  ],
+  "default_plan_blocks": 14,
+  "wellness_block": "16:00–17:00 (+ Chronotyp-Verschiebung), Szene sauna, outfit basis",
+  "sequence": [
+   "sauna",
+   "cooling",
+   "rest",
+   "sauna",
+   "..."
+  ],
+  "pools": {
+   "sauna": [
+    "w70_sauna_sit_calm",
+    "w70_sauna_sit_relax",
+    "w70_sauna_water_silent",
+    "w70_sauna_water_talk",
+    "w70_sauna_aufguss_silent",
+    "w70_sauna_aufguss_talk"
+   ],
+   "cooling": [
+    "w70_cool_down"
+   ],
+   "rest": [
+    "w70_lounge_rest",
+    "w70_lounge_calm",
+    "w70_lounge_wrap",
+    "w70_rest_stretch"
+   ]
+  },
+  "evidence": "Browserlauf mit erzwungenem Wellness-Zeitplan: sauna (w70_sauna_water_silent + Companion w70_sauna_aufguss_silent) -> cooling (w70_cool_down, Dusche/Bad) -> rest (Liegen) -> sauna; beide basis, autoOutfits {}, gespeicherter Sport-Look erhalten, 0 Fehler."
+ },
+ "visual_verification": {
+  "file": "docs/v70_visual_verification.json",
+  "sauna_matrix": {
+   "avatars": [
+    "mateo_busch",
+    "mark_phillips",
+    "jannik_schumann",
+    "colten_derozen",
+    "anton_drieger",
+    "ian_francis",
+    "johnny_schwarz",
+    "matthias_schweighoefer"
+   ],
+   "activities": [
+    "w70_cool_down",
+    "w70_lounge_calm",
+    "w70_lounge_rest",
+    "w70_lounge_wrap",
+    "w70_rest_stretch",
+    "w70_sauna_aufguss_silent",
+    "w70_sauna_aufguss_talk",
+    "w70_sauna_bank_talk_a",
+    "w70_sauna_bank_talk_b",
+    "w70_sauna_sit_calm",
+    "w70_sauna_sit_relax",
+    "w70_sauna_water_silent",
+    "w70_sauna_water_talk"
+   ],
+   "fractions": [
+    0.25,
+    0.5,
+    0.75
+   ],
+   "samples": 312,
+   "errors": 0,
+   "outfit_not_basis": 0,
+   "collisions": 0,
+   "floor_hits": 0,
+   "floor_min_gap_range_m": [
+    0.0,
+    0.0
+   ],
+   "seat_gap_by_activity_m": {
+    "w70_lounge_calm": [
+     0.014,
+     0.057
+    ],
+    "w70_lounge_rest": [
+     0.002,
+     0.011
+    ],
+    "w70_lounge_wrap": [
+     0.002,
+     0.004
+    ],
+    "w70_sauna_bank_talk_a": [
+     0.0,
+     0.0
+    ],
+    "w70_sauna_bank_talk_b": [
+     0.0,
+     0.0
+    ],
+    "w70_sauna_sit_calm": [
+     -0.0,
+     -0.0
+    ],
+    "w70_sauna_sit_relax": [
+     0.0,
+     0.0
+    ],
+    "w70_sauna_water_silent": [
+     0.0,
+     0.0
+    ],
+    "w70_sauna_water_talk": [
+     0.0,
+     0.0
+    ]
+   },
+   "prop_samples": 168,
+   "prop_visible": 168,
+   "prop_max_hand_distance_m": 0.045,
+   "cool_down_wall_hits": 0,
+   "cool_down_min_y_range": [
+    0.015,
+    0.016
+   ],
+   "page_errors": []
+  },
+  "kitchen_study_matrix": {
+   "avatars": [
+    "mateo_busch",
+    "mark_phillips",
+    "jannik_schumann",
+    "colten_derozen",
+    "anton_drieger",
+    "ian_francis",
+    "johnny_schwarz",
+    "matthias_schweighoefer"
+   ],
+   "activities": 53,
+   "fractions": [
+    0.25,
+    0.5,
+    0.75
+   ],
+   "samples": 1272,
+   "errors": 0,
+   "collisions": 0,
+   "floor_hits": 0,
+   "prop_hand_distance_violations": 0,
+   "page_errors": []
+  }
+ },
+ "performance": {
+  "file": "docs/v70_performance.json",
+  "desktop_all_cases_60fps": true,
+  "mobile_webkit_all_cases_60fps": true
+ },
+ "tests": {
+  "unit_tests": {
+   "ran": 366,
+   "passed": 366,
+   "failed": 0
+  },
+  "new_test_file": "tests/test_v70_wellness.py",
+  "acceptance": {
+   "passed": 28,
+   "failed": 1,
+   "total": 29,
+   "known_failure": "1011 keepalive ping timeout in final long WS/Whisper-Wake stage; no functional failure"
+  }
+ },
+ "limits": [
+  "Keine physische iPhone-13-/Windows-/Tailscale-Geräteabnahme; alle Browserwerte stammen aus Edge/Chromium- bzw. WebKit-Emulation (headless, SwiftShader).",
+  "Requisiten (Handtuch/Glas/Kübel/Kelle) werden am Hand-/Palmenframe geführt, keine vollständige Finger-IK.",
+  "Dampf-/Aufguss-Effekte sind lokale prozedurale Three.js-Effekte ohne Audio/Partikel-Assets.",
+  "Ruheliegen nutzen zwei parallele Einzelclips; es gibt kein synchrones Liegepaar.",
+  "Die 6 unzugeordneten Importclips bleiben ehrlich als unassigned (u. a. fehlende Toilette/Kind-Avatar) erhalten.",
+  "Die bestehende Akzeptanzsuite endet im langen WS-Lauf weiterhin mit 1011-Keepalive-Timeout (28/29 technische Checks bestanden)."
+ ]
+}

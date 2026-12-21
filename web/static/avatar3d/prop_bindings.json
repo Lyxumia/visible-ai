@@ -1,6 +1,6 @@
 {
- "version": "v69",
- "method": "Bindings abgeleitet aus realer GLB-Skelettanalyse und gemessenen WebGL-Körpergrenzen; keine neuen Clips, keine privaten Daten, keine externen Modelle.",
+ "version": "v70",
+ "method": "Bindings abgeleitet aus realer GLB-Skelettanalyse und gemessenen WebGL-Körpergrenzen; keine neuen Clips, keine privaten Daten, keine externen Modelle. v70: Küchen-/Essbereichs-, Arbeitszimmer- und Sauna-/Wellness-Anker, wiederverwendbare Handrequisiten (Schwamm, Tuch, Teller, Messer, Kochlöffel, Schüssel, Teekanne, Tasse, Apfel, Laptop, Handtuch, Saunakübel, Aufgusskelle, Trinkglas) sowie Sitzflächen/Arbeitsplatten/Liegen aus den gemessenen Clip-Posen.",
  "bath_geometry": {
   "floorY": 0.0155,
   "tub": {
@@ -164,6 +164,32 @@
    "yaw": 0.1,
    "focusX": 0.2,
    "focusZ": 0.3
+  },
+  "k70_clean_bathtub": {
+   "slot": "tub_clean",
+   "x": 0.62,
+   "z": 0.58,
+   "yaw": 0.1608,
+   "focusX": 0.5,
+   "focusZ": 0.18,
+   "floorY": 0.0155
+  },
+  "w70_cool_down": {
+   "slot": "shower",
+   "x": -0.88,
+   "z": 0.46,
+   "yaw": 0.08,
+   "focusX": -0.8,
+   "focusZ": 0.24
+  },
+  "k70_clean_toilet": {
+   "slot": "bathroom_front",
+   "x": -0.18,
+   "z": 0.58,
+   "yaw": 0.04,
+   "focusX": -0.18,
+   "focusZ": 0.24,
+   "floorY": 0.0155
   }
  },
  "bath_clip_index": {
@@ -180,7 +206,9 @@
   "ls_date_shaving": "bad_shaving",
   "ls_date_mirror": "ls_date_mirror",
   "ls_date_leg_waxing": "bad_leg_waxing",
-  "ls_date_choosing_clothes": "bad_choosing_clothes"
+  "ls_date_choosing_clothes": "bad_choosing_clothes",
+  "k70_clean_bathtub": "k70_clean_bathtub",
+  "k70_clean_toilet": "k70_clean_toilet"
  },
  "surfaces": {
   "bed_side": {
@@ -1130,6 +1158,726 @@
      0.0
     ]
    }
+  },
+  "k70_dishes_01": {
+   "label": "Schwamm",
+   "station": "sink",
+   "type": "sponge",
+   "mode": "wipe",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "sponge",
+     "hand": "R",
+     "mode": "wipe",
+     "label": "Schwamm"
+    },
+    {
+     "type": "plate",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Teller"
+    }
+   ],
+   "activity": "k70_dishes_01"
+  },
+  "k70_dishes_02": {
+   "label": "Schwamm",
+   "station": "sink",
+   "type": "sponge",
+   "mode": "wipe",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "sponge",
+     "hand": "R",
+     "mode": "wipe",
+     "label": "Schwamm"
+    },
+    {
+     "type": "plate",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Teller"
+    }
+   ],
+   "activity": "k70_dishes_02"
+  },
+  "k70_counter_clean_01": {
+   "label": "Geschirrtuch",
+   "station": "counter",
+   "type": "dishcloth",
+   "mode": "wipe",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "dishcloth",
+     "hand": "R",
+     "mode": "wipe",
+     "label": "Geschirrtuch"
+    },
+    {
+     "type": "sponge",
+     "hand": "L",
+     "mode": "wipe",
+     "label": "Schwamm"
+    }
+   ],
+   "activity": "k70_counter_clean_01"
+  },
+  "k70_counter_clean_02": {
+   "label": "Geschirrtuch",
+   "station": "counter",
+   "type": "dishcloth",
+   "mode": "wipe",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "dishcloth",
+     "hand": "R",
+     "mode": "wipe",
+     "label": "Geschirrtuch"
+    },
+    {
+     "type": "sponge",
+     "hand": "L",
+     "mode": "wipe",
+     "label": "Schwamm"
+    }
+   ],
+   "activity": "k70_counter_clean_02"
+  },
+  "k70_cook_idle": {
+   "label": "Kochlöffel",
+   "station": "stove",
+   "type": "ladle",
+   "mode": "stir",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "ladle",
+     "hand": "R",
+     "mode": "stir",
+     "label": "Kochlöffel"
+    }
+   ],
+   "activity": "k70_cook_idle"
+  },
+  "k70_cook_talk": {
+   "label": "Kochlöffel",
+   "station": "stove",
+   "type": "ladle",
+   "mode": "stir",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "ladle",
+     "hand": "R",
+     "mode": "stir",
+     "label": "Kochlöffel"
+    }
+   ],
+   "activity": "k70_cook_talk"
+  },
+  "k70_cook_idle_left": {
+   "label": "Kochlöffel",
+   "station": "stove",
+   "type": "ladle",
+   "mode": "stir",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "ladle",
+     "hand": "R",
+     "mode": "stir",
+     "label": "Kochlöffel"
+    }
+   ],
+   "activity": "k70_cook_idle_left"
+  },
+  "k70_cook_talk_left": {
+   "label": "Kochlöffel",
+   "station": "stove",
+   "type": "ladle",
+   "mode": "stir",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "ladle",
+     "hand": "R",
+     "mode": "stir",
+     "label": "Kochlöffel"
+    }
+   ],
+   "activity": "k70_cook_talk_left"
+  },
+  "k70_cook_idle_right": {
+   "label": "Kochlöffel",
+   "station": "stove",
+   "type": "ladle",
+   "mode": "stir",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "ladle",
+     "hand": "R",
+     "mode": "stir",
+     "label": "Kochlöffel"
+    }
+   ],
+   "activity": "k70_cook_idle_right"
+  },
+  "k70_cook_talk_right": {
+   "label": "Kochlöffel",
+   "station": "stove",
+   "type": "ladle",
+   "mode": "stir",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "ladle",
+     "hand": "R",
+     "mode": "stir",
+     "label": "Kochlöffel"
+    }
+   ],
+   "activity": "k70_cook_talk_right"
+  },
+  "k70_cut_idle": {
+   "label": "Küchenmesser",
+   "station": "prep_cut",
+   "type": "knife",
+   "mode": "chop",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "knife",
+     "hand": "R",
+     "mode": "chop",
+     "label": "Küchenmesser"
+    },
+    {
+     "type": "food",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Lebensmittel"
+    }
+   ],
+   "activity": "k70_cut_idle"
+  },
+  "k70_cut_talk": {
+   "label": "Küchenmesser",
+   "station": "prep_cut",
+   "type": "knife",
+   "mode": "chop",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "knife",
+     "hand": "R",
+     "mode": "chop",
+     "label": "Küchenmesser"
+    },
+    {
+     "type": "food",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Lebensmittel"
+    }
+   ],
+   "activity": "k70_cut_talk"
+  },
+  "k70_mix_idle": {
+   "label": "Rührlöffel",
+   "station": "prep_mix",
+   "type": "spoon",
+   "mode": "stir",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "spoon",
+     "hand": "R",
+     "mode": "stir",
+     "label": "Rührlöffel"
+    },
+    {
+     "type": "bowl",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Schüssel"
+    }
+   ],
+   "activity": "k70_mix_idle"
+  },
+  "k70_mix_talk": {
+   "label": "Rührlöffel",
+   "station": "prep_mix",
+   "type": "spoon",
+   "mode": "stir",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "spoon",
+     "hand": "R",
+     "mode": "stir",
+     "label": "Rührlöffel"
+    },
+    {
+     "type": "bowl",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Schüssel"
+    }
+   ],
+   "activity": "k70_mix_talk"
+  },
+  "k70_wash_talk_girl": {
+   "label": "Schwamm",
+   "station": "sink",
+   "type": "sponge",
+   "mode": "wipe",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "sponge",
+     "hand": "R",
+     "mode": "wipe",
+     "label": "Schwamm"
+    },
+    {
+     "type": "plate",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Teller"
+    }
+   ],
+   "activity": "k70_wash_talk_girl"
+  },
+  "k70_wash_talk_guy": {
+   "label": "Geschirrtuch",
+   "station": "sink",
+   "type": "dishcloth",
+   "mode": "wipe",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "dishcloth",
+     "hand": "R",
+     "mode": "wipe",
+     "label": "Geschirrtuch"
+    },
+    {
+     "type": "plate",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Teller"
+    }
+   ],
+   "activity": "k70_wash_talk_guy"
+  },
+  "k70_tea_pour_talk": {
+   "label": "Teekanne",
+   "station": "dining",
+   "type": "teapot",
+   "mode": "pour",
+   "hand": "both",
+   "lane": "both",
+   "hand_props": [
+    {
+     "type": "teapot",
+     "hand": "both",
+     "mode": "pour",
+     "label": "Teekanne"
+    }
+   ],
+   "activity": "k70_tea_pour_talk"
+  },
+  "k70_tea_pour_silent": {
+   "label": "Teekanne",
+   "station": "dining",
+   "type": "teapot",
+   "mode": "pour",
+   "hand": "both",
+   "lane": "both",
+   "hand_props": [
+    {
+     "type": "teapot",
+     "hand": "both",
+     "mode": "pour",
+     "label": "Teekanne"
+    }
+   ],
+   "activity": "k70_tea_pour_silent"
+  },
+  "k70_tea_sip_talk": {
+   "label": "Teetasse",
+   "station": "dining",
+   "type": "teacup",
+   "mode": "sip",
+   "hand": "L",
+   "hand_props": [
+    {
+     "type": "teacup",
+     "hand": "L",
+     "mode": "sip",
+     "label": "Teetasse"
+    }
+   ],
+   "activity": "k70_tea_sip_talk"
+  },
+  "k70_tea_sip_silent": {
+   "label": "Teetasse",
+   "station": "dining",
+   "type": "teacup",
+   "mode": "sip",
+   "hand": "L",
+   "hand_props": [
+    {
+     "type": "teacup",
+     "hand": "L",
+     "mode": "sip",
+     "label": "Teetasse"
+    }
+   ],
+   "activity": "k70_tea_sip_silent"
+  },
+  "k70_bowl_drink": {
+   "label": "Schüssel",
+   "station": "nook",
+   "type": "bowl",
+   "mode": "drink",
+   "hand": "both",
+   "lane": "both",
+   "hand_props": [
+    {
+     "type": "bowl",
+     "hand": "both",
+     "mode": "drink",
+     "label": "Schüssel"
+    }
+   ],
+   "activity": "k70_bowl_drink"
+  },
+  "k70_bowl_eat_01": {
+   "label": "Schüssel",
+   "station": "nook",
+   "type": "bowl",
+   "mode": "hold",
+   "hand": "L",
+   "hand_props": [
+    {
+     "type": "bowl",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Schüssel"
+    },
+    {
+     "type": "spoon",
+     "hand": "R",
+     "mode": "eat",
+     "label": "Löffel"
+    }
+   ],
+   "activity": "k70_bowl_eat_01"
+  },
+  "k70_bowl_eat_02": {
+   "label": "Schüssel",
+   "station": "nook",
+   "type": "bowl",
+   "mode": "hold",
+   "hand": "L",
+   "hand_props": [
+    {
+     "type": "bowl",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Schüssel"
+    },
+    {
+     "type": "spoon",
+     "hand": "R",
+     "mode": "eat",
+     "label": "Löffel"
+    }
+   ],
+   "activity": "k70_bowl_eat_02"
+  },
+  "k70_apple_01": {
+   "label": "Apfel",
+   "station": "nook",
+   "type": "apple",
+   "mode": "eat",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "apple",
+     "hand": "R",
+     "mode": "eat",
+     "label": "Apfel"
+    }
+   ],
+   "activity": "k70_apple_01"
+  },
+  "k70_apple_02": {
+   "label": "Apfel",
+   "station": "nook",
+   "type": "apple",
+   "mode": "eat",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "apple",
+     "hand": "R",
+     "mode": "eat",
+     "label": "Apfel"
+    }
+   ],
+   "activity": "k70_apple_02"
+  },
+  "k70_apple_03": {
+   "label": "Apfel",
+   "station": "nook",
+   "type": "apple",
+   "mode": "eat",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "apple",
+     "hand": "R",
+     "mode": "eat",
+     "label": "Apfel"
+    }
+   ],
+   "activity": "k70_apple_03"
+  },
+  "k70_apple_04": {
+   "label": "Apfel",
+   "station": "nook",
+   "type": "apple",
+   "mode": "eat",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "apple",
+     "hand": "R",
+     "mode": "eat",
+     "label": "Apfel"
+    }
+   ],
+   "activity": "k70_apple_04"
+  },
+  "k70_laptop_bed_movie_01": {
+   "label": "Laptop",
+   "station": "bed",
+   "type": "laptop",
+   "mode": "lap",
+   "screen": "movie",
+   "hand": "",
+   "activity": "k70_laptop_bed_movie_01"
+  },
+  "k70_laptop_bed_movie_close": {
+   "label": "Laptop",
+   "station": "bed",
+   "type": "laptop",
+   "mode": "lap",
+   "screen": "movie",
+   "hand": "",
+   "activity": "k70_laptop_bed_movie_close"
+  },
+  "k70_laptop_bed_typing": {
+   "label": "Laptop",
+   "station": "bed",
+   "type": "laptop",
+   "mode": "lap",
+   "screen": "work",
+   "hand": "",
+   "activity": "k70_laptop_bed_typing"
+  },
+  "k70_laptop_bed_typing_close": {
+   "label": "Laptop",
+   "station": "bed",
+   "type": "laptop",
+   "mode": "lap",
+   "screen": "work",
+   "hand": "",
+   "activity": "k70_laptop_bed_typing_close"
+  },
+  "k70_laptop_desk": {
+   "label": "Laptop",
+   "station": "desk",
+   "type": "laptop",
+   "mode": "desk",
+   "screen": "work",
+   "hand": "",
+   "activity": "k70_laptop_desk"
+  },
+  "k70_clean_bathtub": {
+   "label": "Schwamm",
+   "station": "tub_clean",
+   "type": "sponge",
+   "mode": "wipe",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "sponge",
+     "hand": "R",
+     "mode": "wipe",
+     "label": "Schwamm"
+    },
+    {
+     "type": "dishcloth",
+     "hand": "L",
+     "mode": "wipe",
+     "label": "Geschirrtuch"
+    }
+   ],
+   "activity": "k70_clean_bathtub"
+  },
+  "k70_bed_eat_force": {
+   "label": "Schüssel",
+   "station": "bed",
+   "type": "bowl",
+   "mode": "hold",
+   "hand": "L",
+   "hand_props": [
+    {
+     "type": "bowl",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Schüssel"
+    },
+    {
+     "type": "spoon",
+     "hand": "R",
+     "mode": "eat",
+     "label": "Löffel"
+    }
+   ],
+   "activity": "k70_bed_eat_force"
+  },
+  "w70_sauna_sit_calm": {
+   "label": "Handtuch",
+   "station": "sauna_bench_lower",
+   "type": "towel",
+   "mode": "hold",
+   "hand": "L",
+   "hand_props": [
+    {
+     "type": "towel",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Handtuch"
+    }
+   ],
+   "activity": "w70_sauna_sit_calm"
+  },
+  "w70_sauna_sit_relax": {
+   "label": "Handtuch",
+   "station": "sauna_bench_upper",
+   "type": "towel",
+   "mode": "hold",
+   "hand": "L",
+   "hand_props": [
+    {
+     "type": "towel",
+     "hand": "L",
+     "mode": "hold",
+     "label": "Handtuch"
+    }
+   ],
+   "activity": "w70_sauna_sit_relax"
+  },
+  "w70_sauna_water_silent": {
+   "label": "Trinkglas",
+   "station": "sauna_bench_lower",
+   "type": "glass",
+   "mode": "sip",
+   "hand": "L",
+   "hand_props": [
+    {
+     "type": "glass",
+     "hand": "L",
+     "mode": "sip",
+     "label": "Trinkglas"
+    }
+   ],
+   "activity": "w70_sauna_water_silent"
+  },
+  "w70_sauna_water_talk": {
+   "label": "Trinkglas",
+   "station": "sauna_bench_lower",
+   "type": "glass",
+   "mode": "sip",
+   "hand": "L",
+   "hand_props": [
+    {
+     "type": "glass",
+     "hand": "L",
+     "mode": "sip",
+     "label": "Trinkglas"
+    }
+   ],
+   "activity": "w70_sauna_water_talk"
+  },
+  "w70_sauna_aufguss_silent": {
+   "label": "Saunakübel",
+   "station": "sauna_stove",
+   "type": "sauna_bucket",
+   "mode": "hold",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "sauna_bucket",
+     "hand": "R",
+     "mode": "hold",
+     "label": "Saunakübel"
+    },
+    {
+     "type": "sauna_ladle",
+     "hand": "L",
+     "mode": "pour",
+     "label": "Aufgusskelle"
+    }
+   ],
+   "activity": "w70_sauna_aufguss_silent"
+  },
+  "w70_sauna_aufguss_talk": {
+   "label": "Saunakübel",
+   "station": "sauna_stove",
+   "type": "sauna_bucket",
+   "mode": "hold",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "sauna_bucket",
+     "hand": "R",
+     "mode": "hold",
+     "label": "Saunakübel"
+    },
+    {
+     "type": "sauna_ladle",
+     "hand": "L",
+     "mode": "pour",
+     "label": "Aufgusskelle"
+    }
+   ],
+   "activity": "w70_sauna_aufguss_talk"
+  },
+  "w70_rest_stretch": {
+   "label": "Handtuch",
+   "station": "rest_floor",
+   "type": "towel",
+   "mode": "hold",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "towel",
+     "hand": "R",
+     "mode": "hold",
+     "label": "Handtuch"
+    }
+   ],
+   "activity": "w70_rest_stretch"
   }
  },
  "clip_index": {
@@ -1175,7 +1923,48 @@
   "a2lie_handy_im_bett_02": "a2lie_handy_im_bett_02",
   "ls_date_bathtub_text": "bad_bathtub_phone",
   "ls_random_01": "ls_random_01",
-  "ls_date_brushing_hair": "bad_hair"
+  "ls_date_brushing_hair": "bad_hair",
+  "k70_dishes_01": "k70_dishes_01",
+  "k70_dishes_02": "k70_dishes_02",
+  "k70_counter_clean_01": "k70_counter_clean_01",
+  "k70_counter_clean_02": "k70_counter_clean_02",
+  "k70_cook_idle": "k70_cook_idle",
+  "k70_cook_talk": "k70_cook_talk",
+  "k70_cook_idle_left": "k70_cook_idle_left",
+  "k70_cook_talk_left": "k70_cook_talk_left",
+  "k70_cook_idle_right": "k70_cook_idle_right",
+  "k70_cook_talk_right": "k70_cook_talk_right",
+  "k70_cut_idle": "k70_cut_idle",
+  "k70_cut_talk": "k70_cut_talk",
+  "k70_mix_idle": "k70_mix_idle",
+  "k70_mix_talk": "k70_mix_talk",
+  "k70_wash_talk_girl": "k70_wash_talk_girl",
+  "k70_wash_talk_guy": "k70_wash_talk_guy",
+  "k70_tea_pour_talk": "k70_tea_pour_talk",
+  "k70_tea_pour_silent": "k70_tea_pour_silent",
+  "k70_tea_sip_talk": "k70_tea_sip_talk",
+  "k70_tea_sip_silent": "k70_tea_sip_silent",
+  "k70_bowl_drink": "k70_bowl_drink",
+  "k70_bowl_eat_01": "k70_bowl_eat_01",
+  "k70_bowl_eat_02": "k70_bowl_eat_02",
+  "k70_apple_01": "k70_apple_01",
+  "k70_apple_02": "k70_apple_02",
+  "k70_apple_03": "k70_apple_03",
+  "k70_apple_04": "k70_apple_04",
+  "k70_laptop_bed_movie_01": "k70_laptop_bed_movie_01",
+  "k70_laptop_bed_movie_close": "k70_laptop_bed_movie_close",
+  "k70_laptop_bed_typing": "k70_laptop_bed_typing",
+  "k70_laptop_bed_typing_close": "k70_laptop_bed_typing_close",
+  "k70_laptop_desk": "k70_laptop_desk",
+  "k70_clean_bathtub": "k70_clean_bathtub",
+  "k70_bed_eat_force": "k70_bed_eat_force",
+  "w70_sauna_sit_calm": "w70_sauna_sit_calm",
+  "w70_sauna_sit_relax": "w70_sauna_sit_relax",
+  "w70_sauna_water_silent": "w70_sauna_water_silent",
+  "w70_sauna_water_talk": "w70_sauna_water_talk",
+  "w70_sauna_aufguss_silent": "w70_sauna_aufguss_silent",
+  "w70_sauna_aufguss_talk": "w70_sauna_aufguss_talk",
+  "w70_rest_stretch": "w70_rest_stretch"
  },
  "sessions": {
   "sofa_quiet": [
@@ -1403,6 +2192,92 @@
   "phone_bed": [
    "a2lie_handy_im_bett_01",
    "a2lie_handy_im_bett_02"
+  ],
+  "kitchen_wash": [
+   "k70_counter_clean_01",
+   "k70_counter_clean_02",
+   "k70_dishes_01",
+   "k70_dishes_02",
+   "k70_wash_talk_girl",
+   "k70_wash_talk_guy"
+  ],
+  "cook_prep": [
+   "k70_cook_idle",
+   "k70_cook_idle_left",
+   "k70_cook_idle_right",
+   "k70_cook_talk",
+   "k70_cook_talk_left",
+   "k70_cook_talk_right",
+   "k70_cut_idle",
+   "k70_cut_talk",
+   "k70_mix_idle",
+   "k70_mix_talk"
+  ],
+  "island_talk": [
+   "k70_island_rested",
+   "k70_island_sit",
+   "k70_island_stand_01",
+   "k70_island_stand_02"
+  ],
+  "tea_table": [
+   "k70_cereal_choke",
+   "k70_tea_pour_silent",
+   "k70_tea_pour_talk",
+   "k70_tea_sip_silent",
+   "k70_tea_sip_talk"
+  ],
+  "nook_eat": [
+   "k70_apple_01",
+   "k70_apple_02",
+   "k70_apple_03",
+   "k70_apple_04",
+   "k70_bowl_drink",
+   "k70_bowl_eat_01",
+   "k70_bowl_eat_02"
+  ],
+  "laptop_bed": [
+   "k70_laptop_bed_movie_01",
+   "k70_laptop_bed_movie_close",
+   "k70_laptop_bed_typing",
+   "k70_laptop_bed_typing_close"
+  ],
+  "study_work": [
+   "k70_laptop_desk",
+   "k70_pc_help_a",
+   "k70_pc_help_b"
+  ],
+  "move_extra": [
+   "k70_crouch_sprint",
+   "k70_jump_object",
+   "k70_sad_walk",
+   "k70_skip",
+   "k70_step_down_walk",
+   "k70_stomp_walk"
+  ],
+  "bath_clean": [
+   "k70_clean_bathtub"
+  ],
+  "bed_eat": [
+   "k70_bed_eat_force"
+  ],
+  "sauna_visit": [
+   "w70_sauna_aufguss_silent",
+   "w70_sauna_aufguss_talk",
+   "w70_sauna_bank_talk_a",
+   "w70_sauna_bank_talk_b",
+   "w70_sauna_sit_calm",
+   "w70_sauna_sit_relax",
+   "w70_sauna_water_silent",
+   "w70_sauna_water_talk"
+  ],
+  "sauna_rest": [
+   "w70_lounge_calm",
+   "w70_lounge_rest",
+   "w70_lounge_wrap",
+   "w70_rest_stretch"
+  ],
+  "wellness_cool": [
+   "w70_cool_down"
   ]
  },
  "activity_sessions": {
@@ -1595,7 +2470,67 @@
   "a2_handy_umsehen_01": "phone_walk",
   "a2_handy_umsehen_02": "phone_walk",
   "a2lie_handy_im_bett_01": "phone_bed",
-  "a2lie_handy_im_bett_02": "phone_bed"
+  "a2lie_handy_im_bett_02": "phone_bed",
+  "k70_counter_clean_01": "kitchen_wash",
+  "k70_counter_clean_02": "kitchen_wash",
+  "k70_dishes_01": "kitchen_wash",
+  "k70_dishes_02": "kitchen_wash",
+  "k70_wash_talk_girl": "kitchen_wash",
+  "k70_wash_talk_guy": "kitchen_wash",
+  "k70_cook_idle": "cook_prep",
+  "k70_cook_idle_left": "cook_prep",
+  "k70_cook_idle_right": "cook_prep",
+  "k70_cook_talk": "cook_prep",
+  "k70_cook_talk_left": "cook_prep",
+  "k70_cook_talk_right": "cook_prep",
+  "k70_cut_idle": "cook_prep",
+  "k70_cut_talk": "cook_prep",
+  "k70_mix_idle": "cook_prep",
+  "k70_mix_talk": "cook_prep",
+  "k70_island_rested": "island_talk",
+  "k70_island_sit": "island_talk",
+  "k70_island_stand_01": "island_talk",
+  "k70_island_stand_02": "island_talk",
+  "k70_cereal_choke": "tea_table",
+  "k70_tea_pour_silent": "tea_table",
+  "k70_tea_pour_talk": "tea_table",
+  "k70_tea_sip_silent": "tea_table",
+  "k70_tea_sip_talk": "tea_table",
+  "k70_apple_01": "nook_eat",
+  "k70_apple_02": "nook_eat",
+  "k70_apple_03": "nook_eat",
+  "k70_apple_04": "nook_eat",
+  "k70_bowl_drink": "nook_eat",
+  "k70_bowl_eat_01": "nook_eat",
+  "k70_bowl_eat_02": "nook_eat",
+  "k70_laptop_bed_movie_01": "laptop_bed",
+  "k70_laptop_bed_movie_close": "laptop_bed",
+  "k70_laptop_bed_typing": "laptop_bed",
+  "k70_laptop_bed_typing_close": "laptop_bed",
+  "k70_laptop_desk": "study_work",
+  "k70_pc_help_a": "study_work",
+  "k70_pc_help_b": "study_work",
+  "k70_crouch_sprint": "move_extra",
+  "k70_jump_object": "move_extra",
+  "k70_sad_walk": "move_extra",
+  "k70_skip": "move_extra",
+  "k70_step_down_walk": "move_extra",
+  "k70_stomp_walk": "move_extra",
+  "k70_clean_bathtub": "bath_clean",
+  "k70_bed_eat_force": "bed_eat",
+  "w70_sauna_aufguss_silent": "sauna_visit",
+  "w70_sauna_aufguss_talk": "sauna_visit",
+  "w70_sauna_bank_talk_a": "sauna_visit",
+  "w70_sauna_bank_talk_b": "sauna_visit",
+  "w70_sauna_sit_calm": "sauna_visit",
+  "w70_sauna_sit_relax": "sauna_visit",
+  "w70_sauna_water_silent": "sauna_visit",
+  "w70_sauna_water_talk": "sauna_visit",
+  "w70_lounge_calm": "sauna_rest",
+  "w70_lounge_rest": "sauna_rest",
+  "w70_lounge_wrap": "sauna_rest",
+  "w70_rest_stretch": "sauna_rest",
+  "w70_cool_down": "wellness_cool"
  },
  "session_labels": {
   "phone_call": "Telefonate & Anrufe",
@@ -1616,6 +2551,1094 @@
   "sofa_quiet": "Ruhe auf dem Sofa",
   "conversation": "Gespräche",
   "dance": "Tanzen",
-  "walk": "Unterwegs"
+  "walk": "Unterwegs",
+  "kitchen_wash": "Geschirr, Spüle & Platte",
+  "cook_prep": "Kochen, Schneiden & Rühren",
+  "island_talk": "Gespräche an der Kücheninsel",
+  "tea_table": "Tee & Esstisch",
+  "nook_eat": "Frühstücksecke & Schüssel",
+  "bed_eat": "Essen im Bett",
+  "laptop_bed": "Laptop im Bett",
+  "study_work": "Arbeit am Schreibtisch",
+  "move_extra": "Bewegung & Sprünge",
+  "bath_clean": "Badreinigung",
+  "sauna_visit": "Sauna · Sitzen, Trinken & Aufguss",
+  "sauna_rest": "Ruhebereich & Wellnessliegen",
+  "wellness_cool": "Abkühlung unter der Dusche"
+ },
+ "scene_geometry": {
+  "kitchen": {
+   "floorY": 0.0155,
+   "room": {
+    "x0": -2.75,
+    "x1": 4.05,
+    "z0": -1.78,
+    "z1": 1.45
+   },
+   "island": {
+    "x": -0.8,
+    "z": 0.03,
+    "w": 2.85,
+    "d": 0.78,
+    "topY": 0.995
+   },
+   "counterRun": {
+    "x": -0.8,
+    "z": -1.45,
+    "w": 3.0,
+    "d": 0.62,
+    "topY": 0.995
+   },
+   "fridge": {
+    "x": 0.86,
+    "z": -1.405,
+    "w": 0.72,
+    "d": 0.67,
+    "h": 1.95
+   },
+   "sink": {
+    "x": -1.85,
+    "z": -0.225,
+    "topY": 0.995
+   },
+   "cooktop": {
+    "x": -0.05,
+    "z": -0.225,
+    "topY": 0.995
+   },
+   "prep": {
+    "x": -0.56,
+    "z": -0.2,
+    "topY": 0.995
+   },
+   "mixStation": {
+    "x": 0.36,
+    "z": -0.18,
+    "topY": 0.995
+   },
+   "wipeStation": {
+    "x": -1.05,
+    "z": -0.2,
+    "topY": 0.995
+   },
+   "islandStool": {
+    "x": 1.03,
+    "z": 0.58,
+    "seatY": 0.528
+   },
+   "dining": {
+    "x": 2.02,
+    "z": 0.38,
+    "w": 1.04,
+    "d": 0.8,
+    "topY": 0.775,
+    "thick": 0.034
+   },
+   "chairs": [
+    {
+     "x": 1.72,
+     "z": -0.42,
+     "seatY": 0.48,
+     "yaw": 0.0
+    },
+    {
+     "x": 2.32,
+     "z": -0.42,
+     "seatY": 0.48,
+     "yaw": 0.0
+    }
+   ],
+   "nook": {
+    "x": 3.24,
+    "z": -0.52,
+    "cushionTop": 0.04
+   },
+   "nookSeats": [
+    {
+     "x": 2.76,
+     "z": -0.52
+    },
+    {
+     "x": 3.7,
+     "z": -0.52
+    },
+    {
+     "x": 3.24,
+     "z": -0.52
+    }
+   ]
+  },
+  "study": {
+   "floorY": 0.0155,
+   "room": {
+    "x0": -2.35,
+    "x1": 2.35,
+    "z0": -1.78,
+    "z1": 1.45
+   },
+   "desk": {
+    "x": 0.0,
+    "z": -0.55,
+    "w": 2.05,
+    "d": 0.75,
+    "topY": 0.76
+   },
+   "chair": {
+    "x": 0.0,
+    "z": 0.02,
+    "seatY": 0.44
+   },
+   "monitor": {
+    "x": 0.08,
+    "z": -0.56,
+    "y": 0.76,
+    "yaw": 0.1
+   },
+   "laptop": {
+    "x": 0.0,
+    "z": -0.33,
+    "y": 0.76
+   },
+   "bookshelf": {
+    "x": 1.48,
+    "z": -1.6,
+    "w": 0.95,
+    "h": 2.08
+   }
+  },
+  "sauna": {
+   "floorY": 0.0155,
+   "room": {
+    "x0": -2.35,
+    "x1": 2.38,
+    "z0": -1.72,
+    "z1": 1.32
+   },
+   "cabin": {
+    "x0": -2.22,
+    "x1": -0.08,
+    "z0": -1.66,
+    "z1": 0.38,
+    "h": 2.22,
+    "glassZ": 0.39
+   },
+   "lowerBench": {
+    "x": -1.16,
+    "z": -0.79,
+    "w": 1.78,
+    "d": 0.78,
+    "topY": 0.38
+   },
+   "upperBench": {
+    "x": -1.16,
+    "z": -1.27,
+    "w": 1.78,
+    "d": 0.48,
+    "topY": 0.745
+   },
+   "seats": {
+    "lowerA": {
+     "x": -1.55,
+     "z": -0.59,
+     "anchorZ": -0.47,
+     "topY": 0.38,
+     "floorY": 0.0155,
+     "tier": "lower"
+    },
+    "lowerB": {
+     "x": -0.77,
+     "z": -0.59,
+     "anchorZ": -0.47,
+     "topY": 0.38,
+     "floorY": 0.0155,
+     "tier": "lower"
+    },
+    "upperA": {
+     "x": -1.55,
+     "z": -1.17,
+     "anchorZ": -1.08,
+     "topY": 0.745,
+     "floorY": 0.41,
+     "tier": "upper"
+    },
+    "upperB": {
+     "x": -0.77,
+     "z": -1.17,
+     "anchorZ": -1.08,
+     "topY": 0.745,
+     "floorY": 0.41,
+     "tier": "upper"
+    }
+   },
+   "stove": {
+    "x": -0.34,
+    "z": -0.26,
+    "radius": 0.19,
+    "topY": 0.74
+   },
+   "bucket": {
+    "x": -0.68,
+    "z": 0.02,
+    "y": 0.02
+   },
+   "loungers": [
+    {
+     "id": "loungerA",
+     "x": 0.64,
+     "z": 0.08,
+     "w": 0.86,
+     "len": 2.12,
+     "topY": 0.5
+    },
+    {
+     "id": "loungerB",
+     "x": 1.64,
+     "z": 0.08,
+     "w": 0.86,
+     "len": 2.12,
+     "topY": 0.5
+    }
+   ],
+   "sideTable": {
+    "x": 2.24,
+    "z": -0.62,
+    "y": 0.54,
+    "r": 0.14
+   }
+  }
+ },
+ "scene_anchors": {
+  "kitchen": {
+   "k70_dishes_01": {
+    "x": -1.85,
+    "z": -0.66,
+    "yaw": -3.0567,
+    "focusX": -1.8,
+    "focusZ": -0.18
+   },
+   "k70_dishes_02": {
+    "x": -1.85,
+    "z": -0.66,
+    "yaw": -3.0567,
+    "focusX": -1.8,
+    "focusZ": -0.18
+   },
+   "k70_wash_talk_girl": {
+    "x": -1.85,
+    "z": -0.62,
+    "yaw": 3.046,
+    "focusX": -1.8,
+    "focusZ": -0.18
+   },
+   "k70_wash_talk_guy": {
+    "x": -2.55,
+    "z": -0.6,
+    "yaw": 0.4007,
+    "focusX": -2.05,
+    "focusZ": -0.18
+   },
+   "k70_counter_clean_01": {
+    "x": -1.05,
+    "z": -0.62,
+    "yaw": 3.1177,
+    "focusX": -1.02,
+    "focusZ": -0.18
+   },
+   "k70_counter_clean_02": {
+    "x": -1.05,
+    "z": -0.62,
+    "yaw": 3.1187,
+    "focusX": -1.02,
+    "focusZ": -0.18
+   },
+   "k70_island_rested": {
+    "x": -0.78,
+    "z": -0.615,
+    "yaw": -3.1036,
+    "focusX": -0.75,
+    "focusZ": -0.18
+   },
+   "k70_island_stand_01": {
+    "x": 0.42,
+    "z": -0.62,
+    "yaw": -1.96,
+    "focusX": 0.15,
+    "focusZ": -0.16
+   },
+   "k70_island_stand_02": {
+    "x": -0.38,
+    "z": -0.6,
+    "yaw": 3.097,
+    "focusX": -0.38,
+    "focusZ": -0.16
+   },
+   "k70_cut_idle": {
+    "x": -0.56,
+    "z": -0.62,
+    "yaw": 3.0785,
+    "focusX": -0.55,
+    "focusZ": -0.16
+   },
+   "k70_cut_talk": {
+    "x": -0.56,
+    "z": -0.62,
+    "yaw": 3.0789,
+    "focusX": -0.55,
+    "focusZ": -0.16
+   },
+   "k70_cook_idle": {
+    "x": -0.05,
+    "z": -0.62,
+    "yaw": -3.1322,
+    "focusX": -0.05,
+    "focusZ": -0.16
+   },
+   "k70_cook_talk": {
+    "x": -0.05,
+    "z": -0.62,
+    "yaw": -3.1322,
+    "focusX": -0.05,
+    "focusZ": -0.16
+   },
+   "k70_cook_idle_left": {
+    "x": -0.05,
+    "z": -0.62,
+    "yaw": -3.1322,
+    "focusX": -0.05,
+    "focusZ": -0.16
+   },
+   "k70_cook_talk_left": {
+    "x": -0.05,
+    "z": -0.62,
+    "yaw": -3.1327,
+    "focusX": -0.05,
+    "focusZ": -0.16
+   },
+   "k70_cook_idle_right": {
+    "x": -0.05,
+    "z": -0.62,
+    "yaw": -3.1322,
+    "focusX": -0.05,
+    "focusZ": -0.16
+   },
+   "k70_cook_talk_right": {
+    "x": -0.05,
+    "z": -0.62,
+    "yaw": -3.1321,
+    "focusX": -0.05,
+    "focusZ": -0.16
+   },
+   "k70_mix_idle": {
+    "x": 0.36,
+    "z": -0.62,
+    "yaw": -0.0317,
+    "focusX": 0.32,
+    "focusZ": -0.16
+   },
+   "k70_mix_talk": {
+    "x": 0.36,
+    "z": -0.62,
+    "yaw": -0.0317,
+    "focusX": 0.32,
+    "focusZ": -0.16
+   },
+   "k70_island_sit": {
+    "x": 1.03,
+    "z": 0.58,
+    "yaw": -1.6438,
+    "focusX": 1.12,
+    "focusZ": -0.08
+   },
+   "k70_tea_sip_talk": {
+    "x": 1.72,
+    "z": -0.42,
+    "yaw": -0.0551,
+    "focusX": 2.02,
+    "focusZ": 0.24,
+    "seatTop": 0.5
+   },
+   "k70_tea_sip_silent": {
+    "x": 2.32,
+    "z": -0.42,
+    "yaw": -0.0532,
+    "focusX": 2.02,
+    "focusZ": 0.24,
+    "seatTop": 0.5
+   },
+   "k70_cereal_choke": {
+    "x": 1.72,
+    "z": -0.42,
+    "yaw": 0.0018,
+    "focusX": 2.02,
+    "focusZ": 0.24,
+    "seatTop": 0.467
+   },
+   "k70_tea_pour_talk": {
+    "x": 2.74,
+    "z": 0.22,
+    "yaw": -0.5301,
+    "focusX": 2.15,
+    "focusZ": 0.3
+   },
+   "k70_tea_pour_silent": {
+    "x": 2.74,
+    "z": 0.22,
+    "yaw": -0.5301,
+    "focusX": 2.15,
+    "focusZ": 0.3
+   },
+   "k70_apple_01": {
+    "x": 2.76,
+    "z": -0.52,
+    "yaw": 1.5557,
+    "focusX": 3.24,
+    "focusZ": -0.3,
+    "floorY": 0.0555
+   },
+   "k70_apple_03": {
+    "x": 2.76,
+    "z": -0.52,
+    "yaw": 1.6371,
+    "focusX": 3.24,
+    "focusZ": -0.3,
+    "floorY": 0.0555
+   },
+   "k70_apple_02": {
+    "x": 3.72,
+    "z": -0.52,
+    "yaw": 1.5764,
+    "focusX": 3.24,
+    "focusZ": -0.3,
+    "floorY": 0.0555
+   },
+   "k70_apple_04": {
+    "x": 3.72,
+    "z": -0.52,
+    "yaw": 1.5883,
+    "focusX": 3.24,
+    "focusZ": -0.3,
+    "floorY": 0.0555
+   },
+   "k70_bowl_drink": {
+    "x": 3.24,
+    "z": -0.52,
+    "yaw": -0.0128,
+    "focusX": 3.24,
+    "focusZ": -0.28,
+    "floorY": 0.0555
+   },
+   "k70_bowl_eat_01": {
+    "x": 3.24,
+    "z": -0.52,
+    "yaw": -0.0867,
+    "focusX": 3.24,
+    "focusZ": -0.28,
+    "floorY": 0.0555
+   },
+   "k70_bowl_eat_02": {
+    "x": 3.24,
+    "z": -0.52,
+    "yaw": -0.0867,
+    "focusX": 3.24,
+    "focusZ": -0.28,
+    "floorY": 0.0555
+   },
+   "k70_bowl_give_01": {
+    "x": 3.24,
+    "z": -0.52,
+    "yaw": -0.0238,
+    "focusX": 3.24,
+    "focusZ": -0.28,
+    "floorY": 0.0555
+   },
+   "k70_bowl_give_02": {
+    "x": 3.24,
+    "z": -0.52,
+    "yaw": -3.0935,
+    "focusX": 3.24,
+    "focusZ": -0.28,
+    "floorY": 0.0555
+   },
+   "k70_bowl_drink_child": {
+    "x": 3.24,
+    "z": -0.52,
+    "yaw": -0.0134,
+    "focusX": 3.24,
+    "focusZ": -0.28,
+    "floorY": 0.0555
+   },
+   "k70_sweep_plate": {
+    "x": 1.02,
+    "z": 0.8,
+    "yaw": 0.1511,
+    "focusX": 1.02,
+    "focusZ": 0.62
+   },
+   "k70_tray_walk_collapse": {
+    "x": 1.02,
+    "z": 0.82,
+    "yaw": -0.0052,
+    "focusX": 1.02,
+    "focusZ": 0.6
+   }
+  },
+  "study": {
+   "k70_laptop_desk": {
+    "x": 0.0,
+    "z": 0.02,
+    "yaw": -3.125,
+    "focusX": 0.05,
+    "focusZ": -0.3,
+    "camYaw": 0.95,
+    "seatTop": 0.453
+   },
+   "k70_pc_help_b": {
+    "x": 0.0,
+    "z": 0.02,
+    "yaw": -0.0744,
+    "focusX": 0.05,
+    "focusZ": -0.32,
+    "camYaw": 0.95,
+    "seatTop": 0.496
+   },
+   "k70_pc_help_a": {
+    "x": 0.64,
+    "z": 0.08,
+    "yaw": 0.0,
+    "focusX": 0.05,
+    "focusZ": -0.32,
+    "camYaw": 0.95
+   }
+  },
+  "sauna": {
+   "seated": {
+    "x": -1.55,
+    "z": -0.47,
+    "yaw": 0.0,
+    "focusX": -1.55,
+    "focusZ": -0.09,
+    "camYaw": 0.1,
+    "floorY": 0.0155,
+    "seatSlot": "lowerA",
+    "seatTop": 0.41,
+    "companion": {
+     "x": -0.77,
+     "z": -0.47,
+     "yaw": 0.0,
+     "focusX": -0.77,
+     "focusZ": -0.09,
+     "floorY": 0.0155,
+     "seatSlot": "lowerB",
+     "seatTop": 0.41,
+     "camYaw": 0.1
+    }
+   },
+   "rascgal_sit_04": {
+    "x": -1.55,
+    "z": -1.08,
+    "yaw": 0.0,
+    "focusX": -1.55,
+    "focusZ": -0.7,
+    "camYaw": 0.1,
+    "floorY": 0.41,
+    "seatSlot": "upperA",
+    "seatTop": 0.775,
+    "companion": {
+     "x": -0.77,
+     "z": -1.08,
+     "yaw": 0.0,
+     "focusX": -0.77,
+     "focusZ": -0.7,
+     "floorY": 0.41,
+     "seatSlot": "upperB",
+     "seatTop": 0.775,
+     "camYaw": 0.1
+    }
+   },
+   "k70_tea_sip_silent": {
+    "x": -1.55,
+    "z": -0.47,
+    "yaw": -0.0532,
+    "focusX": -1.55,
+    "focusZ": -0.09,
+    "camYaw": 0.1,
+    "floorY": 0.0155,
+    "seatSlot": "lowerA",
+    "seatTop": 0.41,
+    "companion": {
+     "x": -0.77,
+     "z": -0.47,
+     "yaw": -0.0532,
+     "focusX": -0.77,
+     "focusZ": -0.09,
+     "floorY": 0.0155,
+     "seatSlot": "lowerB",
+     "seatTop": 0.41,
+     "camYaw": 0.1
+    }
+   },
+   "k70_tea_sip_talk": {
+    "x": -1.55,
+    "z": -0.47,
+    "yaw": -0.0551,
+    "focusX": -1.55,
+    "focusZ": -0.09,
+    "camYaw": 0.1,
+    "floorY": 0.0155,
+    "seatSlot": "lowerA",
+    "seatTop": 0.41,
+    "companion": {
+     "x": -0.77,
+     "z": -0.47,
+     "yaw": -0.0551,
+     "focusX": -0.77,
+     "focusZ": -0.09,
+     "floorY": 0.0155,
+     "seatSlot": "lowerB",
+     "seatTop": 0.41,
+     "camYaw": 0.1
+    }
+   },
+   "a2sit_sitzgespraech_01": {
+    "x": -1.55,
+    "z": -0.47,
+    "yaw": 0.06,
+    "focusX": -1.55,
+    "focusZ": -0.09,
+    "camYaw": 0.1,
+    "floorY": 0.0155,
+    "seatSlot": "lowerA",
+    "seatTop": 0.41,
+    "companion": {
+     "x": -0.77,
+     "z": -0.47,
+     "yaw": 0.06,
+     "focusX": -0.77,
+     "focusZ": -0.09,
+     "floorY": 0.0155,
+     "seatSlot": "lowerB",
+     "seatTop": 0.41,
+     "camYaw": 0.1
+    }
+   },
+   "a2sit_sitzgespraech_02": {
+    "x": -0.77,
+    "z": -0.47,
+    "yaw": -0.06,
+    "focusX": -0.77,
+    "focusZ": -0.09,
+    "camYaw": 0.1,
+    "floorY": 0.0155,
+    "seatSlot": "lowerB",
+    "seatTop": 0.41,
+    "companion": {
+     "x": -1.55,
+     "z": -0.47,
+     "yaw": -0.06,
+     "focusX": -1.55,
+     "focusZ": -0.09,
+     "floorY": 0.0155,
+     "seatSlot": "lowerA",
+     "seatTop": 0.41,
+     "camYaw": 0.1
+    }
+   },
+   "k70_tea_pour_silent": {
+    "x": -0.98,
+    "z": -0.1,
+    "yaw": 1.5907,
+    "focusX": -0.62,
+    "focusZ": -0.16,
+    "camYaw": 0.1,
+    "floorY": 0.0155,
+    "companion": {
+     "x": -1.42,
+     "z": -0.02,
+     "yaw": 1.5907,
+     "focusX": -0.66,
+     "focusZ": -0.14,
+     "camYaw": 0.1,
+     "camLift": 0.0,
+     "floorY": 0.0155,
+     "seatSlot": null,
+     "seatTop": null
+    }
+   },
+   "k70_tea_pour_talk": {
+    "x": -0.98,
+    "z": -0.1,
+    "yaw": 1.5907,
+    "focusX": -0.62,
+    "focusZ": -0.16,
+    "camYaw": 0.1,
+    "floorY": 0.0155,
+    "companion": {
+     "x": -1.42,
+     "z": -0.02,
+     "yaw": 1.5907,
+     "focusX": -0.66,
+     "focusZ": -0.14,
+     "camYaw": 0.1,
+     "camLift": 0.0,
+     "floorY": 0.0155,
+     "seatSlot": null,
+     "seatTop": null
+    }
+   },
+   "stretch": {
+    "x": 0.0,
+    "z": 0.9,
+    "yaw": 0.0,
+    "focusX": 0.12,
+    "focusZ": 0.45,
+    "camYaw": 0.1,
+    "floorY": 0.0155,
+    "companion": {
+     "x": 2.28,
+     "z": 0.9,
+     "yaw": 0.0,
+     "focusX": 1.95,
+     "focusZ": 0.45,
+     "camYaw": 0.1,
+     "floorY": 0.0155
+    }
+   },
+   "a2lie_aufwachen_03": {
+    "x": 0.64,
+    "z": -0.148,
+    "yaw": 0.0,
+    "focusX": 0.64,
+    "focusZ": 0.08,
+    "camYaw": 0.16,
+    "camElev": 0.72,
+    "focusY": 0.64,
+    "floorY": 0.502,
+    "seatSlot": "loungerA",
+    "seatTop": 0.5,
+    "companion": {
+     "x": 1.64,
+     "z": -0.148,
+     "yaw": 0.0,
+     "focusX": 1.64,
+     "focusZ": 0.08,
+     "camYaw": 0.16,
+     "camElev": 0.72,
+     "focusY": 0.64,
+     "floorY": 0.502,
+     "seatSlot": "loungerB",
+     "seatTop": 0.5
+    }
+   },
+   "a2lie_aufwachen_01": {
+    "x": 0.64,
+    "z": -0.06,
+    "yaw": 0.0,
+    "focusX": 0.64,
+    "focusZ": 0.08,
+    "camYaw": 0.16,
+    "camElev": 0.72,
+    "focusY": 0.64,
+    "floorY": 0.502,
+    "seatSlot": "loungerA",
+    "seatTop": 0.5,
+    "companion": {
+     "x": 1.64,
+     "z": -0.06,
+     "yaw": 0.0,
+     "focusX": 1.64,
+     "focusZ": 0.08,
+     "camYaw": 0.16,
+     "camElev": 0.72,
+     "focusY": 0.64,
+     "floorY": 0.502,
+     "seatSlot": "loungerB",
+     "seatTop": 0.5
+    }
+   },
+   "a2lie_aufwachen_05": {
+    "x": 0.64,
+    "z": -0.129,
+    "yaw": 0.0,
+    "focusX": 0.64,
+    "focusZ": 0.08,
+    "camYaw": 0.16,
+    "camElev": 0.72,
+    "focusY": 0.64,
+    "floorY": 0.502,
+    "seatSlot": "loungerA",
+    "seatTop": 0.5,
+    "companion": {
+     "x": 1.64,
+     "z": -0.129,
+     "yaw": 0.0,
+     "focusX": 1.64,
+     "focusZ": 0.08,
+     "camYaw": 0.16,
+     "camElev": 0.72,
+     "focusY": 0.64,
+     "floorY": 0.502,
+     "seatSlot": "loungerB",
+     "seatTop": 0.5
+    }
+   }
+  },
+  "bedroom": {},
+  "bathroom": {}
+ },
+ "scene_defaults": {
+  "kitchen": {
+   "primary": {
+    "x": 1.95,
+    "z": 0.82,
+    "yaw": 0.0,
+    "focusX": 1.85,
+    "focusZ": 0.32
+   },
+   "companion": {
+    "x": 1.05,
+    "z": 0.62,
+    "yaw": 0.0,
+    "focusX": 1.45,
+    "focusZ": 0.22
+   }
+  },
+  "study": {
+   "primary": {
+    "x": 0.28,
+    "z": 0.86,
+    "yaw": 0.0,
+    "focusX": 0.05,
+    "focusZ": -0.25,
+    "camYaw": 0.42
+   },
+   "companion": {
+    "x": -0.68,
+    "z": 0.62,
+    "yaw": 0.0,
+    "focusX": 0.05,
+    "focusZ": -0.2,
+    "camYaw": 0.42
+   }
+  },
+  "sauna": {
+   "primary": {
+    "x": -0.16,
+    "z": 0.78,
+    "yaw": 0.0,
+    "focusX": -0.3,
+    "focusZ": 0.02,
+    "camYaw": 0.1,
+    "camLift": 0.05
+   },
+   "companion": {
+    "x": 0.36,
+    "z": 0.74,
+    "yaw": 0.0,
+    "focusX": -0.1,
+    "focusZ": -0.05,
+    "camYaw": 0.1,
+    "camLift": 0.05
+   }
+  }
+ },
+ "stations": {
+  "kitchen": {
+   "sink": {
+    "x": -1.85,
+    "z": -0.225,
+    "topY": 0.995
+   },
+   "cooktop": {
+    "x": -0.05,
+    "z": -0.225,
+    "topY": 0.995
+   },
+   "prep": {
+    "x": -0.56,
+    "z": -0.2,
+    "topY": 0.995
+   },
+   "mix": {
+    "x": 0.36,
+    "z": -0.18,
+    "topY": 0.995
+   },
+   "wipe": {
+    "x": -1.05,
+    "z": -0.2,
+    "topY": 0.995
+   },
+   "island": {
+    "x": -0.8,
+    "z": 0.03,
+    "w": 2.85,
+    "d": 0.78,
+    "topY": 0.995
+   },
+   "islandStool": {
+    "x": 1.03,
+    "z": 0.58,
+    "seatY": 0.528
+   },
+   "dining": {
+    "x": 2.02,
+    "z": 0.38,
+    "w": 1.04,
+    "d": 0.8,
+    "topY": 0.775,
+    "thick": 0.034
+   },
+   "chairs": [
+    {
+     "x": 1.72,
+     "z": -0.42,
+     "seatY": 0.48,
+     "yaw": 0.0
+    },
+    {
+     "x": 2.32,
+     "z": -0.42,
+     "seatY": 0.48,
+     "yaw": 0.0
+    }
+   ],
+   "nook": {
+    "x": 3.24,
+    "z": -0.52,
+    "cushionTop": 0.04
+   },
+   "nookSeats": [
+    {
+     "x": 2.76,
+     "z": -0.52
+    },
+    {
+     "x": 3.7,
+     "z": -0.52
+    },
+    {
+     "x": 3.24,
+     "z": -0.52
+    }
+   ]
+  },
+  "study": {
+   "desk": {
+    "x": 0.0,
+    "z": -0.55,
+    "w": 2.05,
+    "d": 0.75,
+    "topY": 0.76
+   },
+   "chair": {
+    "x": 0.0,
+    "z": 0.02,
+    "seatY": 0.44
+   },
+   "monitor": {
+    "x": 0.08,
+    "z": -0.56,
+    "y": 0.76,
+    "yaw": 0.1
+   },
+   "laptop": {
+    "x": 0.0,
+    "z": -0.33,
+    "y": 0.76
+   }
+  },
+  "sauna": {
+   "cabin": {
+    "x0": -2.22,
+    "x1": -0.08,
+    "z0": -1.66,
+    "z1": 0.38,
+    "h": 2.22,
+    "glassZ": 0.39
+   },
+   "lowerBench": {
+    "x": -1.16,
+    "z": -0.79,
+    "w": 1.78,
+    "d": 0.78,
+    "topY": 0.38
+   },
+   "upperBench": {
+    "x": -1.16,
+    "z": -1.27,
+    "w": 1.78,
+    "d": 0.48,
+    "topY": 0.745
+   },
+   "seats": {
+    "lowerA": {
+     "x": -1.55,
+     "z": -0.59,
+     "anchorZ": -0.47,
+     "topY": 0.38,
+     "floorY": 0.0155,
+     "tier": "lower"
+    },
+    "lowerB": {
+     "x": -0.77,
+     "z": -0.59,
+     "anchorZ": -0.47,
+     "topY": 0.38,
+     "floorY": 0.0155,
+     "tier": "lower"
+    },
+    "upperA": {
+     "x": -1.55,
+     "z": -1.17,
+     "anchorZ": -1.08,
+     "topY": 0.745,
+     "floorY": 0.41,
+     "tier": "upper"
+    },
+    "upperB": {
+     "x": -0.77,
+     "z": -1.17,
+     "anchorZ": -1.08,
+     "topY": 0.745,
+     "floorY": 0.41,
+     "tier": "upper"
+    }
+   },
+   "stove": {
+    "x": -0.34,
+    "z": -0.26,
+    "radius": 0.19,
+    "topY": 0.74
+   },
+   "bucket": {
+    "x": -0.68,
+    "z": 0.02,
+    "y": 0.02
+   },
+   "loungers": [
+    {
+     "id": "loungerA",
+     "x": 0.64,
+     "z": 0.08,
+     "w": 0.86,
+     "len": 2.12,
+     "topY": 0.5
+    },
+    {
+     "id": "loungerB",
+     "x": 1.64,
+     "z": 0.08,
+     "w": 0.86,
+     "len": 2.12,
+     "topY": 0.5
+    }
+   ],
+   "sideTable": {
+    "x": 2.24,
+    "z": -0.62,
+    "y": 0.54,
+    "r": 0.14
+   }
+  }
  }
 }

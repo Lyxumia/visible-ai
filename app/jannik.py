@@ -34,7 +34,7 @@ SCENE_METADATA = ("scene", "effect")
 # v67 library metadata exposed to the control UI (all values are already
 # sanitised in the web catalogues; private source packages never appear here).
 LIBRARY_METADATA = ("section", "original_name", "original_name_source", "source", "source_package",
-                    "resource_id", "participants", "group", "furniture", "outfits", "motion",
+                    "resource_id", "source_key", "source_pose", "participants", "group", "furniture", "outfits", "motion",
                     "family", "paired", "shared_capable", "access", "category_tags",
                     "required_outfit", "nude_required", "unassigned_reason",
                     "incompatible", "incompatible_reason",
@@ -49,10 +49,13 @@ DEFAULT_SCENES = (
     {"id": "bedroom", "name": "Schlafzimmer", "sub": "Bett & Nachtlicht"},
     {"id": "fitness", "name": "Fitnessstudio", "sub": "Hanteln, Geräte & Rubber Floor"},
     {"id": "bathroom", "name": "Badezimmer", "sub": "Mosaik, Dusche & Badewanne"},
+    {"id": "kitchen", "name": "Küche & Essbereich", "sub": "Insel, Herd, Spüle & Esstisch"},
+    {"id": "study", "name": "Arbeitszimmer", "sub": "Schreibtisch, Monitor & Bücherregal"},
+    {"id": "sauna", "name": "Sauna & Wellness", "sub": "Holzsauna, Aufguss & zwei Wellnessliegen"},
 )
 DEFAULT_EFFECTS = {"workout": "fitness", "run": "bathroom", "hair": "bathroom", "soap": "bathroom",
                    "rinse": "bathroom", "bath": "bathroom", "shave": "bathroom", "care": "bathroom",
-                   "brush": "bathroom"}
+                   "brush": "bathroom", "cook": "kitchen", "sauna": "sauna", "aufguss": "sauna"}
 ALLOWED_SCENES = frozenset(item["id"] for item in DEFAULT_SCENES)
 ALLOWED_EFFECTS = frozenset(DEFAULT_EFFECTS)
 MOVEMENTS = {
@@ -157,8 +160,10 @@ PRIVATE_MOVEMENTS = _load_private_movements()
 OUTFITS = {"alltag": "Alltag", "sport": "Sport"}
 ACTIVITY_CATALOG_PATH = config.WEB_DIR / "static/avatar3d/activities.json"
 LIBRARY_MANIFEST_PATH = config.WEB_DIR / "static/avatar3d/library_manifest.json"
+KITCHEN_MANIFEST_PATH = config.WEB_DIR / "static/avatar3d/kitchen_computer_manifest.json"
 _ACTIVITY_CATALOG = None
 _LIBRARY_CLIPS = None
+_KITCHEN_CLIPS = None
 
 
 def scene_clips() -> dict:
@@ -204,14 +209,61 @@ def library_clips() -> dict:
     return _LIBRARY_CLIPS
 
 
-for _lib_name, _lib in library_clips().items():
+def kitchen_clips() -> dict:
+    """Manifest of the audited v70 kitchen/computer import (clip -> metadata)."""
+    global _KITCHEN_CLIPS
+    if _KITCHEN_CLIPS is None:
+        raw = json.loads(KITCHEN_MANIFEST_PATH.read_text(encoding="utf-8"))
+        clips = {}
+        for item in raw.get("clips", []):
+            if not isinstance(item, dict):
+                continue
+            name = str(item.get("name") or "")
+            if not name or name in clips:
+                raise ValueError(f"Ungültiger oder doppelter v70-Clip: {name!r}")
+            clips[name] = {
+                "activity_id": str(item.get("activity_id") or name),
+                "activity_name": str(item.get("activity_name") or name),
+                "duration": float(item.get("duration") or 0),
+                "category": str(item.get("category") or ""),
+            }
+        if len(clips) != int(raw.get("clip_count") or len(clips)):
+            raise ValueError("v70-Clipanzahl passt nicht zum Manifest")
+        _KITCHEN_CLIPS = clips
+    return _KITCHEN_CLIPS
+
+
+def all_pack_clips() -> dict:
+    return {**library_clips(), **kitchen_clips()}
+
+
+for _lib_name, _lib in all_pack_clips().items():
     MOVEMENTS[_lib["activity_id"]] = (_lib["activity_name"] or _lib_name, _lib["duration"])
+
+# v70 sauna/wellness activities reuse existing clips; register their stable
+# activity IDs for catalog validation (the clips themselves stay unchanged).
+SAUNA_ACTIVITY_IDS = {
+    "w70_sauna_sit_calm": ("Saunabank · ruhig sitzen", 8.0),
+    "w70_sauna_sit_relax": ("Saunabank · entspannt auf der oberen Bank", 7.7),
+    "w70_sauna_water_silent": ("Sauna · Wasser trinken", 18.367),
+    "w70_sauna_water_talk": ("Sauna · Wasser trinken & plaudern", 14.7),
+    "w70_sauna_aufguss_silent": ("Aufguss geben · still", 9.033),
+    "w70_sauna_aufguss_talk": ("Aufguss geben & erzählen", 9.033),
+    "w70_rest_stretch": ("Im Ruhebereich strecken", 5.8),
+    "w70_lounge_rest": ("Wellnessliege · ruhen", 5.367),
+    "w70_lounge_calm": ("Wellnessliege · entspannen", 4.033),
+    "w70_lounge_wrap": ("Wellnessliege · sanft ruhen", 11.367),
+    "w70_sauna_bank_talk_a": ("Saunabank · Gespräch A", 6.8),
+    "w70_sauna_bank_talk_b": ("Saunabank · Gespräch B", 6.8),
+    "w70_cool_down": ("Abkühlung · Duschen", 15.6),
+}
+MOVEMENTS.update(SAUNA_ACTIVITY_IDS)
 
 
 def clip_duration(clip: str) -> float:
     if clip in PRIVATE_MOVEMENTS:
         return float(PRIVATE_MOVEMENTS[clip][1])
-    library = library_clips()
+    library = all_pack_clips()
     if clip in library:
         return float(library[clip]["duration"])
     scene_map = scene_clips()
@@ -305,7 +357,7 @@ def _catalog() -> dict:
         if bool(item.get("private")) != is_private:
             raise ValueError(f"Privat-Kennzeichnung passt nicht zu {cid}")
         clip = item.get("clip", cid)
-        valid_clips = set(BASE_CLIP_NAMES) | set(PRIVATE_MOVEMENTS) | set(scene_clips()) | set(library_clips())
+        valid_clips = set(BASE_CLIP_NAMES) | set(PRIVATE_MOVEMENTS) | set(scene_clips()) | set(all_pack_clips())
         incompatible = bool(item.get("incompatible"))
         if not isinstance(clip, str) or (clip not in valid_clips and not incompatible):
             raise ValueError(f"Unbekannte Animationsquelle für {cid}: {clip!r}")
@@ -536,6 +588,8 @@ def gallery_config(overrides: dict | None = None):
         "outfits": [{"id": key, "name": label} for key, label in OUTFITS.items()],
         "outfits_by_avatar": outfits_by_avatar,
         "bathroom_outfit": "basis",
+        "sauna_outfit": "basis",
+        "sauna_required_outfit": "basis",
         "scenes": scenes,
         "effects": effects,
         "activity_categories": activity_categories(),
@@ -552,7 +606,7 @@ def _number(value, low, high):
 
 
 def _clip(payload, gallery=False):
-    valid = (CLIPS | BASE_CLIP_NAMES | set(scene_clips()) | set(library_clips())) if gallery else CLIPS
+    valid = (CLIPS | BASE_CLIP_NAMES | set(scene_clips()) | set(all_pack_clips())) if gallery else CLIPS
     if not isinstance(payload, dict) or not isinstance(payload.get("clip"), str) or payload["clip"] not in valid:
         raise ValueError("Unknown animation")
     return {"clip": payload["clip"], "time": _number(payload.get("time"), 0, 3600)}

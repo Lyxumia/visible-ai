@@ -1,0 +1,534 @@
+{
+ "version": "v70",
+ "public_total": 547,
+ "bindings_total": 84,
+ "imported_prop_bindings": 34,
+ "wellness_prop_bindings": 7,
+ "wellness_prop_types": [
+  "towel",
+  "glass",
+  "sauna_bucket",
+  "sauna_ladle"
+ ],
+ "smartphone_mapped": 42,
+ "hairbrush_mapped": 1,
+ "types": {
+  "smartphone": 42,
+  "hairbrush": 1,
+  "sponge": 4,
+  "dishcloth": 3,
+  "ladle": 6,
+  "knife": 2,
+  "spoon": 2,
+  "teapot": 2,
+  "teacup": 2,
+  "bowl": 4,
+  "apple": 4,
+  "laptop": 5,
+  "towel": 3,
+  "glass": 2,
+  "sauna_bucket": 2
+ },
+ "hand_prop_instances": {
+  "sponge": 6,
+  "plate": 4,
+  "dishcloth": 4,
+  "ladle": 6,
+  "knife": 2,
+  "food": 2,
+  "spoon": 5,
+  "bowl": 6,
+  "teapot": 2,
+  "teacup": 2,
+  "apple": 4,
+  "towel": 3,
+  "glass": 2,
+  "sauna_bucket": 2,
+  "sauna_ladle": 2
+ },
+ "laptop_modes": {
+  "desk": [
+   "k70_laptop_desk"
+  ],
+  "lap": [
+   "k70_laptop_bed_movie_01",
+   "k70_laptop_bed_movie_close",
+   "k70_laptop_bed_typing",
+   "k70_laptop_bed_typing_close"
+  ]
+ },
+ "bath_anchors": 17,
+ "unassigned_preserved": 26,
+ "private_touched": 0,
+ "scene_anchors_count": {
+  "kitchen": 37,
+  "study": 3,
+  "sauna": 12,
+  "bedroom": 0,
+  "bathroom": 0
+ },
+ "scene_geometry": {
+  "kitchen": {
+   "floorY": 0.0155,
+   "room": {
+    "x0": -2.75,
+    "x1": 4.05,
+    "z0": -1.78,
+    "z1": 1.45
+   },
+   "island": {
+    "x": -0.8,
+    "z": 0.03,
+    "w": 2.85,
+    "d": 0.78,
+    "topY": 0.995
+   },
+   "counterRun": {
+    "x": -0.8,
+    "z": -1.45,
+    "w": 3.0,
+    "d": 0.62,
+    "topY": 0.995
+   },
+   "fridge": {
+    "x": 0.86,
+    "z": -1.405,
+    "w": 0.72,
+    "d": 0.67,
+    "h": 1.95
+   },
+   "sink": {
+    "x": -1.85,
+    "z": -0.225,
+    "topY": 0.995
+   },
+   "cooktop": {
+    "x": -0.05,
+    "z": -0.225,
+    "topY": 0.995
+   },
+   "prep": {
+    "x": -0.56,
+    "z": -0.2,
+    "topY": 0.995
+   },
+   "mixStation": {
+    "x": 0.36,
+    "z": -0.18,
+    "topY": 0.995
+   },
+   "wipeStation": {
+    "x": -1.05,
+    "z": -0.2,
+    "topY": 0.995
+   },
+   "islandStool": {
+    "x": 1.03,
+    "z": 0.58,
+    "seatY": 0.528
+   },
+   "dining": {
+    "x": 2.02,
+    "z": 0.38,
+    "w": 1.04,
+    "d": 0.8,
+    "topY": 0.775,
+    "thick": 0.034
+   },
+   "chairs": [
+    {
+     "x": 1.72,
+     "z": -0.42,
+     "seatY": 0.48,
+     "yaw": 0.0
+    },
+    {
+     "x": 2.32,
+     "z": -0.42,
+     "seatY": 0.48,
+     "yaw": 0.0
+    }
+   ],
+   "nook": {
+    "x": 3.24,
+    "z": -0.52,
+    "cushionTop": 0.04
+   },
+   "nookSeats": [
+    {
+     "x": 2.76,
+     "z": -0.52
+    },
+    {
+     "x": 3.7,
+     "z": -0.52
+    },
+    {
+     "x": 3.24,
+     "z": -0.52
+    }
+   ]
+  },
+  "study": {
+   "floorY": 0.0155,
+   "room": {
+    "x0": -2.35,
+    "x1": 2.35,
+    "z0": -1.78,
+    "z1": 1.45
+   },
+   "desk": {
+    "x": 0.0,
+    "z": -0.55,
+    "w": 2.05,
+    "d": 0.75,
+    "topY": 0.76
+   },
+   "chair": {
+    "x": 0.0,
+    "z": 0.02,
+    "seatY": 0.44
+   },
+   "monitor": {
+    "x": 0.08,
+    "z": -0.56,
+    "y": 0.76,
+    "yaw": 0.1
+   },
+   "laptop": {
+    "x": 0.0,
+    "z": -0.33,
+    "y": 0.76
+   },
+   "bookshelf": {
+    "x": 1.48,
+    "z": -1.6,
+    "w": 0.95,
+    "h": 2.08
+   }
+  },
+  "sauna": {
+   "floorY": 0.0155,
+   "room": {
+    "x0": -2.35,
+    "x1": 2.38,
+    "z0": -1.72,
+    "z1": 1.32
+   },
+   "cabin": {
+    "x0": -2.22,
+    "x1": -0.08,
+    "z0": -1.66,
+    "z1": 0.38,
+    "h": 2.22,
+    "glassZ": 0.39
+   },
+   "lowerBench": {
+    "x": -1.16,
+    "z": -0.79,
+    "w": 1.78,
+    "d": 0.78,
+    "topY": 0.38
+   },
+   "upperBench": {
+    "x": -1.16,
+    "z": -1.27,
+    "w": 1.78,
+    "d": 0.48,
+    "topY": 0.745
+   },
+   "seats": {
+    "lowerA": {
+     "x": -1.55,
+     "z": -0.59,
+     "anchorZ": -0.47,
+     "topY": 0.38,
+     "floorY": 0.0155,
+     "tier": "lower"
+    },
+    "lowerB": {
+     "x": -0.77,
+     "z": -0.59,
+     "anchorZ": -0.47,
+     "topY": 0.38,
+     "floorY": 0.0155,
+     "tier": "lower"
+    },
+    "upperA": {
+     "x": -1.55,
+     "z": -1.17,
+     "anchorZ": -1.08,
+     "topY": 0.745,
+     "floorY": 0.41,
+     "tier": "upper"
+    },
+    "upperB": {
+     "x": -0.77,
+     "z": -1.17,
+     "anchorZ": -1.08,
+     "topY": 0.745,
+     "floorY": 0.41,
+     "tier": "upper"
+    }
+   },
+   "stove": {
+    "x": -0.34,
+    "z": -0.26,
+    "radius": 0.19,
+    "topY": 0.74
+   },
+   "bucket": {
+    "x": -0.68,
+    "z": 0.02,
+    "y": 0.02
+   },
+   "loungers": [
+    {
+     "id": "loungerA",
+     "x": 0.64,
+     "z": 0.08,
+     "w": 0.86,
+     "len": 2.12,
+     "topY": 0.5
+    },
+    {
+     "id": "loungerB",
+     "x": 1.64,
+     "z": 0.08,
+     "w": 0.86,
+     "len": 2.12,
+     "topY": 0.5
+    }
+   ],
+   "sideTable": {
+    "x": 2.24,
+    "z": -0.62,
+    "y": 0.54,
+    "r": 0.14
+   }
+  }
+ },
+ "stations": {
+  "kitchen": {
+   "sink": {
+    "x": -1.85,
+    "z": -0.225,
+    "topY": 0.995
+   },
+   "cooktop": {
+    "x": -0.05,
+    "z": -0.225,
+    "topY": 0.995
+   },
+   "prep": {
+    "x": -0.56,
+    "z": -0.2,
+    "topY": 0.995
+   },
+   "mix": {
+    "x": 0.36,
+    "z": -0.18,
+    "topY": 0.995
+   },
+   "wipe": {
+    "x": -1.05,
+    "z": -0.2,
+    "topY": 0.995
+   },
+   "island": {
+    "x": -0.8,
+    "z": 0.03,
+    "w": 2.85,
+    "d": 0.78,
+    "topY": 0.995
+   },
+   "islandStool": {
+    "x": 1.03,
+    "z": 0.58,
+    "seatY": 0.528
+   },
+   "dining": {
+    "x": 2.02,
+    "z": 0.38,
+    "w": 1.04,
+    "d": 0.8,
+    "topY": 0.775,
+    "thick": 0.034
+   },
+   "chairs": [
+    {
+     "x": 1.72,
+     "z": -0.42,
+     "seatY": 0.48,
+     "yaw": 0.0
+    },
+    {
+     "x": 2.32,
+     "z": -0.42,
+     "seatY": 0.48,
+     "yaw": 0.0
+    }
+   ],
+   "nook": {
+    "x": 3.24,
+    "z": -0.52,
+    "cushionTop": 0.04
+   },
+   "nookSeats": [
+    {
+     "x": 2.76,
+     "z": -0.52
+    },
+    {
+     "x": 3.7,
+     "z": -0.52
+    },
+    {
+     "x": 3.24,
+     "z": -0.52
+    }
+   ]
+  },
+  "study": {
+   "desk": {
+    "x": 0.0,
+    "z": -0.55,
+    "w": 2.05,
+    "d": 0.75,
+    "topY": 0.76
+   },
+   "chair": {
+    "x": 0.0,
+    "z": 0.02,
+    "seatY": 0.44
+   },
+   "monitor": {
+    "x": 0.08,
+    "z": -0.56,
+    "y": 0.76,
+    "yaw": 0.1
+   },
+   "laptop": {
+    "x": 0.0,
+    "z": -0.33,
+    "y": 0.76
+   }
+  },
+  "sauna": {
+   "cabin": {
+    "x0": -2.22,
+    "x1": -0.08,
+    "z0": -1.66,
+    "z1": 0.38,
+    "h": 2.22,
+    "glassZ": 0.39
+   },
+   "lowerBench": {
+    "x": -1.16,
+    "z": -0.79,
+    "w": 1.78,
+    "d": 0.78,
+    "topY": 0.38
+   },
+   "upperBench": {
+    "x": -1.16,
+    "z": -1.27,
+    "w": 1.78,
+    "d": 0.48,
+    "topY": 0.745
+   },
+   "seats": {
+    "lowerA": {
+     "x": -1.55,
+     "z": -0.59,
+     "anchorZ": -0.47,
+     "topY": 0.38,
+     "floorY": 0.0155,
+     "tier": "lower"
+    },
+    "lowerB": {
+     "x": -0.77,
+     "z": -0.59,
+     "anchorZ": -0.47,
+     "topY": 0.38,
+     "floorY": 0.0155,
+     "tier": "lower"
+    },
+    "upperA": {
+     "x": -1.55,
+     "z": -1.17,
+     "anchorZ": -1.08,
+     "topY": 0.745,
+     "floorY": 0.41,
+     "tier": "upper"
+    },
+    "upperB": {
+     "x": -0.77,
+     "z": -1.17,
+     "anchorZ": -1.08,
+     "topY": 0.745,
+     "floorY": 0.41,
+     "tier": "upper"
+    }
+   },
+   "stove": {
+    "x": -0.34,
+    "z": -0.26,
+    "radius": 0.19,
+    "topY": 0.74
+   },
+   "bucket": {
+    "x": -0.68,
+    "z": 0.02,
+    "y": 0.02
+   },
+   "loungers": [
+    {
+     "id": "loungerA",
+     "x": 0.64,
+     "z": 0.08,
+     "w": 0.86,
+     "len": 2.12,
+     "topY": 0.5
+    },
+    {
+     "id": "loungerB",
+     "x": 1.64,
+     "z": 0.08,
+     "w": 0.86,
+     "len": 2.12,
+     "topY": 0.5
+    }
+   ],
+   "sideTable": {
+    "x": 2.24,
+    "z": -0.62,
+    "y": 0.54,
+    "r": 0.14
+   }
+  }
+ },
+ "surfaces": [
+  "Arbeitsplatte/Kücheninsel 0.955 m",
+  "Spüle 0.955 m",
+  "Herd/Kochfeld 0.955 m",
+  "Esstisch 0.76 m",
+  "Stühle Sitzhöhe 0.48 m",
+  "Hocker 0.50 m",
+  "Frühstückskissen 0.0555 m (Boden 0.0155 + Kissen 0.04)",
+  "Schreibtisch 0.735 m",
+  "Bürostuhl Sitzhöhe 0.44 m",
+  "Bett 0.55 m",
+  "Badewannenreinigung am Wannenrand",
+  "Saunabank untere Stufe 0.38 m (Sitzpolster folgt gemessenem Kontakt)",
+  "Saunabank obere Stufe 0.745 m (Füße auf unterer Stufe)",
+  "Wellnessliegen Polsterhöhe 0.50 m"
+ ],
+ "placement_rules": [
+  "Jeder neue Clip hat einen eigenen scenes-Anker (x/z/yaw + Fokus) oder eine dokumentierte Bett-/Bodenregel.",
+  "Küchen-/Tisch-/Schreibtisch-Höhen sind aus den gemessenen Handhöhen der Clips abgeleitet.",
+  "Hände tragen Requisiten über Palmen-Frames; stationäre Gegenstände stehen auf der passenden Fläche.",
+  "Sitzende Clips nutzen Stuhl-/Hocker-Sitzflächen; Kissenclips liegen auf der Polsterhöhe.",
+  "Paare nutzen zwei getrennte Anker mit Mindestabstand; keine Mehrpersonen-Synchronanimation wird erfunden."
+ ]
+}
