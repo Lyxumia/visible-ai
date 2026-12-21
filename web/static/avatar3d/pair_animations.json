@@ -1,5 +1,5 @@
 {
- "version": "v67",
+ "version": "v68",
  "count": 60,
  "method": "Nur belegte komplementäre Rollen-/Partnerclips; keine synthetischen Einzelclip-Kombinationen, keine privaten Paare.",
  "pairs": [
@@ -44,22 +44,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.2246
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.3354
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.795,
+      0.797,
+      0.799
+     ],
+     "head_distance": [
+      0.722,
+      0.725,
+      0.728
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -103,22 +134,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.999
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.3354
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.838,
+      0.843,
+      0.848
+     ],
+     "head_distance": [
+      0.829,
+      0.839,
+      0.849
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -162,22 +224,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.2246
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": 0.439
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.794,
+      0.804,
+      0.813
+     ],
+     "head_distance": [
+      0.721,
+      0.744,
+      0.765
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -221,22 +314,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.999
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": 0.439
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.837,
+      0.841,
+      0.844
+     ],
+     "head_distance": [
+      0.81,
+      0.818,
+      0.824
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -280,22 +404,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": -0.0092
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.5692
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.848,
+      0.848,
+      0.849
+     ],
+     "head_distance": [
+      0.838,
+      0.84,
+      0.842
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -339,22 +494,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.2246
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.3354
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.798,
+      0.8,
+      0.801
+     ],
+     "head_distance": [
+      0.727,
+      0.732,
+      0.734
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -398,22 +584,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": -0.2906
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.8506
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.844,
+      0.848,
+      0.853
+     ],
+     "head_distance": [
+      0.828,
+      0.835,
+      0.845
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -457,22 +674,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": -0.2949
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.8564
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.828,
+      0.831,
+      0.836
+     ],
+     "head_distance": [
+      0.782,
+      0.79,
+      0.799
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -516,22 +764,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.6254
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": 0.0654
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.84,
+      0.845,
+      0.855
+     ],
+     "head_distance": [
+      0.819,
+      0.832,
+      0.855
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -575,22 +854,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.996
     },
     "b": {
-     "x": 0.55,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -1.004
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.893,
+      0.898,
+      0.902
+     ],
+     "head_distance": [
+      0.888,
+      0.9,
+      0.906
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -634,22 +944,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.996
     },
     "b": {
-     "x": 0.55,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -1.004
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.893,
+      0.898,
+      0.902
+     ],
+     "head_distance": [
+      0.888,
+      0.9,
+      0.906
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -693,22 +1034,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.996
     },
     "b": {
-     "x": 0.55,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -1.004
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.893,
+      0.898,
+      0.902
+     ],
+     "head_distance": [
+      0.888,
+      0.9,
+      0.906
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -752,22 +1124,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.996
     },
     "b": {
-     "x": 0.55,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -1.004
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.893,
+      0.898,
+      0.902
+     ],
+     "head_distance": [
+      0.888,
+      0.9,
+      0.906
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -811,22 +1214,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.996
     },
     "b": {
-     "x": 0.55,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -1.004
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.893,
+      0.898,
+      0.902
+     ],
+     "head_distance": [
+      0.888,
+      0.9,
+      0.906
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -870,22 +1304,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.2872
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.2728
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.862,
+      0.869,
+      0.872
+     ],
+     "head_distance": [
+      0.858,
+      0.873,
+      0.881
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -929,22 +1394,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.8455
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": 0.2855
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.921,
+      0.925,
+      0.928
+     ],
+     "head_distance": [
+      0.988,
+      0.996,
+      1.001
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -988,22 +1484,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.5,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.209
     },
     "b": {
-     "x": 0.55,
+     "x": 0.5,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.351
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 1.0
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "chest_distance": [
+      0.95,
+      0.958,
+      0.965
+     ],
+     "head_distance": [
+      0.896,
+      0.911,
+      0.927
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -1047,22 +1574,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.2079
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.3521
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.84,
+      0.851,
+      0.86
+     ],
+     "head_distance": [
+      0.818,
+      0.842,
+      0.861
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -1106,22 +1664,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.3951
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.1649
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.75,
+      0.754,
+      0.758
+     ],
+     "head_distance": [
+      0.641,
+      0.648,
+      0.655
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -1165,22 +1754,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.58,
+     "x": -0.53,
      "z": 0.0,
-     "yaw": 0.3
+     "yaw": 0.9946
     },
     "b": {
-     "x": 0.58,
+     "x": 0.53,
      "z": 0.0,
-     "yaw": -0.3
+     "yaw": -1.0454
     },
     "contact": "none",
-    "min_sep": 1.0,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.02,
+     "b": -1.02
+    },
+    "min_sep": 1.06
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      1.06,
+      1.06,
+      1.06
+     ],
+     "chest_distance": [
+      1.051,
+      1.051,
+      1.051
+     ],
+     "head_distance": [
+      1.041,
+      1.044,
+      1.045
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.852,
+     "alignment_b": 0.852
+    },
+    "contacts": {}
    }
   },
   {
@@ -1224,22 +1844,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.58,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.3
+     "yaw": 0.9566
     },
     "b": {
-     "x": 0.58,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.3
+     "yaw": -1.0833
     },
     "contact": "none",
-    "min_sep": 1.0,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.02,
+     "b": -1.02
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.863,
+      0.866,
+      0.869
+     ],
+     "head_distance": [
+      0.854,
+      0.866,
+      0.88
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.852,
+     "alignment_b": 0.852
+    },
+    "contacts": {}
    }
   },
   {
@@ -1283,22 +1934,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.58,
+     "x": -0.54,
      "z": 0.0,
-     "yaw": 0.3
+     "yaw": 1.0093
     },
     "b": {
-     "x": 0.58,
+     "x": 0.54,
      "z": 0.0,
-     "yaw": -0.3
+     "yaw": -1.0307
     },
     "contact": "none",
-    "min_sep": 1.0,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.02,
+     "b": -1.02
+    },
+    "min_sep": 1.08
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      1.08,
+      1.08,
+      1.08
+     ],
+     "chest_distance": [
+      0.998,
+      1.012,
+      1.027
+     ],
+     "head_distance": [
+      0.913,
+      0.939,
+      0.97
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.852,
+     "alignment_b": 0.852
+    },
+    "contacts": {}
    }
   },
   {
@@ -1342,22 +2024,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.58,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.3
+     "yaw": -2.1217
     },
     "b": {
-     "x": 0.58,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.3
+     "yaw": 2.1215
     },
     "contact": "none",
-    "min_sep": 1.0,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.02,
+     "b": -1.02
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.86,
+      0.877,
+      0.89
+     ],
+     "head_distance": [
+      0.855,
+      0.899,
+      0.931
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.852,
+     "alignment_b": 0.852
+    },
+    "contacts": {}
    }
   },
   {
@@ -1401,22 +2114,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 1.0001
     },
     "b": {
-     "x": 0.55,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.9999
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.843,
+      0.86,
+      0.9
+     ],
+     "head_distance": [
+      0.777,
+      0.816,
+      0.905
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -1460,22 +2204,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.9962
     },
     "b": {
-     "x": 0.55,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -1.0038
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.932,
+      0.939,
+      0.945
+     ],
+     "head_distance": [
+      0.994,
+      1.009,
+      1.024
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -1519,21 +2294,114 @@
    },
    "tuning": {
     "a": {
-     "x": -0.24,
-     "z": 0.02,
-     "yaw": 1.0
+     "x": -0.175,
+     "z": 0.0,
+     "yaw": 1.5709
     },
     "b": {
-     "x": 0.24,
-     "z": 0.02,
-     "yaw": 1.0
+     "x": 0.175,
+     "z": 0.0,
+     "yaw": 1.5978
     },
+    "head_contact": "embrace",
     "contact": "embrace",
-    "min_sep": 0.42,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.5708,
+     "b": -1.5708
+    },
+    "min_sep": 0.35,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Pelvis__",
+      "point": "pelvis",
+      "region": "upper",
+      "radius": 0.21,
+      "offset_local": [
+       -0.192,
+       -0.033,
+       -0.079
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Neck__",
+      "point": "neck",
+      "region": "upper",
+      "radius": 0.145,
+      "offset_local": [
+       0.022,
+       0.001,
+       -0.143
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "embrace",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "embrace",
+     "pelvis_distance": [
+      0.351,
+      0.351,
+      0.351
+     ],
+     "chest_distance": [
+      0.341,
+      0.345,
+      0.348
+     ],
+     "head_distance": [
+      0.337,
+      0.344,
+      0.35
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 1.0,
+     "alignment_b": 1.0,
+     "hand_gap_a_upper": [
+      -0.034,
+      -0.029,
+      -0.025
+     ],
+     "hand_gap_b_upper": [
+      0.025,
+      0.026,
+      0.028
+     ]
+    },
+    "contacts": {
+     "a_upper": {
+      "hand": "r",
+      "target": "pelvis",
+      "mean_gap": -0.029,
+      "gap_range": [
+       -0.034,
+       -0.025
+      ]
+     },
+     "b_upper": {
+      "hand": "l",
+      "target": "neck",
+      "mean_gap": 0.026,
+      "gap_range": [
+       0.025,
+       0.028
+      ]
+     }
     }
    }
   },
@@ -1578,21 +2446,114 @@
    },
    "tuning": {
     "a": {
-     "x": -0.24,
-     "z": 0.02,
-     "yaw": 1.0
+     "x": -0.175,
+     "z": 0.0,
+     "yaw": 1.5709
     },
     "b": {
-     "x": 0.24,
-     "z": 0.02,
-     "yaw": 1.0
+     "x": 0.175,
+     "z": 0.0,
+     "yaw": 1.5978
     },
+    "head_contact": "embrace",
     "contact": "embrace",
-    "min_sep": 0.42,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.5708,
+     "b": -1.5708
+    },
+    "min_sep": 0.35,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Pelvis__",
+      "point": "pelvis",
+      "region": "upper",
+      "radius": 0.21,
+      "offset_local": [
+       -0.192,
+       -0.033,
+       -0.079
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Neck__",
+      "point": "neck",
+      "region": "upper",
+      "radius": 0.145,
+      "offset_local": [
+       0.022,
+       0.001,
+       -0.143
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "embrace",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "embrace",
+     "pelvis_distance": [
+      0.351,
+      0.351,
+      0.351
+     ],
+     "chest_distance": [
+      0.341,
+      0.345,
+      0.348
+     ],
+     "head_distance": [
+      0.337,
+      0.344,
+      0.35
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 1.0,
+     "alignment_b": 1.0,
+     "hand_gap_a_upper": [
+      -0.034,
+      -0.029,
+      -0.025
+     ],
+     "hand_gap_b_upper": [
+      0.025,
+      0.026,
+      0.028
+     ]
+    },
+    "contacts": {
+     "a_upper": {
+      "hand": "r",
+      "target": "pelvis",
+      "mean_gap": -0.029,
+      "gap_range": [
+       -0.034,
+       -0.025
+      ]
+     },
+     "b_upper": {
+      "hand": "l",
+      "target": "neck",
+      "mean_gap": 0.026,
+      "gap_range": [
+       0.025,
+       0.028
+      ]
+     }
     }
    }
   },
@@ -1637,21 +2598,114 @@
    },
    "tuning": {
     "a": {
-     "x": -0.24,
-     "z": 0.02,
-     "yaw": 1.0
+     "x": -0.175,
+     "z": 0.0,
+     "yaw": 1.5714
     },
     "b": {
-     "x": 0.24,
-     "z": 0.02,
-     "yaw": 1.0
+     "x": 0.175,
+     "z": 0.0,
+     "yaw": 1.5772
     },
-    "contact": "embrace",
-    "min_sep": 0.42,
+    "head_contact": "kiss",
+    "contact": "kiss",
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.5708,
+     "b": -1.5708
+    },
+    "min_sep": 0.35,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Pelvis__",
+      "point": "pelvis",
+      "region": "torso",
+      "radius": 0.21,
+      "offset_local": [
+       -0.193,
+       -0.045,
+       -0.071
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Neck__",
+      "point": "neck",
+      "region": "upper",
+      "radius": 0.145,
+      "offset_local": [
+       0.094,
+       -0.003,
+       -0.11
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "kiss",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "kiss",
+     "pelvis_distance": [
+      0.351,
+      0.351,
+      0.352
+     ],
+     "chest_distance": [
+      0.328,
+      0.33,
+      0.349
+     ],
+     "head_distance": [
+      0.308,
+      0.311,
+      0.35
+     ],
+     "core_penetration_max": 0.012,
+     "head_penetration_max": 0.0,
+     "alignment_a": 1.0,
+     "alignment_b": 1.0,
+     "hand_gap_a_torso": [
+      -0.053,
+      -0.047,
+      -0.019
+     ],
+     "hand_gap_b_upper": [
+      -0.039,
+      -0.033,
+      0.026
+     ]
+    },
+    "contacts": {
+     "a_torso": {
+      "hand": "r",
+      "target": "pelvis",
+      "mean_gap": -0.047,
+      "gap_range": [
+       -0.053,
+       -0.014
+      ]
+     },
+     "b_upper": {
+      "hand": "l",
+      "target": "neck",
+      "mean_gap": -0.033,
+      "gap_range": [
+       -0.039,
+       0.026
+      ]
+     }
     }
    }
   },
@@ -1696,21 +2750,114 @@
    },
    "tuning": {
     "a": {
-     "x": -0.24,
-     "z": 0.02,
-     "yaw": 1.0
+     "x": -0.175,
+     "z": 0.0,
+     "yaw": 1.5712
     },
     "b": {
-     "x": 0.24,
-     "z": 0.02,
-     "yaw": 1.0
+     "x": 0.175,
+     "z": 0.0,
+     "yaw": 1.5958
     },
+    "head_contact": "kiss",
     "contact": "kiss",
-    "min_sep": 0.42,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.5708,
+     "b": -1.5708
+    },
+    "min_sep": 0.35,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Pelvis__",
+      "point": "pelvis",
+      "region": "torso",
+      "radius": 0.21,
+      "offset_local": [
+       -0.189,
+       -0.026,
+       -0.088
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Spine2__",
+      "point": "chest",
+      "region": "upper",
+      "radius": 0.225,
+      "offset_local": [
+       0.02,
+       0.126,
+       -0.185
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "kiss",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "kiss",
+     "pelvis_distance": [
+      0.351,
+      0.353,
+      0.354
+     ],
+     "chest_distance": [
+      0.334,
+      0.34,
+      0.348
+     ],
+     "head_distance": [
+      0.315,
+      0.328,
+      0.348
+     ],
+     "core_penetration_max": 0.006,
+     "head_penetration_max": 0.0,
+     "alignment_a": 1.0,
+     "alignment_b": 1.0,
+     "hand_gap_a_torso": [
+      -0.043,
+      -0.037,
+      -0.024
+     ],
+     "hand_gap_b_upper": [
+      0.013,
+      0.018,
+      0.028
+     ]
+    },
+    "contacts": {
+     "a_torso": {
+      "hand": "r",
+      "target": "pelvis",
+      "mean_gap": -0.037,
+      "gap_range": [
+       -0.043,
+       -0.024
+      ]
+     },
+     "b_upper": {
+      "hand": "l",
+      "target": "chest",
+      "mean_gap": 0.018,
+      "gap_range": [
+       0.013,
+       0.036
+      ]
+     }
     }
    }
   },
@@ -1755,21 +2902,114 @@
    },
    "tuning": {
     "a": {
-     "x": -0.47,
+     "x": 0.26,
      "z": 0.0,
-     "yaw": 0.31
+     "yaw": -0.2352
     },
     "b": {
-     "x": 0.47,
+     "x": -0.26,
      "z": 0.0,
-     "yaw": -0.31
+     "yaw": 0.1168
     },
-    "contact": "none",
-    "min_sep": 0.86,
+    "head_contact": "embrace_side",
+    "contact": "embrace",
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": -0.2,
+     "b": 0.12
+    },
+    "min_sep": 0.52,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target_actor": "b",
+      "bone": "b__Spine1__",
+      "point": "spine",
+      "region": "upper",
+      "radius": 0.215,
+      "offset_local": [
+       0.046,
+       -0.104,
+       -0.182
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Spine1__",
+      "point": "spine",
+      "region": "upper",
+      "radius": 0.215,
+      "offset_local": [
+       -0.114,
+       0.166,
+       -0.075
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "embrace",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "embrace",
+     "pelvis_distance": [
+      0.52,
+      0.52,
+      0.52
+     ],
+     "chest_distance": [
+      0.39,
+      0.393,
+      0.395
+     ],
+     "head_distance": [
+      0.228,
+      0.234,
+      0.24
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.199,
+     "alignment_b": 0.12,
+     "hand_gap_a_upper": [
+      -0.158,
+      -0.152,
+      -0.148
+     ],
+     "hand_gap_b_upper": [
+      -0.145,
+      -0.142,
+      -0.14
+     ]
+    },
+    "contacts": {
+     "a_upper": {
+      "hand": "l",
+      "target": "spine",
+      "mean_gap": -0.152,
+      "gap_range": [
+       -0.158,
+       -0.148
+      ]
+     },
+     "b_upper": {
+      "hand": "l",
+      "target": "spine",
+      "mean_gap": -0.142,
+      "gap_range": [
+       -0.145,
+       -0.14
+      ]
+     }
     }
    }
   },
@@ -1814,21 +3054,85 @@
    },
    "tuning": {
     "a": {
-     "x": -0.47,
+     "x": 0.26,
      "z": 0.0,
-     "yaw": 0.31
+     "yaw": -0.2066
     },
     "b": {
-     "x": 0.47,
+     "x": -0.26,
      "z": 0.0,
-     "yaw": -0.31
+     "yaw": 0.1642
     },
-    "contact": "none",
-    "min_sep": 0.86,
+    "head_contact": "kiss_side",
+    "contact": "kiss",
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": -0.05,
+     "b": 0.12
+    },
+    "min_sep": 0.52,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target_actor": "b",
+      "bone": "b__Head__",
+      "point": "head",
+      "region": "head",
+      "radius": 0.165,
+      "offset_local": [
+       0.134,
+       -0.091,
+       0.033
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "kiss",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "kiss",
+     "pelvis_distance": [
+      0.52,
+      0.52,
+      0.52
+     ],
+     "chest_distance": [
+      0.433,
+      0.437,
+      0.472
+     ],
+     "head_distance": [
+      0.326,
+      0.334,
+      0.405
+     ],
+     "core_penetration_max": 0.013,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.05,
+     "alignment_b": 0.12,
+     "hand_gap_a_head": [
+      -0.066,
+      -0.03,
+      -0.02
+     ]
+    },
+    "contacts": {
+     "a_head": {
+      "hand": "l",
+      "target": "head",
+      "mean_gap": -0.03,
+      "gap_range": [
+       -0.066,
+       -0.02
+      ]
+     }
     }
    }
   },
@@ -1873,21 +3177,84 @@
    },
    "tuning": {
     "a": {
-     "x": -0.47,
+     "x": 0.22,
      "z": 0.0,
-     "yaw": 0.31
+     "yaw": -0.2423
     },
     "b": {
-     "x": 0.47,
+     "x": -0.22,
      "z": 0.0,
-     "yaw": -0.31
+     "yaw": -0.1072
     },
-    "contact": "none",
-    "min_sep": 0.86,
+    "contact": "hand_face",
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": -0.16,
+     "b": 0.06
+    },
+    "min_sep": 0.44,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target_actor": "b",
+      "bone": "b__Head__",
+      "point": "head",
+      "region": "head",
+      "radius": 0.165,
+      "offset_local": [
+       -0.073,
+       -0.144,
+       -0.033
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "hand_face",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "hand_face",
+     "pelvis_distance": [
+      0.44,
+      0.44,
+      0.44
+     ],
+     "chest_distance": [
+      0.399,
+      0.4,
+      0.401
+     ],
+     "head_distance": [
+      0.333,
+      0.334,
+      0.336
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.159,
+     "alignment_b": 0.06,
+     "hand_gap_a_head": [
+      -0.054,
+      -0.053,
+      -0.053
+     ]
+    },
+    "contacts": {
+     "a_head": {
+      "hand": "l",
+      "target": "head",
+      "mean_gap": -0.053,
+      "gap_range": [
+       -0.054,
+       -0.053
+      ]
+     }
     }
    }
   },
@@ -1932,21 +3299,84 @@
    },
    "tuning": {
     "a": {
-     "x": -0.47,
+     "x": -0.21,
      "z": 0.0,
-     "yaw": 0.31
+     "yaw": -0.0672
     },
     "b": {
-     "x": 0.47,
+     "x": 0.21,
      "z": 0.0,
-     "yaw": -0.31
+     "yaw": -0.1823
     },
-    "contact": "none",
-    "min_sep": 0.86,
+    "contact": "hand_face",
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.1,
+     "b": -0.1
+    },
+    "min_sep": 0.42,
+    "contact_plan": [
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Head__",
+      "point": "head",
+      "region": "head",
+      "radius": 0.165,
+      "offset_local": [
+       -0.092,
+       -0.137,
+       0.007
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "hand_face",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "hand_face",
+     "pelvis_distance": [
+      0.42,
+      0.42,
+      0.42
+     ],
+     "chest_distance": [
+      0.381,
+      0.382,
+      0.383
+     ],
+     "head_distance": [
+      0.317,
+      0.318,
+      0.32
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.1,
+     "alignment_b": 0.1,
+     "hand_gap_b_head": [
+      -0.048,
+      -0.048,
+      -0.047
+     ]
+    },
+    "contacts": {
+     "b_head": {
+      "hand": "l",
+      "target": "head",
+      "mean_gap": -0.048,
+      "gap_range": [
+       -0.048,
+       -0.047
+      ]
+     }
     }
    }
   },
@@ -1991,22 +3421,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.47,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.31
+     "yaw": 0.2636
     },
     "b": {
-     "x": 0.47,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.31
+     "yaw": -0.2771
     },
     "contact": "none",
-    "min_sep": 0.86,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.853,
+      0.853,
+      0.853
+     ],
+     "head_distance": [
+      0.865,
+      0.866,
+      0.867
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -2050,22 +3511,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.47,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.31
+     "yaw": 0.2829
     },
     "b": {
-     "x": 0.47,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.31
+     "yaw": -0.2964
     },
     "contact": "none",
-    "min_sep": 0.86,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.82,
+      0.82,
+      0.82
+     ],
+     "head_distance": [
+      0.756,
+      0.757,
+      0.758
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -2109,21 +3601,113 @@
    },
    "tuning": {
     "a": {
-     "x": -0.46,
+     "x": 0.22,
      "z": 0.0,
-     "yaw": 0.3
+     "yaw": 0.3324
     },
     "b": {
-     "x": 0.46,
+     "x": -0.22,
      "z": 0.0,
-     "yaw": -0.3
+     "yaw": 0.6524
     },
-    "contact": "close",
-    "min_sep": 0.84,
+    "contact": "comfort",
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": -0.2,
+     "b": 0.12
+    },
+    "min_sep": 0.44,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__L_UpperArm__",
+      "point": "upper_l",
+      "region": "shoulder",
+      "radius": 0.17,
+      "offset_local": [
+       -0.122,
+       -0.078,
+       0.088
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Spine2__",
+      "point": "chest",
+      "region": "self_chest",
+      "radius": 0.225,
+      "offset_local": [
+       -0.218,
+       -0.03,
+       0.047
+      ],
+      "max_angle_deg": 45
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "comfort",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "comfort",
+     "pelvis_distance": [
+      0.44,
+      0.44,
+      0.44
+     ],
+     "chest_distance": [
+      0.426,
+      0.427,
+      0.428
+     ],
+     "head_distance": [
+      0.406,
+      0.408,
+      0.41
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.199,
+     "alignment_b": 0.12,
+     "hand_gap_a_shoulder": [
+      0.07,
+      0.174,
+      0.33
+     ],
+     "hand_gap_b_self_chest": [
+      0.09,
+      0.156,
+      0.169
+     ]
+    },
+    "contacts": {
+     "a_shoulder": {
+      "hand": "r",
+      "target": "upper_l",
+      "mean_gap": 0.174,
+      "gap_range": [
+       0.07,
+       0.33
+      ]
+     },
+     "b_self_chest": {
+      "hand": "r",
+      "target": "chest",
+      "mean_gap": 0.156,
+      "gap_range": [
+       0.09,
+       0.225
+      ]
+     }
     }
    }
   },
@@ -2168,21 +3752,113 @@
    },
    "tuning": {
     "a": {
-     "x": -0.46,
+     "x": -0.25,
      "z": 0.0,
-     "yaw": 0.3
+     "yaw": 0.0925
     },
     "b": {
-     "x": 0.46,
+     "x": 0.25,
      "z": 0.0,
-     "yaw": -0.3
+     "yaw": 0.3324
     },
-    "contact": "close",
-    "min_sep": 0.84,
+    "contact": "comfort",
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.12,
+     "b": -0.2
+    },
+    "min_sep": 0.5,
+    "contact_plan": [
+     {
+      "actor": "b",
+      "hand": "r",
+      "target_actor": "a",
+      "bone": "b__L_UpperArm__",
+      "point": "upper_l",
+      "region": "shoulder",
+      "radius": 0.17,
+      "offset_local": [
+       -0.017,
+       0.02,
+       -0.168
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "a",
+      "bone": "b__Spine2__",
+      "point": "chest",
+      "region": "self_chest",
+      "radius": 0.225,
+      "offset_local": [
+       -0.046,
+       -0.008,
+       0.22
+      ],
+      "max_angle_deg": 45
+     }
+    ]
+   },
+   "spatial": {
+    "intent": "comfort",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "comfort",
+     "pelvis_distance": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "chest_distance": [
+      0.521,
+      0.522,
+      0.523
+     ],
+     "head_distance": [
+      0.582,
+      0.587,
+      0.591
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.12,
+     "alignment_b": 0.199,
+     "hand_gap_b_shoulder": [
+      -0.122,
+      -0.018,
+      0.166
+     ],
+     "hand_gap_a_self_chest": [
+      0.022,
+      0.022,
+      0.022
+     ]
+    },
+    "contacts": {
+     "b_shoulder": {
+      "hand": "r",
+      "target": "upper_l",
+      "mean_gap": -0.018,
+      "gap_range": [
+       -0.122,
+       0.166
+      ]
+     },
+     "a_self_chest": {
+      "hand": "r",
+      "target": "chest",
+      "mean_gap": 0.022,
+      "gap_range": [
+       0.022,
+       0.022
+      ]
+     }
     }
    }
   },
@@ -2227,22 +3903,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.46,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": -0.9079
     },
     "b": {
-     "x": 0.55,
+     "x": 0.46,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.2908
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.92
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.921,
+      0.921,
+      0.921
+     ],
+     "chest_distance": [
+      0.992,
+      1.0,
+      1.017
+     ],
+     "head_distance": [
+      1.016,
+      1.04,
+      1.059
+     ],
+     "core_penetration_max": 0.006,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -2286,22 +3993,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.5625
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": 0.0024
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.853,
+      0.859,
+      0.862
+     ],
+     "head_distance": [
+      0.842,
+      0.85,
+      0.857
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -2345,22 +4083,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.3958
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.1642
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.883,
+      0.885,
+      0.887
+     ],
+     "head_distance": [
+      0.887,
+      0.892,
+      0.898
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -2404,22 +4173,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.4454
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.6415
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.861
+     ],
+     "chest_distance": [
+      0.852,
+      0.859,
+      0.868
+     ],
+     "head_distance": [
+      0.855,
+      0.869,
+      0.883
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -2463,22 +4263,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.4455
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.6415
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.861
+     ],
+     "chest_distance": [
+      0.852,
+      0.859,
+      0.868
+     ],
+     "head_distance": [
+      0.855,
+      0.869,
+      0.883
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -2522,22 +4353,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.0681
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.4919
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.838,
+      0.892,
+      0.923
+     ],
+     "head_distance": [
+      0.784,
+      0.879,
+      0.939
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -2581,22 +4443,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.49,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.0719
     },
     "b": {
-     "x": 0.55,
+     "x": 0.49,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.4881
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.98
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.98,
+      0.98,
+      0.98
+     ],
+     "chest_distance": [
+      0.927,
+      0.995,
+      1.041
+     ],
+     "head_distance": [
+      0.847,
+      0.962,
+      1.04
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -2640,22 +4533,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.49,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.2648
     },
     "b": {
-     "x": 0.55,
+     "x": 0.49,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.2955
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.98
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.98,
+      0.98,
+      0.98
+     ],
+     "chest_distance": [
+      0.984,
+      1.001,
+      1.011
+     ],
+     "head_distance": [
+      0.994,
+      1.019,
+      1.036
+     ],
+     "core_penetration_max": 0.012,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -2699,22 +4623,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.49,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.2645
     },
     "b": {
-     "x": 0.55,
+     "x": 0.49,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.2958
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.98
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.98,
+      0.98,
+      0.98
+     ],
+     "chest_distance": [
+      0.95,
+      0.97,
+      0.989
+     ],
+     "head_distance": [
+      0.946,
+      0.978,
+      1.009
+     ],
+     "core_penetration_max": 0.012,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -2758,22 +4713,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.48,
+     "x": -0.45,
      "z": 0.0,
      "yaw": 0.0
     },
     "b": {
-     "x": 0.48,
+     "x": 0.45,
      "z": 0.0,
      "yaw": 0.0
     },
     "contact": "bed",
-    "min_sep": 0.86,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.0351,
+     "b": 0.0351
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "bed",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "bed",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "head_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.035,
+     "alignment_b": -0.035
+    },
+    "contacts": {}
    }
   },
   {
@@ -2817,22 +4803,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.48,
+     "x": -0.45,
      "z": 0.0,
      "yaw": 0.0
     },
     "b": {
-     "x": 0.48,
+     "x": 0.45,
      "z": 0.0,
      "yaw": 0.0
     },
     "contact": "bed",
-    "min_sep": 0.86,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.0118,
+     "b": 0.0118
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "bed",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "bed",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "head_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.012,
+     "alignment_b": -0.012
+    },
+    "contacts": {}
    }
   },
   {
@@ -2876,22 +4893,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.9464
     },
     "b": {
-     "x": 0.55,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -1.0536
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.893,
+      0.897,
+      0.9
+     ],
+     "head_distance": [
+      0.873,
+      0.876,
+      0.882
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -2935,22 +4983,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.9744
     },
     "b": {
-     "x": 0.55,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -1.0256
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.892,
+      0.896,
+      0.9
+     ],
+     "head_distance": [
+      0.896,
+      0.903,
+      0.911
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -2994,22 +5073,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 1.0102
     },
     "b": {
-     "x": 0.55,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.9898
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.894,
+      0.896,
+      0.9
+     ],
+     "head_distance": [
+      0.861,
+      0.866,
+      0.875
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -3053,22 +5163,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.48,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.28
+     "yaw": 0.9595
     },
     "b": {
-     "x": 0.48,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.28
+     "yaw": -1.04
     },
-    "contact": "close",
-    "min_sep": 0.86,
+    "contact": "none",
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.883,
+      0.922,
+      0.96
+     ],
+     "head_distance": [
+      0.862,
+      0.929,
+      0.995
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -3112,22 +5253,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.43,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.303
     },
     "b": {
-     "x": 0.55,
+     "x": 0.43,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": -0.257
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.86,
+      0.86,
+      0.86
+     ],
+     "chest_distance": [
+      0.832,
+      0.834,
+      0.838
+     ],
+     "head_distance": [
+      0.797,
+      0.799,
+      0.803
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.276,
+     "alignment_b": 0.276
+    },
+    "contacts": {}
    }
   },
   {
@@ -3171,22 +5343,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.48,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.28
+     "yaw": 1.0293
     },
     "b": {
-     "x": 0.48,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.28
+     "yaw": -1.1954
     },
-    "contact": "close",
-    "min_sep": 0.86,
+    "contact": "none",
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.905,
+      0.905,
+      0.906
+     ],
+     "chest_distance": [
+      0.798,
+      0.86,
+      0.904
+     ],
+     "head_distance": [
+      0.636,
+      0.77,
+      0.863
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -3230,22 +5433,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.48,
+     "x": -0.42,
      "z": 0.0,
-     "yaw": 0.28
+     "yaw": 0.783
     },
     "b": {
-     "x": 0.48,
+     "x": 0.42,
      "z": 0.0,
-     "yaw": -0.28
+     "yaw": -0.7917
     },
     "contact": "close",
-    "min_sep": 0.86,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 0.9,
+     "b": -0.9
+    },
+    "min_sep": 0.84
+   },
+   "spatial": {
+    "intent": "close_dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "close_dialog",
+     "pelvis_distance": [
+      0.842,
+      0.842,
+      0.842
+     ],
+     "chest_distance": [
+      0.803,
+      0.826,
+      0.841
+     ],
+     "head_distance": [
+      0.732,
+      0.779,
+      0.814
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.783,
+     "alignment_b": 0.783
+    },
+    "contacts": {}
    }
   },
   {
@@ -3289,22 +5523,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.9597
     },
     "b": {
-     "x": 0.55,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": 2.1437
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.902,
+      0.902,
+      0.902
+     ],
+     "chest_distance": [
+      0.9,
+      0.906,
+      0.912
+     ],
+     "head_distance": [
+      0.874,
+      0.889,
+      0.903
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -3348,22 +5613,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.55,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.24
+     "yaw": 0.9597
     },
     "b": {
-     "x": 0.55,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.24
+     "yaw": 2.1437
     },
     "contact": "none",
-    "min_sep": 0.92,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "dialog",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "dialog",
+     "pelvis_distance": [
+      0.902,
+      0.902,
+      0.902
+     ],
+     "chest_distance": [
+      0.899,
+      0.906,
+      0.912
+     ],
+     "head_distance": [
+      0.874,
+      0.889,
+      0.903
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.841,
+     "alignment_b": 0.841
+    },
+    "contacts": {}
    }
   },
   {
@@ -3407,22 +5703,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.5,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.78
+     "yaw": 0.9979
     },
     "b": {
-     "x": 0.5,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.78
+     "yaw": -0.8755
     },
     "contact": "greeting",
-    "min_sep": 0.88,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.05,
+     "b": -1.05
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "greeting",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "greeting",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.879,
+      0.902,
+      0.918
+     ],
+     "head_distance": [
+      0.861,
+      0.895,
+      0.919
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.867,
+     "alignment_b": 0.867
+    },
+    "contacts": {}
    }
   },
   {
@@ -3466,22 +5793,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.5,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.78
+     "yaw": 1.0769
     },
     "b": {
-     "x": 0.5,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.78
+     "yaw": -0.7573
     },
     "contact": "greeting",
-    "min_sep": 0.88,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.05,
+     "b": -1.05
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "greeting",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "greeting",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.928,
+      0.936,
+      0.949
+     ],
+     "head_distance": [
+      0.928,
+      0.937,
+      0.954
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.867,
+     "alignment_b": 0.867
+    },
+    "contacts": {}
    }
   },
   {
@@ -3525,22 +5883,53 @@
    },
    "tuning": {
     "a": {
-     "x": -0.5,
+     "x": -0.45,
      "z": 0.0,
-     "yaw": 0.78
+     "yaw": 1.0766
     },
     "b": {
-     "x": 0.5,
+     "x": 0.45,
      "z": 0.0,
-     "yaw": -0.78
+     "yaw": -1.0839
     },
     "contact": "greeting",
-    "min_sep": 0.88,
     "lead": "a",
     "timing": {
      "a_delay_s": 0.0,
      "b_delay_s": 0.0
-    }
+    },
+    "world_facing": {
+     "a": 1.05,
+     "b": -1.05
+    },
+    "min_sep": 0.9
+   },
+   "spatial": {
+    "intent": "greeting",
+    "method": "skeleton pose analysis (GLB), per-pair separation/facing, contact plan for runtime IK",
+    "metrics": {
+     "intent": "greeting",
+     "pelvis_distance": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "chest_distance": [
+      0.929,
+      0.933,
+      0.938
+     ],
+     "head_distance": [
+      0.924,
+      0.93,
+      0.936
+     ],
+     "core_penetration_max": 0.0,
+     "head_penetration_max": 0.0,
+     "alignment_a": 0.867,
+     "alignment_b": 0.867
+    },
+    "contacts": {}
    }
   }
  ],
@@ -3940,5 +6329,21 @@
   "nude",
   "basis"
  ],
- "private_pairs": 0
+ "private_pairs": 0,
+ "spatial_correction": {
+  "version": "v68",
+  "method": "per-pair skeleton/contact/scale analysis; family intents; runtime two-bone IK contact plan",
+  "intents": {
+   "dialog": 44,
+   "embrace": 3,
+   "kiss": 3,
+   "hand_face": 2,
+   "comfort": 2,
+   "bed": 2,
+   "close_dialog": 1,
+   "greeting": 3
+  },
+  "with_contact_plan": 10,
+  "pair_count": 60
+ }
 }

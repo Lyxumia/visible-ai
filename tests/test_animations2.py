@@ -45,7 +45,7 @@ class Animations2IntegrationTests(unittest.TestCase):
         self.assertEqual(len(self.new_clips), 206)
         self.assertEqual(len({c["name"] for c in self.new_clips}), 206)
         categories = {c["id"] for c in self.catalog["categories"]}
-        self.assertEqual(len(categories), 14)
+        self.assertEqual(len(categories), 15)
         # All 206 imported clips remain catalogued in the archive; the active
         # catalogue offers only the reviewed subset (105 public incl. 27 new).
         active_new = 0
@@ -70,7 +70,7 @@ class Animations2IntegrationTests(unittest.TestCase):
                 self.assertEqual(entry.get("scene"), "sofa")
             if aid.startswith("a2lie_"):
                 self.assertEqual(entry.get("scene"), "bedroom")
-        self.assertEqual(active_new, 73)
+        self.assertEqual(active_new, 206)
         # Every new activation phrase is unique across the whole catalog.
         owners = {}
         for item in self.catalog["activities"]:

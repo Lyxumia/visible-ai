@@ -549,12 +549,12 @@
       if (ta) {
         if (isFinite(Number(ta.x))) xA = clamp(Number(ta.x), -1.15, 1.15);
         if (isFinite(Number(ta.z))) zA = clamp(Number(ta.z), -0.35, 0.35);
-        if (isFinite(Number(ta.yaw))) yawA = clamp(Number(ta.yaw), -1.0, 1.0);
+        if (isFinite(Number(ta.yaw))) yawA = clamp(Number(ta.yaw), -Math.PI, Math.PI);
       }
       if (tb) {
         if (isFinite(Number(tb.x))) xB = clamp(Number(tb.x), -1.15, 1.15);
         if (isFinite(Number(tb.z))) zB = clamp(Number(tb.z), -0.35, 0.35);
-        if (isFinite(Number(tb.yaw))) yawB = clamp(Number(tb.yaw), -1.0, 1.0);
+        if (isFinite(Number(tb.yaw))) yawB = clamp(Number(tb.yaw), -Math.PI, Math.PI);
       }
       if (isFinite(Number(tuning.min_sep))) minSep = Math.max(0.35, Number(tuning.min_sep));
     }
@@ -1089,8 +1089,18 @@
     var localYaw = yaw - e.y;
     while (localYaw > Math.PI) localYaw -= Math.PI * 2;
     while (localYaw < -Math.PI) localYaw += Math.PI * 2;
-    var yawOut = clamp(localYaw, -0.60, 0.60) * 0.82;
+    var tune = this.duo && this.duo.tuning;
+    var contactMode = tune ? (tune.head_contact || tune.contact || '') : '';
+    var contactTurn = contactMode === 'kiss' || contactMode === 'kiss_side' || contactMode === 'embrace' || contactMode === 'embrace_side' || contactMode === 'hand_face' || contactMode === 'comfort';
+    var yawLimit = contactTurn ? 0.78 : 0.60;
+    var yawOut = clamp(localYaw, -yawLimit, yawLimit) * (contactTurn ? 0.94 : 0.82);
     var pitchOut = clamp(-Math.atan2(dy, Math.max(0.2, horiz)), -0.22, 0.22) * 0.72;
+    if (contactTurn) {
+      // v68: forehead kiss / embrace / face contact lean the head gently toward the partner.
+      if (contactMode === 'kiss' || contactMode === 'kiss_side') pitchOut += 0.11;
+      else if (contactMode === 'embrace' || contactMode === 'embrace_side') pitchOut += 0.055;
+      else pitchOut += 0.03;
+    }
     return { yaw: yawOut, pitch: pitchOut };
   };
   A.prototype._applyCompanionFace = function (comp, now, dt, mouth) {
@@ -1185,6 +1195,106 @@
       b['b__Neck__'].quaternion.premultiply(this._restGlobalDeltaInParentFor(comp, 'b__Neck__', nq));
     }
   };
+  A.prototype._pairRotateBoneToward = function (bone, pivot, fromVec, toVec, maxAngle) {
+    if (!bone || !bone.parent || !fromVec || !toVec) return false;
+    var T = root.THREE;
+    var from = fromVec.clone(), to = toVec.clone();
+    var fl = from.length(), tl = to.length();
+    if (fl < 1e-6 || tl < 1e-6) return false;
+    from.divideScalar(fl); to.divideScalar(tl);
+    var delta = new T.Quaternion().setFromUnitVectors(from, to);
+    var ang = 2 * Math.acos(Math.max(-1, Math.min(1, delta.w)));
+    if (ang < 1e-4) return false;
+    if (maxAngle && ang > maxAngle) {
+      var axis = new T.Vector3().crossVectors(from, to);
+      if (axis.lengthSq() < 1e-10) return false;
+      axis.normalize();
+      delta.setFromAxisAngle(axis, maxAngle);
+    }
+    var pq = new T.Quaternion();
+    bone.parent.getWorldQuaternion(pq);
+    var localDelta = pq.clone().invert().multiply(delta).multiply(pq);
+    bone.quaternion.premultiply(localDelta);
+    bone.updateMatrixWorld(true);
+    return true;
+  };
+  A.prototype._applyPairContactIK = function (now) {
+    var tuning = this.duo && this.duo.tuning;
+    var plan = tuning && tuning.contact_plan;
+    var comp = this.companion;
+    if (!plan || !plan.length || !comp || !comp.root || !this.root) return;
+    var T = root.THREE;
+    var actors = {
+      a: { root: this.root, bones: this.bones, rest: this.rest },
+      b: { root: comp.root, bones: comp.bones, rest: comp.rest }
+    };
+    this.root.updateMatrixWorld(true);
+    comp.root.updateMatrixWorld(true);
+    var hp = this._ikHand || (this._ikHand = new T.Vector3());
+    var sp = this._ikShoulder || (this._ikShoulder = new T.Vector3());
+    var ep = this._ikElbow || (this._ikElbow = new T.Vector3());
+    var tp = this._ikTarget || (this._ikTarget = new T.Vector3());
+    var v0 = this._ikV0 || (this._ikV0 = new T.Vector3());
+    var v1 = this._ikV1 || (this._ikV1 = new T.Vector3());
+    var off = this._ikOff || (this._ikOff = new T.Vector3());
+    var yAxis = this._ikY || (this._ikY = new T.Vector3(0, 1, 0));
+    for (var i = 0; i < plan.length; i++) {
+      var e = plan[i];
+      if (!e || !e.offset_local) continue;
+      var src = actors[e.actor === 'b' ? 'b' : 'a'];
+      var tgt = actors[e.target_actor === 'b' ? 'b' : 'a'];
+      if (!src || !tgt) continue;
+      var side = e.hand === 'l' ? 'L' : 'R';
+      var hand = src.bones && src.bones['b__' + side + '_Hand__'];
+      var upper = src.bones && src.bones['b__' + side + '_UpperArm__'];
+      var fore = src.bones && src.bones['b__' + side + '_Forearm__'];
+      var tbone = tgt.bones && tgt.bones[e.bone];
+      if (!hand || !upper || !fore || !tbone) continue;
+      tbone.getWorldPosition(tp);
+      off.set(Number(e.offset_local[0]) || 0, Number(e.offset_local[1]) || 0, Number(e.offset_local[2]) || 0);
+      off.applyAxisAngle(yAxis, tgt.root.rotation.y || 0);
+      tp.add(off);
+      var maxA = (Number(e.max_angle_deg) || 55) * Math.PI / 180;
+      // Two-bone cyclic coordinate descent (two passes); animation resets each
+      // frame, so the correction is recomputed relative to the current pose.
+      for (var pass = 0; pass < 2; pass++) {
+        hand.getWorldPosition(hp);
+        if (hp.distanceTo(tp) < 0.008) break;
+        // upper arm: rotate shoulder->hand vector toward shoulder->target
+        upper.getWorldPosition(sp);
+        v0.copy(hp).sub(sp); v1.copy(tp).sub(sp);
+        this._pairRotateBoneToward(upper, sp, v0, v1, maxA * 0.75);
+        src.root.updateMatrixWorld(true);
+        // forearm: rotate elbow->hand toward elbow->target
+        hand.getWorldPosition(hp);
+        fore.getWorldPosition(ep);
+        v0.copy(hp).sub(ep); v1.copy(tp).sub(ep);
+        this._pairRotateBoneToward(fore, ep, v0, v1, maxA);
+        src.root.updateMatrixWorld(true);
+      }
+    }
+  };
+  A.prototype.getPairContactMetrics = function () {
+    var tuning = this.duo && this.duo.tuning;
+    var plan = tuning && tuning.contact_plan;
+    var comp = this.companion;
+    if (!plan || !plan.length || !comp || !comp.root || !this.root) return [];
+    var T = root.THREE;
+    var actors = { a: { root: this.root, bones: this.bones }, b: { root: comp.root, bones: comp.bones } };
+    var out = [], hp = new T.Vector3(), tp = new T.Vector3(), off = new T.Vector3(), yAxis = new T.Vector3(0, 1, 0);
+    for (var i = 0; i < plan.length; i++) {
+      var e = plan[i], src = actors[e.actor === 'b' ? 'b' : 'a'], tgt = actors[e.target_actor === 'b' ? 'b' : 'a'];
+      if (!src || !tgt) continue;
+      var side = e.hand === 'l' ? 'L' : 'R';
+      var hand = src.bones && src.bones['b__' + side + '_Hand__'], tbone = tgt.bones && tgt.bones[e.bone];
+      if (!hand || !tbone) continue;
+      hand.getWorldPosition(hp); tbone.getWorldPosition(tp);
+      off.set(Number(e.offset_local[0]) || 0, Number(e.offset_local[1]) || 0, Number(e.offset_local[2]) || 0);
+      off.applyAxisAngle(yAxis, tgt.root.rotation.y || 0); tp.add(off);
+      out.push({ actor: e.actor, hand: e.hand, target: e.bone, region: e.region, distance: Math.round(hp.distanceTo(tp) * 1000) / 1000 });
+    }
+    return out;
+  };
   A.prototype._stepCompanion = function (now, dt) {
     var comp = this.companion;
     if (!comp || !comp.root || !comp.bodyMesh) return;
@@ -1253,6 +1363,7 @@
       ? root.JannikMouthAt(comp.segments, now) : [0, 0, 0];
     this._applyCompanionFace(comp, now, dt, compMouth);
     this._groundCompanionPose(comp, clip);
+    this._applyPairContactIK(now);
     this._duoCamera();
   };
   A.prototype._duoCamera = function () {

@@ -1,4 +1,4 @@
-"""Build the v67 animation library metadata, curated pair catalogue and private library.
+"""Build the v68 animation library metadata, curated pair catalogue and private library.
 
 Inputs are the existing local manifests (activities_archive_v62.json, current
 activities.json, library_manifest.json, library_clips.json and the local full
@@ -8,6 +8,8 @@ No package files, private source names or secrets are copied to the web tree.
 
 Run:
     .venv/bin/python tools/build_v67_library.py
+(v68: restores all 287 v67-archived public clips, adds the unassigned section and
+marks explicit NUDE clips with a mandatory nude-outfit requirement.)
 """
 from __future__ import annotations
 
@@ -31,7 +33,8 @@ PRIVATE_WEB = WEB / "private_clips.json"
 PRIVATE_FULL = ROOT / "Avatare/Animations/private_clips.json"
 PAIR_OUT = WEB / "pair_animations.json"
 CURATED_OUT = WEB / "curated_manifest.json"
-REPORT_OUT = ROOT / "docs/v67_library_report.json"
+REPORT_OUT = ROOT / "docs/v68_library_report.json"
+VERSION = "v68"
 
 # Genuine paired halves activated for v67 (all exist in the audited archive/library
 # GLB). Only pairs with evidenced complementary clips are offered as shared.
@@ -76,8 +79,19 @@ SECTIONS = [
     {"id": "sport", "name": "Sport & Bewegung"},
     {"id": "unterhaltung", "name": "Unterhaltung & Gespräche"},
     {"id": "ruhe", "name": "Ruhe & Schlaf"},
+    {"id": "unassigned", "name": "Nicht zugeordnete Animationen"},
     {"id": "private", "name": "Private Bibliothek", "private": True},
 ]
+
+# Technically incompatible clips (if any): catalogue metadata remains visible,
+# with an explicit reason, but the clip is never offered for playback.
+# v68 compatibility audit: all 603 archive clips resolve to a valid GLB clip and
+# a valid skeleton analysis, so this list is intentionally empty.
+INCOMPATIBLE_CLIPS: dict[str, str] = {}
+
+# Explicit NUDE category (private, explicit source packages): these clips may
+# only be played with the NUDE model variant and carry a binding requirement.
+NUDE_CATEGORY = {"id": "nude", "name": "NUDE · nur Privatmodus", "private": True}
 
 V66_PUBLIC_IDS = [
     'stand', 'weight_shift', 'relaxed', 'seated', 'crossleg', 'reclined', 'arms_behind_head', 'hands_hips',
@@ -104,7 +118,7 @@ CATEGORY_SECTION = {
     "fitness": "sport", "tanz": "sport", "ballett": "sport", "unterwegs": "sport",
     "gespraech": "unterhaltung", "beziehung": "unterhaltung", "telefon": "unterhaltung",
     "emotionen": "unterhaltung", "gesten": "unterhaltung",
-    "sitzen": "ruhe",
+    "sitzen": "ruhe", "fantasie": "unassigned",
 }
 
 PRIVATE_POSTURE_ADJ = {"stehend": "Stehende", "sitzend": "Sitzende", "liegend": "Liegende"}
@@ -506,8 +520,33 @@ def build() -> dict:
     missing = [aid for aid in ADDED_PUBLIC if aid not in archive_by_id or aid not in lib_by_id]
     if missing:
         raise RuntimeError(f"Kuratierte Aktivitäten fehlen im Archiv/Manifest: {missing[:8]}")
-    active_public_ids = [*current_public_ids, *[aid for aid in ADDED_PUBLIC if aid not in current_public_ids]]
-    active_public_ids = list(dict.fromkeys(active_public_ids))
+    v67_public_ids = list(dict.fromkeys([*current_public_ids, *[aid for aid in ADDED_PUBLIC if aid not in current_public_ids]]))
+    # v68: every supported public archive clip is active again. Nothing is hidden
+    # or deleted; unclear clips live in their own library section.
+    restored_public_ids = [a["id"] for a in archive["activities"]
+                           if not a.get("private") and a["id"] not in set(v67_public_ids)]
+    active_public_ids = list(dict.fromkeys([*v67_public_ids, *restored_public_ids]))
+    added_public_set = set(ADDED_PUBLIC)
+    v67_public_set = set(v67_public_ids)
+    scene_clip_names = set()
+    try:
+        scene_manifest = json.loads((ROOT / "web/static/avatar3d/scenes/manifest.json").read_text(encoding="utf-8"))
+        scene_clip_names = {str(c.get("name")) for c in (scene_manifest.get("animations") or {}).get("clips", []) if isinstance(c, dict)}
+    except Exception:
+        scene_clip_names = set()
+    extra_clip_names = set()
+    try:
+        import struct
+        def _names(path):
+            raw = Path(path).read_bytes(); off = 12; doc = None
+            while off < len(raw):
+                ln, kind = struct.unpack_from("<II", raw, off); off += 8; chunk = raw[off:off+ln]; off += ln
+                if kind == 0x4E4F534A:
+                    doc = json.loads(chunk.decode("utf-8"))
+            return {a.get("name") for a in (doc or {}).get("animations", [])}
+        extra_clip_names = _names(WEB / "animations_extra.glb")
+    except Exception:
+        extra_clip_names = set()
 
     private_names: dict[str, str] = {}
     private_meta: dict[str, dict] = {}
@@ -568,22 +607,35 @@ def build() -> dict:
             neutral_assigned += 1
             renamed_public.append({"id": aid, "name": name, "posture": m.get("posture"),
                                    "intensity": m.get("intensity")})
-        elif aid.startswith(GERMANIZE_PREFIXES):
+        elif aid in added_public_set and aid not in current_public_ids:
             gname, gorig = _added_display_name(aid, base, lib)
             if gorig:
                 original_name = gorig
             if gname != str(base.get("name") or aid):
                 germanized_public.append({"id": aid, "name": gname})
             name = gname
-        elif aid not in current_public_ids:
-            name, added_original = _added_display_name(aid, base, lib)
-            if added_original:
-                original_name = added_original
+        elif aid in v67_public_set and aid.startswith(GERMANIZE_PREFIXES):
+            gname, gorig = _added_display_name(aid, base, lib)
+            if gorig:
+                original_name = gorig
+            if gname != str(base.get("name") or aid):
+                germanized_public.append({"id": aid, "name": gname})
+            name = gname
+        elif aid not in v67_public_set:
+            # Restored archive clip: keep the reviewed archive label, attach the
+            # evidenced original package label and the real resource id.
+            if not name.strip():
+                name = _motion_display_name(category, m, 1)
             if original_name is None and lib is None:
                 neutral_assigned += 1
         if original_name and aid not in RENAME_MOTION:
             original_reconstructed += 1
         section = CATEGORY_SECTION.get(category, "alltag")
+        unassigned_reason = ""
+        if category == "fantasie" or aid.startswith("ls_random_"):
+            section = "unassigned"
+            unassigned_reason = ("Keine eindeutige Alltags-/Interaktionszuordnung (Fantasie/Mystik)"
+                                 if category == "fantasie" else "Spontane Einzelszene ohne eindeutige Familie")
         scene = base.get("scene")
         # v67 visual/scene audit: these clips are standing/sitting in the analysed
         # motion even though the older archive grouped them under the sofa room.
@@ -597,28 +649,60 @@ def build() -> dict:
         if name != str(base.get("name") or aid):
             command = ""
             alternatives = []
-        entries.append({
-            "id": aid, "clip": clip, "name": name, "category": category, "duration": float(base.get("duration") or 0.0),
+        duration = base.get("duration")
+        if not duration or float(duration) <= 0:
+            duration = float(m.get("duration") or 0.0)
+        if not duration or float(duration) <= 0:
+            raise RuntimeError(f"Keine Clip-Dauer für {aid} ({clip})")
+        effect = base.get("effect")
+        if not effect:
+            if category == "fitness":
+                effect = "workout"
+            elif category == "bad":
+                effect = "care"
+        if lib:
+            source = "Sims-4-Paket"
+        elif clip in scene_clip_names:
+            source = "Szenen-Clip"
+        elif clip in extra_clip_names:
+            source = "Erweiterung"
+        elif aid.startswith("ballet"):
+            source = "Ballet-Referenz"
+        else:
+            source = "Grundrig"
+        incompatible_reason = INCOMPATIBLE_CLIPS.get(aid) or ""
+        entry = {
+            "id": aid, "clip": clip, "name": name, "category": category, "duration": float(duration),
             "command": command, "alternatives": alternatives, "private": False,
-            **({"scene": scene} if scene else {}), **({"effect": base.get("effect")} if base.get("effect") else {}),
+            **({"scene": scene} if scene else {}), **({"effect": effect} if effect else {}),
             "section": section, "original_name": original_name,
             "original_name_source": ("Sims-4-Paketlabel" if original_name else ""),
-            "source": ("Sims-4-Paket" if lib else ("Grundrig" if not aid.startswith("ballet") else "Ballet-Referenz")),
+            "source": source,
             "source_package": (Path(lib["source_package"]).name if lib and lib.get("source_package") else ""),
             "resource_id": hash_by_id.get(aid) or (lib.get("source_key") if lib else "") or clip,
             "participants": 1, "group": "solo",
             "furniture": list(furniture), "outfits": ["alltag", "sport", "nude", "basis"],
             "motion": {k: m.get(k) for k in ("posture", "intensity", "arm", "static_pose", "mean_speed",
                                              "root_travel", "traveling") if k in m},
-        })
+        }
+        if unassigned_reason:
+            entry["unassigned_reason"] = unassigned_reason
+        if incompatible_reason:
+            entry["section"] = "unassigned"
+            entry["incompatible"] = True
+            entry["incompatible_reason"] = incompatible_reason
+            entry["unassigned_reason"] = incompatible_reason
+        entries.append(entry)
 
-    # Add the private library entries (all 122 reviewed clips, private-only gating).
+    # Add the private library entries (all 122 reviewed explicit clips, private-only gating).
+    # These explicit NUDE-category clips may only run with the NUDE model variant.
     for item in ordered_private:
         pid = item["id"]
         meta = private_meta[pid]
         m = meta["motion"]
         entries.append({
-            "id": pid, "clip": pid, "name": private_names[pid], "category": "privat",
+            "id": pid, "clip": pid, "name": private_names[pid], "category": "nude",
+            "category_tags": ["nude", "privat"], "required_outfit": "nude", "nude_required": True,
             "duration": float(item.get("duration") or priv_web_duration(priv_web, pid) or 6.0),
             "command": "", "alternatives": [], "private": True,
             "section": "private", "original_name": None,
@@ -626,7 +710,7 @@ def build() -> dict:
             "source": "Lokale Privatbibliothek",
             "resource_id": pid,
             "participants": 1, "group": "solo",
-            "furniture": [], "outfits": ["alltag", "sport", "nude", "basis"],
+            "furniture": [], "outfits": ["nude"],
             "access": "private",
             "motion": {k: m.get(k) for k in ("posture", "intensity", "arm", "static_pose", "mean_speed",
                                              "root_travel", "traveling") if k in m},
@@ -636,67 +720,86 @@ def build() -> dict:
     if len(entry_by_id) != len(entries):
         raise RuntimeError("Doppelte Aktivitäts-IDs")
 
-    # Commands must stay globally unique (spoken activation) after renames/additions.
+    # Commands must stay globally unique (spoken activation) after restoring 287 clips.
+    # Earlier/v67 entries have priority; restored entries with colliding archive phrases
+    # get collision-free spoken commands (original archive labels remain untouched).
     owners: dict[str, str] = {}
+
+    def _claim(key: str, eid: str) -> bool:
+        if not key:
+            return False
+        if key in owners and owners[key] != eid:
+            return False
+        owners[key] = eid
+        return True
+
+    def _unique_alt(e: dict, base: str, number: int, forbidden: set[str]) -> str:
+        for cand in (base, f"{base} {number}", f"{base} Nummer {number}", f"{base} {number} {e['id']}"):
+            c = re.sub(r"\s+", " ", str(cand)).strip()[:80]
+            k = _phrase(c)
+            if k and k not in forbidden and k not in owners:
+                return c
+        n = number
+        while True:
+            c = f"Zeig {e['id'].replace('_', ' ')} {n}"[:80]
+            k = _phrase(c)
+            if k and k not in owners:
+                return c
+            n += 1
+
+    # Pass 1: keep existing archive/v67 commands when collision-free; clear conflicts.
     for e in entries:
         if not e["command"]:
+            e["command"] = ""
+            e["alternatives"] = []
             continue
-        for phrase in [e["command"], *e["alternatives"]]:
-            key = _phrase(phrase)
-            if key:
-                if key in owners and owners[key] != e["id"]:
-                    raise RuntimeError(f"Doppelter Befehl {phrase!r}: {owners[key]} / {e['id']}")
-                owners[key] = e["id"]
+        key = _phrase(e["command"])
+        if not key or not _claim(key, e["id"]):
+            e["command"] = ""
+            e["alternatives"] = []
+            continue
+        kept = []
+        for alt in e.get("alternatives") or []:
+            ak = _phrase(alt)
+            if ak and ak != key and _claim(ak, e["id"]):
+                kept.append(alt)
+        e["alternatives"] = kept
 
-    def assign_commands() -> None:
-        for e in entries:
-            if e["command"]:
-                continue
-            raw_name = e["name"].split("·")[0].strip() if e["private"] else e["name"]
+    # Pass 2: generate unique commands/alternatives for private and collision-cleared entries.
+    for e in entries:
+        if e["command"]:
+            continue
+        raw_name = (e["name"].split("·")[0].strip() if e["private"] else e["name"].split("·")[0].strip())
+        if e["private"]:
+            number = int(e["id"].split("_")[1])
+            base_name = f"Zeig Privatvorführung {number}"
+            chosen = _unique_alt(e, base_name, number, set())
+            _claim(_phrase(chosen), e["id"])
+        else:
             cands = _command_candidates(e["name"], f"Zeig {raw_name}" if raw_name else None)
-            chosen, alts = None, []
+            chosen = None
             for c in cands:
-                key = _phrase(c)
-                if not key:
-                    continue
-                if key in owners and owners[key] != e["id"]:
-                    continue
-                if chosen is None:
-                    chosen = c
-                    owners[key] = e["id"]
-                elif key not in {_phrase(a) for a in alts} and key != _phrase(chosen):
-                    owners[key] = e["id"]
-                    alts.append(c)
+                k = _phrase(c)
+                if k and k not in owners:
+                    chosen = c; _claim(k, e["id"]); break
             if chosen is None:
-                number = e["id"].split("_")[-1]
-                base = f"Zeig {raw_name or e['id']} Nummer {number}"
-                chosen = base[:80]
-                owners.setdefault(_phrase(chosen), e["id"])
-            e["command"] = chosen
-            # Keep previous spoken alias only if it does not collide.
-            extra = [a for a in e.get("alternatives", []) if a and _phrase(a) not in {_phrase(chosen)}]
-            for a in extra:
-                key = _phrase(a)
-                if key and (key not in owners or owners[key] == e["id"]):
-                    owners[key] = e["id"]
-                    if a not in alts and key != _phrase(chosen):
-                        alts.append(a)
-            # jannik requires at least one alternative; derive a collision-free one.
-            if not alts:
-                for fallback in (f"{e['name']}", f"Aktiviere {e['name']}", f"Starte {e['name']}",
-                                 f"Starte {e['id'].replace('_', ' ')}"):
-                    key = _phrase(fallback)
-                    if key and (key not in owners or owners[key] == e["id"]) and key != _phrase(chosen):
-                        owners[key] = e["id"]
-                        alts.append(fallback[:80])
-                        break
-            if not alts:
-                fallback = f"Starte {e['id'].replace('_', ' ')}"
-                owners.setdefault(_phrase(fallback), e["id"])
-                alts.append(fallback[:80])
-            e["alternatives"] = alts[:8]
-
-    assign_commands()
+                number = re.sub(r"\D+", "", e["id"])[-3:] or "0"
+                chosen = _unique_alt(e, f"Zeig {raw_name or e['name']} Nummer", number, set())
+                _claim(_phrase(chosen), e["id"])
+        e["command"] = chosen[:80]
+        alts = []
+        base_alt = (e["name"] if not raw_name or raw_name != e["name"] else f"Aktiviere {e['name']}")
+        for cand in [base_alt, f"Aktiviere {e['name']}", f"Starte {e['name']}", f"Starte {e['id'].replace('_', ' ')}"]:
+            if len(alts) >= 3:
+                break
+            c = re.sub(r"\s+", " ", cand).strip()[:80]
+            k = _phrase(c)
+            if k and k != _phrase(e["command"]) and k not in owners and all(k != _phrase(a) for a in alts):
+                _claim(k, e["id"]); alts.append(c)
+        if not alts:
+            c = _unique_alt(e, f"Aktiviere {e['name']}", int(re.sub(r"\D+", "", e["id"])[-2:] or 1), {_phrase(e["command"])})
+            _claim(_phrase(c), e["id"]); alts.append(c)
+        e["alternatives"] = alts
 
     # --- Curated pair catalogue ------------------------------------------------
     _define_pairs()
@@ -715,6 +818,10 @@ def build() -> dict:
               "role": _role_name(a)}
         rb = {"activity": b["id"], "clip": b["clip"], "name": b["name"], "duration": b["duration"],
               "role": _role_name(b)}
+        if a.get("required_outfit"):
+            ra["required_outfit"] = a["required_outfit"]
+        if b.get("required_outfit"):
+            rb["required_outfit"] = b["required_outfit"]
         if d["kind"] in ("dialog", "bed") and ra["role"] == "act" and rb["role"] == "act":
             # For mirror/half pairs use talk/listen only if labels prove it; keep act otherwise.
             pass
@@ -749,20 +856,56 @@ def build() -> dict:
         if e.get("family"):
             continue
         aid = e["id"]
-        if aid.startswith(("koya_dance_", "ks_dance_", "dance_", "a2_tanz", "a2_rap")):
+        if aid.startswith("ballet"):
+            e["family"] = "Ballett"
+        elif aid.startswith("ls_confessing"):
+            e["family"] = "Vertraulichkeiten"
+        elif aid.startswith("a2lie_bettgespraech"):
+            e["family"] = "Bettgespräche"
+        elif aid.startswith(("koya_dance_", "ks_dance_", "dance_", "a2_tanz", "a2_rap", "flether_soft_tease")):
             e["family"] = "Tanzsequenzen"
-        elif aid.startswith(("yoga", "calisthenics", "stretch_flow", "balance_flow", "a2_laufstil", "fitness_", "a2_sport")):
+        elif aid.startswith(("yoga", "calisthenics", "stretch_flow", "balance_flow", "a2_laufstil", "fitness_", "a2_sport", "a2_actionsprung")):
             e["family"] = "Training & Fitness"
-        elif aid.startswith(("rascgal_sit", "stormi_sit", "seated", "crossleg")):
+        elif aid.startswith(("rascgal_sit", "stormi_sit", "stormi_idle", "seated", "crossleg", "a2sit_sitznickerchen")):
             e["family"] = "Sitzhaltungen"
-        elif aid.startswith(("tinisims", "a2_ausdrucksgeste", "a2_begruessung_01", "a2_flirtgruss", "greet", "a2_lachen")):
+        elif aid.startswith(("tinisims", "a2_ausdrucksgeste", "a2_begruessung", "a2_flirtgruss", "greet", "a2_lachen", "ds_smirk", "ls_seductive", "ls_date_wink")):
             e["family"] = "Gesten & Begrüßungen"
-        elif aid.startswith(("bad_",)):
+        elif aid.startswith(("bad_", "ls_date_mirror")):
             e["family"] = "Bad & Pflege"
-        elif aid.startswith(("ls_waking_up", "a2lie_", "reclined")):
+        elif aid.startswith(("ls_waking_up", "a2lie_aufwachen", "a2lie_unruhiger", "a2lie_bettgefuehl", "reclined", "sleep")):
             e["family"] = "Schlafen & Aufwachen"
-        elif aid.startswith(("ls_phone", "ls_phone2", "a2_telefonat", "a2_handy")):
+        elif aid.startswith(("ls_phone", "ls_phone2", "a2_telefonat", "a2_handy", "a2_anruf", "a2_gehen_mit_handy")):
             e["family"] = "Telefonieren"
+        elif aid.startswith(("a2_ouija",)):
+            e["family"] = "Ouija & Mystik"
+        elif aid.startswith(("ls_random",)):
+            e["family"] = "Spontane Szenen"
+        elif aid.startswith(("ls_rejection",)):
+            e["family"] = "Ablehnung"
+        elif aid.startswith(("ls_unwanted_hug",)):
+            e["family"] = "Unerwünschte Umarmung"
+        elif aid.startswith(("ls_heart_attack",)):
+            e["family"] = "Herzinfarkt-Szene"
+        elif aid.startswith(("ls_looks", "ls_look_up")):
+            e["family"] = "Blicke & Aufblicken"
+        elif aid.startswith(("ls_emotions", "a2_emotion")):
+            e["family"] = "Emotionen"
+        elif aid.startswith(("a2_verletzung", "a2_sorge", "a2_mitgefuehl", "a2_bitte_geh_nicht")):
+            e["family"] = "Emotionen & Mitgefühl"
+        elif aid.startswith(("a2_knien",)):
+            e["family"] = "Knien"
+        elif aid.startswith(("ls_conversation_sit", "a2sit_sitzgespraech", "a2sit_sitzdialog")):
+            e["family"] = "Sitzgespräche"
+        elif aid.startswith(("a2sit_sofagespraech", "a2sit_sofaunterhaltung", "a2sit_sofaplausch")):
+            e["family"] = "Sofagespräche"
+        elif aid.startswith(("a2sit_bankgespraech",)):
+            e["family"] = "Bankgespräche"
+        elif aid.startswith(("a2sit_trost", "a2sit_traurige")):
+            e["family"] = "Trost"
+        elif aid.startswith(("a2_alltagsgespraech", "a2_entschuldigung", "a2_stehmonolog", "a2_gespraech_winken", "a2_stehgespraech", "a2_gefuehlsgespraech", "a2_ausdrucksgespraech", "a2_nahgespraech", "a2_paargespraech", "a2_dialog_zwei")):
+            e["family"] = "Gespräche"
+        elif aid.startswith(("a2_bewegung", "a2_geh", "a2_spaziergang", "a2_laufstrecke", "a2_gemeinsam_gehen", "utopya_walktalk", "ls_walk")):
+            e["family"] = "Gehen & Bewegung"
         elif aid in ("stand", "weight_shift", "relaxed", "breath", "blink", "gaze"):
             e["family"] = "Grundhaltungen"
         else:
@@ -775,9 +918,19 @@ def build() -> dict:
         extra = [e for e in entries if e["id"] not in {x["id"] for x in ordered_entries}]
         ordered_entries.extend(extra)
 
+    # Categories: all v67 categories except the old private placeholder, plus the
+    # restored "fantasie" category and the explicit private NUDE category.
+    category_ids = [c.get("id") for c in current.get("categories", []) if isinstance(c, dict)]
+    catalog_categories = [dict(c) for c in current.get("categories", [])
+                          if isinstance(c, dict) and c.get("id") not in ("privat", "nude")]
+    archive_categories = {c.get("id"): c for c in archive.get("categories", []) if isinstance(c, dict) and c.get("id")}
+    for cid in ("fantasie",):
+        if cid not in {c.get("id") for c in catalog_categories} and cid in archive_categories:
+            catalog_categories.append(dict(archive_categories[cid]))
+    catalog_categories.append(dict(NUDE_CATEGORY))
     catalog = {
-        "version": "v67",
-        "categories": current["categories"],
+        "version": VERSION,
+        "categories": catalog_categories,
         "library_sections": SECTIONS,
         "scenes": current["scenes"],
         "effects": current["effects"],
@@ -786,7 +939,7 @@ def build() -> dict:
     ACTIVE.write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     pair_doc = {
-        "version": "v67",
+        "version": VERSION,
         "count": len(pairs_out),
         "method": "Nur belegte komplementäre Rollen-/Partnerclips; keine synthetischen Einzelclip-Kombinationen, keine privaten Paare.",
         "pairs": pairs_out,
@@ -798,6 +951,9 @@ def build() -> dict:
         "outfits_detail": ["alltag", "sport", "nude", "basis"],
         "private_pairs": 0,
     }
+    # v68 spatial/anatomical corrections from the real GLB skeleton poses.
+    from build_v68_pairs import apply_spatial_corrections
+    pair_doc = apply_spatial_corrections(pair_doc, catalog)
     PAIR_OUT.write_text(json.dumps(pair_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     # --- Private manifests ------------------------------------------------------
@@ -810,8 +966,9 @@ def build() -> dict:
         m = private_meta[pid]["motion"]
         web_item = {
             "id": pid, "name": private_names[pid], "duration": float(item.get("duration") or web_by_id.get(pid, {}).get("duration") or 6.0),
-            "category": "privat", "section": "private", "group": "solo", "participants": 1,
-            "outfits": ["alltag", "sport", "nude", "basis"],
+            "category": "nude", "category_tags": ["nude", "privat"], "required_outfit": "nude",
+            "nude_required": True, "section": "private", "group": "solo", "participants": 1,
+            "outfits": ["nude"],
             "neutral_name_assigned": True,
             "motion": {k: m.get(k) for k in ("posture", "intensity", "arm", "static_pose", "mean_speed",
                                              "root_travel", "traveling") if k in m},
@@ -820,26 +977,34 @@ def build() -> dict:
         full = dict(full_by_id.get(pid, item))
         full["display_name"] = private_names[pid]
         full["original_name"] = str(full.get("source_clip_name") or "") or None
-        full["category"] = "privat"
+        full["category"] = "nude"
+        full["category_tags"] = ["nude", "privat"]
+        full["required_outfit"] = "nude"
+        full["nude_required"] = True
         full["motion"] = web_item["motion"]
         full_private_clips.append(full)
-    PRIVATE_WEB.write_text(json.dumps({"version": "v67", "count": len(web_private_clips), "clips": web_private_clips},
+    PRIVATE_WEB.write_text(json.dumps({"version": VERSION, "count": len(web_private_clips), "clips": web_private_clips},
                                       ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     PRIVATE_FULL.write_text(json.dumps({**{k: v for k, v in priv_full.items() if k != "clips"},
-                                        "version": "v67", "count": len(full_private_clips),
+                                        "version": VERSION, "count": len(full_private_clips),
                                         "clips": full_private_clips}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     # --- Curated manifest / report ---------------------------------------------
     archive_public_ids = {a["id"] for a in archive["activities"] if not a.get("private")}
     active_public_set = set(active_public_ids)
+    unassigned_ids = [e["id"] for e in ordered_entries if e.get("section") == "unassigned"]
+    incompatible_ids = [e["id"] for e in ordered_entries if e.get("incompatible")]
     curated = {
-        "version": "v67",
+        "version": VERSION,
         "active_public": len(active_public_ids),
         "active_private": len(current_private_ids),
         "archived_public": len(archive_public_ids - active_public_set),
         "archived_public_ids": sorted(archive_public_ids - active_public_set),
-        "added_public_ids": [aid for aid in active_public_ids if aid not in set(current_public_ids)],
+        "added_public_ids": [aid for aid in active_public_ids if aid not in set(v67_public_ids)],
+        "restored_public_ids": list(restored_public_ids),
         "active_public_ids": list(active_public_ids),
+        "unassigned_ids": unassigned_ids,
+        "incompatible_ids": incompatible_ids,
         "pair_count": len(pairs_out),
         "pair_private_count": 0,
     }
@@ -850,12 +1015,22 @@ def build() -> dict:
     active_with_orig = [e for e in ordered_entries if not e["private"] and e.get("original_name")]
     active_renamed = [e for e in ordered_entries if e["id"] in RENAME_MOTION]
     report = {
-        "version": "v67",
+        "version": VERSION,
         "active_total": len(ordered_entries),
         "active_public": len(active_public_ids),
         "active_private": len(current_private_ids),
-        "added_public_clips": len(curated["added_public_ids"]),
+        "restored_public_clips_from_v67_archive": len(restored_public_ids),
+        "added_public_clips": len(restored_public_ids),
+        "v67_active_public": len(v67_public_ids),
+        "v67_archived_public": len(archive_public_ids - set(v67_public_ids)),
         "archived_public": curated["archived_public"],
+        "library_sections": len(SECTIONS),
+        "unassigned_total": len(unassigned_ids),
+        "unassigned_ids": unassigned_ids,
+        "incompatible_total": len(incompatible_ids),
+        "incompatible_clips": [{"id": eid, "reason": INCOMPATIBLE_CLIPS.get(eid, "")} for eid in incompatible_ids],
+        "nude_required_total": sum(1 for e in ordered_entries if e.get("required_outfit") == "nude"),
+        "nude_category_ids": [e["id"] for e in ordered_entries if e.get("category") == "nude"],
         "original_names_reconstructed_active_public": len(active_with_orig),
         "germanized_display_names_active_public": len(germanized_public),
         "original_names_reconstructed_library_manifest": sum(
@@ -873,11 +1048,15 @@ def build() -> dict:
         "private_motion_posture": dict(priv_posture),
         "private_motion_intensity": dict(priv_intensity),
         "pair_evidence": dict(Counter(p["evidence"] for p in pairs_out)),
-        "sources": "activities_archive_v62.json, library_manifest.json, Avatare/Animations/library_clips.json, "
-                   "Avatare/Animations/private_clips.json, lokale GLB-Bewegungsanalyse",
+        "category_counts": dict(Counter(e["category"] for e in ordered_entries)),
+        "section_counts": dict(Counter(e.get("section") for e in ordered_entries)),
+        "motion_valid_total": len(motion),
+        "sources": "activities_archive_v62.json, activities_v66_baseline.json, library_manifest.json, "
+                   "Avatare/Animations/library_clips.json, Avatare/Animations/private_clips.json, "
+                   "lokale GLB-Bewegungsanalyse (inkl. animations_scenes.glb)",
     }
     REPORT_OUT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print("V67_LIBRARY_OK", json.dumps({k: v for k, v in report.items() if not isinstance(v, (dict, list))}, ensure_ascii=False))
+    print("V68_LIBRARY_OK", json.dumps({k: v for k, v in report.items() if not isinstance(v, (dict, list))}, ensure_ascii=False))
     return report
 
 

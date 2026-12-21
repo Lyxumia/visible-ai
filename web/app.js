@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v67';
+  var CLIENT_BUILD = 'mateo-v68';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -192,21 +192,20 @@
   function sanitizeSettings() {
     if (typeof settings.visualAvatar !== 'string' || !/^[a-z_]{1,30}$/.test(settings.visualAvatar)) settings.visualAvatar = 'mateo';
     settings.avatarOutfit = normalizeOutfitId(settings.avatarOutfit);
-    if ((settings.avatarOutfit === 'nude' || settings.avatarOutfit === 'basis') && !runtimePrivate) settings.avatarOutfit = 'alltag';
     if (!settings.outfitsByAvatar || typeof settings.outfitsByAvatar !== 'object' || Array.isArray(settings.outfitsByAvatar)) settings.outfitsByAvatar = {};
     if (!settings.livingOutfits || typeof settings.livingOutfits !== 'object' || Array.isArray(settings.livingOutfits)) settings.livingOutfits = {};
+    // Explicit per-avatar outfit preferences stay stored even for NUDE/Basis; access
+    // is enforced at runtime in outfitForAvatar/outfitOptionsForAvatar via State.isPrivate.
     Object.keys(settings.livingOutfits).forEach(function (aid) {
       var raw = settings.livingOutfits[aid];
       if (raw !== '' && raw !== 'alltag' && raw !== 'sport' && raw !== 'nude' && raw !== 'privat' && raw !== 'basis' && raw !== 'original') { delete settings.livingOutfits[aid]; return; }
       if (!raw) { delete settings.livingOutfits[aid]; return; }
-      var val = normalizeOutfitId(raw);
-      settings.livingOutfits[aid] = (val === 'nude' || val === 'basis') && !runtimePrivate ? '' : val;
+      settings.livingOutfits[aid] = normalizeOutfitId(raw);
     });
     Object.keys(settings.outfitsByAvatar).forEach(function (aid) {
       var raw = settings.outfitsByAvatar[aid];
       if (raw !== 'alltag' && raw !== 'sport' && raw !== 'nude' && raw !== 'privat' && raw !== 'basis' && raw !== 'original') { delete settings.outfitsByAvatar[aid]; return; }
-      var val = normalizeOutfitId(raw);
-      settings.outfitsByAvatar[aid] = (val === 'nude' || val === 'basis') && !runtimePrivate ? 'alltag' : val;
+      settings.outfitsByAvatar[aid] = normalizeOutfitId(raw);
     });
     if (settings.avatarView !== 'portrait') settings.avatarView = 'full';
     if (OUTPUT_MODES.indexOf(settings.outputMode) < 0) settings.outputMode = 'auto';
@@ -231,16 +230,21 @@
   }
   function settingsForStorage() {
     var out = Object.assign({}, settings);
+    // v68: remember the last consciously chosen outfit per avatar across reloads
+    // (including NUDE/Basis – the private-mode gate still blocks them outside
+    // an explicitly active private session). Never store runtime NUDE locks or
+    // automatic Living outfits; those are transient. 2D photo looks stay sanitised.
     out.outfitsByAvatar = {};
     Object.keys(settings.outfitsByAvatar || {}).forEach(function (aid) {
-      var val = settings.outfitsByAvatar[aid];
-      out.outfitsByAvatar[aid] = (val === 'privat' || val === 'nude' || val === 'basis') ? 'alltag' : val;
+      var val = normalizeOutfitId(settings.outfitsByAvatar[aid]);
+      if (val === 'alltag' || val === 'sport' || val === 'nude' || val === 'basis') out.outfitsByAvatar[aid] = val;
     });
     out.livingOutfits = {};
     Object.keys(settings.livingOutfits || {}).forEach(function (aid) {
       var val = settings.livingOutfits[aid];
       if (!val) return;
-      out.livingOutfits[aid] = (val === 'privat' || val === 'nude' || val === 'basis') ? '' : val;
+      val = normalizeOutfitId(val);
+      if (val === 'alltag' || val === 'sport' || val === 'nude' || val === 'basis') out.livingOutfits[aid] = val;
     });
     if (PRIVATE_LOOK_IDS.indexOf(out.displayMode) >= 0) {
       out.displayMode = 'standing';
@@ -278,6 +282,8 @@
     profile: { id: storeGet(PROFILE_KEY, '') || '', name: '' },
     profiles: [],
     isPrivate: false,
+    requiredOutfits: {},
+    autoOutfits: {},
     display: { scene: settings.scene, timeMood: settings.timeMood, outfit: settings.outfit },
 
     voice: { mode: 'off', activeDeadline: 0, lastActivityAt: 0, override: null, overrideUntil: 0, overrideTimer: 0, wakeGreetingAt: 0, wakeGreetingTimer: 0, wakeTimerFiredAt: 0, wakeTurnId: 0, lastFinishedTurnId: null, pendingWakeCommand: null },
@@ -1925,7 +1931,7 @@
         { id: 'alltag', name: 'Alltag & Aufwachen' }, { id: 'fitness', name: 'Fitness & Yoga' },
         { id: 'tanz', name: 'Tanz' }, { id: 'ballett', name: 'Ballett' },
         { id: 'bad', name: 'Bad & Pflege' }, { id: 'fantasie', name: 'Fantasie & Mystik' },
-        { id: 'privat', name: 'Privat · Nur im Privatmodus', private: true }];
+        { id: 'nude', name: 'NUDE · nur Privatmodus', private: true }];
     }
     return cats.filter(function (c) { return c && c.id && !(c.private && !State.isPrivate); });
   }
@@ -1966,11 +1972,19 @@
   function outfitForAvatar(avatarId) {
     if (isBathroomBaseOnly()) return 'basis';
     var map = settings.outfitsByAvatar || {};
-    // Each avatar keeps its own outfit; the primary fallback must never leak onto
-    // the second avatar when it has no explicit outfit entry yet.
-    var own = map[avatarId];
-    var fallback = (avatarId === settings.visualAvatar) ? (settings.avatarOutfit || 'alltag') : 'alltag';
-    var val = normalizeOutfitId(own || fallback);
+    // Runtime precedence: explicit NUDE-requirement lock > manual choice for
+    // this avatar > explicit Living outfit choice > automatic Living outfit >
+    // legacy fallback. The fallback never leaks the primary outfit onto the
+    // second avatar. Private looks are gated by State.isPrivate at read time.
+    var req = State.requiredOutfits && State.requiredOutfits[avatarId];
+    var liveChoice = settings.livingOutfits && settings.livingOutfits[avatarId];
+    var auto = State.autoOutfits && State.autoOutfits[avatarId];
+    var val;
+    if (req && req.outfit) val = normalizeOutfitId(req.outfit);
+    else if (map[avatarId]) val = normalizeOutfitId(map[avatarId]);
+    else if (liveChoice) val = normalizeOutfitId(liveChoice);
+    else if (auto) val = normalizeOutfitId(auto);
+    else val = normalizeOutfitId((avatarId === settings.visualAvatar) ? (settings.avatarOutfit || 'alltag') : 'alltag');
     if ((val === 'nude' || val === 'basis') && !State.isPrivate) val = 'alltag';
     var available = outfitOptionsForAvatar(avatarId);
     if (available.length && !available.some(function (o) { return o.id === val; })) {
@@ -1983,10 +1997,85 @@
     if (isBathroomBaseOnly()) return;
     value = normalizeOutfitId(value);
     if ((value === 'nude' || value === 'basis') && !State.isPrivate) return;
-    if (!avatarId || avatarId === settings.visualAvatar) settings.avatarOutfit = value;
+    if (!avatarId) return;
+    if (avatarId === settings.visualAvatar) settings.avatarOutfit = value;
     if (!settings.outfitsByAvatar || typeof settings.outfitsByAvatar !== 'object') settings.outfitsByAvatar = {};
-    if (avatarId) settings.outfitsByAvatar[avatarId] = value;
+    settings.outfitsByAvatar[avatarId] = value;
+    // A conscious per-avatar choice supersedes the Living override select;
+    // keep both stores in sync so the UI shows the actual binding value.
+    if (settings.livingOutfits && settings.livingOutfits[avatarId] && settings.livingOutfits[avatarId] !== value) delete settings.livingOutfits[avatarId];
     saveSettings();
+  }
+  function requiredOutfitForActivity(entry) {
+    if (!entry) return '';
+    var req = entry.required_outfit || (entry.nude_required || entry.category === 'nude' ? 'nude' : '');
+    req = normalizeOutfitId(req);
+    if (req !== 'nude' && req !== 'basis') return '';
+    if (entry.category === 'nude' || entry.nude_required) return 'nude';
+    return req;
+  }
+  function activityById(id) {
+    if (!id) return null;
+    var list = activityOptions();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function requiredOutfitAllowed(avatarId, req) {
+    if (!req) return true;
+    if (!avatarId) return false;
+    if (req === 'nude' && !State.isPrivate) return false;
+    if (req === 'basis' && !State.isPrivate && !isBathroomBaseOnly()) return false;
+    return outfitOptionsForAvatar(avatarId).some(function (o) { return o.id === req; });
+  }
+  function clearRequiredOutfits(avatarIds) {
+    var ids = avatarIds || Object.keys(State.requiredOutfits || {});
+    var changed = false;
+    ids.forEach(function (aid) {
+      var cur = State.requiredOutfits && State.requiredOutfits[aid];
+      if (cur && cur.timer) { clearTimeout(cur.timer); cur.timer = 0; }
+      if (cur) { delete State.requiredOutfits[aid]; changed = true; }
+    });
+    if (changed) { updateStageView(); if (State.ui.controlOpen) renderControl(); renderLivingUI(); }
+    return changed;
+  }
+  function beginRequiredOutfits(map, ms, meta) {
+    if (!map) return true;
+    var ids = Object.keys(map);
+    for (var i = 0; i < ids.length; i++) {
+      var aid = ids[i], spec = map[aid];
+      if (!spec || !spec.outfit) continue;
+      var reqOutfit = normalizeOutfitId(spec.outfit);
+      if (!requiredOutfitAllowed(aid, reqOutfit)) return false;
+    }
+    clearRequiredOutfits(ids);
+    var token = Date.now() + ':' + Math.random();
+    ids.forEach(function (aid) {
+      var spec = map[aid], reqOutfit = normalizeOutfitId(spec.outfit);
+      if (!reqOutfit) return;
+      var entry = { outfit: reqOutfit, activityId: spec.activityId || '', pairId: spec.pairId || '', token: token, until: Date.now() + Math.max(500, ms || 8000) };
+      entry.timer = setTimeout(function () {
+        var cur = State.requiredOutfits && State.requiredOutfits[aid];
+        if (!cur || cur.token !== token) return;
+        delete State.requiredOutfits[aid];
+        updateStageView();
+        if (State.ui.controlOpen) renderControl();
+        renderLivingUI();
+        showToast('Modellvoraussetzung beendet – vorheriger Look wiederhergestellt.', { kind: 'ok', ms: 2200 });
+      }, Math.max(500, ms || 8000));
+      State.requiredOutfits[aid] = entry;
+    });
+    updateStageView();
+    if (State.ui.controlOpen) renderControl();
+    renderLivingUI();
+    return true;
+  }
+  function requiredOutfitsForRoles(primaryId, companionId, primaryActivity, companionActivity) {
+    var out = {};
+    var ra = requiredOutfitForActivity(primaryActivity);
+    if (ra && primaryId) out[primaryId] = { outfit: ra, activityId: primaryActivity.id || '' };
+    var rb = requiredOutfitForActivity(companionActivity);
+    if (rb && companionId) out[companionId] = { outfit: rb, activityId: companionActivity.id || '' };
+    return out;
   }
 
   function visualAvatarOptions() {
@@ -2108,6 +2197,71 @@
     if (jannikVisible && rig) rig.setActive(false);
   }
 
+  function endActivityForRequiredOutfit(avatarId, newValue) {
+    var req = State.requiredOutfits && State.requiredOutfits[avatarId];
+    if (!req) return false;
+    var val = normalizeOutfitId(newValue);
+    if (val === req.outfit) {
+      showToast('NUDE-Vorgabe aktiv – das Modell bleibt bis zum Ende der Animation festgelegt.', { ms: 2800 });
+      return true;
+    }
+    // Manual incompatible choice: end the running activity cleanly first, then
+    // release all binding outfit locks; the new outfit becomes active.
+    stopDuoAudio('outfit_requirement');
+    clearRequiredOutfits(Object.keys(State.requiredOutfits || {}));
+    stopCurrentActivity();
+    if (jannikPortrait && jannikPortrait.setCompanionAction) jannikPortrait.setCompanionAction(null);
+    if (jannikPortrait && jannikPortrait.director && typeof jannikPortrait.director.stop === 'function') jannikPortrait.director.stop();
+    State.living.current = null; State.living.pair = ''; State.living.companionCurrent = null;
+    State.living.activeAction = null; State.ui.lastActivityId = '';
+    renderLivingUI();
+    if (State.ui.controlOpen) renderControl();
+    showToast('Animation beendet: Sie erfordert das NUDE-Modell. Dein gewählter Look wird jetzt aktiv.', { kind: 'ok', ms: 3600 });
+    return false;
+  }
+  function clearRequiredOnActivityEndFor(avatarIds) {
+    var ids = avatarIds || Object.keys(State.requiredOutfits || {});
+    if (ids.length) clearRequiredOutfits(ids);
+  }
+  function applyLivingOutfitChoice(avatarId, value) {
+    if (!avatarId) return false;
+    var val = value ? normalizeOutfitId(value) : '';
+    if (!val) {
+      if (settings.livingOutfits) delete settings.livingOutfits[avatarId];
+      if (settings.outfitsByAvatar) delete settings.outfitsByAvatar[avatarId];
+      if (State.autoOutfits) delete State.autoOutfits[avatarId];
+      if (avatarId === settings.visualAvatar) settings.avatarOutfit = 'alltag';
+      saveSettings();
+      updateStageView();
+      renderLivingUI();
+      if (State.ui.controlOpen) renderControl();
+      showToast('Outfit · ' + avatarDisplayName(avatarId) + ': Auto (Tagesplan)', { kind: 'ok', ms: 1600 });
+      return true;
+    }
+    if (!outfitOptionsForAvatar(avatarId).some(function (o) { return o.id === val; })) {
+      showToast('Dieser Look ist für diesen Avatar nicht verfügbar.'); renderLivingUI(); return false;
+    }
+    if ((val === 'nude' || val === 'basis') && !State.isPrivate) {
+      showToast((val === 'basis' ? 'Das Basismodell' : 'Nude') + ' ist nur im ausdrücklich aktivierten Privatmodus verfügbar.', { ms: 3600 });
+      renderLivingUI(); return false;
+    }
+    if (isBathroomBaseOnly() && val !== 'basis') {
+      showToast('Im Badezimmer und unter der Dusche ist nur das Basismodell (Basis) verfügbar.', { ms: 3600 });
+      renderLivingUI(); return false;
+    }
+    if (State.requiredOutfits && State.requiredOutfits[avatarId]) {
+      if (endActivityForRequiredOutfit(avatarId, val)) { renderLivingUI(); return false; }
+    }
+    if (!settings.livingOutfits || typeof settings.livingOutfits !== 'object') settings.livingOutfits = {};
+    settings.livingOutfits[avatarId] = val;
+    setAvatarOutfit(avatarId, val);
+    saveSettings();
+    updateStageView();
+    renderLivingUI();
+    if (State.ui.controlOpen) renderControl();
+    showToast('Outfit · ' + avatarDisplayName(avatarId) + ': ' + outfitLabelFor(avatarId, val), { kind: 'ok', ms: 1600 });
+    return true;
+  }
   function selectVisualAvatar(id) {
     if (id !== 'mateo') {
       if (!visualAvatarOptions().some(function (a) { return a.id === id; })) {
@@ -2116,6 +2270,14 @@
       if (effectiveMode() === 'server') { showToast('Für 3D bitte Auto oder Lokal als Wiedergabe wählen.'); return; }
     }
     if (id === settings.visualAvatar) return;
+    if (Object.keys(State.requiredOutfits || {}).length) {
+      clearRequiredOutfits(Object.keys(State.requiredOutfits));
+      stopCurrentActivity();
+      State.living.current = null; State.living.pair = ''; State.living.companionCurrent = null;
+      State.living.activeAction = null; State.ui.lastActivityId = '';
+      if (jannikPortrait && jannikPortrait.setCompanionAction) jannikPortrait.setCompanionAction(null);
+      showToast('NUDE-Animation beendet – Avatar gewechselt.', { kind: 'ok', ms: 2400 });
+    }
     settings.visualAvatar = id;
     if (State.living.companion === id) {
       State.living.companion = '';
@@ -2172,6 +2334,9 @@
       if (!move || (move.private && !State.isPrivate)) {
         showToast('Diese Bewegung ist gerade nicht verfügbar.'); return false;
       }
+      if (move.incompatible) {
+        showToast('Nicht ausführbar: ' + (move.incompatible_reason || 'Clip technisch inkompatibel'), { ms: 3600 }); return false;
+      }
       return startGalleryActivity(move, { source: 'manual', toast: true });
     }
     if (key === 'outfit') {
@@ -2188,6 +2353,9 @@
       var avId = settings.visualAvatar;
       if (!outfitOptionsForAvatar(avId).some(function (o) { return o.id === outVal; })) {
         showToast('Dieser Look ist für diesen Avatar nicht verfügbar.'); return false;
+      }
+      if (State.requiredOutfits && State.requiredOutfits[avId]) {
+        if (endActivityForRequiredOutfit(avId, outVal)) { renderControl(); return false; }
       }
       if (outfitForAvatar(avId) === outVal && jannikVisible) {
         showToast('Outfit: ' + outfitLabelFor(avId, outVal) + ' ist bereits aktiv.', { kind: 'ok', ms: 1500 });
@@ -3732,15 +3900,22 @@
     if (enabled) stopDuoAudio('private');
     State.isPrivate = enabled;
     runtimePrivate = enabled;
+    var reqEnded = false;
     if (!enabled) {
+      if (Object.keys(State.requiredOutfits || {}).length) {
+        reqEnded = true;
+        clearRequiredOutfits(Object.keys(State.requiredOutfits));
+      }
       State.living.pair = '';
       State.living.companionCurrent = null;
+      State.living.current = null;
+      State.living.activeAction = null;
       if (jannikPortrait && jannikPortrait.setCompanionAction) jannikPortrait.setCompanionAction(null);
       if (jannikPortrait && jannikPortrait.director && typeof jannikPortrait.director.stop === 'function') jannikPortrait.director.stop();
       State.ui.lastActivityId = '';
-      if (settings.avatarOutfit === 'nude' || settings.avatarOutfit === 'privat' || settings.avatarOutfit === 'basis') settings.avatarOutfit = 'alltag';
-      Object.keys(settings.outfitsByAvatar || {}).forEach(function (aid) { if (settings.outfitsByAvatar[aid] === 'nude' || settings.outfitsByAvatar[aid] === 'privat' || settings.outfitsByAvatar[aid] === 'basis') settings.outfitsByAvatar[aid] = 'alltag'; });
-      Object.keys(settings.livingOutfits || {}).forEach(function (aid) { if (settings.livingOutfits[aid] === 'nude' || settings.livingOutfits[aid] === 'privat' || settings.livingOutfits[aid] === 'basis') delete settings.livingOutfits[aid]; });
+      // Access restriction: stored manual preferences are kept but the effective
+      // outfit falls back to Alltag while private mode is disabled.
+      State.autoOutfits = {};
       saveSettings();
     }
     var reverted = false;
@@ -3760,7 +3935,8 @@
     renderSettings();
     renderLivingUI();
     if (State.ui.controlOpen) renderControl();
-    if (changed && !reverted) showToast(enabled ? 'Privatmodus an – nichts wird gespeichert.' : 'Privatmodus aus – Gespräche werden wieder gespeichert.', { kind: enabled ? 'private' : 'ok' });
+    if (reqEnded) showToast('Privatmodus aus – NUDE-Vorgabe beendet, Zugriff auf private Looks gesperrt. Gespräche werden wieder gespeichert.', { kind: 'ok', ms: 3600 });
+    else if (changed && !reverted) showToast(enabled ? 'Privatmodus an – nichts wird gespeichert.' : 'Privatmodus aus – Gespräche werden wieder gespeichert.', { kind: enabled ? 'private' : 'ok' });
   }
 
   function setPrivate(enabled) {
@@ -4540,6 +4716,12 @@
     cid = String(cid || '');
     if (cid === settings.visualAvatar) cid = '';
     if (State.living.companion === cid) { renderLivingUI(); return; }
+    var oldComp = companionAvatar();
+    if (State.living.pair || (oldComp && State.requiredOutfits && State.requiredOutfits[oldComp])) {
+      clearRequiredOutfits(Object.keys(State.requiredOutfits || {}));
+      if (State.living.pair) stopCurrentActivity();
+      State.ui.lastActivityId = '';
+    }
     State.living.companion = cid;
     State.living.pair = '';
     State.living.companionCurrent = null;
@@ -4555,19 +4737,47 @@
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
+  function pairRoleRequiredOutfit(role) {
+    if (!role) return '';
+    var act = activityById(role.activity);
+    var req = (act && requiredOutfitForActivity(act)) || role.required_outfit || '';
+    req = normalizeOutfitId(req);
+    return (req === 'nude' || req === 'basis') ? req : '';
+  }
+  function pairRequiredOutfits(pair, swap) {
+    var out = {};
+    if (!pair || !pair.roles) return out;
+    var pr = swap ? pair.roles.b : pair.roles.a;
+    var cr = swap ? pair.roles.a : pair.roles.b;
+    var rp = pairRoleRequiredOutfit(pr);
+    if (rp && settings.visualAvatar) out[settings.visualAvatar] = { outfit: rp, activityId: pr.activity || '', pairId: pair.id };
+    var rc = pairRoleRequiredOutfit(cr);
+    if (rc && companionAvatar()) out[companionAvatar()] = { outfit: rc, activityId: cr.activity || '', pairId: pair.id };
+    return out;
+  }
+  function pairRoleIncompatible(role) {
+    if (!role) return false;
+    var act = activityById(role.activity);
+    return !!(act && act.incompatible);
+  }
   function pairOutfitsCompatible(pair) {
     if (!pair) return false;
+    if (pair.incompatible || pairRoleIncompatible(pair.roles.a) || pairRoleIncompatible(pair.roles.b)) return false;
     if (pair.private) {
       if (!State.isPrivate) return false;
       // Private joint clips require both avatars in private-capable looks
       // allowed by the pair metadata (basis/nude); public catalogue has none.
       var allowed = Array.isArray(pair.outfits_detail) ? pair.outfits_detail : ['basis', 'nude'];
-      var a = outfitForAvatar(settings.visualAvatar), b = outfitForAvatar(companionAvatar());
+      var a = pairRoleRequiredOutfit(pair.roles.a) || outfitForAvatar(settings.visualAvatar);
+      var b = pairRoleRequiredOutfit(pair.roles.b) || outfitForAvatar(companionAvatar());
       return allowed.indexOf(a) >= 0 && allowed.indexOf(b) >= 0;
     }
     var list = (pair.outfits === 'all') ? ['alltag', 'sport', 'nude', 'basis'] :
       (Array.isArray(pair.outfits) ? pair.outfits : (pair.outfits_detail || ['alltag', 'sport', 'nude', 'basis']));
-    var oa = outfitForAvatar(settings.visualAvatar), ob = outfitForAvatar(companionAvatar());
+    // A binding NUDE requirement auto-activates the required model variant when permitted.
+    var rpa = pairRoleRequiredOutfit(pair.roles.a), rpb = pairRoleRequiredOutfit(pair.roles.b);
+    if ((rpa || rpb) && !State.isPrivate) return false;
+    var oa = rpa || outfitForAvatar(settings.visualAvatar), ob = rpb || outfitForAvatar(companionAvatar());
     return list.indexOf(oa) >= 0 && list.indexOf(ob) >= 0;
   }
   function pairCompatible(pair, scene, move) {
@@ -4599,14 +4809,17 @@
   }
   function applyLivingOutfits(primaryServer, compServer) {
     if (isBathroomBaseOnly()) return;
-    var a = desiredOutfitPreservingCurrent(settings.visualAvatar, primaryServer);
-    if (outfitForAvatar(settings.visualAvatar) !== a) setAvatarOutfit(settings.visualAvatar, a);
-    var cid = companionAvatar();
-    if (cid) {
-      var b = desiredOutfitPreservingCurrent(cid, compServer);
-      if (outfitForAvatar(cid) !== b) setAvatarOutfit(cid, b);
+    // Automatic Living outfits are stored separately and never overwrite an
+    // explicit per-avatar choice, an active Living override or a NUDE lock.
+    function setAuto(aid, serverOutfit) {
+      if (!aid || !serverOutfit) return;
+      var so = normalizeOutfitId(serverOutfit);
+      if ((so === 'nude' || so === 'basis') && !State.isPrivate) so = 'alltag';
+      if (outfitOptionsForAvatar(aid).some(function (o) { return o.id === so; })) State.autoOutfits[aid] = so;
     }
-    saveSettings();
+    setAuto(settings.visualAvatar, primaryServer);
+    var cid = companionAvatar();
+    if (cid) setAuto(cid, compServer);
     updateStageView();
   }
   function availablePairsForUI() {
@@ -4629,9 +4842,26 @@
       return false;
     }
     if (!companionActive()) { if (!opts.silent) showToast('Wähle zuerst einen Companion.'); return false; }
+    if (pair.incompatible || pairRoleIncompatible(pair.roles.a) || pairRoleIncompatible(pair.roles.b)) {
+      if (!opts.silent) showToast('Diese Paaranimation ist technisch nicht ausführbar.', { ms: 3600 });
+      return false;
+    }
     if (!pairOutfitsCompatible(pair)) {
       if (!opts.silent) showToast(pair.private ? 'Diese Paaranimation ist nur im Privatmodus verfügbar.' : 'Diese Paaranimation ist gerade nicht verfügbar.');
       return false;
+    }
+    var swap = !!opts.swap;
+    var pr = swap ? pair.roles.b : pair.roles.a;
+    var cr = swap ? pair.roles.a : pair.roles.b;
+    var holdMs = opts.holdMs || Math.max(3000, Math.min(30000, Math.max(Number(pr.duration) || 8, Number(cr.duration) || 8) * 1000));
+    var reqMap = pairRequiredOutfits(pair, swap);
+    var reqIds = Object.keys(reqMap);
+    for (var ri = 0; ri < reqIds.length; ri++) {
+      var rspec = reqMap[reqIds[ri]];
+      if (!requiredOutfitAllowed(reqIds[ri], rspec.outfit)) {
+        if (!opts.silent) showToast('Diese Paaranimation benötigt für einen Avatar das NUDE-Modell (nur im Privatmodus verfügbar).', { ms: 3600 });
+        return false;
+      }
     }
     var source = opts.source || 'manual';
     if (source === 'living') {
@@ -4644,17 +4874,21 @@
     sceneEffectMode = scene === 'fitness' ? 'workout' : '';
     showerMode = '';
     if (jannikPortrait && jannikPortrait.setSceneEffect) jannikPortrait.setSceneEffect(sceneEffectMode);
+    clearRequiredOutfits(Object.keys(State.requiredOutfits || {}));
     applyLivingOutfits(opts.primaryOutfit || '', opts.companionOutfit || '');
-    var holdMs = opts.holdMs || Math.max(3000, Math.min(30000, Math.max(Number(pair.roles.a.duration) || 8, Number(pair.roles.b.duration) || 8) * 1000));
-    var ok = jannikPortrait.playPair(pair, { holdMs: holdMs, swap: !!opts.swap, emotion: opts.emotion || '' });
-    if (!ok) return false;
-    State.ui.lastActivityId = pair.roles.a.activity;
+    if (!beginRequiredOutfits(reqMap, holdMs, { pairId: pair.id })) {
+      if (!opts.silent) showToast('NUDE-Modell für diese Paaranimation nicht verfügbar.', { ms: 3600 });
+      return false;
+    }
+    var ok = jannikPortrait.playPair(pair, { holdMs: holdMs, swap: swap, emotion: opts.emotion || '' });
+    if (!ok) { clearRequiredOutfits(Object.keys(reqMap)); return false; }
+    State.ui.lastActivityId = pr.activity;
     State.living.pair = pair.id;
-    State.living.companionCurrent = { avatar: companionAvatar(), id: pair.roles.b.activity, clip: pair.roles.b.clip,
-      pair_id: pair.id, placement: pair.placement, shared: true, activity_name: pair.roles.b.name || pair.name,
-      role: pair.roles.b.role || 'act', duration: pair.roles.b.duration || 8, hold_s: holdMs / 1000 };
+    State.living.companionCurrent = { avatar: companionAvatar(), id: cr.activity, clip: cr.clip,
+      pair_id: pair.id, placement: pair.placement, shared: true, activity_name: cr.name || pair.name,
+      role: cr.role || 'act', duration: cr.duration || 8, hold_s: holdMs / 1000 };
     if (source !== 'living') {
-      State.living.current = { id: pair.roles.a.activity, clip: pair.roles.a.clip, name: pair.name,
+      State.living.current = { id: pr.activity, clip: pr.clip, name: pair.name,
         scene: scene, effect: scene === 'fitness' ? 'workout' : '', outfit: outfitForAvatar(settings.visualAvatar),
         phase: State.living.phase || '', phase_label: 'Gemeinsam', shared: true, shared_with: companionAvatar(),
         music: false, source: 'manual', pair_id: pair.id, started_at: Date.now(), ends_at: Date.now() + holdMs };
@@ -4678,8 +4912,22 @@
     if (!activity || !companionActive()) { showToast('Wähle zuerst einen Companion.'); return false; }
     if (!jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined) { showToast('Das 3D-Livebild ist noch nicht bereit.'); return false; }
     if (activity.private && !State.isPrivate) { showToast('Diese Aktivität ist nur im Privatmodus verfügbar.'); return false; }
+    if (activity.incompatible) { showToast('Nicht ausführbar: ' + (activity.incompatible_reason || 'Clip technisch inkompatibel'), { ms: 3600 }); return false; }
+    var cid = companionAvatar();
+    var dur = Math.max(2, Math.min(30, Number(activity.duration) || 8));
+    var req = requiredOutfitForActivity(activity);
+    if (req && !requiredOutfitAllowed(cid, req)) {
+      showToast('Diese Aktivität benötigt für den zweiten Avatar das NUDE-Modell (nur im Privatmodus verfügbar).', { ms: 3600 });
+      return false;
+    }
+    if (req) {
+      clearRequiredOutfits([cid]);
+      if (!beginRequiredOutfits((function () { var m = {}; m[cid] = { outfit: req, activityId: activity.id }; return m; })(), dur * 1000)) {
+        showToast('NUDE-Modell ist für diesen Avatar nicht verfügbar.', { ms: 3600 }); return false;
+      }
+    }
     livingNoteManual(activity.id);
-    jannikPortrait.playCompanionActivity(activity, { duration: Math.max(2, Math.min(30, Number(activity.duration) || 8)), placement: 'parallel', gaze: true, scene: activeScene });
+    jannikPortrait.playCompanionActivity(activity, { duration: dur, placement: 'parallel', gaze: true, scene: activeScene });
     State.living.pair = '';
     State.living.companionCurrent = { avatar: companionAvatar(), id: activity.id, clip: activity.clip || activity.id,
       pair_id: '', placement: 'parallel', shared: false, activity_name: activity.name || activity.id, role: 'act' };
@@ -4696,7 +4944,7 @@
     return mode === 'living' ? 'Living Mode' : (mode === 'paused' ? 'Pausiert' : 'Manuell');
   }
   function livingResolveActivityList(text, musicOnly) {
-    var all = activityOptions().filter(function (a) { return !a.private; });
+    var all = activityOptions().filter(function (a) { return !a.private && !a.incompatible; });
     var tokens = String(text || '').split(/[,\n;]+/).map(function (x) { return x.trim(); }).filter(function (x) { return !!x; });
     var out = [];
     tokens.forEach(function (tok) {
@@ -4837,9 +5085,13 @@
     renderNowIndicators();
     function fillLivingOutfitSelect(sel, avatarId, enabled) {
       if (!sel) return;
-      var cur = (settings.livingOutfits && settings.livingOutfits[avatarId]) || '';
+      var req = State.requiredOutfits && State.requiredOutfits[avatarId];
+      var cur = req ? req.outfit : ((settings.livingOutfits && settings.livingOutfits[avatarId]) ||
+        (settings.outfitsByAvatar && settings.outfitsByAvatar[avatarId]) || '');
+      if ((cur === 'nude' || cur === 'basis') && !State.isPrivate) cur = '';
+      if (isBathroomBaseOnly()) cur = 'basis';
       var opts = [['', 'Auto (Tagesplan)'], ['alltag', 'Alltag'], ['sport', 'Sport'], ['basis', 'Basis (Privatmodus)'], ['nude', 'Nude (Privatmodus)']];
-      var sig = avatarId + '|' + State.isPrivate + '|' + cur + '|' + enabled;
+      var sig = avatarId + '|' + State.isPrivate + '|' + cur + '|' + enabled + '|' + (req ? req.outfit : '');
       if (sel.dataset.sig !== sig) {
         sel.dataset.sig = sig;
         sel.innerHTML = '';
@@ -4871,7 +5123,7 @@
       if (els.livingPairSelect.value !== wantPair) els.livingPairSelect.value = wantPair;
     }
     if (els.livingCompanionActivity) {
-      var acts = activityOptions().filter(function (a) { return State.isPrivate || !a.private; });
+      var acts = activityOptions().filter(function (a) { return !a.incompatible && (State.isPrivate || !a.private); });
       var aSig = State.isPrivate + '|' + activeScene + '|' + acts.length + '|' + (State.ui.lastActivityId || '');
       if (els.livingCompanionActivity.dataset.sig !== aSig) {
         els.livingCompanionActivity.dataset.sig = aSig;
@@ -5144,6 +5396,16 @@
       if (!opts.silent) showToast('Diese Bewegung ist gerade nicht verfügbar.');
       return false;
     }
+    if (move.incompatible) {
+      if (!opts.silent) showToast('Nicht ausführbar: ' + (move.incompatible_reason || 'Clip technisch inkompatibel'), { ms: 3600 });
+      return false;
+    }
+    var targetAvatar = opts.targetAvatar || settings.visualAvatar;
+    var requiredOutfit = requiredOutfitForActivity(move);
+    if (requiredOutfit && !requiredOutfitAllowed(targetAvatar, requiredOutfit)) {
+      if (!opts.silent) showToast('Diese Aktivität benötigt das NUDE-Modell (nur im Privatmodus verfügbar).', { ms: 3600 });
+      return false;
+    }
     if (!jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined) {
       if (!opts.silent) showToast(effectiveMode() === 'server' ? 'Für Aktivitäten bitte Auto oder Lokal als Wiedergabe wählen.' : 'Das 3D-Livebild ist noch nicht bereit.');
       return false;
@@ -5178,14 +5440,26 @@
     var moveWithScene = Object.assign({}, move, { scene: scene, effect: effect });
     applyActivityEffect(moveWithScene);
     if (opts.outfit && (opts.outfit === 'alltag' || opts.outfit === 'sport') && !isBathroomBaseOnly()) {
-      if (outfitForAvatar(settings.visualAvatar) !== opts.outfit) {
-        setAvatarOutfit(settings.visualAvatar, opts.outfit);
-        saveSettings();
-        updateStageView();
-      }
+      // Automatic playback outfit only – never overwrite an explicit manual choice.
+      State.autoOutfits[targetAvatar] = opts.outfit;
     }
     var holdMs = opts.holdMs ? Math.max(300, Number(opts.holdMs)) : 0;
     var dur = holdMs ? holdMs / 1000 : Math.max(0.1, Number(move.duration) || 6);
+    if (!opts.preserveRequired) {
+      clearRequiredOutfits([targetAvatar]);
+      if (requiredOutfit) {
+        var reqSpec = {};
+        reqSpec[targetAvatar] = { outfit: requiredOutfit, activityId: move.id };
+        if (!beginRequiredOutfits(reqSpec, dur * 1000)) {
+          if (!opts.silent) showToast('NUDE-Modell ist für diesen Avatar nicht verfügbar.', { ms: 3600 });
+          return false;
+        }
+      }
+    } else if (requiredOutfit && !(State.requiredOutfits && State.requiredOutfits[targetAvatar])) {
+      var reqSpec2 = {};
+      reqSpec2[targetAvatar] = { outfit: requiredOutfit, activityId: move.id };
+      if (!beginRequiredOutfits(reqSpec2, dur * 1000)) return false;
+    }
     var startAt = (opts.startAt !== undefined && opts.startAt !== null) ? Number(opts.startAt) : avatarClientClock();
     jannikPortrait.director.play({ id: move.id, clip: move.clip || move.id, duration: dur, scene: scene, effect: effect,
       pairId: opts.pairId || '', placement: opts.placement || '', role: 'act' }, startAt);
@@ -5222,6 +5496,15 @@
     if (msg.primary_unchanged) {
       if (comp && companionActive() && jannikPortrait) {
         var chold = Math.max(0.5, Number(comp.hold_s) || Number(comp.duration) || 8);
+        var compAct = activityById(comp.id);
+        if (compAct && compAct.incompatible) { renderLivingUI(); return; }
+        var compReq = (compAct && requiredOutfitForActivity(compAct)) || comp.required_outfit || '';
+        if (compReq) {
+          if (!requiredOutfitAllowed(companionAvatar(), compReq)) return;
+          clearRequiredOutfits([companionAvatar()]);
+          var compMap = {}; compMap[companionAvatar()] = { outfit: compReq, activityId: comp.id, pairId: comp.pair_id || '' };
+          if (!beginRequiredOutfits(compMap, chold * 1000)) return;
+        }
         jannikPortrait.setCompanionAction({
           clip: comp.clip, activityId: comp.id, name: comp.activity_name || comp.name || comp.id,
           role: comp.role || 'act', duration: chold, placement: comp.placement || 'parallel',
@@ -5238,7 +5521,7 @@
       return;
     }
     var move = activityOptions().find(function (m) { return m.id === msg.id; });
-    if (!move || move.private) return;
+    if (!move || move.private || move.incompatible) return;
     State.living.current = {
       id: msg.id, clip: msg.clip, name: msg.name || move.name, scene: msg.scene, effect: msg.effect,
       outfit: msg.outfit, phase: msg.phase, phase_label: msg.phase_label, started_at: msg.started_at,
@@ -5255,16 +5538,32 @@
     if (typeof msg.seq === 'number') State.living.lastActionSeq = Math.max(State.living.lastActionSeq, msg.seq);
     var holdSec = Math.max(0.5, Number(msg.hold_s) || Number(msg.duration) || 8);
     var primaryOutfit = livingDesiredOutfit(settings.visualAvatar, msg.outfit);
-    var compOutfit = comp ? livingDesiredOutfit(comp.avatar, comp.outfit) : '';
-    if (comp) applyLivingOutfits(msg.outfit, comp.outfit || '');
-    else applyLivingOutfits(msg.outfit, '');
+    var compAct = comp ? activityById(comp.id) : null;
+    if (comp && compAct && compAct.incompatible) return;
     var syncLocal = (jannikPortrait && jannikPortrait.epoch !== undefined) ? avatarClientClock() : 0;
     var pairId = (comp && comp.pair_id) || msg.pair_id || '';
+    var reqMap = {};
+    var pReq = requiredOutfitForActivity(move) || msg.required_outfit || '';
+    if (pReq) reqMap[settings.visualAvatar] = { outfit: normalizeOutfitId(pReq), activityId: move.id, pairId: pairId };
+    var cReq = comp ? ((compAct && requiredOutfitForActivity(compAct)) || comp.required_outfit || '') : '';
+    if (comp && cReq) reqMap[companionAvatar()] = { outfit: normalizeOutfitId(cReq), activityId: comp.id, pairId: pairId };
+    var rids = Object.keys(reqMap);
+    for (var rq = 0; rq < rids.length; rq++) {
+      if (!requiredOutfitAllowed(rids[rq], reqMap[rids[rq]].outfit)) {
+        renderLivingUI(); return;
+      }
+    }
+    clearRequiredOutfits(Object.keys(State.requiredOutfits || {}));
+    if (comp) applyLivingOutfits(msg.outfit, comp.outfit || '');
+    else applyLivingOutfits(msg.outfit, '');
+    if (rids.length && !beginRequiredOutfits(reqMap, holdSec * 1000, { pairId: pairId })) {
+      renderLivingUI(); return;
+    }
     var ok = startGalleryActivity(move, {
       source: 'living', scene: msg.scene, effect: msg.effect, outfit: primaryOutfit,
       holdMs: holdSec * 1000, emotion: msg.emotion, music: !!msg.music, bpm: msg.bpm,
       silent: true, toast: false, noPair: true, startAt: syncLocal,
-      pairId: pairId, placement: (comp && comp.placement) || msg.placement || ''
+      pairId: pairId, placement: (comp && comp.placement) || msg.placement || '', preserveRequired: true
     });
     if (ok && comp && companionActive() && jannikPortrait) {
       jannikPortrait.setCompanionAction({
@@ -5893,10 +6192,11 @@
     var is3D = !!galleryActiveAvatar();
     var list = is3D ? outfitOptionsForAvatar(avatarId) : [];
     var current = is3D ? outfitForAvatar(avatarId) : '';
+    var reqLock = State.requiredOutfits && State.requiredOutfits[avatarId];
     if (nameEl) setText(nameEl, (roleLabel ? roleLabel + ' · ' : '') + avatarDisplayName(avatarId) + ' · Outfit');
-    if (statusEl) setText(statusEl, is3D ? ('Aktiv: ' + outfitLabelFor(avatarId, current) + (isBathroomBaseOnly() ? ' · Badezimmer-Basismodell' : '')) : 'Kein 3D-Avatar gewählt');
+    if (statusEl) setText(statusEl, is3D ? ('Aktiv: ' + outfitLabelFor(avatarId, current) + (isBathroomBaseOnly() ? ' · Badezimmer-Basismodell' : '') + (reqLock ? ' · NUDE-Pflicht aktiv (gesperrt bis Aktivitätsende)' : '')) : 'Kein 3D-Avatar gewählt');
     var bathOnly = isBathroomBaseOnly();
-    var sig = avatarId + '|' + settings.visualAvatar + '|' + State.isPrivate + '|' + current + '|' + is3D + '|' + JSON.stringify(list) + '|' + bathOnly + '|' + effectiveMode();
+    var sig = avatarId + '|' + settings.visualAvatar + '|' + State.isPrivate + '|' + current + '|' + is3D + '|' + JSON.stringify(list) + '|' + bathOnly + '|' + effectiveMode() + '|' + JSON.stringify(reqLock || null);
     if (host.dataset.sig === sig) return;
     host.dataset.sig = sig;
     host.innerHTML = '';
@@ -5918,6 +6218,7 @@
           (look.id === 'nude' ? 'Geschützter Look · Privatmodus aktiv' : (look.id === 'basis' ? 'Ursprüngliches Basismodell · Privat' : (look.id === 'sport' ? 'Sportlicher Look' : 'Alltagslook'))))));
       var badges = makeEl('span', 'pc-badges');
       if (look.bathroom_only) badges.appendChild(makeEl('span', 'pc-badge', 'Badezimmer'));
+      else if (reqLock) badges.appendChild(makeEl('span', 'pc-badge is-lock', active ? 'NUDE-Pflicht · aktiv' : 'NUDE-Pflicht · Wechsel beendet Aktivität'));
       else if (locked) badges.appendChild(makeEl('span', 'pc-badge is-lock', 'Gesperrt · Privat'));
       else if (active) badges.appendChild(makeEl('span', 'pc-badge', 'Getragen'));
       if (badges.children.length) btn.appendChild(badges);
@@ -5944,6 +6245,9 @@
     if (isBathroomBaseOnly() && value !== 'basis') {
       showToast('Im Badezimmer und unter der Dusche ist nur das Basismodell (Basis) verfügbar.', { ms: 3600 });
       return false;
+    }
+    if (State.requiredOutfits && State.requiredOutfits[avatarId]) {
+      if (endActivityForRequiredOutfit(avatarId, value)) { renderControl(); return false; }
     }
     if (outfitForAvatar(avatarId) === value) { renderControl(); return true; }
     setAvatarOutfit(avatarId, value);
@@ -6113,14 +6417,16 @@
   function activityEntrySignature(all) {
     return all.map(function (a) {
       return [a.id, a.name, a.category, a.duration, a.command, (a.alternatives || []).join('~'), a.customized ? '1' : '0',
-        a.private ? '1' : '0', a.original_name || '', a.paired ? '1' : '0'].join('|');
+        a.private ? '1' : '0', a.original_name || '', a.paired ? '1' : '0',
+        a.required_outfit || '', a.incompatible ? ('1:' + (a.incompatible_reason || '')) : '0',
+        a.unassigned_reason || '', (a.category_tags || []).join(',')].join('|');
     }).join(';');
   }
   var ACTIVITY_SECTION_FALLBACK = {
     alltag: 'Alltag & Entspannung', sport: 'Sport & Bewegung', unterhaltung: 'Unterhaltung & Gespräche',
-    ruhe: 'Ruhe & Schlaf', private: 'Private Bibliothek'
+    ruhe: 'Ruhe & Schlaf', unassigned: 'Nicht zugeordnete Animationen', private: 'Private Bibliothek'
   };
-  var ACTIVITY_SECTION_ORDER = ['alltag', 'sport', 'unterhaltung', 'ruhe', 'private'];
+  var ACTIVITY_SECTION_ORDER = ['alltag', 'sport', 'unterhaltung', 'ruhe', 'unassigned', 'private'];
   var PRIVATE_FAMILY_LABELS = { private_stehend: 'Stehend', private_sitzend: 'Sitzend', private_liegend: 'Liegend' };
 
   function activitySectionName(id) {
@@ -6163,6 +6469,8 @@
     if (entry.scene) bits.push(activitySceneLabel(entry.scene));
     bits.push((entry.participants || 1) + (entry.participants === 1 ? ' Avatar' : ' Avatare'));
     bits.push(activityOutfitSummary(entry));
+    if (requiredOutfitForActivity(entry)) bits.push('NUDE-Modell erforderlich');
+    if (entry.incompatible) bits.push('technisch inkompatibel');
     return bits.join(' · ');
   }
   function activityDetailLine(entry) {
@@ -6170,6 +6478,8 @@
     var motion = motionSummary(entry.motion);
     if (motion) bits.push(motion);
     if (Array.isArray(entry.furniture) && entry.furniture.length) bits.push(entry.furniture.join(', '));
+    if (entry.incompatible && entry.incompatible_reason) bits.push('Nicht ausführbar: ' + entry.incompatible_reason);
+    else if (entry.unassigned_reason) bits.push(entry.unassigned_reason);
     return bits.join(' · ');
   }
   function activitySearchText(entry) {
@@ -6177,7 +6487,9 @@
       entry.family, entry.category, entry.category ? activityCategoryName(entry.category) : '',
       entry.section, entry.section ? activitySectionName(entry.section) : '',
       entry.scene, entry.scene ? activitySceneLabel(entry.scene) : '',
-      entry.private ? 'privat' : 'öffentlich', entry.paired ? 'gemeinsam partner' : 'einzeln'].join(' ').toLowerCase();
+      entry.private ? 'privat' : 'öffentlich', entry.paired ? 'gemeinsam partner' : 'einzeln',
+      entry.required_outfit || '', entry.nude_required ? 'nude nackt' : '', entry.incompatible ? 'inkompatibel nicht ausführbar' : '',
+      entry.incompatible_reason || '', entry.unassigned_reason || '', (entry.category_tags || []).join(' ')].join(' ').toLowerCase();
   }
   function matchQuery(text, query) {
     var q = String(query || '').trim().toLowerCase();
@@ -6424,7 +6736,8 @@
       head.appendChild(makeEl('h4', 'library-section-title', activitySectionName(sec)));
       head.appendChild(makeEl('span', 'library-count', String(items.length)));
       secBox.appendChild(head);
-      if (sec === 'private') secBox.appendChild(makeEl('p', 'library-note', 'Privatmodus aktiv · private Clips bleiben innerhalb dieser Bibliothek und werden nicht öffentlich zwischengespeichert.'));
+      if (sec === 'private') secBox.appendChild(makeEl('p', 'library-note', 'Privatmodus aktiv · private Clips bleiben innerhalb dieser Bibliothek und werden nicht öffentlich zwischengespeichert. NUDE-Kategorie: Modell NUDE ist verbindlich, bis die Animation endet.'));
+      if (sec === 'unassigned') secBox.appendChild(makeEl('p', 'library-note', 'Unklare oder nicht eindeutig zugeordnete Clips bleiben vollständig erhalten und einzeln auswählbar. Technisch inkompatible Clips sind mit Ursache gekennzeichnet und nicht startbar.'));
       // Varianten derselben Familie zusammenfassen, aber jede Variante direkt anklickbar halten.
       var famOrder = [], famMap = {};
       items.forEach(function (a) {
@@ -6455,17 +6768,34 @@
   function buildActivityItem(entry) {
     var editing = State.ui.activityEditing === entry.id;
     var showEdit = State.ui.activityEditMode || editing;
-    var item = makeEl('div', 'activity-item' + (editing ? ' is-editing' : '') + (entry.private ? ' is-private' : ''));
+    var reqLook = requiredOutfitForActivity(entry);
+    var item = makeEl('div', 'activity-item' + (editing ? ' is-editing' : '') + (entry.private ? ' is-private' : '') +
+      (reqLook ? ' is-nude-required' : '') + (entry.incompatible ? ' is-incompatible' : ''));
     item.setAttribute('data-activity-id', entry.id);
+    if (reqLook) item.setAttribute('data-required-outfit', reqLook);
+    if (entry.incompatible) item.setAttribute('data-incompatible', '1');
     var main = makeEl('button', 'activity-main');
     main.type = 'button';
-    main.setAttribute('aria-label', 'Aktivität ' + entry.name + ' starten');
+    if (entry.incompatible) { main.disabled = true; main.setAttribute('aria-disabled', 'true'); }
+    main.setAttribute('aria-label', entry.incompatible ? ('Aktivität ' + entry.name + ' technisch nicht ausführbar') : ('Aktivität ' + entry.name + ' starten'));
     main.appendChild(makeEl('span', 'activity-title', entry.name));
+    if (reqLook) {
+      var reqBadge = makeEl('span', 'pc-badge is-lock', 'NUDE · Modellpflicht');
+      main.appendChild(reqBadge);
+    }
+    if (entry.incompatible) {
+      var incBadge = makeEl('span', 'pc-badge is-warn', 'Nicht ausführbar');
+      main.appendChild(incBadge);
+    }
     var meta = activityMetaLine(entry);
     main.appendChild(makeEl('span', 'activity-meta', meta));
     var detail = activityDetailLine(entry);
     if (detail) main.appendChild(makeEl('span', 'activity-meta activity-detail', detail));
     on(main, 'click', function () {
+      if (entry.incompatible) {
+        showToast('Nicht ausführbar: ' + (entry.incompatible_reason || 'Clip technisch inkompatibel'), { ms: 3600 });
+        return;
+      }
       var target = State.ui.activityTarget || 'primary';
       var ok = false;
       if (target === 'companion' && companionActive()) {
@@ -7100,6 +7430,8 @@
       livingSend({ ha_react: next, home_assistant: { enabled: next }, avatar: settings.visualAvatar });
     });
     on(els.livingCompanion, 'change', function () { setCompanionAvatar(els.livingCompanion.value || ''); });
+    on(els.livingOutfitPrimary, 'change', function () { applyLivingOutfitChoice(settings.visualAvatar, els.livingOutfitPrimary.value || ''); });
+    on(els.livingCompanionOutfit, 'change', function () { if (companionAvatar()) applyLivingOutfitChoice(companionAvatar(), els.livingCompanionOutfit.value || ''); });
     on(els.companionRemove, 'click', function () { setCompanionAvatar(''); });
     on(els.activitySearch, 'input', function () {
       State.ui.activityQuery = els.activitySearch.value || '';
@@ -7467,6 +7799,16 @@
         ws: State.ws, ready: State.ready, cookieAuth: State.cookieAuth, authPending: State.authPending, authChecked: State.authChecked, paired: State.paired,
         persp: State.persp.current, outfit: settings.outfit, displayMode: settings.displayMode, isPrivate: State.isPrivate,
         avatarOutfit: outfitForAvatar(settings.visualAvatar), controlOpen: !!State.ui.controlOpen, controlTab: State.ui.controlTab || 'avatar',
+        requiredOutfits: JSON.parse(JSON.stringify(State.requiredOutfits || {})),
+        outfitsByAvatar: JSON.parse(JSON.stringify(settings.outfitsByAvatar || {})),
+        livingOutfits: JSON.parse(JSON.stringify(settings.livingOutfits || {})),
+        autoOutfits: JSON.parse(JSON.stringify(State.autoOutfits || {})),
+        companionOutfit: companionAvatar() ? outfitForAvatar(companionAvatar()) : '',
+        companionAvatar: companionAvatar(),
+        companionLoadedOutfit: jannikPortrait && jannikPortrait.companion && jannikPortrait.companion.loadedOutfit ? jannikPortrait.companion.loadedOutfit : '',
+        pairContacts: (jannikPortrait && jannikPortrait.getPairContactMetrics) ? jannikPortrait.getPairContactMetrics() : [],
+        gallerySections: galleryOptions('library_sections').map(function (x) { return x.id; }),
+        unassignedCount: galleryOptions('movements').filter(function (m) { return m.section === 'unassigned'; }).length,
         scene3d: activeScene, shower: showerMode, cylinder: !!virtualCylinderOn, lastActivity: State.ui.lastActivityId || '',
         sceneEffect: (jannikPortrait && jannikPortrait.sceneEffect) || sceneEffectMode || '',
         poseMetrics: (jannikPortrait && jannikPortrait.getPoseMetrics) ? jannikPortrait.getPoseMetrics() : null,

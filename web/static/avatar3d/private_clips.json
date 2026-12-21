@@ -1,20 +1,23 @@
 {
- "version": "v67",
+ "version": "v68",
  "count": 122,
  "clips": [
   {
    "id": "private_01",
    "name": "Sitzende moderate Bewegung 1 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -31,15 +34,18 @@
    "id": "private_02",
    "name": "Liegende moderate Bewegung 1 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -56,15 +62,18 @@
    "id": "private_03",
    "name": "Liegende ruhige Pose 1 · Arme erhoben",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -81,15 +90,18 @@
    "id": "private_04",
    "name": "Sitzende ruhige Pose 1 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -106,15 +118,18 @@
    "id": "private_05",
    "name": "Sitzende ruhige Pose 2 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -131,15 +146,18 @@
    "id": "private_06",
    "name": "Sitzende moderate Bewegung 2 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -156,15 +174,18 @@
    "id": "private_07",
    "name": "Sitzende moderate Bewegung 3 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -181,15 +202,18 @@
    "id": "private_08",
    "name": "Sitzende moderate Bewegung 4 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -206,15 +230,18 @@
    "id": "private_09",
    "name": "Sitzende moderate Bewegung 5 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -231,15 +258,18 @@
    "id": "private_10",
    "name": "Sitzende moderate Bewegung 6 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -256,15 +286,18 @@
    "id": "private_11",
    "name": "Sitzende moderate Bewegung 7 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -281,15 +314,18 @@
    "id": "private_12",
    "name": "Liegende moderate Bewegung 1 · Arme erhoben",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -306,15 +342,18 @@
    "id": "private_13",
    "name": "Sitzende moderate Bewegung 8 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -331,15 +370,18 @@
    "id": "private_14",
    "name": "Stehende ruhige Pose 1 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -356,15 +398,18 @@
    "id": "private_15",
    "name": "Stehende ruhige Pose 2 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -381,15 +426,18 @@
    "id": "private_16",
    "name": "Stehende ruhige Pose 3 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -406,15 +454,18 @@
    "id": "private_17",
    "name": "Stehende ruhige Pose 4 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -431,15 +482,18 @@
    "id": "private_18",
    "name": "Stehende moderate Bewegung 1 · Hände am Körper",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -456,15 +510,18 @@
    "id": "private_19",
    "name": "Stehende ruhige Pose 1 · Hände am Körper",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -481,15 +538,18 @@
    "id": "private_20",
    "name": "Liegende ruhige Pose 1 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -506,15 +566,18 @@
    "id": "private_21",
    "name": "Stehende ruhige Pose 5 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -531,15 +594,18 @@
    "id": "private_22",
    "name": "Sitzende ruhige Pose 1 · Hände am Körper",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -556,15 +622,18 @@
    "id": "private_23",
    "name": "Stehende ruhige Pose 6 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -581,15 +650,18 @@
    "id": "private_24",
    "name": "Stehende ruhige Pose 7 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -606,15 +678,18 @@
    "id": "private_25",
    "name": "Stehende moderate Bewegung 1 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -631,15 +706,18 @@
    "id": "private_26",
    "name": "Stehende ruhige Pose 8 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -656,15 +734,18 @@
    "id": "private_27",
    "name": "Stehende ruhige Pose 1 · Hand am Kopf",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -681,15 +762,18 @@
    "id": "private_28",
    "name": "Stehende moderate Bewegung 2 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -706,15 +790,18 @@
    "id": "private_29",
    "name": "Sitzende moderate Bewegung 9 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -731,15 +818,18 @@
    "id": "private_30",
    "name": "Stehende ruhige Pose 9 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -756,15 +846,18 @@
    "id": "private_31",
    "name": "Stehende ruhige Pose 2 · Hände am Körper",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -781,15 +874,18 @@
    "id": "private_32",
    "name": "Sitzende moderate Bewegung 10 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -806,15 +902,18 @@
    "id": "private_33",
    "name": "Sitzende ruhige Pose 3 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -831,15 +930,18 @@
    "id": "private_34",
    "name": "Sitzende ruhige Pose 1 · Hände vor der Brust",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -856,15 +958,18 @@
    "id": "private_35",
    "name": "Sitzende ruhige Pose 2 · Hände am Körper",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -881,15 +986,18 @@
    "id": "private_36",
    "name": "Sitzende ruhige Pose 4 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -906,15 +1014,18 @@
    "id": "private_37",
    "name": "Sitzende ruhige Pose 5 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -931,15 +1042,18 @@
    "id": "private_38",
    "name": "Liegende ruhige Pose 2 · Arme erhoben",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -956,15 +1070,18 @@
    "id": "private_39",
    "name": "Liegende ruhige Pose 2 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -981,15 +1098,18 @@
    "id": "private_40",
    "name": "Stehende ruhige Pose 10 · Arme tief",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1006,15 +1126,18 @@
    "id": "private_41",
    "name": "Sitzende ruhige Pose 2 · Hände vor der Brust",
    "duration": 6.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1031,15 +1154,18 @@
    "id": "private_42",
    "name": "Sitzende ruhige Pose 6 · Arme tief",
    "duration": 20.2,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1056,15 +1182,18 @@
    "id": "private_43",
    "name": "Sitzende ruhige Pose 7 · Arme tief",
    "duration": 12.867,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1081,15 +1210,18 @@
    "id": "private_44",
    "name": "Liegende ruhige Pose 3 · Arme erhoben",
    "duration": 26.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1106,15 +1238,18 @@
    "id": "private_45",
    "name": "Sitzende ruhige Pose 8 · Arme tief",
    "duration": 20.867,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1131,15 +1266,18 @@
    "id": "private_46",
    "name": "Stehende ruhige Pose 11 · Arme tief",
    "duration": 20.0,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1156,15 +1294,18 @@
    "id": "private_47",
    "name": "Liegende ruhige Pose 1 · Hände am Körper",
    "duration": 18.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1181,15 +1322,18 @@
    "id": "private_48",
    "name": "Liegende ruhige Pose 1 · Hand am Kopf",
    "duration": 13.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1206,15 +1350,18 @@
    "id": "private_49",
    "name": "Sitzende ruhige Pose 9 · Arme tief",
    "duration": 23.533,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1231,15 +1378,18 @@
    "id": "private_50",
    "name": "Sitzende ruhige Pose 10 · Arme tief",
    "duration": 22.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1256,15 +1406,18 @@
    "id": "private_51",
    "name": "Sitzende moderate Bewegung 11 · Arme tief",
    "duration": 10.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1281,15 +1434,18 @@
    "id": "private_52",
    "name": "Liegende ruhige Pose 2 · Hand am Kopf",
    "duration": 13.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1306,15 +1462,18 @@
    "id": "private_53",
    "name": "Liegende ruhige Pose 4 · Arme erhoben",
    "duration": 26.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1331,15 +1490,18 @@
    "id": "private_54",
    "name": "Sitzende ruhige Pose 11 · Arme tief",
    "duration": 24.2,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1356,15 +1518,18 @@
    "id": "private_55",
    "name": "Liegende ruhige Pose 5 · Arme erhoben",
    "duration": 20.2,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1381,15 +1546,18 @@
    "id": "private_56",
    "name": "Liegende ruhige Pose 3 · Arme tief",
    "duration": 20.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1406,15 +1574,18 @@
    "id": "private_57",
    "name": "Liegende ruhige Pose 6 · Arme erhoben",
    "duration": 23.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1431,15 +1602,18 @@
    "id": "private_58",
    "name": "Sitzende ruhige Pose 12 · Arme tief",
    "duration": 33.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1456,15 +1630,18 @@
    "id": "private_59",
    "name": "Liegende ruhige Pose 4 · Arme tief",
    "duration": 33.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1481,15 +1658,18 @@
    "id": "private_60",
    "name": "Sitzende ruhige Pose 3 · Hände am Körper",
    "duration": 33.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1506,15 +1686,18 @@
    "id": "private_61",
    "name": "Liegende ruhige Pose 5 · Arme tief",
    "duration": 33.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1531,15 +1714,18 @@
    "id": "private_62",
    "name": "Sitzende ruhige Pose 4 · Hände am Körper",
    "duration": 32.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1556,15 +1742,18 @@
    "id": "private_63",
    "name": "Sitzende ruhige Pose 5 · Hände am Körper",
    "duration": 33.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1581,15 +1770,18 @@
    "id": "private_64",
    "name": "Liegende moderate Bewegung 2 · Arme tief",
    "duration": 19.2,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1606,15 +1798,18 @@
    "id": "private_65",
    "name": "Stehende ruhige Pose 12 · Arme tief",
    "duration": 33.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1631,15 +1826,18 @@
    "id": "private_66",
    "name": "Sitzende moderate Bewegung 12 · Arme tief",
    "duration": 16.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1656,15 +1854,18 @@
    "id": "private_67",
    "name": "Liegende ruhige Pose 3 · Hand am Kopf",
    "duration": 33.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1681,15 +1882,18 @@
    "id": "private_68",
    "name": "Sitzende ruhige Pose 6 · Hände am Körper",
    "duration": 32.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1706,15 +1910,18 @@
    "id": "private_69",
    "name": "Liegende ruhige Pose 6 · Arme tief",
    "duration": 33.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1731,15 +1938,18 @@
    "id": "private_70",
    "name": "Sitzende ruhige Pose 13 · Arme tief",
    "duration": 10.733,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1756,15 +1966,18 @@
    "id": "private_71",
    "name": "Sitzende moderate Bewegung 1 · Hand am Kopf",
    "duration": 5.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1781,15 +1994,18 @@
    "id": "private_72",
    "name": "Stehende moderate Bewegung 3 · Arme tief",
    "duration": 6.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1806,15 +2022,18 @@
    "id": "private_73",
    "name": "Stehende ruhige Pose 13 · Arme tief",
    "duration": 6.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1831,15 +2050,18 @@
    "id": "private_74",
    "name": "Stehende moderate Bewegung 4 · Arme tief",
    "duration": 6.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1856,15 +2078,18 @@
    "id": "private_75",
    "name": "Sitzende moderate Bewegung 13 · Arme tief",
    "duration": 18.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1881,15 +2106,18 @@
    "id": "private_76",
    "name": "Sitzende aktive Bewegung 1 · Arme tief",
    "duration": 4.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1906,15 +2134,18 @@
    "id": "private_77",
    "name": "Liegende ruhige Pose 7 · Arme erhoben",
    "duration": 6.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1931,15 +2162,18 @@
    "id": "private_78",
    "name": "Stehende aktive Bewegung 1 · Arme tief",
    "duration": 6.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1956,15 +2190,18 @@
    "id": "private_79",
    "name": "Sitzende moderate Bewegung 1 · Hände am Körper",
    "duration": 3.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -1981,15 +2218,18 @@
    "id": "private_80",
    "name": "Sitzende ruhige Pose 14 · Arme tief",
    "duration": 3.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2006,15 +2246,18 @@
    "id": "private_81",
    "name": "Sitzende ruhige Pose 15 · Arme tief",
    "duration": 3.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2031,15 +2274,18 @@
    "id": "private_82",
    "name": "Liegende ruhige Pose 8 · Arme erhoben",
    "duration": 18.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2056,15 +2302,18 @@
    "id": "private_83",
    "name": "Sitzende ruhige Pose 16 · Arme tief",
    "duration": 6.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2081,15 +2330,18 @@
    "id": "private_84",
    "name": "Sitzende ruhige Pose 7 · Hände am Körper",
    "duration": 6.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2106,15 +2358,18 @@
    "id": "private_85",
    "name": "Liegende moderate Bewegung 1 · Hand am Kopf",
    "duration": 10.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2131,15 +2386,18 @@
    "id": "private_86",
    "name": "Stehende ruhige Pose 14 · Arme tief",
    "duration": 21.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2156,15 +2414,18 @@
    "id": "private_87",
    "name": "Sitzende ruhige Pose 8 · Hände am Körper",
    "duration": 14.967,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2181,15 +2442,18 @@
    "id": "private_88",
    "name": "Sitzende ruhige Pose 9 · Hände am Körper",
    "duration": 21.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2206,15 +2470,18 @@
    "id": "private_89",
    "name": "Stehende ruhige Pose 15 · Arme tief",
    "duration": 14.967,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2231,15 +2498,18 @@
    "id": "private_90",
    "name": "Sitzende ruhige Pose 17 · Arme tief",
    "duration": 13.3,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2256,15 +2526,18 @@
    "id": "private_91",
    "name": "Stehende ruhige Pose 16 · Arme tief",
    "duration": 23.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2281,15 +2554,18 @@
    "id": "private_92",
    "name": "Sitzende ruhige Pose 18 · Arme tief",
    "duration": 15.867,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2306,15 +2582,18 @@
    "id": "private_93",
    "name": "Sitzende ruhige Pose 10 · Hände am Körper",
    "duration": 16.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2331,15 +2610,18 @@
    "id": "private_94",
    "name": "Liegende ruhige Pose 7 · Arme tief",
    "duration": 16.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2356,15 +2638,18 @@
    "id": "private_95",
    "name": "Stehende moderate Bewegung 5 · Arme tief",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2381,15 +2666,18 @@
    "id": "private_96",
    "name": "Stehende ruhige Pose 17 · Arme tief",
    "duration": 21.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2406,15 +2694,18 @@
    "id": "private_97",
    "name": "Sitzende ruhige Pose 11 · Hände am Körper",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2431,15 +2722,18 @@
    "id": "private_98",
    "name": "Liegende ruhige Pose 4 · Hand am Kopf",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2456,15 +2750,18 @@
    "id": "private_99",
    "name": "Sitzende ruhige Pose 19 · Arme tief",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2481,15 +2778,18 @@
    "id": "private_100",
    "name": "Liegende ruhige Pose 8 · Arme tief",
    "duration": 28.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2506,15 +2806,18 @@
    "id": "private_101",
    "name": "Sitzende ruhige Pose 20 · Arme tief",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2531,15 +2834,18 @@
    "id": "private_102",
    "name": "Sitzende ruhige Pose 21 · Arme tief",
    "duration": 13.867,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2556,15 +2862,18 @@
    "id": "private_103",
    "name": "Sitzende ruhige Pose 22 · Arme tief",
    "duration": 15.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2581,15 +2890,18 @@
    "id": "private_104",
    "name": "Stehende ruhige Pose 18 · Arme tief",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2606,15 +2918,18 @@
    "id": "private_105",
    "name": "Liegende moderate Bewegung 2 · Arme erhoben",
    "duration": 8.1,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2631,15 +2946,18 @@
    "id": "private_106",
    "name": "Sitzende moderate Bewegung 14 · Arme tief",
    "duration": 16.667,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2656,15 +2974,18 @@
    "id": "private_107",
    "name": "Stehende ruhige Pose 19 · Arme tief",
    "duration": 11.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2681,15 +3002,18 @@
    "id": "private_108",
    "name": "Liegende moderate Bewegung 3 · Arme tief",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2706,15 +3030,18 @@
    "id": "private_109",
    "name": "Stehende ruhige Pose 20 · Arme tief",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2731,15 +3058,18 @@
    "id": "private_110",
    "name": "Sitzende ruhige Pose 23 · Arme tief",
    "duration": 11.767,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2756,15 +3086,18 @@
    "id": "private_111",
    "name": "Liegende ruhige Pose 9 · Arme tief",
    "duration": 23.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2781,15 +3114,18 @@
    "id": "private_112",
    "name": "Stehende moderate Bewegung 6 · Arme tief",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2806,15 +3142,18 @@
    "id": "private_113",
    "name": "Stehende aktive Bewegung 2 · Arme tief",
    "duration": 4.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2831,15 +3170,18 @@
    "id": "private_114",
    "name": "Stehende ruhige Pose 21 · Arme tief",
    "duration": 30.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2856,15 +3198,18 @@
    "id": "private_115",
    "name": "Liegende ruhige Pose 5 · Hand am Kopf",
    "duration": 21.367,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2881,15 +3226,18 @@
    "id": "private_116",
    "name": "Liegende ruhige Pose 6 · Hand am Kopf",
    "duration": 22.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2906,15 +3254,18 @@
    "id": "private_117",
    "name": "Liegende moderate Bewegung 4 · Arme tief",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2931,15 +3282,18 @@
    "id": "private_118",
    "name": "Sitzende moderate Bewegung 15 · Arme tief",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2956,15 +3310,18 @@
    "id": "private_119",
    "name": "Sitzende moderate Bewegung 16 · Arme tief",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -2981,15 +3338,18 @@
    "id": "private_120",
    "name": "Liegende ruhige Pose 9 · Arme erhoben",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -3006,15 +3366,18 @@
    "id": "private_121",
    "name": "Liegende ruhige Pose 10 · Arme tief",
    "duration": 16.033,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {
@@ -3031,15 +3394,18 @@
    "id": "private_122",
    "name": "Liegende moderate Bewegung 3 · Arme erhoben",
    "duration": 10.7,
-   "category": "privat",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
    "section": "private",
    "group": "solo",
    "participants": 1,
    "outfits": [
-    "alltag",
-    "sport",
-    "nude",
-    "basis"
+    "nude"
    ],
    "neutral_name_assigned": true,
    "motion": {

@@ -68,15 +68,17 @@ class ActivityCatalogTests(unittest.TestCase):
             used.setdefault(clip, []).append(item["id"])
         self.assertEqual(sorted(used), sorted(set(expected) - {"crossleg"}), "archive must cover every clip")
         self.assertEqual(len(self.ids), len(set(self.ids)))
-        self.assertEqual(len(self.ids), 316)
-        self.assertEqual(len([a for a in self.catalog["activities"] if not a["private"]]), 194)
+        self.assertEqual(len(self.ids), 603)
+        self.assertEqual(len([a for a in self.catalog["activities"] if not a["private"]]), 481)
         self.assertEqual(len([a for a in self.catalog["activities"] if a["private"]]), 122)
         active_used = {}
         for item in self.catalog["activities"]:
             clip = item.get("clip", item["id"])
             self.assertIn(clip, expected, item["id"])
             active_used.setdefault(clip, []).append(item["id"])
-        self.assertEqual(sorted(active_used["rascgal_sit_10"]), ["crossleg"])
+        # v68 restores rascgal_sit_10 as its own archive activity; crossleg keeps
+        # its established remap to the same clip (no archive activity is dropped).
+        self.assertEqual(sorted(active_used["rascgal_sit_10"]), ["crossleg", "rascgal_sit_10"])
         library_names = set(glb_animation_names(ROOT / "web/static/avatar3d/animations_library.glb"))
         self.assertEqual(len(library_names), 394)
         for name in library_names:
@@ -104,7 +106,7 @@ class ActivityCatalogTests(unittest.TestCase):
 
     def test_every_activity_has_category_and_unique_activation_words(self):
         categories = {c["id"] for c in self.catalog["categories"]}
-        self.assertEqual(len(categories), 14)
+        self.assertEqual(len(categories), 15)
         for _cat in ("bad", "gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag"):
             self.assertIn(_cat, categories)
         self.assertEqual(next(c for c in self.catalog["categories"] if c["id"] == "bad")["name"], "Bad & Pflege")
@@ -123,7 +125,10 @@ class ActivityCatalogTests(unittest.TestCase):
             self.assertIn(item["category"], categories, item["id"])
             self.assertTrue(item["command"].strip(), item["id"])
             self.assertTrue(item["alternatives"], item["id"])
-            self.assertEqual(item["private"], item["category"] == "privat", item["id"])
+            self.assertEqual(item["private"], item["category"] in ("privat", "nude"), item["id"])
+            if item["private"]:
+                self.assertEqual(item["category"], "nude", item["id"])
+                self.assertEqual(item.get("required_outfit"), "nude", item["id"])
             for phrase in [item["command"], *item["alternatives"]]:
                 key = jannik.phrase_key(phrase)
                 self.assertTrue(key, (item["id"], phrase))
@@ -145,11 +150,12 @@ class ActivityCatalogTests(unittest.TestCase):
         for av in ids:
             for slug in ("alltag", "sport", "nude", "basis"):
                 self.assertTrue((ROOT / f"assets/avatar3d/{av}_{slug}.glb").is_file(), (av, slug))
-        self.assertEqual(len(cfg["movements"]), 194)
+        self.assertEqual(len(cfg["movements"]), 481)
         self.assertEqual(len(cfg["private_movements"]), 122)
         self.assertEqual(cfg["bathroom_outfit"], "basis")
-        self.assertEqual({m["category"] for m in cfg["movements"]} | {"privat"},
+        self.assertEqual({m["category"] for m in cfg["movements"]} | {"nude"},
                          {c["id"] for c in cfg["activity_categories"]})
+        self.assertTrue(all(m.get("required_outfit") == "nude" for m in cfg["private_movements"]))
         for item in cfg["movements"]:
             self.assertIn("command", item)
             self.assertIn("alternatives", item)
@@ -174,12 +180,20 @@ class ActivityCatalogTests(unittest.TestCase):
             "bad_choosing_clothes": "ls_date_choosing_clothes",
             "fitness_deadlift": "eliza_deadlift",
             "fitness_squats": "eliza_squats",
+            "bad_bathtub_phone": "ls_date_bathtub_text", "bad_bathtub_relax": "ls_date_bathtub_listen",
+            "bad_care": "ds_getready_01", "bad_shave": "ds_getready_02", "bad_shave_talk": "ds_getready_03",
+            "bad_shaving": "ls_date_shaving", "bad_leg_waxing": "ls_date_leg_waxing",
+            "bad_stubble_check_01": "ds_getready_need_shave_01",
+            "bad_stubble_check_02": "ds_getready_need_shave_02",
+            "fitness_curl_sitting": "rascgal_workout_01",
+            "fitness_curl_talking": "rascgal_workout_02",
+            "fitness_dumbbell": "rascgal_workout_03",
         }
-        for archived_id in ("bad_stubble_check_01", "bad_stubble_check_02", "bad_leg_waxing",
+        for restored_id in ("bad_stubble_check_01", "bad_stubble_check_02", "bad_leg_waxing",
                             "bad_shaving", "bad_bathtub_phone", "bad_bathtub_relax",
                             "bad_shave", "bad_shave_talk", "bad_care",
                             "fitness_curl_sitting", "fitness_curl_talking", "fitness_dumbbell"):
-            self.assertNotIn(archived_id, by_id)
+            self.assertIn(restored_id, by_id)
         self.assertEqual({k: v for k, v in remapped.items() if k in expected_remap}, expected_remap)
         self.assertEqual(set(remapped) - set(expected_remap), set())
         archive_by_id = {a["id"]: a for a in json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))["activities"]}
@@ -187,7 +201,7 @@ class ActivityCatalogTests(unittest.TestCase):
         clean = jannik.effective_activities({})
         clean_by_id = {a["id"]: a for a in clean}
         self.assertEqual(clean_by_id["crossleg"]["clip"], "rascgal_sit_10")
-        self.assertNotIn("rascgal_sit_10", clean_by_id)
+        self.assertIn("rascgal_sit_10", clean_by_id)
         cfg = jannik.gallery_config({})
         move = next(m for m in cfg["movements"] if m["id"] == "crossleg")
         self.assertEqual((move["name"], move["clip"], move["duration"], move["command"]),

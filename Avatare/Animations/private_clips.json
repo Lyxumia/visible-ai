@@ -1,5 +1,5 @@
 {
- "version": "v67",
+ "version": "v68",
  "source_root_note": "Lokale Sims-4-Pakete unter Avatare/XXX, nicht im Repository",
  "count": 122,
  "selected_from_xxx": 81,
@@ -17,7 +17,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810050559115322_set_1",
    "display_name": "Sitzende moderate Bewegung 1 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810050559115322_set_1",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -26,7 +26,13 @@
     "mean_speed": 0.031,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_02",
@@ -40,7 +46,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810050559115322_set_2",
    "display_name": "Liegende moderate Bewegung 1 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810050559115322_set_2",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "moderat",
@@ -49,7 +55,13 @@
     "mean_speed": 0.044,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_03",
@@ -63,7 +75,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810070426251623_set_8",
    "display_name": "Liegende ruhige Pose 1 · Arme erhoben",
    "original_name": "Stanaeton:PosePack_201810070426251623_set_8",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -72,7 +84,13 @@
     "mean_speed": 0.026,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_04",
@@ -86,7 +104,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810070426251623_set_5",
    "display_name": "Sitzende ruhige Pose 1 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810070426251623_set_5",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -95,7 +113,13 @@
     "mean_speed": 0.018,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_05",
@@ -109,7 +133,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810070426251623_set_4",
    "display_name": "Sitzende ruhige Pose 2 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810070426251623_set_4",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -118,7 +142,13 @@
     "mean_speed": 0.018,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_06",
@@ -132,7 +162,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810070426251623_set_7",
    "display_name": "Sitzende moderate Bewegung 2 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810070426251623_set_7",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -141,7 +171,13 @@
     "mean_speed": 0.036,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_07",
@@ -155,7 +191,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810070426251623_set_6",
    "display_name": "Sitzende moderate Bewegung 3 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810070426251623_set_6",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -164,7 +200,13 @@
     "mean_speed": 0.039,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_08",
@@ -178,7 +220,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810070426251623_set_1",
    "display_name": "Sitzende moderate Bewegung 4 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810070426251623_set_1",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -187,7 +229,13 @@
     "mean_speed": 0.036,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_09",
@@ -201,7 +249,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810070426251623_set_3",
    "display_name": "Sitzende moderate Bewegung 5 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810070426251623_set_3",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -210,7 +258,13 @@
     "mean_speed": 0.039,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_10",
@@ -224,7 +278,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810070426251623_set_2",
    "display_name": "Sitzende moderate Bewegung 6 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810070426251623_set_2",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -233,7 +287,13 @@
     "mean_speed": 0.04,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_11",
@@ -247,7 +307,7 @@
    "source_clip_name": "Stanaeton:PosePack_201806092246200667_set_3",
    "display_name": "Sitzende moderate Bewegung 7 · Arme tief",
    "original_name": "Stanaeton:PosePack_201806092246200667_set_3",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -256,7 +316,13 @@
     "mean_speed": 0.04,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_12",
@@ -270,7 +336,7 @@
    "source_clip_name": "Stanaeton:PosePack_201806092246200667_set_4",
    "display_name": "Liegende moderate Bewegung 1 · Arme erhoben",
    "original_name": "Stanaeton:PosePack_201806092246200667_set_4",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "moderat",
@@ -279,7 +345,13 @@
     "mean_speed": 0.068,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_13",
@@ -293,7 +365,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810141146280605_set_1",
    "display_name": "Sitzende moderate Bewegung 8 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810141146280605_set_1",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -302,7 +374,13 @@
     "mean_speed": 0.046,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_14",
@@ -316,7 +394,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810271238354992_set_1",
    "display_name": "Stehende ruhige Pose 1 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810271238354992_set_1",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -325,7 +403,13 @@
     "mean_speed": 0.015,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_15",
@@ -339,7 +423,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810271238354992_set_2",
    "display_name": "Stehende ruhige Pose 2 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810271238354992_set_2",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -348,7 +432,13 @@
     "mean_speed": 0.004,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_16",
@@ -362,7 +452,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810141146280605_set_7",
    "display_name": "Stehende ruhige Pose 3 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810141146280605_set_7",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -371,7 +461,13 @@
     "mean_speed": 0.01,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_17",
@@ -385,7 +481,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_4",
    "display_name": "Stehende ruhige Pose 4 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_4",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -394,7 +490,13 @@
     "mean_speed": 0.017,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_18",
@@ -408,7 +510,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_1",
    "display_name": "Stehende moderate Bewegung 1 · Hände am Körper",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_1",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "moderat",
@@ -417,7 +519,13 @@
     "mean_speed": 0.033,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_19",
@@ -431,7 +539,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_3",
    "display_name": "Stehende ruhige Pose 1 · Hände am Körper",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_3",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -440,7 +548,13 @@
     "mean_speed": 0.026,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_20",
@@ -454,7 +568,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_2",
    "display_name": "Liegende ruhige Pose 1 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_2",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -463,7 +577,13 @@
     "mean_speed": 0.014,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_21",
@@ -477,7 +597,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810271238354992_set_4",
    "display_name": "Stehende ruhige Pose 5 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810271238354992_set_4",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -486,7 +606,13 @@
     "mean_speed": 0.018,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_22",
@@ -500,7 +626,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_10",
    "display_name": "Sitzende ruhige Pose 1 · Hände am Körper",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_10",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -509,7 +635,13 @@
     "mean_speed": 0.023,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_23",
@@ -523,7 +655,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_11",
    "display_name": "Stehende ruhige Pose 6 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_11",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -532,7 +664,13 @@
     "mean_speed": 0.004,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_24",
@@ -546,7 +684,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_12",
    "display_name": "Stehende ruhige Pose 7 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_12",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -555,7 +693,13 @@
     "mean_speed": 0.016,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_25",
@@ -569,7 +713,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_7",
    "display_name": "Stehende moderate Bewegung 1 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_7",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "moderat",
@@ -578,7 +722,13 @@
     "mean_speed": 0.045,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_26",
@@ -592,7 +742,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_9",
    "display_name": "Stehende ruhige Pose 8 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_9",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -601,7 +751,13 @@
     "mean_speed": 0.028,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_27",
@@ -615,7 +771,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_8",
    "display_name": "Stehende ruhige Pose 1 · Hand am Kopf",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_8",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -624,7 +780,13 @@
     "mean_speed": 0.022,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_28",
@@ -638,7 +800,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810271238354992_set_3",
    "display_name": "Stehende moderate Bewegung 2 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810271238354992_set_3",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "moderat",
@@ -647,7 +809,13 @@
     "mean_speed": 0.042,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_29",
@@ -661,7 +829,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_14",
    "display_name": "Sitzende moderate Bewegung 9 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_14",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -670,7 +838,13 @@
     "mean_speed": 0.034,
     "root_travel": 0.37,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_30",
@@ -684,7 +858,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_13",
    "display_name": "Stehende ruhige Pose 9 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_13",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -693,7 +867,13 @@
     "mean_speed": 0.021,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_31",
@@ -707,7 +887,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810141146280605_set_10",
    "display_name": "Stehende ruhige Pose 2 · Hände am Körper",
    "original_name": "Stanaeton:PosePack_201810141146280605_set_10",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -716,7 +896,13 @@
     "mean_speed": 0.021,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_32",
@@ -730,7 +916,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810271238354992_set_5",
    "display_name": "Sitzende moderate Bewegung 10 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810271238354992_set_5",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -739,7 +925,13 @@
     "mean_speed": 0.032,
     "root_travel": 0.156,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_33",
@@ -753,7 +945,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810141146280605_set_5",
    "display_name": "Sitzende ruhige Pose 3 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810141146280605_set_5",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -762,7 +954,13 @@
     "mean_speed": 0.024,
     "root_travel": 0.076,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_34",
@@ -776,7 +974,7 @@
    "source_clip_name": "Stanaeton:PosePack_201811150845555939_set_2",
    "display_name": "Sitzende ruhige Pose 1 · Hände vor der Brust",
    "original_name": "Stanaeton:PosePack_201811150845555939_set_2",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -785,7 +983,13 @@
     "mean_speed": 0.005,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_35",
@@ -799,7 +1003,7 @@
    "source_clip_name": "Stanaeton:PosePack_201811150845555939_set_1",
    "display_name": "Sitzende ruhige Pose 2 · Hände am Körper",
    "original_name": "Stanaeton:PosePack_201811150845555939_set_1",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -808,7 +1012,13 @@
     "mean_speed": 0.012,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_36",
@@ -822,7 +1032,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810070426251623_set_10",
    "display_name": "Sitzende ruhige Pose 4 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810070426251623_set_10",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -831,7 +1041,13 @@
     "mean_speed": 0.011,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_37",
@@ -845,7 +1061,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810070426251623_set_9",
    "display_name": "Sitzende ruhige Pose 5 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810070426251623_set_9",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -854,7 +1070,13 @@
     "mean_speed": 0.011,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_38",
@@ -868,7 +1090,7 @@
    "source_clip_name": "Stanaeton:PosePack_201806092246200667_set_5",
    "display_name": "Liegende ruhige Pose 2 · Arme erhoben",
    "original_name": "Stanaeton:PosePack_201806092246200667_set_5",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -877,7 +1099,13 @@
     "mean_speed": 0.017,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_39",
@@ -891,7 +1119,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810141146280605_set_3",
    "display_name": "Liegende ruhige Pose 2 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810141146280605_set_3",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -900,7 +1128,13 @@
     "mean_speed": 0.022,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_40",
@@ -914,7 +1148,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_5",
    "display_name": "Stehende ruhige Pose 10 · Arme tief",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_5",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -923,7 +1157,13 @@
     "mean_speed": 0.002,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_41",
@@ -937,7 +1177,7 @@
    "source_clip_name": "Stanaeton:PosePack_201810200708598133_set_6",
    "display_name": "Sitzende ruhige Pose 2 · Hände vor der Brust",
    "original_name": "Stanaeton:PosePack_201810200708598133_set_6",
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -946,7 +1186,13 @@
     "mean_speed": 0.018,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_42",
@@ -961,7 +1207,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 6 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -970,7 +1216,13 @@
     "mean_speed": 0.009,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_43",
@@ -985,7 +1237,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 7 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -994,7 +1246,13 @@
     "mean_speed": 0.003,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_44",
@@ -1009,7 +1267,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 3 · Arme erhoben",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1018,7 +1276,13 @@
     "mean_speed": 0.003,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_45",
@@ -1033,7 +1297,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 8 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1042,7 +1306,13 @@
     "mean_speed": 0.004,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_46",
@@ -1057,7 +1327,7 @@
    "source_clip_name": "",
    "display_name": "Stehende ruhige Pose 11 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -1066,7 +1336,13 @@
     "mean_speed": 0.02,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_47",
@@ -1081,7 +1357,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 1 · Hände am Körper",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1090,7 +1366,13 @@
     "mean_speed": 0.011,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_48",
@@ -1105,7 +1387,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 1 · Hand am Kopf",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1114,7 +1396,13 @@
     "mean_speed": 0.005,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_49",
@@ -1129,7 +1417,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 9 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1138,7 +1426,13 @@
     "mean_speed": 0.03,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_50",
@@ -1153,7 +1447,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 10 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1162,7 +1456,13 @@
     "mean_speed": 0.003,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_51",
@@ -1177,7 +1477,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende moderate Bewegung 11 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -1186,7 +1486,13 @@
     "mean_speed": 0.04,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_52",
@@ -1201,7 +1507,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 2 · Hand am Kopf",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1210,7 +1516,13 @@
     "mean_speed": 0.007,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_53",
@@ -1225,7 +1537,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 4 · Arme erhoben",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1234,7 +1546,13 @@
     "mean_speed": 0.019,
     "root_travel": 0.002,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_54",
@@ -1249,7 +1567,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 11 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1258,7 +1576,13 @@
     "mean_speed": 0.011,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_55",
@@ -1273,7 +1597,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 5 · Arme erhoben",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1282,7 +1606,13 @@
     "mean_speed": 0.014,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_56",
@@ -1297,7 +1627,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 3 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1306,7 +1636,13 @@
     "mean_speed": 0.011,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_57",
@@ -1321,7 +1657,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 6 · Arme erhoben",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1330,7 +1666,13 @@
     "mean_speed": 0.005,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_58",
@@ -1345,7 +1687,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 12 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1354,7 +1696,13 @@
     "mean_speed": 0.004,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_59",
@@ -1369,7 +1717,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 4 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1378,7 +1726,13 @@
     "mean_speed": 0.02,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_60",
@@ -1393,7 +1747,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 3 · Hände am Körper",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1402,7 +1756,13 @@
     "mean_speed": 0.018,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_61",
@@ -1417,7 +1777,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 5 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1426,7 +1786,13 @@
     "mean_speed": 0.02,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_62",
@@ -1441,7 +1807,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 4 · Hände am Körper",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1450,7 +1816,13 @@
     "mean_speed": 0.006,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_63",
@@ -1465,7 +1837,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 5 · Hände am Körper",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1474,7 +1846,13 @@
     "mean_speed": 0.02,
     "root_travel": 0.003,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_64",
@@ -1489,7 +1867,7 @@
    "source_clip_name": "",
    "display_name": "Liegende moderate Bewegung 2 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "moderat",
@@ -1498,7 +1876,13 @@
     "mean_speed": 0.061,
     "root_travel": 0.97,
     "traveling": true
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_65",
@@ -1513,7 +1897,7 @@
    "source_clip_name": "",
    "display_name": "Stehende ruhige Pose 12 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -1522,7 +1906,13 @@
     "mean_speed": 0.015,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_66",
@@ -1537,7 +1927,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende moderate Bewegung 12 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -1546,7 +1936,13 @@
     "mean_speed": 0.03,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_67",
@@ -1561,7 +1957,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 3 · Hand am Kopf",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1570,7 +1966,13 @@
     "mean_speed": 0.014,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_68",
@@ -1585,7 +1987,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 6 · Hände am Körper",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1594,7 +1996,13 @@
     "mean_speed": 0.013,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_69",
@@ -1609,7 +2017,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 6 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1618,7 +2026,13 @@
     "mean_speed": 0.002,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_70",
@@ -1633,7 +2047,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 13 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1642,7 +2056,13 @@
     "mean_speed": 0.026,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_71",
@@ -1657,7 +2077,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende moderate Bewegung 1 · Hand am Kopf",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -1666,7 +2086,13 @@
     "mean_speed": 0.068,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_72",
@@ -1681,7 +2107,7 @@
    "source_clip_name": "",
    "display_name": "Stehende moderate Bewegung 3 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "moderat",
@@ -1690,7 +2116,13 @@
     "mean_speed": 0.034,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_73",
@@ -1705,7 +2137,7 @@
    "source_clip_name": "",
    "display_name": "Stehende ruhige Pose 13 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -1714,7 +2146,13 @@
     "mean_speed": 0.013,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_74",
@@ -1729,7 +2167,7 @@
    "source_clip_name": "",
    "display_name": "Stehende moderate Bewegung 4 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "moderat",
@@ -1738,7 +2176,13 @@
     "mean_speed": 0.038,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_75",
@@ -1753,7 +2197,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende moderate Bewegung 13 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -1762,7 +2206,13 @@
     "mean_speed": 0.056,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_76",
@@ -1777,7 +2227,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende aktive Bewegung 1 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "aktiv",
@@ -1786,7 +2236,13 @@
     "mean_speed": 0.12,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_77",
@@ -1801,7 +2257,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 7 · Arme erhoben",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1810,7 +2266,13 @@
     "mean_speed": 0.003,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_78",
@@ -1825,7 +2287,7 @@
    "source_clip_name": "",
    "display_name": "Stehende aktive Bewegung 1 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "aktiv",
@@ -1834,7 +2296,13 @@
     "mean_speed": 0.108,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_79",
@@ -1849,7 +2317,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende moderate Bewegung 1 · Hände am Körper",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -1858,7 +2326,13 @@
     "mean_speed": 0.039,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_80",
@@ -1873,7 +2347,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 14 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1882,7 +2356,13 @@
     "mean_speed": 0.029,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_81",
@@ -1897,7 +2377,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 15 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1906,7 +2386,13 @@
     "mean_speed": 0.029,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_82",
@@ -1921,7 +2407,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 8 · Arme erhoben",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -1930,7 +2416,13 @@
     "mean_speed": 0.026,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_83",
@@ -1945,7 +2437,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 16 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1954,7 +2446,13 @@
     "mean_speed": 0.019,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_84",
@@ -1969,7 +2467,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 7 · Hände am Körper",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -1978,7 +2476,13 @@
     "mean_speed": 0.028,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_85",
@@ -1993,7 +2497,7 @@
    "source_clip_name": "",
    "display_name": "Liegende moderate Bewegung 1 · Hand am Kopf",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "moderat",
@@ -2002,7 +2506,13 @@
     "mean_speed": 0.061,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_86",
@@ -2017,7 +2527,7 @@
    "source_clip_name": "",
    "display_name": "Stehende ruhige Pose 14 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -2026,7 +2536,13 @@
     "mean_speed": 0.018,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_87",
@@ -2041,7 +2557,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 8 · Hände am Körper",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -2050,7 +2566,13 @@
     "mean_speed": 0.023,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_88",
@@ -2065,7 +2587,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 9 · Hände am Körper",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -2074,7 +2596,13 @@
     "mean_speed": 0.015,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_89",
@@ -2089,7 +2617,7 @@
    "source_clip_name": "",
    "display_name": "Stehende ruhige Pose 15 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -2098,7 +2626,13 @@
     "mean_speed": 0.027,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_90",
@@ -2113,7 +2647,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 17 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -2122,7 +2656,13 @@
     "mean_speed": 0.003,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_91",
@@ -2137,7 +2677,7 @@
    "source_clip_name": "",
    "display_name": "Stehende ruhige Pose 16 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -2146,7 +2686,13 @@
     "mean_speed": 0.022,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_92",
@@ -2161,7 +2707,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 18 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -2170,7 +2716,13 @@
     "mean_speed": 0.023,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_93",
@@ -2185,7 +2737,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 10 · Hände am Körper",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -2194,7 +2746,13 @@
     "mean_speed": 0.008,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_94",
@@ -2209,7 +2767,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 7 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -2218,7 +2776,13 @@
     "mean_speed": 0.02,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_95",
@@ -2233,7 +2797,7 @@
    "source_clip_name": "",
    "display_name": "Stehende moderate Bewegung 5 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "moderat",
@@ -2242,7 +2806,13 @@
     "mean_speed": 0.032,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_96",
@@ -2257,7 +2827,7 @@
    "source_clip_name": "",
    "display_name": "Stehende ruhige Pose 17 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -2266,7 +2836,13 @@
     "mean_speed": 0.01,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_97",
@@ -2281,7 +2857,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 11 · Hände am Körper",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -2290,7 +2866,13 @@
     "mean_speed": 0.015,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_98",
@@ -2305,7 +2887,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 4 · Hand am Kopf",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -2314,7 +2896,13 @@
     "mean_speed": 0.01,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_99",
@@ -2329,7 +2917,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 19 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -2338,7 +2926,13 @@
     "mean_speed": 0.022,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_100",
@@ -2353,7 +2947,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 8 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -2362,7 +2956,13 @@
     "mean_speed": 0.004,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_101",
@@ -2377,7 +2977,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 20 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -2386,7 +2986,13 @@
     "mean_speed": 0.01,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_102",
@@ -2401,7 +3007,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 21 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -2410,7 +3016,13 @@
     "mean_speed": 0.007,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_103",
@@ -2425,7 +3037,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 22 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -2434,7 +3046,13 @@
     "mean_speed": 0.02,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_104",
@@ -2449,7 +3067,7 @@
    "source_clip_name": "",
    "display_name": "Stehende ruhige Pose 18 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -2458,7 +3076,13 @@
     "mean_speed": 0.021,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_105",
@@ -2473,7 +3097,7 @@
    "source_clip_name": "",
    "display_name": "Liegende moderate Bewegung 2 · Arme erhoben",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "moderat",
@@ -2482,7 +3106,13 @@
     "mean_speed": 0.036,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_106",
@@ -2497,7 +3127,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende moderate Bewegung 14 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -2506,7 +3136,13 @@
     "mean_speed": 0.037,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_107",
@@ -2521,7 +3157,7 @@
    "source_clip_name": "",
    "display_name": "Stehende ruhige Pose 19 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -2530,7 +3166,13 @@
     "mean_speed": 0.014,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_108",
@@ -2545,7 +3187,7 @@
    "source_clip_name": "",
    "display_name": "Liegende moderate Bewegung 3 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "moderat",
@@ -2554,7 +3196,13 @@
     "mean_speed": 0.031,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_109",
@@ -2569,7 +3217,7 @@
    "source_clip_name": "",
    "display_name": "Stehende ruhige Pose 20 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -2578,7 +3226,13 @@
     "mean_speed": 0.004,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_110",
@@ -2593,7 +3247,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende ruhige Pose 23 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "ruhig",
@@ -2602,7 +3256,13 @@
     "mean_speed": 0.006,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_111",
@@ -2617,7 +3277,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 9 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -2626,7 +3286,13 @@
     "mean_speed": 0.009,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_112",
@@ -2641,7 +3307,7 @@
    "source_clip_name": "",
    "display_name": "Stehende moderate Bewegung 6 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "moderat",
@@ -2650,7 +3316,13 @@
     "mean_speed": 0.046,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_113",
@@ -2665,7 +3337,7 @@
    "source_clip_name": "",
    "display_name": "Stehende aktive Bewegung 2 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "aktiv",
@@ -2674,7 +3346,13 @@
     "mean_speed": 0.345,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_114",
@@ -2689,7 +3367,7 @@
    "source_clip_name": "",
    "display_name": "Stehende ruhige Pose 21 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "stehend",
     "intensity": "ruhig",
@@ -2698,7 +3376,13 @@
     "mean_speed": 0.024,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_115",
@@ -2713,7 +3397,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 5 · Hand am Kopf",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -2722,7 +3406,13 @@
     "mean_speed": 0.005,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_116",
@@ -2737,7 +3427,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 6 · Hand am Kopf",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -2746,7 +3436,13 @@
     "mean_speed": 0.008,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_117",
@@ -2761,7 +3457,7 @@
    "source_clip_name": "",
    "display_name": "Liegende moderate Bewegung 4 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "moderat",
@@ -2770,7 +3466,13 @@
     "mean_speed": 0.03,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_118",
@@ -2785,7 +3487,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende moderate Bewegung 15 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -2794,7 +3496,13 @@
     "mean_speed": 0.036,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_119",
@@ -2809,7 +3517,7 @@
    "source_clip_name": "",
    "display_name": "Sitzende moderate Bewegung 16 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "sitzend",
     "intensity": "moderat",
@@ -2818,7 +3526,13 @@
     "mean_speed": 0.091,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_120",
@@ -2833,7 +3547,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 9 · Arme erhoben",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -2842,7 +3556,13 @@
     "mean_speed": 0.02,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_121",
@@ -2857,7 +3577,7 @@
    "source_clip_name": "",
    "display_name": "Liegende ruhige Pose 10 · Arme tief",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "ruhig",
@@ -2866,7 +3586,13 @@
     "mean_speed": 0.01,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   },
   {
    "id": "private_122",
@@ -2881,7 +3607,7 @@
    "source_clip_name": "",
    "display_name": "Liegende moderate Bewegung 3 · Arme erhoben",
    "original_name": null,
-   "category": "privat",
+   "category": "nude",
    "motion": {
     "posture": "liegend",
     "intensity": "moderat",
@@ -2890,7 +3616,13 @@
     "mean_speed": 0.035,
     "root_travel": 0.0,
     "traveling": false
-   }
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
   }
  ]
 }

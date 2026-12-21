@@ -1,0 +1,6916 @@
+{
+ "version": "v68",
+ "pair_count": 60,
+ "screenshots": 240,
+ "phases": [
+  "start",
+  "contact",
+  "late",
+  "end"
+ ],
+ "all_pairs_ok": true,
+ "errors": [],
+ "missing": [],
+ "drift_nonzero_samples": 0,
+ "contact_pairs": 10,
+ "max_contact_distance": 0.065,
+ "screenshot_dir_note": "Lokale echte WebGL-Renderings (Edge/Chromium 1440x900, headless) unter $TMPDIR/v68_pairs_visual; nicht versioniert. Kontaktbögen unter $TMPDIR/v68_pair_sheets/sheet_00_09.jpg ... sheet_50_59.jpg (alle 60 Paare x 4 Phasen visuell gesichtet).",
+ "avatar_combinations": [
+  {
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "pairs": "0-14"
+  },
+  {
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "pairs": "15-29"
+  },
+  {
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "pairs": "30-44"
+  },
+  {
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "pairs": "45-59"
+  }
+ ],
+ "contact_pair_results": [
+  {
+   "id": "pair_confessing_01",
+   "name": "Vertraulichkeit · Umarmung",
+   "intent": "Vertraulichkeiten",
+   "contact": [
+    0.063,
+    0.005
+   ],
+   "late": [
+    0.065,
+    0.006
+   ],
+   "head": 0.238
+  },
+  {
+   "id": "pair_confessing_02",
+   "name": "Vertraulichkeit · Kuss",
+   "intent": "Vertraulichkeiten",
+   "contact": [
+    0.003
+   ],
+   "late": [
+    0.002
+   ],
+   "head": 0.304
+  },
+  {
+   "id": "pair_confessing_03",
+   "name": "Vertraulichkeit · Hand am Gesicht",
+   "intent": "Vertraulichkeiten",
+   "contact": [
+    0.006
+   ],
+   "late": [
+    0.008
+   ],
+   "head": 0.285
+  },
+  {
+   "id": "pair_confessing_04",
+   "name": "Vertraulichkeit · Hand am Gesicht 2",
+   "intent": "Vertraulichkeiten",
+   "contact": [
+    0.007
+   ],
+   "late": [
+    0.006
+   ],
+   "head": 0.313
+  },
+  {
+   "id": "pair_forehead_kiss_01",
+   "name": "Stirnkuss 1 · umarmt, spricht",
+   "intent": "Stirnkuss",
+   "contact": [
+    0.007,
+    0.022
+   ],
+   "late": [
+    0.005,
+    0.021
+   ],
+   "head": 0.331
+  },
+  {
+   "id": "pair_forehead_kiss_02",
+   "name": "Stirnkuss 2 · umarmt, hört zu",
+   "intent": "Stirnkuss",
+   "contact": [
+    0.006,
+    0.022
+   ],
+   "late": [
+    0.008,
+    0.021
+   ],
+   "head": 0.329
+  },
+  {
+   "id": "pair_forehead_kiss_03",
+   "name": "Stirnkuss 3 · Kuss",
+   "intent": "Stirnkuss",
+   "contact": [
+    0.004,
+    0.008
+   ],
+   "late": [
+    0.002,
+    0.007
+   ],
+   "head": 0.311
+  },
+  {
+   "id": "pair_forehead_kiss_04",
+   "name": "Stirnkuss 4 · Stirnkuss",
+   "intent": "Stirnkuss",
+   "contact": [
+    0.019,
+    0.031
+   ],
+   "late": [
+    0.017,
+    0.03
+   ],
+   "head": 0.257
+  },
+  {
+   "id": "pair_trost_01",
+   "name": "Trost · Still",
+   "intent": "Trost",
+   "contact": [
+    0.003,
+    0
+   ],
+   "late": [
+    0.005,
+    0
+   ],
+   "head": 0.446
+  },
+  {
+   "id": "pair_trost_02",
+   "name": "Trost · Dialog",
+   "intent": "Trost",
+   "contact": [
+    0.001,
+    0
+   ],
+   "late": [
+    0.001,
+    0
+   ],
+   "head": 0.565
+  }
+ ],
+ "pairs": {
+  "pair_bank_01": {
+   "name": "Bankgespräch 1",
+   "family": "Bankgespräche",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 30.0,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "a2sit_bankgespraech_01",
+    "director": "a2sit_bankgespraech_01",
+    "comp": "a2sit_bankgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_bank_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_bankgespraech_01",
+     "companionClip": "a2sit_bankgespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.931,
+     "headDistance": 0.995
+    }
+   },
+   "contact": {
+    "t": 31.35,
+    "playing": "a2sit_bankgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_bank_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_bankgespraech_01",
+     "companionClip": "a2sit_bankgespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.92,
+     "headDistance": 0.981
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 31.35,
+    "playing": "a2sit_bankgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_bank_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_bankgespraech_01",
+     "companionClip": "a2sit_bankgespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.92,
+     "headDistance": 0.965
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 31.35,
+    "playing": "a2sit_bankgespraech_01",
+    "director": "a2sit_bankgespraech_01",
+    "comp": "a2sit_bankgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_bank_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_bankgespraech_01",
+     "companionClip": "a2sit_bankgespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.92,
+     "headDistance": 0.977
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_bank_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_bank_01_01_start.png",
+    "pair_bank_01_02_contact.png",
+    "pair_bank_01_03_late.png",
+    "pair_bank_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    450216,
+    408329,
+    413397,
+    547425
+   ]
+  },
+  "pair_bed_talk_01": {
+   "name": "Bettgespräch 1",
+   "family": "Bettgespräche",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "scene": "bedroom",
+   "duration": 6.73,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2lie_bettgespraech_01",
+    "director": "a2lie_bettgespraech_01",
+    "comp": "a2lie_bettgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_bed_talk_01",
+     "placement": "bed_pair",
+     "primaryClip": "a2lie_bettgespraech_01",
+     "companionClip": "a2lie_bettgespraech_02"
+    },
+    "duo": {
+     "placement": "bed_pair",
+     "separation": 0.913,
+     "headDistance": 0.928
+    }
+   },
+   "contact": {
+    "t": 8.05,
+    "playing": "a2lie_bettgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_bed_talk_01",
+     "placement": "bed_pair",
+     "primaryClip": "a2lie_bettgespraech_01",
+     "companionClip": "a2lie_bettgespraech_02"
+    },
+    "duo": {
+     "placement": "bed_pair",
+     "separation": 0.9,
+     "headDistance": 0.901
+    },
+    "pairContacts": [],
+    "scene": "bedroom"
+   },
+   "late": {
+    "t": 8.05,
+    "playing": "a2lie_bettgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_bed_talk_01",
+     "placement": "bed_pair",
+     "primaryClip": "a2lie_bettgespraech_01",
+     "companionClip": "a2lie_bettgespraech_02"
+    },
+    "duo": {
+     "placement": "bed_pair",
+     "separation": 0.9,
+     "headDistance": 0.901
+    },
+    "pairContacts": [],
+    "scene": "bedroom"
+   },
+   "end": {
+    "t": 8.05,
+    "playing": "a2lie_bettgespraech_01",
+    "director": "a2lie_bettgespraech_01",
+    "comp": "a2lie_bettgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_bed_talk_01",
+     "placement": "bed_pair",
+     "primaryClip": "a2lie_bettgespraech_01",
+     "companionClip": "a2lie_bettgespraech_02"
+    },
+    "duo": {
+     "placement": "bed_pair",
+     "separation": 0.9,
+     "headDistance": 0.901
+    }
+   },
+   "after": {
+    "playing": "reclined",
+    "director": "reclined",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_bed_talk_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "bed_pair",
+     "primaryClip": "reclined",
+     "companionClip": "stand"
+    },
+    "scene": "bedroom"
+   },
+   "screens": [
+    "pair_bed_talk_01_01_start.png",
+    "pair_bed_talk_01_02_contact.png",
+    "pair_bed_talk_01_03_late.png",
+    "pair_bed_talk_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    447403,
+    400942,
+    400553,
+    400837
+   ]
+  },
+  "pair_bed_talk_02": {
+   "name": "Bettgespräch 2",
+   "family": "Bettgespräche",
+   "kind": "bed",
+   "placement": "bed_pair",
+   "scene": "bedroom",
+   "duration": 6.77,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2lie_bettgespraech_03",
+    "director": "a2lie_bettgespraech_03",
+    "comp": "a2lie_bettgespraech_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_bed_talk_02",
+     "placement": "bed_pair",
+     "primaryClip": "a2lie_bettgespraech_03",
+     "companionClip": "a2lie_bettgespraech_04"
+    },
+    "duo": {
+     "placement": "bed_pair",
+     "separation": 0.903,
+     "headDistance": 0.902
+    }
+   },
+   "contact": {
+    "t": 8.08,
+    "playing": "a2lie_bettgespraech_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_bed_talk_02",
+     "placement": "bed_pair",
+     "primaryClip": "a2lie_bettgespraech_03",
+     "companionClip": "a2lie_bettgespraech_04"
+    },
+    "duo": {
+     "placement": "bed_pair",
+     "separation": 0.898,
+     "headDistance": 0.898
+    },
+    "pairContacts": [],
+    "scene": "bedroom"
+   },
+   "late": {
+    "t": 8.08,
+    "playing": "a2lie_bettgespraech_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_bed_talk_02",
+     "placement": "bed_pair",
+     "primaryClip": "a2lie_bettgespraech_03",
+     "companionClip": "a2lie_bettgespraech_04"
+    },
+    "duo": {
+     "placement": "bed_pair",
+     "separation": 0.899,
+     "headDistance": 0.898
+    },
+    "pairContacts": [],
+    "scene": "bedroom"
+   },
+   "end": {
+    "t": 8.08,
+    "playing": "a2lie_bettgespraech_03",
+    "director": "a2lie_bettgespraech_03",
+    "comp": "a2lie_bettgespraech_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_bed_talk_02",
+     "placement": "bed_pair",
+     "primaryClip": "a2lie_bettgespraech_03",
+     "companionClip": "a2lie_bettgespraech_04"
+    },
+    "duo": {
+     "placement": "bed_pair",
+     "separation": 0.899,
+     "headDistance": 0.898
+    }
+   },
+   "after": {
+    "playing": "relaxed",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_bed_talk_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "bed_pair",
+     "primaryClip": "relaxed",
+     "companionClip": "stand"
+    },
+    "scene": "bedroom"
+   },
+   "screens": [
+    "pair_bed_talk_02_01_start.png",
+    "pair_bed_talk_02_02_contact.png",
+    "pair_bed_talk_02_03_late.png",
+    "pair_bed_talk_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    592919,
+    556867,
+    554016,
+    554558
+   ]
+  },
+  "pair_close_01": {
+   "name": "Nahgespräch 1",
+   "family": "Nahgespräche",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 18.47,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2_nahgespraech_01",
+    "director": "a2_nahgespraech_01",
+    "comp": "a2_nahgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_close_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_nahgespraech_01",
+     "companionClip": "a2_nahgespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.918,
+     "headDistance": 0.87
+    }
+   },
+   "contact": {
+    "t": 19.78,
+    "playing": "a2_nahgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_close_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_nahgespraech_01",
+     "companionClip": "a2_nahgespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.789
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 19.78,
+    "playing": "a2_nahgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_close_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_nahgespraech_01",
+     "companionClip": "a2_nahgespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.738
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 19.78,
+    "playing": "a2_nahgespraech_01",
+    "director": "a2_nahgespraech_01",
+    "comp": "a2_nahgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_close_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_nahgespraech_01",
+     "companionClip": "a2_nahgespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.861
+    }
+   },
+   "after": {
+    "playing": "weight_shift",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_close_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "weight_shift",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_close_01_01_start.png",
+    "pair_close_01_02_contact.png",
+    "pair_close_01_03_late.png",
+    "pair_close_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    473178,
+    429517,
+    591932,
+    599876
+   ]
+  },
+  "pair_confessing_01": {
+   "name": "Vertraulichkeit · Umarmung",
+   "family": "Vertraulichkeiten",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 4.7,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_confessing_01",
+    "director": "ls_confessing_01",
+    "comp": "ls_confessing_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_01",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_01",
+     "companionClip": "ls_confessing_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.368,
+     "headDistance": 0.133
+    }
+   },
+   "contact": {
+    "t": 6.0,
+    "playing": "ls_confessing_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_01",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_01",
+     "companionClip": "ls_confessing_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.5,
+     "headDistance": 0.238
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target": "b__Spine1__",
+      "region": "upper",
+      "distance": 0.063
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target": "b__Spine1__",
+      "region": "upper",
+      "distance": 0.005
+     }
+    ],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 6.0,
+    "playing": "ls_confessing_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_01",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_01",
+     "companionClip": "ls_confessing_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.503,
+     "headDistance": 0.239
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target": "b__Spine1__",
+      "region": "upper",
+      "distance": 0.065
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target": "b__Spine1__",
+      "region": "upper",
+      "distance": 0.006
+     }
+    ],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 6.0,
+    "playing": "ls_confessing_01",
+    "director": "ls_confessing_01",
+    "comp": "ls_confessing_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_01",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_01",
+     "companionClip": "ls_confessing_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.503,
+     "headDistance": 0.228
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_confessing_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_confessing_01_01_start.png",
+    "pair_confessing_01_02_contact.png",
+    "pair_confessing_01_03_late.png",
+    "pair_confessing_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    675781,
+    650216,
+    644579,
+    644728
+   ]
+  },
+  "pair_confessing_02": {
+   "name": "Vertraulichkeit · Kuss",
+   "family": "Vertraulichkeiten",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 8.73,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "ls_confessing_03",
+    "director": "ls_confessing_03",
+    "comp": "ls_confessing_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_02",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_03",
+     "companionClip": "ls_confessing_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.423,
+     "headDistance": 0.258
+    }
+   },
+   "contact": {
+    "t": 10.05,
+    "playing": "ls_confessing_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_02",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_03",
+     "companionClip": "ls_confessing_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.495,
+     "headDistance": 0.304
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target": "b__Head__",
+      "region": "head",
+      "distance": 0.003
+     }
+    ],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 10.05,
+    "playing": "ls_confessing_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_02",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_03",
+     "companionClip": "ls_confessing_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.495,
+     "headDistance": 0.305
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target": "b__Head__",
+      "region": "head",
+      "distance": 0.002
+     }
+    ],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 10.05,
+    "playing": "ls_confessing_03",
+    "director": "ls_confessing_03",
+    "comp": "ls_confessing_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_02",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_03",
+     "companionClip": "ls_confessing_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.495,
+     "headDistance": 0.307
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_confessing_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_confessing_02_01_start.png",
+    "pair_confessing_02_02_contact.png",
+    "pair_confessing_02_03_late.png",
+    "pair_confessing_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    516447,
+    462033,
+    459681,
+    459688
+   ]
+  },
+  "pair_confessing_03": {
+   "name": "Vertraulichkeit · Hand am Gesicht",
+   "family": "Vertraulichkeiten",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 5.03,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "ls_confessing_07",
+    "director": "ls_confessing_07",
+    "comp": "ls_confessing_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_03",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_07",
+     "companionClip": "ls_confessing_06"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.323,
+     "headDistance": 0.21
+    }
+   },
+   "contact": {
+    "t": 6.37,
+    "playing": "ls_confessing_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_03",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_07",
+     "companionClip": "ls_confessing_06"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.404,
+     "headDistance": 0.285
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target": "b__Head__",
+      "region": "head",
+      "distance": 0.006
+     }
+    ],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 6.37,
+    "playing": "ls_confessing_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_03",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_07",
+     "companionClip": "ls_confessing_06"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.405,
+     "headDistance": 0.288
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target": "b__Head__",
+      "region": "head",
+      "distance": 0.008
+     }
+    ],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 6.37,
+    "playing": "ls_confessing_07",
+    "director": "ls_confessing_07",
+    "comp": "ls_confessing_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_03",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_07",
+     "companionClip": "ls_confessing_06"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.405,
+     "headDistance": 0.289
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_confessing_03",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_confessing_03_01_start.png",
+    "pair_confessing_03_02_contact.png",
+    "pair_confessing_03_03_late.png",
+    "pair_confessing_03_04_end.png"
+   ],
+   "screenshot_bytes": [
+    534229,
+    486170,
+    481797,
+    482748
+   ]
+  },
+  "pair_confessing_04": {
+   "name": "Vertraulichkeit · Hand am Gesicht 2",
+   "family": "Vertraulichkeiten",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 5.03,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "ls_confessing_08",
+    "director": "ls_confessing_08",
+    "comp": "ls_confessing_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_04",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_08",
+     "companionClip": "ls_confessing_05"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.466,
+     "headDistance": 0.348
+    }
+   },
+   "contact": {
+    "t": 6.36,
+    "playing": "ls_confessing_08",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_04",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_08",
+     "companionClip": "ls_confessing_05"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.43,
+     "headDistance": 0.313
+    },
+    "pairContacts": [
+     {
+      "actor": "b",
+      "hand": "l",
+      "target": "b__Head__",
+      "region": "head",
+      "distance": 0.007
+     }
+    ],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 6.36,
+    "playing": "ls_confessing_08",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_04",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_08",
+     "companionClip": "ls_confessing_05"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.43,
+     "headDistance": 0.314
+    },
+    "pairContacts": [
+     {
+      "actor": "b",
+      "hand": "l",
+      "target": "b__Head__",
+      "region": "head",
+      "distance": 0.006
+     }
+    ],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 6.36,
+    "playing": "ls_confessing_08",
+    "director": "ls_confessing_08",
+    "comp": "ls_confessing_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_04",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_08",
+     "companionClip": "ls_confessing_05"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.43,
+     "headDistance": 0.314
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_confessing_04",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_confessing_04_01_start.png",
+    "pair_confessing_04_02_contact.png",
+    "pair_confessing_04_03_late.png",
+    "pair_confessing_04_04_end.png"
+   ],
+   "screenshot_bytes": [
+    531372,
+    504842,
+    620875,
+    621527
+   ]
+  },
+  "pair_confessing_05": {
+   "name": "Vertraulichkeit · Fröhliches Gespräch",
+   "family": "Vertraulichkeiten",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 5.37,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "ls_confessing_10",
+    "director": "ls_confessing_10",
+    "comp": "ls_confessing_11",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_05",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_10",
+     "companionClip": "ls_confessing_11"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.875,
+     "headDistance": 0.865
+    }
+   },
+   "contact": {
+    "t": 6.68,
+    "playing": "ls_confessing_10",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_05",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_10",
+     "companionClip": "ls_confessing_11"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.871,
+     "headDistance": 0.862
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 6.68,
+    "playing": "ls_confessing_10",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_05",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_10",
+     "companionClip": "ls_confessing_11"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.871,
+     "headDistance": 0.863
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 6.68,
+    "playing": "ls_confessing_10",
+    "director": "ls_confessing_10",
+    "comp": "ls_confessing_11",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_05",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_10",
+     "companionClip": "ls_confessing_11"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.871,
+     "headDistance": 0.861
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_confessing_05",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_confessing_05_01_start.png",
+    "pair_confessing_05_02_contact.png",
+    "pair_confessing_05_03_late.png",
+    "pair_confessing_05_04_end.png"
+   ],
+   "screenshot_bytes": [
+    555734,
+    550282,
+    550998,
+    550239
+   ]
+  },
+  "pair_confessing_06": {
+   "name": "Vertraulichkeit · Fröhliches Gespräch 2",
+   "family": "Vertraulichkeiten",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 5.37,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "ls_confessing_09",
+    "director": "ls_confessing_09",
+    "comp": "ls_confessing_12",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_06",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_09",
+     "companionClip": "ls_confessing_12"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.84,
+     "headDistance": 0.729
+    }
+   },
+   "contact": {
+    "t": 6.68,
+    "playing": "ls_confessing_09",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_06",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_09",
+     "companionClip": "ls_confessing_12"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.837,
+     "headDistance": 0.725
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 6.68,
+    "playing": "ls_confessing_09",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_06",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_09",
+     "companionClip": "ls_confessing_12"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.836,
+     "headDistance": 0.725
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 6.68,
+    "playing": "ls_confessing_09",
+    "director": "ls_confessing_09",
+    "comp": "ls_confessing_12",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_confessing_06",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_confessing_09",
+     "companionClip": "ls_confessing_12"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.836,
+     "headDistance": 0.726
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_confessing_06",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_confessing_06_01_start.png",
+    "pair_confessing_06_02_contact.png",
+    "pair_confessing_06_03_late.png",
+    "pair_confessing_06_04_end.png"
+   ],
+   "screenshot_bytes": [
+    553829,
+    549708,
+    549932,
+    547864
+   ]
+  },
+  "pair_conversation_sit_01": {
+   "name": "Sitzgespräch 1",
+   "family": "Sitzgespräche [LS]",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 6.07,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_conversation_sit_01",
+    "director": "ls_conversation_sit_01",
+    "comp": "ls_conversation_sit_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_01",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_01",
+     "companionClip": "ls_conversation_sit_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.895,
+     "headDistance": 0.75
+    }
+   },
+   "contact": {
+    "t": 7.37,
+    "playing": "ls_conversation_sit_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_01",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_01",
+     "companionClip": "ls_conversation_sit_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.878,
+     "headDistance": 0.734
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 7.37,
+    "playing": "ls_conversation_sit_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_01",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_01",
+     "companionClip": "ls_conversation_sit_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.878,
+     "headDistance": 0.733
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 7.37,
+    "playing": "ls_conversation_sit_01",
+    "director": "ls_conversation_sit_01",
+    "comp": "ls_conversation_sit_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_01",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_01",
+     "companionClip": "ls_conversation_sit_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.878,
+     "headDistance": 0.731
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_conversation_sit_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_conversation_sit_01_01_start.png",
+    "pair_conversation_sit_01_02_contact.png",
+    "pair_conversation_sit_01_03_late.png",
+    "pair_conversation_sit_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    478888,
+    436465,
+    436925,
+    436938
+   ]
+  },
+  "pair_conversation_sit_02": {
+   "name": "Sitzgespräch 2",
+   "family": "Sitzgespräche [LS]",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 11.77,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_conversation_sit_05",
+    "director": "ls_conversation_sit_05",
+    "comp": "ls_conversation_sit_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_02",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_05",
+     "companionClip": "ls_conversation_sit_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.174,
+     "headDistance": 1.207
+    }
+   },
+   "contact": {
+    "t": 13.07,
+    "playing": "ls_conversation_sit_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_02",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_05",
+     "companionClip": "ls_conversation_sit_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.196,
+     "headDistance": 1.224
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 13.07,
+    "playing": "ls_conversation_sit_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_02",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_05",
+     "companionClip": "ls_conversation_sit_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.196,
+     "headDistance": 1.221
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 13.07,
+    "playing": "ls_conversation_sit_05",
+    "director": "ls_conversation_sit_05",
+    "comp": "ls_conversation_sit_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_02",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_05",
+     "companionClip": "ls_conversation_sit_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.196,
+     "headDistance": 1.222
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_conversation_sit_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_conversation_sit_02_01_start.png",
+    "pair_conversation_sit_02_02_contact.png",
+    "pair_conversation_sit_02_03_late.png",
+    "pair_conversation_sit_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    448872,
+    397732,
+    399395,
+    399203
+   ]
+  },
+  "pair_conversation_sit_03": {
+   "name": "Sitzgespräch 3",
+   "family": "Sitzgespräche [LS]",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 11.77,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_conversation_sit_01",
+    "director": "ls_conversation_sit_01",
+    "comp": "ls_conversation_sit_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_03",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_01",
+     "companionClip": "ls_conversation_sit_07"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.898,
+     "headDistance": 0.746
+    }
+   },
+   "contact": {
+    "t": 13.07,
+    "playing": "ls_conversation_sit_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_03",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_01",
+     "companionClip": "ls_conversation_sit_07"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.878,
+     "headDistance": 0.727
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 13.07,
+    "playing": "ls_conversation_sit_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_03",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_01",
+     "companionClip": "ls_conversation_sit_07"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.878,
+     "headDistance": 0.749
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 13.07,
+    "playing": "ls_conversation_sit_01",
+    "director": "ls_conversation_sit_01",
+    "comp": "ls_conversation_sit_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_03",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_01",
+     "companionClip": "ls_conversation_sit_07"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.878,
+     "headDistance": 0.741
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_conversation_sit_03",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_conversation_sit_03_01_start.png",
+    "pair_conversation_sit_03_02_contact.png",
+    "pair_conversation_sit_03_03_late.png",
+    "pair_conversation_sit_03_04_end.png"
+   ],
+   "screenshot_bytes": [
+    491929,
+    606961,
+    609109,
+    608114
+   ]
+  },
+  "pair_conversation_sit_04": {
+   "name": "Sitzgespräch 4",
+   "family": "Sitzgespräche [LS]",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 11.77,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_conversation_sit_05",
+    "director": "ls_conversation_sit_05",
+    "comp": "ls_conversation_sit_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_04",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_05",
+     "companionClip": "ls_conversation_sit_07"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.174,
+     "headDistance": 1.112
+    }
+   },
+   "contact": {
+    "t": 13.07,
+    "playing": "ls_conversation_sit_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_04",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_05",
+     "companionClip": "ls_conversation_sit_07"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.196,
+     "headDistance": 1.133
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 13.07,
+    "playing": "ls_conversation_sit_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_04",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_05",
+     "companionClip": "ls_conversation_sit_07"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.196,
+     "headDistance": 1.143
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 13.07,
+    "playing": "ls_conversation_sit_05",
+    "director": "ls_conversation_sit_05",
+    "comp": "ls_conversation_sit_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_04",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_05",
+     "companionClip": "ls_conversation_sit_07"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.196,
+     "headDistance": 1.138
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_conversation_sit_04",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_conversation_sit_04_01_start.png",
+    "pair_conversation_sit_04_02_contact.png",
+    "pair_conversation_sit_04_03_late.png",
+    "pair_conversation_sit_04_04_end.png"
+   ],
+   "screenshot_bytes": [
+    608440,
+    567026,
+    569321,
+    568022
+   ]
+  },
+  "pair_conversation_sit_05": {
+   "name": "Sitzgespräch 5",
+   "family": "Sitzgespräche [LS]",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 11.77,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_conversation_sit_06",
+    "director": "ls_conversation_sit_06",
+    "comp": "ls_conversation_sit_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_05",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_06",
+     "companionClip": "ls_conversation_sit_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.88,
+     "headDistance": 0.858
+    }
+   },
+   "contact": {
+    "t": 13.07,
+    "playing": "ls_conversation_sit_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_05",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_06",
+     "companionClip": "ls_conversation_sit_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.86,
+     "headDistance": 0.835
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 13.07,
+    "playing": "ls_conversation_sit_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_05",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_06",
+     "companionClip": "ls_conversation_sit_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.86,
+     "headDistance": 0.843
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 13.07,
+    "playing": "ls_conversation_sit_06",
+    "director": "ls_conversation_sit_06",
+    "comp": "ls_conversation_sit_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_05",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_06",
+     "companionClip": "ls_conversation_sit_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.86,
+     "headDistance": 0.837
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_conversation_sit_05",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_conversation_sit_05_01_start.png",
+    "pair_conversation_sit_05_02_contact.png",
+    "pair_conversation_sit_05_03_late.png",
+    "pair_conversation_sit_05_04_end.png"
+   ],
+   "screenshot_bytes": [
+    641003,
+    597094,
+    566816,
+    566611
+   ]
+  },
+  "pair_conversation_sit_06": {
+   "name": "Sitzgespräch 6",
+   "family": "Sitzgespräche [LS]",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 6.1,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_conversation_sit_09",
+    "director": "ls_conversation_sit_09",
+    "comp": "ls_conversation_sit_08",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_06",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_09",
+     "companionClip": "ls_conversation_sit_08"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.898,
+     "headDistance": 0.759
+    }
+   },
+   "contact": {
+    "t": 7.41,
+    "playing": "ls_conversation_sit_09",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_06",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_09",
+     "companionClip": "ls_conversation_sit_08"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.878,
+     "headDistance": 0.737
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 7.41,
+    "playing": "ls_conversation_sit_09",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_06",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_09",
+     "companionClip": "ls_conversation_sit_08"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.878,
+     "headDistance": 0.74
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 7.41,
+    "playing": "ls_conversation_sit_09",
+    "director": "ls_conversation_sit_09",
+    "comp": "ls_conversation_sit_08",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_06",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_09",
+     "companionClip": "ls_conversation_sit_08"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.878,
+     "headDistance": 0.739
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_conversation_sit_06",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_conversation_sit_06_01_start.png",
+    "pair_conversation_sit_06_02_contact.png",
+    "pair_conversation_sit_06_03_late.png",
+    "pair_conversation_sit_06_04_end.png"
+   ],
+   "screenshot_bytes": [
+    605035,
+    569885,
+    570140,
+    569567
+   ]
+  },
+  "pair_conversation_sit_07": {
+   "name": "Sitzgespräch 7",
+   "family": "Sitzgespräche [LS]",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 11.5,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_conversation_sit_10",
+    "director": "ls_conversation_sit_10",
+    "comp": "ls_conversation_sit_11",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_07",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_10",
+     "companionClip": "ls_conversation_sit_11"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.87,
+     "headDistance": 0.843
+    }
+   },
+   "contact": {
+    "t": 12.81,
+    "playing": "ls_conversation_sit_10",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_07",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_10",
+     "companionClip": "ls_conversation_sit_11"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.846,
+     "headDistance": 0.8
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 12.81,
+    "playing": "ls_conversation_sit_10",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_07",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_10",
+     "companionClip": "ls_conversation_sit_11"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.846,
+     "headDistance": 0.808
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 12.81,
+    "playing": "ls_conversation_sit_10",
+    "director": "ls_conversation_sit_10",
+    "comp": "ls_conversation_sit_11",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_07",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_10",
+     "companionClip": "ls_conversation_sit_11"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.846,
+     "headDistance": 0.816
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_conversation_sit_07",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_conversation_sit_07_01_start.png",
+    "pair_conversation_sit_07_02_contact.png",
+    "pair_conversation_sit_07_03_late.png",
+    "pair_conversation_sit_07_04_end.png"
+   ],
+   "screenshot_bytes": [
+    601409,
+    565320,
+    564488,
+    564713
+   ]
+  },
+  "pair_conversation_sit_08": {
+   "name": "Sitzgespräch 8",
+   "family": "Sitzgespräche [LS]",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 6.1,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_conversation_sit_12",
+    "director": "ls_conversation_sit_12",
+    "comp": "ls_conversation_sit_13",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_08",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_12",
+     "companionClip": "ls_conversation_sit_13"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.9,
+     "headDistance": 0.829
+    }
+   },
+   "contact": {
+    "t": 7.41,
+    "playing": "ls_conversation_sit_12",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_08",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_12",
+     "companionClip": "ls_conversation_sit_13"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.883,
+     "headDistance": 0.8
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 7.41,
+    "playing": "ls_conversation_sit_12",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_08",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_12",
+     "companionClip": "ls_conversation_sit_13"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.883,
+     "headDistance": 0.805
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 7.41,
+    "playing": "ls_conversation_sit_12",
+    "director": "ls_conversation_sit_12",
+    "comp": "ls_conversation_sit_13",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_08",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_12",
+     "companionClip": "ls_conversation_sit_13"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.882,
+     "headDistance": 0.812
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_conversation_sit_08",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_conversation_sit_08_01_start.png",
+    "pair_conversation_sit_08_02_contact.png",
+    "pair_conversation_sit_08_03_late.png",
+    "pair_conversation_sit_08_04_end.png"
+   ],
+   "screenshot_bytes": [
+    587494,
+    552907,
+    553269,
+    554123
+   ]
+  },
+  "pair_conversation_sit_09": {
+   "name": "Sitzgespräch 9",
+   "family": "Sitzgespräche [LS]",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 11.5,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_conversation_sit_14",
+    "director": "ls_conversation_sit_14",
+    "comp": "ls_conversation_sit_15",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_09",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_14",
+     "companionClip": "ls_conversation_sit_15"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.975,
+     "headDistance": 0.924
+    }
+   },
+   "contact": {
+    "t": 12.81,
+    "playing": "ls_conversation_sit_14",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_09",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_14",
+     "companionClip": "ls_conversation_sit_15"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.965,
+     "headDistance": 0.933
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 12.81,
+    "playing": "ls_conversation_sit_14",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_09",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_14",
+     "companionClip": "ls_conversation_sit_15"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.965,
+     "headDistance": 0.917
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 12.81,
+    "playing": "ls_conversation_sit_14",
+    "director": "ls_conversation_sit_14",
+    "comp": "ls_conversation_sit_15",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_conversation_sit_09",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_conversation_sit_14",
+     "companionClip": "ls_conversation_sit_15"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.965,
+     "headDistance": 0.917
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_conversation_sit_09",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_conversation_sit_09_01_start.png",
+    "pair_conversation_sit_09_02_contact.png",
+    "pair_conversation_sit_09_03_late.png",
+    "pair_conversation_sit_09_04_end.png"
+   ],
+   "screenshot_bytes": [
+    587303,
+    548995,
+    548778,
+    549911
+   ]
+  },
+  "pair_couple_talk_01": {
+   "name": "Paargespräch 1",
+   "family": "Paargespräche",
+   "kind": "couple",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 23.43,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2_paargespraech_01",
+    "director": "a2_paargespraech_01",
+    "comp": "a2_paargespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_couple_talk_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_paargespraech_01",
+     "companionClip": "a2_paargespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.863,
+     "headDistance": 0.778
+    }
+   },
+   "contact": {
+    "t": 24.74,
+    "playing": "a2_paargespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_couple_talk_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_paargespraech_01",
+     "companionClip": "a2_paargespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.84,
+     "headDistance": 0.747
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 24.74,
+    "playing": "a2_paargespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_couple_talk_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_paargespraech_01",
+     "companionClip": "a2_paargespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.84,
+     "headDistance": 0.809
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 24.74,
+    "playing": "a2_paargespraech_01",
+    "director": "a2_paargespraech_01",
+    "comp": "a2_paargespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_couple_talk_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_paargespraech_01",
+     "companionClip": "a2_paargespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.84,
+     "headDistance": 0.781
+    }
+   },
+   "after": {
+    "playing": "stand",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_couple_talk_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "stand",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_couple_talk_01_01_start.png",
+    "pair_couple_talk_01_02_contact.png",
+    "pair_couple_talk_01_03_late.png",
+    "pair_couple_talk_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    646431,
+    610620,
+    569472,
+    573338
+   ]
+  },
+  "pair_dialog_two_01": {
+   "name": "Dialog für zwei 1",
+   "family": "Dialoge für zwei",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 16.47,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2_dialog_zwei_01",
+    "director": "a2_dialog_zwei_01",
+    "comp": "a2_dialog_zwei_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_dialog_two_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_dialog_zwei_01",
+     "companionClip": "a2_dialog_zwei_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.918,
+     "headDistance": 0.903
+    }
+   },
+   "contact": {
+    "t": 17.78,
+    "playing": "a2_dialog_zwei_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_dialog_two_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_dialog_zwei_01",
+     "companionClip": "a2_dialog_zwei_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.901
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 17.78,
+    "playing": "a2_dialog_zwei_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_dialog_two_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_dialog_zwei_01",
+     "companionClip": "a2_dialog_zwei_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.888
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 17.78,
+    "playing": "a2_dialog_zwei_01",
+    "director": "a2_dialog_zwei_01",
+    "comp": "a2_dialog_zwei_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_dialog_two_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_dialog_zwei_01",
+     "companionClip": "a2_dialog_zwei_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.881
+    }
+   },
+   "after": {
+    "playing": "weight_shift",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_dialog_two_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "weight_shift",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_dialog_two_01_01_start.png",
+    "pair_dialog_two_01_02_contact.png",
+    "pair_dialog_two_01_03_late.png",
+    "pair_dialog_two_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    596691,
+    552397,
+    559984,
+    561133
+   ]
+  },
+  "pair_dialog_two_02": {
+   "name": "Dialog für zwei 2",
+   "family": "Dialoge für zwei",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 16.47,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2_dialog_zwei_03",
+    "director": "a2_dialog_zwei_03",
+    "comp": "a2_dialog_zwei_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_dialog_two_02",
+     "placement": "standing_pair",
+     "primaryClip": "a2_dialog_zwei_03",
+     "companionClip": "a2_dialog_zwei_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.918,
+     "headDistance": 0.903
+    }
+   },
+   "contact": {
+    "t": 17.78,
+    "playing": "a2_dialog_zwei_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_dialog_two_02",
+     "placement": "standing_pair",
+     "primaryClip": "a2_dialog_zwei_03",
+     "companionClip": "a2_dialog_zwei_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.901
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 17.78,
+    "playing": "a2_dialog_zwei_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_dialog_two_02",
+     "placement": "standing_pair",
+     "primaryClip": "a2_dialog_zwei_03",
+     "companionClip": "a2_dialog_zwei_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.888
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 17.78,
+    "playing": "a2_dialog_zwei_03",
+    "director": "a2_dialog_zwei_03",
+    "comp": "a2_dialog_zwei_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_dialog_two_02",
+     "placement": "standing_pair",
+     "primaryClip": "a2_dialog_zwei_03",
+     "companionClip": "a2_dialog_zwei_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.88
+    }
+   },
+   "after": {
+    "playing": "relaxed",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_dialog_two_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "relaxed",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_dialog_two_02_01_start.png",
+    "pair_dialog_two_02_02_contact.png",
+    "pair_dialog_two_02_03_late.png",
+    "pair_dialog_two_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    594263,
+    550079,
+    560437,
+    563276
+   ]
+  },
+  "pair_emotions_no_no": {
+   "name": "Emotionen · Nein-Sagen",
+   "family": "Emotionen",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "studio",
+   "duration": 11.07,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_emotions_04",
+    "director": "ls_emotions_04",
+    "comp": "ls_emotions_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_emotions_no_no",
+     "placement": "standing_pair",
+     "primaryClip": "ls_emotions_04",
+     "companionClip": "ls_emotions_01"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.924,
+     "headDistance": 0.901
+    }
+   },
+   "contact": {
+    "t": 12.38,
+    "playing": "ls_emotions_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_emotions_no_no",
+     "placement": "standing_pair",
+     "primaryClip": "ls_emotions_04",
+     "companionClip": "ls_emotions_01"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.9,
+     "headDistance": 0.777
+    },
+    "pairContacts": [],
+    "scene": "studio"
+   },
+   "late": {
+    "t": 12.38,
+    "playing": "ls_emotions_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_emotions_no_no",
+     "placement": "standing_pair",
+     "primaryClip": "ls_emotions_04",
+     "companionClip": "ls_emotions_01"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.9,
+     "headDistance": 0.764
+    },
+    "pairContacts": [],
+    "scene": "studio"
+   },
+   "end": {
+    "t": 12.38,
+    "playing": "ls_emotions_04",
+    "director": "ls_emotions_04",
+    "comp": "ls_emotions_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_emotions_no_no",
+     "placement": "standing_pair",
+     "primaryClip": "ls_emotions_04",
+     "companionClip": "ls_emotions_01"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.9,
+     "headDistance": 0.851
+    }
+   },
+   "after": {
+    "playing": "weight_shift",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_emotions_no_no",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "weight_shift",
+     "companionClip": "stand"
+    },
+    "scene": "studio"
+   },
+   "screens": [
+    "pair_emotions_no_no_01_start.png",
+    "pair_emotions_no_no_02_contact.png",
+    "pair_emotions_no_no_03_late.png",
+    "pair_emotions_no_no_04_end.png"
+   ],
+   "screenshot_bytes": [
+    418176,
+    367344,
+    363994,
+    380235
+   ]
+  },
+  "pair_expression_01": {
+   "name": "Ausdrucksgespräch 1",
+   "family": "Ausdrucksgespräche",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 13.47,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2_ausdrucksgespraech_01",
+    "director": "a2_ausdrucksgespraech_01",
+    "comp": "a2_ausdrucksgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_expression_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2_ausdrucksgespraech_01",
+     "companionClip": "a2_ausdrucksgespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.864,
+     "headDistance": 0.794
+    }
+   },
+   "contact": {
+    "t": 14.77,
+    "playing": "a2_ausdrucksgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_expression_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2_ausdrucksgespraech_01",
+     "companionClip": "a2_ausdrucksgespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.86,
+     "headDistance": 0.788
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 14.77,
+    "playing": "a2_ausdrucksgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_expression_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2_ausdrucksgespraech_01",
+     "companionClip": "a2_ausdrucksgespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.861,
+     "headDistance": 0.792
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 14.77,
+    "playing": "a2_ausdrucksgespraech_01",
+    "director": "a2_ausdrucksgespraech_01",
+    "comp": "a2_ausdrucksgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_expression_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2_ausdrucksgespraech_01",
+     "companionClip": "a2_ausdrucksgespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.861,
+     "headDistance": 0.789
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_expression_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_expression_01_01_start.png",
+    "pair_expression_01_02_contact.png",
+    "pair_expression_01_03_late.png",
+    "pair_expression_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    444078,
+    432734,
+    432107,
+    432024
+   ]
+  },
+  "pair_feeling_01": {
+   "name": "Gefühlsgespräch 1",
+   "family": "Gefühlsgespräche",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 6.73,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2_gefuehlsgespraech_01",
+    "director": "a2_gefuehlsgespraech_01",
+    "comp": "a2_gefuehlsgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_feeling_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_gefuehlsgespraech_01",
+     "companionClip": "a2_gefuehlsgespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.918,
+     "headDistance": 0.907
+    }
+   },
+   "contact": {
+    "t": 8.04,
+    "playing": "a2_gefuehlsgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_feeling_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_gefuehlsgespraech_01",
+     "companionClip": "a2_gefuehlsgespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.985
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 8.04,
+    "playing": "a2_gefuehlsgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_feeling_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_gefuehlsgespraech_01",
+     "companionClip": "a2_gefuehlsgespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.972
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 8.04,
+    "playing": "a2_gefuehlsgespraech_01",
+    "director": "a2_gefuehlsgespraech_01",
+    "comp": "a2_gefuehlsgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_feeling_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_gefuehlsgespraech_01",
+     "companionClip": "a2_gefuehlsgespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.878
+    }
+   },
+   "after": {
+    "playing": "stand",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_feeling_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "stand",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_feeling_01_01_start.png",
+    "pair_feeling_01_02_contact.png",
+    "pair_feeling_01_03_late.png",
+    "pair_feeling_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    467932,
+    432742,
+    423908,
+    431513
+   ]
+  },
+  "pair_forehead_kiss_01": {
+   "name": "Stirnkuss 1 · umarmt, spricht",
+   "family": "Stirnkuss",
+   "kind": "couple",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 5.73,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_forehead_kiss_01",
+    "director": "ls_forehead_kiss_01",
+    "comp": "ls_forehead_kiss_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_01",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_01",
+     "companionClip": "ls_forehead_kiss_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.418,
+     "headDistance": 0.413
+    }
+   },
+   "contact": {
+    "t": 7.04,
+    "playing": "ls_forehead_kiss_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_01",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_01",
+     "companionClip": "ls_forehead_kiss_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.343,
+     "headDistance": 0.331
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target": "b__Pelvis__",
+      "region": "upper",
+      "distance": 0.007
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target": "b__Neck__",
+      "region": "upper",
+      "distance": 0.022
+     }
+    ],
+    "scene": "living"
+   },
+   "late": {
+    "t": 7.04,
+    "playing": "ls_forehead_kiss_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_01",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_01",
+     "companionClip": "ls_forehead_kiss_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.343,
+     "headDistance": 0.335
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target": "b__Pelvis__",
+      "region": "upper",
+      "distance": 0.005
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target": "b__Neck__",
+      "region": "upper",
+      "distance": 0.021
+     }
+    ],
+    "scene": "living"
+   },
+   "end": {
+    "t": 7.04,
+    "playing": "ls_forehead_kiss_01",
+    "director": "ls_forehead_kiss_01",
+    "comp": "ls_forehead_kiss_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_01",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_01",
+     "companionClip": "ls_forehead_kiss_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.349,
+     "headDistance": 0.345
+    }
+   },
+   "after": {
+    "playing": "stand",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_forehead_kiss_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "stand",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_forehead_kiss_01_01_start.png",
+    "pair_forehead_kiss_01_02_contact.png",
+    "pair_forehead_kiss_01_03_late.png",
+    "pair_forehead_kiss_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    608669,
+    571190,
+    571136,
+    569413
+   ]
+  },
+  "pair_forehead_kiss_02": {
+   "name": "Stirnkuss 2 · umarmt, hört zu",
+   "family": "Stirnkuss",
+   "kind": "couple",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 5.73,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_forehead_kiss_03",
+    "director": "ls_forehead_kiss_03",
+    "comp": "ls_forehead_kiss_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_02",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_03",
+     "companionClip": "ls_forehead_kiss_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.414,
+     "headDistance": 0.408
+    }
+   },
+   "contact": {
+    "t": 7.04,
+    "playing": "ls_forehead_kiss_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_02",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_03",
+     "companionClip": "ls_forehead_kiss_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.343,
+     "headDistance": 0.329
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target": "b__Pelvis__",
+      "region": "upper",
+      "distance": 0.006
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target": "b__Neck__",
+      "region": "upper",
+      "distance": 0.022
+     }
+    ],
+    "scene": "living"
+   },
+   "late": {
+    "t": 7.04,
+    "playing": "ls_forehead_kiss_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_02",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_03",
+     "companionClip": "ls_forehead_kiss_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.345,
+     "headDistance": 0.335
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target": "b__Pelvis__",
+      "region": "upper",
+      "distance": 0.008
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target": "b__Neck__",
+      "region": "upper",
+      "distance": 0.021
+     }
+    ],
+    "scene": "living"
+   },
+   "end": {
+    "t": 7.04,
+    "playing": "ls_forehead_kiss_03",
+    "director": "ls_forehead_kiss_03",
+    "comp": "ls_forehead_kiss_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_02",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_03",
+     "companionClip": "ls_forehead_kiss_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.349,
+     "headDistance": 0.345
+    }
+   },
+   "after": {
+    "playing": "relaxed",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_forehead_kiss_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "relaxed",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_forehead_kiss_02_01_start.png",
+    "pair_forehead_kiss_02_02_contact.png",
+    "pair_forehead_kiss_02_03_late.png",
+    "pair_forehead_kiss_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    605572,
+    569584,
+    569574,
+    569748
+   ]
+  },
+  "pair_forehead_kiss_03": {
+   "name": "Stirnkuss 3 · Kuss",
+   "family": "Stirnkuss",
+   "kind": "couple",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 20.03,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_forehead_kiss_05",
+    "director": "ls_forehead_kiss_05",
+    "comp": "ls_forehead_kiss_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_03",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_05",
+     "companionClip": "ls_forehead_kiss_06"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.408,
+     "headDistance": 0.391
+    }
+   },
+   "contact": {
+    "t": 21.35,
+    "playing": "ls_forehead_kiss_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_03",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_05",
+     "companionClip": "ls_forehead_kiss_06"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.35,
+     "headDistance": 0.311
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target": "b__Pelvis__",
+      "region": "torso",
+      "distance": 0.004
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target": "b__Neck__",
+      "region": "upper",
+      "distance": 0.008
+     }
+    ],
+    "scene": "living"
+   },
+   "late": {
+    "t": 21.35,
+    "playing": "ls_forehead_kiss_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_03",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_05",
+     "companionClip": "ls_forehead_kiss_06"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.348,
+     "headDistance": 0.31
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target": "b__Pelvis__",
+      "region": "torso",
+      "distance": 0.002
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target": "b__Neck__",
+      "region": "upper",
+      "distance": 0.007
+     }
+    ],
+    "scene": "living"
+   },
+   "end": {
+    "t": 21.35,
+    "playing": "ls_forehead_kiss_05",
+    "director": "ls_forehead_kiss_05",
+    "comp": "ls_forehead_kiss_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_03",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_05",
+     "companionClip": "ls_forehead_kiss_06"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.322,
+     "headDistance": 0.284
+    }
+   },
+   "after": {
+    "playing": "weight_shift",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_forehead_kiss_03",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "weight_shift",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_forehead_kiss_03_01_start.png",
+    "pair_forehead_kiss_03_02_contact.png",
+    "pair_forehead_kiss_03_03_late.png",
+    "pair_forehead_kiss_03_04_end.png"
+   ],
+   "screenshot_bytes": [
+    606788,
+    572364,
+    573417,
+    572292
+   ]
+  },
+  "pair_forehead_kiss_04": {
+   "name": "Stirnkuss 4 · Stirnkuss",
+   "family": "Stirnkuss",
+   "kind": "couple",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 9.53,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_forehead_kiss_07",
+    "director": "ls_forehead_kiss_07",
+    "comp": "ls_forehead_kiss_08",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_04",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_07",
+     "companionClip": "ls_forehead_kiss_08"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.376,
+     "headDistance": 0.358
+    }
+   },
+   "contact": {
+    "t": 10.84,
+    "playing": "ls_forehead_kiss_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_04",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_07",
+     "companionClip": "ls_forehead_kiss_08"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.282,
+     "headDistance": 0.257
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target": "b__Pelvis__",
+      "region": "torso",
+      "distance": 0.019
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target": "b__Spine2__",
+      "region": "upper",
+      "distance": 0.031
+     }
+    ],
+    "scene": "living"
+   },
+   "late": {
+    "t": 10.84,
+    "playing": "ls_forehead_kiss_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_04",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_07",
+     "companionClip": "ls_forehead_kiss_08"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.283,
+     "headDistance": 0.252
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target": "b__Pelvis__",
+      "region": "torso",
+      "distance": 0.017
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target": "b__Spine2__",
+      "region": "upper",
+      "distance": 0.03
+     }
+    ],
+    "scene": "living"
+   },
+   "end": {
+    "t": 10.84,
+    "playing": "ls_forehead_kiss_07",
+    "director": "ls_forehead_kiss_07",
+    "comp": "ls_forehead_kiss_08",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_forehead_kiss_04",
+     "placement": "standing_pair",
+     "primaryClip": "ls_forehead_kiss_07",
+     "companionClip": "ls_forehead_kiss_08"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.341,
+     "headDistance": 0.328
+    }
+   },
+   "after": {
+    "playing": "stand",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_forehead_kiss_04",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "stand",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_forehead_kiss_04_01_start.png",
+    "pair_forehead_kiss_04_02_contact.png",
+    "pair_forehead_kiss_04_03_late.png",
+    "pair_forehead_kiss_04_04_end.png"
+   ],
+   "screenshot_bytes": [
+    643189,
+    604941,
+    605244,
+    606745
+   ]
+  },
+  "pair_greeting_01": {
+   "name": "Begrüßung 1",
+   "family": "Begrüßungen",
+   "kind": "couple",
+   "placement": "face_pair",
+   "scene": "studio",
+   "duration": 8.7,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2_begruessung_01",
+    "director": "a2_begruessung_01",
+    "comp": "a2_begruessung_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_greeting_01",
+     "placement": "face_pair",
+     "primaryClip": "a2_begruessung_01",
+     "companionClip": "a2_begruessung_02"
+    },
+    "duo": {
+     "placement": "face_pair",
+     "separation": 0.919,
+     "headDistance": 0.915
+    }
+   },
+   "contact": {
+    "t": 10.01,
+    "playing": "a2_begruessung_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_greeting_01",
+     "placement": "face_pair",
+     "primaryClip": "a2_begruessung_01",
+     "companionClip": "a2_begruessung_02"
+    },
+    "duo": {
+     "placement": "face_pair",
+     "separation": 0.904,
+     "headDistance": 0.87
+    },
+    "pairContacts": [],
+    "scene": "studio"
+   },
+   "late": {
+    "t": 10.01,
+    "playing": "a2_begruessung_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_greeting_01",
+     "placement": "face_pair",
+     "primaryClip": "a2_begruessung_01",
+     "companionClip": "a2_begruessung_02"
+    },
+    "duo": {
+     "placement": "face_pair",
+     "separation": 0.905,
+     "headDistance": 0.946
+    },
+    "pairContacts": [],
+    "scene": "studio"
+   },
+   "end": {
+    "t": 10.01,
+    "playing": "a2_begruessung_01",
+    "director": "a2_begruessung_01",
+    "comp": "a2_begruessung_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_greeting_01",
+     "placement": "face_pair",
+     "primaryClip": "a2_begruessung_01",
+     "companionClip": "a2_begruessung_02"
+    },
+    "duo": {
+     "placement": "face_pair",
+     "separation": 0.903,
+     "headDistance": 0.867
+    }
+   },
+   "after": {
+    "playing": "think",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_greeting_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "face_pair",
+     "primaryClip": "think",
+     "companionClip": "stand"
+    },
+    "scene": "studio"
+   },
+   "screens": [
+    "pair_greeting_01_01_start.png",
+    "pair_greeting_01_02_contact.png",
+    "pair_greeting_01_03_late.png",
+    "pair_greeting_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    431015,
+    396066,
+    391399,
+    394528
+   ]
+  },
+  "pair_greeting_02": {
+   "name": "Begrüßung 2",
+   "family": "Begrüßungen",
+   "kind": "couple",
+   "placement": "face_pair",
+   "scene": "studio",
+   "duration": 6.7,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2_begruessung_03",
+    "director": "a2_begruessung_03",
+    "comp": "a2_begruessung_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_greeting_02",
+     "placement": "face_pair",
+     "primaryClip": "a2_begruessung_03",
+     "companionClip": "a2_begruessung_04"
+    },
+    "duo": {
+     "placement": "face_pair",
+     "separation": 0.909,
+     "headDistance": 0.929
+    }
+   },
+   "contact": {
+    "t": 8.01,
+    "playing": "a2_begruessung_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_greeting_02",
+     "placement": "face_pair",
+     "primaryClip": "a2_begruessung_03",
+     "companionClip": "a2_begruessung_04"
+    },
+    "duo": {
+     "placement": "face_pair",
+     "separation": 0.901,
+     "headDistance": 0.919
+    },
+    "pairContacts": [],
+    "scene": "studio"
+   },
+   "late": {
+    "t": 8.01,
+    "playing": "a2_begruessung_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_greeting_02",
+     "placement": "face_pair",
+     "primaryClip": "a2_begruessung_03",
+     "companionClip": "a2_begruessung_04"
+    },
+    "duo": {
+     "placement": "face_pair",
+     "separation": 0.9,
+     "headDistance": 0.944
+    },
+    "pairContacts": [],
+    "scene": "studio"
+   },
+   "end": {
+    "t": 8.01,
+    "playing": "a2_begruessung_03",
+    "director": "a2_begruessung_03",
+    "comp": "a2_begruessung_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_greeting_02",
+     "placement": "face_pair",
+     "primaryClip": "a2_begruessung_03",
+     "companionClip": "a2_begruessung_04"
+    },
+    "duo": {
+     "placement": "face_pair",
+     "separation": 0.901,
+     "headDistance": 0.915
+    }
+   },
+   "after": {
+    "playing": "weight_shift",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_greeting_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "face_pair",
+     "primaryClip": "weight_shift",
+     "companionClip": "stand"
+    },
+    "scene": "studio"
+   },
+   "screens": [
+    "pair_greeting_02_01_start.png",
+    "pair_greeting_02_02_contact.png",
+    "pair_greeting_02_03_late.png",
+    "pair_greeting_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    455223,
+    420087,
+    420026,
+    414221
+   ]
+  },
+  "pair_greeting_03": {
+   "name": "Begrüßung 3",
+   "family": "Begrüßungen",
+   "kind": "couple",
+   "placement": "face_pair",
+   "scene": "studio",
+   "duration": 5.03,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2_begruessung_05",
+    "director": "a2_begruessung_05",
+    "comp": "a2_begruessung_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_greeting_03",
+     "placement": "face_pair",
+     "primaryClip": "a2_begruessung_05",
+     "companionClip": "a2_begruessung_06"
+    },
+    "duo": {
+     "placement": "face_pair",
+     "separation": 0.912,
+     "headDistance": 0.931
+    }
+   },
+   "contact": {
+    "t": 6.35,
+    "playing": "a2_begruessung_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_greeting_03",
+     "placement": "face_pair",
+     "primaryClip": "a2_begruessung_05",
+     "companionClip": "a2_begruessung_06"
+    },
+    "duo": {
+     "placement": "face_pair",
+     "separation": 0.908,
+     "headDistance": 0.93
+    },
+    "pairContacts": [],
+    "scene": "studio"
+   },
+   "late": {
+    "t": 6.35,
+    "playing": "a2_begruessung_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_greeting_03",
+     "placement": "face_pair",
+     "primaryClip": "a2_begruessung_05",
+     "companionClip": "a2_begruessung_06"
+    },
+    "duo": {
+     "placement": "face_pair",
+     "separation": 0.906,
+     "headDistance": 0.932
+    },
+    "pairContacts": [],
+    "scene": "studio"
+   },
+   "end": {
+    "t": 6.35,
+    "playing": "a2_begruessung_05",
+    "director": "a2_begruessung_05",
+    "comp": "a2_begruessung_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_greeting_03",
+     "placement": "face_pair",
+     "primaryClip": "a2_begruessung_05",
+     "companionClip": "a2_begruessung_06"
+    },
+    "duo": {
+     "placement": "face_pair",
+     "separation": 0.904,
+     "headDistance": 0.924
+    }
+   },
+   "after": {
+    "playing": "stand",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_greeting_03",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "face_pair",
+     "primaryClip": "stand",
+     "companionClip": "stand"
+    },
+    "scene": "studio"
+   },
+   "screens": [
+    "pair_greeting_03_01_start.png",
+    "pair_greeting_03_02_contact.png",
+    "pair_greeting_03_03_late.png",
+    "pair_greeting_03_04_end.png"
+   ],
+   "screenshot_bytes": [
+    462808,
+    429555,
+    424473,
+    426443
+   ]
+  },
+  "pair_look_up_01": {
+   "name": "Aufblicken · Gespräch",
+   "family": "Aufblicken",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "studio",
+   "duration": 6.53,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_look_up_01",
+    "director": "ls_look_up_01",
+    "comp": "ls_look_up_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_look_up_01",
+     "placement": "standing_pair",
+     "primaryClip": "ls_look_up_01",
+     "companionClip": "ls_look_up_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.918,
+     "headDistance": 1.009
+    }
+   },
+   "contact": {
+    "t": 7.84,
+    "playing": "ls_look_up_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_look_up_01",
+     "placement": "standing_pair",
+     "primaryClip": "ls_look_up_01",
+     "companionClip": "ls_look_up_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.9,
+     "headDistance": 1.014
+    },
+    "pairContacts": [],
+    "scene": "studio"
+   },
+   "late": {
+    "t": 7.84,
+    "playing": "ls_look_up_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_look_up_01",
+     "placement": "standing_pair",
+     "primaryClip": "ls_look_up_01",
+     "companionClip": "ls_look_up_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.9,
+     "headDistance": 1.013
+    },
+    "pairContacts": [],
+    "scene": "studio"
+   },
+   "end": {
+    "t": 7.84,
+    "playing": "ls_look_up_01",
+    "director": "ls_look_up_01",
+    "comp": "ls_look_up_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_look_up_01",
+     "placement": "standing_pair",
+     "primaryClip": "ls_look_up_01",
+     "companionClip": "ls_look_up_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.9,
+     "headDistance": 0.997
+    }
+   },
+   "after": {
+    "playing": "stand",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_look_up_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "stand",
+     "companionClip": "stand"
+    },
+    "scene": "studio"
+   },
+   "screens": [
+    "pair_look_up_01_01_start.png",
+    "pair_look_up_01_02_contact.png",
+    "pair_look_up_01_03_late.png",
+    "pair_look_up_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    430656,
+    387125,
+    389395,
+    391907
+   ]
+  },
+  "pair_sit_chair_01": {
+   "name": "Stuhlsitz-Gespräch 1 · traurig",
+   "family": "Stuhlsitz-Gespräche",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 8.0,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_sit_chair_01",
+    "director": "ls_sit_chair_01",
+    "comp": "ls_sit_chair_10",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_01",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_01",
+     "companionClip": "ls_sit_chair_10"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.895,
+     "headDistance": 0.899
+    }
+   },
+   "contact": {
+    "t": 9.31,
+    "playing": "ls_sit_chair_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_01",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_01",
+     "companionClip": "ls_sit_chair_10"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.874,
+     "headDistance": 0.865
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 9.31,
+    "playing": "ls_sit_chair_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_01",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_01",
+     "companionClip": "ls_sit_chair_10"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.874,
+     "headDistance": 0.878
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 9.31,
+    "playing": "ls_sit_chair_01",
+    "director": "ls_sit_chair_01",
+    "comp": "ls_sit_chair_10",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_01",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_01",
+     "companionClip": "ls_sit_chair_10"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.874,
+     "headDistance": 0.883
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sit_chair_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sit_chair_01_01_start.png",
+    "pair_sit_chair_01_02_contact.png",
+    "pair_sit_chair_01_03_late.png",
+    "pair_sit_chair_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    477452,
+    433071,
+    433808,
+    432726
+   ]
+  },
+  "pair_sit_chair_02": {
+   "name": "Stuhlsitz-Gespräch 2 · selbstsicher",
+   "family": "Stuhlsitz-Gespräche",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 8.53,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_sit_chair_03",
+    "director": "ls_sit_chair_03",
+    "comp": "ls_sit_chair_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_02",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_03",
+     "companionClip": "ls_sit_chair_05"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.926,
+     "headDistance": 0.803
+    }
+   },
+   "contact": {
+    "t": 9.84,
+    "playing": "ls_sit_chair_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_02",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_03",
+     "companionClip": "ls_sit_chair_05"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.909,
+     "headDistance": 0.798
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 9.84,
+    "playing": "ls_sit_chair_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_02",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_03",
+     "companionClip": "ls_sit_chair_05"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.909,
+     "headDistance": 0.786
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 9.84,
+    "playing": "ls_sit_chair_03",
+    "director": "ls_sit_chair_03",
+    "comp": "ls_sit_chair_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_02",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_03",
+     "companionClip": "ls_sit_chair_05"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.909,
+     "headDistance": 0.788
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sit_chair_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sit_chair_02_01_start.png",
+    "pair_sit_chair_02_02_contact.png",
+    "pair_sit_chair_02_03_late.png",
+    "pair_sit_chair_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    424971,
+    374827,
+    373299,
+    373717
+   ]
+  },
+  "pair_sit_chair_03": {
+   "name": "Stuhlsitz-Gespräch 3 · normal 1",
+   "family": "Stuhlsitz-Gespräche",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 8.0,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_sit_chair_04",
+    "director": "ls_sit_chair_04",
+    "comp": "ls_sit_chair_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_03",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_04",
+     "companionClip": "ls_sit_chair_07"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.017,
+     "headDistance": 0.916
+    }
+   },
+   "contact": {
+    "t": 9.31,
+    "playing": "ls_sit_chair_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_03",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_04",
+     "companionClip": "ls_sit_chair_07"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.008,
+     "headDistance": 0.928
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 9.31,
+    "playing": "ls_sit_chair_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_03",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_04",
+     "companionClip": "ls_sit_chair_07"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.008,
+     "headDistance": 0.914
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 9.31,
+    "playing": "ls_sit_chair_04",
+    "director": "ls_sit_chair_04",
+    "comp": "ls_sit_chair_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_03",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_04",
+     "companionClip": "ls_sit_chair_07"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.008,
+     "headDistance": 0.9
+    }
+   },
+   "after": {
+    "playing": "arms_behind_head",
+    "director": "arms_behind_head",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sit_chair_03",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "arms_behind_head",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sit_chair_03_01_start.png",
+    "pair_sit_chair_03_02_contact.png",
+    "pair_sit_chair_03_03_late.png",
+    "pair_sit_chair_03_04_end.png"
+   ],
+   "screenshot_bytes": [
+    447359,
+    404907,
+    401342,
+    403274
+   ]
+  },
+  "pair_sit_chair_04": {
+   "name": "Stuhlsitz-Gespräch 4 · normal 2",
+   "family": "Stuhlsitz-Gespräche",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 6.97,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_sit_chair_06",
+    "director": "ls_sit_chair_06",
+    "comp": "ls_sit_chair_09",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_04",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_06",
+     "companionClip": "ls_sit_chair_09"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.898,
+     "headDistance": 0.881
+    }
+   },
+   "contact": {
+    "t": 8.28,
+    "playing": "ls_sit_chair_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_04",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_06",
+     "companionClip": "ls_sit_chair_09"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.874,
+     "headDistance": 0.824
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 8.28,
+    "playing": "ls_sit_chair_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_04",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_06",
+     "companionClip": "ls_sit_chair_09"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.874,
+     "headDistance": 0.845
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 8.28,
+    "playing": "ls_sit_chair_06",
+    "director": "ls_sit_chair_06",
+    "comp": "ls_sit_chair_09",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_04",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_06",
+     "companionClip": "ls_sit_chair_09"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.874,
+     "headDistance": 0.861
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sit_chair_04",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sit_chair_04_01_start.png",
+    "pair_sit_chair_04_02_contact.png",
+    "pair_sit_chair_04_03_late.png",
+    "pair_sit_chair_04_04_end.png"
+   ],
+   "screenshot_bytes": [
+    446734,
+    402917,
+    527470,
+    538795
+   ]
+  },
+  "pair_sit_chair_05": {
+   "name": "Stuhlsitz-Gespräch 5 · normal 3",
+   "family": "Stuhlsitz-Gespräche",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 7.97,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_sit_chair_08",
+    "director": "ls_sit_chair_08",
+    "comp": "ls_sit_chair_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_05",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_08",
+     "companionClip": "ls_sit_chair_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.869,
+     "headDistance": 0.659
+    }
+   },
+   "contact": {
+    "t": 9.28,
+    "playing": "ls_sit_chair_08",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_05",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_08",
+     "companionClip": "ls_sit_chair_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.847,
+     "headDistance": 0.638
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 9.28,
+    "playing": "ls_sit_chair_08",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_05",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_08",
+     "companionClip": "ls_sit_chair_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.847,
+     "headDistance": 0.629
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 9.28,
+    "playing": "ls_sit_chair_08",
+    "director": "ls_sit_chair_08",
+    "comp": "ls_sit_chair_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_chair_05",
+     "placement": "sofa_pair",
+     "primaryClip": "ls_sit_chair_08",
+     "companionClip": "ls_sit_chair_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.847,
+     "headDistance": 0.631
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sit_chair_05",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sit_chair_05_01_start.png",
+    "pair_sit_chair_05_02_contact.png",
+    "pair_sit_chair_05_03_late.png",
+    "pair_sit_chair_05_04_end.png"
+   ],
+   "screenshot_bytes": [
+    584529,
+    547567,
+    546815,
+    548039
+   ]
+  },
+  "pair_sit_floor_01": {
+   "name": "Bodensitz-Gespräch 1 · traurig",
+   "family": "Bodensitz-Gespräche",
+   "kind": "dialog",
+   "placement": "floor_pair",
+   "scene": "sofa",
+   "duration": 8.57,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_sit_floor_01",
+    "director": "ls_sit_floor_01",
+    "comp": "ls_sit_floor_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_01",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_01",
+     "companionClip": "ls_sit_floor_02"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 0.879,
+     "headDistance": 0.859
+    }
+   },
+   "contact": {
+    "t": 9.88,
+    "playing": "ls_sit_floor_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_01",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_01",
+     "companionClip": "ls_sit_floor_02"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 0.866,
+     "headDistance": 0.843
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 9.88,
+    "playing": "ls_sit_floor_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_01",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_01",
+     "companionClip": "ls_sit_floor_02"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 0.866,
+     "headDistance": 0.846
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 9.88,
+    "playing": "ls_sit_floor_01",
+    "director": "ls_sit_floor_01",
+    "comp": "ls_sit_floor_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_01",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_01",
+     "companionClip": "ls_sit_floor_02"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 0.866,
+     "headDistance": 0.846
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sit_floor_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "floor_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sit_floor_01_01_start.png",
+    "pair_sit_floor_01_02_contact.png",
+    "pair_sit_floor_01_03_late.png",
+    "pair_sit_floor_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    562989,
+    526754,
+    524798,
+    525812
+   ]
+  },
+  "pair_sit_floor_02": {
+   "name": "Bodensitz-Gespräch 2 · normal",
+   "family": "Bodensitz-Gespräche",
+   "kind": "dialog",
+   "placement": "floor_pair",
+   "scene": "sofa",
+   "duration": 8.33,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_sit_floor_03",
+    "director": "ls_sit_floor_03",
+    "comp": "ls_sit_floor_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_02",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_03",
+     "companionClip": "ls_sit_floor_04"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 1.133,
+     "headDistance": 1.126
+    }
+   },
+   "contact": {
+    "t": 9.64,
+    "playing": "ls_sit_floor_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_02",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_03",
+     "companionClip": "ls_sit_floor_04"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 1.12,
+     "headDistance": 1.102
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 9.64,
+    "playing": "ls_sit_floor_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_02",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_03",
+     "companionClip": "ls_sit_floor_04"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 1.12,
+     "headDistance": 1.096
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 9.64,
+    "playing": "ls_sit_floor_03",
+    "director": "ls_sit_floor_03",
+    "comp": "ls_sit_floor_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_02",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_03",
+     "companionClip": "ls_sit_floor_04"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 1.12,
+     "headDistance": 1.116
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sit_floor_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "floor_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sit_floor_02_01_start.png",
+    "pair_sit_floor_02_02_contact.png",
+    "pair_sit_floor_02_03_late.png",
+    "pair_sit_floor_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    552378,
+    518400,
+    518995,
+    519180
+   ]
+  },
+  "pair_sit_floor_03": {
+   "name": "Bodensitz-Gespräch 3 · Schneidersitz",
+   "family": "Bodensitz-Gespräche",
+   "kind": "dialog",
+   "placement": "floor_pair",
+   "scene": "sofa",
+   "duration": 6.37,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_sit_floor_05",
+    "director": "ls_sit_floor_05",
+    "comp": "ls_sit_floor_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_03",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_05",
+     "companionClip": "ls_sit_floor_06"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 1.279,
+     "headDistance": 1.124
+    }
+   },
+   "contact": {
+    "t": 7.68,
+    "playing": "ls_sit_floor_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_03",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_05",
+     "companionClip": "ls_sit_floor_06"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 1.28,
+     "headDistance": 1.153
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 7.68,
+    "playing": "ls_sit_floor_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_03",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_05",
+     "companionClip": "ls_sit_floor_06"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 1.28,
+     "headDistance": 1.145
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 7.68,
+    "playing": "ls_sit_floor_05",
+    "director": "ls_sit_floor_05",
+    "comp": "ls_sit_floor_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_03",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_05",
+     "companionClip": "ls_sit_floor_06"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 1.28,
+     "headDistance": 1.118
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sit_floor_03",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "floor_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sit_floor_03_01_start.png",
+    "pair_sit_floor_03_02_contact.png",
+    "pair_sit_floor_03_03_late.png",
+    "pair_sit_floor_03_04_end.png"
+   ],
+   "screenshot_bytes": [
+    563757,
+    530368,
+    526197,
+    525600
+   ]
+  },
+  "pair_sit_floor_04": {
+   "name": "Bodensitz-Gespräch 4 · kniend",
+   "family": "Bodensitz-Gespräche",
+   "kind": "dialog",
+   "placement": "floor_pair",
+   "scene": "sofa",
+   "duration": 6.67,
+   "primary": "matthias_schweighoefer",
+   "companion": "ian_francis",
+   "start": {
+    "playing": "ls_sit_floor_07",
+    "director": "ls_sit_floor_07",
+    "comp": "ls_sit_floor_08",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_04",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_07",
+     "companionClip": "ls_sit_floor_08"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 0.927,
+     "headDistance": 0.951
+    }
+   },
+   "contact": {
+    "t": 7.98,
+    "playing": "ls_sit_floor_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_04",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_07",
+     "companionClip": "ls_sit_floor_08"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 0.895,
+     "headDistance": 0.936
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 7.98,
+    "playing": "ls_sit_floor_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_04",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_07",
+     "companionClip": "ls_sit_floor_08"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 0.895,
+     "headDistance": 0.949
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 7.98,
+    "playing": "ls_sit_floor_07",
+    "director": "ls_sit_floor_07",
+    "comp": "ls_sit_floor_08",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sit_floor_04",
+     "placement": "floor_pair",
+     "primaryClip": "ls_sit_floor_07",
+     "companionClip": "ls_sit_floor_08"
+    },
+    "duo": {
+     "placement": "floor_pair",
+     "separation": 0.895,
+     "headDistance": 0.906
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sit_floor_04",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "floor_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sit_floor_04_01_start.png",
+    "pair_sit_floor_04_02_contact.png",
+    "pair_sit_floor_04_03_late.png",
+    "pair_sit_floor_04_04_end.png"
+   ],
+   "screenshot_bytes": [
+    565234,
+    529993,
+    527558,
+    529429
+   ]
+  },
+  "pair_sitzdialog_01": {
+   "name": "Sitzdialog 1",
+   "family": "Sitzdialoge",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 20.7,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "a2sit_sitzdialog_01",
+    "director": "a2sit_sitzdialog_01",
+    "comp": "a2sit_sitzdialog_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sitzdialog_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzdialog_01",
+     "companionClip": "a2sit_sitzdialog_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.866,
+     "headDistance": 0.789
+    }
+   },
+   "contact": {
+    "t": 22.03,
+    "playing": "a2sit_sitzdialog_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sitzdialog_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzdialog_01",
+     "companionClip": "a2sit_sitzdialog_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.865,
+     "headDistance": 0.916
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 22.03,
+    "playing": "a2sit_sitzdialog_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sitzdialog_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzdialog_01",
+     "companionClip": "a2sit_sitzdialog_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.865,
+     "headDistance": 0.911
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 22.03,
+    "playing": "a2sit_sitzdialog_01",
+    "director": "a2sit_sitzdialog_01",
+    "comp": "a2sit_sitzdialog_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sitzdialog_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzdialog_01",
+     "companionClip": "a2sit_sitzdialog_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.862,
+     "headDistance": 0.815
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sitzdialog_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sitzdialog_01_01_start.png",
+    "pair_sitzdialog_01_02_contact.png",
+    "pair_sitzdialog_01_03_late.png",
+    "pair_sitzdialog_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    416675,
+    411011,
+    538695,
+    542203
+   ]
+  },
+  "pair_sitzdialog_02": {
+   "name": "Sitzdialog 2",
+   "family": "Sitzdialoge",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 23.37,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "a2sit_sitzdialog_03",
+    "director": "a2sit_sitzdialog_03",
+    "comp": "a2sit_sitzdialog_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sitzdialog_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzdialog_03",
+     "companionClip": "a2sit_sitzdialog_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.992,
+     "headDistance": 0.952
+    }
+   },
+   "contact": {
+    "t": 24.68,
+    "playing": "a2sit_sitzdialog_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sitzdialog_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzdialog_03",
+     "companionClip": "a2sit_sitzdialog_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.985,
+     "headDistance": 1.036
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 24.68,
+    "playing": "a2sit_sitzdialog_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sitzdialog_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzdialog_03",
+     "companionClip": "a2sit_sitzdialog_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.984,
+     "headDistance": 0.848
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 24.68,
+    "playing": "a2sit_sitzdialog_03",
+    "director": "a2sit_sitzdialog_03",
+    "comp": "a2sit_sitzdialog_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sitzdialog_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzdialog_03",
+     "companionClip": "a2sit_sitzdialog_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.984,
+     "headDistance": 0.892
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sitzdialog_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sitzdialog_02_01_start.png",
+    "pair_sitzdialog_02_02_contact.png",
+    "pair_sitzdialog_02_03_late.png",
+    "pair_sitzdialog_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    582892,
+    547780,
+    588395,
+    592526
+   ]
+  },
+  "pair_sofa_01": {
+   "name": "Sitzgespräch 1",
+   "family": "Sitzgespräche",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 6.8,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "a2sit_sitzgespraech_01",
+    "director": "a2sit_sitzgespraech_01",
+    "comp": "a2sit_sitzgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzgespraech_01",
+     "companionClip": "a2sit_sitzgespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.867,
+     "headDistance": 0.853
+    }
+   },
+   "contact": {
+    "t": 8.13,
+    "playing": "a2sit_sitzgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzgespraech_01",
+     "companionClip": "a2sit_sitzgespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.061,
+     "headDistance": 1.046
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 8.13,
+    "playing": "a2sit_sitzgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzgespraech_01",
+     "companionClip": "a2sit_sitzgespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 1.061,
+     "headDistance": 1.036
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 8.13,
+    "playing": "a2sit_sitzgespraech_01",
+    "director": "a2sit_sitzgespraech_01",
+    "comp": "a2sit_sitzgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzgespraech_01",
+     "companionClip": "a2sit_sitzgespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.925,
+     "headDistance": 0.906
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sofa_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sofa_01_01_start.png",
+    "pair_sofa_01_02_contact.png",
+    "pair_sofa_01_03_late.png",
+    "pair_sofa_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    552628,
+    541812,
+    544931,
+    550474
+   ]
+  },
+  "pair_sofa_02": {
+   "name": "Sitzgespräch 2",
+   "family": "Sitzgespräche",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 6.77,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "a2sit_sitzgespraech_03",
+    "director": "a2sit_sitzgespraech_03",
+    "comp": "a2sit_sitzgespraech_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzgespraech_03",
+     "companionClip": "a2sit_sitzgespraech_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.866,
+     "headDistance": 0.884
+    }
+   },
+   "contact": {
+    "t": 8.11,
+    "playing": "a2sit_sitzgespraech_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzgespraech_03",
+     "companionClip": "a2sit_sitzgespraech_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.86,
+     "headDistance": 0.878
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 8.11,
+    "playing": "a2sit_sitzgespraech_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzgespraech_03",
+     "companionClip": "a2sit_sitzgespraech_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.86,
+     "headDistance": 0.883
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 8.11,
+    "playing": "a2sit_sitzgespraech_03",
+    "director": "a2sit_sitzgespraech_03",
+    "comp": "a2sit_sitzgespraech_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sitzgespraech_03",
+     "companionClip": "a2sit_sitzgespraech_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.86,
+     "headDistance": 0.883
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sofa_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sofa_02_01_start.png",
+    "pair_sofa_02_02_contact.png",
+    "pair_sofa_02_03_late.png",
+    "pair_sofa_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    538891,
+    535497,
+    535029,
+    536359
+   ]
+  },
+  "pair_sofa_talk_01": {
+   "name": "Sofagespräch 1",
+   "family": "Sofagespräche",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 8.53,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "a2sit_sofagespraech_01",
+    "director": "a2sit_sofagespraech_01",
+    "comp": "a2sit_sofagespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_talk_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofagespraech_01",
+     "companionClip": "a2sit_sofagespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.875,
+     "headDistance": 0.875
+    }
+   },
+   "contact": {
+    "t": 9.86,
+    "playing": "a2sit_sofagespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_talk_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofagespraech_01",
+     "companionClip": "a2sit_sofagespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.864,
+     "headDistance": 0.881
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 9.86,
+    "playing": "a2sit_sofagespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_talk_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofagespraech_01",
+     "companionClip": "a2sit_sofagespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.865,
+     "headDistance": 0.873
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 9.86,
+    "playing": "a2sit_sofagespraech_01",
+    "director": "a2sit_sofagespraech_01",
+    "comp": "a2sit_sofagespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_talk_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofagespraech_01",
+     "companionClip": "a2sit_sofagespraech_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.866,
+     "headDistance": 0.863
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sofa_talk_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sofa_talk_01_01_start.png",
+    "pair_sofa_talk_01_02_contact.png",
+    "pair_sofa_talk_01_03_late.png",
+    "pair_sofa_talk_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    443629,
+    395603,
+    403257,
+    406426
+   ]
+  },
+  "pair_sofa_talk_02": {
+   "name": "Sofagespräch 2",
+   "family": "Sofagespräche",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 8.53,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "a2sit_sofagespraech_03",
+    "director": "a2sit_sofagespraech_03",
+    "comp": "a2sit_sofagespraech_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_talk_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofagespraech_03",
+     "companionClip": "a2sit_sofagespraech_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.877,
+     "headDistance": 0.877
+    }
+   },
+   "contact": {
+    "t": 9.84,
+    "playing": "a2sit_sofagespraech_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_talk_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofagespraech_03",
+     "companionClip": "a2sit_sofagespraech_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.864,
+     "headDistance": 0.881
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 9.84,
+    "playing": "a2sit_sofagespraech_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_talk_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofagespraech_03",
+     "companionClip": "a2sit_sofagespraech_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.865,
+     "headDistance": 0.873
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 9.84,
+    "playing": "a2sit_sofagespraech_03",
+    "director": "a2sit_sofagespraech_03",
+    "comp": "a2sit_sofagespraech_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofa_talk_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofagespraech_03",
+     "companionClip": "a2sit_sofagespraech_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.866,
+     "headDistance": 0.862
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sofa_talk_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sofa_talk_02_01_start.png",
+    "pair_sofa_talk_02_02_contact.png",
+    "pair_sofa_talk_02_03_late.png",
+    "pair_sofa_talk_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    446562,
+    404378,
+    402945,
+    406259
+   ]
+  },
+  "pair_sofaplausch_01": {
+   "name": "Sofaplausch 1",
+   "family": "Sofaplausch",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 7.43,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "a2sit_sofaplausch_01",
+    "director": "a2sit_sofaplausch_01",
+    "comp": "a2sit_sofaplausch_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofaplausch_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofaplausch_01",
+     "companionClip": "a2sit_sofaplausch_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.983,
+     "headDistance": 1.028
+    }
+   },
+   "contact": {
+    "t": 8.76,
+    "playing": "a2sit_sofaplausch_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofaplausch_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofaplausch_01",
+     "companionClip": "a2sit_sofaplausch_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.98,
+     "headDistance": 1.017
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 8.76,
+    "playing": "a2sit_sofaplausch_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofaplausch_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofaplausch_01",
+     "companionClip": "a2sit_sofaplausch_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.98,
+     "headDistance": 1.005
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 8.76,
+    "playing": "a2sit_sofaplausch_01",
+    "director": "a2sit_sofaplausch_01",
+    "comp": "a2sit_sofaplausch_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofaplausch_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofaplausch_01",
+     "companionClip": "a2sit_sofaplausch_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.98,
+     "headDistance": 0.984
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sofaplausch_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sofaplausch_01_01_start.png",
+    "pair_sofaplausch_01_02_contact.png",
+    "pair_sofaplausch_01_03_late.png",
+    "pair_sofaplausch_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    603636,
+    596603,
+    590986,
+    590346
+   ]
+  },
+  "pair_sofaplausch_02": {
+   "name": "Sofaplausch 2",
+   "family": "Sofaplausch",
+   "kind": "dialog",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 7.5,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2sit_sofaplausch_03",
+    "director": "a2sit_sofaplausch_03",
+    "comp": "a2sit_sofaplausch_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofaplausch_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofaplausch_03",
+     "companionClip": "a2sit_sofaplausch_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.987,
+     "headDistance": 0.993
+    }
+   },
+   "contact": {
+    "t": 8.81,
+    "playing": "a2sit_sofaplausch_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofaplausch_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofaplausch_03",
+     "companionClip": "a2sit_sofaplausch_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.986,
+     "headDistance": 1.005
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 8.81,
+    "playing": "a2sit_sofaplausch_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofaplausch_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofaplausch_03",
+     "companionClip": "a2sit_sofaplausch_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.992,
+     "headDistance": 0.998
+    },
+    "pairContacts": [],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 8.81,
+    "playing": "a2sit_sofaplausch_03",
+    "director": "a2sit_sofaplausch_03",
+    "comp": "a2sit_sofaplausch_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_sofaplausch_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_sofaplausch_03",
+     "companionClip": "a2sit_sofaplausch_04"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.992,
+     "headDistance": 0.986
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_sofaplausch_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_sofaplausch_02_01_start.png",
+    "pair_sofaplausch_02_02_contact.png",
+    "pair_sofaplausch_02_03_late.png",
+    "pair_sofaplausch_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    462352,
+    421105,
+    419493,
+    422023
+   ]
+  },
+  "pair_standing_01": {
+   "name": "Stehgespräch 1",
+   "family": "Stehgespräche",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 6.8,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2_stehgespraech_01",
+    "director": "a2_stehgespraech_01",
+    "comp": "a2_stehgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_standing_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_stehgespraech_01",
+     "companionClip": "a2_stehgespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.906,
+     "headDistance": 0.875
+    }
+   },
+   "contact": {
+    "t": 8.11,
+    "playing": "a2_stehgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_standing_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_stehgespraech_01",
+     "companionClip": "a2_stehgespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.872
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 8.11,
+    "playing": "a2_stehgespraech_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_standing_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_stehgespraech_01",
+     "companionClip": "a2_stehgespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.871
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 8.11,
+    "playing": "a2_stehgespraech_01",
+    "director": "a2_stehgespraech_01",
+    "comp": "a2_stehgespraech_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_standing_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_stehgespraech_01",
+     "companionClip": "a2_stehgespraech_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.871
+    }
+   },
+   "after": {
+    "playing": "stand",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_standing_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "stand",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_standing_01_01_start.png",
+    "pair_standing_01_02_contact.png",
+    "pair_standing_01_03_late.png",
+    "pair_standing_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    603808,
+    568274,
+    568246,
+    568428
+   ]
+  },
+  "pair_standing_02": {
+   "name": "Stehgespräch 2",
+   "family": "Stehgespräche",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 6.8,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2_stehgespraech_03",
+    "director": "a2_stehgespraech_03",
+    "comp": "a2_stehgespraech_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_standing_02",
+     "placement": "standing_pair",
+     "primaryClip": "a2_stehgespraech_03",
+     "companionClip": "a2_stehgespraech_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.918,
+     "headDistance": 0.915
+    }
+   },
+   "contact": {
+    "t": 8.11,
+    "playing": "a2_stehgespraech_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_standing_02",
+     "placement": "standing_pair",
+     "primaryClip": "a2_stehgespraech_03",
+     "companionClip": "a2_stehgespraech_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.9
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 8.11,
+    "playing": "a2_stehgespraech_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_standing_02",
+     "placement": "standing_pair",
+     "primaryClip": "a2_stehgespraech_03",
+     "companionClip": "a2_stehgespraech_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.905
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 8.11,
+    "playing": "a2_stehgespraech_03",
+    "director": "a2_stehgespraech_03",
+    "comp": "a2_stehgespraech_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_standing_02",
+     "placement": "standing_pair",
+     "primaryClip": "a2_stehgespraech_03",
+     "companionClip": "a2_stehgespraech_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.894
+    }
+   },
+   "after": {
+    "playing": "stand",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_standing_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "stand",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_standing_02_01_start.png",
+    "pair_standing_02_02_contact.png",
+    "pair_standing_02_03_late.png",
+    "pair_standing_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    588273,
+    546843,
+    548098,
+    546053
+   ]
+  },
+  "pair_standing_zwei_01": {
+   "name": "Stehgespräch Zwei",
+   "family": "Stehgespräche Zwei",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 6.83,
+   "primary": "johnny_schwarz",
+   "companion": "jannik_schumann",
+   "start": {
+    "playing": "a2_stehgespraech_zwei_01",
+    "director": "a2_stehgespraech_zwei_01",
+    "comp": "a2_stehgespraech_zwei_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_standing_zwei_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_stehgespraech_zwei_01",
+     "companionClip": "a2_stehgespraech_zwei_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.917,
+     "headDistance": 0.885
+    }
+   },
+   "contact": {
+    "t": 8.14,
+    "playing": "a2_stehgespraech_zwei_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_standing_zwei_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_stehgespraech_zwei_01",
+     "companionClip": "a2_stehgespraech_zwei_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.856
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 8.14,
+    "playing": "a2_stehgespraech_zwei_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_standing_zwei_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_stehgespraech_zwei_01",
+     "companionClip": "a2_stehgespraech_zwei_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.857
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 8.14,
+    "playing": "a2_stehgespraech_zwei_01",
+    "director": "a2_stehgespraech_zwei_01",
+    "comp": "a2_stehgespraech_zwei_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_standing_zwei_01",
+     "placement": "standing_pair",
+     "primaryClip": "a2_stehgespraech_zwei_01",
+     "companionClip": "a2_stehgespraech_zwei_02"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.901,
+     "headDistance": 0.869
+    }
+   },
+   "after": {
+    "playing": "weight_shift",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_standing_zwei_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "weight_shift",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_standing_zwei_01_01_start.png",
+    "pair_standing_zwei_01_02_contact.png",
+    "pair_standing_zwei_01_03_late.png",
+    "pair_standing_zwei_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    588030,
+    551543,
+    425910,
+    421106
+   ]
+  },
+  "pair_talk2_01": {
+   "name": "Stehgespräch [LS] 1",
+   "family": "Stehgespräche [LS]",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 5.03,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_talk2_02",
+    "director": "ls_talk2_02",
+    "comp": "ls_talk2_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_01",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_02",
+     "companionClip": "ls_talk2_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.917,
+     "headDistance": 0.91
+    }
+   },
+   "contact": {
+    "t": 6.35,
+    "playing": "ls_talk2_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_01",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_02",
+     "companionClip": "ls_talk2_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.899,
+     "headDistance": 0.885
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 6.35,
+    "playing": "ls_talk2_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_01",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_02",
+     "companionClip": "ls_talk2_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.899,
+     "headDistance": 0.9
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 6.35,
+    "playing": "ls_talk2_02",
+    "director": "ls_talk2_02",
+    "comp": "ls_talk2_04",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_01",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_02",
+     "companionClip": "ls_talk2_04"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.9,
+     "headDistance": 0.9
+    }
+   },
+   "after": {
+    "playing": "relaxed",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_talk2_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "relaxed",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_talk2_01_01_start.png",
+    "pair_talk2_01_02_contact.png",
+    "pair_talk2_01_03_late.png",
+    "pair_talk2_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    593373,
+    565925,
+    561505,
+    557452
+   ]
+  },
+  "pair_talk2_02": {
+   "name": "Stehgespräch [LS] 2",
+   "family": "Stehgespräche [LS]",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 5.03,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_talk2_03",
+    "director": "ls_talk2_03",
+    "comp": "ls_talk2_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_02",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_03",
+     "companionClip": "ls_talk2_06"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.917,
+     "headDistance": 0.91
+    }
+   },
+   "contact": {
+    "t": 6.34,
+    "playing": "ls_talk2_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_02",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_03",
+     "companionClip": "ls_talk2_06"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.899,
+     "headDistance": 0.884
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 6.34,
+    "playing": "ls_talk2_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_02",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_03",
+     "companionClip": "ls_talk2_06"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.899,
+     "headDistance": 0.9
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 6.34,
+    "playing": "ls_talk2_03",
+    "director": "ls_talk2_03",
+    "comp": "ls_talk2_06",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_02",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_03",
+     "companionClip": "ls_talk2_06"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.9,
+     "headDistance": 0.9
+    }
+   },
+   "after": {
+    "playing": "relaxed",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_talk2_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "relaxed",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_talk2_02_01_start.png",
+    "pair_talk2_02_02_contact.png",
+    "pair_talk2_02_03_late.png",
+    "pair_talk2_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    600382,
+    565564,
+    562073,
+    558048
+   ]
+  },
+  "pair_talk2_03": {
+   "name": "Stehgespräch [LS] 3",
+   "family": "Stehgespräche [LS]",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 5.03,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_talk2_05",
+    "director": "ls_talk2_05",
+    "comp": "ls_talk2_08",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_03",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_05",
+     "companionClip": "ls_talk2_08"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.917,
+     "headDistance": 0.91
+    }
+   },
+   "contact": {
+    "t": 6.34,
+    "playing": "ls_talk2_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_03",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_05",
+     "companionClip": "ls_talk2_08"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.899,
+     "headDistance": 0.883
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 6.34,
+    "playing": "ls_talk2_05",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_03",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_05",
+     "companionClip": "ls_talk2_08"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.899,
+     "headDistance": 0.9
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 6.34,
+    "playing": "ls_talk2_05",
+    "director": "ls_talk2_05",
+    "comp": "ls_talk2_08",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_03",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_05",
+     "companionClip": "ls_talk2_08"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.9,
+     "headDistance": 0.901
+    }
+   },
+   "after": {
+    "playing": "stand",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_talk2_03",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "stand",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_talk2_03_01_start.png",
+    "pair_talk2_03_02_contact.png",
+    "pair_talk2_03_03_late.png",
+    "pair_talk2_03_04_end.png"
+   ],
+   "screenshot_bytes": [
+    595991,
+    567807,
+    562682,
+    559798
+   ]
+  },
+  "pair_talk2_04": {
+   "name": "Stehgespräch [LS] 4",
+   "family": "Stehgespräche [LS]",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 5.03,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_talk2_07",
+    "director": "ls_talk2_07",
+    "comp": "ls_talk2_10",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_04",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_07",
+     "companionClip": "ls_talk2_10"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.917,
+     "headDistance": 0.911
+    }
+   },
+   "contact": {
+    "t": 6.35,
+    "playing": "ls_talk2_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_04",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_07",
+     "companionClip": "ls_talk2_10"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.899,
+     "headDistance": 0.883
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 6.35,
+    "playing": "ls_talk2_07",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_04",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_07",
+     "companionClip": "ls_talk2_10"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.899,
+     "headDistance": 0.9
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 6.35,
+    "playing": "ls_talk2_07",
+    "director": "ls_talk2_07",
+    "comp": "ls_talk2_10",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_04",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_07",
+     "companionClip": "ls_talk2_10"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.9,
+     "headDistance": 0.901
+    }
+   },
+   "after": {
+    "playing": "weight_shift",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_talk2_04",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "weight_shift",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_talk2_04_01_start.png",
+    "pair_talk2_04_02_contact.png",
+    "pair_talk2_04_03_late.png",
+    "pair_talk2_04_04_end.png"
+   ],
+   "screenshot_bytes": [
+    597165,
+    568891,
+    561152,
+    559608
+   ]
+  },
+  "pair_talk2_05": {
+   "name": "Stehgespräch [LS] 5",
+   "family": "Stehgespräche [LS]",
+   "kind": "dialog",
+   "placement": "standing_pair",
+   "scene": "living",
+   "duration": 5.03,
+   "primary": "mateo_busch",
+   "companion": "colten_derozen",
+   "start": {
+    "playing": "ls_talk2_09",
+    "director": "ls_talk2_09",
+    "comp": "ls_talk2_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_05",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_09",
+     "companionClip": "ls_talk2_01"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.917,
+     "headDistance": 0.91
+    }
+   },
+   "contact": {
+    "t": 6.34,
+    "playing": "ls_talk2_09",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_05",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_09",
+     "companionClip": "ls_talk2_01"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.899,
+     "headDistance": 0.885
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "late": {
+    "t": 6.34,
+    "playing": "ls_talk2_09",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_05",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_09",
+     "companionClip": "ls_talk2_01"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.899,
+     "headDistance": 0.9
+    },
+    "pairContacts": [],
+    "scene": "living"
+   },
+   "end": {
+    "t": 6.34,
+    "playing": "ls_talk2_09",
+    "director": "ls_talk2_09",
+    "comp": "ls_talk2_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_talk2_05",
+     "placement": "standing_pair",
+     "primaryClip": "ls_talk2_09",
+     "companionClip": "ls_talk2_01"
+    },
+    "duo": {
+     "placement": "standing_pair",
+     "separation": 0.9,
+     "headDistance": 0.9
+    }
+   },
+   "after": {
+    "playing": "stand",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_talk2_05",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "standing_pair",
+     "primaryClip": "stand",
+     "companionClip": "stand"
+    },
+    "scene": "living"
+   },
+   "screens": [
+    "pair_talk2_05_01_start.png",
+    "pair_talk2_05_02_contact.png",
+    "pair_talk2_05_03_late.png",
+    "pair_talk2_05_04_end.png"
+   ],
+   "screenshot_bytes": [
+    472730,
+    443823,
+    434968,
+    430060
+   ]
+  },
+  "pair_trost_01": {
+   "name": "Trost · Still",
+   "family": "Trost",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 7.03,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "a2sit_trost_01",
+    "director": "a2sit_trost_01",
+    "comp": "a2sit_trost_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_trost_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_trost_01",
+     "companionClip": "a2sit_trost_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.474,
+     "headDistance": 0.424
+    }
+   },
+   "contact": {
+    "t": 8.37,
+    "playing": "a2sit_trost_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_trost_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_trost_01",
+     "companionClip": "a2sit_trost_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.496,
+     "headDistance": 0.446
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target": "b__L_UpperArm__",
+      "region": "shoulder",
+      "distance": 0.003
+     },
+     {
+      "actor": "b",
+      "hand": "r",
+      "target": "b__Spine2__",
+      "region": "self_chest",
+      "distance": 0
+     }
+    ],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 8.37,
+    "playing": "a2sit_trost_01",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_trost_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_trost_01",
+     "companionClip": "a2sit_trost_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.496,
+     "headDistance": 0.446
+    },
+    "pairContacts": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target": "b__L_UpperArm__",
+      "region": "shoulder",
+      "distance": 0.005
+     },
+     {
+      "actor": "b",
+      "hand": "r",
+      "target": "b__Spine2__",
+      "region": "self_chest",
+      "distance": 0
+     }
+    ],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 8.37,
+    "playing": "a2sit_trost_01",
+    "director": "a2sit_trost_01",
+    "comp": "a2sit_trost_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_trost_01",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_trost_01",
+     "companionClip": "a2sit_trost_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.496,
+     "headDistance": 0.444
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_trost_01",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_trost_01_01_start.png",
+    "pair_trost_01_02_contact.png",
+    "pair_trost_01_03_late.png",
+    "pair_trost_01_04_end.png"
+   ],
+   "screenshot_bytes": [
+    602653,
+    599593,
+    602418,
+    611621
+   ]
+  },
+  "pair_trost_02": {
+   "name": "Trost · Dialog",
+   "family": "Trost",
+   "kind": "couple",
+   "placement": "sofa_pair",
+   "scene": "sofa",
+   "duration": 7.03,
+   "primary": "mark_phillips",
+   "companion": "anton_drieger",
+   "start": {
+    "playing": "a2sit_trost_03",
+    "director": "a2sit_trost_03",
+    "comp": "a2sit_trost_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_trost_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_trost_03",
+     "companionClip": "a2sit_trost_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.493,
+     "headDistance": 0.567
+    }
+   },
+   "contact": {
+    "t": 8.35,
+    "playing": "a2sit_trost_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_trost_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_trost_03",
+     "companionClip": "a2sit_trost_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.487,
+     "headDistance": 0.565
+    },
+    "pairContacts": [
+     {
+      "actor": "b",
+      "hand": "r",
+      "target": "b__L_UpperArm__",
+      "region": "shoulder",
+      "distance": 0.001
+     },
+     {
+      "actor": "a",
+      "hand": "r",
+      "target": "b__Spine2__",
+      "region": "self_chest",
+      "distance": 0
+     }
+    ],
+    "scene": "sofa"
+   },
+   "late": {
+    "t": 8.35,
+    "playing": "a2sit_trost_03",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_trost_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_trost_03",
+     "companionClip": "a2sit_trost_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.487,
+     "headDistance": 0.565
+    },
+    "pairContacts": [
+     {
+      "actor": "b",
+      "hand": "r",
+      "target": "b__L_UpperArm__",
+      "region": "shoulder",
+      "distance": 0.001
+     },
+     {
+      "actor": "a",
+      "hand": "r",
+      "target": "b__Spine2__",
+      "region": "self_chest",
+      "distance": 0
+     }
+    ],
+    "scene": "sofa"
+   },
+   "end": {
+    "t": 8.35,
+    "playing": "a2sit_trost_03",
+    "director": "a2sit_trost_03",
+    "comp": "a2sit_trost_02",
+    "sync": {
+     "drift": 0,
+     "pair": "pair_trost_02",
+     "placement": "sofa_pair",
+     "primaryClip": "a2sit_trost_03",
+     "companionClip": "a2sit_trost_02"
+    },
+    "duo": {
+     "placement": "sofa_pair",
+     "separation": 0.487,
+     "headDistance": 0.56
+    }
+   },
+   "after": {
+    "playing": "seated",
+    "director": "",
+    "compAction": null,
+    "compVisible": true,
+    "pair": "pair_trost_02",
+    "sync": {
+     "drift": 0,
+     "pair": "",
+     "placement": "sofa_pair",
+     "primaryClip": "seated",
+     "companionClip": "seated"
+    },
+    "scene": "sofa"
+   },
+   "screens": [
+    "pair_trost_02_01_start.png",
+    "pair_trost_02_02_contact.png",
+    "pair_trost_02_03_late.png",
+    "pair_trost_02_04_end.png"
+   ],
+   "screenshot_bytes": [
+    484248,
+    476705,
+    476809,
+    477295
+   ]
+  }
+ }
+}

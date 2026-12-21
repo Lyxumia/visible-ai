@@ -12,11 +12,11 @@ class UiControlContractTests(unittest.TestCase):
     def test_all_chooseable_activities_have_unique_clip_and_room_link(self):
         catalog = json.loads((ROOT / "web/static/avatar3d/activities.json").read_text(encoding="utf-8"))
         cats = [c["id"] for c in catalog["categories"]]
-        self.assertEqual(len(cats), 14)
+        self.assertEqual(len(cats), 15)
         for cat in ("gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag"):
             self.assertIn(cat, cats)
         public = [a for a in catalog["activities"] if not a["private"]]
-        self.assertEqual(len(public), 194)
+        self.assertEqual(len(public), 481)
         scenes = {"studio", "living", "sofa", "bedroom", "fitness", "bathroom"}
         for a in public:
             self.assertIn(a.get("scene"), scenes, a["id"])
@@ -27,13 +27,13 @@ class UiControlContractTests(unittest.TestCase):
             if a["category"] == "fitness":
                 self.assertEqual(a.get("scene"), "fitness", a["id"])
                 self.assertEqual(a.get("effect"), "workout", a["id"])
-        # Sanierung v62: active offering is a reviewed 105-clip subset; the full v53
-        # catalogue (481 public) is archived, not deleted.
+        # v68: the active offering restores all 481 public archive clips; the archive
+        # remains byte-preserved as the complete 603-clip baseline.
         archive = json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))
         self.assertEqual(len([a for a in archive["activities"] if not a["private"]]), 481)
         manifest = json.loads((ROOT / "web/static/avatar3d/curated_manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["active_public"], 194)
-        self.assertEqual(manifest["archived_public"], 287)
+        self.assertEqual(manifest["active_public"], 481)
+        self.assertEqual(manifest["archived_public"], 0)
         byid = {a["id"]: a for a in catalog["activities"]}
         self.assertEqual(byid["ls_conversation_sit_01"]["category"], "gespraech")
         self.assertEqual(byid["ls_confessing_14"]["category"], "beziehung")
@@ -44,9 +44,10 @@ class UiControlContractTests(unittest.TestCase):
         self.assertEqual(byid["ls_waking_up_01"]["scene"], "bedroom")
         self.assertEqual(byid["reclined"]["scene"], "bedroom")
         archived = set(manifest["archived_public_ids"])
-        self.assertEqual(len(archived), 287)
-        self.assertTrue(archived.isdisjoint({a["id"] for a in catalog["activities"] if not a["private"]}))
-        self.assertIn("a2_actionsprung_01", archived)
+        self.assertEqual(len(archived), 0)
+        self.assertFalse(archived & {a["id"] for a in catalog["activities"] if not a["private"]})
+        self.assertIn("a2_actionsprung_01", byid)
+        self.assertEqual(len(manifest["restored_public_ids"]), 287)
 
     def test_app_uses_single_central_activity_control_and_no_silent_fallback(self):
         app = (ROOT / "web/static/app.js").read_text(encoding="utf-8")

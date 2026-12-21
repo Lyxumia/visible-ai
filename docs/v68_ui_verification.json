@@ -1,0 +1,852 @@
+{
+ "version": "v68",
+ "method": "Lokaler isolierter Testserver (VISIBLE_DATA=$TMPDIR/v68_data, Port 51145), Edge/Chromium 1440x900 (headless) und WebKit 390x844 iPhone-Emulation; keine physische Geräteabnahme.",
+ "ui_steps": [
+  {
+   "step": "initial",
+   "ready": true,
+   "ws": "online",
+   "avatar": "mateo_busch",
+   "outfit": "alltag",
+   "companion": "colten_derozen",
+   "counts": {
+    "avatars": 8,
+    "movements": 481,
+    "privateMovements": 122,
+    "categories": 15
+   },
+   "sections": [
+    "alltag",
+    "sport",
+    "unterhaltung",
+    "ruhe",
+    "unassigned",
+    "private"
+   ],
+   "unassigned": 20,
+   "isPrivate": false
+  },
+  {
+   "step": "avatars_setup",
+   "avatar": "mateo_busch",
+   "companion": "colten_derozen",
+   "loadedOutfit": "alltag",
+   "compLoaded": "alltag"
+  },
+  {
+   "step": "private_on",
+   "isPrivate": true,
+   "avatarOutfit": "alltag",
+   "companionOutfit": "alltag"
+  },
+  {
+   "step": "outfits_chosen",
+   "avatarOutfit": "sport",
+   "companionOutfit": "nude",
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "nude"
+   },
+   "loaded": [
+    "sport",
+    "nude"
+   ]
+  },
+  {
+   "step": "after_scene",
+   "scene": "living",
+   "avatarOutfit": "sport",
+   "companionOutfit": "nude"
+  },
+  {
+   "step": "companion_removed",
+   "companion": "",
+   "avatarOutfit": "sport",
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "nude"
+   }
+  },
+  {
+   "step": "companion_readded",
+   "avatarOutfit": "sport",
+   "companionOutfit": "nude",
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "nude"
+   },
+   "compLoaded": "nude"
+  },
+  {
+   "step": "fast_outfit",
+   "avatarOutfit": "sport",
+   "loadedOutfit": "sport",
+   "companionOutfit": "nude"
+  },
+  {
+   "step": "after_reload",
+   "isPrivate": false,
+   "avatar": "mateo_busch",
+   "companion": "colten_derozen",
+   "avatarOutfit": "sport",
+   "companionOutfit": "alltag",
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "nude"
+   }
+  },
+  {
+   "step": "after_reload_private_on",
+   "isPrivate": true,
+   "avatarOutfit": "sport",
+   "companionOutfit": "nude",
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "nude"
+   }
+  },
+  {
+   "step": "before_nude",
+   "avatarOutfit": "sport",
+   "companionOutfit": "alltag",
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "alltag"
+   }
+  },
+  {
+   "step": "private_item",
+   "count": 1,
+   "required": "nude",
+   "text": "Sitzende moderate Bewegung 1 · Arme tief\nNUDE · Modellpflicht\n6 s · 1 Avatar · nude · NUDE-Modell erforderlich\nNUDE · nur Privatmodus · sitzend · moderat · Bewegung"
+  },
+  {
+   "step": "nude_started",
+   "req": {
+    "mateo_busch": {
+     "outfit": "nude",
+     "activityId": "private_01",
+     "pairId": "",
+     "token": "1797862933425:0.23626198122025155",
+     "until": 1797862939425,
+     "timer": 24
+    }
+   },
+   "avatarOutfit": "nude",
+   "companionOutfit": "alltag",
+   "playing": "private_01",
+   "action": true,
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "alltag"
+   }
+  },
+  {
+   "step": "nude_loaded",
+   "avatarOutfit": "nude",
+   "loadedOutfit": "nude",
+   "companionOutfit": "alltag",
+   "compLoaded": "alltag",
+   "playing": "private_01",
+   "req": {
+    "mateo_busch": {
+     "outfit": "nude",
+     "activityId": "private_01",
+     "pairId": "",
+     "token": "1797862933425:0.23626198122025155",
+     "until": 1797862939425,
+     "timer": 24
+    }
+   }
+  },
+  {
+   "step": "nude_manual_conflict",
+   "req": {},
+   "avatarOutfit": "sport",
+   "loadedOutfit": "sport",
+   "playing": "weight_shift",
+   "action": true,
+   "lastActivity": ""
+  },
+  {
+   "step": "nude_started2",
+   "avatarOutfit": "nude",
+   "req": {
+    "mateo_busch": {
+     "outfit": "nude",
+     "activityId": "private_01",
+     "pairId": "",
+     "token": "1797862938010:0.22758204453815212",
+     "until": 1797862944010,
+     "timer": 34
+    }
+   },
+   "playing": "private_01"
+  },
+  {
+   "step": "nude_natural_end",
+   "req": {},
+   "avatarOutfit": "sport",
+   "loadedOutfit": "sport",
+   "playing": "weight_shift",
+   "action": true,
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "alltag"
+   }
+  },
+  {
+   "step": "nude_same_outfit_click",
+   "req": {
+    "mateo_busch": {
+     "outfit": "nude",
+     "activityId": "private_01",
+     "pairId": "",
+     "token": "1797862946143:0.8170919771184572",
+     "until": 1797862952143,
+     "timer": 43
+    }
+   },
+   "avatarOutfit": "nude",
+   "playing": "private_01",
+   "action": true
+  },
+  {
+   "step": "comp_nude_started",
+   "req": {
+    "colten_derozen": {
+     "outfit": "nude",
+     "activityId": "private_02",
+     "pairId": "",
+     "token": "1797862949891:0.3448243540581376",
+     "until": 1797862955891,
+     "timer": 51
+    }
+   },
+   "avatarOutfit": "sport",
+   "companionOutfit": "nude",
+   "compAction": {
+    "clip": "private_02",
+    "activity": "private_02",
+    "role": "act",
+    "pairId": "",
+    "startedAt": 26.482666666666667,
+    "holdUntil": 32.48266666666667,
+    "actionTime": 1.1679999999999993,
+    "running": true
+   },
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "alltag"
+   }
+  },
+  {
+   "step": "comp_nude_loaded",
+   "companionOutfit": "nude",
+   "compLoaded": "nude",
+   "avatarOutfit": "sport",
+   "loadedOutfit": "sport",
+   "playing": "stand",
+   "director": ""
+  },
+  {
+   "step": "comp_nude_primary_change",
+   "req": {
+    "colten_derozen": {
+     "outfit": "nude",
+     "activityId": "private_02",
+     "pairId": "",
+     "token": "1797862949891:0.3448243540581376",
+     "until": 1797862955891,
+     "timer": 51
+    }
+   },
+   "avatarOutfit": "alltag",
+   "companionOutfit": "nude",
+   "compAction": {
+    "clip": "private_02",
+    "activity": "private_02",
+    "role": "act",
+    "pairId": "",
+    "startedAt": 26.482666666666667,
+    "holdUntil": 32.48266666666667,
+    "actionTime": 3.4666666666666686,
+    "running": true
+   }
+  },
+  {
+   "step": "comp_nude_conflict",
+   "req": {},
+   "companionOutfit": "alltag",
+   "compAction": null,
+   "map": {
+    "mateo_busch": "alltag",
+    "colten_derozen": "alltag"
+   }
+  },
+  {
+   "step": "pair_shared_started",
+   "req": {},
+   "avatarOutfit": "sport",
+   "companionOutfit": "alltag",
+   "playing": "ls_conversation_sit_01",
+   "compAction": {
+    "clip": "ls_conversation_sit_04",
+    "activity": "ls_conversation_sit_04",
+    "role": "listen",
+    "pairId": "pair_conversation_sit_01",
+    "startedAt": 33.34133333333333,
+    "holdUntil": 39.40833333333333,
+    "actionTime": 1.3599999999999994,
+    "running": true
+   },
+   "contacts": [],
+   "scene": "sofa"
+  },
+  {
+   "step": "ouija_item",
+   "count": 1,
+   "text": "Ouija – Zuhören 1 (Blick nach unten)\n4.4 s · Studio · 1 Avatar · Alle Looks\nFantasie & Mystik · sitzend · ruhig · Pose · Freie Studiofläche · Keine eindeutige A"
+  },
+  {
+   "step": "unassigned_started",
+   "req": {},
+   "avatarOutfit": "sport",
+   "playing": "a2_ouija_01",
+   "scene": "studio",
+   "section": "a2_ouija_01"
+  },
+  {
+   "step": "nude_before_private_off",
+   "req": {
+    "mateo_busch": {
+     "outfit": "nude",
+     "activityId": "private_03",
+     "pairId": "",
+     "token": "1797862962426:0.37917035685357914",
+     "until": 1797862968426,
+     "timer": 69
+    }
+   },
+   "avatarOutfit": "nude",
+   "playing": "private_03"
+  },
+  {
+   "step": "after_private_off",
+   "isPrivate": false,
+   "req": {},
+   "avatarOutfit": "sport",
+   "companionOutfit": "alltag",
+   "playing": "relaxed",
+   "action": true,
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "alltag"
+   }
+  },
+  {
+   "step": "private_hidden_after_off",
+   "private_items": 0,
+   "lock_note": 0
+  },
+  {
+   "step": "private_on_again",
+   "avatarOutfit": "sport",
+   "companionOutfit": "alltag",
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "alltag"
+   }
+  },
+  {
+   "step": "living_mode_started",
+   "mode": "living",
+   "avatarOutfit": "sport",
+   "companionOutfit": "alltag",
+   "livingActivity": "a2_nahgespraech_01",
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "alltag"
+   }
+  },
+  {
+   "step": "living_after_wait",
+   "mode": "living",
+   "avatarOutfit": "sport",
+   "companionOutfit": "alltag",
+   "livingActivity": "a2_nahgespraech_01",
+   "auto": {},
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "alltag"
+   }
+  },
+  {
+   "step": "living_nude_started",
+   "mode": "living",
+   "req": {
+    "mateo_busch": {
+     "outfit": "nude",
+     "activityId": "private_04",
+     "pairId": "",
+     "token": "1797862972092:0.2198569426007796",
+     "until": 1797862978092,
+     "timer": 78
+    }
+   },
+   "avatarOutfit": "nude",
+   "livingActivity": "private_04"
+  },
+  {
+   "step": "living_nude_still_locked",
+   "mode": "living",
+   "req": {
+    "mateo_busch": {
+     "outfit": "nude",
+     "activityId": "private_04",
+     "pairId": "",
+     "token": "1797862972092:0.2198569426007796",
+     "until": 1797862978092,
+     "timer": 78
+    }
+   },
+   "avatarOutfit": "nude",
+   "companionOutfit": "alltag",
+   "livingActivity": "private_04"
+  },
+  {
+   "step": "living_nude_manual_conflict",
+   "mode": "living",
+   "req": {},
+   "avatarOutfit": "alltag",
+   "livingActivity": ""
+  },
+  {
+   "step": "final_state",
+   "mode": "manual",
+   "isPrivate": true,
+   "avatarOutfit": "sport",
+   "companionOutfit": "alltag",
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "alltag"
+   },
+   "errors": []
+  }
+ ],
+ "outfit_matrix": {
+  "mateo_busch": {
+   "alltag": {
+    "loaded": true,
+    "loadedAvatar": "mateo_busch",
+    "loadedOutfit": "alltag",
+    "avatarOutfit": "alltag",
+    "bytes": 334051
+   },
+   "sport": {
+    "loaded": true,
+    "loadedAvatar": "mateo_busch",
+    "loadedOutfit": "sport",
+    "avatarOutfit": "sport",
+    "bytes": 332918
+   },
+   "nude": {
+    "loaded": true,
+    "loadedAvatar": "mateo_busch",
+    "loadedOutfit": "nude",
+    "avatarOutfit": "nude",
+    "bytes": 333815
+   },
+   "basis": {
+    "loaded": true,
+    "loadedAvatar": "mateo_busch",
+    "loadedOutfit": "basis",
+    "avatarOutfit": "basis",
+    "bytes": 331041
+   }
+  },
+  "mark_phillips": {
+   "alltag": {
+    "loaded": true,
+    "loadedAvatar": "mark_phillips",
+    "loadedOutfit": "alltag",
+    "avatarOutfit": "alltag",
+    "bytes": 324832
+   },
+   "sport": {
+    "loaded": true,
+    "loadedAvatar": "mark_phillips",
+    "loadedOutfit": "sport",
+    "avatarOutfit": "sport",
+    "bytes": 335322
+   },
+   "nude": {
+    "loaded": true,
+    "loadedAvatar": "mark_phillips",
+    "loadedOutfit": "nude",
+    "avatarOutfit": "nude",
+    "bytes": 324557
+   },
+   "basis": {
+    "loaded": true,
+    "loadedAvatar": "mark_phillips",
+    "loadedOutfit": "basis",
+    "avatarOutfit": "basis",
+    "bytes": 322645
+   }
+  },
+  "colten_derozen": {
+   "alltag": {
+    "loaded": true,
+    "loadedAvatar": "colten_derozen",
+    "loadedOutfit": "alltag",
+    "avatarOutfit": "alltag",
+    "bytes": 337208
+   },
+   "sport": {
+    "loaded": true,
+    "loadedAvatar": "colten_derozen",
+    "loadedOutfit": "sport",
+    "avatarOutfit": "sport",
+    "bytes": 328835
+   },
+   "nude": {
+    "loaded": true,
+    "loadedAvatar": "colten_derozen",
+    "loadedOutfit": "nude",
+    "avatarOutfit": "nude",
+    "bytes": 329409
+   },
+   "basis": {
+    "loaded": true,
+    "loadedAvatar": "colten_derozen",
+    "loadedOutfit": "basis",
+    "avatarOutfit": "basis",
+    "bytes": 326128
+   }
+  },
+  "anton_drieger": {
+   "alltag": {
+    "loaded": true,
+    "loadedAvatar": "anton_drieger",
+    "loadedOutfit": "alltag",
+    "avatarOutfit": "alltag",
+    "bytes": 438795
+   },
+   "sport": {
+    "loaded": true,
+    "loadedAvatar": "anton_drieger",
+    "loadedOutfit": "sport",
+    "avatarOutfit": "sport",
+    "bytes": 446817
+   },
+   "nude": {
+    "loaded": true,
+    "loadedAvatar": "anton_drieger",
+    "loadedOutfit": "nude",
+    "avatarOutfit": "nude",
+    "bytes": 445516
+   },
+   "basis": {
+    "loaded": true,
+    "loadedAvatar": "anton_drieger",
+    "loadedOutfit": "basis",
+    "avatarOutfit": "basis",
+    "bytes": 439241
+   }
+  },
+  "ian_francis": {
+   "alltag": {
+    "loaded": true,
+    "loadedAvatar": "ian_francis",
+    "loadedOutfit": "alltag",
+    "avatarOutfit": "alltag",
+    "bytes": 450434
+   },
+   "sport": {
+    "loaded": true,
+    "loadedAvatar": "ian_francis",
+    "loadedOutfit": "sport",
+    "avatarOutfit": "sport",
+    "bytes": 446094
+   },
+   "nude": {
+    "loaded": true,
+    "loadedAvatar": "ian_francis",
+    "loadedOutfit": "nude",
+    "avatarOutfit": "nude",
+    "bytes": 449736
+   },
+   "basis": {
+    "loaded": true,
+    "loadedAvatar": "ian_francis",
+    "loadedOutfit": "basis",
+    "avatarOutfit": "basis",
+    "bytes": 447528
+   }
+  },
+  "johnny_schwarz": {
+   "alltag": {
+    "loaded": true,
+    "loadedAvatar": "johnny_schwarz",
+    "loadedOutfit": "alltag",
+    "avatarOutfit": "alltag",
+    "bytes": 457307
+   },
+   "sport": {
+    "loaded": true,
+    "loadedAvatar": "johnny_schwarz",
+    "loadedOutfit": "sport",
+    "avatarOutfit": "sport",
+    "bytes": 456669
+   },
+   "nude": {
+    "loaded": true,
+    "loadedAvatar": "johnny_schwarz",
+    "loadedOutfit": "nude",
+    "avatarOutfit": "nude",
+    "bytes": 451715
+   },
+   "basis": {
+    "loaded": true,
+    "loadedAvatar": "johnny_schwarz",
+    "loadedOutfit": "basis",
+    "avatarOutfit": "basis",
+    "bytes": 449117
+   }
+  },
+  "matthias_schweighoefer": {
+   "alltag": {
+    "loaded": true,
+    "loadedAvatar": "matthias_schweighoefer",
+    "loadedOutfit": "alltag",
+    "avatarOutfit": "alltag",
+    "bytes": 441624
+   },
+   "sport": {
+    "loaded": true,
+    "loadedAvatar": "matthias_schweighoefer",
+    "loadedOutfit": "sport",
+    "avatarOutfit": "sport",
+    "bytes": 455437
+   },
+   "nude": {
+    "loaded": true,
+    "loadedAvatar": "matthias_schweighoefer",
+    "loadedOutfit": "nude",
+    "avatarOutfit": "nude",
+    "bytes": 453781
+   },
+   "basis": {
+    "loaded": true,
+    "loadedAvatar": "matthias_schweighoefer",
+    "loadedOutfit": "basis",
+    "avatarOutfit": "basis",
+    "bytes": 453210
+   }
+  },
+  "jannik_schumann": {
+   "alltag": {
+    "loaded": true,
+    "loadedAvatar": "jannik_schumann",
+    "loadedOutfit": "alltag",
+    "avatarOutfit": "alltag",
+    "bytes": 338346
+   },
+   "sport": {
+    "loaded": true,
+    "loadedAvatar": "jannik_schumann",
+    "loadedOutfit": "sport",
+    "avatarOutfit": "sport",
+    "bytes": 330455
+   },
+   "nude": {
+    "loaded": true,
+    "loadedAvatar": "jannik_schumann",
+    "loadedOutfit": "nude",
+    "avatarOutfit": "nude",
+    "bytes": 330799
+   },
+   "basis": {
+    "loaded": true,
+    "loadedAvatar": "jannik_schumann",
+    "loadedOutfit": "basis",
+    "avatarOutfit": "basis",
+    "bytes": 325030
+   }
+  }
+ },
+ "library_ui": {
+  "counts": {
+   "avatars": 8,
+   "movements": 481,
+   "privateMovements": 122,
+   "categories": 15
+  },
+  "unassignedDebug": 20,
+  "sections": [
+   "ALLTAG & ENTSPANNUNG",
+   "SPORT & BEWEGUNG",
+   "UNTERHALTUNG & GESPRÄCHE",
+   "RUHE & SCHLAF",
+   "NICHT ZUGEORDNETE ANIMATIONEN"
+  ],
+  "section_counts": [
+   {
+    "id": "alltag",
+    "count": 36
+   },
+   {
+    "id": "sport",
+    "count": 82
+   },
+   {
+    "id": "unterhaltung",
+    "count": 192
+   },
+   {
+    "id": "ruhe",
+    "count": 36
+   },
+   {
+    "id": "unassigned",
+    "count": 20
+   }
+  ],
+  "unassigned_items": 1,
+  "ouija_count": 14,
+  "ouija_section": [
+   "NICHT ZUGEORDNETE ANIMATIONEN"
+  ],
+  "private_items": 122,
+  "private_categories": [
+   "Alle Bereiche",
+   "Grundhaltungen · 6",
+   "Gesten & Ausdruck · 61",
+   "Sitzen & Ruhe · 56",
+   "Gespräch & Kommunikation · 90",
+   "Beziehung & Nähe · 50",
+   "Telefon & Handy · 38",
+   "Emotionen & Reaktionen · 54",
+   "Gehen & Bewegung · 33",
+   "Alltag & Aufwachen · 16",
+   "Fitness & Yoga · 16",
+   "Tanz · 21",
+   "Ballett · 12",
+   "Bad & Pflege · 14",
+   "Fantasie & Mystik · 14",
+   "NUDE · nur Privatmodus · 122"
+  ],
+  "unassigned_private_on": 14,
+  "unassigned_start": {
+   "playing": "a2_ouija_01",
+   "avatarOutfit": "alltag",
+   "req": {},
+   "scene": "studio"
+  }
+ },
+ "outfit_switch_during_pair": {
+  "start": {
+   "playing": "ls_conversation_sit_01",
+   "comp": "ls_conversation_sit_04"
+  },
+  "after_primary_sport": {
+   "playing": "ls_conversation_sit_01",
+   "primary": "sport",
+   "comp": "alltag",
+   "compAct": true,
+   "drift": 0
+  },
+  "after_comp_sport": {
+   "playing": "ls_conversation_sit_01",
+   "primary": "sport",
+   "comp": "sport",
+   "compAct": true,
+   "drift": 0
+  },
+  "after_ui_updates": {
+   "playing": "seated",
+   "primary": "sport",
+   "comp": "sport",
+   "view": "full",
+   "compAct": false,
+   "drift": 0
+  },
+  "portrait": {
+   "view": "full",
+   "primary": "sport",
+   "comp": "sport",
+   "pair": ""
+  },
+  "full": {
+   "view": "full",
+   "primary": "sport",
+   "comp": "sport",
+   "pair": ""
+  },
+  "map": {
+   "mateo_busch": "sport",
+   "colten_derozen": "sport"
+  },
+  "after_end": {
+   "playing": "seated",
+   "primary": "sport",
+   "comp": "sport",
+   "compAct": false,
+   "map": {
+    "mateo_busch": "sport",
+    "colten_derozen": "sport"
+   }
+  }
+ },
+ "mobile_webkit": {
+  "layout": {
+   "vw": 390,
+   "vh": 844,
+   "sheet": {
+    "top": 287,
+    "h": 557
+   },
+   "docOverflow": 0,
+   "bodyOverflow": 0,
+   "selectH": 44,
+   "catsDisplay": "none"
+  },
+  "section_options": [
+   "Alle Bereiche",
+   "Grundhaltungen · 6",
+   "Gesten & Ausdruck · 61",
+   "Sitzen & Ruhe · 56",
+   "Gespräch & Kommunikation · 90",
+   "Beziehung & Nähe · 50",
+   "Telefon & Handy · 38",
+   "Emotionen & Reaktionen · 54",
+   "Gehen & Bewegung · 33",
+   "Alltag & Aufwachen · 16",
+   "Fitness & Yoga · 16",
+   "Tanz · 21",
+   "Ballett · 12",
+   "Bad & Pflege · 14",
+   "Fantasie & Mystik · 14"
+  ],
+  "private_items": 122,
+  "nude_started": {
+   "req": [
+    "mateo_busch"
+   ],
+   "outfit": "nude",
+   "loaded": "nude",
+   "playing": "private_01",
+   "controlOpen": false
+  },
+  "nude_conflict": {
+   "req": {},
+   "outfit": "alltag",
+   "playing": "stand",
+   "action": true
+  },
+  "errors": []
+ },
+ "errors": [],
+ "screenshots_note": "Lokale Screenshots unter $TMPDIR/v68_probe (desktop_nude_single.png, desktop_pair_sofa.png, desktop_final.png), $TMPDIR/v68_matrix (desktop_activities_public.png, desktop_private_library.png, mobile_activities_public.png, mobile_activities_private.png, mobile_nude_started.png, mobile_after_nude_conflict.png, avatar_<avatar>_<outfit>.png) und $TMPDIR/v68_matrix_sheet.jpg; nicht versioniert."
+}

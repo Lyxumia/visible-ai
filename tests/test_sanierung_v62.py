@@ -22,25 +22,25 @@ class CuratedOfferingTests(unittest.TestCase):
 
     def test_archive_keeps_full_catalogue_and_active_set_is_reviewed_subset(self):
         self.assertEqual(len(self.archive["activities"]), 603)
-        self.assertEqual(len(self.active["activities"]), 316)
+        self.assertEqual(len(self.active["activities"]), 603)
         public = [a for a in self.active["activities"] if not a["private"]]
         private = [a for a in self.active["activities"] if a["private"]]
-        self.assertEqual(len(public), 194)
+        self.assertEqual(len(public), 481)
         self.assertEqual(len(private), 122)
-        self.assertEqual(self.manifest["active_public"], 194)
+        self.assertEqual(self.manifest["active_public"], 481)
         self.assertEqual(self.manifest["active_private"], 122)
-        self.assertEqual(self.manifest["archived_public"], 287)
+        self.assertEqual(self.manifest["archived_public"], 0)
         archived_ids = set(self.manifest["archived_public_ids"])
-        self.assertEqual(len(archived_ids), 287)
-        self.assertTrue(archived_ids.isdisjoint({a["id"] for a in public}))
-        self.assertTrue({a["id"] for a in self.active["activities"]} <= {a["id"] for a in self.archive["activities"]})
-        # Removing bad clips from the active offering never deletes them from the archive.
-        for archived_bad in ("fitness_dumbbell", "ballet_pose_04", "stormi_idle_01",
-                             "a2sit_sitznickerchen_01", "a2lie_aufwachen_04", "a2_ouija_01",
-                             "bad_shave", "bad_care", "ls_phone2_04"):
-            self.assertIn(archived_bad, archived_ids)
-            self.assertNotIn(archived_bad, self.by_id)
-        # v67 curates genuine complementary clips back into the active offering.
+        self.assertEqual(len(archived_ids), 0)
+        self.assertTrue({a["id"] for a in self.active["activities"]} == {a["id"] for a in self.archive["activities"]})
+        # v68 restores every supported public archive clip (including previously
+        # archived ones); unclear clips stay available in the unassigned section.
+        for restored in ("fitness_dumbbell", "ballet_pose_04", "stormi_idle_01",
+                         "a2sit_sitznickerchen_01", "a2lie_aufwachen_04", "a2_ouija_01",
+                         "bad_shave", "bad_care", "ls_phone2_04"):
+            self.assertIn(restored, self.by_id)
+            self.assertFalse(self.by_id[restored]["private"])
+        self.assertEqual(self.by_id["a2_ouija_01"]["section"], "unassigned")
         self.assertIn("ls_sit_chair_04", self.by_id)
 
     def test_every_active_activity_is_scene_gated_and_reachable(self):
@@ -84,7 +84,7 @@ class CuratedOfferingTests(unittest.TestCase):
             self.assertEqual(self.by_id[aid]["category"], "tanz")
         pairs = json.loads((ROOT / "web/static/avatar3d/pair_animations.json").read_text(encoding="utf-8"))
         self.assertEqual(pairs["count"], 60)
-        self.assertEqual(pairs["version"], "v67")
+        self.assertEqual(pairs["version"], "v68")
         pair_roles = set()
         for pair in pairs["pairs"]:
             self.assertFalse(pair["private"], pair["id"])
@@ -152,7 +152,7 @@ class UiAndLiveStabilityTests(unittest.TestCase):
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
         self.assertNotIn("client.navigate", sw)
         self.assertIn("sw-activated", sw)
-        self.assertIn("VERSION = 'mateo-v67'", sw)
+        self.assertIn("VERSION = 'mateo-v68'", sw)
 
 
 if __name__ == "__main__":

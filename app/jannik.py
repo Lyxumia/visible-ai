@@ -35,7 +35,9 @@ SCENE_METADATA = ("scene", "effect")
 # sanitised in the web catalogues; private source packages never appear here).
 LIBRARY_METADATA = ("section", "original_name", "original_name_source", "source", "source_package",
                     "resource_id", "participants", "group", "furniture", "outfits", "motion",
-                    "family", "paired", "shared_capable", "access")
+                    "family", "paired", "shared_capable", "access", "category_tags",
+                    "required_outfit", "nude_required", "unassigned_reason",
+                    "incompatible", "incompatible_reason")
 # Fallback metadata; the live catalog (activities.json) is authoritative so a
 # newly imported scene/effect is accepted without touching server code.
 DEFAULT_SCENES = (
@@ -301,18 +303,26 @@ def _catalog() -> dict:
             raise ValueError(f"Privat-Kennzeichnung passt nicht zu {cid}")
         clip = item.get("clip", cid)
         valid_clips = set(BASE_CLIP_NAMES) | set(PRIVATE_MOVEMENTS) | set(scene_clips()) | set(library_clips())
-        if not isinstance(clip, str) or clip not in valid_clips:
+        incompatible = bool(item.get("incompatible"))
+        if not isinstance(clip, str) or (clip not in valid_clips and not incompatible):
             raise ValueError(f"Unbekannte Animationsquelle für {cid}: {clip!r}")
-        if bool(item.get("private")) != (clip in PRIVATE_MOVEMENTS):
+        if incompatible and not str(item.get("incompatible_reason") or "").strip():
+            raise ValueError(f"Inkompatibler Clip ohne Ursache: {cid}")
+        if bool(item.get("private")) != (clip in PRIVATE_MOVEMENTS) and not incompatible:
             raise ValueError(f"Privat-Kennzeichnung passt nicht zur Animationsquelle {cid} -> {clip}")
         command = str(item.get("command") or "").strip()
         alternatives = [str(x).strip() for x in (item.get("alternatives") or []) if str(x).strip()]
-        if not command or not alternatives:
+        if (not command or not alternatives) and not incompatible:
             raise ValueError(f"Sprachbefehl/Alternativen fehlen für {cid}")
         name = str(item.get("name") or "").strip()
         if not name:
             raise ValueError(f"Name fehlt für {cid}")
-        duration = clip_duration(clip)
+        if incompatible:
+            duration = float(item.get("duration") or 0.0)
+            if duration <= 0:
+                raise ValueError(f"Ungültige Dauer für inkompatiblen Clip {cid}")
+        else:
+            duration = clip_duration(clip)
         scene = item.get("scene")
         effect = item.get("effect")
         if scene is not None and scene not in ALLOWED_SCENES:
@@ -337,7 +347,7 @@ def _catalog() -> dict:
             if key in ("participants", "paired", "shared_capable"):
                 if not isinstance(value, (int, bool)):
                     raise ValueError(f"Ungültiger Metadatenwert {key} für {cid}")
-            elif key in ("furniture", "outfits"):
+            elif key in ("furniture", "outfits", "category_tags"):
                 if not isinstance(value, list):
                     raise ValueError(f"Ungültige Liste {key} für {cid}")
                 value = [str(x) for x in value]
@@ -348,9 +358,21 @@ def _catalog() -> dict:
             elif key == "section":
                 if not isinstance(value, str) or not value:
                     raise ValueError(f"Ungültiger Bibliotheksbereich für {cid}")
+            elif key in ("nude_required", "incompatible"):
+                if not isinstance(value, bool):
+                    raise ValueError(f"Ungültiger Metadatenwert {key} für {cid}")
+            elif key == "required_outfit":
+                if value is not None and value not in ("nude", "basis"):
+                    raise ValueError(f"Ungültige Modellvoraussetzung {value!r} für {cid}")
             elif value is not None and not isinstance(value, (str, int, bool)):
                 raise ValueError(f"Ungültiger Metadatenwert {key} für {cid}")
             entry[key] = value
+        if entry.get("category") == "nude" and entry.get("required_outfit") != "nude":
+            raise ValueError(f"NUDE-Kategorie ohne verbindliche NUDE-Modellvoraussetzung: {cid}")
+        if entry.get("required_outfit") and not is_private and entry["category"] == "nude":
+            raise ValueError(f"NUDE-Pflichtclip muss privat bleiben: {cid}")
+        if entry.get("incompatible") and not str(entry.get("incompatible_reason") or "").strip():
+            raise ValueError(f"Inkompatibler Clip ohne Ursache: {cid}")
         entries.append(entry)
     expected = set(MOVEMENTS) | set(PRIVATE_MOVEMENTS)
     # Sanierung v62: the active catalog is a reviewed subset; archived clips stay

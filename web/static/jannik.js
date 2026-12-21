@@ -53,6 +53,7 @@
     var map = {};
     activityEntries(activities).forEach(function (entry) {
       if (entry.private && !allowPrivate) return;
+      if (entry.incompatible) return;
       var phrases = [entry.command].concat(Array.isArray(entry.alternatives) ? entry.alternatives : [], [entry.name]);
       phrases.forEach(function (phrase) {
         var key = commandKey(phrase);

@@ -20,7 +20,7 @@ class LibraryV67Tests(unittest.TestCase):
         cls.catalog = json.loads((ROOT / "web/static/avatar3d/activities.json").read_text(encoding="utf-8"))
         cls.pairs = json.loads((ROOT / "web/static/avatar3d/pair_animations.json").read_text(encoding="utf-8"))
         cls.private_web = json.loads((ROOT / "web/static/avatar3d/private_clips.json").read_text(encoding="utf-8"))
-        cls.report = json.loads((ROOT / "docs/v67_library_report.json").read_text(encoding="utf-8"))
+        cls.report = json.loads((ROOT / "docs/v68_library_report.json").read_text(encoding="utf-8"))
         cls.curated = json.loads((ROOT / "web/static/avatar3d/curated_manifest.json").read_text(encoding="utf-8"))
         cls.by_id = {a["id"]: a for a in cls.catalog["activities"]}
         cls.acts = {a["id"]: a for a in jannik.effective_activities()}
@@ -29,26 +29,30 @@ class LibraryV67Tests(unittest.TestCase):
         acts = self.catalog["activities"]
         public = [a for a in acts if not a["private"]]
         private = [a for a in acts if a["private"]]
-        self.assertEqual(self.catalog["version"], "v67")
-        self.assertEqual(len(acts), 316)
-        self.assertEqual(len(public), 194)
+        self.assertEqual(self.catalog["version"], "v68")
+        self.assertEqual(len(acts), 603)
+        self.assertEqual(len(public), 481)
         self.assertEqual(len(private), 122)
-        self.assertEqual(self.report["active_total"], 316)
-        self.assertEqual(self.report["active_public"], 194)
+        self.assertEqual(self.report["active_total"], 603)
+        self.assertEqual(self.report["active_public"], 481)
         self.assertEqual(self.report["active_private"], 122)
-        self.assertEqual(self.report["added_public_clips"], 103)
+        self.assertEqual(self.report["restored_public_clips_from_v67_archive"], 287)
         self.assertEqual(self.report["curated_pair_count"], 60)
         self.assertEqual(self.report["private_pairs"], 0)
         self.assertEqual(self.report["neutral_names_assigned_total"], 138)
-        self.assertEqual(self.report["original_names_reconstructed_active_public"], 80)
+        self.assertEqual(self.report["original_names_reconstructed_active_public"], 178)
+        self.assertEqual(self.report["unassigned_total"], 20)
+        self.assertEqual(self.report["incompatible_total"], 0)
+        self.assertEqual(self.report["nude_required_total"], 122)
         self.assertEqual(self.report["removed_synthetic_pairs_from_v56"], 152)
-        self.assertEqual(self.curated["active_public"], 194)
+        self.assertEqual(self.curated["active_public"], 481)
         self.assertEqual(self.curated["active_private"], 122)
-        self.assertEqual(self.curated["archived_public"], 287)
-        self.assertEqual(len(self.curated["added_public_ids"]), 103)
-        self.assertEqual(len(self.catalog["library_sections"]), 5)
+        self.assertEqual(self.curated["archived_public"], 0)
+        self.assertEqual(len(self.curated["added_public_ids"]), 287)
+        self.assertEqual(len(self.curated["restored_public_ids"]), 287)
+        self.assertEqual(len(self.catalog["library_sections"]), 6)
         self.assertEqual([s["id"] for s in self.catalog["library_sections"]],
-                         ["alltag", "sport", "unterhaltung", "ruhe", "private"])
+                         ["alltag", "sport", "unterhaltung", "ruhe", "unassigned", "private"])
 
     def test_every_activity_has_meaningful_metadata_and_no_generic_names(self):
         valid_sections = {s["id"] for s in self.catalog["library_sections"]}
@@ -58,14 +62,19 @@ class LibraryV67Tests(unittest.TestCase):
             self.assertIn(item["section"], valid_sections, item["id"])
             self.assertEqual(item["participants"], 1, item["id"])
             self.assertEqual(item["group"], "solo", item["id"])
-            self.assertEqual(item["outfits"], ["alltag", "sport", "nude", "basis"], item["id"])
+            if item["private"]:
+                self.assertEqual(item["outfits"], ["nude"], item["id"])
+                self.assertEqual(item["category"], "nude", item["id"])
+                self.assertEqual(item["required_outfit"], "nude", item["id"])
+            else:
+                self.assertEqual(item["outfits"], ["alltag", "sport", "nude", "basis"], item["id"])
             self.assertIsInstance(item["furniture"], list, item["id"])
             self.assertIsInstance(item["motion"], dict, item["id"])
             self.assertIn(item["motion"].get("posture"), ("stehend", "sitzend", "liegend"), item["id"])
             self.assertIn(item["motion"].get("intensity"), ("ruhig", "moderat", "aktiv"), item["id"])
             self.assertTrue(item.get("family"), item["id"])
             if item["private"]:
-                self.assertEqual(item["category"], "privat", item["id"])
+                self.assertEqual(item["category"], "nude", item["id"])
                 self.assertEqual(item["section"], "private", item["id"])
                 self.assertEqual(item["access"], "private", item["id"])
                 self.assertTrue(item["command"].startswith("Zeig "), item["id"])
@@ -73,12 +82,15 @@ class LibraryV67Tests(unittest.TestCase):
                 self.assertIsNotNone(item.get("scene"), item["id"])
                 self.assertTrue(item["command"].strip(), item["id"])
                 self.assertTrue(item["alternatives"], item["id"])
-                self.assertIn(item.get("source"), ("Sims-4-Paket", "Grundrig", "Ballet-Referenz"), item["id"])
+                self.assertIn(item.get("source"), ("Sims-4-Paket", "Grundrig", "Ballet-Referenz", "Erweiterung", "Szenen-Clip"), item["id"])
+                self.assertTrue(item.get("resource_id"), item["id"])
+                if item.get("section") == "unassigned":
+                    self.assertTrue(item.get("unassigned_reason"), item["id"])
 
     def test_reconstructed_original_names_are_evidenced_and_not_generic(self):
         public = [a for a in self.catalog["activities"] if not a["private"]]
         with_original = [a for a in public if a.get("original_name")]
-        self.assertEqual(len(with_original), 80)
+        self.assertEqual(len(with_original), 178)
         for a in with_original:
             self.assertTrue(a["original_name"].strip(), a["id"])
             self.assertNotEqual(a["original_name"].strip(), a["name"].strip(), a["id"])
@@ -97,12 +109,14 @@ class LibraryV67Tests(unittest.TestCase):
 
     def test_private_manifest_keeps_access_restrictions_and_contains_no_source_names(self):
         clips = self.private_web["clips"]
-        self.assertEqual(self.private_web["version"], "v67")
+        self.assertEqual(self.private_web["version"], "v68")
         self.assertEqual(len(clips), 122)
         self.assertEqual(clips[0]["id"], "private_01")
         self.assertEqual(clips[-1]["id"], "private_122")
         for c in clips:
-            self.assertEqual(c["category"], "privat")
+            self.assertEqual(c["category"], "nude")
+            self.assertEqual(c["required_outfit"], "nude")
+            self.assertEqual(c["outfits"], ["nude"])
             self.assertEqual(c["section"], "private")
             self.assertTrue(c["neutral_name_assigned"])
             self.assertIn(c["motion"]["posture"], ("stehend", "sitzend", "liegend"))
@@ -114,14 +128,16 @@ class LibraryV67Tests(unittest.TestCase):
             self.assertNotIn(secret, raw)
         # Full local manifest keeps original source references and adds original name when evidenced.
         full = json.loads((ROOT / "Avatare/Animations/private_clips.json").read_text(encoding="utf-8"))
-        self.assertEqual(full["version"], "v67")
+        self.assertEqual(full["version"], "v68")
         self.assertEqual(len(full["clips"]), 122)
         self.assertTrue(any(c.get("original_name") for c in full["clips"]))
         self.assertTrue(all(c.get("display_name") and c.get("motion") for c in full["clips"]))
+        self.assertTrue(all(c.get("category") == "nude" and c.get("required_outfit") == "nude" for c in full["clips"]))
 
     def test_private_and_public_gallery_expose_metadata_but_keep_gates(self):
         cfg = jannik.gallery_config({})
         self.assertEqual(cfg["library_sections"][-1]["id"], "private")
+        self.assertEqual(cfg["library_sections"][-2]["id"], "unassigned")
         movement = next(m for m in cfg["movements"] if m["id"] == "ls_sit_chair_04")
         self.assertEqual(movement["section"], "ruhe")
         self.assertEqual(movement["participants"], 1)
@@ -129,8 +145,10 @@ class LibraryV67Tests(unittest.TestCase):
         self.assertEqual(movement["motion"]["posture"], "sitzend")
         self.assertEqual(movement["outfits"], ["alltag", "sport", "nude", "basis"])
         self.assertTrue(movement["paired"])
-        self.assertEqual(len(cfg["movements"]), 194)
+        self.assertEqual(len(cfg["movements"]), 481)
         self.assertEqual(len(cfg["private_movements"]), 122)
+        self.assertEqual(len([m for m in cfg["movements"] if m.get("section") == "unassigned"]), 20)
+        self.assertTrue(all(m.get("required_outfit") == "nude" for m in cfg["private_movements"]))
         public_ids = {m["id"] for m in cfg["movements"]}
         self.assertTrue(public_ids.isdisjoint({m["id"] for m in cfg["private_movements"]}))
 
@@ -161,7 +179,7 @@ class CuratedPairsV67Tests(unittest.TestCase):
 
     def test_only_evidenced_complementary_public_pairs(self):
         cat = self.pairs
-        self.assertEqual(cat["version"], "v67")
+        self.assertEqual(cat["version"], "v68")
         self.assertEqual(cat["count"], 60)
         self.assertEqual(cat["private_pairs"], 0)
         self.assertEqual(cat["outfits_compatibility"], "all")
@@ -189,7 +207,11 @@ class CuratedPairsV67Tests(unittest.TestCase):
                 self.assertGreater(r["duration"], 0.5, p["id"])
             t = p["tuning"]
             self.assertEqual(t["timing"], {"a_delay_s": 0.0, "b_delay_s": 0.0}, p["id"])
-            self.assertLess(t["a"]["x"], t["b"]["x"], p["id"])
+            # Side-by-side hug/kiss clips deliberately swap A/B positions; roles stay
+            # distinct and the centre distance follows min_sep.
+            self.assertNotEqual(t["a"]["x"], t["b"]["x"], p["id"])
+            self.assertAlmostEqual(abs(t["a"]["x"] - t["b"]["x"]), t["min_sep"], delta=0.02, msg=p["id"])
+            self.assertIn("world_facing", t, p["id"])
         self.assertEqual(len(families), 23)
         self.assertEqual(cat["kinds"], ["bed", "couple", "dialog"])
         index = cat["activity_index"]
@@ -400,7 +422,9 @@ class UiV67ContractTests(unittest.TestCase):
         # Outfit/model change must resume a running companion action after install and preload outfits.
         self.assertIn("Outfit-/Modellwechsel: laufende Aktion mit korrekter Phase fortsetzen", comp)
         self.assertIn("this._preloadOutfits(avatar)", comp)
-        self.assertIn("while (this.modelCacheOrder.length > 12)", base)
+        self.assertIn("_modelCacheLimit", base)
+        self.assertIn("this._cacheLimit = lowMem ? 4 : 12", base)
+        self.assertIn("while (this.modelCacheOrder.length > limit)", base)
         # Player phase is kept across reloads.
         self.assertIn("Keep the playback phase across outfit/model reloads", base)
         # Pair outfit compatibility supports all four outfits for public pairs and gates private.
@@ -413,16 +437,16 @@ class UiV67ContractTests(unittest.TestCase):
 
     def test_versions_and_copy_sync(self):
         from app import config as cfg
-        self.assertEqual(cfg.WEB_BUILD, "mateo-v67")
+        self.assertEqual(cfg.WEB_BUILD, "mateo-v68")
         for a, b in (("web/app.js", "web/static/app.js"), ("web/index.html", "web/static/index.html"),
                      ("web/styles.css", "web/static/styles.css")):
             self.assertEqual((ROOT / a).read_text(encoding="utf-8"), (ROOT / b).read_text(encoding="utf-8"), a)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn('content="mateo-v67"', html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v67';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var VERSION = 'mateo-v67';", sw)
-        for token in ("/static/app.js?v=68", "/static/avatar3d.js?v=34", "/static/avatar3d_companion.js?v=11", "/static/styles.css?v=46"):
+        self.assertIn('content="mateo-v68"', html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v68';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
+        self.assertIn("var VERSION = 'mateo-v68';", sw)
+        for token in ("/static/app.js?v=69", "/static/avatar3d.js?v=35", "/static/avatar3d_companion.js?v=12", "/static/styles.css?v=46"):
             self.assertIn(token, html)
             self.assertIn(token, sw)
 

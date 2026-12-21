@@ -486,15 +486,28 @@
     this.avatar = avatar; this.outfit = outfit;
     this._loadModel(avatar, outfit, sameAvatar);
   };
+  Avatar3DClient.prototype._modelCacheLimit = function () {
+    if (this._cacheLimit == null) {
+      var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? String(navigator.userAgent) : '';
+      var mem = (typeof navigator !== 'undefined' && Number(navigator.deviceMemory)) || 0;
+      // iPhone 13 has 4 GB RAM: 12 GLB buffers (~110-140 MB raw plus decoded
+      // geometry/GPU textures) are unnecessary for two avatars. Keep a mobile
+      // LRU of 4 (two avatars × two everyday outfits); desktop keeps 12.
+      var lowMem = /iPhone|iPod/i.test(ua) || (mem > 0 && mem <= 4);
+      this._cacheLimit = lowMem ? 4 : 12;
+    }
+    return this._cacheLimit;
+  };
   Avatar3DClient.prototype._cacheBuffer = function (url, buf) {
     // A preload can finish after private mode was closed.
     var outfit = urlOutfit(url);
     if (!this.privateOn && (outfit === 'nude' || outfit === 'basis')) return;
     this.modelCache[url] = buf;
     if (this.modelCacheOrder.indexOf(url) < 0) this.modelCacheOrder.push(url);
-    // Two avatars × up to four outfits plus bathroom context: keep a small LRU
-    // large enough that outfit switches do not re-download the other avatar.
-    while (this.modelCacheOrder.length > 12) {
+    // Keep a small LRU large enough for both avatars without unbounded growth;
+    // the limit is device-dependent (see _modelCacheLimit).
+    var limit = this._modelCacheLimit();
+    while (this.modelCacheOrder.length > limit) {
       var old = this.modelCacheOrder.shift();
       if (old && old !== url) delete this.modelCache[old];
     }

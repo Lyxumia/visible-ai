@@ -23,6 +23,7 @@ GLB_FILES = {
     "animations": ROOT / "web/static/avatar3d/animations.glb",
     "animations_extra": ROOT / "web/static/avatar3d/animations_extra.glb",
     "animations_library": ROOT / "web/static/avatar3d/animations_library.glb",
+    "animations_scenes": ROOT / "web/static/avatar3d/animations_scenes.glb",
     "animations_private": ROOT / "assets/avatar3d/animations_private.glb",
 }
 
@@ -297,7 +298,7 @@ def analyze_animation(doc: dict, binary: bytes, anim: dict, samples: int = 21) -
 _CACHE: dict[str, tuple[dict, bytes]] = {}
 
 
-def analyze_glbs(glb_names=("animations", "animations_extra", "animations_library", "animations_private")) -> dict[str, dict]:
+def analyze_glbs(glb_names=("animations", "animations_extra", "animations_library", "animations_scenes", "animations_private")) -> dict[str, dict]:
     out: dict[str, dict] = {}
     for gname in glb_names:
         path = GLB_FILES[gname]
@@ -323,7 +324,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
     if args.selftest:
-        data = analyze_glbs(("animations_extra", "animations_private"))
+        data = analyze_glbs(("animations_extra", "animations_scenes", "animations_private"))
         valid = [k for k, v in data.items() if v.get("valid")]
         print(json.dumps({"analyzed": len(data), "valid": len(valid),
                           "sample": {k: data[k] for k in valid[:3]}}, ensure_ascii=False, indent=1))

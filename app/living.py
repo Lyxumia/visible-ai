@@ -388,7 +388,7 @@ def next_block(plan: list[dict], now: datetime | None = None) -> dict | None:
 def _public_catalog() -> dict[str, dict]:
     out = {}
     for item in jannik.effective_activities():
-        if item.get("private"):
+        if item.get("private") or item.get("incompatible"):
             continue
         out[item["id"]] = item
     return out
@@ -404,7 +404,8 @@ def pair_catalog() -> dict:
     if _PAIR_CACHE is None:
         try:
             raw = json.loads(PAIR_FILE.read_text(encoding="utf-8"))
-            pairs = [p for p in raw.get("pairs", []) if isinstance(p, dict) and p.get("roles")]
+            pairs = [p for p in raw.get("pairs", []) if isinstance(p, dict) and p.get("roles")
+                     and not p.get("incompatible")]
             _PAIR_CACHE = {"version": raw.get("version", ""), "pairs": pairs,
                            "index": raw.get("activity_index") or {}, "count": len(pairs)}
         except Exception:
@@ -1047,6 +1048,7 @@ class LivingController:
             if scene == "fitness":
                 eff = eff or "workout"
             persona = ((cfg.get("avatar_personas") or {}).get(comp) or {}).get("name", comp)
+            req_outfit = (role or {}).get("required_outfit") or act.get("required_outfit") or ""
             payload = {
                 "avatar": comp, "name": persona,
                 "id": act_id, "activity": primary_activity if shared else act_id,
@@ -1054,7 +1056,8 @@ class LivingController:
                 "role": (role or {}).get("role") or "act",
                 "duration": duration, "hold_s": round(float(hold_s), 2),
                 "scene": scene, "effect": eff,
-                "outfit": outfit_for(act, blk, comp, True),
+                "outfit": req_outfit or outfit_for(act, blk, comp, True),
+                **({"required_outfit": req_outfit} if req_outfit else {}),
                 "placement": placement, "pair_id": pair["id"] if pair else "",
                 "pair_kind": pair.get("kind") if pair else "",
                 "tuning": pair.get("tuning") if pair else None,
@@ -1096,6 +1099,7 @@ class LivingController:
                 "id": activity["id"], "clip": activity.get("clip") or activity["id"], "name": activity.get("name"),
                 "duration": float(activity.get("duration") or 8.0), "hold_s": round(hold_s, 2),
                 "scene": scene, "effect": effect, "outfit": outfit,
+                **({"required_outfit": outfit} if (pair and ((pair.get("roles", {}).get("a") or {}).get("required_outfit"))) else {}),
                 "phase": phase, "phase_label": "Musikmodus" if self.music else block.get("label", phase),
                 "started_at": now, "ends_at": now + hold_s,
                 "sync_started_at": now,
@@ -1220,7 +1224,8 @@ class LivingController:
             activity["clip"] = role_a["clip"]
             if not activity.get("name"):
                 activity["name"] = role_a["name"]
-            outfit = outfit_for(activity, block, self.avatar, False)
+            outfit = (role_a.get("required_outfit") or activity.get("required_outfit")
+                      or outfit_for(activity, block, self.avatar, False))
             store_companion(comp_payload)
             action = build_primary_action(activity, scene, effect, outfit, hold_s, shared=True, pair=pair,
                                           companion_payload=comp_payload)

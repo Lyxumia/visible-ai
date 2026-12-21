@@ -100,11 +100,15 @@ class PrivateXxxTests(unittest.TestCase):
         priv = [a for a in self.catalog["activities"] if a.get("private")]
         pub = [a for a in self.catalog["activities"] if not a.get("private")]
         self.assertEqual(len(priv), 122)
-        self.assertEqual(len(pub), 194)
+        self.assertEqual(len(pub), 481)
         self.assertEqual({a["id"] for a in priv}, set(jannik.PRIVATE_MOVEMENTS))
         self.assertEqual(len(jannik.PRIVATE_MOVEMENTS), 122)
         for a in priv:
-            self.assertEqual(a["category"], "privat")
+            # v68: explicit private clips are categorised NUDE and carry a binding
+            # NUDE model requirement; their private access gate stays intact.
+            self.assertEqual(a["category"], "nude")
+            self.assertEqual(a.get("required_outfit"), "nude")
+            self.assertEqual(a.get("outfits"), ["nude"])
             self.assertTrue(a["private"])
             self.assertIsNone(a.get("scene"))
             self.assertTrue(a["command"].startswith("Zeig "))
@@ -113,7 +117,7 @@ class PrivateXxxTests(unittest.TestCase):
             self.assertEqual(jannik.clip_duration(pid), float(dur))
         # Private entries never leak into public gallery/config surfaces.
         cfg = jannik.gallery_config({})
-        self.assertEqual(len(cfg["movements"]), 194)
+        self.assertEqual(len(cfg["movements"]), 481)
         self.assertEqual(len(cfg["private_movements"]), 122)
         public_ids = {m["id"] for m in cfg["movements"]}
         self.assertTrue(public_ids.isdisjoint(set(jannik.PRIVATE_MOVEMENTS)))
