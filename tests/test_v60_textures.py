@@ -19,55 +19,38 @@ HAIR_TRIMMED = ("jannik_schumann", "ian_francis", "matthias_schweighoefer",
 ALL_AVATARS = RESTORED + ("mark_phillips", "anton_drieger")
 
 EXPECTED_NUDE_ATLAS_PIXEL_SHA256 = {
-    "mateo_busch": "50d51530cba86cbf1ed12f0c5b7f4574567cbf5c1f43252ed999a4172d5c7179",
-    "matthias_schweighoefer": "d7653e02da17207514150361f118ebdb362c8dcd12d7e76a8561f444ecf8e819",
-    "johnny_schwarz": "04e3981db8c1be0972f935d4030da8a5c7171d9361227aaba03a4b58e8cefeac",
-    "ian_francis": "e7b46be98b4583f0371a2c3405301fd70e165d06df13505f8b7be60d8f02f4be",
-    "jannik_schumann": "523e3433d2e231011ab429bc3bf6790a6f94ec27558b3f6aced662e4094537ce",
-    "colten_derozen": "1a6ed6d1becead8b52c725d4fd1848c78c2b09b6ecc50a96b48c08c8fee7a364",
-    "mark_phillips": "dba7f099453e33a3c32461b42b649925cfe216170c5cb46952d75dc7ba5db378",
-    "anton_drieger": "6bdc000e84c912f233f65200d40a4f4456005fc245fc3576f31743d04fe8703d",
+    "mateo_busch": "014614bc4ad0ff364120593bd6824351c0c497805bdd49e46d7930dd35551c45",
+    "matthias_schweighoefer": "7aef1bc1f7750fab33b604cab3b0bc3350374c9caba81199b98af7d75aeb9a2a",
+    "johnny_schwarz": "d99645b50baf13db2bd25e798bc6bbd80477c56b2dabc19ddeddef63fbcde46b",
+    "ian_francis": "139a04a02571fed78bc1f0c56eff1a1890006399717b39a5962f6f8e92db216e",
+    "jannik_schumann": "9d8f3afd7edf445013869e959efeb94cd20fc772bc10a5474dc67314f5d536f7",
+    "colten_derozen": "0e3a670bb7cbc5234d454225f588864690062899fe11f43279a1fc280956f127",
+    "mark_phillips": "8f44e6a31d975366733cad5467d9bcf207f30f07439b505b5f719887d3348b47",
+    "anton_drieger": "d01615907d9ddab75a5a91e11a6222356cf8b4a2f1cfca42da990470a5cc816f",
 }
 EXPECTED_BASIS_ATLAS_PIXEL_SHA256 = {
-    "mateo_busch": "9dbd4e64d17884de04d46b505f5e04b59acd1d9a29c55f30c783a077284bd299",
-    "matthias_schweighoefer": "d7653e02da17207514150361f118ebdb362c8dcd12d7e76a8561f444ecf8e819",
-    "johnny_schwarz": "ca4439503ed43a82df09e5df07e3dee4e112c4c418e724a22acdce10355ebc1a",
-    "ian_francis": "cfc7039a0605e41af20aa99e321260412df9573172efa497e93c54aaedd57edf",
-    "jannik_schumann": "b7ea66f694dc57c357eaab3e444c2878dbca010a07a4c06a56650c24c0036de9",
-    "colten_derozen": "d2658fe62c5ba91e95dcf66f5a243b008a98621cd5bddc6d12e1ed4ba13a0572",
-    "mark_phillips": "410f217b0560499ac90874f7fd9e0da43e30c33a7f8e45927a276f2e7d83995d",
-    "anton_drieger": "e309e9c20faf16d790e236832aaf6fed1b929ee2af6782f5bf21593d682335a2",
+    "mateo_busch": "fd6a182613910e40526a489494cfd38fd68bf37e5dddf2e5451656e291eec4d0",
+    "matthias_schweighoefer": "7aef1bc1f7750fab33b604cab3b0bc3350374c9caba81199b98af7d75aeb9a2a",
+    "johnny_schwarz": "9213e2d1c968052c2e2b812bc95ad34321816beb92c82c9e79da5ee28ccb14cd",
+    "ian_francis": "297c6b1bcc2e5c5d7c807fdd1c1cb53a840a64e70dad8db79412812dcc330716",
+    "jannik_schumann": "5d29d9a1dc1e0e40f8eff9e5fe01b2d0bf218a36e6f3662eea1200e8c4561149",
+    "colten_derozen": "82814e116dd1028565491b0da4b89fe8b3416a6e98b13c6deb56553d166244eb",
+    "mark_phillips": "b92e20da7fe7f78c59a1c685f2d81fb3582f992a42324a2192a143dcd9eb6578",
+    "anton_drieger": "fa48729fb49fa70af801a9e2938d041c9dd4cfbaf3f35f20dfa7b7debd659ee2",
 }
 EXPECTED_PUBIC_REGION_SHA256 = {
-    "mateo_busch": "351d4f29b9dbd5cb249b21dfca636e6aa04caae2400015d8c49a10bf72761a05",
-    "matthias_schweighoefer": "346a3b5d5f3f411adf0af9493c52e5c04ec638280b46bff9137bdc6651514d7a",
+    "mateo_busch": "633b8b19fd9371e7c4f2ec22936c8524fe3ec51b47e516949f199c59967d8ab9",
+    "matthias_schweighoefer": "2beddb30db819ae9b6284a9034b4ed0139f9cda02fd132374e94449e0ca1bf51",
     "johnny_schwarz": "7541a186d87f9cf22ac8c613048028cea90a69d58ebc261338b7d0a50d910c23",
     "ian_francis": "92b5c20b9f646d32b3f653e317cfb48790922c50262d1725483498661c03d39a",
-    "jannik_schumann": "9e826a535b608007c58f719391a14bf5b7d5fea15dade2b311c02df348dde69f",
-    "colten_derozen": "8e41ae927b35f6d2ada6a3c4913096538f9df3c7f5e174877dcd9ff968f61c6b",
-    "mark_phillips": "4c2a76b4b59451e84b3dc73adac9baed78f720944fb250613ef611fb144fc97d",
+    "jannik_schumann": "07e95ea6d81d12dc1a18e4963064b6f3cceae3a9bb2be06ea6da4fd231856f0e",
+    "colten_derozen": "ba556c64aee79f85c91cecb6bceaa2723d090dfc3cc6b33ffa6b407e22942d84",
+    "mark_phillips": "349cb36a9324411d1e07cfd6e43e01be987a74edd5567e53cfc4a9d81dc4d8e0",
     "anton_drieger": "c5cc035bf667346fc36db452f0766f7e90159b8d3bee12414e0d862c79f074ec",
 }
 EXPECTED_MATTHIAS_PENIS_SHA256 = "0ad0a4d859fefad8b841a9be71a5fb5bfa651c0fd39da5572668f39f0cba0a25"
 EXPECTED_MATTHIAS_BASIS_PENIS_SHA256 = "1471cf2fa42afa854c166d4a0357b450925dfdfc7b23299771d79244e68f127c"
-EXPECTED_LEGHAIR_VERTS = {
-    ("jannik_schumann", "basis"): 64380,
-    ("jannik_schumann", "nude"): 66180,
-    ("matthias_schweighoefer", "basis"): 64500,
-    ("matthias_schweighoefer", "nude"): 64680,
-    ("johnny_schwarz", "basis"): 53976,
-    ("johnny_schwarz", "nude"): 54036,
-    ("ian_francis", "basis"): 23340,
-    ("ian_francis", "nude"): 23376,
-    ("ian_francis", "alltag"): 22956,
-    ("colten_derozen", "basis"): 60816,
-    ("colten_derozen", "nude"): 58128,
-    ("mateo_busch", "basis"): 56916,
-    ("mateo_busch", "nude"): 55548,
-    ("mark_phillips", "basis"): 57108,
-    ("anton_drieger", "basis"): 51480,
-    ("anton_drieger", "nude"): 51444,
-}
+
 
 
 def _glb(path: Path):
@@ -125,8 +108,10 @@ class TextureV60Tests(unittest.TestCase):
             for slot, expected in (("basis", EXPECTED_BASIS_ATLAS_PIXEL_SHA256[av]),
                                    ("nude", EXPECTED_NUDE_ATLAS_PIXEL_SHA256[av])):
                 doc, imgs = _glb_images(ROOT / f"assets/avatar3d/{av}_{slot}.glb")
-                self.assertEqual(len(doc["meshes"]), 3, (av, slot))
-                self.assertGreaterEqual(len(doc["materials"]), 7, (av, slot))
+                self.assertEqual(len(doc["meshes"]), 2, (av, slot))
+                self.assertGreaterEqual(len(doc["materials"]), 4, (av, slot))
+                self.assertFalse(any("LegHair" in m.get("name", "") for m in doc["meshes"]), (av, slot))
+                self.assertFalse(any("Beinhaar 3D" in m.get("name", "") for m in doc["materials"]), (av, slot))
                 name, raw = _body_diffuse(imgs)
                 img = Image.open(io.BytesIO(raw)).convert("RGBA")
                 self.assertEqual(img.size, (2048, 4096), (av, slot))
@@ -183,49 +168,42 @@ class TextureV60Tests(unittest.TestCase):
             # Root area used by the 156 penile polygons is smooth skin, not the dark hair ring.
             self.assertGreater(float(arr[86:170, 44:98].mean()), 110.0, slot)
 
-    def test_penile_3d_hair_cards_removed_for_requested_avatars(self):
-        for av in HAIR_TRIMMED:
-            slots = ("basis", "nude", "alltag") if av == "ian_francis" else ("basis", "nude")
-            for slot in slots:
+    def test_3d_leg_hair_tubes_removed_for_all_avatars(self):
+        """v66: the aliasing 3D leg-hair tubes/materials are gone from every GLB."""
+        for av in ALL_AVATARS:
+            for slot in ("basis", "alltag", "sport", "nude"):
                 path = ROOT / f"assets/avatar3d/{av}_{slot}.glb"
                 doc, binc = _glb(path)
-                joints = doc["skins"][0]["joints"]
-                names = [doc["nodes"][j].get("name", "") for j in joints]
-                pen_idx = [i for i, n in enumerate(names) if "Penis" in n or "Testicle" in n]
-                leg_verts = 0
-                bad = 0
-                for mesh in doc["meshes"]:
-                    if "LegHair" not in mesh.get("name", ""):
+                self.assertFalse(any("LegHair" in m.get("name", "") for m in doc["meshes"]), path)
+                self.assertFalse(any("Beinhaar 3D" in m.get("name", "") for m in doc["materials"]), path)
+                # Skin/outfit material stays matte without the legacy roughness atlas.
+                for material in doc.get("materials", []):
+                    if "Achselhaar" in material.get("name", "") or "Beinhaar" in material.get("name", ""):
                         continue
-                    for prim in mesh["primitives"]:
-                        leg_verts += doc["accessors"][prim["attributes"]["POSITION"]]["count"]
-                        j = _accessor(doc, binc, prim["attributes"]["JOINTS_0"])
-                        w = _accessor(doc, binc, prim["attributes"]["WEIGHTS_0"])
-                        pen_weight = np.isin(j, pen_idx) & (w > 0.5)
-                        bad += int(pen_weight.any(axis=1).sum())
-                self.assertEqual(bad, 0, (av, slot))
-                key = (av, slot)
-                if key in EXPECTED_LEGHAIR_VERTS:
-                    self.assertEqual(leg_verts, EXPECTED_LEGHAIR_VERTS[key], key)
+                    pbr = material.get("pbrMetallicRoughness", {})
+                    self.assertNotIn("metallicRoughnessTexture", pbr, path)
+                    self.assertEqual(pbr.get("metallicFactor"), 0, path)
+                    self.assertAlmostEqual(pbr.get("roughnessFactor"), 0.8, places=4, msg=str(path))
 
-    def test_untouched_avatars_keep_original_hair_and_structure(self):
+    def test_mark_and_anton_keep_new_atlas_and_axilla_structure(self):
         for av in ("mark_phillips", "anton_drieger"):
             for slot, expected in (("basis", EXPECTED_BASIS_ATLAS_PIXEL_SHA256[av]),
                                    ("nude", EXPECTED_NUDE_ATLAS_PIXEL_SHA256[av])):
                 doc, imgs = _glb_images(ROOT / f"assets/avatar3d/{av}_{slot}.glb")
-                self.assertEqual(len(doc["meshes"]), 3, (av, slot))
+                self.assertEqual(len(doc["meshes"]), 2, (av, slot))
+                self.assertTrue(any("AxillaHair" in m.get("name", "") for m in doc["meshes"]), (av, slot))
+                self.assertFalse(any("LegHair" in m.get("name", "") for m in doc["meshes"]), (av, slot))
                 _name, raw = _body_diffuse(imgs)
                 arr = np.asarray(Image.open(io.BytesIO(raw)).convert("RGBA"))
                 self.assertEqual(hashlib.sha256(arr.tobytes()).hexdigest(), expected, (av, slot))
 
-
     def test_jannik_hand_and_foot_dorsal_hair(self):
         expected = {
-            ("nude", "hand"): "b0a47c91912969c956ff0787246f163deb3bd058b0243bb06dcd79e9a6f234b8",
-            ("nude", "foot"): "61e1d835b3c6354cfe83f1f4616f0c8f06cfe321b28cadb29387f07ddf0542c5",
-            ("alltag", "hand"): "6856223f2a8db1b2a9a0d98023778ad083207acf40f48469933789ff70ae0b1e",
-            ("sport", "hand"): "42b3f14781bcb019319d1a9bd44c8d7b690d10d41467f4872d790ef1fc1aadfb",
-            ("sport", "foot"): "fa4071d91bcb003e409af0863467147a0c1f803b37c6c81ccd3a5d852d9fae61",
+            ("nude", "hand"): "30f2e17f809c676d2866a0fa1296a603d9a1501b9a5edc6f2b4d69d5bd1cd3ba",
+            ("nude", "foot"): "e3350a1b75a85f05122d0d0dfc8cd41ccf851ff69e15cbb341cba6336d0a26a2",
+            ("alltag", "hand"): "d119f6c00887a99b27df6e352a79e007537da7e6e6298d6102f2dbed8be0f7ac",
+            ("sport", "hand"): "84397363a50714eb09b98aa992ff29b2226d1feb50bbf9e619b5357f40e436b8",
+            ("sport", "foot"): "c22229a819c6416c5bd78e0e7820a44218ed3fc474e12970664988a5d151ee3c",
         }
         rois = {"hand": (1040, 2860, 2048, 3190), "foot": (0, 3750, 1024, 4096)}
         # v65: Basis carries the same dorsal hair as Sport/Nude.
@@ -233,9 +211,9 @@ class TextureV60Tests(unittest.TestCase):
         _name, raw = _body_diffuse(imgs)
         basis_arr = np.asarray(Image.open(io.BytesIO(raw)).convert("RGBA"))
         self.assertEqual(hashlib.sha256(basis_arr[2860:3190, 1040:2048].tobytes()).hexdigest(),
-                         "4117cd8865b777a7116e22ec1f2470062c21ce6584f1fe9b73b8747fccb858f9")
+                         "b89e84a687286383a1e923e95125cc7120775c549ce9734e947e56e45ae298fb")
         self.assertEqual(hashlib.sha256(basis_arr[3750:4096, 0:1024].tobytes()).hexdigest(),
-                         "f0bf699ca5b15ed96f7171fc9c2330a61e737e7dea40c07d67be931d48b5e77f")
+                         "4d936b3c77625f91346618276edde692ec3191d765aba69b425e928cc4fe52bd")
         for slot in ("nude", "alltag", "sport"):
             doc, imgs = _glb_images(ROOT / f"assets/avatar3d/jannik_schumann_{slot}.glb")
             _name, raw = _body_diffuse(imgs)
@@ -248,8 +226,8 @@ class TextureV60Tests(unittest.TestCase):
                 digest = hashlib.sha256(arr[y0:y1, x0:x1].tobytes()).hexdigest()
                 self.assertEqual(digest, expected[(effective, region)], (slot, region))
         # Die Alltag-/Sport-GLBs tragen die neuen Jannik-Atlanten.
-        for slot, digest in (("alltag", "2380188fb8951f5240158a4f84a8d470784a9b00a82497bef00793046e151550"),
-                             ("sport", "a24acbf23f56611dbf657f888c30707496a0869a4403b35af619cdece7463611")):
+        for slot, digest in (("alltag", "4366d02356010ca948942e47281fa71b400246c4c9aec66b050d31a8e2f3e0aa"),
+                             ("sport", "4371feaab42275d7d80805c228faf6bd2769be3f69ca0458d4fb8753ef839f8d")):
             doc, imgs = _glb_images(ROOT / f"assets/avatar3d/jannik_schumann_{slot}.glb")
             _name, raw = _body_diffuse(imgs)
             arr = np.asarray(Image.open(io.BytesIO(raw)).convert("RGBA"))
@@ -275,16 +253,16 @@ class TextureV60Tests(unittest.TestCase):
 
     def test_build_versions_v60(self):
         from app import config
-        self.assertEqual(config.WEB_BUILD, "mateo-v65")
+        self.assertEqual(config.WEB_BUILD, "mateo-v66")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v65';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v66';", app)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v65"', html)
+        self.assertIn('content="mateo-v66"', html)
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v65';", sw)
-        for tok in ("/static/app.js?v=66", "/static/avatar3d.js?v=32",
+        self.assertIn("var VERSION = 'mateo-v66';", sw)
+        for tok in ("/static/app.js?v=67", "/static/avatar3d.js?v=33",
                     "/static/avatar3d_companion.js?v=10", "/static/styles.css?v=45"):
             self.assertIn(tok, html)
             self.assertIn(tok, sw)

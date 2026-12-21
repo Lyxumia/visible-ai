@@ -515,88 +515,51 @@ class ActivityCatalogTests(unittest.TestCase):
                       "cavity_nodes", "(node_normals[:, 2] < -0.45)", "(spine_w < 0.28)",
                       "radii = np.array([0.021, 0.041, 0.024]", "share < 0.70", "embed_depth = 0.0013"):
             self.assertIn(token, axilla)
-        # Denser leg texture strokes for both avatars plus instanced 3D leg hair.
+        # v66: fine supersampled texture groom replaces the aliasing 3D leg tubes.
         skin = (ROOT / "Avatare/Skripte/avatar_matthias_skin.py").read_text(encoding="utf-8")
         self.assertIn('"matthias_schweighoefer": {"tone": True, "warm": 0.66, "chest": 14500.0, "legs": 90000.0}', skin)
         self.assertIn('"jannik_schumann": {"tone": False, "warm": 0.95, "chest": 0.0, "legs": 88000.0}', skin)
-        for _avatar in ("mark_phillips", "colten_derozen", "anton_drieger", "ian_francis",
-                        "johnny_schwarz", "mateo_busch"):
-            if _avatar == "ian_francis":
-                self.assertIn(f'"{_avatar}": {{"tone": False, "warm":', skin)
-            else:
-                self.assertIn(f'"{_avatar}": {{"tone": False, "warm":', skin)
         self.assertIn("def warm_skin", skin)
         self.assertIn("strict_skin_mask", skin)
         self.assertIn("skin_ref_path", skin)
-        legs = (ROOT / "Avatare/Skripte/avatar_leg_hair3d.py").read_text(encoding="utf-8")
-        self.assertIn('"jannik_schumann": {"rgb": (70, 49, 32), "density": 9600.0', legs)
-        self.assertIn('"matthias_schweighoefer": {"rgb": (88, 62, 38), "density": 9900.0', legs)
-        for _avatar in ("mark_phillips", "colten_derozen", "anton_drieger", "ian_francis",
-                        "johnny_schwarz", "mateo_busch"):
-            self.assertIn(f'"{_avatar}": {{"rgb":', legs)
-        self.assertIn("AVATARS_LEG = (\"mark_phillips\"", legs)
-        self.assertIn("v3_night", legs)
-        self.assertIn("RINGS = 4", legs)
-        self.assertIn("SIDES = 3", legs)
-        self.assertIn('obj["avatar_leg_hair_variant"] = slot', legs)
-        self.assertIn("smooth(0.055, 0.120, z) * (1.0 - smooth(0.760, 0.895, z))", skin)
-        self.assertIn("_smooth(0.055, 0.120, z) * (1.0 - _smooth(0.760, 0.895, z))", legs)
-        expected_leg = {
-            ("mark_phillips", "basis"): 57108, ("mark_phillips", "alltag"): 53448,
-            ("mark_phillips", "sport"): 51516, ("mark_phillips", "nude"): 58068,
-            ("colten_derozen", "basis"): 60816, ("colten_derozen", "alltag"): 50676,
-            ("colten_derozen", "sport"): 53916, ("colten_derozen", "nude"): 58128,
-            ("anton_drieger", "basis"): 51480, ("anton_drieger", "alltag"): 50592,
-            ("anton_drieger", "sport"): 50220, ("anton_drieger", "nude"): 51444,
-            ("jannik_schumann", "basis"): 64380, ("jannik_schumann", "alltag"): 35376,
-            ("jannik_schumann", "sport"): 62808, ("jannik_schumann", "nude"): 66180,
-            ("ian_francis", "basis"): 23340, ("ian_francis", "alltag"): 22956,
-            ("ian_francis", "sport"): 22716, ("ian_francis", "nude"): 23376,
-            ("johnny_schwarz", "basis"): 53976, ("johnny_schwarz", "alltag"): 52500,
-            ("johnny_schwarz", "sport"): 52920, ("johnny_schwarz", "nude"): 54036,
-            ("mateo_busch", "basis"): 56916, ("mateo_busch", "alltag"): 55572,
-            ("mateo_busch", "sport"): 55368, ("mateo_busch", "nude"): 55548,
-            ("matthias_schweighoefer", "basis"): 64500, ("matthias_schweighoefer", "alltag"): 37668,
-            ("matthias_schweighoefer", "sport"): 63324, ("matthias_schweighoefer", "nude"): 64680,
-        }
-        for (avatar, outfit), verts in expected_leg.items():
-            path = ROOT / f"assets/avatar3d/{avatar}_{outfit}.glb"
-            data = path.read_bytes()
-            _magic, _version, _length = struct.unpack_from("<III", data, 0)
-            offset = 12
-            doc = binary = None
-            while offset < len(data):
-                clen, ctype = struct.unpack_from("<II", data, offset)
-                offset += 8
-                chunk = data[offset:offset + clen]
-                offset += clen
-                if ctype == 0x4E4F534A:
-                    doc = json.loads(chunk.decode("utf-8"))
-                elif ctype == 0x004E4942:
-                    binary = chunk
-            self.assertIsNotNone(doc, path)
-            leg_meshes = [m for m in doc.get("meshes", []) if "LegHair" in m.get("name", "")]
-            self.assertEqual(len(leg_meshes), 1, path)
-            self.assertEqual(len(leg_meshes[0]["primitives"]), 3, path)
-            self.assertIn(len(doc["skins"][0]["joints"]), (173, 185), path)
-            # Verify all primitives are skinned, matte and reference the leg-hair materials.
-            total = 0
-            for prim in leg_meshes[0]["primitives"]:
-                attrs = prim["attributes"]
-                for key in ("POSITION", "NORMAL", "JOINTS_0", "WEIGHTS_0"):
-                    self.assertIn(key, attrs, path)
-                ac = doc["accessors"][attrs["POSITION"]]
-                total += ac["count"]
-                mat = doc["materials"][prim["material"]]
-                self.assertIn("Beinhaar 3D", mat.get("name", ""), path)
-                self.assertEqual(mat["pbrMetallicRoughness"].get("roughnessFactor"), 0.8, path)
-            # v52 reference counts (Mark leg-hair roots on genitals pruned). Demand at least double the actual skinned
-            # strands on every slot, with an explicit upper mobile budget.
-            self.assertEqual(total % 12, 0, path)
-            self.assertGreaterEqual(total, verts, path)
-            self.assertLessEqual(total, verts, path)
-            # v54: Ian's leg hair is deliberately lighter/sparser to match his torso tone.
-            self.assertGreater(total, 20000 if avatar == "ian_francis" else 30000, path)
+        groom = (ROOT / "Avatare/Skripte/avatar_hair_v66.py").read_text(encoding="utf-8")
+        for token in ("PROFILES", "SS = 2", "_stroke_layers", "_leg_field", "_arm_field",
+                      "_chest_field", "_dorsal_hand_field", "_dorsal_foot_field",
+                      "strict_skin_mask", "Image.LANCZOS", "mask.astype(np.float32)",
+                      "avatar_leg_hair_variant", "_mark_legacy_grade"):
+            self.assertIn(token, groom)
+        import ast, re
+        block = re.search(r"PROFILES = (\{.*?\n\})", groom, re.S).group(1)
+        leg_profiles = ast.literal_eval(block)
+        avatars = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
+                   "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+        self.assertEqual(set(leg_profiles), set(avatars))
+        self.assertEqual(len({(v["leg_density"], v["arm_density"], v["rgb"]) for v in leg_profiles.values()}), 8)
+        self.assertLess(leg_profiles["ian_francis"]["leg_density"], 70000.0)
+        self.assertGreater(leg_profiles["matthias_schweighoefer"]["leg_density"], 120000.0)
+        for avatar in avatars:
+            for outfit in ("basis", "alltag", "sport", "nude"):
+                path = ROOT / f"assets/avatar3d/{avatar}_{outfit}.glb"
+                raw = path.read_bytes()
+                off, doc = 12, None
+                while off < len(raw):
+                    clen, ctype = struct.unpack_from("<II", raw, off)
+                    off += 8
+                    chunk = raw[off:off + clen]
+                    off += clen
+                    if ctype == 0x4E4F534A:
+                        doc = json.loads(chunk.decode("utf-8"))
+                self.assertFalse(any("LegHair" in m.get("name", "") for m in doc.get("meshes", [])), path)
+                self.assertFalse(any("Beinhaar 3D" in m.get("name", "") for m in doc.get("materials", [])), path)
+                for material in doc.get("materials", []):
+                    pbr = material.get("pbrMetallicRoughness", {})
+                    self.assertNotIn("metallicRoughnessTexture", pbr, path)
+                    self.assertEqual(pbr.get("metallicFactor"), 0, path)
+                    self.assertAlmostEqual(pbr.get("roughnessFactor"), 0.8, places=4, msg=str(path))
+                # Total geometry stays far below the old 3D-tube budget.
+                total_v = sum(p["attributes"]["POSITION"] and doc["accessors"][p["attributes"]["POSITION"]]["count"]
+                              for m in doc.get("meshes", []) for p in m["primitives"])
+                self.assertLess(total_v, 150000, path)
         # The same penile mesh/material is attached to Matthias' Nude and Basis bodies.
         # v65: Basis uses a separate cleaned penis material so Nude stays untouched.
         penis = (ROOT / "Avatare/Skripte/avatar_matthias_penis.py").read_text(encoding="utf-8")

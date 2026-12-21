@@ -98,10 +98,10 @@ class V65BasisFinishTests(unittest.TestCase):
 
     def test_basis_glans_has_no_ragged_dark_hair_line(self):
         expected = {
-            "jannik_schumann": "b7ea66f694dc57c357eaab3e444c2878dbca010a07a4c06a56650c24c0036de9",
-            "colten_derozen": "d2658fe62c5ba91e95dcf66f5a243b008a98621cd5bddc6d12e1ed4ba13a0572",
-            "mateo_busch": "9dbd4e64d17884de04d46b505f5e04b59acd1d9a29c55f30c783a077284bd299",
-            "johnny_schwarz": "ca4439503ed43a82df09e5df07e3dee4e112c4c418e724a22acdce10355ebc1a",
+            "jannik_schumann": "5d29d9a1dc1e0e40f8eff9e5fe01b2d0bf218a36e6f3662eea1200e8c4561149",
+            "colten_derozen": "82814e116dd1028565491b0da4b89fe8b3416a6e98b13c6deb56553d166244eb",
+            "mateo_busch": "fd6a182613910e40526a489494cfd38fd68bf37e5dddf2e5451656e291eec4d0",
+            "johnny_schwarz": "9213e2d1c968052c2e2b812bc95ad34321816beb92c82c9e79da5ee28ccb14cd",
         }
         for av, digest in expected.items():
             arr = _basis_body_image(av)
@@ -116,9 +116,9 @@ class V65BasisFinishTests(unittest.TestCase):
             self.assertLessEqual(float(dark.max()), 12.0, av)
         # Nude glans textures stay untouched (only Nude axilla geometry changes).
         nude_hashes = {
-            "jannik_schumann": "523e3433d2e231011ab429bc3bf6790a6f94ec27558b3f6aced662e4094537ce",
-            "colten_derozen": "1a6ed6d1becead8b52c725d4fd1848c78c2b09b6ecc50a96b48c08c8fee7a364",
-            "mateo_busch": "50d51530cba86cbf1ed12f0c5b7f4574567cbf5c1f43252ed999a4172d5c7179",
+            "jannik_schumann": "9d8f3afd7edf445013869e959efeb94cd20fc772bc10a5474dc67314f5d536f7",
+            "colten_derozen": "0e3a670bb7cbc5234d454225f588864690062899fe11f43279a1fc280956f127",
+            "mateo_busch": "014614bc4ad0ff364120593bd6824351c0c497805bdd49e46d7930dd35551c45",
         }
         for av, digest in nude_hashes.items():
             doc, imgs = _glb_images(ROOT / f"assets/avatar3d/{av}_nude.glb")
@@ -128,8 +128,8 @@ class V65BasisFinishTests(unittest.TestCase):
 
     def test_jannik_and_johnny_dorsal_hair_on_basis_and_nude(self):
         coverage = {
-            "jannik_schumann": {"hand": (15000, 30000), "foot": (30000, 50000)},
-            "johnny_schwarz": {"hand": (12000, 30000), "foot": (25000, 45000)},
+            "jannik_schumann": {"hand": (8000, 14000), "foot": (18000, 28000)},
+            "johnny_schwarz": {"hand": (6000, 11000), "foot": (14000, 25000)},
         }
         for av in ("jannik_schumann", "johnny_schwarz"):
             for slot in ("basis", "nude"):
@@ -144,28 +144,34 @@ class V65BasisFinishTests(unittest.TestCase):
         # Jannik Basis matches the regenerated Sport/Nude dorsal hair.
         arr = _basis_body_image("jannik_schumann")
         self.assertEqual(hashlib.sha256(arr[2860:3190, 1040:2048].tobytes()).hexdigest(),
-                         "4117cd8865b777a7116e22ec1f2470062c21ce6584f1fe9b73b8747fccb858f9")
+                         "b89e84a687286383a1e923e95125cc7120775c549ce9734e947e56e45ae298fb")
         self.assertEqual(hashlib.sha256(arr[3750:4096, 0:1024].tobytes()).hexdigest(),
-                         "f0bf699ca5b15ed96f7171fc9c2330a61e737e7dea40c07d67be931d48b5e77f")
+                         "4d936b3c77625f91346618276edde692ec3191d765aba69b425e928cc4fe52bd")
         arr = _basis_body_image("johnny_schwarz")
         self.assertEqual(hashlib.sha256(arr[2860:3190, 1040:2048].tobytes()).hexdigest(),
-                         "df0a620ef3a31b4418c474007e8064ce6a4c10a923d961288a169188979fa1de")
+                         "b9fc3c955e0ad6238d20c5dd3393d3ec12fa97ad0326f13b4650f79d5042165c")
         self.assertEqual(hashlib.sha256(arr[3750:4096, 0:1024].tobytes()).hexdigest(),
-                         "b0d071f3738e4d5d9364116cf1926e6aed544bbb902ad368ebea74cfc70c8a65")
+                         "cf4322ba0f1ec8f210b7f9bd9d2a63e902b1c2036e7fd27b9c19c7aec0dc3267")
 
-    def test_leg_hair_and_documented_materials_stay_present(self):
-        src = (ROOT / "Avatare/Skripte/avatar_v65_finish.py").read_text(encoding="utf-8")
+    def test_v66_fine_hair_and_axilla_replace_leg_tubes(self):
+        v65 = (ROOT / "Avatare/Skripte/avatar_v65_finish.py").read_text(encoding="utf-8")
         for token in ("GLANS_BOX", "DORSAL_SOURCE", "AxillaHair_sport", "_copy_axilla",
                       "MatthiasSchweighofer_penis_basis_v65", "target.vertex_groups.clear()"):
-            self.assertIn(token, src)
+            self.assertIn(token, v65)
+        v66 = (ROOT / "Avatare/Skripte/avatar_hair_v66.py").read_text(encoding="utf-8")
+        for token in ("SS = 2", "_stroke_layers", "_leg_field", "_arm_field", "_chest_field",
+                      "_dorsal_hand_field", "_dorsal_foot_field", "TONE_FACTORS", "mask.astype(np.float32)",
+                      "Image.LANCZOS", "avatar_leg_hair_variant"):
+            self.assertIn(token, v66)
         for av in AVATARS:
             for slot in ("basis", "nude", "sport", "alltag"):
                 doc, _ = _glb_images(ROOT / f"assets/avatar3d/{av}_{slot}.glb")
+                self.assertFalse(any("LegHair" in m.get("name", "") for m in doc.get("meshes", [])), (av, slot))
+                self.assertFalse(any("Beinhaar 3D" in m.get("name", "") for m in doc.get("materials", [])), (av, slot))
                 if av == "matthias_schweighoefer" and slot == "alltag":
+                    self.assertFalse(any("AxillaHair" in m.get("name", "") for m in doc.get("meshes", [])), (av, slot))
                     continue
-                self.assertTrue(any("AxillaHair" in m.get("name", "") for m in doc["meshes"]), (av, slot))
-                self.assertTrue(any("LegHair" in m.get("name", "") for m in doc["meshes"]), (av, slot))
-
+                self.assertTrue(any("AxillaHair" in m.get("name", "") for m in doc.get("meshes", [])), (av, slot))
 
 if __name__ == "__main__":
     unittest.main()

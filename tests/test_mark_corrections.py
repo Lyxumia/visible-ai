@@ -99,23 +99,21 @@ class MarkCorrectionTests(unittest.TestCase):
         band = img[front_center + 8:front_center + 26, 100:900].mean(axis=2)
         self.assertGreater(float(band.std(axis=1).mean()), 1.2)
 
-    def test_3d_leg_hair_has_no_roots_on_penis_or_glans(self):
+    def test_3d_leg_hair_tubes_are_removed_in_every_slot(self):
         for slot in ("basis", "alltag", "sport", "nude"):
             doc, binary = _load_glb(ROOT / f"assets/avatar3d/mark_phillips_{slot}.glb")
-            for mesh in doc["meshes"]:
-                if "LegHair" not in mesh.get("name", ""):
-                    continue
-                pos = _accessor(doc, binary, mesh["primitives"][0]["attributes"]["POSITION"])
-                # glTF is Y-up: Blender (x,y,z) -> (x,z,-y); penis/glans core box.
-                hit = ((np.abs(pos[:, 0]) < 0.040) & (pos[:, 1] > 0.780) & (pos[:, 2] > 0.030)).sum()
-                self.assertEqual(int(hit), 0, slot)
+            self.assertFalse(any("LegHair" in m.get("name", "") for m in doc["meshes"]), slot)
+            self.assertFalse(any("Beinhaar 3D" in m.get("name", "") for m in doc["materials"]), slot)
 
     def test_pipeline_scripts_exclude_genitals_from_leg_hair(self):
         skin = (ROOT / "Avatare/Skripte/avatar_matthias_skin.py").read_text(encoding="utf-8")
         leg = (ROOT / "Avatare/Skripte/avatar_leg_hair3d.py").read_text(encoding="utf-8")
         self.assertIn("ax < 0.050 and y < -0.025 and z > 0.780", skin)
         self.assertIn("abs(x) < 0.050 and y < -0.025 and z > 0.780", leg)
-        self.assertIn('"mark_phillips": {"rgb": (97, 72, 52)', leg)
+        groom = (ROOT / "Avatare/Skripte/avatar_hair_v66.py").read_text(encoding="utf-8")
+        self.assertIn("ax < 0.050 and y < -0.025 and z > 0.780", groom)
+        self.assertIn("_mark_legacy_grade", groom)
+        self.assertIn('"mark_phillips": {"rgb": (94, 69, 49)', groom)
 
 
 if __name__ == "__main__":

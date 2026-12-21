@@ -1,0 +1,435 @@
+{
+ "build": "mateo-v66",
+ "generated": "2026-12-21",
+ "branch": "opencode/v62-fix",
+ "geometry_and_files": {
+  "totals": {
+   "before": {
+    "files": 32,
+    "bytes": 408558248,
+    "meshes": 95,
+    "vertices": 3254198,
+    "triangles": 5161837,
+    "materials": 223
+   },
+   "after": {
+    "files": 32,
+    "bytes": 321596708,
+    "meshes": 63,
+    "vertices": 1618646,
+    "triangles": 2708509,
+    "materials": 127
+   }
+  },
+  "per_avatar": {
+   "mark_phillips": {
+    "before": {
+     "bytes": 49233752,
+     "vertices": 410199,
+     "triangles": 657240,
+     "meshes": 12
+    },
+    "after": {
+     "bytes": 36121800,
+     "vertices": 190059,
+     "triangles": 327030,
+     "meshes": 8
+    }
+   },
+   "colten_derozen": {
+    "before": {
+     "bytes": 47082700,
+     "vertices": 421535,
+     "triangles": 665642,
+     "meshes": 12
+    },
+    "after": {
+     "bytes": 36677416,
+     "vertices": 197999,
+     "triangles": 330338,
+     "meshes": 8
+    }
+   },
+   "anton_drieger": {
+    "before": {
+     "bytes": 57634652,
+     "vertices": 415729,
+     "triangles": 660297,
+     "meshes": 12
+    },
+    "after": {
+     "bytes": 45645684,
+     "vertices": 211993,
+     "triangles": 354693,
+     "meshes": 8
+    }
+   },
+   "jannik_schumann": {
+    "before": {
+     "bytes": 52385524,
+     "vertices": 425587,
+     "triangles": 669954,
+     "meshes": 12
+    },
+    "after": {
+     "bytes": 40531996,
+     "vertices": 196843,
+     "triangles": 326838,
+     "meshes": 8
+    }
+   },
+   "ian_francis": {
+    "before": {
+     "bytes": 42191320,
+     "vertices": 287977,
+     "triangles": 453617,
+     "meshes": 12
+    },
+    "after": {
+     "bytes": 35707400,
+     "vertices": 195589,
+     "triangles": 315035,
+     "meshes": 8
+    }
+   },
+   "johnny_schwarz": {
+    "before": {
+     "bytes": 63487048,
+     "vertices": 525224,
+     "triangles": 857441,
+     "meshes": 12
+    },
+    "after": {
+     "bytes": 53008584,
+     "vertices": 311792,
+     "triangles": 537293,
+     "meshes": 8
+    }
+   },
+   "mateo_busch": {
+    "before": {
+     "bytes": 48413404,
+     "vertices": 430245,
+     "triangles": 674376,
+     "meshes": 12
+    },
+    "after": {
+     "bytes": 37601664,
+     "vertices": 206841,
+     "triangles": 339270,
+     "meshes": 8
+    }
+   },
+   "matthias_schweighoefer": {
+    "before": {
+     "bytes": 48129848,
+     "vertices": 337702,
+     "triangles": 523270,
+     "meshes": 11
+    },
+    "after": {
+     "bytes": 36302164,
+     "vertices": 107530,
+     "triangles": 178012,
+     "meshes": 7
+    }
+   }
+  },
+  "texture_count_unchanged": 98
+ },
+ "profiles": {
+  "mark_phillips": {
+   "rgb": [
+    94,
+    69,
+    49
+   ],
+   "leg_density": 105000.0,
+   "arm_density": 72000.0,
+   "chest_density": 12000.0,
+   "dorsal_density": 16000.0,
+   "length": 1.0,
+   "width": 0.94,
+   "opacity": 0.94,
+   "curl": 1.0
+  },
+  "colten_derozen": {
+   "rgb": [
+    48,
+    36,
+    27
+   ],
+   "leg_density": 122000.0,
+   "arm_density": 82000.0,
+   "chest_density": 10000.0,
+   "dorsal_density": 16000.0,
+   "length": 1.03,
+   "width": 0.98,
+   "opacity": 0.96,
+   "curl": 1.04
+  },
+  "anton_drieger": {
+   "rgb": [
+    78,
+    57,
+    38
+   ],
+   "leg_density": 100000.0,
+   "arm_density": 68000.0,
+   "chest_density": 10000.0,
+   "dorsal_density": 15000.0,
+   "length": 0.97,
+   "width": 0.94,
+   "opacity": 0.92,
+   "curl": 0.96
+  },
+  "jannik_schumann": {
+   "rgb": [
+    70,
+    50,
+    33
+   ],
+   "leg_density": 132000.0,
+   "arm_density": 90000.0,
+   "chest_density": 13000.0,
+   "dorsal_density": 19000.0,
+   "length": 1.06,
+   "width": 1.0,
+   "opacity": 0.98,
+   "curl": 1.06
+  },
+  "ian_francis": {
+   "rgb": [
+    90,
+    68,
+    50
+   ],
+   "leg_density": 58000.0,
+   "arm_density": 42000.0,
+   "chest_density": 5000.0,
+   "dorsal_density": 10000.0,
+   "length": 0.92,
+   "width": 0.88,
+   "opacity": 0.7,
+   "curl": 0.92
+  },
+  "johnny_schwarz": {
+   "rgb": [
+    100,
+    73,
+    47
+   ],
+   "leg_density": 122000.0,
+   "arm_density": 84000.0,
+   "chest_density": 12000.0,
+   "dorsal_density": 19000.0,
+   "length": 1.04,
+   "width": 0.98,
+   "opacity": 0.96,
+   "curl": 1.02
+  },
+  "mateo_busch": {
+   "rgb": [
+    58,
+    41,
+    28
+   ],
+   "leg_density": 118000.0,
+   "arm_density": 80000.0,
+   "chest_density": 11000.0,
+   "dorsal_density": 16000.0,
+   "length": 1.02,
+   "width": 0.96,
+   "opacity": 0.95,
+   "curl": 1.02
+  },
+  "matthias_schweighoefer": {
+   "rgb": [
+    88,
+    63,
+    40
+   ],
+   "leg_density": 145000.0,
+   "arm_density": 96000.0,
+   "chest_density": 16500.0,
+   "dorsal_density": 17000.0,
+   "length": 1.08,
+   "width": 1.0,
+   "opacity": 1.0,
+   "curl": 1.04
+  }
+ },
+ "temporal_and_speckle": {
+  "method": "Chromium/Edge headless + SwiftShader; fixed studio light; 7 micro-orbit leg frames (-2..+2 deg) and 4 standing-pose frames; headless SwiftShader numbers are relative indicators, not device benchmarks",
+  "before": {
+   "matthias_schweighoefer_sport": {
+    "camera_orbit": {
+     "meanspeck10": 0.2679,
+     "speck20": 0.1457,
+     "hf_dark": 15.17,
+     "tdiff_mean": 26.42,
+     "tdiff_p95": 68.0
+    },
+    "standing_motion": {
+     "meanspeck10": 0.2672,
+     "speck20": 0.1451,
+     "hf_dark": 15.14,
+     "tdiff_mean": 6.92,
+     "tdiff_p95": 23.67
+    }
+   },
+   "jannik_schumann_nude": {
+    "camera_orbit": {
+     "meanspeck10": 0.2023,
+     "speck20": 0.0901,
+     "hf_dark": 12.76,
+     "tdiff_mean": 23.89,
+     "tdiff_p95": 60.67
+    },
+    "standing_motion": {
+     "meanspeck10": 0.2018,
+     "speck20": 0.0899,
+     "hf_dark": 12.75,
+     "tdiff_mean": 5.27,
+     "tdiff_p95": 17.33
+    }
+   },
+   "colten_derozen_sport": {
+    "camera_orbit": {
+     "meanspeck10": 0.251,
+     "speck20": 0.1232,
+     "hf_dark": 16.21,
+     "tdiff_mean": 27.11,
+     "tdiff_p95": 67.83
+    },
+    "standing_motion": {
+     "meanspeck10": 0.251,
+     "speck20": 0.1229,
+     "hf_dark": 16.19,
+     "tdiff_mean": 6.11,
+     "tdiff_p95": 18.67
+    }
+   },
+   "mark_phillips_alltag": {
+    "camera_orbit": {
+     "meanspeck10": 0.3035,
+     "speck20": 0.1685,
+     "hf_dark": 17.32,
+     "tdiff_mean": 30.29,
+     "tdiff_p95": 74.67
+    },
+    "standing_motion": {
+     "meanspeck10": 0.3032,
+     "speck20": 0.168,
+     "hf_dark": 17.28,
+     "tdiff_mean": 7.74,
+     "tdiff_p95": 24.0
+    }
+   }
+  },
+  "after": {
+   "matthias_schweighoefer_sport": {
+    "camera_orbit": {
+     "meanspeck10": 0.061,
+     "speck20": 0.0063,
+     "hf_dark": 4.96,
+     "tdiff_mean": 11.42,
+     "tdiff_p95": 28.33
+    },
+    "standing_motion": {
+     "meanspeck10": 0.0612,
+     "speck20": 0.0065,
+     "hf_dark": 4.97,
+     "tdiff_mean": 1.87,
+     "tdiff_p95": 5.67
+    }
+   },
+   "jannik_schumann_nude": {
+    "camera_orbit": {
+     "meanspeck10": 0.0704,
+     "speck20": 0.0067,
+     "hf_dark": 5.51,
+     "tdiff_mean": 14.8,
+     "tdiff_p95": 36.33
+    },
+    "standing_motion": {
+     "meanspeck10": 0.0704,
+     "speck20": 0.0067,
+     "hf_dark": 5.5,
+     "tdiff_mean": 1.93,
+     "tdiff_p95": 6.0
+    }
+   },
+   "colten_derozen_sport": {
+    "camera_orbit": {
+     "meanspeck10": 0.1376,
+     "speck20": 0.0281,
+     "hf_dark": 7.71,
+     "tdiff_mean": 16.4,
+     "tdiff_p95": 40.5
+    },
+    "standing_motion": {
+     "meanspeck10": 0.1376,
+     "speck20": 0.028,
+     "hf_dark": 7.72,
+     "tdiff_mean": 2.76,
+     "tdiff_p95": 8.0
+    }
+   },
+   "mark_phillips_alltag": {
+    "camera_orbit": {
+     "meanspeck10": 0.1484,
+     "speck20": 0.0354,
+     "hf_dark": 7.75,
+     "tdiff_mean": 18.37,
+     "tdiff_p95": 45.33
+    },
+    "standing_motion": {
+     "meanspeck10": 0.1486,
+     "speck20": 0.0352,
+     "hf_dark": 7.73,
+     "tdiff_mean": 2.78,
+     "tdiff_p95": 9.0
+    }
+   }
+  }
+ },
+ "webkit_mobile_emulation": {
+  "viewport": "390x844 CSS, DPR3, canvas 576x864, Playwright WebKit 27.2; not a physical iPhone test",
+  "fps_before": {
+   "matthias_schweighoefer_sport": 62,
+   "jannik_schumann_nude": 56,
+   "mark_phillips_alltag": 40,
+   "ian_francis_nude": 56,
+   "colten_derozen_sport": 63,
+   "johnny_schwarz_sport": 63
+  },
+  "fps_after": {
+   "matthias_schweighoefer_sport": 63,
+   "jannik_schumann_nude": 55,
+   "mark_phillips_alltag": 37,
+   "ian_francis_nude": 54,
+   "colten_derozen_sport": 63,
+   "johnny_schwarz_sport": 63
+  }
+ },
+ "living_mode_session": {
+  "duration_s": 150,
+  "samples": 15,
+  "clips": [
+   "a2_laufstil_01",
+   "balance_flow",
+   "calisthenics_flow",
+   "eliza_squats",
+   "stand",
+   "stretch_flow",
+   "yoga_flow"
+  ],
+  "errors": [],
+  "fps_range": [
+   21,
+   27
+  ]
+ },
+ "visual_evidence_local_dir": "$TMPDIR/hair_v66 (lokal, nicht versioniert)"
+}

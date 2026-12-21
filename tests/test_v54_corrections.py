@@ -89,17 +89,28 @@ class V54CorrectionTests(unittest.TestCase):
             self.assertGreater(ratio, 0.90, f"{slot}: Beine weichen vom Oberkörper ab ({ratio:.2f})")
 
     def test_ian_leg_hair_remains_visible_but_lightened(self):
-        doc, binary = _load_glb(ROOT / "assets/avatar3d/ian_francis_alltag.glb")
-        leg_mats = [m for m in doc["materials"] if "Beinhaar" in m.get("name", "")]
-        self.assertEqual(len(leg_mats), 3)
-        factors = [m["pbrMetallicRoughness"]["baseColorFactor"] for m in leg_mats]
-        # v53 used near-black (34,26,20); v54 keeps natural hair in a warmer brown.
-        self.assertGreater(min(f[0] for f in factors), 0.03)
-        hair_mesh = next(m for m in doc["meshes"] if "LegHair" in m.get("name", ""))
-        total_verts = sum(
-            len(_accessor(doc, binary, p["attributes"]["POSITION"])) for p in hair_mesh["primitives"])
-        self.assertGreater(total_verts, 10000, "Beinhaar-Geometrie fehlt")
-        self.assertLess(total_verts, 30000, "Beinhaar ist noch zu dicht")
+        import re
+        import cv2
+        src = (ROOT / "Avatare/Skripte/avatar_hair_v66.py").read_text(encoding="utf-8")
+        import ast
+        profiles = ast.literal_eval(re.search(r"PROFILES = (\{.*?\n\})", src, re.S).group(1))
+        profile = profiles["ian_francis"]
+        density, opacity = float(profile["leg_density"]), float(profile["opacity"])
+        self.assertGreaterEqual(density, 50000.0)
+        self.assertLess(density, 70000.0)
+        self.assertLess(opacity, 0.85)
+        for slot in ("alltag", "sport", "nude", "basis"):
+            doc, binary = _load_glb(ROOT / f"assets/avatar3d/ian_francis_{slot}.glb")
+            self.assertFalse(any("LegHair" in mesh.get("name", "") for mesh in doc["meshes"]), slot)
+            self.assertFalse(any("Beinhaar 3D" in mat.get("name", "") for mat in doc["materials"]), slot)
+            tex = _base_texture(doc, binary)
+            # Fine hair strokes remain visibly present in the exposed leg panel.
+            roi = tex[3000:3900, 0:1024]
+            gray = cv2.cvtColor(roi, cv2.COLOR_RGB2GRAY).astype(np.float32)
+            med = cv2.medianBlur(gray.astype(np.uint8), 15).astype(np.float32)
+            dark = ((med - gray) > 8.0) & (roi.max(axis=2) > 40)
+            self.assertGreater(int(dark.sum()), 80000, slot)
+            self.assertLess(int(dark.sum()), 400000, slot)
 
     def test_mark_alltag_waistband_geometry_tucks_torso_under_shorts(self):
         doc, binary = _load_glb(ROOT / "assets/avatar3d/mark_phillips_alltag.glb")

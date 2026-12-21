@@ -1579,7 +1579,25 @@
         mats.forEach(function (m) {
           if (!m) return;
           m.side = T.FrontSide;
-          if (m.map) { m.transparent = false; m.alphaTest = 0.4; m.depthWrite = true; }
+          if (m.map) {
+            m.transparent = false; m.alphaTest = 0.4; m.depthWrite = true;
+            // Keep the 2048x4096 skin atlases on a trilinear mip chain and use
+            // modest anisotropic filtering so fine body hair stays stable at
+            // glancing leg/arm angles on desktop and iOS Safari.
+            var mapChanged = false;
+            var maxAniso = (self.renderer && self.renderer.capabilities && self.renderer.capabilities.getMaxAnisotropy)
+              ? self.renderer.capabilities.getMaxAnisotropy() : 1;
+            var aniso = Math.min(4, Math.max(1, Number(maxAniso) || 1));
+            if (m.map.anisotropy !== aniso) { m.map.anisotropy = aniso; mapChanged = true; }
+            if (T.LinearMipmapLinearFilter !== undefined && m.map.minFilter !== T.LinearMipmapLinearFilter) {
+              m.map.minFilter = T.LinearMipmapLinearFilter; mapChanged = true;
+            }
+            if (T.LinearFilter !== undefined && m.map.magFilter !== T.LinearFilter) {
+              m.map.magFilter = T.LinearFilter; mapChanged = true;
+            }
+            if (m.map.generateMipmaps !== true) { m.map.generateMipmaps = true; mapChanged = true; }
+            if (mapChanged) m.map.needsUpdate = true;
+          }
           // Legacy Sims atlases carry a dark specular map; glTF maps it to a
           // roughness texture whose near-zero values turn skin into mirror-gloss
           // plastic under the studio lights. Use a matte, non-metallic response

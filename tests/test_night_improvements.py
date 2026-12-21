@@ -96,39 +96,46 @@ class NightImprovementTests(unittest.TestCase):
         used = {joint_names[joints[i, k]] for i in range(len(joints)) for k in range(4) if weights[i, k] > 0.001}
         self.assertEqual(used, {"b__Pelvis__"})
 
-    def test_all_avatars_have_individual_dense_leg_hair_and_warm_skin_config(self):
+    def test_all_avatars_have_individual_fine_body_hair_and_warm_skin_config(self):
         import re
         body_hair = (ROOT / "Avatare/Skripte/avatar_body_hair.py").read_text(encoding="utf-8")
         skin_src = (ROOT / "Avatare/Skripte/avatar_matthias_skin.py").read_text(encoding="utf-8")
-        leg_src = (ROOT / "Avatare/Skripte/avatar_leg_hair3d.py").read_text(encoding="utf-8")
+        groom_src = (ROOT / "Avatare/Skripte/avatar_hair_v66.py").read_text(encoding="utf-8")
         avatars = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
                    "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
         hair_rgb = {m[0]: m[1:] for m in re.findall(r'"([a-z_]+)": \((\d+), (\d+), (\d+)\)', body_hair)}
         self.assertEqual(set(hair_rgb), set(avatars))
-        skin_cfg = {m[0]: m[1:] for m in re.findall(r'"([a-z_]+)": \{"tone": (?:True|False), "warm": ([0-9.]+), "chest": [0-9.]+(?:, "legs": ([0-9.]+))?[^}]*\}', skin_src)}
+        skin_cfg = {m[0]: m[1:] for m in re.findall(
+            r'"([a-z_]+)": \{"tone": (?:True|False), "warm": ([0-9.]+), "chest": [0-9.]+(?:, "legs": ([0-9.]+))?[^}]*\}',
+            skin_src)}
         self.assertEqual(set(skin_cfg), set(avatars))
         for avatar, (w, l) in skin_cfg.items():
             self.assertGreater(float(w), 0)
-            # v54: Ian's leg hair is lightened to match his torso tone.
+            # v54/v66: Ian's leg skin stays lifted to match his torso tone.
             self.assertGreaterEqual(float(l), 40000 if avatar == "ian_francis" else 80000)
-        leg_profiles = {m[0]: m[1] for m in re.findall(r'"([a-z_]+)": \{"rgb": \(\d+, \d+, \d+\), "density": ([0-9.]+)', leg_src)}
-        self.assertEqual(set(leg_profiles), set(avatars))
-        self.assertEqual(len(set(leg_profiles.values())), len(avatars))
-        for avatar, d in leg_profiles.items():
-            self.assertGreaterEqual(float(d), 4000 if avatar == "ian_francis" else 8600)
-        self.assertIn("v3_night", leg_src)
+        import ast
+        block = re.search(r"PROFILES = (\{.*?\n\})", groom_src, re.S).group(1)
+        profiles = ast.literal_eval(block)
+        self.assertEqual(set(profiles), set(avatars))
+        self.assertEqual(len({(v["leg_density"], v["arm_density"], v["rgb"]) for v in profiles.values()}), len(avatars), "individuelle Profile")
+        self.assertEqual(len({v["rgb"] for v in profiles.values()}), len(avatars), "individuelle Haarfarben")
+        # Ian deliberately stays lighter/sparser; Matthias is the densest; all keep visible density.
+        self.assertLess(profiles["ian_francis"]["leg_density"], profiles["jannik_schumann"]["leg_density"])
+        self.assertLess(profiles["ian_francis"]["opacity"], 0.9)
+        self.assertGreaterEqual(profiles["matthias_schweighoefer"]["leg_density"], 140000.0)
         for avatar in avatars:
             for outfit in ("basis", "alltag", "sport", "nude"):
                 doc, _ = load_glb(ROOT / f"assets/avatar3d/{avatar}_{outfit}.glb")
                 legs = [m for m in doc["meshes"] if "LegHair" in m.get("name", "")]
-                self.assertEqual(len(legs), 1, (avatar, outfit))
-                self.assertEqual(len(legs[0]["primitives"]), 3)
+                self.assertEqual(legs, [], (avatar, outfit))
+                self.assertFalse(any("Beinhaar 3D" in m.get("name", "") for m in doc["materials"]), (avatar, outfit))
                 for m in doc["materials"]:
-                    if "Beinhaar 3D" in m.get("name", ""):
-                        pbr = m["pbrMetallicRoughness"]
-                        self.assertEqual(pbr.get("roughnessFactor"), 0.8)
-                        self.assertEqual(pbr.get("metallicFactor"), 0)
-                self.assertNotIn("metallicRoughnessTexture", json.dumps(doc["materials"]))
+                    if "Achselhaar 3D" in m.get("name", ""):
+                        continue
+                    pbr = m["pbrMetallicRoughness"]
+                    self.assertEqual(pbr.get("roughnessFactor"), 0.8)
+                    self.assertEqual(pbr.get("metallicFactor"), 0)
+                    self.assertNotIn("metallicRoughnessTexture", pbr)
 
     def test_three_d_face_jaw_is_lateral_hinge_and_additive(self):
         client = (ROOT / "web/static/avatar3d.js").read_text(encoding="utf-8")
