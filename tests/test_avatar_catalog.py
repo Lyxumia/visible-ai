@@ -598,11 +598,12 @@ class ActivityCatalogTests(unittest.TestCase):
             # v54: Ian's leg hair is deliberately lighter/sparser to match his torso tone.
             self.assertGreater(total, 20000 if avatar == "ian_francis" else 30000, path)
         # The same penile mesh/material is attached to Matthias' Nude and Basis bodies.
+        # v65: Basis uses a separate cleaned penis material so Nude stays untouched.
         penis = (ROOT / "Avatare/Skripte/avatar_matthias_penis.py").read_text(encoding="utf-8")
         self.assertIn('("basis", base_obj)', penis)
-        for name, expected in (("matthias_schweighoefer_nude", True),
-                               ("matthias_schweighoefer_basis", True),
-                               ("jannik_schumann_basis", False)):
+        for name, expected in (("matthias_schweighoefer_nude", "MatthiasSchweighofer_penis"),
+                               ("matthias_schweighoefer_basis", "MatthiasSchweighofer_penis_basis_v65"),
+                               ("jannik_schumann_basis", "JannikSchumann_Material_001")):
             path = ROOT / f"assets/avatar3d/{name}.glb"
             data = path.read_bytes()
             _magic, _version, _length = struct.unpack_from("<III", data, 0)
@@ -610,9 +611,11 @@ class ActivityCatalogTests(unittest.TestCase):
             self.assertEqual(ctype, 0x4E4F534A, path)
             doc = json.loads(data[20:20 + clen].decode("utf-8"))
             mat_names = [m.get("name", "") for m in doc.get("materials", [])]
-            self.assertEqual("MatthiasSchweighofer_penis" in mat_names, expected, path)
-            if name == "jannik_schumann_basis":
-                self.assertIn("JannikSchumann_Material_001", mat_names, path)
+            self.assertIn(expected, mat_names, path)
+            if name == "matthias_schweighoefer_nude":
+                self.assertNotIn("MatthiasSchweighofer_penis_basis_v65", mat_names, path)
+            if name == "matthias_schweighoefer_basis":
+                self.assertNotIn("MatthiasSchweighofer_penis", mat_names, path)
 
     def test_v43_private_toggle_is_always_beside_control_and_grounded_avatar_client(self):
         index = (ROOT / "web/index.html").read_text(encoding="utf-8")

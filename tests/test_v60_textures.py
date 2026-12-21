@@ -29,12 +29,12 @@ EXPECTED_NUDE_ATLAS_PIXEL_SHA256 = {
     "anton_drieger": "6bdc000e84c912f233f65200d40a4f4456005fc245fc3576f31743d04fe8703d",
 }
 EXPECTED_BASIS_ATLAS_PIXEL_SHA256 = {
-    "mateo_busch": "a6203136819fc24481f2670c431dbbe4d95b52514a7e09cab8ba6451e7b49563",
+    "mateo_busch": "9dbd4e64d17884de04d46b505f5e04b59acd1d9a29c55f30c783a077284bd299",
     "matthias_schweighoefer": "d7653e02da17207514150361f118ebdb362c8dcd12d7e76a8561f444ecf8e819",
-    "johnny_schwarz": "ddf2359b41848e0e5dee7d2f090bcc099a00f47e640fba4aa083e03e06e8a272",
+    "johnny_schwarz": "ca4439503ed43a82df09e5df07e3dee4e112c4c418e724a22acdce10355ebc1a",
     "ian_francis": "cfc7039a0605e41af20aa99e321260412df9573172efa497e93c54aaedd57edf",
-    "jannik_schumann": "afc5ad7dc727459f06c60f23e96d425086436d97c3451c0e258759a0ff10554e",
-    "colten_derozen": "d081526a4e9b8ffef9c97c0f26951c1ec37e808a9a3ba38abbe7c905eebbc8cc",
+    "jannik_schumann": "b7ea66f694dc57c357eaab3e444c2878dbca010a07a4c06a56650c24c0036de9",
+    "colten_derozen": "d2658fe62c5ba91e95dcf66f5a243b008a98621cd5bddc6d12e1ed4ba13a0572",
     "mark_phillips": "410f217b0560499ac90874f7fd9e0da43e30c33a7f8e45927a276f2e7d83995d",
     "anton_drieger": "e309e9c20faf16d790e236832aaf6fed1b929ee2af6782f5bf21593d682335a2",
 }
@@ -49,6 +49,7 @@ EXPECTED_PUBIC_REGION_SHA256 = {
     "anton_drieger": "c5cc035bf667346fc36db452f0766f7e90159b8d3bee12414e0d862c79f074ec",
 }
 EXPECTED_MATTHIAS_PENIS_SHA256 = "0ad0a4d859fefad8b841a9be71a5fb5bfa651c0fd39da5572668f39f0cba0a25"
+EXPECTED_MATTHIAS_BASIS_PENIS_SHA256 = "1471cf2fa42afa854c166d4a0357b450925dfdfc7b23299771d79244e68f127c"
 EXPECTED_LEGHAIR_VERTS = {
     ("jannik_schumann", "basis"): 64380,
     ("jannik_schumann", "nude"): 66180,
@@ -169,13 +170,16 @@ class TextureV60Tests(unittest.TestCase):
             self.assertGreaterEqual(float(band.mean()), float(side) * 0.95, (av, slot))
 
     def test_matthias_penis_root_texture_is_cleaned_in_both_slots(self):
-        for slot in ("basis", "nude"):
+        for slot, expected in (("basis", EXPECTED_MATTHIAS_BASIS_PENIS_SHA256),
+                               ("nude", EXPECTED_MATTHIAS_PENIS_SHA256)):
             doc, imgs = _glb_images(ROOT / f"assets/avatar3d/matthias_schweighoefer_{slot}.glb")
-            pen = [(n, d) for n, d in imgs.items() if "penis" in n.lower()]
-            self.assertEqual(len(pen), 1, (slot, list(imgs)))
-            arr = np.asarray(Image.open(io.BytesIO(pen[0][1])).convert("RGB"))
+            mat = next(m for m in doc["materials"] if "penis" in m.get("name", "").lower())
+            tex = mat["pbrMetallicRoughness"]["baseColorTexture"]
+            src = doc["textures"][tex["index"]]["source"]
+            name = doc["images"][src].get("name", "")
+            arr = np.asarray(Image.open(io.BytesIO(imgs[name])).convert("RGB"))
             digest = hashlib.sha256(arr.tobytes()).hexdigest()
-            self.assertEqual(digest, EXPECTED_MATTHIAS_PENIS_SHA256, slot)
+            self.assertEqual(digest, expected, slot)
             # Root area used by the 156 penile polygons is smooth skin, not the dark hair ring.
             self.assertGreater(float(arr[86:170, 44:98].mean()), 110.0, slot)
 
@@ -224,6 +228,14 @@ class TextureV60Tests(unittest.TestCase):
             ("sport", "foot"): "fa4071d91bcb003e409af0863467147a0c1f803b37c6c81ccd3a5d852d9fae61",
         }
         rois = {"hand": (1040, 2860, 2048, 3190), "foot": (0, 3750, 1024, 4096)}
+        # v65: Basis carries the same dorsal hair as Sport/Nude.
+        doc, imgs = _glb_images(ROOT / "assets/avatar3d/jannik_schumann_basis.glb")
+        _name, raw = _body_diffuse(imgs)
+        basis_arr = np.asarray(Image.open(io.BytesIO(raw)).convert("RGBA"))
+        self.assertEqual(hashlib.sha256(basis_arr[2860:3190, 1040:2048].tobytes()).hexdigest(),
+                         "4117cd8865b777a7116e22ec1f2470062c21ce6584f1fe9b73b8747fccb858f9")
+        self.assertEqual(hashlib.sha256(basis_arr[3750:4096, 0:1024].tobytes()).hexdigest(),
+                         "f0bf699ca5b15ed96f7171fc9c2330a61e737e7dea40c07d67be931d48b5e77f")
         for slot in ("nude", "alltag", "sport"):
             doc, imgs = _glb_images(ROOT / f"assets/avatar3d/jannik_schumann_{slot}.glb")
             _name, raw = _body_diffuse(imgs)
@@ -263,16 +275,16 @@ class TextureV60Tests(unittest.TestCase):
 
     def test_build_versions_v60(self):
         from app import config
-        self.assertEqual(config.WEB_BUILD, "mateo-v64")
+        self.assertEqual(config.WEB_BUILD, "mateo-v65")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v64';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v65';", app)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v64"', html)
+        self.assertIn('content="mateo-v65"', html)
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v64';", sw)
-        for tok in ("/static/app.js?v=65", "/static/avatar3d.js?v=32",
+        self.assertIn("var VERSION = 'mateo-v65';", sw)
+        for tok in ("/static/app.js?v=66", "/static/avatar3d.js?v=32",
                     "/static/avatar3d_companion.js?v=10", "/static/styles.css?v=45"):
             self.assertIn(tok, html)
             self.assertIn(tok, sw)

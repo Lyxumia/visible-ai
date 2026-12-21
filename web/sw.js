@@ -8,12 +8,12 @@
  */
 'use strict';
 
-var VERSION = 'mateo-v64';
+var VERSION = 'mateo-v65';
 var CACHE_STATIC = 'mateo-static-' + VERSION;
 var CACHE_PAGES = 'mateo-pages-' + VERSION;
 
 var CORE = [
-  '/static/app.js?v=65',
+  '/static/app.js?v=66',
   '/static/jannik.js?v=12',
   '/static/vendor/three.min.js',
   '/static/vendor/GLTFLoader.js',
