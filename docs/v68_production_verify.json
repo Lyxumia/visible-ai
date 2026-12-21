@@ -1,0 +1,169 @@
+{
+ "version": "v68",
+ "commit": "5777c2f",
+ "deployed_at": "2026-12-21",
+ "deployment": {
+  "files": 26,
+  "verify": "26/26 ok, 0 bad",
+  "backup": "C:\\\\Temp\\\\backup-v68-vor-rollout",
+  "service": "VisibleAI Running"
+ },
+ "health": {
+  "status": "ok",
+  "web_build": "mateo-v68",
+  "platform": "Windows",
+  "tls": true
+ },
+ "config": {
+  "web_build": "mateo-v68",
+  "active_avatar": "mark_phillips",
+  "living_mode": "living",
+  "living_music": false,
+  "living_companion": "",
+  "gallery": {
+   "movements": 481,
+   "private_movements": 122,
+   "categories": 15,
+   "library_sections": [
+    "alltag",
+    "sport",
+    "unterhaltung",
+    "ruhe",
+    "unassigned",
+    "private"
+   ]
+  },
+  "unassigned_count": 20,
+  "sample_restored": {
+   "id": "a2_ouija_01",
+   "name": "Ouija – Zuhören 1 (Blick nach unten)",
+   "section": "unassigned",
+   "original_name": null,
+   "resource_id": "117a3967af658f40565f8830ddf626650c2d9159927d5bdf457c0acacea285ed"
+  },
+  "private_sample": {
+   "id": "private_01",
+   "name": "Sitzende moderate Bewegung 1 · Arme tief",
+   "category": "nude",
+   "required_outfit": "nude",
+   "outfits": [
+    "nude"
+   ]
+  }
+ },
+ "static": {
+  "/": {
+   "status": 200,
+   "bytes": 45176,
+   "matches_deployed": true,
+   "matches_manifest": true
+  },
+  "/sw.js": {
+   "status": 200,
+   "bytes": 8111,
+   "matches_deployed": true,
+   "matches_manifest": true
+  },
+  "/static/app.js?v=69": {
+   "status": 200,
+   "bytes": 400781,
+   "matches_deployed": true,
+   "matches_manifest": true
+  },
+  "/static/jannik.js?v=13": {
+   "status": 200,
+   "bytes": 16069,
+   "matches_deployed": true,
+   "matches_manifest": true
+  },
+  "/static/avatar3d.js?v=35": {
+   "status": 200,
+   "bytes": 200934,
+   "matches_deployed": true,
+   "matches_manifest": true
+  },
+  "/static/avatar3d_companion.js?v=12": {
+   "status": 200,
+   "bytes": 77753,
+   "matches_deployed": true,
+   "matches_manifest": true
+  },
+  "/static/avatar3d/activities.json": {
+   "status": 200,
+   "bytes": 607168,
+   "matches_deployed": true,
+   "matches_manifest": true
+  },
+  "/static/avatar3d/private_clips.json": {
+   "status": 200,
+   "bytes": 68750,
+   "matches_deployed": true,
+   "matches_manifest": true
+  },
+  "/static/avatar3d/pair_animations.json": {
+   "status": 200,
+   "bytes": 120792,
+   "matches_deployed": true,
+   "matches_manifest": true
+  }
+ },
+ "private_glb": {
+  "unauth_status": 401,
+  "admin_status": 200,
+  "bytes": 24563156,
+  "sha_matches_local": true
+ },
+ "models": {
+  "public_basis_ok": 24,
+  "expected": 24,
+  "bad": []
+ },
+ "manifest_files": {
+  "total": 26,
+  "bad": 0
+ },
+ "state_pre": {
+  "device_count": 13,
+  "device_hash": "eb955c17cce8c13d",
+  "active_avatar": "mark_phillips",
+  "pairing_present": false,
+  "pairing_code_present": false,
+  "conversations": 10,
+  "messages": 176,
+  "config_sha256": "12a31864675de839c28e71752d6e4a9241ea43fe428fa22635c57cfc41de93d4",
+  "living_mode": "living",
+  "living_music": false,
+  "living_companion": ""
+ },
+ "state_post": {
+  "device_count": 13,
+  "device_hash": "eb955c17cce8c13d",
+  "active_avatar": "mark_phillips",
+  "pairing_present": false,
+  "pairing_code_present": false,
+  "conversations": 10,
+  "messages": 176,
+  "config_sha256": "324b6d5e052232ee2da3ff70200fb4f47ea92231c6579acfe94eacb4392849b4",
+  "living_mode": "living",
+  "living_music": false,
+  "living_companion": ""
+ },
+ "state_preserved": {
+  "device_count": true,
+  "device_hash": true,
+  "conversations": true,
+  "messages": true,
+  "active_avatar": true,
+  "living_mode": true,
+  "living_music": true,
+  "living_companion": true,
+  "pairing_code_present": true
+ },
+ "notes": [
+  "Dienst VisibleAI gestoppt, 26 Dateien per SHA-256-Manifest entpackt, app/__pycache__ entfernt, Dienst gestartet; 26/26 Dateien byteidentisch verifiziert.",
+  "18 bestehende Dateien nach C:\\\\Temp\\\\backup-v68-vor-rollout gesichert; data/ nicht im Paket.",
+  "config.json wurde beim Client-Reconnect normalisiert (gleiche aktive Avatar-/Living-Werte; Hash änderte sich); Gespräche/Geräte/Nachrichten unverändert.",
+  "Temporäre Stage-/Remote-Skripte entfernt; Rollback-Backup belassen.",
+  "Keine physische iPhone-/Windows-UI-Abnahme; Produktionsprüfung per HTTPS/API/Admin und SSH auf dem Server."
+ ]
+}
