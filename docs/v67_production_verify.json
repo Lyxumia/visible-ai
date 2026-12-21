@@ -1,0 +1,169 @@
+{
+ "build": "mateo-v67",
+ "commit": "e43ea24",
+ "verify": {
+  "health": {
+   "status": "ok",
+   "web_build": "mateo-v67",
+   "platform": "Windows",
+   "tls": true
+  },
+  "config": {
+   "web_build": "mateo-v67",
+   "active_avatar": "johnny_schwarz",
+   "living_mode": "manual",
+   "living_music": false,
+   "living_companion": "ian_francis",
+   "gallery": {
+    "movements": 194,
+    "private_movements": 122,
+    "categories": 14,
+    "library_sections": 5
+   },
+   "sample_activity": {
+    "id": "ls_conversation_sit_01",
+    "name": "Sitzgespräch · Mann 2 spricht ernst",
+    "original_name": "Man 2 (Talking/Serious)",
+    "section": "unterhaltung",
+    "paired": true,
+    "motion": {
+     "posture": "sitzend",
+     "intensity": "ruhig",
+     "arm": "Brust",
+     "static_pose": true,
+     "mean_speed": 0.001,
+     "root_travel": 0.0,
+     "traveling": false
+    }
+   },
+   "private_sample_name": "Sitzende moderate Bewegung 1 · Arme tief"
+  },
+  "living": {
+   "ok": true,
+   "mode": "manual",
+   "companion": "ian_francis",
+   "pair_count": 60,
+   "pair_version": null
+  },
+  "pair_endpoint": {
+   "status": 404
+  },
+  "static": {
+   "/": {
+    "status": 200,
+    "bytes": 45176,
+    "matches_deployed": true,
+    "matches_manifest": true
+   },
+   "/sw.js": {
+    "status": 200,
+    "bytes": 8111,
+    "matches_deployed": true,
+    "matches_manifest": true
+   },
+   "/static/app.js?v=68": {
+    "status": 200,
+    "bytes": 381364,
+    "matches_deployed": true,
+    "matches_manifest": true
+   },
+   "/static/styles.css?v=46": {
+    "status": 200,
+    "bytes": 109935,
+    "matches_deployed": true,
+    "matches_manifest": true
+   },
+   "/static/avatar3d.js?v=34": {
+    "status": 200,
+    "bytes": 200229,
+    "matches_deployed": true,
+    "matches_manifest": true
+   },
+   "/static/avatar3d_companion.js?v=11": {
+    "status": 200,
+    "bytes": 71892,
+    "matches_deployed": true,
+    "matches_manifest": true
+   },
+   "/static/avatar3d/activities.json": {
+    "status": 200,
+    "bytes": 298041,
+    "matches_deployed": true,
+    "matches_manifest": true
+   },
+   "/static/avatar3d/private_clips.json": {
+    "status": 200,
+    "bytes": 60576,
+    "matches_deployed": true,
+    "matches_manifest": true
+   },
+   "/static/avatar3d/pair_animations.json": {
+    "status": 200,
+    "bytes": 74558,
+    "matches_deployed": true,
+    "matches_manifest": true
+   }
+  },
+  "private_glb": {
+   "unauth_status": 401,
+   "admin_status": 200,
+   "bytes": 24563156,
+   "sha_matches_local": true
+  },
+  "models": {
+   "public_basis_ok": 24,
+   "expected": 24,
+   "bad": []
+  },
+  "mark_nude_status": 200,
+  "manifest_files": {
+   "total": 25,
+   "bad": 0
+  }
+ },
+ "deploy": {
+  "files_total": 25,
+  "manifest_verify": "total=25 ok=25 bad=0",
+  "backed_up_existing": 17,
+  "new_files": 8,
+  "backup_path": "C:\\Temp\\backup-v67-vor-rollout",
+  "service": "Running"
+ },
+ "state_pre": {
+  "device_count": 13,
+  "device_hash": "eb955c17cce8c13d",
+  "active_avatar": "johnny_schwarz",
+  "pairing_present": false,
+  "pairing_code_present": false,
+  "conversations": 10,
+  "messages": 175,
+  "config_sha256": "cd8689186259b530a6322751fa760c66d2463bd4211ebf961388916aba14e007",
+  "living_mode": "manual",
+  "living_music": false,
+  "living_companion": "ian_francis"
+ },
+ "state_post": {
+  "device_count": 13,
+  "device_hash": "eb955c17cce8c13d",
+  "active_avatar": "johnny_schwarz",
+  "pairing_present": false,
+  "pairing_code_present": false,
+  "conversations": 10,
+  "messages": 175,
+  "config_sha256": "9215044e247fd21d91a84a817c3900a7be58866baae327c4f2171bfdd226e27e",
+  "living_mode": "manual",
+  "living_music": false,
+  "living_companion": "ian_francis"
+ },
+ "state_preserved": {
+  "device_count": true,
+  "device_hash": true,
+  "conversations": true,
+  "messages": true,
+  "active_avatar": true,
+  "living_mode": true,
+  "living_music": true,
+  "living_companion": true,
+  "pairing_present": true
+ }
+}
