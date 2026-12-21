@@ -1551,5 +1551,50 @@
     "min_hand_gap": 0.479
    }
   }
- ]
+ ],
+ "visual_comparison": {
+  "local_sheet": "$TMPDIR/v68_before_after.jpg (nicht versioniert)",
+  "pairs": [
+   {
+    "id": "pair_confessing_01",
+    "before": "v67: beide sitzen mit ~0,94 m Abstand und gestreckten Armen ins Leere",
+    "after": "v68: enge Umarmung (0,52 m Beckenabstand, Hände an Schulter/Rücken, Kontakt-IK 0,00–0,01 m)"
+   },
+   {
+    "id": "pair_forehead_kiss_03",
+    "before": "v67: stehen nebeneinander mit 0,48 m, Köpfe 0,476 m entfernt, Seite-an-Seite",
+    "after": "v68: frontal umarmt/geküsst, Köpfe 0,311 m, Handkontakt am Nacken/Torso"
+   },
+   {
+    "id": "pair_forehead_kiss_04",
+    "before": "v67: seitlich versetzt, Köpfe 0,460 m",
+    "after": "v68: frontal Stirnkuss, Köpfe 0,328 m, Hände an Torso/Nacken"
+   },
+   {
+    "id": "pair_expression_01",
+    "before": "v67: Sitzgespräch mit 1,10 m und geringer Innenwendung",
+    "after": "v68: 0,86 m, 30° nach innen ausgerichtet, Hände bleiben vor dem Körper"
+   },
+   {
+    "id": "pair_greeting_01",
+    "before": "v67: stehen mit ~1,0 m eher nebeneinander",
+    "after": "v68: wenden sich mit 0,90 m und 60° einander zu"
+   },
+   {
+    "id": "pair_standing_01",
+    "before": "v67: beide schauen fast zur Kamera (Ausrichtung 0,24)",
+    "after": "v68: Ausrichtung 0,84 zueinander, 0,90 m Abstand"
+   },
+   {
+    "id": "pair_sit_floor_03",
+    "before": "v67: Bodensitz 1,16 m, Füße/Knie überlappend",
+    "after": "v68: 1,08 m ohne Kernüberlappung, einander zugewandt (0,85)"
+   },
+   {
+    "id": "pair_bed_talk_01",
+    "before": "v67: Bettgespräch 0,96 m",
+    "after": "v68: 0,90 m parallel liegend, Yaw 0, keine Überlappung"
+   }
+  ]
+ }
 }
