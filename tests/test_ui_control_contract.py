@@ -16,7 +16,7 @@ class UiControlContractTests(unittest.TestCase):
         for cat in ("gespraech", "beziehung", "telefon", "emotionen", "unterwegs", "alltag"):
             self.assertIn(cat, cats)
         public = [a for a in catalog["activities"] if not a["private"]]
-        self.assertEqual(len(public), 91)
+        self.assertEqual(len(public), 194)
         scenes = {"studio", "living", "sofa", "bedroom", "fitness", "bathroom"}
         for a in public:
             self.assertIn(a.get("scene"), scenes, a["id"])
@@ -32,8 +32,8 @@ class UiControlContractTests(unittest.TestCase):
         archive = json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))
         self.assertEqual(len([a for a in archive["activities"] if not a["private"]]), 481)
         manifest = json.loads((ROOT / "web/static/avatar3d/curated_manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["active_public"], 91)
-        self.assertEqual(manifest["archived_public"], 390)
+        self.assertEqual(manifest["active_public"], 194)
+        self.assertEqual(manifest["archived_public"], 287)
         byid = {a["id"]: a for a in catalog["activities"]}
         self.assertEqual(byid["ls_conversation_sit_01"]["category"], "gespraech")
         self.assertEqual(byid["ls_confessing_14"]["category"], "beziehung")
@@ -44,7 +44,7 @@ class UiControlContractTests(unittest.TestCase):
         self.assertEqual(byid["ls_waking_up_01"]["scene"], "bedroom")
         self.assertEqual(byid["reclined"]["scene"], "bedroom")
         archived = set(manifest["archived_public_ids"])
-        self.assertEqual(len(archived), 390)
+        self.assertEqual(len(archived), 287)
         self.assertTrue(archived.isdisjoint({a["id"] for a in catalog["activities"] if not a["private"]}))
         self.assertIn("a2_actionsprung_01", archived)
 
@@ -237,7 +237,8 @@ class SceneAndAtlasGeneralizationTests(unittest.TestCase):
         self.assertIn("function sceneEffectScenes()", app)
         self.assertIn("State.gallery.effects", app)
         self.assertIn("function knownSceneIds()", app)
-        self.assertIn("scene3dOptions().forEach", app)
+        self.assertIn("var scenes = scene3dOptions();", app)
+        self.assertIn("scenes.forEach(function (sc) {", app)
         self.assertNotIn("if (['studio', 'living', 'sofa', 'bedroom', 'fitness', 'bathroom'].indexOf(name) < 0) return;", app)
         self.assertIn("lastSceneError = 'missingScene:'", (ROOT / "web/static/avatar3d.js").read_text(encoding="utf-8"))
         export = (ROOT / "Avatare/Skripte/export_avatar3d_glb.py").read_text(encoding="utf-8")

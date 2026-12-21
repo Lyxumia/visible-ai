@@ -1,616 +1,3056 @@
 {
-  "version": "v64",
-  "count": 122,
-  "clips": [
-    {
-      "id": "private_01",
-      "name": "Privatclip 1",
-      "duration": 6.0
-    },
-    {
-      "id": "private_02",
-      "name": "Privatclip 2",
-      "duration": 6.0
-    },
-    {
-      "id": "private_03",
-      "name": "Privatclip 3",
-      "duration": 6.0
-    },
-    {
-      "id": "private_04",
-      "name": "Privatclip 4",
-      "duration": 6.0
-    },
-    {
-      "id": "private_05",
-      "name": "Privatclip 5",
-      "duration": 6.0
-    },
-    {
-      "id": "private_06",
-      "name": "Privatclip 6",
-      "duration": 6.0
-    },
-    {
-      "id": "private_07",
-      "name": "Privatclip 7",
-      "duration": 6.0
-    },
-    {
-      "id": "private_08",
-      "name": "Privatclip 8",
-      "duration": 6.0
-    },
-    {
-      "id": "private_09",
-      "name": "Privatclip 9",
-      "duration": 6.0
-    },
-    {
-      "id": "private_10",
-      "name": "Privatclip 10",
-      "duration": 6.0
-    },
-    {
-      "id": "private_11",
-      "name": "Privatclip 11",
-      "duration": 6.0
-    },
-    {
-      "id": "private_12",
-      "name": "Privatclip 12",
-      "duration": 6.0
-    },
-    {
-      "id": "private_13",
-      "name": "Privatclip 13",
-      "duration": 6.0
-    },
-    {
-      "id": "private_14",
-      "name": "Privatclip 14",
-      "duration": 6.0
-    },
-    {
-      "id": "private_15",
-      "name": "Privatclip 15",
-      "duration": 6.0
-    },
-    {
-      "id": "private_16",
-      "name": "Privatclip 16",
-      "duration": 6.0
-    },
-    {
-      "id": "private_17",
-      "name": "Privatclip 17",
-      "duration": 6.0
-    },
-    {
-      "id": "private_18",
-      "name": "Privatclip 18",
-      "duration": 6.0
-    },
-    {
-      "id": "private_19",
-      "name": "Privatclip 19",
-      "duration": 6.0
-    },
-    {
-      "id": "private_20",
-      "name": "Privatclip 20",
-      "duration": 6.0
-    },
-    {
-      "id": "private_21",
-      "name": "Privatclip 21",
-      "duration": 6.0
-    },
-    {
-      "id": "private_22",
-      "name": "Privatclip 22",
-      "duration": 6.0
-    },
-    {
-      "id": "private_23",
-      "name": "Privatclip 23",
-      "duration": 6.0
-    },
-    {
-      "id": "private_24",
-      "name": "Privatclip 24",
-      "duration": 6.0
-    },
-    {
-      "id": "private_25",
-      "name": "Privatclip 25",
-      "duration": 6.0
-    },
-    {
-      "id": "private_26",
-      "name": "Privatclip 26",
-      "duration": 6.0
-    },
-    {
-      "id": "private_27",
-      "name": "Privatclip 27",
-      "duration": 6.0
-    },
-    {
-      "id": "private_28",
-      "name": "Privatclip 28",
-      "duration": 6.0
-    },
-    {
-      "id": "private_29",
-      "name": "Privatclip 29",
-      "duration": 6.0
-    },
-    {
-      "id": "private_30",
-      "name": "Privatclip 30",
-      "duration": 6.0
-    },
-    {
-      "id": "private_31",
-      "name": "Privatclip 31",
-      "duration": 6.0
-    },
-    {
-      "id": "private_32",
-      "name": "Privatclip 32",
-      "duration": 6.0
-    },
-    {
-      "id": "private_33",
-      "name": "Privatclip 33",
-      "duration": 6.0
-    },
-    {
-      "id": "private_34",
-      "name": "Privatclip 34",
-      "duration": 6.0
-    },
-    {
-      "id": "private_35",
-      "name": "Privatclip 35",
-      "duration": 6.0
-    },
-    {
-      "id": "private_36",
-      "name": "Privatclip 36",
-      "duration": 6.0
-    },
-    {
-      "id": "private_37",
-      "name": "Privatclip 37",
-      "duration": 6.0
-    },
-    {
-      "id": "private_38",
-      "name": "Privatclip 38",
-      "duration": 6.0
-    },
-    {
-      "id": "private_39",
-      "name": "Privatclip 39",
-      "duration": 6.0
-    },
-    {
-      "id": "private_40",
-      "name": "Privatclip 40",
-      "duration": 6.0
-    },
-    {
-      "id": "private_41",
-      "name": "Privatclip 41",
-      "duration": 6.0
-    },
-    {
-      "id": "private_42",
-      "name": "Privatclip 42",
-      "duration": 20.2
-    },
-    {
-      "id": "private_43",
-      "name": "Privatclip 43",
-      "duration": 12.867
-    },
-    {
-      "id": "private_44",
-      "name": "Privatclip 44",
-      "duration": 26.7
-    },
-    {
-      "id": "private_45",
-      "name": "Privatclip 45",
-      "duration": 20.867
-    },
-    {
-      "id": "private_46",
-      "name": "Privatclip 46",
-      "duration": 20.0
-    },
-    {
-      "id": "private_47",
-      "name": "Privatclip 47",
-      "duration": 18.367
-    },
-    {
-      "id": "private_48",
-      "name": "Privatclip 48",
-      "duration": 13.367
-    },
-    {
-      "id": "private_49",
-      "name": "Privatclip 49",
-      "duration": 23.533
-    },
-    {
-      "id": "private_50",
-      "name": "Privatclip 50",
-      "duration": 22.033
-    },
-    {
-      "id": "private_51",
-      "name": "Privatclip 51",
-      "duration": 10.033
-    },
-    {
-      "id": "private_52",
-      "name": "Privatclip 52",
-      "duration": 13.367
-    },
-    {
-      "id": "private_53",
-      "name": "Privatclip 53",
-      "duration": 26.7
-    },
-    {
-      "id": "private_54",
-      "name": "Privatclip 54",
-      "duration": 24.2
-    },
-    {
-      "id": "private_55",
-      "name": "Privatclip 55",
-      "duration": 20.2
-    },
-    {
-      "id": "private_56",
-      "name": "Privatclip 56",
-      "duration": 20.033
-    },
-    {
-      "id": "private_57",
-      "name": "Privatclip 57",
-      "duration": 23.367
-    },
-    {
-      "id": "private_58",
-      "name": "Privatclip 58",
-      "duration": 33.367
-    },
-    {
-      "id": "private_59",
-      "name": "Privatclip 59",
-      "duration": 33.367
-    },
-    {
-      "id": "private_60",
-      "name": "Privatclip 60",
-      "duration": 33.367
-    },
-    {
-      "id": "private_61",
-      "name": "Privatclip 61",
-      "duration": 33.367
-    },
-    {
-      "id": "private_62",
-      "name": "Privatclip 62",
-      "duration": 32.7
-    },
-    {
-      "id": "private_63",
-      "name": "Privatclip 63",
-      "duration": 33.367
-    },
-    {
-      "id": "private_64",
-      "name": "Privatclip 64",
-      "duration": 19.2
-    },
-    {
-      "id": "private_65",
-      "name": "Privatclip 65",
-      "duration": 33.367
-    },
-    {
-      "id": "private_66",
-      "name": "Privatclip 66",
-      "duration": 16.7
-    },
-    {
-      "id": "private_67",
-      "name": "Privatclip 67",
-      "duration": 33.367
-    },
-    {
-      "id": "private_68",
-      "name": "Privatclip 68",
-      "duration": 32.7
-    },
-    {
-      "id": "private_69",
-      "name": "Privatclip 69",
-      "duration": 33.367
-    },
-    {
-      "id": "private_70",
-      "name": "Privatclip 70",
-      "duration": 10.733
-    },
-    {
-      "id": "private_71",
-      "name": "Privatclip 71",
-      "duration": 5.367
-    },
-    {
-      "id": "private_72",
-      "name": "Privatclip 72",
-      "duration": 6.7
-    },
-    {
-      "id": "private_73",
-      "name": "Privatclip 73",
-      "duration": 6.033
-    },
-    {
-      "id": "private_74",
-      "name": "Privatclip 74",
-      "duration": 6.7
-    },
-    {
-      "id": "private_75",
-      "name": "Privatclip 75",
-      "duration": 18.033
-    },
-    {
-      "id": "private_76",
-      "name": "Privatclip 76",
-      "duration": 4.033
-    },
-    {
-      "id": "private_77",
-      "name": "Privatclip 77",
-      "duration": 6.7
-    },
-    {
-      "id": "private_78",
-      "name": "Privatclip 78",
-      "duration": 6.033
-    },
-    {
-      "id": "private_79",
-      "name": "Privatclip 79",
-      "duration": 3.367
-    },
-    {
-      "id": "private_80",
-      "name": "Privatclip 80",
-      "duration": 3.367
-    },
-    {
-      "id": "private_81",
-      "name": "Privatclip 81",
-      "duration": 3.367
-    },
-    {
-      "id": "private_82",
-      "name": "Privatclip 82",
-      "duration": 18.367
-    },
-    {
-      "id": "private_83",
-      "name": "Privatclip 83",
-      "duration": 6.7
-    },
-    {
-      "id": "private_84",
-      "name": "Privatclip 84",
-      "duration": 6.7
-    },
-    {
-      "id": "private_85",
-      "name": "Privatclip 85",
-      "duration": 10.033
-    },
-    {
-      "id": "private_86",
-      "name": "Privatclip 86",
-      "duration": 21.7
-    },
-    {
-      "id": "private_87",
-      "name": "Privatclip 87",
-      "duration": 14.967
-    },
-    {
-      "id": "private_88",
-      "name": "Privatclip 88",
-      "duration": 21.7
-    },
-    {
-      "id": "private_89",
-      "name": "Privatclip 89",
-      "duration": 14.967
-    },
-    {
-      "id": "private_90",
-      "name": "Privatclip 90",
-      "duration": 13.3
-    },
-    {
-      "id": "private_91",
-      "name": "Privatclip 91",
-      "duration": 23.367
-    },
-    {
-      "id": "private_92",
-      "name": "Privatclip 92",
-      "duration": 15.867
-    },
-    {
-      "id": "private_93",
-      "name": "Privatclip 93",
-      "duration": 16.7
-    },
-    {
-      "id": "private_94",
-      "name": "Privatclip 94",
-      "duration": 16.7
-    },
-    {
-      "id": "private_95",
-      "name": "Privatclip 95",
-      "duration": 10.7
-    },
-    {
-      "id": "private_96",
-      "name": "Privatclip 96",
-      "duration": 21.367
-    },
-    {
-      "id": "private_97",
-      "name": "Privatclip 97",
-      "duration": 10.7
-    },
-    {
-      "id": "private_98",
-      "name": "Privatclip 98",
-      "duration": 10.7
-    },
-    {
-      "id": "private_99",
-      "name": "Privatclip 99",
-      "duration": 10.7
-    },
-    {
-      "id": "private_100",
-      "name": "Privatclip 100",
-      "duration": 28.033
-    },
-    {
-      "id": "private_101",
-      "name": "Privatclip 101",
-      "duration": 10.7
-    },
-    {
-      "id": "private_102",
-      "name": "Privatclip 102",
-      "duration": 13.867
-    },
-    {
-      "id": "private_103",
-      "name": "Privatclip 103",
-      "duration": 15.7
-    },
-    {
-      "id": "private_104",
-      "name": "Privatclip 104",
-      "duration": 10.7
-    },
-    {
-      "id": "private_105",
-      "name": "Privatclip 105",
-      "duration": 8.1
-    },
-    {
-      "id": "private_106",
-      "name": "Privatclip 106",
-      "duration": 16.667
-    },
-    {
-      "id": "private_107",
-      "name": "Privatclip 107",
-      "duration": 11.367
-    },
-    {
-      "id": "private_108",
-      "name": "Privatclip 108",
-      "duration": 10.7
-    },
-    {
-      "id": "private_109",
-      "name": "Privatclip 109",
-      "duration": 10.7
-    },
-    {
-      "id": "private_110",
-      "name": "Privatclip 110",
-      "duration": 11.767
-    },
-    {
-      "id": "private_111",
-      "name": "Privatclip 111",
-      "duration": 23.033
-    },
-    {
-      "id": "private_112",
-      "name": "Privatclip 112",
-      "duration": 10.7
-    },
-    {
-      "id": "private_113",
-      "name": "Privatclip 113",
-      "duration": 4.033
-    },
-    {
-      "id": "private_114",
-      "name": "Privatclip 114",
-      "duration": 30.7
-    },
-    {
-      "id": "private_115",
-      "name": "Privatclip 115",
-      "duration": 21.367
-    },
-    {
-      "id": "private_116",
-      "name": "Privatclip 116",
-      "duration": 22.033
-    },
-    {
-      "id": "private_117",
-      "name": "Privatclip 117",
-      "duration": 10.7
-    },
-    {
-      "id": "private_118",
-      "name": "Privatclip 118",
-      "duration": 10.7
-    },
-    {
-      "id": "private_119",
-      "name": "Privatclip 119",
-      "duration": 10.7
-    },
-    {
-      "id": "private_120",
-      "name": "Privatclip 120",
-      "duration": 10.7
-    },
-    {
-      "id": "private_121",
-      "name": "Privatclip 121",
-      "duration": 16.033
-    },
-    {
-      "id": "private_122",
-      "name": "Privatclip 122",
-      "duration": 10.7
-    }
-  ]
+ "version": "v67",
+ "count": 122,
+ "clips": [
+  {
+   "id": "private_01",
+   "name": "Sitzende moderate Bewegung 1 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.031,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_02",
+   "name": "Liegende moderate Bewegung 1 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.044,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_03",
+   "name": "Liegende ruhige Pose 1 · Arme erhoben",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.026,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_04",
+   "name": "Sitzende ruhige Pose 1 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.018,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_05",
+   "name": "Sitzende ruhige Pose 2 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.018,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_06",
+   "name": "Sitzende moderate Bewegung 2 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.036,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_07",
+   "name": "Sitzende moderate Bewegung 3 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.039,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_08",
+   "name": "Sitzende moderate Bewegung 4 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.036,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_09",
+   "name": "Sitzende moderate Bewegung 5 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.039,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_10",
+   "name": "Sitzende moderate Bewegung 6 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.04,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_11",
+   "name": "Sitzende moderate Bewegung 7 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.04,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_12",
+   "name": "Liegende moderate Bewegung 1 · Arme erhoben",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "moderat",
+    "arm": "erhoben",
+    "static_pose": false,
+    "mean_speed": 0.068,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_13",
+   "name": "Sitzende moderate Bewegung 8 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.046,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_14",
+   "name": "Stehende ruhige Pose 1 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_15",
+   "name": "Stehende ruhige Pose 2 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.004,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_16",
+   "name": "Stehende ruhige Pose 3 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_17",
+   "name": "Stehende ruhige Pose 4 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.017,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_18",
+   "name": "Stehende moderate Bewegung 1 · Hände am Körper",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "moderat",
+    "arm": "Bauch",
+    "static_pose": false,
+    "mean_speed": 0.033,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_19",
+   "name": "Stehende ruhige Pose 1 · Hände am Körper",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.026,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_20",
+   "name": "Liegende ruhige Pose 1 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.014,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_21",
+   "name": "Stehende ruhige Pose 5 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.018,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_22",
+   "name": "Sitzende ruhige Pose 1 · Hände am Körper",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.023,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_23",
+   "name": "Stehende ruhige Pose 6 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.004,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_24",
+   "name": "Stehende ruhige Pose 7 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.016,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_25",
+   "name": "Stehende moderate Bewegung 1 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.045,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_26",
+   "name": "Stehende ruhige Pose 8 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.028,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_27",
+   "name": "Stehende ruhige Pose 1 · Hand am Kopf",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Kopf",
+    "static_pose": true,
+    "mean_speed": 0.022,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_28",
+   "name": "Stehende moderate Bewegung 2 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.042,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_29",
+   "name": "Sitzende moderate Bewegung 9 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.034,
+    "root_travel": 0.37,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_30",
+   "name": "Stehende ruhige Pose 9 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.021,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_31",
+   "name": "Stehende ruhige Pose 2 · Hände am Körper",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.021,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_32",
+   "name": "Sitzende moderate Bewegung 10 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.032,
+    "root_travel": 0.156,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_33",
+   "name": "Sitzende ruhige Pose 3 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.024,
+    "root_travel": 0.076,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_34",
+   "name": "Sitzende ruhige Pose 1 · Hände vor der Brust",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Brust",
+    "static_pose": true,
+    "mean_speed": 0.005,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_35",
+   "name": "Sitzende ruhige Pose 2 · Hände am Körper",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_36",
+   "name": "Sitzende ruhige Pose 4 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.011,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_37",
+   "name": "Sitzende ruhige Pose 5 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.011,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_38",
+   "name": "Liegende ruhige Pose 2 · Arme erhoben",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.017,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_39",
+   "name": "Liegende ruhige Pose 2 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.022,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_40",
+   "name": "Stehende ruhige Pose 10 · Arme tief",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.002,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_41",
+   "name": "Sitzende ruhige Pose 2 · Hände vor der Brust",
+   "duration": 6.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Brust",
+    "static_pose": true,
+    "mean_speed": 0.018,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_42",
+   "name": "Sitzende ruhige Pose 6 · Arme tief",
+   "duration": 20.2,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.009,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_43",
+   "name": "Sitzende ruhige Pose 7 · Arme tief",
+   "duration": 12.867,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.003,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_44",
+   "name": "Liegende ruhige Pose 3 · Arme erhoben",
+   "duration": 26.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.003,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_45",
+   "name": "Sitzende ruhige Pose 8 · Arme tief",
+   "duration": 20.867,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.004,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_46",
+   "name": "Stehende ruhige Pose 11 · Arme tief",
+   "duration": 20.0,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_47",
+   "name": "Liegende ruhige Pose 1 · Hände am Körper",
+   "duration": 18.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.011,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_48",
+   "name": "Liegende ruhige Pose 1 · Hand am Kopf",
+   "duration": 13.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "Kopf",
+    "static_pose": true,
+    "mean_speed": 0.005,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_49",
+   "name": "Sitzende ruhige Pose 9 · Arme tief",
+   "duration": 23.533,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.03,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_50",
+   "name": "Sitzende ruhige Pose 10 · Arme tief",
+   "duration": 22.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.003,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_51",
+   "name": "Sitzende moderate Bewegung 11 · Arme tief",
+   "duration": 10.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.04,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_52",
+   "name": "Liegende ruhige Pose 2 · Hand am Kopf",
+   "duration": 13.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "Kopf",
+    "static_pose": true,
+    "mean_speed": 0.007,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_53",
+   "name": "Liegende ruhige Pose 4 · Arme erhoben",
+   "duration": 26.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.019,
+    "root_travel": 0.002,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_54",
+   "name": "Sitzende ruhige Pose 11 · Arme tief",
+   "duration": 24.2,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.011,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_55",
+   "name": "Liegende ruhige Pose 5 · Arme erhoben",
+   "duration": 20.2,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.014,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_56",
+   "name": "Liegende ruhige Pose 3 · Arme tief",
+   "duration": 20.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.011,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_57",
+   "name": "Liegende ruhige Pose 6 · Arme erhoben",
+   "duration": 23.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.005,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_58",
+   "name": "Sitzende ruhige Pose 12 · Arme tief",
+   "duration": 33.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.004,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_59",
+   "name": "Liegende ruhige Pose 4 · Arme tief",
+   "duration": 33.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_60",
+   "name": "Sitzende ruhige Pose 3 · Hände am Körper",
+   "duration": 33.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.018,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_61",
+   "name": "Liegende ruhige Pose 5 · Arme tief",
+   "duration": 33.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_62",
+   "name": "Sitzende ruhige Pose 4 · Hände am Körper",
+   "duration": 32.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.006,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_63",
+   "name": "Sitzende ruhige Pose 5 · Hände am Körper",
+   "duration": 33.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.003,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_64",
+   "name": "Liegende moderate Bewegung 2 · Arme tief",
+   "duration": 19.2,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.061,
+    "root_travel": 0.97,
+    "traveling": true
+   }
+  },
+  {
+   "id": "private_65",
+   "name": "Stehende ruhige Pose 12 · Arme tief",
+   "duration": 33.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_66",
+   "name": "Sitzende moderate Bewegung 12 · Arme tief",
+   "duration": 16.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.03,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_67",
+   "name": "Liegende ruhige Pose 3 · Hand am Kopf",
+   "duration": 33.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "Kopf",
+    "static_pose": true,
+    "mean_speed": 0.014,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_68",
+   "name": "Sitzende ruhige Pose 6 · Hände am Körper",
+   "duration": 32.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.013,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_69",
+   "name": "Liegende ruhige Pose 6 · Arme tief",
+   "duration": 33.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.002,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_70",
+   "name": "Sitzende ruhige Pose 13 · Arme tief",
+   "duration": 10.733,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.026,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_71",
+   "name": "Sitzende moderate Bewegung 1 · Hand am Kopf",
+   "duration": 5.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "Kopf",
+    "static_pose": false,
+    "mean_speed": 0.068,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_72",
+   "name": "Stehende moderate Bewegung 3 · Arme tief",
+   "duration": 6.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.034,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_73",
+   "name": "Stehende ruhige Pose 13 · Arme tief",
+   "duration": 6.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.013,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_74",
+   "name": "Stehende moderate Bewegung 4 · Arme tief",
+   "duration": 6.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.038,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_75",
+   "name": "Sitzende moderate Bewegung 13 · Arme tief",
+   "duration": 18.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.056,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_76",
+   "name": "Sitzende aktive Bewegung 1 · Arme tief",
+   "duration": 4.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "aktiv",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.12,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_77",
+   "name": "Liegende ruhige Pose 7 · Arme erhoben",
+   "duration": 6.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.003,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_78",
+   "name": "Stehende aktive Bewegung 1 · Arme tief",
+   "duration": 6.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "aktiv",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.108,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_79",
+   "name": "Sitzende moderate Bewegung 1 · Hände am Körper",
+   "duration": 3.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "Bauch",
+    "static_pose": false,
+    "mean_speed": 0.039,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_80",
+   "name": "Sitzende ruhige Pose 14 · Arme tief",
+   "duration": 3.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.029,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_81",
+   "name": "Sitzende ruhige Pose 15 · Arme tief",
+   "duration": 3.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.029,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_82",
+   "name": "Liegende ruhige Pose 8 · Arme erhoben",
+   "duration": 18.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.026,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_83",
+   "name": "Sitzende ruhige Pose 16 · Arme tief",
+   "duration": 6.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.019,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_84",
+   "name": "Sitzende ruhige Pose 7 · Hände am Körper",
+   "duration": 6.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.028,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_85",
+   "name": "Liegende moderate Bewegung 1 · Hand am Kopf",
+   "duration": 10.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "moderat",
+    "arm": "Kopf",
+    "static_pose": false,
+    "mean_speed": 0.061,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_86",
+   "name": "Stehende ruhige Pose 14 · Arme tief",
+   "duration": 21.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.018,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_87",
+   "name": "Sitzende ruhige Pose 8 · Hände am Körper",
+   "duration": 14.967,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.023,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_88",
+   "name": "Sitzende ruhige Pose 9 · Hände am Körper",
+   "duration": 21.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_89",
+   "name": "Stehende ruhige Pose 15 · Arme tief",
+   "duration": 14.967,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.027,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_90",
+   "name": "Sitzende ruhige Pose 17 · Arme tief",
+   "duration": 13.3,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.003,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_91",
+   "name": "Stehende ruhige Pose 16 · Arme tief",
+   "duration": 23.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.022,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_92",
+   "name": "Sitzende ruhige Pose 18 · Arme tief",
+   "duration": 15.867,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.023,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_93",
+   "name": "Sitzende ruhige Pose 10 · Hände am Körper",
+   "duration": 16.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.008,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_94",
+   "name": "Liegende ruhige Pose 7 · Arme tief",
+   "duration": 16.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_95",
+   "name": "Stehende moderate Bewegung 5 · Arme tief",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.032,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_96",
+   "name": "Stehende ruhige Pose 17 · Arme tief",
+   "duration": 21.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_97",
+   "name": "Sitzende ruhige Pose 11 · Hände am Körper",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_98",
+   "name": "Liegende ruhige Pose 4 · Hand am Kopf",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "Kopf",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_99",
+   "name": "Sitzende ruhige Pose 19 · Arme tief",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.022,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_100",
+   "name": "Liegende ruhige Pose 8 · Arme tief",
+   "duration": 28.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.004,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_101",
+   "name": "Sitzende ruhige Pose 20 · Arme tief",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_102",
+   "name": "Sitzende ruhige Pose 21 · Arme tief",
+   "duration": 13.867,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.007,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_103",
+   "name": "Sitzende ruhige Pose 22 · Arme tief",
+   "duration": 15.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_104",
+   "name": "Stehende ruhige Pose 18 · Arme tief",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.021,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_105",
+   "name": "Liegende moderate Bewegung 2 · Arme erhoben",
+   "duration": 8.1,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "moderat",
+    "arm": "erhoben",
+    "static_pose": false,
+    "mean_speed": 0.036,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_106",
+   "name": "Sitzende moderate Bewegung 14 · Arme tief",
+   "duration": 16.667,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.037,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_107",
+   "name": "Stehende ruhige Pose 19 · Arme tief",
+   "duration": 11.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.014,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_108",
+   "name": "Liegende moderate Bewegung 3 · Arme tief",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.031,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_109",
+   "name": "Stehende ruhige Pose 20 · Arme tief",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.004,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_110",
+   "name": "Sitzende ruhige Pose 23 · Arme tief",
+   "duration": 11.767,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.006,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_111",
+   "name": "Liegende ruhige Pose 9 · Arme tief",
+   "duration": 23.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.009,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_112",
+   "name": "Stehende moderate Bewegung 6 · Arme tief",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.046,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_113",
+   "name": "Stehende aktive Bewegung 2 · Arme tief",
+   "duration": 4.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "aktiv",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.345,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_114",
+   "name": "Stehende ruhige Pose 21 · Arme tief",
+   "duration": 30.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.024,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_115",
+   "name": "Liegende ruhige Pose 5 · Hand am Kopf",
+   "duration": 21.367,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "Kopf",
+    "static_pose": true,
+    "mean_speed": 0.005,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_116",
+   "name": "Liegende ruhige Pose 6 · Hand am Kopf",
+   "duration": 22.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "Kopf",
+    "static_pose": true,
+    "mean_speed": 0.008,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_117",
+   "name": "Liegende moderate Bewegung 4 · Arme tief",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.03,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_118",
+   "name": "Sitzende moderate Bewegung 15 · Arme tief",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.036,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_119",
+   "name": "Sitzende moderate Bewegung 16 · Arme tief",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "moderat",
+    "arm": "unten",
+    "static_pose": false,
+    "mean_speed": 0.091,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_120",
+   "name": "Liegende ruhige Pose 9 · Arme erhoben",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_121",
+   "name": "Liegende ruhige Pose 10 · Arme tief",
+   "duration": 16.033,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  },
+  {
+   "id": "private_122",
+   "name": "Liegende moderate Bewegung 3 · Arme erhoben",
+   "duration": 10.7,
+   "category": "privat",
+   "section": "private",
+   "group": "solo",
+   "participants": 1,
+   "outfits": [
+    "alltag",
+    "sport",
+    "nude",
+    "basis"
+   ],
+   "neutral_name_assigned": true,
+   "motion": {
+    "posture": "liegend",
+    "intensity": "moderat",
+    "arm": "erhoben",
+    "static_pose": false,
+    "mean_speed": 0.035,
+    "root_travel": 0.0,
+    "traveling": false
+   }
+  }
+ ]
 }

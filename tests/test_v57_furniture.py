@@ -73,21 +73,22 @@ class FurnitureGroundingContractTests(unittest.TestCase):
 
     def test_build_and_cache_versions_bumped(self):
         from app import config
-        self.assertEqual(config.WEB_BUILD, "mateo-v66")
+        self.assertEqual(config.WEB_BUILD, "mateo-v67")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v66';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v67';", app)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v66"', html)
-        for tok in ("/static/avatar3d.js?v=33", "/static/avatar3d_companion.js?v=10", "/static/app.js?v=67"):
+        self.assertIn('content="mateo-v67"', html)
+        for tok in ("/static/avatar3d.js?v=34", "/static/avatar3d_companion.js?v=11", "/static/app.js?v=68"):
             self.assertIn(tok, html)
             self.assertIn(tok, (ROOT / "web/sw.js").read_text(encoding="utf-8"))
-        self.assertIn("var VERSION = 'mateo-v66';", (ROOT / "web/sw.js").read_text(encoding="utf-8"))
+        self.assertIn("var VERSION = 'mateo-v67';", (ROOT / "web/sw.js").read_text(encoding="utf-8"))
 
-    def test_pair_catalog_still_192_pairs_with_tuning(self):
+    def test_pair_catalog_still_curated_pairs_with_tuning(self):
         cat = json.loads((ROOT / "web/static/avatar3d/pair_animations.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(cat["count"], 150)
+        self.assertEqual(cat["count"], 60)
+        self.assertEqual(cat["version"], "v67")
         self.assertTrue(all(isinstance(p.get("tuning"), dict) for p in cat["pairs"]))
 
     def test_furniture_penetration_node_unit(self):

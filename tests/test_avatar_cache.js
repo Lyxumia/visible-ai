@@ -20,7 +20,7 @@ global.fetch = async (url, opts) => {
   assert.equal(calls.length, 4);
   assert.equal(Object.keys(client.modelCache).length, 2);
   assert.ok(!Object.keys(client.modelCache).some(url=>/basis|nude/.test(url)));
-  for (let i=0;i<7;i++) client._cacheBuffer('/api/avatar/3d/model/a/look'+i, new ArrayBuffer(1));
-  assert.equal(Object.keys(client.modelCache).length, 4);
+  for (let i=0;i<15;i++) client._cacheBuffer('/api/avatar/3d/model/a/look'+i, new ArrayBuffer(1));
+  assert.equal(Object.keys(client.modelCache).length, 12);
   console.log('Version, cache policy, private-mode race and eviction OK');
 })().catch(err=>{console.error(err);process.exitCode=1;});

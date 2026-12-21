@@ -1,0 +1,142 @@
+{
+ "version": "v67",
+ "active_total": 316,
+ "active_public": 194,
+ "active_private": 122,
+ "added_public_clips": 103,
+ "archived_public": 287,
+ "original_names_reconstructed_active_public": 80,
+ "germanized_display_names_active_public": 74,
+ "original_names_reconstructed_library_manifest": 178,
+ "neutral_names_assigned_total": 138,
+ "neutral_names_assigned_public": 16,
+ "neutral_names_assigned_private": 122,
+ "renamed_public_clips": [
+  {
+   "id": "koya_dance_02",
+   "name": "Tanzsequenz 1 · aktive stehende Bewegung",
+   "posture": "stehend",
+   "intensity": "aktiv"
+  },
+  {
+   "id": "koya_dance_03",
+   "name": "Tanzsequenz 2 · aktive stehende Bewegung",
+   "posture": "stehend",
+   "intensity": "aktiv"
+  },
+  {
+   "id": "ks_dance_02",
+   "name": "Tanzsequenz 3 · aktive stehende Bewegung",
+   "posture": "stehend",
+   "intensity": "aktiv"
+  },
+  {
+   "id": "ks_dance_04",
+   "name": "Tanzsequenz 4 · aktive stehende Bewegung",
+   "posture": "stehend",
+   "intensity": "aktiv"
+  },
+  {
+   "id": "rascgal_sit_01",
+   "name": "Sitzsequenz 1 · ruhige sitzende Pose",
+   "posture": "sitzend",
+   "intensity": "ruhig"
+  },
+  {
+   "id": "rascgal_sit_03",
+   "name": "Sitzsequenz 2 · ruhige sitzende Pose",
+   "posture": "sitzend",
+   "intensity": "ruhig"
+  },
+  {
+   "id": "rascgal_sit_04",
+   "name": "Sitzsequenz 3 · ruhige sitzende Pose",
+   "posture": "sitzend",
+   "intensity": "ruhig"
+  },
+  {
+   "id": "rascgal_sit_05",
+   "name": "Sitzsequenz 4 · ruhige sitzende Pose",
+   "posture": "sitzend",
+   "intensity": "ruhig"
+  },
+  {
+   "id": "rascgal_sit_09",
+   "name": "Sitzsequenz 5 · ruhige sitzende Pose",
+   "posture": "sitzend",
+   "intensity": "ruhig"
+  },
+  {
+   "id": "stormi_sit_01",
+   "name": "Sitzsequenz 6 · ruhige sitzende Pose",
+   "posture": "sitzend",
+   "intensity": "ruhig"
+  },
+  {
+   "id": "tinisims_gesture_01",
+   "name": "Geste 1 · aktive stehende Bewegung",
+   "posture": "stehend",
+   "intensity": "aktiv"
+  },
+  {
+   "id": "tinisims_gesture_02",
+   "name": "Geste 2 · ruhige stehende Pose",
+   "posture": "stehend",
+   "intensity": "ruhig"
+  },
+  {
+   "id": "tinisims_gesture_03",
+   "name": "Geste 3 · ruhige sitzende Pose",
+   "posture": "sitzend",
+   "intensity": "ruhig"
+  },
+  {
+   "id": "utopya_walktalk_01",
+   "name": "Bewegungssequenz 1 · aktive stehende Bewegung",
+   "posture": "stehend",
+   "intensity": "aktiv"
+  },
+  {
+   "id": "utopya_walktalk_02",
+   "name": "Bewegungssequenz 2 · aktive stehende Bewegung",
+   "posture": "stehend",
+   "intensity": "aktiv"
+  },
+  {
+   "id": "utopya_walktalk_07",
+   "name": "Bewegungssequenz 3 · aktive stehende Bewegung",
+   "posture": "stehend",
+   "intensity": "aktiv"
+  }
+ ],
+ "curated_pair_count": 60,
+ "curated_pair_families": 23,
+ "curated_pair_kinds": {
+  "dialog": 42,
+  "couple": 16,
+  "bed": 2
+ },
+ "curated_pair_scenes": {
+  "sofa": 36,
+  "living": 17,
+  "studio": 5,
+  "bedroom": 2
+ },
+ "private_pairs": 0,
+ "removed_synthetic_pairs_from_v56": 152,
+ "private_motion_posture": {
+  "sitzend": 55,
+  "liegend": 34,
+  "stehend": 33
+ },
+ "private_motion_intensity": {
+  "moderat": 33,
+  "ruhig": 86,
+  "aktiv": 3
+ },
+ "pair_evidence": {
+  "role_labels": 35,
+  "same_pose_pack": 25
+ },
+ "sources": "activities_archive_v62.json, library_manifest.json, Avatare/Animations/library_clips.json, Avatare/Animations/private_clips.json, lokale GLB-Bewegungsanalyse"
+}

@@ -492,7 +492,9 @@
     if (!this.privateOn && (outfit === 'nude' || outfit === 'basis')) return;
     this.modelCache[url] = buf;
     if (this.modelCacheOrder.indexOf(url) < 0) this.modelCacheOrder.push(url);
-    while (this.modelCacheOrder.length > 4) {
+    // Two avatars × up to four outfits plus bathroom context: keep a small LRU
+    // large enough that outfit switches do not re-download the other avatar.
+    while (this.modelCacheOrder.length > 12) {
       var old = this.modelCacheOrder.shift();
       if (old && old !== url) delete this.modelCache[old];
     }
@@ -778,7 +780,7 @@
     }
     if (client.sceneName === 'sofa') {
       if (SOFA_LIE.has(name)) return {type: 'sofa_lie', yaw: 0};
-      var sitting = /^a2sit_/.test(name) || /^(seated|arms_behind_head|crossleg)$/.test(name) ||
+      var sitting = /^a2sit_/.test(name) || /^a2_ausdrucksgespraech_/.test(name) || /^(seated|arms_behind_head|crossleg)$/.test(name) ||
         /^rascgal_sit_/.test(name) || /^stormi_sit_/.test(name) || /^ls_conversation_sit_/.test(name) ||
         /^ls_confessing_(?:0[1-9]|1[0-3]|16|17)$/.test(name) ||
         /^ls_rejection_(?:0[3-5]|09|1[12])$/.test(name) || /^ls_sit_chair_/.test(name);
@@ -1737,9 +1739,10 @@
       }
       act.play();
       this.action = act; this.currentClip = name;
-    }
-    if ((name.indexOf('ballet_') === 0 || name.indexOf('private_') === 0) && clip.duration > 0) {
-      this.action.time = (time || 0) % clip.duration;
+      // Keep the playback phase across outfit/model reloads and synchronized pairs.
+      if (clip.duration > 0) this.action.time = Math.abs(Number(time) || 0) % clip.duration;
+    } else if (forceRestart && this.action && clip.duration > 0) {
+      this.action.time = Math.abs(Number(time) || 0) % clip.duration;
     }
   };
   Avatar3DClient.prototype.setLiving = function (active, opts) {
@@ -1916,6 +1919,15 @@
       self._lastDirectorAction = nextActionObj;
       self._play(motion, frame.time, dt, forceRestart);
       if (self.mixer) { self._resetFaceForMixer(); self.mixer.update(dt); }
+      // Shared pair clock: wall-clock phase keeps both actors aligned even if a
+      // model load or low frame rate temporarily stretches the frame dt.
+      if (self._pairSync && self._pairSync.startedAt != null && self.action && self.director && self.director.action &&
+          self.director.action.pairId && self.director.action.pairId === self._pairSync.pairId) {
+        var pairDur = self.action.getClip ? self.action.getClip().duration : 0;
+        if (pairDur > 0) self.action.time = Math.max(0, now - self._pairSync.startedAt) % pairDur;
+      } else if (self._pairSync && (!self.director || !self.director.action)) {
+        self._pairSync = null;
+      }
       self._applyFace(mouth, now - self.epoch, dt);
       self._groundPose();
       if (self._stepCompanion) self._stepCompanion(now, dt);

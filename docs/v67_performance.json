@@ -1,0 +1,56 @@
+{
+ "initial": {
+  "loadedAvatar": "matthias_schweighoefer",
+  "loadedOutfit": "alltag",
+  "modelCacheCount": 3,
+  "rendererMemory": {
+   "geometries": 8,
+   "textures": 10,
+   "calls": 8,
+   "triangles": 91907
+  },
+  "jsHeapMB": 439.5,
+  "jannikFps": 10,
+  "model_requests": 4,
+  "unique_models": [
+   "colten_derozen/alltag",
+   "colten_derozen/sport",
+   "matthias_schweighoefer/alltag",
+   "matthias_schweighoefer/sport"
+  ]
+ },
+ "after_24_outfit_switches": {
+  "loadedAvatar": "matthias_schweighoefer",
+  "loadedOutfit": "alltag",
+  "modelCacheCount": 4,
+  "rendererMemory": {
+   "geometries": 8,
+   "textures": 88,
+   "calls": 8,
+   "triangles": 91907
+  },
+  "jsHeapMB": 401.1,
+  "jannikFps": 30,
+  "new_model_requests": 1
+ },
+ "pair_run": {
+  "fps_avg": 59.8,
+  "fps_min": 58,
+  "heap_mb_min": 249.6,
+  "heap_mb_max": 421.2,
+  "sync_drift_max": 0,
+  "pair_id": "",
+  "geometries": 34,
+  "textures": 95,
+  "triangles": 93801
+ },
+ "total_model_requests": 5,
+ "unique_models_total": 4,
+ "errors": [],
+ "catalog_sizes": {
+  "activities.json": 298041,
+  "private_clips.json": 60576,
+  "pair_animations.json": 74558,
+  "library_manifest.json": 218958
+ }
+}

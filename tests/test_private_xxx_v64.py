@@ -46,7 +46,9 @@ class PrivateXxxTests(unittest.TestCase):
         self.assertEqual([c["id"] for c in clips], [f"private_{i:02d}" for i in range(1, 123)])
         names = [a.get("name") for a in self.doc.get("animations", [])]
         self.assertEqual(names, [c["id"] for c in clips])
-        self.assertTrue(all(c["name"].startswith("Privatclip ") for c in clips))
+        self.assertTrue(all("Privatclip" not in c["name"] and c["name"].strip() for c in clips))
+        self.assertTrue(all(c.get("motion", {}).get("posture") in ("stehend", "sitzend", "liegend") for c in clips))
+        self.assertEqual(len({c["name"] for c in clips}), 122)
         self.assertTrue(all(float(c["duration"]) > 0 for c in clips))
         # Web manifest is intentionally free of source/NSFW package names.
         text = MANIFEST.read_text(encoding="utf-8")
@@ -98,31 +100,35 @@ class PrivateXxxTests(unittest.TestCase):
         priv = [a for a in self.catalog["activities"] if a.get("private")]
         pub = [a for a in self.catalog["activities"] if not a.get("private")]
         self.assertEqual(len(priv), 122)
-        self.assertEqual(len(pub), 91)
+        self.assertEqual(len(pub), 194)
         self.assertEqual({a["id"] for a in priv}, set(jannik.PRIVATE_MOVEMENTS))
         self.assertEqual(len(jannik.PRIVATE_MOVEMENTS), 122)
         for a in priv:
             self.assertEqual(a["category"], "privat")
             self.assertTrue(a["private"])
             self.assertIsNone(a.get("scene"))
-            self.assertTrue(a["command"].startswith("Privatclip "))
+            self.assertTrue(a["command"].startswith("Zeig "))
+            self.assertNotIn("Privatclip", a["name"])
         for pid, (name, dur) in jannik.PRIVATE_MOVEMENTS.items():
             self.assertEqual(jannik.clip_duration(pid), float(dur))
         # Private entries never leak into public gallery/config surfaces.
         cfg = jannik.gallery_config({})
-        self.assertEqual(len(cfg["movements"]), 91)
+        self.assertEqual(len(cfg["movements"]), 194)
         self.assertEqual(len(cfg["private_movements"]), 122)
         public_ids = {m["id"] for m in cfg["movements"]}
         self.assertTrue(public_ids.isdisjoint(set(jannik.PRIVATE_MOVEMENTS)))
 
-    def test_new_private_pairs_are_private_only(self):
-        pairs = json.loads((ROOT / "web/static/avatar3d/pair_animations.json").read_text(encoding="utf-8"))["pairs"]
-        private_pairs = [p for p in pairs if p.get("private")]
-        self.assertGreaterEqual(len(private_pairs), 61)
+    def test_private_clips_are_not_paired_as_synthetic_shared_activities(self):
+        cat = json.loads((ROOT / "web/static/avatar3d/pair_animations.json").read_text(encoding="utf-8"))
+        pairs = cat["pairs"]
+        self.assertEqual(cat["private_pairs"], 0)
+        self.assertEqual([p for p in pairs if p.get("private")], [])
         acts = {a["id"]: a for a in self.catalog["activities"]}
-        for pair in private_pairs:
+        for pair in pairs:
+            self.assertEqual(pair["outfits"], "all")
+            self.assertEqual(pair["participants"], 2)
             for role in ("a", "b"):
-                self.assertTrue(acts[pair["roles"][role]["activity"]]["private"], pair["id"])
+                self.assertFalse(acts[pair["roles"][role]["activity"]]["private"], pair["id"])
 
 
 if __name__ == "__main__":

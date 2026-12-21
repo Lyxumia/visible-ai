@@ -31,6 +31,11 @@ SCENE_CLIPS = {
 SCENE_MANIFEST_PATH = config.WEB_DIR / "static/avatar3d/scenes/manifest.json"
 _SCENE_CLIPS_LIVE = None
 SCENE_METADATA = ("scene", "effect")
+# v67 library metadata exposed to the control UI (all values are already
+# sanitised in the web catalogues; private source packages never appear here).
+LIBRARY_METADATA = ("section", "original_name", "original_name_source", "source", "source_package",
+                    "resource_id", "participants", "group", "furniture", "outfits", "motion",
+                    "family", "paired", "shared_capable", "access")
 # Fallback metadata; the live catalog (activities.json) is authoritative so a
 # newly imported scene/effect is accepted without touching server code.
 DEFAULT_SCENES = (
@@ -325,6 +330,27 @@ def _catalog() -> dict:
             entry["scene"] = scene
         if effect is not None:
             entry["effect"] = effect
+        for key in LIBRARY_METADATA:
+            if key not in item:
+                continue
+            value = item[key]
+            if key in ("participants", "paired", "shared_capable"):
+                if not isinstance(value, (int, bool)):
+                    raise ValueError(f"Ungültiger Metadatenwert {key} für {cid}")
+            elif key in ("furniture", "outfits"):
+                if not isinstance(value, list):
+                    raise ValueError(f"Ungültige Liste {key} für {cid}")
+                value = [str(x) for x in value]
+            elif key == "motion":
+                if not isinstance(value, dict):
+                    raise ValueError(f"Ungültige Bewegungsdaten für {cid}")
+                value = dict(value)
+            elif key == "section":
+                if not isinstance(value, str) or not value:
+                    raise ValueError(f"Ungültiger Bibliotheksbereich für {cid}")
+            elif value is not None and not isinstance(value, (str, int, bool)):
+                raise ValueError(f"Ungültiger Metadatenwert {key} für {cid}")
+            entry[key] = value
         entries.append(entry)
     expected = set(MOVEMENTS) | set(PRIVATE_MOVEMENTS)
     # Sanierung v62: the active catalog is a reviewed subset; archived clips stay
@@ -343,7 +369,10 @@ def _catalog() -> dict:
             if key in owners and owners[key] != entry["id"]:
                 raise ValueError(f"Doppelter Standard-Sprachbefehl {phrase!r} für {entry['id']} und {owners[key]}")
             owners[key] = entry["id"]
+    raw_sections = raw.get("library_sections")
+    sections = [dict(x) for x in raw_sections if isinstance(x, dict) and x.get("id")] if isinstance(raw_sections, list) else []
     _ACTIVITY_CATALOG = {"categories": categories, "scenes": scenes, "effects": effects,
+                         "library_sections": sections,
                          "activities": entries, "by_id": {e["id"]: e for e in entries}}
     return _ACTIVITY_CATALOG
 
@@ -468,9 +497,10 @@ def gallery_config(overrides: dict | None = None):
     def public_entry(a):
         row = {k: a[k] for k in ("id", "clip", "name", "duration", "category", "command", "alternatives",
                                  "default_command", "default_alternatives", "customized", "private")}
-        for key in SCENE_METADATA:
+        for key in (*SCENE_METADATA, *LIBRARY_METADATA):
             if key in a:
-                row[key] = a[key]
+                value = a[key]
+                row[key] = list(value) if isinstance(value, list) else (dict(value) if isinstance(value, dict) else value)
         return row
     scenes, effects = scene_metadata()
     return {
@@ -481,6 +511,7 @@ def gallery_config(overrides: dict | None = None):
         "scenes": scenes,
         "effects": effects,
         "activity_categories": activity_categories(),
+        "library_sections": [dict(x) for x in _catalog().get("library_sections", [])],
         "movements": [public_entry(a) for a in activities if not a["private"]],
         "private_movements": [public_entry(a) for a in activities if a["private"]],
     }

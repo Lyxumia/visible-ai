@@ -6,7 +6,7 @@
   <title>Mateo – Visible AI</title>
   <meta name="description" content="Mateo – dein persönlicher KI-Begleiter von Visible AI.">
   <meta name="theme-color" content="#0f0d0c">
-  <meta name="mateo-build" content="mateo-v66">
+  <meta name="mateo-build" content="mateo-v67">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/static/icons/icon-512.png">
-  <link rel="stylesheet" href="/static/styles.css?v=45">
+  <link rel="stylesheet" href="/static/styles.css?v=46">
 </head>
 <body>
 
@@ -408,76 +408,72 @@
     </div>
   </aside>
 
-  <!-- ============ Mobile Steuerung: Avatar, Outfit, Aktivitäten, Szenen ============ -->
+  <!-- ============ Steuerung v67: Avatare · Betriebsmodus · Aktivitäten · Umgebung ============ -->
   <div id="controlBackdrop" class="backdrop" hidden></div>
   <aside id="controlSheet" class="sheet control-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="controlTitle">
-    <div class="sheet-grab" aria-hidden="true"></div>
-    <header class="sheet-head control-head">
+    <div class="sheet-grab" id="controlGrab" aria-hidden="true"></div>
+    <header class="sheet-head control-head" id="controlHead">
       <div class="control-heading">
         <h2 id="controlTitle" class="sheet-title">Steuerung</h2>
-        <p id="controlSub" class="sheet-sub">Avatar · Outfit · Aktivitäten · Szenen</p>
+        <p id="controlSub" class="sheet-sub">Avatare · Betriebsmodus · Aktivitäten · Umgebung</p>
       </div>
       <button id="controlClose" class="icon-btn" type="button" aria-label="Steuerung schließen"><svg class="ic" aria-hidden="true"><use xlink:href="#i-close"></use></svg></button>
     </header>
     <div class="living-bar" id="livingBar">
       <div class="living-bar-head">
-        <span class="living-label">Living Mode</span>
+        <span class="living-label">Betriebsmodus</span>
         <span id="livingStatus" class="living-status" aria-live="polite">Manuell</span>
       </div>
-      <div class="seg living-seg" id="livingModeSwitch" role="group" aria-label="Living Mode umschalten">
+      <div class="seg living-seg" id="livingModeSwitch" role="group" aria-label="Betriebsmodus umschalten">
         <button type="button" data-living-mode="manual" aria-pressed="true">Manuell</button>
-        <button type="button" data-living-mode="living" aria-pressed="false">Living Mode</button>
+        <button type="button" data-living-mode="living" aria-pressed="false">Autonom</button>
         <button type="button" data-living-mode="paused" aria-pressed="false">Pausiert</button>
       </div>
+      <div id="livingNowStrip" class="living-now-strip" aria-live="polite"></div>
     </div>
-    <div class="control-tabs" role="tablist" aria-label="Steuerungsbereiche">
-      <button class="control-tab" type="button" role="tab" id="tabAvatar" aria-controls="panelAvatar" aria-selected="true" data-control-tab="avatar">Avatar</button>
-      <button class="control-tab" type="button" role="tab" id="tabOutfit" aria-controls="panelOutfit" aria-selected="false" data-control-tab="outfit">Outfit</button>
+    <div class="control-tabs" id="controlTabs" role="tablist" aria-label="Steuerungsbereiche">
+      <button class="control-tab" type="button" role="tab" id="tabAvatars" aria-controls="panelAvatars" aria-selected="true" data-control-tab="avatars">Avatare</button>
+      <button class="control-tab" type="button" role="tab" id="tabMode" aria-controls="panelMode" aria-selected="false" data-control-tab="mode">Betriebsmodus</button>
       <button class="control-tab" type="button" role="tab" id="tabActivities" aria-controls="panelActivities" aria-selected="false" data-control-tab="activities">Aktivitäten</button>
-      <button class="control-tab" type="button" role="tab" id="tabScenes" aria-controls="panelScenes" aria-selected="false" data-control-tab="scenes">Szenen</button>
-      <button class="control-tab" type="button" role="tab" id="tabLiving" aria-controls="panelLiving" aria-selected="false" data-control-tab="living">Living</button>
+      <button class="control-tab" type="button" role="tab" id="tabEnvironment" aria-controls="panelEnvironment" aria-selected="false" data-control-tab="environment">Umgebung</button>
     </div>
     <div class="sheet-body control-body">
-      <section id="panelAvatar" class="control-panel" role="tabpanel" aria-labelledby="tabAvatar">
-        <div id="avatarCards" class="pick-grid avatar-grid"></div>
-      </section>
-      <section id="panelOutfit" class="control-panel" role="tabpanel" aria-labelledby="tabOutfit" hidden>
-        <div class="control-headline">
-          <div><strong id="outfitAvatarName">Outfit</strong><span id="outfitStatus" class="control-meta"></span></div>
-          <button id="quickPrivate" type="button" class="btn btn-ghost btn-small" aria-pressed="false">Privatmodus an</button>
-        </div>
-        <p id="outfitPrivateHint" class="hint"></p>
-        <div id="outfitCards" class="pick-grid outfit-grid"></div>
-      </section>
-      <section id="panelActivities" class="control-panel" role="tabpanel" aria-labelledby="tabActivities" hidden>
-        <p class="control-lead control-lead-tight">Aktivität antippen startet sofort.</p>
-        <div id="activityCategories" class="chip-row" role="group" aria-label="Aktivitätskategorien"></div>
-        <div id="activityList" class="activity-list"></div>
-      </section>
-      <section id="panelScenes" class="control-panel" role="tabpanel" aria-labelledby="tabScenes" hidden>
-        <h3 class="control-subtitle">Szene</h3>
-        <div id="sceneCards" class="pick-grid"></div>
-        <h3 class="control-subtitle">Dusche</h3>
-        <div id="showerModes" class="seg wrap" role="group" aria-label="Dusche"></div>
-        <h3 class="control-subtitle">Ansicht</h3>
-        <div id="viewModes" class="seg" role="group" aria-label="Ansicht"></div>
-        <h3 class="control-subtitle">MATEO-VIEW-Zylinder</h3>
-        <div class="cylinder-box">
-          <div class="row">
-            <div class="row-text"><span class="row-title">Virtueller Zylinder</span><span class="row-sub">Aktivitäten bleiben im Zylinder direkt per Sprache aktivierbar.</span></div>
-            <button id="toggleCylinder" type="button" class="btn btn-ghost btn-small" aria-pressed="false">Virtueller Zylinder an</button>
+      <section id="panelAvatars" class="control-panel" role="tabpanel" aria-labelledby="tabAvatars">
+        <div class="panel-block">
+          <h3 class="control-subtitle">Anwesende Avatare</h3>
+          <div id="presentAvatars" class="present-strip" aria-live="polite"></div>
+          <div class="avatar-slot-head"><span class="slot-label">Hauptavatar</span></div>
+          <div id="avatarCards" class="pick-grid avatar-grid"></div>
+          <div class="companion-row" id="companionControls">
+            <label class="slot-label" for="livingCompanion">Zweiter Avatar</label>
+            <div class="companion-pick">
+              <select id="livingCompanion" aria-label="Zweiten Avatar auswählen"><option value="">Kein zweiter Avatar</option></select>
+              <button id="companionRemove" type="button" class="btn btn-ghost btn-small" hidden>Entfernen</button>
+            </div>
           </div>
-          <label class="cyl-slider-row" for="cylH"><span>Höhe</span><input id="cylH" type="range" min="1.9" max="3.4" step="0.1" value="2.3"></label>
-          <label class="cyl-slider-row" for="cylD"><span>Durchmesser</span><input id="cylD" type="range" min="0.9" max="2.6" step="0.05" value="1.24"></label>
-          <label class="cyl-slider-row" for="cylLight"><span>Beleuchtung</span><input id="cylLight" type="range" min="0.4" max="2" step="0.1" value="1"></label>
+        </div>
+        <div class="panel-block">
+          <div class="control-headline">
+            <div><strong id="outfitAvatarName">Outfit</strong><span id="outfitStatus" class="control-meta"></span></div>
+            <button id="quickPrivate" type="button" class="btn btn-ghost btn-small" aria-pressed="false">Privatmodus an</button>
+          </div>
+          <p id="outfitPrivateHint" class="hint"></p>
+          <div id="outfitCards" class="pick-grid outfit-grid"></div>
+        </div>
+        <div class="panel-block" id="companionOutfitBlock" hidden>
+          <div class="control-headline">
+            <div><strong id="companionOutfitName">Zweiter Avatar · Outfit</strong><span id="companionOutfitStatus" class="control-meta"></span></div>
+          </div>
+          <div id="companionOutfitCards" class="pick-grid outfit-grid"></div>
         </div>
       </section>
-      <section id="panelLiving" class="control-panel" role="tabpanel" aria-labelledby="tabLiving" hidden>
+
+      <section id="panelMode" class="control-panel" role="tabpanel" aria-labelledby="tabMode" hidden>
         <div class="control-headline living-headline">
-          <div><strong id="livingPhase">Living Mode</strong><span id="livingMeta" class="control-meta">Manuell</span></div>
+          <div><strong id="livingPhase">Betriebsmodus</strong><span id="livingMeta" class="control-meta">Manuell</span></div>
           <span id="livingMusicBadge" class="pc-badge" hidden>Musik</span>
         </div>
-        <p id="livingActivity" class="control-lead control-lead-tight">Aktiviere Living Mode, damit dein Avatar eigenständig durch den Tag geht.</p>
+        <p id="livingActivity" class="control-lead control-lead-tight">Aktiviere den autonomen Living Mode, damit beide Avatare eigenständig durch den Tag gehen.</p>
         <div class="row">
           <div class="row-text"><span class="row-title">Musikmodus</span><span class="row-sub">Tanzen und rhythmische Bewegungen zur Musik (WebAudio-Takt)</span></div>
           <button id="livingMusicSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Musikmodus"></button>
@@ -503,59 +499,95 @@
         </div>
         <details class="sheet-details living-details">
           <summary>Erweiterte Living-Einstellungen</summary>
-        <div class="row">
-          <div class="row-text"><span class="row-title">Autonomes Sozialleben</span><span class="row-sub">Eigeninitiative, gemeinsame oder individuelle Aktivitäten, Nähe und Rückzug (lokales LLM, im Privatmodus aus)</span></div>
-          <button id="livingSocialLifeSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Autonomes Sozialleben"></button>
-        </div>
-        <div class="persona-form living-form">
-          <label for="livingSocialActivity">Soziale Aktivität</label>
-          <select id="livingSocialActivity">
-            <option value="calm">Ruhig</option>
-            <option value="balanced">Ausgewogen</option>
-            <option value="lively">Lebhaft</option>
-          </select>
-        </div>
-        <div class="row">
-          <div class="row-text"><span class="row-title">Nutzer aktiv einbeziehen</span><span class="row-sub">Gelegentliche Fragen und Vorschläge in laufende Gespräche und Aktivitäten</span></div>
-          <button id="livingSocialIncludeUserSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Nutzer aktiv einbeziehen"></button>
-        </div>
-        <div class="persona-form living-form">
-          <p id="livingSocialStatus" class="hint">Sozialleben wird geladen …</p>
-          <div id="livingSocialLog" class="living-social-log" aria-live="polite"></div>
-        </div>
-        <div class="row">
-          <div class="row-text"><span class="row-title">Auf Anwesenheit &amp; Licht reagieren</span><span class="row-sub">Home Assistant optional, nur lesend – keine Gerätesteuerung</span></div>
-          <button id="livingHaSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Home Assistant Reaktion"></button>
-        </div>
-        <p id="livingHaStatus" class="hint">Home Assistant nicht aktiv.</p>
-        <div class="persona-form living-form">
-          <label for="livingPlaylist">Eigene Playlist (Aktivitäts-IDs, Komma-getrennt – leer = Tagesplan)</label>
-          <input id="livingPlaylist" type="text" maxlength="900" autocomplete="off" placeholder="z. B. yoga_flow, ls_talk2_03, dance_groove">
-          <label for="livingMusicPlaylist">Musik-Playlist (Tanz-Clips, Komma-getrennt)</label>
-          <input id="livingMusicPlaylist" type="text" maxlength="900" autocomplete="off" placeholder="dance_groove, koya_dance_02, ks_dance_02">
-          <label for="livingCompanion">Mitbewohner / Companion</label>
-          <select id="livingCompanion"><option value="">Allein</option></select>
-          <label for="livingOutfitPrimary">Outfit Avatar (Auto = Tagesplan; Basis/Nude nur im Privatmodus)</label>
-          <select id="livingOutfitPrimary"><option value="">Auto (Tagesplan)</option></select>
-          <label for="livingCompanionOutfit">Outfit Companion (Auto = Tagesplan; Basis/Nude nur im Privatmodus)</label>
-          <select id="livingCompanionOutfit"><option value="">Auto (Tagesplan)</option></select>
-          <label for="livingPairSelect">Gemeinsame Paaranimation (synchron für beide Avatare)</label>
-          <select id="livingPairSelect"><option value="">Keine Paaranimation ausgewählt</option></select>
-          <div class="row-actions">
-            <button id="livingPairPlay" class="btn btn-ghost btn-small" type="button">Gemeinsam abspielen</button>
-            <button id="livingCompanionPlay" class="btn btn-ghost btn-small" type="button">Companion-Aktivität</button>
+          <div class="row">
+            <div class="row-text"><span class="row-title">Autonomes Sozialleben</span><span class="row-sub">Eigeninitiative, gemeinsame oder individuelle Aktivitäten, Nähe und Rückzug (lokales LLM, im Privatmodus aus)</span></div>
+            <button id="livingSocialLifeSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Autonomes Sozialleben"></button>
           </div>
-          <label for="livingCompanionActivity">Eigene Aktivität für Companion (individuell)</label>
-          <select id="livingCompanionActivity"><option value="">Aktivität wählen …</option></select>
-          <label for="livingSchedule">Tagesplan (JSON, optional – leer = automatischer Tagesplan)</label>
-          <textarea id="livingSchedule" rows="3" maxlength="6000" autocomplete="off" placeholder='[{"start":"07:00","end":"08:00","phase":"hygiene","activities":["bad_shower"]}]'></textarea>
+          <div class="persona-form living-form">
+            <label for="livingSocialActivity">Soziale Aktivität</label>
+            <select id="livingSocialActivity">
+              <option value="calm">Ruhig</option>
+              <option value="balanced">Ausgewogen</option>
+              <option value="lively">Lebhaft</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="row-text"><span class="row-title">Nutzer aktiv einbeziehen</span><span class="row-sub">Gelegentliche Fragen und Vorschläge in laufende Gespräche und Aktivitäten</span></div>
+            <button id="livingSocialIncludeUserSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Nutzer aktiv einbeziehen"></button>
+          </div>
+          <div class="persona-form living-form">
+            <p id="livingSocialStatus" class="hint">Sozialleben wird geladen …</p>
+            <div id="livingSocialLog" class="living-social-log" aria-live="polite"></div>
+          </div>
+          <div class="row">
+            <div class="row-text"><span class="row-title">Auf Anwesenheit &amp; Licht reagieren</span><span class="row-sub">Home Assistant optional, nur lesend – keine Gerätesteuerung</span></div>
+            <button id="livingHaSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Home Assistant Reaktion"></button>
+          </div>
+          <p id="livingHaStatus" class="hint">Home Assistant nicht aktiv.</p>
+          <div class="persona-form living-form">
+            <label for="livingPlaylist">Eigene Playlist (Aktivitäts-IDs, Komma-getrennt – leer = Tagesplan)</label>
+            <input id="livingPlaylist" type="text" maxlength="900" autocomplete="off" placeholder="z. B. yoga_flow, ls_talk2_03, dance_groove">
+            <label for="livingMusicPlaylist">Musik-Playlist (Tanz-Clips, Komma-getrennt)</label>
+            <input id="livingMusicPlaylist" type="text" maxlength="900" autocomplete="off" placeholder="dance_groove, koya_dance_02, ks_dance_02">
+            <label for="livingSchedule">Tagesplan (JSON, optional – leer = automatischer Tagesplan)</label>
+            <textarea id="livingSchedule" rows="3" maxlength="6000" autocomplete="off" placeholder='[{"start":"07:00","end":"08:00","phase":"hygiene","activities":["bad_shower"]}]'></textarea>
+          </div>
+          <div class="row-actions"><button id="btnLivingSave" class="btn btn-ghost btn-small" type="button">Living-Einstellungen speichern</button></div>
+          <p id="livingSaveStatus" class="hint"></p>
+          <h3 class="control-subtitle">Heutiger Tagesplan</h3>
+          <div id="livingPlan" class="living-plan"></div>
+          <h3 class="control-subtitle">Anwesende Avatare &amp; gemeinsame Momente</h3>
+          <div id="livingCompanions" class="living-companions"></div>
+        </details>
+      </section>
+
+      <section id="panelActivities" class="control-panel" role="tabpanel" aria-labelledby="tabActivities" hidden>
+        <div class="activity-tools">
+          <div class="activity-search-row">
+            <input id="activitySearch" class="activity-search" type="search" placeholder="Aktivität, Originalname oder Befehl suchen …" aria-label="Aktivitäten durchsuchen" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="80">
+            <button id="activityEditToggle" type="button" class="btn btn-ghost btn-small" aria-pressed="false">Befehle</button>
+          </div>
+          <div class="activity-target-row">
+            <span class="slot-label">Startet für</span>
+            <div id="activityTarget" class="seg target-seg" role="group" aria-label="Zielavatar wählen"></div>
+          </div>
+          <div id="activityTypeFilters" class="chip-row type-filters" role="group" aria-label="Aktivitätstyp filtern"></div>
+          <label class="activity-category-select-row" for="activityCategorySelect">
+            <span class="slot-label">Bereich</span>
+            <select id="activityCategorySelect" aria-label="Aktivitätskategorie wählen"></select>
+          </label>
+          <div id="activityCategories" class="chip-row category-grid" role="group" aria-label="Aktivitätskategorien"></div>
         </div>
-        <div class="row-actions"><button id="btnLivingSave" class="btn btn-ghost btn-small" type="button">Living-Einstellungen speichern</button></div>
-        <p id="livingSaveStatus" class="hint"></p>
-        <h3 class="control-subtitle">Heutiger Tagesplan</h3>
-        <div id="livingPlan" class="living-plan"></div>
-        <h3 class="control-subtitle">Avatare &amp; gemeinsame Momente</h3>
-        <div id="livingCompanions" class="living-companions"></div>
+        <div id="sharedActivities" class="shared-section" aria-live="polite"></div>
+        <div id="activityList" class="activity-list"></div>
+      </section>
+
+      <section id="panelEnvironment" class="control-panel" role="tabpanel" aria-labelledby="tabEnvironment" hidden>
+        <div class="current-scene-card">
+          <div>
+            <span class="slot-label">Aktuelle Umgebung</span>
+            <strong id="currentSceneName">Studio</strong>
+            <span id="currentSceneMeta" class="control-meta">Manuelle Auswahl</span>
+          </div>
+          <button id="sceneAutoBtn" type="button" class="btn btn-ghost btn-small" aria-pressed="false">Automatisch</button>
+        </div>
+        <h3 class="control-subtitle">Szene</h3>
+        <div id="sceneCards" class="pick-grid scene-grid"></div>
+        <h3 class="control-subtitle">Dusche</h3>
+        <div id="showerModes" class="seg wrap" role="group" aria-label="Dusche"></div>
+        <h3 class="control-subtitle">Ansicht</h3>
+        <div id="viewModes" class="seg" role="group" aria-label="Ansicht"></div>
+        <details class="sheet-details env-details">
+          <summary>MATEO-VIEW-Zylinder</summary>
+          <div class="cylinder-box">
+            <div class="row">
+              <div class="row-text"><span class="row-title">Virtueller Zylinder</span><span class="row-sub">Aktivitäten bleiben im Zylinder direkt per Sprache aktivierbar.</span></div>
+              <button id="toggleCylinder" type="button" class="btn btn-ghost btn-small" aria-pressed="false">Virtueller Zylinder an</button>
+            </div>
+            <label class="cyl-slider-row" for="cylH"><span>Höhe</span><input id="cylH" type="range" min="1.9" max="3.4" step="0.1" value="2.3"></label>
+            <label class="cyl-slider-row" for="cylD"><span>Durchmesser</span><input id="cylD" type="range" min="0.9" max="2.6" step="0.05" value="1.24"></label>
+            <label class="cyl-slider-row" for="cylLight"><span>Beleuchtung</span><input id="cylLight" type="range" min="0.4" max="2" step="0.1" value="1"></label>
+          </div>
         </details>
       </section>
     </div>
@@ -593,8 +625,8 @@
 <script src="/static/jannik.js?v=12"></script>
 <script src="/static/vendor/three.min.js"></script>
 <script src="/static/vendor/GLTFLoader.js"></script>
-<script src="/static/avatar3d.js?v=33"></script>
-<script src="/static/avatar3d_companion.js?v=10"></script>
-<script src="/static/app.js?v=67"></script>
+<script src="/static/avatar3d.js?v=34"></script>
+<script src="/static/avatar3d_companion.js?v=11"></script>
+<script src="/static/app.js?v=68"></script>
 </body>
 </html>

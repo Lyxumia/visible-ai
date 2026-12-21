@@ -70,7 +70,7 @@ class Animations2IntegrationTests(unittest.TestCase):
                 self.assertEqual(entry.get("scene"), "sofa")
             if aid.startswith("a2lie_"):
                 self.assertEqual(entry.get("scene"), "bedroom")
-        self.assertEqual(active_new, 30)
+        self.assertEqual(active_new, 73)
         # Every new activation phrase is unique across the whole catalog.
         owners = {}
         for item in self.catalog["activities"]:

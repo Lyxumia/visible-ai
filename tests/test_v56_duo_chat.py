@@ -360,7 +360,7 @@ class SettingsTests(unittest.TestCase):
         self.assertIn("duo_chat", pub)
         self.assertEqual(pub["duo_chat_frequency"], "frequent")
         self.assertEqual(pub["pair_count"], living.pair_catalog()["count"])
-        self.assertEqual(pub["pair_version"], "v56")
+        self.assertEqual(pub["pair_version"], "v67")
 
     def test_config_load_validates_duo_frequency_and_bool(self):
         with tempfile.TemporaryDirectory() as td, mock.patch.object(config, "CONFIG_PATH", Path(td) / "config.json"), \
@@ -627,9 +627,9 @@ class ConversationEngineTests(unittest.TestCase):
 class PairTuningTests(unittest.TestCase):
     def test_all_pairs_have_consistent_tuning_metadata(self):
         cat = json.loads((ROOT / "web/static/avatar3d/pair_animations.json").read_text(encoding="utf-8"))
-        self.assertEqual(cat["version"], "v56")
+        self.assertEqual(cat["version"], "v67")
         self.assertEqual(cat["count"], len(cat["pairs"]))
-        self.assertGreaterEqual(cat["count"], 150)
+        self.assertEqual(cat["count"], 60)
         for p in cat["pairs"]:
             t = p.get("tuning")
             self.assertIsInstance(t, dict, p["id"])
@@ -642,21 +642,23 @@ class PairTuningTests(unittest.TestCase):
                 self.assertLessEqual(abs(r["z"]), 0.35, p["id"])
                 self.assertLessEqual(abs(r["yaw"]), 1.0, p["id"])
             self.assertLess(r["x"] if False else t["a"]["x"], t["b"]["x"], p["id"])
-            self.assertGreaterEqual(t.get("min_sep", 0), 0.6, p["id"])
-            self.assertIn(t.get("contact"), {"none", "close", "embrace", "greeting", "flirt", "bed"}, p["id"])
+            self.assertGreaterEqual(t.get("min_sep", 0), 0.35, p["id"])
+            self.assertIn(t.get("contact"), {"none", "close", "embrace", "greeting", "kiss", "bed"}, p["id"])
             self.assertIn("timing", t)
-            self.assertGreaterEqual(t["timing"].get("b_delay_s", 0), 0.0, p["id"])
-            self.assertLessEqual(t["timing"].get("b_delay_s", 0), 0.5, p["id"])
+            self.assertEqual(t["timing"].get("a_delay_s", 0), 0.0, p["id"])
+            self.assertEqual(t["timing"].get("b_delay_s", 0), 0.0, p["id"])
         by_id = {p["id"]: p for p in cat["pairs"]}
         contacts = {p["tuning"]["contact"] for p in cat["pairs"]}
         self.assertIn("greeting", contacts)
-        self.assertIn("flirt", contacts)
-        flirt = by_id["pair_cur_greeting_03"]["tuning"]
-        greet = by_id["pair_cur_greeting_01"]["tuning"]
-        self.assertLess(abs(flirt["a"]["x"]), abs(greet["a"]["x"]))
-        self.assertEqual(flirt["contact"], "flirt")
+        self.assertIn("embrace", contacts)
+        self.assertIn("kiss", contacts)
+        self.assertIn("bed", contacts)
+        greet = by_id["pair_greeting_01"]["tuning"]
+        kiss = by_id["pair_forehead_kiss_04"]["tuning"]
         self.assertEqual(greet["contact"], "greeting")
-        self.assertGreater(greet["timing"]["b_delay_s"], 0.0)
+        self.assertEqual(kiss["contact"], "kiss")
+        self.assertEqual(greet["timing"], {"a_delay_s": 0.0, "b_delay_s": 0.0})
+        self.assertEqual(kiss["timing"], {"a_delay_s": 0.0, "b_delay_s": 0.0})
         bed = next(p for p in cat["pairs"] if p["kind"] == "bed")
         self.assertEqual(bed["tuning"]["a"]["yaw"], 0.0)
 
@@ -685,21 +687,21 @@ class PairTuningTests(unittest.TestCase):
 
 class ClientAndOrchestratorContractTests(unittest.TestCase):
     def test_build_and_versions_bumped(self):
-        self.assertIn(config.WEB_BUILD, ("mateo-v66", "mateo-v66", "mateo-v66"))
+        self.assertEqual(config.WEB_BUILD, "mateo-v67")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v66';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v67';", app)
         for p in ("web/index.html", "web/static/index.html"):
             html = (ROOT / p).read_text(encoding="utf-8")
-            self.assertIn('content="mateo-v66"', html)
+            self.assertIn('content="mateo-v67"', html)
         self.assertEqual((ROOT / "web/index.html").read_text(encoding="utf-8"),
                          (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v66';", sw)
-        self.assertIn("/static/app.js?v=67", sw)
-        self.assertIn("/static/avatar3d_companion.js?v=10", sw)
-        self.assertIn("/static/avatar3d.js?v=33", sw)
-        self.assertIn("/static/styles.css?v=45", sw)
+        self.assertIn("var VERSION = 'mateo-v67';", sw)
+        self.assertIn("/static/app.js?v=68", sw)
+        self.assertIn("/static/avatar3d_companion.js?v=11", sw)
+        self.assertIn("/static/avatar3d.js?v=34", sw)
+        self.assertIn("/static/styles.css?v=46", sw)
 
     def test_ui_controls_and_duo_audio_client_contracts(self):
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
@@ -735,7 +737,8 @@ class ClientAndOrchestratorContractTests(unittest.TestCase):
                     "_duoGestureOffset", "JannikMouthAt(comp.segments, now)", "segments: [], gesture: null, emotionId: ''",
                     "tuning: desc.tuning || null", "this.duo.tuning = this.compAction.tuning",
                     "this.duo.tuning = null", "_duoOffsets = function (placement, scene, poseA, poseB, gaze, tuning)",
-                    "tuning.min_sep", "startAt: now + Math.max(0, Number((desc.tuning && desc.tuning.timing && desc.tuning.timing.b_delay_s) || 0))",
+                    "tuning.min_sep", "startedAt: started, holdUntil: started + dur, endedAt: started + dur",
+                    "getPairSyncMetrics", "_pairSync", "_compForceRestart", "companionStartedAt: now",
                     "this._duoA.z", "this._duoB.z", "tuning: this.duo ? (this.duo.tuning || null) : null",
                     "b__Jaw__", "openAmt", "headRoll", "playful", "flirty"):
             self.assertIn(tok, comp)

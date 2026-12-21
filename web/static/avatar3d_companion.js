@@ -17,7 +17,9 @@
     this.companion = null;
     this.companionToken = 0;
     this.compAction = null;
-    this.duo = { active: false, placement: 'parallel', gaze: true, pairId: '', scene: '' };
+    this._compForceRestart = false;
+    this._pairSync = null;
+    this.duo = { active: false, placement: 'parallel', gaze: true, pairId: '', scene: '', sync: 'start' };
     this._duoA = { x: 0, z: 0, yaw: 0 };
     this._duoB = { x: 0, z: 0, yaw: 0 };
     this._duoInit = false;
@@ -120,6 +122,8 @@
     this.companion = null;
     this.compLoading = false;
     this._compWant = '';
+    this._compForceRestart = false;
+    this._pairSync = null;
     this.duo.active = false;
     this._duoInit = false;
     this._duoA = { x: 0, z: 0, yaw: 0 };
@@ -257,7 +261,21 @@
     this._duoA = { x: 0, z: 0, yaw: 0 };
     this._duoB = { x: 0, z: 0, yaw: 0 };
     this.duo.active = true;
-    this._playCompanion(this._idleCompanionClip(), 0, true);
+    this._compForceRestart = false;
+    var resume = this.compAction;
+    var nowC = this._clientClock();
+    if (resume && resume.clip && comp.clipMap && comp.clipMap[resume.clip] && nowC < (resume.holdUntil || resume.endedAt || 0)) {
+      // Outfit-/Modellwechsel: laufende Aktion mit korrekter Phase fortsetzen,
+      // statt den zweiten Avatar mit einer Idle-Pose neu zu starten.
+      var started = resume.startedAt != null ? resume.startedAt : (resume.startAt != null ? resume.startAt : nowC);
+      this._playCompanion(resume.clip, Math.max(0, nowC - started), true);
+      comp.mixer.update(0);
+      this._groundCompanionPose(comp, resume.clip);
+      this.duo.active = true;
+    } else {
+      this._playCompanion(this._idleCompanionClip(), 0, true);
+    }
+    if (this._preloadOutfits) { try { this._preloadOutfits(avatar); } catch (e) {} }
   };
   A.prototype._rebuildCompanionClips = function () {
     var comp = this.companion;
@@ -291,22 +309,62 @@
   };
   A.prototype.setCompanionAction = function (desc) {
     var now = this._clientClock();
-    if (!desc || !desc.clip) { this.compAction = null; this.duo.pairId = ''; this.duo.tuning = null; return; }
+    if (!desc || !desc.clip) {
+      this.compAction = null;
+      this.duo.pairId = '';
+      this.duo.tuning = null;
+      this._pairSync = null;
+      return;
+    }
     var dur = Math.max(0.1, Number(desc.duration) || 8);
+    // Gemeinsame Zeitbasis: beide Rollen starten zur selben Zeit und enden zur
+    // selben Zeit; Rollen-Verzögerungen aus alten Katalogen werden ignoriert.
+    var started = Number(desc.startedAt);
+    if (!isFinite(started) || started < now - 60) started = now;
     this.compAction = {
       clip: String(desc.clip), activityId: desc.activityId || '', name: desc.name || '',
       role: desc.role || 'act', duration: dur,
-      startedAt: now, holdUntil: now + dur,
+      startedAt: started, holdUntil: started + dur, endedAt: started + dur,
       placement: desc.placement || 'parallel', gaze: desc.gaze !== false,
       pairId: desc.pairId || '', scene: desc.scene || '',
       emotion: desc.emotion || '', tuning: desc.tuning || null,
-      startAt: now + Math.max(0, Number((desc.tuning && desc.tuning.timing && desc.tuning.timing.b_delay_s) || 0))
+      startAt: started
     };
     this.duo.placement = this.compAction.placement;
     this.duo.gaze = this.compAction.gaze;
     this.duo.pairId = this.compAction.pairId;
     this.duo.tuning = this.compAction.tuning;
+    this.duo.sync = desc.sync || 'start';
+    this._compForceRestart = true;
+    if (!this.compAction.pairId) this._pairSync = null;
     if (this.companion) this.duo.active = true;
+  };
+  A.prototype.getPairSyncMetrics = function () {
+    var now = this._clientClock();
+    var comp = this.companion;
+    var act = this.compAction;
+    var prim = this.director ? this.director.action : null;
+    var pClip = prim ? prim.clip : (this.currentClip || '');
+    var pElapsed = 0;
+    if (this._pairSync && this._pairSync.startedAt != null) pElapsed = Math.max(0, now - this._pairSync.startedAt);
+    else if (prim && prim.startedAt != null) pElapsed = Math.max(0, now - prim.startedAt);
+    var cElapsed = act ? Math.max(0, now - (act.startedAt != null ? act.startedAt : now)) : 0;
+    return {
+      now: now,
+      pairId: (this._pairSync && this._pairSync.pairId) || (act && act.pairId) || this.duo.pairId || '',
+      startedAt: this._pairSync ? this._pairSync.startedAt : (act ? act.startedAt : 0),
+      duration: this._pairSync ? this._pairSync.duration : (act ? act.duration : 0),
+      primaryClip: pClip, companionClip: act ? act.clip : (comp ? comp.currentClip : ''),
+      primaryActionTime: this.action ? Number(this.action.time || 0) : 0,
+      companionActionTime: comp && comp.action ? Number(comp.action.time || 0) : 0,
+      primaryElapsed: Math.round(pElapsed * 1000) / 1000,
+      companionElapsed: Math.round(cElapsed * 1000) / 1000,
+      drift: Math.round((pElapsed - cElapsed) * 1000) / 1000,
+      startSkew: this._pairSync ? Math.round((this._pairSync.companionStartedAt - this._pairSync.startedAt) * 1000) / 1000 : 0,
+      primaryActive: !!(prim && now < (prim.until || 0)),
+      companionActive: !!(act && now < (act.holdUntil || 0)),
+      placement: this.duo.placement, companionLoaded: !!(comp && comp.root)
+    };
   };
   A.prototype.companionTimeline = function (timeline, startAt, dur) {
     var comp = this.companion;
@@ -362,6 +420,7 @@
   A.prototype.playPair = function (pair, opts) {
     if (!pair || !pair.roles) return false;
     opts = opts || {};
+    // Eine gemeinsame Uhrzeit für beide Rollen; kein separater B-Start-Delay.
     var now = this._clientClock();
     var ra = pair.roles.a || {}, rb = pair.roles.b || {};
     var tuning = pair.tuning || null;
@@ -369,29 +428,47 @@
       var tmp = ra; ra = rb; rb = tmp;
       if (tuning && tuning.a && tuning.b) tuning = Object.assign({}, tuning, { a: tuning.b, b: tuning.a });
     }
-    var dur = opts.duration ? Number(opts.duration) : (opts.holdMs ? opts.holdMs / 1000 : Math.max(2.0, Math.min(30, Math.max(Number(ra.duration) || 8, Number(rb.duration) || 8))));
+    // Synchronisierte Startzeit und gemeinsame Dauer (mindestens ein voller
+    // Durchlauf beider Rollen, damit der Abschluss zusammenfällt).
+    var maxDur = Math.max(Number(ra.duration) || 8, Number(rb.duration) || 8);
+    var dur = opts.duration ? Number(opts.duration) : (opts.holdMs ? opts.holdMs / 1000 : Math.max(2.0, Math.min(40, maxDur)));
+    dur = Math.max(0.5, dur);
+    if (tuning && tuning.timing) tuning = Object.assign({}, tuning, { timing: { a_delay_s: 0, b_delay_s: 0 } });
     if (this.director && this.director.play) {
       this.director.play({
         id: ra.activity || pair.id, clip: ra.clip || ra.activity, duration: dur,
-        scene: pair.scene || '', effect: ''
+        scene: pair.scene || '', effect: '', pairId: pair.id, placement: pair.placement || 'parallel',
+        role: ra.role || 'act', syncStart: now
       }, now - (this.epoch || 0));
+      if (this.director.action) {
+        this.director.action.pairId = pair.id;
+        this.director.action.startedAt = now;
+        this.director.action.placement = pair.placement || 'parallel';
+      }
     }
     this.setCompanionAction({
       clip: rb.clip || rb.activity, activityId: rb.activity || '', name: pair.name || '',
       role: rb.role || 'act', duration: dur, placement: pair.placement || 'parallel',
       gaze: pair.gaze !== false, pairId: pair.id, scene: pair.scene || '', emotion: opts.emotion || '',
-      tuning: tuning
+      tuning: tuning, startedAt: now, startAt: now, sync: 'start'
     });
+    this._pairSync = {
+      pairId: pair.id, startedAt: now, companionStartedAt: now, duration: dur,
+      primaryClip: ra.clip || ra.activity, companionClip: rb.clip || rb.activity,
+      placement: pair.placement || 'parallel', swap: !!opts.swap
+    };
     return true;
   };
   A.prototype.playCompanionActivity = function (activity, opts) {
     if (!activity) return false;
     opts = opts || {};
+    this._pairSync = null;
     this.setCompanionAction({
       clip: activity.clip || activity.id, activityId: activity.id, name: activity.name || activity.id,
       role: 'act', duration: opts.duration || Math.max(2, Number(activity.duration) || 8),
       placement: opts.placement || 'parallel', gaze: opts.gaze !== false,
-      pairId: opts.pairId || '', scene: opts.scene || activity.scene || ''
+      pairId: opts.pairId || '', scene: opts.scene || activity.scene || '',
+      startedAt: opts.startedAt != null ? opts.startedAt : this._clientClock()
     });
     return true;
   };
@@ -428,9 +505,9 @@
       if (comp.prevAction && comp.prevAction !== act) act.crossFadeFrom(comp.prevAction, this.living ? 0.55 : 0.28, false);
       act.play();
       comp.action = act; comp.currentClip = name;
-    }
-    if ((name.indexOf('ballet_') === 0 || name.indexOf('private_') === 0) && clipObj.duration > 0) {
-      comp.action.time = (time || 0) % clipObj.duration;
+      if (clipObj.duration > 0) comp.action.time = Math.abs(Number(time) || 0) % clipObj.duration;
+    } else if (forceRestart && comp.action && clipObj.duration > 0) {
+      comp.action.time = Math.abs(Number(time) || 0) % clipObj.duration;
     }
     return true;
   };
@@ -479,7 +556,7 @@
         if (isFinite(Number(tb.z))) zB = clamp(Number(tb.z), -0.35, 0.35);
         if (isFinite(Number(tb.yaw))) yawB = clamp(Number(tb.yaw), -1.0, 1.0);
       }
-      if (isFinite(Number(tuning.min_sep))) minSep = Math.max(0.6, Number(tuning.min_sep));
+      if (isFinite(Number(tuning.min_sep))) minSep = Math.max(0.35, Number(tuning.min_sep));
     }
     if (minSep > 0) {
       var ddx = xB - xA, ddz = zB - zA;
@@ -1117,10 +1194,20 @@
     }
     comp.root.visible = true;
     var clip = this._idleCompanionClip();
-    if (this.compAction && this.compAction.clip && now < this.compAction.holdUntil) {
-      if (comp.clipMap && comp.clipMap[this.compAction.clip] && now >= (this.compAction.startAt || 0)) clip = this.compAction.clip;
-    } else if (this.compAction && now >= this.compAction.holdUntil) {
-      this.compAction = null; this.duo.pairId = ''; this.duo.tuning = null;
+    var actNow = this.compAction;
+    var playTime = 0;
+    var forceComp = this._compForceRestart;
+    this._compForceRestart = false;
+    if (actNow && actNow.clip && now >= (actNow.holdUntil || actNow.endedAt || 0)) {
+      this.compAction = null; this.duo.pairId = ''; this.duo.tuning = null; this._pairSync = null;
+      actNow = null;
+    } else if (actNow && actNow.clip && comp.clipMap && comp.clipMap[actNow.clip] &&
+               now >= (actNow.startAt != null ? actNow.startAt : (actNow.startedAt || 0))) {
+      clip = actNow.clip;
+      playTime = Math.max(0, now - (actNow.startedAt != null ? actNow.startedAt : now));
+    } else if (actNow && actNow.clip) {
+      // Angefordert, aber Clip/Start noch nicht verfügbar: Idle bleibt sichtbar.
+      playTime = 0;
     }
     var poseA = this._poseTypeFor(this.currentClip);
     var poseB = this._poseTypeFor(clip);
@@ -1150,9 +1237,14 @@
         this._lastBounds.minZ += this._duoA.z; this._lastBounds.maxZ += this._duoA.z;
       }
     }
-    this._playCompanion(clip, now, false);
+    this._playCompanion(clip, playTime, forceComp);
     this._resetCompanionFace(comp);
     if (comp.mixer) comp.mixer.update(dt || 0.016);
+    if (actNow && actNow.clip && comp.action && comp.currentClip === actNow.clip) {
+      var cDur = comp.clipMap && comp.clipMap[comp.currentClip] ? comp.clipMap[comp.currentClip].duration : 0;
+      var startBase = actNow.startedAt != null ? actNow.startedAt : (actNow.startAt != null ? actNow.startAt : now);
+      if (cDur > 0) comp.action.time = Math.max(0, now - startBase) % cDur;
+    }
     if (comp.segments && comp.segments.length) {
       comp.segments = comp.segments.filter(function (s) { return s.start + s.duration > now - 0.25; });
       if (!comp.segments.length) comp.speaking = false;
@@ -1266,7 +1358,9 @@
       bounds: bounds, pelvis: [pv.x, pv.y, pv.z], head: [hv.x, hv.y, hv.z],
       root: [comp.root.position.x, comp.root.position.y, comp.root.position.z], yaw: comp.root.rotation.y,
       pairId: this.duo.pairId || '', placement: this.duo.placement || '',
-      action: this.compAction ? { clip: this.compAction.clip, activity: this.compAction.activityId, role: this.compAction.role, pairId: this.compAction.pairId } : null
+      action: this.compAction ? { clip: this.compAction.clip, activity: this.compAction.activityId, role: this.compAction.role,
+        pairId: this.compAction.pairId, startedAt: this.compAction.startedAt, holdUntil: this.compAction.holdUntil,
+        actionTime: comp.action ? Number(comp.action.time || 0) : 0, running: !!(comp.action && comp.action.isRunning && comp.action.isRunning()) } : null
     };
   };
   A.prototype.getDuoMetrics = function () {

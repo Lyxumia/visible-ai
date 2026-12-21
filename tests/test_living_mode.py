@@ -222,7 +222,8 @@ class LivingCatalogTests(unittest.TestCase):
         client = (ROOT / "web/static/avatar3d.js").read_text(encoding="utf-8")
         self.assertEqual((ROOT / "web/index.html").read_text(encoding="utf-8"), html)
         for token in ('id="livingModeSwitch"', 'data-living-mode="manual"', 'data-living-mode="living"',
-                      'data-living-mode="paused"', 'id="panelLiving"', 'id="livingMusicSwitch"',
+                      'data-living-mode="paused"', 'id="panelMode"', 'id="panelAvatars"', 'id="panelActivities"',
+                      'id="panelEnvironment"', 'id="livingMusicSwitch"',
                       'id="livingPlaylist"', 'id="livingMusicPlaylist"', 'id="livingSchedule"',
                       'id="livingCompanion"', 'id="livingHaSwitch"'):
             self.assertIn(token, html, token)

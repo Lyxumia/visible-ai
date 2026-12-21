@@ -68,8 +68,8 @@ class ActivityCatalogTests(unittest.TestCase):
             used.setdefault(clip, []).append(item["id"])
         self.assertEqual(sorted(used), sorted(set(expected) - {"crossleg"}), "archive must cover every clip")
         self.assertEqual(len(self.ids), len(set(self.ids)))
-        self.assertEqual(len(self.ids), 213)
-        self.assertEqual(len([a for a in self.catalog["activities"] if not a["private"]]), 91)
+        self.assertEqual(len(self.ids), 316)
+        self.assertEqual(len([a for a in self.catalog["activities"] if not a["private"]]), 194)
         self.assertEqual(len([a for a in self.catalog["activities"] if a["private"]]), 122)
         active_used = {}
         for item in self.catalog["activities"]:
@@ -145,7 +145,7 @@ class ActivityCatalogTests(unittest.TestCase):
         for av in ids:
             for slug in ("alltag", "sport", "nude", "basis"):
                 self.assertTrue((ROOT / f"assets/avatar3d/{av}_{slug}.glb").is_file(), (av, slug))
-        self.assertEqual(len(cfg["movements"]), 91)
+        self.assertEqual(len(cfg["movements"]), 194)
         self.assertEqual(len(cfg["private_movements"]), 122)
         self.assertEqual(cfg["bathroom_outfit"], "basis")
         self.assertEqual({m["category"] for m in cfg["movements"]} | {"privat"},

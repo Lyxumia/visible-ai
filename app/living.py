@@ -68,21 +68,10 @@ PHASE_POOLS: dict[str, list[str]] = {
               "a2sit_sitzgespraech_01"],
 }
 
-# Shared activity pools for two or more avatars doing something together.
-SHARED_POOLS: dict[str, list[str]] = {
-    "breakfast": ["ls_conversation_sit_01", "ls_talk2_03", "ls_conversation_sit_05", "utopya_walktalk_01",
-                  "a2sit_sitzgespraech_01", "a2sit_sofagespraech_01"],
-    "sport": ["yoga_flow", "stretch_flow", "balance_flow", "calisthenics_flow",
-              "a2_laufstil_01", "fitness_squats"],
-    "leisure": ["utopya_walktalk_01", "utopya_walktalk_02", "dance_groove", "ls_talk2_06", "seated",
-                "a2_stehgespraech_02", "a2_tanzimprovisation_01"],
-    "relaxation": ["seated", "ls_conversation_sit_02", "a2sit_sofaplausch_01",
-                   "a2sit_sitzdialog_01", "a2sit_sofaruhe_01"],
-    "dinner": ["ls_conversation_sit_02", "ls_talk2_03", "ls_conversation_sit_07",
-               "a2sit_sofagespraech_02", "a2sit_sitzgespraech_02"],
-    "music": ["dance_groove", "dance_step_touch", "koya_dance_02", "ks_dance_02",
-              "a2_tanzimprovisation_01", "a2_rapbewegung_01"],
-}
+# Shared activity pools are derived from the curated pair catalogue below
+# (only genuine complementary pair clips; no synthetic solo combinations).
+# Kept as a module-level mapping for callers/tests and filled after pair_catalog().
+SHARED_POOLS: dict[str, list[str]] = {}
 
 DEFAULT_MUSIC_PLAYLIST = [
     "dance_groove", "dance_step_touch", "koya_dance_02", "koya_dance_03",
@@ -423,6 +412,40 @@ def pair_catalog() -> dict:
     return _PAIR_CACHE
 
 
+def _derive_shared_pools() -> dict[str, list[str]]:
+    """Map phases to activity ids that belong to genuine curated pair clips."""
+    try:
+        pairs = pair_catalog()["pairs"]
+    except Exception:
+        return {}
+    out: dict[str, list[str]] = {}
+
+    def add(phase: str, cats: tuple[str, ...], scenes: tuple[str, ...]) -> None:
+        ids: list[str] = []
+        for pair in pairs:
+            if pair.get("private") or pair.get("positive") is False:
+                continue
+            if pair.get("kind") not in cats or pair.get("scene") not in scenes:
+                continue
+            for role in ("a", "b"):
+                aid = (pair.get("roles") or {}).get(role, {}).get("activity")
+                if aid and aid not in ids:
+                    ids.append(aid)
+        if ids:
+            out[phase] = ids
+
+    add("breakfast", ("dialog", "couple"), ("living", "sofa"))
+    add("dinner", ("dialog", "couple"), ("living", "sofa"))
+    add("leisure", ("dialog", "couple"), ("living", "sofa"))
+    add("relaxation", ("dialog", "couple"), ("sofa", "bedroom"))
+    add("quiet", ("dialog", "couple"), ("sofa", "bedroom"))
+    add("wind_down", ("dialog", "couple", "bed"), ("bedroom", "sofa"))
+    return out
+
+
+SHARED_POOLS = _derive_shared_pools()
+
+
 _NEGATIVE_PAIR_WORDS = ("unwanted", "unerwartete umarmung", "unbehagen", "ablehnung", "rejection",
                         "traurig", "abschied", "streit", "wut", "sad", "entschuldigung", "konflikt",
                         "vorwurf", "trennung")
@@ -430,6 +453,8 @@ _NEGATIVE_PAIR_WORDS = ("unwanted", "unerwartete umarmung", "unbehagen", "ablehn
 
 def pair_is_positive(pair: dict) -> bool:
     """Autonomous social life never forces conflict/rejection animations."""
+    if pair.get("positive") is False:
+        return False
     text = (str(pair.get("id") or "") + " " + str(pair.get("name") or "")).lower()
     return not any(word in text for word in _NEGATIVE_PAIR_WORDS)
 
@@ -446,42 +471,59 @@ FOCUS_KINDS = {
 }
 
 
+def _pair_scene_filter(candidates: list[dict], preferred_scene: str) -> list[dict]:
+    """Never switch scenes randomly for autonomous shared activities."""
+    if not preferred_scene:
+        return candidates
+    same = [p for p in candidates if p.get("scene") == preferred_scene]
+    return same
+
+
 def choose_pair_for(phase: str, music: bool, rng: random.Random, preferred_scene: str = "",
                     exclude_ids: set[str] | None = None) -> dict | None:
-    """Pick a public, positive synchronized pair appropriate for the current phase."""
-    pairs = [p for p in pair_catalog()["pairs"] if not p.get("private") and pair_is_positive(p)]
+    """Pick a genuine public, positive synchronized pair appropriate for the phase."""
+    if music:
+        pairs = [p for p in pair_catalog()["pairs"] if not p.get("private") and pair_is_positive(p)
+                 and p.get("kind") == "dance"]
+    elif phase in ("sleep", "wakeup", "hygiene", "sport"):
+        # No genuine complementary two-person clip is offered for these phases;
+        # both avatars act independently in the same room instead of faking a pair.
+        return None
+    else:
+        pairs = [p for p in pair_catalog()["pairs"] if not p.get("private") and pair_is_positive(p)]
     if exclude_ids:
         fresh = [p for p in pairs if p.get("id") not in exclude_ids]
         if fresh:
             pairs = fresh
     if not pairs:
         return None
-    if music:
-        cand = [p for p in pairs if p.get("kind") == "dance"]
-    elif phase in ("sleep", "wakeup", "wind_down"):
-        cand = [p for p in pairs if p.get("kind") == "bed" and p.get("scene") == "bedroom"]
+    if phase in ("sleep", "wakeup", "wind_down"):
+        cand = [p for p in pairs if p.get("kind") in ("bed", "couple", "dialog") and p.get("scene") == "bedroom"]
     elif phase == "sport":
         cand = [p for p in pairs if p.get("kind") == "fitness"]
     elif phase in ("breakfast", "dinner"):
         cand = [p for p in pairs if p.get("kind") in ("dialog", "couple") and p.get("scene") in ("living", "sofa")]
     elif phase == "relaxation":
-        cand = [p for p in pairs if p.get("scene") == "sofa" and p.get("kind") in ("dialog", "couple")]
+        cand = [p for p in pairs if p.get("scene") in ("sofa", "bedroom") and p.get("kind") in ("dialog", "couple")]
+    elif phase == "quiet":
+        cand = [p for p in pairs if p.get("scene") in ("sofa", "bedroom") and p.get("kind") in ("dialog", "couple")]
     elif phase == "leisure":
-        cand = [p for p in pairs if p.get("kind") in ("dialog", "couple", "dance") and p.get("scene") in ("living", "sofa")]
+        cand = [p for p in pairs if p.get("kind") in ("dialog", "couple") and p.get("scene") in ("living", "sofa")]
     else:
-        cand = [p for p in pairs if p.get("scene") in ("living", "sofa") and p.get("kind") in ("dialog", "parallel")]
+        cand = [p for p in pairs if p.get("scene") in ("living", "sofa") and p.get("kind") in ("dialog", "couple")]
     if not cand:
         return None
-    if preferred_scene:
-        same = [p for p in cand if p.get("scene") == preferred_scene]
-        if same:
-            cand = same
+    cand = _pair_scene_filter(cand, preferred_scene)
+    if not cand:
+        return None
     return rng.choice(cand)
 
 
 def choose_pair_for_focus(phase: str, music: bool, rng: random.Random, preferred_scene: str = "",
                           focus: str = "", exclude_ids: set[str] | None = None) -> dict | None:
     """Pick a positive synchronized pair for an explicit social-life focus (relax/sport/dance/talk/couple...)."""
+    if music:
+        return choose_pair_for(phase, True, rng, preferred_scene=preferred_scene, exclude_ids=exclude_ids)
     all_pairs = [p for p in pair_catalog()["pairs"] if not p.get("private") and pair_is_positive(p)]
     if not all_pairs:
         return None
@@ -489,30 +531,16 @@ def choose_pair_for_focus(phase: str, music: bool, rng: random.Random, preferred
         fresh = [p for p in all_pairs if p.get("id") not in exclude_ids]
         if fresh:
             all_pairs = fresh
-    if music:
-        focus = "dance"
     kinds = FOCUS_KINDS.get(str(focus or "").lower())
-    if kinds:
-        cand = [p for p in all_pairs if p.get("kind") in kinds]
-    else:
-        cand = all_pairs
-    # Phase/time compatibility: no fitness in bed/sleep, no bed pair outside bedroom phases.
-    if phase in ("sleep", "wakeup", "wind_down") and (not focus or focus == "bed"):
-        bed = [p for p in cand if p.get("kind") == "bed" and p.get("scene") == "bedroom"]
-        if bed:
-            cand = bed
-    elif focus in ("sport", "dance"):
-        pass
-    elif phase in ("breakfast", "dinner", "relaxation", "leisure"):
-        phase_cand = [p for p in cand if p.get("kind") in ("dialog", "couple", "parallel") and p.get("scene") in ("living", "sofa")]
-        if phase_cand:
-            cand = phase_cand
+    cand = [p for p in all_pairs if p.get("kind") in kinds] if kinds else list(all_pairs)
     if not cand:
-        cand = [p for p in all_pairs if p.get("scene") in ("living", "sofa")] or all_pairs
-    if preferred_scene:
-        same = [p for p in cand if p.get("scene") == preferred_scene]
-        if same:
-            cand = same
+        # Requested focus (e.g. sport/dance) has no genuine complementary clips:
+        # fall back to a fitting conversation in the current room, never a fake pair.
+        cand = choose_pair_for(phase, False, rng, preferred_scene=preferred_scene, exclude_ids=exclude_ids)
+        return cand
+    cand = _pair_scene_filter(cand, preferred_scene)
+    if not cand:
+        return None
     return rng.choice(cand)
 
 
@@ -632,11 +660,19 @@ def choose_activity(avatar: str, block: dict, cfg: dict | None = None, now: date
             dance = ["dance_groove", "dance_step_touch"]
             pool_ids = pool_ids + [d for d in dance if d in catalog and d not in pool_ids]
 
-    # Shared activity when a companion is configured and the phase supports it.
+    # Shared activity when a companion is configured and genuine pair clips exist
+    # for this phase (never synthetic solo combinations).
     comp = _norm_avatar(companion) if companion else ""
     if force_shared is not False and comp and comp != aid and not music and lc.get("shared", True):
         shared_pool = [i for i in SHARED_POOLS.get(phase, []) if i in catalog]
         if shared_pool and rng.random() < 0.5:
+            if preferred_scene:
+                same = [i for i in shared_pool if catalog[i].get("scene") == preferred_scene]
+                if not same:
+                    # The shared roles play in the pair's own scene; only switch on
+                    # an explicit shared plan, never as an arbitrary fallback.
+                    same = shared_pool
+                shared_pool = same
             pool_ids = shared_pool
             shared = True
 
@@ -994,7 +1030,8 @@ class LivingController:
 
         def make_companion_payload(act: dict, blk: dict, *, pair: dict | None = None, role: dict | None = None,
                                    placement: str = "parallel", shared: bool = False, hold_s: float | None = None,
-                                   offset_sleep: bool = False, primary_activity: str = "") -> dict:
+                                   offset_sleep: bool = False, primary_activity: str = "",
+                                   sync_started_at: float | None = None) -> dict:
             clip = (role or {}).get("clip") or act.get("clip") or act["id"]
             name = (role or {}).get("name") or act.get("name") or act["id"]
             act_id = (role or {}).get("activity") or act["id"]
@@ -1024,7 +1061,9 @@ class LivingController:
                 "shared": bool(shared), "sync": pair.get("sync", "start") if pair else "start",
                 "gaze": bool(pair.get("gaze", True)) if pair else True,
                 "emotion": _emotion_for(blk.get("phase", "leisure"), comp_prof),
-                "started_at": now, "ends_at": now + float(hold_s),
+                "started_at": float(sync_started_at if sync_started_at is not None else now),
+                "ends_at": float(sync_started_at if sync_started_at is not None else now) + float(hold_s),
+                "sync_started_at": float(sync_started_at if sync_started_at is not None else now),
                 "offset_sleep": bool(offset_sleep), "private_safe": True,
             }
             return payload
@@ -1033,6 +1072,7 @@ class LivingController:
             self.companion_current = {k: payload.get(k) for k in (
                 "avatar", "id", "clip", "activity_name", "role", "scene", "effect", "outfit", "placement",
                 "pair_id", "pair_kind", "tuning", "shared", "sync", "gaze", "started_at", "ends_at", "offset_sleep",
+                "sync_started_at",
                 "activity", "name", "duration", "hold_s")}
             self.companion_history.append(payload.get("id") or "")
             self.companion_history = self.companion_history[-30:]
@@ -1058,6 +1098,7 @@ class LivingController:
                 "scene": scene, "effect": effect, "outfit": outfit,
                 "phase": phase, "phase_label": "Musikmodus" if self.music else block.get("label", phase),
                 "started_at": now, "ends_at": now + hold_s,
+                "sync_started_at": now,
                 "emotion": _emotion_for(phase, prof),
                 "shared": bool(shared), "shared_with": (comp if shared else ""),
                 "music": self.music, "bpm": int(lc.get("music_bpm") or prof.get("music_bpm") or 104),
@@ -1104,7 +1145,7 @@ class LivingController:
             self.avatar, block, cfg, dt, history=self.history, music=self.music,
             ha=self.ha_context, companion=(comp or None), rng=rng,
             force_shared=False if plan_meta else None, pool_override=pool_override,
-            preferred_scene=(cur or {}).get("scene") or "")
+            preferred_scene=(cur or {}).get("scene") or block.get("scene") or "")
         # Keep both actors visible in Living Mode: avoid shower clips that hide the companion.
         shower_ids = {"bad_shower"}
         shower_effects = {"run", "soap", "rinse", "bath", "hair"}
@@ -1125,21 +1166,29 @@ class LivingController:
                                or (comp_phase == "sleep" and block.get("phase") not in ("sleep", "wakeup", "wind_down")))
             pref_scene = (cur or {}).get("scene") or ""
             if not asleep_mismatch:
+                scene_pref = pref_scene or block.get("scene") or "living"
                 if self.music:
-                    pair = choose_pair_for("music", True, rng, preferred_scene=pref_scene,
+                    pair = choose_pair_for("music", True, rng, preferred_scene=scene_pref,
                                            exclude_ids=set(self.recent_pairs[-4:]))
                 elif plan_meta:
                     if social_mode == "shared":
-                        pair = choose_pair_for_focus(phase, False, rng, preferred_scene=pref_scene,
+                        pair = choose_pair_for_focus(phase, False, rng, preferred_scene=scene_pref,
                                                      focus=social_focus, exclude_ids=set(self.recent_pairs[-5:]))
+                        if not pair:
+                            pair = choose_pair_for(phase, False, rng, preferred_scene=scene_pref,
+                                                   exclude_ids=set(self.recent_pairs[-5:]))
                     else:
                         pair = None
                 else:
                     prob = {"calm": 0.30, "balanced": 0.48, "lively": 0.58}.get(lc.get("social_activity"), 0.48)
                     if rng.random() < prob:
-                        pair = choose_pair_for(phase, self.music, rng, preferred_scene=pref_scene,
+                        pair = choose_pair_for(phase, self.music, rng, preferred_scene=scene_pref,
                                                exclude_ids=set(self.recent_pairs[-4:]))
                 if pair and phase in ("sleep", "wakeup", "wind_down") and comp_phase not in ("sleep", "wakeup", "wind_down"):
+                    pair = None
+                if pair and pair.get("scene") != scene_pref and not plan_meta:
+                    # Schedule-driven Living Mode keeps the room stable; shared plans
+                    # may deliberately move to the pair scene.
                     pair = None
                 if pair:
                     shared = True
@@ -1159,12 +1208,13 @@ class LivingController:
             hold_s = max(4.0, min(40.0, max(float(role_a.get("duration") or 8.0), float(role_b.get("duration") or 8.0))))
             if lc.get("social_life", True) and phase != "sleep":
                 hold_s = min(42.0, max(hold_s, 24.0 if plan_meta else 22.0))
-            offset_sleep = bool(phase == "sleep" and comp_block.get("phase") == "sleep")
-            comp_hold = hold_s * 1.28 + 6.0 if offset_sleep else hold_s
+            offset_sleep = False  # shared pairs always start and finish on the same time base
+            comp_hold = hold_s
             comp_payload = make_companion_payload(comp_activity, comp_block, pair=pair, role=role_b,
                                                   placement=pair.get("placement", "parallel"), shared=True,
                                                   hold_s=comp_hold, offset_sleep=offset_sleep,
-                                                  primary_activity=activity["id"])
+                                                  primary_activity=activity["id"],
+                                                  sync_started_at=now)
             # Use the pair's primary clip even if the catalog lookup differs.
             activity = dict(activity)
             activity["clip"] = role_a["clip"]
@@ -1214,6 +1264,11 @@ class LivingController:
         if action.get("pair_id"):
             self.recent_pairs.append(action["pair_id"])
             self.recent_pairs = self.recent_pairs[-12:]
+        if plan_meta and social_mode == "shared" and not action.get("shared"):
+            # No genuine pair fits this room/phase: run independent activities in the
+            # same room instead of pretending they are shared.
+            action["social_mode"] = "parallel"
+            self.social_focus_fallback = True
         mode_tag = "shared" if action.get("shared") else (social_mode or "parallel")
         self.recent_modes.append(mode_tag)
         self.recent_modes = self.recent_modes[-16:]

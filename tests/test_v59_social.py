@@ -231,16 +231,21 @@ class SocialPlanTests(unittest.TestCase):
 
     def test_positive_pair_selection_and_focus(self):
         cat = living.pair_catalog()
-        negative_ids = {"pair_relation_13", "pair_relation_14", "pair_relation_15", "pair_relation_16",
-                        "pair_relation_17", "pair_relation_18", "pair_relation_19", "pair_relation_20",
-                        "pair_relation_21", "pair_relation_22"}
+        negative_ids = {p["id"] for p in cat["pairs"] if p.get("positive") is False}
+        self.assertEqual(len(negative_ids), 5)
         self.assertTrue(all(not living.pair_is_positive(p) for p in cat["pairs"] if p["id"] in negative_ids))
         rng = random.Random(5)
-        for focus, kinds in (("dance", ("dance",)), ("sport", ("fitness",)), ("relax", ("couple", "dialog", "parallel"))):
-            p = living.choose_pair_for_focus("leisure", False, rng, preferred_scene="", focus=focus)
+        # No genuine dance/fitness two-person clips exist: music/focus must never
+        # invent a synchronized pair; only dialog/couple/bed pairs are genuine.
+        self.assertIsNone(living.choose_pair_for("music", True, rng))
+        for focus in ("dance", "sport", "relax", "talk", "couple"):
+            p = living.choose_pair_for_focus("leisure", False, rng, preferred_scene="living", focus=focus)
             self.assertIsNotNone(p)
             self.assertNotIn(p["id"], negative_ids)
-            self.assertIn(p["kind"], kinds)
+            self.assertIn(p["kind"], ("dialog", "couple"))
+            self.assertEqual(p["scene"], "living")
+            self.assertTrue(living.pair_is_positive(p))
+        self.assertIsNone(living.choose_pair_for_focus("leisure", False, rng, preferred_scene="fitness", focus="sport"))
         p = living.choose_pair_for_focus("leisure", False, rng, preferred_scene="sofa", focus="talk")
         self.assertEqual(p["scene"], "sofa")
         p2 = living.choose_pair_for_focus("leisure", False, rng, preferred_scene="sofa", focus="talk", exclude_ids={p["id"]})
@@ -346,7 +351,8 @@ class SocialInitiativeTests(unittest.TestCase):
             act = ctrl.tick(now=ts, force=True)
             self.assertTrue(act.get("shared"))
             self.assertEqual(act.get("pair_id"), act["companion"]["pair_id"])
-            self.assertEqual(act["companion"].get("pair_kind"), "dance")
+            self.assertIn(act["companion"].get("pair_kind"), ("dialog", "couple"))
+            self.assertTrue(act["companion"].get("pair_id"))
             self.assertEqual(act.get("social_mode"), "shared")
             self.assertIsNone(ctrl.social_plan)
             ctrl.social_plan = {"mode": "parallel", "focus": "relax", "ts": ts + 100, "source": "test"}
@@ -423,13 +429,13 @@ class SocialIntegrationContractTests(unittest.TestCase):
                     "social_state = social.public_state", "await sess.send_social_state()"):
             self.assertIn(tok, main)
         from app import config as app_config
-        self.assertEqual(app_config.WEB_BUILD, "mateo-v66")
-        self.assertIn("var CLIENT_BUILD = 'mateo-v66';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v66"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(app_config.WEB_BUILD, "mateo-v67")
+        self.assertIn("var CLIENT_BUILD = 'mateo-v67';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
+        self.assertIn('content="mateo-v67"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v66';", sw)
-        for tok in ("/static/app.js?v=67", "/static/avatar3d.js?v=33", "/static/avatar3d_companion.js?v=10",
-                    "/static/styles.css?v=45"):
+        self.assertIn("var VERSION = 'mateo-v67';", sw)
+        for tok in ("/static/app.js?v=68", "/static/avatar3d.js?v=34", "/static/avatar3d_companion.js?v=11",
+                    "/static/styles.css?v=46"):
             self.assertIn(tok, (ROOT / "web/index.html").read_text(encoding="utf-8"))
             self.assertIn(tok, sw)
 
