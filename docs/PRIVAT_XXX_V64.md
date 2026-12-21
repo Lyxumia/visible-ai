@@ -63,6 +63,11 @@ Der lokale Sims-4-Ordner `Avatare/XXX` (unter dem lokalen Electronic-Arts-Avatar
 - Geprüft wurde mit Headless-Edge/Chromium+SwiftShader und privatem Testgerät; keine physische iPhone-Abnahme des Privatmodus in diesem Lauf.
 - Die Quellpakete selbst werden nicht mitversioniert oder deployt (nur die gebackene `animations_private.glb` und die Manifeste).
 
-## 5. Deployment
+## 5. Deployment Spooky (21.12.2026)
 
-Wird nach dem Rollout ergänzt.
+- **Freigabe:** Explizite Nutzerfreigabe („… und deployen“). Der Rollout enthält deshalb zusätzlich die seit `mateo-v61` lokal entwickelten Builds `mateo-v62`/`mateo-v63` (kuratierte Animationen, UI-Sanierung, Live-Mode-/Modus-Stabilität, Haar-/Matthias-/TINISIMS-Korrekturen) sowie die neue Privatbibliothek `mateo-v64`.
+- **Commit/Staging:** `5776b61`; 59 Dateien (App `config.py`/`jannik.py`/`living.py`, Web-Shell/Assets, 33 GLBs inkl. `animations_private.glb` mit 24.563.156 Bytes, Kataloge/Manifeste, Skripte, Doku) per SHA-256-Manifest `C:\Temp\v64_manifest.json` und `v64_stage.tar` (436.254.720 Bytes). `data/` wurde nicht verändert.
+- **Rollout:** 50 bestehende Dateien nach `C:\Temp\backup-v64-vor-rollout` gesichert, 9 neue Dateien ergänzt; Dienst `VisibleAI` gestoppt, Tar nach `C:\Program Files\VisibleAI` entpackt, Dienst gestartet (**Running**); **`VERIFY total=59 ok=59 bad=0`**. Temporäre Stage-Dateien/Skripte auf dem Server entfernt, Backup belassen.
+- **Produktionsprüfung:** `/api/health` `status=ok`, `web_build=mateo-v64`, `platform=Windows`, `tls=true`; `/`, `/sw.js`, `/static/app.js?v=65`, `/static/styles.css?v=45`, `/static/avatar3d.js?v=32`, `activities.json`, `private_clips.json`, `pair_animations.json` alle byteidentisch zum Manifest; **24/24 öffentliche/Basis-Modelle** byteidentisch zu den ausgerollten Dateien; `animations_private.glb` byteidentisch zum lokalen Stand (24.563.156 Bytes, SHA-256 geprüft), ohne Anmeldung **401**, mit Admin-Token **200**; `/api/client/living` OK (`pair_count=212`, `mode=living`).
+- **Zustand:** 13 Geräte (Hash `eb955c17cce8c13d`, vor/nach identisch), 10 Gespräche/171 Nachrichten, Living-Modus `living`, Musik aus, Companion leer, kein Pairing. `active_avatar` wechselte von `jannik` auf `mark_phillips` (bestehender Client-Persona-Sync beim ersten Kontakt); keine Gespräche/Geräte/Erinnerungen verändert.
+- **Ehrliche Grenze:** Die Produktionsprüfung erfolgte über lokale HTTPS-/API-Endpunkte und Admin-Token auf dem Server; kein physischer iPhone-Test des neuen Privatmodus.
