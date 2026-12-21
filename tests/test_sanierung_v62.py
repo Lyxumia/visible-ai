@@ -84,7 +84,7 @@ class CuratedOfferingTests(unittest.TestCase):
             self.assertEqual(self.by_id[aid]["category"], "tanz")
         pairs = json.loads((ROOT / "web/static/avatar3d/pair_animations.json").read_text(encoding="utf-8"))
         self.assertEqual(pairs["count"], 60)
-        self.assertEqual(pairs["version"], "v68")
+        self.assertEqual(pairs["version"], "v69")
         pair_roles = set()
         for pair in pairs["pairs"]:
             self.assertFalse(pair["private"], pair["id"])
@@ -152,7 +152,7 @@ class UiAndLiveStabilityTests(unittest.TestCase):
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
         self.assertNotIn("client.navigate", sw)
         self.assertIn("sw-activated", sw)
-        self.assertIn("VERSION = 'mateo-v68'", sw)
+        self.assertIn("VERSION = 'mateo-v69'", sw)
 
 
 if __name__ == "__main__":

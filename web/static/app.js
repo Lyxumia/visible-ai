@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v68';
+  var CLIENT_BUILD = 'mateo-v69';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -187,7 +187,7 @@
   }
   function isBathroomBaseOnly() {
     return activeScene === 'bathroom' || !!showerMode ||
-      ['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse'].indexOf(sceneEffectMode) >= 0;
+      ['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse', 'brush'].indexOf(sceneEffectMode) >= 0;
   }
   function sanitizeSettings() {
     if (typeof settings.visualAvatar !== 'string' || !/^[a-z_]{1,30}$/.test(settings.visualAvatar)) settings.visualAvatar = 'mateo';
@@ -311,6 +311,8 @@
       config: null, profile: {}, updatedAt: 0, manualHoldUntil: 0, bpm: 104,
       naturalTimer: 0, musicTimer: 0, musicCtx: null, musicGain: null,
       lastActionSeq: 0, activeAction: null, loaded: false, modeWanted: '', modeHoldUntil: 0,
+      activeVariants: [], variantCurrentId: '', variantLastTime: null, variantSwitches: 0,
+      variantSession: '', variantName: '', variantClip: '',
       pairs: [], pairIndex: {}, pairCount: 0, pairLoaded: false, pair: '', companionCurrent: null
     },
     duo: { convId: '', sources: [], log: [], state: null, companionEmotion: null, speaking: '', lastSpeech: null },
@@ -2564,6 +2566,9 @@
   function applyPerspective(p) {
     var resolved = p;
     if (isScenePersp(p) && !sceneAvailable(p)) resolved = 'face';
+    // 3D avatars use their own full-frame stage/camera (view setting); a 2D photo
+    // perspective must never shrink or shift the WebGL stage.
+    if (galleryActiveAvatar() && isScenePersp(resolved)) resolved = 'face';
     if (['face'].concat(ALL_PERSPECTIVES).indexOf(resolved) < 0) resolved = 'face';
     var prev = State.persp.current;
     State.persp.current = resolved;
@@ -2615,6 +2620,7 @@
   function perspTick() {
     State.persp.timer = 0;
     if (settings.displayMode !== 'auto' || !settings.autoPerspective || State.autoSceneViews !== true) return;
+    if (galleryActiveAvatar()) { scheduleNextPersp(); return; }
     if (document.hidden) { scheduleNextPersp(); return; }
     var busy = !!State.rec || State.transcribing || State.sessionState !== 'idle' || isTurnActive() || State.playback.videoPlaying;
     if (busy) { State.persp.timer = setTimeout(perspTick, 9000); return; }
@@ -4561,7 +4567,7 @@
     renderCaptions();
   }
 
-  var SCENE_EFFECT_SCENES = { workout: 'fitness', run: 'bathroom', hair: 'bathroom', soap: 'bathroom', rinse: 'bathroom', bath: 'bathroom', shave: 'bathroom', care: 'bathroom' };
+  var SCENE_EFFECT_SCENES = { workout: 'fitness', run: 'bathroom', hair: 'bathroom', soap: 'bathroom', rinse: 'bathroom', bath: 'bathroom', shave: 'bathroom', care: 'bathroom', brush: 'bathroom' };
   var SHOWER_EFFECTS = ['run', 'hair', 'soap', 'rinse'];
   function sceneEffectScenes() {
     var map = {};
@@ -5050,6 +5056,11 @@
       : (cur && cur.name ? (cur.name + (curSrc ? ' · ' + curSrc : '') + (cur.phase_label ? ' · ' + cur.phase_label : '') +
           (cur.shared_with ? ' · gemeinsam mit ' + (((State.living.companions || []).find(function (c) { return c.id === cur.shared_with; }) || {}).name || cur.shared_with) : '')) :
         (mode === 'paused' ? 'Betriebsmodus pausiert – manuelle Steuerung bleibt aktiv.' : 'Autonomer Living Mode bereit – nächste Aktivität wird vorbereitet …'));
+    if (cur && cur.variant_id && cur.variant_id !== cur.id && cur.variant_name) {
+      actText += ' · Variante: ' + cur.variant_name + ((State.living.activeVariants || []).length > 1 ? ' (' + (State.living.activeVariants.length) + ' Clips in der Sitzung)' : '');
+    } else if (cur && Array.isArray(cur.variants) && cur.variants.length > 1) {
+      actText += ' · Sitzung mit ' + cur.variants.length + ' Variantenclips';
+    }
     if (compCur && compCur.activity_name) {
       actText += ' · Zweiter Avatar: ' + compCur.activity_name + (compCur.shared ? ' (gemeinsam)' : ' (eigene Aktivität)');
     }
@@ -5261,6 +5272,64 @@
     if (State.living.naturalTimer) { clearTimeout(State.living.naturalTimer); State.living.naturalTimer = 0; }
     if (jannikPortrait && typeof jannikPortrait.setLiving === 'function') jannikPortrait.setLiving(false);
   }
+  function livingVariantPick() {
+    var vars = State.living.activeVariants || [];
+    if (vars.length < 2) return null;
+    var curId = State.living.variantCurrentId || (State.living.current && State.living.current.id) || '';
+    var idx = -1;
+    for (var i = 0; i < vars.length; i++) if (vars[i] && vars[i].id === curId) { idx = i; break; }
+    for (var step = 1; step <= vars.length; step++) {
+      var cand = vars[(idx + 1 + step + vars.length * 2) % vars.length];
+      if (!cand || !cand.id || cand.id === curId) continue;
+      var full = activityOptions().find(function (a) { return a.id === cand.id; });
+      if (full && (full.private || full.incompatible)) continue;
+      return cand;
+    }
+    return null;
+  }
+  function maybeAdvanceLivingVariant(now, act) {
+    if (State.living.mode !== 'living' || State.living.music) return false;
+    if (State.living.pair || !State.living.current || State.living.current.shared) return false;
+    if (Date.now() < State.living.manualHoldUntil) return false;
+    if (State.sessionState !== 'idle' || isTurnActive()) return false;
+    if (!act || !act.until || act.until <= now) return false;
+    var curRec = State.living.current || null;
+    if (curRec && curRec.ends_at && Date.now() / 1000 > Number(curRec.ends_at) - 0.25) return false;
+    var vars = State.living.activeVariants || [];
+    if (vars.length < 2) return false;
+    var clipObj = jannikPortrait.action && jannikPortrait.action.getClip ? jannikPortrait.action.getClip() : null;
+    var clipDur = clipObj && clipObj.duration ? clipObj.duration : 0;
+    var time = jannikPortrait.action ? Number(jannikPortrait.action.time || 0) : 0;
+    var last = State.living.variantLastTime;
+    if (last != null && clipDur > 0 && time + 0.12 < last) {
+      var next = livingVariantPick();
+      if (next) {
+        var cur = State.living.current;
+        var effect = next.effect != null && next.effect !== '' ? next.effect : (cur.effect || '');
+        if (cur.effect !== effect) {
+          cur.effect = effect; sceneEffectMode = effect;
+          if (jannikPortrait.setSceneEffect) jannikPortrait.setSceneEffect(effect);
+        }
+        var remaining = Math.max(2, Math.min(120, (Number(cur.ends_at) || (Date.now() / 1000 + 20)) - Date.now() / 1000));
+        jannikPortrait.director.play({
+          id: next.id, clip: next.clip || next.id, duration: remaining,
+          scene: cur.scene || next.scene || activeScene, effect: effect, pairId: '', placement: '', role: 'act', variant: true
+        }, now);
+        State.living.variantCurrentId = next.id;
+        State.living.variantName = next.name || next.id;
+        State.living.variantClip = next.clip || next.id;
+        State.living.variantSwitches = (State.living.variantSwitches || 0) + 1;
+        cur.variant_id = next.id; cur.variant_name = next.name || next.id; cur.variant_clip = next.clip || next.id;
+        State.living.variantLastTime = null;
+        diag('living_variant', { session: State.living.variantSession || '', id: next.id, clip: next.clip || next.id,
+          from: cur.id, scene: cur.scene, effect: effect, switches: State.living.variantSwitches }, false);
+        renderLivingUI();
+        return true;
+      }
+    }
+    State.living.variantLastTime = time;
+    return false;
+  }
   function startLivingNatural() {
     stopLivingNatural();
     if (State.living.mode !== 'living') return;
@@ -5270,7 +5339,7 @@
     }
     function schedule() {
       if (State.living.mode !== 'living') { State.living.naturalTimer = 0; return; }
-      State.living.naturalTimer = setTimeout(naturalTick, 8000 + Math.random() * 9000);
+      State.living.naturalTimer = setTimeout(naturalTick, 900 + Math.random() * 700);
     }
     function naturalTick() {
       State.living.naturalTimer = 0;
@@ -5278,7 +5347,11 @@
       if (!jannikPortrait || !jannikPortrait.active || !jannikPortrait.director || jannikPortrait.epoch === undefined) { schedule(); return; }
       var now = avatarClientClock();
       var act = jannikPortrait.director.action;
-      if (act && act.until > now) { schedule(); return; }
+      if (act && act.until > now) {
+        // Within one long session, cycle to a compatible clip at the loop boundary.
+        maybeAdvanceLivingVariant(now, act);
+        schedule(); return;
+      }
       if (State.living.manualHoldUntil > Date.now()) { schedule(); return; }
       if (Math.random() < 0.55) {
         var phase = State.living.phase || 'leisure';
@@ -5435,6 +5508,19 @@
     } else {
       livingNoteManual(move.id);
     }
+    if (source === 'living') {
+      State.living.activeVariants = Array.isArray(opts.variants) ? opts.variants.slice(0, 8) : [];
+      State.living.variantCurrentId = move.id;
+      State.living.variantLastTime = null;
+      State.living.variantSession = opts.sessionGroup || ((move.prop_binding && move.prop_binding.session_group) || '');
+      State.living.variantName = move.name || '';
+      State.living.variantClip = move.clip || move.id;
+    } else {
+      State.living.activeVariants = [];
+      State.living.variantCurrentId = '';
+      State.living.variantLastTime = null;
+      State.living.variantSession = '';
+    }
     var scene = typeof opts.scene === 'string' && opts.scene ? opts.scene : (move.scene || '');
     var effect = opts.effect !== undefined ? opts.effect : (move.effect || '');
     var moveWithScene = Object.assign({}, move, { scene: scene, effect: effect });
@@ -5526,8 +5612,11 @@
       id: msg.id, clip: msg.clip, name: msg.name || move.name, scene: msg.scene, effect: msg.effect,
       outfit: msg.outfit, phase: msg.phase, phase_label: msg.phase_label, started_at: msg.started_at,
       ends_at: msg.ends_at, shared: !!msg.shared, shared_with: msg.shared_with || '', music: !!msg.music,
-      bpm: msg.bpm, source: msg.source || 'living', seq: msg.seq, pair_id: msg.pair_id || ''
+      bpm: msg.bpm, source: msg.source || 'living', seq: msg.seq, pair_id: msg.pair_id || '',
+      variants: Array.isArray(msg.variants) ? msg.variants.slice(0, 8) : [],
+      session_group: msg.session_group || ''
     };
+    State.living.variantSwitches = 0;
     State.living.companionCurrent = comp;
     State.living.pair = (comp && comp.pair_id) || msg.pair_id || '';
     State.living.phase = msg.phase || State.living.phase;
@@ -5563,7 +5652,8 @@
       source: 'living', scene: msg.scene, effect: msg.effect, outfit: primaryOutfit,
       holdMs: holdSec * 1000, emotion: msg.emotion, music: !!msg.music, bpm: msg.bpm,
       silent: true, toast: false, noPair: true, startAt: syncLocal,
-      pairId: pairId, placement: (comp && comp.placement) || msg.placement || '', preserveRequired: true
+      pairId: pairId, placement: (comp && comp.placement) || msg.placement || '', preserveRequired: true,
+      variants: msg.variants || [], sessionGroup: msg.session_group || ''
     });
     if (ok && comp && companionActive() && jannikPortrait) {
       jannikPortrait.setCompanionAction({
@@ -6419,7 +6509,9 @@
       return [a.id, a.name, a.category, a.duration, a.command, (a.alternatives || []).join('~'), a.customized ? '1' : '0',
         a.private ? '1' : '0', a.original_name || '', a.paired ? '1' : '0',
         a.required_outfit || '', a.incompatible ? ('1:' + (a.incompatible_reason || '')) : '0',
-        a.unassigned_reason || '', (a.category_tags || []).join(',')].join('|');
+        a.unassigned_reason || '', (a.category_tags || []).join(','),
+        JSON.stringify(a.prop_binding || null), JSON.stringify(a.environment_binding || null),
+        (a.activity_tags || []).join(',')].join('|');
     }).join(';');
   }
   var ACTIVITY_SECTION_FALLBACK = {
@@ -6489,7 +6581,9 @@
       entry.scene, entry.scene ? activitySceneLabel(entry.scene) : '',
       entry.private ? 'privat' : 'öffentlich', entry.paired ? 'gemeinsam partner' : 'einzeln',
       entry.required_outfit || '', entry.nude_required ? 'nude nackt' : '', entry.incompatible ? 'inkompatibel nicht ausführbar' : '',
-      entry.incompatible_reason || '', entry.unassigned_reason || '', (entry.category_tags || []).join(' ')].join(' ').toLowerCase();
+      entry.incompatible_reason || '', entry.unassigned_reason || '', (entry.category_tags || []).join(' '),
+      (entry.activity_tags || []).join(' '), JSON.stringify(entry.prop_binding || ''),
+      JSON.stringify(entry.environment_binding || '')].join(' ').toLowerCase();
   }
   function matchQuery(text, query) {
     var q = String(query || '').trim().toLowerCase();
@@ -6786,6 +6880,17 @@
     if (entry.incompatible) {
       var incBadge = makeEl('span', 'pc-badge is-warn', 'Nicht ausführbar');
       main.appendChild(incBadge);
+    }
+    var propLabel = entry.prop_binding && entry.prop_binding.label ? String(entry.prop_binding.label) : '';
+    var envLabel = entry.environment_binding && entry.environment_binding.label ? String(entry.environment_binding.label) : '';
+    if (propLabel || envLabel) {
+      var actBadges = makeEl('span', 'activity-badges');
+      if (propLabel) {
+        var pbText = propLabel + (entry.prop_binding.transfer === 'drop' ? ' · Ablegen' : (entry.prop_binding.mode === 'call' ? ' · Anruf' : ''));
+        actBadges.appendChild(makeEl('span', 'pc-badge is-prop', '📱 ' + pbText));
+      }
+      if (envLabel) actBadges.appendChild(makeEl('span', 'pc-badge is-env', '🛁 ' + envLabel));
+      main.appendChild(actBadges);
     }
     var meta = activityMetaLine(entry);
     main.appendChild(makeEl('span', 'activity-meta', meta));
@@ -7781,6 +7886,12 @@
     window.__mateoDebugResumeLiving = function () {
       try { resumeLivingAfterTurn(); return true; } catch (e) { return false; }
     };
+    window.__mateoDebugProps = function () {
+      try { return jannikPortrait && jannikPortrait.getPropMetrics ? jannikPortrait.getPropMetrics() : null; } catch (e) { return null; }
+    };
+    window.__mateoDebugBathFit = function (actor) {
+      try { return jannikPortrait && jannikPortrait.getBathFitMetrics ? jannikPortrait.getBathFitMetrics(actor || 'primary') : null; } catch (e) { return null; }
+    };
     window.__mateoDebugFurnitureScan = function (clips, scene, fracs, actor) {
       try {
         if (!jannikPortrait) return null;
@@ -7827,6 +7938,9 @@
         companionLipActive: !!(jannikPortrait && jannikPortrait.companion && jannikPortrait.companion.segments && jannikPortrait.companion.segments.length),
         primaryLipActive: !!(jannikPortrait && jannikPortrait.segments && jannikPortrait.segments.length),
         lastSceneError: (jannikPortrait && jannikPortrait.lastSceneError) || '',
+        props: (jannikPortrait && jannikPortrait.getPropMetrics) ? jannikPortrait.getPropMetrics() : null,
+        propManifestVersion: (jannikPortrait && jannikPortrait._propManifest && jannikPortrait._propManifest.version) || '',
+        propScreenDraws: (jannikPortrait && jannikPortrait._propRigs) ? Object.keys(jannikPortrait._propRigs).length : 0,
         showerOn: !!(jannikPortrait && jannikPortrait.showerOn),
         razorVisible: !!(jannikPortrait && jannikPortrait.razorGroup && jannikPortrait.razorGroup.visible),
         bathFxVisible: !!(jannikPortrait && jannikPortrait.bathFx && jannikPortrait.bathFx.visible),
@@ -7839,6 +7953,11 @@
         livingHa: State.living.ha || {}, livingCompanions: (State.living.companions || []).length,
         livingShared: !!(State.living.current && State.living.current.shared), livingCompanion: State.living.companion || '',
         livingPlaylist: (State.living.playlist || []).slice(), livingBpm: State.living.bpm || 0,
+        livingVariants: (State.living.activeVariants || []).slice(),
+        livingVariantSession: State.living.variantSession || '',
+        livingVariantCurrentId: State.living.variantCurrentId || '',
+        livingVariantName: State.living.variantName || '',
+        livingVariantSwitches: State.living.variantSwitches || 0,
         scene3dAuto: !!settings.scene3dAuto,
         pairSync: jannikPortrait && jannikPortrait.getPairSyncMetrics ? jannikPortrait.getPairSyncMetrics() : null,
         presentAvatars: [settings.visualAvatar].concat(State.living.companion ? [State.living.companion] : []),

@@ -541,7 +541,7 @@ def apply_spatial_corrections(pair_doc: dict, catalog_doc: dict | None = None, w
                      "contact_plan": plan, "contacts": contact_debug, "metrics": metrics})
 
     out = dict(pair_doc)
-    out["version"] = "v68"
+    out["version"] = str((catalog_doc or {}).get("version") or "v69")
     out["count"] = len(pairs)
     out["pairs"] = pairs
     out["spatial_correction"] = {

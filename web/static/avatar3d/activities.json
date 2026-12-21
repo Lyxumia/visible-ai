@@ -1,5 +1,5 @@
 {
- "version": "v68",
+ "version": "v69",
  "categories": [
   {
    "id": "grundhaltungen",
@@ -130,7 +130,8 @@
   "rinse": "bathroom",
   "bath": "bathroom",
   "shave": "bathroom",
-  "care": "bathroom"
+  "care": "bathroom",
+  "brush": "bathroom"
  },
  "activities": [
   {
@@ -299,7 +300,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "crossleg",
@@ -341,7 +347,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "reclined",
@@ -425,7 +436,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "unterhaltung"
+   "family": "unterhaltung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "hands_hips",
@@ -553,7 +569,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "matte"
+   ]
   },
   {
    "id": "calisthenics_flow",
@@ -597,7 +618,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "matte"
+   ]
   },
   {
    "id": "stretch_flow",
@@ -641,7 +667,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "matte"
+   ]
   },
   {
    "id": "balance_flow",
@@ -685,7 +716,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "matte"
+   ]
   },
   {
    "id": "dance_groove",
@@ -728,7 +764,11 @@
     "root_travel": 0.001,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "dance_step_touch",
@@ -770,7 +810,11 @@
     "root_travel": 0.103,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "greet",
@@ -1236,7 +1280,11 @@
     "root_travel": 1.12,
     "traveling": true
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "koya_dance_03",
@@ -1278,7 +1326,11 @@
     "root_travel": 0.46,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "ks_dance_02",
@@ -1320,7 +1372,11 @@
     "root_travel": 1.118,
     "traveling": true
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "ks_dance_04",
@@ -1362,7 +1418,11 @@
     "root_travel": 0.246,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "rascgal_sit_01",
@@ -1404,7 +1464,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_03",
@@ -1446,7 +1511,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_04",
@@ -1488,7 +1558,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_05",
@@ -1530,7 +1605,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_09",
@@ -1572,7 +1652,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "stormi_sit_01",
@@ -1614,7 +1699,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "tinisims_gesture_01",
@@ -1784,7 +1874,18 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "shower",
+    "label": "Dusche · Regenkopf & Wasser"
+   },
+   "activity_tags": [
+    "bad",
+    "dusche",
+    "wasser",
+    "pflege"
+   ]
   },
   {
    "id": "bad_hair",
@@ -1802,7 +1903,7 @@
    ],
    "private": false,
    "scene": "bathroom",
-   "effect": "hair",
+   "effect": "brush",
    "section": "alltag",
    "original_name": "Brushing Hair",
    "original_name_source": "Sims-4-Paketlabel",
@@ -1829,7 +1930,27 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "prop_binding": {
+    "type": "hairbrush",
+    "mode": "brush",
+    "screen": "",
+    "hand": "R",
+    "session_group": "bath_groom",
+    "label": "Haarbürste"
+   },
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "sink",
+    "label": "Waschtisch · Spiegel & Pflege"
+   },
+   "activity_tags": [
+    "bad",
+    "pflege",
+    "spiegel",
+    "waschtisch",
+    "hairbrush"
+   ]
   },
   {
    "id": "bad_bath",
@@ -1873,7 +1994,19 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "tub",
+    "label": "Badewanne · Wasser & Rückenlehne",
+    "water": true
+   },
+   "activity_tags": [
+    "bad",
+    "badewanne",
+    "wasser",
+    "entspannen"
+   ]
   },
   {
    "id": "fitness_deadlift",
@@ -1916,7 +2049,13 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "geraet",
+    "hantel"
+   ]
   },
   {
    "id": "fitness_squats",
@@ -1959,7 +2098,13 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "geraet",
+    "hantel"
+   ]
   },
   {
    "id": "ls_conversation_sit_01",
@@ -2003,7 +2148,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_conversation_sit_02",
@@ -2047,7 +2195,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_conversation_sit_05",
@@ -2091,7 +2242,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_conversation_sit_07",
@@ -2135,7 +2289,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_14",
@@ -2221,7 +2378,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Emotionen"
+   "family": "Emotionen",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_emotions_04",
@@ -2265,7 +2425,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Emotionen"
+   "family": "Emotionen",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "bad_choosing_clothes",
@@ -2308,7 +2471,18 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "clothes",
+    "label": "Handtuch & Kleiderwahl"
+   },
+   "activity_tags": [
+    "bad",
+    "pflege",
+    "kleidung",
+    "handtuch"
+   ]
   },
   {
    "id": "ls_talk2_02",
@@ -2352,7 +2526,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche [LS]"
+   "family": "Stehgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_talk2_03",
@@ -2396,7 +2573,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche [LS]"
+   "family": "Stehgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_talk2_06",
@@ -2440,7 +2620,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche [LS]"
+   "family": "Stehgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_phone_talk1_02",
@@ -2482,7 +2665,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "ls_waking_up_01",
@@ -2650,7 +2847,11 @@
     "root_travel": 6.175,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "utopya_walktalk_02",
@@ -2692,7 +2893,11 @@
     "root_travel": 6.172,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "utopya_walktalk_07",
@@ -2734,7 +2939,11 @@
     "root_travel": 6.174,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_ausdrucksgeste_01",
@@ -2896,7 +3105,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Begrüßungen"
+   "family": "Begrüßungen",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_trost_01",
@@ -2938,7 +3150,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Trost"
+   "family": "Trost",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_lachen_01",
@@ -3058,7 +3273,11 @@
     "root_travel": 0.845,
     "traveling": true
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "a2_flirtgruss_01",
@@ -3178,7 +3397,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Trost"
+   "family": "Trost",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "a2sit_traurige_unterstuetzung_02",
@@ -3218,7 +3442,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Trost"
+   "family": "Trost",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "a2_stehgespraech_01",
@@ -3260,7 +3489,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche"
+   "family": "Stehgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_stehgespraech_02",
@@ -3302,7 +3534,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche"
+   "family": "Stehgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sitzgespraech_01",
@@ -3344,7 +3579,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche"
+   "family": "Sitzgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sitzgespraech_02",
@@ -3386,7 +3624,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche"
+   "family": "Sitzgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_gefuehlsgespraech_01",
@@ -3428,7 +3669,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Gefühlsgespräche"
+   "family": "Gefühlsgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sitzdialog_01",
@@ -3470,7 +3714,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzdialoge"
+   "family": "Sitzdialoge",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sofagespraech_01",
@@ -3512,7 +3759,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sofagespräche"
+   "family": "Sofagespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sofagespraech_02",
@@ -3554,7 +3804,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sofagespräche"
+   "family": "Sofagespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sofaplausch_01",
@@ -3596,7 +3849,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sofaplausch"
+   "family": "Sofaplausch",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2lie_bettgespraech_01",
@@ -3638,7 +3894,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bettgespräche"
+   "family": "Bettgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_spaziergang_01",
@@ -3678,7 +3937,11 @@
     "root_travel": 1.282,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_laufstil_01",
@@ -3719,7 +3982,12 @@
     "root_travel": 8.039,
     "traveling": true
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "matte"
+   ]
   },
   {
    "id": "a2_tanzimprovisation_01",
@@ -3759,7 +4027,11 @@
     "root_travel": 0.195,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "a2_telefonat_01",
@@ -3799,7 +4071,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "hand",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "a2lie_aufwachen_02",
@@ -3919,7 +4205,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "ruhe"
+   "family": "ruhe",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "a2sit_sofaruhe_02",
@@ -3959,7 +4250,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "ruhe"
+   "family": "ruhe",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_conversation_sit_04",
@@ -4003,7 +4299,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_conversation_sit_06",
@@ -4047,7 +4346,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_conversation_sit_08",
@@ -4091,7 +4393,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_conversation_sit_09",
@@ -4135,7 +4440,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_conversation_sit_10",
@@ -4179,7 +4487,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_conversation_sit_11",
@@ -4223,7 +4534,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_conversation_sit_12",
@@ -4267,7 +4581,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_conversation_sit_13",
@@ -4311,7 +4628,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_conversation_sit_14",
@@ -4355,7 +4675,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_conversation_sit_15",
@@ -4399,7 +4722,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche [LS]"
+   "family": "Sitzgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_talk2_01",
@@ -4443,7 +4769,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche [LS]"
+   "family": "Stehgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_talk2_04",
@@ -4487,7 +4816,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche [LS]"
+   "family": "Stehgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_talk2_05",
@@ -4531,7 +4863,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche [LS]"
+   "family": "Stehgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_talk2_07",
@@ -4575,7 +4910,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche [LS]"
+   "family": "Stehgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_talk2_08",
@@ -4619,7 +4957,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche [LS]"
+   "family": "Stehgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_talk2_09",
@@ -4663,7 +5004,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche [LS]"
+   "family": "Stehgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_talk2_10",
@@ -4707,7 +5051,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche [LS]"
+   "family": "Stehgespräche [LS]",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_chair_01",
@@ -4751,7 +5098,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stuhlsitz-Gespräche"
+   "family": "Stuhlsitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_chair_02",
@@ -4795,7 +5145,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stuhlsitz-Gespräche"
+   "family": "Stuhlsitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_chair_03",
@@ -4839,7 +5192,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stuhlsitz-Gespräche"
+   "family": "Stuhlsitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_chair_04",
@@ -4883,7 +5239,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stuhlsitz-Gespräche"
+   "family": "Stuhlsitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_chair_05",
@@ -4927,7 +5286,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stuhlsitz-Gespräche"
+   "family": "Stuhlsitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_chair_06",
@@ -4971,7 +5333,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stuhlsitz-Gespräche"
+   "family": "Stuhlsitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_chair_07",
@@ -5015,7 +5380,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stuhlsitz-Gespräche"
+   "family": "Stuhlsitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_chair_08",
@@ -5059,7 +5427,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stuhlsitz-Gespräche"
+   "family": "Stuhlsitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_chair_09",
@@ -5103,7 +5474,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stuhlsitz-Gespräche"
+   "family": "Stuhlsitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_chair_10",
@@ -5147,7 +5521,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stuhlsitz-Gespräche"
+   "family": "Stuhlsitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_floor_01",
@@ -5191,7 +5568,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bodensitz-Gespräche"
+   "family": "Bodensitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_floor_02",
@@ -5235,7 +5615,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bodensitz-Gespräche"
+   "family": "Bodensitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_floor_03",
@@ -5279,7 +5662,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bodensitz-Gespräche"
+   "family": "Bodensitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_floor_04",
@@ -5323,7 +5709,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bodensitz-Gespräche"
+   "family": "Bodensitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_floor_05",
@@ -5367,7 +5756,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bodensitz-Gespräche"
+   "family": "Bodensitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_floor_06",
@@ -5411,7 +5803,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bodensitz-Gespräche"
+   "family": "Bodensitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_floor_07",
@@ -5455,7 +5850,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bodensitz-Gespräche"
+   "family": "Bodensitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_sit_floor_08",
@@ -5499,7 +5897,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bodensitz-Gespräche"
+   "family": "Bodensitz-Gespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_look_up_01",
@@ -5543,7 +5944,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Aufblicken"
+   "family": "Aufblicken",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_look_up_02",
@@ -5587,7 +5991,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Aufblicken"
+   "family": "Aufblicken",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_forehead_kiss_01",
@@ -5631,7 +6038,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stirnkuss"
+   "family": "Stirnkuss",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_forehead_kiss_02",
@@ -5675,7 +6085,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stirnkuss"
+   "family": "Stirnkuss",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_forehead_kiss_03",
@@ -5719,7 +6132,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stirnkuss"
+   "family": "Stirnkuss",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_forehead_kiss_04",
@@ -5763,7 +6179,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stirnkuss"
+   "family": "Stirnkuss",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_forehead_kiss_05",
@@ -5807,7 +6226,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stirnkuss"
+   "family": "Stirnkuss",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_forehead_kiss_06",
@@ -5851,7 +6273,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stirnkuss"
+   "family": "Stirnkuss",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_forehead_kiss_07",
@@ -5895,7 +6320,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stirnkuss"
+   "family": "Stirnkuss",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_forehead_kiss_08",
@@ -5939,7 +6367,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stirnkuss"
+   "family": "Stirnkuss",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_01",
@@ -5983,7 +6414,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_02",
@@ -6027,7 +6461,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_03",
@@ -6071,7 +6508,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_04",
@@ -6115,7 +6555,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_05",
@@ -6159,7 +6602,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_06",
@@ -6203,7 +6649,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_07",
@@ -6247,7 +6696,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_08",
@@ -6291,7 +6743,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_09",
@@ -6335,7 +6790,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_10",
@@ -6379,7 +6837,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_11",
@@ -6423,7 +6884,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_12",
@@ -6467,7 +6931,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ls_confessing_15",
@@ -6509,7 +6976,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_confessing_16",
@@ -6551,7 +7023,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_confessing_17",
@@ -6593,7 +7070,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "a2sit_trost_02",
@@ -6635,7 +7117,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Trost"
+   "family": "Trost",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_trost_03",
@@ -6677,7 +7162,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Trost"
+   "family": "Trost",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_lachen_02",
@@ -6759,7 +7247,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche"
+   "family": "Sitzgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sitzgespraech_04",
@@ -6801,7 +7292,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzgespräche"
+   "family": "Sitzgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sofagespraech_03",
@@ -6843,7 +7337,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sofagespräche"
+   "family": "Sofagespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sofagespraech_04",
@@ -6885,7 +7382,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sofagespräche"
+   "family": "Sofagespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sitzdialog_02",
@@ -6927,7 +7427,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzdialoge"
+   "family": "Sitzdialoge",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sitzdialog_03",
@@ -6969,7 +7472,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzdialoge"
+   "family": "Sitzdialoge",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sitzdialog_04",
@@ -7011,7 +7517,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sitzdialoge"
+   "family": "Sitzdialoge",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sofaplausch_02",
@@ -7053,7 +7562,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sofaplausch"
+   "family": "Sofaplausch",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sofaplausch_03",
@@ -7095,7 +7607,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sofaplausch"
+   "family": "Sofaplausch",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_sofaplausch_04",
@@ -7137,7 +7652,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Sofaplausch"
+   "family": "Sofaplausch",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_bankgespraech_01",
@@ -7179,7 +7697,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bankgespräche"
+   "family": "Bankgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2sit_bankgespraech_02",
@@ -7221,7 +7742,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bankgespräche"
+   "family": "Bankgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2lie_bettgespraech_02",
@@ -7263,7 +7787,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bettgespräche"
+   "family": "Bettgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2lie_bettgespraech_03",
@@ -7305,7 +7832,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bettgespräche"
+   "family": "Bettgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2lie_bettgespraech_04",
@@ -7347,7 +7877,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Bettgespräche"
+   "family": "Bettgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_stehgespraech_03",
@@ -7389,7 +7922,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche"
+   "family": "Stehgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_stehgespraech_04",
@@ -7431,7 +7967,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche"
+   "family": "Stehgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_stehgespraech_zwei_01",
@@ -7473,7 +8012,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche Zwei"
+   "family": "Stehgespräche Zwei",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_stehgespraech_zwei_02",
@@ -7515,7 +8057,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Stehgespräche Zwei"
+   "family": "Stehgespräche Zwei",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_stehgespraech_zwei_03",
@@ -7597,7 +8142,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Gefühlsgespräche"
+   "family": "Gefühlsgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_gefuehlsgespraech_03",
@@ -7679,7 +8227,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Ausdrucksgespräche"
+   "family": "Ausdrucksgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_ausdrucksgespraech_02",
@@ -7721,7 +8272,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Ausdrucksgespräche"
+   "family": "Ausdrucksgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_ausdrucksgespraech_03",
@@ -7761,7 +8315,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Gespräche"
+   "family": "Gespräche",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "a2_nahgespraech_01",
@@ -7803,7 +8362,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Nahgespräche"
+   "family": "Nahgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_nahgespraech_02",
@@ -7845,7 +8407,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Nahgespräche"
+   "family": "Nahgespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_nahgespraech_03",
@@ -7927,7 +8492,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Paargespräche"
+   "family": "Paargespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_paargespraech_02",
@@ -7969,7 +8537,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Paargespräche"
+   "family": "Paargespräche",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_paargespraech_03",
@@ -8051,7 +8622,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Dialoge für zwei"
+   "family": "Dialoge für zwei",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_dialog_zwei_02",
@@ -8093,7 +8667,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Dialoge für zwei"
+   "family": "Dialoge für zwei",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_dialog_zwei_03",
@@ -8135,7 +8712,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Dialoge für zwei"
+   "family": "Dialoge für zwei",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_dialog_zwei_04",
@@ -8177,7 +8757,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Dialoge für zwei"
+   "family": "Dialoge für zwei",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_begruessung_02",
@@ -8221,7 +8804,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Begrüßungen"
+   "family": "Begrüßungen",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_begruessung_03",
@@ -8265,7 +8851,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Begrüßungen"
+   "family": "Begrüßungen",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_begruessung_04",
@@ -8309,7 +8898,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Begrüßungen"
+   "family": "Begrüßungen",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_begruessung_05",
@@ -8353,7 +8945,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Begrüßungen"
+   "family": "Begrüßungen",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "a2_begruessung_06",
@@ -8397,7 +8992,10 @@
    },
    "shared_capable": true,
    "paired": true,
-   "family": "Begrüßungen"
+   "family": "Begrüßungen",
+   "activity_tags": [
+    "gemeinsam"
+   ]
   },
   {
    "id": "ballet_pose_01",
@@ -8901,7 +9499,11 @@
     "root_travel": 0.054,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "koya_dance_05",
@@ -8943,7 +9545,11 @@
     "root_travel": 0.179,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "koya_dance_06",
@@ -8985,7 +9591,11 @@
     "root_travel": 0.226,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "ks_dance_03",
@@ -9027,7 +9637,11 @@
     "root_travel": 0.033,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "ks_dance_05",
@@ -9069,7 +9683,11 @@
     "root_travel": 0.625,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "ks_dance_06",
@@ -9111,7 +9729,11 @@
     "root_travel": 0.261,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "ks_dance_07",
@@ -9153,7 +9775,11 @@
     "root_travel": 0.261,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "rascgal_sit_02",
@@ -9195,7 +9821,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_06",
@@ -9237,7 +9868,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_07",
@@ -9279,7 +9915,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_08",
@@ -9321,7 +9962,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_10",
@@ -9363,7 +10009,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_11",
@@ -9405,7 +10056,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_12",
@@ -9447,7 +10103,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_13",
@@ -9489,7 +10150,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_14",
@@ -9531,7 +10197,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_15",
@@ -9573,7 +10244,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_16",
@@ -9615,7 +10291,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_17",
@@ -9657,7 +10338,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "rascgal_sit_18",
@@ -9699,7 +10385,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "stormi_idle_01",
@@ -9741,7 +10432,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "stormi_idle_02",
@@ -9783,7 +10479,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "stormi_idle_03",
@@ -9825,7 +10526,12 @@
     "root_travel": 0.003,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "stormi_idle_04",
@@ -9867,7 +10573,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "stormi_idle_05",
@@ -9909,7 +10620,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "stormi_idle_06",
@@ -9951,7 +10667,12 @@
     "root_travel": 0.004,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "stormi_sit_02",
@@ -9993,7 +10714,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "stormi_sit_03",
@@ -10035,7 +10761,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "stormi_sit_04",
@@ -10077,7 +10808,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "stormi_sit_05",
@@ -10119,7 +10855,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "stormi_sit_06",
@@ -10161,7 +10902,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "tinisims_gesture_04",
@@ -10247,7 +10993,13 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "geraet",
+    "hantel"
+   ]
   },
   {
    "id": "bad_shave",
@@ -10291,7 +11043,18 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "sink",
+    "label": "Waschtisch · Spiegel & Pflege"
+   },
+   "activity_tags": [
+    "bad",
+    "pflege",
+    "rasieren",
+    "spiegel"
+   ]
   },
   {
    "id": "bad_care",
@@ -10335,7 +11098,18 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "sink",
+    "label": "Waschtisch · Spiegel & Pflege"
+   },
+   "activity_tags": [
+    "bad",
+    "pflege",
+    "spiegel",
+    "waschtisch"
+   ]
   },
   {
    "id": "bad_shave_talk",
@@ -10378,7 +11152,18 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "sink",
+    "label": "Waschtisch · Spiegel & Pflege"
+   },
+   "activity_tags": [
+    "bad",
+    "pflege",
+    "rasieren",
+    "spiegel"
+   ]
   },
   {
    "id": "fitness_curl_sitting",
@@ -10421,7 +11206,13 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "geraet",
+    "hantel"
+   ]
   },
   {
    "id": "fitness_curl_talking",
@@ -10464,7 +11255,13 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "geraet",
+    "hantel"
+   ]
   },
   {
    "id": "flether_soft_tease_02",
@@ -10506,7 +11303,11 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "flether_soft_tease_01",
@@ -10548,7 +11349,11 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "ds_smirk_01",
@@ -10927,7 +11732,18 @@
     "root_travel": 1.38,
     "traveling": true
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "sink",
+    "label": "Waschtisch · Spiegel & Pflege"
+   },
+   "activity_tags": [
+    "bad",
+    "pflege",
+    "spiegel",
+    "waschtisch"
+   ]
   },
   {
    "id": "bad_stubble_check_02",
@@ -10970,7 +11786,18 @@
     "root_travel": 1.38,
     "traveling": true
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "sink",
+    "label": "Waschtisch · Spiegel & Pflege"
+   },
+   "activity_tags": [
+    "bad",
+    "pflege",
+    "spiegel",
+    "waschtisch"
+   ]
   },
   {
    "id": "ls_conversation_sit_03",
@@ -11054,7 +11881,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Vertraulichkeiten"
+   "family": "Vertraulichkeiten",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_01",
@@ -11096,7 +11928,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_02",
@@ -11138,7 +11975,12 @@
     "root_travel": 0.001,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_03",
@@ -11180,7 +12022,12 @@
     "root_travel": 0.001,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_04",
@@ -11222,7 +12069,12 @@
     "root_travel": 0.001,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_05",
@@ -11264,7 +12116,12 @@
     "root_travel": 0.675,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_06",
@@ -11306,7 +12163,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_07",
@@ -11348,7 +12210,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_08",
@@ -11390,7 +12257,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_09",
@@ -11432,7 +12304,12 @@
     "root_travel": 0.772,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_10",
@@ -11474,7 +12351,12 @@
     "root_travel": 0.007,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_11",
@@ -11516,7 +12398,12 @@
     "root_travel": 0.001,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_12",
@@ -11558,7 +12445,12 @@
     "root_travel": 0.001,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_13",
@@ -11600,7 +12492,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_rejection_14",
@@ -11642,7 +12539,12 @@
     "root_travel": 1.63,
     "traveling": true
    },
-   "family": "Ablehnung"
+   "family": "Ablehnung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_emotions_02",
@@ -12398,7 +13300,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "social",
+    "hand": "R",
+    "session_group": "phone_lie",
+    "label": "Handy · Social Feed"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "liegen",
+    "lesen"
+   ]
   },
   {
    "id": "ls_phone2_02",
@@ -12440,7 +13356,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "social",
+    "hand": "R",
+    "session_group": "phone_lie",
+    "label": "Handy · Social Feed"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "liegen",
+    "lesen"
+   ]
   },
   {
    "id": "ls_phone2_03",
@@ -12482,7 +13412,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "social",
+    "hand": "R",
+    "session_group": "phone_lie",
+    "label": "Handy · Social Feed"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "liegen",
+    "lesen"
+   ]
   },
   {
    "id": "ls_phone2_04",
@@ -12524,7 +13468,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "video",
+    "hand": "R",
+    "session_group": "phone_lie",
+    "label": "Handy · Video"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "liegen",
+    "lesen"
+   ]
   },
   {
    "id": "ls_phone2_05",
@@ -12566,7 +13524,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "camera",
+    "hand": "R",
+    "session_group": "phone_lie",
+    "label": "Handy · Kamera & Fotos"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "liegen",
+    "lesen"
+   ]
   },
   {
    "id": "ls_phone2_06",
@@ -12608,7 +13580,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "social",
+    "hand": "R",
+    "session_group": "phone_lie",
+    "label": "Handy · Social Feed"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "liegen",
+    "lesen"
+   ]
   },
   {
    "id": "ls_phone2_07",
@@ -12650,7 +13636,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "reader",
+    "hand": "R",
+    "session_group": "phone_lie",
+    "label": "Handy · Lesen"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "liegen",
+    "lesen"
+   ]
   },
   {
    "id": "ls_phone2_08",
@@ -12692,7 +13692,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "video",
+    "hand": "R",
+    "session_group": "phone_lie",
+    "label": "Handy · Video"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "liegen",
+    "lesen"
+   ]
   },
   {
    "id": "ls_phone2_09",
@@ -12734,7 +13748,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "camera",
+    "hand": "R",
+    "session_group": "phone_lie",
+    "label": "Handy · Kamera & Fotos"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "liegen",
+    "lesen"
+   ]
   },
   {
    "id": "ls_phone2_10",
@@ -12776,7 +13804,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "reader",
+    "hand": "R",
+    "session_group": "phone_lie",
+    "label": "Handy · Lesen"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "liegen",
+    "lesen"
+   ]
   },
   {
    "id": "ls_date_wink",
@@ -12861,7 +13903,18 @@
     "root_travel": 0.012,
     "traveling": false
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "sink",
+    "label": "Waschtisch · Spiegel & Pflege"
+   },
+   "activity_tags": [
+    "bad",
+    "pflege",
+    "spiegel",
+    "waschtisch"
+   ]
   },
   {
    "id": "bad_bathtub_phone",
@@ -12904,7 +13957,28 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "camera",
+    "hand": "R",
+    "session_group": "bath_phone",
+    "label": "Handy · Foto in der Wanne"
+   },
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "tub",
+    "label": "Badewanne · Wasser & Rückenlehne",
+    "water": true
+   },
+   "activity_tags": [
+    "bad",
+    "badewanne",
+    "handy",
+    "smartphone",
+    "foto"
+   ]
   },
   {
    "id": "bad_bathtub_relax",
@@ -12947,7 +14021,19 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "tub",
+    "label": "Badewanne · Wasser & Rückenlehne",
+    "water": true
+   },
+   "activity_tags": [
+    "bad",
+    "badewanne",
+    "wasser",
+    "entspannen"
+   ]
   },
   {
    "id": "bad_shaving",
@@ -12990,7 +14076,18 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "sink",
+    "label": "Waschtisch · Spiegel & Pflege"
+   },
+   "activity_tags": [
+    "bad",
+    "pflege",
+    "rasieren",
+    "spiegel"
+   ]
   },
   {
    "id": "bad_leg_waxing",
@@ -13033,7 +14130,17 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Bad & Pflege"
+   "family": "Bad & Pflege",
+   "environment_binding": {
+    "scene": "bathroom",
+    "slot": "stool",
+    "label": "Badhocker · Pflege"
+   },
+   "activity_tags": [
+    "bad",
+    "pflege",
+    "beine"
+   ]
   },
   {
    "id": "ls_random_01",
@@ -13076,7 +14183,18 @@
     "traveling": false
    },
    "unassigned_reason": "Spontane Einzelszene ohne eindeutige Familie",
-   "family": "Spontane Szenen"
+   "family": "Spontane Szenen",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "text",
+    "screen": "social",
+    "hand": "R",
+    "session_group": "phone_rand",
+    "label": "Handy · Social Feed"
+   },
+   "activity_tags": [
+    "smartphone"
+   ]
   },
   {
    "id": "ls_random_02",
@@ -13795,7 +14913,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "ls_phone_talk1_03",
@@ -13837,7 +14969,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "ls_phone_talk1_04",
@@ -13879,7 +15025,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "ls_phone_talk1_05",
@@ -13921,7 +15081,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "ls_phone_talk1_06",
@@ -13963,7 +15137,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "ls_phone_talk1_07",
@@ -14005,7 +15193,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "ls_phone_talk1_08",
@@ -14047,7 +15249,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "ls_phone_talk1_09",
@@ -14089,7 +15305,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "ls_phone_talk1_10",
@@ -14131,7 +15361,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "ls_phone_talk1_11",
@@ -14173,7 +15417,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "ls_phone_talk1_12",
@@ -14215,7 +15473,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "show",
+    "screen": "camera",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Foto zeigen"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "ls_unwanted_hug_01",
@@ -14257,7 +15529,12 @@
     "root_travel": 0.383,
     "traveling": false
    },
-   "family": "Unerwünschte Umarmung"
+   "family": "Unerwünschte Umarmung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_unwanted_hug_02",
@@ -14299,7 +15576,12 @@
     "root_travel": 0.015,
     "traveling": false
    },
-   "family": "Unerwünschte Umarmung"
+   "family": "Unerwünschte Umarmung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_unwanted_hug_03",
@@ -14341,7 +15623,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Unerwünschte Umarmung"
+   "family": "Unerwünschte Umarmung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_unwanted_hug_04",
@@ -14383,7 +15670,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Unerwünschte Umarmung"
+   "family": "Unerwünschte Umarmung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_unwanted_hug_05",
@@ -14425,7 +15717,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Unerwünschte Umarmung"
+   "family": "Unerwünschte Umarmung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_unwanted_hug_06",
@@ -14467,7 +15764,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Unerwünschte Umarmung"
+   "family": "Unerwünschte Umarmung",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "ls_waking_up_02",
@@ -14677,7 +15979,11 @@
     "root_travel": 6.495,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "utopya_walktalk_10",
@@ -14719,7 +16025,11 @@
     "root_travel": 6.172,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "utopya_walktalk_08",
@@ -14761,7 +16071,11 @@
     "root_travel": 6.172,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "utopya_walktalk_09",
@@ -14803,7 +16117,11 @@
     "root_travel": 6.174,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "utopya_walktalk_03",
@@ -14845,7 +16163,11 @@
     "root_travel": 6.118,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "utopya_walktalk_04",
@@ -14887,7 +16209,11 @@
     "root_travel": 6.172,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_ausdrucksgeste_02",
@@ -16607,7 +17933,11 @@
     "root_travel": 0.376,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "a2_rapbewegung_03",
@@ -16647,7 +17977,11 @@
     "root_travel": 0.427,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "a2_rapbewegung_04",
@@ -16687,7 +18021,11 @@
     "root_travel": 0.493,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "a2_entschuldigung_01",
@@ -18061,7 +19399,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sofagespräche"
+   "family": "Sofagespräche",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "a2sit_sofaunterhaltung_02",
@@ -18101,7 +19444,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sofagespräche"
+   "family": "Sofagespräche",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "a2_bewegung_01",
@@ -18141,7 +19489,11 @@
     "root_travel": 4.019,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_bewegung_02",
@@ -18181,7 +19533,11 @@
     "root_travel": 3.89,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_bewegung_03",
@@ -18221,7 +19577,11 @@
     "root_travel": 3.89,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_bewegung_04",
@@ -18261,7 +19621,11 @@
     "root_travel": 3.89,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gehvariante_01",
@@ -18301,7 +19665,11 @@
     "root_travel": 4.331,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gehvariante_02",
@@ -18341,7 +19709,11 @@
     "root_travel": 4.866,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gehvariante_03",
@@ -18381,7 +19753,11 @@
     "root_travel": 0.078,
     "traveling": false
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_spaziergang_02",
@@ -18421,7 +19797,11 @@
     "root_travel": 2.155,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_spaziergang_03",
@@ -18461,7 +19841,11 @@
     "root_travel": 0.767,
     "traveling": false
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gehgespraech_01",
@@ -18501,7 +19885,11 @@
     "root_travel": 5.416,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gehgespraech_02",
@@ -18541,7 +19929,11 @@
     "root_travel": 4.609,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gehgespraech_03",
@@ -18581,7 +19973,11 @@
     "root_travel": 4.14,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gehstil_01",
@@ -18621,7 +20017,11 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gehstil_02",
@@ -18661,7 +20061,11 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gehstil_03",
@@ -18701,7 +20105,11 @@
     "root_travel": 7.693,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gehdrehung_01",
@@ -18741,7 +20149,11 @@
     "root_travel": 0.261,
     "traveling": false
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gehdrehung_02",
@@ -18781,7 +20193,11 @@
     "root_travel": 0.261,
     "traveling": false
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gehdrehung_03",
@@ -18821,7 +20237,11 @@
     "root_travel": 0.306,
     "traveling": false
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gemeinsam_gehen_01",
@@ -18861,7 +20281,11 @@
     "root_travel": 5.276,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gemeinsam_gehen_02",
@@ -18901,7 +20325,11 @@
     "root_travel": 5.264,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_gemeinsam_gehen_03",
@@ -18941,7 +20369,11 @@
     "root_travel": 5.276,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_laufstil_02",
@@ -18982,7 +20414,12 @@
     "root_travel": 4.123,
     "traveling": true
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "matte"
+   ]
   },
   {
    "id": "a2_laufstil_03",
@@ -19023,7 +20460,12 @@
     "root_travel": 7.047,
     "traveling": true
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "matte"
+   ]
   },
   {
    "id": "a2_laufstrecke_01",
@@ -19063,7 +20505,11 @@
     "root_travel": 2.129,
     "traveling": true
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_laufstrecke_02",
@@ -19103,7 +20549,11 @@
     "root_travel": 0.395,
     "traveling": false
    },
-   "family": "Gehen & Bewegung"
+   "family": "Gehen & Bewegung",
+   "activity_tags": [
+    "gehen",
+    "unterwegs"
+   ]
   },
   {
    "id": "a2_sportstunde_01",
@@ -19144,7 +20594,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "matte"
+   ]
   },
   {
    "id": "a2_sportstunde_02",
@@ -19185,7 +20640,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "matte"
+   ]
   },
   {
    "id": "a2_actionsprung_01",
@@ -19226,7 +20686,12 @@
     "root_travel": 2.052,
     "traveling": true
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "matte"
+   ]
   },
   {
    "id": "a2_actionsprung_02",
@@ -19267,7 +20732,12 @@
     "root_travel": 2.634,
     "traveling": true
    },
-   "family": "Training & Fitness"
+   "family": "Training & Fitness",
+   "activity_tags": [
+    "fitness",
+    "sport",
+    "matte"
+   ]
   },
   {
    "id": "a2_tanzimprovisation_02",
@@ -19307,7 +20777,11 @@
     "root_travel": 0.076,
     "traveling": false
    },
-   "family": "Tanzsequenzen"
+   "family": "Tanzsequenzen",
+   "activity_tags": [
+    "tanz",
+    "musik"
+   ]
   },
   {
    "id": "a2_telefonat_02",
@@ -19347,7 +20821,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "hand",
+    "screen": "call",
+    "hand": "R",
+    "session_group": "phone_call",
+    "label": "Handy · Telefonat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "a2_telefonat_03",
@@ -19387,7 +20875,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "chat",
+    "hand": "R",
+    "session_group": "phone_sit",
+    "label": "Handy · Chat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "tippen",
+    "lesen"
+   ]
   },
   {
    "id": "a2_handynutzung_01",
@@ -19427,7 +20929,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "text",
+    "screen": "reader",
+    "hand": "R",
+    "session_group": "phone_sit",
+    "label": "Handy · Lesen & Tippen"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "tippen",
+    "lesen"
+   ]
   },
   {
    "id": "a2_handynutzung_02",
@@ -19467,7 +20983,21 @@
     "root_travel": 0.008,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "L",
+    "session_group": "phone_call",
+    "label": "Handy · Anruf"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "a2_handynutzung_03",
@@ -19507,7 +21037,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "L",
+    "session_group": "phone_call",
+    "label": "Handy · Anruf"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "a2_handy_gespraech_01",
@@ -19547,7 +21091,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "social",
+    "hand": "R",
+    "session_group": "phone_sit",
+    "label": "Handy · Social Feed"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "tippen",
+    "lesen"
+   ]
   },
   {
    "id": "a2_handy_gespraech_02",
@@ -19587,7 +21145,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "social",
+    "hand": "R",
+    "session_group": "phone_sit",
+    "label": "Handy · Social Feed"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "tippen",
+    "lesen"
+   ]
   },
   {
    "id": "a2_handy_gespraech_03",
@@ -19627,7 +21199,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "social",
+    "hand": "R",
+    "session_group": "phone_sit",
+    "label": "Handy · Social Feed"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "tippen",
+    "lesen"
+   ]
   },
   {
    "id": "a2_handygespraech_01",
@@ -19667,7 +21253,21 @@
     "root_travel": 0.019,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "L",
+    "session_group": "phone_call",
+    "label": "Handy · Anruf"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "a2_handygespraech_02",
@@ -19707,7 +21307,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "chat",
+    "hand": "R",
+    "session_group": "phone_sit",
+    "label": "Handy · Chat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "tippen",
+    "lesen"
+   ]
   },
   {
    "id": "a2_handy_umsehen_01",
@@ -19747,7 +21361,20 @@
     "root_travel": 1.06,
     "traveling": true
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "social",
+    "hand": "R",
+    "session_group": "phone_walk",
+    "label": "Handy · Umsehen"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "gehen"
+   ]
   },
   {
    "id": "a2_handy_umsehen_02",
@@ -19787,7 +21414,20 @@
     "root_travel": 0.027,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "social",
+    "hand": "R",
+    "session_group": "phone_walk",
+    "label": "Handy · Umsehen"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "gehen"
+   ]
   },
   {
    "id": "a2_anruf_annehmen_01",
@@ -19827,7 +21467,21 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "call",
+    "screen": "call",
+    "hand": "L",
+    "session_group": "phone_call",
+    "label": "Handy · Anruf"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "telefon",
+    "anruf"
+   ]
   },
   {
    "id": "a2_gehen_mit_handy_01",
@@ -19867,7 +21521,20 @@
     "root_travel": 5.898,
     "traveling": true
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "chat",
+    "hand": "R",
+    "session_group": "phone_walk",
+    "label": "Handy · Gehen & Chat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "gehen"
+   ]
   },
   {
    "id": "a2_gehen_mit_handy_02",
@@ -19907,7 +21574,20 @@
     "root_travel": 1.055,
     "traveling": true
    },
-   "family": "Telefonieren"
+   "family": "Telefonieren",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "chat",
+    "hand": "R",
+    "session_group": "phone_walk",
+    "label": "Handy · Gehen & Chat"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "gehen"
+   ]
   },
   {
    "id": "a2lie_aufwachen_01",
@@ -20147,7 +21827,12 @@
     "root_travel": 0.0,
     "traveling": false
    },
-   "family": "Sitzhaltungen"
+   "family": "Sitzhaltungen",
+   "activity_tags": [
+    "sofa",
+    "ruhe",
+    "entspannen"
+   ]
   },
   {
    "id": "a2lie_handy_im_bett_01",
@@ -20187,7 +21872,21 @@
     "root_travel": 0.003,
     "traveling": false
    },
-   "family": "alltag"
+   "family": "alltag",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "social",
+    "hand": "R",
+    "session_group": "phone_bed",
+    "label": "Handy · Im Bett"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "bett",
+    "lesen"
+   ]
   },
   {
    "id": "a2lie_handy_im_bett_02",
@@ -20227,7 +21926,23 @@
     "root_travel": 0.124,
     "traveling": false
    },
-   "family": "alltag"
+   "family": "alltag",
+   "prop_binding": {
+    "type": "smartphone",
+    "mode": "look",
+    "screen": "reader",
+    "hand": "R",
+    "session_group": "phone_bed",
+    "label": "Handy · Im Bett & Ablegen",
+    "transfer": "drop",
+    "surface": "bed_side"
+   },
+   "activity_tags": [
+    "handy",
+    "smartphone",
+    "bett",
+    "lesen"
+   ]
   },
   {
    "id": "private_01",

@@ -22,7 +22,7 @@ class PairCatalogTests(unittest.TestCase):
 
     def test_catalog_is_large_complete_and_valid(self):
         pairs = self.cat["pairs"]
-        self.assertEqual(self.cat["version"], "v68")
+        self.assertEqual(self.cat["version"], "v69")
         self.assertEqual(self.cat["count"], len(pairs))
         self.assertEqual(len(pairs), 60)
         ids = set()

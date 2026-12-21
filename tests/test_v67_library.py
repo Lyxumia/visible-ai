@@ -20,7 +20,7 @@ class LibraryV67Tests(unittest.TestCase):
         cls.catalog = json.loads((ROOT / "web/static/avatar3d/activities.json").read_text(encoding="utf-8"))
         cls.pairs = json.loads((ROOT / "web/static/avatar3d/pair_animations.json").read_text(encoding="utf-8"))
         cls.private_web = json.loads((ROOT / "web/static/avatar3d/private_clips.json").read_text(encoding="utf-8"))
-        cls.report = json.loads((ROOT / "docs/v68_library_report.json").read_text(encoding="utf-8"))
+        cls.report = json.loads((ROOT / "docs/v69_library_report.json").read_text(encoding="utf-8"))
         cls.curated = json.loads((ROOT / "web/static/avatar3d/curated_manifest.json").read_text(encoding="utf-8"))
         cls.by_id = {a["id"]: a for a in cls.catalog["activities"]}
         cls.acts = {a["id"]: a for a in jannik.effective_activities()}
@@ -29,7 +29,7 @@ class LibraryV67Tests(unittest.TestCase):
         acts = self.catalog["activities"]
         public = [a for a in acts if not a["private"]]
         private = [a for a in acts if a["private"]]
-        self.assertEqual(self.catalog["version"], "v68")
+        self.assertEqual(self.catalog["version"], "v69")
         self.assertEqual(len(acts), 603)
         self.assertEqual(len(public), 481)
         self.assertEqual(len(private), 122)
@@ -109,7 +109,7 @@ class LibraryV67Tests(unittest.TestCase):
 
     def test_private_manifest_keeps_access_restrictions_and_contains_no_source_names(self):
         clips = self.private_web["clips"]
-        self.assertEqual(self.private_web["version"], "v68")
+        self.assertEqual(self.private_web["version"], "v69")
         self.assertEqual(len(clips), 122)
         self.assertEqual(clips[0]["id"], "private_01")
         self.assertEqual(clips[-1]["id"], "private_122")
@@ -128,7 +128,7 @@ class LibraryV67Tests(unittest.TestCase):
             self.assertNotIn(secret, raw)
         # Full local manifest keeps original source references and adds original name when evidenced.
         full = json.loads((ROOT / "Avatare/Animations/private_clips.json").read_text(encoding="utf-8"))
-        self.assertEqual(full["version"], "v68")
+        self.assertEqual(full["version"], "v69")
         self.assertEqual(len(full["clips"]), 122)
         self.assertTrue(any(c.get("original_name") for c in full["clips"]))
         self.assertTrue(all(c.get("display_name") and c.get("motion") for c in full["clips"]))
@@ -179,7 +179,7 @@ class CuratedPairsV67Tests(unittest.TestCase):
 
     def test_only_evidenced_complementary_public_pairs(self):
         cat = self.pairs
-        self.assertEqual(cat["version"], "v68")
+        self.assertEqual(cat["version"], "v69")
         self.assertEqual(cat["count"], 60)
         self.assertEqual(cat["private_pairs"], 0)
         self.assertEqual(cat["outfits_compatibility"], "all")
@@ -437,16 +437,16 @@ class UiV67ContractTests(unittest.TestCase):
 
     def test_versions_and_copy_sync(self):
         from app import config as cfg
-        self.assertEqual(cfg.WEB_BUILD, "mateo-v68")
+        self.assertEqual(cfg.WEB_BUILD, "mateo-v69")
         for a, b in (("web/app.js", "web/static/app.js"), ("web/index.html", "web/static/index.html"),
                      ("web/styles.css", "web/static/styles.css")):
             self.assertEqual((ROOT / a).read_text(encoding="utf-8"), (ROOT / b).read_text(encoding="utf-8"), a)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn('content="mateo-v68"', html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v68';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var VERSION = 'mateo-v68';", sw)
-        for token in ("/static/app.js?v=69", "/static/avatar3d.js?v=35", "/static/avatar3d_companion.js?v=12", "/static/styles.css?v=46"):
+        self.assertIn('content="mateo-v69"', html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v69';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
+        self.assertIn("var VERSION = 'mateo-v69';", sw)
+        for token in ("/static/app.js?v=70", "/static/avatar3d.js?v=36", "/static/avatar3d_companion.js?v=13", "/static/styles.css?v=47"):
             self.assertIn(token, html)
             self.assertIn(token, sw)
 

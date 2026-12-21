@@ -38,34 +38,55 @@ PHASE_LABELS = {
 PHASE_POOLS: dict[str, list[str]] = {
     "wakeup": ["ls_waking_up_01", "ls_waking_up_03", "ls_waking_up_06", "reclined",
                "a2lie_aufwachen_02", "a2lie_unruhiger_schlaf_01"],
-    "hygiene": ["bad_shower", "bad_hair", "bad_bath", "bad_choosing_clothes"],
+    # v69: morning & evening personal care + bathing with prop/bath anchors.
+    "hygiene": ["bad_shower", "bad_hair", "bad_bath", "bad_bathtub_relax",
+                "bad_bathtub_phone", "bad_care", "bad_shave", "bad_shave_talk",
+                "bad_stubble_check_01", "bad_stubble_check_02", "ls_date_mirror",
+                "bad_shaving", "bad_leg_waxing", "bad_choosing_clothes"],
     "breakfast": ["ls_conversation_sit_01", "ls_conversation_sit_05", "ls_talk2_03",
                   "ls_talk2_02", "a2sit_sitzgespraech_01", "utopya_walktalk_01",
                   "a2_stehgespraech_01", "a2_alltagsgespraech_04",
-                  "a2sit_sitzgespraech_01", "a2sit_sofagespraech_01"],
+                  "a2sit_sitzgespraech_01", "a2sit_sofagespraech_01",
+                  "a2_handynutzung_01", "ls_phone_talk1_04"],
     "sport": ["yoga_flow", "calisthenics_flow", "stretch_flow", "balance_flow",
-              "fitness_deadlift", "fitness_squats", "a2_laufstil_01"],
+              "fitness_dumbbell", "fitness_curl_sitting", "fitness_curl_talking",
+              "fitness_deadlift", "fitness_squats", "a2_laufstil_01", "a2_laufstil_02",
+              "a2_sportstunde_01", "a2_actionsprung_01"],
+    # v69: phone calls, scrolling/reading, walking with phone, conversations, dance.
     "leisure": ["utopya_walktalk_01", "utopya_walktalk_02",
                 "ls_conversation_sit_07", "ls_talk2_06", "dance_groove", "dance_step_touch",
-                "ls_phone_talk1_02", "a2_telefonat_01", "seated", "stretch",
-                "a2_tanzimprovisation_01", "a2_rapbewegung_01", "a2_stehgespraech_02",
-                "a2_gefuehlsgespraech_01", "a2_ausdrucksgeste_01", "a2_begruessung_01",
-                "a2_spaziergang_01", "a2_telefonat_01"],
+                "ls_phone_talk1_01", "ls_phone_talk1_02", "ls_phone_talk1_04", "ls_phone_talk1_06",
+                "ls_phone_talk1_07", "ls_phone_talk1_09", "a2_telefonat_01", "a2_telefonat_02",
+                "a2_handynutzung_01", "a2_handynutzung_02", "a2_handynutzung_03",
+                "a2_handy_gespraech_01", "a2_handy_gespraech_02", "a2_handygespraech_01",
+                "a2_handygespraech_02", "a2_handy_umsehen_01", "a2_handy_umsehen_02",
+                "a2_gehen_mit_handy_01", "a2_gehen_mit_handy_02", "a2_anruf_annehmen_01",
+                "ls_phone2_01", "ls_phone2_02", "ls_phone2_04", "ls_phone2_05", "ls_phone2_07",
+                "ls_phone2_08", "ls_phone2_10",
+                "seated", "stretch", "a2_tanzimprovisation_01", "a2_rapbewegung_01",
+                "a2_stehgespraech_02", "a2_gefuehlsgespraech_01", "a2_ausdrucksgeste_01",
+                "a2_begruessung_01", "a2_spaziergang_01"],
+    # Sofa relaxation on the 13:00/17:00 blocks; evening block in the bathroom
+    # selects the bath/relax phone clips only (preferred_scene filter).
     "relaxation": ["seated", "arms_behind_head", "breath", "reclined",
                    "a2sit_sitzdialog_01", "a2sit_sofaplausch_01", "a2sit_sofaruhe_01",
-                   "a2sit_sofaruhe_02", "a2sit_trost_01", "a2_emotion_06"],
+                   "a2sit_sofaruhe_02", "a2sit_trost_01", "a2_emotion_06",
+                   "bad_bath", "bad_bathtub_relax", "bad_bathtub_phone", "bad_care", "ls_date_mirror"],
     "dinner": ["ls_conversation_sit_02", "ls_conversation_sit_07", "ls_talk2_03",
                "ls_phone_talk1_02", "ls_confessing_14", "seated", "utopya_walktalk_07",
                "a2_stehgespraech_01", "a2sit_sofagespraech_02",
-               "a2sit_sitzgespraech_02", "a2_gefuehlsgespraech_01"],
-    "wind_down": ["ls_phone_talk1_02", "reclined", "breath", "relaxed",
+               "a2sit_sitzgespraech_02", "a2_gefuehlsgespraech_01",
+               "a2_handynutzung_01", "a2_handygespraech_01"],
+    "wind_down": ["a2lie_handy_im_bett_01", "a2lie_handy_im_bett_02",
+                  "ls_phone_talk1_12", "reclined", "breath", "relaxed",
                   "a2lie_bettgespraech_01", "a2lie_bettgefuehl_01", "a2_emotion_06",
-                  "a2sit_sofagespraech_02", "a2_telefonat_01"],
+                  "a2sit_sofagespraech_02"],
     "sleep": ["reclined", "ls_waking_up_01", "a2lie_aufwachen_02",
               "a2lie_unruhiger_schlaf_01"],
-    "quiet": ["reclined", "seated", "relaxed", "breath", "a2_telefonat_01",
-              "a2sit_sofaruhe_01", "a2sit_sofaruhe_02", "a2_emotion_06",
-              "a2sit_sitzgespraech_01"],
+    "quiet": ["a2lie_handy_im_bett_01", "a2lie_handy_im_bett_02",
+              "reclined", "seated", "relaxed", "breath", "a2sit_sofaruhe_01",
+              "a2sit_sofaruhe_02", "a2_emotion_06", "a2sit_sitzgespraech_01",
+              "ls_phone2_07"],
 }
 
 # Shared activity pools are derived from the curated pair catalogue below
@@ -288,6 +309,8 @@ def _default_plan(avatar: str, cfg: dict, now: datetime | None = None) -> list[d
         ("relaxation", 17 * 60 + shift, 18 * 60 + shift),
         ("dinner", 18 * 60 + shift, 19 * 60 + 30 + shift),
         ("leisure", 19 * 60 + 30 + shift, 21 * 60 + shift),
+        # v69: evening relaxation alternates into the bathroom for bath/wind-down;
+        # daytime relaxation blocks stay on the sofa.
         ("relaxation", 21 * 60 + shift, 22 * 60 + shift),
         ("wind_down", 22 * 60 + shift, sleep),
         ("sleep", sleep, wake + 1440),
@@ -302,8 +325,12 @@ def _default_plan(avatar: str, cfg: dict, now: datetime | None = None) -> list[d
             "sport": "fitness", "leisure": "living", "relaxation": "sofa",
             "dinner": "living", "wind_down": "bedroom", "sleep": "bedroom",
         }.get(phase, "living")
+        label = PHASE_LABELS.get(phase, phase)
+        if phase == "relaxation" and start >= 20 * 60:
+            scene = "bathroom"
+            label = "Abendbad & Entspannung"
         plan.append({
-            "phase": phase, "label": PHASE_LABELS.get(phase, phase),
+            "phase": phase, "label": label,
             "start_min": start % 1440, "end_min": end % 1440,
             "start": _hhmm(start), "end": _hhmm(end),
             "scene": scene, "outfit": outfit,
@@ -392,6 +419,100 @@ def _public_catalog() -> dict[str, dict]:
             continue
         out[item["id"]] = item
     return out
+
+
+PROP_FILE = Path(__file__).resolve().parents[1] / "web/static/avatar3d/prop_bindings.json"
+_PROP_CACHE: dict | None = None
+
+
+def _prop_manifest() -> dict:
+    global _PROP_CACHE
+    if _PROP_CACHE is None:
+        try:
+            raw = json.loads(PROP_FILE.read_text(encoding="utf-8"))
+            _PROP_CACHE = {"sessions": raw.get("sessions") or {}, "bindings": raw.get("bindings") or {},
+                           "activity_sessions": raw.get("activity_sessions") or {}}
+        except Exception:
+            _PROP_CACHE = {"sessions": {}, "bindings": {}, "activity_sessions": {}}
+    return _PROP_CACHE
+
+
+def activity_session_group(activity: dict) -> str:
+    aid = str(activity.get("id") or "")
+    manifest = _prop_manifest()
+    sess = manifest.get("activity_sessions", {}).get(aid)
+    if sess:
+        return str(sess)
+    pb = manifest.get("bindings", {}).get(aid) or activity.get("prop_binding") or {}
+    if pb.get("session_group"):
+        return str(pb["session_group"])
+    return ""
+
+
+def _variant_entry(item: dict) -> dict:
+    return {"id": item["id"], "clip": item.get("clip") or item["id"], "name": item.get("name"),
+            "duration": float(item.get("duration") or 8.0), "scene": item.get("scene") or "living",
+            "effect": item.get("effect") or "",
+            "prop_binding": item.get("prop_binding") or None}
+
+
+def variant_payloads(activity: dict, catalog: dict[str, dict], music: bool = False,
+                     playlist: list[str] | None = None, limit: int = 6) -> list[dict]:
+    """Compatible short clips for natural variation inside one long Living session.
+
+    Only public, compatible clips with the same scene/prop session group (or the
+    same category as a conservative fallback) are offered; the client crossfades
+    between them at clip loop boundaries without ending the session."""
+    aid = str(activity.get("id") or "")
+    if music:
+        ids = [i for i in (playlist or DEFAULT_MUSIC_PLAYLIST) if i in catalog
+               and not catalog[i].get("private") and not catalog[i].get("incompatible")]
+        if aid in catalog and aid not in ids:
+            ids.insert(0, aid)
+        return [_variant_entry(catalog[i]) for i in ids[:max(2, limit)]]
+    if not aid or aid not in catalog:
+        return []
+    base = catalog[aid]
+    group = activity_session_group(activity)
+    cands: list[dict] = []
+    if group:
+        sessions = _prop_manifest().get("sessions", {})
+        for cid in sessions.get(group, []):
+            item = catalog.get(cid)
+            if not item or item.get("private") or item.get("incompatible"):
+                continue
+            if item.get("scene") != base.get("scene"):
+                continue
+            cands.append(item)
+    if len(cands) < 2 and not group:
+        cat = base.get("category")
+        if cat in ("gespraech", "sitzen", "tanz", "fitness", "unterwegs", "bad", "telefon"):
+            cands = [a for a in catalog.values() if not a.get("private") and not a.get("incompatible")
+                     and a.get("category") == cat and a.get("scene") == base.get("scene")
+                     and a.get("section") != "unassigned"]
+    if len(cands) < 2:
+        return []
+    # Prefer the same posture (standing vs sitting vs lying) so variants do not
+    # visibly jump between furniture levels; relax only if fewer than two remain.
+    posture = (base.get("motion") or {}).get("posture") or ""
+    same_posture = [c for c in cands if ((c.get("motion") or {}).get("posture") or "") == posture]
+    if len(same_posture) >= 2:
+        cands = same_posture
+    # For phone sessions keep the same screen family where possible (calls stay
+    # calls, reading stays reading); otherwise use the whole prop session.
+    if group.startswith("phone_") and base.get("prop_binding"):
+        scr = (base.get("prop_binding") or {}).get("screen") or ""
+        same_screen = [c for c in cands if ((c.get("prop_binding") or {}).get("screen") or "") == scr]
+        if len(same_screen) >= 2:
+            cands = same_screen
+    ids = [c for c in dict.fromkeys(c["id"] for c in cands) if c]
+    if aid not in ids:
+        ids.insert(0, aid)
+    if len(ids) > limit:
+        pos = ids.index(aid)
+        start = max(0, min(pos - 1, len(ids) - limit))
+        ids = ids[start:start + limit]
+    return [_variant_entry(catalog[i]) for i in ids if i in catalog]
 
 
 PAIR_FILE = Path(__file__).resolve().parents[1] / "web/static/avatar3d/pair_animations.json"
@@ -555,7 +676,12 @@ def choose_scene_activity(avatar: str, block: dict, cfg: dict, now: datetime, sc
     exclude = exclude or set()
     phase = block.get("phase", "leisure")
     pool = []
-    if phase in ("sleep", "wakeup") and scene == "bedroom":
+    if scene == "bathroom" and phase not in ("sleep", "wakeup"):
+        # Keep the second avatar clear of the tub/shower station while still
+        # present in the room; no duplicate bath anchors or shower on the companion.
+        safe = ("stand", "relaxed", "weight_shift", "breath", "think", "talk", "listen", "greet")
+        pool = [catalog[i] for i in safe if i in catalog and i not in exclude]
+    if not pool and phase in ("sleep", "wakeup") and scene == "bedroom":
         pool = [catalog[i] for i in PHASE_POOLS.get(phase, []) if i in catalog and i not in exclude]
     if not pool and phase == "quiet":
         pool = [catalog[i] for i in PHASE_POOLS.get("quiet", [])
@@ -708,17 +834,21 @@ def choose_activity(avatar: str, block: dict, cfg: dict | None = None, now: date
 
 
 def _hold_seconds(activity: dict, block: dict, prof: dict, music: bool) -> float:
+    """Plausible session length (v69): short clips stay as a coherent session for
+    ~55-115 s and are varied naturally inside the client; no 20-second churn."""
     phase = block.get("phase", "leisure")
     base = float(activity.get("duration") or 8.0)
     if phase == "sleep":
-        return max(base, 55.0)
+        return max(60.0, min(115.0, base * 1.4))
     if phase == "wakeup":
-        return max(base, 8.0)
+        return max(10.0, min(60.0, base * 1.2))
     if music:
-        return max(4.0, min(base, 40.0))
+        return max(24.0, min(60.0, base * 2.2))
     energy = float(prof.get("energy", 0.65) or 0.65)
-    scale = 0.9 + energy * 0.25
-    return max(3.0, min(75.0, base * scale))
+    session = 34.0 + min(base, 25.0) * 2.0 + energy * 30.0
+    if activity.get("scene") == "bathroom" or activity.get("prop_binding") or activity.get("category") == "fitness":
+        session += 8.0
+    return max(28.0, min(118.0, session))
 
 
 def _emotion_for(phase: str, prof: dict) -> dict:
@@ -1032,7 +1162,7 @@ class LivingController:
         def make_companion_payload(act: dict, blk: dict, *, pair: dict | None = None, role: dict | None = None,
                                    placement: str = "parallel", shared: bool = False, hold_s: float | None = None,
                                    offset_sleep: bool = False, primary_activity: str = "",
-                                   sync_started_at: float | None = None) -> dict:
+                                   sync_started_at: float | None = None, scene_override: str = "") -> dict:
             clip = (role or {}).get("clip") or act.get("clip") or act["id"]
             name = (role or {}).get("name") or act.get("name") or act["id"]
             act_id = (role or {}).get("activity") or act["id"]
@@ -1043,7 +1173,7 @@ class LivingController:
                                                      float(pair["roles"]["b"].get("duration") or 8.0))))
                 else:
                     hold_s = _hold_seconds(act, blk, comp_prof, self.music)
-            scene = pair.get("scene") if pair else (act.get("scene") or block.get("scene") or "living")
+            scene = pair.get("scene") if pair else (scene_override or act.get("scene") or block.get("scene") or "living")
             eff = act.get("effect") or ""
             if scene == "fitness":
                 eff = eff or "workout"
@@ -1069,14 +1199,21 @@ class LivingController:
                 "sync_started_at": float(sync_started_at if sync_started_at is not None else now),
                 "offset_sleep": bool(offset_sleep), "private_safe": True,
             }
+            pvars = variant_payloads({"id": act_id, **act}, catalog, False,
+                                     limit=6 if scene != "bathroom" else 4)
+            if len(pvars) > 1:
+                payload["variants"] = pvars
+                payload["session_group"] = activity_session_group({"id": act_id, **act})
             return payload
 
         def store_companion(payload: dict) -> None:
             self.companion_current = {k: payload.get(k) for k in (
                 "avatar", "id", "clip", "activity_name", "role", "scene", "effect", "outfit", "placement",
                 "pair_id", "pair_kind", "tuning", "shared", "sync", "gaze", "started_at", "ends_at", "offset_sleep",
-                "sync_started_at",
+                "sync_started_at", "variants", "session_group",
                 "activity", "name", "duration", "hold_s")}
+            if not self.companion_current.get("variants"):
+                self.companion_current.pop("variants", None)
             self.companion_history.append(payload.get("id") or "")
             self.companion_history = self.companion_history[-30:]
 
@@ -1116,6 +1253,18 @@ class LivingController:
             }
             if companion_payload:
                 action["companion"] = companion_payload
+            if not shared and not self.music:
+                pvars = variant_payloads(activity, catalog, False,
+                                         limit=6 if scene != "bathroom" else 4)
+                if len(pvars) > 1:
+                    action["variants"] = pvars
+                    action["session_group"] = activity_session_group(activity)
+            elif self.music:
+                pl = lc["playlists"].get(f"{self.avatar}:music") or lc["playlists"].get("music")
+                pvars = variant_payloads(activity, catalog, True, playlist=pl, limit=6)
+                if len(pvars) > 1:
+                    action["variants"] = pvars
+                    action["session_group"] = "music"
             return action
 
         # Companion-only update while the primary action is still running.
@@ -1127,7 +1276,7 @@ class LivingController:
             if cact is None:
                 return None
             payload = make_companion_payload(cact, comp_block, placement="parallel",
-                                             primary_activity=(cur or {}).get("id", ""))
+                                             primary_activity=(cur or {}).get("id", ""), scene_override=scene)
             store_companion(payload)
             action = build_primary_action(catalog.get((cur or {}).get("id"), cact), scene,
                                           (cur or {}).get("effect", ""), (cur or {}).get("outfit", "alltag"),
@@ -1152,7 +1301,9 @@ class LivingController:
             preferred_scene=(cur or {}).get("scene") or block.get("scene") or "")
         # Keep both actors visible in Living Mode: avoid shower clips that hide the companion.
         shower_ids = {"bad_shower"}
-        shower_effects = {"run", "soap", "rinse", "bath", "hair"}
+        # Only actual shower effects hide the companion (avatar3d.client showerOn).
+        # Bathing/care/brush keep both avatars visible in the bathroom.
+        shower_effects = {"run", "soap", "rinse", "hair"}
         if comp and (chosen.get("id") in shower_ids or (chosen.get("effect") or "") in shower_effects):
             pool = [catalog[i] for i in PHASE_POOLS.get(block.get("phase", "hygiene"), [])
                     if i in catalog and i not in shower_ids and (catalog[i].get("effect") or "") not in shower_effects]
@@ -1209,9 +1360,11 @@ class LivingController:
             effect = activity.get("effect") or ("workout" if scene == "fitness" else "")
             if scene == "fitness":
                 effect = effect or "workout"
-            hold_s = max(4.0, min(40.0, max(float(role_a.get("duration") or 8.0), float(role_b.get("duration") or 8.0))))
+            # v69: shared sessions also run longer and loop both roles in sync.
+            base_pair = max(float(role_a.get("duration") or 8.0), float(role_b.get("duration") or 8.0))
+            hold_s = max(30.0, min(86.0, 32.0 + base_pair * 1.6))
             if lc.get("social_life", True) and phase != "sleep":
-                hold_s = min(42.0, max(hold_s, 24.0 if plan_meta else 22.0))
+                hold_s = min(90.0, max(hold_s, 52.0 if plan_meta else 46.0))
             offset_sleep = False  # shared pairs always start and finish on the same time base
             comp_hold = hold_s
             comp_payload = make_companion_payload(comp_activity, comp_block, pair=pair, role=role_b,
@@ -1237,11 +1390,11 @@ class LivingController:
                 effect = effect or "workout"
             hold_s = _hold_seconds(activity, block, prof, self.music)
             if plan_meta and social_mode == "rest":
-                hold_s = min(120.0, max(45.0, hold_s * 1.45))
+                hold_s = min(120.0, max(55.0, hold_s * 1.15))
             elif plan_meta and social_mode == "withdraw":
-                hold_s = min(90.0, max(25.0, hold_s * 1.2))
+                hold_s = min(100.0, max(35.0, hold_s * 1.05))
             elif lc.get("social_life", True) and phase != "sleep":
-                hold_s = min(75.0, max(hold_s, 20.0))
+                hold_s = min(118.0, max(hold_s, 42.0))
             outfit = outfit_for(activity, block, self.avatar, False)
             comp_payload = None
             if comp:
@@ -1262,7 +1415,8 @@ class LivingController:
                     if cact is None:
                         cact = catalog.get("stand") or activity
                     comp_payload = make_companion_payload(cact, comp_block, placement="parallel",
-                                                          shared=False, primary_activity=activity["id"])
+                                                          shared=False, primary_activity=activity["id"],
+                                                          scene_override=scene)
                     store_companion(comp_payload)
             action = build_primary_action(activity, scene, effect, outfit, hold_s, shared=False,
                                           companion_payload=comp_payload)
@@ -1284,7 +1438,7 @@ class LivingController:
             self.last_scene = scene_now
         self.current = {k: action[k] for k in ("id", "clip", "name", "scene", "effect", "outfit", "phase",
                                                "phase_label", "started_at", "ends_at", "shared", "shared_with",
-                                               "music", "bpm", "source", "seq")}
+                                               "music", "bpm", "source", "seq", "variants", "session_group") if k in action}
         if action.get("pair_id"):
             self.current["pair_id"] = action["pair_id"]
         if plan_meta:

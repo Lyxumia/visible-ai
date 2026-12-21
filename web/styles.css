@@ -1644,6 +1644,17 @@ p { margin: 0; }
 .activity-title { font-size: 12.5px; font-weight: 660; line-height: 1.2; }
 .activity-meta { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; color: var(--ink-3); }
 .activity-detail { color: var(--ink-4); }
+
+/* v69: prop & environment badges in the animation library */
+.activity-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1px; max-width: 100%; white-space: normal; }
+.activity-badges .pc-badge {
+  display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 999px;
+  font-size: 9.5px; font-weight: 640; line-height: 1.4; color: #ffd7ab;
+  background: rgba(227, 162, 91, .14); border: 1px solid rgba(242, 200, 143, .24);
+}
+.activity-badges .pc-badge.is-prop { color: #cfe6ff; background: rgba(104, 164, 236, .14); border-color: rgba(148, 198, 255, .28); }
+.activity-badges .pc-badge.is-env { color: #c8f0e2; background: rgba(86, 184, 155, .14); border-color: rgba(140, 222, 197, .26); }
+
 .activity-edit {
   display: inline-flex; align-items: center; justify-content: center; min-width: 38px; min-height: 38px; padding: 0 8px;
   border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 236, 214, .04); color: var(--ink-2); font-size: 11px;

@@ -83,6 +83,7 @@
     var rim = new T.DirectionalLight(0xffffff, 0.42); rim.position.set(0.6, 2.1, -2.6); this.scene.add(rim);
     this.loader = new T.GLTFLoader();
     this._loadAnims();
+    if (this._initPropSystem) this._initPropSystem();
     this._buildScenes();
     this._buildShower();
     this._buildRazor();
@@ -447,7 +448,7 @@
     var effect = this.sceneEffect || '';
     return !!(pose && (pose.bathroom || pose.shower || pose.context === 'bathroom'))
       || this.sceneName === 'bathroom' || !!this.showerOn
-      || ['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse'].indexOf(effect) >= 0;
+      || ['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse', 'brush'].indexOf(effect) >= 0;
   };
   Avatar3DClient.prototype._sync = function () {
     if (this.broken || !this.active || !this.options.getPose) return;
@@ -672,6 +673,7 @@
     var cy = this._camBaseY != null ? this._camBaseY : 0.96;
     var floor = this._groundY();
     var pad = 0.05;
+    var fx = Number(this._viewFocusX) || 0, fz = Number(this._viewFocusZ) || 0;
     var xMin = bounds.minX - pad, xMax = bounds.maxX + pad;
     var yMin = floor - 0.015, yMax = Math.max(bounds.maxY + 0.07, this.showerOn ? 2.25 : 0);
     var zMin = bounds.minZ - pad, zMax = bounds.maxZ + pad;
@@ -679,8 +681,9 @@
     var dist = 2.2;
     for (var iter = 0; iter < 4; iter++) {
       cam.fov = 32;
-      cam.position.set(0, cy + 0.06, dist);
-      cam.lookAt(0, cy, 0);
+      var lift = Number(this._viewCamLift) || 0;
+      cam.position.set(fx, cy + 0.06 + lift, fz + dist);
+      cam.lookAt(fx, cy + lift * 0.25, fz);
       cam.updateMatrixWorld(true);
       cam.updateProjectionMatrix();
       var worst = 0;
@@ -705,9 +708,11 @@
     // Zoom out immediately so limbs/feet never leave the frame, ease back in gently.
     this._camDist = targetDist >= cur ? targetDist : cur + (targetDist - cur) * 0.10;
     var cy = this._camBaseY != null ? this._camBaseY : 0.96;
+    var fx = Number(this._viewFocusX) || 0, fz = Number(this._viewFocusZ) || 0;
+    var lift = Number(this._viewCamLift) || 0;
     this.camera.fov = 32;
-    this.camera.position.set(0, cy + 0.06, this._camDist);
-    this.camera.lookAt(0, cy, 0);
+    this.camera.position.set(fx, cy + 0.06 + lift, fz + this._camDist);
+    this.camera.lookAt(fx, cy + lift * 0.25, fz);
     this.camera.updateMatrixWorld(true);
   };
   // Same shoulder-to-wrist reach as the Blender LOC_DIFF driver. Use
@@ -815,8 +820,9 @@
   Avatar3DClient.prototype._homeCamera = function (pose, bed, z, width, height, zoom) {
     var cam = this.camera, lying = pose === 'bed_lie' || pose === 'bed_flat' || pose === 'sofa_lie' || pose === 'bed_hang' || pose === 'bed_floor', close = this.view === 'portrait';
     var head = this.bones.b__Head__, aspect = cam.aspect;
+    var fx = Number(this._viewFocusX) || 0, fz = Number(this._viewFocusZ) || 0;
     var target = this._homeTarget || (this._homeTarget = new root.THREE.Vector3());
-    target.set(0, lying ? (bed ? .68 : .58) : height * .51, z);
+    target.set(fx, lying ? (bed ? .68 : .58) : height * .51, (Number(z) || 0) + fz);
     if (close && head) head.getWorldPosition(target);
     var angle = lying ? (bed ? .87 : .43) : (pose === 'floor' ? .09 : .21);
     var yaw = lying && bed ? .28 : (this.sceneName === 'living' ? -.11 : .07);
@@ -1314,6 +1320,16 @@
       this._groundFurniturePose(info, pose, body, v);
       return;
     }
+    var bathAnchor = (!this.virtualCylinder && this.sceneName === 'bathroom' && this._bathAnchorFor)
+      ? this._bathAnchorFor(this.currentClip, this.sceneEffect || '') : null;
+    this._bathAnchorCurrent = bathAnchor;
+    if (bathAnchor) {
+      this._viewFocusX = bathAnchor.focusX != null ? Number(bathAnchor.focusX) : Number(bathAnchor.x) || 0;
+      this._viewFocusZ = bathAnchor.focusZ != null ? Number(bathAnchor.focusZ) : Number(bathAnchor.z) || 0;
+      this._viewCamLift = bathAnchor.slot === 'tub' ? 0.50 : 0;
+    } else {
+      this._viewFocusX = 0; this._viewFocusZ = 0; this._viewCamLift = 0;
+    }
     var lying = pose === 'bed_lie', lyingLike = lying || pose === 'bed_flat' || pose === 'sofa_lie';
     var seated = pose === 'seat', cylinder = this.virtualCylinder;
     var group = pose && this.sceneGroups[this.sceneName], support = group && group.userData.support;
@@ -1324,6 +1340,10 @@
       scale = cylinder && pose ? Math.min(this.cylH / 2.05, this.cylD / (pose === 'floor' ? 1.25 : bed ? 3.32 : 2.94)) : scale;
       if (pose) this.root.scale.setScalar(scale);
       this._homeActive = !!pose;
+    }
+    if (bathAnchor) {
+      this.root.rotation.set(0, Number(bathAnchor.yaw) || 0, 0, 'YXZ');
+      this._homeActive = false;
     }
     this.root.updateMatrixWorld(true);
     this._updateArmFlex();
@@ -1353,6 +1373,7 @@
     }
     var floor = this._groundY();
     if (this.showerOn) floor = 0.07;
+    else if (bathAnchor && bathAnchor.slot === 'tub') floor = 0.110;
     var dy = floor - minY, dx = 0, dz = 0;
     // Keep the pelvis over the pedestal/mat centre even if a source clip carries
     // lateral pelvis/scene offsets; vertical pose motion stays untouched.
@@ -1361,6 +1382,7 @@
       var pv = this._groundPelvis || (this._groundPelvis = new T.Vector3());
       pelvis.getWorldPosition(pv);
       dx = -pv.x; dz = -pv.z;
+      if (bathAnchor) { dx += Number(bathAnchor.x) || 0; dz += Number(bathAnchor.z) || 0; }
     }
     var focusZ = 0;
     if (support) {
@@ -1708,8 +1730,10 @@
       this._camMinDist = this._requiredCameraDist(stand, 0.90, 0.88);
       this._camDist = this._camMinDist;
       this.camera.fov = 32;
-      this.camera.position.set(0, this._camBaseY + 0.06, this._camDist);
-      this.camera.lookAt(0, this._camBaseY, 0);
+      var ffx = Number(this._viewFocusX) || 0, ffz = Number(this._viewFocusZ) || 0;
+      var flift = Number(this._viewCamLift) || 0;
+      this.camera.position.set(ffx, this._camBaseY + 0.06 + flift, ffz + this._camDist);
+      this.camera.lookAt(ffx, this._camBaseY + flift * 0.25, ffz);
     }
     this.camera.updateProjectionMatrix();
     if (this.virtualCylinder) this._applyOrbit();
@@ -1808,6 +1832,8 @@
     var gy = py * 0.05 + Math.sin(t * 0.29 + 1.1) * 0.022;
     var partnerGaze = this._partnerGaze ? this._partnerGaze(false) : null;
     if (partnerGaze) { gx += partnerGaze.yaw * 0.42; gy += partnerGaze.pitch * 0.42; }
+    var propGaze = this._propGaze && this._propGaze.primary;
+    if (propGaze) { gx += propGaze.yaw * 0.50; gy += propGaze.pitch * 0.45; }
     if (this.living) {
       // Living Mode: autonomous gaze drift and micro-saccades while nobody points at the canvas.
       gx += Math.sin(t * 0.19 + 0.7) * 0.05 + Math.sin(t * 0.83) * 0.018;
@@ -1863,6 +1889,7 @@
     var headYaw = px * 0.12 + Math.sin(t * 0.31) * 0.018;
     var headPitch = -py * 0.075 + Math.sin(t * 0.24) * 0.012 + openAmt * 0.01;
     if (partnerGaze) { headYaw += partnerGaze.yaw; headPitch += partnerGaze.pitch; }
+    if (propGaze) { headYaw += propGaze.yaw * 0.65; headPitch += propGaze.pitch * 0.65; }
     var headRoll = Math.sin(t * 0.17) * 0.015;
     if (this._duoSpeaking === 'companion' && !openAmt) {
       var lnod = Math.max(0, Math.sin(t * 2.2 + 0.6));
@@ -1943,6 +1970,8 @@
       }
       self._applyFace(mouth, now - self.epoch, dt);
       self._groundPose();
+      if (self._updateActorProp) self._updateActorProp('primary', self.currentClip,
+        (self.director && self.director.action && self.director.action.id) || '', { now: now, dt: dt });
       if (self._stepCompanion) self._stepCompanion(now, dt);
       if (self.showerOn) self._showerStep(dt);
       self._sceneStep(dt);
@@ -1978,40 +2007,53 @@
 
   Avatar3DClient.prototype._buildShower = function () {
     var T = root.THREE, g = new T.Group(); g.visible = false;
-    var glassMat = new T.MeshPhysicalMaterial({ color: 0xcfeaff, transparent: true, opacity: .13, roughness: .03, metalness: 0, clearcoat: 1, clearcoatRoughness: .05, side: T.DoubleSide, depthWrite: false });
-    var glass = new T.Mesh(new T.CylinderGeometry(.60, .60, 2.2, 48, 1, true), glassMat);
+    var SX = -0.88, SZ = 0.46;
+    g.position.set(SX, 0, SZ);
+    var seg = (this._propLow) ? 28 : 40;
+    var glassMat = new T.MeshPhysicalMaterial({ color: 0xcfeaff, transparent: true, opacity: .11, roughness: .03, metalness: 0, clearcoat: 1, clearcoatRoughness: .05, side: T.DoubleSide, depthWrite: false });
+    var glass = new T.Mesh(new T.CylinderGeometry(.60, .60, 2.2, seg, 1, true), glassMat);
     glass.position.y = 1.10; g.add(glass);
-    var chrome = new T.MeshStandardMaterial({ color: 0xcbd5dc, metalness: .92, roughness: .2 });
-    var tray = new T.Mesh(new T.CylinderGeometry(.64, .66, .07, 48), new T.MeshStandardMaterial({ color: 0x20272e, roughness: .32, metalness: .15 }));
+    var chrome = new T.MeshStandardMaterial({ color: new T.Color(0xcbd5dc).convertSRGBToLinear(), metalness: .92, roughness: .2 });
+    var trayMat = new T.MeshStandardMaterial({ color: new T.Color(0x20272e).convertSRGBToLinear(), roughness: .32, metalness: .15 });
+    var tray = new T.Mesh(new T.CylinderGeometry(.62, .64, .07, seg), trayMat);
     tray.position.y = .035; g.add(tray);
-    [0.06, 2.17].forEach(function (y) { var ring = new T.Mesh(new T.TorusGeometry(.605, .016, 8, 48), chrome); ring.rotation.x = Math.PI / 2; ring.position.y = y; g.add(ring); });
-    var pipe = new T.Mesh(new T.CylinderGeometry(.017, .017, .85, 12), chrome); pipe.position.set(0, 1.98, -.26); g.add(pipe);
-    var head = new T.Mesh(new T.CylinderGeometry(.115, .14, .045, 24), chrome); head.position.set(0, 1.55, -.20); head.rotation.x = .32; g.add(head);
-    // Two water layers: fine falling droplets and faster streaks
+    var trayRim = new T.Mesh(new T.TorusGeometry(.615, .016, 6, seg), chrome); trayRim.rotation.x = Math.PI / 2; trayRim.position.y = .068; g.add(trayRim);
+    [0.08, 2.16].forEach(function (y) { var ring = new T.Mesh(new T.TorusGeometry(.605, .014, 6, seg), chrome); ring.rotation.x = Math.PI / 2; ring.position.y = y; g.add(ring); });
+    var pipe = new T.Mesh(new T.CylinderGeometry(.017, .017, .92, 12), chrome); pipe.position.set(0, 1.94, -.36); g.add(pipe);
+    // curved arm to the rainfall head above the avatar
+    var arm = new T.Mesh(new T.CylinderGeometry(.013, .013, .30, 10), chrome); arm.rotation.x = Math.PI / 2; arm.position.set(0, 2.02, -.22); g.add(arm);
+    var head = new T.Mesh(new T.CylinderGeometry(.115, .135, .038, 24), chrome); head.position.set(0, 1.99, -.09); head.rotation.x = .16; g.add(head);
+    var mixer = new T.Mesh(new T.BoxGeometry(.095, .14, .05), chrome); mixer.position.set(0, 1.08, -.56); g.add(mixer);
+    [-.036, .036].forEach(function (dx) { var kn = new T.Mesh(new T.CylinderGeometry(.027, .028, .03, 12), chrome); kn.rotation.x = Math.PI / 2; kn.position.set(dx, 1.08, -.52); g.add(kn); });
+    // handheld shower on rail + hose loop
+    var rail = new T.Mesh(new T.CylinderGeometry(.010, .010, .72, 10), chrome); rail.position.set(-.34, 1.40, -.50); g.add(rail);
+    var handset = new T.Mesh(new T.CylinderGeometry(.026, .017, .13, 12), chrome); handset.position.set(-.25, 1.46, -.41); handset.rotation.z = -.3; g.add(handset);
+    // Water: fine droplets + faster streaks, local to the shower group.
     function makeWater(count, size, opacity, speed, radius) {
       var geo = new T.BufferGeometry(); var pos = new Float32Array(count * 3);
       for (var i = 0; i < count; i++) {
         var a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * radius;
-        pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = Math.random() * 1.55; pos[i * 3 + 2] = Math.sin(a) * r * .85 - .16;
+        pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = Math.random() * 1.62; pos[i * 3 + 2] = Math.sin(a) * r * .85 - .04;
       }
       geo.setAttribute('position', new T.BufferAttribute(pos, 3));
       var pts = new T.Points(geo, new T.PointsMaterial({ color: 0xf2fbff, size: size, transparent: true, opacity: opacity, depthWrite: false, sizeAttenuation: true, blending: T.AdditiveBlending }));
       pts.userData.speed = speed; g.add(pts); return pts;
     }
-    var waterFine = makeWater(900, .055, .76, 1.85, .28);
-    var waterStreaks = makeWater(240, .086, .62, 2.7, .23);
-    var sprayMat = new T.MeshBasicMaterial({ color: 0xbfe9ff, transparent: true, opacity: .095, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending });
-    var sprayOuter = new T.Mesh(new T.CylinderGeometry(.05, .25, 1.48, 20, 1, true), sprayMat); sprayOuter.position.set(0, .82, -.16); g.add(sprayOuter);
-    var sprayMat2 = new T.MeshBasicMaterial({ color: 0xe6f8ff, transparent: true, opacity: .125, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending });
-    var sprayInner = new T.Mesh(new T.CylinderGeometry(.025, .14, 1.48, 16, 1, true), sprayMat2); sprayInner.position.set(0, .82, -.16); g.add(sprayInner);
-    // Steam sprites
+    var low = !!this._propLow;
+    var waterFine = makeWater(low ? 360 : 760, .055, .74, 1.85, .27);
+    var waterStreaks = makeWater(low ? 110 : 210, .086, .60, 2.7, .22);
+    var sprayMat = new T.MeshBasicMaterial({ color: 0xbfe9ff, transparent: true, opacity: .075, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending });
+    var sprayOuter = new T.Mesh(new T.CylinderGeometry(.05, .24, 1.72, 20, 1, true), sprayMat); sprayOuter.position.set(0, .90, -.07); g.add(sprayOuter);
+    var sprayMat2 = new T.MeshBasicMaterial({ color: 0xe6f8ff, transparent: true, opacity: .11, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending });
+    var sprayInner = new T.Mesh(new T.CylinderGeometry(.025, .13, 1.72, 16, 1, true), sprayMat2); sprayInner.position.set(0, .90, -.07); g.add(sprayInner);
+    // Steam sprites (cheap Points, no simulation).
     var c = document.createElement('canvas'); c.width = c.height = 64; var cx = c.getContext('2d'); var gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,.5)'); gr.addColorStop(.55, 'rgba(255,255,255,.16)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
-    var stex = new T.CanvasTexture(c); var S = 96, spos = new Float32Array(S * 3);
-    for (var j = 0; j < S; j++) { spos[j * 3] = (Math.random() - .5) * 1.05; spos[j * 3 + 1] = Math.random() * 1.95; spos[j * 3 + 2] = (Math.random() - .5) * .8 - .08; }
+    var stex = new T.CanvasTexture(c); var S = low ? 48 : 80, spos = new Float32Array(S * 3);
+    for (var j = 0; j < S; j++) { spos[j * 3] = (Math.random() - .5) * 1.0; spos[j * 3 + 1] = Math.random() * 1.95; spos[j * 3 + 2] = (Math.random() - .5) * .8; }
     var sgeo = new T.BufferGeometry(); sgeo.setAttribute('position', new T.BufferAttribute(spos, 3));
-    var steam = new T.Points(sgeo, new T.PointsMaterial({ map: stex, color: 0xffffff, size: .50, transparent: true, opacity: .17, depthWrite: false }));
+    var steam = new T.Points(sgeo, new T.PointsMaterial({ map: stex, color: 0xffffff, size: .50, transparent: true, opacity: .15, depthWrite: false }));
     g.add(steam);
-    var light = new T.PointLight(0x9fd6ff, .9, 3.6); light.position.set(0, 2.05, 0); g.add(light);
+    var light = new T.PointLight(0x9fd6ff, .85, 3.6); light.position.set(0, 2.05, .10); g.add(light);
     this.showerGroup = g; this.showerWater = [waterFine, waterStreaks]; this.showerSteam = steam; this.showerLight = light;
     this.showerSprays = [sprayOuter, sprayInner];
     this.showerOn = false; this.showerMode = ''; this.showerT = 0;
@@ -2495,121 +2537,208 @@
       self._gym = gym;
     });
     addGroup('bathroom', function (g) {
+      var BG = root.Avatar3DBath || {};
+      var GEO = BG.geometry || {};
+      var TUB = GEO.tub || { cx: 0.10, cz: -0.34, outerRx: 0.88, outerRz: 0.47, innerRx: 0.80, innerRz: 0.40, rimY: 0.58, waterY: 0.415 };
+      var SK = GEO.sink || { x: -1.03, z: -0.06, topY: 0.82, mirrorY: 1.48, mirrorZ: -0.752 };
+      var ST = GEO.stool || { x: -0.22, z: 0.42, topY: 0.50 };
       var bath = { props: {} };
-      floorTextured(g, .62, 'bath_floor_mosaic.png', 3, 3, 0x42565a, { roughness: .42, metalness: .06 });
-      var floorRim = new T.Mesh(new T.TorusGeometry(.615, .012, 6, 48), mat(0xc8b58f, { roughness: .35, metalness: .55 })); floorRim.rotation.x = Math.PI / 2; floorRim.position.y = .003; g.add(floorRim);
-      // Tiled back wall with mosaic texture and brass trim.
-      var wallMat = texMat('bath_wall_mosaic.png', 2.6, 3.8, 0x536c6c, { roughness: .46, metalness: .05 });
-      box(g, 1.28, 1.98, .06, 0, .99, -.59, 0x33494a, { roughness: .6 });
-      box(g, 1.26, 1.92, .015, 0, .98, -.556, wallMat);
-      box(g, 1.28, .10, .07, 0, .07, -.548, 0x33494a, { roughness: .5 });
-      box(g, 1.28, .024, .035, 0, .94, -.535, 0xc7ab74, { metalness: .65, roughness: .3 });
-      box(g, 1.28, .04, .08, 0, 1.96, -.548, 0xc7ab74, { metalness: .55, roughness: .35 });
-      // Shower zone on the left: glass partition, chrome column, rain head, mixer.
-      var glassMat = new T.MeshPhysicalMaterial({ color: new T.Color(0xcfe9f2).convertSRGBToLinear(), transparent: true, opacity: .16, roughness: .05, metalness: .08, depthWrite: false, side: T.DoubleSide });
-      box(g, .012, 1.62, .40, -.205, .86, -.34, glassMat);
-      var chrome = mat(0xcfd8de, { metalness: .88, roughness: .2 });
-      box(g, .018, 1.64, .018, -.198, .87, -.14, chrome);
-      box(g, .018, 1.64, .018, -.198, .87, -.54, chrome);
-      cylBetween(g, -.40, .34, -.50, -.40, 1.87, -.50, .017, chrome, null, 12);
-      cylBetween(g, -.40, 1.87, -.50, -.34, 1.88, -.37, .015, chrome, null, 12);
-      cyl(g, .105, .115, .024, -.34, 1.835, -.37, chrome, null, 24);
-      cyl(g, .03, .03, .012, -.34, 1.822, -.37, 0x9aa8b2, { roughness: .35, metalness: .7 }, 16);
-      box(g, .075, .115, .045, -.40, 1.05, -.522, chrome, { metalness: .85, roughness: .22 });
-      cyl(g, .022, .022, .03, -.40, 1.05, -.488, 0xd5dee4, { metalness: .8, roughness: .2 }, 14);
-      [-.028, .028].forEach(function (dx) { cyl(g, .03, .03, .028, -.40 + dx, 1.05, -.47, chrome, null, 14); });
-      // handheld shower on rail
-      cylBetween(g, -.48, .90, -.50, -.48, 1.48, -.50, .009, chrome, null, 10);
-      cylBetween(g, -.48, 1.40, -.50, -.455, 1.30, -.44, .014, chrome, null, 10);
-      cyl(g, .032, .024, .075, -.455, 1.30, -.44, chrome, null, 14);
-      // Niche with soap bottles in shower wall
-      box(g, .16, .22, .02, -.28, 1.34, -.548, 0x263b3d, { roughness: .5 });
-      box(g, .14, .012, .05, -.28, 1.26, -.528, 0xc7ab74, { metalness: .55, roughness: .35 });
-      cyl(g, .022, .024, .11, -.31, 1.325, -.532, 0xc9824a, { roughness: .38, metalness: .15 }, 12);
-      cyl(g, .020, .022, .095, -.26, 1.318, -.532, 0xa7c2b1, { roughness: .4 }, 12);
-      // Bathtub (right): oval freestanding tub with water, ripples, foam and faucet.
-      var tubX = .41, tubZ = -.20;
-      var tub = new T.Mesh(new T.CylinderGeometry(.255, .185, .35, 32, 1), mat(0xefeee8, { roughness: .24, metalness: .05 }));
-      tub.scale.z = 1.22; tub.position.set(tubX, .185, tubZ); g.add(tub);
-      var tubFoot = new T.Mesh(new T.CylinderGeometry(.16, .175, .035, 24), mat(0x31383d, { roughness: .5, metalness: .4 })); tubFoot.scale.z = 1.18; tubFoot.position.set(tubX, .018, tubZ); g.add(tubFoot);
-      var tubRim = new T.Mesh(new T.TorusGeometry(.252, .020, 10, 44), mat(0xf5f4ee, { roughness: .22, metalness: .04 })); tubRim.rotation.x = Math.PI / 2; tubRim.scale.set(1, 1.22, 1); tubRim.position.set(tubX, .362, tubZ); g.add(tubRim);
-      var waterMat = new T.MeshPhysicalMaterial({ color: new T.Color(0x4fbfd4).convertSRGBToLinear(), transparent: true, opacity: .78, roughness: .06, metalness: .14, clearcoat: 1, clearcoatRoughness: .04 });
-      var water = new T.Mesh(new T.CylinderGeometry(.228, .228, .018, 34), waterMat); water.scale.z = 1.20; water.position.set(tubX, .338, tubZ); g.add(water);
-      // tub faucet: floor-mounted curved spout
-      cylBetween(g, tubX + .16, .02, tubZ - .34, tubX + .16, .60, tubZ - .34, .016, chrome, null, 12);
-      cylBetween(g, tubX + .16, .60, tubZ - .34, tubX + .06, .60, tubZ - .34, .016, chrome, null, 12);
-      cylBetween(g, tubX + .06, .60, tubZ - .34, tubX + .06, .54, tubZ - .34, .013, chrome, null, 10);
-      cylBetween(g, tubX + .16, .50, tubZ - .34, tubX + .24, .50, tubZ - .34, .010, chrome, null, 10);
-      // Foam islands on the water
-      var foamMat = mat(0xfafaf6, { roughness: .92 });
-      var foam = new T.Group(); g.add(foam);
-      [[.02, .08], [-.05, .02], [-.11, .10], [.06, -.02], [-.02, .15], [-.13, .02]].forEach(function (p) {
-        var f = new T.Mesh(new T.SphereGeometry(.040, 12, 8), foamMat); f.scale.set(1.3, .42, 1.1); f.position.set(tubX + p[0], .352, tubZ + p[1]); foam.add(f);
+      var low = !!self._propLow, seg = low ? 28 : 44;
+      var tx = TUB.cx, tz = TUB.cz, oRx = TUB.outerRx, oRz = TUB.outerRz, iRx = TUB.innerRx, iRz = TUB.innerRz;
+      var rimY = 0.568, waterY = TUB.waterY || 0.415;
+      var ceramic = mat(0xf2efe8, { roughness: .22, metalness: .04 });
+      var ceramicInner = mat(0xe8f1f3, { roughness: .18, metalness: .05, side: T.BackSide });
+      var brass = mat(0xc8ae78, { roughness: .32, metalness: .68 });
+      var chrome = mat(0xcdd7de, { roughness: .2, metalness: .88 });
+
+      // --- floor / tiled back wall (compact turntable room) ---------------
+      cyl(g, 1.38, 1.41, .045, 0, -.036, 0, 0x1b2224, { roughness: .7, metalness: .12 }, 40);
+      floorTextured(g, 1.36, 'bath_floor_mosaic.png', 6, 6, 0x42565a, { roughness: .42, metalness: .06 });
+      var floorRim = new T.Mesh(new T.TorusGeometry(1.355, .014, 6, seg + 12), brass); floorRim.rotation.x = Math.PI / 2; floorRim.position.y = .003; g.add(floorRim);
+      var wallMat = texMat('bath_wall_mosaic.png', 4.8, 4.4, 0x536c6c, { roughness: .46, metalness: .05 });
+      box(g, 2.86, 2.18, .08, 0, 1.08, -.835, 0x283a3c, { roughness: .62 });
+      box(g, 2.82, 2.12, .014, 0, 1.07, -.789, wallMat);
+      box(g, 2.86, .11, .08, 0, .065, -.774, 0x2a3c3e, { roughness: .5 });
+      box(g, 2.84, .026, .038, 0, .98, -.765, brass);
+      box(g, 2.86, .042, .085, 0, 2.155, -.772, brass);
+      box(g, .032, 2.14, .04, -1.405, 1.08, -.774, brass);
+      box(g, .032, 2.14, .04, 1.405, 1.08, -.774, brass);
+      // Soft shadows under the fixtures.
+      shadow(g, tx, tz, oRx + .06, oRz + .06, .58);
+      shadow(g, SK.x, SK.z, .32, .26, .42);
+
+      // --- freestanding oval bathtub (hollow, realistic 1.76 × 0.94 m) ------
+      var tubOuter = new T.Mesh(new T.CylinderGeometry(1, .94, 1, seg, 1, true), ceramic);
+      tubOuter.scale.set(oRx, .54, oRz); tubOuter.position.set(tx, .32, tz); g.add(tubOuter);
+      var tubInner = new T.Mesh(new T.CylinderGeometry(1, .94, 1, seg, 1, true), ceramicInner);
+      tubInner.scale.set(iRx + .006, .52, iRz + .006); tubInner.position.set(tx, .31, tz); g.add(tubInner);
+      var tubBottom = new T.Mesh(new T.CylinderGeometry(iRx * .94, iRx * .90, .028, seg), ceramic);
+      tubBottom.scale.z = iRz / iRx; tubBottom.position.set(tx, .052, tz); g.add(tubBottom);
+      // submerged anti-slip bath cushion: the bather rests on its top at y=0.110 (matches anchor floor).
+      var tubCushion = new T.Mesh(new T.CylinderGeometry(iRx * .90, iRx * .86, .040, seg), mat(0xd7e7e6, { roughness: .86 }));
+      tubCushion.scale.z = iRz / iRx; tubCushion.position.set(tx, .090, tz); g.add(tubCushion);
+      // oval rim: uniform tube along an elliptical curve
+      var rimPts = [], rimN = low ? 22 : 32;
+      for (var rp = 0; rp < rimN; rp++) {
+        var ra = rp / rimN * Math.PI * 2;
+        rimPts.push(new T.Vector3(tx + Math.cos(ra) * (oRx - .018), rimY, tz + Math.sin(ra) * (oRz - .015)));
+      }
+      var rimCurve = new T.CatmullRomCurve3(rimPts, true);
+      var tubRim = new T.Mesh(new T.TubeGeometry(rimCurve, low ? 36 : 56, .036, low ? 6 : 8, true), ceramic);
+      g.add(tubRim);
+      // subtle chrome feet under the oval shell
+      [[-0.48, 0], [0.48, 0], [0, -0.27], [0, 0.27]].forEach(function (p) {
+        cyl(g, .048, .055, .055, tx + p[0], .03, tz + p[1], 0x31393e, { roughness: .4, metalness: .45 }, 14);
       });
-      // Bath FX (visible for bath/care): steam, floating bubbles, ripple rings.
+      // padded backrest cushion against the right inner wall
+      var cushion = ball(g, 1, tx + .72, .52, tz, 0xd9cbb8, { roughness: .93 }, .060, .22, .24);
+      cushion.rotation.z = -.28;
+      var cushionStrip = ball(g, 1, tx + .682, .52, tz, 0x5f7f7d, { roughness: .9 }, .040, .12, .20);
+      cushionStrip.rotation.z = -.28;
+      // water surface + semi-transparent depth (cheap, no real-time simulation)
+      var waterMat = new T.MeshPhysicalMaterial({ color: new T.Color(0x238fa8).convertSRGBToLinear(), transparent: true, opacity: .64,
+        roughness: .07, metalness: .12, clearcoat: 1, clearcoatRoughness: .04, depthWrite: false, side: T.DoubleSide });
+      var water = new T.Mesh(new T.CircleGeometry(1, seg), waterMat);
+      water.rotation.x = -Math.PI / 2; water.scale.set(iRx - .018, iRz - .018, 1); water.position.set(tx, waterY, tz); water.renderOrder = 2; g.add(water);
+      // foam pads near the rim edges (never over the face/hands)
+      var foamMat = mat(0xfaf7ef, { roughness: .95 });
+      [[-.62, -.30, .10], [-.50, .32, .085], [-.68, .02, .075], [.52, -.35, .08], [.60, .26, .07], [.18, -.40, .065]].forEach(function (f) {
+        var fp = ball(g, 1, tx + f[0], waterY + .004, tz + f[1], 0, { roughness: .95 }, f[2] * 1.35, .012, f[2]);
+        fp.material = foamMat;
+      });
+      // rim accessories: folded towel, shampoo/soap bottles
+      box(g, .25, .034, .12, tx - .62, rimY + .055, tz + .385, 0xe8e0d2, { roughness: .95 });
+      box(g, .25, .010, .12, tx - .62, rimY + .076, tz + .385, 0xcabfae, { roughness: .95 });
+      cyl(g, .024, .028, .115, tx + .26, rimY + .060, tz - .452, 0x2c5862, { roughness: .4 }, 12);
+      cyl(g, .015, .017, .036, tx + .26, rimY + .132, tz - .452, 0x20262a, { roughness: .5 }, 10);
+      cyl(g, .021, .024, .095, tx + .33, rimY + .050, tz - .440, 0xd9c7a8, { roughness: .45 }, 12);
+      cyl(g, .016, .016, .028, tx + .33, rimY + .108, tz - .440, 0x2a6c70, { roughness: .45 }, 10);
+      // floor-mounted tub filler with curved spout and mixers (front right)
+      var fx0 = tx + 1.02, fz0 = tz + .44;
+      cyl(g, .052, .064, .022, fx0, .026, fz0, chrome, { roughness: .2, metalness: .85 }, 18);
+      cylBetween(g, fx0, .035, fz0, fx0, .80, fz0, .018, chrome, null, 12);
+      cylBetween(g, fx0, .80, fz0, fx0 - .07, .86, fz0 - .06, .017, chrome, null, 12);
+      cylBetween(g, fx0 - .07, .86, fz0 - .06, fx0 - .16, .84, fz0 - .14, .016, chrome, null, 10);
+      cylBetween(g, fx0 - .16, .84, fz0 - .14, fx0 - .17, .77, fz0 - .15, .014, chrome, null, 10);
+      cylBetween(g, fx0 - .045, .62, fz0, fx0 + .045, .62, fz0, .011, chrome, null, 10);
+      [-.058, .058].forEach(function (dx) { cyl(g, .018, .020, .032, fx0 + dx, .62, fz0, 0x8f9aa3, { roughness: .3, metalness: .7 }, 10); });
+
+      // --- washstand, mirror and sconces (left) ----------------------------
+      var sx = SK.x, sz = SK.z;
+      cyl(g, .15, .215, .70, sx, .35, sz, 0xf1efe9, { roughness: .28 }, 22);
+      var basin = new T.Mesh(new T.CylinderGeometry(.275, .205, .145, 24), mat(0xf3f1eb, { roughness: .24 })); basin.scale.z = .80; basin.position.set(sx, .772, sz); g.add(basin);
+      var basinIn = new T.Mesh(new T.CylinderGeometry(.235, .155, .05, 24), mat(0xa8c5c8, { roughness: .18, metalness: .25 })); basinIn.scale.z = .78; basinIn.position.set(sx, .827, sz); g.add(basinIn);
+      var basinWater = new T.Mesh(new T.CylinderGeometry(.195, .165, .012, 22), new T.MeshPhysicalMaterial({ color: 0x6cc0d0, transparent: true, opacity: .42, roughness: .08, depthWrite: false }));
+      basinWater.scale.z = .78; basinWater.position.set(sx, .845, sz); g.add(basinWater);
+      var basinRim = new T.Mesh(new T.TorusGeometry(.268, .022, 8, 32), ceramic); basinRim.rotation.x = Math.PI / 2; basinRim.scale.set(1, .80, 1); basinRim.position.set(sx, .846, sz); g.add(basinRim);
+      // faucet (chrome gooseneck) at the wall side of the basin
+      cylBetween(g, sx, .84, sz - .18, sx, 1.01, sz - .18, .013, chrome, null, 10);
+      cylBetween(g, sx, 1.01, sz - .18, sx, 1.035, sz - .10, .012, chrome, null, 10);
+      cylBetween(g, sx, 1.035, sz - .10, sx, 1.01, sz - .02, .012, chrome, null, 10);
+      cylBetween(g, sx - .05, .86, sz - .18, sx + .05, .86, sz - .18, .010, chrome, null, 8);
+      box(g, .052, .018, .028, sx, .878, sz - .16, chrome, { metalness: .85, roughness: .22 });
+      // soap bottle, tumbler and hand towel on the basin edge
+      cyl(g, .022, .026, .105, sx + .20, .922, sz - .02, 0xb57946, { roughness: .42, metalness: .1 }, 12);
+      cyl(g, .013, .015, .030, sx + .20, .988, sz - .02, 0x242a2e, { roughness: .5 }, 10);
+      cyl(g, .034, .029, .095, sx - .205, .910, sz + .035, 0xd6e0df, { roughness: .35 }, 12);
+      box(g, .11, .028, .065, sx - .215, .872, sz - .055, 0xe7dfd1, { roughness: .95 });
+      // mirror with baked reflection texture + narrow brass frame
+      var mirrorTex = canvasTex(192, 256, function (cx, w, h) {
+        var mg = cx.createLinearGradient(0, 0, w, h);
+        mg.addColorStop(0, '#bfd8de'); mg.addColorStop(.38, '#7ea8b4'); mg.addColorStop(.62, '#4e7787'); mg.addColorStop(1, '#283f4c');
+        cx.fillStyle = mg; cx.fillRect(0, 0, w, h);
+        cx.fillStyle = 'rgba(255,255,255,.22)';
+        cx.beginPath(); cx.moveTo(w * .05, 0); cx.lineTo(w * .42, 0); cx.lineTo(w * .10, h); cx.lineTo(0, h); cx.fill();
+        cx.fillStyle = 'rgba(255,225,190,.24)'; cx.fillRect(w * .58, h * .12, w * .16, h * .55);
+        cx.fillStyle = 'rgba(20,34,42,.22)'; cx.fillRect(0, h * .78, w, h * .22);
+        cx.fillStyle = 'rgba(255,255,255,.12)'; cx.fillRect(w * .12, h * .04, w * .04, h * .92);
+      });
+      box(g, .64, .88, .036, sx, 1.47, -.777, 0x1f2c30, { roughness: .5 });
+      box(g, .625, .865, .030, sx, 1.47, -.772, brass, { metalness: .62, roughness: .34 });
+      var mirrorMat = new T.MeshStandardMaterial({ color: new T.Color(0xffffff).convertSRGBToLinear(), map: mirrorTex,
+        roughness: .10, metalness: .32, emissive: new T.Color(0x2d4653).convertSRGBToLinear(), emissiveIntensity: .32 });
+      box(g, .555, .795, .012, sx, 1.47, -.753, mirrorMat);
+      // two warm sconce tubes on either side of the mirror
+      [-.40, .40].forEach(function (dx) {
+        cyl(g, .018, .018, .20, sx + dx, 1.54, -.755, 0xffe2b5, { emissive: 0xffc57a, emissiveIntensity: .95, roughness: .55 }, 12);
+        box(g, .055, .018, .03, sx + dx, 1.66, -.767, brass);
+        box(g, .055, .018, .03, sx + dx, 1.42, -.767, brass);
+      });
+      // small olive/eucalyptus plant in a ceramic vase (front left corner)
+      var vx = -1.25, vz = .32;
+      cyl(g, .075, .060, .22, vx, .11, vz, 0xd8d2c6, { roughness: .55 }, 18);
+      cyl(g, .013, .018, .32, vx, .36, vz, 0x6d5a48, { roughness: .9 }, 8);
+      for (var li = 0; li < 7; li++) {
+        var la = li * .92, lr = .07 + (li % 3) * .035;
+        var lf = ball(g, 1, vx + Math.cos(la) * lr, .39 + (li % 4) * .055, vz + Math.sin(la) * lr * .7, 0x738c77, { roughness: .86 }, .060, .022, .034);
+        lf.rotation.y = la; lf.rotation.z = .25 * (li % 2 ? 1 : -1);
+      }
+
+      // --- padded bath stool + folded towels on wall rail ------------------
+      var stoolTop = cyl(g, .255, .265, .075, ST.x, .463, ST.z, 0x6a8582, { roughness: .88 }, 24);
+      var stoolSeam = new T.Mesh(new T.TorusGeometry(.255, .008, 6, 24), mat(0x4f6866, { roughness: .85 })); stoolSeam.rotation.x = Math.PI / 2; stoolSeam.position.set(ST.x, .49, ST.z); g.add(stoolSeam);
+      [[-.16, .13], [.16, .13], [0, -.17]].forEach(function (p) {
+        cylBetween(g, ST.x + p[0], .43, ST.z + p[1], ST.x + p[0] * .82, .015, ST.z + p[1] * .82, .019, 0xb08f63, { roughness: .45, metalness: .25 }, 10);
+      });
+      cylBetween(g, .60, 1.86, -.758, 1.34, 1.86, -.758, .012, brass, null, 10);
+      box(g, .17, .42, .028, .82, 1.63, -.735, 0xe9e2d6, { roughness: .95 });
+      box(g, .17, .030, .032, .82, 1.78, -.730, 0xcbbca8, { roughness: .95 });
+      box(g, .155, .35, .028, 1.07, 1.67, -.735, 0x9db6a7, { roughness: .95 });
+      box(g, .155, .030, .032, 1.07, 1.80, -.730, 0x7e9889, { roughness: .95 });
+      // bath mat in front of the tub
+      box(g, .78, .014, .24, .30, .017, .50, 0xd7cfc0, { roughness: .96 });
+      box(g, .69, .003, .18, .30, .026, .50, 0xc4b7a3, { roughness: .96 });
+      // subtle wall picture + hanger hook on far right
+      box(g, .38, .50, .026, 1.10, 1.53, -.771, 0x1d2a2d, { roughness: .5 });
+      box(g, .34, .46, .012, 1.10, 1.53, -.755, mat(0x557b7a, { roughness: .55 }));
+      box(g, .30, .06, .006, 1.10, 1.38, -.747, 0xdfcfb8, { roughness: .7 });
+
+      // --- cheap animated bath FX: steam, ripples, bubbles ----------------
       var fx = new T.Group(); fx.visible = false; g.add(fx);
-      var stex = radialSprite(64, 'rgba(255,255,255,.62)', 'rgba(255,255,255,.22)', 'rgba(255,255,255,0)');
-      var SC = 80, spos = new Float32Array(SC * 3);
-      for (var bi = 0; bi < SC; bi++) { spos[bi * 3] = tubX + (Math.random() - .5) * .50; spos[bi * 3 + 1] = .36 + Math.random() * 1.15; spos[bi * 3 + 2] = tubZ + (Math.random() - .5) * .60 + .04; }
+      var radial = function (size, inner, mid, outer) {
+        var c = document.createElement('canvas'); c.width = c.height = size; var cx = c.getContext('2d');
+        var gr = cx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+        gr.addColorStop(0, inner); gr.addColorStop(.55, mid); gr.addColorStop(1, outer); cx.fillStyle = gr; cx.fillRect(0, 0, size, size);
+        return new T.CanvasTexture(c);
+      };
+      var stex = radial(64, 'rgba(255,255,255,.58)', 'rgba(255,255,255,.20)', 'rgba(255,255,255,0)');
+      var SC = low ? 46 : 72, spos = new Float32Array(SC * 3);
+      for (var bi = 0; bi < SC; bi++) {
+        spos[bi * 3] = tx + (Math.random() - .5) * (oRx * 1.35);
+        spos[bi * 3 + 1] = waterY + Math.random() * 1.10;
+        spos[bi * 3 + 2] = tz + (Math.random() - .5) * (oRz * 1.45);
+      }
       var sgeo = new T.BufferGeometry(); sgeo.setAttribute('position', new T.BufferAttribute(spos, 3));
-      var steam = new T.Points(sgeo, new T.PointsMaterial({ map: stex, color: 0xffffff, size: .58, transparent: true, opacity: .26, depthWrite: false }));
+      var steam = new T.Points(sgeo, new T.PointsMaterial({ map: stex, color: 0xffffff, size: .52, transparent: true, opacity: .24, depthWrite: false }));
       fx.add(steam);
       var ripples = new T.Group(); fx.add(ripples);
-      var ringGeo = new T.TorusGeometry(1, .016, 6, 40);
+      var ringGeo = new T.TorusGeometry(1, .014, 5, low ? 22 : 32);
       for (var ri = 0; ri < 3; ri++) {
-        var rm = new T.MeshBasicMaterial({ color: 0xe4fbff, transparent: true, opacity: .7, depthWrite: false });
-        var ring = new T.Mesh(ringGeo, rm); ring.rotation.x = Math.PI / 2; ring.position.set(tubX, .349, tubZ); ring.userData.phase = ri / 3; ripples.add(ring);
+        var rm = new T.MeshBasicMaterial({ color: 0xe6fbff, transparent: true, opacity: .55, depthWrite: false });
+        var ring = new T.Mesh(ringGeo, rm); ring.rotation.x = Math.PI / 2; ring.position.set(tx, waterY + .010, tz); ring.renderOrder = 4;
+        ring.userData.phase = ri / 3; ring.userData.rx = iRx - .09; ring.userData.rz = iRz - .08; ripples.add(ring);
       }
       var bubbles = new T.Group(); fx.add(bubbles);
-      var bubMat = new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .7, roughness: .05, metalness: .0, clearcoat: 1 });
-      for (var bj = 0; bj < 14; bj++) {
-        var bub = new T.Mesh(new T.SphereGeometry(.014 + Math.random() * .011, 10, 8), bubMat);
-        bub.position.set(tubX + (Math.random() - .5) * .30, .352, tubZ + .05 + (Math.random() - .5) * .26);
-        bub.userData.phase = Math.random(); bubbles.add(bub);
+      var bubMat = new T.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .55, roughness: .08, metalness: 0, depthWrite: false });
+      for (var bj = 0; bj < (low ? 8 : 12); bj++) {
+        var ba = bj * 2.4, br = .42 + (bj % 3) * .11;
+        var bx = tx + Math.cos(ba) * (iRx - .16) * br, bz = tz + Math.sin(ba) * (iRz - .10) * br;
+        var bub = new T.Mesh(new T.SphereGeometry(.011 + (bj % 3) * .003, 6, 5), bubMat);
+        bub.position.set(bx, waterY + .02, bz);
+        bub.userData.phase = (bj * .173) % 1; bub.userData.bx = bx; bub.userData.bz = bz; bubbles.add(bub);
       }
-      // Sink + pedestal basin (front-left) with faucet and soap.
-      var sinkX = -.45, sinkZ = .25;
-      cyl(g, .085, .125, .55, sinkX, .285, sinkZ, 0xf0efe9, { roughness: .28 }, 20);
-      var basin = new T.Mesh(new T.CylinderGeometry(.185, .135, .115, 26), mat(0xf2f1eb, { roughness: .25 })); basin.scale.z = .82; basin.position.set(sinkX, .60, sinkZ); g.add(basin);
-      var basinIn = new T.Mesh(new T.CylinderGeometry(.145, .10, .045, 24), mat(0x9fb9be, { roughness: .2, metalness: .25 })); basinIn.scale.z = .78; basinIn.position.set(sinkX, .635, sinkZ); g.add(basinIn);
-      cylBetween(g, sinkX, .66, sinkZ - .11, sinkX, .76, sinkZ - .11, .013, chrome, null, 10);
-      cylBetween(g, sinkX, .76, sinkZ - .11, sinkX, .74, sinkZ - .045, .012, chrome, null, 10);
-      box(g, .05, .018, .028, sinkX, .70, sinkZ - .10, chrome, { metalness: .85, roughness: .22 });
-      // Soap + folded towel on sink rim
-      cyl(g, .022, .026, .10, sinkX + .10, .705, sinkZ + .04, 0xc9824a, { roughness: .38, metalness: .15 }, 12);
-      cyl(g, .014, .016, .03, sinkX + .10, .77, sinkZ + .04, 0x2a2e32, { roughness: .5 }, 10);
-      box(g, .085, .03, .055, sinkX - .105, .675, sinkZ + .02, 0xe8e2d6, { roughness: .92 });
-      // Round wall mirror (between shower and tub, above centre-left)
-      cyl(g, .14, .14, .018, -.07, 1.40, -.535, 0xcfd8dc, { metalness: .75, roughness: .2 }, 30).rotation.x = Math.PI / 2;
-      cyl(g, .122, .122, .010, -.07, 1.40, -.525, mat(0xbcd6e2, { roughness: .06, metalness: .82 }), null, 30).rotation.x = Math.PI / 2;
-      // Towel rail on wall right with two towels
-      cylBetween(g, .13, 1.34, -.532, .42, 1.34, -.532, .011, chrome, null, 10);
-      box(g, .115, .34, .022, .20, 1.17, -.512, 0xeae4d9, { roughness: .95 });
-      box(g, .115, .025, .026, .20, 1.17, -.506, 0xcdbfa9, { roughness: .95 });
-      box(g, .105, .30, .022, .325, 1.19, -.512, 0x9db5a6, { roughness: .95 });
-      box(g, .105, .025, .026, .325, 1.19, -.506, 0x7f9989, { roughness: .95 });
-      // Small olive tree in pot (front right, tucked beside the tub) and bath mat
-      var potX = .58, potZ = .33;
-      cyl(g, .070, .058, .15, potX, .075, potZ, 0xb9ad9c, { roughness: .82 }, 20);
-      cyl(g, .015, .021, .24, potX, .25, potZ, 0x6b5845, { roughness: .9 }, 10);
-      for (var li = 0; li < 7; li++) {
-        var a = li * .9, rr = .045 + (li % 3) * .020;
-        var lf = ball(g, .042, potX + Math.cos(a) * rr, .39 + (li % 4) * .040, potZ + Math.sin(a) * rr * .7, 0x7d9071, { roughness: .85 }, 1.15, .55, .7);
-        lf.rotation.y = a;
-      }
-      box(g, .40, .014, .17, .38, .016, .18, 0xd7d0c2, { roughness: .96 });
-      // Products on tub edge and floor
-      cyl(g, .022, .025, .105, .53, .455, -.38, 0x263f45, { roughness: .4 }, 12);
-      cyl(g, .018, .020, .085, .56, .445, -.34, 0xd8c8a8, { roughness: .45 }, 12);
-      box(g, .07, .028, .045, .30, .418, -.33, 0xe7dccb, { roughness: .8 });
-      var sconce = cyl(g, .032, .032, .13, .04, 1.78, -.505, 0xffe3b8, { emissive: 0xffc57a, emissiveIntensity: .85, roughness: .7 }, 12);
-      sconce.rotation.z = Math.PI / 2;
-      var bathLight = new T.PointLight(0xffd7ac, .52, 3.2); bathLight.position.set(-.2, 1.55, -.1); g.add(bathLight);
-      var tubLight = new T.PointLight(0x8fd8ff, .26, 1.8); tubLight.position.set(.42, .62, .1); g.add(tubLight);
-      bath.waterMat = waterMat; bath.steam = steam; bath.ripples = ripples; bath.bubbles = bubbles;
-      self._bath = bath; self.bathFx = fx;
-      shadow(g, 0, 0, .42, .32, .52);
+      // lighting: warm mirror glow + cool water bounce
+      var warm = new T.PointLight(0xffd3a2, .48, 3.8); warm.position.set(-.65, 1.62, -.05); g.add(warm);
+      var cool = new T.PointLight(0x8ed8ee, .30, 2.8); cool.position.set(.28, .72, .18); g.add(cool);
+      bath.waterMat = waterMat; bath.water = water; bath.steam = steam; bath.ripples = ripples; bath.bubbles = bubbles;
+      bath.geom = GEO; bath.tubX = tx; bath.tubZ = tz; bath.waterY = waterY; bath.rimY = rimY;
+      self._bath = bath; self.bathFx = fx; self._bathGroup = g;
+      g.userData.surfaces = {
+        tub_rim: { x: tx + .78, y: rimY + .06, z: tz + .26 },
+        sink_rim: { x: sx + .18, y: .86, z: sz }
+      };
     });
+
     this.sceneName = 'studio';
   };
   Avatar3DClient.prototype._buildRazor = function () {
@@ -2642,7 +2771,7 @@
     g.visible = true;
   };
   Avatar3DClient.prototype.setSceneEffect = function (effect) {
-    if (['', 'workout', 'run', 'hair', 'soap', 'rinse', 'bath', 'shave', 'care'].indexOf(effect) < 0) effect = '';
+    if (['', 'workout', 'run', 'hair', 'soap', 'rinse', 'bath', 'shave', 'care', 'brush'].indexOf(effect) < 0) effect = '';
     this.sceneEffect = effect;
     var shower = (effect === 'run' || effect === 'hair' || effect === 'soap' || effect === 'rinse');
     if (shower) {
@@ -2654,10 +2783,10 @@
     var bathOn = (effect === 'bath');
     if (this.bathFx) this.bathFx.visible = bathOn || effect === 'care';
     if (this._bath) {
-      if (this._bath.waterMat) this._bath.waterMat.opacity = bathOn ? .88 : .74;
+      if (this._bath.waterMat) this._bath.waterMat.opacity = bathOn ? .70 : .58;
       if (this._bath.ripples) this._bath.ripples.visible = bathOn;
       if (this._bath.bubbles) this._bath.bubbles.visible = bathOn;
-      if (this._bath.steam) this._bath.steam.material.opacity = bathOn ? .30 : .10;
+      if (this._bath.steam) this._bath.steam.material.opacity = bathOn ? .30 : .08;
     }
     if (bathOn) this.bathT = 0;
     if (this.gymT !== undefined) this.gymT = 0;
@@ -2709,35 +2838,44 @@
     var b = this._bath; if (!b) return;
     this.bathT += dt; var t = this.bathT;
     var active = this.sceneEffect === 'bath';
+    var waterY = (b.geom && b.geom.tub && b.geom.tub.waterY) || 0.415;
+    var tx = b.tubX != null ? b.tubX : 0.10, tz = b.tubZ != null ? b.tubZ : -0.34;
+    if (b.water) {
+      b.water.position.y = waterY + Math.sin(t * 1.15) * .0022 + Math.sin(t * 2.3 + .4) * .0008;
+    }
     if (b.steam) {
       var sa = b.steam.geometry.attributes.position.array;
-      var top = 1.55;
       for (var i = 0; i < sa.length; i += 3) {
-        sa[i + 1] += dt * (active ? .14 : .07);
-        sa[i] += Math.sin((t + i) * .55) * dt * .012;
-        if (sa[i + 1] > top) { sa[i + 1] = .40; }
+        sa[i + 1] += dt * (active ? .13 : .06);
+        sa[i] += Math.sin((t + i) * .55) * dt * .010;
+        if (sa[i + 1] > waterY + 1.12) { sa[i + 1] = waterY + .02; }
       }
       b.steam.geometry.attributes.position.needsUpdate = true;
+      if (active) b.steam.material.opacity = .22 + Math.sin(t * .8) * .035;
     }
     if (b.ripples && b.ripples.visible) {
       for (var j = 0; j < b.ripples.children.length; j++) {
         var ring = b.ripples.children[j];
-        var p = ((t * .38 + ring.userData.phase) % 1);
-        var s = .10 + p * .20;
-        ring.scale.set(s, s * 1.26, 1);
-        ring.material.opacity = Math.max(0, (1 - p) * .62);
+        var p = ((t * .20 + ring.userData.phase) % 1);
+        var s = .12 + p * .78;
+        ring.scale.set(s * (ring.userData.rx || .8), s * (ring.userData.rz || .4), 1);
+        ring.material.opacity = Math.max(0, (1 - p) * .58);
       }
     }
     if (b.bubbles && b.bubbles.visible) {
       for (var k = 0; k < b.bubbles.children.length; k++) {
         var bub = b.bubbles.children[k];
-        var q = ((t * .22 + bub.userData.phase) % 1);
-        bub.position.y = .352 + q * .16;
-        bub.material.opacity = .18 + (1 - q) * .55;
-        bub.position.x += Math.sin((t + k) * 2.1) * dt * .01;
+        var q = ((t * .18 + bub.userData.phase) % 1);
+        bub.position.y = waterY + .008 + q * .15;
+        bub.position.x = bub.userData.bx + Math.sin((t + k) * 1.7) * .008;
+        bub.position.z = bub.userData.bz + Math.cos((t + k) * 1.3) * .006;
+        bub.material.opacity = .16 + (1 - q) * .46;
       }
     }
-    if (b.waterMat) b.waterMat.opacity = (active ? .86 : .74) + Math.sin(t * (active ? 2.4 : 1.1)) * (active ? .04 : .015);
+    if (b.waterMat) {
+      var base = active ? .68 : .56;
+      b.waterMat.opacity = base + Math.sin(t * (active ? 2.1 : .95)) * (active ? .035 : .016);
+    }
   };
   Avatar3DClient.prototype.setScene = function (name) {
     if (!this.sceneGroups || !this.sceneGroups[name]) {
@@ -2747,7 +2885,7 @@
     }
     this.lastSceneError = '';
     var previous = this.sceneName;
-    var need = this.sceneEffect === 'workout' ? 'fitness' : (['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse'].indexOf(this.sceneEffect) >= 0 ? 'bathroom' : '');
+    var need = this.sceneEffect === 'workout' ? 'fitness' : (['bath', 'shave', 'care', 'run', 'hair', 'soap', 'rinse', 'brush'].indexOf(this.sceneEffect) >= 0 ? 'bathroom' : '');
     if (need && need !== name) this.setSceneEffect('');
     this.sceneName = name;
     var groups = this.sceneGroups || {};
@@ -2755,6 +2893,10 @@
     if (this.bathFx && name !== 'bathroom') this.bathFx.visible = false;
     else if (this.bathFx) this.bathFx.visible = (this.sceneEffect === 'bath' || this.sceneEffect === 'care');
     if (this.razorGroup) this.razorGroup.visible = false;
+    if (name !== 'bathroom') {
+      this._viewFocusX = 0; this._viewFocusZ = 0; this._viewCamLift = 0; this._bathAnchorCurrent = null;
+      if (this._hideActorProp) { this._hideActorProp('primary'); this._hideActorProp('companion'); }
+    }
     this._applyFit();
     if (previous !== name && this.root) this._frame();
     this._groundPose();
@@ -3048,6 +3190,8 @@
       this.camera.lookAt(Number(c.tx) || 0, Number(c.ty) || 0.8, Number(c.tz) || -1.1);
       this.camera.updateMatrixWorld(true);
     }
+    if (this._updateActorProp) this._updateActorProp('primary', name, opts.activityId || '',
+      { now: (typeof performance !== 'undefined' ? performance.now() / 1000 : Date.now() / 1000), dt: 0.25 });
     if (this.renderer) this.renderer.render(this.scene, this.camera);
     return { clip: name, scene: scene, pose: homePose(this, name), frac: f,
       metrics: this.getPoseMetrics ? this.getPoseMetrics() : null,

@@ -1,0 +1,1621 @@
+{
+ "version": "v69",
+ "method": "Bindings abgeleitet aus realer GLB-Skelettanalyse und gemessenen WebGL-Körpergrenzen; keine neuen Clips, keine privaten Daten, keine externen Modelle.",
+ "bath_geometry": {
+  "floorY": 0.0155,
+  "tub": {
+   "cx": 0.1,
+   "cz": -0.23,
+   "outerRx": 0.88,
+   "outerRz": 0.57,
+   "innerRx": 0.8,
+   "innerRz": 0.5,
+   "rimY": 0.58,
+   "bottomY": 0.05,
+   "waterY": 0.415,
+   "backrestX": 0.72,
+   "backrestY": 0.51,
+   "backrestZ": -0.23
+  },
+  "shower": {
+   "x": -0.88,
+   "z": 0.46,
+   "radius": 0.58,
+   "floorY": 0.07,
+   "headY": 1.88
+  },
+  "sink": {
+   "x": -1.03,
+   "z": -0.06,
+   "topY": 0.82,
+   "mirrorY": 1.48,
+   "mirrorZ": -0.752
+  },
+  "stool": {
+   "x": -0.22,
+   "z": 0.58,
+   "topY": 0.5
+  }
+ },
+ "bath_fallback": {
+  "slot": "front",
+  "x": 0.12,
+  "z": 0.52,
+  "yaw": 0.0,
+  "focusX": 0.08,
+  "focusZ": 0.24
+ },
+ "bath_anchors": {
+  "bad_bath": {
+   "slot": "tub",
+   "x": 0.43,
+   "z": -0.23,
+   "yaw": 0.0,
+   "focusX": 0.16,
+   "focusZ": -0.23,
+   "waterY": 0.415,
+   "backrest": true
+  },
+  "bad_bathtub_relax": {
+   "slot": "tub",
+   "x": 0.43,
+   "z": -0.23,
+   "yaw": 0.0,
+   "focusX": 0.16,
+   "focusZ": -0.23,
+   "waterY": 0.415,
+   "backrest": true
+  },
+  "bad_bathtub_phone": {
+   "slot": "tub",
+   "x": 0.43,
+   "z": -0.23,
+   "yaw": 0.0,
+   "focusX": 0.16,
+   "focusZ": -0.23,
+   "waterY": 0.415,
+   "backrest": true
+  },
+  "bad_shower": {
+   "slot": "shower",
+   "x": -0.88,
+   "z": 0.46,
+   "yaw": 0.08,
+   "focusX": -0.8,
+   "focusZ": 0.24
+  },
+  "bad_hair": {
+   "slot": "sink",
+   "x": -0.72,
+   "z": 0.22,
+   "yaw": -0.18,
+   "focusX": -0.8,
+   "focusZ": 0.1
+  },
+  "bad_care": {
+   "slot": "sink",
+   "x": -0.72,
+   "z": 0.2,
+   "yaw": -0.12,
+   "focusX": -0.8,
+   "focusZ": 0.08
+  },
+  "bad_shave": {
+   "slot": "sink",
+   "x": -0.72,
+   "z": 0.2,
+   "yaw": -0.12,
+   "focusX": -0.8,
+   "focusZ": 0.08
+  },
+  "bad_shave_talk": {
+   "slot": "sink",
+   "x": -0.72,
+   "z": 0.2,
+   "yaw": -0.12,
+   "focusX": -0.8,
+   "focusZ": 0.08
+  },
+  "bad_stubble_check_01": {
+   "slot": "sink",
+   "x": -0.72,
+   "z": 0.2,
+   "yaw": -0.12,
+   "focusX": -0.8,
+   "focusZ": 0.08
+  },
+  "bad_stubble_check_02": {
+   "slot": "sink",
+   "x": -0.72,
+   "z": 0.2,
+   "yaw": -0.12,
+   "focusX": -0.8,
+   "focusZ": 0.08
+  },
+  "bad_shaving": {
+   "slot": "sink",
+   "x": -0.72,
+   "z": 0.2,
+   "yaw": -0.12,
+   "focusX": -0.8,
+   "focusZ": 0.08
+  },
+  "ls_date_mirror": {
+   "slot": "sink",
+   "x": -0.72,
+   "z": 0.2,
+   "yaw": -0.12,
+   "focusX": -0.8,
+   "focusZ": 0.08
+  },
+  "bad_leg_waxing": {
+   "slot": "stool",
+   "x": -0.22,
+   "z": 0.58,
+   "yaw": 0.15,
+   "focusX": -0.24,
+   "focusZ": 0.36,
+   "seatTopY": 0.5
+  },
+  "bad_choosing_clothes": {
+   "slot": "clothes",
+   "x": 0.3,
+   "z": 0.54,
+   "yaw": 0.1,
+   "focusX": 0.2,
+   "focusZ": 0.3
+  }
+ },
+ "bath_clip_index": {
+  "ls_date_bathtub_talk": "bad_bath",
+  "ls_date_bathtub_listen": "bad_bathtub_relax",
+  "ls_date_bathtub_text": "bad_bathtub_phone",
+  "ds_getready_shower": "bad_shower",
+  "ls_date_brushing_hair": "bad_hair",
+  "ds_getready_01": "bad_care",
+  "ds_getready_02": "bad_shave",
+  "ds_getready_03": "bad_shave_talk",
+  "ds_getready_need_shave_01": "bad_stubble_check_01",
+  "ds_getready_need_shave_02": "bad_stubble_check_02",
+  "ls_date_shaving": "bad_shaving",
+  "ls_date_mirror": "ls_date_mirror",
+  "ls_date_leg_waxing": "bad_leg_waxing",
+  "ls_date_choosing_clothes": "bad_choosing_clothes"
+ },
+ "surfaces": {
+  "bed_side": {
+   "space": "actor",
+   "snapXZ": true,
+   "y": 0.578,
+   "scene": "bedroom",
+   "label": "Bettkante"
+  },
+  "sofa_side": {
+   "space": "actor",
+   "snapXZ": true,
+   "y": 0.445,
+   "scene": "sofa",
+   "label": "Sofakante"
+  },
+  "living_rug": {
+   "space": "actor",
+   "snapXZ": true,
+   "y": 0.012,
+   "scene": "living",
+   "label": "Wohnzimmerboden"
+  },
+  "tub_rim": {
+   "space": "scene",
+   "x": 0.82,
+   "y": 0.588,
+   "z": -0.1,
+   "scene": "bathroom",
+   "label": "Wannenrand"
+  }
+ },
+ "bindings": {
+  "ls_phone_talk1_01": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "ls_phone_talk1_02": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "ls_phone_talk1_03": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "ls_phone_talk1_04": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "ls_phone_talk1_05": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "ls_phone_talk1_06": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "ls_phone_talk1_07": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "ls_phone_talk1_08": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "ls_phone_talk1_09": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "ls_phone_talk1_10": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "ls_phone_talk1_11": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "ls_phone_talk1_12": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "show",
+   "screen": "camera",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Foto zeigen"
+  },
+  "a2_telefonat_01": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "hand",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "a2_telefonat_02": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "hand",
+   "screen": "call",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Telefonat"
+  },
+  "a2_anruf_annehmen_01": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "L",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Anruf"
+  },
+  "a2_handynutzung_02": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "L",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Anruf"
+  },
+  "a2_handynutzung_03": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "L",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Anruf"
+  },
+  "a2_handygespraech_01": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "call",
+   "screen": "call",
+   "hand": "L",
+   "secondary": null,
+   "session_group": "phone_call",
+   "label": "Handy · Anruf"
+  },
+  "a2_telefonat_03": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "chat",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_sit",
+   "label": "Handy · Chat"
+  },
+  "a2_handynutzung_01": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "text",
+   "screen": "reader",
+   "hand": "R",
+   "secondary": "L",
+   "session_group": "phone_sit",
+   "label": "Handy · Lesen & Tippen"
+  },
+  "a2_handy_gespraech_01": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "social",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_sit",
+   "label": "Handy · Social Feed"
+  },
+  "a2_handy_gespraech_02": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "social",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_sit",
+   "label": "Handy · Social Feed"
+  },
+  "a2_handy_gespraech_03": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "social",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_sit",
+   "label": "Handy · Social Feed"
+  },
+  "a2_handygespraech_02": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "chat",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_sit",
+   "label": "Handy · Chat"
+  },
+  "a2_handy_umsehen_01": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "social",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_walk",
+   "label": "Handy · Umsehen"
+  },
+  "a2_handy_umsehen_02": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "social",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_walk",
+   "label": "Handy · Umsehen"
+  },
+  "a2_gehen_mit_handy_01": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "chat",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_walk",
+   "label": "Handy · Gehen & Chat"
+  },
+  "a2_gehen_mit_handy_02": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "chat",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_walk",
+   "label": "Handy · Gehen & Chat"
+  },
+  "ls_phone2_01": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "social",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_lie",
+   "label": "Handy · Social Feed"
+  },
+  "ls_phone2_02": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "social",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_lie",
+   "label": "Handy · Social Feed"
+  },
+  "ls_phone2_03": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "social",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_lie",
+   "label": "Handy · Social Feed"
+  },
+  "ls_phone2_06": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "social",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_lie",
+   "label": "Handy · Social Feed"
+  },
+  "ls_phone2_04": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "video",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_lie",
+   "label": "Handy · Video"
+  },
+  "ls_phone2_08": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "video",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_lie",
+   "label": "Handy · Video"
+  },
+  "ls_phone2_05": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "camera",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_lie",
+   "label": "Handy · Kamera & Fotos"
+  },
+  "ls_phone2_09": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "camera",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_lie",
+   "label": "Handy · Kamera & Fotos"
+  },
+  "ls_phone2_07": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "reader",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_lie",
+   "label": "Handy · Lesen"
+  },
+  "ls_phone2_10": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "reader",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_lie",
+   "label": "Handy · Lesen"
+  },
+  "a2lie_handy_im_bett_01": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "social",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_bed",
+   "label": "Handy · Im Bett",
+   "gaze": {
+    "pitch": 0.3,
+    "yaw": 0.06
+   }
+  },
+  "a2lie_handy_im_bett_02": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "reader",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "phone_bed",
+   "label": "Handy · Im Bett & Ablegen",
+   "gaze": {
+    "pitch": 0.3,
+    "yaw": 0.06
+   },
+   "transfer": {
+    "type": "drop",
+    "at": 0.76,
+    "over": 0.1,
+    "slot": "bed_side"
+   }
+  },
+  "bad_bathtub_phone": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "look",
+   "screen": "camera",
+   "hand": "R",
+   "secondary": null,
+   "session_group": "bath_phone",
+   "label": "Handy · Foto in der Wanne",
+   "transfer": null
+  },
+  "ls_random_01": {
+   "type": "smartphone",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mode": "text",
+   "screen": "social",
+   "hand": "R",
+   "secondary": "L",
+   "session_group": "phone_rand",
+   "label": "Handy · Social Feed"
+  },
+  "bad_hair": {
+   "type": "hairbrush",
+   "hand": "R",
+   "mode": "brush",
+   "screen": "",
+   "session_group": "bath_groom",
+   "label": "Haarbürste",
+   "grip": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "clip_index": {
+  "ls_phone_talk1_01": "ls_phone_talk1_01",
+  "ls_phone_talk1_02": "ls_phone_talk1_02",
+  "ls_phone_talk1_03": "ls_phone_talk1_03",
+  "ls_phone_talk1_04": "ls_phone_talk1_04",
+  "ls_phone_talk1_05": "ls_phone_talk1_05",
+  "ls_phone_talk1_06": "ls_phone_talk1_06",
+  "ls_phone_talk1_07": "ls_phone_talk1_07",
+  "ls_phone_talk1_08": "ls_phone_talk1_08",
+  "ls_phone_talk1_09": "ls_phone_talk1_09",
+  "ls_phone_talk1_10": "ls_phone_talk1_10",
+  "ls_phone_talk1_11": "ls_phone_talk1_11",
+  "ls_phone_talk1_12": "ls_phone_talk1_12",
+  "a2_telefonat_01": "a2_telefonat_01",
+  "a2_telefonat_02": "a2_telefonat_02",
+  "a2_anruf_annehmen_01": "a2_anruf_annehmen_01",
+  "a2_handynutzung_02": "a2_handynutzung_02",
+  "a2_handynutzung_03": "a2_handynutzung_03",
+  "a2_handygespraech_01": "a2_handygespraech_01",
+  "a2_telefonat_03": "a2_telefonat_03",
+  "a2_handynutzung_01": "a2_handynutzung_01",
+  "a2_handy_gespraech_01": "a2_handy_gespraech_01",
+  "a2_handy_gespraech_02": "a2_handy_gespraech_02",
+  "a2_handy_gespraech_03": "a2_handy_gespraech_03",
+  "a2_handygespraech_02": "a2_handygespraech_02",
+  "a2_handy_umsehen_01": "a2_handy_umsehen_01",
+  "a2_handy_umsehen_02": "a2_handy_umsehen_02",
+  "a2_gehen_mit_handy_01": "a2_gehen_mit_handy_01",
+  "a2_gehen_mit_handy_02": "a2_gehen_mit_handy_02",
+  "ls_phone2_01": "ls_phone2_01",
+  "ls_phone2_02": "ls_phone2_02",
+  "ls_phone2_03": "ls_phone2_03",
+  "ls_phone2_06": "ls_phone2_06",
+  "ls_phone2_04": "ls_phone2_04",
+  "ls_phone2_08": "ls_phone2_08",
+  "ls_phone2_05": "ls_phone2_05",
+  "ls_phone2_09": "ls_phone2_09",
+  "ls_phone2_07": "ls_phone2_07",
+  "ls_phone2_10": "ls_phone2_10",
+  "a2lie_handy_im_bett_01": "a2lie_handy_im_bett_01",
+  "a2lie_handy_im_bett_02": "a2lie_handy_im_bett_02",
+  "ls_date_bathtub_text": "bad_bathtub_phone",
+  "ls_random_01": "ls_random_01",
+  "ls_date_brushing_hair": "bad_hair"
+ },
+ "sessions": {
+  "sofa_quiet": [
+   "a2_ausdrucksgespraech_03",
+   "a2sit_sitznickerchen_01",
+   "a2sit_sofaruhe_01",
+   "a2sit_sofaruhe_02",
+   "a2sit_sofaunterhaltung_01",
+   "a2sit_sofaunterhaltung_02",
+   "a2sit_traurige_unterstuetzung_01",
+   "a2sit_traurige_unterstuetzung_02",
+   "arms_behind_head",
+   "crossleg",
+   "ls_confessing_13",
+   "ls_confessing_15",
+   "ls_confessing_16",
+   "ls_confessing_17",
+   "ls_rejection_01",
+   "ls_rejection_02",
+   "ls_rejection_03",
+   "ls_rejection_04",
+   "ls_rejection_05",
+   "ls_rejection_06",
+   "ls_rejection_07",
+   "ls_rejection_08",
+   "ls_rejection_09",
+   "ls_rejection_10",
+   "ls_rejection_11",
+   "ls_rejection_12",
+   "ls_rejection_13",
+   "ls_rejection_14",
+   "ls_unwanted_hug_01",
+   "ls_unwanted_hug_02",
+   "ls_unwanted_hug_03",
+   "ls_unwanted_hug_04",
+   "ls_unwanted_hug_05",
+   "ls_unwanted_hug_06",
+   "rascgal_sit_01",
+   "rascgal_sit_02",
+   "rascgal_sit_03",
+   "rascgal_sit_04",
+   "rascgal_sit_05",
+   "rascgal_sit_06",
+   "rascgal_sit_07",
+   "rascgal_sit_08",
+   "rascgal_sit_09",
+   "rascgal_sit_10",
+   "rascgal_sit_11",
+   "rascgal_sit_12",
+   "rascgal_sit_13",
+   "rascgal_sit_14",
+   "rascgal_sit_15",
+   "rascgal_sit_16",
+   "rascgal_sit_17",
+   "rascgal_sit_18",
+   "seated",
+   "stormi_idle_01",
+   "stormi_idle_02",
+   "stormi_idle_03",
+   "stormi_idle_04",
+   "stormi_idle_05",
+   "stormi_idle_06",
+   "stormi_sit_01",
+   "stormi_sit_02",
+   "stormi_sit_03",
+   "stormi_sit_04",
+   "stormi_sit_05",
+   "stormi_sit_06"
+  ],
+  "fitness_mat": [
+   "a2_actionsprung_01",
+   "a2_actionsprung_02",
+   "a2_laufstil_01",
+   "a2_laufstil_02",
+   "a2_laufstil_03",
+   "a2_sportstunde_01",
+   "a2_sportstunde_02",
+   "balance_flow",
+   "calisthenics_flow",
+   "stretch_flow",
+   "yoga_flow"
+  ],
+  "dance": [
+   "a2_rapbewegung_01",
+   "a2_rapbewegung_02",
+   "a2_rapbewegung_03",
+   "a2_rapbewegung_04",
+   "a2_tanzimprovisation_01",
+   "a2_tanzimprovisation_02",
+   "dance_groove",
+   "dance_step_touch",
+   "flether_soft_tease_01",
+   "flether_soft_tease_02",
+   "koya_dance_02",
+   "koya_dance_03",
+   "koya_dance_04",
+   "koya_dance_05",
+   "koya_dance_06",
+   "ks_dance_02",
+   "ks_dance_03",
+   "ks_dance_04",
+   "ks_dance_05",
+   "ks_dance_06",
+   "ks_dance_07"
+  ],
+  "bath_shower": [
+   "bad_shower"
+  ],
+  "bath_groom": [
+   "bad_care",
+   "bad_hair",
+   "bad_stubble_check_01",
+   "bad_stubble_check_02",
+   "ls_date_mirror"
+  ],
+  "bath_bathe": [
+   "bad_bath",
+   "bad_bathtub_relax"
+  ],
+  "fitness_equipment": [
+   "fitness_curl_sitting",
+   "fitness_curl_talking",
+   "fitness_deadlift",
+   "fitness_dumbbell",
+   "fitness_squats"
+  ],
+  "bath_clothes": [
+   "bad_choosing_clothes"
+  ],
+  "phone_call": [
+   "a2_anruf_annehmen_01",
+   "a2_handygespraech_01",
+   "a2_handynutzung_02",
+   "a2_handynutzung_03",
+   "a2_telefonat_01",
+   "a2_telefonat_02",
+   "ls_phone_talk1_01",
+   "ls_phone_talk1_02",
+   "ls_phone_talk1_03",
+   "ls_phone_talk1_04",
+   "ls_phone_talk1_05",
+   "ls_phone_talk1_06",
+   "ls_phone_talk1_07",
+   "ls_phone_talk1_08",
+   "ls_phone_talk1_09",
+   "ls_phone_talk1_10",
+   "ls_phone_talk1_11",
+   "ls_phone_talk1_12"
+  ],
+  "walk": [
+   "a2_bewegung_01",
+   "a2_bewegung_02",
+   "a2_bewegung_03",
+   "a2_bewegung_04",
+   "a2_gehdrehung_01",
+   "a2_gehdrehung_02",
+   "a2_gehdrehung_03",
+   "a2_gehgespraech_01",
+   "a2_gehgespraech_02",
+   "a2_gehgespraech_03",
+   "a2_gehstil_01",
+   "a2_gehstil_02",
+   "a2_gehstil_03",
+   "a2_gehvariante_01",
+   "a2_gehvariante_02",
+   "a2_gehvariante_03",
+   "a2_gemeinsam_gehen_01",
+   "a2_gemeinsam_gehen_02",
+   "a2_gemeinsam_gehen_03",
+   "a2_laufstrecke_01",
+   "a2_laufstrecke_02",
+   "a2_spaziergang_01",
+   "a2_spaziergang_02",
+   "a2_spaziergang_03",
+   "ls_walk_suspicious_01",
+   "utopya_walktalk_01",
+   "utopya_walktalk_02",
+   "utopya_walktalk_03",
+   "utopya_walktalk_04",
+   "utopya_walktalk_07",
+   "utopya_walktalk_08",
+   "utopya_walktalk_09",
+   "utopya_walktalk_10"
+  ],
+  "bath_shave": [
+   "bad_shave",
+   "bad_shave_talk",
+   "bad_shaving"
+  ],
+  "phone_lie": [
+   "ls_phone2_01",
+   "ls_phone2_02",
+   "ls_phone2_03",
+   "ls_phone2_04",
+   "ls_phone2_05",
+   "ls_phone2_06",
+   "ls_phone2_07",
+   "ls_phone2_08",
+   "ls_phone2_09",
+   "ls_phone2_10"
+  ],
+  "bath_phone": [
+   "bad_bathtub_phone"
+  ],
+  "bath_stool": [
+   "bad_leg_waxing"
+  ],
+  "phone_rand": [
+   "ls_random_01"
+  ],
+  "phone_sit": [
+   "a2_handy_gespraech_01",
+   "a2_handy_gespraech_02",
+   "a2_handy_gespraech_03",
+   "a2_handygespraech_02",
+   "a2_handynutzung_01",
+   "a2_telefonat_03"
+  ],
+  "phone_walk": [
+   "a2_gehen_mit_handy_01",
+   "a2_gehen_mit_handy_02",
+   "a2_handy_umsehen_01",
+   "a2_handy_umsehen_02"
+  ],
+  "phone_bed": [
+   "a2lie_handy_im_bett_01",
+   "a2lie_handy_im_bett_02"
+  ]
+ },
+ "activity_sessions": {
+  "a2_ausdrucksgespraech_03": "sofa_quiet",
+  "a2sit_sitznickerchen_01": "sofa_quiet",
+  "a2sit_sofaruhe_01": "sofa_quiet",
+  "a2sit_sofaruhe_02": "sofa_quiet",
+  "a2sit_sofaunterhaltung_01": "sofa_quiet",
+  "a2sit_sofaunterhaltung_02": "sofa_quiet",
+  "a2sit_traurige_unterstuetzung_01": "sofa_quiet",
+  "a2sit_traurige_unterstuetzung_02": "sofa_quiet",
+  "arms_behind_head": "sofa_quiet",
+  "crossleg": "sofa_quiet",
+  "ls_confessing_13": "sofa_quiet",
+  "ls_confessing_15": "sofa_quiet",
+  "ls_confessing_16": "sofa_quiet",
+  "ls_confessing_17": "sofa_quiet",
+  "ls_rejection_01": "sofa_quiet",
+  "ls_rejection_02": "sofa_quiet",
+  "ls_rejection_03": "sofa_quiet",
+  "ls_rejection_04": "sofa_quiet",
+  "ls_rejection_05": "sofa_quiet",
+  "ls_rejection_06": "sofa_quiet",
+  "ls_rejection_07": "sofa_quiet",
+  "ls_rejection_08": "sofa_quiet",
+  "ls_rejection_09": "sofa_quiet",
+  "ls_rejection_10": "sofa_quiet",
+  "ls_rejection_11": "sofa_quiet",
+  "ls_rejection_12": "sofa_quiet",
+  "ls_rejection_13": "sofa_quiet",
+  "ls_rejection_14": "sofa_quiet",
+  "ls_unwanted_hug_01": "sofa_quiet",
+  "ls_unwanted_hug_02": "sofa_quiet",
+  "ls_unwanted_hug_03": "sofa_quiet",
+  "ls_unwanted_hug_04": "sofa_quiet",
+  "ls_unwanted_hug_05": "sofa_quiet",
+  "ls_unwanted_hug_06": "sofa_quiet",
+  "rascgal_sit_01": "sofa_quiet",
+  "rascgal_sit_02": "sofa_quiet",
+  "rascgal_sit_03": "sofa_quiet",
+  "rascgal_sit_04": "sofa_quiet",
+  "rascgal_sit_05": "sofa_quiet",
+  "rascgal_sit_06": "sofa_quiet",
+  "rascgal_sit_07": "sofa_quiet",
+  "rascgal_sit_08": "sofa_quiet",
+  "rascgal_sit_09": "sofa_quiet",
+  "rascgal_sit_10": "sofa_quiet",
+  "rascgal_sit_11": "sofa_quiet",
+  "rascgal_sit_12": "sofa_quiet",
+  "rascgal_sit_13": "sofa_quiet",
+  "rascgal_sit_14": "sofa_quiet",
+  "rascgal_sit_15": "sofa_quiet",
+  "rascgal_sit_16": "sofa_quiet",
+  "rascgal_sit_17": "sofa_quiet",
+  "rascgal_sit_18": "sofa_quiet",
+  "seated": "sofa_quiet",
+  "stormi_idle_01": "sofa_quiet",
+  "stormi_idle_02": "sofa_quiet",
+  "stormi_idle_03": "sofa_quiet",
+  "stormi_idle_04": "sofa_quiet",
+  "stormi_idle_05": "sofa_quiet",
+  "stormi_idle_06": "sofa_quiet",
+  "stormi_sit_01": "sofa_quiet",
+  "stormi_sit_02": "sofa_quiet",
+  "stormi_sit_03": "sofa_quiet",
+  "stormi_sit_04": "sofa_quiet",
+  "stormi_sit_05": "sofa_quiet",
+  "stormi_sit_06": "sofa_quiet",
+  "a2_actionsprung_01": "fitness_mat",
+  "a2_actionsprung_02": "fitness_mat",
+  "a2_laufstil_01": "fitness_mat",
+  "a2_laufstil_02": "fitness_mat",
+  "a2_laufstil_03": "fitness_mat",
+  "a2_sportstunde_01": "fitness_mat",
+  "a2_sportstunde_02": "fitness_mat",
+  "balance_flow": "fitness_mat",
+  "calisthenics_flow": "fitness_mat",
+  "stretch_flow": "fitness_mat",
+  "yoga_flow": "fitness_mat",
+  "a2_rapbewegung_01": "dance",
+  "a2_rapbewegung_02": "dance",
+  "a2_rapbewegung_03": "dance",
+  "a2_rapbewegung_04": "dance",
+  "a2_tanzimprovisation_01": "dance",
+  "a2_tanzimprovisation_02": "dance",
+  "dance_groove": "dance",
+  "dance_step_touch": "dance",
+  "flether_soft_tease_01": "dance",
+  "flether_soft_tease_02": "dance",
+  "koya_dance_02": "dance",
+  "koya_dance_03": "dance",
+  "koya_dance_04": "dance",
+  "koya_dance_05": "dance",
+  "koya_dance_06": "dance",
+  "ks_dance_02": "dance",
+  "ks_dance_03": "dance",
+  "ks_dance_04": "dance",
+  "ks_dance_05": "dance",
+  "ks_dance_06": "dance",
+  "ks_dance_07": "dance",
+  "bad_shower": "bath_shower",
+  "bad_care": "bath_groom",
+  "bad_hair": "bath_groom",
+  "bad_stubble_check_01": "bath_groom",
+  "bad_stubble_check_02": "bath_groom",
+  "ls_date_mirror": "bath_groom",
+  "bad_bath": "bath_bathe",
+  "bad_bathtub_relax": "bath_bathe",
+  "fitness_curl_sitting": "fitness_equipment",
+  "fitness_curl_talking": "fitness_equipment",
+  "fitness_deadlift": "fitness_equipment",
+  "fitness_dumbbell": "fitness_equipment",
+  "fitness_squats": "fitness_equipment",
+  "bad_choosing_clothes": "bath_clothes",
+  "a2_anruf_annehmen_01": "phone_call",
+  "a2_handygespraech_01": "phone_call",
+  "a2_handynutzung_02": "phone_call",
+  "a2_handynutzung_03": "phone_call",
+  "a2_telefonat_01": "phone_call",
+  "a2_telefonat_02": "phone_call",
+  "ls_phone_talk1_01": "phone_call",
+  "ls_phone_talk1_02": "phone_call",
+  "ls_phone_talk1_03": "phone_call",
+  "ls_phone_talk1_04": "phone_call",
+  "ls_phone_talk1_05": "phone_call",
+  "ls_phone_talk1_06": "phone_call",
+  "ls_phone_talk1_07": "phone_call",
+  "ls_phone_talk1_08": "phone_call",
+  "ls_phone_talk1_09": "phone_call",
+  "ls_phone_talk1_10": "phone_call",
+  "ls_phone_talk1_11": "phone_call",
+  "ls_phone_talk1_12": "phone_call",
+  "a2_bewegung_01": "walk",
+  "a2_bewegung_02": "walk",
+  "a2_bewegung_03": "walk",
+  "a2_bewegung_04": "walk",
+  "a2_gehdrehung_01": "walk",
+  "a2_gehdrehung_02": "walk",
+  "a2_gehdrehung_03": "walk",
+  "a2_gehgespraech_01": "walk",
+  "a2_gehgespraech_02": "walk",
+  "a2_gehgespraech_03": "walk",
+  "a2_gehstil_01": "walk",
+  "a2_gehstil_02": "walk",
+  "a2_gehstil_03": "walk",
+  "a2_gehvariante_01": "walk",
+  "a2_gehvariante_02": "walk",
+  "a2_gehvariante_03": "walk",
+  "a2_gemeinsam_gehen_01": "walk",
+  "a2_gemeinsam_gehen_02": "walk",
+  "a2_gemeinsam_gehen_03": "walk",
+  "a2_laufstrecke_01": "walk",
+  "a2_laufstrecke_02": "walk",
+  "a2_spaziergang_01": "walk",
+  "a2_spaziergang_02": "walk",
+  "a2_spaziergang_03": "walk",
+  "ls_walk_suspicious_01": "walk",
+  "utopya_walktalk_01": "walk",
+  "utopya_walktalk_02": "walk",
+  "utopya_walktalk_03": "walk",
+  "utopya_walktalk_04": "walk",
+  "utopya_walktalk_07": "walk",
+  "utopya_walktalk_08": "walk",
+  "utopya_walktalk_09": "walk",
+  "utopya_walktalk_10": "walk",
+  "bad_shave": "bath_shave",
+  "bad_shave_talk": "bath_shave",
+  "bad_shaving": "bath_shave",
+  "ls_phone2_01": "phone_lie",
+  "ls_phone2_02": "phone_lie",
+  "ls_phone2_03": "phone_lie",
+  "ls_phone2_04": "phone_lie",
+  "ls_phone2_05": "phone_lie",
+  "ls_phone2_06": "phone_lie",
+  "ls_phone2_07": "phone_lie",
+  "ls_phone2_08": "phone_lie",
+  "ls_phone2_09": "phone_lie",
+  "ls_phone2_10": "phone_lie",
+  "bad_bathtub_phone": "bath_phone",
+  "bad_leg_waxing": "bath_stool",
+  "ls_random_01": "phone_rand",
+  "a2_handy_gespraech_01": "phone_sit",
+  "a2_handy_gespraech_02": "phone_sit",
+  "a2_handy_gespraech_03": "phone_sit",
+  "a2_handygespraech_02": "phone_sit",
+  "a2_handynutzung_01": "phone_sit",
+  "a2_telefonat_03": "phone_sit",
+  "a2_gehen_mit_handy_01": "phone_walk",
+  "a2_gehen_mit_handy_02": "phone_walk",
+  "a2_handy_umsehen_01": "phone_walk",
+  "a2_handy_umsehen_02": "phone_walk",
+  "a2lie_handy_im_bett_01": "phone_bed",
+  "a2lie_handy_im_bett_02": "phone_bed"
+ },
+ "session_labels": {
+  "phone_call": "Telefonate & Anrufe",
+  "phone_sit": "Handy in der Hand",
+  "phone_walk": "Handy unterwegs",
+  "phone_lie": "Handy liegen",
+  "phone_bed": "Handy im Bett",
+  "phone_rand": "Spontane Handyszene",
+  "bath_phone": "Handy in der Wanne",
+  "bath_bathe": "Baden & Entspannen",
+  "bath_shower": "Duschen",
+  "bath_groom": "Körperpflege am Waschtisch",
+  "bath_shave": "Rasur",
+  "bath_clothes": "Kleiderwahl",
+  "bath_stool": "Beinpflege",
+  "fitness_mat": "Yoga & Gymnastik",
+  "fitness_equipment": "Gerätetraining",
+  "sofa_quiet": "Ruhe auf dem Sofa",
+  "conversation": "Gespräche",
+  "dance": "Tanzen",
+  "walk": "Unterwegs"
+ }
+}

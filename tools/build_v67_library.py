@@ -1,4 +1,7 @@
-"""Build the v68 animation library metadata, curated pair catalogue and private library.
+"""Build the v69 animation library metadata, curated pair catalogue and private library.
+
+v69 adds prop/environment bindings (smartphone, hairbrush, bath anchors) on top of
+the complete restored v68 library; no clip is deleted, hidden or added to private.
 
 Inputs are the existing local manifests (activities_archive_v62.json, current
 activities.json, library_manifest.json, library_clips.json and the local full
@@ -33,8 +36,8 @@ PRIVATE_WEB = WEB / "private_clips.json"
 PRIVATE_FULL = ROOT / "Avatare/Animations/private_clips.json"
 PAIR_OUT = WEB / "pair_animations.json"
 CURATED_OUT = WEB / "curated_manifest.json"
-REPORT_OUT = ROOT / "docs/v68_library_report.json"
-VERSION = "v68"
+REPORT_OUT = ROOT / "docs/v69_library_report.json"
+VERSION = "v69"
 
 # Genuine paired halves activated for v67 (all exist in the audited archive/library
 # GLB). Only pairs with evidenced complementary clips are offered as shared.
@@ -936,6 +939,10 @@ def build() -> dict:
         "effects": current["effects"],
         "activities": ordered_entries,
     }
+    # v69: reusable prop / bath-anchor bindings and activity tags (metadata only;
+    # all 603 clips, their sections, commands and private access remain intact).
+    from build_v69_props import write_props
+    prop_report = write_props(catalog)
     ACTIVE.write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     pair_doc = {
@@ -1051,6 +1058,7 @@ def build() -> dict:
         "category_counts": dict(Counter(e["category"] for e in ordered_entries)),
         "section_counts": dict(Counter(e.get("section") for e in ordered_entries)),
         "motion_valid_total": len(motion),
+        "prop_bindings": {k: prop_report.get(k) for k in ("smartphone_mapped", "hairbrush_mapped", "bath_anchors", "session_counts", "transfer_bindings")},
         "sources": "activities_archive_v62.json, activities_v66_baseline.json, library_manifest.json, "
                    "Avatare/Animations/library_clips.json, Avatare/Animations/private_clips.json, "
                    "lokale GLB-Bewegungsanalyse (inkl. animations_scenes.glb)",

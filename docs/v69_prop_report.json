@@ -1,0 +1,98 @@
+{
+ "version": "v69",
+ "public_total": 481,
+ "smartphone_mapped": 42,
+ "hairbrush_mapped": 1,
+ "smartphone_by_mode": {
+  "call": 15,
+  "show": 1,
+  "hand": 2,
+  "look": 22,
+  "text": 2
+ },
+ "smartphone_by_screen": {
+  "call": 17,
+  "camera": 4,
+  "chat": 4,
+  "reader": 4,
+  "social": 11,
+  "video": 2
+ },
+ "smartphone_by_hand": {
+  "R": 38,
+  "L": 4
+ },
+ "bath_anchors": 14,
+ "bath_by_slot": {
+  "tub": 3,
+  "shower": 1,
+  "sink": 8,
+  "stool": 1,
+  "clothes": 1
+ },
+ "transfer_bindings": [
+  {
+   "activity": "a2lie_handy_im_bett_02",
+   "transfer": {
+    "type": "drop",
+    "at": 0.76,
+    "over": 0.1,
+    "slot": "bed_side"
+   },
+   "label": "Handy · Im Bett & Ablegen"
+  }
+ ],
+ "session_counts": {
+  "sofa_quiet": 65,
+  "fitness_mat": 11,
+  "dance": 21,
+  "bath_shower": 1,
+  "bath_groom": 5,
+  "bath_bathe": 2,
+  "fitness_equipment": 5,
+  "bath_clothes": 1,
+  "phone_call": 18,
+  "walk": 33,
+  "bath_shave": 3,
+  "phone_lie": 10,
+  "bath_phone": 1,
+  "bath_stool": 1,
+  "phone_rand": 1,
+  "phone_sit": 6,
+  "phone_walk": 4,
+  "phone_bed": 2
+ },
+ "unassigned_preserved": [
+  "ls_random_01",
+  "ls_random_02",
+  "ls_random_03",
+  "ls_random_04",
+  "ls_random_05",
+  "ls_random_06",
+  "a2_ouija_01",
+  "a2_ouija_02",
+  "a2_ouija_03",
+  "a2_ouija_04",
+  "a2_ouija_05",
+  "a2_ouija_06",
+  "a2_ouija_07",
+  "a2_ouija_08",
+  "a2_ouija_09",
+  "a2_ouija_10",
+  "a2_ouija_11",
+  "a2_ouija_12",
+  "a2_ouija_13",
+  "a2_ouija_14"
+ ],
+ "unassigned_with_phone_tag": [
+  "ls_random_01"
+ ],
+ "private_touched": 0,
+ "unsupported_categories_audit": {
+  "eating_drinking": "Keine belegten Clip-Labels/Halteposen im lokalen Bestand; kein künstliches Requisit zugeordnet.",
+  "tv_remote": "Kein TV-/Fernbedienungsclip im Bestand; Abendentspannung nutzt Sofa-/Handy-/Badszenen.",
+  "desk_work": "Kein Schreibtisch-/Laptop-Clip im Bestand; Handy-Screen deckt Tippen/Lesen digital ab.",
+  "music_listening": "Keine Kopfhörer-Clips; Musikmodus bleibt Tanzszene.",
+  "physical_book_reading": "Kein Buch-Clip; Lesen wird über den Handy-Screen (reader) dargestellt."
+ }
+}

@@ -37,7 +37,9 @@ LIBRARY_METADATA = ("section", "original_name", "original_name_source", "source"
                     "resource_id", "participants", "group", "furniture", "outfits", "motion",
                     "family", "paired", "shared_capable", "access", "category_tags",
                     "required_outfit", "nude_required", "unassigned_reason",
-                    "incompatible", "incompatible_reason")
+                    "incompatible", "incompatible_reason",
+                    # v69: prop / environment bindings and searchable activity tags.
+                    "prop_binding", "environment_binding", "activity_tags")
 # Fallback metadata; the live catalog (activities.json) is authoritative so a
 # newly imported scene/effect is accepted without touching server code.
 DEFAULT_SCENES = (
@@ -49,7 +51,8 @@ DEFAULT_SCENES = (
     {"id": "bathroom", "name": "Badezimmer", "sub": "Mosaik, Dusche & Badewanne"},
 )
 DEFAULT_EFFECTS = {"workout": "fitness", "run": "bathroom", "hair": "bathroom", "soap": "bathroom",
-                   "rinse": "bathroom", "bath": "bathroom", "shave": "bathroom", "care": "bathroom"}
+                   "rinse": "bathroom", "bath": "bathroom", "shave": "bathroom", "care": "bathroom",
+                   "brush": "bathroom"}
 ALLOWED_SCENES = frozenset(item["id"] for item in DEFAULT_SCENES)
 ALLOWED_EFFECTS = frozenset(DEFAULT_EFFECTS)
 MOVEMENTS = {
@@ -347,14 +350,17 @@ def _catalog() -> dict:
             if key in ("participants", "paired", "shared_capable"):
                 if not isinstance(value, (int, bool)):
                     raise ValueError(f"Ungültiger Metadatenwert {key} für {cid}")
-            elif key in ("furniture", "outfits", "category_tags"):
+            elif key in ("furniture", "outfits", "category_tags", "activity_tags"):
                 if not isinstance(value, list):
                     raise ValueError(f"Ungültige Liste {key} für {cid}")
                 value = [str(x) for x in value]
-            elif key == "motion":
+            elif key in ("motion", "prop_binding", "environment_binding"):
                 if not isinstance(value, dict):
-                    raise ValueError(f"Ungültige Bewegungsdaten für {cid}")
+                    raise ValueError(f"Ungültige Metadaten {key} für {cid}")
                 value = dict(value)
+                for mk, mv in value.items():
+                    if isinstance(mv, (dict, list)) or not isinstance(mv, (str, int, float, bool)) and mv is not None:
+                        raise ValueError(f"Ungültiger Metadatenwert {key}.{mk} für {cid}")
             elif key == "section":
                 if not isinstance(value, str) or not value:
                     raise ValueError(f"Ungültiger Bibliotheksbereich für {cid}")

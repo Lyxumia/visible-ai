@@ -1,0 +1,333 @@
+{
+ "version": "v69",
+ "method": "Echte WebGL-Renderings auf lokalem isoliertem Testserver (VISIBLE_DATA=$TMPDIR/v69_data): Edge/Chromium headless 1440/1280×800 für alle Clips und 8 Avatare, WebKit 390×844 iPhone-13-Emulation für Mobile; keine physische Geräteabnahme.",
+ "interactive_ui_scan": {
+  "unique_clips_verified": 55,
+  "total_constraints": 55,
+  "failed": [],
+  "page_errors": [],
+  "console_errors": [],
+  "smartphone_clips_verified_visible": 42,
+  "bath_clips_verified": 14,
+  "note": "Jeder der 42 Smartphone-Clips (inkl. Bad-Telefonat) und 14 Bad-Clips wurde per echtem UI-Klick gestartet, Szenen-/Outfit-/Prop-Zustand geprüft und als Einzelbild gesichtet (55 eindeutige Clips; Bad-Telefonat in beiden Gruppen)."
+ },
+ "avatar_matrix": {
+  "avatars": [
+   "mateo_busch",
+   "mark_phillips",
+   "jannik_schumann",
+   "colten_derozen",
+   "anton_drieger",
+   "ian_francis",
+   "johnny_schwarz",
+   "matthias_schweighoefer"
+  ],
+  "per_avatar": {
+   "mateo_busch": {
+    "phone_bad": [],
+    "call_bad": [],
+    "look_bad": [],
+    "wall_bad": [],
+    "floor_bad": [],
+    "min_hand_dist": 0.031,
+    "max_hand_dist": 0.116,
+    "seconds": 6.1
+   },
+   "mark_phillips": {
+    "phone_bad": [],
+    "call_bad": [],
+    "look_bad": [],
+    "wall_bad": [],
+    "floor_bad": [],
+    "min_hand_dist": 0.031,
+    "max_hand_dist": 0.116,
+    "seconds": 2.1
+   },
+   "jannik_schumann": {
+    "phone_bad": [],
+    "call_bad": [],
+    "look_bad": [],
+    "wall_bad": [],
+    "floor_bad": [],
+    "min_hand_dist": 0.031,
+    "max_hand_dist": 0.119,
+    "seconds": 2.8
+   },
+   "colten_derozen": {
+    "phone_bad": [],
+    "call_bad": [],
+    "look_bad": [],
+    "wall_bad": [],
+    "floor_bad": [],
+    "min_hand_dist": 0.031,
+    "max_hand_dist": 0.116,
+    "seconds": 3.1
+   },
+   "anton_drieger": {
+    "phone_bad": [],
+    "call_bad": [],
+    "look_bad": [],
+    "wall_bad": [],
+    "floor_bad": [],
+    "min_hand_dist": 0.031,
+    "max_hand_dist": 0.116,
+    "seconds": 3.3
+   },
+   "ian_francis": {
+    "phone_bad": [],
+    "call_bad": [],
+    "look_bad": [],
+    "wall_bad": [],
+    "floor_bad": [],
+    "min_hand_dist": 0.031,
+    "max_hand_dist": 0.116,
+    "seconds": 4.5
+   },
+   "johnny_schwarz": {
+    "phone_bad": [],
+    "call_bad": [],
+    "look_bad": [],
+    "wall_bad": [],
+    "floor_bad": [],
+    "min_hand_dist": 0.031,
+    "max_hand_dist": 0.116,
+    "seconds": 8.2
+   },
+   "matthias_schweighoefer": {
+    "phone_bad": [],
+    "call_bad": [],
+    "look_bad": [],
+    "wall_bad": [],
+    "floor_bad": [],
+    "min_hand_dist": 0.031,
+    "max_hand_dist": 0.116,
+    "seconds": 2.2
+   }
+  },
+  "phone_checks_per_avatar": 42,
+  "bath_checks_per_avatar": 14,
+  "bath_phases": [
+   0.15,
+   0.5,
+   0.85
+  ],
+  "worst_bath_wall_hits": 0,
+  "worst_floor_penetration_m": 0,
+  "worst_hand_distance_m": 0.119,
+  "min_screen_facing_camera_look_text": 0.84,
+  "all_ok": true
+ },
+ "bath_fit_matteo_primary": {
+  "bad_bath": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "tub",
+   "min_y": 0.11,
+   "floor": 0.11,
+   "rim_contacts": 14
+  },
+  "bad_bathtub_relax": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "tub",
+   "min_y": 0.11,
+   "floor": 0.11,
+   "rim_contacts": 14
+  },
+  "bad_bathtub_phone": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "tub",
+   "min_y": 0.11,
+   "floor": 0.11,
+   "rim_contacts": 0
+  },
+  "bad_shower": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "shower",
+   "min_y": 0.016,
+   "floor": 0.0155,
+   "rim_contacts": 0
+  },
+  "bad_hair": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "sink",
+   "min_y": 0.015,
+   "floor": 0.0155,
+   "rim_contacts": 0
+  },
+  "bad_care": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "sink",
+   "min_y": 0.015,
+   "floor": 0.0155,
+   "rim_contacts": 0
+  },
+  "bad_shave": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "sink",
+   "min_y": 0.015,
+   "floor": 0.0155,
+   "rim_contacts": 0
+  },
+  "bad_shave_talk": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "sink",
+   "min_y": 0.015,
+   "floor": 0.0155,
+   "rim_contacts": 0
+  },
+  "bad_stubble_check_01": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "sink",
+   "min_y": 0.016,
+   "floor": 0.0155,
+   "rim_contacts": 0
+  },
+  "bad_stubble_check_02": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "sink",
+   "min_y": 0.016,
+   "floor": 0.0155,
+   "rim_contacts": 0
+  },
+  "bad_shaving": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "sink",
+   "min_y": 0.015,
+   "floor": 0.0155,
+   "rim_contacts": 0
+  },
+  "ls_date_mirror": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "sink",
+   "min_y": 0.015,
+   "floor": 0.0155,
+   "rim_contacts": 0
+  },
+  "bad_leg_waxing": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "stool",
+   "min_y": 0.015,
+   "floor": 0.0155,
+   "rim_contacts": 0
+  },
+  "bad_choosing_clothes": {
+   "max_wall_hits": 0,
+   "max_floor_penetration_m": 0,
+   "slot": "clothes",
+   "min_y": 0.015,
+   "floor": 0.0155,
+   "rim_contacts": 0
+  }
+ },
+ "mobile_webkit": {
+  "build": "mateo-v69",
+  "viewport": "390x844 WebKit iPhone-13 emulation",
+  "lowQuality": true,
+  "overflow": false,
+  "clips": {
+   "ls_phone_talk1_02": {
+    "scene": "living",
+    "effect": "",
+    "clip": "ls_phone_talk1_02",
+    "outfit": "alltag",
+    "prop": "smartphone",
+    "visible": true,
+    "low": true,
+    "overflow": false,
+    "scene_error": "",
+    "clip_error": ""
+   },
+   "bad_bath": {
+    "scene": "bathroom",
+    "effect": "bath",
+    "clip": "ls_date_bathtub_talk",
+    "outfit": "basis",
+    "prop": null,
+    "visible": null,
+    "low": true,
+    "overflow": false,
+    "scene_error": "",
+    "clip_error": ""
+   },
+   "bad_bathtub_phone": {
+    "scene": "bathroom",
+    "effect": "bath",
+    "clip": "ls_date_bathtub_text",
+    "outfit": "basis",
+    "prop": "smartphone",
+    "visible": true,
+    "low": true,
+    "overflow": false,
+    "scene_error": "",
+    "clip_error": ""
+   },
+   "bad_hair": {
+    "scene": "bathroom",
+    "effect": "brush",
+    "clip": "ls_date_brushing_hair",
+    "outfit": "basis",
+    "prop": "hairbrush",
+    "visible": true,
+    "low": true,
+    "overflow": false,
+    "scene_error": "",
+    "clip_error": ""
+   }
+  },
+  "errors": [],
+  "console_errors": [
+   "WebSocket connection to 'wss://127.0.0.1:51146/ws' failed: WebSocket is closed before the connection is established."
+  ]
+ },
+ "living_mode": {
+  "phone_session": {
+   "clip": "ls_phone_talk1_02",
+   "scene": "living",
+   "variants": 6,
+   "variant_switch_observed": true,
+   "variant_clip_after_switch": "ls_phone_talk1_03",
+   "session_group": "phone_call",
+   "hold_seconds_model_range": [
+    55,
+    118
+   ],
+   "page_errors": []
+  },
+  "bath_session": {
+   "clip": "ls_date_bathtub_talk",
+   "scene": "bathroom",
+   "effect": "bath",
+   "variants": 2,
+   "variant_switch_observed": true,
+   "variant_clip_after_switch": "ls_date_bathtub_listen",
+   "bath_anchor": "tub"
+  },
+  "bath_with_companion": {
+   "primary": "bad_bathtub_relax",
+   "companion": "relaxed",
+   "companion_scene": "bathroom",
+   "companion_visible": true,
+   "separation_m": 0.9308,
+   "bath_variant_switch_observed": true,
+   "page_errors": []
+  },
+  "manual_companion_props": {
+   "primary_prop": "smartphone",
+   "companion_prop": "smartphone",
+   "both_visible": true
+  }
+ },
+ "screenshots_local": "docs/media/v69/ (gitignored, lokal); Rohbilder in $TMPDIR/v69_scan_all, $TMPDIR/v69_scan_sheets, $TMPDIR/v69_matrix, $TMPDIR/v69_mobile, $TMPDIR/v69_living_test"
+}

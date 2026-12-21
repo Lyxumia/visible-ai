@@ -232,12 +232,12 @@ class ActivityCatalogTests(unittest.TestCase):
 
     def test_scene_vfx_catalog_metadata_is_global_and_playlist_schedule_ready(self):
         scene_ids = {"fitness", "bathroom"}
-        effects = {"workout", "run", "hair", "soap", "rinse", "bath", "shave", "care"}
+        effects = {"workout", "run", "hair", "soap", "rinse", "bath", "shave", "care", "brush"}
         by_id = {a["id"]: a for a in self.catalog["activities"]}
         expected = {
             "fitness_deadlift": ("fitness", "workout"),
             "fitness_squats": ("fitness", "workout"),
-            "bad_shower": ("bathroom", "run"), "bad_hair": ("bathroom", "hair"),
+            "bad_shower": ("bathroom", "run"), "bad_hair": ("bathroom", "brush"),
             "bad_bath": ("bathroom", "bath"),
             "bad_choosing_clothes": ("bathroom", "care"),
         }
@@ -266,7 +266,7 @@ class ActivityCatalogTests(unittest.TestCase):
         self.assertEqual({by_id[cid]["scene"] for cid in expected}, scene_ids)
         self.assertTrue({by_id[cid]["effect"] for cid in expected}
                         <= effects | {"workout"})
-        self.assertTrue({"workout", "run", "hair", "bath", "care"}
+        self.assertTrue({"workout", "run", "brush", "bath", "care"}
                         <= {by_id[cid]["effect"] for cid in expected})
         self.assertEqual({by_id[cid]["scene"] for cid in expected}, {"fitness", "bathroom"})
         # Invalid scene/effect metadata is rejected by catalog validation.

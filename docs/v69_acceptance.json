@@ -1,0 +1,153 @@
+{
+  "timestamp": "2026-12-21 18:57:24",
+  "passed": 28,
+  "failed": 1,
+  "skipped": 0,
+  "results": [
+    {
+      "name": "HTTPS-Health mit vertrauenswürdigem CA-Zertifikat",
+      "ok": true,
+      "detail": "{'status': 'ok', 'name': 'Mateo', 'version': '1.0.0', 'web_build': 'mateo-v69', 'platform': 'Darwin', 'lan_ips': ['192.168.2.20'], 'lan_url': 'https://192.168.2.20:53895', 'base_url': 'https://127.0.0.1:53895', 'tailscale': {'installed': True, 'running': True, 'serve_url': ''}, 'tls': True, 'uptime_"
+    },
+    {
+      "name": "Unverschlüsseltes HTTP wird nicht bedient",
+      "ok": true,
+      "detail": "curl_http_code=000"
+    },
+    {
+      "name": "Admin-API ohne Token abgewiesen",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "name": "Falscher Pairing-Code abgewiesen",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "Pairing-Code mit QR erzeugt",
+      "ok": true,
+      "detail": "code_len=8, qr=ok"
+    },
+    {
+      "name": "Gerät gekoppelt",
+      "ok": true,
+      "detail": "dev_781741f676554145"
+    },
+    {
+      "name": "Pairing-Code ist einmalig",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "WS mit ungültigem Token abgewiesen",
+      "ok": true,
+      "detail": "auth_error"
+    },
+    {
+      "name": "Device-Ready enthält Profil, Emotion, Wake, Display",
+      "ok": true,
+      "detail": "{'mode': 'client', 'emotion': {'id': 'calm', 'label': 'Ruhig', 'emoji': '🌿', 'motion': {'tilt': 0.35, 'sway': 0.3, 'nod': 0.25, 'blink_ms': 4800, 'gaze': 0.3, 'energy': 0.35, 'lean': 0.15, 'smile': 0.45}}}"
+    },
+    {
+      "name": "WS Ping/Pong",
+      "ok": true,
+      "detail": "{'type': 'pong', 'ts': 123, 'server_ts': 1797875766.784327}"
+    },
+    {
+      "name": "Client-Modus: Antwort mit Timeline, Emotion und Audio",
+      "ok": true,
+      "detail": "2 Chunks, 2.21s, Emo=calm, Text=Ganz gut, hier in Spanien entspannt."
+    },
+    {
+      "name": "Signierte Audio-URL liefert WAV",
+      "ok": true,
+      "detail": "200, 123034 Bytes"
+    },
+    {
+      "name": "Manipulierte Medien-Signatur abgewiesen",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "Barge-in: laufende Ausgabe unterbrechbar",
+      "ok": true,
+      "detail": "chunk=True, interrupted=True"
+    },
+    {
+      "name": "Gespräch nach Unterbrechung funktioniert",
+      "ok": true,
+      "detail": "Das Meer ist riesig und unglaublich"
+    },
+    {
+      "name": "Kamera-/Bildpfad antwortet ehrlich (Vision deaktiviert)",
+      "ok": true,
+      "detail": "Die Bildanalyse ist momentan deaktiviert. Du kannst sie im Adminbereich unter KI-Modelle einschalten, wenn du möchtest."
+    },
+    {
+      "name": "Spanischlehrer: Lektion + spanische Stimme (Piper es_ES)",
+      "ok": true,
+      "detail": "lesson=¡Hola!, spans=['de', 'es', 'de', 'es', 'de']"
+    },
+    {
+      "name": "Spaced Repetition: Wiederholung wird erfasst",
+      "ok": true,
+      "detail": "{'id': 1, 'spanish': '¡Hola!', 'german': 'Hallo!', 'strength': 1.0, 'due_at': '2026-12-22T17:56:13', 'status': 'learning'}"
+    },
+    {
+      "name": "Einkaufsliste: hinzufügen und vorlesen",
+      "ok": true,
+      "detail": "Auf die Einkaufsliste gesetzt: Hafermilch, Tomaten."
+    },
+    {
+      "name": "Aufgabe anlegen und abhaken",
+      "ok": true,
+      "detail": "Erledigt – ich habe „Steuerunterlagen sortieren“ abgehakt."
+    },
+    {
+      "name": "Timer: Push-Nachricht + gesprochene Erinnerung",
+      "ok": true,
+      "detail": "Timer gestellt: 2 Sekunden. Ich melde mi | {'type': 'notification', 'title': 'Timer abgelaufen', 'body': 'Timer', 'kind': 'timer', 'item_id': 4}; Dein Timer ist abgelaufen."
+    },
+    {
+      "name": "Wetter (Open-Meteo, lokal orchestriert)",
+      "ok": true,
+      "detail": "In Esslingen am Neckar ist es morgen neblig mit 1 bis 6 Grad. Die Regenwahrscheinlichkeit liegt bei etwa 3 Prozent."
+    },
+    {
+      "name": "Internetrecherche mit Quellenangaben",
+      "ok": true,
+      "detail": "2 Quellen: ['https://news.google.com/rss/articles/CBMixwFB', 'https://news.google.com/rss/articles/CBMimgFB']"
+    },
+    {
+      "name": "Sprachgesteuerter Darstellungswechsel (set_client)",
+      "ok": true,
+      "detail": "{'type': 'set_client', 'key': 'display_mode', 'value': 'seated'}"
+    },
+    {
+      "name": "Szenenwechsel per Sprache (Balkon)",
+      "ok": true,
+      "detail": "{'type': 'set_client', 'key': 'scene', 'value': 'balcony'}"
+    },
+    {
+      "name": "Profilwechsel zu Niels",
+      "ok": true,
+      "detail": "{'id': 'niels', 'name': 'Niels'}"
+    },
+    {
+      "name": "Strikte Gedächtnistrennung Marco / Niels",
+      "ok": true,
+      "detail": "marco=2, niels=1"
+    },
+    {
+      "name": "Privatmodus: keine dauerhafte Speicherung",
+      "ok": true,
+      "detail": "2 Erinnerungen, 9988 gespeichert=False"
+    },
+    {
+      "name": "Akzeptanzsuite vollständig ausgeführt",
+      "ok": false,
+      "detail": "ConnectionClosedError: received 1011 (internal error) keepalive ping timeout; then sent 1011 (internal error) keepalive ping timeout"
+    }
+  ]
+}

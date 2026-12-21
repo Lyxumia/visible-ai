@@ -114,6 +114,7 @@
   };
   A.prototype._hideCompanion = function () {
     if (this.companion && this.companion.root) this.companion.root.visible = false;
+    if (this._hideActorProp) this._hideActorProp('companion');
     this.duo.active = false;
   };
   A.prototype._disposeCompanion = function () {
@@ -128,6 +129,7 @@
     this._duoInit = false;
     this._duoA = { x: 0, z: 0, yaw: 0 };
     this._duoB = { x: 0, z: 0, yaw: 0 };
+    if (this._hideActorProp) this._hideActorProp('companion');
   };
   A.prototype._loadCompanionModel = function (avatar, outfit) {
     var self = this, token = ++this.companionToken;
@@ -1028,6 +1030,18 @@
       focusZ = frontZ;
       camPose = 'floor';
           }
+    if (this.sceneName === 'bathroom' && !this.virtualCylinder) {
+      var spot = this._bathCompanionSpot ? this._bathCompanionSpot() : { x: 0.02, z: 0.62, yaw: 0.14 };
+      comp.root.rotation.y = Number(spot.yaw) || 0;
+      upd();
+      var cPel = bonePos('b__Pelvis__');
+      if (cPel) {
+        comp.root.position.x += (Number(spot.x) || 0) - cPel.x;
+        comp.root.position.z += (Number(spot.z) || 0) - cPel.z;
+      }
+      focusZ = (Number(spot.z) || 0.62);
+      upd();
+    }
     var nowMs = (typeof performance !== 'undefined' ? performance.now() : Date.now());
     var gkey = pose + '|' + (clip || '') + '|' + this.sceneName;
     if (!this._debugPaused && !this._debugNoSmooth && comp._groundKey && comp._groundKey !== gkey && comp._groundPrevValid) {
@@ -1108,6 +1122,7 @@
     if (!b || !r) return;
     var t = now || 0;
     var gaze = this._partnerGaze(true);
+    var propGaze = this._propGaze && this._propGaze.companion;
     var gest = this._duoGestureOffset(true);
     var mouthArr = mouth || [0, 0, 0];
     var openAmt = Math.max(0, Math.min(1, (mouthArr[0] || 0) / 10));
@@ -1137,8 +1152,8 @@
         if (b[n] && r[n]) b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), -openAmt * (0.03 + w * 0.025)));
       }, this);
     }
-    var gx = Math.sin(t * 0.31 + 0.5) * 0.035 + (gaze ? gaze.yaw * 0.45 : 0);
-    var gy = Math.sin(t * 0.23 + 1.1) * 0.02 + (gaze ? gaze.pitch * 0.45 : 0);
+    var gx = Math.sin(t * 0.31 + 0.5) * 0.035 + (gaze ? gaze.yaw * 0.45 : 0) + (propGaze ? propGaze.yaw * 0.50 : 0);
+    var gy = Math.sin(t * 0.23 + 1.1) * 0.02 + (gaze ? gaze.pitch * 0.45 : 0) + (propGaze ? propGaze.pitch * 0.45 : 0);
     ['b__L_Eye__', 'b__R_Eye__'].forEach(function (n) {
       if (b[n] && r[n]) {
         var ex = this._restAxisInParentFor(comp, n, new T.Vector3(1, 0, 0));
@@ -1173,8 +1188,8 @@
     ['b__L_LoLid__', 'b__R_LoLid__'].forEach(function (n) {
       if (b[n] && r[n]) b[n].quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), -bl * 0.09));
     });
-    var headYaw = Math.sin(t * 0.27 + 0.9) * 0.03 + (gaze ? gaze.yaw : 0);
-    var headPitch = Math.sin(t * 0.21 + 0.3) * 0.02 + (gaze ? gaze.pitch : 0) + (talking ? 0.012 : 0);
+    var headYaw = Math.sin(t * 0.27 + 0.9) * 0.03 + (gaze ? gaze.yaw : 0) + (propGaze ? propGaze.yaw * 0.65 : 0);
+    var headPitch = Math.sin(t * 0.21 + 0.3) * 0.02 + (gaze ? gaze.pitch : 0) + (propGaze ? propGaze.pitch * 0.65 : 0) + (talking ? 0.012 : 0);
     if (role === 'listen') headPitch += Math.sin(t * 1.7) * 0.012;
     var headRoll = Math.sin(t * 0.15 + 1.7) * 0.02;
     // Natural listening: gentle responsive nods when the partner is speaking.
@@ -1364,6 +1379,8 @@
     this._applyCompanionFace(comp, now, dt, compMouth);
     this._groundCompanionPose(comp, clip);
     this._applyPairContactIK(now);
+    if (this._updateActorProp) this._updateActorProp('companion', comp.currentClip || clip,
+      (this.compAction && this.compAction.activityId) || '', { now: now, dt: dt || 0.016 });
     this._duoCamera();
   };
   A.prototype._duoCamera = function () {

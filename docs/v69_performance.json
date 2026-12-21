@@ -1,0 +1,424 @@
+{
+ "version": "v69",
+ "method": "Lokale isolierte Server v68 (Worktree eaee682, Port 51147) und v69 (Port 51146), identische Datenkopie/Avatar; Edge/Chromium headless 1440×900 (Desktop) und WebKit 390×844 iPhone-Emulation; je Phase 6 Aufwärm- + 22 Messproben à 100 ms. Headless-SwiftShader-Werte, keine physische Geräteabnahme.",
+ "desktop_edge": {
+  "versions": {
+   "v68": {
+    "base": "https://127.0.0.1:51147",
+    "build": "mateo-v68",
+    "errors": [],
+    "network_after_load": {
+     "count": 122,
+     "total_transfer": 20243392,
+     "total_decoded": 23962996,
+     "scripts": 1444462,
+     "json": 4105,
+     "glb": 0
+    },
+    "idle_living": {
+     "avg_fps": 60,
+     "median_fps": 60.0,
+     "min_fps": 60,
+     "max_fps": 60,
+     "samples": 22,
+     "debug": {
+      "jannikFps": 60,
+      "rendererMemory": {
+       "geometries": 7,
+       "textures": 7,
+       "calls": 7,
+       "triangles": 67061
+      },
+      "modelCacheCount": 2,
+      "playingClip": "",
+      "scene3d": "studio",
+      "sceneEffect": "",
+      "propManifestVersion": null,
+      "props": null
+     }
+    },
+    "phone_activity": {
+     "avg_fps": 60,
+     "median_fps": 60.0,
+     "min_fps": 60,
+     "max_fps": 60,
+     "samples": 22,
+     "debug": {
+      "jannikFps": 60,
+      "rendererMemory": {
+       "geometries": 28,
+       "textures": 13,
+       "calls": 25,
+       "triangles": 68585
+      },
+      "modelCacheCount": 2,
+      "playingClip": "",
+      "scene3d": "living",
+      "sceneEffect": "",
+      "propManifestVersion": null,
+      "props": null
+     }
+    },
+    "bath_activity": {
+     "avg_fps": 60,
+     "median_fps": 60.0,
+     "min_fps": 60,
+     "max_fps": 60,
+     "samples": 22,
+     "debug": {
+      "jannikFps": 60,
+      "rendererMemory": {
+       "geometries": 114,
+       "textures": 21,
+       "calls": 92,
+       "triangles": 143329
+      },
+      "modelCacheCount": 2,
+      "playingClip": "",
+      "scene3d": "bathroom",
+      "sceneEffect": "bath",
+      "propManifestVersion": null,
+      "props": null
+     }
+    }
+   },
+   "v69": {
+    "base": "https://127.0.0.1:51146",
+    "build": "mateo-v69",
+    "errors": [],
+    "network_after_load": {
+     "count": 126,
+     "total_transfer": 20451530,
+     "total_decoded": 117196440,
+     "scripts": 1511199,
+     "json": 125197,
+     "glb": 0
+    },
+    "idle_living": {
+     "avg_fps": 60,
+     "median_fps": 60.0,
+     "min_fps": 60,
+     "max_fps": 60,
+     "samples": 22,
+     "debug": {
+      "jannikFps": 60,
+      "rendererMemory": {
+       "geometries": 7,
+       "textures": 7,
+       "calls": 7,
+       "triangles": 67061
+      },
+      "modelCacheCount": 2,
+      "playingClip": "stand",
+      "scene3d": "studio",
+      "sceneEffect": "",
+      "propManifestVersion": "v69",
+      "props": {
+       "primary": null,
+       "companion": null,
+       "sharedGeometries": 0,
+       "rigs": 0,
+       "rigDetails": [],
+       "lowQuality": false,
+       "bathAnchor": null,
+       "scene": "studio"
+      }
+     }
+    },
+    "phone_activity": {
+     "avg_fps": 60,
+     "median_fps": 60.0,
+     "min_fps": 60,
+     "max_fps": 60,
+     "samples": 22,
+     "debug": {
+      "jannikFps": 60,
+      "rendererMemory": {
+       "geometries": 36,
+       "textures": 14,
+       "calls": 33,
+       "triangles": 68591
+      },
+      "modelCacheCount": 2,
+      "playingClip": "ls_phone_talk1_02",
+      "scene3d": "living",
+      "sceneEffect": "",
+      "propManifestVersion": "v69",
+      "props": {
+       "primary": {
+        "type": "smartphone",
+        "activity": "ls_phone_talk1_02",
+        "clip": "ls_phone_talk1_02",
+        "mode": "call",
+        "screen": "call",
+        "hand": "R",
+        "label": "Handy · Telefonat",
+        "visible": true,
+        "transfer": "",
+        "position": [
+         -0.136,
+         1.689,
+         0.134
+        ],
+        "handDistance": 0.041,
+        "screenNormal": [
+         0.74,
+         -0.11,
+         -0.66
+        ],
+        "screenFacingCamera": -0.71,
+        "surfaceResting": false,
+        "age": 5.28
+       },
+       "companion": null,
+       "sharedGeometries": 9,
+       "rigs": 1,
+       "rigDetails": [
+        {
+         "key": "primary:smartphone",
+         "canvas": [
+          256,
+          550
+         ],
+         "screenType": "call",
+         "visible": true
+        }
+       ],
+       "lowQuality": false,
+       "bathAnchor": null,
+       "scene": "living"
+      }
+     }
+    },
+    "phone_resource_with_props": {
+     "count": 250,
+     "total_transfer": 20451530,
+     "total_decoded": 121340915,
+     "scripts": 1511199,
+     "json": 125197,
+     "glb": 0,
+     "props": 48647
+    },
+    "bath_activity": {
+     "avg_fps": 60,
+     "median_fps": 60.0,
+     "min_fps": 60,
+     "max_fps": 60,
+     "samples": 22,
+     "debug": {
+      "jannikFps": 60,
+      "rendererMemory": {
+       "geometries": 120,
+       "textures": 24,
+       "calls": 90,
+       "triangles": 141719
+      },
+      "modelCacheCount": 2,
+      "playingClip": "ls_date_bathtub_talk",
+      "scene3d": "bathroom",
+      "sceneEffect": "bath",
+      "propManifestVersion": "v69",
+      "props": {
+       "primary": null,
+       "companion": null,
+       "sharedGeometries": 9,
+       "rigs": 1,
+       "rigDetails": [
+        {
+         "key": "primary:smartphone",
+         "canvas": [
+          256,
+          550
+         ],
+         "screenType": "call",
+         "visible": false
+        }
+       ],
+       "lowQuality": false,
+       "bathAnchor": {
+        "slot": "tub",
+        "x": 0.43,
+        "z": -0.23
+       },
+       "scene": "bathroom"
+      }
+     }
+    }
+   }
+  },
+  "method": "Edge/Chromium headless 1440x900, SwiftShader (same host); 6 warmup + 22 samples per phase; local isolated servers 51147 (v68) / 51146 (v69), same avatar/config copy.",
+  "v69_low_memory_iphone_emulation": {
+   "build": "mateo-v69",
+   "lowQuality": true,
+   "rigs": [
+    {
+     "key": "primary:smartphone",
+     "canvas": [
+      192,
+      412
+     ],
+     "screenType": "call",
+     "visible": true
+    }
+   ],
+   "modelCacheCount": 2,
+   "rendererMemory": {
+    "geometries": 36,
+    "textures": 14,
+    "calls": 33,
+    "triangles": 68523
+   },
+   "fps": 60,
+   "prop": "smartphone"
+  }
+ },
+ "mobile_webkit": {
+  "v68": {
+   "build": "mateo-v68",
+   "phone": {
+    "avg_fps": 60,
+    "median": 60.0,
+    "min": 60,
+    "max": 60,
+    "mem": {
+     "geometries": 28,
+     "textures": 13,
+     "calls": 25,
+     "triangles": 68585
+    },
+    "low": null
+   },
+   "bath": {
+    "avg_fps": 60,
+    "median": 60.0,
+    "min": 60,
+    "max": 60,
+    "mem": {
+     "geometries": 114,
+     "textures": 21,
+     "calls": 92,
+     "triangles": 143329
+    },
+    "low": null
+   },
+   "errors": []
+  },
+  "v69": {
+   "build": "mateo-v69",
+   "phone": {
+    "avg_fps": 60,
+    "median": 60.0,
+    "min": 60,
+    "max": 60,
+    "mem": {
+     "geometries": 36,
+     "textures": 14,
+     "calls": 33,
+     "triangles": 68523
+    },
+    "low": true
+   },
+   "bath": {
+    "avg_fps": 60,
+    "median": 60.0,
+    "min": 60,
+    "max": 60,
+    "mem": {
+     "geometries": 116,
+     "textures": 24,
+     "calls": 86,
+     "triangles": 140363
+    },
+    "low": true
+   },
+   "errors": []
+  }
+ },
+ "summary": {
+  "fps_desktop": {
+   "v68": 60,
+   "v69": 60
+  },
+  "fps_mobile_webkit": {
+   "v68": 60,
+   "v69": 60
+  },
+  "idle_living_calls_tris": {
+   "v68": [
+    7,
+    67061
+   ],
+   "v69": [
+    7,
+    67061
+   ]
+  },
+  "phone_calls_tris": {
+   "v68": [
+    25,
+    68585
+   ],
+   "v69": [
+    33,
+    68591
+   ]
+  },
+  "bath_calls_tris": {
+   "v68": [
+    92,
+    143329
+   ],
+   "v69": [
+    90,
+    141719
+   ]
+  },
+  "props_static_transfer_bytes": 48647,
+  "new_models_or_textures": 0,
+  "low_memory_iphone_emulation": {
+   "build": "mateo-v69",
+   "lowQuality": true,
+   "rigs": [
+    {
+     "key": "primary:smartphone",
+     "canvas": [
+      192,
+      412
+     ],
+     "screenType": "call",
+     "visible": true
+    }
+   ],
+   "modelCacheCount": 2,
+   "rendererMemory": {
+    "geometries": 36,
+    "textures": 14,
+    "calls": 33,
+    "triangles": 68523
+   },
+   "fps": 60,
+   "prop": "smartphone"
+  },
+  "model_cache_limit_unchanged": "Desktop 12 / iPhone-4GB 4 (tests/test_v68_cache.js)",
+  "bath_calls_tris_mobile_webkit": {
+   "v68": [
+    92,
+    143329
+   ],
+   "v69": [
+    86,
+    140363
+   ]
+  },
+  "phone_calls_tris_mobile_webkit": {
+   "v68": [
+    25,
+    68585
+   ],
+   "v69": [
+    33,
+    68523
+   ]
+  }
+ }
+}

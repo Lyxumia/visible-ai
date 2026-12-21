@@ -20,7 +20,7 @@ class LibraryV68Tests(unittest.TestCase):
     def setUpClass(cls):
         cls.catalog = json.loads((ROOT / "web/static/avatar3d/activities.json").read_text(encoding="utf-8"))
         cls.archive = json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))
-        cls.report = json.loads((ROOT / "docs/v68_library_report.json").read_text(encoding="utf-8"))
+        cls.report = json.loads((ROOT / "docs/v69_library_report.json").read_text(encoding="utf-8"))
         cls.curated = json.loads((ROOT / "web/static/avatar3d/curated_manifest.json").read_text(encoding="utf-8"))
         cls.private_web = json.loads((ROOT / "web/static/avatar3d/private_clips.json").read_text(encoding="utf-8"))
         cls.private_full = json.loads((ROOT / "Avatare/Animations/private_clips.json").read_text(encoding="utf-8"))
@@ -28,7 +28,7 @@ class LibraryV68Tests(unittest.TestCase):
 
     def test_complete_library_restores_all_previous_public_animations(self):
         acts = self.catalog["activities"]
-        self.assertEqual(self.catalog["version"], "v68")
+        self.assertEqual(self.catalog["version"], "v69")
         self.assertEqual(len(acts), 603)
         self.assertEqual(len(self.archive["activities"]), 603)
         self.assertEqual({a["id"] for a in acts}, {a["id"] for a in self.archive["activities"]})
@@ -126,13 +126,13 @@ class LibraryV68Tests(unittest.TestCase):
             self.assertIsNone(a.get("scene"))
         # Web manifest remains sanitised and keeps the private access metadata.
         clips = self.private_web["clips"]
-        self.assertEqual(self.private_web["version"], "v68")
+        self.assertEqual(self.private_web["version"], "v69")
         self.assertEqual(self.private_web["count"], 122)
         raw = (ROOT / "web/static/avatar3d/private_clips.json").read_text(encoding="utf-8")
         for secret in ("Beebavel", "SexyLunella", "WickedWhims", "Kzero", "CumMesh", "XXX", ".package"):
             self.assertNotIn(secret, raw)
         self.assertTrue(all(c["category"] == "nude" and c["required_outfit"] == "nude" for c in clips))
-        self.assertEqual(self.private_full["version"], "v68")
+        self.assertEqual(self.private_full["version"], "v69")
         self.assertTrue(all(c["category"] == "nude" and c["required_outfit"] == "nude" for c in self.private_full["clips"]))
         # Public clips are not forced to NUDE (unclear/suggestive clips included).
         for a in self.catalog["activities"]:
@@ -173,7 +173,7 @@ class PairSpatialV68Tests(unittest.TestCase):
 
     def test_all_60_pairs_have_per_pair_spatial_corrections(self):
         cat = self.pairs
-        self.assertEqual(cat["version"], "v68")
+        self.assertEqual(cat["version"], "v69")
         self.assertEqual(cat["count"], 60)
         self.assertEqual(cat["spatial_correction"]["version"], "v68")
         self.assertEqual(cat["spatial_correction"]["with_contact_plan"], 10)
@@ -315,14 +315,14 @@ class OutfitAndNudeClientContractsV68Tests(unittest.TestCase):
 
     def test_build_versions_and_sync_v68(self):
         from app import config
-        self.assertEqual(config.WEB_BUILD, "mateo-v68")
+        self.assertEqual(config.WEB_BUILD, "mateo-v69")
         self.assertEqual(self.app, (ROOT / "web/app.js").read_text(encoding="utf-8").replace("\r\n", "\n"))
         self.assertEqual(self.html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v68"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v68';", self.app)
-        self.assertIn("var VERSION = 'mateo-v68';", self.sw)
-        for tok in ("/static/app.js?v=69", "/static/jannik.js?v=13", "/static/avatar3d.js?v=35",
-                    "/static/avatar3d_companion.js?v=12", "/static/styles.css?v=46"):
+        self.assertIn('content="mateo-v69"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v69';", self.app)
+        self.assertIn("var VERSION = 'mateo-v69';", self.sw)
+        for tok in ("/static/app.js?v=70", "/static/jannik.js?v=14", "/static/avatar3d.js?v=36",
+                    "/static/avatar3d_companion.js?v=13", "/static/styles.css?v=47"):
             self.assertIn(tok, self.html, tok)
             self.assertIn(tok, self.sw, tok)
         # jannik voice phrase map must skip technically incompatible entries.
