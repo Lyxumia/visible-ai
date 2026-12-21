@@ -47,17 +47,34 @@ def resources(path):
         raise ValueError("DBPF-Format nicht unterstützt")
     count = struct.unpack_from("<I", data, 36)[0]
     index = struct.unpack_from("<Q", data, 64)[0]
-    if not 1 <= count <= 4096 or not 96 <= index <= len(data) - 4 or index + 4 + 32 * count > len(data):
+    if not 1 <= count <= 4096 or not 96 <= index <= len(data) - 4:
         raise ValueError("Ungültiger DBPF-Index")
-    if struct.unpack_from("<I", data, index)[0]:
+    index_flags = struct.unpack_from("<I", data, index)[0]
+    if index_flags == 0:
+        if index + 4 + 32 * count > len(data):
+            raise ValueError("Ungültiger DBPF-Index")
+        entry_size, header_size = 32, 4
+    elif index_flags == 2:
+        # Compact v2 index used by newer Sims 4 packages: 8-byte header,
+        # 28-byte entries (type, group, instance, offset, size|flags, expanded, codec).
+        if index + 8 + 28 * count > len(data):
+            raise ValueError("Ungültiger DBPF-Index")
+        entry_size, header_size = 28, 8
+    else:
         raise ValueError("DBPF-Index mit gemeinsamen Feldern nicht unterstützt")
     records = {}
     headers = set()
     total = 0
     for j in range(count):
-        typ, group, high, low, offset, size, expanded, codec, _ = struct.unpack_from(
-            "<7I2H", data, index + 4 + j * 32)
-        key = group, high, low
+        pos = index + header_size + j * entry_size
+        if index_flags == 0:
+            typ, group, high, low, offset, size, expanded, codec, _ = struct.unpack_from("<7I2H", data, pos)
+            key = group, high, low
+            codec &= 0xFFFF
+        else:
+            typ, group, instance, offset, size, expanded, codec_word = struct.unpack_from("<7I", data, pos)
+            key = group, instance, 0
+            codec = codec_word & 0xFFFF
         if typ == HEADER:
             headers.add(key)
         if typ != CLIP:
@@ -65,7 +82,7 @@ def resources(path):
         size &= 0x7FFFFFFF
         total += expanded
         if (key in records or not 96 <= offset <= offset + size <= index
-                or not 1 <= expanded <= 2_000_000 or total > 64 * 1024**2):
+                or not 1 <= expanded <= 4_000_000 or total > 256 * 1024**2):
             raise ValueError("Ungültiger CLIP-Eintrag")
         raw = data[offset:offset + size]
         if codec == 0x5A42:

@@ -685,18 +685,18 @@ class PairTuningTests(unittest.TestCase):
 
 class ClientAndOrchestratorContractTests(unittest.TestCase):
     def test_build_and_versions_bumped(self):
-        self.assertIn(config.WEB_BUILD, ("mateo-v63", "mateo-v63", "mateo-v63"))
+        self.assertIn(config.WEB_BUILD, ("mateo-v64", "mateo-v64", "mateo-v64"))
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v63';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v64';", app)
         for p in ("web/index.html", "web/static/index.html"):
             html = (ROOT / p).read_text(encoding="utf-8")
-            self.assertIn('content="mateo-v63"', html)
+            self.assertIn('content="mateo-v64"', html)
         self.assertEqual((ROOT / "web/index.html").read_text(encoding="utf-8"),
                          (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v63';", sw)
-        self.assertIn("/static/app.js?v=64", sw)
+        self.assertIn("var VERSION = 'mateo-v64';", sw)
+        self.assertIn("/static/app.js?v=65", sw)
         self.assertIn("/static/avatar3d_companion.js?v=10", sw)
         self.assertIn("/static/avatar3d.js?v=32", sw)
         self.assertIn("/static/styles.css?v=45", sw)

@@ -56,11 +56,11 @@ class ActivityCatalogTests(unittest.TestCase):
             self.assertEqual(len(names), len(set(names)), f"duplicate clip in {rel}")
             expected.extend(names)
         self.assertEqual(len(expected), len(set(expected)), "clip duplicates across packages")
-        self.assertEqual(len(expected), 522)
+        self.assertEqual(len(expected), 603)
         # Sanierung v62: the full v53 catalogue is archived; the active catalogue is a
         # reviewed subset (105 public + 41 private) whose clips all exist in the packs.
         archive = json.loads((ROOT / "web/static/avatar3d/activities_archive_v62.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(archive["activities"]), 522)
+        self.assertEqual(len(archive["activities"]), 603)
         used = {}
         for item in archive["activities"]:
             clip = item.get("clip", item["id"])
@@ -68,8 +68,9 @@ class ActivityCatalogTests(unittest.TestCase):
             used.setdefault(clip, []).append(item["id"])
         self.assertEqual(sorted(used), sorted(set(expected) - {"crossleg"}), "archive must cover every clip")
         self.assertEqual(len(self.ids), len(set(self.ids)))
-        self.assertEqual(len(self.ids), 132)
+        self.assertEqual(len(self.ids), 213)
         self.assertEqual(len([a for a in self.catalog["activities"] if not a["private"]]), 91)
+        self.assertEqual(len([a for a in self.catalog["activities"] if a["private"]]), 122)
         active_used = {}
         for item in self.catalog["activities"]:
             clip = item.get("clip", item["id"])
@@ -145,7 +146,7 @@ class ActivityCatalogTests(unittest.TestCase):
             for slug in ("alltag", "sport", "nude", "basis"):
                 self.assertTrue((ROOT / f"assets/avatar3d/{av}_{slug}.glb").is_file(), (av, slug))
         self.assertEqual(len(cfg["movements"]), 91)
-        self.assertEqual(len(cfg["private_movements"]), 41)
+        self.assertEqual(len(cfg["private_movements"]), 122)
         self.assertEqual(cfg["bathroom_outfit"], "basis")
         self.assertEqual({m["category"] for m in cfg["movements"]} | {"privat"},
                          {c["id"] for c in cfg["activity_categories"]})

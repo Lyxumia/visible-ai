@@ -119,7 +119,31 @@ MOVEMENTS.update({
     "bad_care": ("Körperpflege", 8.933),
     "bad_shave_talk": ("Beim Rasieren reden", 24.0),
 })
-PRIVATE_MOVEMENTS = {f"private_{i:02d}": (f"Privat · Clip {i}", 6) for i in range(1, 42)}
+PRIVATE_CLIPS_PATH = config.WEB_DIR / "static/avatar3d/private_clips.json"
+
+
+def _load_private_movements() -> dict[str, tuple[str, float]]:
+    """Private clip library (v64: existing 41 + curated local XXX clips)."""
+    try:
+        raw = json.loads(PRIVATE_CLIPS_PATH.read_text(encoding="utf-8"))
+        entries: dict[str, tuple[str, float]] = {}
+        for item in raw.get("clips", []):
+            if not isinstance(item, dict):
+                continue
+            cid = str(item.get("id") or "")
+            if not cid.startswith("private_"):
+                continue
+            number = int(cid.split("_", 1)[1])
+            entries[cid] = (str(item.get("name") or f"Privatclip {number}"),
+                            float(item.get("duration") or 6.0))
+        if entries:
+            return entries
+    except Exception:
+        pass
+    return {f"private_{i:02d}": (f"Privat · Clip {i}", 6) for i in range(1, 42)}
+
+
+PRIVATE_MOVEMENTS = _load_private_movements()
 OUTFITS = {"alltag": "Alltag", "sport": "Sport"}
 ACTIVITY_CATALOG_PATH = config.WEB_DIR / "static/avatar3d/activities.json"
 LIBRARY_MANIFEST_PATH = config.WEB_DIR / "static/avatar3d/library_manifest.json"

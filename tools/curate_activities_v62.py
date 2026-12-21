@@ -17,6 +17,7 @@ DIR = ROOT / "web/static/avatar3d"
 ACTIVE = DIR / "activities.json"
 ARCHIVE = DIR / "activities_archive_v62.json"
 MANIFEST = DIR / "curated_manifest.json"
+PRIVATE_MANIFEST = DIR / "private_clips.json"
 
 # Reviewed public clips: one coherent, visually verified set per purpose.
 CURATED_PUBLIC = (
@@ -71,26 +72,52 @@ def main() -> None:
         source = json.loads(ACTIVE.read_text(encoding="utf-8"))
         ARCHIVE.write_text(json.dumps(source, ensure_ascii=False, indent=2), encoding="utf-8")
     activities = source.get("activities", [])
-    by_id = {a["id"]: a for a in activities if isinstance(a, dict) and a.get("id")}
-    missing = [aid for aid in CURATED_PUBLIC if aid not in by_id]
+    public_by_id = {a["id"]: a for a in activities if isinstance(a, dict) and a.get("id") and not a.get("private")}
+    missing = [aid for aid in CURATED_PUBLIC if aid not in public_by_id]
     if missing:
         raise SystemExit(f"Curated IDs not in archive: {missing}")
     curated = set(CURATED_PUBLIC)
-    kept = []
+    kept_public = []
     archived_public = []
     for a in activities:
         aid = a.get("id")
-        if not aid:
+        if not aid or a.get("private"):
             continue
-        if a.get("private") or aid in curated:
-            kept.append(a)
+        if aid in curated:
+            kept_public.append(a)
         else:
             archived_public.append(aid)
-    # Keep the original category/scene/effect order but only categories that still have entries.
+    # Private library (existing 41 + v64 additions from the local XXX folder).
+    private_manifest = json.loads(PRIVATE_MANIFEST.read_text(encoding="utf-8"))
+    private_entries = []
+    for item in private_manifest.get("clips", []):
+        pid = str(item.get("id") or "")
+        if not pid.startswith("private_"):
+            continue
+        n = int(pid.split("_")[1])
+        private_entries.append({
+            "id": pid,
+            "name": str(item.get("name") or f"Privatclip {n}"),
+            "category": "privat",
+            "duration": float(item.get("duration") or 6.0),
+            "command": f"Privatclip {n}",
+            "alternatives": [f"Privat {n}", f"Clip {n}", f"Privatvorführung {n}"],
+            "private": True,
+        })
+    archive_out = {
+        "version": "mateo-v62-archive",
+        "scenes": source.get("scenes", []),
+        "effects": source.get("effects", {}),
+        "categories": source.get("categories", []),
+        "activities": [a for a in activities if isinstance(a, dict) and a.get("id") and not a.get("private")]
+                      + private_entries,
+    }
+    ARCHIVE.write_text(json.dumps(archive_out, ensure_ascii=False, indent=2), encoding="utf-8")
+    kept = kept_public + private_entries
     used_cats = {a.get("category") for a in kept}
     categories = [c for c in source.get("categories", []) if c.get("id") in used_cats]
     out = {
-        "version": "mateo-v62-curated",
+        "version": "mateo-v63-curated",
         "scenes": source.get("scenes", []),
         "effects": source.get("effects", {}),
         "categories": categories,
@@ -98,11 +125,11 @@ def main() -> None:
     }
     ACTIVE.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     manifest = {
-        "version": "mateo-v62",
+        "version": "mateo-v64",
         "source_public": len([a for a in activities if not a.get("private")]),
-        "source_private": len([a for a in activities if a.get("private")]),
-        "active_public": len([a for a in kept if not a.get("private")]),
-        "active_private": len([a for a in kept if a.get("private")]),
+        "source_private": len(private_entries),
+        "active_public": len(kept_public),
+        "active_private": len(private_entries),
         "archived_public": len(archived_public),
         "curated_public_ids": list(CURATED_PUBLIC),
         "archived_public_ids": archived_public,

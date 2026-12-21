@@ -21,13 +21,14 @@ class CuratedOfferingTests(unittest.TestCase):
         cls.by_id = {a["id"]: a for a in cls.active["activities"]}
 
     def test_archive_keeps_full_catalogue_and_active_set_is_reviewed_subset(self):
-        self.assertEqual(len(self.archive["activities"]), 522)
-        self.assertEqual(len(self.active["activities"]), 132)
+        self.assertEqual(len(self.archive["activities"]), 603)
+        self.assertEqual(len(self.active["activities"]), 213)
         public = [a for a in self.active["activities"] if not a["private"]]
         private = [a for a in self.active["activities"] if a["private"]]
         self.assertEqual(len(public), 91)
-        self.assertEqual(len(private), 41)
+        self.assertEqual(len(private), 122)
         self.assertEqual(self.manifest["active_public"], 91)
+        self.assertEqual(self.manifest["active_private"], 122)
         self.assertEqual(self.manifest["archived_public"], 390)
         archived_ids = set(self.manifest["archived_public_ids"])
         self.assertEqual(len(archived_ids), 390)
@@ -135,7 +136,7 @@ class UiAndLiveStabilityTests(unittest.TestCase):
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
         self.assertNotIn("client.navigate", sw)
         self.assertIn("sw-activated", sw)
-        self.assertIn("VERSION = 'mateo-v63'", sw)
+        self.assertIn("VERSION = 'mateo-v64'", sw)
 
 
 if __name__ == "__main__":
