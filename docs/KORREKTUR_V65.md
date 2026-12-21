@@ -28,6 +28,13 @@ Stand: 21.12.2026 · Branch `opencode/v62-fix`
 - **Sichtprüfung (echtes WebGL, Edge/Chromium+SwiftShader):** Eichel-Nahaufnahmen der vier Basis-Modelle vor/nach Bereinigung (keine ausgefranste dunkle Haar-/Strichlinie mehr); Hand-/Fußrücken-Nahaufnahmen Jannik/Johnny Basis/Sport/Nude; 0 Page-Errors. Dateien/Originalpakete blieben unverändert (nur Arbeits-Master und Laufzeit-GLBs).
 - **Hinweis:** Bei Matthias zeigt die Basis-Eichel im WebGL noch eine feine geometrische Naht an der Spitze (keine Textur-Haare); Geometrie wurde auftragsgemäß nicht verändert.
 
-## 5. Deployment
+## 5. Deployment Spooky (21.12.2026)
 
-Wird nach dem Rollout ergänzt.
+- **Freigabe:** Ausdrückliche Nutzerfreigabe („Danach Deploy.“).
+- **Commit/Staging:** `ea685a4`; **24 Dateien** (16 geänderte Basis-/Nude-GLBs, `app/config.py`, `web/index.html`, `web/sw.js`, `web/app.js`, `web/static/index.html`, `web/static/app.js`, `Avatare/Skripte/avatar_v65_finish.py`, `docs/KORREKTUR_V65.md`) per SHA-256-Manifest `C:\Temp\v65_manifest.json` und `v65_stage.tar` (211.302.400 Bytes). `data/` wurde nicht verändert.
+- **Rollout:** 22 bestehende Dateien nach `C:\Temp\backup-v65-vor-rollout` gesichert, 2 neue ergänzt; Dienst `VisibleAI` gestoppt, Tar nach `C:\Program Files\VisibleAI` entpackt, Dienst gestartet (**Running**); **`VERIFY total=24 ok=24 bad=0`**.
+- **Py-Cache-Hinweis:** Der erste Neustart meldete trotz ausgerollter `app/config.py` noch `mateo-v64`, weil das alte `app/__pycache__/config.cpython-311.pyc` (Tar-Zeitstempel 0, identische Dateigröße) als gültig galt. `app/__pycache__` wurde entfernt und der Dienst neu gestartet; danach `web_build=mateo-v65` in `/api/health` und `/api/client/config`.
+- **Produktionsprüfung:** `/api/health` `status=ok`, `web_build=mateo-v65`, `platform=Windows`, `tls=true`; `/`, `/sw.js`, `/static/app.js?v=66` byteidentisch zu Manifest/Deployment; `styles.css?v=45`, `avatar3d.js?v=32`, `activities.json`, `private_clips.json`, `pair_animations.json` byteidentisch; **24/24 öffentliche/Basis-Modelle** byteidentisch zu den ausgerollten Dateien; `animations_private.glb` unverändert (24.563.156 Bytes, SHA-256 geprüft); `pair_count=212`, `mode=living`.
+- **Zustand:** 13 Geräte (Hash `eb955c17cce8c13d`), 10 Gespräche/172 Nachrichten, `active_avatar=jannik`, `living.mode=living`, Musik aus, Companion leer, `config.json`-Hash `ebc9bbd8…` vor/nach identisch – keine Nutzerdaten verändert.
+- **Aufräumen:** temporäre Stage-Dateien/Skripte auf dem Server entfernt, Rollback-Backup `C:\Temp\backup-v65-vor-rollout` belassen.
+- **Grenze:** Verifikation der GLBs erfolgte über SHA-256/Struktur derselben getesteten Dateien; die visuelle WebGL-Prüfung erfolgte lokal mit den identischen GLBs, keine physische iPhone-/Windows-Bildschirmabnahme.
