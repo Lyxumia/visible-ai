@@ -17,7 +17,7 @@ var CORE = [
   '/static/jannik.js?v=16',
   '/static/vendor/three.min.js',
   '/static/vendor/GLTFLoader.js',
-  '/static/avatar3d_layout.js?v=3',
+  '/static/avatar3d_layout.js?v=4',
   '/static/avatar3d.js?v=42',
   '/static/avatar3d_props.js?v=5',
   '/static/avatar3d_companion.js?v=17',

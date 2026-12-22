@@ -297,7 +297,7 @@
   };
   root.Avatar3DScenes = root.__MATEO_SCENE_CONST;
 
-  var MANIFEST_URL = '/static/avatar3d/prop_bindings.json';
+  var MANIFEST_URL = '/static/avatar3d/prop_bindings.json?v=74';
   var _manifestCache = null;
   function loadManifest() {
     if (root.__MATEO_PROP_MANIFEST__) return Promise.resolve(root.__MATEO_PROP_MANIFEST__);
