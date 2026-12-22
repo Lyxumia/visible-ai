@@ -18,9 +18,10 @@ c.apartmentStartWalk('primary',{route:plan.route,toRoom:'kitchen',scene:'kitchen
 const sheet=document.createElement('canvas');sheet.width=900;const h=Math.round(150*innerHeight/innerWidth);sheet.height=h*4;const ctx=sheet.getContext('2d')
 let last=0; const jumps=[]
 for(let i=0;i<480&&c.walkState.active;i++){
- time+=1/24;c._play(name,time,1/24,false);c.mixer.update(1/24);c._groundPose();c._aptApplyCamera(false)
+ time+=1/24;c._play(name,time,1/24,false);c.mixer.update(1/24);c._groundPose()
  if(last&&last.distanceTo(c.camera.position)>.4)jumps.push([i,last.distanceTo(c.camera.position)])
  last=c.camera.position.clone()
+ if(Math.hypot(c._aptCamTarget.x-c.root.position.x,c._aptCamTarget.z-c.root.position.z)>2)throw Error("Kameraziel außerhalb des Körpers bei "+i)
  if(i%20===0){c.renderer.render(c.scene,c.camera);const n=i/20;ctx.drawImage(cv,(n%6)*150,Math.floor(n/6)*h,150,h)}
 }
 if (c.walkState.active) throw Error('Ziel nicht erreicht')

@@ -362,8 +362,8 @@ class PresentationAndVoiceContractsTests(unittest.TestCase):
         self.assertIn('content="mateo-v75"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
         self.assertIn("var VERSION = 'mateo-v75';", sw)
-        self.assertIn("/static/app.js?v=77", sw)
-        self.assertIn("/static/styles.css?v=54", sw)
+        self.assertIn("/static/app.js?v=78", sw)
+        self.assertIn("/static/styles.css?v=55", sw)
         self.assertIn("/static/avatar3d_apartment.js?v=7", sw)
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
 

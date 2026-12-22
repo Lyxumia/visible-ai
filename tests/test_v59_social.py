@@ -434,8 +434,8 @@ class SocialIntegrationContractTests(unittest.TestCase):
         self.assertIn('content="mateo-v75"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
         self.assertIn("var VERSION = 'mateo-v75';", sw)
-        for tok in ("/static/app.js?v=77", "/static/avatar3d.js?v=43", "/static/avatar3d_companion.js?v=17",
-                    "/static/styles.css?v=54"):
+        for tok in ("/static/app.js?v=78", "/static/avatar3d.js?v=44", "/static/avatar3d_companion.js?v=18",
+                    "/static/styles.css?v=55"):
             self.assertIn(tok, (ROOT / "web/index.html").read_text(encoding="utf-8"))
             self.assertIn(tok, sw)
 

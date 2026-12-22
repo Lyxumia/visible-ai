@@ -80,18 +80,18 @@ def world_rect(x0, x1, z0, z1, label="", soft=False):
     return {"x0": round(x0,3), "x1": round(x1,3), "z0": round(z0,3), "z1": round(z1,3), "label": label, **({"soft": True} if soft else {})}
 
 WALLS = [
-    # hallway north wall at z=4.4 (openings: kitchen -9.6..-8.6, study -3.7..-2.7,
+    # hallway north wall at z=4.4 (openings: kitchen -11.35..-6.95, study -3.7..-2.7,
     # sauna -0.2..4.2, fitness 5.2..6.4, bath 7.3..9.9)
-    world_rect(-12.6, -9.6, 4.36, 4.44, "hall_n_w"),
-    world_rect(-8.6, -3.7, 4.36, 4.44, "hall_n_kt"),
+    world_rect(-12.6, -11.35, 4.36, 4.44, "hall_n_w"),
+    world_rect(-6.95, -3.7, 4.36, 4.44, "hall_n_kt"),
     world_rect(-2.7, -0.2, 4.36, 4.44, "hall_n_ks"),
     world_rect(4.2, 5.2, 4.36, 4.44, "hall_n_sf"),
     world_rect(6.4, 7.3, 4.36, 4.44, "hall_n_fb"),
     world_rect(9.9, 10.1, 4.36, 4.44, "hall_n_be"),
-    # hallway south wall at z=6.2 (openings bedroom -10.6..-9.4, living 0.7..2.3)
+    # hallway south wall at z=6.2 (openings bedroom -10.6..-9.4, living -1.65..4.65)
     world_rect(-15.5, -10.6, 6.16, 6.24, "hall_s_wb"),
-    world_rect(-9.4, 0.7, 6.16, 6.24, "hall_s_bl"),
-    world_rect(2.3, 10.1, 6.16, 6.24, "hall_s_e"),
+    world_rect(-9.4, -1.65, 6.16, 6.24, "hall_s_bl"),
+    world_rect(4.65, 10.1, 6.16, 6.24, "hall_s_e"),
     # kitchen (world = local + [-10.0, 2.9]) - exact footprints from avatar3d.js
     world_rect(-12.36, -9.24, 1.14, 1.80, "kitchen_counter"),
     world_rect(-9.50, -8.78, 1.15, 1.81, "kitchen_fridge"),
@@ -124,8 +124,8 @@ WALLS = [
     # bathroom (world = local + [8.7, 3.02])
     world_rect(7.92, 9.68, 2.22, 3.36, "bath_tub", True),
     world_rect(7.395, 7.945, 2.74, 3.18, "bath_sink"),
-    world_rect(8.30, 8.66, 3.42, 3.78, "bath_stool")
-    world_rect(9.45, 10.08, 3.58, 4.02, "bath_wc")  # v74: WC an der rechten Badwand,
+    world_rect(8.30, 8.66, 3.42, 3.78, "bath_stool"),
+    world_rect(9.45, 10.08, 3.58, 4.02, "bath_wc"),  # v74: WC an der rechten Badwand,
     world_rect(7.35, 7.55, 2.37, 2.57, "bath_plant"),
     # living (world = local transformed with yaw pi, offset [1.5, 11.07])
     world_rect(0.22, 2.78, 11.71, 12.85, "living_sofa", True),
@@ -151,13 +151,13 @@ ROOM_RECTS = [
 
 # explicit named world waypoints / door points (useful for display and tests)
 DOORS = [
-    {"room": "kitchen", "point": [round(-10.0 + 0.9, 3), 5.3], "opening": [-9.6, -8.6], "side": "north"},
+    {"room": "kitchen", "point": [round(-10.0 + 0.9, 3), 5.3], "opening": [-11.35, -6.95], "side": "north"},
     {"room": "study", "point": [-3.2, 5.3], "opening": [-3.7, -2.7], "side": "north"},
     {"room": "sauna", "point": [2.0, 5.3], "opening": [-0.2, 4.2], "side": "north"},
     {"room": "fitness", "point": [5.8, 5.3], "opening": [5.2, 6.4], "side": "north"},
     {"room": "bathroom", "point": [8.7, 5.3], "opening": [7.3, 9.9], "side": "north"},
     {"room": "bedroom", "point": [-10.0, 5.3], "opening": [-10.6, -9.4], "side": "south"},
-    {"room": "living", "point": [1.5, 5.3], "opening": [0.7, 2.3], "side": "south"},
+    {"room": "living", "point": [1.5, 5.3], "opening": [-1.65, 4.65], "side": "south"},
 ]
 
 WALK = {

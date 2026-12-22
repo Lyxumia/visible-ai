@@ -437,11 +437,11 @@ def activity_defs(fy: dict[str, float]) -> list[dict]:
         hand_props=[{"type": "bowl", "hand": "L", "mode": "hold", "label": "Schüssel"},
                     {"type": "spoon", "hand": "R", "mode": "eat", "label": "Löffel"}],
         session="bed_eat", tags=TAGS_K + ["bett", "schüssel", "essen", "löffel"])
-    # 6 unassigned clips: preserved and selectable, with honest reasons
-    add("k70_clean_toilet", "Toilette reinigen", section="unassigned", category="bad", scene="bathroom",
-        family="Badreinigung", station="bathroom_front", env="Badezimmer", furniture=["Badezimmer"], effect="care",
-        unassigned="Kein WC in der Badezimmer-Szene vorhanden; Animation bleibt erhalten und einzeln startbar.",
-        tags=["bad", "putzen", "toilette", "unzugeordnet"])
+    add("k70_clean_toilet", "Toilette reinigen", section="alltag", category="bad", scene="bathroom",
+        family="Badreinigung", station="bathroom_front", env="WC", furniture=["WC"], effect="care",
+        hand_props=[{"type": "sponge", "hand": "R", "mode": "wipe", "label": "Schwamm"}],
+        tags=["bad", "putzen", "toilette"])
+    # Five clips remain unassigned.
     add("k70_bowl_give_01", "Schüssel an Kind reichen 1", section="unassigned", category="kueche", scene="kitchen",
         family="Frühstücksecke & Kinderrolle", station="nook", env="Frühstücksecke & Schüssel", furniture=NOOK,
         unassigned="Erwachsenen-Kind-Übergabe ohne Kind-Avatar im Bestand; keine künstliche Rollenzuordnung.",
@@ -850,8 +850,8 @@ def build() -> dict:
     if "w70_cool_down" not in bath_anchors and "bad_shower" in bath_anchors:
         bath_anchors["w70_cool_down"] = dict(bath_anchors["bad_shower"])
     bath_anchors["k70_clean_toilet"] = {
-        "slot": "bathroom_front", "x": 0.72, "z": 0.86, "yaw": 0.04,
-        "focusX": 0.72, "focusZ": 0.52, "floorY": 0.0155,
+        "slot": "bathroom_front", "x": 0.42, "z": 0.88, "yaw": -1.72,
+        "focusX": 1.0, "focusZ": 0.8, "floorY": 0.0155, "approach": {"x": 0.42, "z": 0.88},
     }
     if "wc_use" not in bath_anchors:
         bath_anchors["wc_use"] = {"slot": "wc", "x": 1.00, "z": 0.80, "yaw": -math.pi / 2,

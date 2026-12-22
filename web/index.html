@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/static/icons/icon-512.png">
-  <link rel="stylesheet" href="/static/styles.css?v=54">
+  <link rel="stylesheet" href="/static/styles.css?v=55">
 </head>
 <body>
 
@@ -774,11 +774,13 @@
       <h2 id="quickActivityTitle">Aktivität wählen</h2>
       <button id="quickActivityClose" class="icon-btn" type="button" aria-label="Aktivitätsauswahl schließen">×</button>
     </header>
+    <div id="quickActivityTargets" class="quick-targets" role="group" aria-label="Wer soll die Aktivität ausführen?"></div>
     <div class="quick-modal-tools">
       <input id="quickActivitySearch" type="search" placeholder="Aktivität suchen …" autocomplete="off" aria-label="Aktivität suchen">
       <select id="quickActivityCategory" aria-label="Bereich filtern"></select>
     </div>
-    <div id="quickActivityList" class="quick-activity-list" role="listbox" aria-label="Aktivitäten"></div>
+    <div id="quickActivityCount" class="quick-count" role="status"></div>
+    <div id="quickActivityList" class="quick-activity-list" role="group" aria-label="Aktivitäten"></div>
   </div>
 </div>
 
@@ -790,10 +792,10 @@
 <script src="/static/avatar3d_layout.js?v=5"></script>
 <script src="/static/vendor/three.min.js"></script>
 <script src="/static/vendor/GLTFLoader.js"></script>
-<script src="/static/avatar3d.js?v=43"></script>
-<script src="/static/avatar3d_props.js?v=5"></script>
-<script src="/static/avatar3d_companion.js?v=17"></script>
+<script src="/static/avatar3d.js?v=44"></script>
+<script src="/static/avatar3d_props.js?v=6"></script>
+<script src="/static/avatar3d_companion.js?v=18"></script>
 <script src="/static/avatar3d_apartment.js?v=7"></script>
-<script src="/static/app.js?v=77"></script>
+<script src="/static/app.js?v=78"></script>
 </body>
 </html>

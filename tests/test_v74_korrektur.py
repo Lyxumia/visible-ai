@@ -43,7 +43,7 @@ class V74ClientContracts(unittest.TestCase):
         # Camera stays outside the avatar and cuts to verified room camera on arrival.
         self.assertIn("var minD = want.walking ? 1.75 : 0.85;", self.apt)
         self.assertIn("curCamRoomNow !== destRoomNow", self.apt)
-        self.assertIn("aptBlockersFor(this, this._aptCamPos, [walker], [walkingBounds])", self.apt)
+        self.assertIn("aptBlockersFor(this, this._aptCamPos, want.fitActors, cameraBounds)", self.apt)
         self.assertIn("aptChooseSettledCamera(this, room, 'pair', [this, this.companion]", self.apt)
 
     def test_walking_animation_speed_contact_and_companion(self):

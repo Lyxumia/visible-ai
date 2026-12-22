@@ -161,13 +161,9 @@
     if (ctx) url += (url.indexOf('?') >= 0 ? '&' : '?') + 'context=' + encodeURIComponent(ctx);
     var headers = this.options.authHeaders ? this.options.authHeaders() : {};
     var animPromise = this._loadAnims();
-    var got = this.modelCache[url] ? Promise.resolve(this.modelCache[url]) : fetch(url, { credentials: 'same-origin', headers: headers, cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.arrayBuffer();
-    }).then(function (buf) {
+    var got = this._modelBytes(url, headers).then(function (buf) {
       var basisOk = ctx === 'sauna' || ctx === 'bathroom' || self.basisContext || self.sceneName === 'sauna';
       if ((outfit === 'nude' || outfit === 'basis') && !self.privateOn && !(outfit === 'basis' && basisOk)) return null;
-      self._cacheBuffer(url, buf);
       return buf;
     });
     got.then(function (buf) {

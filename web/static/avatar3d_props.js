@@ -183,7 +183,7 @@
     "slot": "bathroom_front",
     "x": 0.42,
     "z": 0.88,
-    "yaw": 1.42,
+    "yaw": -1.72,
     "focusX": 1.0,
     "focusZ": 0.8,
     "approach": {
@@ -297,7 +297,7 @@
   };
   root.Avatar3DScenes = root.__MATEO_SCENE_CONST;
 
-  var MANIFEST_URL = '/static/avatar3d/prop_bindings.json?v=74';
+  var MANIFEST_URL = '/static/avatar3d/prop_bindings.json?v=75';
   var _manifestCache = null;
   function loadManifest() {
     if (root.__MATEO_PROP_MANIFEST__) return Promise.resolve(root.__MATEO_PROP_MANIFEST__);
@@ -802,6 +802,11 @@
 
   A.prototype._updateActorProp = function (actorKey, clip, activityId, ctx) {
     ctx = ctx || {};
+    if (this._studyKeyboard) {
+      this._studyKeyboard.visible = ![this, this.companion].some(function (a) {
+        return a && a.root && a.root.visible && a.currentClip === 'k70_laptop_desk';
+      });
+    }
     if (this._syncStationSeats) this._syncStationSeats();
     if (this.virtualCylinder || this.showerCompanionHidden) {
       this._hideActorProp(actorKey); return;
@@ -913,13 +918,9 @@
         quat = orthoQuat(nHand, headUp.clone().addScaledVector(rootUp, 0.35));
         target = head.clone();
       } else {
-        // look / text: phone sits in the palm with the lit screen angled toward
-        // both the user's face and the viewer (so the UI remains readable).
-        var toCn = toCam(pos); toCn.normalize();
-        pos.addScaledVector(hf.palmN, 0.013).addScaledVector(hf.fwd, 0.012).addScaledVector(toCn, 0.014);
-        var nLook = toHead(pos).normalize().multiplyScalar(0.34)
-          .addScaledVector(toCn, 0.74)
-          .addScaledVector(rootUp, 0.08);
+        // A reading screen faces its owner, independent of spectator camera motion.
+        pos.addScaledVector(hf.palmN, .014).addScaledVector(hf.fwd, .014);
+        var nLook = toHead(pos).normalize().addScaledVector(rootUp, .05);
         quat = orthoQuat(nLook, rootUp.clone().addScaledVector(hf.fwd, 0.22));
         target = head.clone();
       }
@@ -941,12 +942,14 @@
     if (transfer && st.clipDur > 0) {
       var atT = clamp(Number(transfer.at) || 0.5, 0, 1) * st.clipDur;
       var overT = Math.max(0.12, (Number(transfer.over) || 0.08) * st.clipDur);
-      var slot = (this.propManifest && this.propManifest.surfaces && this.propManifest.surfaces[transfer.slot]) || { y: 0.58 };
+      var slot = (this._propManifest && this._propManifest.surfaces && this._propManifest.surfaces[transfer.slot]) || { y: 0.58 };
       var surfY = Number(slot.y) || 0.012;
+      var station = slot.space === 'scene' && this.sceneGroups[slot.scene];
+      var anchor = station && station.localToWorld(new T.Vector3(slot.x, surfY, slot.z));
       var restQ = orthoQuat(new T.Vector3(0, 1, 0), rootFwd.clone().setY(0).normalize());
       if (transfer.type === 'drop') {
         if (st.clipTime >= atT - 0.06 && !st.surface) {
-          st.surface = { x: pos.x, y: surfY + 0.006, z: pos.z, q: restQ.clone() };
+          st.surface = { x: anchor ? anchor.x : pos.x, y: surfY + 0.006, z: anchor ? anchor.z : pos.z, q: restQ.clone() };
         }
         if (st.clipTime >= atT && st.surface) {
           var u = smooth((st.clipTime - atT) / overT);
@@ -960,7 +963,7 @@
         if (!st.surface) {
           var hNow = handFrame(actor, side);
           var base = hNow ? hNow.palm : pos;
-          st.surface = { x: base.x + (gOff[0] || 0), y: surfY + 0.006, z: base.z + 0.04, q: restQ.clone() };
+          st.surface = { x: anchor ? anchor.x : base.x + (gOff[0] || 0), y: surfY + 0.006, z: anchor ? anchor.z : base.z + 0.04, q: restQ.clone() };
         }
         var u2 = smooth((st.clipTime - atT) / overT);
         var surfPos2 = new T.Vector3(st.surface.x, st.surface.y, st.surface.z);
@@ -1121,7 +1124,8 @@
       add(new T.BoxGeometry(big ? .024 : .020, big ? .024 : .020, .055), M(0x4f3a2d, { roughness: .6 }), 0, 0, big ? -.045 : -.04);
       add(new T.SphereGeometry(big ? .043 : .031, 10, 8), M(0xcfd7dc, { roughness: .24, metalness: .8 }), 0, 0, big ? .205 : .155, 0, 0, 0, 1, big ? .58 : .55, big ? 1.25 : 1.25);
     } else if (type === 'bowl') {
-      add(new T.CylinderGeometry(.112, .070, .078, 20), M(0xeee8dc, { roughness: .32 }), 0, 0, 0);
+      add(new T.CylinderGeometry(.112, .070, .078, 20, 1, true), M(0xeee8dc, { roughness: .32, side: T.DoubleSide }), 0, 0, 0);
+      add(new T.CylinderGeometry(.070, .070, .003, 20), M(0xeee8dc), 0, -.038, 0);
       add(new T.TorusGeometry(.110, .007, 6, 22), M(0xe3dccf, { roughness: .30 }), 0, .039, 0, Math.PI / 2, 0, 0);
       add(new T.CylinderGeometry(.094, .094, .006, 18), M(0xd4a24e, { roughness: .62 }), 0, .034, 0);
     } else if (type === 'teacup') {
@@ -1236,9 +1240,55 @@
     _screenDraw(rig.ctx, rig.cw, rig.ch, kind, t || 0, rig.title || '');
     rig.tex.needsUpdate = true;
   };
+  // Correct the animated palm, never translate the prop independently to a distant target.
+  function reachGrip(client, actor, side, goal, range) {
+    var frame = handFrame(actor, side);
+    if (!frame || !client._pairRotateBoneToward) return frame;
+    var limit = goal.clone().sub(frame.palm).clampLength(0, range || .145).add(frame.palm);
+    var upper = actor.bones['b__' + side + '_UpperArm__'];
+    var fore = actor.bones['b__' + side + '_Forearm__'];
+    if (!upper || !fore) return frame;
+    // Keep the elbow on the animated side of the shoulder-to-palm axis.
+    var shoulder = wp(upper), elbow = wp(fore), axis = limit.clone().sub(shoulder);
+    var a = shoulder.distanceTo(elbow), b = elbow.distanceTo(frame.palm);
+    var d = clamp(axis.length(), Math.abs(a - b) + .002, a + b - .002);
+    if (a < .05 || b < .05 || axis.lengthSq() < 1e-6) return frame;
+    axis.normalize();
+    var pole = elbow.clone().sub(shoulder);
+    pole.addScaledVector(axis, -pole.dot(axis));
+    var along = (a*a - b*b + d*d) / (2*d);
+    if (pole.lengthSq() > 1e-6) {
+      var direction = axis.multiplyScalar(along).addScaledVector(pole.normalize(), Math.sqrt(Math.max(0, a*a - along*along)));
+      client._pairRotateBoneToward(upper, shoulder, elbow.clone().sub(shoulder), direction, range >= .30 ? .46 : .27);
+      frame = handFrame(actor, side);
+      elbow = wp(fore);
+      client._pairRotateBoneToward(fore, elbow, frame.palm.clone().sub(elbow), limit.clone().sub(elbow), range >= .30 ? .56 : .36);
+      frame = handFrame(actor, side);
+    }
+    var chain = ['Forearm', 'UpperArm'];
+    for (var pass = 0; pass < 2; pass++) {
+      for (var j = 0; j < chain.length; j++) {
+        if (frame.palm.distanceTo(limit) < .003) return frame;
+        var bone = actor.bones['b__' + side + '_' + chain[j] + '__'];
+        if (!bone) continue;
+        var pivot = wp(bone);
+        client._pairRotateBoneToward(bone, pivot, frame.palm.clone().sub(pivot),
+          limit.clone().sub(pivot), j ? .035 : .055);
+        frame = handFrame(actor, side);
+      }
+    }
+    return frame;
+  }
+  function lipPoint(actor) {
+    var b = actor.bones;
+    if (b.b__mouth_slot) return wp(b.b__mouth_slot);
+    if (b.b__UpLip__ && b.b__LoLip__) return wp(b.b__UpLip__).lerp(wp(b.b__LoLip__), .5);
+    return null;
+  }
+
   A.prototype._updateGenericProps = function (actorKey, actor, ref, ctx) {
     ctx = ctx || {};
-    var T = root.THREE, b = ref.binding, clip = ctx.clip || this.currentClip || '';
+    var T = root.THREE, b = ref.binding, clip = ctx.clip || (actor && actor.currentClip) || this.currentClip || '';
     if (!actor || !actor.root || !actor.root.visible) { this._hideActorProp(actorKey); return; }
     var rootObj = actor.root;
     var stKey = actorKey + ':' + ref.key + ':' + clip;
@@ -1268,7 +1318,21 @@
     var firstDebug = null, items = [];
     var self = this, sc = smooth(Math.min(1, (st.age || 0) / 0.20));
     if (sc < 0.05) sc = 0.05;
+    var bowl = null, plate = null;
+    var kitchenGroup = this.sceneGroups && this.sceneGroups.kitchen;
+    var kitchen = kitchenGroup && this._sceneGeometry.kitchen;
+    var kitchenQ = kitchen && kitchenGroup.getWorldQuaternion(new T.Quaternion());
+    function local(x, y, z) {
+      return kitchenGroup.localToWorld(new T.Vector3(x, y, z));
+    }
+    // Resolve the supporting vessel before its utensil regardless of manifest order.
+    if (b.station === 'sink' || b.station === 'prep_mix') {
+      specs = specs.slice().sort(function (a, b) {
+        return Number(/^(plate|bowl)$/.test(b.type)) - Number(/^(plate|bowl)$/.test(a.type));
+      });
+    }
     specs.forEach(function (spec, idx) {
+      var tip = null, contact = null, stage = spec.mode;
       var type = spec.type;
       if (!GENERIC_PROP_TYPES[type]) return;
       var pos = new T.Vector3(), quat = new T.Quaternion(), handDist = null, facing = null, rig = null;
@@ -1278,9 +1342,22 @@
         if (spec.mode === 'desk') {
           var lap = (self._sceneGeometry && self._sceneGeometry.study && self._sceneGeometry.study.laptop) || { x: 0, z: -0.33, y: .735 };
           var deskTop = (self._sceneGeometry && self._sceneGeometry.study && self._sceneGeometry.study.desk && self._sceneGeometry.study.desk.topY) || .735;
-          pos.set(lap.x || 0, deskTop + .010, lap.z != null ? lap.z : -0.33);
-          quat = _quatBasisZ(new T.Vector3(0, 0, 1), worldUp);
-          handDist = null;
+          pos.set(lap.x || 0, deskTop + .016, lap.z != null ? lap.z : -0.33);
+          var study = self.sceneGroups.study;
+          if (!study) return;
+          study.localToWorld(pos);
+          study.getWorldQuaternion(quat);
+          // Keep the original typing rhythm within the laptop key bed.
+          ['L', 'R'].forEach(function (side) {
+            var hand = handFrame(actor, side);
+            if (!hand) return;
+            var point = hand.palm.clone().sub(pos).applyQuaternion(quat.clone().invert());
+            point.x = side === 'R' ? clamp(point.x, .022, .123) : clamp(point.x, -.123, -.022);
+            point.z = clamp(point.z, .016, .076);
+            point.y = clamp(point.y, .049, .072);
+            var grip = reachGrip(self, actor, side, point.applyQuaternion(quat).add(pos), .30);
+            handDist = Math.max(handDist || 0, grip.palm.distanceTo(point));
+          });
         } else {
           // on the lap / bed: follow hands and chest, screen tilted up toward face & camera
           var hl = wp(actor.bones && actor.bones['b__L_Hand__']), hr = wp(actor.bones && actor.bones['b__R_Hand__']);
@@ -1329,7 +1406,139 @@
           if (!hf) return;
           handDist = Math.round(hf.palm.distanceTo(hf.wrist) * 1000) / 1000;
           var fwd = hf.fwd, palmN = hf.palmN, palm = hf.palm, up = worldUp;
-          if (type === 'sponge') {
+          var lips = lipPoint(actor);
+          var phase = 2 * Math.PI * st.clipTime / st.clipDur;
+          if (type === 'sponge' && ref.key === 'k70_clean_toilet' && self.sceneGroups.bathroom) {
+            var wc = self._bathGeometry.wc;
+            var angle = .5 * Math.PI + .60 * Math.cos(2 * phase);
+            var surface = self.sceneGroups.bathroom.localToWorld(new T.Vector3(
+              wc.x + .01 + .165 * Math.cos(angle), wc.seatY + .042, wc.z + .198 * Math.sin(angle)));
+            hf = reachGrip(self, actor, handSpec, surface.clone().addScaledVector(up, .052));
+            palm = hf.palm;
+            pos.copy(palm).addScaledVector(up, -.024);
+            pos.y = Math.max(pos.y, surface.y + .028);
+            quat.setFromAxisAngle(up, angle - Math.PI / 2);
+            quat.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0), Math.PI));
+            contact = surface; tip = pos.clone().addScaledVector(up, -.028); stage = 'wipe';
+          } else if (kitchen && b.station === 'prep_cut' && (type === 'knife' || type === 'food')) {
+            var board = kitchen.prep;
+            var cut = .031 * (1 - Math.cos(phase * 5));
+            var isKnife = type === 'knife';
+            var cutTarget = local(board.x + (isKnife ? -.047 : .04),
+              board.topY + (isKnife ? .049 + cut : .063), board.z + (isKnife ? -.116 : .016));
+            var support = cutTarget.clone().addScaledVector(up, isKnife ? 0 : .046);
+            hf = reachGrip(self, actor, handSpec, support);
+            palm = hf.palm;
+            pos.copy(cutTarget).add(palm.clone().sub(support).clampLength(0, .012));
+            pos.y = Math.max(pos.y, cutTarget.y);
+            quat.copy(kitchenQ);
+            stage = isKnife ? 'chop' : 'steady';
+            contact = cutTarget; tip = pos.clone();
+          } else if (kitchen && type === 'bowl' && b.station === 'prep_mix') {
+            var mix = kitchen.mixStation;
+            var mixCenter = local(mix.x - .041, mix.topY + .257, mix.z - .074);
+            hf = reachGrip(self, actor, handSpec, mixCenter.clone().addScaledVector(up, -.04), .205);
+            palm = hf.palm;
+            pos.copy(palm).addScaledVector(up, .04);
+            quat.copy(kitchenQ);
+          } else if (kitchen && spec.mode === 'stir' && (type === 'ladle' || (type === 'spoon' && bowl))) {
+            var pot = kitchen.cooktop;
+            var stirring = type === 'ladle';
+            var center = stirring ? local(pot.x, pot.topY + .166, pot.z) : bowl.clone().addScaledVector(up, .054);
+            var arc = phase * 3;
+            var radiusStir = stirring ? .055 : .042;
+            contact = center.add(new T.Vector3(Math.cos(arc) * radiusStir, 0,
+              Math.sin(arc) * radiusStir).applyQuaternion(kitchenQ));
+            var shaft = stirring ? .205 : .184;
+            var dir = new T.Vector3(.65, -.73, .21).normalize().applyQuaternion(kitchenQ);
+            hf = reachGrip(self, actor, handSpec, contact.clone().addScaledVector(dir, -shaft), .215);
+            palm = hf.palm; pos.copy(palm);
+            dir.copy(contact).sub(pos).normalize();
+            pos.addScaledVector(dir, clamp(pos.distanceTo(contact) - shaft, -.022, .022));
+            quat = _quatBasisZ(dir, up);
+            tip = pos.clone().addScaledVector(dir, shaft);
+            stage = 'stir';
+          } else if (kitchen && type === 'plate' && b.station === 'sink') {
+            var sink = kitchen.sink;
+            var plateGoal = local(sink.x + .042, sink.topY + .065, sink.z - .018);
+            var edge = new T.Vector3(.069, -.022, 0).applyQuaternion(kitchenQ);
+            hf = reachGrip(self, actor, handSpec, plateGoal.clone().add(edge));
+            palm = hf.palm; pos.copy(palm).sub(edge);
+            pos.y = Math.max(pos.y, sink.topY + .032);
+            quat.copy(kitchenQ); plate = pos.clone();
+          } else if (kitchen && b.station === 'counter' && type === 'sponge' && handSpec === 'L') {
+            // The spare sponge stays in the supporting hand while the towel wipes.
+            pos.copy(palm).addScaledVector(up, -.018);
+            pos.y = Math.max(pos.y, local(0, kitchen.wipeStation.topY, 0).y + .028);
+            quat.copy(kitchenQ);
+            stage = 'hold';
+          } else if (kitchen && (type === 'sponge' || type === 'dishcloth') && (plate || b.station === 'counter')) {
+            var pad = type === 'sponge' ? .028 : .010;
+            var stroke = Math.sin(phase * 3);
+            var wipe = kitchen.wipeStation;
+            contact = plate ? plate.clone().add(new T.Vector3(-.03 + stroke * .029, .012,
+              .022 * Math.cos(phase * 3)).applyQuaternion(kitchenQ)) :
+              local(wipe.x - .16 + stroke * .025, wipe.topY, -.232 + .023 * Math.cos(phase * 3));
+            hf = reachGrip(self, actor, handSpec, contact.clone().addScaledVector(up, pad + .024), .36);
+            palm = hf.palm; pos.copy(palm).addScaledVector(up, -.024);
+            pos.y = Math.max(pos.y, contact.y + pad);
+            quat.copy(kitchenQ);
+            if (type === 'sponge') quat.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0), Math.PI));
+            tip = pos.clone().addScaledVector(up, -pad); stage = 'wipe';
+          } else if (type === 'spoon' && bowl && lips && spec.mode === 'eat') {
+            var food = bowl.clone().addScaledVector(up, .053);
+            var lift = smooth((palm.y - food.y - .035) / Math.max(.12, lips.y - food.y - .15));
+            var bite = lips.clone().addScaledVector(rootFwd, .027);
+            var aim = food.clone().lerp(bite, lift);
+            aim.y += .035 * Math.sin(Math.PI * lift);
+            var spoonDir = rootRight.clone().negate().addScaledVector(rootFwd, -.42 * lift)
+              .addScaledVector(up, -.42 + .77 * lift).normalize();
+            var reach = .112;
+            var grip = aim.clone().addScaledVector(spoonDir, -reach);
+            hf = reachGrip(self, actor, handSpec, grip);
+            palm = hf.palm; pos.copy(palm);
+            spoonDir.copy(aim).sub(pos).normalize();
+            // Slide the grip along a rigid handle by at most 18 mm.
+            var length = reach;
+            pos.addScaledVector(spoonDir, clamp(pos.distanceTo(aim) - reach, -.018, .018));
+            if (lift < .45) spoonDir.y = Math.max(spoonDir.y, (food.y - pos.y) / length);
+            quat = _quatBasisZ(spoonDir, up);
+            contact = aim; tip = pos.clone().addScaledVector(spoonDir.normalize(), length);
+            stage = lift < .05 ? 'scoop' : lift > .95 ? 'bite' : 'transfer';
+          } else if ((type === 'glass' || type === 'teacup') && spec.mode === 'sip' && lips) {
+            var cup = type === 'teacup', height = cup ? .032 : .051, radius = cup ? .041 : .032;
+            var sip = smooth((palm.y - lips.y + .225) / .135);
+            var sideDir = rootRight.clone().multiplyScalar(handSpec === 'L' ? -1 : 1);
+            var handle = sideDir.multiplyScalar(cup ? .052 : .029);
+            var tilt = -.53 * sip;
+            quat = _quatBasisZ(rootFwd, up);
+            quat.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0), tilt));
+            var rim = new T.Vector3(0, height, -radius).applyQuaternion(quat);
+            var lip = lips.clone().addScaledVector(rootFwd, .008);
+            var goal = lip.clone().sub(rim).add(handle);
+            hf = reachGrip(self, actor, handSpec, palm.clone().lerp(goal, sip));
+            palm = hf.palm; pos.copy(palm).sub(handle);
+            pos.add(lip.clone().sub(rim).sub(pos).clampLength(0, .012).multiplyScalar(sip));
+            if (handSpec === 'R') quat.multiply(new T.Quaternion().setFromAxisAngle(up, Math.PI));
+            tip = pos.clone().add(rim); contact = lip;
+            stage = sip > .9 && tip.distanceTo(lip) < .02 ? 'sip' : 'hold';
+            if (cup && kitchen && b.station === 'dining' && sip === 0) {
+              var table = kitchen.dining;
+              var seat = self._sceneAnchorsManifest.kitchen[clip];
+              var rest = seat && local(seat.x + .16, table.topY + .0345, table.z - .323);
+              if (rest && rest.distanceTo(pos) < .22) {
+                var place = smooth((rest.y + .115 - pos.y) / .094);
+                var held = pos.clone().lerp(rest, place);
+                hf = reachGrip(self, actor, handSpec, held.clone().add(handle));
+                palm = hf.palm;
+                pos.copy(palm).sub(handle).lerp(held, place);
+                pos.y = Math.max(rest.y, pos.y);
+                stage = place >= .999 ? 'rest' : st.clipTime < st.clipDur / 2 ? 'lift' : 'lower';
+                tip = pos.clone(); contact = rest;
+              }
+            }
+          } else if (type === 'sponge') {
+
             pos.copy(palm).addScaledVector(palmN, .024).addScaledVector(fwd, .008);
             quat = _quatBasisZ(fwd, palmN);
           } else if (type === 'dishcloth') {
@@ -1378,7 +1587,9 @@
           handDist = Math.round(pos.distanceTo(palm) * 1000) / 1000;
         }
         rig.group.position.copy(pos); rig.group.quaternion.copy(quat);
-        rig.group.scale.setScalar(sc);
+        if (type === 'bowl') bowl = pos.clone();
+        rig.group.scale.setScalar(1);
+        if (type === 'spoon' && tip) rig.group.scale.z = (spec.mode === 'eat' ? length : shaft) / .155;
         rig.group.visible = true; rig.group.updateMatrixWorld(true);
         var nrm2 = new T.Vector3(0, 0, 1).applyQuaternion(quat);
         facing = Math.round(nrm2.dot(camPos.clone().sub(pos).normalize()) * 100) / 100;
@@ -1387,12 +1598,13 @@
         type: type, activity: ref.key, clip: clip, mode: spec.mode || b.mode || '', screen: kind,
         hand: spec.hand || '', label: lbl, visible: true, handPropCount: specs.length,
         station: b.station || '', position: [Math.round(pos.x * 1000) / 1000, Math.round(pos.y * 1000) / 1000, Math.round(pos.z * 1000) / 1000],
+        phase: stage, contactError: tip && contact ? tip.distanceTo(contact) : null,
         handDistance: handDist, screenFacingCamera: facing, age: Math.round((st.age || 0) * 100) / 100
       };
       items.push(dbg); if (!firstDebug) firstDebug = dbg;
     });
     this._propGaze[actorKey] = null;
-    this._propDebug[actorKey] = firstDebug ? Object.assign(firstDebug, { items: items }) : null;
+    this._propDebug[actorKey] = firstDebug ? Object.assign({}, firstDebug, { items: items }) : null;
   };
   function clipDurationFallback(ref) {
     var d = ref && ref.binding && ref.binding.duration;

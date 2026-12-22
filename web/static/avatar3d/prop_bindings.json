@@ -219,7 +219,7 @@
    "slot": "bathroom_front",
    "x": 0.42,
    "z": 0.88,
-   "yaw": 1.42,
+   "yaw": -1.72,
    "focusX": 1.0,
    "focusZ": 0.8,
    "approach": {
@@ -1930,6 +1930,22 @@
     }
    ],
    "activity": "w70_rest_stretch"
+  },
+  "k70_clean_toilet": {
+   "label": "Schwamm",
+   "station": "bathroom_front",
+   "type": "sponge",
+   "mode": "wipe",
+   "hand": "R",
+   "hand_props": [
+    {
+     "type": "sponge",
+     "hand": "R",
+     "mode": "wipe",
+     "label": "Schwamm"
+    }
+   ],
+   "activity": "k70_clean_toilet"
   }
  },
  "clip_index": {
@@ -2016,7 +2032,8 @@
   "w70_sauna_water_talk": "w70_sauna_water_talk",
   "w70_sauna_aufguss_silent": "w70_sauna_aufguss_silent",
   "w70_sauna_aufguss_talk": "w70_sauna_aufguss_talk",
-  "w70_rest_stretch": "w70_rest_stretch"
+  "w70_rest_stretch": "w70_rest_stretch",
+  "k70_clean_toilet": "k70_clean_toilet"
  },
  "sessions": {
   "sofa_quiet": [

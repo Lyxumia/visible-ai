@@ -157,7 +157,7 @@ class LibraryV67Tests(unittest.TestCase):
         self.assertTrue(movement["paired"])
         self.assertEqual(len(cfg["movements"]), 547)
         self.assertEqual(len(cfg["private_movements"]), 122)
-        self.assertEqual(len([m for m in cfg["movements"] if m.get("section") == "unassigned"]), 26)
+        self.assertEqual(len([m for m in cfg["movements"] if m.get("section") == "unassigned"]), 25)
         self.assertTrue(all(m.get("required_outfit") == "nude" for m in cfg["private_movements"]))
         public_ids = {m["id"] for m in cfg["movements"]}
         self.assertTrue(public_ids.isdisjoint({m["id"] for m in cfg["private_movements"]}))
@@ -468,7 +468,7 @@ class UiV67ContractTests(unittest.TestCase):
         self.assertIn('content="mateo-v75"', html)
         self.assertIn("var CLIENT_BUILD = 'mateo-v75';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
         self.assertIn("var VERSION = 'mateo-v75';", sw)
-        for token in ("/static/app.js?v=77", "/static/avatar3d.js?v=43", "/static/avatar3d_companion.js?v=17", "/static/styles.css?v=54"):
+        for token in ("/static/app.js?v=78", "/static/avatar3d.js?v=44", "/static/avatar3d_companion.js?v=18", "/static/styles.css?v=55"):
             self.assertIn(token, html)
             self.assertIn(token, sw)
 

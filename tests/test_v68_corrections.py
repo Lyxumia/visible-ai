@@ -67,7 +67,7 @@ class LibraryV68Tests(unittest.TestCase):
         self.assertEqual(sections, ["alltag", "kueche", "buero", "wellness", "sport", "unterhaltung",
                                     "ruhe", "unassigned", "private"])
         unassigned = [a for a in self.catalog["activities"] if a.get("section") == "unassigned"]
-        self.assertEqual(len(unassigned), 26)
+        self.assertEqual(len(unassigned), 25)
         self.assertEqual(len(self.report["unassigned_ids"]), 26)
         self.assertTrue(all(a["id"].startswith("ls_random_") for a in unassigned if a["category"] == "emotionen"))
         self.assertTrue(all(a["category"] in ("fantasie", "kueche", "bad")
@@ -83,9 +83,9 @@ class LibraryV68Tests(unittest.TestCase):
         # All 14 v68 fantasy/Ouija clips plus 6 spontaneous one-shots; v70 adds 6 unclear imports.
         self.assertEqual(len([a for a in unassigned if a["category"] == "fantasie"]), 14)
         self.assertEqual(len([a for a in unassigned if a["id"].startswith("ls_random_")]), 6)
-        self.assertEqual(len([a for a in unassigned if a["id"].startswith(("k70_", "w70_"))]), 6)
+        self.assertEqual(len([a for a in unassigned if a["id"].startswith(("k70_", "w70_"))]), 5)
         cfg = jannik.gallery_config({})
-        self.assertEqual(len([m for m in cfg["movements"] if m.get("section") == "unassigned"]), 26)
+        self.assertEqual(len([m for m in cfg["movements"] if m.get("section") == "unassigned"]), 25)
         self.assertEqual(self.report["incompatible_total"], 0)
         self.assertEqual(self.report["incompatible_clips"], [])
 
@@ -339,9 +339,9 @@ class OutfitAndNudeClientContractsV68Tests(unittest.TestCase):
         self.assertIn('content="mateo-v75"', self.html)
         self.assertIn("var CLIENT_BUILD = 'mateo-v75';", self.app)
         self.assertIn("var VERSION = 'mateo-v75';", self.sw)
-        for tok in ("/static/app.js?v=77", "/static/jannik.js?v=16", "/static/avatar3d.js?v=43",
-                    "/static/avatar3d_props.js?v=5", "/static/avatar3d_companion.js?v=17",
-                    "/static/styles.css?v=54"):
+        for tok in ("/static/app.js?v=78", "/static/jannik.js?v=16", "/static/avatar3d.js?v=44",
+                    "/static/avatar3d_props.js?v=6", "/static/avatar3d_companion.js?v=18",
+                    "/static/styles.css?v=55"):
             self.assertIn(tok, self.html, tok)
             self.assertIn(tok, self.sw, tok)
         # jannik voice phrase map must skip technically incompatible entries.

@@ -86,7 +86,7 @@ class V70CatalogTests(unittest.TestCase):
         self.assertEqual(len(w70), 13)
         self.assertEqual(len(k70) + len(w70), 66)
         self.assertTrue(all(not a["private"] for a in k70 + w70))
-        self.assertEqual(len([a for a in acts if a.get("section") == "unassigned"]), 26)
+        self.assertEqual(len([a for a in acts if a.get("section") == "unassigned"]), 25)
 
     def test_all_sauna_and_wellness_activities_are_base_model_only(self):
         w70 = [a for a in self.catalog["activities"] if a["id"].startswith("w70_")]
@@ -173,7 +173,7 @@ class V70CatalogTests(unittest.TestCase):
 
     def test_wellness_props_geometry_anchors_and_pair_scene_anchors(self):
         self.assertEqual(self.props["version"], "v70")
-        self.assertEqual(len(self.props["bindings"]), 84)
+        self.assertEqual(len(self.props["bindings"]), 85)
         self.assertEqual(self.props["scene_geometry"].keys() >= {"kitchen", "study", "sauna"}, True)
         self.assertEqual(set(self.props["scene_geometry"]), {"kitchen", "study", "sauna"})
         self.assertEqual(set(self.props["bath_anchors"]) >= {
@@ -476,9 +476,9 @@ class V70ClientContractTests(unittest.TestCase):
         self.assertIn('content="mateo-v75"', self.html)
         self.assertIn("var CLIENT_BUILD = 'mateo-v75';", self.app)
         self.assertIn("var VERSION = 'mateo-v75';", self.sw)
-        for tok in ("/static/app.js?v=77", "/static/jannik.js?v=16", "/static/avatar3d.js?v=43",
-                    "/static/avatar3d_props.js?v=5", "/static/avatar3d_companion.js?v=17",
-                    "/static/styles.css?v=54"):
+        for tok in ("/static/app.js?v=78", "/static/jannik.js?v=16", "/static/avatar3d.js?v=44",
+                    "/static/avatar3d_props.js?v=6", "/static/avatar3d_companion.js?v=18",
+                    "/static/styles.css?v=55"):
             self.assertIn(tok, self.html, tok)
             self.assertIn(tok, self.sw, tok)
         self.assertIn("animations_v70.glb", self.sw)

@@ -149,7 +149,7 @@
     if (!(this._pixelRatio > 0)) this._pixelRatio = maxPr;
     if (this._pixelRatio > maxPr) this._pixelRatio = maxPr;
     var pr = Math.max(0.85, Math.min(maxPr, this._pixelRatio));
-    var bw = Math.max(1, Math.round(cw * pr)), bh = Math.max(1, Math.round(ch * pr));
+    var bw = Math.max(1, Math.floor(cw * pr)), bh = Math.max(1, Math.floor(ch * pr));
     var changed = !!(force || cw !== this._cssW || ch !== this._cssH || c.width !== bw || c.height !== bh);
     if (!changed) return false;
     this._cssW = cw; this._cssH = ch;
@@ -620,12 +620,34 @@
     }
     return this._cacheLimit;
   };
+  // Preloads and both actors can request the same GLB before its first download ends.
+  Avatar3DClient.prototype._modelBytes = function (url, headers) {
+    var self = this, pending = this._pendingModels || (this._pendingModels = new Map());
+    var cached = this.modelCache[url];
+    if (cached) {
+      this._cacheBuffer(url, cached);
+      return Promise.resolve(cached);
+    }
+    if (pending.has(url)) return pending.get(url);
+    var request = fetch(url, { credentials: 'same-origin', headers: headers, cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.arrayBuffer();
+      }).then(function (buf) {
+        self._cacheBuffer(url, buf);
+        return buf;
+      }).finally(function () { pending.delete(url); });
+    pending.set(url, request);
+    return request;
+  };
   Avatar3DClient.prototype._cacheBuffer = function (url, buf) {
     // A preload can finish after private mode was closed.
     var outfit = urlOutfit(url);
     if (!this.privateOn && (outfit === 'nude' || outfit === 'basis')) return;
     this.modelCache[url] = buf;
-    if (this.modelCacheOrder.indexOf(url) < 0) this.modelCacheOrder.push(url);
+    var index = this.modelCacheOrder.indexOf(url);
+    if (index >= 0) this.modelCacheOrder.splice(index, 1);
+    this.modelCacheOrder.push(url);
     // Keep a small LRU large enough for both avatars without unbounded growth;
     // the limit is device-dependent (see _modelCacheLimit).
     var limit = this._modelCacheLimit();
@@ -659,10 +681,7 @@
     this._loadingNow = true;
     this._notifyLoading(true, avatar);
     var animPromise = this._loadAnims();
-    var got = this.modelCache[url] ? Promise.resolve(this.modelCache[url]) : fetch(url, { credentials: 'same-origin', headers: headers, cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.arrayBuffer();
-    }).then(function (buf) { self._cacheBuffer(url, buf); return buf; });
+    var got = this._modelBytes(url, headers);
     got.then(function (buf) {
       if (token !== self.token) return null;
       return new Promise(function (resolve, reject) {
@@ -691,15 +710,14 @@
   };
   Avatar3DClient.prototype._preloadOutfits = function (avatar) {
     var self = this;
-    if (this.basisContext) return;
+    if (this.basisContext || this._modelCacheLimit() <= 4) return;
     var list = ['alltag', 'sport'];
     if (this.privateOn) { list.push('nude'); list.push('basis'); }
     var headers = this.options.authHeaders ? this.options.authHeaders() : {};
     list.forEach(function (o) {
       var url = avatarModelUrl(avatar, o);
       if (self.modelCache[url]) return;
-      fetch(url, { credentials: 'same-origin', headers: headers, cache: 'no-store' }).then(function (r) { return r.ok ? r.arrayBuffer() : null; })
-        .then(function (buf) { if (buf && !self.modelCache[url]) self._cacheBuffer(url, buf); }).catch(function () {});
+      self._modelBytes(url, headers).catch(function () {});
     });
   };
   Avatar3DClient.prototype._disposeRoot = function (obj) {
@@ -3260,12 +3278,12 @@
       });
       bx(g, .36, .008, .86, DX, DT + .004, TZ, 0x8b5d52, { roughness: .94 });
       [DX - .30, DX + .30].forEach(function (cx) {
-        var pz = TZ - .34;
-        cyl(g, .105, .105, .012, cx, DT + .012, pz, 0xf4f0e8, { roughness: .32 }, 20);
-        cyl(g, .076, .076, .004, cx, DT + .020, pz, 0xe7e1d5, { roughness: .4 }, 16);
-        bx(g, .014, .006, .16, cx - .14, DT + .009, pz, 0xc6ced4, metalOpt);
-        bx(g, .014, .006, .16, cx + .14, DT + .009, pz, 0xc6ced4, metalOpt);
-        cyl(g, .034, .028, .095, cx + .19, DT + .048, pz + .06, 0xd9e7ea, { roughness: .12, metalness: .04, transparent: true, opacity: .42 }, 14);
+        var pz = TZ - .21;
+        cyl(g, .105, .105, .012, cx, DT + .006, pz, 0xf4f0e8, { roughness: .32 }, 20);
+        cyl(g, .076, .076, .004, cx, DT + .014, pz, 0xe7e1d5, { roughness: .4 }, 16);
+        bx(g, .014, .006, .16, cx - .14, DT + .003, pz, 0xc6ced4, metalOpt);
+        bx(g, .014, .006, .16, cx + .14, DT + .003, pz, 0xc6ced4, metalOpt);
+        cyl(g, .034, .028, .095, cx + .155, DT + .048, pz + .10, 0xd9e7ea, { roughness: .12, metalness: .04, transparent: true, opacity: .42 }, 14);
       });
       // teapot, cup and fruit bowl in the table centre
       var TCZ = TZ + .02;
@@ -3422,8 +3440,10 @@
       mscreen.position.set(MC.x, DTOP + .40, MC.z + .021);
       mscreen.rotation.y = MC.yaw || 0; g.add(mscreen);
       // keyboard, mouse, mouse pad, notebook, pen cup, mug, desk lamp
-      bx(g, .46, .018, .145, 0.06, DTOP + .012, -0.24, 0x20262b, { roughness: .45, metalness: .2 });
-      for (var kr = 0; kr < 3; kr++) bx(g, .41, .005, .012, 0.06, DTOP + .023, -0.283 + kr * .04, 0x3d464e, { roughness: .7 });
+      var keyboard = self._studyKeyboard = new T.Group();
+      g.add(keyboard);
+      bx(keyboard, .46, .018, .145, 0.06, DTOP + .012, -0.24, 0x20262b, { roughness: .45, metalness: .2 });
+      for (var kr = 0; kr < 3; kr++) bx(keyboard, .41, .005, .012, 0.06, DTOP + .023, -0.283 + kr * .04, 0x3d464e, { roughness: .7 });
       bx(g, .27, .004, .21, .40, DTOP + .006, -0.23, 0x1e2c33, { roughness: .85 });
       var mouse = ball(g, .036, .40, DTOP + .032, -0.23, 0xd9dee2, { roughness: .35, metalness: .1 }, 1.15, .72, 1.52);
       bx(g, .23, .028, .30, -0.63, DTOP + .018, -0.22, 0xd9cdb8, { roughness: .85 }, -.12);
@@ -3853,16 +3873,77 @@
       var wood = 0x6b4a35, woodDark = 0x3a2a21, stone = 0x9a8f80, brass = 0xc8ae78;
       // Große Bodenplatte unter der gesamten Wohnung verhindert Lücken zwischen Modulen.
       bx(g, 27.6, .045, 14.9, -2.75, -.035, 7.65, 0x272423, { roughness: .9 });
-      // Flurboden aus langen Dielen + läuferartiger Teppich.
-      bx(g, x1 - x0, .038, z1 - z0, cx, .014, cz, 0x6a503d, { roughness: .78 });
-      for (var px = x0 + .55; px < x1; px += .92) bx(g, .012, .004, z1 - z0 - .08, px, FY + .004, cz, 0x4b3526, { roughness: .85 });
-      bx(g, 8.6, .012, .82, -2.4, FY + .006, cz, 0x71655a, { roughness: .96 });
-      bx(g, 8.25, .004, .64, -2.4, FY + .014, cz, 0x8f8274, { roughness: .96 });
+      // The runner and the timber floor meet the same datum as the rooms.
+      var oak = canvasTex(512, 128, function (c, w, h) {
+        for (var i = 0; i < 8; i++) {
+          c.fillStyle = ['#956c50','#a47a57','#926849','#9d7151'][i%4];
+          c.fillRect(0, i*16, w, 16);
+          c.fillStyle = 'rgba(49,31,20,.32)';
+          c.fillRect(0, i*16, w, 1);
+          c.fillRect((i*179)%w, i*16, 1, 16);
+          for (var t = 0; t < 5; t++) {
+            c.fillStyle='rgba(65,39,19,.09)';
+            c.fillRect((i*33+t*83)%w, i*16+2+t*2.7, 85+t*12, 1);
+          }
+        }
+      });
+      oak.wrapS = T.RepeatWrapping; oak.repeat.x = 5;
+      var decking = new T.Mesh(new T.PlaneGeometry(x1-x0, z1-z0+.12),
+        new T.MeshStandardMaterial({map:oak, roughness:.74}));
+      decking.rotation.x = -Math.PI/2; decking.position.set(cx, FY-.001, cz); g.add(decking);
+      bx(g, 11.6, .004, .91, -3.74, FY + .001, cz, 0x315854, {roughness:.98});
+      bx(g, 11.48, .002, .80, -3.74, FY + .004, cz, 0xb79063, {roughness:.98});
+      bx(g, 11.43, .002, .75, -3.74, FY + .006, cz, 0x41665f, {roughness:.98});
+      // Inward-facing wall panels close the open sides of the room sets.
+      // Back faces remain open for the exterior camera and the overview.
+      function returnWall(x, za, zb, sign) {
+        var panel = new T.Mesh(new T.PlaneGeometry(zb-za, 2.58), sharedMat(0x9b8067,{roughness:.88}));
+        panel.rotation.y = sign*Math.PI/2;
+        panel.position.set(x,1.29,(za+zb)/2);g.add(panel);
+        var inset = new T.Mesh(new T.PlaneGeometry((zb-za)*.64,1.45),
+          new T.MeshBasicMaterial({map:duskWindowTexture(),toneMapped:false}));
+        inset.rotation.y=panel.rotation.y;
+        inset.position.set(x+sign*.012,1.52,(za+zb)/2);g.add(inset);
+      }
+      returnWall(-3.95,z1,14.18,1); returnWall(6.95,z1,14.18,-1);
+      returnWall(-12.82,1.08,z0,1); returnWall(-5.90,1.08,z0,-1);
+      returnWall(-15.45,z1,14.18,1); returnWall(-4.55,z1,14.18,-1);
+      // End walls and clerestories close the view down both ends of the passage.
+      [x0, x1].forEach(function (x) {
+        bx(g,.07,2.52,z1-z0,x,1.26,cz,0x92745d);
+        var windowPane = new T.Mesh(new T.PlaneGeometry(1.42,1.88),
+          new T.MeshBasicMaterial({map:duskWindowTexture(),toneMapped:false}));
+        windowPane.rotation.y=x===x0 ? Math.PI/2 : -Math.PI/2;
+        windowPane.position.set(x+(x === x0 ? .04 : -.04),1.35,cz);g.add(windowPane);
+      });
+      // A one-sided ceiling is visible from below, leaving the overhead view open.
+      var soffit = new T.Mesh(new T.PlaneGeometry(x1-x0,z1-z0),
+        new T.MeshStandardMaterial({color:0xbba68e, roughness:.88}));
+      soffit.rotation.x=Math.PI/2;soffit.position.set(cx,2.57,cz);g.add(soffit);
       // Wände am Flur (Segmente aus dem gemeinsamen Layout, Öffnungen bleiben frei).
       (L.obstacles || []).forEach(function (o) {
         if (!/^hall_[ns]_/.test(o.label || '')) return;
         var w = o.x1 - o.x0, d = o.z1 - o.z0, mx = (o.x0 + o.x1) / 2, mz = (o.z0 + o.z1) / 2;
-        bx(g, w, 2.32, d, mx, FY + 1.16, mz, 0x3a312b, { roughness: .84 });
+        if (w > 1.65) {
+          var face = mz < cz ? 1 : -1;
+          var art = canvasTex(256, 192, function (c, width, height) {
+            c.fillStyle='#56402c'; c.fillRect(0,0,width,height);
+            c.fillStyle='#f0dfc0'; c.fillRect(5,5,246,182);
+            c.fillStyle=face>0?'#d18457':'#d5a347'; c.beginPath();
+            c.arc(face>0?82:161,76,37,0,Math.PI*2);c.fill();
+            ['#b56341','#537a70','#214642'].forEach(function(color,i) {
+              c.fillStyle=color;c.beginPath();c.moveTo(20,172);
+              for(var x=20;x<=236;x+=3) c.lineTo(x,102+i*23+17*Math.sin(x/47+i*2+face));
+              c.lineTo(236,172);c.fill();
+            });
+          });
+          var panel = new T.Mesh(new T.PlaneGeometry(1.02,.765),new T.MeshBasicMaterial({map:art}));
+          panel.position.set(mx,1.49,mz+face*(d/2+.009));
+          if(face<0)panel.rotation.y=Math.PI;
+          g.add(panel);
+          bx(g,.72,.025,.06,mx,1.94,mz+face*(d/2+.036),brass,{metalness:.4,roughness:.3});
+        }
+        bx(g, w, 2.56, d, mx, FY + 1.28, mz, 0x967c67, { roughness: .84 });
         bx(g, w + .02, .055, d + .03, mx, FY + 2.34, mz, wood, { roughness: .62 });
         bx(g, w, .075, d + .025, mx, FY + .055, mz, 0x29231f, { roughness: .7 });
       });
@@ -3875,8 +3956,9 @@
           bx(g, .09, .055, .15, dx, FY + 2.34, wz, brass, { metalness: .55, roughness: .32 });
         });
         bx(g, ox1 - ox0, .08, .13, oxm, FY + 2.30, wz, wood, { roughness: .58 });
-        bx(g, ox1 - ox0, .018, .20, oxm, FY + .012, wz, 0xa89a88, { roughness: .5 });
-        // schmaler Lichtspalt/Glasscheibe neben der Tür für moderne Optik
+        bx(g, ox1 - ox0, .006, .20, oxm, FY + .002, wz, 0xa89a88, { roughness: .5 });
+        bx(g,ox1-ox0,.19,.09,oxm,FY+2.435,wz,0x967c67);
+        if (d.room === 'living' || d.room === 'kitchen') return;
         var room = (L.rooms || {})[d.room] || {};
         var label = room.name || d.room;
         try {

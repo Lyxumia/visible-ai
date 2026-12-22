@@ -40,8 +40,9 @@ def main():
             page.route("**/*", serve)
             page.goto("http://127.0.0.1/")
             for name in ("vendor/three.min", "vendor/GLTFLoader", "avatar3d_layout",
-                         "avatar3d", "avatar3d_companion", "avatar3d_apartment"):
+                         "avatar3d", "avatar3d_props", "avatar3d_companion", "avatar3d_apartment"):
                 page.add_script_tag(path=f"web/static/{name}.js")
+            page.evaluate("m=>{window.__MATEO_PROP_MANIFEST__=m}", __import__("json").loads(Path("web/static/avatar3d/prop_bindings.json").read_text()))
             result = page.evaluate(script)
             path = output / f"walk-{width}x{height}.jpg"
             path.write_bytes(base64.b64decode(result["image"]))

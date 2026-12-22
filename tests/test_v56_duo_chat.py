@@ -704,10 +704,10 @@ class ClientAndOrchestratorContractTests(unittest.TestCase):
                          (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
         self.assertIn("var VERSION = 'mateo-v75';", sw)
-        self.assertIn("/static/app.js?v=77", sw)
-        self.assertIn("/static/avatar3d_companion.js?v=17", sw)
-        self.assertIn("/static/avatar3d.js?v=43", sw)
-        self.assertIn("/static/styles.css?v=54", sw)
+        self.assertIn("/static/app.js?v=78", sw)
+        self.assertIn("/static/avatar3d_companion.js?v=18", sw)
+        self.assertIn("/static/avatar3d.js?v=44", sw)
+        self.assertIn("/static/styles.css?v=55", sw)
 
     def test_ui_controls_and_duo_audio_client_contracts(self):
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")

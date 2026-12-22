@@ -487,6 +487,11 @@
       if (shared) { add(pActual); add(cActual); add('hallway'); }
       else { add(pActual); add('hallway'); if (this.compAction && cActual === pActual) add(cActual); }
     }
+    // Keep furnishings visible through the two wide openings during a crossing.
+    if (!this._propLow && pActual === 'hallway' && mode !== 'overview') {
+      if (this.root.position.x < -5.0) add('kitchen');
+      if (this.root.position.x > -5.5) add('living');
+    }
     // Camera room must always be visible, whichever room it currently occupies.
     var camR = (this._aptCamPos && this._aptRoomAtWorld) ? this._aptRoomAtWorld(this._aptCamPos.x, this._aptCamPos.z) : '';
     if (camR) add(camR);
@@ -556,9 +561,17 @@
     if (!actor || !actor.root || !b) return;
     var u = clamp((now - b.start) / b.dur, 0, 1), su = u * u * (3 - 2 * u);
     var p = actor.root.position;
+    var before = p.clone();
     p.x = b.fromX + (p.x - b.fromX) * su;
     p.y = b.fromY + (p.y - b.fromY) * su;
     p.z = b.fromZ + (p.z - b.fromZ) * su;
+    // Camera bounds must follow the blended world position, including arrival.
+    var box = actor._lastBounds;
+    if (box) {
+      box.minX += p.x - before.x; box.maxX += p.x - before.x;
+      box.minY += p.y - before.y; box.maxY += p.y - before.y;
+      box.minZ += p.z - before.z; box.maxZ += p.z - before.z;
+    }
     var dy = actor.root.rotation.y - b.fromYaw;
     while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2;
     actor.root.rotation.y = b.fromYaw + dy * su;
@@ -760,6 +773,7 @@
     // direction or the room yaw would otherwise stick or accumulate.  Animated
     // furniture, bath and scene anchors set their own local yaw in origGround.
     if (this.root) {
+      this.root.position.x = this.root.position.z = 0;
       this.root.rotation.y = 0;
       this.root.updateMatrixWorld(true);
     }
@@ -1577,7 +1591,7 @@
     if (camRoom && camRoom !== 'hallway' && camRoomNow === 'hallway') {
       var dIn = doorFor(camRoom);
       var doorDist = 0;
-      if (dIn && dIn.opening) doorDist = Math.hypot(rootW.x - (dIn.opening[0] + dIn.opening[1]) / 2, rootW.z - (corridor.z0));
+      if (dIn && dIn.opening) doorDist = Math.hypot(rootW.x - (dIn.opening[0] + dIn.opening[1]) / 2, rootW.z - (dIn.side === 'south' ? corridor.z1 : corridor.z0));
       if (!dIn || doorDist < 1.8) {
         var cIn = corridorCam(camRoom, rootW.x);
         var fovIn = aptFitFov(self, cIn, targetW, [actor], aspect, 78);
@@ -1744,12 +1758,15 @@
     var T = root.THREE; if (!T) return null;
     var targetW = aptWorldBoundsCenter(bounds) || { x: actors[0].root.position.x, y: 1.0, z: actors[0].root.position.z };
     targetW = { x: targetW.x, y: Math.max(0.48, Math.min(1.38, targetW.y + 0.04)), z: targetW.z };
-    var quantTarget = [Math.round(targetW.x * 10), Math.round(targetW.y * 10), Math.round(targetW.z * 10),
-      Math.round((bounds.maxX - bounds.minX) * 10), Math.round((bounds.maxY - bounds.minY) * 10),
-      Math.round((bounds.minZ + bounds.maxZ) * 5)].join(',');
-    var cacheKey = [room, actorKey, viewKey, clip, actors.length > 1 ? 'pair' : 'single', quantTarget].join('|');
+    // Key by station, not the current width of a gesturing actor.
+    var cacheKey = [room, actorKey, viewKey, clip, actors.length, aspect.toFixed(3),
+      self.apartmentCameraMode].join('|');
     var now = nowS();
     var cache = self._aptViewCache;
+    if (cache && cache.key === cacheKey && cache.target &&
+        Math.hypot(cache.target.x-targetW.x, cache.target.y-targetW.y, cache.target.z-targetW.z) < .24) {
+      targetW = cache.target;
+    } else cache = null;
     var bList = actors.map(function (a) { return boundsForActor(self, a); });
     if (cache && cache.key === cacheKey && cache.cam) {
       var age = now - (cache.checkedAt || 0);
@@ -1831,7 +1848,7 @@
       self._aptConcealBlockers(blockers2);
       chosen = { cam: cFallback, fov: aptFitFov(self, cFallback, targetW, actors, aspect, 86), blocked: 0, rr: self._aptRoomAtWorld(cFallback.x, cFallback.z) || '' };
     }
-    self._aptViewCache = { key: cacheKey, cam: chosen.cam, fov: chosen.fov, viewKey: viewKey,
+    self._aptViewCache = { key: cacheKey, target: targetW, cam: chosen.cam, fov: chosen.fov, viewKey: viewKey,
       mode: (self.apartmentCameraMode || 'auto'), checkedAt: now };
     return { pos: chosen.cam, target: targetW, fov: chosen.fov, far: 120, mode: self.apartmentCameraMode || 'auto',
       viewKey: viewKey, bounds: bounds, blocked: chosen.blocked, fitActors: actors, fitTarget: targetW };
@@ -2061,14 +2078,14 @@
       }
     }
     // Check the interpolated viewpoint, including frames crossing a doorway.
-    if (want.walking && want.fitActors) {
-      this._aptWalkCutaway = true;
-      var walker = want.fitActors[0];
-      var walkingBounds = boundsForActor(this, walker);
+    if (want.fitActors && (want.walking || this._aptCameraViewKey !== want.viewKey || snap || this._aptWalkCutawayPending)) {
+      this._aptWalkCutawayPending = !!want.walking;
+      this._aptWalkCutaway = !!want.walking;
+      var cameraBounds = want.fitActors.map(function (actor) { return boundsForActor(this, actor); }, this);
       this._aptRestoreConcealed();
       var hidden = [];
       for (var layer = 0; layer < 3; layer++) {
-        var foreground = aptBlockersFor(this, this._aptCamPos, [walker], [walkingBounds]);
+        var foreground = aptBlockersFor(this, this._aptCamPos, want.fitActors, cameraBounds);
         if (!foreground.length) break;
         hidden = hidden.concat(foreground);
         this._aptConcealBlockers(hidden);

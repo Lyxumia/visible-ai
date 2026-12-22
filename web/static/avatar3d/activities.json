@@ -25052,7 +25052,7 @@
    "private": false,
    "scene": "bathroom",
    "effect": "care",
-   "section": "unassigned",
+   "section": "alltag",
    "original_name": "Cleaning Toilet",
    "original_name_source": "Sims-4-Paketlabel",
    "source": "Sims-4-Paket",
@@ -25063,7 +25063,7 @@
    "participants": 1,
    "group": "solo",
    "furniture": [
-    "Badezimmer"
+    "WC"
    ],
    "outfits": [
     "alltag",
@@ -25084,15 +25084,21 @@
    "environment_binding": {
     "scene": "bathroom",
     "slot": "bathroom_front",
-    "label": "Badezimmer"
+    "label": "WC"
    },
    "activity_tags": [
     "bad",
     "putzen",
     "toilette",
-    "unzugeordnet"
+    "sponge"
    ],
-   "unassigned_reason": "Kein WC in der Badezimmer-Szene vorhanden; Animation bleibt erhalten und einzeln startbar."
+   "prop_binding": {
+    "label": "Schwamm",
+    "station": "bathroom_front",
+    "type": "sponge",
+    "mode": "wipe",
+    "hand": "R"
+   }
   },
   {
    "id": "k70_bowl_give_01",

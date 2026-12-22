@@ -80,7 +80,7 @@ class FurnitureGroundingContractTests(unittest.TestCase):
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
         self.assertIn('content="mateo-v75"', html)
-        for tok in ("/static/avatar3d.js?v=43", "/static/avatar3d_companion.js?v=17", "/static/app.js?v=77"):
+        for tok in ("/static/avatar3d.js?v=44", "/static/avatar3d_companion.js?v=18", "/static/app.js?v=78"):
             self.assertIn(tok, html)
             self.assertIn(tok, (ROOT / "web/sw.js").read_text(encoding="utf-8"))
         self.assertIn("var VERSION = 'mateo-v75';", (ROOT / "web/sw.js").read_text(encoding="utf-8"))

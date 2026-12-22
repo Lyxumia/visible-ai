@@ -377,9 +377,9 @@ class ApartmentClientContractTests(unittest.TestCase):
         self.assertIn('content="mateo-v75"', self.html)
         self.assertIn("var CLIENT_BUILD = 'mateo-v75';", self.app)
         self.assertIn("var VERSION = 'mateo-v75';", self.sw)
-        for tok in ("/static/app.js?v=77", "/static/avatar3d.js?v=43", "/static/avatar3d_layout.js?v=5",
-                    "/static/avatar3d_apartment.js?v=7", "/static/avatar3d_companion.js?v=17",
-                    "/static/avatar3d_props.js?v=5", "/static/styles.css?v=54", "/static/avatar3d/apartment.json"):
+        for tok in ("/static/app.js?v=78", "/static/avatar3d.js?v=44", "/static/avatar3d_layout.js?v=5",
+                    "/static/avatar3d_apartment.js?v=7", "/static/avatar3d_companion.js?v=18",
+                    "/static/avatar3d_props.js?v=6", "/static/styles.css?v=55", "/static/avatar3d/apartment.json"):
             self.assertIn(tok, self.html if tok != "/static/avatar3d/apartment.json" else self.sw, tok)
             self.assertIn(tok, self.sw, tok)
         # Script order: layout before avatar3d, apartment layer after companion, before app.

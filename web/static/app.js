@@ -5536,6 +5536,7 @@
         State.living.pairIndex = data.activity_index || {};
         State.living.pairCount = data.count || data.pairs.length;
         State.living.pairLoaded = true;
+        if (quickActivityOpen) renderQuickActivityList();
         renderLivingUI();
       }).catch(function () { State.living.pairLoading = false; });
   }
@@ -7402,7 +7403,7 @@
   /* =====================================================================
    * v73: Vereinfachte Hauptsteuerung (direkte zentrale Bedienung)
    * ===================================================================== */
-  var quickActivityOpen = false;
+  var quickActivityOpen = false, quickTarget = 'primary', quickReturnFocus = null;
   function quickEl(id) { return document.getElementById(id); }
   function quickLayout() { return apartmentLayout() || (window.__MATEO_APARTMENT_LAYOUT || null); }
   function quickRoomCurrent() {
@@ -7593,6 +7594,34 @@
       if (a.private && !State.isPrivate) return false;
       return true;
     });
+    var targets = quickEl('quickActivityTargets'), duo = companionActive();
+    if (!duo) quickTarget = 'primary';
+    var targetSig = [settings.visualAvatar, companionAvatar(), duo].join('|');
+    if (targets.dataset.sig !== targetSig) {
+      targets.dataset.sig = targetSig;
+      targets.replaceChildren();
+      var choices = [['primary', avatarDisplayName(settings.visualAvatar)]];
+      if (duo) choices.push(['companion', avatarDisplayName(companionAvatar())], ['shared', 'Gemeinsam']);
+      choices.forEach(function (item) {
+        var label = String(item[1] || '').split(' ')[0];
+        if (item[0] !== 'shared' && duo && avatarDisplayName(companionAvatar()).split(' ')[0] === avatarDisplayName(settings.visualAvatar).split(' ')[0]) label = item[1];
+        var button = makeEl('button', 'quick-target', label);
+        button.title = item[1]; button.setAttribute('aria-label', item[1]);
+        button.type = 'button'; button.dataset.who = item[0];
+        button.addEventListener('click', function () {
+          quickTarget = item[0];
+          if (quickTarget === 'shared') loadPairCatalog();
+          renderQuickActivityList();
+        });
+        targets.appendChild(button);
+      });
+    }
+    Array.from(targets.children).forEach(function (item) {
+      item.setAttribute('aria-pressed', String(item.dataset.who === quickTarget));
+    });
+    var byId = Object.create(null);
+    all.forEach(function (entry) { byId[entry.id] = entry; });
+    var shared = quickTarget === 'shared';
     var cats = galleryOptions('categories');
     var catSel = quickEl('quickActivityCategory');
     if (catSel && !catSel.dataset.sig) {
@@ -7600,19 +7629,35 @@
       var oa = document.createElement('option'); oa.value = 'all'; oa.textContent = 'Alle Bereiche'; catSel.appendChild(oa);
       cats.forEach(function (c) { var o = document.createElement('option'); o.value = c.id; o.textContent = c.name; catSel.appendChild(o); });
     }
-    var rows = all.filter(function (a) {
-      if (cat !== 'all' && a.category !== cat) return false;
-      if (!q) return true;
-      var hay = [a.name, a.id, a.category, a.clip || '', (a.activity_tags || []).join(' '), (a.environment_binding && a.environment_binding.label) || ''].join(' ').toLowerCase();
-      return hay.indexOf(q) >= 0;
+    var rows = shared ? availablePairsForUI().filter(function (pair) {
+      return pairCategoryMatches(pair, cat, byId) && matchQuery(pairSearchText(pair, byId), q);
+    }) : all.filter(function (entry) {
+      return (!entry.paired || !duo) && (cat === 'all' || entry.category === cat) &&
+        matchQuery(activitySearchText(entry), q);
     });
-    rows.sort(function (a, b) { return String(a.name || a.id).localeCompare(String(b.name || b.id), 'de'); });
+    quickEl('quickActivityCount').textContent = rows.length + (rows.length === 1 ? ' Aktivität' : ' Aktivitäten');
+    host.scrollTop = 0;
+    var activeRoom = quickTarget === 'companion' && jannikPortrait ? jannikPortrait.compLogicalScene : activeScene;
+    var collator = new Intl.Collator('de', {numeric:true});
+    function priority(entry) {
+      if (entry.incompatible) return 20;
+      var score = entry.scene === activeRoom ? 0 : 4;
+      if (entry.positive === false || /ablehnung|streit|sturz|collapse|choke/i.test(entry.name + ' ' + entry.id)) score += 9;
+      if (entry.section === 'unassigned') score += 8;
+      if (entry.prop_binding || entry.category === 'entspannung') score -= 1;
+      return score;
+    }
+    rows.sort(function (a, b) {
+      return (q ? 0 : priority(a) - priority(b)) || collator.compare(a.name || a.id, b.name || b.id);
+    });
     host.innerHTML = '';
     if (!rows.length) { var e = document.createElement('div'); e.className = 'quick-activity-empty'; e.textContent = 'Keine passenden Aktivitäten.'; host.appendChild(e); return; }
     var frag = document.createDocumentFragment();
-    rows.slice(0, 260).forEach(function (entry) {
+    var offset = 0;
+    function appendPage() {
+      rows.slice(offset, offset + 60).forEach(function (entry) {
       var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'quick-activity-row' + (entry.private ? ' is-private' : '');
-      btn.setAttribute('role', 'option'); btn.setAttribute('data-quick-activity', entry.id);
+      btn.setAttribute('data-quick-activity', entry.id);
       if (entry.incompatible) { btn.disabled = true; }
       var nm = document.createElement('span'); nm.className = 'qa-name'; nm.textContent = entry.name || entry.id; btn.appendChild(nm);
       var meta = [];
@@ -7620,37 +7665,49 @@
       if (catFound) meta.push(catFound.name);
       if (entry.scene) { var sc = scene3dOptions().find(function (x) { return x.id === entry.scene; }); meta.push(sc ? sc.name : entry.scene); }
       if (entry.required_outfit === 'basis') meta.push('Basismodell');
-      if (entry.paired) meta.push('Gemeinsam');
+      if (shared) meta.push(entry.family || 'Gemeinsam');
       if (entry.incompatible) meta.push('Nicht ausführbar');
       var mt = document.createElement('span'); mt.className = 'qa-meta'; mt.textContent = meta.join(' · '); btn.appendChild(mt);
       btn.addEventListener('click', function () {
         if (entry.incompatible) return;
-        State.ui.activityTarget = 'primary';
-        var ok = galleryAction('movement', entry.id);
+        if (quickTarget !== 'primary' && !companionActive()) { renderQuickActivityList(); return; }
+        var ok = shared ? playPairActivity(entry) : quickTarget === 'companion'
+          ? playCompanionIndividual(entry) : startGalleryActivity(entry, {source:'manual', toast:true, noPair:true});
         if (ok !== false) closeQuickActivity();
       });
       frag.appendChild(btn);
-    });
-    host.appendChild(frag);
-    if (rows.length > 260) {
-      var more = document.createElement('div'); more.className = 'quick-activity-empty';
-      more.textContent = (rows.length - 260) + ' weitere Treffer – bitte Suche oder Bereich eingrenzen.';
-      host.appendChild(more);
+      });
+      offset += 60;
+      if (rows.length > offset) {
+        var more = makeEl('button', 'quick-more', 'Weitere anzeigen (' + (rows.length - offset) + ')');
+        more.type = 'button';
+        more.addEventListener('click', function () {
+          more.remove(); var first = host.children.length; appendPage();
+          if (host.children[first]) host.children[first].focus({preventScroll:true});
+        });
+        frag.appendChild(more);
+      }
+      host.appendChild(frag);
     }
+    appendPage();
   }
   function openQuickActivity() {
     var m = quickEl('quickActivityModal'); if (!m) return;
+    quickReturnFocus = document.activeElement;
+    quickTarget = State.ui.activityTarget === 'companion' && companionActive() ? 'companion' : 'primary';
     quickActivityOpen = true;
     m.removeAttribute('hidden'); m.classList.add('is-open'); m.style.pointerEvents = 'auto';
     document.body.classList.add('quick-activity-open');
     renderQuickActivityList();
-    var s = quickEl('quickActivitySearch'); if (s) { try { s.focus({ preventScroll: true }); } catch (e) { try { s.focus(); } catch (e2) {} } }
+    quickEl(window.matchMedia('(pointer:coarse)').matches ? 'quickActivityClose' : 'quickActivitySearch').focus({preventScroll:true});
   }
   function closeQuickActivity() {
     var m = quickEl('quickActivityModal'); if (!m) return;
     quickActivityOpen = false;
     m.setAttribute('hidden', ''); m.classList.remove('is-open'); m.style.pointerEvents = '';
     document.body.classList.remove('quick-activity-open');
+    if (quickReturnFocus && quickReturnFocus.isConnected) quickReturnFocus.focus({preventScroll:true});
+    quickReturnFocus = null;
   }
   function bindQuickBar() {
     var av = quickEl('quickAvatar');
