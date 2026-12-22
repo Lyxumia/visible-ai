@@ -31,7 +31,7 @@ ROOMS = {
         "groups": ["bedroom"], "scenes": ["bedroom"],
         "offset": {"x": -10.0, "z": 11.07}, "yaw": PI,
         "bounds_local": {"x0": -5.3, "x1": 5.3, "z0": -2.9, "z1": 4.65},
-        "door_local": {"x": 0.0, "z": 4.25}, "default_target_local": {"x": 0.0, "z": -1.15},
+        "door_local": {"x": 0.0, "z": 4.25}, "default_target_local": {"x": 0.0, "z": 1.25},
         "camera": {"pos": [-10.0, 2.35, 7.1], "target": [-10.0, 0.70, 11.55], "followYaw": 0.0, "followDist": 3.2, "followElev": 0.22, "followTargetY": 0.75},
     },
     "kitchen": {
@@ -55,7 +55,7 @@ ROOMS = {
         "groups": ["sauna"], "scenes": ["sauna"],
         "offset": {"x": 2.0, "z": 3.08}, "yaw": 0.0,
         "bounds_local": {"x0": -2.25, "x1": 2.25, "z0": -1.55, "z1": 1.32},
-        "door_local": {"x": -1.0, "z": 1.15}, "default_target_local": {"x": 0.0, "z": 0.88},
+        "door_local": {"x": -1.0, "z": 1.15}, "default_target_local": {"x": 0.55, "z": 1.15},
         "camera": {"pos": [0.2, 2.25, 5.6], "target": [2.6, 0.8, 2.9], "followYaw": 0.12, "followDist": 3.45, "followElev": 0.30, "followTargetY": 0.80},
     },
     "fitness": {

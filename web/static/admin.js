@@ -2533,6 +2533,8 @@
     var en = byId('ha-enabled'); if (en) en.checked = !!ha.enabled;
     setInputValue('ha-url', ha.url || '');
     var ctrl = byId('ha-allow-control'); if (ctrl) ctrl.checked = !!ha.allow_control;
+    var allowed = byId('ha-allowed-entities'); if (allowed) allowed.value = (Array.isArray(ha.allowed_entities) ? ha.allowed_entities : []).join(', ');
+    setInputValue('ha-weather-entity', ha.weather_entity || '');
     var tok = byId('ha-token'); if (tok) tok.value = '';
     state.home.clearToken = false;
     updateHaTokenUI();
@@ -2600,13 +2602,26 @@
     } else if (clearing && token) {
       clearing = false;
     }
+    var allowedRaw = val('ha-allowed-entities');
+    var allowed = allowedRaw.split(/[\n,;]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
+    var forbidden = { lock: 1, alarm_control_panel: 1, camera: 1, cover: 1, siren: 1, valve: 1, water_heater: 1 };
+    for (var i = 0; i < allowed.length; i++) {
+      var dom = allowed[i].split('.')[0];
+      if (forbidden[dom]) throw new Error('Sicherheitskritische Entität nicht erlaubt: ' + allowed[i]);
+      if (!/^[a-z0-9_]+\.[a-z0-9_]+$/.test(allowed[i])) throw new Error('Ungültige Entitäts-ID: ' + allowed[i]);
+      if (allow && dom !== 'light' && dom !== 'sensor' && dom !== 'binary_sensor' && dom !== 'weather' && dom !== 'climate' && dom !== 'person' && dom !== 'device_tracker' && dom !== 'switch' && dom !== 'sun' && dom !== 'input_boolean' && dom !== 'input_number') throw new Error('Nicht unterstützte Entitätsart: ' + allowed[i]);
+    }
+    var weather = val('ha-weather-entity').trim().toLowerCase();
+    if (weather && !/^weather\.[a-z0-9_]+$/.test(weather)) throw new Error('Wetter-Entität muss mit weather. beginnen.');
     var payload = {
       home_assistant: {
         enabled: enabled,
         url: url,
         allow_control: allow,
         token: token,
-        clear_token: clearing
+        clear_token: clearing,
+        allowed_entities: allowed,
+        weather_entity: weather
       }
     };
     return payload;
@@ -2818,8 +2833,8 @@
     filtered.forEach(function (e) {
       host.appendChild(h('div', { class: 'entity-row' },
         h('div', { class: 'entity-main' },
-          h('div', { class: 'entity-name', title: e.name }, e.name),
-          h('div', { class: 'entity-id', title: e.id }, e.id || '–')
+          h('div', { class: 'entity-name', title: e.name }, e.name, e.approved ? h('span', { class: 'badge ok', style: 'margin-left:6px' }, 'freigegeben') : null),
+          h('div', { class: 'entity-id', title: e.id }, e.id || '–', e.controllable ? h('span', { class: 'badge', style: 'margin-left:6px' }, 'steuerbar') : null)
         ),
         h('div', { class: 'entity-domain' }, e.domain || '–'),
         h('div', { class: 'entity-state' }, e.state || '–', e.unit ? h('span', { class: 'entity-unit' }, e.unit) : null)
@@ -4210,6 +4225,8 @@
       h('div', { class: 'memory-top' },
         h('div', { class: 'memory-tags' },
           h('span', { class: 'badge amber' }, categoryLabel(mem.category)),
+          mem.memory_type ? h('span', { class: 'badge' }, String(mem.memory_type)) : null,
+          mem.actor ? h('span', { class: 'badge' }, 'Avatar: ' + String(mem.actor).split(',').join(', ')) : null,
           h('span', { class: 'badge' }, buildImportanceDots(importance), h('span', null, 'Wichtigkeit ' + importance + '/5')),
           pinned ? h('span', { class: 'badge ok dot' }, 'Gepinnt') : null
         ),

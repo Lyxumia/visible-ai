@@ -83,7 +83,7 @@ window.__MATEO_APARTMENT_LAYOUT = {
    },
    "default_target_local": {
     "x": 0.0,
-    "z": -1.15
+    "z": 1.25
    },
    "camera": {
     "pos": [
@@ -217,8 +217,8 @@ window.__MATEO_APARTMENT_LAYOUT = {
     "z": 1.15
    },
    "default_target_local": {
-    "x": 0.0,
-    "z": 0.88
+    "x": 0.55,
+    "z": 1.15
    },
    "camera": {
     "pos": [

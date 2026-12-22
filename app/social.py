@@ -21,7 +21,7 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-from . import config, db, duo, emotions, living as living_mod, security, tts
+from . import config, db, duo, emotions, living as living_mod, personas, security, tts
 from .llm import LLMError, llm_client
 
 log = logging.getLogger("visible.social")
@@ -71,6 +71,17 @@ def _names(cfg: dict, primary: str, comp: str) -> tuple[str, str]:
     return duo._persona_name(cfg, primary), duo._persona_name(cfg, comp)
 
 
+
+def classify_user_message(text: str) -> str:
+    """Local intent hint: quiet (do not disturb), observe (watch silently), or present/addressed."""
+    low = str(text or "").lower()
+    if re.search(r"\b(sei(?:t)?\s+(?:bitte\s+)?(?:still|ruhig|leise)|(?:bitte\s+)?(?:mal\s+)?ruhe\s+(?:bitte\s+)?haben|ich\s+(?:möchte|moechte|will)\s+(?:meine\s+)?ruhe|bitte\s+(?:still|leise|schweig)|nicht\s+stören|nicht\s+stoeren|keine\s+(?:gespräche|gespraeche|fragen)|schweig(?:en|t)?\s+bitte)\b", low):
+        return "quiet"
+    if re.search(r"\b(nur\s+(?:mal\s+)?(?:zu)?schauen|nur\s+beobachten|ich\s+beobachte\s+(?:euch|dich)|schaut\s+(?:mal\s+)?zu|beobachte(?:t)?\s+(?:mich|uns)|still\s+beobachten|nur\s+zuschauen|nur\s+zu\s+hören|nur\s+zu\s+hoeren)\b", low):
+        return "observe"
+    return "present"
+
+
 def social_context(session, cfg: dict, now: float | None = None) -> dict:
     now = _now(now)
     snap = {}
@@ -86,6 +97,9 @@ def social_context(session, cfg: dict, now: float | None = None) -> dict:
     ha = snap.get("ha") or {}
     ha_presence = str(ha.get("presence") or "")
     user_present = bool((last_user and now - last_user < 420.0) or ha_presence == "present")
+    quiet = now < float(getattr(session, "user_quiet_until", 0.0) or 0.0)
+    observe = now < float(getattr(session, "user_observe_until", 0.0) or 0.0)
+    include_user = bool(lc.get("social_life", True) and lc.get("social_include_user", True)) and not quiet and not observe
     return {
         "scene": scene, "scene_label": _scene_label(scene),
         "phase": cur.get("phase") or snap.get("phase") or "",
@@ -94,7 +108,9 @@ def social_context(session, cfg: dict, now: float | None = None) -> dict:
         "activity_category": str(cur.get("category") or ""),
         "daypart": duo._phase_now(now), "now": now,
         "user_present": user_present, "ha_presence": ha_presence,
-        "include_user": bool(lc.get("social_life", True) and lc.get("social_include_user", True)),
+        "include_user": include_user,
+        "user_mode": "quiet" if quiet else ("observe" if observe else "present"),
+        "user_quiet": quiet, "user_observe": observe,
         "user_name": duo._profile_display_name(session),
         "ha_summary": str(ha.get("summary") or ""),
     }
@@ -354,6 +370,29 @@ def _heuristic_weights(cfg: dict, ctx: dict, moods: dict, rel: dict, history: li
         w["shared"] *= 0.55; w["withdraw"] += 0.22; w["parallel"] += 0.12
     if fam >= 10:
         w["shared"] += 0.05; focus_scores["talk"] += 0.15
+    # v72: explicit friendship/trust/humour dimensions from actually lived interactions.
+    try:
+        fr = float(rel.get("friendship", 0.3) or 0.3)
+        tr = float(rel.get("trust", 0.4) or 0.4)
+        hs = float(rel.get("humor_sync", 0.25) or 0.25)
+        if fr >= 0.65:
+            w["shared"] += 0.08; focus_scores["talk"] += 0.2
+        elif fr <= 0.22:
+            w["shared"] *= 0.82; w["withdraw"] += 0.06
+        if tr >= 0.7:
+            w["shared"] += 0.05; focus_scores["couple"] += 0.1; w["withdraw"] *= 0.85
+        elif tr <= 0.28:
+            w["shared"] *= 0.82; focus_scores["talk"] += 0.15
+        if hs >= 0.55:
+            focus_scores["talk"] += 0.18
+        if int(rel.get("disagreements", 0) or 0) >= 3 and ten < 0.35:
+            focus_scores["talk"] += 0.12  # gentle reconciliation through conversation, no forced conflict
+        appts = rel.get("appointments") or []
+        upcoming = [a for a in appts[-3:] if isinstance(a, dict) and str(a.get("status") or "planned") == "planned"]
+        if upcoming:
+            focus_scores["talk"] += 0.18; focus_scores["relax"] += 0.08
+    except Exception:
+        pass
     # Personality: sociability, energy, category preferences
     for aid, prof in ((primary, living_mod.profile_for(primary, cfg)), (comp, living_mod.profile_for(comp, cfg) if comp else {})):
         soc = float(prof.get("sociability", 0.7) or 0.7)
@@ -361,6 +400,23 @@ def _heuristic_weights(cfg: dict, ctx: dict, moods: dict, rel: dict, history: li
         w["shared"] += (soc - 0.7) * 0.35
         if en < 0.5:
             w["rest"] += 0.08
+        habits = str(prof.get("persona_social_habits") or "").lower()
+        if any(k in habits for k in ("sucht nähe", "gesellig", "ausdrucksstark", "gesellig")):
+            w["shared"] += 0.08
+        if any(k in habits for k in ("zurückhaltend", "braucht rückzug", "rückzug")):
+            w["withdraw"] += 0.06; w["rest"] += 0.04
+        rhythm = prof.get("persona_daily_rhythm") or {}
+        try:
+            hour_now = datetime.fromtimestamp(ctx["now"]).hour
+            if rhythm:
+                mn = float(rhythm.get("morning_energy", 0.65) or 0.65)
+                ev = float(rhythm.get("evening_energy", 0.65) or 0.65)
+                if 6 <= hour_now < 12 and mn < 0.58:
+                    w["rest"] += 0.05; focus_scores["relax"] += 0.08
+                if hour_now >= 18 and ev > 0.75:
+                    w["shared"] += 0.06; focus_scores["talk"] += 0.1
+        except Exception:
+            pass
         bias = prof.get("category_bias") or {}
         focus_scores["dance"] += (float(bias.get("tanz", 1.0)) - 1.0) * 0.35
         focus_scores["sport"] += (float(bias.get("fitness", 1.0)) - 1.0) * 0.35
@@ -469,8 +525,12 @@ def _plan_prompt(cfg: dict, ctx: dict, moods: dict, rel: dict, primary: str, com
         f"{pname}: {str(pp.get('traits') or '')[:100]}, Stimmung {mp.get('mood')}, Energie {mp.get('energy')}. "
         f"{cname}: {str(cp.get('traits') or '')[:100]}, Stimmung {mc.get('mood')}, Energie {mc.get('energy')}. "
         f"Beziehung: Sympathie {int(round(float(rel.get('affinity', 50))))}/100, Vertrautheit {int(round(float(rel.get('familiarity', 0))))}, "
-        f"Spannung {int(round(float(rel.get('tension', 0)) * 100))}/100. "
-        f"Soziale Aktivität: {LEVEL_LABELS.get(_level(cfg))}. Nutzer anwesend: {'ja' if ctx.get('user_present') else 'nein/unklar'}; "
+        f"Spannung {int(round(float(rel.get('tension', 0)) * 100))}/100, Freundschaft {int(round(float(rel.get('friendship', 0.3))*100))}/100, "
+        f"Vertrauen {int(round(float(rel.get('trust', 0.4))*100))}/100, Humor-Sync {int(round(float(rel.get('humor_sync', 0.25))*100))}/100. "
+        + (f"Individuelle Eigenheiten {pname}: {personas.compact_line(cfg, primary, 180)}. " if personas.compact_line(cfg, primary, 180) else "")
+        + (f"Individuelle Eigenheiten {cname}: {personas.compact_line(cfg, comp, 180)}. " if personas.compact_line(cfg, comp, 180) else "")
+        + (f"Offene Verabredungen: {'; '.join(str(a.get('text') or '')[:70] for a in (rel.get('appointments') or [])[-2:] if isinstance(a, dict)) or 'keine'}. " if rel.get('appointments') else "")
+        + f"Soziale Aktivität: {LEVEL_LABELS.get(_level(cfg))}. Nutzer anwesend: {'ja' if ctx.get('user_present') else 'nein/unklar'}; "
         f"Nutzer einbeziehen: {'ja' if ctx.get('include_user') else 'nein'}. "
         f"Letzte Aktivitäten: {', '.join(str(x) for x in history[-4:]) or 'keine'}. Letzte Modi: {', '.join(recent_modes[-4:]) or 'keine'}. "
         f"Tatsächliche gemeinsame Erlebnisse: {'; '.join(acts + mems) or 'keine'}. "
@@ -615,9 +675,11 @@ def build_initiative_prompt(cfg: dict, *, speaker_avatar: str, listener_avatar: 
     sname = str(sp.get("name") or duo._persona_name(cfg, speaker_avatar))
     lname = duo._persona_name(cfg, listener_avatar)
     mode = plan.get("mode"); focus = plan.get("focus")
+    p_line = personas.compact_line(cfg, speaker_avatar, limit=210)
     system = (
         f"Du bist {sname}, ein natürlicher, warmer Mitbewohner mit eigener Persönlichkeit. "
         f"Charakter: {str(sp.get('traits') or 'warm, aufmerksam')[:160]}. Sprechstil: {str(sp.get('speech_style') or 'natürlich')[:110]}. "
+        + (f"Individuelle Eigenheiten: {p_line}. " if p_line else "") +
         f"Du sprichst mit {lname}. Du ergreifst gerade von dir aus eine Initiative und sprichst genau einen kurzen, natürlichen deutschen Satz (höchstens 16 Wörter). "
         "Keine Begrüßung, kein Markdown, keine Emojis, keine Sternchen, keine Erklärungen. Erfinde keine Erlebnisse oder Fakten. "
         "Wenn du den Nutzer einbeziehst, stelle eine kurze freundliche Frage oder Einladung."
@@ -905,6 +967,9 @@ def public_state(session=None, cfg: dict | None = None, *, persist: bool = True,
         out["relationship"] = {
             "a": primary, "b": comp, "affinity": rel.get("affinity"), "familiarity": rel.get("familiarity"),
             "tension": rel.get("tension"), "bond": duo.public_state(cfg, persist=persist, runtime=runtime, now=now).get("relationship", {}).get("bond"),
+            "friendship": rel.get("friendship"), "trust": rel.get("trust"), "humor_sync": rel.get("humor_sync"),
+            "teases": rel.get("teases", 0), "disagreements": rel.get("disagreements", 0), "supports": rel.get("supports", 0),
+            "appointments": list(rel.get("appointments") or [])[-4:],
             "shared_memories_count": len(rel.get("shared_memories") or []),
         }
     return out
@@ -921,6 +986,8 @@ def state_payload(session, cfg: dict | None = None, now: float | None = None) ->
 def social_allowed(session, cfg: dict, now: float | None = None) -> tuple[bool, dict]:
     now = _now(now)
     if bool(getattr(session, "private_mode", False)):
+        return False, {}
+    if now < float(getattr(session, "user_quiet_until", 0.0) or 0.0):
         return False, {}
     lc = living_mod.living_config(cfg)
     if not lc.get("social_life", True):

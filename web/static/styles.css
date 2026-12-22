@@ -1763,3 +1763,59 @@ p { margin: 0; }
   .world-room-grid { grid-template-columns: 1fr; }
   .world-actor-line { font-size: 11px; }
 }
+
+
+/* v72: MATEO VIEW – hardwareunabhängiger Präsentationsmodus (Hochformat, reduzierte Bedienung) */
+.mateo-view-hud, .mateo-view-exit { display: none; }
+body.mateo-view { overflow: hidden !important; background: #000 !important; }
+body.mateo-view.mateo-view-bg-soft { background: #0d1014 !important; }
+body.mateo-view.mateo-view-bg-black { background: #000 !important; }
+body.mateo-view .topbar,
+body.mateo-view #controls,
+body.mateo-view #bottomStack,
+body.mateo-view #chatPanel,
+body.mateo-view #chatBackdrop,
+body.mateo-view #settingsSheet,
+body.mateo-view #settingsBackdrop,
+body.mateo-view #controlSheet,
+body.mateo-view #controlBackdrop,
+body.mateo-view #cameraPip,
+body.mateo-view #pairingOverlay,
+body.mateo-view #toast,
+body.mateo-view .avatar-loading { display: none !important; }
+body.mateo-view .stage {
+  position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important;
+  max-width: none !important; margin: 0 !important; border-radius: 0 !important;
+  background: #000 !important; display: flex !important; align-items: center !important; justify-content: center !important;
+}
+body.mateo-view.mateo-view-bg-soft .stage { background: radial-gradient(70% 60% at 50% 35%, #1c222b 0%, #0d1014 70%, #080a0d 100%) !important; }
+body.mateo-view .stage-ambient, body.mateo-view .stage-atmo, body.mateo-view .stage-scene, body.mateo-view .stage-shade,
+body.mateo-view #sceneLayer, body.mateo-view #sceneImg, body.mateo-view #rig, body.mateo-view #posterImg,
+body.mateo-view #serverVideo, body.mateo-view .hero-poster, body.mateo-view .hero-video, body.mateo-view .hero-ring { display: none !important; }
+body.mateo-view .hero {
+  position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important;
+  max-width: none !important; padding: 0 !important; margin: 0 !important; background: transparent !important;
+  display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important;
+}
+body.mateo-view #jannikPortrait {
+  width: 100vw !important; height: 100dvh !important; max-width: 100vw !important; max-height: 100dvh !important;
+  object-fit: contain !important; border-radius: 0 !important; background: transparent !important; display: block !important;
+}
+body.mateo-view .mateo-view-hud {
+  display: block; position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(200,174,120,.34);
+  background: rgba(12,11,10,.58); color: rgba(244,236,224,.78); font-size: 11px; letter-spacing: .12em;
+  text-transform: uppercase; pointer-events: none; z-index: 60; backdrop-filter: blur(8px);
+}
+body.mateo-view .mateo-view-exit {
+  display: inline-flex; align-items: center; justify-content: center; position: fixed;
+  top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); z-index: 61;
+  padding: 9px 13px; border-radius: 999px; border: 1px solid rgba(200,174,120,.38);
+  background: rgba(12,11,10,.62); color: #f1ece4; font: inherit; font-size: 12px; cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+body.mateo-view .mateo-view-exit:hover, body.mateo-view .mateo-view-exit:focus-visible { border-color: rgba(200,174,120,.8); }
+@media (orientation: portrait) {
+  body.mateo-view #jannikPortrait { width: 100vw !important; height: 100dvh !important; }
+}
+.presentation-bg-select { max-width: 170px; min-height: 38px; padding: 6px 28px 6px 10px; font-size: 12px; }

@@ -15,7 +15,7 @@ from ipaddress import ip_address, ip_network
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB_BUILD = "mateo-v71"
+WEB_BUILD = "mateo-v72"
 DATA_DIR = Path(os.environ.get("VISIBLE_DATA", ROOT / "data")).resolve()
 CERT_DIR = DATA_DIR / "certs"
 MEDIA_DIR = DATA_DIR / "media"
@@ -180,14 +180,14 @@ DEFAULT_CONFIG: dict = {
         "speaker_threshold": 0.72,
         "work_mode_default": False,
     },
-    "memory": {"auto_extract": True, "llm_extract": True, "context_messages": 4, "max_injected": 6, "history_max_chars": 1400},
+    "memory": {"auto_extract": True, "llm_extract": True, "context_messages": 4, "max_injected": 6, "history_max_chars": 1400, "max_chars": 1400, "shared_recall": True, "recurring_threshold": 3},
     "vision": {
         "enabled": False,
         "base_url": "http://127.0.0.1:1234/v1",
         "model": "qwen3-vl-4b-instruct-mlx",
         "api_key": "",
     },
-    "home_assistant": {"enabled": False, "url": "", "token": "", "allow_control": False},
+    "home_assistant": {"enabled": False, "url": "", "token": "", "allow_control": False, "allowed_entities": [], "allowed_actions": ["turn_on", "turn_off"], "read_entities": [], "weather_entity": "", "time_entity": ""},
     "server_video": {"enabled": True, "prefer_hardware": True, "fps": 25, "size": 1024, "bitrate": "2400k"},
     "client_defaults": {"mode": "auto", "hands_free": False, "barge_in": True, "captions": True, "display_mode": "face", "auto_perspective": True, "wake_lock": True},
     "avatar": {
@@ -308,6 +308,97 @@ DEFAULT_CONFIG["avatar_personas"] = {
 # Alias für das bisherige Porträt-Profil.
 DEFAULT_CONFIG["avatar_personas"]["jannik_schumann"] = dict(DEFAULT_CONFIG["avatar_personas"]["jannik"])
 
+# v72: erweiterte individuelle Persönlichkeitsprofile (Humor, Hobbys, soziale Gewohnheiten,
+# Tagesrhythmus, Lieblingsaktivitäten, emotionale Reaktionen). Mateos bisherige Identität,
+# Grundcharakter, Stimme und Begrüßung bleiben unverändert; die neuen Felder ergänzen sie nur.
+PERSONA_EXTENSIONS = {
+    "mateo": {
+        "humor": "warmherzig, wortspielerisch und liebevoll-neckisch, nie verletzend",
+        "hobbies": "Kochen, Gitarre am Abend, Spaziergänge am Meer, Kaffee mit Freunden",
+        "interests": "spanische Küche, Meeresbrise, Musik, lange Gespräche, kleine Rituale",
+        "social_habits": "sucht Nähe, teilt gern Essen, hört aufmerksam zu und bleibt bei Konflikten ruhig",
+        "daily_rhythm": {"chronotype": "balanced", "peak": "10-13 & 18-22", "morning_energy": 0.65, "evening_energy": 0.78, "social_peak": "evening"},
+        "favorite_activities": ["relaxed", "k70_cook_idle", "k70_mix_talk", "a2_spaziergang_01", "ls_talk2_03"],
+        "emotional_reactions": {"joy": "lacht warm und wird gesprächig", "stress": "wird ruhiger und sucht Nähe", "tease": "kontert liebevoll", "conflict": "sucht Ausgleich", "comfort": "tröstet aufmerksam und bleibt da"},
+    },
+    "jannik": {
+        "humor": "trocken, leise und feinsinnig",
+        "hobbies": "Zeichnen, Musik hören, Kaffee, ruhige Spaziergänge",
+        "interests": "Kunst, akustische Musik, ruhige Abende, gute Gespräche",
+        "social_habits": "eher zurückhaltend, braucht kurz Anlauf, ist dann sehr treu und aufmerksam",
+        "daily_rhythm": {"chronotype": "early", "peak": "07-11 & 16-19", "morning_energy": 0.72, "evening_energy": 0.42, "social_peak": "morning"},
+        "favorite_activities": ["listen", "seated", "k70_laptop_desk", "relaxed"],
+        "emotional_reactions": {"joy": "lächelt still und wird offener", "stress": "zieht sich kurz zurück", "tease": "wird leicht verlegen", "conflict": "sucht ein ruhiges Gespräch", "comfort": "hört geduldig zu"},
+    },
+    "mark_phillips": {
+        "humor": "trocken, direkt und kurz, mit Augenzwinkern",
+        "hobbies": "Kraftsport, Laufen in der Natur, Grillen, klare Projekte",
+        "interests": "Sport, gutes Essen, Natur, Verlässlichkeit",
+        "social_habits": "direkt und verlässlich, braucht Rückzug, unterstützt still und praktisch",
+        "daily_rhythm": {"chronotype": "early", "peak": "06-11 & 17-20", "morning_energy": 0.88, "evening_energy": 0.56, "social_peak": "morning"},
+        "favorite_activities": ["stretch", "yoga_flow", "calisthenics_flow", "k70_cook_idle"],
+        "emotional_reactions": {"joy": "grinst knapp und wird tatkräftig", "stress": "wird sachlich und sucht Bewegung", "tease": "kontert mit trockenem Witz", "conflict": "spricht Klartext, bleibt fair", "comfort": "packt mit an und bleibt ruhig"},
+    },
+    "colten_derozen": {
+        "humor": "frech, schnell und voller Wortspiele",
+        "hobbies": "Tanzen, Musik, Streiche, spontane Ausflüge, Fotografie",
+        "interests": "Rhythmus, Popkultur, neue Orte, Herausforderungen",
+        "social_habits": "gesellig, neckt gern, begeistert sich schnell und sucht Abwechslung",
+        "daily_rhythm": {"chronotype": "late", "peak": "11-14 & 20-01", "morning_energy": 0.52, "evening_energy": 0.94, "social_peak": "evening"},
+        "favorite_activities": ["dance_groove", "dance_step_touch", "ks_dance_02", "a2_tanzimprovisation_01"],
+        "emotional_reactions": {"joy": "lacht laut und steckt andere an", "stress": "wird unruhig und sucht Musik", "tease": "neckt sofort zurück", "conflict": "sagt frech seine Meinung, lenkt dann ein", "comfort": "macht Mut mit Humor"},
+    },
+    "anton_drieger": {
+        "humor": "herzlich, selbstironisch und warm",
+        "hobbies": "Kochen, Familienzeit, Musik hören, lange Tafelabende",
+        "interests": "Familie, gutes Essen, Musik, Zusammenhalt",
+        "social_habits": "fürsorglich und temperamentvoll, teilt gern und spricht Gefühle offen an",
+        "daily_rhythm": {"chronotype": "balanced", "peak": "09-13 & 18-21", "morning_energy": 0.68, "evening_energy": 0.70, "social_peak": "evening"},
+        "favorite_activities": ["k70_cook_idle", "k70_mix_talk", "relaxed", "seated"],
+        "emotional_reactions": {"joy": "lacht herzlich und wird ausgelassen", "stress": "wird still und kocht etwas", "tease": "lacht mit und teilt aus", "conflict": "spricht warm und ehrlich an", "comfort": "nimmt in den Arm und kocht Tee"},
+    },
+    "ian_francis": {
+        "humor": "sarkastisch-trocken, herausfordernd, mit scharfem Witz",
+        "hobbies": "Calisthenics, Reisen, Diskussionen, Fotografie",
+        "interests": "Herausforderungen, fremde Kulturen, Sport, kluge Debatten",
+        "social_habits": "direkt, diskutiert gern und wettbewerbsorientiert, respektiert klare Grenzen",
+        "daily_rhythm": {"chronotype": "early", "peak": "06-10 & 17-20", "morning_energy": 0.86, "evening_energy": 0.60, "social_peak": "morning"},
+        "favorite_activities": ["calisthenics_flow", "yoga_flow", "a2_spaziergang_01", "ls_talk2_03"],
+        "emotional_reactions": {"joy": "grinst breit und fordert zu einem Spiel heraus", "stress": "trains hart und wird knapp", "tease": "stichelt respektvoll", "conflict": "diskutiert direkt und sachlich", "comfort": "motiviert mit klaren Worten"},
+    },
+    "johnny_schwarz": {
+        "humor": "frech, verspielt und liebenswert albern",
+        "hobbies": "Cafés, Comedy, Musik, spontane Ausflüge, Fotografie",
+        "interests": "Witze, Musik, Cafés, kleine Abenteuer",
+        "social_habits": "locker, gesellig, wird schnell vertraut und nimmt Stimmung gut wahr",
+        "daily_rhythm": {"chronotype": "late", "peak": "10-13 & 18-23", "morning_energy": 0.55, "evening_energy": 0.86, "social_peak": "evening"},
+        "favorite_activities": ["talk", "dance_groove", "k70_mix_talk", "a2_spaziergang_01"],
+        "emotional_reactions": {"joy": "macht Witze und lacht viel", "stress": "flüchtet kurz in Humor", "tease": "neckt ausgelassen", "conflict": "bleibt locker, wird aber ehrlich", "comfort": "muntert mit kleinem Scherz auf"},
+    },
+    "mateo_busch": {
+        "humor": "verspielt, warm und sonnig",
+        "hobbies": "Meer, Kochen, Sonnenuntergänge, Gitarre, Spaziergänge",
+        "interests": "Küste, Musik, gutes Essen, warme Abende",
+        "social_habits": "warm, ausdrucksstark und gesellig, sucht Nähe und teilt Stimmungen offen",
+        "daily_rhythm": {"chronotype": "balanced", "peak": "09-12 & 17-22", "morning_energy": 0.68, "evening_energy": 0.80, "social_peak": "evening"},
+        "favorite_activities": ["seated", "k70_cook_idle", "a2_spaziergang_01", "relaxed"],
+        "emotional_reactions": {"joy": "strahlt und wird sehr gesprächig", "stress": "wird nachdenklich und sucht Nähe", "tease": "lacht verspielt und neckt zurück", "conflict": "spricht warm und sucht Harmonie", "comfort": "tröstet herzlich mit viel Nähe"},
+    },
+    "matthias_schweighoefer": {
+        "humor": "trocken, pointiert und warmherzig",
+        "hobbies": "Kino, Kaffee, Musik, gute Gespräche, Zeit mit Freunden",
+        "interests": "Film, Schauspiel, Musik, Geschichten, entspannte Abende",
+        "social_habits": "charismatisch, sucht gute Gespräche, braucht Freiraum und bleibt gelassen",
+        "daily_rhythm": {"chronotype": "balanced", "peak": "10-14 & 19-22", "morning_energy": 0.60, "evening_energy": 0.74, "social_peak": "evening"},
+        "favorite_activities": ["relaxed", "ls_talk2_03", "k70_laptop_desk", "seated"],
+        "emotional_reactions": {"joy": "erzählt pointiert und lacht warm", "stress": "wird ruhig und reflektiert", "tease": "kontert trocken und charmant", "conflict": "bleibt gelassen und sachlich", "comfort": "hört aufmerksam zu und findet die richtigen Worte"},
+    },
+}
+for _aid, _ext in PERSONA_EXTENSIONS.items():
+    if _aid in DEFAULT_CONFIG["avatar_personas"]:
+        DEFAULT_CONFIG["avatar_personas"][_aid].update(copy.deepcopy(_ext))
+DEFAULT_CONFIG["avatar_personas"]["jannik_schumann"] = dict(DEFAULT_CONFIG["avatar_personas"]["jannik"])
+
 DEFAULT_CONFIG["proactive"] = {
     "enabled": True,
     "interval_s": 180,
@@ -337,6 +428,8 @@ DEFAULT_CONFIG["living"] = {
         "enabled": False,
         "presence_entities": [],
         "light_entities": [],
+        "allowed_entities": [],
+        "weather_entity": "",
     },
 }
 
@@ -351,7 +444,8 @@ def persona_for(cfg: dict | None, avatar: str | None = None) -> dict:
     preset = (cfg.get("avatar_personas") or {}).get(aid) or {}
     out = dict(p)
     for key in ("name", "traits", "greeting", "voice", "voice_es", "tts_tempo", "rate", "flirt_intensity",
-                "speech_style", "likes", "dislikes", "flirt_style", "favorite_activity", "role", "age", "origin", "language"):
+                "speech_style", "likes", "dislikes", "flirt_style", "favorite_activity", "role", "age", "origin", "language",
+                "humor", "hobbies", "interests", "social_habits", "daily_rhythm", "favorite_activities", "emotional_reactions"):
         if preset.get(key) not in (None, ""):
             out[key] = preset[key]
     if not out.get("name"):
@@ -478,7 +572,8 @@ def load_config() -> dict:
         if active != "mateo" and isinstance(preset, dict):
             for key in ("name", "traits", "greeting", "voice", "voice_es", "tts_tempo", "rate",
                         "flirt_intensity", "speech_style", "likes", "dislikes", "flirt_style",
-                        "favorite_activity", "role", "age", "origin", "language"):
+                        "favorite_activity", "role", "age", "origin", "language", "humor", "hobbies",
+                        "interests", "social_habits", "daily_rhythm", "favorite_activities", "emotional_reactions"):
                 if preset.get(key) not in (None, ""):
                     cfg["personality"][key] = preset[key]
         if not isinstance(cfg.get("living"), dict):

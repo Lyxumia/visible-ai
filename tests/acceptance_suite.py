@@ -789,6 +789,11 @@ async def main() -> int:
         )
 
         # 11 wake word via device WS (positive/negative)
+        # The browser enables hands-free/wake/mic through client_context before streaming PCM.
+        await ws.send(json.dumps({"type": "client_context", "scene": "studio", "handsFree": True,
+                                  "wakeAuto": True, "micEnabled": True, "workMode": False}))
+        await ws.send(json.dumps({"type": "wake_state", "passive": True, "listening": False,
+                                  "reason": "acceptance"}))
         await asyncio.sleep(2.8)
         _, neg_pcm = make_pcm("Guten Morgen, wie spät ist es?", "de", "wake_neg")
         got_neg = []
@@ -1041,6 +1046,9 @@ def _run() -> int:
         print("\nABBRUCH: Akzeptanzsuite durch Benutzer beendet.", flush=True)
         return 130
     except Exception as exc:
+        if os.environ.get("VISIBLE_ACCEPTANCE_TRACEBACK"):
+            import traceback
+            traceback.print_exc()
         detail = redact(f"{type(exc).__name__}: {exc}")[:300]
         RESULTS.append({"name": "Akzeptanzsuite vollständig ausgeführt", "ok": False, "detail": detail})
         print("FAIL Akzeptanzsuite vollständig ausgeführt – " + detail, flush=True)

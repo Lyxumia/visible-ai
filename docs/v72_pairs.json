@@ -1,0 +1,4416 @@
+{
+ "version": "v72",
+ "method": "65 Paare im Apartment-Modus, beide Rollen abgespielt; Kamerafit (NDC) und Kontaktmetriken; synthetische lokale Testdaten.",
+ "pairs": [
+  {
+   "id": "pair_conversation_sit_01",
+   "name": "Sitzgespräch 1",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_01",
+     "clip": "ls_conversation_sit_01",
+     "name": "Sitzgespräch · Mann 2 spricht ernst",
+     "duration": 6.067,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_04",
+     "clip": "ls_conversation_sit_04",
+     "name": "Sitzgespräch · Mann 2 hört zu ernst",
+     "duration": 6.067,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2246
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.3354
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6500421659921503,
+   "root_distance_m": 0.86,
+   "contacts": [],
+   "primary_clip": "ls_conversation_sit_01",
+   "companion_clip": "ls_conversation_sit_04",
+   "primary_pos": [
+    2.2604343435554686,
+    0.0563691508453405,
+    12.062587897022857
+   ],
+   "companion_pos": [
+    1.4079231560576488,
+    0.08328423859636908,
+    12.173484081667869
+   ]
+  },
+  {
+   "id": "pair_conversation_sit_02",
+   "name": "Sitzgespräch 2",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_05",
+     "clip": "ls_conversation_sit_05",
+     "name": "Sitzgespräch · Mann 1 spricht normal",
+     "duration": 11.767,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_04",
+     "clip": "ls_conversation_sit_04",
+     "name": "Sitzgespräch · Mann 2 hört zu ernst",
+     "duration": 6.067,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.999
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.3354
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6758881178811069,
+   "root_distance_m": 1.2,
+   "contacts": [],
+   "primary_clip": "ls_conversation_sit_05",
+   "companion_clip": "ls_conversation_sit_04",
+   "primary_pos": [
+    2.5927165456598953,
+    0.04166742945248225,
+    12.066335764214232
+   ],
+   "companion_pos": [
+    1.3990511843298992,
+    0.08718423859636909,
+    12.175621590246932
+   ]
+  },
+  {
+   "id": "pair_conversation_sit_03",
+   "name": "Sitzgespräch 3",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_01",
+     "clip": "ls_conversation_sit_01",
+     "name": "Sitzgespräch · Mann 2 spricht ernst",
+     "duration": 6.067,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_07",
+     "clip": "ls_conversation_sit_07",
+     "name": "Sitzgespräch · Mann 1 hört zu normal",
+     "duration": 11.767,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2246
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": 0.439
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6492834117356772,
+   "root_distance_m": 0.58,
+   "contacts": [],
+   "primary_clip": "ls_conversation_sit_01",
+   "companion_clip": "ls_conversation_sit_07",
+   "primary_pos": [
+    2.268830516609061,
+    0.0563691508453405,
+    12.062587897022857
+   ],
+   "companion_pos": [
+    1.709616270510968,
+    0.04683050843806315,
+    11.895375064295054
+   ]
+  },
+  {
+   "id": "pair_conversation_sit_04",
+   "name": "Sitzgespräch 4",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_05",
+     "clip": "ls_conversation_sit_05",
+     "name": "Sitzgespräch · Mann 1 spricht normal",
+     "duration": 11.767,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_07",
+     "clip": "ls_conversation_sit_07",
+     "name": "Sitzgespräch · Mann 1 hört zu normal",
+     "duration": 11.767,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.999
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": 0.439
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6753167435282774,
+   "root_distance_m": 0.9,
+   "contacts": [],
+   "primary_clip": "ls_conversation_sit_05",
+   "companion_clip": "ls_conversation_sit_07",
+   "primary_pos": [
+    2.5927897408689957,
+    0.04166742945248225,
+    12.066335764214232
+   ],
+   "companion_pos": [
+    1.7072570332142256,
+    0.04683050843806315,
+    11.887784236681464
+   ]
+  },
+  {
+   "id": "pair_conversation_sit_05",
+   "name": "Sitzgespräch 5",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_06",
+     "clip": "ls_conversation_sit_06",
+     "name": "Sitzgespräch · Frau 1 spricht normal",
+     "duration": 11.767,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_02",
+     "clip": "ls_conversation_sit_02",
+     "name": "Sitzgespräch · Frau 1 hört zu normal",
+     "duration": 11.767,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": -0.0092
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.5692
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6584477797001558,
+   "root_distance_m": 0.82,
+   "contacts": [],
+   "primary_clip": "ls_conversation_sit_06",
+   "companion_clip": "ls_conversation_sit_02",
+   "primary_pos": [
+    1.4594757294246783,
+    0.18887506106786,
+    12.040944016989899
+   ],
+   "companion_pos": [
+    0.6602596545183378,
+    0.07880882576914644,
+    11.857983725629389
+   ]
+  },
+  {
+   "id": "pair_conversation_sit_06",
+   "name": "Sitzgespräch 6",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_09",
+     "clip": "ls_conversation_sit_09",
+     "name": "Sitzgespräch · Mann 2 spricht 2 ernst",
+     "duration": 6.1,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_08",
+     "clip": "ls_conversation_sit_08",
+     "name": "Sitzgespräch · Mann 2 hört zu 2 ernst",
+     "duration": 6.1,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2246
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.3354
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6519942069493727,
+   "root_distance_m": 0.88,
+   "contacts": [],
+   "primary_clip": "ls_conversation_sit_09",
+   "companion_clip": "ls_conversation_sit_08",
+   "primary_pos": [
+    2.2688305938164883,
+    0.0563691508453405,
+    12.062587897022857
+   ],
+   "companion_pos": [
+    1.3986006522508811,
+    0.08718423859636892,
+    12.177058514093243
+   ]
+  },
+  {
+   "id": "pair_conversation_sit_07",
+   "name": "Sitzgespräch 7",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_10",
+     "clip": "ls_conversation_sit_10",
+     "name": "Sitzgespräch · Frau 3 spricht besorgt",
+     "duration": 11.5,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_11",
+     "clip": "ls_conversation_sit_11",
+     "name": "Sitzgespräch · Frau 3 hört zu besorgt",
+     "duration": 11.5,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": -0.2906
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.8506
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6584225843079282,
+   "root_distance_m": 0.75,
+   "contacts": [],
+   "primary_clip": "ls_conversation_sit_10",
+   "companion_clip": "ls_conversation_sit_11",
+   "primary_pos": [
+    1.3791720759044175,
+    0.14613645060353367,
+    12.017795748014516
+   ],
+   "companion_pos": [
+    0.7186215206399565,
+    0.046593681600408554,
+    11.66528152673084
+   ]
+  },
+  {
+   "id": "pair_conversation_sit_08",
+   "name": "Sitzgespräch 8",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_12",
+     "clip": "ls_conversation_sit_12",
+     "name": "Sitzgespräch · Frau 2 spricht ernst",
+     "duration": 6.1,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_13",
+     "clip": "ls_conversation_sit_13",
+     "name": "Sitzgespräch · Frau 2 hört zu ernst",
+     "duration": 6.067,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": -0.2949
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.8564
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6609640474395114,
+   "root_distance_m": 0.88,
+   "contacts": [],
+   "primary_clip": "ls_conversation_sit_12",
+   "companion_clip": "ls_conversation_sit_13",
+   "primary_pos": [
+    1.4905269870368516,
+    0.0703542160191239,
+    11.995469540707855
+   ],
+   "companion_pos": [
+    0.7028674387655006,
+    0.08172030040136274,
+    11.601100026318669
+   ]
+  },
+  {
+   "id": "pair_conversation_sit_09",
+   "name": "Sitzgespräch 9",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_conversation_sit_14",
+     "clip": "ls_conversation_sit_14",
+     "name": "Sitzgespräch · Mann 3 spricht besorgt",
+     "duration": 11.5,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_conversation_sit_15",
+     "clip": "ls_conversation_sit_15",
+     "name": "Sitzgespräch · Mann 3 hört zu besorgt",
+     "duration": 11.5,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.6254
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": 0.0654
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6705117381582094,
+   "root_distance_m": 0.86,
+   "contacts": [],
+   "primary_clip": "ls_conversation_sit_14",
+   "companion_clip": "ls_conversation_sit_15",
+   "primary_pos": [
+    2.426624173157931,
+    0.05506530026639622,
+    12.037999821416541
+   ],
+   "companion_pos": [
+    1.5687602243635967,
+    0.0515454677833625,
+    12.02427711450982
+   ]
+  },
+  {
+   "id": "pair_talk2_01",
+   "name": "Stehgespräch [LS] 1",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_02",
+     "clip": "ls_talk2_02",
+     "name": "Stehgespräch · Normales Sprechen",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_04",
+     "clip": "ls_talk2_04",
+     "name": "Stehgespräch · Normales Zuhören",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.996
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.004
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6597335723994833,
+   "root_distance_m": 0.9,
+   "contacts": [],
+   "primary_clip": "ls_talk2_02",
+   "companion_clip": "ls_talk2_04",
+   "primary_pos": [
+    1.945197493861727,
+    0.006137669430406089,
+    11.07
+   ],
+   "companion_pos": [
+    1.0503161723741048,
+    0.006293047743224324,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_talk2_02",
+   "name": "Stehgespräch [LS] 2",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_03",
+     "clip": "ls_talk2_03",
+     "name": "Stehgespräch · Fröhliches Sprechen",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_06",
+     "clip": "ls_talk2_06",
+     "name": "Stehgespräch · Fröhliches Zuhören",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.996
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.004
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6595818496120524,
+   "root_distance_m": 0.9,
+   "contacts": [],
+   "primary_clip": "ls_talk2_03",
+   "companion_clip": "ls_talk2_06",
+   "primary_pos": [
+    1.9455103900248947,
+    0.006137669430406034,
+    11.07
+   ],
+   "companion_pos": [
+    1.050003276210937,
+    0.006293047743224322,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_talk2_03",
+   "name": "Stehgespräch [LS] 3",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_05",
+     "clip": "ls_talk2_05",
+     "name": "Stehgespräch · Verärgertes Sprechen",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_08",
+     "clip": "ls_talk2_08",
+     "name": "Stehgespräch · Verärgertes Zuhören",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.996
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.004
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6595508717291787,
+   "root_distance_m": 0.9,
+   "contacts": [],
+   "primary_clip": "ls_talk2_05",
+   "companion_clip": "ls_talk2_08",
+   "primary_pos": [
+    1.9455066935681635,
+    0.006133019920230079,
+    11.07
+   ],
+   "companion_pos": [
+    1.050000034606545,
+    0.006206005238203631,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_talk2_04",
+   "name": "Stehgespräch [LS] 4",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_07",
+     "clip": "ls_talk2_07",
+     "name": "Stehgespräch · Trauriges Sprechen",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_10",
+     "clip": "ls_talk2_10",
+     "name": "Stehgespräch · Trauriges Zuhören",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.996
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.004
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.659583734786818,
+   "root_distance_m": 0.9,
+   "contacts": [],
+   "primary_clip": "ls_talk2_07",
+   "companion_clip": "ls_talk2_10",
+   "primary_pos": [
+    1.9455067278361835,
+    0.00613301992023019,
+    11.07
+   ],
+   "companion_pos": [
+    1.050000000338525,
+    0.006281719514877048,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_talk2_05",
+   "name": "Stehgespräch [LS] 5",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_talk2_09",
+     "clip": "ls_talk2_09",
+     "name": "Stehgespräch · Ängstliches Sprechen",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_talk2_01",
+     "clip": "ls_talk2_01",
+     "name": "Stehgespräch · Ängstliches Zuhören",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.996
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.004
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6595780567292618,
+   "root_distance_m": 0.9,
+   "contacts": [],
+   "primary_clip": "ls_talk2_09",
+   "companion_clip": "ls_talk2_01",
+   "primary_pos": [
+    1.9455136662325203,
+    0.006137669430406089,
+    11.07
+   ],
+   "companion_pos": [
+    1.0500000000033114,
+    0.0062893166704809725,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_sit_chair_01",
+   "name": "Stuhlsitz-Gespräch 1 · traurig",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_01",
+     "clip": "ls_sit_chair_01",
+     "name": "Stuhlsitz 01 · Traurig (Sprechen)",
+     "duration": 8.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_sit_chair_10",
+     "clip": "ls_sit_chair_10",
+     "name": "Stuhlsitz 10 · Traurig (Zuhören)",
+     "duration": 8.0,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2872
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.2728
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6557320700068598,
+   "root_distance_m": 0.86,
+   "contacts": [],
+   "primary_clip": "ls_sit_chair_01",
+   "companion_clip": "ls_sit_chair_10",
+   "primary_pos": [
+    1.9303623005790074,
+    -0.015128471409035948,
+    12.214785153764844
+   ],
+   "companion_pos": [
+    1.0834200578127642,
+    -0.022165681428575,
+    12.38521794491037
+   ]
+  },
+  {
+   "id": "pair_sit_chair_02",
+   "name": "Stuhlsitz-Gespräch 2 · selbstsicher",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_03",
+     "clip": "ls_sit_chair_03",
+     "name": "Stuhlsitz 03 · Selbstsicher (Sprechen)",
+     "duration": 8.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_sit_chair_05",
+     "clip": "ls_sit_chair_05",
+     "name": "Stuhlsitz 05 · Selbstsicher (Zuhören)",
+     "duration": 8.533,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.8455
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": 0.2855
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6854186679949675,
+   "root_distance_m": 0.88,
+   "contacts": [],
+   "primary_clip": "ls_sit_chair_03",
+   "companion_clip": "ls_sit_chair_05",
+   "primary_pos": [
+    1.9302163026540766,
+    -0.04142612481151192,
+    11.785533350370136
+   ],
+   "companion_pos": [
+    1.053093809515032,
+    -0.058453018876577445,
+    11.692236360784218
+   ]
+  },
+  {
+   "id": "pair_sit_chair_03",
+   "name": "Stuhlsitz-Gespräch 3 · normal 1",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_04",
+     "clip": "ls_sit_chair_04",
+     "name": "Stuhlsitz 04 · Normal 1 (Sprechen)",
+     "duration": 8.0,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_sit_chair_07",
+     "clip": "ls_sit_chair_07",
+     "name": "Stuhlsitz 07 · Normal 1 (Zuhören)",
+     "duration": 8.0,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.5,
+     "z": 0.0,
+     "yaw": 0.209
+    },
+    "b": {
+     "x": 0.5,
+     "z": 0.0,
+     "yaw": -0.351
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 1.0
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6738738348101816,
+   "root_distance_m": 1.0,
+   "contacts": [],
+   "primary_clip": "ls_sit_chair_04",
+   "companion_clip": "ls_sit_chair_07",
+   "primary_pos": [
+    1.9989147844159803,
+    -0.01391801336158215,
+    12.075320365502579
+   ],
+   "companion_pos": [
+    1.005997075014527,
+    -0.01637080041331488,
+    11.962266390080986
+   ]
+  },
+  {
+   "id": "pair_sit_chair_04",
+   "name": "Stuhlsitz-Gespräch 4 · normal 2",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_06",
+     "clip": "ls_sit_chair_06",
+     "name": "Stuhlsitz 06 · Normal 2 (Sprechen)",
+     "duration": 6.967,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_sit_chair_09",
+     "clip": "ls_sit_chair_09",
+     "name": "Stuhlsitz 09 · Normal 2 (Zuhören)",
+     "duration": 6.967,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2079
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.3521
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6713326075351307,
+   "root_distance_m": 0.84,
+   "contacts": [],
+   "primary_clip": "ls_sit_chair_06",
+   "companion_clip": "ls_sit_chair_09",
+   "primary_pos": [
+    1.9313065816628978,
+    0.008953324928943216,
+    12.020833443039006
+   ],
+   "companion_pos": [
+    1.0925415338081383,
+    0.0026064365559516495,
+    11.958574484636609
+   ]
+  },
+  {
+   "id": "pair_sit_chair_05",
+   "name": "Stuhlsitz-Gespräch 5 · normal 3",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_sit_chair_08",
+     "clip": "ls_sit_chair_08",
+     "name": "Stuhlsitz 08 · Normal 3 (Sprechen)",
+     "duration": 7.967,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_sit_chair_02",
+     "clip": "ls_sit_chair_02",
+     "name": "Stuhlsitz 02 · Normal 3 (Zuhören)",
+     "duration": 7.967,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.3951
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.1649
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6576811468596825,
+   "root_distance_m": 0.87,
+   "contacts": [],
+   "primary_clip": "ls_sit_chair_08",
+   "companion_clip": "ls_sit_chair_02",
+   "primary_pos": [
+    1.9297285111199125,
+    0.0040077454711967,
+    11.8184709270449
+   ],
+   "companion_pos": [
+    1.0638958491154034,
+    0.0012942651582472653,
+    11.828232763366646
+   ]
+  },
+  {
+   "id": "pair_sit_floor_01",
+   "name": "Bodensitz-Gespräch 1 · traurig",
+   "scene": "sofa",
+   "placement": "floor_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_sit_floor_01",
+     "clip": "ls_sit_floor_01",
+     "name": "Bodensitz · Gespräch 1 (traurig)",
+     "duration": 8.567,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_02",
+     "clip": "ls_sit_floor_02",
+     "name": "Bodensitz · Zuhören 1 (traurig)",
+     "duration": 8.567,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.53,
+     "z": 0.0,
+     "yaw": 0.9946
+    },
+    "b": {
+     "x": 0.53,
+     "z": 0.0,
+     "yaw": -1.0454
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.02,
+     "b": -1.02
+    },
+    "min_sep": 1.06
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6653590138714485,
+   "root_distance_m": 1.25,
+   "contacts": [],
+   "primary_clip": "ls_sit_floor_01",
+   "companion_clip": "ls_sit_floor_02",
+   "primary_pos": [
+    2.0278310821617875,
+    0.02741367351766385,
+    11.07
+   ],
+   "companion_pos": [
+    0.7733775085302819,
+    0.030356755859639296,
+    11.07
+   ]
+  },
+  {
+   "id": "pair_sit_floor_02",
+   "name": "Bodensitz-Gespräch 2 · normal",
+   "scene": "sofa",
+   "placement": "floor_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_sit_floor_03",
+     "clip": "ls_sit_floor_03",
+     "name": "Bodensitz · Gespräch 2 (normal)",
+     "duration": 8.333,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_04",
+     "clip": "ls_sit_floor_04",
+     "name": "Bodensitz · Zuhören 2 (normal)",
+     "duration": 8.333,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.9566
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -1.0833
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.02,
+     "b": -1.02
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6745060690127991,
+   "root_distance_m": 0.66,
+   "contacts": [],
+   "primary_clip": "ls_sit_floor_03",
+   "companion_clip": "ls_sit_floor_04",
+   "primary_pos": [
+    1.9988213447966814,
+    0.03137032770066039,
+    11.07
+   ],
+   "companion_pos": [
+    1.339727240755582,
+    0.028217177932578358,
+    11.07
+   ]
+  },
+  {
+   "id": "pair_sit_floor_03",
+   "name": "Bodensitz-Gespräch 3 · Schneidersitz",
+   "scene": "sofa",
+   "placement": "floor_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_sit_floor_05",
+     "clip": "ls_sit_floor_05",
+     "name": "Bodensitz · Gespräch 3 (Schneidersitz)",
+     "duration": 6.367,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_06",
+     "clip": "ls_sit_floor_06",
+     "name": "Bodensitz · Zuhören 3 (Schneidersitz)",
+     "duration": 6.367,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.54,
+     "z": 0.0,
+     "yaw": 1.0093
+    },
+    "b": {
+     "x": 0.54,
+     "z": 0.0,
+     "yaw": -1.0307
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.02,
+     "b": -1.02
+    },
+    "min_sep": 1.08
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6754039910512272,
+   "root_distance_m": 0.87,
+   "contacts": [],
+   "primary_clip": "ls_sit_floor_05",
+   "companion_clip": "ls_sit_floor_06",
+   "primary_pos": [
+    2.037507919143634,
+    0.02474492355753065,
+    11.07
+   ],
+   "companion_pos": [
+    1.1650639284947015,
+    0.022462049043676262,
+    11.07
+   ]
+  },
+  {
+   "id": "pair_sit_floor_04",
+   "name": "Bodensitz-Gespräch 4 · kniend",
+   "scene": "sofa",
+   "placement": "floor_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_sit_floor_07",
+     "clip": "ls_sit_floor_07",
+     "name": "Bodensitz · Gespräch 4 (kniend)",
+     "duration": 6.667,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_sit_floor_08",
+     "clip": "ls_sit_floor_08",
+     "name": "Bodensitz · Zuhören 4 (kniend)",
+     "duration": 6.667,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": -2.1217
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": 2.1215
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.02,
+     "b": -1.02
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6695050608736968,
+   "root_distance_m": 0.83,
+   "contacts": [],
+   "primary_clip": "ls_sit_floor_07",
+   "companion_clip": "ls_sit_floor_08",
+   "primary_pos": [
+    1.9316702592206565,
+    0.027360769222705146,
+    11.07
+   ],
+   "companion_pos": [
+    1.1052196424881133,
+    0.029026490341929445,
+    11.07
+   ]
+  },
+  {
+   "id": "pair_emotions_no_no",
+   "name": "Emotionen · Nein-Sagen",
+   "scene": "studio",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_emotions_04",
+     "clip": "ls_emotions_04",
+     "name": "Emotionen · Nein-Sagen (Sprechen)",
+     "duration": 11.067,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_emotions_01",
+     "clip": "ls_emotions_01",
+     "name": "Emotionen · Nein-Sagen (Zuhören)",
+     "duration": 11.067,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 1.0001
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -0.9999
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6691781713279669,
+   "root_distance_m": 0.9,
+   "contacts": [],
+   "primary_clip": "ls_emotions_04",
+   "companion_clip": "ls_emotions_01",
+   "primary_pos": [
+    1.9496587416796003,
+    0.020260329981153593,
+    11.17
+   ],
+   "companion_pos": [
+    1.0503412583204,
+    0.020219022283143644,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_look_up_01",
+   "name": "Aufblicken · Gespräch",
+   "scene": "studio",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_look_up_01",
+     "clip": "ls_look_up_01",
+     "name": "Aufblicken · Sprechen",
+     "duration": 6.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_look_up_02",
+     "clip": "ls_look_up_02",
+     "name": "Aufblicken · Zuhören",
+     "duration": 6.533,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9962
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.0038
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6606667781547892,
+   "root_distance_m": 0.89,
+   "contacts": [],
+   "primary_clip": "ls_look_up_01",
+   "companion_clip": "ls_look_up_02",
+   "primary_pos": [
+    1.9442215647893621,
+    0.02141493410715119,
+    11.176693121423655
+   ],
+   "companion_pos": [
+    1.0500035361541147,
+    0.021351179491694586,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_forehead_kiss_01",
+   "name": "Stirnkuss 1 · umarmt, spricht",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_forehead_kiss_01",
+     "clip": "ls_forehead_kiss_01",
+     "name": "Stirnkuss · Er umarmt (spricht)",
+     "duration": 5.733,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_forehead_kiss_04",
+     "clip": "ls_forehead_kiss_04",
+     "name": "Stirnkuss · Sie umarmt (hört zu)",
+     "duration": 5.733,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.175,
+     "z": 0.0,
+     "yaw": 1.5709
+    },
+    "b": {
+     "x": 0.175,
+     "z": 0.0,
+     "yaw": 1.5978
+    },
+    "head_contact": "embrace",
+    "contact": "embrace",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.5708,
+     "b": -1.5708
+    },
+    "min_sep": 0.35,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Pelvis__",
+      "point": "pelvis",
+      "region": "upper",
+      "radius": 0.21,
+      "offset_local": [
+       -0.192,
+       -0.033,
+       -0.079
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Neck__",
+      "point": "neck",
+      "region": "upper",
+      "radius": 0.145,
+      "offset_local": [
+       0.022,
+       0.001,
+       -0.143
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.7455940406593731,
+   "root_distance_m": 0.37,
+   "contacts": [
+    {
+     "actor": "a",
+     "hand": "r",
+     "target": "b__Pelvis__",
+     "distance_m": 0.354
+    },
+    {
+     "actor": "b",
+     "hand": "l",
+     "target": "b__Neck__",
+     "distance_m": 0.34
+    }
+   ],
+   "primary_clip": "ls_forehead_kiss_01",
+   "companion_clip": "ls_forehead_kiss_04",
+   "primary_pos": [
+    1.6802675029780727,
+    0.0058354971242565445,
+    11.07
+   ],
+   "companion_pos": [
+    1.319732457122572,
+    0.010170104550938815,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_forehead_kiss_02",
+   "name": "Stirnkuss 2 · umarmt, hört zu",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_forehead_kiss_03",
+     "clip": "ls_forehead_kiss_03",
+     "name": "Stirnkuss · Er umarmt (hört zu)",
+     "duration": 5.733,
+     "role": "listen"
+    },
+    "b": {
+     "activity": "ls_forehead_kiss_02",
+     "clip": "ls_forehead_kiss_02",
+     "name": "Stirnkuss · Sie umarmt (spricht)",
+     "duration": 5.733,
+     "role": "talk"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.175,
+     "z": 0.0,
+     "yaw": 1.5709
+    },
+    "b": {
+     "x": 0.175,
+     "z": 0.0,
+     "yaw": 1.5978
+    },
+    "head_contact": "embrace",
+    "contact": "embrace",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.5708,
+     "b": -1.5708
+    },
+    "min_sep": 0.35,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Pelvis__",
+      "point": "pelvis",
+      "region": "upper",
+      "radius": 0.21,
+      "offset_local": [
+       -0.192,
+       -0.033,
+       -0.079
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Neck__",
+      "point": "neck",
+      "region": "upper",
+      "radius": 0.145,
+      "offset_local": [
+       0.022,
+       0.001,
+       -0.143
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.7465432290470313,
+   "root_distance_m": 0.36,
+   "contacts": [
+    {
+     "actor": "a",
+     "hand": "r",
+     "target": "b__Pelvis__",
+     "distance_m": 0.346
+    },
+    {
+     "actor": "b",
+     "hand": "l",
+     "target": "b__Neck__",
+     "distance_m": 0.33
+    }
+   ],
+   "primary_clip": "ls_forehead_kiss_03",
+   "companion_clip": "ls_forehead_kiss_02",
+   "primary_pos": [
+    1.675051487631524,
+    0.005838644435609003,
+    11.07
+   ],
+   "companion_pos": [
+    1.3249484723124445,
+    0.010171478241728548,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_forehead_kiss_03",
+   "name": "Stirnkuss 3 · Kuss",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_forehead_kiss_05",
+     "clip": "ls_forehead_kiss_05",
+     "name": "Stirnkuss · Er umarmt und küsst",
+     "duration": 20.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_forehead_kiss_06",
+     "clip": "ls_forehead_kiss_06",
+     "name": "Stirnkuss · Sie umarmt und küsst",
+     "duration": 20.033,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.175,
+     "z": 0.0,
+     "yaw": 1.5714
+    },
+    "b": {
+     "x": 0.175,
+     "z": 0.0,
+     "yaw": 1.5772
+    },
+    "head_contact": "kiss",
+    "contact": "kiss",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.5708,
+     "b": -1.5708
+    },
+    "min_sep": 0.35,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Pelvis__",
+      "point": "pelvis",
+      "region": "torso",
+      "radius": 0.21,
+      "offset_local": [
+       -0.193,
+       -0.045,
+       -0.071
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Neck__",
+      "point": "neck",
+      "region": "upper",
+      "radius": 0.145,
+      "offset_local": [
+       0.094,
+       -0.003,
+       -0.11
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.7463373994193816,
+   "root_distance_m": 0.36,
+   "contacts": [
+    {
+     "actor": "a",
+     "hand": "r",
+     "target": "b__Pelvis__",
+     "distance_m": 0.33
+    },
+    {
+     "actor": "b",
+     "hand": "l",
+     "target": "b__Neck__",
+     "distance_m": 0.346
+    }
+   ],
+   "primary_clip": "ls_forehead_kiss_05",
+   "companion_clip": "ls_forehead_kiss_06",
+   "primary_pos": [
+    1.6711316475792826,
+    0.01096216743699186,
+    11.07
+   ],
+   "companion_pos": [
+    1.324999486179201,
+    0.011775943771731053,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_forehead_kiss_04",
+   "name": "Stirnkuss 4 · Stirnkuss",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_forehead_kiss_07",
+     "clip": "ls_forehead_kiss_07",
+     "name": "Stirnkuss · Er küsst die Stirn",
+     "duration": 9.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_forehead_kiss_08",
+     "clip": "ls_forehead_kiss_08",
+     "name": "Stirnkuss · Sie küsst die Stirn",
+     "duration": 9.533,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.175,
+     "z": 0.0,
+     "yaw": 1.5712
+    },
+    "b": {
+     "x": 0.175,
+     "z": 0.0,
+     "yaw": 1.5958
+    },
+    "head_contact": "kiss",
+    "contact": "kiss",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.5708,
+     "b": -1.5708
+    },
+    "min_sep": 0.35,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Pelvis__",
+      "point": "pelvis",
+      "region": "torso",
+      "radius": 0.21,
+      "offset_local": [
+       -0.189,
+       -0.026,
+       -0.088
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Spine2__",
+      "point": "chest",
+      "region": "upper",
+      "radius": 0.225,
+      "offset_local": [
+       0.02,
+       0.126,
+       -0.185
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.7466531931601833,
+   "root_distance_m": 0.36,
+   "contacts": [
+    {
+     "actor": "a",
+     "hand": "r",
+     "target": "b__Pelvis__",
+     "distance_m": 0.342
+    },
+    {
+     "actor": "b",
+     "hand": "l",
+     "target": "b__Spine2__",
+     "distance_m": 0.331
+    }
+   ],
+   "primary_clip": "ls_forehead_kiss_07",
+   "companion_clip": "ls_forehead_kiss_08",
+   "primary_pos": [
+    1.675235308661364,
+    0.0085352352880878,
+    11.07
+   ],
+   "companion_pos": [
+    1.324999994973748,
+    0.014851537978049771,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_confessing_01",
+   "name": "Vertraulichkeit · Umarmung",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_01",
+     "clip": "ls_confessing_01",
+     "name": "Vertraulichkeit · Er umarmt",
+     "duration": 4.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_confessing_02",
+     "clip": "ls_confessing_02",
+     "name": "Vertraulichkeit · Sie umarmt",
+     "duration": 4.7,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.26,
+     "z": 0.0,
+     "yaw": -0.2352
+    },
+    "b": {
+     "x": -0.26,
+     "z": 0.0,
+     "yaw": 0.1168
+    },
+    "head_contact": "embrace_side",
+    "contact": "embrace",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": -0.2,
+     "b": 0.12
+    },
+    "min_sep": 0.52,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target_actor": "b",
+      "bone": "b__Spine1__",
+      "point": "spine",
+      "region": "upper",
+      "radius": 0.215,
+      "offset_local": [
+       0.046,
+       -0.104,
+       -0.182
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Spine1__",
+      "point": "spine",
+      "region": "upper",
+      "radius": 0.215,
+      "offset_local": [
+       -0.114,
+       0.166,
+       -0.075
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.7376952103638825,
+   "root_distance_m": 0.13,
+   "contacts": [
+    {
+     "actor": "a",
+     "hand": "l",
+     "target": "b__Spine1__",
+     "distance_m": 0.468
+    },
+    {
+     "actor": "b",
+     "hand": "l",
+     "target": "b__Spine1__",
+     "distance_m": 0.453
+    }
+   ],
+   "primary_clip": "ls_confessing_01",
+   "companion_clip": "ls_confessing_02",
+   "primary_pos": [
+    1.4733540114955959,
+    -0.004774748620063496,
+    12.147938798485255
+   ],
+   "companion_pos": [
+    1.6016031220763776,
+    -0.01571231931615452,
+    12.149271835706152
+   ]
+  },
+  {
+   "id": "pair_confessing_02",
+   "name": "Vertraulichkeit · Kuss",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_03",
+     "clip": "ls_confessing_03",
+     "name": "Vertraulichkeit · Er küsst",
+     "duration": 8.733,
+     "role": "act"
+    },
+    "b": {
+     "activity": "ls_confessing_04",
+     "clip": "ls_confessing_04",
+     "name": "Vertraulichkeit · Sie küsst",
+     "duration": 8.733,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.26,
+     "z": 0.0,
+     "yaw": -0.2066
+    },
+    "b": {
+     "x": -0.26,
+     "z": 0.0,
+     "yaw": 0.1642
+    },
+    "head_contact": "kiss_side",
+    "contact": "kiss",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": -0.05,
+     "b": 0.12
+    },
+    "min_sep": 0.52,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target_actor": "b",
+      "bone": "b__Head__",
+      "point": "head",
+      "region": "head",
+      "radius": 0.165,
+      "offset_local": [
+       0.134,
+       -0.091,
+       0.033
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.660539409308194,
+   "root_distance_m": 0.16,
+   "contacts": [
+    {
+     "actor": "a",
+     "hand": "l",
+     "target": "b__Head__",
+     "distance_m": 0.469
+    }
+   ],
+   "primary_clip": "ls_confessing_03",
+   "companion_clip": "ls_confessing_04",
+   "primary_pos": [
+    1.5534531211826828,
+    0.013401828414206507,
+    12.199002456498272
+   ],
+   "companion_pos": [
+    1.7067571208112822,
+    0.024947932803112038,
+    12.247735618114888
+   ]
+  },
+  {
+   "id": "pair_confessing_03",
+   "name": "Vertraulichkeit · Hand am Gesicht",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_07",
+     "clip": "ls_confessing_07",
+     "name": "Vertraulichkeit · Er hält die Hand am Gesicht (spricht)",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_confessing_06",
+     "clip": "ls_confessing_06",
+     "name": "Vertraulichkeit · Sie hält die Hand am Gesicht (hört zu)",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.22,
+     "z": 0.0,
+     "yaw": -0.2423
+    },
+    "b": {
+     "x": -0.22,
+     "z": 0.0,
+     "yaw": -0.1072
+    },
+    "contact": "hand_face",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": -0.16,
+     "b": 0.06
+    },
+    "min_sep": 0.44,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "l",
+      "target_actor": "b",
+      "bone": "b__Head__",
+      "point": "head",
+      "region": "head",
+      "radius": 0.165,
+      "offset_local": [
+       -0.073,
+       -0.144,
+       -0.033
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6938664042544354,
+   "root_distance_m": 0.08,
+   "contacts": [
+    {
+     "actor": "a",
+     "hand": "l",
+     "target": "b__Head__",
+     "distance_m": 0.443
+    }
+   ],
+   "primary_clip": "ls_confessing_07",
+   "companion_clip": "ls_confessing_06",
+   "primary_pos": [
+    1.621820576795343,
+    0.01335111590099769,
+    12.199002722735498
+   ],
+   "companion_pos": [
+    1.5503408436145887,
+    0.023386220595293748,
+    12.160536928305564
+   ]
+  },
+  {
+   "id": "pair_confessing_04",
+   "name": "Vertraulichkeit · Hand am Gesicht 2",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_08",
+     "clip": "ls_confessing_08",
+     "name": "Vertraulichkeit · Sie hält die Hand am Gesicht (spricht)",
+     "duration": 5.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_confessing_05",
+     "clip": "ls_confessing_05",
+     "name": "Vertraulichkeit · Er hält die Hand am Gesicht (hört zu)",
+     "duration": 5.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.21,
+     "z": 0.0,
+     "yaw": -0.0672
+    },
+    "b": {
+     "x": 0.21,
+     "z": 0.0,
+     "yaw": -0.1823
+    },
+    "contact": "hand_face",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.1,
+     "b": -0.1
+    },
+    "min_sep": 0.42,
+    "contact_plan": [
+     {
+      "actor": "b",
+      "hand": "l",
+      "target_actor": "a",
+      "bone": "b__Head__",
+      "point": "head",
+      "region": "head",
+      "radius": 0.165,
+      "offset_local": [
+       -0.092,
+       -0.137,
+       0.007
+      ],
+      "max_angle_deg": 55
+     }
+    ]
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.7378513092389636,
+   "root_distance_m": 0.1,
+   "contacts": [
+    {
+     "actor": "b",
+     "hand": "l",
+     "target": "b__Head__",
+     "distance_m": 0.399
+    }
+   ],
+   "primary_clip": "ls_confessing_08",
+   "companion_clip": "ls_confessing_05",
+   "primary_pos": [
+    1.5457909630086437,
+    0.028167818325968805,
+    12.180668565577268
+   ],
+   "companion_pos": [
+    1.6154565076654366,
+    0.010310558539748993,
+    12.258836332196125
+   ]
+  },
+  {
+   "id": "pair_confessing_05",
+   "name": "Vertraulichkeit · Fröhliches Gespräch",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_10",
+     "clip": "ls_confessing_10",
+     "name": "Vertraulichkeit · Er freut sich (spricht)",
+     "duration": 5.367,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_confessing_11",
+     "clip": "ls_confessing_11",
+     "name": "Vertraulichkeit · Sie freut sich (hört zu)",
+     "duration": 5.367,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2636
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.2771
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6596886269724438,
+   "root_distance_m": 1.46,
+   "contacts": [],
+   "primary_clip": "ls_confessing_10",
+   "companion_clip": "ls_confessing_11",
+   "primary_pos": [
+    2.2521651333398998,
+    -0.010941723356999278,
+    12.107519155352428
+   ],
+   "companion_pos": [
+    0.7890682189909822,
+    -0.011790087622848111,
+    12.068328758342624
+   ]
+  },
+  {
+   "id": "pair_confessing_06",
+   "name": "Vertraulichkeit · Fröhliches Gespräch 2",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "ls_confessing_09",
+     "clip": "ls_confessing_09",
+     "name": "Vertraulichkeit · Sie freut sich (spricht)",
+     "duration": 5.367,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "ls_confessing_12",
+     "clip": "ls_confessing_12",
+     "name": "Vertraulichkeit · Er freut sich (hört zu)",
+     "duration": 5.367,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.2829
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.2964
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6565790298106268,
+   "root_distance_m": 0.28,
+   "contacts": [],
+   "primary_clip": "ls_confessing_09",
+   "companion_clip": "ls_confessing_12",
+   "primary_pos": [
+    1.651063550103427,
+    -0.008577906086433662,
+    12.146670040010394
+   ],
+   "companion_pos": [
+    1.3790622561473795,
+    -0.013947650266775191,
+    12.202847875784185
+   ]
+  },
+  {
+   "id": "pair_trost_01",
+   "name": "Trost · Still",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "a2sit_trost_01",
+     "clip": "a2sit_trost_01",
+     "name": "Trost spenden (still)",
+     "duration": 7.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2sit_trost_02",
+     "clip": "a2sit_trost_02",
+     "name": "Trost annehmen",
+     "duration": 7.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.22,
+     "z": 0.0,
+     "yaw": 0.3324
+    },
+    "b": {
+     "x": -0.22,
+     "z": 0.0,
+     "yaw": 0.6524
+    },
+    "contact": "comfort",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": -0.2,
+     "b": 0.12
+    },
+    "min_sep": 0.44,
+    "contact_plan": [
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__L_UpperArm__",
+      "point": "upper_l",
+      "region": "shoulder",
+      "radius": 0.17,
+      "offset_local": [
+       -0.122,
+       -0.078,
+       0.088
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "b",
+      "hand": "r",
+      "target_actor": "b",
+      "bone": "b__Spine2__",
+      "point": "chest",
+      "region": "self_chest",
+      "radius": 0.225,
+      "offset_local": [
+       -0.218,
+       -0.03,
+       0.047
+      ],
+      "max_angle_deg": 45
+     }
+    ]
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.7142915884187541,
+   "root_distance_m": 0.52,
+   "contacts": [
+    {
+     "actor": "a",
+     "hand": "r",
+     "target": "b__L_UpperArm__",
+     "distance_m": 0.406
+    },
+    {
+     "actor": "b",
+     "hand": "r",
+     "target": "b__Spine2__",
+     "distance_m": 0
+    }
+   ],
+   "primary_clip": "a2sit_trost_01",
+   "companion_clip": "a2sit_trost_02",
+   "primary_pos": [
+    1.4855697889915314,
+    0.033093046918095226,
+    12.152437225966539
+   ],
+   "companion_pos": [
+    1.976728351329809,
+    0.033471147541002166,
+    11.997115391470016
+   ]
+  },
+  {
+   "id": "pair_trost_02",
+   "name": "Trost · Dialog",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "a2sit_trost_03",
+     "clip": "a2sit_trost_03",
+     "name": "Trost spenden (Dialog)",
+     "duration": 7.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "a2sit_trost_02",
+     "clip": "a2sit_trost_02",
+     "name": "Trost annehmen",
+     "duration": 7.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.25,
+     "z": 0.0,
+     "yaw": 0.0925
+    },
+    "b": {
+     "x": 0.25,
+     "z": 0.0,
+     "yaw": 0.3324
+    },
+    "contact": "comfort",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.12,
+     "b": -0.2
+    },
+    "min_sep": 0.5,
+    "contact_plan": [
+     {
+      "actor": "b",
+      "hand": "r",
+      "target_actor": "a",
+      "bone": "b__L_UpperArm__",
+      "point": "upper_l",
+      "region": "shoulder",
+      "radius": 0.17,
+      "offset_local": [
+       -0.017,
+       0.02,
+       -0.168
+      ],
+      "max_angle_deg": 55
+     },
+     {
+      "actor": "a",
+      "hand": "r",
+      "target_actor": "a",
+      "bone": "b__Spine2__",
+      "point": "chest",
+      "region": "self_chest",
+      "radius": 0.225,
+      "offset_local": [
+       -0.046,
+       -0.008,
+       0.22
+      ],
+      "max_angle_deg": 45
+     }
+    ]
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.7212832155454929,
+   "root_distance_m": 0.14,
+   "contacts": [
+    {
+     "actor": "b",
+     "hand": "r",
+     "target": "b__L_UpperArm__",
+     "distance_m": 0.466
+    },
+    {
+     "actor": "a",
+     "hand": "r",
+     "target": "b__Spine2__",
+     "distance_m": 0
+    }
+   ],
+   "primary_clip": "a2sit_trost_03",
+   "companion_clip": "a2sit_trost_02",
+   "primary_pos": [
+    1.3704470486029345,
+    0.016882999723514036,
+    12.166874264696707
+   ],
+   "companion_pos": [
+    1.5041511373390615,
+    0.033471147541002166,
+    12.13774791597939
+   ]
+  },
+  {
+   "id": "pair_bank_01",
+   "name": "Bankgespräch 1",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "a2sit_bankgespraech_01",
+     "clip": "a2sit_bankgespraech_01",
+     "name": "Bankgespräch 1",
+     "duration": 33.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_bankgespraech_02",
+     "clip": "a2sit_bankgespraech_02",
+     "name": "Bankgespräch 2",
+     "duration": 33.367,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.46,
+     "z": 0.0,
+     "yaw": -0.9079
+    },
+    "b": {
+     "x": 0.46,
+     "z": 0.0,
+     "yaw": -0.2908
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.92
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6685980806347236,
+   "root_distance_m": 0.91,
+   "contacts": [],
+   "primary_clip": "a2sit_bankgespraech_01",
+   "companion_clip": "a2sit_bankgespraech_02",
+   "primary_pos": [
+    1.9461840669950847,
+    0.06290291849117897,
+    11.965128332533643
+   ],
+   "companion_pos": [
+    1.0436833723342462,
+    0.04247435355906237,
+    12.088927865349714
+   ]
+  },
+  {
+   "id": "pair_sofa_01",
+   "name": "Sitzgespräch 1",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "a2sit_sitzgespraech_01",
+     "clip": "a2sit_sitzgespraech_01",
+     "name": "Sitzgespräch 1",
+     "duration": 6.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sitzgespraech_02",
+     "clip": "a2sit_sitzgespraech_02",
+     "name": "Sitzgespräch 2",
+     "duration": 6.8,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.5625
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": 0.0024
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6590846521249004,
+   "root_distance_m": 0.86,
+   "contacts": [],
+   "primary_clip": "a2sit_sitzgespraech_01",
+   "companion_clip": "a2sit_sitzgespraech_02",
+   "primary_pos": [
+    1.9300482316818135,
+    0.02377859736866106,
+    12.089024010735656
+   ],
+   "companion_pos": [
+    1.068982908819374,
+    0.013733910908170222,
+    12.089022511910752
+   ]
+  },
+  {
+   "id": "pair_sofa_02",
+   "name": "Sitzgespräch 2",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "a2sit_sitzgespraech_03",
+     "clip": "a2sit_sitzgespraech_03",
+     "name": "Sitzgespräch 3",
+     "duration": 6.767,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sitzgespraech_04",
+     "clip": "a2sit_sitzgespraech_04",
+     "name": "Sitzgespräch 4",
+     "duration": 6.767,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.3958
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.1642
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6590338665876071,
+   "root_distance_m": 1.06,
+   "contacts": [],
+   "primary_clip": "a2sit_sitzgespraech_03",
+   "companion_clip": "a2sit_sitzgespraech_04",
+   "primary_pos": [
+    1.9295187177810542,
+    -0.004632565310278929,
+    12.089024018377646
+   ],
+   "companion_pos": [
+    1.0696724032459364,
+    0.2405598352995529,
+    11.465758685254373
+   ]
+  },
+  {
+   "id": "pair_sofa_talk_01",
+   "name": "Sofagespräch 1",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "a2sit_sofagespraech_01",
+     "clip": "a2sit_sofagespraech_01",
+     "name": "Sofagespräch 1",
+     "duration": 8.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofagespraech_02",
+     "clip": "a2sit_sofagespraech_02",
+     "name": "Sofagespräch 2",
+     "duration": 8.533,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.4454
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.6415
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6715314616703498,
+   "root_distance_m": 0.86,
+   "contacts": [],
+   "primary_clip": "a2sit_sofagespraech_01",
+   "companion_clip": "a2sit_sofagespraech_02",
+   "primary_pos": [
+    1.927239889411698,
+    -0.01742408735997042,
+    12.07309366561479
+   ],
+   "companion_pos": [
+    1.0692492890028948,
+    -0.008401116521432175,
+    11.985383061493707
+   ]
+  },
+  {
+   "id": "pair_sofa_talk_02",
+   "name": "Sofagespräch 2",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "a2sit_sofagespraech_03",
+     "clip": "a2sit_sofagespraech_03",
+     "name": "Sofagespräch 3",
+     "duration": 8.533,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofagespraech_04",
+     "clip": "a2sit_sofagespraech_04",
+     "name": "Sofagespräch 4",
+     "duration": 8.533,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.4455
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.6415
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.671521199979492,
+   "root_distance_m": 0.86,
+   "contacts": [],
+   "primary_clip": "a2sit_sofagespraech_03",
+   "companion_clip": "a2sit_sofagespraech_04",
+   "primary_pos": [
+    1.9270272725841266,
+    -0.01720718294460849,
+    12.07316673015847
+   ],
+   "companion_pos": [
+    1.0692567877792742,
+    -0.008401111510855555,
+    11.984376280597287
+   ]
+  },
+  {
+   "id": "pair_sitzdialog_01",
+   "name": "Sitzdialog 1",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "a2sit_sitzdialog_01",
+     "clip": "a2sit_sitzdialog_01",
+     "name": "Sitzdialog 1",
+     "duration": 20.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sitzdialog_02",
+     "clip": "a2sit_sitzdialog_02",
+     "name": "Sitzdialog 2",
+     "duration": 20.7,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.0681
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.4919
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6575203965990882,
+   "root_distance_m": 0.85,
+   "contacts": [],
+   "primary_clip": "a2sit_sitzdialog_01",
+   "companion_clip": "a2sit_sitzdialog_02",
+   "primary_pos": [
+    1.9466531365931783,
+    -0.03022029030643819,
+    12.07931570424946
+   ],
+   "companion_pos": [
+    1.0992324017654935,
+    -0.0421696328993168,
+    12.090886027147477
+   ]
+  },
+  {
+   "id": "pair_sitzdialog_02",
+   "name": "Sitzdialog 2",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "a2sit_sitzdialog_03",
+     "clip": "a2sit_sitzdialog_03",
+     "name": "Sitzdialog 3",
+     "duration": 23.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sitzdialog_04",
+     "clip": "a2sit_sitzdialog_04",
+     "name": "Sitzdialog 4",
+     "duration": 23.367,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.49,
+     "z": 0.0,
+     "yaw": 0.0719
+    },
+    "b": {
+     "x": 0.49,
+     "z": 0.0,
+     "yaw": -0.4881
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.98
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6763766009650646,
+   "root_distance_m": 0.96,
+   "contacts": [],
+   "primary_clip": "a2sit_sitzdialog_03",
+   "companion_clip": "a2sit_sitzdialog_04",
+   "primary_pos": [
+    1.991855305806,
+    0.0645940391768891,
+    11.976170927167079
+   ],
+   "companion_pos": [
+    1.0356621727123638,
+    0.05426859724066413,
+    11.929949684042622
+   ]
+  },
+  {
+   "id": "pair_sofaplausch_01",
+   "name": "Sofaplausch 1",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "a2sit_sofaplausch_01",
+     "clip": "a2sit_sofaplausch_01",
+     "name": "Sofaplausch 1",
+     "duration": 7.433,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofaplausch_02",
+     "clip": "a2sit_sofaplausch_02",
+     "name": "Sofaplausch 2",
+     "duration": 6.933,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.49,
+     "z": 0.0,
+     "yaw": 0.2648
+    },
+    "b": {
+     "x": 0.49,
+     "z": 0.0,
+     "yaw": -0.2955
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.98
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6643876369463139,
+   "root_distance_m": 0.98,
+   "contacts": [],
+   "primary_clip": "a2sit_sofaplausch_01",
+   "companion_clip": "a2sit_sofaplausch_02",
+   "primary_pos": [
+    1.9895019070708815,
+    0.015057189064734133,
+    12.14902398567826
+   ],
+   "companion_pos": [
+    1.0098352802173274,
+    0.06969151364480398,
+    12.14892423671635
+   ]
+  },
+  {
+   "id": "pair_sofaplausch_02",
+   "name": "Sofaplausch 2",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "a2sit_sofaplausch_03",
+     "clip": "a2sit_sofaplausch_03",
+     "name": "Sofaplausch 3",
+     "duration": 6.933,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2sit_sofaplausch_04",
+     "clip": "a2sit_sofaplausch_04",
+     "name": "Sofaplausch 4",
+     "duration": 7.5,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.49,
+     "z": 0.0,
+     "yaw": 0.2645
+    },
+    "b": {
+     "x": 0.49,
+     "z": 0.0,
+     "yaw": -0.2958
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.98
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6696951693333405,
+   "root_distance_m": 0.98,
+   "contacts": [],
+   "primary_clip": "a2sit_sofaplausch_03",
+   "companion_clip": "a2sit_sofaplausch_04",
+   "primary_pos": [
+    1.9895136927325177,
+    0.01592148024346063,
+    12.14902398567826
+   ],
+   "companion_pos": [
+    1.009820103101717,
+    0.11734033895250436,
+    12.083324799049816
+   ]
+  },
+  {
+   "id": "pair_bed_talk_01",
+   "name": "Bettgespräch 1",
+   "scene": "bedroom",
+   "placement": "bed_pair",
+   "roles": {
+    "a": {
+     "activity": "a2lie_bettgespraech_01",
+     "clip": "a2lie_bettgespraech_01",
+     "name": "Bettgespräch 1",
+     "duration": 6.733,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_bettgespraech_02",
+     "clip": "a2lie_bettgespraech_02",
+     "name": "Bettgespräch 2",
+     "duration": 6.733,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.0351,
+     "b": 0.0351
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6642901143195218,
+   "root_distance_m": 0.9,
+   "contacts": [],
+   "primary_clip": "a2lie_bettgespraech_01",
+   "companion_clip": "a2lie_bettgespraech_02",
+   "primary_pos": [
+    -9.549547729126276,
+    -0.009254212667355266,
+    11.7646841999108
+   ],
+   "companion_pos": [
+    -10.450450639726597,
+    -0.009478622946026985,
+    11.762014126143587
+   ]
+  },
+  {
+   "id": "pair_bed_talk_02",
+   "name": "Bettgespräch 2",
+   "scene": "bedroom",
+   "placement": "bed_pair",
+   "roles": {
+    "a": {
+     "activity": "a2lie_bettgespraech_03",
+     "clip": "a2lie_bettgespraech_03",
+     "name": "Bettgespräch 3",
+     "duration": 6.767,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2lie_bettgespraech_04",
+     "clip": "a2lie_bettgespraech_04",
+     "name": "Bettgespräch 4",
+     "duration": 6.767,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "bed",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.0118,
+     "b": 0.0118
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6620880022799556,
+   "root_distance_m": 0.9,
+   "contacts": [],
+   "primary_clip": "a2lie_bettgespraech_03",
+   "companion_clip": "a2lie_bettgespraech_04",
+   "primary_pos": [
+    -9.561969711982865,
+    0.0062733718865569665,
+    12.493415843030288
+   ],
+   "companion_pos": [
+    -10.459353540429678,
+    0.01141274509987722,
+    12.493415810505276
+   ]
+  },
+  {
+   "id": "pair_standing_01",
+   "name": "Stehgespräch 1",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "a2_stehgespraech_01",
+     "clip": "a2_stehgespraech_01",
+     "name": "Stehgespräch 1",
+     "duration": 6.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_stehgespraech_02",
+     "clip": "a2_stehgespraech_02",
+     "name": "Stehgespräch 2",
+     "duration": 6.8,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9464
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.0536
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6734434950144498,
+   "root_distance_m": 0.91,
+   "contacts": [],
+   "primary_clip": "a2_stehgespraech_01",
+   "companion_clip": "a2_stehgespraech_02",
+   "primary_pos": [
+    1.9495140075524628,
+    0.010542572047704549,
+    11.07
+   ],
+   "companion_pos": [
+    1.0499999211152122,
+    0.008911967628601726,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_standing_02",
+   "name": "Stehgespräch 2",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "a2_stehgespraech_03",
+     "clip": "a2_stehgespraech_03",
+     "name": "Stehgespräch 3",
+     "duration": 6.8,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_stehgespraech_04",
+     "clip": "a2_stehgespraech_04",
+     "name": "Stehgespräch 4",
+     "duration": 6.8,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9744
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.0256
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6691763313071816,
+   "root_distance_m": 0.91,
+   "contacts": [],
+   "primary_clip": "a2_stehgespraech_03",
+   "companion_clip": "a2_stehgespraech_04",
+   "primary_pos": [
+    1.9495138165737549,
+    0.006737039281616908,
+    11.07
+   ],
+   "companion_pos": [
+    1.0499999991825877,
+    0.00620191377925291,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_standing_zwei_01",
+   "name": "Stehgespräch Zwei",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "a2_stehgespraech_zwei_01",
+     "clip": "a2_stehgespraech_zwei_01",
+     "name": "Stehgespräch Zwei 1",
+     "duration": 6.833,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_stehgespraech_zwei_02",
+     "clip": "a2_stehgespraech_zwei_02",
+     "name": "Stehgespräch Zwei 2",
+     "duration": 6.833,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 1.0102
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -0.9898
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6692790610056457,
+   "root_distance_m": 0.91,
+   "contacts": [],
+   "primary_clip": "a2_stehgespraech_zwei_01",
+   "companion_clip": "a2_stehgespraech_zwei_02",
+   "primary_pos": [
+    1.949513788506101,
+    0.006120839879483656,
+    11.07
+   ],
+   "companion_pos": [
+    1.049999999992004,
+    0.0055222971342118645,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_feeling_01",
+   "name": "Gefühlsgespräch 1",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "a2_gefuehlsgespraech_01",
+     "clip": "a2_gefuehlsgespraech_01",
+     "name": "Gefühlsgespräch 1",
+     "duration": 6.733,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_gefuehlsgespraech_02",
+     "clip": "a2_gefuehlsgespraech_02",
+     "name": "Gefühlsgespräch 2",
+     "duration": 6.733,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9595
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.04
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.660198224850248,
+   "root_distance_m": 0.91,
+   "contacts": [],
+   "primary_clip": "a2_gefuehlsgespraech_01",
+   "companion_clip": "a2_gefuehlsgespraech_02",
+   "primary_pos": [
+    1.9495391358456255,
+    0.010507236807634114,
+    11.07
+   ],
+   "companion_pos": [
+    1.0499999999999154,
+    0.010252483090111793,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_expression_01",
+   "name": "Ausdrucksgespräch 1",
+   "scene": "sofa",
+   "placement": "sofa_pair",
+   "roles": {
+    "a": {
+     "activity": "a2_ausdrucksgespraech_01",
+     "clip": "a2_ausdrucksgespraech_01",
+     "name": "Ausdrucksgespräch 1",
+     "duration": 13.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_ausdrucksgespraech_02",
+     "clip": "a2_ausdrucksgespraech_02",
+     "name": "Ausdrucksgespräch 2",
+     "duration": 13.467,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.43,
+     "z": 0.0,
+     "yaw": 0.303
+    },
+    "b": {
+     "x": 0.43,
+     "z": 0.0,
+     "yaw": -0.257
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.28,
+     "b": -0.28
+    },
+    "min_sep": 0.86
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6581354584892014,
+   "root_distance_m": 0.87,
+   "contacts": [],
+   "primary_clip": "a2_ausdrucksgespraech_01",
+   "companion_clip": "a2_ausdrucksgespraech_02",
+   "primary_pos": [
+    1.9300254016541212,
+    0.01191761835140781,
+    11.920373899388427
+   ],
+   "companion_pos": [
+    1.0695633818419361,
+    -0.05167215632917377,
+    12.03471754125595
+   ]
+  },
+  {
+   "id": "pair_close_01",
+   "name": "Nahgespräch 1",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "a2_nahgespraech_01",
+     "clip": "a2_nahgespraech_01",
+     "name": "Nahgespräch 1",
+     "duration": 18.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_nahgespraech_02",
+     "clip": "a2_nahgespraech_02",
+     "name": "Nahgespräch 2",
+     "duration": 18.467,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 1.0293
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.1954
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6971960603445448,
+   "root_distance_m": 0.9,
+   "contacts": [],
+   "primary_clip": "a2_nahgespraech_01",
+   "companion_clip": "a2_nahgespraech_02",
+   "primary_pos": [
+    1.9492105922148142,
+    0.0064998574133596845,
+    11.07
+   ],
+   "companion_pos": [
+    1.0503791270557818,
+    0.0063652022384508315,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_couple_talk_01",
+   "name": "Paargespräch 1",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "a2_paargespraech_01",
+     "clip": "a2_paargespraech_01",
+     "name": "Paargespräch 1",
+     "duration": 23.433,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_paargespraech_02",
+     "clip": "a2_paargespraech_02",
+     "name": "Paargespräch 2",
+     "duration": 23.433,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.42,
+     "z": 0.0,
+     "yaw": 0.783
+    },
+    "b": {
+     "x": 0.42,
+     "z": 0.0,
+     "yaw": -0.7917
+    },
+    "contact": "close",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 0.9,
+     "b": -0.9
+    },
+    "min_sep": 0.84
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.687552705839679,
+   "root_distance_m": 0.85,
+   "contacts": [],
+   "primary_clip": "a2_paargespraech_01",
+   "companion_clip": "a2_paargespraech_02",
+   "primary_pos": [
+    1.9195784126264073,
+    0.01179616305222066,
+    11.07
+   ],
+   "companion_pos": [
+    1.0794291354411605,
+    0.004998568203597561,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_dialog_two_01",
+   "name": "Dialog für zwei 1",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "a2_dialog_zwei_01",
+     "clip": "a2_dialog_zwei_01",
+     "name": "Dialog für zwei 1",
+     "duration": 16.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_dialog_zwei_02",
+     "clip": "a2_dialog_zwei_02",
+     "name": "Dialog für zwei 2",
+     "duration": 16.467,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9597
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": 2.1437
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6731885703959728,
+   "root_distance_m": 0.9,
+   "contacts": [],
+   "primary_clip": "a2_dialog_zwei_01",
+   "companion_clip": "a2_dialog_zwei_02",
+   "primary_pos": [
+    1.9489701223602829,
+    0.008448757124018647,
+    11.07
+   ],
+   "companion_pos": [
+    1.050569060855662,
+    0.005458987959860289,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_dialog_two_02",
+   "name": "Dialog für zwei 2",
+   "scene": "living",
+   "placement": "standing_pair",
+   "roles": {
+    "a": {
+     "activity": "a2_dialog_zwei_03",
+     "clip": "a2_dialog_zwei_03",
+     "name": "Dialog für zwei 3",
+     "duration": 16.467,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_dialog_zwei_04",
+     "clip": "a2_dialog_zwei_04",
+     "name": "Dialog für zwei 4",
+     "duration": 16.467,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9597
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": 2.1437
+    },
+    "contact": "none",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.0,
+     "b": -1.0
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6688456298135063,
+   "root_distance_m": 0.91,
+   "contacts": [],
+   "primary_clip": "a2_dialog_zwei_03",
+   "companion_clip": "a2_dialog_zwei_04",
+   "primary_pos": [
+    1.9495336165996586,
+    0.008447851644805781,
+    11.07
+   ],
+   "companion_pos": [
+    1.0500055666162864,
+    0.0054583266606697016,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_greeting_01",
+   "name": "Begrüßung 1",
+   "scene": "studio",
+   "placement": "face_pair",
+   "roles": {
+    "a": {
+     "activity": "a2_begruessung_01",
+     "clip": "a2_begruessung_01",
+     "name": "Begrüßung 1",
+     "duration": 5.367,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_begruessung_02",
+     "clip": "a2_begruessung_02",
+     "name": "Begrüßung 2 · freundlich",
+     "duration": 8.7,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 0.9979
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -0.8755
+    },
+    "contact": "greeting",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.05,
+     "b": -1.05
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6749388407880605,
+   "root_distance_m": 0.89,
+   "contacts": [],
+   "primary_clip": "a2_begruessung_01",
+   "companion_clip": "a2_begruessung_02",
+   "primary_pos": [
+    1.939459972784285,
+    0.021800657565197907,
+    11.181169092607668
+   ],
+   "companion_pos": [
+    1.0500000544532566,
+    0.021170462302605494,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_greeting_02",
+   "name": "Begrüßung 2",
+   "scene": "studio",
+   "placement": "face_pair",
+   "roles": {
+    "a": {
+     "activity": "a2_begruessung_03",
+     "clip": "a2_begruessung_03",
+     "name": "Begrüßung 3 · kurz",
+     "duration": 5.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_begruessung_04",
+     "clip": "a2_begruessung_04",
+     "name": "Begrüßung 4 · herzlich",
+     "duration": 6.7,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 1.0769
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -0.7573
+    },
+    "contact": "greeting",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.05,
+     "b": -1.05
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6622771752805028,
+   "root_distance_m": 0.88,
+   "contacts": [],
+   "primary_clip": "a2_begruessung_03",
+   "companion_clip": "a2_begruessung_04",
+   "primary_pos": [
+    1.9255880700017685,
+    0.024734635439887846,
+    11.200400734407133
+   ],
+   "companion_pos": [
+    1.050000000542994,
+    0.018085398705512883,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_greeting_03",
+   "name": "Begrüßung 3",
+   "scene": "studio",
+   "placement": "face_pair",
+   "roles": {
+    "a": {
+     "activity": "a2_begruessung_05",
+     "clip": "a2_begruessung_05",
+     "name": "Begrüßung 5 · lässig",
+     "duration": 5.033,
+     "role": "act"
+    },
+    "b": {
+     "activity": "a2_begruessung_06",
+     "clip": "a2_begruessung_06",
+     "name": "Begrüßung 6 · winkend",
+     "duration": 5.033,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": -0.45,
+     "z": 0.0,
+     "yaw": 1.0766
+    },
+    "b": {
+     "x": 0.45,
+     "z": 0.0,
+     "yaw": -1.0839
+    },
+    "contact": "greeting",
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "world_facing": {
+     "a": 1.05,
+     "b": -1.05
+    },
+    "min_sep": 0.9
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6600240975217933,
+   "root_distance_m": 0.87,
+   "contacts": [],
+   "primary_clip": "a2_begruessung_05",
+   "companion_clip": "a2_begruessung_06",
+   "primary_pos": [
+    1.9151227743774306,
+    0.024714072034522118,
+    11.201341146594082
+   ],
+   "companion_pos": [
+    1.0500000000057357,
+    0.023762805430780864,
+    11.17
+   ]
+  },
+  {
+   "id": "pair_wash_dishes_talk",
+   "name": "Geschirr spülen & unterhalten",
+   "scene": "kitchen",
+   "placement": "kitchen_sink_pair",
+   "roles": {
+    "a": {
+     "activity": "k70_wash_talk_girl",
+     "clip": "k70_wash_talk_girl",
+     "name": "Geschirr spülen & plaudern · Rolle A",
+     "duration": 32.233,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "k70_wash_talk_guy",
+     "clip": "k70_wash_talk_guy",
+     "name": "Geschirr spülen & plaudern · Rolle B",
+     "duration": 32.233,
+     "role": "talk"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.55,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "scene_anchors": true
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.7391543230253566,
+   "root_distance_m": 0.69,
+   "contacts": [],
+   "primary_clip": "k70_wash_talk_girl",
+   "companion_clip": "k70_wash_talk_guy",
+   "primary_pos": [
+    -11.85776090547108,
+    0.016405138712405877,
+    2.281041431540092
+   ],
+   "companion_pos": [
+    -12.550781681056444,
+    0.011671530034850983,
+    2.2992352915766676
+   ]
+  },
+  {
+   "id": "pair_pc_help",
+   "name": "Computerhilfe am Schreibtisch",
+   "scene": "study",
+   "placement": "study_pair",
+   "roles": {
+    "a": {
+     "activity": "k70_pc_help_a",
+     "clip": "k70_pc_help_a",
+     "name": "Computerhilfe · helfende Person",
+     "duration": 10.033,
+     "role": "talk"
+    },
+    "b": {
+     "activity": "k70_pc_help_b",
+     "clip": "k70_pc_help_b",
+     "name": "Computerhilfe · am Computer",
+     "duration": 10.033,
+     "role": "listen"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.55,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "scene_anchors": true
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.7138164587833004,
+   "root_distance_m": 0.67,
+   "contacts": [],
+   "primary_clip": "k70_pc_help_a",
+   "companion_clip": "k70_pc_help_b",
+   "primary_pos": [
+    -2.563537167738504,
+    0.03734396651611215,
+    3.058217790298279
+   ],
+   "companion_pos": [
+    -3.200382821662177,
+    -0.08252729545636386,
+    2.845271427283989
+   ]
+  },
+  {
+   "id": "pair_apple_snack_01",
+   "name": "Gemeinsam Äpfel essen 1",
+   "scene": "kitchen",
+   "placement": "nook_pair",
+   "roles": {
+    "a": {
+     "activity": "k70_apple_01",
+     "clip": "k70_apple_01",
+     "name": "Apfelpause · aufrecht 1",
+     "duration": 16.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "k70_apple_02",
+     "clip": "k70_apple_02",
+     "name": "Apfelpause · am Boden 1",
+     "duration": 16.7,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.72,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "scene_anchors": true
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6385121076262639,
+   "root_distance_m": 0.95,
+   "contacts": [],
+   "primary_clip": "k70_apple_01",
+   "companion_clip": "k70_apple_02",
+   "primary_pos": [
+    -7.232425149355329,
+    0.06889595717052491,
+    2.384633310617223
+   ],
+   "companion_pos": [
+    -6.2796260068208465,
+    0.05906289602950251,
+    2.382867329335505
+   ]
+  },
+  {
+   "id": "pair_apple_snack_02",
+   "name": "Gemeinsam Äpfel essen 2",
+   "scene": "kitchen",
+   "placement": "nook_pair",
+   "roles": {
+    "a": {
+     "activity": "k70_apple_03",
+     "clip": "k70_apple_03",
+     "name": "Apfelpause · aufrecht 2",
+     "duration": 16.7,
+     "role": "act"
+    },
+    "b": {
+     "activity": "k70_apple_04",
+     "clip": "k70_apple_04",
+     "name": "Apfelpause · am Boden 2",
+     "duration": 16.7,
+     "role": "act"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.72,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "scene_anchors": true
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.6370286472654929,
+   "root_distance_m": 0.95,
+   "contacts": [],
+   "primary_clip": "k70_apple_03",
+   "companion_clip": "k70_apple_04",
+   "primary_pos": [
+    -7.231924683655994,
+    0.0903122252656979,
+    2.3847800347705874
+   ],
+   "companion_pos": [
+    -6.279594295342855,
+    0.05819694135411456,
+    2.3830314149552203
+   ]
+  },
+  {
+   "id": "pair_sauna_bank_talk",
+   "name": "Saunabank · Gespräch",
+   "scene": "sauna",
+   "placement": "sauna_bench_pair",
+   "roles": {
+    "a": {
+     "activity": "w70_sauna_bank_talk_a",
+     "clip": "a2sit_sitzgespraech_01",
+     "name": "Saunabank · Gespräch A",
+     "duration": 6.8,
+     "role": "talk",
+     "required_outfit": "basis"
+    },
+    "b": {
+     "activity": "w70_sauna_bank_talk_b",
+     "clip": "a2sit_sitzgespraech_02",
+     "name": "Saunabank · Gespräch B",
+     "duration": 6.8,
+     "role": "talk",
+     "required_outfit": "basis"
+    }
+   },
+   "tuning": {
+    "a": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "b": {
+     "x": 0.0,
+     "z": 0.0,
+     "yaw": 0.0
+    },
+    "contact": "none",
+    "min_sep": 0.7,
+    "lead": "a",
+    "timing": {
+     "a_delay_s": 0.0,
+     "b_delay_s": 0.0
+    },
+    "scene_anchors": true
+   },
+   "ok": true,
+   "error": "",
+   "camera_fit_max_ndc": 0.639883361703957,
+   "root_distance_m": 0.78,
+   "contacts": [],
+   "primary_clip": "a2sit_sitzgespraech_01",
+   "companion_clip": "a2sit_sitzgespraech_02",
+   "primary_pos": [
+    0.4505438483719953,
+    0.05962517869358463,
+    2.6109450785616133
+   ],
+   "companion_pos": [
+    1.23042628900377,
+    0.05838296920100815,
+    2.61100335520204
+   ]
+  }
+ ]
+}

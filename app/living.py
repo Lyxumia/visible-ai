@@ -16,7 +16,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from . import apartment, config, emotions, homeassistant, jannik
+from . import apartment, config, emotions, homeassistant, jannik, memory as memory_mod, personas
 
 LIVING_MODES = ("manual", "living", "paused")
 
@@ -328,6 +328,21 @@ def profile_for(avatar: str | None, cfg: dict | None = None) -> dict:
     for cat, words in CATEGORY_KEYWORDS.items():
         if any(word in likes for word in words):
             base.setdefault("category_bias", {})[cat] = float(base["category_bias"].get(cat, 1.0)) + 0.22
+    # v72: full individual persona model (humour, hobbies, social habits, rhythm, reactions).
+    pb = personas.behavior_profile(cfg, aid)
+    base["persona_traits"] = pb.get("traits", "")
+    base["persona_humor"] = pb.get("humor", "")
+    base["persona_speech_style"] = pb.get("speech_style", "")
+    base["persona_interests"] = list(pb.get("interests") or [])
+    base["persona_hobbies"] = list(pb.get("hobbies") or [])
+    base["persona_social_habits"] = pb.get("social_habits", "")
+    base["persona_daily_rhythm"] = dict(pb.get("daily_rhythm") or {})
+    base["persona_favorite_activities"] = list(pb.get("favorite_activities") or [])
+    base["persona_emotional_reactions"] = dict(pb.get("emotional_reactions") or {})
+    rhythm = base["persona_daily_rhythm"]
+    if not custom or "chronotype" not in (custom if isinstance(custom, dict) else {}):
+        if rhythm.get("chronotype"):
+            base["chronotype"] = rhythm.get("chronotype")
     return base
 
 
@@ -911,8 +926,17 @@ def _score_activity(activity: dict, block: dict, prof: dict, avatar: str, histor
     score *= float(phase_bias.get(block.get("phase", ""), 1.0) or 1.0)
     if aid == prof.get("favorite_activity"):
         score *= 2.4
+    if aid in (prof.get("persona_favorite_activities") or []):
+        score *= 1.35
     if aid in (prof.get("habits") or []):
         score *= 1.5
+    # v72: individual interests/hobbies gently favour matching activities.
+    hay = f"{aid} {activity.get('clip') or ''} {activity.get('name') or ''} {activity.get('category') or ''}".lower()
+    pwords = " ".join((prof.get("persona_interests") or []) + (prof.get("persona_hobbies") or [])).lower()
+    for token in ("kochen", "küche", "kueche", "meer", "musik", "tanz", "sport", "fitness", "kaffee", "café", "cafe", "kino", "gitarre", "natur", "spazier", "reise"):
+        if token in pwords and token in hay:
+            score *= 1.07
+            break
     for habit in (prof.get("habits") or []):
         score *= float((HABIT_PHASES.get(habit) or {}).get(block.get("phase", ""), 1.0))
     if music:
@@ -923,6 +947,22 @@ def _score_activity(activity: dict, block: dict, prof: dict, avatar: str, histor
         score *= 1.15
     if activity.get("category") == "tanz" and (hour < 8 or hour >= 23):
         score *= 0.35
+    # v72: persona daily rhythm (morning/evening energy) shifts late/early preferences.
+    rhythm = prof.get("persona_daily_rhythm") or {}
+    if rhythm:
+        try:
+            m_en = float(rhythm.get("morning_energy", 0.65) or 0.65)
+            e_en = float(rhythm.get("evening_energy", 0.65) or 0.65)
+            if 6 <= hour < 12:
+                score *= 0.9 + 0.2 * m_en
+                if activity.get("category") == "fitness":
+                    score *= 0.9 + 0.2 * m_en
+            elif hour >= 18:
+                score *= 0.9 + 0.2 * e_en
+                if activity.get("category") in ("tanz", "gespraech", "beziehung"):
+                    score *= 0.9 + 0.2 * e_en
+        except Exception:
+            pass
     if activity.get("category") == "gespraech" and 7 <= hour < 11:
         score *= 1.12
     if aid in history:
@@ -1069,6 +1109,22 @@ async def home_context(cfg: dict | None = None) -> dict:
         return {**base, "enabled": True, "summary": "Home Assistant nicht erreichbar"}
     presence_entities = [str(x) for x in (ha_cfg.get("presence_entities") or [])]
     light_entities = [str(x) for x in (ha_cfg.get("light_entities") or [])]
+    approved = set(homeassistant.home_assistant.approved_entities(cfg))
+    weather_txt = ""
+    we = str((ha_cfg.get("weather_entity") or (cfg.get("home_assistant") or {}).get("weather_entity") or ""))
+    if we and (not approved or we in approved):
+        for st in states:
+            if str(st.get("entity_id") or "") == we:
+                wattr = st.get("attributes") or {}
+                bits = [str(st.get("state") or "")]
+                if wattr.get("temperature") is not None:
+                    bits.append(f"{wattr.get('temperature')}°")
+                if wattr.get("humidity") is not None:
+                    bits.append(f"{wattr.get('humidity')}% Feuchte")
+                weather_txt = " ".join(b for b in bits if b).strip()
+                break
+    if approved:
+        states = [st for st in states if str(st.get("entity_id") or "") in approved]
     present = None
     for state in states:
         eid = str(state.get("entity_id") or "")
@@ -1106,7 +1162,10 @@ async def home_context(cfg: dict | None = None) -> dict:
         summary += " · dunkel"
     elif light_on is True:
         summary += " · Licht an"
+    if weather_txt:
+        summary += " · Wetter " + weather_txt
     return {"enabled": True, "connected": True,
+            "weather": weather_txt,
             "presence": "present" if present else ("away" if present is False else "unknown"),
             "dark": dark, "light_on": light_on, "summary": summary}
 
@@ -1238,6 +1297,11 @@ class LivingController:
             comp = living_config(cfg).get("companion") or ""
             action["world"] = apartment.apply_action(action, self.avatar, comp, now=now,
                                                       primary_unchanged=primary_unchanged)
+            try:
+                memory_mod.note_living_action(action, self.avatar, comp, now=now,
+                                              persist=not bool(getattr(self, "private_mode", False)))
+            except Exception:
+                pass
         except Exception:
             pass
         return action
@@ -1837,11 +1901,22 @@ def apply_living_update(payload: dict, cfg: dict | None = None) -> dict:
         ha = lc.setdefault("home_assistant", {})
         if "enabled" in raw:
             ha["enabled"] = bool(raw.get("enabled"))
-        for key in ("presence_entities", "light_entities"):
+        for key in ("presence_entities", "light_entities", "allowed_entities"):
             if key in raw:
                 if not isinstance(raw[key], list):
                     raise ValueError(f"{key} muss eine Liste sein")
-                ha[key] = [str(x).strip() for x in raw[key] if str(x).strip()][:40]
+                try:
+                    ha[key] = homeassistant.validate_config_section({"allowed_entities": []}, {key: raw[key]})["living_home_assistant"][key]
+                except ValueError as exc:
+                    raise ValueError(str(exc)) from None
+                ha[key] = ha[key][:40]
+        if "allow_control" in raw:
+            ha["allow_control"] = bool(raw.get("allow_control"))
+        if "weather_entity" in raw:
+            we = str(raw.get("weather_entity") or "").strip().lower()
+            if we and (not we.startswith("weather.") or homeassistant.is_forbidden_entity(we)):
+                raise ValueError("Wetter-Entität muss eine freigegebene weather.*-Entität sein")
+            ha["weather_entity"] = we[:80]
     if "playlist" in payload:
         pl = payload.get("playlist")
         if not isinstance(pl, list):

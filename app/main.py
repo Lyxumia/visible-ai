@@ -34,6 +34,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile as StarletteUploadFile
 
 from . import __version__, config, db, duo, emotions, groq_cloud, jannik, living as living_mod, security, social, spanish, tts, video, wake
+from . import memory as memory_mod
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -764,7 +765,8 @@ async def api_client_config(response: Response, auth: dict = Depends(require_dev
 
 
 _PERSONA_KEYS = ("name", "traits", "greeting", "voice", "voice_es", "tts_tempo", "rate", "flirt_intensity",
-                 "speech_style", "likes", "dislikes", "flirt_style", "favorite_activity", "role", "age", "origin", "language")
+                 "speech_style", "likes", "dislikes", "flirt_style", "favorite_activity", "role", "age", "origin", "language",
+                 "humor", "hobbies", "interests", "social_habits", "daily_rhythm", "favorite_activities", "emotional_reactions")
 
 
 def _persona_fields(persona: dict) -> dict:
@@ -777,6 +779,10 @@ def _persona_fields(persona: dict) -> dict:
         "speech_style": src.get("speech_style", ""), "likes": src.get("likes", ""),
         "dislikes": src.get("dislikes", ""), "flirt_style": src.get("flirt_style", ""),
         "favorite_activity": src.get("favorite_activity", ""),
+        "humor": src.get("humor", ""), "hobbies": src.get("hobbies", ""), "interests": src.get("interests", ""),
+        "social_habits": src.get("social_habits", ""), "daily_rhythm": src.get("daily_rhythm", {}),
+        "favorite_activities": src.get("favorite_activities", []),
+        "emotional_reactions": src.get("emotional_reactions", {}),
     }
 
 
@@ -802,6 +808,16 @@ async def api_client_persona(payload: dict, auth: dict = Depends(require_device_
     text("speech_style", 300, True); text("likes", 500, True); text("dislikes", 500, True)
     text("flirt_style", 400, True); text("favorite_activity", 60, True)
     text("role", 120, True); text("origin", 80); text("language", 40)
+    text("humor", 260, True); text("social_habits", 360, True); text("hobbies", 500, True); text("interests", 500, True)
+    for key, cap in (("daily_rhythm", 12), ("emotional_reactions", 12)):
+        if key in payload and isinstance(payload[key], dict):
+            clean = {}
+            for k, v in payload[key].items():
+                if isinstance(v, (str, int, float)) and len(clean) < cap:
+                    clean[str(k)[:40]] = str(v)[:180] if isinstance(v, str) else v
+            preset[key] = clean
+    if "favorite_activities" in payload and isinstance(payload["favorite_activities"], list):
+        preset["favorite_activities"] = [str(x).strip()[:60] for x in payload["favorite_activities"][:12] if str(x).strip()]
     try:
         if "tts_tempo" in payload:
             preset["tts_tempo"] = round(max(.8, min(2.0, float(payload["tts_tempo"]))), 2)
@@ -1331,7 +1347,7 @@ async def admin_overview(request: Request, _: str = Depends(require_admin)):
         "tts": svc["tts"],
         "video": svc["video"],
         "wake": svc["wake"],
-        "home_assistant": {"enabled": bool(cfg["home_assistant"].get("enabled")), "url_set": bool(cfg["home_assistant"].get("url")), "allow_control": bool(cfg["home_assistant"].get("allow_control")), "token_set": bool(cfg["home_assistant"].get("token"))},
+        "home_assistant": {"enabled": bool(cfg["home_assistant"].get("enabled")), "url_set": bool(cfg["home_assistant"].get("url")), "allow_control": bool(cfg["home_assistant"].get("allow_control")), "token_set": bool(cfg["home_assistant"].get("token")), "allowed_count": len(homeassistant.home_assistant.approved_entities(cfg)), "controllable_count": len(homeassistant.home_assistant.controllable_entities(cfg))},
     }
     vm = psutil.virtual_memory()
     try:
@@ -1547,6 +1563,16 @@ async def admin_put_config(request: Request, payload: dict, _: str = Depends(req
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
     inc = _sanitize_incoming_config(payload, current)
+    try:
+        _ha_valid = homeassistant.validate_config_section(inc.get("home_assistant", current.get("home_assistant")),
+                                                            (inc.get("living") or {}).get("home_assistant",
+                                                             (current.get("living") or {}).get("home_assistant")))
+        if isinstance(inc.get("home_assistant"), dict):
+            inc["home_assistant"] = _ha_valid["home_assistant"]
+        if isinstance((inc.get("living") or {}).get("home_assistant"), dict):
+            inc["living"]["home_assistant"] = _ha_valid["living_home_assistant"]
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from None
     cfg = _deep_merge(current, inc)
     if isinstance(cfg.get("smart"), dict):
         for secret_key in ("api_key", "groq_api_key", "clear_api_key", "api_key_set"):
@@ -1733,7 +1759,8 @@ async def admin_device_delete(did: str, _: str = Depends(require_admin)):
 async def admin_memories(request: Request, q: str = "", _: str = Depends(require_admin)):
     pid = _admin_profile(request)
     mems = db.list_memories(q, limit=1000, profile=pid)
-    return {"memories": mems, "total": len(mems), "profile": pid}
+    return {"memories": mems, "total": len(mems), "profile": pid,
+            "overview": memory_mod.memory_overview(profile=pid)}
 
 
 @app.post("/api/admin/memories")
@@ -1742,7 +1769,10 @@ async def admin_memory_add(request: Request, payload: dict, _: str = Depends(req
     content = str(payload.get("content") or "").strip()
     if len(content) < 2:
         raise HTTPException(status_code=400, detail="Inhalt fehlt")
-    m = db.add_memory(content, str(payload.get("category") or "fakt"), int(payload.get("importance") or 3), bool(payload.get("pinned")), "admin")
+    m = db.add_memory(content, str(payload.get("category") or "fakt"), int(payload.get("importance") or 3), bool(payload.get("pinned")), "admin",
+                      memory_type=str(payload.get("memory_type") or "fact"), actor=str(payload.get("actor") or ""),
+                      confidence=float(payload.get("confidence", 1.0) if payload.get("confidence") is not None else 1.0),
+                      source_ref=str(payload.get("source_ref") or ""))
     db.log_event("memory_added_admin", {"id": m["id"] if m else None, "profile": db.get_active_profile()})
     return {"memory": m}
 
@@ -1787,6 +1817,53 @@ async def admin_memories_import(request: Request, payload: dict, _: str = Depend
         raise HTTPException(status_code=400, detail="items muss eine Liste sein")
     n = db.import_memories(items, replace=bool(payload.get("replace")), profile=pid)
     return {"ok": True, "imported": n}
+
+
+# --- v72 client-accessible memories (inspect, edit, delete) -----------------
+@app.get("/api/client/memories")
+async def api_client_memories(q: str = "", limit: int = 300, auth: dict = Depends(require_device_or_admin)):
+    pid = db.get_active_profile()
+    mems = db.list_memories(q, limit=max(1, min(1000, int(limit or 300))), profile=pid)
+    return {"ok": True, "profile": pid, "memories": mems, "total": len(mems),
+            "overview": memory_mod.memory_overview(profile=pid),
+            "layers": {"short_term": "Gesprächskontext der letzten Nachrichten", "long_term": "dauerhafte Erinnerungen",
+                       "personal": "persönliche Avatar-Erinnerungen", "shared": "gemeinsame Erlebnisse",
+                       "recurring": "wiederkehrende Gewohnheiten", "preferences": "erlernte Vorlieben"}}
+
+
+@app.post("/api/client/memories")
+async def api_client_memories_update(payload: dict, auth: dict = Depends(require_device_or_admin)):
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=422, detail="Ungültige Erinnerungsanfrage")
+    pid = db.get_active_profile()
+    action = str(payload.get("action") or "").strip().lower()
+    mid = payload.get("id")
+    if action in ("update", "delete") and mid is not None:
+        try:
+            mid = int(mid)
+        except Exception:
+            raise HTTPException(status_code=422, detail="Ungültige Erinnerungs-ID") from None
+        existing = db.get_memory(mid)
+        if not existing or (existing.get("profile") not in (pid, db._avatar_scope())):
+            raise HTTPException(status_code=404, detail="Erinnerung nicht gefunden")
+        if action == "delete":
+            if not db.delete_memory(mid):
+                raise HTTPException(status_code=404, detail="Erinnerung nicht gefunden")
+            db.log_event("memory_deleted_client", {"id": mid, "by": auth.get("role", "device")})
+            return {"ok": True, "deleted": mid}
+        m = db.update_memory(mid, payload)
+        if not m:
+            raise HTTPException(status_code=404, detail="Erinnerung nicht gefunden")
+        db.log_event("memory_updated_client", {"id": mid, "by": auth.get("role", "device")})
+        return {"ok": True, "memory": m}
+    content = str(payload.get("content") or "").strip()
+    if len(content) < 2:
+        raise HTTPException(status_code=400, detail="Inhalt fehlt")
+    m = db.add_memory(content, str(payload.get("category") or "fakt"), int(payload.get("importance") or 3),
+                      bool(payload.get("pinned")), "client", memory_type=str(payload.get("memory_type") or "fact"),
+                      actor=str(payload.get("actor") or ""), profile=db._avatar_scope())
+    db.log_event("memory_added_client", {"id": m["id"] if m else None, "by": auth.get("role", "device")})
+    return {"ok": True, "memory": m}
 
 
 # --- conversations
@@ -1951,14 +2028,17 @@ async def admin_ha_test(payload: dict | None = None, _: str = Depends(require_ad
 
 @app.get("/api/admin/ha/entities")
 async def admin_ha_entities(_: str = Depends(require_admin)):
-    states = await home_assistant.states(force=True)
-    if not states:
+    cfg = config.load_config()
+    if not (cfg.get("home_assistant") or {}).get("enabled"):
         return {"entities": [], "error": "Home Assistant ist nicht aktiviert oder nicht erreichbar."}
-    out = []
-    for s in states[:300]:
-        attr = s.get("attributes") or {}
-        out.append({"entity_id": s.get("entity_id"), "name": attr.get("friendly_name") or s.get("entity_id"), "state": s.get("state"), "unit": attr.get("unit_of_measurement") or "", "domain": (s.get("entity_id") or "").split(".")[0]})
-    return {"entities": out}
+    try:
+        out = await home_assistant.entities_for_setup()
+    except Exception:
+        out = []
+    if not out:
+        return {"entities": [], "error": "Home Assistant ist nicht aktiviert oder nicht erreichbar."}
+    return {"entities": out, "approved_count": len(home_assistant.approved_entities(cfg)),
+            "controllable_count": len(home_assistant.controllable_entities(cfg))}
 
 
 @app.get("/api/admin/events")
@@ -2217,7 +2297,7 @@ def run() -> None:
     uvicorn.run(
         "app.main:app", host=host, port=port, log_level="info", access_log=False,
         ssl_certfile=info["server_cert"], ssl_keyfile=info["server_key"],
-        proxy_headers=False, server_header=False, timeout_keep_alive=20, ws_ping_interval=20, ws_ping_timeout=20,
+        proxy_headers=False, server_header=False, timeout_keep_alive=20, ws_ping_interval=30, ws_ping_timeout=90,
     )
 
 

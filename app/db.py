@@ -81,7 +81,15 @@ CREATE TABLE IF NOT EXISTS memories (
     source TEXT NOT NULL DEFAULT 'dialog',
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL,
-    profile TEXT NOT NULL DEFAULT 'marco'
+    profile TEXT NOT NULL DEFAULT 'marco',
+    memory_type TEXT NOT NULL DEFAULT 'fact',
+    actor TEXT NOT NULL DEFAULT '',
+    confidence REAL NOT NULL DEFAULT 1.0,
+    source_ref TEXT NOT NULL DEFAULT '',
+    event_at TEXT NOT NULL DEFAULT '',
+    superseded INTEGER NOT NULL DEFAULT 0,
+    last_recalled_at TEXT NOT NULL DEFAULT '',
+    subject_key TEXT NOT NULL DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS devices (
     id TEXT PRIMARY KEY,
@@ -216,6 +224,14 @@ def init_db() -> None:
             for table, coldef in (
                 ("conversations", "profile TEXT NOT NULL DEFAULT 'marco'"),
                 ("memories", "profile TEXT NOT NULL DEFAULT 'marco'"),
+                ("memories", "memory_type TEXT NOT NULL DEFAULT 'fact'"),
+                ("memories", "actor TEXT NOT NULL DEFAULT ''"),
+                ("memories", "confidence REAL NOT NULL DEFAULT 1.0"),
+                ("memories", "source_ref TEXT NOT NULL DEFAULT ''"),
+                ("memories", "event_at TEXT NOT NULL DEFAULT ''"),
+                ("memories", "superseded INTEGER NOT NULL DEFAULT 0"),
+                ("memories", "last_recalled_at TEXT NOT NULL DEFAULT ''"),
+                ("memories", "subject_key TEXT NOT NULL DEFAULT ''"),
                 ("vocab", "profile TEXT NOT NULL DEFAULT 'marco'"),
                 ("devices", "profile TEXT NOT NULL DEFAULT 'marco'"),
                 ("devices", "private INTEGER NOT NULL DEFAULT 0"),
@@ -482,7 +498,56 @@ def context_messages(limit: int = 14) -> tuple[str, list[dict]]:
 # ----------------------------------------------------------------------------
 # Memories (strictly separated per profile)
 # ----------------------------------------------------------------------------
-def add_memory(content: str, category: str = "fakt", importance: int = 3, pinned: bool = False, source: str = "dialog") -> dict | None:
+_MEMORY_TYPES = {"fact", "preference", "personal", "shared", "recurring", "habit", "episode", "notiz", "fakt", "person", "beruf", "projekt", "gesundheit", "vorliebe"}
+
+
+def base_scope() -> str:
+    """Base user profile namespace (without an active-avatar suffix)."""
+    return _active_profile.get()
+
+
+def _memory_type(value: str | None) -> str:
+    t = str(value or "fact").strip().lower()[:24]
+    return t if t else "fact"
+
+
+def _subject_key(content: str) -> str:
+    """Stable key for contradictory user fact updates (never merges unrelated notes)."""
+    c = re.sub(r"\s+", " ", str(content or "").lower()).strip(" .!?;:")
+    m = re.match(r"^der nutzer heißt (.+)$", c)
+    if m:
+        return "user:name"
+    m = re.match(r"^der nutzer ist (\d{1,3}) jahre alt$", c)
+    if m:
+        return "user:age"
+    m = re.match(r"^der nutzer wohnt in (.+)$", c)
+    if m:
+        return "user:residence"
+    m = re.match(r"^der nutzer kommt aus (.+)$", c)
+    if m:
+        return "user:origin"
+    m = re.match(r"^der nutzer arbeitet als (.+)$", c)
+    if m:
+        return "user:job"
+    m = re.match(r"^der nutzer arbeitet bei (.+)$", c)
+    if m:
+        return "user:employer"
+    m = re.match(r"^der nutzer mag (.+?)( nicht)?$", c)
+    if m:
+        return "user:like:" + re.sub(r"[^a-zäöüß0-9 ]", "", m.group(1)).strip()
+    m = re.match(r"^lieblings([a-zäöüß]+) des nutzers: (.+)$", c)
+    if m:
+        return "user:fav:" + m.group(1)
+    m = re.match(r"^der nutzer ist allergisch gegen (.+)$", c)
+    if m:
+        return "user:allergy:" + re.sub(r"[^a-zäöüß0-9 ]", "", m.group(1)).strip()
+    return ""
+
+
+def add_memory(content: str, category: str = "fakt", importance: int = 3, pinned: bool = False, source: str = "dialog",
+               *, memory_type: str | None = None, actor: str = "", confidence: float = 1.0,
+               source_ref: str = "", event_at: str = "", profile: str | None = None,
+               supersede: bool = True) -> dict | None:
     init_db()
     content = re.sub(r"\s+", " ", (content or "").strip())
     if len(content) < 2:
@@ -490,19 +555,32 @@ def add_memory(content: str, category: str = "fakt", importance: int = 3, pinned
     content = content[:600]
     category = (category or "fakt").strip().lower()[:30]
     importance = max(1, min(5, int(importance or 3)))
-    ts = now_iso(); pid = _avatar_scope()
+    mtype = _memory_type(memory_type or (category if category in ("preference", "personal", "shared", "recurring", "habit", "episode") else "fact"))
+    if mtype not in _MEMORY_TYPES:
+        mtype = "fact"
+    ts = now_iso(); pid = (profile or _avatar_scope()).lower()
+    actor_s = str(actor or "").strip()[:120]
+    skey = _subject_key(content) if mtype in ("fact", "preference", "notiz", "fakt", "person", "beruf", "projekt", "gesundheit", "vorliebe") else ""
+    try:
+        conf = max(0.0, min(1.0, float(confidence)))
+    except Exception:
+        conf = 1.0
     con = _connect()
     try:
         existing = con.execute("SELECT * FROM memories WHERE profile=? AND lower(trim(content))=lower(?)", (pid, content)).fetchone()
         if existing:
             con.execute(
-                "UPDATE memories SET importance=MAX(importance, ?), pinned=MAX(pinned, ?), updated_at=? WHERE id=?",
-                (importance, int(bool(pinned)), ts, existing["id"]),
+                "UPDATE memories SET importance=MAX(importance, ?), pinned=MAX(pinned, ?), updated_at=?, confidence=MAX(confidence, ?), superseded=0 WHERE id=?",
+                (importance, int(bool(pinned)), ts, conf, existing["id"]),
             )
             return get_memory(int(existing["id"]))
+        if supersede and skey:
+            old = con.execute("SELECT id FROM memories WHERE profile=? AND subject_key=? AND superseded=0 AND lower(trim(content))<>lower(?)", (pid, skey, content)).fetchall()
+            for row in old:
+                con.execute("UPDATE memories SET superseded=1, updated_at=? WHERE id=?", (ts, row["id"]))
         cur = con.execute(
-            "INSERT INTO memories(content, category, importance, pinned, source, created_at, updated_at, profile) VALUES(?,?,?,?,?,?,?,?)",
-            (content, category, importance, int(bool(pinned)), source, ts, ts, pid),
+            "INSERT INTO memories(content, category, importance, pinned, source, created_at, updated_at, profile, memory_type, actor, confidence, source_ref, event_at, superseded, last_recalled_at, subject_key) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,0,'',?)",
+            (content, category, importance, int(bool(pinned)), source, ts, ts, pid, mtype, actor_s, conf, str(source_ref or "")[:160], str(event_at or ""), skey),
         )
         return get_memory(int(cur.lastrowid))
     finally:
@@ -510,6 +588,7 @@ def add_memory(content: str, category: str = "fakt", importance: int = 3, pinned
 
 
 def get_memory(mid: int) -> dict | None:
+    init_db()
     con = _connect()
     try:
         return _row(con.execute("SELECT * FROM memories WHERE id=?", (mid,)).fetchone())
@@ -518,7 +597,8 @@ def get_memory(mid: int) -> dict | None:
 
 
 def update_memory(mid: int, fields: dict) -> dict | None:
-    allowed = {"content", "category", "importance", "pinned"}
+    init_db()
+    allowed = {"content", "category", "importance", "pinned", "memory_type", "actor", "confidence", "source_ref", "event_at", "superseded"}
     sets, vals = [], []
     for k in allowed:
         if k in fields and fields[k] is not None:
@@ -529,11 +609,25 @@ def update_memory(mid: int, fields: dict) -> dict | None:
                     continue
             elif k == "category":
                 v = str(v).strip().lower()[:30] or "fakt"
+            elif k == "memory_type":
+                v = _memory_type(v)
             elif k == "importance":
                 v = max(1, min(5, int(v)))
-            elif k == "pinned":
+            elif k == "confidence":
+                try:
+                    v = max(0.0, min(1.0, float(v)))
+                except Exception:
+                    v = 1.0
+            elif k in ("pinned", "superseded"):
                 v = int(bool(v))
+            elif k == "actor":
+                v = str(v).strip()[:120]
+            elif k in ("source_ref", "event_at"):
+                v = str(v).strip()[:160]
             sets.append(f"{k}=?"); vals.append(v)
+    if "content" in fields:
+        # keep subject_key consistent when content edited
+        pass
     if not sets:
         return get_memory(mid)
     sets.append("updated_at=?"); vals.append(now_iso()); vals.append(mid)
@@ -549,15 +643,17 @@ def update_memory(mid: int, fields: dict) -> dict | None:
 
 
 def delete_memory(mid: int) -> bool:
+    init_db()
     con = _connect()
     try:
-        cur = con.execute("DELETE FROM memories WHERE id=? AND profile=?", (mid, _avatar_scope()))
+        cur = con.execute("DELETE FROM memories WHERE id=? AND profile IN (?,?)", (mid, _avatar_scope(), base_scope()))
         return cur.rowcount > 0
     finally:
         con.close()
 
 
 def clear_memories() -> int:
+    init_db()
     con = _connect()
     try:
         cur = con.execute("DELETE FROM memories WHERE profile=?", (_avatar_scope(),))
@@ -566,19 +662,25 @@ def clear_memories() -> int:
         con.close()
 
 
-def list_memories(query: str = "", limit: int = 500, profile: str | None = None) -> list[dict]:
+def list_memories(query: str = "", limit: int = 500, profile: str | None = None,
+                  include_superseded: bool = False, memory_type: str = "") -> list[dict]:
     init_db()
     pid = (profile or _avatar_scope()).lower()
     con = _connect()
     try:
+        where = ["profile=?"]; args: list = [pid]
+        if not include_superseded:
+            where.append("COALESCE(superseded,0)=0")
+        if memory_type:
+            where.append("memory_type=?"); args.append(_memory_type(memory_type))
         if query.strip():
             like = f"%{query.strip()}%"
-            rows = con.execute(
-                "SELECT * FROM memories WHERE profile=? AND (content LIKE ? COLLATE NOCASE OR category LIKE ? COLLATE NOCASE) ORDER BY pinned DESC, importance DESC, updated_at DESC LIMIT ?",
-                (pid, like, like, limit),
-            ).fetchall()
-        else:
-            rows = con.execute("SELECT * FROM memories WHERE profile=? ORDER BY pinned DESC, importance DESC, updated_at DESC LIMIT ?", (pid, limit)).fetchall()
+            where.append("(content LIKE ? COLLATE NOCASE OR category LIKE ? COLLATE NOCASE OR actor LIKE ? COLLATE NOCASE)")
+            args += [like, like, like]
+        args.append(limit)
+        rows = con.execute(
+            "SELECT * FROM memories WHERE " + " AND ".join(where) + " ORDER BY pinned DESC, importance DESC, updated_at DESC LIMIT ?", args
+        ).fetchall()
         return [dict(r) for r in rows]
     finally:
         con.close()
@@ -598,12 +700,46 @@ def _keywords(text: str) -> set[str]:
     return {w for w in words if w not in stop}
 
 
-def relevant_memories(query: str, limit: int = 8, max_chars: int = 1400) -> list[dict]:
+def relevant_memories(query: str, limit: int = 8, max_chars: int = 1400,
+                      memory_types: list[str] | tuple[str, ...] | None = None,
+                      actor: str = "", include_shared: bool = True,
+                      include_personal: bool = True) -> list[dict]:
+    """Situational retrieval: only relevant, non-superseded memory rows within a hard budget."""
     init_db()
-    pid = _avatar_scope()
+    pid = _avatar_scope(); base = base_scope()
     con = _connect()
     try:
-        all_mem = [dict(r) for r in con.execute("SELECT * FROM memories WHERE profile=?", (pid,)).fetchall()]
+        rows = []
+        if pid:
+            rows += [dict(r) for r in con.execute("SELECT * FROM memories WHERE profile=? AND COALESCE(superseded,0)=0", (pid,)).fetchall()]
+        if base and base != pid:
+            active_av = get_active_avatar()
+            extra = [dict(r) for r in con.execute(
+                "SELECT * FROM memories WHERE profile=? AND COALESCE(superseded,0)=0 AND memory_type IN ('personal','shared','recurring','habit','episode')",
+                (base,)).fetchall()]
+            for r in extra:
+                actors = {a.strip() for a in str(r.get("actor") or "").split(",") if a.strip()}
+                if r.get("memory_type") in ("personal", "recurring", "habit") and active_av and active_av not in actors:
+                    continue
+                rows.append(r)
+        # de-duplicate by id
+        seen_ids = set(); all_mem = []
+        for r in rows:
+            if r["id"] in seen_ids:
+                continue
+            seen_ids.add(r["id"])
+            mt = str(r.get("memory_type") or "fact")
+            if mt in ("shared",) and not include_shared:
+                continue
+            if mt in ("personal",) and not include_personal:
+                continue
+            if memory_types and mt not in memory_types:
+                continue
+            if actor:
+                actors = {a.strip() for a in str(r.get("actor") or "").split(",") if a.strip()}
+                if actors and actor not in actors and not (mt == "shared"):
+                    continue
+            all_mem.append(r)
     finally:
         con.close()
     if not all_mem:
@@ -611,8 +747,10 @@ def relevant_memories(query: str, limit: int = 8, max_chars: int = 1400) -> list
     q = _keywords(query)
     now = time.time()
     scored = []
+    type_weight = {"preference": 1.15, "shared": 1.1, "personal": 1.05, "recurring": 1.08, "habit": 1.08,
+                   "episode": 1.0, "fact": 1.0, "notiz": 1.0, "fakt": 1.0}
     for m in all_mem:
-        content_l = m["content"].lower()
+        content_l = str(m.get("content") or "").lower()
         content_words = set(re.findall(r"[a-zäöüß0-9]{3,}", content_l))
         overlap = 0
         for k in q:
@@ -620,34 +758,43 @@ def relevant_memories(query: str, limit: int = 8, max_chars: int = 1400) -> list
                 overlap += 1
             elif len(k) >= 4 and any(w.startswith(k[:4]) or k.startswith(w[:4]) for w in content_words if len(w) >= 4):
                 overlap += 1
-        score = overlap * 4.0 + (2.5 if m["pinned"] else 0.0) + m["importance"] * 0.35
+        pin = float(m.get("pinned") or 0)
+        imp = float(m.get("importance") or 3)
+        conf = float(m.get("confidence") if m.get("confidence") is not None else 1.0)
+        score = overlap * 4.0 + (2.5 if pin else 0.0) + imp * 0.35
+        score *= float(type_weight.get(str(m.get("memory_type") or "fact"), 1.0)) * max(0.4, min(1.0, conf))
         try:
-            ts = datetime.strptime(m["updated_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).timestamp()
+            ts = datetime.strptime(str(m.get("updated_at") or "")[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).timestamp()
             age_days = max(0.0, (now - ts) / 86400.0)
             score += max(0.0, 1.0 - age_days / 120.0) * 0.5
         except Exception:
             pass
+        # If the user asks something situational, memories without any keyword overlap should not flood the prompt.
+        if q and overlap == 0 and not pin:
+            score *= 0.18
         scored.append((score, m))
     scored.sort(key=lambda x: (-x[0], -x[1]["id"]))
     out, used = [], 0
     for score, m in scored:
         if len(out) >= limit:
             break
-        if score < 1.2 and len(out) >= 3:
+        if q and score < 1.1 and len(out) >= 2:
             continue
-        if used + len(m["content"]) > max_chars and out:
+        content = str(m.get("content") or "")
+        if used + len(content) > max_chars and out:
             continue
-        out.append(m); used += len(m["content"])
+        out.append(m); used += len(content)
     return out
 
 
-def memories_for_prompt(query: str, limit: int = 8, profile_name: str | None = None) -> str:
-    mems = relevant_memories(query, limit=limit)
+def memories_for_prompt(query: str, limit: int = 8, profile_name: str | None = None,
+                        max_chars: int = 1400, memory_types=None, actor: str = "") -> str:
+    mems = relevant_memories(query, limit=limit, max_chars=max_chars, memory_types=memory_types, actor=actor)
     if not mems:
         return ""
     who = profile_name or _avatar_scope().capitalize()
     lines = [f"- [{m['category']}] {m['content']}" for m in mems]
-    return (f"Gemerkte Fakten über {who} (nutze sie nur, wenn sie zur Situation passen; verwechsle sie nicht mit dir):\n"
+    return (f"Gemerkte Fakten über {who} (nutze sie nur, wenn sie zur Situation passen; verwechsle sie nicht mit dir; erfinde nichts dazu):\n"
             + "\n".join(lines))
 
 
@@ -680,6 +827,11 @@ def import_memories(items: list[dict], replace: bool = False, profile: str | Non
                     importance=int(it.get("importance", 3)) if isinstance(it, dict) else 3,
                     pinned=bool(it.get("pinned", False)) if isinstance(it, dict) else False,
                     source=(it.get("source") if isinstance(it, dict) else "import") or "import",
+                    memory_type=(it.get("memory_type") if isinstance(it, dict) else "fact") or "fact",
+                    actor=(it.get("actor") if isinstance(it, dict) else "") or "",
+                    confidence=(it.get("confidence", 1.0) if isinstance(it, dict) else 1.0),
+                    source_ref=(it.get("source_ref") if isinstance(it, dict) else "") or "",
+                    event_at=(it.get("event_at") if isinstance(it, dict) else "") or "",
                 )
                 n += 1
             except Exception:

@@ -584,67 +584,17 @@ async def handle_esslingen(session, text: str, low: str) -> ToolResult:
 
 @tool("home_assistant_control")
 async def handle_ha_control(session, text: str, low: str) -> ToolResult:
+    """Voice control is restricted to explicitly approved light entities/actions (v72)."""
     cfg = config.load_config().get("home_assistant", {})
     if not cfg.get("enabled"):
         return ToolResult()
-    if not re.search(r"\b(schalte|schalte|mach|stelle|dreh|dimme|öffne|oeffne|schließe|schliesse|aktiviere|deaktiviere)\b", low):
+    res = await home_assistant.handle_voice_command(text)
+    if not res or not res.get("handled"):
         return ToolResult()
-    if not re.search(r"\b(licht|lampe|heizung|thermostat|steckdose|rollladen|jalousie|vorhang|klimaanlage|ventilator|szene)\b", low):
-        return ToolResult()
-    if not cfg.get("allow_control"):
-        return ToolResult(handled=True, text="Die Home-Assistant-Steuerung ist nicht freigegeben – ich darf nur Zustände lesen. Im Adminbereich kannst du die Steuerung ausdrücklich erlauben.", emotion="calm")
-    url = (cfg.get("url") or "").rstrip("/"); token = cfg.get("token") or ""
-    if not url or not token:
-        return ToolResult(handled=True, text="Für Home Assistant fehlen URL oder Token.", emotion="calm")
-    states = await home_assistant.states(force=True)
-    if not states:
-        return ToolResult(handled=True, text="Home Assistant ist gerade nicht erreichbar; ich habe nichts geschaltet.", emotion="concerned")
-    room_words = ["wohnzimmer", "küche", "kueche", "schlafzimmer", "bad", "flur", "esszimmer", "balkon", "büro", "buero", "kinderzimmer", "garage", "garten"]
-    room = next((w for w in room_words if w in low), None)
-    dom = "light" if re.search(r"\b(licht|lampe)\b", low) else ("climate" if re.search(r"\b(heizung|thermostat|klimaanlage)\b", low) else ("cover" if re.search(r"\b(rollladen|jalousie|vorhang)\b", low) else "switch"))
-    cands = []
-    for s in states:
-        eid = s.get("entity_id", ""); d = eid.split(".")[0]
-        if d != dom:
-            continue
-        name = ((s.get("attributes") or {}).get("friendly_name") or eid).lower()
-        score = 0
-        if room and room.replace("ü", "ue") in name.replace("ü", "ue"):
-            score += 3
-        if dom == "light" and any(w in name for w in ("licht", "lampe", "deckenlicht", "stehlampe")):
-            score += 1
-        cands.append((score, s))
-    cands.sort(key=lambda x: -x[0])
-    if not cands or (room and cands[0][0] == 0):
-        return ToolResult(handled=True, text=f"Ich habe kein passendes Gerät für diese Anfrage gefunden{(' im ' + room) if room else ''}. Ich habe nichts geschaltet – du kannst den Gerätenamen in Home Assistant prüfen.", emotion="calm")
-    ent = cands[0][1]; eid = ent["entity_id"]; fname = (ent.get("attributes") or {}).get("friendly_name") or eid
-    service = None; payload: dict = {"entity_id": eid}
-    if dom == "climate":
-        mt = re.search(r"(\d{1,2}(?:[.,]\d)?)\s*(?:grad|celsius|°)", low)
-        if mt:
-            service = "set_temperature"; payload["temperature"] = float(mt.group(1).replace(",", "."))
-        elif re.search(r"\b(aus|ab|ausschalten)\b", low):
-            service = "turn_off"
-        elif re.search(r"\b(an|ein|einschalten)\b", low):
-            service = "turn_on"
-    elif dom == "cover":
-        service = "open_cover" if re.search(r"\b(auf|öffne|oeffne|hoch)\b", low) else ("close_cover" if re.search(r"\b(zu|schließe|schliesse|runter)\b", low) else None)
-    else:
-        if re.search(r"\b(aus|ab|ausschalten|deaktiviere|dunkel)\b", low):
-            service = "turn_off"
-        elif re.search(r"\b(an|ein|einschalten|aktiviere|hell)\b", low):
-            service = "turn_on"
-    if not service:
-        return ToolResult(handled=True, text=f"Was genau soll ich mit „{fname}“ machen – an- oder ausschalten?", emotion="curious")
-    try:
-        async with httpx.AsyncClient(timeout=8) as client:
-            r = await client.post(f"{url}/api/services/{dom}/{service}", headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, json=payload)
-            if r.status_code >= 400:
-                return ToolResult(handled=True, text=f"Home Assistant hat den Befehl für „{fname}“ abgelehnt (HTTP {r.status_code}). Ich habe nichts verändert.", emotion="concerned")
-        db.log_event("ha_service_called", {"entity_id": eid, "service": f"{dom}.{service}", "profile": db.get_active_profile()})
-        return ToolResult(handled=True, text=f"Erledigt: Ich habe „{fname}“ über Home Assistant {'eingestellt' if service == 'set_temperature' else ('geöffnet' if service == 'open_cover' else ('geschlossen' if service == 'close_cover' else 'geschaltet'))}.", emotion="playful")
-    except Exception:
-        return ToolResult(handled=True, text=f"Home Assistant war nicht erreichbar – „{fname}“ wurde nicht geschaltet.", emotion="concerned")
+    ok = bool(res.get("ok"))
+    return ToolResult(handled=True, text=str(res.get("message") or ("Erledigt." if ok else "Nicht ausgeführt.")),
+                      emotion="playful" if ok else "calm",
+                      data={"ha_ok": ok, "entity_id": res.get("entity_id", ""), "service": res.get("service", "")})
 
 
 @tool("scene_outfit_display")

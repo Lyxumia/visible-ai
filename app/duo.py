@@ -19,7 +19,7 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-from . import config, db, emotions, living as living_mod, security, tts
+from . import config, db, emotions, living as living_mod, memory as memory_mod, personas, security, tts
 from .llm import LLMError, llm_client
 
 log = logging.getLogger("visible.duo")
@@ -159,7 +159,14 @@ def _initial_affinity(a: str, b: str, cfg: dict) -> float:
 
 
 def default_relationship(a: str, b: str, cfg: dict, now: float | None = None) -> dict:
-    return {"a": a, "b": b, "affinity": _initial_affinity(a, b, cfg), "familiarity": 0.0, "tension": 0.06,
+    aff = _initial_affinity(a, b, cfg)
+    pa = config.persona_for(cfg, a); pb = config.persona_for(cfg, b)
+    overlap = len(set(re.findall(r"[a-zäöüß]{4,}", str(pa.get("traits") or "").lower())) & set(re.findall(r"[a-zäöüß]{4,}", str(pb.get("traits") or "").lower())))
+    return {"a": a, "b": b, "affinity": aff, "familiarity": 0.0, "tension": 0.06,
+            "friendship": round(_clamp(0.25 + aff / 180.0 + overlap * 0.03, 0.05, 0.9), 3),
+            "trust": round(_clamp(0.35 + aff / 250.0, 0.1, 0.9), 3),
+            "humor_sync": round(_clamp(0.2 + overlap * 0.04, 0.05, 0.85), 3),
+            "teases": 0, "disagreements": 0, "supports": 0, "appointments": [],
             "turns": 0, "conversations": 0, "shared_memories": [], "shared_activity_log": [],
             "recent_lines": [], "topics": [], "last_at": float(now or 0.0), "last_speaker": ""}
 
@@ -177,16 +184,26 @@ def load_relationship(a: str, b: str, cfg: dict | None = None, persist: bool = T
         raw = runtime.get("rel:" + _pair_key(a, b))
     base = default_relationship(a, b, cfg, now)
     if isinstance(raw, dict):
-        for k in ("affinity", "familiarity", "tension", "turns", "conversations", "last_at", "last_speaker"):
+        for k in ("affinity", "familiarity", "tension", "turns", "conversations", "last_at", "last_speaker",
+                  "friendship", "trust", "humor_sync", "teases", "disagreements", "supports"):
             if k in raw:
                 base[k] = raw[k]
-        for k in ("shared_memories", "shared_activity_log", "recent_lines", "topics"):
+        for k in ("shared_memories", "shared_activity_log", "recent_lines", "topics", "appointments"):
             if isinstance(raw.get(k), list):
                 base[k] = raw[k]
     base["a"], base["b"] = a, b
     base["affinity"] = float(_clamp(base.get("affinity", 50.0), 5.0, 95.0))
     base["tension"] = float(_clamp(base.get("tension", 0.06), 0.0, 1.0))
     base["familiarity"] = float(max(0.0, base.get("familiarity", 0.0)))
+    for k, default in (("friendship", 0.3), ("trust", 0.4), ("humor_sync", 0.25)):
+        base[k] = round(float(_clamp(base.get(k, default), 0.0, 1.0)), 3)
+    for k in ("teases", "disagreements", "supports"):
+        try:
+            base[k] = max(0, int(base.get(k, 0) or 0))
+        except Exception:
+            base[k] = 0
+    if not isinstance(base.get("appointments"), list):
+        base["appointments"] = []
     return base
 
 
@@ -195,6 +212,7 @@ def save_relationship(rel: dict, persist: bool = True, runtime: dict | None = No
     rel["shared_activity_log"] = (rel.get("shared_activity_log") or [])[-60:]
     rel["recent_lines"] = (rel.get("recent_lines") or [])[-12:]
     rel["topics"] = (rel.get("topics") or [])[-20:]
+    rel["appointments"] = (rel.get("appointments") or [])[-12:]
     if persist:
         try:
             db.set_profile_data(_rel_key(rel["a"], rel["b"]), rel)
@@ -237,6 +255,26 @@ def record_shared_activity(rel: dict, activity: dict | None, *, kind: str = "act
     log.append(entry)
     rel["shared_activity_log"] = log[-60:]
     add_shared_memory(rel, f"Gemeinsam {name} erlebt.", kind or "activity", now=now)
+    return entry
+
+
+def note_appointment(rel: dict, text: str, context: dict | None = None, now: float | None = None) -> dict | None:
+    """Record an actual conversational agreement/plan (only if the line contains a real future plan marker)."""
+    txt = re.sub(r"\s+", " ", str(text or "")).strip()[:160]
+    if len(txt) < 8 or not re.search(r"\b(wollen wir|lass uns|lasst uns|verabreden|treffen wir|später|spaeter|heute abend|morgen|gemeinsam)\b", txt.lower()):
+        return None
+    if not re.search(r"\b(wollen wir|lass uns|lasst uns|verabreden|treffen wir|planen|machen wir)\b", txt.lower()):
+        return None
+    now = float(now if now is not None else time.time())
+    ctx = context or {}
+    appts = rel.setdefault("appointments", [])
+    key = re.sub(r"[^a-zäöüß0-9 ]", "", txt.lower())
+    if any(re.sub(r"[^a-zäöüß0-9 ]", "", str(a.get("text") or "").lower()) == key for a in appts[-6:]):
+        return appts[-1]
+    entry = {"text": txt, "scene": str(ctx.get("scene") or ""), "phase": str(ctx.get("phase") or ""),
+             "ts": now, "date": _now_iso(now), "status": "planned"}
+    appts.append(entry)
+    rel["appointments"] = appts[-12:]
     return entry
 
 
@@ -398,10 +436,15 @@ def update_relationship(rel: dict, event: str, *, speaker: str = "", listener: s
     aff = float(rel.get("affinity", 50.0))
     fam = float(rel.get("familiarity", 0.0))
     ten = float(rel.get("tension", 0.06))
+    friendship = float(rel.get("friendship", 0.3) or 0.3)
+    trust = float(rel.get("trust", 0.4) or 0.4)
+    humor_sync = float(rel.get("humor_sync", 0.25) or 0.25)
     if event == "activity":
         fam += 1.0
         aff += 0.7 if kind in ("dialog", "couple", "dance", "fitness", "bed") else 0.25
         ten *= 0.88
+        friendship += 0.05 if kind in ("dialog", "couple", "dance", "fitness", "bed", "shared") else 0.02
+        trust += 0.03
         if activity and kind in ("couple", "dialog", "dance", "fitness", "bed", "shared"):
             record_shared_activity(rel, activity, kind=kind or "activity",
                                    scene=str(activity.get("scene") or ""), source="conversation", now=now)
@@ -409,6 +452,17 @@ def update_relationship(rel: dict, event: str, *, speaker: str = "", listener: s
         fam += 0.45
         aff += 0.45 * min(2, an["positive"]) + 0.55 * an["flirt"] + 0.45 * an["comfort"] + 0.25 * an["tease"] - 0.75 * min(2, an["negative"])
         ten += 0.16 * an["negative"] - 0.07 * an["comfort"] - 0.04 * an["laugh"]
+        if an["tease"] or an["laugh"]:
+            rel["teases"] = int(rel.get("teases", 0) or 0) + (1 if an["tease"] else 0)
+            humor_sync += 0.05 if an["laugh"] else 0.025
+        if an["negative"]:
+            rel["disagreements"] = int(rel.get("disagreements", 0) or 0) + 1
+            friendship -= 0.02
+        if an["comfort"] or an["positive"]:
+            rel["supports"] = int(rel.get("supports", 0) or 0) + (1 if an["comfort"] else 0)
+            trust += 0.04 if an["comfort"] else 0.015
+        if an["positive"] or an["flirt"]:
+            friendship += 0.02
         rel["turns"] = int(rel.get("turns", 0) or 0) + 1
         if an["topics"]:
             topics = list(rel.get("topics") or [])
@@ -432,6 +486,9 @@ def update_relationship(rel: dict, event: str, *, speaker: str = "", listener: s
     rel["affinity"] = round(_clamp(aff, 5.0, 95.0), 1)
     rel["familiarity"] = round(max(0.0, fam), 2)
     rel["tension"] = round(_clamp(ten, 0.0, 1.0), 3)
+    rel["friendship"] = round(_clamp(friendship, 0.0, 1.0), 3)
+    rel["trust"] = round(_clamp(trust, 0.0, 1.0), 3)
+    rel["humor_sync"] = round(_clamp(humor_sync, 0.0, 1.0), 3)
     rel["last_at"] = now
     if speaker:
         rel["last_speaker"] = speaker
@@ -516,6 +573,20 @@ def _relation_phrase(rel: dict) -> str:
         base += ", kennen sich schon gut"
     elif fam <= 2:
         base += ", lernen sich gerade erst kennen"
+    try:
+        fr = float(rel.get("friendship", 0.3) or 0.3)
+        tr = float(rel.get("trust", 0.4) or 0.4)
+        hs = float(rel.get("humor_sync", 0.25) or 0.25)
+        if fr >= 0.65:
+            base += ", freundschaftlich eng"
+        elif fr <= 0.22:
+            base += ", noch vorsichtig freundschaftlich"
+        if tr >= 0.72:
+            base += ", vertrauensvoll"
+        if hs >= 0.58:
+            base += ", teilen denselben Humor"
+    except Exception:
+        pass
     return base
 
 
@@ -529,6 +600,22 @@ def _choose_goal(context: dict, rel: dict, mood_s: dict, mood_l: dict, speaker_r
     aff = float(rel.get("affinity", 50.0)); ten = float(rel.get("tension", 0.0))
     ms = mood_s.get("mood"); ml = mood_l.get("mood")
     scene = str(context.get("scene") or "living")
+    # v72: individual humour/social habits shape conversational goals (local, deterministic).
+    try:
+        sp = str(mood_s.get("avatar") or "")
+        b = personas.behavior_profile(None, sp)
+        hay = (b.get("humor", "") + " " + b.get("traits", "") + " " + b.get("social_habits", "")).lower()
+        if any(k in hay for k in ("frech", "trocken", "sarkast", "wortspiel", "albern", "humor")):
+            if rng.random() < 0.35:
+                return rng.choice(["joke", "tease"])
+        if any(k in hay for k in ("fürsorg", "warmherzig", "treu", "tröst", "aufmerksam")):
+            if ms in ("tired", "thoughtful", "shy") and rng.random() < 0.4:
+                return rng.choice(["comfort", "reflect"])
+        if any(k in hay for k in ("direkt", "diskutiert", "wettbewerb", "herausford")):
+            if rng.random() < 0.3:
+                return rng.choice(["plan", "tease", "encourage"])
+    except Exception:
+        pass
     if context.get("include_user") and context.get("user_present") and rng.random() < 0.28:
         return "invite_user"
     if ten >= 0.45 or ms == "annoyed":
@@ -600,6 +687,13 @@ _FALLBACK_LINES = {
 
 def _fallback_line(speaker_avatar: str, listener_avatar: str, mood_s: dict, goal: str, recent: list[str],
                    rng: random.Random, cfg: dict) -> str:
+    # v72: personality-specific fallback lines (humour, interests, social habits).
+    try:
+        pline = personas.fallback_line(cfg, speaker_avatar, goal, recent, rng)
+        if pline and not _too_similar(pline, recent):
+            return pline
+    except Exception:
+        pass
     if goal == "invite_user":
         pool = ["Was meinst du dazu?", "Kommst du auch dazu?", "Möchtest du mitmachen?"]
         for line in pool:
@@ -622,23 +716,39 @@ def build_conversation_prompt(cfg: dict, *, speaker_avatar: str, listener_avatar
     lp = config.persona_for(cfg, listener_avatar)
     sname = str(sp.get("name") or _persona_name(cfg, speaker_avatar))
     lname = str(lp.get("name") or _persona_name(cfg, listener_avatar))
+    sp_block = personas.compact_line(cfg, speaker_avatar, limit=220)
+    lp_block = personas.compact_line(cfg, listener_avatar, limit=150)
     sys = (
         f"Du bist {sname}, ein echter Gesprächspartner mit eigener Persönlichkeit. "
         f"Charakter: {str(sp.get('traits') or 'warm, aufmerksam')[:180]}. "
         f"Sprechstil: {str(sp.get('speech_style') or 'natürlich, warm')[:120]}. "
         f"Du magst: {str(sp.get('likes') or '')[:90]}. Du magst nicht: {str(sp.get('dislikes') or '')[:70]}. "
-        f"Du sprichst gerade mit {lname}. "
+        + (f"Individuelle Eigenheiten: {sp_block}. " if sp_block else "") +
+        f"Du sprichst gerade mit {lname}" + (f" (Eigenheiten: {lp_block}). " if lp_block else ". ") +
+        "Du kennst deinen eigenen Wissensstand und deine Rolle; erfinde keine gemeinsamen Erlebnisse. "
         "Antworte in genau einem kurzen, natürlichen deutschen Satz (höchstens 16 Wörter). "
         "Keine Begrüßung, keine Floskeln, kein Markdown, keine Emojis, keine Sternchen, keine Erklärungen. "
         "Reagiere direkt auf das, was der andere gerade gesagt hat, und wiederhole nicht, was schon gesagt wurde. "
-        "Du darfst necken, trösten, lachen oder leicht flirten, wenn es zur Situation und deiner Stimmung passt. "
-        "Bleibe immer bei deiner eigenen Persönlichkeit und Meinung."
+        "Du darfst necken, trösten, lachen, respektvoll widersprechen oder leicht flirten, wenn es zur Situation, Beziehung und deiner Stimmung passt. "
+        "Vermeide erzwungene Konflikte und bleibe immer bei deiner eigenen Persönlichkeit und Meinung."
     )
     memories = [str(m.get("text") or "") for m in (rel.get("shared_memories") or [])[-4:]]
     for recalled in recall_memories(rel, context, limit=3):
         if recalled not in memories:
             memories.append(recalled)
-    memories = memories[-5:]
+    try:
+        mb = memory_mod.context_for_turn(context.get("activity_name") or context.get("scene") or "",
+                                         cfg, avatar=speaker_avatar, companion=listener_avatar,
+                                         scene=str(context.get("scene") or ""),
+                                         activity=str(context.get("activity_name") or ""), max_chars=260)
+        if mb:
+            for ln in mb.splitlines()[1:][:2]:
+                txt = ln.strip("- ").strip()
+                if txt and txt not in memories:
+                    memories.append(txt[:140])
+    except Exception:
+        pass
+    memories = memories[-6:]
     lines_txt = []
     for ln in recent_lines[-6:]:
         who = ln.get("name") or ("Nutzer" if ln.get("speaker") == "user" else ln.get("speaker", ""))
@@ -647,7 +757,7 @@ def build_conversation_prompt(cfg: dict, *, speaker_avatar: str, listener_avatar
         f"Situation: {context.get('phase_label') or context.get('phase') or 'Alltag'} · {context.get('scene_label') or context.get('scene') or 'Wohnbereich'}"
         + (f" · gerade: {context.get('activity_name')}" if context.get("activity_name") else "") + ".",
         f"Tageszeit: {context.get('daypart') or _phase_now()}.",
-        f"Beziehung: {_relation_phrase(rel)} (Sympathie {int(round(float(rel.get('affinity', 50))))}/100).",
+        f"Beziehung: {_relation_phrase(rel)} (Sympathie {int(round(float(rel.get('affinity', 50))))}/100, Freundschaft {int(round(float(rel.get('friendship', 0.3))*100))}/100, Vertrauen {int(round(float(rel.get('trust', 0.4))*100))}/100, Humor-Sync {int(round(float(rel.get('humor_sync', 0.25))*100))}/100).",
         f"Deine Stimmung: {emotions.EMOTIONS.get(mood_s.get('mood'), {}).get('label', mood_s.get('mood'))} – {_mood_hint(speaker_avatar, mood_s, cfg)}",
         f"Stimmung von {lname}: {emotions.EMOTIONS.get(mood_l.get('mood'), {}).get('label', mood_l.get('mood'))} – {_mood_hint(listener_avatar, mood_l, cfg)}",
         f"Gesprächsziel: {_GOAL_HINT.get(goal, _GOAL_HINT['smalltalk'])}",
@@ -658,7 +768,9 @@ def build_conversation_prompt(cfg: dict, *, speaker_avatar: str, listener_avatar
         ctx_parts.append("Letzte Zeilen:\n" + "\n".join(lines_txt))
     if user_line:
         ctx_parts.append(f"Der Nutzer hat sich gerade eingebracht: „{user_line[:160]}“ – reagiere kurz darauf, wenn es passt.")
-    if context.get("include_user") and context.get("user_present"):
+    if context.get("user_mode") == "observe":
+        ctx_parts.append("Der Nutzer beobachtet euch gerade still und möchte nicht direkt angesprochen werden; führt euer Gespräch natürlich weiter, ohne ihn einzubeziehen.")
+    elif context.get("include_user") and context.get("user_present"):
         uname = str(context.get("user_name") or "der Nutzer")
         ctx_parts.append(f"{uname} ist gerade anwesend. Du darfst ihn mit einer kurzen Frage oder Einladung einbeziehen, ohne ihn zu bedrängen; wenn das Gesprächsziel invite_user ist, stelle unbedingt eine kurze Frage an {uname}.")
     if context.get("initiative"):
@@ -804,18 +916,23 @@ def conversation_context(session, cfg: dict, now: float | None = None) -> dict:
     last_user = float(getattr(session, "last_interaction", 0.0) or 0.0)
     ha_presence = str((snap.get("ha") or {}).get("presence") or "")
     user_present = bool((last_user and now - last_user < 420.0) or ha_presence == "present")
-    include_user = bool(lc.get("social_life", True) and lc.get("social_include_user", True))
+    quiet = now < float(getattr(session, "user_quiet_until", 0.0) or 0.0)
+    observe = now < float(getattr(session, "user_observe_until", 0.0) or 0.0)
+    include_user = bool(lc.get("social_life", True) and lc.get("social_include_user", True)) and not quiet and not observe
     return {"scene": scene, "scene_label": _scene_label(scene),
             "phase": cur.get("phase") or snap.get("phase") or "",
             "phase_label": cur.get("phase_label") or snap.get("phase_label") or "",
             "activity_id": cur.get("id") or "", "activity_name": cur.get("name") or "",
             "activity_category": str(cur.get("category") or ""), "daypart": _phase_now(now), "now": now,
             "user_present": user_present, "include_user": include_user,
+            "user_mode": "quiet" if quiet else ("observe" if observe else "present"),
             "user_name": _profile_display_name(session), "initiative": str(ctx.get("initiative") or "")}
 
 
 def conversation_allowed(session, cfg: dict, now: float | None = None) -> tuple[bool, dict]:
     if session.private_mode:
+        return False, {}
+    if float(now if now is not None else time.time()) < float(getattr(session, "user_quiet_until", 0.0) or 0.0):
         return False, {}
     try:
         if session.living is None or session.living.mode != "living":
@@ -1134,6 +1251,15 @@ async def run_conversation(session, cfg: dict, now: float | None = None) -> None
             except Exception:
                 pass
             recent_for_prompt.append({"speaker": speaker_role, "name": payload["speaker_name"], "text": text})
+            try:
+                if persist:
+                    note_appointment(rel, text, ctx, now=time.time())
+                    if len(lines) >= 2:
+                        memory_mod.record_shared_event([primary, comp], f"Gemeinsam gesprochen ({ctx.get('scene_label') or ctx.get('scene') or 'zusammen'}): „{lines[0].get('text','')[:60]}“ … „{text[:60]}“",
+                                                       source_ref=f"duo:{ctx.get('scene') or 'living'}", now=time.time())
+                        save_relationship(rel, persist=persist, runtime=rt)
+            except Exception:
+                pass
             if idx < turns - 1:
                 dur = float(syn["duration"] or 1.0)
                 if idx + 1 == interrupt_turn:

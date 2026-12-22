@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from . import config, db, duo, emotions, groq_cloud, jannik, living as living_mod, memory, security, social, spanish, tools as assistant_tools, tts, video, wake
+from . import config, db, duo, emotions, groq_cloud, jannik, living as living_mod, memory, personas, security, social, spanish, tools as assistant_tools, tts, video, wake
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -379,6 +379,8 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True,
         if ap.get("favorite_activity"):
             avatar_parts.append(f"Lieblingsaktivität: {ap['favorite_activity']}.")
     avatar_line = ("Avatar-Persönlichkeit: " + " ".join(avatar_parts)) if avatar_parts else ""
+    persona_compact = personas.compact_line(cfg, avatar_key, limit=210)
+    persona_rich = personas.prompt_block(cfg, avatar_key, compact=False)
     style_line = ("Ausdruck: Du darfst sehr sparsam und nur wenn es natürlich passt [[laugh]] für ein kurzes Lachen, "
                   "[[whisper]]...[[/whisper]] für Geflüstertes und [[emphasis]]...[[/emphasis]] für betonte Wörter setzen. "
                   "Diese Marker niemals vorlesen oder erklären; normalerweise sprichst du ohne Marker.")
@@ -401,12 +403,17 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True,
             f"Beispiel: {name}: „Ich koche Pasta.“"
         )
         compact_parts = []
-        for label, key in (("Charakter", "traits"), ("Stil", "speech_style"), ("Mag", "likes"), ("Mag nicht", "dislikes"), ("Flirt", "flirt_style")):
+        _favs = " / ".join(str(x) for x in ((ap.get("favorite_activities") or []) if isinstance(ap.get("favorite_activities"), list) else []))[:42]
+        for label, key in (("Charakter", "traits"), ("Humor", "humor"), ("Stil", "speech_style"),
+                           ("Mag", "likes"), ("Mag nicht", "dislikes"), ("Sozial", "social_habits"),
+                           ("Flirt", "flirt_style")):
             value = str(persona.get(key) or ap.get(key) or "").strip()
+            if key == "humor" and not value and _favs:
+                value = ""
             if value:
                 piece = f"{label}: {value}"
-                if len("; ".join(compact_parts + [piece])) > 210:
-                    break
+                if len("; ".join(compact_parts + [piece])) > 176:
+                    continue
                 compact_parts.append(piece)
         if compact_parts:
             prompt += "\n\nPersönlichkeit: " + "; ".join(compact_parts) + "."
@@ -468,6 +475,8 @@ def build_static_system_prompt(cfg: dict | None = None, use_memory: bool = True,
     static_parts.append(flirt_line)
     if avatar_line:
         static_parts.append(avatar_line)
+    if persona_rich:
+        static_parts.append("Individuelle Persönlichkeit (v72): " + persona_rich)
     static_parts.append(style_line)
     if use_memory:
         try:
@@ -539,9 +548,11 @@ async def _make_proactive_text(session: "Session", cfg: dict) -> str:
         living_bits += ". "
     if bool((cfg.get("proactive") or {}).get("use_llm", True)):
         try:
+            _pcompact = personas.compact_line(cfg, avatar_key, limit=220)
             system = (
                 f"Du bist {name}, ein warmer, natürlicher deutscher Companion. Charakter: {traits}. Sprechstil: {style}. "
                 f"Vorlieben: {likes}. Flirtstil: {flirt_style}. "
+                + (f"Individuelle Eigenheiten: {_pcompact}. " if _pcompact else "") +
                 "Sprich den Nutzer jetzt von dir aus in genau einem kurzen, natürlichen deutschen Satz (höchstens 14 Wörter) an. "
                 "Beziehe dich auf Tageszeit, aktuelle Szene und höchstens eine Vorliebe oder Erinnerung. "
                 "Keine Begrüßungsfloskeln wie Hallo, keine Fragenkette, keine Erklärung, kein Markdown, keine Emojis. "
@@ -600,6 +611,16 @@ async def _make_proactive_text(session: "Session", cfg: dict) -> str:
             options.append(f"Schöner Abend. Ich hätte Lust auf {like_item} – was meinst du?")
         else:
             options.append(f"Mir ist gerade {like_item} in den Sinn gekommen. Wie steht es bei dir?")
+    try:
+        _pb = personas.behavior_profile(cfg, avatar_key)
+        if any(k in (_pb.get("humor") or "").lower() for k in ("frech", "trocken", "albern")):
+            options.append("Ich hätte gerade Lust auf einen kleinen Scherz – bist du dabei?")
+        if any(k in (_pb.get("social_habits") or "").lower() for k in ("zurückhaltend", "rückzug", "ruhe")):
+            options.append("Ich genieße gerade die ruhige Stimmung. Magst du kurz still dabeisitzen?")
+        if _pb.get("favorite_activities"):
+            options.append(f"Ich hätte Lust auf {_pb['favorite_activities'][0]} – wie klingt das für dich?")
+    except Exception:
+        pass
     options += [
         f"Na, wie geht es dir gerade? Ich bin da, wenn du reden magst.",
         f"Ich habe gerade eine ruhige Minute. Magst du mir erzählen, was dich beschäftigt?",
@@ -778,6 +799,9 @@ class Session:
         self._social_recent_modes: list[str] = []
         self.turn_avatar_id = ""
         self.response_avatar_id = ""
+        self.user_quiet_until = 0.0
+        self.user_observe_until = 0.0
+        self.user_presence_mode = "idle"
         try:
             self.wake_stream = wake.WakeStream()
         except Exception as exc:
@@ -799,6 +823,8 @@ class Session:
 
     async def maybe_duo_chat(self, now: float | None = None) -> bool:
         if self.private_mode or self.state != "idle":
+            return False
+        if float(now if now is not None else time.time()) < float(getattr(self, "user_quiet_until", 0.0) or 0.0):
             return False
         if self._social_task is not None and not self._social_task.done():
             return False
@@ -856,6 +882,8 @@ class Session:
         if not lc.get("social_life", True):
             return False
         t = float(now if now is not None else time.time())
+        if t < float(getattr(self, "user_quiet_until", 0.0) or 0.0):
+            return False
         if getattr(self, "proactive_inflight", False) or (self.task is not None and not self.task.done()):
             return False
         # 1) Return greeting after a longer absence (Living Mode, social life enabled).
@@ -1004,6 +1032,10 @@ class Session:
 
     async def set_private(self, enabled: bool) -> None:
         self.private_mode = bool(enabled)
+        try:
+            self.living.private_mode = self.private_mode
+        except Exception:
+            pass
         if self.private_mode:
             self.cancel_duo("private")
             self.cancel_social("private")
@@ -1423,6 +1455,11 @@ class Session:
         cfg = config.load_config()
         if self.private_mode:
             return False
+        _tq = float(now if now is not None else time.time())
+        if _tq < float(getattr(self, "user_quiet_until", 0.0) or 0.0):
+            return False
+        if living_mod.living_config(cfg).get("chatter", True) and self.living.mode == "living" and _tq < float(getattr(self, "user_observe_until", 0.0) or 0.0):
+            return False
         if self.living.mode == "living" and not living_mod.living_config(cfg).get("chatter", True):
             return False
         if self._duo_task is not None and not self._duo_task.done():
@@ -1562,6 +1599,21 @@ class Session:
         lc_now = living_mod.living_config(cfg_now)
         addressed, _cleaned = duo.detect_addressed_avatar(text, cfg_now, lc_now.get("companion") or "")
         target_avatar = addressed or active_avatar
+        _intent = social.classify_user_message(text)
+        _now_t = time.time()
+        if _intent == "quiet":
+            self.user_quiet_until = _now_t + 150.0
+            self.user_observe_until = 0.0
+            self.user_presence_mode = "quiet"
+            self.cancel_duo("quiet")
+            self.cancel_social("quiet")
+        elif _intent == "observe":
+            self.user_observe_until = _now_t + 240.0
+            self.user_quiet_until = 0.0
+            self.user_presence_mode = "observe"
+        else:
+            self.user_observe_until = 0.0
+            self.user_presence_mode = "addressed" if addressed else "present"
         self.turn_avatar_id = target_avatar
         self.response_avatar_id = target_avatar
         self._addressed_avatar = addressed or ""
@@ -1654,6 +1706,18 @@ class Session:
                     ctx.append("Avatar: " + "; ".join(bits_c))
             if user_text and re.search(r"fl(ü|ue)ster|lach|witz|beton|ausdruck|gef(ü|ue)hl|sinnlich", user_text, re.I):
                 ctx.append("Ausdruck sparsam: [[laugh]] [[whisper]]..[[/whisper]] [[emphasis]]..[[/emphasis]]")
+            if use_memory and not getattr(self, "private_mode", False) and user_text:
+                try:
+                    _cur = (getattr(self, "living", None).current if getattr(self, "living", None) is not None else None) or {}
+                    _scene = str((self.client_context or {}).get("scene") or (getattr(self, "living", None).snapshot().get("current") or {}).get("scene") or "")
+                    _mw = config.load_config()
+                    _comp = str(living_mod.living_config(_mw).get("companion") or "")
+                    _mblock = memory.context_for_turn(user_text, _mw, avatar=target_avatar, companion=_comp,
+                                                      scene=_scene, activity=str(_cur.get("name") or _cur.get("id") or ""))
+                    if _mblock:
+                        ctx.append(_mblock.replace("\n", " | ")[:520])
+                except Exception:
+                    pass
         else:
             ctx.append(_now_label())
             if emo_enabled:

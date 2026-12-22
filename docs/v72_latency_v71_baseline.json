@@ -1,0 +1,86 @@
+{
+ "label": "v71_baseline",
+ "timestamp": "2026-12-22 00:08:53",
+ "method": "Lokaler isolierter Server, Device-WebSocket client-Modus, 1 Warmup + 5 deutsche Text-Turns; text->first speak_chunk/turn_done (inkl. lokalem LLM+TTS); ASR/Wake separat. Keine Cloud-Dienste.",
+ "first_chunk_ms": {
+  "n": 5,
+  "median": 1192,
+  "p95": 4475,
+  "min": 1082,
+  "max": 4475,
+  "mean": 1911
+ },
+ "turn_done_ms": {
+  "n": 5,
+  "median": 1331,
+  "p95": 4567,
+  "min": 1183,
+  "max": 4567,
+  "mean": 2027.8
+ },
+ "thinking_ms": {
+  "n": 5,
+  "median": 29,
+  "p95": 37,
+  "min": 0,
+  "max": 37,
+  "mean": 23
+ },
+ "turns": [
+  {
+   "prompt": "Hallo, wie geht es dir heute?",
+   "first_chunk_ms": 4475,
+   "thinking_ms": 0,
+   "turn_done_ms": 4567,
+   "chunks": 2,
+   "first_text": "Mir gut, jetzt bin ich ganz entspannt.",
+   "tts_ms": 247
+  },
+  {
+   "prompt": "Was machst du gerade?",
+   "first_chunk_ms": 1661,
+   "thinking_ms": 19,
+   "turn_done_ms": 1782,
+   "chunks": 2,
+   "first_text": "Ich mache mir jetzt einen Kaffee.",
+   "tts_ms": 131
+  },
+  {
+   "prompt": "Erzähl mir kurz etwas Schönes über das Meer.",
+   "first_chunk_ms": 1145,
+   "thinking_ms": 37,
+   "turn_done_ms": 1331,
+   "chunks": 2,
+   "first_text": "Das Blau des Mittelmeers ist einfach",
+   "tts_ms": 176
+  },
+  {
+   "prompt": "Was kochst du heute Abend?",
+   "first_chunk_ms": 1082,
+   "thinking_ms": 30,
+   "turn_done_ms": 1183,
+   "chunks": 2,
+   "first_text": "Heute koche ich schnell noch Tapas",
+   "tts_ms": 142
+  },
+  {
+   "prompt": "Glaubst du, wir sollten morgen früh spazieren gehen?",
+   "first_chunk_ms": 1192,
+   "thinking_ms": 29,
+   "turn_done_ms": 1276,
+   "chunks": 2,
+   "first_text": "Klingt gut, frische Luft ist immer",
+   "tts_ms": 150
+  }
+ ],
+ "server_process": {
+  "before": {
+   "rss_mb": 26.2,
+   "cpu_percent": 0.1
+  },
+  "after": {
+   "rss_mb": 62.7,
+   "cpu_percent": 3.6
+  }
+ }
+}

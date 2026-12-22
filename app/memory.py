@@ -139,6 +139,8 @@ def _parse_json_array(text: str) -> list[dict]:
                 "content": _clean(str(it["content"])),
                 "category": str(it.get("category") or "fakt")[:30],
                 "importance": max(1, min(5, int(it.get("importance", 3) or 3))),
+                "memory_type": "preference" if str(it.get("category") or "") == "vorliebe" else "fact",
+                "confidence": 0.8,
             })
         elif isinstance(it, str) and len(it) > 4:
             out.append({"content": _clean(it), "category": "fakt", "importance": 3})
@@ -208,7 +210,208 @@ def store_new_facts(facts: list[dict], existing: list[dict] | None = None) -> li
             continue
         if existing and _similar_exists(content, existing):
             continue
-        m = db.add_memory(content, f.get("category", "fakt"), int(f.get("importance", 3)), False, f.get("source", "dialog"))
+        cat = f.get("category", "fakt")
+        mtype = f.get("memory_type") or ("preference" if cat == "vorliebe" else "fact")
+        m = db.add_memory(content, cat, int(f.get("importance", 3)), False, f.get("source", "dialog"),
+                          memory_type=mtype,
+                          confidence=float(f.get("confidence", 1.0) if f.get("confidence") is not None else 1.0),
+                          source_ref=str(f.get("source_ref") or ""))
         if m:
             stored.append(m); existing.append(m)
     return stored
+
+
+# ---------------------------------------------------------------------------
+# v72: layered memory orchestration (short-term stays in conversations;
+# long-term rows are retrieved selectively; personal/shared events are factual)
+# ---------------------------------------------------------------------------
+_VALID_TYPES = {"fact", "preference", "personal", "shared", "recurring", "habit", "episode", "notiz",
+                "fakt", "person", "beruf", "projekt", "gesundheit", "vorliebe"}
+
+
+def _persona_name(avatar: str) -> str:
+    try:
+        return str(config.persona_for(None, avatar).get("name") or avatar)
+    except Exception:
+        return avatar.replace("_", " ").title()
+
+
+def _iso_now(now: float | None = None) -> str:
+    from datetime import datetime
+    import time as _time
+    return datetime.fromtimestamp(float(now if now is not None else _time.time())).strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def record_personal_event(avatar: str, content: str, *, category: str = "erlebnis", memory_type: str = "personal",
+                          confidence: float = 1.0, source_ref: str = "", event_at: str = "",
+                          now: float | None = None) -> dict | None:
+    """Store a factual personal memory for one avatar under the base user profile."""
+    text = _clean(content)
+    if len(text) < 4 or not avatar:
+        return None
+    try:
+        return db.add_memory(text, category=category, importance=3, pinned=False, source="erlebnis",
+                             memory_type=memory_type, actor=str(avatar), confidence=confidence,
+                             source_ref=source_ref, event_at=event_at or _iso_now(now), profile=db.base_scope())
+    except Exception:
+        return None
+
+
+def record_shared_event(actors: list[str] | tuple[str, ...], content: str, *, category: str = "gemeinsam",
+                        source_ref: str = "", event_at: str = "", now: float | None = None) -> dict | None:
+    """Store a factual shared experience for the given avatars (never generated from nothing)."""
+    names = [str(a).strip() for a in actors if str(a).strip()]
+    if len(set(names)) < 2:
+        return None
+    text = _clean(content)
+    if len(text) < 6:
+        return None
+    try:
+        return db.add_memory(text, category=category, importance=4, pinned=False, source="erlebnis",
+                             memory_type="shared", actor=",".join(dict.fromkeys(names)), confidence=1.0,
+                             source_ref=source_ref, event_at=event_at or _iso_now(now), profile=db.base_scope())
+    except Exception:
+        return None
+
+
+def _activity_text(action: dict) -> tuple[str, str, str]:
+    aid = str(action.get("id") or action.get("activity") or "").strip()
+    name = str(action.get("name") or action.get("activity_name") or aid or "einer Aktivität").strip()
+    scene = str(action.get("scene") or "").strip()
+    room = {"living": "Wohnzimmer", "sofa": "Wohnzimmer", "studio": "Studio", "bedroom": "Schlafzimmer",
+            "kitchen": "Küche", "study": "Arbeitszimmer", "sauna": "Sauna", "fitness": "Fitnessbereich",
+            "bathroom": "Badezimmer"}.get(scene, scene or "der Wohnung")
+    return aid, name, room
+
+
+def note_living_action(action: dict | None, primary: str, companion: str = "", *, now: float | None = None,
+                       persist: bool = True) -> dict:
+    """Record factual long-term memories for a Living action and update recurring habit counts.
+
+    Runs locally without LLM calls. Personal rows are only written for actually started actions;
+    shared rows only when the action really is a shared pair with a companion.
+    """
+    out: dict = {"personal": [], "shared": [], "recurring": []}
+    if not persist or not isinstance(action, dict) or not action.get("id"):
+        return out
+    import time as _time
+    now = float(now if now is not None else _time.time())
+    try:
+        aid, name, room = _activity_text(action)
+        if not aid:
+            return out
+        day = _iso_now(now)[:10]
+        comp_meta = action.get("companion") if isinstance(action.get("companion"), dict) else {}
+        comp_name = str(comp_meta.get("name") or comp_meta.get("activity_name") or name or aid).strip()
+        for av in [a for a in (primary, companion) if a]:
+            aname = comp_name if (companion and av == companion and comp_meta.get("id")) else name
+            c = f"Ich habe am {day} im {room} {aname} gemacht."
+            m = record_personal_event(av, c, category="erlebnis", memory_type="personal",
+                                      source_ref=f"{aid}@{room}@{day}", now=now)
+            if m:
+                out["personal"].append(m)
+            key = f"memory_habit_{av}"
+            try:
+                data = db.get_profile_data(key, {}) or {}
+                if not isinstance(data, dict):
+                    data = {}
+            except Exception:
+                data = {}
+            k = f"{aid}@{room}"
+            rec = data.get(k) if isinstance(data.get(k), dict) else {"count": 0, "last": 0.0}
+            rec["count"] = int(rec.get("count") or 0) + 1
+            rec["last"] = now
+            data[k] = rec
+            if len(data) > 60:
+                for old in sorted(data, key=lambda x: float((data[x] or {}).get("last") or 0))[:-50]:
+                    data.pop(old, None)
+            try:
+                db.set_profile_data(key, data)
+            except Exception:
+                pass
+            threshold = int((config.load_config().get("memory") or {}).get("recurring_threshold", 3) or 3)
+            if rec["count"] >= max(2, threshold) and (rec["count"] == max(2, threshold) or rec["count"] % (max(2, threshold) * 3) == 0):
+                c2 = f"Wiederkehrend: {_persona_name(av)} verbringt regelmäßig Zeit mit {name} im {room}."
+                m2 = record_personal_event(av, c2, category="gewohnheit", memory_type="recurring",
+                                           source_ref=k, now=now)
+                if m2:
+                    out["recurring"].append(m2)
+        if companion and companion != primary and (action.get("shared") or action.get("pair_id") or (action.get("companion") or {}).get("shared")):
+            pair_id = str(action.get("pair_id") or (action.get("companion") or {}).get("pair_id") or "")
+            c3 = f"Gemeinsam mit {_persona_name(companion)} im {room}: {name}."
+            m3 = record_shared_event([primary, companion], c3, source_ref=pair_id or aid, now=now)
+            if m3:
+                out["shared"].append(m3)
+    except Exception:
+        pass
+    return out
+
+
+def context_for_turn(query: str, cfg: dict | None = None, avatar: str | None = None, companion: str = "",
+                     scene: str = "", activity: str = "", max_chars: int = 430) -> str:
+    """Selective situational recall block (small, bounded, only real stored rows)."""
+    cfg = cfg or config.load_config()
+    mcfg = cfg.get("memory") or {}
+    if not bool(mcfg.get("selective_recall", True)):
+        return ""
+    q = " ".join(str(x or "") for x in (query, scene, activity)).strip()
+    if not q:
+        return ""
+    try:
+        limit = max(1, min(4, int(mcfg.get("max_injected", 6) or 6) // 2))
+        budget = max(180, min(600, int(max_chars)))
+        rows = db.relevant_memories(q, limit=limit, max_chars=budget,
+                                    memory_types=["preference", "shared", "personal", "recurring", "episode"],
+                                    actor=str(avatar or ""))
+        facts = db.relevant_memories(query, limit=2, max_chars=max(160, budget // 2),
+                                     memory_types=["fact", "preference", "notiz", "fakt", "person",
+                                                   "beruf", "projekt", "gesundheit", "vorliebe"])
+        lines, seen, used = [], set(), 0
+        for m in facts + rows:
+            c = str(m.get("content") or "").strip()
+            if not c or c.lower() in seen:
+                continue
+            seen.add(c.lower())
+            tag = {"shared": "gemeinsam", "personal": "persönlich", "recurring": "Gewohnheit",
+                   "preference": "Vorliebe"}.get(str(m.get("memory_type") or ""), "Fakt")
+            line = f"- [{tag}] {c}"
+            if used + len(line) > budget and lines:
+                break
+            lines.append(line); used += len(line)
+        if not lines:
+            return ""
+        return "Relevante gespeicherte Erinnerungen (nur wenn passend nutzen; nichts hinzuerfinden):\n" + "\n".join(lines)
+    except Exception:
+        return ""
+
+
+def memory_overview(cfg: dict | None = None, profile: str | None = None, avatar: str | None = None) -> dict:
+    """Read-only layer overview for UI/API/tests (counts only, no hidden data)."""
+    cfg = cfg or config.load_config()
+    try:
+        rows = db.list_memories(limit=1000, profile=profile)
+    except Exception:
+        rows = []
+    by_type: dict[str, int] = {}
+    for m in rows:
+        t = str(m.get("memory_type") or "fact")
+        by_type[t] = by_type.get(t, 0) + 1
+    try:
+        _, msgs = db.context_messages(limit=int((cfg.get("memory") or {}).get("context_messages", 4) or 4))
+    except Exception:
+        msgs = []
+    return {"layers": {"short_term_messages": len(msgs), "long_term": len(rows), "by_type": by_type},
+            "total": len(rows), "types": sorted(by_type),
+            "selective_recall": bool((cfg.get("memory") or {}).get("selective_recall", True))}
+
+
+def list_editable(profile: str | None = None, query: str = "", limit: int = 300) -> list[dict]:
+    return db.list_memories(query=query, limit=limit, profile=profile, include_superseded=False)
+
+
+def edit_memory(mid: int, fields: dict) -> dict | None:
+    return db.update_memory(mid, fields or {})
+
+
+def delete_memory(mid: int) -> bool:
+    return db.delete_memory(mid)

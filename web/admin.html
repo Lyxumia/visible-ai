@@ -1087,6 +1087,15 @@
                   </div>
                   <p id="ha-token-state" class="hint">Erstelle den Token in Home Assistant unter „Profil → Sicherheit → Long-Lived Access Tokens“.</p>
                 </div>
+                <div class="field">
+                  <label for="ha-allowed-entities">Ausdrücklich freigegebene Entitäten (Komma-getrennt)</label>
+                  <textarea id="ha-allowed-entities" class="input" rows="2" spellcheck="false" autocomplete="off" placeholder="sensor.wohnzimmer_temperatur, weather.home, light.wohnzimmer"></textarea>
+                  <p class="hint">Nur diese Entitäten werden gelesen oder für Gespräche genutzt. Türschlösser, Alarmanlagen, Kameras, Rollläden und andere sicherheitskritische Geräte werden abgelehnt. Steuerung ist ausschließlich für ausdrücklich aufgeführte <code>light.*</code>-Leuchten möglich.</p>
+                </div>
+                <div class="field">
+                  <label for="ha-weather-entity">Wetter-Entität (optional)</label>
+                  <input id="ha-weather-entity" class="input" type="text" spellcheck="false" autocomplete="off" placeholder="weather.home">
+                </div>
               </div>
 
               <div class="form-section">
@@ -1123,7 +1132,7 @@
                 <dl class="meta-list field-gap">
                   <div class="meta-row"><dt>Zugriffsart</dt><dd id="ha-access-mode">Nur lesend</dd></div>
                   <div class="meta-row"><dt>Steuerungsbefehle</dt><dd id="ha-control-mode">Nicht Teil dieser Oberfläche</dd></div>
-                  <div class="meta-row"><dt>Datenhaltung</dt><dd>Lokal auf deinem Mac</dd></div>
+                  <div class="meta-row"><dt>Datenhaltung</dt><dd>Lokal auf deinem Server</dd></div>
                 </dl>
               </section>
               <section class="card" aria-labelledby="ha-privacy-title">
@@ -1135,7 +1144,7 @@
                 <ul class="info-list">
                   <li>Home Assistant bleibt vollständig optional; ohne Aktivierung entsteht keine Verbindung.</li>
                   <li>Der Token wird auf dem Server gespeichert und hier niemals im Klartext angezeigt.</li>
-                  <li>Mateo liest Zustände ausgewählter Entitätsarten wie Sensoren, Klima, Wetter, Licht oder Personen.</li>
+                  <li>Mateo liest ausschließlich die ausdrücklich freigegebenen Entitäten; nicht freigegebene Zustände bleiben unsichtbar.</li>
                   <li>Ohne aktivierte Gerätesteuerung bleiben Automationen, Skripte und Geräte unangetastet. Auch mit Freigabe wird nie ohne ausdrückliche Bestätigung geschaltet.</li>
                 </ul>
               </section>

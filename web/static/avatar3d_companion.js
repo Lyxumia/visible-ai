@@ -205,6 +205,7 @@
       _blinkAmt: 0, _doubleBlink: false, _lastT: 0, _groundVec: null, _tmpA: null, _tmpB: null,
       missingClip: '', segments: [], gesture: null, emotionId: '', speaking: false
     };
+    if (this._pruneOverlayMeshes) this._pruneOverlayMeshes(comp.root);
     comp.root.traverse(function (o) {
       if (o.isMesh) {
         o.frustumCulled = false;
@@ -790,7 +791,8 @@
     }
     if (pose === 'seat' || pose === 'folded') {
       var sink = 0.012;
-      var by = minYOf(butt); if (by == null) by = minYOf(idx);
+      var cContactSet = (comp.seatIndices && comp.seatIndices.length) ? comp.seatIndices : butt.concat(thigh);
+      var by = minYOf(cContactSet); if (by == null) by = minYOf(butt); if (by == null) by = minYOf(idx);
       comp.root.position.y = (top - sink) - by;
       upd();
       var pv = bonePos('b__Pelvis__') || new T.Vector3();
@@ -820,7 +822,7 @@
       var pen = I.furniturePenetration(body, fIdx, 'sofa', floor);
       startPen = pen && pen.body ? { depth: pen.body.depth, region: pen.body.region, restY: pen.body.restY, y: pen.body.y, z: pen.body.z } : null;
       var y0 = comp.root.position.y, z0 = comp.root.position.z, seatShift = 0;
-      while (pen && pen.body && pen.body.depth > 0.024 && guard++ < 8) {
+      while (pen && pen.body && pen.body.depth > 0.024 && guard++ < 12) {
         var w = pen.body;
         if (w.region === 'sofa_back') {
           var fwd = Math.min(0.14, (-1.56) - w.z + 0.012);
@@ -830,24 +832,28 @@
           var inward = (w.x >= 0 ? -1 : 1) * Math.min(0.14, w.depth + 0.015);
           comp.root.position.x += inward;
         } else if (w.region === 'sofa_seat') {
-          // Soft upholstery: thigh/hip contact may compress a little into the cushion,
-          // but the pelvis is never lifted off the seat to hide a collision.  Compact
-          // cross-legged / hugging-knees poses whose feet sink into the seat front are
-          // slid slightly forward on the cushion instead.
-          if (compact && w.restY < 0.65 && w.depth > 0.05 && w.z > -1.15 && seatShift < 0.26) {
-            var shc = Math.min(0.12, w.depth + 0.02, 0.26 - seatShift);
+          if (compact && w.restY < 0.68 && w.depth > 0.02 && w.z > -1.16 && seatShift < 0.26) {
+            var shc = Math.min(0.10, w.depth + 0.01, 0.26 - seatShift);
             if (shc > 0.002) { comp.root.position.z += shc; seatShift += shc; }
+            else if (w.depth > 0.015) comp.root.position.y += Math.min(0.035, w.depth - 0.012);
+            else break;
+          } else if (w.depth > 0.015) {
+            var cLift = Math.min(0.055, w.depth - 0.012);
+            if (cLift > 0.001) comp.root.position.y += cLift;
             else break;
           } else break;
         } else {
-          // Legs/feet at the sofa front: slide just enough toward the front edge,
-          // keeping the pelvis on the cushion; never lift the whole body.
-          if (seatShift < 0.34) {
-            var sh2 = Math.min(0.12, w.depth + 0.02, 0.34 - seatShift);
+          if (seatShift < 0.88) {
+            var sh2 = Math.min(0.12, w.depth + 0.025, 0.88 - seatShift);
             if (sh2 > 0.002) { comp.root.position.z += sh2; seatShift += sh2; }
             else break;
           } else break;
         }
+        upd();
+        pen = I.furniturePenetration(body, fIdx, 'sofa', floor);
+      }
+      if (pen && pen.floor && pen.floor.depth > 0.012) {
+        comp.root.position.y += Math.min(0.11, pen.floor.depth + 0.003);
         upd();
         pen = I.furniturePenetration(body, fIdx, 'sofa', floor);
       }
@@ -1065,13 +1071,17 @@
     } else {
       // Floor pose in sofa/bedroom: measure the full body sample so no foot/hand
       // penetrates the floor and the whole body stays in front of sofa/bed.
-      var bFloor = boundsOf(idx);
+      var cFloorIdx = comp._furnitureIdx && comp._furnitureIdx.length ? comp._furnitureIdx : idx;
+      var bFloor = boundsOf(cFloorIdx);
       var pvFloor = bonePos('b__Pelvis__') || new T.Vector3();
       comp.root.position.x = -pvFloor.x;
       comp.root.position.y = floor - bFloor.minY;
       var frontZ = Math.max(0, edgeZ + 0.10 - bFloor.minZ);
       comp.root.position.z = frontZ + ((this._duoB && this._duoB.z) || 0);
       comp.root.position.x += (this._duoB && this._duoB.x) || 0;
+      upd();
+      var bFloor2 = boundsOf(cFloorIdx);
+      if (bFloor2.minY < floor - 0.002) comp.root.position.y += floor - bFloor2.minY;
       focusZ = frontZ;
       camPose = 'floor';
           }
@@ -1467,6 +1477,7 @@
     fracs = (Array.isArray(fracs) && fracs.length ? fracs : [0.15, 0.4, 0.65, 0.9]);
     var prevScene = this.sceneName, prevClip = comp.currentClip, prevTime = comp.action ? comp.action.time : 0;
     this._debugNoSmooth = true; comp._groundBlend = null;
+    this._aptScanLocal = true;
     var prevA = { x: this._duoA.x, z: this._duoA.z, yaw: this._duoA.yaw },
       prevB = { x: this._duoB.x, z: this._duoB.z, yaw: this._duoB.yaw };
     this.setScene(scene);
@@ -1518,6 +1529,7 @@
       this._groundCompanionPose(comp, prevClip);
     }
     this._debugNoSmooth = false;
+    this._aptScanLocal = false;
     return out;
   };
   A.prototype.getCompanionMetrics = function () {

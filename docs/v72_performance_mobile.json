@@ -1,0 +1,427 @@
+{
+ "engine": "webkit",
+ "viewport": [
+  390,
+  844
+ ],
+ "dpr": 3,
+ "low_quality": true,
+ "layout": {
+  "scrollW": 390,
+  "clientW": 390,
+  "panelW": 364,
+  "overviewH": 495.84375,
+  "rooms": 7,
+  "cameraModes": 5
+ },
+ "cases": {
+  "fixed_living": {
+   "avg_fps": 61.5,
+   "median_fps": 61.5,
+   "min_fps": 60,
+   "max_fps": 63,
+   "samples": 10,
+   "debug": {
+    "rendererMemory": {
+     "geometries": 142,
+     "textures": 18,
+     "calls": 95,
+     "triangles": 3712
+    },
+    "modelCacheCount": 2,
+    "scene3d": "kitchen",
+    "currentClip": "k70_cook_idle",
+    "propsLow": true,
+    "jsHeapMB": null,
+    "worldMetrics": {
+     "active": true,
+     "version": "v71",
+     "primaryRoom": "kitchen",
+     "companionRoom": "living",
+     "primaryScene": "kitchen",
+     "companionScene": "living",
+     "cameraMode": "fixed_room",
+     "cameraModeEffective": "fixed_room",
+     "cameraPos": [
+      1.4,
+      18.42,
+      0.59
+     ],
+     "cameraFov": 45,
+     "visibleRooms": [
+      "living",
+      "hallway"
+     ],
+     "visibleGroups": [
+      "living",
+      "apartment"
+     ],
+     "shellVisible": true,
+     "primaryVisible": false,
+     "companionVisible": false,
+     "primaryPos": [
+      -10.045,
+      0.026,
+      2.298
+     ],
+     "companionPos": null,
+     "walking": false,
+     "companionWalking": false,
+     "walkPhase": "",
+     "companionWalkPhase": "",
+     "walkClip": "",
+     "companionWalkClip": "",
+     "primaryRoomLogical": "kitchen",
+     "dayPhase": "day",
+     "overviewSimplified": false,
+     "presentationMode": false,
+     "calls": 95,
+     "triangles": 3712
+    }
+   }
+  },
+  "fixed_kitchen": {
+   "avg_fps": 60.0,
+   "median_fps": 60.0,
+   "min_fps": 60,
+   "max_fps": 60,
+   "samples": 10,
+   "debug": {
+    "rendererMemory": {
+     "geometries": 142,
+     "textures": 18,
+     "calls": 161,
+     "triangles": 20658
+    },
+    "modelCacheCount": 2,
+    "scene3d": "kitchen",
+    "currentClip": "k70_cook_idle",
+    "propsLow": true,
+    "jsHeapMB": null,
+    "worldMetrics": {
+     "active": true,
+     "version": "v71",
+     "primaryRoom": "kitchen",
+     "companionRoom": "living",
+     "primaryScene": "kitchen",
+     "companionScene": "living",
+     "cameraMode": "fixed_room",
+     "cameraModeEffective": "fixed_room",
+     "cameraPos": [
+      -7.3,
+      1.58,
+      2.6
+     ],
+     "cameraFov": 53.3,
+     "visibleRooms": [
+      "kitchen",
+      "hallway"
+     ],
+     "visibleGroups": [
+      "kitchen",
+      "apartment"
+     ],
+     "shellVisible": true,
+     "primaryVisible": true,
+     "companionVisible": false,
+     "primaryPos": [
+      -10.046,
+      0.026,
+      2.295
+     ],
+     "companionPos": null,
+     "walking": false,
+     "companionWalking": false,
+     "walkPhase": "",
+     "companionWalkPhase": "",
+     "walkClip": "",
+     "companionWalkClip": "",
+     "primaryRoomLogical": "kitchen",
+     "dayPhase": "day",
+     "overviewSimplified": false,
+     "presentationMode": false,
+     "calls": 161,
+     "triangles": 20658
+    }
+   }
+  },
+  "fixed_study": {
+   "avg_fps": 55.0,
+   "median_fps": 55.0,
+   "min_fps": 50,
+   "max_fps": 60,
+   "samples": 10,
+   "debug": {
+    "rendererMemory": {
+     "geometries": 180,
+     "textures": 19,
+     "calls": 123,
+     "triangles": 7042
+    },
+    "modelCacheCount": 2,
+    "scene3d": "kitchen",
+    "currentClip": "k70_cook_idle",
+    "propsLow": true,
+    "jsHeapMB": null,
+    "worldMetrics": {
+     "active": true,
+     "version": "v71",
+     "primaryRoom": "kitchen",
+     "companionRoom": "living",
+     "primaryScene": "kitchen",
+     "companionScene": "living",
+     "cameraMode": "fixed_room",
+     "cameraModeEffective": "fixed_room",
+     "cameraPos": [
+      -3.2,
+      8.24,
+      6.9
+     ],
+     "cameraFov": 45,
+     "visibleRooms": [
+      "study",
+      "hallway"
+     ],
+     "visibleGroups": [
+      "study",
+      "apartment"
+     ],
+     "shellVisible": true,
+     "primaryVisible": false,
+     "companionVisible": false,
+     "primaryPos": [
+      -10.047,
+      0.026,
+      2.293
+     ],
+     "companionPos": null,
+     "walking": false,
+     "companionWalking": false,
+     "walkPhase": "",
+     "companionWalkPhase": "",
+     "walkClip": "",
+     "companionWalkClip": "",
+     "primaryRoomLogical": "kitchen",
+     "dayPhase": "day",
+     "overviewSimplified": false,
+     "presentationMode": false,
+     "calls": 123,
+     "triangles": 7042
+    }
+   }
+  },
+  "fixed_sauna": {
+   "avg_fps": 59.7,
+   "median_fps": 60.0,
+   "min_fps": 59,
+   "max_fps": 60,
+   "samples": 10,
+   "debug": {
+    "rendererMemory": {
+     "geometries": 238,
+     "textures": 26,
+     "calls": 108,
+     "triangles": 7772
+    },
+    "modelCacheCount": 2,
+    "scene3d": "kitchen",
+    "currentClip": "weight_shift",
+    "propsLow": true,
+    "jsHeapMB": null,
+    "worldMetrics": {
+     "active": true,
+     "version": "v71",
+     "primaryRoom": "kitchen",
+     "companionRoom": "living",
+     "primaryScene": "kitchen",
+     "companionScene": "living",
+     "cameraMode": "fixed_room",
+     "cameraModeEffective": "fixed_room",
+     "cameraPos": [
+      0.2,
+      2.25,
+      5.6
+     ],
+     "cameraFov": 45,
+     "visibleRooms": [
+      "sauna",
+      "hallway"
+     ],
+     "visibleGroups": [
+      "sauna",
+      "apartment"
+     ],
+     "shellVisible": true,
+     "primaryVisible": false,
+     "companionVisible": false,
+     "primaryPos": [
+      -8.05,
+      0.016,
+      3.72
+     ],
+     "companionPos": null,
+     "walking": false,
+     "companionWalking": false,
+     "walkPhase": "",
+     "companionWalkPhase": "",
+     "walkClip": "",
+     "companionWalkClip": "",
+     "primaryRoomLogical": "kitchen",
+     "dayPhase": "day",
+     "overviewSimplified": false,
+     "presentationMode": false,
+     "calls": 108,
+     "triangles": 7772
+    }
+   }
+  },
+  "fixed_bathroom": {
+   "avg_fps": 54.0,
+   "median_fps": 54.0,
+   "min_fps": 48,
+   "max_fps": 60,
+   "samples": 10,
+   "debug": {
+    "rendererMemory": {
+     "geometries": 330,
+     "textures": 32,
+     "calls": 115,
+     "triangles": 10194
+    },
+    "modelCacheCount": 2,
+    "scene3d": "kitchen",
+    "currentClip": "weight_shift",
+    "propsLow": true,
+    "jsHeapMB": null,
+    "worldMetrics": {
+     "active": true,
+     "version": "v71",
+     "primaryRoom": "kitchen",
+     "companionRoom": "living",
+     "primaryScene": "kitchen",
+     "companionScene": "living",
+     "cameraMode": "fixed_room",
+     "cameraModeEffective": "fixed_room",
+     "cameraPos": [
+      8.7,
+      4.91,
+      5.41
+     ],
+     "cameraFov": 45,
+     "visibleRooms": [
+      "bathroom",
+      "hallway"
+     ],
+     "visibleGroups": [
+      "bathroom",
+      "apartment"
+     ],
+     "shellVisible": true,
+     "primaryVisible": false,
+     "companionVisible": false,
+     "primaryPos": [
+      -8.05,
+      0.016,
+      3.72
+     ],
+     "companionPos": null,
+     "walking": false,
+     "companionWalking": false,
+     "walkPhase": "",
+     "companionWalkPhase": "",
+     "walkClip": "",
+     "companionWalkClip": "",
+     "primaryRoomLogical": "kitchen",
+     "dayPhase": "day",
+     "overviewSimplified": false,
+     "presentationMode": false,
+     "calls": 115,
+     "triangles": 10194
+    }
+   }
+  },
+  "overview": {
+   "avg_fps": 60.0,
+   "median_fps": 60.0,
+   "min_fps": 60,
+   "max_fps": 60,
+   "samples": 10,
+   "debug": {
+    "rendererMemory": {
+     "geometries": 337,
+     "textures": 39,
+     "calls": 127,
+     "triangles": 12540
+    },
+    "modelCacheCount": 2,
+    "scene3d": "kitchen",
+    "currentClip": "weight_shift",
+    "propsLow": true,
+    "jsHeapMB": null,
+    "worldMetrics": {
+     "active": true,
+     "version": "v71",
+     "primaryRoom": "kitchen",
+     "companionRoom": "living",
+     "primaryScene": "kitchen",
+     "companionScene": "living",
+     "cameraMode": "overview",
+     "cameraModeEffective": "overview",
+     "cameraPos": [
+      -2.8,
+      36.33,
+      35.86
+     ],
+     "cameraFov": 45,
+     "visibleRooms": [
+      "living",
+      "bedroom",
+      "kitchen",
+      "study",
+      "sauna",
+      "fitness",
+      "bathroom",
+      "hallway"
+     ],
+     "visibleGroups": [
+      "apartment"
+     ],
+     "shellVisible": true,
+     "primaryVisible": true,
+     "companionVisible": false,
+     "primaryPos": [
+      -8.05,
+      0.016,
+      3.72
+     ],
+     "companionPos": null,
+     "walking": false,
+     "companionWalking": false,
+     "walkPhase": "",
+     "companionWalkPhase": "",
+     "walkClip": "",
+     "companionWalkClip": "",
+     "primaryRoomLogical": "kitchen",
+     "dayPhase": "day",
+     "overviewSimplified": true,
+     "presentationMode": false,
+     "calls": 127,
+     "triangles": 12540
+    }
+   }
+  }
+ },
+ "mobile_activity": {
+  "card": 1,
+  "started": true,
+  "room": "kitchen",
+  "clip": "k70_cook_idle",
+  "outfit": "alltag",
+  "loadedAvatar": "matthias_schweighoefer",
+  "lastSceneError": "",
+  "clipError": ""
+ },
+ "errors": [
+  "console:WebSocket connection to 'wss://127.0.0.1:51146/ws' failed: WebSocket is closed before the connection is established."
+ ]
+}

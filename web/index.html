@@ -6,7 +6,7 @@
   <title>Mateo – Visible AI</title>
   <meta name="description" content="Mateo – dein persönlicher KI-Begleiter von Visible AI.">
   <meta name="theme-color" content="#0f0d0c">
-  <meta name="mateo-build" content="mateo-v71">
+  <meta name="mateo-build" content="mateo-v72">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/static/icons/icon-512.png">
-  <link rel="stylesheet" href="/static/styles.css?v=50">
+  <link rel="stylesheet" href="/static/styles.css?v=51">
 </head>
 <body>
 
@@ -593,6 +593,17 @@
           <div class="row-text"><span class="row-title">Umgebungsgeräusche</span><span class="row-sub">Dezente lokale Raumatmosphäre · jederzeit abschaltbar</span></div>
           <button id="ambientSoundSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Umgebungsgeräusche"></button>
         </div>
+        <div class="row presentation-row">
+          <div class="row-text"><span class="row-title">MATEO VIEW</span><span class="row-sub">Hochformat · zentrierter Avatar · ruhige Kamera · reduzierte Bedienung</span></div>
+          <button id="presentationSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="MATEO VIEW Präsentationsmodus"></button>
+        </div>
+        <div class="row presentation-bg-row">
+          <div class="row-text"><span class="row-title">MATEO VIEW Hintergrund</span><span class="row-sub">Optional einfarbig dunkel oder schwarz</span></div>
+          <select id="presentationBgSelect" class="input presentation-bg-select" aria-label="MATEO VIEW Hintergrund" disabled>
+            <option value="black">Schwarz</option>
+            <option value="soft">Einfarbig dunkel</option>
+          </select>
+        </div>
         <details class="sheet-details env-details">
           <summary>MATEO-VIEW-Zylinder</summary>
           <div class="cylinder-box">
@@ -632,6 +643,10 @@
   <!-- Toasts / Benachrichtigungen -->
   <div id="toast" class="toast" aria-live="polite" aria-atomic="false"></div>
 
+  <!-- MATEO VIEW: reduzierter Präsentationsmodus (hardwareunabhängig) -->
+  <div id="mateoViewHud" class="mateo-view-hud" hidden>MATEO VIEW</div>
+  <button id="mateoViewExit" class="mateo-view-exit" type="button" hidden aria-label="MATEO VIEW beenden">MATEO VIEW beenden</button>
+
 </div>
 
 <!-- Stiller Loop für Wake-Lock-Fallback (iOS); wird nur nach User-Gesture gestartet, falls /static/wakelock.mp4 existiert -->
@@ -639,13 +654,13 @@
 
 <script src="/static/rig.js?v=24"></script>
 <script src="/static/jannik.js?v=16"></script>
-<script src="/static/avatar3d_layout.js?v=1"></script>
+<script src="/static/avatar3d_layout.js?v=2"></script>
 <script src="/static/vendor/three.min.js"></script>
 <script src="/static/vendor/GLTFLoader.js"></script>
-<script src="/static/avatar3d.js?v=39"></script>
+<script src="/static/avatar3d.js?v=40"></script>
 <script src="/static/avatar3d_props.js?v=3"></script>
-<script src="/static/avatar3d_companion.js?v=16"></script>
-<script src="/static/avatar3d_apartment.js?v=1"></script>
-<script src="/static/app.js?v=73"></script>
+<script src="/static/avatar3d_companion.js?v=17"></script>
+<script src="/static/avatar3d_apartment.js?v=3"></script>
+<script src="/static/app.js?v=74"></script>
 </body>
 </html>

@@ -429,13 +429,13 @@ class SocialIntegrationContractTests(unittest.TestCase):
                     "social_state = social.public_state", "await sess.send_social_state()"):
             self.assertIn(tok, main)
         from app import config as app_config
-        self.assertEqual(app_config.WEB_BUILD, "mateo-v71")
-        self.assertIn("var CLIENT_BUILD = 'mateo-v71';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v71"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(app_config.WEB_BUILD, "mateo-v72")
+        self.assertIn("var CLIENT_BUILD = 'mateo-v72';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
+        self.assertIn('content="mateo-v72"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v71';", sw)
-        for tok in ("/static/app.js?v=73", "/static/avatar3d.js?v=39", "/static/avatar3d_companion.js?v=16",
-                    "/static/styles.css?v=50"):
+        self.assertIn("var VERSION = 'mateo-v72';", sw)
+        for tok in ("/static/app.js?v=74", "/static/avatar3d.js?v=40", "/static/avatar3d_companion.js?v=17",
+                    "/static/styles.css?v=51"):
             self.assertIn(tok, (ROOT / "web/index.html").read_text(encoding="utf-8"))
             self.assertIn(tok, sw)
 
@@ -448,10 +448,17 @@ class SocialIntegrationContractTests(unittest.TestCase):
                     "client._pairPoseActive ? 0 : (SEAT_YAW[name] || 0)",
                     "setDebugPaused", "debugPose"):
             self.assertIn(tok, js)
-        # Seat placement must anchor buttocks on the cushion and not lift the pelvis to hide collisions.
+        # Seat placement anchors the full contact set (buttocks + thighs) on the cushion.
+        # Residual soft-cushion penetration is corrected by a strictly bounded lift
+        # (<= 55 mm) and dangling feet by a bounded floor correction (<= 110 mm),
+        # never by an unbounded pelvis lift that hides collisions (v72 quality fix).
         seat = js[js.index("if (pose === 'seat' || pose === 'folded') {"):js.index("} else if (pose === 'sofa_lie') {")]
-        self.assertNotIn("this.root.position.y +=", seat)
         self.assertIn("this.root.position.y = (top - sink) - by;", seat)
+        self.assertIn("contactSet =", seat)
+        self.assertIn("var liftSeat = Math.min(0.055, w.depth - 0.012);", seat)
+        self.assertIn("this.root.position.y += liftSeat;", seat)
+        self.assertIn("this.root.position.y += Math.min(0.11, pen.floor.depth + 0.003);", seat)
+        self.assertNotIn("this.root.position.y = 0.44", seat)
         for tok in ("_groundCompanionPose", "comp.buttIndices", "comp.backIndices",
                     "comp._seatFoldCache", "contactH = torso.concat(butt)", "bed_hang", "bed_floor",
                     "comp.root.position.y = (top - sink) - by;"):

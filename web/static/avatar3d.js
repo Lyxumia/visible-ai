@@ -1030,7 +1030,11 @@
 
     if (pose === 'seat' || pose === 'folded') {
       var sink = 0.012;
-      var by = minYOf(butt); if (by == null) by = minYOf(idx);
+      // The whole seat contact set (buttocks + upper thighs, or folded legs)
+      // defines the cushion contact plane.  Using only the pelvis let thighs
+      // and crossed legs sink several centimetres into the upholstery.
+      var contactSet = (typeof this.seatIndices !== 'undefined' && this.seatIndices && this.seatIndices.length) ? this.seatIndices : butt.concat(thigh);
+      var by = minYOf(contactSet); if (by == null) by = minYOf(butt); if (by == null) by = minYOf(idx);
       this.root.position.y = (top - sink) - by;
       upd();
       var pv = bonePos('b__Pelvis__') || new T.Vector3();
@@ -1058,7 +1062,7 @@
       var pen = furniturePenetration(body, fIdx, 'sofa', floor);
       startPen = pen && pen.body ? { depth: pen.body.depth, region: pen.body.region, restY: pen.body.restY, y: pen.body.y, z: pen.body.z } : null;
       var y0 = this.root.position.y, z0 = this.root.position.z, seatShift = 0;
-      while (pen && pen.body && pen.body.depth > 0.024 && guard++ < 8) {
+      while (pen && pen.body && pen.body.depth > 0.024 && guard++ < 12) {
         var w = pen.body;
         if (w.region === 'sofa_back') {
           var fwd = Math.min(0.14, (-1.56) - w.z + 0.012);
@@ -1068,24 +1072,35 @@
           var inward = (w.x >= 0 ? -1 : 1) * Math.min(0.14, w.depth + 0.015);
           this.root.position.x += inward;
         } else if (w.region === 'sofa_seat') {
-          // Soft upholstery: thigh/hip contact may compress a little into the cushion,
-          // but the pelvis is never lifted off the seat to hide a collision.  Compact
-          // cross-legged / hugging-knees poses whose feet sink into the seat front are
-          // slid slightly forward on the cushion instead.
-          if (compact && w.restY < 0.65 && w.depth > 0.05 && w.z > -1.15 && seatShift < 0.26) {
-            var shc = Math.min(0.12, w.depth + 0.02, 0.26 - seatShift);
+          // Soft upholstery: allow at most a small cushion compression (~1.5 cm).
+          // Compact / folded poses whose feet sink into the seat front are slid
+          // forward first; remaining vertical penetration is resolved by lifting
+          // the contact plane instead of hiding thighs/calves inside the seat.
+          if (compact && w.restY < 0.68 && w.depth > 0.02 && w.z > -1.16 && seatShift < 0.26) {
+            var shc = Math.min(0.10, w.depth + 0.01, 0.26 - seatShift);
             if (shc > 0.002) { this.root.position.z += shc; seatShift += shc; }
+            else if (w.depth > 0.015) this.root.position.y += Math.min(0.035, w.depth - 0.012);
+            else break;
+          } else if (w.depth > 0.015) {
+            var liftSeat = Math.min(0.055, w.depth - 0.012);
+            if (liftSeat > 0.001) this.root.position.y += liftSeat;
             else break;
           } else break;
         } else {
-          // Legs/feet at the sofa front: slide just enough toward the front edge,
-          // keeping the pelvis on the cushion; never lift the whole body.
-          if (seatShift < 0.34) {
-            var sh2 = Math.min(0.12, w.depth + 0.02, 0.34 - seatShift);
+          // Legs/feet at the sofa front/base: slide toward the front edge just
+          // enough to clear the lower sofa box, keeping the pelvis on the cushion.
+          if (seatShift < 0.88) {
+            var sh2 = Math.min(0.12, w.depth + 0.025, 0.88 - seatShift);
             if (sh2 > 0.002) { this.root.position.z += sh2; seatShift += sh2; }
             else break;
           } else break;
         }
+        upd();
+        pen = furniturePenetration(body, fIdx, 'sofa', floor);
+      }
+      if (pen && pen.floor && pen.floor.depth > 0.012) {
+        // Never leave a dangling foot below the floor plane.
+        this.root.position.y += Math.min(0.11, pen.floor.depth + 0.003);
         upd();
         pen = furniturePenetration(body, fIdx, 'sofa', floor);
       }
@@ -1303,14 +1318,20 @@
       if (shade) { shade.visible = true; shade.scale.set(1, 3.2, 1); shade.position.z = centerZ; }
       if (contact) contact.visible = false;
     } else {
-      // Floor pose in sofa/bedroom: measure the full body sample so no foot/hand
-      // penetrates the floor and the whole body stays in front of sofa/bed.
-      var bFloor = boundsOf(idx);
+      // Floor pose in sofa/bedroom: use all lower-body vertices (not only the
+      // sparse ground sample) so no knee, ankle or toe penetrates the floor,
+      // and keep the whole body clear in front of the sofa/bed footprint.
+      var floorIdxAll = this._furnitureIndices();
+      var bFloor = boundsOf(floorIdxAll && floorIdxAll.length ? floorIdxAll : idx);
       var pvFloor = bonePos('b__Pelvis__') || new T.Vector3();
       this.root.position.x = -pvFloor.x;
       this.root.position.y = floor - bFloor.minY;
       var frontZ = Math.max(0, edgeZ + 0.10 - bFloor.minZ);
       this.root.position.z = frontZ;
+      upd();
+      // Re-evaluate after x/z alignment in case a hanging limb changed extrema.
+      var bFloor2 = boundsOf(floorIdxAll && floorIdxAll.length ? floorIdxAll : idx);
+      if (bFloor2.minY < floor - 0.002) { this.root.position.y += floor - bFloor2.minY; }
       focusZ = frontZ;
       camPose = 'floor';
       if (shade) shade.visible = false;
@@ -1555,6 +1576,7 @@
     fracs = (Array.isArray(fracs) && fracs.length ? fracs : [0.15, 0.4, 0.65, 0.9]);
     var prevScene = this.sceneName, prevClip = this.currentClip, prevTime = this.action ? this.action.time : 0;
     this._debugNoSmooth = true; this._groundBlend = null;
+    this._aptScanLocal = true;
     this.setScene(scene);
     this._restoreLegFold();
     this._seatFoldCache = {}; this._sofaFoldCache = {}; this._furnitureFoldCache = {};
@@ -1613,6 +1635,7 @@
       this._groundPose();
     }
     this._debugNoSmooth = false;
+    this._aptScanLocal = false;
     return out;
   };
   Avatar3DClient.prototype.getPoseMetrics = function () {
@@ -1656,6 +1679,38 @@
       yaw: this.root.rotation.y
     };
   };
+  // The Blender exports contain three alternative axilla-hair density/colour
+  // meshes sharing the same UV islands.  glTF splits them into three SkinnedMesh
+  // primitives with _1/_2/_3 suffixes; rendering all three stacked produced
+  // visible overlaid hair/texture artefacts (especially on Jannik).  Keep the
+  // medium layer only for every avatar and every outfit.
+  Avatar3DClient.prototype._pruneOverlayMeshes = function (root) {
+    var groups = {};
+    root.traverse(function (o) {
+      if (!o.isMesh) return;
+      var m = /^(.*AxillaHair.*?)(?:_(\d+))?$/.exec(o.name || '');
+      if (!m) return;
+      var key = m[1];
+      var idx = m[2] ? parseInt(m[2], 10) : 1;
+      (groups[key] || (groups[key] = [])).push({ mesh: o, idx: idx });
+    });
+    var self = this;
+    Object.keys(groups).forEach(function (key) {
+      var list = groups[key];
+      list.sort(function (a, b) { return a.idx - b.idx; });
+      var keep = list.filter(function (x) { return x.idx === 2; })[0] || list[Math.min(1, list.length - 1)];
+      list.forEach(function (x) {
+        if (x === keep) return;
+        x.mesh.visible = false;
+        x.mesh.frustumCulled = false;
+        // Remove from the render graph; geometry/material disposal is handled
+        // together with the whole actor root when it is replaced.
+        if (x.mesh.parent) x.mesh.parent.remove(x.mesh);
+        self._overlayPruned = (self._overlayPruned || 0) + 1;
+      });
+    });
+    return groups;
+  };
   Avatar3DClient.prototype._install = function (gltf, avatar, outfit, sameAvatar) {
     var T = root.THREE, self = this;
     var oldClip = (sameAvatar && this.loadedAvatar === avatar) ? this.currentClip : '';
@@ -1663,6 +1718,7 @@
     if (this.root) { this._disposeRoot(this.root); this.root = null; }
     this.bones = {}; this.rest = {}; this.restPos = {};
     this.root = gltf.scene || gltf.scenes[0];
+    this._pruneOverlayMeshes(this.root);
     this.loadedAvatar = ''; this.loadedOutfit = outfit;
     this.root.traverse(function (o) {
       if (o.isMesh) {
@@ -3269,6 +3325,70 @@
       var rgbSeed = 4711;
       function rnd() { rgbSeed = rgbSeed * 48271 % 2147483647; return rgbSeed / 2147483647; }
 
+      // Procedural PBR wood for the sauna: seamless own cedar albedo, grain
+      // bump and roughness variation maps (no external assets, low draw cost).
+      var woodCache = {};
+      var maxAniso = (self.renderer && self.renderer.capabilities && self.renderer.capabilities.getMaxAnisotropy)
+        ? Math.min(8, self.renderer.capabilities.getMaxAnisotropy()) : 4;
+      function woodSet(vertical) {
+        var key = vertical ? 'v' : 'h';
+        if (woodCache[key]) return woodCache[key];
+        var N = low ? 192 : 384, TAU = Math.PI * 2;
+        function canvas() { var c = document.createElement('canvas'); c.width = c.height = N; return c; }
+        var cA = canvas(), cB = canvas(), cR = canvas();
+        var xA = cA.getContext('2d'), xB = cB.getContext('2d'), xR = cR.getContext('2d');
+        var iA = xA.createImageData(N, N), iB = xB.createImageData(N, N), iR = xR.createImageData(N, N);
+        for (var yy = 0; yy < N; yy++) for (var xx = 0; xx < N; xx++) {
+          var u = (vertical ? xx : yy) / N, v = (vertical ? yy : xx) / N;
+          var warp = .022 * Math.sin(TAU * v * 2 + .4) + .012 * Math.sin(TAU * v * 5 + 1.1)
+            + .007 * Math.sin(TAU * (v * 3 + u * 2));
+          var g1 = Math.sin(TAU * (u * 7 + warp * 6 + .05));
+          var g2 = Math.sin(TAU * (u * 19 - warp * 8 + .13));
+          var g3 = Math.sin(TAU * (u * 59 + warp * 13 + .21));
+          var tone = .53 + .17 * g1 + .11 * g2 + .055 * g3;
+          var streak = Math.pow(Math.max(0, Math.sin(TAU * (u * 13 + warp * 4 + .08 * Math.sin(TAU * v * 2)))), 8);
+          var ribbon = Math.pow(Math.max(0, Math.sin(TAU * (u * 5 - warp * 3))), 12);
+          tone = Math.max(0, Math.min(1, tone - .20 * streak + .10 * ribbon));
+          var pore = .5 + .5 * Math.sin(TAU * (u * 97 + .21 * Math.sin(TAU * v * 11)));
+          var n = Math.sin((xx * 12.9898 + yy * 78.233) * 43758.5453) * .5 + .5;
+          var idx = (yy * N + xx) * 4;
+          var shade = (n - .5) * 6 + (pore - .5) * 5;
+          iA.data[idx] = Math.max(0, Math.min(255, 98 + tone * 122 + shade));
+          iA.data[idx + 1] = Math.max(0, Math.min(255, 61 + tone * 116 + shade * .85));
+          iA.data[idx + 2] = Math.max(0, Math.min(255, 36 + tone * 94 + shade * .65));
+          iA.data[idx + 3] = 255;
+          var bv = Math.max(0, Math.min(255, 128 + 72 * (.45 * g2 + .40 * g3 - .55 * streak) + (pore - .5) * 18));
+          iB.data[idx] = iB.data[idx + 1] = iB.data[idx + 2] = bv; iB.data[idx + 3] = 255;
+          var rv = Math.max(112, Math.min(232, 148 + 38 * (1 - tone) + 34 * streak + 18 * (pore - .5)));
+          iR.data[idx] = iR.data[idx + 1] = iR.data[idx + 2] = rv; iR.data[idx + 3] = 255;
+        }
+        xA.putImageData(iA, 0, 0); xB.putImageData(iB, 0, 0); xR.putImageData(iR, 0, 0);
+        function mk(c, srgb) {
+          var t = new T.CanvasTexture(c);
+          t.wrapS = t.wrapT = T.RepeatWrapping;
+          if (srgb && T.sRGBEncoding !== undefined) t.encoding = T.sRGBEncoding;
+          if (T.LinearMipmapLinearFilter !== undefined) { t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; }
+          t.anisotropy = maxAniso; t.needsUpdate = true;
+          return t;
+        }
+        woodCache[key] = { map: mk(cA, true), bump: mk(cB, false), rough: mk(cR, false) };
+        return woodCache[key];
+      }
+      function woodMat(vertical, tint, opts) {
+        var set = woodSet(vertical);
+        return new T.MeshStandardMaterial(Object.assign({
+          color: new T.Color(tint || 0xffffff).convertSRGBToLinear(), map: set.map,
+          bumpMap: set.bump, bumpScale: .045, roughnessMap: set.rough,
+          roughness: 1.0, metalness: .0
+        }, opts || {}));
+      }
+      var wWallA = woodMat(true, 0xffffff);
+      var wWallB = woodMat(true, 0xf0e2d2);
+      var wBenchA = woodMat(false, 0xffffff);
+      var wBenchB = woodMat(false, 0xead9c5);
+      var wTrim = woodMat(false, 0xcbb49d);
+      var wDark = woodMat(false, 0x7f6a59);
+
       // --- floor, back wall and warm plaster behind the rest area ----------
       bx(g, 4.94, .04, 3.26, 0.02, FY - .02, -0.20, slate, { roughness: .84 });
       // slightly lighter slate strip in the rest zone (flush with floor)
@@ -3278,7 +3398,7 @@
       // vertical cedar slat feature wall (rest area, right half)
       var slatStep = low ? .115 : .084;
       for (var sx = 0.10; sx <= 2.33; sx += slatStep) {
-        bx(g, .058, 2.16, .038, sx, FY + 1.14, -1.665, (Math.round(sx / slatStep) % 2) ? 0x956340 : 0x7c5336, woodOpt);
+        bx(g, low ? .092 : .070, 2.16, .038, sx, FY + 1.14, -1.665, (Math.round(sx / slatStep) % 2) ? wWallA : wWallB);
       }
       // recessed horizontal warm light bar above the slats, plus a slim vertical strip
       bx(g, 2.22, .030, .024, 1.20, FY + 2.255, -1.642, 0xffd39a, warmStrip);
@@ -3288,36 +3408,38 @@
 
       // --- sauna cabin: wood-lined interior, tiered benches, glass front ----
       // interior lining + slats
-      bx(g, 2.18, 2.22, .055, -1.15, FY + 1.11, -1.60, woodDark, darkOpt);
-      bx(g, .055, 2.22, 2.04, -2.165, FY + 1.11, -0.64, woodDark, darkOpt);
-      bx(g, .055, 2.22, 2.04, -0.145, FY + 1.11, -0.64, woodDark, darkOpt);
-      for (var cx = -2.10; cx <= -0.20; cx += (low ? .125 : .096)) {
-        bx(g, .052, 1.97, .030, cx, FY + 1.12, -1.566, (Math.round((cx + 2.1) / .1) % 2) ? wood : 0x8a5a38, woodOpt);
+      bx(g, 2.18, 2.22, .055, -1.15, FY + 1.11, -1.60, wDark);
+      bx(g, .055, 2.22, 2.04, -2.165, FY + 1.11, -0.64, wDark);
+      bx(g, .055, 2.22, 2.04, -0.145, FY + 1.11, -0.64, wDark);
+      var backStep = low ? .125 : .096, backW = low ? .108 : .084;
+      for (var cx = -2.10; cx <= -0.20; cx += backStep) {
+        bx(g, backW, 1.97, .030, cx, FY + 1.12, -1.566, (Math.round((cx + 2.1) / .1) % 2) ? wWallA : wWallB);
       }
-      for (var cz = -1.50; cz <= 0.24; cz += (low ? .18 : .135)) {
-        bx(g, .030, 1.98, .052, -2.132, FY + 1.12, cz, 0x8a5a38, woodOpt);
-        bx(g, .030, 1.98, .052, -0.178, FY + 1.12, cz, 0x8a5a38, woodOpt);
+      var sideStep = low ? .18 : .135, sideW = low ? .158 : .121;
+      for (var cz = -1.50; cz <= 0.24; cz += sideStep) {
+        bx(g, .030, 1.98, sideW, -2.132, FY + 1.12, cz, (Math.round((cz + 1.5) / .1) % 2) ? wWallB : wWallA);
+        bx(g, .030, 1.98, sideW, -0.178, FY + 1.12, cz, (Math.round((cz + 1.5) / .1) % 2) ? wWallB : wWallA);
       }
       // roof slab, ceiling beams and indirect light strip above the cabin
-      bx(g, 2.24, .06, 2.10, -1.15, FY + 2.245, -0.64, 0x3f2b20, darkOpt);
-      bx(g, 2.20, .055, .10, -1.15, FY + 2.16, 0.34, woodDark, darkOpt);
-      bx(g, 2.06, .026, .032, -1.15, FY + 2.145, -1.53, 0xffcf92, warmStrip);
+      bx(g, 2.24, .06, 2.10, -1.15, FY + 2.245, -0.64, wDark);
+      bx(g, 2.20, .055, .10, -1.15, FY + 2.16, 0.34, wTrim);
+      bx(g, 2.06, .026, .032, -1.15, FY + 2.145, -1.53, 0xffcf92, { emissive: 0xffb468, emissiveIntensity: .55, roughness: .5 });
       // flush teak duckboard slats inside the cabin
       for (var dx = -2.02; dx <= -0.18; dx += (low ? .19 : .155)) {
-        bx(g, .115, .010, 1.74, dx, FY - .005, -0.63, dx < -1.1 ? teak : 0x9a6b44, woodOpt);
+        bx(g, .115, .010, 1.74, dx, FY - .005, -0.63, dx < -1.1 ? wBenchA : wBenchB);
       }
       // glass front, timber frame and door handle
       var frameOpt = woodOpt;
-      bx(g, .10, 2.22, .10, -2.185, FY + 1.11, 0.365, woodDark, darkOpt);
-      bx(g, .10, 2.22, .10, -0.115, FY + 1.11, 0.365, woodDark, darkOpt);
-      bx(g, 2.16, .10, .10, -1.15, FY + 2.17, 0.365, woodDark, darkOpt);
-      bx(g, 2.16, .075, .105, -1.15, FY + .040, 0.365, woodDark, darkOpt);
-      bx(g, .055, 2.02, .06, -2.02, FY + 1.11, 0.375, frameOpt, woodOpt);
+      bx(g, .10, 2.22, .10, -2.185, FY + 1.11, 0.365, wDark);
+      bx(g, .10, 2.22, .10, -0.115, FY + 1.11, 0.365, wDark);
+      bx(g, 2.16, .10, .10, -1.15, FY + 2.17, 0.365, wDark);
+      bx(g, 2.16, .075, .105, -1.15, FY + .040, 0.365, wDark);
+      bx(g, .055, 2.02, .06, -2.02, FY + 1.11, 0.375, wTrim);
       // v71: zur begehbaren Sauna bleibt rechts eine echte Türöffnung (x -0,93..-0,16) frei.
-      bx(g, .055, 2.02, .06, -0.955, FY + 1.11, 0.375, frameOpt, woodOpt);
-      bx(g, .98, .05, .06, -1.57, FY + 1.62, 0.375, frameOpt, woodOpt);
-      var glassMat = new T.MeshPhysicalMaterial({ color: new T.Color(0xcfe6e8).convertSRGBToLinear(),
-        transparent: true, opacity: .11, roughness: .06, metalness: .0, clearcoat: 1, clearcoatRoughness: .05,
+      bx(g, .055, 2.02, .06, -0.955, FY + 1.11, 0.375, wTrim);
+      bx(g, .98, .045, .06, -1.57, FY + 2.115, 0.375, wTrim);
+      var glassMat = new T.MeshPhysicalMaterial({ color: new T.Color(0xd7ecec).convertSRGBToLinear(),
+        transparent: true, opacity: .14, roughness: .04, metalness: .0, clearcoat: 1, clearcoatRoughness: .04,
         depthWrite: false, side: T.DoubleSide });
       var glassPane = new T.Mesh(new T.BoxGeometry(1.22, 2.00, .014), glassMat);
       glassPane.position.set(-1.59, FY + 1.10, 0.365); g.add(glassPane);
@@ -3332,27 +3454,29 @@
 
       // lower bench: slatted top at topY, front apron and supports
       function benchTop(b, boards) {
-        var gap = .009, depth = (b.d - gap * (boards - 1)) / boards;
+        var gap = .008, depth = (b.d - gap * (boards - 1)) / boards;
         for (var i = 0; i < boards; i++) {
           var z = b.z - b.d / 2 + depth / 2 + i * (depth + gap);
-          bx(g, b.w, .046, depth, b.x, b.topY - .023, z, i % 2 ? teak : 0xaa7850, woodOpt);
+          bx(g, b.w, .044, depth, b.x, b.topY - .022, z, i % 2 ? wBenchA : wBenchB);
         }
-        bx(g, b.w, .072, .032, b.x, b.topY - .095, b.z + b.d / 2 - .016, woodWarm, woodOpt);
+        bx(g, b.w, .072, .032, b.x, b.topY - .095, b.z + b.d / 2 - .016, wTrim);
       }
       benchTop(LB, low ? 4 : 5);
-      bx(g, .07, LB.topY - .06, LB.d - .06, LB.x - LB.w / 2 + .08, FY + (LB.topY - .06) / 2, LB.z, woodDark, darkOpt);
-      bx(g, .07, LB.topY - .06, LB.d - .06, LB.x + LB.w / 2 - .08, FY + (LB.topY - .06) / 2, LB.z, woodDark, darkOpt);
-      bx(g, LB.w - .20, .055, .06, LB.x, LB.topY - .085, LB.z - LB.d / 2 + .05, woodWarm, woodOpt);
+      bx(g, .07, LB.topY - .06, LB.d - .06, LB.x - LB.w / 2 + .08, FY + (LB.topY - .06) / 2, LB.z, wDark);
+      bx(g, .07, LB.topY - .06, LB.d - .06, LB.x + LB.w / 2 - .08, FY + (LB.topY - .06) / 2, LB.z, wDark);
+      bx(g, LB.w - .20, .055, .06, LB.x, LB.topY - .085, LB.z - LB.d / 2 + .05, wTrim);
       // thin warm LED strip under the lower bench front lip
-      bx(g, LB.w - .28, .022, .020, LB.x, LB.topY - .074, LB.z + LB.d / 2 + .004, 0xffcf92, { emissive: 0xffb25e, emissiveIntensity: .65, roughness: .5 });
+      bx(g, LB.w - .28, .018, .016, LB.x, LB.topY - .074, LB.z + LB.d / 2 + .002, 0xffcf92, { emissive: 0xffb25e, emissiveIntensity: .42, roughness: .5 });
       // upper bench (deeper back tier)
       benchTop(UB, low ? 4 : 5);
-      bx(g, .07, UB.topY - .06, UB.d - .05, UB.x - UB.w / 2 + .08, FY + (UB.topY - .06) / 2, UB.z, woodDark, darkOpt);
-      bx(g, .07, UB.topY - .06, UB.d - .05, UB.x + UB.w / 2 - .08, FY + (UB.topY - .06) / 2, UB.z, woodDark, darkOpt);
-      bx(g, .07, .22, UB.d - .06, UB.x, UB.topY - .13, UB.z, woodDark, darkOpt);
-      // backrest slats above the upper bench
-      bx(g, UB.w, .48, .055, UB.x, UB.topY + .24, UB.z - UB.d / 2 + .015, 0x8a5a38, woodOpt);
-      for (var br = 0; br < 3; br++) bx(g, UB.w - .12, .018, .028, UB.x, UB.topY + .10 + br * .13, UB.z - UB.d / 2 + .052, 0xffcf92, { emissive: 0xffb468, emissiveIntensity: .46, roughness: .5 });
+      bx(g, .07, UB.topY - .06, UB.d - .05, UB.x - UB.w / 2 + .08, FY + (UB.topY - .06) / 2, UB.z, wDark);
+      bx(g, .07, UB.topY - .06, UB.d - .05, UB.x + UB.w / 2 - .08, FY + (UB.topY - .06) / 2, UB.z, wDark);
+      bx(g, .07, .22, UB.d - .06, UB.x, UB.topY - .13, UB.z, wDark);
+      // backrest: three horizontal cedar boards with a concealed warm top strip
+      bx(g, UB.w, .135, .040, UB.x, UB.topY + .085, UB.z - UB.d / 2 + .040, wBenchB);
+      bx(g, UB.w, .135, .040, UB.x, UB.topY + .245, UB.z - UB.d / 2 + .040, wBenchA);
+      bx(g, UB.w, .135, .040, UB.x, UB.topY + .405, UB.z - UB.d / 2 + .040, wBenchB);
+      bx(g, UB.w - .18, .018, .026, UB.x, UB.topY + .492, UB.z - UB.d / 2 + .090, 0xffcf92, { emissive: 0xffb468, emissiveIntensity: .42, roughness: .5 });
       // thin folding seat/towel pads, moved in Y to each avatar's actual contact height
       self._saunaSeats = {};
       Object.keys(SEATDEF).forEach(function (slot) {
@@ -3369,37 +3493,48 @@
       });
       bx(g, .196, .012, .245, -0.36, UB.topY + .075, -1.34, sage, { roughness: .92 });
 
-      // --- sauna stove: slate plinth, stone basket, glowing core, guard -----
-      cyl(g, STV.radius + .025, STV.radius + .04, .055, STV.x, FY + .0275, STV.z, stone, { roughness: .66 }, 20);
-      cyl(g, .175, .205, .16, STV.x, FY + .135, STV.z, 0x292e31, { roughness: .4, metalness: .42 }, 20);
-      cyl(g, .205, .225, .045, STV.x, FY + .238, STV.z, steel, metalOpt, 20);
-      // glowing heater core (emissive material kept for flicker in _saunaStep)
-      var heatCoreMat = new T.MeshStandardMaterial({ color: new T.Color(0x6b2d17).convertSRGBToLinear(),
-        emissive: new T.Color(0xff6b2a).convertSRGBToLinear(), emissiveIntensity: .85, roughness: .62 });
-      var heatCore = new T.Mesh(new T.CylinderGeometry(.148, .170, .16, 18), heatCoreMat);
-      heatCore.position.set(STV.x, FY + .36, STV.z); g.add(heatCore);
-      // stones (single InstancedMesh -> one draw call)
-      var stoneGeo = new T.DodecahedronGeometry(.046, 0), stoneMat = sharedMat(0x5c6164, { roughness: .88 });
-      var stN = low ? 11 : 16, stones = new T.InstancedMesh(stoneGeo, stoneMat, stN);
-      var stM = new T.Matrix4(), stQ = new T.Quaternion(), stP = new T.Vector3(), stS = new T.Vector3();
-      for (var st = 0; st < stN; st++) {
-        var ang = rnd() * Math.PI * 2, rad = .035 + rnd() * .125;
-        stP.set(STV.x + Math.cos(ang) * rad, FY + .465 + rnd() * .075, STV.z + Math.sin(ang) * rad);
-        stQ.setFromEuler(new T.Euler(rnd() * 2, rnd() * 3, rnd() * 2));
-        var sc = .78 + rnd() * .45; stS.set(sc * (0.9 + rnd() * .3), sc * (0.7 + rnd() * .35), sc);
-        stM.compose(stP, stQ, stS); stones.setMatrixAt(st, stM);
+      // --- sauna stove: slate plinth, stone basket, ember core, guard -------
+      cyl(g, STV.radius + .035, STV.radius + .05, .050, STV.x, FY + .025, STV.z, 0x262c2f, { roughness: .72 }, 24);
+      cyl(g, .178, .202, .155, STV.x, FY + .130, STV.z, 0x20262a, { roughness: .46, metalness: .55 }, 24);
+      cyl(g, .208, .226, .038, STV.x, FY + .225, STV.z, 0x707b82, { roughness: .34, metalness: .82 }, 28);
+      for (var rib = 0; rib < 6; rib++) {
+        var ra = rib / 6 * Math.PI * 2;
+        cylBetween(g, STV.x + Math.cos(ra) * .196, FY + .06, STV.z + Math.sin(ra) * .196,
+          STV.x + Math.cos(ra) * .209, FY + .225, STV.z + Math.sin(ra) * .209, .008, 0x8c969d, metalOpt, 8);
       }
-      stones.instanceMatrix.needsUpdate = true; g.add(stones);
-      var basketRim = new T.Mesh(new T.TorusGeometry(.185, .013, 6, 24), sharedMat(steel, metalOpt));
-      basketRim.rotation.x = Math.PI / 2; basketRim.position.set(STV.x, FY + .535, STV.z); g.add(basketRim);
-      // slim steel guard rails at the front/sides of the heater
+      // subdued ember glow between the stones (flickers in _saunaStep)
+      var heatCoreMat = new T.MeshStandardMaterial({ color: new T.Color(0x1d1916).convertSRGBToLinear(),
+        emissive: new T.Color(0x5a2a12).convertSRGBToLinear(), emissiveIntensity: .08, roughness: .88 });
+      var heatCore = new T.Mesh(new T.CylinderGeometry(.072, .086, .085, 20), heatCoreMat);
+      heatCore.position.set(STV.x, FY + .285, STV.z); g.add(heatCore);
+      // piled sauna stones (two instanced meshes -> two draw calls, warmer variation)
+      var stoneGeo = new T.DodecahedronGeometry(.046, 0);
+      var stoneMatA = sharedMat(0x4f5558, { roughness: .92 }), stoneMatB = sharedMat(0x6d655e, { roughness: .9 });
+      var stN = low ? 26 : 46, stonesA = new T.InstancedMesh(stoneGeo, stoneMatA, stN), stonesB = new T.InstancedMesh(stoneGeo, stoneMatB, stN);
+      var stM = new T.Matrix4(), stQ = new T.Quaternion(), stP = new T.Vector3(), stS = new T.Vector3();
+      var nA = 0, nB = 0;
+      for (var st = 0; st < stN; st++) {
+        var ang = st * 2.39996 + rnd() * .5, rad = .018 + rnd() * .155;
+        var tier = st % 3, sy = FY + .30 + tier * .055 + rnd() * .035;
+        if (tier === 0) rad = Math.min(rad, .135);
+        stP.set(STV.x + Math.cos(ang) * rad, sy, STV.z + Math.sin(ang) * rad);
+        stQ.setFromEuler(new T.Euler(rnd() * 2, rnd() * 3, rnd() * 2));
+        var sc = .76 + rnd() * .44; stS.set(sc * (0.9 + rnd() * .35), sc * (0.72 + rnd() * .3), sc);
+        stM.compose(stP, stQ, stS);
+        if (st % 2) stonesB.setMatrixAt(nB++, stM); else stonesA.setMatrixAt(nA++, stM);
+      }
+      stonesA.count = nA; stonesB.count = nB;
+      stonesA.instanceMatrix.needsUpdate = true; stonesB.instanceMatrix.needsUpdate = true; g.add(stonesA); g.add(stonesB);
+      // upper guard ring + front/side guard rails
+      var basketRim = new T.Mesh(new T.TorusGeometry(.188, .012, 6, 26), sharedMat(0x8a959c, { roughness: .3, metalness: .82 }));
+      basketRim.rotation.x = Math.PI / 2; basketRim.position.set(STV.x, FY + .565, STV.z); g.add(basketRim);
       [-1, 1].forEach(function (gx) {
-        cylBetween(g, STV.x + gx * .25, FY + .05, STV.z + .17, STV.x + gx * .25, FY + .62, STV.z + .17, .010, steel, metalOpt, 8);
-        cylBetween(g, STV.x + gx * .25, FY + .62, STV.z + .17, STV.x + gx * .25, FY + .62, STV.z - .17, .010, steel, metalOpt, 8);
-        cylBetween(g, STV.x + gx * .25, FY + .62, STV.z - .17, STV.x + gx * .25, FY + .05, STV.z - .17, .010, steel, metalOpt, 8);
+        cylBetween(g, STV.x + gx * .25, FY + .05, STV.z + .17, STV.x + gx * .25, FY + .62, STV.z + .17, .010, 0x8f999f, metalOpt, 8);
+        cylBetween(g, STV.x + gx * .25, FY + .62, STV.z + .17, STV.x + gx * .25, FY + .62, STV.z - .17, .010, 0x8f999f, metalOpt, 8);
+        cylBetween(g, STV.x + gx * .25, FY + .62, STV.z - .17, STV.x + gx * .25, FY + .05, STV.z - .17, .010, 0x8f999f, metalOpt, 8);
       });
-      cylBetween(g, STV.x - .25, FY + .50, STV.z + .17, STV.x + .25, FY + .50, STV.z + .17, .009, steel, metalOpt, 8);
-      var heaterLight = new T.PointLight(0xff8f4f, .62, 3.1); heaterLight.position.set(STV.x, FY + .62, STV.z + .08); g.add(heaterLight);
+      cylBetween(g, STV.x - .25, FY + .50, STV.z + .17, STV.x + .25, FY + .50, STV.z + .17, .009, 0x8f999f, metalOpt, 8);
+      var heaterLight = new T.PointLight(0xff8f4f, .50, 3.1); heaterLight.position.set(STV.x, FY + .62, STV.z + .08); g.add(heaterLight);
 
       // static sauna bucket + Aufgusskelle on the floor beside the heater
       var BX = (SM.bucket && SM.bucket.x) || -0.68, BZ = (SM.bucket && SM.bucket.z) || 0.02;
@@ -3420,13 +3555,13 @@
       LGS.forEach(function (L, li) {
         var x = L.x, z = L.z, w = L.w, len = L.len, top = Number(L.topY) || .50;
         [-1, 1].forEach(function (side) {
-          bx(g, .052, .065, len - .06, x + side * (w / 2 - .03), top - .115, z, woodWarm, woodOpt);
+          bx(g, .052, .065, len - .06, x + side * (w / 2 - .03), top - .115, z, wTrim);
         });
         // cross slats under the cushion
-        for (var k = 0; k < 6; k++) bx(g, w - .08, .028, .085, x, top - .098, z - len / 2 + .17 + k * ((len - .34) / 5), teak, woodOpt);
+        for (var k = 0; k < 6; k++) bx(g, w - .08, .028, .085, x, top - .098, z - len / 2 + .17 + k * ((len - .34) / 5), k % 2 ? wBenchA : wBenchB);
         // four tapered legs
         [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sz) {
-          bx(g, .055, top - .10 - FY, .060, x + sx * (w / 2 - .085), FY + (top - .10 - FY) / 2, z + sz * (len / 2 - .14), woodDark, darkOpt);
+          bx(g, .055, top - .10 - FY, .060, x + sx * (w / 2 - .085), FY + (top - .10 - FY) / 2, z + sz * (len / 2 - .14), wDark);
         }); });
         // thick upholstered cushion, top exactly at topY (contact surface)
         bx(g, w - .055, .078, len - .09, x, top - .039, z, li === 0 ? cream : 0xa9b8ae, { roughness: .92 });
@@ -3438,7 +3573,7 @@
         bx(g, .262, .014, .06, x, top + .052, z + len / 2 - .11, sage, { roughness: .92 });
       });
       // shelf with towels/votives above the loungers
-      bx(g, 2.02, .045, .20, 1.24, FY + 1.36, -1.52, woodDark, darkOpt);
+      bx(g, 2.02, .045, .20, 1.24, FY + 1.36, -1.52, wTrim);
       [0.48, 0.72, 0.96].forEach(function (tx) {
         var rollT = cyl(g, .060, .060, .20, tx, FY + 1.45, -1.50, cream, { roughness: .95 }, 14);
         rollT.rotation.x = Math.PI / 2; rollT.rotation.z = Math.PI / 2;
@@ -3480,10 +3615,10 @@
       }
 
       // warm cabin lighting + rest-area lamps (small count, no shadows)
-      var cabinLightA = new T.PointLight(0xffbf7a, .55, 4.3); cabinLightA.position.set(-1.25, FY + 1.98, -0.42); g.add(cabinLightA);
-      var cabinLightB = new T.PointLight(0xffa45e, .34, 2.7); cabinLightB.position.set(-0.55, FY + 1.35, 0.04); g.add(cabinLightB);
-      var restLight = new T.PointLight(0xffcf9f, .42, 4.6); restLight.position.set(1.50, FY + 1.94, -0.65); g.add(restLight);
-      var restCool = new T.PointLight(0xa9d7dd, .20, 3.2); restCool.position.set(0.36, FY + 1.22, 0.82); g.add(restCool);
+      var cabinLightA = new T.PointLight(0xffc182, .74, 4.6); cabinLightA.position.set(-1.25, FY + 1.98, -0.42); g.add(cabinLightA);
+      var cabinLightB = new T.PointLight(0xffa45e, .46, 2.9); cabinLightB.position.set(-0.55, FY + 1.35, 0.04); g.add(cabinLightB);
+      var restLight = new T.PointLight(0xffcf9f, .54, 4.9); restLight.position.set(1.50, FY + 1.94, -0.65); g.add(restLight);
+      var restCool = new T.PointLight(0xa9d7dd, .18, 3.2); restCool.position.set(0.36, FY + 1.22, 0.82); g.add(restCool);
 
       // --- subtle heat/steam particles + aufguss burst (two Points systems) --
       var stex = radialSprite(64, 'rgba(255,255,255,.46)', 'rgba(255,255,255,.15)', 'rgba(255,255,255,0)');
@@ -3802,10 +3937,10 @@
         if (bst.material.opacity <= .012) bst.visible = false;
       }
     }
-    var warm = .52 + Math.sin(t * 1.6) * .05 + Math.sin(t * 3.7) * .02;
-    if (burstOn) warm += .34 + Math.sin(t * 5.2) * .08;
+    var warm = .38 + Math.sin(t * 1.6) * .04 + Math.sin(t * 3.7) * .015;
+    if (burstOn) warm += .24 + Math.sin(t * 5.2) * .06;
     if (fx.heaterLight) fx.heaterLight.intensity = warm;
-    if (fx.heatCoreMat) fx.heatCoreMat.emissiveIntensity = (burstOn ? 1.45 : .88) + Math.sin(t * 2.0) * .10;
+    if (fx.heatCoreMat) fx.heatCoreMat.emissiveIntensity = (burstOn ? .30 : .08) + Math.sin(t * 2.0) * .02;
   };
   Avatar3DClient.prototype.setScene = function (name) {
     if (!this.sceneGroups || !this.sceneGroups[name]) {

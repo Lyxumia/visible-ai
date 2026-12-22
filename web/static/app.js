@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v71';
+  var CLIENT_BUILD = 'mateo-v72';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -158,7 +158,8 @@
     wakeLock: true, wakeAuto: true, workMode: false,
     scene: 'living', timeMood: 'auto', outfit: '', visualAvatar: 'mateo_busch',
     avatarOutfit: 'alltag', avatarView: 'full', outfitsByAvatar: {}, livingOutfits: {}, avatar3dMigrated: false, scene3dAuto: false,
-    apartmentWorld: true, cameraMode: 'auto', ambientSound: true
+    apartmentWorld: true, cameraMode: 'auto', ambientSound: true,
+    presentationMode: false, presentationBackground: 'black'
   };
   var DEFAULT_MOTION = { tilt: 0.35, sway: 0.30, nod: 0.25, blink_ms: 4200, gaze: 0.30, energy: 0.35, lean: 0.15, smile: 0.45 };
 
@@ -285,9 +286,10 @@
     if (SCENES.indexOf(settings.scene) < 0) settings.scene = 'living';
     if (MOODS.indexOf(settings.timeMood) < 0) settings.timeMood = 'auto';
     ['handsFree', 'bargeIn', 'captions', 'micEnabled', 'cameraEnabled', 'autoPerspective', 'wakeLock', 'wakeAuto', 'workMode', 'avatar3dMigrated', 'scene3dAuto',
-       'apartmentWorld', 'ambientSound'].forEach(function (k) {
+       'apartmentWorld', 'ambientSound', 'presentationMode'].forEach(function (k) {
       settings[k] = !!settings[k];
     });
+    if (['black', 'soft'].indexOf(settings.presentationBackground) < 0) settings.presentationBackground = 'black';
     if (['auto', 'follow_primary', 'follow_companion', 'fixed_room', 'overview'].indexOf(settings.cameraMode) < 0) settings.cameraMode = 'auto';
     if (typeof settings.outfit !== 'string') settings.outfit = '';
     if (settings.outfit && ALL_OUTFIT_IDS.indexOf(settings.outfit) < 0) settings.outfit = 'freizeit';
@@ -327,6 +329,13 @@
     if (PRIVATE_LOOK_IDS.indexOf(out.outfit) >= 0) out.outfit = 'freizeit';
     return out;
   }
+  try {
+    var _uq = new URLSearchParams((typeof location !== 'undefined' && location.search) || '');
+    if (_uq.get('mateoView') === '1' || _uq.get('view') === 'mateo-view') settings.presentationMode = true;
+    else if (_uq.get('mateoView') === '0') settings.presentationMode = false;
+    var _ubg = _uq.get('mateoViewBg');
+    if (_ubg === 'soft' || _ubg === 'black') settings.presentationBackground = _ubg;
+  } catch (e) {}
   sanitizeSettings();
 
   var State = {
@@ -453,7 +462,8 @@
       'companionOutfitCards', 'activitySearch', 'activityTypeFilters', 'sharedActivities', 'activityTarget',
       'activityEditToggle', 'sceneAutoBtn', 'currentSceneName', 'currentSceneMeta', 'livingNowStrip',
       'controlGrab', 'controlHead', 'controlTabs', 'activityCategorySelect',
-      'worldOverview', 'cameraModeSeg', 'ambientSoundSwitch', 'apartmentToggleBtn', 'lightStatus'].forEach(function (id) { els[id] = $(id); });
+      'worldOverview', 'cameraModeSeg', 'ambientSoundSwitch', 'apartmentToggleBtn', 'lightStatus',
+      'presentationSwitch', 'presentationBgSelect', 'mateoViewExit', 'mateoViewHud'].forEach(function (id) { els[id] = $(id); });
     State.meterBars = els.voiceMeter ? els.voiceMeter.getElementsByTagName('i') : [];
   }
 
@@ -4783,6 +4793,7 @@
       if (fx && SHOWER_EFFECTS.indexOf(fx) >= 0) jannikPortrait.startShower(fx);
       else if (jannikPortrait.showerOn) jannikPortrait.stopShower();
     }
+    try { applyPresentationMode(); } catch (e) {}
     renderWorldPanel();
   }
   var SHOWER_ACTIVITY_MODES = { run: 'bad_shower', hair: 'bad_hair', soap: 'bad_shower', rinse: 'bad_shower' };
@@ -5084,6 +5095,14 @@
   function applyWorldDayLight(force) {
     if (!jannikPortrait || typeof jannikPortrait.setApartmentDayLight !== 'function' || !jannikPortrait.apartmentMode) return;
     var h = currentHourFloat();
+    // Optional Home Assistant lighting sync (only when connected and enabled in living config).
+    try {
+      var _lc = livingConfig();
+      if (_lc && _lc.ha_react !== false && State.living.ha && State.living.ha.connected) {
+        if (State.living.ha.dark) h = 19.5;
+        else if (State.living.ha.light_on && (h >= 21 || h < 6)) h = 12.5;
+      }
+    } catch (e) {}
     var now = Date.now();
     if (!force && State.world.dayHour >= 0 && Math.abs(h - State.world.dayHour) < 0.01 && (now - (State.world.lastLightAt || 0)) < 55000) return;
     var occ = [];
@@ -5099,6 +5118,38 @@
   }
   function worldPhaseLabel(phase) {
     return ({ morning: 'Morgendliches Licht', day: 'Tageslicht', evening: 'Abendstimmung', night: 'Nachtbeleuchtung' })[phase] || 'Tageslicht';
+  }
+  function applyPresentationMode() {
+    var on = !!settings.presentationMode;
+    var bg = settings.presentationBackground === 'soft' ? 'soft' : 'black';
+    toggleClass(document.body, 'mateo-view', on);
+    toggleClass(document.body, 'mateo-view-bg-soft', on && bg === 'soft');
+    toggleClass(document.body, 'mateo-view-bg-black', on && bg === 'black');
+    if (els.mateoViewExit) { if (on) els.mateoViewExit.removeAttribute('hidden'); else els.mateoViewExit.setAttribute('hidden', ''); }
+    if (els.mateoViewHud) {
+      var nm = (State.personality && State.personality.name) || settings.visualAvatar || 'Mateo';
+      setText(els.mateoViewHud, 'MATEO VIEW · ' + nm);
+    }
+    if (els.presentationSwitch) setAttr(els.presentationSwitch, 'aria-checked', on ? 'true' : 'false');
+    if (els.presentationBgSelect) { els.presentationBgSelect.value = bg; els.presentationBgSelect.disabled = !on; }
+    if (jannikPortrait && typeof jannikPortrait.setPresentationMode === 'function') {
+      if (on && typeof jannikPortrait.setApartmentMode === 'function' && !jannikPortrait.apartmentMode) {
+        try { jannikPortrait.setApartmentMode(true); State.world.enabled = true; } catch (e) {}
+      }
+      jannikPortrait.setPresentationMode(on);
+    }
+    if (on) {
+      try { if (State.ui.controlOpen) closeControl(); if (State.ui.settingsOpen) closeSettings(); if (State.ui.chatOpen) closeChat(); } catch (e) {}
+    } else {
+      try { applyWorldCameraMode(); } catch (e) {}
+    }
+    try { applyWorldDayLight(true); } catch (e) {}
+  }
+  function togglePresentationMode() {
+    settings.presentationMode = !settings.presentationMode;
+    saveSettings();
+    applyPresentationMode();
+    showToast(settings.presentationMode ? 'MATEO VIEW – Präsentationsmodus aktiv.' : 'MATEO VIEW beendet.', { ms: 1800 });
   }
   function worldApplyApartmentMode() {
     if (!jannikPortrait || typeof jannikPortrait.setApartmentMode !== 'function') return;
@@ -5126,6 +5177,7 @@
       var fx = sceneEffectMode || showerMode;
       if (typeof jannikPortrait.setSceneEffect === 'function') jannikPortrait.setSceneEffect(fx);
     }
+    try { applyPresentationMode(); } catch (e) {}
     renderWorldPanel();
   }
   function syncWorldClientActorPositions() {
@@ -5287,6 +5339,8 @@
       b.setAttribute('aria-pressed', (b.getAttribute('data-camera-mode') === (settings.cameraMode || 'auto')) ? 'true' : 'false');
     });
     if (els.ambientSoundSwitch) setAttr(els.ambientSoundSwitch, 'aria-checked', settings.ambientSound ? 'true' : 'false');
+    if (els.presentationSwitch) setAttr(els.presentationSwitch, 'aria-checked', settings.presentationMode ? 'true' : 'false');
+    if (els.presentationBgSelect) els.presentationBgSelect.value = settings.presentationBackground === 'soft' ? 'soft' : 'black';
     if (els.apartmentToggleBtn) {
       setAttr(els.apartmentToggleBtn, 'aria-pressed', settings.apartmentWorld ? 'true' : 'false');
       setText(els.apartmentToggleBtn, settings.apartmentWorld ? 'Wohnung aktiv' : 'Einzelraum');
@@ -6239,7 +6293,7 @@
     if (Array.isArray(msg.music_playlist)) State.living.musicPlaylist = msg.music_playlist;
     if (typeof msg.companion === 'string') State.living.companion = msg.companion;
     if (Array.isArray(msg.companions)) State.living.companions = msg.companions;
-    if (msg.ha && typeof msg.ha === 'object') State.living.ha = msg.ha;
+    if (msg.ha && typeof msg.ha === 'object') { State.living.ha = msg.ha; try { applyWorldDayLight(true); } catch (e) {} }
     if (msg.profile && typeof msg.profile === 'object') State.living.profile = msg.profile;
     if (typeof msg.updated_at === 'number') State.living.updatedAt = msg.updated_at;
     if (typeof msg.seq === 'number') State.living.lastActionSeq = Math.max(State.living.lastActionSeq, msg.seq);
@@ -6457,7 +6511,7 @@
     State.living.phaseLabel = msg.phase_label || State.living.phaseLabel;
     State.living.music = !!msg.music;
     if (msg.bpm) State.living.bpm = msg.bpm;
-    if (msg.ha && typeof msg.ha === 'object') State.living.ha = msg.ha;
+    if (msg.ha && typeof msg.ha === 'object') { State.living.ha = msg.ha; try { applyWorldDayLight(true); } catch (e) {} }
     if (typeof msg.seq === 'number') State.living.lastActionSeq = Math.max(State.living.lastActionSeq, msg.seq);
     var holdSec = Math.max(0.5, Number(msg.hold_s) || Number(msg.duration) || 8);
     var primaryOutfit = livingDesiredOutfit(settings.visualAvatar, msg.outfit);
@@ -8360,6 +8414,11 @@
       updateAmbientAudio(); renderCameraModes();
       showToast(settings.ambientSound ? 'Umgebungsgeräusche eingeschaltet.' : 'Umgebungsgeräusche ausgeschaltet.', { ms: 1800 });
     });
+    if (els.presentationSwitch) on(els.presentationSwitch, 'click', togglePresentationMode);
+    if (els.presentationBgSelect) on(els.presentationBgSelect, 'change', function () {
+      settings.presentationBackground = els.presentationBgSelect.value === 'soft' ? 'soft' : 'black'; saveSettings(); applyPresentationMode();
+    });
+    if (els.mateoViewExit) on(els.mateoViewExit, 'click', function () { if (settings.presentationMode) togglePresentationMode(); });
     if (els.apartmentToggleBtn) on(els.apartmentToggleBtn, 'click', function () {
       settings.apartmentWorld = !settings.apartmentWorld; saveSettings();
       if (settings.apartmentWorld) { State.world.focusRoom = roomForScene(activeScene); State.world.actors.primary.room = State.world.actors.primary.room || State.world.focusRoom; }
@@ -8864,6 +8923,8 @@
         unassignedCount: galleryOptions('movements').filter(function (m) { return m.section === 'unassigned'; }).length,
         scene3d: activeScene, shower: showerMode, cylinder: !!virtualCylinderOn, lastActivity: State.ui.lastActivityId || '',
         apartmentWorld: !!(settings.apartmentWorld && jannikPortrait && jannikPortrait.apartmentMode),
+        presentationMode: !!settings.presentationMode, presentationBackground: settings.presentationBackground,
+        clientPresentation: !!(jannikPortrait && jannikPortrait.presentationMode),
         world: (function () { try { return window.__mateoDebugWorld ? window.__mateoDebugWorld() : null; } catch (e) { return null; } })(),
         sceneEffect: (jannikPortrait && jannikPortrait.sceneEffect) || sceneEffectMode || '',
         poseMetrics: (jannikPortrait && jannikPortrait.getPoseMetrics) ? jannikPortrait.getPoseMetrics() : null,

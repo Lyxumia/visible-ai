@@ -1,0 +1,427 @@
+{
+ "version": "v72",
+ "build": "mateo-v72",
+ "generated": "2026-12-22 01:48:47",
+ "environment": "Lokaler isolierter Testserver, Headless Edge/Chromium (macOS), synthetische Testdaten; keine physische Geräte-/GPU-Abnahme.",
+ "camera_viewport_audit": {
+  "method": "debugPose + Kamerafit; 3 Phasen (5%/50%/95%), Projektion aller 8 AABB-Ecken der animierten Körpergrenzen; NDC-Grenze 1.0 (Sicherheitsmarge Ziel <=0.80).",
+  "scene_clips_checked": 545,
+  "public_activities_covered": 547,
+  "violations_ndc_gt_1": 0,
+  "max_ndc": 0.769,
+  "scenes": {
+   "living": {
+    "scene_clips": 172,
+    "max_ndc": 0.766,
+    "violations_gt_1": 0
+   },
+   "sofa": {
+    "scene_clips": 117,
+    "max_ndc": 0.765,
+    "violations_gt_1": 0
+   },
+   "bedroom": {
+    "scene_clips": 30,
+    "max_ndc": 0.761,
+    "violations_gt_1": 0
+   },
+   "kitchen": {
+    "scene_clips": 37,
+    "max_ndc": 0.769,
+    "violations_gt_1": 0
+   },
+   "study": {
+    "scene_clips": 3,
+    "max_ndc": 0.756,
+    "violations_gt_1": 0
+   },
+   "sauna": {
+    "scene_clips": 12,
+    "max_ndc": 0.756,
+    "violations_gt_1": 0
+   },
+   "fitness": {
+    "scene_clips": 16,
+    "max_ndc": 0.748,
+    "violations_gt_1": 0
+   },
+   "bathroom": {
+    "scene_clips": 16,
+    "max_ndc": 0.746,
+    "violations_gt_1": 0
+   },
+   "studio": {
+    "scene_clips": 142,
+    "max_ndc": 0.769,
+    "violations_gt_1": 0
+   }
+  }
+ },
+ "camera_occlusion_audit": {
+  "method": "Sichtstrahlen zu 7 Körper-Landmarks (Kopf, Brust, Becken, Füße, Hände) gegen Raum + Flurgeometrie; Treffer vor dem Landmark gelten als verdeckt (Boden-/Matte-Endpunkte separat visuell geprüft).",
+  "scene_clips_checked": 545,
+  "strict_clear": 541,
+  "strict_occluded": 4,
+  "visually_checked_edge_cases": [
+   {
+    "scene": "fitness",
+    "clip": "a2_sportstunde_01",
+    "frac": 0.05,
+    "landmark_hits": [
+     "b__L_Foot__:279",
+     "b__R_Foot__:266"
+    ]
+   },
+   {
+    "scene": "studio",
+    "clip": "ballet_pose_04",
+    "frac": 0.05,
+    "landmark_hits": [
+     "b__R_Foot__:375"
+    ]
+   },
+   {
+    "scene": "studio",
+    "clip": "ballet_pose_07",
+    "frac": 0.05,
+    "landmark_hits": [
+     "b__L_Foot__:289"
+    ]
+   },
+   {
+    "scene": "studio",
+    "clip": "a2_ouija_13",
+    "frac": 0.95,
+    "landmark_hits": [
+     "b__L_Foot__:330",
+     "b__R_Foot__:331"
+    ]
+   }
+  ],
+  "scenes": {
+   "living": {
+    "scene_clips": 172,
+    "strict_occluded": 0
+   },
+   "sofa": {
+    "scene_clips": 117,
+    "strict_occluded": 0
+   },
+   "bedroom": {
+    "scene_clips": 30,
+    "strict_occluded": 0
+   },
+   "kitchen": {
+    "scene_clips": 37,
+    "strict_occluded": 0
+   },
+   "study": {
+    "scene_clips": 3,
+    "strict_occluded": 0
+   },
+   "sauna": {
+    "scene_clips": 12,
+    "strict_occluded": 0
+   },
+   "fitness": {
+    "scene_clips": 16,
+    "strict_occluded": 1
+   },
+   "bathroom": {
+    "scene_clips": 16,
+    "strict_occluded": 0
+   },
+   "studio": {
+    "scene_clips": 142,
+    "strict_occluded": 3
+   }
+  },
+  "visible_occlusions_confirmed": 0
+ },
+ "sofa_contact_scan": {
+  "method": "scanFurniture/scanCompanionFurniture in lokalen Raumkoordinaten; 5 Phasen (5/25/50/75/95%); Toleranz 25 mm für weiche Polsterkompression.",
+  "primary_variants": 16,
+  "avatar_outfits": [
+   "mateo_busch/alltag",
+   "jannik_schumann/alltag",
+   "mark_phillips/alltag",
+   "colten_derozen/alltag",
+   "anton_drieger/alltag",
+   "ian_francis/alltag",
+   "johnny_schwarz/alltag",
+   "matthias_schweighoefer/alltag",
+   "mateo_busch/sport",
+   "jannik_schumann/sport",
+   "mark_phillips/sport",
+   "colten_derozen/sport",
+   "anton_drieger/sport",
+   "ian_francis/sport",
+   "johnny_schwarz/sport",
+   "matthias_schweighoefer/sport"
+  ],
+  "clips_per_variant": 117,
+  "checks": 1872,
+  "violations_over_25mm": 0,
+  "companion_clips": 117,
+  "companion_violations_over_25mm": 0,
+  "details": {
+   "mateo_busch/alltag": {
+    "loaded": "mateo_busch/alltag",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "jannik_schumann/alltag": {
+    "loaded": "jannik_schumann/alltag",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "mark_phillips/alltag": {
+    "loaded": "mark_phillips/alltag",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "colten_derozen/alltag": {
+    "loaded": "colten_derozen/alltag",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "anton_drieger/alltag": {
+    "loaded": "anton_drieger/alltag",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "ian_francis/alltag": {
+    "loaded": "ian_francis/alltag",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "johnny_schwarz/alltag": {
+    "loaded": "johnny_schwarz/alltag",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "matthias_schweighoefer/alltag": {
+    "loaded": "matthias_schweighoefer/alltag",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "mateo_busch/sport": {
+    "loaded": "mateo_busch/sport",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "jannik_schumann/sport": {
+    "loaded": "jannik_schumann/sport",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "mark_phillips/sport": {
+    "loaded": "mark_phillips/sport",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "colten_derozen/sport": {
+    "loaded": "colten_derozen/sport",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "anton_drieger/sport": {
+    "loaded": "anton_drieger/sport",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "ian_francis/sport": {
+    "loaded": "ian_francis/sport",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "johnny_schwarz/sport": {
+    "loaded": "johnny_schwarz/sport",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   },
+   "matthias_schweighoefer/sport": {
+    "loaded": "matthias_schweighoefer/sport",
+    "clips": 117,
+    "bad_over_25mm": 0,
+    "worst": [],
+    "errors": []
+   }
+  }
+ },
+ "overlay_audit": {
+  "method": "Nach jedem Laden/Wechsel Avatar-, Axilla- und Body-Meshes im Szenengraphen gezählt; maximal ein Axilla-Layer und eine Körperwurzel pro Avatar zulässig.",
+  "avatars": {
+   "mateo_busch": {
+    "axilla_meshes": 1,
+    "body_meshes": 1,
+    "roots": 1,
+    "errors": []
+   },
+   "jannik_schumann": {
+    "axilla_meshes": 1,
+    "body_meshes": 1,
+    "roots": 1,
+    "errors": []
+   },
+   "mark_phillips": {
+    "axilla_meshes": 1,
+    "body_meshes": 1,
+    "roots": 1,
+    "errors": []
+   },
+   "colten_derozen": {
+    "axilla_meshes": 1,
+    "body_meshes": 1,
+    "roots": 1,
+    "errors": []
+   },
+   "anton_drieger": {
+    "axilla_meshes": 1,
+    "body_meshes": 1,
+    "roots": 1,
+    "errors": []
+   },
+   "ian_francis": {
+    "axilla_meshes": 1,
+    "body_meshes": 1,
+    "roots": 1,
+    "errors": []
+   },
+   "johnny_schwarz": {
+    "axilla_meshes": 1,
+    "body_meshes": 1,
+    "roots": 1,
+    "errors": []
+   },
+   "matthias_schweighoefer": {
+    "axilla_meshes": 0,
+    "body_meshes": 1,
+    "roots": 1,
+    "errors": []
+   }
+  },
+  "jannik_ui_switch": {
+   "steps": [
+    {
+     "step": "jannik_start",
+     "axilla": [
+      "JannikSchumann_AxillaHair_alltag_2"
+     ],
+     "body": 1,
+     "roots": 1,
+     "loaded": "jannik_schumann/alltag"
+    },
+    {
+     "step": "jannik_outfit_sport",
+     "axilla": [
+      "JannikSchumann_AxillaHair_sport_2"
+     ],
+     "body": 1,
+     "roots": 1,
+     "loaded": "jannik_schumann/sport"
+    },
+    {
+     "step": "jannik_outfit_alltag",
+     "axilla": [
+      "JannikSchumann_AxillaHair_alltag_2"
+     ],
+     "body": 1,
+     "roots": 1,
+     "loaded": "jannik_schumann/alltag"
+    },
+    {
+     "step": "switch_mark",
+     "axilla": [
+      "MarkPhillips_AxillaHair_alltag001_2"
+     ],
+     "body": 1,
+     "roots": 1,
+     "loaded": "mark_phillips/alltag"
+    },
+    {
+     "step": "switch_jannik",
+     "axilla": [
+      "JannikSchumann_AxillaHair_alltag_2"
+     ],
+     "body": 1,
+     "roots": 1,
+     "loaded": "jannik_schumann/alltag"
+    },
+    {
+     "step": "jannik_reload",
+     "axilla": [
+      "JannikSchumann_AxillaHair_alltag_2"
+     ],
+     "body": 1,
+     "roots": 1,
+     "loaded": "jannik_schumann/alltag"
+    }
+   ],
+   "errors": []
+  },
+  "result": "8/8 Avatare sauber; Jannik Erststart, Sport, Alltag, Avatarwechsel, Rückwechsel und Reload ohne Zusatzlayer."
+ },
+ "pair_audit": {
+  "method": "65 Paare im Apartment-Modus (Sofa/Wohnzimmer, Bett, Küche, Arbeitszimmer, Sauna); beide Rollen abgespielt, Kamera-Fit und Kontaktmetriken erfasst.",
+  "pairs": 65,
+  "errors": 0,
+  "max_camera_ndc": 0.747,
+  "contacts_far_gt_0_70m": 0,
+  "pairs_checked": 65
+ },
+ "sauna_visual_after": {
+  "materials": "Prozedurale eigene PBR-Texturen (Albedo + Bump + Roughness, 192/384 px, anisotrop) für vertikale Wand-/Deckenschalung und horizontale Bankbohlen; Fugen/unterschiedliche Brettbreiten; dunkler Steinofen mit Instanced-Steinen, reduziertem Glutkern, Glasfront, Warmlicht.",
+  "glass_transom": "Querbalken aus Gesichtshöhe entfernt (jetzt am Türsturz), damit sitzende Avatare nicht verdeckt werden.",
+  "camera": "Dynamischer Fit + Verdeckungsprüfung; Sauna-Fixpunkt 59,4 FPS Desktop / 59,7 FPS WebKit-Mobil."
+ },
+ "mateo_view": {
+  "verified": [
+   "Portrait 900x1600 und 1280x850",
+   "Vollkörper mit Kopf-/Fußrand",
+   "Bedienelemente reduziert, Exit sichtbar",
+   "URL-Parameter ?mateoView=1 / ?view=mateo-view / ?mateoViewBg=black|soft",
+   "Küche als Nicht-Standardraum mit Verdeckungsfit geprüft",
+   "0 Page-/Konsolenfehler"
+  ],
+  "limitations": [
+   "Keine physische Präsentationshardware; CSS/Canvas im Headless-Browser geprüft."
+  ]
+ },
+ "limits": [
+  "Keine physische iPhone-/Windows-/GPU-Abnahme; Headless-Software-Rendering.",
+  "Privatbibliothek (122 Clips) wurde nicht erneut visuell bebildert; nur Zugriffs-/Bibliotheksregeln.",
+  "Sichtprüfung an Kontaktbögen (5 Phasen bei Problemclips, Zwischenphasen bei Sofa/Bett); kein vollständiges 60-fps-Video aller 669 Clips.",
+  "26 nicht eindeutig zugeordnete Clips bleiben als freie Studiofläche gekennzeichnet, nicht als incompatible markiert (Bestandsschutz)."
+ ]
+}
