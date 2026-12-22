@@ -35,6 +35,15 @@
    "x": -0.22,
    "z": 0.58,
    "topY": 0.5
+  },
+  "wc": {
+   "x": 1.0,
+   "z": 0.8,
+   "yaw": -1.5707963267948966,
+   "seatY": 0.44,
+   "tankX": 1.29,
+   "width": 0.5,
+   "backX": 1.38
   }
  },
  "bath_fallback": {
@@ -208,11 +217,29 @@
   },
   "k70_clean_toilet": {
    "slot": "bathroom_front",
-   "x": 0.72,
-   "z": 0.86,
-   "yaw": 0.04,
-   "focusX": 0.72,
-   "focusZ": 0.52,
+   "x": 0.42,
+   "z": 0.88,
+   "yaw": 1.42,
+   "focusX": 1.0,
+   "focusZ": 0.8,
+   "approach": {
+    "x": 0.42,
+    "z": 0.88
+   },
+   "floorY": 0.0155
+  },
+  "wc_use": {
+   "slot": "wc",
+   "x": 1.0,
+   "z": 0.8,
+   "yaw": -1.5707963267948966,
+   "seatTop": 0.44,
+   "focusX": 0.48,
+   "focusZ": 0.8,
+   "approach": {
+    "x": 0.4,
+    "z": 0.8
+   },
    "floorY": 0.0155
   }
  },
@@ -232,7 +259,8 @@
   "ls_date_leg_waxing": "bad_leg_waxing",
   "ls_date_choosing_clothes": "bad_choosing_clothes",
   "k70_clean_bathtub": "k70_clean_bathtub",
-  "k70_clean_toilet": "k70_clean_toilet"
+  "k70_clean_toilet": "k70_clean_toilet",
+  "seated": "wc_use"
  },
  "surfaces": {
   "bed_side": {

@@ -96,8 +96,8 @@ class PropBindingV69Tests(unittest.TestCase):
         bath_ids = {a["id"] for a in self.catalog["activities"]
                     if not a.get("private") and a.get("scene") == "bathroom"}
         self.assertEqual(len(bath_ids), 17)
-        self.assertEqual(set(self.manifest["bath_anchors"]), bath_ids)
-        self.assertEqual(self.report["bath_anchors"], 17)
+        self.assertEqual(set(self.manifest["bath_anchors"]) - {"wc_use"}, bath_ids)
+        self.assertEqual(self.report["bath_anchors"], 18)
         geo = self.manifest["bath_geometry"]
         tub = geo["tub"]
         self.assertGreaterEqual(tub["outerRx"] * 2, 1.70)  # realistic adult bathtub length
@@ -105,7 +105,7 @@ class PropBindingV69Tests(unittest.TestCase):
         self.assertGreater(tub["innerRx"], 0.78)
         self.assertGreater(tub["rimY"] - tub["waterY"], 0.10)
         slots = {a["slot"] for a in self.manifest["bath_anchors"].values()}
-        self.assertEqual(slots, {"tub", "shower", "sink", "stool", "clothes", "tub_clean", "bathroom_front"})
+        self.assertEqual(slots, {"tub", "shower", "sink", "stool", "clothes", "tub_clean", "bathroom_front", "wc"})
         for aid in ("bad_bath", "bad_bathtub_relax", "bad_bathtub_phone"):
             a = self.manifest["bath_anchors"][aid]
             self.assertEqual(a["slot"], "tub")
@@ -137,7 +137,7 @@ class PropBindingV69Tests(unittest.TestCase):
         self.assertIn("sh.low ? 192 : 256", src)
         self.assertIn("this._propLow ? 0.26 : 0.13", src)
         html = (WEB / "index.html").read_text(encoding="utf-8")
-        self.assertIn("/static/avatar3d_props.js?v=4", html)
+        self.assertIn("/static/avatar3d_props.js?v=5", html)
         self.assertEqual(html, (WEB / "static/index.html").read_text(encoding="utf-8"))
         # Companion integration for concurrent multi-avatar props.
         comp = (WEB / "static/avatar3d_companion.js").read_text(encoding="utf-8")
@@ -297,22 +297,22 @@ class LivingV69Tests(unittest.TestCase):
 
 class BuildV69Tests(unittest.TestCase):
     def test_build_versions_assets_and_copy_sync(self):
-        self.assertEqual(config.WEB_BUILD, "mateo-v73")
+        self.assertEqual(config.WEB_BUILD, "mateo-v74")
         html = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (WEB / "static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v73"', html)
+        self.assertIn('content="mateo-v74"', html)
         app = (WEB / "app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (WEB / "static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v73';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v74';", app)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v73';", sw)
-        for tok in ("/static/app.js?v=75", "/static/jannik.js?v=16", "/static/avatar3d.js?v=41",
-                    "/static/avatar3d_props.js?v=4", "/static/avatar3d_companion.js?v=17",
-                    "/static/styles.css?v=52", "/static/avatar3d/prop_bindings.json"):
+        self.assertIn("var VERSION = 'mateo-v74';", sw)
+        for tok in ("/static/app.js?v=76", "/static/jannik.js?v=16", "/static/avatar3d.js?v=42",
+                    "/static/avatar3d_props.js?v=5", "/static/avatar3d_companion.js?v=17",
+                    "/static/styles.css?v=53", "/static/avatar3d/prop_bindings.json"):
             self.assertIn(tok, sw, tok)
-        for tok in ("/static/app.js?v=75", "/static/jannik.js?v=16", "/static/avatar3d.js?v=41",
-                    "/static/avatar3d_props.js?v=4", "/static/avatar3d_companion.js?v=17",
-                    "/static/styles.css?v=52"):
+        for tok in ("/static/app.js?v=76", "/static/jannik.js?v=16", "/static/avatar3d.js?v=42",
+                    "/static/avatar3d_props.js?v=5", "/static/avatar3d_companion.js?v=17",
+                    "/static/styles.css?v=53"):
             self.assertIn(tok, html, tok)
         self.assertEqual((WEB / "styles.css").read_bytes(), (WEB / "static/styles.css").read_bytes())
 

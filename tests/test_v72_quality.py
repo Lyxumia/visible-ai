@@ -26,15 +26,18 @@ class CameraQualityContractsTests(unittest.TestCase):
         for tok in ("function measureActorsFov", "function roomViewSpec", "function presentationDesired",
                     "function overviewDesired", "function defaultAnchor", "function localPoint",
                     "worldToLocalPoint", "root.rotation.y = 0", "setApartmentActorRoom",
-                    "_aptViewCache", "measureActorsFov(camW2", "sauna:bench_lower",
+                    "_aptViewCache", "measureActorsFov(camW, targetW", "sauna:bench_lower",
                     "kitchen:aisle", "bathroom:tub", "presentationMode", "safe UI margins"):
             self.assertIn(tok, self.apt, tok)
         # Shared pair fits both actors and keeps explicit pair views.
-        self.assertIn("measureActorsFov(scW, stW, [this, this.companion]", self.apt)
+        self.assertIn("aptChooseSettledCamera(this, room, 'pair', [this, this.companion]", self.apt)
         self.assertIn("if (shared) {", self.apt)
-        # Follow camera clamps into rooms and may recede through the real doorway.
-        self.assertIn("if (okDoor) cz = allowZ; else cz = wallZ - margin;", self.apt)
-        self.assertIn("openL = [Math.min(lA, lB), Math.max(lA, lB)]", self.apt)
+        # v74: follow camera clamps into the room or recedes through the real door opening,
+        # verified against walls/furniture by the settled camera selector.
+        self.assertIn("if (lz > bd.z1 - 0.14)", self.apt)
+        self.assertIn("lz = okDoor ? allow : (bd.z1 - 0.14);", self.apt)
+        self.assertIn("aptChooseSettledCamera(this, room, actorKey, [actor]", self.apt)
+        self.assertIn("function aptCountBlocked", self.apt)
 
     def test_no_public_clip_leaves_full_body_frame_and_no_visible_occlusion(self):
         v = self.audit["camera_viewport_audit"]
@@ -53,7 +56,7 @@ class CameraQualityContractsTests(unittest.TestCase):
         self.assertEqual(lay["rooms"]["bedroom"]["default_target_local"], {"x": 0.0, "z": 1.25})
         self.assertEqual(lay["rooms"]["kitchen"]["default_target_local"], {"x": -0.9, "z": 0.95})
         self.assertEqual(lay["rooms"]["study"]["default_target_local"], {"x": 0.85, "z": 0.95})
-        self.assertEqual(lay["rooms"]["bathroom"]["default_target_local"], {"x": 0.75, "z": 0.85})
+        self.assertEqual(lay["rooms"]["bathroom"]["default_target_local"], {"x": 0.20, "z": 1.05})
         for room in ("living", "bedroom", "kitchen", "study", "sauna", "fitness", "bathroom"):
             self.assertIn("default_target_local", lay["rooms"][room])
         # safe anchors set both on room switch and on walk arrival

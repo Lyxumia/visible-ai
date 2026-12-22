@@ -552,7 +552,7 @@ def _similar(a: str, b: str) -> bool:
 
 
 def _too_similar(text: str, recent: list[str]) -> bool:
-    return any(_similar(text, r) for r in recent[-8:])
+    return any(_similar(text, r) for r in recent[-10:])
 
 
 def _relation_phrase(rel: dict) -> str:
@@ -685,8 +685,27 @@ _FALLBACK_LINES = {
 }
 
 
+_CONTEXT_FALLBACK = {
+    "kitchen": ["Riecht das hier nicht schon richtig gut?", "Magst du auch noch etwas davon probieren?",
+                "Kochen macht zu zweit gleich mehr Spaß, finde ich.", "Lass uns danach kurz zusammen aufräumen."],
+    "sauna": ["Tut das gut nach einem langen Tag, oder?", "Nur kurz noch die Wärme genießen, dann kühlen wir uns ab.",
+              "Danach sollten wir uns wirklich eine ruhige Minute gönnen."],
+    "fitness": ["Das hat sich gelohnt – spürst du das auch?", "Schön, dass du mitgemacht hast, weiter so.",
+                "Danach tut eine kalte Dusche bestimmt gut."],
+    "bathroom": ["Beeil dich nicht, ich warte gern kurz.", "Danach frühstücken wir in Ruhe, ja?"],
+    "bedroom": ["Der Tag war lang, aber irgendwie auch schön.", "Noch ein bisschen reden, bevor wir schlafen?"],
+    "study": ["Die Arbeit zieht sich heute ganz schön.", "Nach dieser Aufgabe brauche ich wirklich eine Pause."],
+    "living": ["Es ist schön, einfach mal zusammen hier zu sitzen.", "Was hältst du davon, später etwas zusammen zu machen?",
+               "Ich genieße gerade diese ruhige Stimmung mit dir."],
+    "sofa": ["Komm, rück ein Stück – so ist es gemütlicher.", "Worüber hast du heute noch nachgedacht?"],
+    "default": ["Erzähl mal, was dich gerade beschäftigt.", "Ich höre dir gern zu, wirklich.",
+                "Manchmal sind diese kleinen Momente genau das Richtige."],
+}
+
+
 def _fallback_line(speaker_avatar: str, listener_avatar: str, mood_s: dict, goal: str, recent: list[str],
-                   rng: random.Random, cfg: dict) -> str:
+                   rng: random.Random, cfg: dict, context: dict | None = None) -> str:
+    context = context or {}
     # v72: personality-specific fallback lines (humour, interests, social habits).
     try:
         pline = personas.fallback_line(cfg, speaker_avatar, goal, recent, rng)
@@ -695,17 +714,32 @@ def _fallback_line(speaker_avatar: str, listener_avatar: str, mood_s: dict, goal
     except Exception:
         pass
     if goal == "invite_user":
-        pool = ["Was meinst du dazu?", "Kommst du auch dazu?", "Möchtest du mitmachen?"]
+        pool = ["Was meinst du dazu?", "Kommst du auch dazu?", "Möchtest du mitmachen?",
+                "Wie siehst du das?", "Hast du Lust, mitzukommen?"]
         for line in pool:
             if not _too_similar(line, recent):
                 return line
+    scene = str(context.get("scene") or "").lower()
     mood = str(mood_s.get("mood") or "happy")
-    pool = list(_FALLBACK_LINES.get(mood, _FALLBACK_LINES["happy"]))
-    rng.shuffle(pool)
-    for line in pool:
-        if not _too_similar(line, recent):
-            return line
     lname = _persona_name(cfg, listener_avatar)
+    pools = [list(_CONTEXT_FALLBACK.get(scene, [])), list(_FALLBACK_LINES.get(mood, _FALLBACK_LINES["happy"])),
+             list(_CONTEXT_FALLBACK["default"])]
+    rng.shuffle(pools)
+    for pool in pools:
+        rng.shuffle(pool)
+        for line in pool:
+            cand = line.replace("{name}", lname).replace("{activity}", str(context.get("activity_name") or ""))
+            if cand and not _too_similar(cand, recent):
+                return cand
+    # Guaranteed fresh variation even after a very long session (no identical repeat).
+    templates = ["Weißt du, {name}, ich sehe das gerade ein kleines bisschen anders.",
+                 "{name}, lass uns kurz durchatmen und dann weiterreden.",
+                 "Ich glaube, wir sollten das einfach gemeinsam angehen, {name}.",
+                 "Sag mal, {name}, was würde dir jetzt am meisten guttun?"]
+    for _ in range(6):
+        cand = rng.choice(templates).replace("{name}", lname)
+        if not _too_similar(cand, recent):
+            return cand
     return f"Ich bin gerade einfach gern mit dir zusammen, {lname}."
 
 
@@ -766,6 +800,12 @@ def build_conversation_prompt(cfg: dict, *, speaker_avatar: str, listener_avatar
         ctx_parts.append("Gemeinsame Erinnerungen: " + " | ".join(memories))
     if lines_txt:
         ctx_parts.append("Letzte Zeilen:\n" + "\n".join(lines_txt))
+    topics = [str(t) for t in (rel.get("topics") or [])[-6:] if t]
+    if topics:
+        ctx_parts.append("Zuletzt besprochene Themen (nicht wörtlich wiederholen): " + ", ".join(topics))
+    act_name = str(context.get("activity_name") or "").strip()
+    if act_name:
+        ctx_parts.append(f"Beziehe dich, wenn es natürlich passt, auf die aktuelle Aktivität „{act_name}“ oder die gemeinsame Umgebung; wechsle Thema und Blickwinkel gegenüber den letzten Zeilen.")
     if user_line:
         ctx_parts.append(f"Der Nutzer hat sich gerade eingebracht: „{user_line[:160]}“ – reagiere kurz darauf, wenn es passt.")
     if context.get("user_mode") == "observe":
@@ -804,7 +844,7 @@ async def generate_turn(cfg: dict, *, speaker_avatar: str, listener_avatar: str,
         except (LLMError, Exception) as exc:
             log.debug("duo llm failed (%s): %s", speaker_avatar, exc)
             break
-    return _fallback_line(speaker_avatar, listener_avatar, mood_s, goal, recent_texts, rng, cfg), "fallback"
+    return _fallback_line(speaker_avatar, listener_avatar, mood_s, goal, recent_texts, rng, cfg, context=context), "fallback"
 
 
 def choose_gestures(text: str, mood_s: dict, mood_l: dict, rel: dict, rng: random.Random) -> dict:
@@ -1166,7 +1206,7 @@ async def run_conversation(session, cfg: dict, now: float | None = None) -> None
         start_role = "primary" if rng.random() < (0.5 + (float(mood_p.get("social", 0.6)) - float(mood_c.get("social", 0.6))) * 0.35) else "companion"
     lines: list[dict] = []
     recent_for_prompt: list[dict] = []
-    for ln in (rel.get("recent_lines") or [])[-4:]:
+    for ln in (rel.get("recent_lines") or [])[-10:]:
         nm = "Nutzer" if ln.get("speaker") == "user" else _persona_name(cfg, ln.get("speaker") or "")
         recent_for_prompt.append({"speaker": ln.get("speaker"), "name": nm, "text": ln.get("text")})
     user_line = ""

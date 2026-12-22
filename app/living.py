@@ -138,6 +138,14 @@ WELLNESS_REST_POOL = [
 WELLNESS_COOL_POOL = ["w70_cool_down"]
 WELLNESS_POOL = WELLNESS_SAUNA_POOL + WELLNESS_COOL_POOL + WELLNESS_REST_POOL
 PHASE_POOLS["wellness"] = list(WELLNESS_POOL)
+# v74: non-explicit everyday WC routine reusing an existing seated clip/anchor.
+# Not added to activities.json (catalog counts stay stable); resolved by the web
+# client through a built-in fallback when Living sends id "wc_use".
+WC_ACTIVITY = {
+    "id": "wc_use", "clip": "seated", "name": "Toilette benutzen", "category": "bad",
+    "duration": 8.0, "scene": "bathroom", "effect": "care", "required_outfit": "basis",
+    "private": False,
+}
 
 # Shared activity pools are derived from the curated pair catalogue below
 # (only genuine complementary pair clips; no synthetic solo combinations).
@@ -265,6 +273,132 @@ MOOD_BY_PHASE = {
 }
 
 
+_HISTORY_VERSION = 1
+_HISTORY_LIMIT = 120
+
+
+def _history_path() -> Path:
+    return config.DATA_DIR / "living_history.json"
+
+
+def load_living_history() -> dict:
+    """Persistent per-avatar activity/scene history (survives restarts and days)."""
+    try:
+        raw = json.loads(_history_path().read_text(encoding="utf-8"))
+        if isinstance(raw, dict) and isinstance(raw.get("avatars"), dict):
+            return raw
+    except Exception:
+        pass
+    return {"version": _HISTORY_VERSION, "avatars": {}}
+
+
+def save_living_history(doc: dict) -> None:
+    try:
+        path = _history_path(); path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        tmp.replace(path)
+    except Exception:
+        pass
+
+
+def activity_family(activity_id: str, clip: str = "", scene: str = "", category: str = "") -> str:
+    """Coarse behavioural family used for dynamic repetition cooldowns and sequences."""
+    key = f"{activity_id or ''} {clip or ''}".lower()
+    scene = str(scene or "").lower()
+    if any(t in key for t in ("w70_sauna", "sauna", "aufguss")):
+        return "sauna"
+    if any(t in key for t in ("lounge", "wellness_rest", "rest_stretch")):
+        return "wellness_ruhe"
+    if any(t in key for t in ("cool_down", "shower", "dusche")):
+        return "duschen"
+    if any(t in key for t in ("bad_hair", "brushing_hair", "haarpflege")):
+        return "haarpflege"
+    if any(t in key for t in ("bad_bath", "bathtub", "baden")):
+        return "baden"
+    if any(t in key for t in ("shav", "stubble", "rasur")):
+        return "rasur"
+    if any(t in key for t in ("wc_use", "toilet", "wc_")):
+        return "wc"
+    if any(t in key for t in ("bad_care", "ls_date_mirror", "choosing_clothes", "leg_waxing")):
+        return "koerperpflege"
+    if any(t in key for t in ("k70_cook", "k70_cut", "k70_mix", "k70_tea_pour", "k70_prep", "k70_sweep", "kochen", "kueche_arbeiten")):
+        return "kochen"
+    if any(t in key for t in ("k70_tea_sip", "k70_bowl_eat", "k70_bowl_drink", "k70_apple", "k70_cereal", "k70_island_sit")):
+        return "essen"
+    if any(t in key for t in ("k70_dishes", "k70_wash_talk", "k70_counter_clean", "k70_tray", "geschirr", "abwasch")):
+        return "kuechenreinigung"
+    if any(t in key for t in ("k70_laptop", "k70_pc_help", "k70_pc_")):
+        return "computerarbeit"
+    if any(t in key for t in ("phone", "telefon", "handy")):
+        return "telefon"
+    if any(t in key for t in ("talk", "gespraech", "conversation", "confessing", "ausdrucksgespraech", "sitzdialog")):
+        return "gespraech"
+    if any(t in key for t in ("dance", "tanz", "rapbewegung")):
+        return "tanz"
+    if any(t in key for t in ("yoga", "calisthenics", "stretch", "balance", "fitness", "laufstil", "sportstunde", "deadlift", "squats", "curl", "actionsprung")):
+        return "fitness"
+    if any(t in key for t in ("waking", "aufwachen", "sleep", "unruhiger", "bett", "reclined")):
+        return "ruhe"
+    if any(t in key for t in ("seated", "relaxed", "breath", "sofaruhe", "sofaplausch", "emotion", "trost")):
+        return "entspannung"
+    cat = str(category or "").lower()
+    if cat in ("fitness", "sport"):
+        return "fitness"
+    if cat in ("tanz",):
+        return "tanz"
+    if cat in ("gespraech",):
+        return "gespraech"
+    if cat in ("kueche",):
+        return "kochen"
+    if cat in ("bad",):
+        return "koerperpflege"
+    if cat in ("telefon",):
+        return "telefon"
+    if cat in ("sitzen",):
+        return "entspannung"
+    return scene or "allgemein"
+
+
+def _history_entries_for(doc: dict, avatar: str) -> list[dict]:
+    aid = _norm_avatar(avatar)
+    raw = ((doc.get("avatars") or {}).get(aid) or {}).get("entries")
+    out = []
+    if isinstance(raw, list):
+        for e in raw[-_HISTORY_LIMIT:]:
+            if isinstance(e, dict) and e.get("id"):
+                out.append(e)
+    return out
+
+
+def _save_history_entries(doc: dict, avatar: str, entries: list[dict]) -> None:
+    aid = _norm_avatar(avatar)
+    doc.setdefault("version", _HISTORY_VERSION)
+    doc.setdefault("avatars", {})[aid] = {
+        "entries": entries[-_HISTORY_LIMIT:],
+        "updated_at": time.time(),
+    }
+
+
+def _append_history_entry(doc: dict, avatar: str, activity: dict, *, scene: str = "", room: str = "",
+                          hold_s: float = 0.0, shared: bool = False, pair_id: str = "",
+                          now: float | None = None, keep_clip: str = "") -> list[dict]:
+    entries = _history_entries_for(doc, avatar)
+    aid = str(activity.get("id") or "")
+    clip = str(keep_clip or activity.get("clip") or aid)
+    fam = activity_family(aid, clip, scene or str(activity.get("scene") or ""), str(activity.get("category") or ""))
+    entries.append({
+        "id": aid, "clip": clip, "scene": scene or str(activity.get("scene") or ""),
+        "room": room or apartment.room_for_scene(scene or str(activity.get("scene") or "living")),
+        "family": fam, "hold_s": round(float(hold_s or 0.0), 2),
+        "shared": bool(shared), "pair_id": str(pair_id or ""),
+        "name": str(activity.get("name") or aid), "ts": float(now if now is not None else time.time()),
+    })
+    entries = entries[-_HISTORY_LIMIT:]
+    _save_history_entries(doc, avatar, entries)
+    return entries
+
+
 def _norm_avatar(avatar: str | None) -> str:
     aid = str(avatar or "").strip().lower()
     if aid in ("", "mateo"):
@@ -291,9 +425,14 @@ def living_config(cfg: dict | None = None) -> dict:
         "duo_chat_frequency": str(lc.get("duo_chat_frequency") or "normal") if str(lc.get("duo_chat_frequency") or "normal") in ("rare", "normal", "frequent") else "normal",
         "social_life": bool(lc.get("social_life", True)),
         "social_activity": str(lc.get("social_activity") or "balanced") if str(lc.get("social_activity") or "balanced") in ("calm", "balanced", "lively") else "balanced",
+        "social_frequency": "",
         "social_include_user": bool(lc.get("social_include_user", True)),
         "home_assistant": {},
     }
+    # Simple social frequency setting (rare/balanced/frequent), default balanced;
+    # legacy social_activity remains the canonical effective level (apply_living_update
+    # keeps both values in sync so direct config edits in either field stay consistent).
+    out["social_frequency"] = {"calm": "rare", "lively": "frequent"}.get(out["social_activity"], "balanced")
     for key in ("playlists", "schedules"):
         raw = lc.get(key)
         if isinstance(raw, dict):
@@ -843,7 +982,7 @@ def choose_companion_room(avatar: str, block: dict, cfg: dict, primary_scene: st
 
 def choose_room_activity(avatar: str, block: dict, cfg: dict, now: datetime, room: str,
                          history: list[str] | None = None, exclude: set[str] | None = None,
-                         rng: random.Random | None = None) -> dict | None:
+                         rng: random.Random | None = None, history_entries: list[dict] | None = None) -> dict | None:
     """Choose a public activity matching an independent room/phase/habit."""
     catalog = _public_catalog()
     prof = profile_for(avatar, cfg)
@@ -861,7 +1000,8 @@ def choose_room_activity(avatar: str, block: dict, cfg: dict, now: datetime, roo
         return None
     scored = []
     for item in pool:
-        score = _score_activity(item, block, prof, avatar, history, now, music=False)
+        score = _score_activity(item, block, prof, avatar, history, now, music=False,
+                                history_entries=history_entries)
         # phase/room preference: reward calm activities at night and movement in daytime
         hour = now.hour
         if hour >= 22 or hour < 6:
@@ -883,7 +1023,8 @@ def choose_room_activity(avatar: str, block: dict, cfg: dict, now: datetime, roo
 def choose_scene_activity(avatar: str, block: dict, cfg: dict, now: datetime, scene: str,
                           history: list[str] | None = None, exclude: set[str] | None = None,
                           rng: random.Random | None = None,
-                          pool_override: list[str] | None = None) -> dict | None:
+                          pool_override: list[str] | None = None,
+                          history_entries: list[dict] | None = None) -> dict | None:
     """Pick an independent public activity for a companion inside the primary scene."""
     catalog = _public_catalog()
     prof = profile_for(avatar, cfg)
@@ -915,7 +1056,8 @@ def choose_scene_activity(avatar: str, block: dict, cfg: dict, now: datetime, sc
         return None
     scored = []
     for item in pool:
-        score = _score_activity(item, block, prof, avatar, history or [], now, music=False)
+        score = _score_activity(item, block, prof, avatar, history or [], now, music=False,
+                                history_entries=history_entries)
         scored.append((item, score * rng.uniform(0.72, 1.28)))
     total = sum(x for _, x in scored)
     pick = rng.uniform(0, total)
@@ -930,7 +1072,7 @@ def choose_scene_activity(avatar: str, block: dict, cfg: dict, now: datetime, sc
 
 
 def _score_activity(activity: dict, block: dict, prof: dict, avatar: str, history: list[str],
-                    now: datetime, music: bool = False) -> float:
+                    now: datetime, music: bool = False, history_entries: list[dict] | None = None) -> float:
     aid = activity["id"]
     score = 1.0
     bias = prof.get("category_bias") or {}
@@ -987,6 +1129,60 @@ def _score_activity(activity: dict, block: dict, prof: dict, avatar: str, histor
             score *= 0.25
     if history and history[-1] == aid:
         score *= 0.01
+    # v74: persistent, dynamic cooldowns on clips, scenes and activity families.
+    if history_entries:
+        entries = [e for e in history_entries if isinstance(e, dict)]
+        fam = activity_family(aid, str(activity.get("clip") or aid), str(block.get("scene") or ""),
+                              str(activity.get("category") or ""))
+        scene_cur = str(activity.get("scene") or "")
+        clip_cur = str(activity.get("clip") or aid)
+        recent = entries[-10:]
+        n = len(recent)
+        for back in range(1, min(n, 6) + 1):
+            e = recent[-back]
+            e_id = str(e.get("id") or ""); e_clip = str(e.get("clip") or e_id); e_fam = str(e.get("family") or "")
+            if back == 1 and (e_id == aid or e_clip == clip_cur):
+                score *= 0.008  # immediate identical clip is never offered again
+            elif e_clip == clip_cur or e_id == aid:
+                score *= 0.16 if back <= 3 else 0.42
+            if e_fam and e_fam == fam:
+                # Different clips of the same activity family are not "new" activities.
+                score *= (0.07 if back == 1 else (0.22 if back == 2 else 0.46))
+            if e.get("shared") and back <= 2 and block.get("phase") != "wellness":
+                score *= 0.90  # leave room for a solo moment after a shared one
+        # Gentle scene variety without forcing unrelated room changes.
+        if n >= 2 and str(recent[-1].get("scene") or "") == scene_cur and str(recent[-2].get("scene") or "") == scene_cur:
+            score *= 0.82
+        # Long calm activities get a little more preference in quiet phases.
+        if str(block.get("phase") or "") in ("relaxation", "quiet", "wind_down") and fam in ("entspannung", "ruhe", "lesen"):
+            score *= 1.18
+        # Logical daily chains: wake -> WC/care -> breakfast; cook -> eat -> clear;
+        # work -> phone/break -> relaxation; training -> care -> relax;
+        # sauna -> cool -> rest; entertainment/shared -> individual quiet.
+        last = entries[-1] if entries else {}
+        lf = str(last.get("family") or "")
+        chain = {
+            ("kochen", "essen"): 1.9, ("essen", "kuechenreinigung"): 2.1,
+            ("kuechenreinigung", "entspannung"): 1.3, ("essen", "entspannung"): 1.25,
+            ("fitness", "duschen"): 1.8, ("fitness", "koerperpflege"): 1.9,
+            ("fitness", "entspannung"): 1.7, ("sauna", "duschen"): 2.3,
+            ("duschen", "entspannung"): 1.8, ("duschen", "koerperpflege"): 1.5,
+            ("wc", "koerperpflege"): 2.2, ("koerperpflege", "essen"): 1.6,
+            ("computerarbeit", "telefon"): 1.7, ("computerarbeit", "entspannung"): 1.35,
+            ("telefon", "entspannung"): 1.3, ("tanz", "entspannung"): 1.4,
+            ("gespraech", "entspannung"): 1.35, ("entspannung", "essen"): 1.15,
+        }
+        for (a_fam, b_fam), boost in chain.items():
+            if lf == a_fam and fam == b_fam:
+                score *= boost
+        # After a shared/joint activity, gently prefer a solo moment unless the
+        # current phase explicitly calls for togetherness.
+        if last.get("shared") and not activity.get("pair_id") and back == 1:
+            score *= 1.28
+        # Recognise repeated family variants as one contiguous block: after two
+        # entries of the same family, strongly push a different family.
+        if len(entries) >= 2 and str(entries[-1].get("family") or "") == fam and str(entries[-2].get("family") or "") == fam and lf == fam:
+            score *= 0.32
     return max(0.001, score)
 
 
@@ -994,7 +1190,8 @@ def choose_activity(avatar: str, block: dict, cfg: dict | None = None, now: date
                     history: list[str] | None = None, music: bool = False,
                     ha: dict | None = None, companion: str | None = None,
                     rng: random.Random | None = None, force_shared: bool | None = None,
-                    pool_override: list[str] | None = None, preferred_scene: str = "") -> tuple[dict, bool]:
+                    pool_override: list[str] | None = None, preferred_scene: str = "",
+                    history_entries: list[dict] | None = None) -> tuple[dict, bool]:
     cfg = cfg or config.load_config()
     now = now or datetime.now()
     history = list(history or [])
@@ -1062,7 +1259,8 @@ def choose_activity(avatar: str, block: dict, cfg: dict | None = None, now: date
         raise RuntimeError("Keine öffentlichen Aktivitäten im Katalog")
     scored = []
     for item in pool:
-        score = _score_activity(item, block, prof, aid, history, now, music=music)
+        score = _score_activity(item, block, prof, aid, history, now, music=music,
+                                history_entries=history_entries)
         if shared:
             score *= 1.15 if item.get("category") in ("gespraech", "tanz", "fitness", "sitzen") else 0.9
         scored.append((item, score * rng.uniform(0.72, 1.28)))
@@ -1210,6 +1408,17 @@ class LivingController:
         self.recent_modes: list[str] = []
         self.last_scene: str = ""
         self.last_scene_switch_at: float = 0.0
+        self._hist_doc: dict = load_living_history()
+        try:
+            hdoc0 = self._hist_doc
+            h_av = [str(e.get("id")) for e in _history_entries_for(hdoc0, self.avatar) if e.get("id")]
+            if h_av:
+                self.history = h_av[-30:]
+            h_comp = _history_entries_for(hdoc0, lc.get("companion") or "")
+            if h_comp:
+                self.companion_history = [str(e.get("id")) for e in h_comp[-30:] if e.get("id")]
+        except Exception:
+            pass
         try:
             st0 = apartment.load_state()
             if st0:
@@ -1257,7 +1466,8 @@ class LivingController:
         new_avatar = _norm_avatar(cfg.get("active_avatar"))
         if new_avatar != self.avatar:
             self.avatar = new_avatar
-            self.history = []
+            self._hist_doc = load_living_history()
+            self.history = [str(e.get("id")) for e in _history_entries_for(self._hist_doc, new_avatar) if e.get("id")][-30:]
             self.current = None
             self.companion_current = None
             self._plan_cache = None
@@ -1265,7 +1475,7 @@ class LivingController:
         if comp != self._companion_avatar:
             self._companion_avatar = comp
             self.companion_current = None
-            self.companion_history = []
+            self.companion_history = [str(e.get("id")) for e in _history_entries_for(self._hist_doc, comp) if e.get("id")][-30:]
         return self.avatar
 
     def snapshot(self, now: float | None = None) -> dict:
@@ -1434,7 +1644,21 @@ class LivingController:
         comp_plan = day_plan(comp, cfg, dt) if comp else []
         comp_block = current_block(comp_plan, dt) if comp_plan else block
         comp_prof = profile_for(comp, cfg) if comp else prof
-        catalog = _public_catalog()
+        catalog = dict(_public_catalog())
+        catalog[WC_ACTIVITY["id"]] = dict(WC_ACTIVITY)
+        self._hist_doc = load_living_history()
+        entries_primary = _history_entries_for(self._hist_doc, self.avatar)
+        entries_comp_hist = _history_entries_for(self._hist_doc, comp) if comp else []
+        # Merge in-memory history (e.g. first tick before a restart) if the file is empty.
+        if not entries_primary and self.history:
+            for hid in self.history[-12:]:
+                ent = catalog.get(hid) or {}
+                entries_primary.append({"id": hid, "clip": ent.get("clip") or hid,
+                                        "family": activity_family(hid, str(ent.get("clip") or hid), str(ent.get("scene") or ""), str(ent.get("category") or "")),
+                                        "scene": ent.get("scene") or "", "shared": False})
+        prev_entry = entries_primary[-1] if entries_primary else {}
+        prev_family = str(prev_entry.get("family") or "")
+        prev_shared = bool(prev_entry.get("shared"))
 
         def outfit_for(act: dict, blk: dict, av: str, is_comp: bool) -> str:
             if self.music:
@@ -1571,11 +1795,13 @@ class LivingController:
             cact = None
             if scene == "bathroom" or phase == "wellness":
                 cact = choose_scene_activity(comp, comp_block, cfg, dt, scene,
-                                             history=self.companion_history, exclude=excl, rng=rng)
+                                             history=self.companion_history, exclude=excl, rng=rng,
+                                             history_entries=entries_comp_hist)
             else:
                 croom = choose_companion_room(comp, comp_block, cfg, scene, rng)
                 cact = choose_room_activity(comp, comp_block, cfg, dt, croom,
-                                            history=self.companion_history, exclude=excl, rng=rng)
+                                            history=self.companion_history, exclude=excl, rng=rng,
+                                            history_entries=entries_comp_hist)
                 comp_scene = (cact.get("scene") if cact else "") or apartment.scene_for_room(croom)
             if cact is None:
                 return None
@@ -1588,6 +1814,12 @@ class LivingController:
                                           (cur or {}).get("effect", ""), (cur or {}).get("outfit", "alltag"),
                                           max(0.1, float((cur or {}).get("ends_at", now)) - now),
                                           shared=False, companion_payload=payload, primary_unchanged=True)
+            try:
+                _append_history_entry(self._hist_doc, comp, cact, scene=payload.get("scene") or "",
+                                      hold_s=float(payload.get("hold_s") or 0), now=now)
+                save_living_history(self._hist_doc)
+            except Exception:
+                pass
             return self._attach_world(action, cfg, now, primary_unchanged=True)
 
         # Primary due: choose primary activity and coordinated companion plan.
@@ -1619,13 +1851,26 @@ class LivingController:
                 chosen, _legacy_shared = choose_activity(
                     self.avatar, block, cfg, dt, history=self.history, music=False,
                     ha=self.ha_context, companion=(comp or None), rng=rng,
-                    force_shared=False, pool_override=wpool, preferred_scene="sauna")
+                    force_shared=False, pool_override=wpool, preferred_scene="sauna",
+                    history_entries=entries_primary)
         else:
             chosen, _legacy_shared = choose_activity(
                 self.avatar, block, cfg, dt, history=self.history, music=self.music,
                 ha=self.ha_context, companion=(comp or None), rng=rng,
                 force_shared=False if plan_meta else None, pool_override=pool_override,
-                preferred_scene=pref_scene_now)
+                preferred_scene=pref_scene_now, history_entries=entries_primary)
+        # v74: morning routine chain wake -> WC -> care, and enter the bathroom
+        # promptly rather than forcing an unsuitable room for the whole block.
+        if (block.get("phase") == "hygiene" and not self.music and True
+                and prev_family not in ("wc", "koerperpflege")):
+            chosen = dict(WC_ACTIVITY)
+        elif (block.get("phase") == "hygiene" and prev_family == "koerperpflege"
+              and (cur or {}).get("id") == "wc_use"):
+            chosen, _legacy_shared = choose_activity(
+                self.avatar, block, cfg, dt, history=self.history, music=self.music,
+                ha=self.ha_context, companion=(comp or None), rng=rng,
+                force_shared=False if plan_meta else None, pool_override=pool_override,
+                preferred_scene=pref_scene_now, history_entries=entries_primary)
         # Keep both actors visible in Living Mode: avoid shower clips that hide the companion.
         shower_ids = {"bad_shower"}
         # Only actual shower effects hide the companion (avatar3d.client showerOn).
@@ -1722,12 +1967,17 @@ class LivingController:
             if scene == "fitness":
                 effect = effect or "workout"
             hold_s = _hold_seconds(activity, block, prof, self.music)
+            if activity.get("id") == "wc_use":
+                hold_s = min(46.0, max(30.0, 32.0 + float(prof.get("energy", 0.65) or 0.65) * 10.0))
             if plan_meta and social_mode == "rest":
                 hold_s = min(120.0, max(55.0, hold_s * 1.15))
             elif plan_meta and social_mode == "withdraw":
                 hold_s = min(100.0, max(35.0, hold_s * 1.05))
             elif lc.get("social_life", True) and phase != "sleep":
                 hold_s = min(118.0, max(hold_s, 42.0))
+            # v74: allow longer quiet tasks/pauses in calm phases (bounded).
+            if not self.music and not shared and block.get("phase") in ("relaxation", "quiet", "wind_down"):
+                hold_s = min(150.0, hold_s * 1.22)
             if phase == "wellness":
                 if wellness_step == "cooling":
                     hold_s = min(38.0, max(22.0, hold_s * 0.40))
@@ -1766,11 +2016,12 @@ class LivingController:
                             comp_pool = WELLNESS_SAUNA_POOL if wellness_step == "sauna" else WELLNESS_REST_POOL
                         cact = choose_scene_activity(comp, cblk, cfg, dt, scene,
                                                      history=self.companion_history, exclude={activity["id"]}, rng=rng,
-                                                     pool_override=comp_pool)
+                                                     pool_override=comp_pool, history_entries=entries_comp_hist)
                     else:
                         croom = choose_companion_room(comp, cblk, cfg, scene, rng)
                         cact = choose_room_activity(comp, cblk, cfg, dt, croom,
-                                                    history=self.companion_history, exclude={activity["id"]}, rng=rng)
+                                                    history=self.companion_history, exclude={activity["id"]}, rng=rng,
+                                                    history_entries=entries_comp_hist)
                         comp_scene = (cact.get("scene") if cact else "") or apartment.scene_for_room(croom)
                     if cact is None:
                         cact = catalog.get("stand") or activity
@@ -1811,6 +2062,22 @@ class LivingController:
             self.social_plan = None
         self.history.append(action["id"])
         self.history = self.history[-30:]
+        try:
+            act_entry = dict(activity) if isinstance(activity, dict) else catalog.get(action["id"], {})
+            act_entry.setdefault("id", action["id"])
+            act_entry.setdefault("clip", action.get("clip"))
+            _append_history_entry(self._hist_doc, self.avatar, act_entry, scene=scene,
+                                  hold_s=float(hold_s or 0), shared=bool(action.get("shared")),
+                                  pair_id=action.get("pair_id") or "", now=now, keep_clip=action.get("clip") or "")
+            cp = action.get("companion")
+            if cp and isinstance(cp, dict) and cp.get("id"):
+                c_cat = catalog.get(cp.get("id")) or {"id": cp.get("id"), "clip": cp.get("clip"), "name": cp.get("activity_name") or cp.get("name")}
+                _append_history_entry(self._hist_doc, comp or self.avatar, c_cat, scene=cp.get("scene") or "",
+                                      hold_s=float(cp.get("hold_s") or 0), shared=bool(cp.get("shared")),
+                                      pair_id=cp.get("pair_id") or "", now=now, keep_clip=cp.get("clip") or "")
+            save_living_history(self._hist_doc)
+        except Exception:
+            pass
         self.last_tick = now
         return self._attach_world(action, cfg, now)
 
@@ -1848,6 +2115,8 @@ def living_public_state(cfg: dict | None = None) -> dict:
         "ha_react": lc["ha_react"], "home_assistant": lc["home_assistant"],
         "duo_chat": lc.get("duo_chat", True), "duo_chat_frequency": lc.get("duo_chat_frequency", "normal"),
         "social_life": lc.get("social_life", True), "social_activity": lc.get("social_activity", "balanced"),
+        "social_frequency": lc.get("social_frequency", "balanced"),
+        "social_frequency_labels": {"rare": "Selten", "balanced": "Ausgewogen", "frequent": "Häufig"},
         "social_include_user": lc.get("social_include_user", True),
         "profiles": {aid: profile_for(aid, cfg) for aid in DEFAULT_LIVING_PROFILES if aid != "jannik_schumann"},
         "phases": PHASE_LABELS,
@@ -1907,6 +2176,13 @@ def apply_living_update(payload: dict, cfg: dict | None = None) -> dict:
         if level not in ("calm", "balanced", "lively"):
             raise ValueError("Ungültige soziale Aktivität")
         lc["social_activity"] = level
+        lc["social_frequency"] = {"calm": "rare", "balanced": "balanced", "lively": "frequent"}[level]
+    if "social_frequency" in payload:
+        fq = str(payload.get("social_frequency") or "").strip().lower()
+        if fq not in ("rare", "balanced", "frequent"):
+            raise ValueError("Ungültige soziale Häufigkeit")
+        lc["social_frequency"] = fq
+        lc["social_activity"] = {"rare": "calm", "balanced": "balanced", "frequent": "lively"}[fq]
     if "home_assistant" in payload:
         raw = payload.get("home_assistant")
         if not isinstance(raw, dict):

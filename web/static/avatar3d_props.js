@@ -15,7 +15,8 @@
            rimY: 0.58, bottomY: 0.05, waterY: 0.415, backrestX: 0.72, backrestY: 0.51, backrestZ: -0.23 },
     shower: { x: -0.88, z: 0.46, radius: 0.58, floorY: 0.07, headY: 1.88 },
     sink: { x: -1.03, z: -0.06, topY: 0.82, mirrorY: 1.48, mirrorZ: -0.752 },
-    stool: { x: -0.22, z: 0.58, topY: 0.50 }
+    stool: { x: -0.22, z: 0.58, topY: 0.50 },
+    wc: { x: 1.00, z: 0.80, yaw: -Math.PI / 2, seatY: 0.44, tankX: 1.29, width: 0.50, backX: 1.38 }
   };
   var BATH_ANCHORS = {
   "bad_bath": {
@@ -180,11 +181,29 @@
   },
   "k70_clean_toilet": {
     "slot": "bathroom_front",
-    "x": 0.72,
-    "z": 0.86,
-    "yaw": 0.04,
-    "focusX": 0.72,
-    "focusZ": 0.52,
+    "x": 0.42,
+    "z": 0.88,
+    "yaw": 1.42,
+    "focusX": 1.0,
+    "focusZ": 0.8,
+    "approach": {
+      "x": 0.42,
+      "z": 0.88
+    },
+    "floorY": 0.0155
+  },
+  "wc_use": {
+    "slot": "wc",
+    "x": 1.0,
+    "z": 0.8,
+    "yaw": -1.5707963267948966,
+    "seatTop": 0.44,
+    "focusX": 0.48,
+    "focusZ": 0.8,
+    "approach": {
+      "x": 0.4,
+      "z": 0.8
+    },
     "floorY": 0.0155
   }
 };
@@ -195,13 +214,15 @@
     ds_getready_02: 'bad_shave', ds_getready_03: 'bad_shave_talk', ds_getready_need_shave_01: 'bad_stubble_check_01',
     ds_getready_need_shave_02: 'bad_stubble_check_02', ls_date_shaving: 'bad_shaving',
     ls_date_mirror: 'ls_date_mirror', ls_date_leg_waxing: 'bad_leg_waxing', ls_date_choosing_clothes: 'bad_choosing_clothes',
-    k70_clean_bathtub: 'k70_clean_bathtub', k70_clean_toilet: 'k70_clean_toilet'
+    k70_clean_bathtub: 'k70_clean_bathtub', k70_clean_toilet: 'k70_clean_toilet',
+    seated: 'wc_use'
   };
   var COMPANION_SPOTS = {
     tub: { x: 0.02, z: 0.62, yaw: 0.14 }, tub_clean: { x: 0.28, z: 0.62, yaw: -0.08 },
     sink: { x: 0.36, z: 0.46, yaw: -0.10 },
     stool: { x: 0.64, z: 0.46, yaw: -0.16 }, clothes: { x: -0.62, z: 0.46, yaw: 0.12 },
-    shower: { x: 0.46, z: 0.56, yaw: -0.12 }, front: { x: -0.40, z: 0.56, yaw: 0.10 }
+    shower: { x: 0.46, z: 0.56, yaw: -0.12 }, front: { x: -0.40, z: 0.56, yaw: 0.10 },
+    wc: { x: 0.02, z: 0.96, yaw: 0.10 }
   };
   root.__MATEO_BATH_CONST = { geometry: BATH_GEOMETRY, anchors: BATH_ANCHORS, fallback: BATH_FALLBACK, clipIds: BATH_CLIP_IDS };
   root.Avatar3DBath = root.__MATEO_BATH_CONST;

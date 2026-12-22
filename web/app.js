@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v73';
+  var CLIENT_BUILD = 'mateo-v74';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -159,7 +159,8 @@
     scene: 'living', timeMood: 'auto', outfit: '', visualAvatar: 'mateo_busch',
     avatarOutfit: 'alltag', avatarView: 'full', outfitsByAvatar: {}, livingOutfits: {}, avatar3dMigrated: false, scene3dAuto: false,
     apartmentWorld: true, cameraMode: 'auto', ambientSound: true,
-    presentationMode: false, presentationBackground: 'black'
+    presentationMode: false, presentationBackground: 'black',
+    language: 'de', volume: 100
   };
   var DEFAULT_MOTION = { tilt: 0.35, sway: 0.30, nod: 0.25, blink_ms: 4200, gaze: 0.30, energy: 0.35, lean: 0.15, smile: 0.45 };
 
@@ -645,8 +646,24 @@
     var lat = Number(audioCtx.outputLatency || 0) || Number(audioCtx.baseLatency || 0) || 0;
     return Math.max(0, Math.min(0.25, isFinite(lat) ? lat : 0));
   }
-  // Visual mouth/rig clock is compensated by the device output latency so lips align with audible sound.
-  function rigVisualNow() { return audioNow() - audioOutputLatency(); }
+  // Visual mouth/rig clock is compensated by the device output latency so lips align
+  // with audible sound. v74: if the AudioContext is suspended/interrupted (iOS Safari
+  // background, silent switch, before the first gesture) the audio clock stands still;
+  // a monotonic carry keeps the 3D animation clock advancing so activities and walking
+  // never freeze in a standing pose. When audio resumes the carry keeps continuity.
+  var _visualClockCarry = 0;
+  var _visualClockLastPerf = 0;
+  function rigVisualNow() {
+    var perf = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
+    var running = !!(audioCtx && audioCtx.state === 'running');
+    if (!running) {
+      if (_visualClockLastPerf) _visualClockCarry += Math.max(0, Math.min(0.5, perf - _visualClockLastPerf));
+      _visualClockLastPerf = perf;
+      return audioNow() + _visualClockCarry;
+    }
+    _visualClockLastPerf = perf;
+    return audioNow() - audioOutputLatency() + _visualClockCarry;
+  }
   function avatarClientClock() {
     if (jannikPortrait && typeof jannikPortrait._clientClock === 'function') return jannikPortrait._clientClock();
     return performance.now() / 1000 - ((jannikPortrait && jannikPortrait.epoch) || 0);
@@ -659,7 +676,7 @@
     catch (e) { try { audioCtx = new AC(); } catch (e2) { audioCtx = null; return null; } }
     try {
       masterGain = audioCtx.createGain();
-      masterGain.gain.value = 1;
+      masterGain.gain.value = Math.max(0, Math.min(1, (Number(settings.volume) || 0) / 100));
       masterGain.connect(audioCtx.destination);
       on(audioCtx, 'statechange', onAudioCtxState);
     } catch (e3) { logErr('audio graph', e3); }
@@ -1018,6 +1035,7 @@
     if (msg.greeting) State.personality.greeting = String(msg.greeting);
     if (msg.mode) State.server.mode = msg.mode;
     if (msg.mode_pref) applyServerModePref(msg.mode_pref);
+    if (settings.language) sockSend({ type: 'set_language', language: settings.language === 'es' ? 'es' : 'de' });
     if (OUTPUT_MODES.indexOf(settings.outputMode) >= 0 && State.server.modePref !== settings.outputMode) {
       sockSend({ type: 'set_mode', mode: settings.outputMode });
     }
@@ -4846,7 +4864,12 @@
       var m = jannikPortrait.getApartmentMetrics();
       if (m && m.active) {
         var arr = actorKey === 'companion' ? m.companionPos : m.primaryPos;
-        if (arr && arr.length === 3 && !m.walking && !m.companionWalking) { a.x = arr[0]; a.z = arr[2]; }
+        // Use the live client position even while walking: rapid room changes
+        // must plan the new route from where the avatar actually is, never
+        // from a stale previous target.
+        if (arr && arr.length === 3 && isFinite(Number(arr[0])) && isFinite(Number(arr[2]))) {
+          a.x = Number(arr[0]); a.z = Number(arr[2]);
+        }
         if (!a.room || a.room === 'living') {
           a.room = actorKey === 'companion' ? (m.companionRoom || a.room) : (m.primaryRoom || a.room);
         }
@@ -5289,6 +5312,17 @@
     } catch (e) {}
     return A;
   }
+  function applyOutputVolume() {
+    var vol = Number(settings.volume); if (!isFinite(vol)) vol = 100;
+    vol = Math.max(0, Math.min(100, Math.round(vol)));
+    var gain = vol / 100;
+    if (masterGain) { try { masterGain.gain.value = gain; } catch (e) {} }
+    if (els.serverVideo) { try { els.serverVideo.volume = gain; } catch (e) {} }
+    if (jannikPortrait && jannikPortrait._showerAudio && jannikPortrait._showerAudio.gain) {
+      try { jannikPortrait._showerAudio.gain.gain.value = 0.038 * gain; } catch (e) {}
+    }
+    if (settings.ambientSound && State.unlocked) updateAmbientAudio();
+  }
   function updateAmbientAudio() {
     var A = State.world.audio;
     var want = !!settings.ambientSound && !!State.unlocked && !document.hidden;
@@ -5297,7 +5331,8 @@
       if (!A.ctx) return;
       try {
         if (A.ctx.state === 'suspended') A.ctx.resume();
-        var target = Number((apartmentLayout() && apartmentLayout().lighting && apartmentLayout().lighting.ambientSound && apartmentLayout().lighting.ambientSound.gain) || 0.018);
+        var volNow = Number(settings.volume); if (!isFinite(volNow)) volNow = 100;
+        var target = Number((apartmentLayout() && apartmentLayout().lighting && apartmentLayout().lighting.ambientSound && apartmentLayout().lighting.ambientSound.gain) || 0.018) * Math.max(0, Math.min(100, volNow)) / 100;
         A.gain.gain.cancelScheduledValues(A.ctx.currentTime);
         A.gain.gain.setTargetAtTime(target, A.ctx.currentTime, 0.8);
         A.playing = true;
@@ -5331,6 +5366,8 @@
     if (sceneEffectMode && fxMap[sceneEffectMode] && fxMap[sceneEffectMode] !== name) {
       sceneEffectMode = '';
       showerMode = '';
+      if (jannikPortrait && typeof jannikPortrait.setSceneEffect === 'function') jannikPortrait.setSceneEffect('');
+      else if (jannikPortrait && jannikPortrait.showerOn && typeof jannikPortrait.stopShower === 'function') jannikPortrait.stopShower();
       var shSel0 = document.getElementById('avatarShowerSelect'); if (shSel0 && shSel0.value !== '') shSel0.value = '';
     }
     if (jannikPortrait && typeof jannikPortrait.setScene === 'function') jannikPortrait.setScene(name);
@@ -6232,6 +6269,48 @@
     renderLivingUI();
     updateStatusPill();
   }
+  function activityClientReady(clip, allowMissing) {
+    var c = jannikPortrait;
+    if (!c || !c.active || c.epoch === undefined) return false;
+    if (!c.loadedAvatar) return false;
+    if (!c.anims) return false;
+    if (!c.clipMap) return false;
+    if (clip && !c.clipMap[clip]) {
+      // Anims may still be building the retargeted clip map right after load;
+      // after a short grace period let the normal missing-clip error surface.
+      return !!allowMissing;
+    }
+    return true;
+  }
+  function schedulePendingFlush() {
+    if (State._pendingFlushTimer) return;
+    var started = Date.now();
+    State._pendingFlushTimer = setInterval(function () {
+      var now = Date.now();
+      var tooOld = now - started > 16000;
+      var allowMissing = now - started > 4000;
+      if (State.pendingLivingMsg) {
+        var lm = State.pendingLivingMsg;
+        if (activityClientReady(lm.clip || lm.id, allowMissing)) {
+          State.pendingLivingMsg = null;
+          try { onLivingAction(Object.assign({}, lm, { __fromQueue: true })); } catch (e) { logErr('pending living', e); }
+        } else if (tooOld) {
+          State.pendingLivingMsg = null;
+          if (State.living.current && State.living.current.id === lm.id) { State.living.current = null; renderLivingUI(); }
+        }
+      }
+      if (State.pendingManualActivity) {
+        var pm = State.pendingManualActivity;
+        if (activityClientReady(pm.move.clip || pm.move.id, allowMissing)) {
+          State.pendingManualActivity = null;
+          try { startGalleryActivity(pm.move, Object.assign({}, pm.opts, { __fromQueue: true })); } catch (e) { logErr('pending manual', e); }
+        } else if (tooOld) {
+          State.pendingManualActivity = null;
+        }
+      }
+      if (!State.pendingLivingMsg && !State.pendingManualActivity) { clearInterval(State._pendingFlushTimer); State._pendingFlushTimer = 0; }
+    }, 200);
+  }
   function startGalleryActivity(move, opts) {
     opts = opts || {};
     if (!move || (move.private && !State.isPrivate)) {
@@ -6249,8 +6328,24 @@
       if (!opts.silent) showToast('Diese Aktivität benötigt das NUDE-Modell (nur im Privatmodus verfügbar).', { ms: 3600 });
       return false;
     }
-    if (!jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined) {
-      if (!opts.silent) showToast(effectiveMode() === 'server' ? 'Für Aktivitäten bitte Auto oder Lokal als Wiedergabe wählen.' : 'Das 3D-Livebild ist noch nicht bereit.');
+    if (!jannikPortrait || !jannikPortrait.active || jannikPortrait.epoch === undefined || !activityClientReady(move.clip || move.id, false)) {
+      if (effectiveMode() === 'server') {
+        if (!opts.silent) showToast('Für Aktivitäten bitte Auto oder Lokal als Wiedergabe wählen.');
+        return false;
+      }
+      if (!jannikPortrait || !jannikPortrait.active) {
+        if (!opts.silent) showToast('Das 3D-Livebild ist noch nicht bereit.');
+        return false;
+      }
+      // iPhone/Safari: model/animation loading can take several seconds. Keep the
+      // requested activity and start it as soon as the clip map is ready instead
+      // of dropping it and leaving the avatar standing in idle.
+      if (!opts.__fromQueue) {
+        State.pendingManualActivity = { move: move, opts: Object.assign({}, opts, { startAt: undefined }), at: Date.now() };
+        schedulePendingFlush();
+        if (!opts.silent) showToast('Aktivität startet, sobald das 3D-Modell bereit ist …', { ms: 1800 });
+        return true;
+      }
       return false;
     }
     var source = opts.source || 'manual';
@@ -6371,11 +6466,16 @@
     if (apartmentWorldEnabled() && !msg.__worldArrived && !State.world.skipTravel) {
       if (worldHandleLiving(msg)) return;
     }
+    if (!msg.__fromQueue && !activityClientReady(msg.clip || msg.id, false)) {
+      State.pendingLivingMsg = Object.assign({}, msg, { __worldArrived: true });
+      schedulePendingFlush();
+      return;
+    }
     var comp = (msg.companion && typeof msg.companion === 'object') ? msg.companion : null;
     if (msg.primary_unchanged) {
       if (comp && companionActive() && jannikPortrait) {
         var chold = Math.max(0.5, Number(comp.hold_s) || Number(comp.duration) || 8);
-        var cStart0 = Number(comp.started_at != null ? comp.started_at : comp.startedAt);
+        var cStart0 = avatarClientClock();
         var compAct = activityById(comp.id);
         if (compAct && compAct.incompatible) { renderLivingUI(); return; }
         var compReq = (compAct && requiredOutfitForActivity(compAct)) || comp.required_outfit || '';
@@ -6414,6 +6514,11 @@
       return;
     }
     var move = activityOptions().find(function (m) { return m.id === msg.id; });
+    if (!move && msg.id === 'wc_use') {
+      move = { id: 'wc_use', clip: msg.clip || 'seated', name: msg.name || 'Toilette benutzen',
+        duration: Number(msg.duration) || 8, scene: 'bathroom', effect: msg.effect || 'care',
+        category: 'bad', private: false, required_outfit: msg.required_outfit || 'basis' };
+    }
     if (!move || move.private || move.incompatible) return;
     State.living.current = {
       id: msg.id, clip: msg.clip, name: msg.name || move.name, scene: msg.scene, effect: msg.effect,
@@ -6475,8 +6580,13 @@
         State.world.actors.companion.pair_id = pairId || '';
       }
       var compHold = Math.max(0.5, Number(comp.hold_s) || holdSec);
-      var cStart = Number(comp.started_at != null ? comp.started_at : comp.startedAt);
-      if (!isFinite(cStart) || cStart <= 0 || cStart < syncLocal - 300) cStart = syncLocal;
+      // Server timestamps are Unix time; align the companion to the client clock
+      // using the relative offset to the primary start (usually 0 for synced pairs).
+      var cStart = syncLocal;
+      if (comp.started_at != null && msg.started_at != null) {
+        var offC = Number(comp.started_at) - Number(msg.started_at);
+        if (isFinite(offC)) cStart = syncLocal + Math.max(-5, Math.min(5, offC));
+      }
       jannikPortrait.setCompanionAction({
         clip: comp.clip, activityId: comp.id, name: comp.activity_name || comp.name || comp.id,
         role: comp.role || 'act', duration: compHold, placement: comp.placement || 'parallel',
@@ -7255,7 +7365,7 @@
       var sigC = settings.visualAvatar + '|' + cands.map(function (a) { return a.id; }).join(',') + '|' + compVal;
       if (comp.dataset.sig !== sigC) {
         comp.dataset.sig = sigC; comp.innerHTML = '';
-        var none = document.createElement('option'); none.value = ''; none.textContent = 'Kein Companion'; comp.appendChild(none);
+        var none = document.createElement('option'); none.value = ''; none.textContent = 'Kein Companion (entfernen)'; comp.appendChild(none);
         cands.forEach(function (a) { var o = document.createElement('option'); o.value = a.id; o.textContent = a.name; comp.appendChild(o); });
       }
       if (document.activeElement !== comp) comp.value = compVal;
@@ -7290,6 +7400,47 @@
       }
       out.disabled = !is3D;
       if (document.activeElement !== out) out.value = is3D ? curOut : '';
+    }
+    // Companion outfit (per-avatar outfit selection; hidden without a companion)
+    var compOutGroup = quickEl('quickCompanionOutfitGroup');
+    var compOut = quickEl('quickCompanionOutfit');
+    var compId = companionAvatar ? companionAvatar() : '';
+    if (compOutGroup) compOutGroup.hidden = !compId;
+    if (compOut) {
+      if (!compId) {
+        compOut.innerHTML = ''; compOut.dataset.sig = ''; compOut.disabled = true;
+      } else {
+        var cList = outfitOptionsForAvatar(compId);
+        var cCur = settings.livingOutfits && settings.livingOutfits[compId] ? settings.livingOutfits[compId] : '';
+        var cVis = cList.filter(function (o) {
+          if (o.id === 'basis' && !State.isPrivate && !(isApartmentActorInArea(compId, true) || isSaunaArea())) return false;
+          if (o.id === 'nude' && !State.isPrivate) return false;
+          return true;
+        });
+        var sigCO = compId + '|' + State.isPrivate + '|' + cCur + '|' + JSON.stringify(cVis.map(function (o) { return o.id; }));
+        if (compOut.dataset.sig !== sigCO) {
+          compOut.dataset.sig = sigCO; compOut.innerHTML = '';
+          var oa = document.createElement('option'); oa.value = ''; oa.textContent = 'Auto (Tagesplan)'; compOut.appendChild(oa);
+          cVis.forEach(function (o) {
+            var opt = document.createElement('option'); opt.value = o.id;
+            var nm = o.name || o.id;
+            if (o.id === 'basis') nm = 'Original (Basis)';
+            else if (o.id === 'nude') nm = 'Nude';
+            else if (o.id === 'alltag') nm = 'Alltag';
+            else if (o.id === 'sport') nm = 'Sport';
+            opt.textContent = nm; compOut.appendChild(opt);
+          });
+        }
+        compOut.disabled = false;
+        if (document.activeElement !== compOut) compOut.value = cCur;
+      }
+    }
+    var langSel = quickEl('quickLanguage');
+    if (langSel && document.activeElement !== langSel) langSel.value = settings.language === 'es' ? 'es' : 'de';
+    var volSel = quickEl('quickVolume');
+    if (volSel && document.activeElement !== volSel) {
+      var volNow = Number(settings.volume); if (!isFinite(volNow)) volNow = 100;
+      volSel.value = String([0, 25, 50, 75, 100].reduce(function (a, b) { return Math.abs(b - volNow) < Math.abs(a - volNow) ? b : a; }, 100));
     }
     var roomSel = quickEl('quickRoom');
     if (roomSel) {
@@ -7328,6 +7479,14 @@
       var on = State.living.mode === 'living';
       livingBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       livingBtn.setAttribute('aria-label', on ? 'Living Mode ausschalten' : 'Living Mode einschalten');
+      var ll = quickEl('quickLivingLabel');
+      if (ll) ll.textContent = on ? 'Living' : (State.living.mode === 'paused' ? 'Pausiert' : 'Manuell');
+    }
+    var pauseBtn = quickEl('quickLivingPauseBtn');
+    if (pauseBtn) {
+      var paused = State.living.mode === 'paused';
+      pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      pauseBtn.textContent = paused ? 'Pausiert' : 'Pause';
     }
   }
   function renderQuickActivityList() {
@@ -7411,6 +7570,57 @@
       livingSetMode(State.living.mode === 'living' ? 'manual' : 'living');
       renderQuickBar();
     });
+    var compOut = quickEl('quickCompanionOutfit');
+    if (compOut) compOut.addEventListener('change', function () {
+      var cid = companionAvatar ? companionAvatar() : '';
+      if (!cid) return;
+      applyLivingOutfitChoice(cid, compOut.value || '');
+      renderQuickBar();
+    });
+    var langSel = quickEl('quickLanguage');
+    if (langSel) langSel.addEventListener('change', function () {
+      var lang = langSel.value === 'es' ? 'es' : 'de';
+      settings.language = lang; saveSettings();
+      if (wsOpen()) sockSend({ type: 'set_language', language: lang });
+      showToast(lang === 'es' ? 'Gesprächssprache: Español' : 'Gesprächssprache: Deutsch', { ms: 1800 });
+      renderQuickBar();
+    });
+    var volSel = quickEl('quickVolume');
+    if (volSel) volSel.addEventListener('change', function () {
+      var v = Math.max(0, Math.min(100, Number(volSel.value) || 0));
+      settings.volume = v; saveSettings(); applyOutputVolume();
+      showToast(v <= 0 ? 'Ton aus (Stumm).' : 'Lautstärke: ' + v + ' %', { ms: 1400 });
+      renderQuickBar();
+    });
+    var pauseBtn = quickEl('quickLivingPauseBtn');
+    if (pauseBtn) pauseBtn.addEventListener('click', function () {
+      livingSetMode(State.living.mode === 'paused' ? 'manual' : 'paused');
+      renderQuickBar();
+    });
+    var memAdd = document.getElementById('btnMemoryAdd');
+    if (memAdd) memAdd.addEventListener('click', function () {
+      var inp = document.getElementById('memoryNewContent');
+      var content = inp ? String(inp.value || '').trim() : '';
+      if (content.length < 2) { showToast('Bitte eine kurze Erinnerung eingeben.', { ms: 1800 }); return; }
+      fetch('/api/client/memories', { method: 'POST', credentials: 'same-origin', headers: authHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify({ content: content, memory_type: 'fact', importance: 3 }) })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && d.ok) { if (inp) inp.value = ''; showToast('Erinnerung gespeichert.', { kind: 'ok', ms: 1600 }); loadClientMemories(); } else showToast('Speichern fehlgeschlagen.', { ms: 1800 }); });
+    });
+    var memReload = document.getElementById('btnMemoryReload');
+    if (memReload) memReload.addEventListener('click', loadClientMemories);
+    var ctlBtn = quickEl('quickControlBtn');
+    if (ctlBtn) ctlBtn.addEventListener('click', function () { openControl(); });
+    var wcBtn = document.getElementById('btnWcUse');
+    if (wcBtn) wcBtn.addEventListener('click', function () {
+      var wcMove = { id: 'wc_use', clip: 'seated', name: 'Toilette benutzen', duration: 8,
+        scene: 'bathroom', effect: 'care', category: 'bad', private: false, required_outfit: 'basis' };
+      if (!State.unlocked || effectiveMode() === 'server') { showToast('Für Aktivitäten bitte Auto oder Lokal als Wiedergabe wählen.', { ms: 2600 }); return; }
+      startGalleryActivity(wcMove, { source: 'manual', scene: 'bathroom', effect: 'care', outfit: 'basis', holdMs: 30000 });
+    });
+    var setCtl = quickEl('settingsOpenControl');
+    if (setCtl) setCtl.addEventListener('click', function () { closeSettings(); openControl(); });
+    var ctlSet = quickEl('controlOpenSettings');
+    if (ctlSet) ctlSet.addEventListener('click', function () { closeControl(); openSettings(); });
     var actBtn = quickEl('quickActivityBtn');
     if (actBtn) actBtn.addEventListener('click', openQuickActivity);
     var close = quickEl('quickActivityClose');
@@ -7422,6 +7632,31 @@
     var cat = quickEl('quickActivityCategory');
     if (cat) cat.addEventListener('change', renderQuickActivityList);
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && quickActivityOpen) closeQuickActivity(); });
+  }
+  function loadClientMemories() {
+    var host = document.getElementById('memoryList'); if (!host) return;
+    fetch('/api/client/memories?limit=40', { credentials: 'same-origin', headers: authHeaders(), cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        host.innerHTML = '';
+        var items = Array.isArray(d.memories) ? d.memories : [];
+        var st = document.getElementById('memoryStatus');
+        if (st) st.textContent = items.length ? (items.length + ' Erinnerungen im Profil ' + (d.profile || '') + '.') : 'Noch keine gespeicherten Erinnerungen.';
+        if (!items.length) return;
+        items.slice(0, 24).forEach(function (m) {
+          var row = document.createElement('div'); row.className = 'quick-activity-row';
+          var nm = document.createElement('span'); nm.className = 'qa-name'; nm.textContent = String(m.content || '').slice(0, 140); row.appendChild(nm);
+          var mt = document.createElement('span'); mt.className = 'qa-meta';
+          mt.textContent = [m.memory_type || m.category || 'fakt', m.actor || '', '#' + m.id].filter(Boolean).join(' · '); row.appendChild(mt);
+          var del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-ghost btn-small'; del.textContent = 'Löschen';
+          del.addEventListener('click', function () {
+            fetch('/api/client/memories', { method: 'POST', credentials: 'same-origin', headers: authHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify({ action: 'delete', id: m.id }) })
+              .then(function (r) { return r.ok ? r.json() : null; }).then(function () { loadClientMemories(); });
+          });
+          row.appendChild(del); host.appendChild(row);
+        });
+      }).catch(function () {});
   }
   function renderControl() {
     if (!els.controlSheet) return;
@@ -7444,7 +7679,7 @@
     });
     renderLivingBar();
     if (tab === 'avatars') renderAvatarPanel();
-    else if (tab === 'mode') renderLivingUI();
+    else if (tab === 'mode') { renderLivingUI(); loadClientMemories(); }
     else if (tab === 'activities') renderActivitiesPanel(false);
     else if (tab === 'environment') renderScenesPanel();
     renderQuickBar();
@@ -8505,6 +8740,7 @@
   }
 
   function onAppVisible() {
+    if (State.pendingLivingMsg || State.pendingManualActivity) schedulePendingFlush();
     if (SW_STATE.reg) checkSWUpdate(SW_STATE.reg, true);
     if (rig) rig.setPaused(false);
     if (!hasAuth()) { if (State.authPending) tryRestoreSession({}); return; }
@@ -8641,8 +8877,9 @@
     on(els.livingSocialActivity, 'change', function () {
       var level = els.livingSocialActivity.value || 'balanced';
       if (['calm', 'balanced', 'lively'].indexOf(level) < 0) level = 'balanced';
-      var cfg = livingConfig(); cfg.social_activity = level; renderLivingUI(); renderSocialUI();
-      livingSend({ social_activity: level, avatar: settings.visualAvatar });
+      var freq = { calm: 'rare', balanced: 'balanced', lively: 'frequent' }[level] || 'balanced';
+      var cfg = livingConfig(); cfg.social_activity = level; cfg.social_frequency = freq; renderLivingUI(); renderSocialUI();
+      livingSend({ social_activity: level, social_frequency: freq, avatar: settings.visualAvatar });
     });
     on(els.livingSocialIncludeUserSwitch, 'click', function () {
       if (!State.living.companion || State.isPrivate) { showToast('Nutzer-Einbindung braucht einen Companion und ist im Privatmodus aus.'); return; }

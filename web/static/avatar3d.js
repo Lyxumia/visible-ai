@@ -72,6 +72,28 @@
       this.renderer.setClearColor(0x000000, 0);
       if (T.sRGBEncoding !== undefined) this.renderer.outputEncoding = T.sRGBEncoding;
       if (T.ACESFilmicToneMapping !== undefined) { this.renderer.toneMapping = T.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.04; }
+      // v74: iOS Safari can drop the WebGL context under memory pressure/backgrounding.
+      // Keep the animation loop alive and restore rendering instead of freezing or
+      // throwing every frame.
+      if (this.canvas && this.canvas.addEventListener) {
+        var cvEl = this.canvas;
+        if (cvEl.__mateoGlHandlers) {
+          try { cvEl.removeEventListener('webglcontextlost', cvEl.__mateoGlHandlers.lost, false); } catch (e) {}
+          try { cvEl.removeEventListener('webglcontextrestored', cvEl.__mateoGlHandlers.restored, false); } catch (e) {}
+        }
+        var glHandlers = {
+          lost: function (ev) { try { ev.preventDefault(); } catch (e) {} self._glLost = true; },
+          restored: function () {
+            self._glLost = false; self.lastT = 0; self._animsRetryAt = 0;
+            try { if (self._rebuildClipMap && self.loadedAvatar) self._rebuildClipMap(); } catch (e) {}
+            try { if (self._sync) self._sync(); } catch (e) {}
+            try { if (self._frame) self._frame(); } catch (e) {}
+          }
+        };
+        cvEl.__mateoGlHandlers = glHandlers;
+        cvEl.addEventListener('webglcontextlost', glHandlers.lost, false);
+        cvEl.addEventListener('webglcontextrestored', glHandlers.restored, false);
+      }
     } catch (e) { this.broken = true; this._err(e); return; }
     var T = root.THREE;
     this.scene = new T.Scene();
@@ -660,6 +682,7 @@
     });
   };
   Avatar3DClient.prototype._groundY = function () {
+    if (this._groundYOverride != null) return this._groundYOverride;
     if (this.virtualCylinder) return 0.0245;
     if (this.showerOn) return 0.07;
     switch (this.sceneName) {
@@ -2101,6 +2124,7 @@
       if (!self.active) { self.raf = 0; return; }
       self.raf = requestAnimationFrame(tick);
       if (self._debugPaused) return;
+      if (self._glLost) return;
       self._sync();
       if (!self.renderer || !self.root) return;
       if (self._syncCanvasSize(false) && self._frame) self._frame();
@@ -2151,7 +2175,16 @@
       self._sceneStep(dt);
       if (self.virtualCylinder) self._applyOrbit();
       self._autoStep(now - self.epoch, phase);
-      self.renderer.render(self.scene, self.camera);
+      try {
+        self.renderer.render(self.scene, self.camera);
+      } catch (renderErr) {
+        try {
+          if (self.renderer.getContext && self.renderer.getContext().isContextLost && self.renderer.getContext().isContextLost()) {
+            self._glLost = true; return;
+          }
+        } catch (e2) {}
+        throw renderErr;
+      }
       self.frames++;
       if (!self.fpsSince) self.fpsSince = performance.now();
       var elapsedFps = performance.now() - self.fpsSince;
@@ -2203,6 +2236,14 @@
     var rail = new T.Mesh(new T.CylinderGeometry(.010, .010, .72, 10), chrome); rail.position.set(-.34, 1.40, -.50); g.add(rail);
     var handset = new T.Mesh(new T.CylinderGeometry(.026, .017, .13, 12), chrome); handset.position.set(-.25, 1.46, -.41); handset.rotation.z = -.3; g.add(handset);
     // Water: fine droplets + faster streaks, local to the shower group.
+    var dropTex = null;
+    try {
+      var dc = document.createElement('canvas'); dc.width = dc.height = 32; var dctx = dc.getContext('2d');
+      var dg = dctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+      dg.addColorStop(0, 'rgba(255,255,255,0.95)'); dg.addColorStop(0.45, 'rgba(220,244,255,0.65)'); dg.addColorStop(1, 'rgba(190,230,255,0)');
+      dctx.fillStyle = dg; dctx.fillRect(0, 0, 32, 32);
+      dropTex = new T.CanvasTexture(dc);
+    } catch (e) { dropTex = null; }
     function makeWater(count, size, opacity, speed, radius) {
       var geo = new T.BufferGeometry(); var pos = new Float32Array(count * 3);
       for (var i = 0; i < count; i++) {
@@ -2210,7 +2251,9 @@
         pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = Math.random() * 1.62; pos[i * 3 + 2] = Math.sin(a) * r * .85 - .04;
       }
       geo.setAttribute('position', new T.BufferAttribute(pos, 3));
-      var pts = new T.Points(geo, new T.PointsMaterial({ color: 0xf2fbff, size: size, transparent: true, opacity: opacity, depthWrite: false, sizeAttenuation: true, blending: T.AdditiveBlending }));
+      var wmat = new T.PointsMaterial({ color: 0xf2fbff, size: size, transparent: true, opacity: opacity, depthWrite: false, sizeAttenuation: true, blending: T.AdditiveBlending });
+      if (dropTex) { wmat.map = dropTex; wmat.alphaTest = 0.04; }
+      var pts = new T.Points(geo, wmat);
       pts.userData.speed = speed; g.add(pts); return pts;
     }
     var low = !!this._propLow;
@@ -2237,6 +2280,7 @@
     if (!this.showerGroup) return;
     mode = mode || 'run';
     this.showerOn = true; this.showerMode = mode; this.showerGroup.visible = true; this.showerT = 0;
+    if (this._aptPlaceShower) this._aptPlaceShower();
     this.sceneEffect = mode;
     this._startShowerSound();
     this._groundPose();
@@ -2918,6 +2962,51 @@
       box(g, .38, .50, .026, 1.10, 1.53, -.771, 0x1d2a2d, { roughness: .5 });
       box(g, .34, .46, .012, 1.10, 1.53, -.755, mat(0x557b7a, { roughness: .55 }));
       box(g, .30, .06, .006, 1.10, 1.38, -.747, 0xdfcfb8, { roughness: .7 });
+
+      // --- v74 WC: ceramic toilet on the right wall, seat/lid, flush, paper ---
+      var WC = GEO.wc || { x: 1.00, z: 0.80, seatY: 0.44 };
+      var wcx = WC.x, wcz = WC.z, wcy = WC.seatY || 0.44;
+      var wcCeramic = mat(0xf4f2ec, { roughness: .20, metalness: .04 });
+      var wcSeat = mat(0xfbfbf7, { roughness: .32, metalness: .02 });
+      var wcDark = mat(0x242c31, { roughness: .55 });
+      shadow(g, Math.min(1.06, wcx + 0.02), wcz, .30, .34, .26);
+      // pedestal foot and rounded bowl
+      var wcBase = new T.Mesh(new T.CylinderGeometry(.135, .165, .30, 22), wcCeramic);
+      wcBase.scale.z = 1.16; wcBase.position.set(wcx + .06, .165, wcz); g.add(wcBase);
+      var wcBowl = new T.Mesh(new T.CylinderGeometry(.195, .135, .22, 26), wcCeramic);
+      wcBowl.scale.z = 1.16; wcBowl.position.set(wcx + .02, .36, wcz); g.add(wcBowl);
+      // bowl rim, dark opening and seat ring
+      var wcRim = new T.Mesh(new T.TorusGeometry(.175, .040, 8, 30), wcCeramic);
+      wcRim.rotation.x = Math.PI / 2; wcRim.scale.set(1.0, 1.16, 1.0); wcRim.position.set(wcx + .01, wcy - .025, wcz); g.add(wcRim);
+      var wcHole = new T.Mesh(new T.CylinderGeometry(.105, .085, .012, 22), wcDark);
+      wcHole.scale.z = 1.22; wcHole.position.set(wcx + .01, wcy - .022, wcz); g.add(wcHole);
+      var wcSeatRing = new T.Mesh(new T.TorusGeometry(.165, .030, 7, 30), wcSeat);
+      wcSeatRing.rotation.x = Math.PI / 2; wcSeatRing.scale.set(1.0, 1.20, 1.0); wcSeatRing.position.set(wcx + .01, wcy + .012, wcz); g.add(wcSeatRing);
+      // cistern against the right wall with lid and dual flush buttons
+      var wcTankX = WC.tankX || (WC.backX - .09) || 1.29;
+      box(g, .17, .40, .44, wcTankX, .625, wcz, wcCeramic, { roughness: .20 });
+      box(g, .19, .030, .46, wcTankX, .840, wcz, wcSeat, { roughness: .26 });
+      box(g, .015, .012, .40, wcTankX - .088, .82, wcz, wcCeramic, { roughness: .22 });
+      [wcz - .045, wcz + .045].forEach(function (fz, fi) {
+        var fb = new T.Mesh(new T.CylinderGeometry(.026, .026, .012, 16), chrome);
+        fb.position.set(wcTankX, .861, fz); g.add(fb);
+        var mark = box(g, .014, .006, .022, wcTankX, .868, fz, 0xb9c3ca, { roughness: .25, metalness: .7 });
+      });
+      // raised lid resting against the cistern + hinges
+      var wcLid = box(g, .030, .39, .37, wcTankX - .145, .655, wcz, wcSeat, { roughness: .30 });
+      wcLid.rotation.z = -0.10;
+      [wcz - .115, wcz + .115].forEach(function (hz) {
+        var hg = box(g, .055, .026, .034, wcx + .155, wcy - .002, hz, chrome, { metalness: .86, roughness: .22 });
+      });
+      // wall-mounted toilet-paper holder with roll and hanging sheet
+      box(g, .020, .13, .045, 1.392, .605 + .145, 1.10, chrome, { metalness: .86, roughness: .22 });
+      box(g, .10, .018, .030, 1.335, .765, 1.10, chrome, { metalness: .86, roughness: .22 });
+      var wcRoll = new T.Mesh(new T.CylinderGeometry(.058, .058, .105, 20), mat(0xf7f5ee, { roughness: .78 }));
+      wcRoll.rotation.x = Math.PI / 2; wcRoll.position.set(1.305, .745, 1.10); g.add(wcRoll);
+      var wcRollCore = new T.Mesh(new T.CylinderGeometry(.020, .020, .109, 14), mat(0xb89a76, { roughness: .8 }));
+      wcRollCore.rotation.x = Math.PI / 2; wcRollCore.position.set(1.305, .745, 1.10); g.add(wcRollCore);
+      var wcSheet = box(g, .008, .17, .095, 1.305, .655, 1.155, 0xfaf8f2, { roughness: .86 });
+      wcSheet.rotation.x = 0.06;
 
       // --- cheap animated bath FX: steam, ripples, bubbles ----------------
       var fx = new T.Group(); fx.visible = false; g.add(fx);

@@ -71,7 +71,7 @@ ROOMS = {
         "groups": ["bathroom"], "scenes": ["bathroom"],
         "offset": {"x": 8.7, "z": 3.02}, "yaw": 0.0,
         "bounds_local": {"x0": -1.38, "x1": 1.38, "z0": -0.8, "z1": 1.32},
-        "door_local": {"x": 0.0, "z": 1.18}, "default_target_local": {"x": 0.75, "z": 0.85},
+        "door_local": {"x": 0.0, "z": 1.18}, "default_target_local": {"x": 0.20, "z": 1.05},
         "camera": {"pos": [8.7, 2.25, 5.05], "target": [8.7, 0.78, 2.95], "followYaw": 0.10, "followDist": 2.95, "followElev": 0.25, "followTargetY": 0.78},
     },
 }
@@ -124,7 +124,8 @@ WALLS = [
     # bathroom (world = local + [8.7, 3.02])
     world_rect(7.92, 9.68, 2.22, 3.36, "bath_tub", True),
     world_rect(7.395, 7.945, 2.74, 3.18, "bath_sink"),
-    world_rect(8.30, 8.66, 3.42, 3.78, "bath_stool"),
+    world_rect(8.30, 8.66, 3.42, 3.78, "bath_stool")
+    world_rect(9.45, 10.08, 3.58, 4.02, "bath_wc")  # v74: WC an der rechten Badwand,
     world_rect(7.35, 7.55, 2.37, 2.57, "bath_plant"),
     # living (world = local transformed with yaw pi, offset [1.5, 11.07])
     world_rect(0.22, 2.78, 11.71, 12.85, "living_sofa", True),

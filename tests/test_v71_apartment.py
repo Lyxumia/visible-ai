@@ -374,12 +374,12 @@ class ApartmentClientContractTests(unittest.TestCase):
         self.assertEqual(self.app, self.app_static)
         self.assertEqual(self.html, (WEB / "static/index.html").read_text(encoding="utf-8"))
         self.assertEqual(self.css, (WEB / "static/styles.css").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v73"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v73';", self.app)
-        self.assertIn("var VERSION = 'mateo-v73';", self.sw)
-        for tok in ("/static/app.js?v=75", "/static/avatar3d.js?v=41", "/static/avatar3d_layout.js?v=3",
-                    "/static/avatar3d_apartment.js?v=4", "/static/avatar3d_companion.js?v=17",
-                    "/static/avatar3d_props.js?v=4", "/static/styles.css?v=52", "/static/avatar3d/apartment.json"):
+        self.assertIn('content="mateo-v74"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v74';", self.app)
+        self.assertIn("var VERSION = 'mateo-v74';", self.sw)
+        for tok in ("/static/app.js?v=76", "/static/avatar3d.js?v=42", "/static/avatar3d_layout.js?v=3",
+                    "/static/avatar3d_apartment.js?v=5", "/static/avatar3d_companion.js?v=17",
+                    "/static/avatar3d_props.js?v=5", "/static/styles.css?v=53", "/static/avatar3d/apartment.json"):
             self.assertIn(tok, self.html if tok != "/static/avatar3d/apartment.json" else self.sw, tok)
             self.assertIn(tok, self.sw, tok)
         # Script order: layout before avatar3d, apartment layer after companion, before app.
@@ -390,11 +390,11 @@ class ApartmentClientContractTests(unittest.TestCase):
     def test_walking_transitions_culling_and_camera_controls_exist(self):
         for tok in ("setApartmentMode", "setApartmentActorRoom", "_aptApplyCamera", "_aptDesiredCamera",
                     "apartmentStartWalk", "_aptStepWalks", "stand_up", "arrive_blend_s",
-                    "_aptOverrideWalk", "_aptRoomAtWorld", "actualRoom === 'hallway'", "mode === 'overview'",
+                    "_aptOverrideWalk", "_aptRoomAtWorld", "camRoom === 'hallway'", "mode === 'overview'",
                     "follow_companion", "shared", "fixed_room", "setApartmentDayLight",
                     "_aptVisibility", "visibleRooms", "getApartmentMetrics", "function roomViewSpec",
                     "function measureActorsFov", "function presentationDesired", "function overviewDesired",
-                    "_aptViewCache", "measureActorsFov(camW2", "placeAllRoomGroups", "placeRoomGroup"):
+                    "_aptViewCache", "measureActorsFov(camW, targetW", "placeAllRoomGroups", "placeRoomGroup"):
             self.assertIn(tok, self.apt, tok)
         self.assertNotIn("http://", self.apt)
         self.assertNotIn("https://", self.apt)

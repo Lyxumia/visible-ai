@@ -1826,24 +1826,25 @@ body.mateo-view .mateo-view-exit:hover, body.mateo-view .mateo-view-exit:focus-v
  * Technische Statuschips und das alte Mehrfach-Menü sind ausgeblendet; alle
  * Detailkonfigurationen liegen im Einstellungs-Sheet (Zahnrad).
  * ========================================================================== */
-:root { --quickbar-h: 68px; --rail-w: 64px; --rail-total: 64px; }
+:root { --quickbar-h: 100px; --rail-w: 64px; --rail-total: 64px; }
 .stage { bottom: var(--quickbar-h); right: var(--rail-total); }
 .ui { bottom: var(--quickbar-h); }
 #topbar .status-pill, #topbar .top-chips, #btnControl, #btnPrivate, #btnPrivate.control-fab { display: none !important; }
 .topbar { padding: calc(var(--sat) + 10px) calc(var(--sar) + 14px) 8px calc(var(--sal) + 16px); pointer-events: none; }
 .topbar .brand-name { font-size: 19px; letter-spacing: .1px; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
 .quick-bar {
-  display: flex; align-items: stretch;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); align-items: stretch;
   position: fixed; left: 0; right: var(--rail-total); bottom: 0; height: var(--quickbar-h); z-index: 40;
-  padding: 8px 12px calc(8px + var(--sab)); gap: 8px;
+  padding: 7px 12px calc(7px + var(--sab)); gap: 6px 8px;
   background: linear-gradient(180deg, rgba(22,17,14,.94), rgba(12,10,9,.985));
   border-top: 1px solid rgba(255,226,196,.14);
   box-shadow: 0 -10px 34px rgba(0,0,0,.42);
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   box-sizing: border-box;
 }
-.qb-group { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 0; max-width: 210px; }
-.qb-group.qb-group-activity { max-width: 230px; flex: 1.35 1 0; }
+.qb-group { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: none; justify-content: flex-end; }
+.qb-group[hidden] { display: none !important; }
+.qb-group.qb-group-activity { max-width: none; }
 .qb-group label { font-size: 9.5px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--ink-3); padding-left: 2px; line-height: 1.1; }
 .qb-group select, .qb-button {
   height: 36px; width: 100%; min-width: 0; padding: 0 24px 0 10px; border-radius: 10px;
@@ -1861,13 +1862,15 @@ body.mateo-view .mateo-view-exit:hover, body.mateo-view .mateo-view-exit:focus-v
 .qb-button:hover, .qb-group select:hover { border-color: rgba(242,200,143,.50); }
 .qb-button:focus-visible, .qb-group select:focus-visible { outline: 2px solid var(--amber-2); outline-offset: 1px; }
 .qb-living {
-  align-self: flex-end; height: 36px; padding: 0 13px; border-radius: 10px; display: inline-flex; align-items: center; gap: 7px;
+  align-self: stretch; width: 100%; justify-content: center; height: 36px; padding: 0 10px; border-radius: 10px; display: inline-flex; align-items: center; gap: 7px;
   background: rgba(255,236,214,.06); border: 1px solid rgba(255,226,196,.16); color: var(--ink-2);
   font-size: 12px; font-weight: 680; letter-spacing: .02em; white-space: nowrap; cursor: pointer; flex: 0 0 auto;
 }
 .qb-living-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-4); display: inline-block; }
 .qb-living[aria-pressed="true"] { background: linear-gradient(135deg, rgba(242,200,143,.95), rgba(217,139,74,.95)); color: #2a1a0b; border-color: rgba(255,236,210,.7); }
 .qb-living[aria-pressed="true"] .qb-living-dot { background: #2a1a0b; box-shadow: 0 0 0 4px rgba(42,26,11,.16); }
+.qb-pause[aria-pressed="true"] { background: rgba(242,200,143,.18); border-color: rgba(242,200,143,.62); color: var(--ink); }
+.control-head-actions { display: flex; align-items: center; gap: 8px; }
 .controls { background: linear-gradient(180deg, rgba(30,24,20,.84), rgba(14,11,10,.94)); }
 /* Single-level activity picker */
 .quick-modal { position: fixed; inset: 0; z-index: 96; display: flex; align-items: center; justify-content: center; padding: calc(var(--sat) + 14px) 12px calc(var(--sab) + 14px); background: rgba(8,7,6,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
@@ -1889,13 +1892,13 @@ body.mateo-view .stage { bottom: 0 !important; right: 0 !important; }
 body.mateo-view .ui { bottom: 0 !important; }
 
 @media (orientation: portrait), (max-width: 899px) {
-  :root { --rail-w: 0px; --rail-total: 0px; --quickbar-h: calc(104px + var(--sab)); }
+  :root { --rail-w: 0px; --rail-total: 0px; --quickbar-h: calc(156px + var(--sab)); }
   .quick-bar {
     right: 0; height: var(--quickbar-h); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: auto; align-content: center; gap: 6px; padding: 7px 8px calc(7px + var(--sab));
+    grid-auto-rows: minmax(0, 1fr); align-content: center; gap: 5px 6px; padding: 6px 8px calc(6px + var(--sab));
   }
-  .qb-group { max-width: none; flex: none; }
-  .qb-group.qb-group-activity { max-width: none; flex: none; }
+  .qb-group { max-width: none; }
+  .qb-group.qb-group-activity { max-width: none; }
   .qb-group label { font-size: 8.5px; letter-spacing: .08em; }
   .qb-group select, .qb-button { height: 36px; font-size: 12px; padding-left: 8px; padding-right: 20px; background-position: calc(100% - 11px) 15px, calc(100% - 7px) 15px; }
   .qb-button { padding-right: 6px; }

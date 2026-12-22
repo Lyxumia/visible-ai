@@ -15,7 +15,7 @@ from ipaddress import ip_address, ip_network
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB_BUILD = "mateo-v73"
+WEB_BUILD = "mateo-v74"
 DATA_DIR = Path(os.environ.get("VISIBLE_DATA", ROOT / "data")).resolve()
 CERT_DIR = DATA_DIR / "certs"
 MEDIA_DIR = DATA_DIR / "media"
@@ -422,7 +422,8 @@ DEFAULT_CONFIG["living"] = {
     "duo_chat": True,               # autonome Gespräche zwischen den beiden Avataren
     "duo_chat_frequency": "normal",  # rare | normal | frequent
     "social_life": True,             # autonomes Sozialleben: Eigeninitiative, gemeinsame/individuelle Aktivitäten
-    "social_activity": "balanced",   # calm | balanced | lively
+    "social_activity": "balanced",   # calm | balanced | lively (legacy alias)
+    "social_frequency": "balanced",  # rare | balanced | frequent (v74)
     "social_include_user": True,     # Nutzer gelegentlich in Gespräche/Aktivitäten einbeziehen
     "home_assistant": {
         "enabled": False,
@@ -587,6 +588,9 @@ def load_config() -> dict:
                 cfg["living"]["duo_chat_frequency"] = "normal"
             if cfg["living"].get("social_activity") not in ("calm", "balanced", "lively"):
                 cfg["living"]["social_activity"] = "balanced"
+            if cfg["living"].get("social_frequency") not in ("rare", "balanced", "frequent"):
+                cfg["living"]["social_frequency"] = {"calm": "rare", "lively": "frequent"}.get(
+                    cfg["living"].get("social_activity"), "balanced")
             for key in ("playlists", "schedules", "profiles", "home_assistant"):
                 if not isinstance(cfg["living"].get(key), dict):
                     cfg["living"][key] = copy.deepcopy(DEFAULT_CONFIG["living"][key])

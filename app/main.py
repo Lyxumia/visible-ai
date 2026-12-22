@@ -2249,6 +2249,19 @@ async def websocket_endpoint(ws: WebSocket):
                 await session.on_client_diag(str(msg.get("event") or ""), msg.get("data") if isinstance(msg.get("data"), dict) else {})
             elif mtype == "client_context":
                 await session.set_client_context(msg)
+            elif mtype == "set_language":
+                lang = str(msg.get("language") or "de").strip().lower()
+                code = "es" if (lang.startswith("es") or lang.startswith("span")) else "de"
+                try:
+                    session.response_lang = code
+                except Exception:
+                    pass
+                try:
+                    cfg_l = config.load_config()
+                    cfg_l.setdefault("personality", {})["language"] = "Español" if code == "es" else "Deutsch"
+                    config.save_config(cfg_l)
+                except Exception:
+                    pass
             elif mtype == "set_living":
                 await session.set_living(msg)
             elif mtype == "living_manual":

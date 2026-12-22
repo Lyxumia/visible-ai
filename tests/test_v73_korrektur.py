@@ -109,7 +109,7 @@ class V73ClientCorrectionTests(unittest.TestCase):
         self.assertEqual(rooms["kitchen"]["default_target_local"], {"x": -0.9, "z": 0.95})
         self.assertEqual(rooms["study"]["default_target_local"], {"x": 0.85, "z": 0.95})
         self.assertEqual(rooms["sauna"]["default_target_local"], {"x": -1.0, "z": -0.05})
-        self.assertEqual(rooms["bathroom"]["default_target_local"], {"x": 0.75, "z": 0.85})
+        self.assertEqual(rooms["bathroom"]["default_target_local"], {"x": 0.20, "z": 1.05})
         cabin = self.props["scene_geometry"]["sauna"]["cabin"]
         self.assertLess(cabin["glassX1"], cabin["doorX0"])
         self.assertLessEqual(cabin["doorX1"] - cabin["doorX0"], 1.45)

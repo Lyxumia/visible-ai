@@ -311,9 +311,9 @@ def _heuristic_weights(cfg: dict, ctx: dict, moods: dict, rel: dict, history: li
     lc = living_mod.living_config(cfg)
     primary = str(getattr(lc, "avatar", "") or cfg.get("active_avatar") or "mateo")
     comp = lc.get("companion") or ""
-    w = {"calm": {"shared": 0.30, "parallel": 0.28, "withdraw": 0.22, "rest": 0.20},
-         "balanced": {"shared": 0.46, "parallel": 0.28, "withdraw": 0.14, "rest": 0.12},
-         "lively": {"shared": 0.64, "parallel": 0.22, "withdraw": 0.08, "rest": 0.06}}[level]
+    w = {"calm": {"shared": 0.26, "parallel": 0.30, "withdraw": 0.24, "rest": 0.20},
+         "balanced": {"shared": 0.54, "parallel": 0.25, "withdraw": 0.12, "rest": 0.09},
+         "lively": {"shared": 0.72, "parallel": 0.17, "withdraw": 0.06, "rest": 0.05}}[level]
     w = dict(w)
     focus_scores = {k: 1.0 for k in FOCUSES}
     phase = str(ctx.get("phase") or "leisure").lower()

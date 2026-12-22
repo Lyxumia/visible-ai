@@ -853,6 +853,12 @@ def build() -> dict:
         "slot": "bathroom_front", "x": 0.72, "z": 0.86, "yaw": 0.04,
         "focusX": 0.72, "focusZ": 0.52, "floorY": 0.0155,
     }
+    if "wc_use" not in bath_anchors:
+        bath_anchors["wc_use"] = {"slot": "wc", "x": 1.00, "z": 0.80, "yaw": -math.pi / 2,
+                                  "seatTop": 0.44, "focusX": 0.48, "focusZ": 0.80,
+                                  "approach": {"x": 0.40, "z": 0.80}, "floorY": 0.0155}
+        if isinstance(prop_doc.get("bath_clip_index"), dict):
+            prop_doc["bath_clip_index"]["seated"] = "wc_use"
     # v73: safe approaches for bathtub/stool, walkable shower and sink spots,
     # and collision-free coordinates inside the compact bathroom.
     for aid in ("bad_bath", "bad_bathtub_relax", "bad_bathtub_phone"):
