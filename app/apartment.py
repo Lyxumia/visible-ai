@@ -433,7 +433,7 @@ def plan_route(start_x: float, start_z: float, target_x: float, target_z: float,
                  for i in range(len(clean) - 1))
     wc = layout().get("walk") or {}
     norm = wc.get("normal") or {}
-    base_speed = float(wc.get("speed") or norm.get("speed") or 0.811)
+    base_speed = float(wc.get("speed") or norm.get("speed") or 1.357)
     rate = float(wc.get("rate") or norm.get("rate") or 1.0)
     speed = base_speed * rate
     travel = length / speed if speed > 0 else 0.0

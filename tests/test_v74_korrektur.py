@@ -43,7 +43,7 @@ class V74ClientContracts(unittest.TestCase):
         # Camera stays outside the avatar and cuts to verified room camera on arrival.
         self.assertIn("var minD = want.walking ? 1.75 : 0.85;", self.apt)
         self.assertIn("curCamRoomNow !== destRoomNow", self.apt)
-        self.assertIn("aptCameraAllowedWalk(this, roomsOk, this._aptCamPos, this._aptCamTarget)", self.apt)
+        self.assertIn("aptBlockersFor(this, this._aptCamPos, [walker], [walkingBounds])", self.apt)
         self.assertIn("aptChooseSettledCamera(this, room, 'pair', [this, this.companion]", self.apt)
 
     def test_walking_animation_speed_contact_and_companion(self):
@@ -57,7 +57,7 @@ class V74ClientContracts(unittest.TestCase):
         self.assertIn("stand_up", self.apt)
         self.assertIn("arrive_blend_s", self.apt)
         lay = json.loads((WEB / "static/avatar3d/apartment.json").read_text(encoding="utf-8"))
-        self.assertEqual(lay["walk"]["normal"]["clip"], "a2_bewegung_02")
+        self.assertEqual(lay["walk"]["normal"]["clip"], "a2_gehstil_03")
         self.assertGreater(lay["walk"]["normal"]["rate"], 0)
 
     def test_iphone_clock_queue_and_webgl_context_recovery(self):

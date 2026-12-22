@@ -131,12 +131,12 @@ class ApartmentLayoutTests(unittest.TestCase):
     def test_walk_clip_and_speed_are_matched(self):
         walk = self.lay["walk"]
         clip = walk["normal"]["clip"]
-        self.assertEqual(clip, "a2_bewegung_02")
+        self.assertEqual(clip, "a2_gehstil_03")
         self.assertIn(clip, self.by_id)
         self.assertTrue(self.by_id[clip]["motion"].get("traveling"))
-        self.assertAlmostEqual(float(self.by_id[clip]["motion"]["mean_speed"]), 0.811, places=3)
-        self.assertEqual(float(walk["normal"]["speed"]), 0.811)
-        self.assertGreater(float(walk["normal"]["rate"]), 1.0)
+        self.assertAlmostEqual(float(self.by_id[clip]["motion"]["mean_speed"]), 1.357, places=3)
+        self.assertEqual(float(walk["normal"]["speed"]), 1.357)
+        self.assertAlmostEqual(float(walk["normal"]["rate"]), 0.9)
         self.assertLess(float(walk["normal"]["rate"]), 2.2)
         self.assertGreaterEqual(float(walk["stand_up_s"]), 0.35)
         self.assertGreaterEqual(float(walk["arrive_blend_s"]), 0.25)
@@ -377,8 +377,8 @@ class ApartmentClientContractTests(unittest.TestCase):
         self.assertIn('content="mateo-v75"', self.html)
         self.assertIn("var CLIENT_BUILD = 'mateo-v75';", self.app)
         self.assertIn("var VERSION = 'mateo-v75';", self.sw)
-        for tok in ("/static/app.js?v=77", "/static/avatar3d.js?v=43", "/static/avatar3d_layout.js?v=4",
-                    "/static/avatar3d_apartment.js?v=6", "/static/avatar3d_companion.js?v=17",
+        for tok in ("/static/app.js?v=77", "/static/avatar3d.js?v=43", "/static/avatar3d_layout.js?v=5",
+                    "/static/avatar3d_apartment.js?v=7", "/static/avatar3d_companion.js?v=17",
                     "/static/avatar3d_props.js?v=5", "/static/styles.css?v=54", "/static/avatar3d/apartment.json"):
             self.assertIn(tok, self.html if tok != "/static/avatar3d/apartment.json" else self.sw, tok)
             self.assertIn(tok, self.sw, tok)

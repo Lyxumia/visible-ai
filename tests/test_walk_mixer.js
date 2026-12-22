@@ -42,7 +42,7 @@ for (const key of ['primary', 'companion']) {
   assert.equal(actor.currentClip, 'stand');
   tick(0.1);
   assert.equal(state.z, 0);
-  actor.clipMap.a2_bewegung_02 = new THREE.AnimationClip('a2_bewegung_02', 1, []);
+  actor.clipMap.a2_gehstil_03 = new THREE.AnimationClip('a2_gehstil_03', 1, []);
   play();
   actor.action.paused = true;
   tick(0.1);

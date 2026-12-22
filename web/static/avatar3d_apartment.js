@@ -249,7 +249,7 @@
       for (var i = 0; i < clean.length - 1; i++) if (!lineClear(clean[i][0], clean[i][1], clean[i + 1][0], clean[i + 1][1])) return null;
       var len = 0; for (var j = 1; j < clean.length; j++) len += Math.hypot(clean[j][0] - clean[j - 1][0], clean[j][1] - clean[j - 1][1]);
       var wcfg = walk, wn = wcfg.normal || {};
-      var baseSpeed = Number(wcfg.speed || wn.speed || 0.811), rate = Number(wcfg.rate || wn.rate || 1);
+      var baseSpeed = Number(wcfg.speed || wn.speed || 1.357), rate = Number(wcfg.rate || wn.rate || 1);
       var speed = baseSpeed * rate;
       return { route: clean.map(function (p) { return { x: p[0], z: p[1] }; }), target: [clean[clean.length - 1][0], clean[clean.length - 1][1]],
         activityTarget: [tx, tz], walkedTo: [routeTx, routeTz], usedApproach: usedApproach, length_m: len, speed_mps: speed, rate: rate, travel_s: len / speed };
@@ -588,9 +588,9 @@
       actorKey: actorKey, active: true, route: route, idx: 0,
       x: startX, z: startZ, yaw: startYaw, fromX: startX, fromZ: startZ, fromYaw: startYaw,
       fromRoom: fromRoom, toRoom: targetRoom, targetScene: opts.scene || sceneForRoom(targetRoom),
-      speed: Number(opts.speed || ((walkCfg.speed || (walkCfg.normal && walkCfg.normal.speed) || 0.811) * (Number(opts.rate || walkCfg.rate || (walkCfg.normal && walkCfg.normal.rate) || 1)))),
+      speed: Number(opts.speed || ((walkCfg.speed || (walkCfg.normal && walkCfg.normal.speed) || 1.357) * (Number(opts.rate || walkCfg.rate || (walkCfg.normal && walkCfg.normal.rate) || 1)))),
       rate: Number(opts.rate || walkCfg.rate || (walkCfg.normal && walkCfg.normal.rate) || 1),
-      clip: opts.walkClip || (walkCfg.normal && walkCfg.normal.clip) || 'a2_bewegung_02',
+      clip: opts.walkClip || (walkCfg.normal && walkCfg.normal.clip) || 'a2_gehstil_03',
       standClip: walkCfg.stand_clip || 'stand',
       turnRate: Number(walkCfg.turn_rate_rad_s || 4.2), epsilon: Number(walkCfg.arrive_epsilon || 0.06),
       phase: standS > 0.02 ? 'stand_up' : 'walk', phaseStart: now, phaseEnd: now + standS,
@@ -620,7 +620,7 @@
   function walkClipFor(actor, ws) {
     if (ws.phase === 'stand_up') return ws.standClip;
     var clips = actor && actor.clipMap;
-    var choices = [ws.clip, 'a2_bewegung_02', 'a2_bewegung_03', 'a2_gehvariante_02'];
+    var choices = [ws.clip, 'a2_gehstil_03'];
     return choices.find(function (name) { return clips && clips[name]; }) || 'stand';
   }
   function aptWalkAnimReady(actor, ws) {
@@ -1249,7 +1249,7 @@
   function aptLandmarks(actor, bounds, T) {
     var pts = [];
     if (actor && actor.bones) {
-      ['b__Head__', 'b__Spine1__', 'b__Pelvis__', 'b__L_Foot__', 'b__R_Foot__', 'b__L_Hand__', 'b__R_Hand__'].forEach(function (name) {
+      ['b__Head__', 'b__Spine1__', 'b__Pelvis__', 'b__L_UpperArm__', 'b__R_UpperArm__', 'b__L_Calf__', 'b__R_Calf__', 'b__L_Foot__', 'b__R_Foot__', 'b__L_Hand__', 'b__R_Hand__'].forEach(function (name) {
         var bn = actor.bones[name]; if (!bn) return;
         var v = new T.Vector3(); bn.getWorldPosition(v);
         if (isFinite(v.x) && isFinite(v.y) && isFinite(v.z)) pts.push(v);
@@ -1882,7 +1882,11 @@
     // Trailing camera during the complete walk across rooms/corridor.
     if (walking) {
       var wcam = aptWalkingCamera(this, actorKey, actor, bounds || boundsForActor(this, actor), aspect, mode);
-      if (wcam) return wcam;
+      if (wcam) {
+        wcam.fitActors = [actor];
+        wcam.fitTarget = wcam.target;
+        return wcam;
+      }
     }
     var clip = clipForActor(this, actorKey);
     var pose = poseNameFor(this, clip);
@@ -1984,6 +1988,7 @@
   A.prototype._aptApplyCamera = function (force) {
     if (!this.apartmentMode || !this.camera) return;
     if (this._syncCanvasSize && this._syncCanvasSize(false)) force = true;
+    if (this._aptWalkCutaway) { this._aptRestoreConcealed(); this._aptWalkCutaway = false; }
     var want = this._aptDesiredCamera();
     var now = nowS();
     var dt = this._aptCamLastT ? clamp(now - this._aptCamLastT, 0.001, 0.25) : 0.016;
@@ -2005,7 +2010,7 @@
       var rate = want.walking ? 11.0 : Math.max(8.0, smooth * 2.0);
       var k = 1 - Math.exp(-dt * rate);
       var dx = want.pos.x - this._aptCamPos.x, dy = want.pos.y - this._aptCamPos.y, dz = want.pos.z - this._aptCamPos.z;
-      var maxMove = (want.walking ? 9.0 : 11.0) * dt, dlen = Math.hypot(dx, dy, dz), kp = k;
+      var maxMove = (want.walking ? 3.2 : 11.0) * dt, dlen = Math.hypot(dx, dy, dz), kp = k;
       if (dlen * k > maxMove && dlen > 1e-4) kp = maxMove / dlen;
       this._aptCamPos.x += dx * kp; this._aptCamPos.y += dy * kp; this._aptCamPos.z += dz * kp;
       if (want.walking) {
@@ -2033,15 +2038,6 @@
       var gpush = (minD - gd) / gd;
       this._aptCamPos.x += gdx * gpush; this._aptCamPos.z += gdz * gpush;
     }
-    if (want.walking && this.walkState && this.walkState.active) {
-      var wsNow = this.walkState;
-      var roomsOk = [wsNow.fromRoom, wsNow.toRoom, 'hallway'].filter(function (v) { return !!v; });
-      var arNow = this._aptRoomAtWorld(this.root.position.x, this.root.position.z);
-      if (arNow) roomsOk.push(arNow);
-      if (!aptCameraAllowedWalk(this, roomsOk, this._aptCamPos, this._aptCamTarget)) {
-        this._aptCamPos.x = want.pos.x; this._aptCamPos.y = want.pos.y; this._aptCamPos.z = want.pos.z;
-      }
-    }
     if (this._aptCamPos.y < 0.58) this._aptCamPos.y = 0.58;
     // Immediate self-healing: never keep the actual rendered camera outside the
     // allowed room/door corridor or behind a wall/foreground occluder.
@@ -2062,6 +2058,20 @@
         this._aptCamTarget = { x: want.target.x, y: want.target.y, z: want.target.z };
         this._aptFov = want.fov;
         this._aptCamCheckAt = now;
+      }
+    }
+    // Check the interpolated viewpoint, including frames crossing a doorway.
+    if (want.walking && want.fitActors) {
+      this._aptWalkCutaway = true;
+      var walker = want.fitActors[0];
+      var walkingBounds = boundsForActor(this, walker);
+      this._aptRestoreConcealed();
+      var hidden = [];
+      for (var layer = 0; layer < 3; layer++) {
+        var foreground = aptBlockersFor(this, this._aptCamPos, [walker], [walkingBounds]);
+        if (!foreground.length) break;
+        hidden = hidden.concat(foreground);
+        this._aptConcealBlockers(hidden);
       }
     }
     this._aptCameraModeEffective = want.mode;
