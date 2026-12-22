@@ -41,14 +41,14 @@ class PrivateXxxTests(unittest.TestCase):
 
     def test_private_library_manifest_and_glb_match(self):
         clips = self.manifest["clips"]
-        self.assertEqual(self.manifest["count"], 122)
-        self.assertEqual(len(clips), 122)
-        self.assertEqual([c["id"] for c in clips], [f"private_{i:02d}" for i in range(1, 123)])
+        self.assertEqual(self.manifest["count"], 162)
+        self.assertEqual(len(clips), 162)
+        self.assertEqual([c["id"] for c in clips], [f"private_{i:02d}" for i in range(1, 163)])
         names = [a.get("name") for a in self.doc.get("animations", [])]
         self.assertEqual(names, [c["id"] for c in clips])
         self.assertTrue(all("Privatclip" not in c["name"] and c["name"].strip() for c in clips))
         self.assertTrue(all(c.get("motion", {}).get("posture") in ("stehend", "sitzend", "liegend") for c in clips))
-        self.assertEqual(len({c["name"] for c in clips}), 122)
+        self.assertEqual(len({c["name"] for c in clips}), 162)
         self.assertTrue(all(float(c["duration"]) > 0 for c in clips))
         # Web manifest is intentionally free of source/NSFW package names.
         text = MANIFEST.read_text(encoding="utf-8")
@@ -56,7 +56,7 @@ class PrivateXxxTests(unittest.TestCase):
             self.assertNotIn(secret, text)
         # Full internal manifest documents every source package/key for the report.
         full = self.full["clips"]
-        self.assertEqual(len(full), 122)
+        self.assertEqual(len(full), 162)
         self.assertEqual(full[41]["id"], "private_42")
         sources = Counter(c["source_package"] for c in full[41:])
         self.assertEqual(sources["Beebavel_WickedWhimsAnimation.package"], 16)
@@ -68,13 +68,16 @@ class PrivateXxxTests(unittest.TestCase):
         self.assertEqual(sources["WW_SexyLunella_Animations.package"], 16)
         self.assertEqual(sources["WW_SexyLunella_Rough_Animations.package"], 12)
         self.assertEqual(sources["MaleSoloSelfSuck.package"], 1)
-        self.assertEqual(sum(sources.values()), 81)
+        # 22.12.2026: 40 weitere Clips aus den beiden Download-Paketen.
+        self.assertEqual(sources["WW_CherryPie_Animation_Lunar.package"], 10)
+        self.assertEqual(sources["WW_CherryPie_Bondage_Animation.package"], 30)
+        self.assertEqual(sum(sources.values()), 121)
 
     def test_new_private_animations_are_valid_glb_channels(self):
         node_count = len(self.doc.get("nodes", []))
         self.assertGreaterEqual(node_count, 185)
         anims = self.doc["animations"]
-        self.assertEqual(len(anims), 122)
+        self.assertEqual(len(anims), 162)
         total_channels = 0
         for anim in anims[41:]:
             self.assertGreater(len(anim["channels"]), 0, anim["name"])
@@ -99,10 +102,10 @@ class PrivateXxxTests(unittest.TestCase):
     def test_catalog_private_entries_and_gating(self):
         priv = [a for a in self.catalog["activities"] if a.get("private")]
         pub = [a for a in self.catalog["activities"] if not a.get("private")]
-        self.assertEqual(len(priv), 122)
+        self.assertEqual(len(priv), 162)
         self.assertEqual(len(pub), 547)
         self.assertEqual({a["id"] for a in priv}, set(jannik.PRIVATE_MOVEMENTS))
-        self.assertEqual(len(jannik.PRIVATE_MOVEMENTS), 122)
+        self.assertEqual(len(jannik.PRIVATE_MOVEMENTS), 162)
         for a in priv:
             # v68: explicit private clips are categorised NUDE and carry a binding
             # NUDE model requirement; their private access gate stays intact.
@@ -118,7 +121,7 @@ class PrivateXxxTests(unittest.TestCase):
         # Private entries never leak into public gallery/config surfaces.
         cfg = jannik.gallery_config({})
         self.assertEqual(len(cfg["movements"]), 547)
-        self.assertEqual(len(cfg["private_movements"]), 122)
+        self.assertEqual(len(cfg["private_movements"]), 162)
         public_ids = {m["id"] for m in cfg["movements"]}
         self.assertTrue(public_ids.isdisjoint(set(jannik.PRIVATE_MOVEMENTS)))
 

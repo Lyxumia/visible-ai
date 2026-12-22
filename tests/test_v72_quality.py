@@ -138,14 +138,14 @@ class PairAndMatrixQualityTests(unittest.TestCase):
     def test_complete_activity_matrix_669_and_required_columns(self):
         doc = _json("v72_activity_matrix.json")
         s = doc["summary"]
-        self.assertEqual(s["total_activities"], 669)
+        self.assertEqual(s["total_activities"], 709)
         self.assertEqual(s["public"], 547)
-        self.assertEqual(s["private"], 122)
+        self.assertEqual(s["private"], 162)
         self.assertEqual(s["pairs_total"], 65)
         self.assertEqual(s["incompatible"], 0)
         self.assertEqual(s["unassigned_marked_in_studio"], 26)
         rows = doc["activities"]
-        self.assertEqual(len(rows), 669)
+        self.assertEqual(len(rows), 709)
         for col in doc["columns"]:
             self.assertIn(col, rows[0])
         for r in rows:

@@ -30,23 +30,23 @@ class LibraryV67Tests(unittest.TestCase):
         public = [a for a in acts if not a["private"]]
         private = [a for a in acts if a["private"]]
         self.assertEqual(self.catalog["version"], "v70")
-        self.assertEqual(len(acts), 669)
+        self.assertEqual(len(acts), 709)
         self.assertEqual(len(public), 547)
-        self.assertEqual(len(private), 122)
-        self.assertEqual(self.report["active_total"], 669)
+        self.assertEqual(len(private), 162)
+        self.assertEqual(self.report["active_total"], 709)
         self.assertEqual(self.report["active_public"], 547)
-        self.assertEqual(self.report["active_private"], 122)
+        self.assertEqual(self.report["active_private"], 162)
         self.assertEqual(self.report["restored_public_clips_from_v67_archive"], 287)
         self.assertEqual(self.report["curated_pair_count"], 65)
         self.assertEqual(self.report["private_pairs"], 0)
-        self.assertEqual(self.report["neutral_names_assigned_total"], 138)
+        self.assertEqual(self.report["neutral_names_assigned_total"], 178)
         self.assertEqual(self.report["original_names_reconstructed_active_public"], 244)
         self.assertEqual(self.report["unassigned_total"], 26)
         self.assertEqual(self.report["incompatible_total"], 0)
-        self.assertEqual(self.report["nude_required_total"], 122)
+        self.assertEqual(self.report["nude_required_total"], 162)
         self.assertEqual(self.report["removed_synthetic_pairs_from_v56"], 152)
         self.assertEqual(self.curated["active_public"], 547)
-        self.assertEqual(self.curated["active_private"], 122)
+        self.assertEqual(self.curated["active_private"], 162)
         self.assertEqual(self.curated["archived_public"], 0)
         self.assertEqual(len(self.curated["added_public_ids"]), 353)
         self.assertEqual(len(self.curated["restored_public_ids"]), 287)
@@ -113,16 +113,16 @@ class LibraryV67Tests(unittest.TestCase):
             self.assertIsNone(self.by_id[aid]["original_name"])
             self.assertRegex(self.by_id[aid]["name"], r"(?i)(sequenz|geste)\s+\d+")
         private_names = [a["name"] for a in self.catalog["activities"] if a["private"]]
-        self.assertEqual(len(set(private_names)), 122)
+        self.assertEqual(len(set(private_names)), 162)
         self.assertTrue(all(("Pose" in n or "Bewegung" in n) for n in private_names))
         self.assertTrue(all("Privatclip" not in n for n in private_names))
 
     def test_private_manifest_keeps_access_restrictions_and_contains_no_source_names(self):
         clips = self.private_web["clips"]
         self.assertEqual(self.private_web["version"], "v70")
-        self.assertEqual(len(clips), 122)
+        self.assertEqual(len(clips), 162)
         self.assertEqual(clips[0]["id"], "private_01")
-        self.assertEqual(clips[-1]["id"], "private_122")
+        self.assertEqual(clips[-1]["id"], "private_162")
         for c in clips:
             self.assertEqual(c["category"], "nude")
             self.assertEqual(c["required_outfit"], "nude")
@@ -139,7 +139,7 @@ class LibraryV67Tests(unittest.TestCase):
         # Full local manifest keeps original source references and adds original name when evidenced.
         full = json.loads((ROOT / "Avatare/Animations/private_clips.json").read_text(encoding="utf-8"))
         self.assertEqual(full["version"], "v70")
-        self.assertEqual(len(full["clips"]), 122)
+        self.assertEqual(len(full["clips"]), 162)
         self.assertTrue(any(c.get("original_name") for c in full["clips"]))
         self.assertTrue(all(c.get("display_name") and c.get("motion") for c in full["clips"]))
         self.assertTrue(all(c.get("category") == "nude" and c.get("required_outfit") == "nude" for c in full["clips"]))
@@ -156,7 +156,7 @@ class LibraryV67Tests(unittest.TestCase):
         self.assertEqual(movement["outfits"], ["alltag", "sport", "nude", "basis"])
         self.assertTrue(movement["paired"])
         self.assertEqual(len(cfg["movements"]), 547)
-        self.assertEqual(len(cfg["private_movements"]), 122)
+        self.assertEqual(len(cfg["private_movements"]), 162)
         self.assertEqual(len([m for m in cfg["movements"] if m.get("section") == "unassigned"]), 25)
         self.assertTrue(all(m.get("required_outfit") == "nude" for m in cfg["private_movements"]))
         public_ids = {m["id"] for m in cfg["movements"]}

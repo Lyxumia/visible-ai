@@ -64,12 +64,12 @@ class V70CatalogTests(unittest.TestCase):
         public = [a for a in acts if not a["private"]]
         private = [a for a in acts if a["private"]]
         self.assertEqual(self.catalog["version"], "v70")
-        self.assertEqual(len(acts), 669)
+        self.assertEqual(len(acts), 709)
         self.assertEqual(len(public), 547)
-        self.assertEqual(len(private), 122)
-        self.assertEqual(self.library_report["active_total"], 669)
+        self.assertEqual(len(private), 162)
+        self.assertEqual(self.library_report["active_total"], 709)
         self.assertEqual(self.library_report["active_public"], 547)
-        self.assertEqual(self.library_report["active_private"], 122)
+        self.assertEqual(self.library_report["active_private"], 162)
         self.assertEqual([c["id"] for c in self.catalog["categories"]].__len__(), 18)
         for cat in ("kueche", "buero", "wellness"):
             self.assertIn(cat, [c["id"] for c in self.catalog["categories"]])

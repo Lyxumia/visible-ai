@@ -34,9 +34,9 @@ class PropBindingV69Tests(unittest.TestCase):
 
     def test_library_integrity_preserved_and_metadata_attached(self):
         self.assertEqual(self.catalog["version"], "v70")
-        self.assertEqual(len(self.catalog["activities"]), 669)
+        self.assertEqual(len(self.catalog["activities"]), 709)
         self.assertEqual(len(self.public_ids), 547)
-        self.assertEqual(len([a for a in self.catalog["activities"] if a.get("private")]), 122)
+        self.assertEqual(len([a for a in self.catalog["activities"] if a.get("private")]), 162)
         self.assertEqual(len([a for a in self.catalog["activities"] if a.get("section") == "unassigned"]), 25)
         # No private entry carries prop/bath metadata or source leaks.
         for a in self.catalog["activities"]:

@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -79,13 +79,30 @@ def tone_skin(img):
     return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 
-def warm_skin(img, strength=0.8):
-    """Warm sun-tanned skin grade on skin-masked texels only (zero cloth spill)."""
+def warm_skin(img, strength=0.8, relaxed_highlights=False, relaxed_ref_rgb=None):
+    """Warm sun-tanned skin grade on skin-masked texels only (zero cloth spill).
+
+    ``relaxed_highlights`` includes bright, less saturated skin highlights
+    (washes on the glutes/feet) that fail the strict cloth-rejection ratio but
+    are still warm skin. If ``relaxed_ref_rgb`` is supplied, relaxed pixels
+    must also match the raw nude skin reference within 30 levels, so coloured
+    or beige garment texels in outfit atlases stay untouched.
+    """
     if strength <= 0:
         return img
     a = np.array(img).astype(np.float32)
     rgb = a[..., :3]
-    m = (a[..., 3] > 0) & strict_skin_mask(rgb.astype(np.uint8))
+    skin8 = rgb.astype(np.uint8)
+    m = (a[..., 3] > 0) & strict_skin_mask(skin8)
+    if relaxed_highlights:
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        relax = ((a[..., 3] > 0) & bh.skin_mask(skin8)
+                 & (r >= g * 1.14) & (g >= b * 1.05) & ((r - b) >= 22)
+                 & (r > 140) & (r < 248))
+        if relaxed_ref_rgb is not None and relaxed_ref_rgb.shape[:2] == rgb.shape[:2]:
+            ref = relaxed_ref_rgb[..., :3] if relaxed_ref_rgb.ndim == 3 else relaxed_ref_rgb
+            relax &= np.abs(rgb - ref).max(axis=2) <= 30
+        m |= relax
     x = np.clip(rgb / 255.0, 0.0, 1.0)
     # gentle warm bronze: deepen slightly, lift red, keep green natural, soften blue
     x = np.power(x, 1.035 + 0.025 * strength)
@@ -168,7 +185,7 @@ def leg_region_mask(glb_path: Path, width: int, height: int) -> np.ndarray:
     for i in range(0, len(idx) - 2, 3):
         i0, i1, i2 = idx[i], idx[i + 1], idx[i + 2]
         cen = tuple((pos[i0][k] + pos[i1][k] + pos[i2][k]) / 3.0 for k in range(3))
-        if region_weight(cen, "legs")[0] <= 0:
+        if region_weight(cen, "legs")[0] <= 0 or cen[2] < 0.125:
             continue
         poly = [(uv[j][0] * width, uv[j][1] * height) for j in (i0, i1, i2)]
         draw.polygon(poly, fill=255)
@@ -181,12 +198,16 @@ def lift_leg_skin(img, mask, gain):
         return img
     a = np.array(img).astype(np.float32)
     rgb = a[..., :3]
-    sel = mask & (a[..., 3] > 0) & strict_skin_mask(rgb.astype(np.uint8))
+    # Soften the rasterised mask boundary (ankle) so there is no polygonal
+    # bright patch on the foot/ankle; feet themselves stay outside the mask.
+    soft = np.asarray(Image.fromarray((np.asarray(mask).astype(np.uint8) * 255))
+                      .filter(ImageFilter.GaussianBlur(7)), dtype=np.float32) / 255.0
+    sel = (a[..., 3] > 0) & strict_skin_mask(rgb.astype(np.uint8))
+    blend = np.clip(soft * sel.astype(np.float32), 0.0, 1.0)
     lifted = rgb * float(gain)
     lifted = np.where(lifted > 235.0, 235.0 + (lifted - 235.0) * 0.35, lifted)
-    rgb2 = rgb.copy()
-    rgb2[sel] = np.clip(lifted[sel], 0, 255)
-    a[..., :3] = rgb2
+    rgb2 = rgb * (1.0 - blend[..., None]) + lifted * blend[..., None]
+    a[..., :3] = np.clip(rgb2, 0, 255)
     return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 

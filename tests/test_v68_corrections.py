@@ -29,17 +29,17 @@ class LibraryV68Tests(unittest.TestCase):
     def test_complete_library_restores_all_previous_public_animations(self):
         acts = self.catalog["activities"]
         self.assertEqual(self.catalog["version"], "v70")
-        self.assertEqual(len(acts), 669)
+        self.assertEqual(len(acts), 709)
         self.assertEqual(len(self.archive["activities"]), 603)
         # v70 extends the preserved v69 baseline with 66 public kitchen/study/wellness clips.
         self.assertTrue({a["id"] for a in self.archive["activities"]} <= {a["id"] for a in acts})
         public = [a for a in acts if not a["private"]]
         private = [a for a in acts if a["private"]]
         self.assertEqual(len(public), 547)
-        self.assertEqual(len(private), 122)
-        self.assertEqual(self.report["active_total"], 669)
+        self.assertEqual(len(private), 162)
+        self.assertEqual(self.report["active_total"], 709)
         self.assertEqual(self.report["active_public"], 547)
-        self.assertEqual(self.report["active_private"], 122)
+        self.assertEqual(self.report["active_private"], 162)
         self.assertEqual(self.report["restored_public_clips_from_v67_archive"], 287)
         self.assertEqual(self.report["v67_active_public"], 194)
         self.assertEqual(self.report["v67_archived_public"], 287)
@@ -60,7 +60,7 @@ class LibraryV68Tests(unittest.TestCase):
         for aid in ("fitness_dumbbell", "bad_shave", "ballet_pose_04", "stormi_idle_01",
                     "a2_ouija_01", "ls_rejection_01", "a2_actionsprung_01"):
             self.assertIn(aid, self.by_id)
-        self.assertEqual(self.report["motion_valid_total"], 669)
+        self.assertEqual(self.report["motion_valid_total"], 709)
 
     def test_unassigned_section_lists_unclear_clips_selectable(self):
         sections = [s["id"] for s in self.catalog["library_sections"]]
@@ -114,12 +114,12 @@ class LibraryV68Tests(unittest.TestCase):
         fams = Counter(a.get("family") for a in self.catalog["activities"])
         self.assertGreater(max(fams.values()), 20)
         self.assertTrue(all(v >= 1 for v in fams.values()))
-        self.assertEqual(self.report["neutral_names_assigned_total"], 138)
+        self.assertEqual(self.report["neutral_names_assigned_total"], 178)
 
     def test_nude_category_and_binding_requirement_on_all_private_clips(self):
         private = [a for a in self.catalog["activities"] if a["private"]]
-        self.assertEqual(len(private), 122)
-        self.assertEqual(self.report["nude_required_total"], 122)
+        self.assertEqual(len(private), 162)
+        self.assertEqual(self.report["nude_required_total"], 162)
         self.assertEqual(self.report["nude_category_ids"], [a["id"] for a in private])
         for a in private:
             self.assertEqual(a["category"], "nude")
@@ -133,7 +133,7 @@ class LibraryV68Tests(unittest.TestCase):
         # Web manifest remains sanitised and keeps the private access metadata.
         clips = self.private_web["clips"]
         self.assertEqual(self.private_web["version"], "v70")
-        self.assertEqual(self.private_web["count"], 122)
+        self.assertEqual(self.private_web["count"], 162)
         raw = (ROOT / "web/static/avatar3d/private_clips.json").read_text(encoding="utf-8")
         for secret in ("Beebavel", "SexyLunella", "WickedWhims", "Kzero", "CumMesh", "XXX", ".package"):
             self.assertNotIn(secret, raw)
@@ -150,7 +150,7 @@ class LibraryV68Tests(unittest.TestCase):
                 self.assertNotEqual(a["category"], "nude", a["id"])
         cfg = jannik.gallery_config({})
         self.assertEqual(len(cfg["movements"]), 547)
-        self.assertEqual(len(cfg["private_movements"]), 122)
+        self.assertEqual(len(cfg["private_movements"]), 162)
         self.assertTrue(all(m["category"] == "nude" and m["required_outfit"] == "nude" for m in cfg["private_movements"]))
         self.assertEqual(len(cfg["library_sections"]), 9)
         self.assertEqual(living._public_catalog().__len__(), 547)

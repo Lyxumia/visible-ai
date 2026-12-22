@@ -136,9 +136,12 @@ class V66BodyHairTests(unittest.TestCase):
                         self.assertFalse(bool(mat.get("doubleSided", False)), path)
         self.assertEqual(axilla_with_hair, 31)
         self.assertEqual(total_meshes, 63)
-        self.assertEqual(total_verts, 1618646)
+        # +5 exported seam vertices after the natural glute/cloth reshape
+        # (triangles unchanged); total size +0.37 % for the additional
+        # glute/hand/foot hair detail on all eight avatars.
+        self.assertEqual(total_verts, 1618651)
         self.assertEqual(total_tris, 2708509)
-        self.assertLessEqual(total_bytes, 322000000)
+        self.assertLessEqual(total_bytes, 324000000)
 
 
 if __name__ == "__main__":

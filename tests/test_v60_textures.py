@@ -19,34 +19,34 @@ HAIR_TRIMMED = ("jannik_schumann", "ian_francis", "matthias_schweighoefer",
 ALL_AVATARS = RESTORED + ("mark_phillips", "anton_drieger")
 
 EXPECTED_NUDE_ATLAS_PIXEL_SHA256 = {
-    "mateo_busch": "014614bc4ad0ff364120593bd6824351c0c497805bdd49e46d7930dd35551c45",
-    "matthias_schweighoefer": "7aef1bc1f7750fab33b604cab3b0bc3350374c9caba81199b98af7d75aeb9a2a",
-    "johnny_schwarz": "d99645b50baf13db2bd25e798bc6bbd80477c56b2dabc19ddeddef63fbcde46b",
-    "ian_francis": "139a04a02571fed78bc1f0c56eff1a1890006399717b39a5962f6f8e92db216e",
-    "jannik_schumann": "9d8f3afd7edf445013869e959efeb94cd20fc772bc10a5474dc67314f5d536f7",
-    "colten_derozen": "0e3a670bb7cbc5234d454225f588864690062899fe11f43279a1fc280956f127",
-    "mark_phillips": "8f44e6a31d975366733cad5467d9bcf207f30f07439b505b5f719887d3348b47",
-    "anton_drieger": "d01615907d9ddab75a5a91e11a6222356cf8b4a2f1cfca42da990470a5cc816f",
+    "mark_phillips": "b7e3b86b3fdae50a487c5872d16d9065076bdf15543e57c6e7aba71a38454192",
+    "colten_derozen": "c254cd255e5a02ef9cc9174299a5b38a7838ab8e2565e339defbdb1c0cc38505",
+    "anton_drieger": "3840fd95a2b46df539e26676f5fc2b540234f5ed91153864c2dbce3dec0b296d",
+    "jannik_schumann": "26d14d26605d34998707565879e66597e2b14cdb2a4ddef70baa1d88d91e8f18",
+    "ian_francis": "8e66c2d16dafa422c31e67550076011aa5527d0afd698a2029afe883b4d549e5",
+    "johnny_schwarz": "377e910ffa397624d9c533134e285adb31c7260459e150ec97a54165f972723b",
+    "mateo_busch": "85da4ad5eb6b57c72ba15d8ccc8a528792a4238445cb4f90297bfe40b179db1d",
+    "matthias_schweighoefer": "db9d4faef26eca582e2bede45721b2dce4eeb2490ad8764e978ad29b4381e670",
 }
 EXPECTED_BASIS_ATLAS_PIXEL_SHA256 = {
-    "mateo_busch": "fd6a182613910e40526a489494cfd38fd68bf37e5dddf2e5451656e291eec4d0",
-    "matthias_schweighoefer": "7aef1bc1f7750fab33b604cab3b0bc3350374c9caba81199b98af7d75aeb9a2a",
-    "johnny_schwarz": "9213e2d1c968052c2e2b812bc95ad34321816beb92c82c9e79da5ee28ccb14cd",
-    "ian_francis": "297c6b1bcc2e5c5d7c807fdd1c1cb53a840a64e70dad8db79412812dcc330716",
-    "jannik_schumann": "5d29d9a1dc1e0e40f8eff9e5fe01b2d0bf218a36e6f3662eea1200e8c4561149",
-    "colten_derozen": "82814e116dd1028565491b0da4b89fe8b3416a6e98b13c6deb56553d166244eb",
-    "mark_phillips": "b92e20da7fe7f78c59a1c685f2d81fb3582f992a42324a2192a143dcd9eb6578",
-    "anton_drieger": "fa48729fb49fa70af801a9e2938d041c9dd4cfbaf3f35f20dfa7b7debd659ee2",
+    "mark_phillips": "61ed6a0c941329f495e9fbc9d8c7cf9c18285db0b3e176fa21a42e79d4ca84ba",
+    "colten_derozen": "e585d2b413d52d81b6e30a2de01e6ae591c1edfd4e3201216e0096fbd470246b",
+    "anton_drieger": "f20e93490344caa2f398064e8245bc856c87dbad615fa14fd44b3c2572adf8ae",
+    "jannik_schumann": "3825a44962981d4939d9e8d99c09ad9ed12cbaa8b7d7337fb28bc1f8c794dcf3",
+    "ian_francis": "bb7b8914474adb8e72bfa78b4ae5d49f6f26be256f56a60178047b4acc557313",
+    "johnny_schwarz": "68ce01aaf9f1dcdabca1762dce9b31766ef5b63d0b3ca5709a7be82cce41b668",
+    "mateo_busch": "3f1b64876536eed65865d968bbcd4187ea56a4401eb977b0ce854d85327e41bd",
+    "matthias_schweighoefer": "db9d4faef26eca582e2bede45721b2dce4eeb2490ad8764e978ad29b4381e670",
 }
 EXPECTED_PUBIC_REGION_SHA256 = {
-    "mateo_busch": "633b8b19fd9371e7c4f2ec22936c8524fe3ec51b47e516949f199c59967d8ab9",
-    "matthias_schweighoefer": "2beddb30db819ae9b6284a9034b4ed0139f9cda02fd132374e94449e0ca1bf51",
-    "johnny_schwarz": "7541a186d87f9cf22ac8c613048028cea90a69d58ebc261338b7d0a50d910c23",
-    "ian_francis": "92b5c20b9f646d32b3f653e317cfb48790922c50262d1725483498661c03d39a",
-    "jannik_schumann": "07e95ea6d81d12dc1a18e4963064b6f3cceae3a9bb2be06ea6da4fd231856f0e",
-    "colten_derozen": "ba556c64aee79f85c91cecb6bceaa2723d090dfc3cc6b33ffa6b407e22942d84",
-    "mark_phillips": "349cb36a9324411d1e07cfd6e43e01be987a74edd5567e53cfc4a9d81dc4d8e0",
-    "anton_drieger": "c5cc035bf667346fc36db452f0766f7e90159b8d3bee12414e0d862c79f074ec",
+    "mark_phillips": "78b08d7462741826946bd95b4de63405dd923f01bd7900dccae518522953760a",
+    "colten_derozen": "e02f780bbc7c04a5d08f94b1339a76b21dafe4dc5f2d3bd56a207fbe2f8b4a69",
+    "anton_drieger": "1746499e10fa00ecff2ec440889149cb54334f5ac2e51bdae28ae1d9b534e14a",
+    "jannik_schumann": "88325470a5491cf59356a04291dd48e6e83ebdf0100646b884283606d5d4bb8a",
+    "ian_francis": "15eb972139214b3bfb7f496c7c2c3c7a7d8287c030f5ee5f6281e84448639324",
+    "johnny_schwarz": "ec795bf4ba534754f19209647f2678488740d5e180ba1dbe95400f1416058f78",
+    "mateo_busch": "844ae3eba53486396bbdda4db71960366374712925942f3635077a1ea8fecb6b",
+    "matthias_schweighoefer": "302235a6bd85e7953e63a14b0cf663eb7649aed2a05269fefb246a655759372d",
 }
 EXPECTED_MATTHIAS_PENIS_SHA256 = "0ad0a4d859fefad8b841a9be71a5fb5bfa651c0fd39da5572668f39f0cba0a25"
 EXPECTED_MATTHIAS_BASIS_PENIS_SHA256 = "1471cf2fa42afa854c166d4a0357b450925dfdfc7b23299771d79244e68f127c"
@@ -199,11 +199,11 @@ class TextureV60Tests(unittest.TestCase):
 
     def test_jannik_hand_and_foot_dorsal_hair(self):
         expected = {
-            ("nude", "hand"): "30f2e17f809c676d2866a0fa1296a603d9a1501b9a5edc6f2b4d69d5bd1cd3ba",
-            ("nude", "foot"): "e3350a1b75a85f05122d0d0dfc8cd41ccf851ff69e15cbb341cba6336d0a26a2",
-            ("alltag", "hand"): "d119f6c00887a99b27df6e352a79e007537da7e6e6298d6102f2dbed8be0f7ac",
-            ("sport", "hand"): "84397363a50714eb09b98aa992ff29b2226d1feb50bbf9e619b5357f40e436b8",
-            ("sport", "foot"): "c22229a819c6416c5bd78e0e7820a44218ed3fc474e12970664988a5d151ee3c",
+            ("nude", "hand"): "4f8f15a96bd91913975ae4cc3d33123d8bdf0bb0a2afe033644031a0844d194b",
+            ("nude", "foot"): "6a9365254d4dfc07f7064582b53f79d2dd6595e18ca4acbc53a25c24977722d0",
+            ("alltag", "hand"): "bc84adbbee2d8c7e1563bf93f121defb04a64de3cabd39e0e8eea8762d9258c2",
+            ("sport", "hand"): "61ad14e9f04c85aefd68422d68f684e2f027570134dec15102e638da8c4285ce",
+            ("sport", "foot"): "7b2bfd89a335e0e7950493689e5e2d1326786e6f8328e7cd6dbebc0fa602b215",
         }
         rois = {"hand": (1040, 2860, 2048, 3190), "foot": (0, 3750, 1024, 4096)}
         # v65: Basis carries the same dorsal hair as Sport/Nude.
@@ -211,9 +211,9 @@ class TextureV60Tests(unittest.TestCase):
         _name, raw = _body_diffuse(imgs)
         basis_arr = np.asarray(Image.open(io.BytesIO(raw)).convert("RGBA"))
         self.assertEqual(hashlib.sha256(basis_arr[2860:3190, 1040:2048].tobytes()).hexdigest(),
-                         "b89e84a687286383a1e923e95125cc7120775c549ce9734e947e56e45ae298fb")
+                         "131bf5c63945b06a5ee3873467334a35b09941756fbeecf9712f7057bc494bcf")
         self.assertEqual(hashlib.sha256(basis_arr[3750:4096, 0:1024].tobytes()).hexdigest(),
-                         "4d936b3c77625f91346618276edde692ec3191d765aba69b425e928cc4fe52bd")
+                         "30a8e219e107b40cb4599bff20c9d8e557d029ffb826738e9a18c3d621b1caad")
         for slot in ("nude", "alltag", "sport"):
             doc, imgs = _glb_images(ROOT / f"assets/avatar3d/jannik_schumann_{slot}.glb")
             _name, raw = _body_diffuse(imgs)
@@ -226,8 +226,8 @@ class TextureV60Tests(unittest.TestCase):
                 digest = hashlib.sha256(arr[y0:y1, x0:x1].tobytes()).hexdigest()
                 self.assertEqual(digest, expected[(effective, region)], (slot, region))
         # Die Alltag-/Sport-GLBs tragen die neuen Jannik-Atlanten.
-        for slot, digest in (("alltag", "4366d02356010ca948942e47281fa71b400246c4c9aec66b050d31a8e2f3e0aa"),
-                             ("sport", "4371feaab42275d7d80805c228faf6bd2769be3f69ca0458d4fb8753ef839f8d")):
+        for slot, digest in (("alltag", "8831041ddd03c8445c2c88f03c1f600b3b8dc05ff61356112edfe7622a0ad0fc"),
+                             ("sport", "117d30df004bde2ec77115b9e93d53bb89985bbb0e3992d1834e15a72f2f6bb7")):
             doc, imgs = _glb_images(ROOT / f"assets/avatar3d/jannik_schumann_{slot}.glb")
             _name, raw = _body_diffuse(imgs)
             arr = np.asarray(Image.open(io.BytesIO(raw)).convert("RGBA"))
