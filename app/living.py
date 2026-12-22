@@ -722,18 +722,16 @@ def variant_payloads(activity: dict, catalog: dict[str, dict], music: bool = Fal
     base_slot = str(base_env.get("slot") or "")
     if base_slot:
         same_slot = [c for c in cands if str((c.get("environment_binding") or {}).get("slot") or "") == base_slot]
-        if len(same_slot) >= 2:
-            cands = same_slot
+        cands = same_slot
     base_outfit = base.get("required_outfit") or ""
     same_outfit = [c for c in cands if (c.get("required_outfit") or "") == base_outfit]
-    if len(same_outfit) >= 2:
-        cands = same_outfit
-    # Prefer the same posture (standing vs sitting vs lying) so variants do not
-    # visibly jump between furniture levels; relax only if fewer than two remain.
+    cands = same_outfit
+    # Never substitute a standing clip at a seated station, even for a singleton.
     posture = (base.get("motion") or {}).get("posture") or ""
     same_posture = [c for c in cands if ((c.get("motion") or {}).get("posture") or "") == posture]
-    if len(same_posture) >= 2:
-        cands = same_posture
+    cands = [c for c in same_posture if _everyday(c)]
+    if aid == "k70_island_sit" or len(cands) < 2:
+        return []
     # For phone sessions keep the same screen family where possible (calls stay
     # calls, reading stays reading); otherwise use the whole prop session.
     if group.startswith("phone_") and base.get("prop_binding"):
@@ -841,6 +839,43 @@ def _pair_scene_filter(candidates: list[dict], preferred_scene: str) -> list[dic
     return same
 
 
+def _varied_daily_pool(pool, history, catalog):
+    """Prefer a new purpose over another take of the same interaction."""
+    def purpose(item):
+        key = item["id"]
+        if key.startswith(("a2sit_", "ls_conversation_sit")):
+            return "sitzgespraech"
+        return activity_family(key, item.get("clip"), item.get("scene"), item.get("category"))
+
+    recent = [purpose(catalog.get(key) or {"id": key}) for key in history[-3:]]
+    for size in (3, 2, 1, 0):
+        fresh = [a for a in pool if a["id"] not in history[-6:]
+                 and (not size or purpose(a) not in recent[-size:])]
+        if fresh:
+            return fresh
+    return [a for a in pool if a["id"] not in history[-1:]] or pool
+
+
+def _everyday(item):
+    key = item["id"]
+    return not (item.get("private") or item.get("incompatible")
+                or key.startswith(("k70_apple_", "k70_cereal_choke", "k70_tray_walk_collapse",
+                                   "k70_pc_help_", "k70_wash_talk_", "a2_ouija_", "ls_rejection_"))
+                or key.endswith(("_child", "_collapse")))
+
+
+def _pair_alternatives(pairs, excluded):
+    # Different takes of the same seated conversation count as one event.
+    def kind(p):
+        key = p["id"]
+        if key.startswith(("pair_sitzdialog_", "pair_sofaplausch_", "pair_conversation_sit_")):
+            return "sofa_dialog"
+        return p.get("family") or key
+    recent = {kind(p) for p in pairs if p["id"] in (excluded or ())}
+    return [p for p in pairs if not p["id"].startswith("pair_apple_snack_")
+            and kind(p) not in recent]
+
+
 def choose_pair_for(phase: str, music: bool, rng: random.Random, preferred_scene: str = "",
                     exclude_ids: set[str] | None = None) -> dict | None:
     """Pick a genuine public, positive synchronized pair appropriate for the phase."""
@@ -853,10 +888,10 @@ def choose_pair_for(phase: str, music: bool, rng: random.Random, preferred_scene
         return None
     else:
         pairs = [p for p in pair_catalog()["pairs"] if not p.get("private") and pair_is_positive(p)]
-    if exclude_ids:
-        fresh = [p for p in pairs if p.get("id") not in exclude_ids]
-        if fresh:
-            pairs = fresh
+    if not music:
+        pairs = _pair_alternatives(pairs, exclude_ids)
+    elif exclude_ids:
+        pairs = [p for p in pairs if p["id"] not in exclude_ids] or pairs
     if not pairs:
         return None
     if phase in ("sleep", "wakeup", "wind_down"):
@@ -893,10 +928,7 @@ def choose_pair_for_focus(phase: str, music: bool, rng: random.Random, preferred
     all_pairs = [p for p in pair_catalog()["pairs"] if not p.get("private") and pair_is_positive(p)]
     if not all_pairs:
         return None
-    if exclude_ids:
-        fresh = [p for p in all_pairs if p.get("id") not in exclude_ids]
-        if fresh:
-            all_pairs = fresh
+    all_pairs = _pair_alternatives(all_pairs, exclude_ids)
     kinds = FOCUS_KINDS.get(str(focus or "").lower())
     cand = [p for p in all_pairs if p.get("kind") in kinds] if kinds else list(all_pairs)
     if not cand:
@@ -1000,6 +1032,12 @@ def choose_room_activity(avatar: str, block: dict, cfg: dict, now: datetime, roo
         pool = [catalog[i] for i in ("stand", "relaxed", "seated", "breath") if i in catalog and i not in exclude]
     if not pool:
         return None
+    if not block.get("custom"):
+        if room == "study" and exclude.intersection({"k70_laptop_desk", "k70_pc_help_b"}):
+            return None
+        pool = _varied_daily_pool([a for a in pool if _everyday(a)], history, catalog)
+        if not pool:
+            return None
     scored = []
     for item in pool:
         score = _score_activity(item, block, prof, avatar, history, now, music=False,
@@ -1056,6 +1094,10 @@ def choose_scene_activity(avatar: str, block: dict, cfg: dict, now: datetime, sc
         pool = [catalog[i] for i in fallback if i in catalog and i not in exclude]
     if not pool:
         return None
+    if not block.get("custom"):
+        pool = _varied_daily_pool([a for a in pool if _everyday(a)], history or [], catalog)
+        if not pool:
+            return None
     scored = []
     for item in pool:
         score = _score_activity(item, block, prof, avatar, history or [], now, music=False,
@@ -1301,6 +1343,15 @@ def choose_activity(avatar: str, block: dict, cfg: dict | None = None, now: date
         pool = list(catalog.values())
     if not pool:
         raise RuntimeError("Keine öffentlichen Aktivitäten im Katalog")
+    if not music and not shared and not block.get("custom") and not lc["playlists"].get(aid):
+        safe = [a for a in pool if _everyday(a)]
+        if phase == "work" and not pool_override and history and history[-1] == "k70_laptop_desk":
+            safe = [catalog[i] for i in ("relaxed", "breath", "weight_shift") if i in catalog] or safe
+        if not safe:
+            safe = [a for a in catalog.values() if a["id"] in ("stand", "relaxed", "breath")]
+        pool = _varied_daily_pool(safe, history, catalog)
+        if not pool:
+            raise RuntimeError("Keine geeignete Alltagsaktivität verfügbar")
     scored = []
     for item in pool:
         score = _score_activity(item, block, prof, aid, history, now, music=music,
@@ -1922,7 +1973,7 @@ class LivingController:
         if (comp and not (phase == "wellness" and wellness_step == "cooling")
                 and (chosen.get("id") in shower_ids or (chosen.get("effect") or "") in shower_effects)):
             pool = [catalog[i] for i in PHASE_POOLS.get(block.get("phase", "hygiene"), [])
-                    if i in catalog and i not in shower_ids and (catalog[i].get("effect") or "") not in shower_effects]
+                    if i in catalog and _everyday(catalog[i]) and i not in shower_ids and (catalog[i].get("effect") or "") not in shower_effects]
             if pool:
                 scored = [(_score_activity(a, block, prof, self.avatar, self.history, dt, self.music), a) for a in pool]
                 chosen = max(scored, key=lambda x: x[0])[1]
@@ -2068,6 +2119,8 @@ class LivingController:
                         comp_scene = (cact.get("scene") if cact else "") or apartment.scene_for_room(croom)
                     if cact is None:
                         cact = catalog.get("stand") or activity
+                        if comp_scene == "study":
+                            comp_scene = "living"
                     comp_payload = make_companion_payload(cact, comp_block, placement="parallel",
                                                           shared=False, primary_activity=activity["id"],
                                                           scene_override=comp_scene,

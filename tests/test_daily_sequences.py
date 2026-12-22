@@ -31,3 +31,20 @@ class DailySequences(unittest.TestCase):
         self.catalog["k70_bowl_eat_01"] = {"private": True, "clip": "test"}
         self.catalog.pop("k70_bowl_eat_02")
         self.assertFalse(self.after("lunch", "k70_cook_idle"))
+
+class DailyVariety(unittest.TestCase):
+    def test_no_station_changes(self):
+        catalog = living._public_catalog()
+        for key in ("k70_laptop_desk", "k70_island_sit"):
+            self.assertFalse(living.variant_payloads(catalog[key], catalog))
+        choices = living.variant_payloads(catalog["k70_tea_sip_talk"], catalog)
+        self.assertNotIn("k70_cereal_choke", [v["id"] for v in choices])
+
+    def test_new_purpose_over_another_take(self):
+        catalog = living._public_catalog()
+        pool = [catalog[k] for k in ("a2sit_sitzdialog_02", "a2sit_sofaplausch_01", "k70_mix_idle")]
+        self.assertEqual(living._varied_daily_pool(pool, ["a2sit_sitzdialog_01"], catalog), pool[-1:])
+
+    def test_pair_alternatives(self):
+        pairs = [{"id": name} for name in ("pair_sitzdialog_01", "pair_sofaplausch_01", "pair_pc_help")]
+        self.assertEqual(living._pair_alternatives(pairs, {"pair_sitzdialog_01"}), pairs[-1:])
