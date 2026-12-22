@@ -15,7 +15,7 @@ from ipaddress import ip_address, ip_network
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB_BUILD = "mateo-v76"
+WEB_BUILD = "mateo-v77"
 DATA_DIR = Path(os.environ.get("VISIBLE_DATA", ROOT / "data")).resolve()
 CERT_DIR = DATA_DIR / "certs"
 MEDIA_DIR = DATA_DIR / "media"

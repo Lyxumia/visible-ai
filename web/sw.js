@@ -8,20 +8,20 @@
  */
 'use strict';
 
-var VERSION = 'mateo-v76';
+var VERSION = 'mateo-v77';
 var CACHE_STATIC = 'mateo-static-' + VERSION;
 var CACHE_PAGES = 'mateo-pages-' + VERSION;
 
 var CORE = [
-  '/static/app.js?v=79',
+  '/static/app.js?v=80',
   '/static/jannik.js?v=16',
   '/static/vendor/three.min.js',
   '/static/vendor/GLTFLoader.js',
-  '/static/avatar3d_layout.js?v=6',
-  '/static/avatar3d.js?v=45',
+  '/static/avatar3d_layout.js?v=7',
+  '/static/avatar3d.js?v=46',
   '/static/avatar3d_props.js?v=7',
   '/static/avatar3d_companion.js?v=18',
-  '/static/avatar3d_apartment.js?v=8',
+  '/static/avatar3d_apartment.js?v=9',
   '/static/avatar3d/pair_animations.json',
   '/static/avatar3d/prop_bindings.json?v=77',
   '/static/avatar3d/kitchen_computer_manifest.json',

@@ -2173,30 +2173,39 @@
     return base;
   };
 
+  // Hard lower bound for avatar-facing illumination. Day/night phases may change
+  // background colour and room lamps, but the avatar itself must never be dim.
+  var AVATAR_LIGHT_FLOOR = { ambient: 0.90, key: 1.18, fill: 0.62, rim: 0.48, exposure: 1.04 };
+
   A.prototype.setApartmentDayLight = function (hour, occupiedRooms, phaseOverride) {
     if (!this.apartmentMode) return null;
     var L = layout(), lightCfg = (L && L.lighting) || {};
     var phases = lightCfg.phases || {};
     var h = ((Number(hour) % 24) + 24) % 24;
     var phaseId = phaseOverride || (h >= 21 || h < 6 ? 'night' : h < 10 ? 'morning' : h < 17 ? 'day' : 'evening');
-    var p = phases[phaseId] || phases.day || { ambient: .8, key: 1, fill: .5, rim: .4, bg: '#c8d9e6', exposure: 1.04 };
+    var p = phases[phaseId] || phases.day || { ambient: .95, key: 1.24, fill: .68, rim: .54, bg: '#c8d9e6', exposure: 1.08 };
     var T = root.THREE;
     var base = this._aptLights();
     if (!this._aptColorScratch) this._aptColorScratch = { bg: new T.Color(), key: new T.Color() };
     if (this.scene.background && this.scene.background.isColor) this.scene.background.set(this.presentationMode ? '#000000' : (p.bg || '#c8d9e6'));
+    var ambientI = Math.max(AVATAR_LIGHT_FLOOR.ambient, Number(p.ambient) || 0);
+    var keyI = Math.max(AVATAR_LIGHT_FLOOR.key, Number(p.key) || 0);
+    var fillI = Math.max(AVATAR_LIGHT_FLOOR.fill, Number(p.fill) || 0);
+    var rimI = Math.max(AVATAR_LIGHT_FLOOR.rim, Number(p.rim) || 0);
+    var exposureI = Math.max(AVATAR_LIGHT_FLOOR.exposure, Number(p.exposure) || 0);
     if (this.ambient) {
-      this.ambient.intensity = Number(p.ambient) || .7;
+      this.ambient.intensity = ambientI;
       this.ambient.color.set(p.keyColor || '#fff7ef');
-      this.ambient.groundColor.set(phaseId === 'night' ? 0x0c111b : (phaseId === 'evening' ? 0x3b2b2a : 0x2a2f38));
+      this.ambient.groundColor.set(phaseId === 'night' ? 0x485060 : (phaseId === 'evening' ? 0x4e5158 : 0x525a66));
     }
     var dirs = (base && base.dirs) || [];
-    var scales = [Number(p.key) || .8, Number(p.fill) || .45, Number(p.rim) || .38, Number(p.rim) || .38];
     dirs.forEach(function (d, i) {
-      if (i === 0) { d.light.intensity = d.intensity * scales[0] / Math.max(.01, (base.dirs[0] && base.dirs[0].intensity) || 1) * (base.dirs[0] ? base.dirs[0].intensity : 1); d.light.intensity = Number(p.key) || .8; d.light.color.set(p.keyColor || '#ffffff'); }
-      else if (i === 1) { d.light.intensity = Number(p.fill) || .45; d.light.color.set(phaseId === 'night' ? 0x3f4f74 : 0xdbe9ff); }
-      else { d.light.intensity = Number(p.rim) || .38; d.light.color.set(phaseId === 'night' ? 0x33415e : 0xffffff); }
+      if (i === 0) { d.light.intensity = keyI; d.light.color.set(p.keyColor || '#ffffff'); }
+      else if (i === 1) { d.light.intensity = fillI; d.light.color.set(phaseId === 'night' ? 0xbfd0ee : 0xdbe9ff); }
+      else { d.light.intensity = rimI; d.light.color.set(phaseId === 'night' ? 0xdfe6f4 : 0xffffff); }
     });
-    if (this.renderer) this.renderer.toneMappingExposure = Number(p.exposure) || 1.04;
+    if (this.avatarFill) this.avatarFill.intensity = Math.max(0.36, this.avatarFill.intensity || 0);
+    if (this.renderer) this.renderer.toneMappingExposure = exposureI;
     // dynamic room lamps: warm in evening/night, low in daytime, higher in occupied rooms
     var shell = this._apartmentShell, roomLights = (shell && shell.roomLights) || {};
     var occ = Array.isArray(occupiedRooms) ? occupiedRooms.slice() : [];
@@ -2210,7 +2219,8 @@
       roomLights[rid].intensity = baseI;
     });
     this._aptDayPhase = phaseId;
-    return { phase: phaseId, hour: h, ambient: this.ambient ? this.ambient.intensity : 0, roomLights: Object.keys(roomLights).length };
+    return { phase: phaseId, hour: h, ambient: this.ambient ? this.ambient.intensity : 0,
+      key: keyI, fill: fillI, rim: rimI, exposure: exposureI, roomLights: Object.keys(roomLights).length };
   };
 
   A.prototype._aptRestoreLights = function () {

@@ -316,17 +316,21 @@ def _dorsal_hand_field(x, y, z, nz=0.0, ny=0.0):
 
 
 def _dorsal_foot_field(x, y, z, nz=0.0, ny=0.0):
+    """Full dorsal instep/forefoot coat from ankle crease to the toe bases."""
     ax = abs(x)
-    if not (0.040 < ax < 0.175 and 0.018 < z < 0.150 and -0.160 < y < 0.050) or nz <= 0.16:
+    if not (0.028 < ax < 0.178 and 0.005 < z < 0.168 and -0.192 < y < 0.082) or nz <= 0.08:
         return 0.0, None, 0.0
-    w = _smooth(0.018, 0.042, z) * (1.0 - _smooth(0.100, 0.145, z))
-    w *= _smooth(0.16, 0.48, nz)
-    w *= _smooth(-0.155, -0.118, y)
-    w *= _smooth(0.040, 0.055, ax) * (1.0 - _smooth(0.155, 0.175, ax))
+    w = _smooth(0.005, 0.024, z) * (1.0 - _smooth(0.132, 0.162, z))
+    w *= _smooth(0.08, 0.32, nz)
+    # Cover the forefoot up to the toe bases instead of stopping mid-instep.
+    w *= _smooth(-0.192, -0.162, y)
+    w *= _smooth(0.030, 0.050, ax) * (1.0 - _smooth(0.160, 0.178, ax))
+    # Slightly thinner over the heel/ankle transition where the leg coat takes over.
+    w *= 1.0 - 0.35 * _smooth(0.040, 0.080, y)
     if w <= 0.0:
         return 0.0, None, 0.0
     sign = 1.0 if x >= 0.0 else -1.0
-    return w, (sign * 0.10, -0.84, -0.25), 0.78
+    return w, (sign * 0.10, -0.84, -0.25), 0.82
 
 
 def _glute_field(x, y, z, nz=0.0, ny=0.0):
@@ -429,6 +433,12 @@ def _stroke_layers(base: np.ndarray, mask: np.ndarray, mesh, avatar: str, slot: 
             density = profile.get(dens_key, 0.0)
         if rname in ("hand", "foot") and avatar not in DORSAL_AVATARS:
             density = 0.0
+        # Dorsal feet are viewed nearly tangentially in full-body/WebGL views:
+        # use a denser, longer and slightly wider guard-hair pass so the coat
+        # remains visible after mipmapping instead of dissolving into the skin.
+        is_foot = rname == "foot"
+        if is_foot:
+            density *= 2.85
         if density <= 0.0:
             continue
         region_count = 0
@@ -506,8 +516,13 @@ def _stroke_layers(base: np.ndarray, mask: np.ndarray, mesh, avatar: str, slot: 
                 ca, sa = math.cos(ang), math.sin(ang)
                 du2, dv2 = du * ca - dv * sa, du * sa + dv * ca
                 length_m = rng.triangular(lmin, lmax, lmode) * profile["length"] * ls
-                lpix = max(1.6, min(19.0, length_m * texel))
-                alpha = rng.uniform(0.16, 0.42) * profile["opacity"] * op_scale
+                if is_foot:
+                    length_m *= 1.85
+                lpix = max(1.6, min(24.0, length_m * texel))
+                if is_foot:
+                    alpha = rng.uniform(0.34, 0.64) * profile["opacity"] * max(op_scale, 0.96)
+                else:
+                    alpha = rng.uniform(0.16, 0.42) * profile["opacity"] * op_scale
                 intensity = int(round(alpha * 255.0))
                 if intensity < 2:
                     continue
@@ -520,9 +535,13 @@ def _stroke_layers(base: np.ndarray, mask: np.ndarray, mesh, avatar: str, slot: 
                 if intensity < 2:
                     continue
                 w_base = rng.uniform(0.52, 1.02) * profile["width"]
+                if is_foot:
+                    w_base *= 1.65
                 w_ss = 1 if w_base < 0.76 else (2 if w_base < 1.24 else 3)
                 if rng.random() < 0.58:
                     w_ss = max(1, w_ss - 1)
+                if is_foot:
+                    w_ss = max(2, w_ss)
                 bend = rng.gauss(0.0, 0.16) * profile["curl"]
                 phase = rng.uniform(0.0, 2.0 * math.pi)
                 wave = rng.uniform(-0.10, 0.10) * profile["curl"]

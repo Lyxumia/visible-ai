@@ -473,10 +473,10 @@ class V70ClientContractTests(unittest.TestCase):
         self.assertIn('data-control-tab="environment"', self.html)
         self.assertIn("iconSauna", self.app) if "iconSauna" in self.app else None
         self.assertIn("sauna", self.app)
-        self.assertIn('content="mateo-v76"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v76';", self.app)
-        self.assertIn("var VERSION = 'mateo-v76';", self.sw)
-        for tok in ("/static/app.js?v=79", "/static/jannik.js?v=16", "/static/avatar3d.js?v=45",
+        self.assertIn('content="mateo-v77"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v77';", self.app)
+        self.assertIn("var VERSION = 'mateo-v77';", self.sw)
+        for tok in ("/static/app.js?v=80", "/static/jannik.js?v=16", "/static/avatar3d.js?v=46",
                     "/static/avatar3d_props.js?v=7", "/static/avatar3d_companion.js?v=18",
                     "/static/styles.css?v=55"):
             self.assertIn(tok, self.html, tok)

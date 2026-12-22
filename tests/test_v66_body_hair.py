@@ -138,10 +138,10 @@ class V66BodyHairTests(unittest.TestCase):
         self.assertEqual(total_meshes, 63)
         # +5 exported seam vertices after the natural glute/cloth reshape
         # (triangles unchanged); total size +0.37 % for the additional
-        # glute/hand/foot hair detail on all eight avatars.
+        # glute/hand/foot hair detail on all eight avatars (v77: stronger dorsal foot coat).
         self.assertEqual(total_verts, 1618651)
         self.assertEqual(total_tris, 2708509)
-        self.assertLessEqual(total_bytes, 324000000)
+        self.assertLessEqual(total_bytes, 327000000)
 
 
 if __name__ == "__main__":

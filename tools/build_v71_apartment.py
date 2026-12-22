@@ -185,11 +185,13 @@ CAMERA = {
 }
 
 LIGHTING = {
+    # Avatar-facing studio lights never fall below the bright baseline; phases
+    # only change background colour, slight tint and room-lamp mood.
     "phases": {
-        "morning": {"start": 6, "end": 10, "ambient": 0.74, "key": 0.92, "keyColor": "#fff0dc", "fill": 0.48, "rim": 0.40, "bg": "#d7e3ec", "exposure": 1.03},
-        "day": {"start": 10, "end": 17, "ambient": 0.82, "key": 1.04, "keyColor": "#fff8ee", "fill": 0.52, "rim": 0.44, "bg": "#c8d9e6", "exposure": 1.04},
-        "evening": {"start": 17, "end": 21, "ambient": 0.50, "key": 0.55, "keyColor": "#ffb37a", "fill": 0.28, "rim": 0.24, "bg": "#6b4a55", "exposure": 0.96},
-        "night": {"start": 21, "end": 6, "ambient": 0.26, "key": 0.12, "keyColor": "#7e95bd", "fill": 0.10, "rim": 0.16, "bg": "#0b1320", "exposure": 0.86},
+        "morning": {"start": 6, "end": 10, "ambient": 0.99, "key": 1.32, "keyColor": "#fff3e4", "fill": 0.71, "rim": 0.57, "bg": "#d7e3ec", "exposure": 1.10},
+        "day": {"start": 10, "end": 17, "ambient": 1.04, "key": 1.38, "keyColor": "#fff8ee", "fill": 0.76, "rim": 0.60, "bg": "#c8d9e6", "exposure": 1.12},
+        "evening": {"start": 17, "end": 21, "ambient": 0.95, "key": 1.26, "keyColor": "#ffe8d0", "fill": 0.68, "rim": 0.54, "bg": "#6b4a55", "exposure": 1.08},
+        "night": {"start": 21, "end": 6, "ambient": 0.92, "key": 1.20, "keyColor": "#f7f4f0", "fill": 0.66, "rim": 0.52, "bg": "#0b1320", "exposure": 1.06},
     },
     "roomLamps": {
         "living": {"x": 1.5, "y": 2.2, "z": 10.4, "color": 0xffc58a},

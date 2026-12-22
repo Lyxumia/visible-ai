@@ -98,10 +98,10 @@ class V65BasisFinishTests(unittest.TestCase):
 
     def test_basis_glans_has_no_ragged_dark_hair_line(self):
         expected = {
-            "jannik_schumann": "3825a44962981d4939d9e8d99c09ad9ed12cbaa8b7d7337fb28bc1f8c794dcf3",
-            "colten_derozen": "e585d2b413d52d81b6e30a2de01e6ae591c1edfd4e3201216e0096fbd470246b",
-            "mateo_busch": "3f1b64876536eed65865d968bbcd4187ea56a4401eb977b0ce854d85327e41bd",
-            "johnny_schwarz": "68ce01aaf9f1dcdabca1762dce9b31766ef5b63d0b3ca5709a7be82cce41b668",
+            "jannik_schumann": "553c9af3ebb34213bf5ea1aed6d589f7694079e71fd542fb678e43705af63743",
+            "colten_derozen": "e8aa5822d70e4132fa535a5dd69d353c013e5e7475a0be1c319c06920edb8c3e",
+            "mateo_busch": "7f7af3fa13eeb1817a09030cf36cd97b8753f07b335b9c725faa23205d3afbc9",
+            "johnny_schwarz": "18c42bee12fa3695f36535e1b6ff6075f2f3d7ab3b0450993629532704ca1eab",
         }
         for av, digest in expected.items():
             arr = _basis_body_image(av)
@@ -116,9 +116,9 @@ class V65BasisFinishTests(unittest.TestCase):
             self.assertLessEqual(float(dark.max()), 12.0, av)
         # Nude glans textures stay untouched (only Nude axilla geometry changes).
         nude_hashes = {
-            "jannik_schumann": "26d14d26605d34998707565879e66597e2b14cdb2a4ddef70baa1d88d91e8f18",
-            "colten_derozen": "c254cd255e5a02ef9cc9174299a5b38a7838ab8e2565e339defbdb1c0cc38505",
-            "mateo_busch": "85da4ad5eb6b57c72ba15d8ccc8a528792a4238445cb4f90297bfe40b179db1d",
+            "jannik_schumann": "5b61b267ab0a69b06405292ad56dd1af3fa58251841b3f9f22aadfb12c663ce1",
+            "colten_derozen": "25299cbff8f3edfc08b284e8dd57b6e1edbc175b9ec7388b262c657ae3628a05",
+            "mateo_busch": "ea214bb15af9c45ebf6224323e549e59005cf596a8d617f14ac22b1ca77e346f",
         }
         for av, digest in nude_hashes.items():
             doc, imgs = _glb_images(ROOT / f"assets/avatar3d/{av}_nude.glb")
@@ -128,8 +128,8 @@ class V65BasisFinishTests(unittest.TestCase):
 
     def test_jannik_and_johnny_dorsal_hair_on_basis_and_nude(self):
         coverage = {
-            "jannik_schumann": {"hand": (8000, 14000), "foot": (18000, 28000)},
-            "johnny_schwarz": {"hand": (6000, 11000), "foot": (14000, 25000)},
+            "jannik_schumann": {"hand": (9000, 15000), "foot": (35000, 50000)},
+            "johnny_schwarz": {"hand": (7000, 12000), "foot": (37000, 53000)},
         }
         for av in ("jannik_schumann", "johnny_schwarz"):
             for slot in ("basis", "nude"):
@@ -144,14 +144,14 @@ class V65BasisFinishTests(unittest.TestCase):
         # Jannik Basis matches the regenerated Sport/Nude dorsal hair.
         arr = _basis_body_image("jannik_schumann")
         self.assertEqual(hashlib.sha256(arr[2860:3190, 1040:2048].tobytes()).hexdigest(),
-                         "131bf5c63945b06a5ee3873467334a35b09941756fbeecf9712f7057bc494bcf")
+                         "956d9b822a834aef39b9a77b1404a5e7d679ef289ce798d4df7b06b62b1a6d07")
         self.assertEqual(hashlib.sha256(arr[3750:4096, 0:1024].tobytes()).hexdigest(),
-                         "30a8e219e107b40cb4599bff20c9d8e557d029ffb826738e9a18c3d621b1caad")
+                         "f0e519cdca5ab904674dc0f3eb9a3696ee9be18f56302b1e21edd2794ddb6607")
         arr = _basis_body_image("johnny_schwarz")
         self.assertEqual(hashlib.sha256(arr[2860:3190, 1040:2048].tobytes()).hexdigest(),
-                         "3df4f3a329ec41ef42cb4035f790e299031747952ab8ca5ef4b626f80a2375dc")
+                         "31f33ba6bfae1597b24df8a60202aef4e370a619733ae0edf35aa2d4f292c7ab")
         self.assertEqual(hashlib.sha256(arr[3750:4096, 0:1024].tobytes()).hexdigest(),
-                         "4d22d2ea5c523c04dc66a66fa5537a85456d82570d939394fa5bc44760ff6bd8")
+                         "1e2203c84ffc89364f354018807fd78bafd282978c757538868ad9d7a9be1d09")
 
     def test_v66_fine_hair_and_axilla_replace_leg_tubes(self):
         v65 = (ROOT / "Avatare/Skripte/avatar_v65_finish.py").read_text(encoding="utf-8")

@@ -159,6 +159,13 @@ class ApartmentLayoutTests(unittest.TestCase):
         self.assertGreater(phases["day"]["key"], phases["morning"]["key"])
         self.assertGreater(phases["morning"]["key"], phases["evening"]["key"])
         self.assertGreater(phases["evening"]["key"], phases["night"]["key"])
+        # Every phase keeps the avatar brightly lit (no dark evening/night drop).
+        for pid, p in phases.items():
+            self.assertGreaterEqual(p["ambient"], 0.90, pid)
+            self.assertGreaterEqual(p["key"], 1.18, pid)
+            self.assertGreaterEqual(p["fill"], 0.62, pid)
+            self.assertGreaterEqual(p["rim"], 0.48, pid)
+            self.assertGreaterEqual(p["exposure"], 1.04, pid)
         # Sauna/fitness fixed-room views use their front hallway preset (roofs/signs
         # would block an overhead top-down fit).
         self.assertEqual(self.lay["rooms"]["sauna"]["camera"]["pos"], [3.0, 1.75, 5.95])
@@ -374,11 +381,11 @@ class ApartmentClientContractTests(unittest.TestCase):
         self.assertEqual(self.app, self.app_static)
         self.assertEqual(self.html, (WEB / "static/index.html").read_text(encoding="utf-8"))
         self.assertEqual(self.css, (WEB / "static/styles.css").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v76"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v76';", self.app)
-        self.assertIn("var VERSION = 'mateo-v76';", self.sw)
-        for tok in ("/static/app.js?v=79", "/static/avatar3d.js?v=45", "/static/avatar3d_layout.js?v=6",
-                    "/static/avatar3d_apartment.js?v=8", "/static/avatar3d_companion.js?v=18",
+        self.assertIn('content="mateo-v77"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v77';", self.app)
+        self.assertIn("var VERSION = 'mateo-v77';", self.sw)
+        for tok in ("/static/app.js?v=80", "/static/avatar3d.js?v=46", "/static/avatar3d_layout.js?v=7",
+                    "/static/avatar3d_apartment.js?v=9", "/static/avatar3d_companion.js?v=18",
                     "/static/avatar3d_props.js?v=7", "/static/styles.css?v=55", "/static/avatar3d/apartment.json"):
             self.assertIn(tok, self.html if tok != "/static/avatar3d/apartment.json" else self.sw, tok)
             self.assertIn(tok, self.sw, tok)

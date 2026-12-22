@@ -71,7 +71,7 @@
       this.renderer.setPixelRatio(this._pixelRatio);
       this.renderer.setClearColor(0x000000, 0);
       if (T.sRGBEncoding !== undefined) this.renderer.outputEncoding = T.sRGBEncoding;
-      if (T.ACESFilmicToneMapping !== undefined) { this.renderer.toneMapping = T.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.04; }
+      if (T.ACESFilmicToneMapping !== undefined) { this.renderer.toneMapping = T.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.10; }
       // v74: iOS Safari can drop the WebGL context under memory pressure/backgrounding.
       // Keep the animation loop alive and restore rendering instead of freezing or
       // throwing every frame.
@@ -99,11 +99,13 @@
     this.scene = new T.Scene();
     this.camera = new T.PerspectiveCamera(32, 0.75, 0.05, 30);
     this._syncCanvasSize(true);
-    // Soft studio lighting: hemisphere + warm key + cool fill + rim
-    this.ambient = new T.HemisphereLight(0xfff7ef, 0x2a2f38, 0.72); this.scene.add(this.ambient);
-    var key = new T.DirectionalLight(0xfff0e2, 1.05); key.position.set(-1.5, 2.8, 2.8); this.scene.add(key);
-    var fill = new T.DirectionalLight(0xdbe9ff, 0.46); fill.position.set(1.9, 1.5, 2.2); this.scene.add(fill);
-    var rim = new T.DirectionalLight(0xffffff, 0.42); rim.position.set(0.6, 2.1, -2.6); this.scene.add(rim);
+    // Bright studio lighting: hemisphere + warm key + cool fill + rim + camera-follow fill.
+    // The studio values are a safe minimum at every time of day and camera angle.
+    this.ambient = new T.HemisphereLight(0xfff7ef, 0x4a5260, 0.98); this.scene.add(this.ambient);
+    var key = new T.DirectionalLight(0xfff3e4, 1.32); key.position.set(-1.5, 2.8, 2.8); this.scene.add(key);
+    var fill = new T.DirectionalLight(0xdbe9ff, 0.72); fill.position.set(1.9, 1.5, 2.2); this.scene.add(fill);
+    var rim = new T.DirectionalLight(0xffffff, 0.56); rim.position.set(0.6, 2.1, -2.6); this.scene.add(rim);
+    this.avatarFill = new T.PointLight(0xfff5ea, 0.36, 0, 0); this.scene.add(this.avatarFill);
     this.loader = new T.GLTFLoader();
     this._loadAnims();
     if (this._initPropSystem) this._initPropSystem();
@@ -2238,6 +2240,9 @@
       self._sceneStep(dt);
       if (self.virtualCylinder) self._applyOrbit();
       self._autoStep(now - self.epoch, phase);
+      // Camera-side fill guarantees the face/front is well lit in every camera
+      // mode, room and day/night phase without changing the room atmosphere.
+      if (self.avatarFill && self.camera) self.avatarFill.position.copy(self.camera.position);
       try {
         self.renderer.render(self.scene, self.camera);
       } catch (renderErr) {
