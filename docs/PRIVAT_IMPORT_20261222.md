@@ -46,3 +46,14 @@ Die Quellpakete wurden nur lesend geöffnet und **nicht** ins Repository kopiert
 - Die Quellclips sind für Zwei-Akteur-Szenen und teils Requisiten (Bett/Fesseln) gedacht; in der Privatbibliothek werden sie als Solo-Clips auf einem Avatar dargestellt. Partnerpositionierung, Requisiten und Kollisionskorrektur sind nicht Teil dieses Imports.
 - Keine neue visuelle Browser-/Geräteabnahme aller 40 neuen Clips in diesem Lauf; geprüft wurden GLB-Struktur, Trackbewegung, Laufzeiten, Katalog-/Gating-Verträge, Manifestkonsistenz und Idempotenz.
 - Die v75-Produktion war zum Zeitpunkt des Imports bereits auf `mateo-v75`; der Import wurde auf diesem Stand integriert und nicht auf den älteren v61-Stand aufgesetzt.
+
+## 6. Deployment Spooky (22.12.2026)
+
+- **Feature-Commit:** `536ab28` (Branch `opencode/dev`, auf `f3f96e4`/v75 aufgesetzt). Kein Push möglich: In diesem lokalen Repository ist **kein Git-Remote** konfiguriert und `gh` ist nicht angemeldet; der Commit liegt lokal vor.
+- **Staging:** 3 Laufzeitdateien (Tar 10 MB) nach `C:\Temp\v75_private_import.tar.gz` übertragen, nach `C:\Temp\v75-private-import` entpackt und per SHA-256 geprüft:
+  - `assets/avatar3d/animations_private.glb` — 33.551.652 Bytes, SHA-256 `21d025336fddbafa2d492f3a1d461baa8f940a1558bc9ac2b11428233a9eee14`
+  - `web/static/avatar3d/private_clips.json` — 91.446 Bytes, SHA-256 `151cf3f11b85681bdb7c23c3fc48f6f09f30f541107491fee909c0a355aee3c7`
+  - `web/static/avatar3d/activities.json` — 776.250 Bytes, SHA-256 `97130f56bd444ab1140c3ca55ec86213a5afc66acb847d524852ee75e95ca8de`
+- **Backup:** die drei bisherigen Produktionsdateien nach `C:\Temp\backup-v75-private-import-20261222` gesichert (vorher: GLB `32f793a4…`, private_clips `525b16d6…`, activities `473b8a1a…`).
+- **Rollout:** Dateien nach `C:\Program Files\VisibleAI` kopiert, `app\__pycache__` entfernt, Dienst `VisibleAI` neu gestartet → **Running/Automatic**; kein `app/`-Code geändert, `data/` unangetastet.
+- **Verifikation:** 3/3 Kopien SHA-256-identisch; `/api/health` `status=ok`, `web_build=mateo-v75`, `platform=Windows`, `tls=true`; Katalog **709 Aktivitäten / 162 privat** (letzte `private_162`), `private_clips.json` **count=162**; `/api/avatar/3d/animations-private` ohne Anmeldung **401**, mit Admin-Token **200**, 33.551.652 Bytes, SHA-256 `21d02533…`. Temporäre Stage-/Tar-/Skriptdateien auf Spooky entfernt, Backup belassen.
