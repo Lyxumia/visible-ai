@@ -94,6 +94,7 @@ PROFILES = {
                       "length": 0.97, "width": 0.94, "opacity": 0.92, "curl": 0.96},
     "jannik_schumann": {"rgb": (70, 50, 33), "leg_density": 132000.0, "arm_density": 90000.0,
                         "chest_density": 13000.0, "dorsal_density": 19000.0,
+                        "glute_density": 68000.0, "hand_density": 40000.0, "foot_density": 56000.0,
                         "length": 1.06, "width": 1.00, "opacity": 0.98, "curl": 1.06},
     "ian_francis": {"rgb": (90, 68, 50), "leg_density": 58000.0, "arm_density": 42000.0,
                     "chest_density": 5000.0, "dorsal_density": 10000.0,
@@ -110,6 +111,7 @@ PROFILES = {
 }
 DORSAL_HAND_DENSITY = 19000.0
 DORSAL_FOOT_DENSITY = 22000.0
+GLUTE_AVATARS = ("jannik_schumann",)
 TONE_FACTORS = (0.78, 1.00, 1.24)
 TONE_WEIGHTS = (0.30, 0.48, 0.22)
 SS = 2  # supersampling factor for hair strokes
@@ -226,7 +228,8 @@ def _build_clean_base(avatar: str, slot: str, final_cache: dict) -> np.ndarray |
     if cfg.get("tone"):
         img = ms.tone_skin(img)
     if cfg.get("warm", 0) > 0:
-        img = ms.warm_skin(img, cfg["warm"])
+        relaxed_highlights = avatar == "jannik_schumann" and slot != "alltag"
+        img = ms.warm_skin(img, cfg["warm"], relaxed_highlights=relaxed_highlights)
     if cfg.get("leg_lift", 1.0) > 1.0:
         glb = ROOT / f"assets/avatar3d/{avatar}_{slot}.glb"
         img = ms.lift_leg_skin(img, ms.leg_region_mask(glb, *img.size), cfg["leg_lift"])
@@ -237,7 +240,7 @@ def _build_clean_base(avatar: str, slot: str, final_cache: dict) -> np.ndarray |
 # ---------------------------------------------------------------------------
 # Anatomical fields: weight (0..1), 3D growth flow, length scale
 # ---------------------------------------------------------------------------
-def _leg_field(x, y, z, nz=0.0):
+def _leg_field(x, y, z, nz=0.0, ny=0.0):
     ax = abs(x)
     if ax > 0.250 or z < 0.042 or z > 0.905:
         return 0.0, None, 0.0
@@ -261,7 +264,7 @@ def _leg_field(x, y, z, nz=0.0):
     return w, (fx, fy, fz), ls
 
 
-def _arm_field(x, y, z, nz=0.0):
+def _arm_field(x, y, z, nz=0.0, ny=0.0):
     w, flow, kind = bh.region_weight((x, y, z))
     if w <= 0.02 or kind != "arm":
         return 0.0, None, 0.0
@@ -272,34 +275,59 @@ def _arm_field(x, y, z, nz=0.0):
     return w, flow, ls
 
 
-def _chest_field(x, y, z, nz=0.0):
+def _chest_field(x, y, z, nz=0.0, ny=0.0):
     w, flow = ms.region_weight((x, y, z), "chest")
     if w <= 0.02 or flow is None:
         return 0.0, None, 0.0
     return w, flow, 0.90
 
 
-def _dorsal_hand_field(x, y, z, nz=0.0):
+def _dorsal_hand_field(x, y, z, nz=0.0, ny=0.0):
+    """Dorsal hand/wrist skin in the A-pose: the back of the hand faces +Y."""
     ax = abs(x)
-    if not (0.50 < ax < 0.82 and 0.88 < z < 1.12) or nz <= 0.28:
+    if not (0.530 < ax < 0.750 and 0.930 < z < 1.160) or ny <= 0.10:
         return 0.0, None, 0.0
-    w = _smooth(0.52, 0.60, ax) * (1.0 - _smooth(0.72, 0.81, ax))
-    w *= _smooth(0.24, 0.55, nz)
+    w = _smooth(0.545, 0.595, ax) * (1.0 - _smooth(0.705, 0.742, ax))
+    w *= _smooth(0.940, 0.982, z) * (1.0 - _smooth(1.125, 1.155, z))
+    w *= _smooth(0.10, 0.42, ny)
+    w *= _smooth(-0.030, 0.010, y)
     if w <= 0.0:
         return 0.0, None, 0.0
     sign = 1.0 if x >= 0.0 else -1.0
-    return w, (sign * 0.55, -0.05, -0.83), 0.72
+    return w, (sign * 0.62, -0.06, -0.78), 0.86
 
 
-def _dorsal_foot_field(x, y, z, nz=0.0):
-    if not (0.022 < z < 0.140) or nz <= 0.28:
+def _dorsal_foot_field(x, y, z, nz=0.0, ny=0.0):
+    ax = abs(x)
+    if not (0.040 < ax < 0.175 and 0.018 < z < 0.150 and -0.160 < y < 0.050) or nz <= 0.16:
         return 0.0, None, 0.0
-    w = _smooth(0.025, 0.060, z) * (1.0 - _smooth(0.100, 0.138, z))
-    w *= _smooth(0.22, 0.55, nz)
+    w = _smooth(0.018, 0.042, z) * (1.0 - _smooth(0.100, 0.145, z))
+    w *= _smooth(0.16, 0.48, nz)
+    w *= _smooth(-0.155, -0.118, y)
+    w *= _smooth(0.040, 0.055, ax) * (1.0 - _smooth(0.155, 0.175, ax))
     if w <= 0.0:
         return 0.0, None, 0.0
     sign = 1.0 if x >= 0.0 else -1.0
-    return w, (sign * 0.12, -0.72, -0.24), 0.62
+    return w, (sign * 0.10, -0.84, -0.25), 0.78
+
+
+def _glute_field(x, y, z, nz=0.0, ny=0.0):
+    """Posterior glute skin (cheeks, upper cleft, infragluteal transition)."""
+    ax = abs(x)
+    if ax > 0.185 or z < 0.815 or z > 1.085 or y < 0.010:
+        return 0.0, None, 0.0
+    w = _smooth(0.012, 0.060, y)
+    w *= _smooth(0.825, 0.885, z) * (1.0 - _smooth(1.040, 1.080, z))
+    w *= 1.0 - _smooth(0.150, 0.182, ax)
+    if w <= 0.0:
+        return 0.0, None, 0.0
+    # Cheeks carry the full coat; inside the natal cleft it thins naturally.
+    w *= 0.55 + 0.45 * _smooth(0.012, 0.060, ax)
+    sign = 1.0 if x >= 0.0 else -1.0
+    fx = sign * (0.10 + 0.06 * _smooth(0.06, 0.14, ax))
+    flow = (fx, 0.08, -1.0)
+    ls = 0.86 + 0.10 * _smooth(0.86, 0.98, z)
+    return w, flow, ls
 
 
 REGION_SPECS = (
@@ -307,8 +335,9 @@ REGION_SPECS = (
     ("legs", "leg_density", _leg_field, (0.0048, 0.0145, 0.0092), 1.00),
     ("arms", "arm_density", _arm_field, (0.0038, 0.0115, 0.0072), 0.90),
     ("chest", "chest_density", _chest_field, (0.0030, 0.0075, 0.0046), 0.84),
-    ("hand", "dorsal_density", _dorsal_hand_field, (0.0028, 0.0068, 0.0042), 0.78),
-    ("foot", "dorsal_density", _dorsal_foot_field, (0.0026, 0.0060, 0.0038), 0.78),
+    ("hand", "dorsal_density", _dorsal_hand_field, (0.0034, 0.0084, 0.0056), 0.90),
+    ("foot", "dorsal_density", _dorsal_foot_field, (0.0032, 0.0080, 0.0052), 0.92),
+    ("glutes", "glute_density", _glute_field, (0.0046, 0.0115, 0.0078), 0.92),
 )
 
 
@@ -372,10 +401,14 @@ def _stroke_layers(base: np.ndarray, mask: np.ndarray, mesh, avatar: str, slot: 
     for rname, dens_key, field, (lmin, lmax, lmode), op_scale in REGION_SPECS:
         if dens_key == "dorsal_density" and avatar not in DORSAL_AVATARS:
             continue
-        if rname in ("hand", "foot") and dens_key == "dorsal_density":
-            # the generic dorsal density key is used only for the named avatars
-            pass
-        density = DORSAL_HAND_DENSITY if rname == "hand" else (DORSAL_FOOT_DENSITY if rname == "foot" else profile.get(dens_key, 0.0))
+        if dens_key == "glute_density" and avatar not in GLUTE_AVATARS:
+            continue
+        if rname == "hand":
+            density = profile.get("hand_density", DORSAL_HAND_DENSITY)
+        elif rname == "foot":
+            density = profile.get("foot_density", DORSAL_FOOT_DENSITY)
+        else:
+            density = profile.get(dens_key, 0.0)
         if rname in ("hand", "foot") and avatar not in DORSAL_AVATARS:
             density = 0.0
         if density <= 0.0:
@@ -389,7 +422,7 @@ def _stroke_layers(base: np.ndarray, mask: np.ndarray, mesh, avatar: str, slot: 
                 continue
             c = cen[ti]
             nc = ncen[ti]
-            w, flow, ls = field(float(c[0]), float(c[1]), float(c[2]), float(nc[2]))
+            w, flow, ls = field(float(c[0]), float(c[1]), float(c[2]), float(nc[2]), float(nc[1]))
             if w <= 0.015 or flow is None:
                 continue
             cand.append((ti, w, flow, ls))
@@ -426,7 +459,7 @@ def _stroke_layers(base: np.ndarray, mask: np.ndarray, mesh, avatar: str, slot: 
                     b0, b1, b2 = 1.0 - r1 - r2, r1, r2
                     p = c0 * b0 + c1 * b1 + c2 * b2
                     nv = nn0 * b0 + nn1 * b1 + nn2 * b2
-                    w_p, flow, ls = field(float(p[0]), float(p[1]), float(p[2]), float(nv[2]))
+                    w_p, flow, ls = field(float(p[0]), float(p[1]), float(p[2]), float(nv[2]), float(nv[1]))
                     if w_p <= 0.008 or flow is None:
                         continue
                     if rng.random() > min(1.0, w_p / max(w_c, 1e-6)):

@@ -79,13 +79,24 @@ def tone_skin(img):
     return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 
-def warm_skin(img, strength=0.8):
-    """Warm sun-tanned skin grade on skin-masked texels only (zero cloth spill)."""
+def warm_skin(img, strength=0.8, relaxed_highlights=False):
+    """Warm sun-tanned skin grade on skin-masked texels only (zero cloth spill).
+
+    ``relaxed_highlights`` includes bright, less saturated skin highlights
+    (washes on the glutes) that fail the strict cloth-rejection ratio but are
+    still warm skin. Use only on atlases where the target area is known skin.
+    """
     if strength <= 0:
         return img
     a = np.array(img).astype(np.float32)
     rgb = a[..., :3]
-    m = (a[..., 3] > 0) & strict_skin_mask(rgb.astype(np.uint8))
+    skin8 = rgb.astype(np.uint8)
+    m = (a[..., 3] > 0) & strict_skin_mask(skin8)
+    if relaxed_highlights:
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        m |= ((a[..., 3] > 0) & bh.skin_mask(skin8)
+              & (r >= g * 1.14) & (g >= b * 1.05) & ((r - b) >= 22)
+              & (r > 140) & (r < 248))
     x = np.clip(rgb / 255.0, 0.0, 1.0)
     # gentle warm bronze: deepen slightly, lift red, keep green natural, soften blue
     x = np.power(x, 1.035 + 0.025 * strength)
