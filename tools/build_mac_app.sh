@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build the native macOS admin app bundle "Visible AI.app".
 # The app connects directly to the productive Windows Mateo server over Tailscale HTTPS
-# (system-trusted Tailscale certificate) and stores the Windows admin token in the macOS Keychain.
+# (system-trusted Tailscale certificate) and loads /admin directly; no admin key is required.
 set -euo pipefail
 ROOT="${VISIBLE_ROOT:-$HOME/Visible AI}"
 cd "$ROOT"

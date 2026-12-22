@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import hmac
+import ipaddress
 import os
 import secrets
 import shutil
@@ -16,6 +17,39 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 from . import config
+
+# Private/authorized networks: loopback, RFC1918 LAN, link-local, Tailscale
+# 100.64.0.0/10, IPv6 ULA/link-local. Public internet clients never receive
+# owner/admin access without network isolation.
+_PRIVATE_NETWORKS = (
+    ipaddress.ip_network("127.0.0.0/8"),
+    ipaddress.ip_network("10.0.0.0/8"),
+    ipaddress.ip_network("172.16.0.0/12"),
+    ipaddress.ip_network("192.168.0.0/16"),
+    ipaddress.ip_network("169.254.0.0/16"),
+    ipaddress.ip_network("100.64.0.0/10"),
+    ipaddress.ip_network("::1/128"),
+    ipaddress.ip_network("fc00::/7"),
+    ipaddress.ip_network("fe80::/10"),
+)
+
+
+def is_private_client_host(host: str | None) -> bool:
+    """True for loopback, LAN, Tailscale and local hostnames; False for public IPs."""
+    if not host:
+        return False
+    h = str(host).strip().strip("[]")
+    if h in ("testclient", "localhost"):
+        return True
+    if "%" in h:
+        h = h.split("%", 1)[0]
+    if h.lower().startswith("::ffff:"):
+        h = h[7:]
+    try:
+        ip = ipaddress.ip_address(h)
+    except ValueError:
+        return False
+    return any(ip.version == net.version and ip in net for net in _PRIVATE_NETWORKS)
 
 CERT_DIR = config.CERT_DIR
 CA_KEY = CERT_DIR / "ca.key"

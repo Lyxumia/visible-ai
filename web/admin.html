@@ -20,40 +20,6 @@
     </div>
   </div>
 
-  <!-- ============================== Login ============================== -->
-  <section id="login-screen" class="login-screen hidden" aria-labelledby="login-title">
-    <div class="login-ambient" aria-hidden="true"></div>
-    <div class="login-card">
-      <div class="brand brand-lg">
-        <div class="brand-mark brand-mark-lg" aria-hidden="true">M</div>
-        <div class="brand-copy">
-          <div class="brand-title">VISIBLE AI</div>
-          <div class="brand-sub">Admin-Bereich</div>
-        </div>
-      </div>
-      <div class="login-head">
-        <p class="eyebrow">Geschützter Zugang</p>
-        <h1 id="login-title">Willkommen zurück</h1>
-        <p class="page-sub">Melde dich mit deinem Admin-Schlüssel an, um Mateo zu verwalten.</p>
-      </div>
-      <form id="login-form" class="login-form" novalidate>
-        <div class="field">
-          <label for="login-token">Admin-Schlüssel</label>
-          <div class="password-wrap">
-            <input id="login-token" class="input" type="password" name="token" autocomplete="current-password" placeholder="Schlüssel eingeben" spellcheck="false" autocapitalize="off" required>
-            <button type="button" id="login-toggle" class="password-toggle" aria-label="Schlüssel anzeigen">Anzeigen</button>
-          </div>
-        </div>
-        <p id="login-error" class="form-error hidden" role="alert"></p>
-        <button type="submit" id="login-submit" class="btn btn-primary btn-block btn-lg">Anmelden</button>
-      </form>
-      <p class="login-hint">
-        Den Schlüssel findest du auf dem Server in <code>data/secrets.json</code> im Feld <code>admin_token</code>.
-        Wenn du die Admin-Ansicht über die Mac-App öffnest, wirst du automatisch angemeldet.
-      </p>
-    </div>
-  </section>
-
   <!-- ============================== App ============================== -->
   <div id="app" class="app hidden">
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
@@ -805,15 +771,10 @@
                     <option value="local">MATEO LOCAL – Ollama + lokale Spracherkennung</option>
                     <option value="smart">MATEO SMART – GroqCloud (GPT-OSS 120B + Whisper Large V3 Turbo)</option>
                   </select>
-                  <p class="hint">MATEO SMART wird nur aktiv, wenn der Modus gewählt, die ausdrückliche Freigabe gesetzt und ein API-Schlüssel gespeichert ist. Sonst bleibt MATEO LOCAL aktiv (automatischer Fallback).</p>
+                  <p class="hint">MATEO SMART wird nur aktiv, wenn der Modus gewählt und die ausdrückliche Freigabe gesetzt ist; technische Zugangsdaten werden im Hintergrund auf dem Server verwaltet. Sonst bleibt MATEO LOCAL aktiv (automatischer Fallback).</p>
                 </div>
                 <div class="field span-2">
-                  <label for="smart-api-key">GroqCloud-API-Schlüssel</label>
-                  <div class="password-wrap">
-                    <input id="smart-api-key" class="input" type="password" autocomplete="new-password" spellcheck="false" placeholder="Nicht gesetzt">
-                    <button type="button" id="smart-clear-key-btn" class="password-toggle hidden">Entfernen</button>
-                  </div>
-                  <p id="smart-key-state" class="hint">Der Schlüssel wird ausschließlich geschützt serverseitig gespeichert (nicht in Git, Logs oder Antworten an den Client) und maskiert eingegeben.</p>
+                  <p class="hint">Drittanbieter-Zugangsdaten werden ausschließlich im Hintergrund auf dem Server verwaltet; hier ist keine Schlüsseleingabe erforderlich.</p>
                 </div>
                 <div class="field">
                   <label for="smart-model">Sprachmodell (GroqCloud)</label>
@@ -872,7 +833,7 @@
                 <button type="button" id="smart-usage-reset-btn" class="btn btn-ghost">Tageszähler zurücksetzen</button>
               </div>
               <div id="smart-test-result" class="inline-result hidden" role="status"></div>
-              <p class="hint">Verbindungstest sendet nur einen festen kurzen Testtext („Bereit.“) ohne persönliche Daten. Speichere Schlüssel/Freigabe vorher; die Anzeige unten zeigt API-Anfragen, Fallbacks und die zuletzt von GroqCloud gemeldeten Kontingent-Header.</p>
+              <p class="hint">Verbindungstest sendet nur einen festen kurzen Testtext („Bereit.“) ohne persönliche Daten. Speichere die Freigabe vorher; die Anzeige unten zeigt API-Anfragen, Fallbacks und die zuletzt von GroqCloud gemeldeten Kontingent-Header.</p>
             </section>
             <div class="split-grid models-grid">
               <section class="card form-card" aria-labelledby="llm-card-title">
@@ -908,12 +869,7 @@
                     <p class="hint">Wähle ein verfügbares Modell aus der Liste oder gib den Modellnamen frei ein.</p>
                   </div>
                   <div class="field span-2">
-                    <label for="llm-api-key">API-Schlüssel</label>
-                    <div class="password-wrap">
-                      <input id="llm-api-key" class="input" type="password" autocomplete="new-password" spellcheck="false" placeholder="Nicht gesetzt">
-                      <button type="button" id="llm-clear-key-btn" class="password-toggle hidden">Entfernen</button>
-                    </div>
-                    <p id="llm-key-state" class="hint">Für lokale Endpunkte ist kein Schlüssel nötig; IONOS nutzt hier deinen API-Token (Bearer/JWT).</p>
+                    <p class="hint">Für lokale Endpunkte ist kein Schlüssel nötig; technische Zugangsdaten für externe Endpunkte werden im Hintergrund auf dem Server verwaltet.</p>
                   </div>
                 </div>
 
@@ -980,12 +936,7 @@
                       <input id="vision-model" class="input" type="text" spellcheck="false" autocomplete="off" placeholder="z. B. qwen3-vl-4b-instruct-mlx">
                     </div>
                     <div class="field">
-                      <label for="vision-api-key">API-Schlüssel</label>
-                      <div class="password-wrap">
-                        <input id="vision-api-key" class="input" type="password" autocomplete="new-password" spellcheck="false" placeholder="Nicht gesetzt">
-                        <button type="button" id="vision-clear-key-btn" class="password-toggle hidden">Entfernen</button>
-                      </div>
-                      <p id="vision-key-state" class="hint">Meist genügt ein lokales Vision-Modell in LM Studio.</p>
+                      <p class="hint">Meist genügt ein lokales Vision-Modell in LM Studio; technische Zugangsdaten werden im Hintergrund verwaltet.</p>
                     </div>
                   </div>
                   <p class="hint">Vision ist optional. Lass es deaktiviert, wenn Mateo keine Kamerabilder analysieren soll. Externe Vision-Endpunkte unterliegen derselben ausdrücklichen Freigabe wie das Sprachmodell.</p>
@@ -1080,12 +1031,7 @@
                   <p class="hint">Die Adresse deines lokalen Home-Assistant-Servers, z. B. <code>http://192.168.2.50:8123</code>.</p>
                 </div>
                 <div class="field">
-                  <label for="ha-token">Long-Lived Access Token</label>
-                  <div class="password-wrap">
-                    <input id="ha-token" class="input" type="password" autocomplete="new-password" spellcheck="false" placeholder="Nicht gesetzt">
-                    <button type="button" id="ha-clear-token-btn" class="password-toggle hidden">Entfernen</button>
-                  </div>
-                  <p id="ha-token-state" class="hint">Erstelle den Token in Home Assistant unter „Profil → Sicherheit → Long-Lived Access Tokens“.</p>
+                  <p class="hint">Der technische Home-Assistant-Token wird ausschließlich im Hintergrund auf dem Server verwaltet; keine manuelle Eingabe erforderlich.</p>
                 </div>
                 <div class="field">
                   <label for="ha-allowed-entities">Ausdrücklich freigegebene Entitäten (Komma-getrennt)</label>
@@ -1117,7 +1063,7 @@
                 <button type="button" id="ha-reset-btn" class="btn btn-ghost">Verwerfen</button>
                 <button type="submit" id="ha-save-btn" class="btn btn-primary">Speichern</button>
               </div>
-              <p class="hint">Der Test verwendet die Werte aus den Feldern (ein leerer Token nutzt den gespeicherten). Gespeichert wird erst mit „Speichern“.</p>
+              <p class="hint">Der Test verwendet die Werte aus den Feldern; der technische Token wird im Hintergrund auf dem Server verwaltet. Gespeichert wird erst mit „Speichern“.</p>
             </form>
 
             <div class="stack">
@@ -1143,7 +1089,7 @@
                 </div>
                 <ul class="info-list">
                   <li>Home Assistant bleibt vollständig optional; ohne Aktivierung entsteht keine Verbindung.</li>
-                  <li>Der Token wird auf dem Server gespeichert und hier niemals im Klartext angezeigt.</li>
+                  <li>Technische Zugangsdaten werden ausschließlich im Hintergrund auf dem Server verwaltet.</li>
                   <li>Mateo liest ausschließlich die ausdrücklich freigegebenen Entitäten; nicht freigegebene Zustände bleiben unsichtbar.</li>
                   <li>Ohne aktivierte Gerätesteuerung bleiben Automationen, Skripte und Geräte unangetastet. Auch mit Freigabe wird nie ohne ausdrückliche Bestätigung geschaltet.</li>
                 </ul>
@@ -1189,20 +1135,15 @@
             <section class="card admin-token-card" aria-labelledby="admin-token-title">
               <div class="card-head">
                 <div>
-                  <h2 id="admin-token-title">Admin-Schlüssel</h2>
-                  <p class="card-sub">Zugang zu dieser Oberfläche.</p>
+                  <h2 id="admin-token-title">Zugriff im privaten Netzwerk</h2>
+                  <p class="card-sub">Direkter Eigentümerzugriff – kein Schlüssel erforderlich.</p>
                 </div>
-                <span class="badge amber">Geschützt</span>
+                <span class="badge ok">Privat</span>
               </div>
               <div class="token-note">
-                <div class="token-icon" aria-hidden="true">🔒</div>
-                <p>Der Admin-Schlüssel liegt ausschließlich auf dem Server in <code>data/secrets.json</code> im Feld <code>admin_token</code>. Er wird hier niemals angezeigt und nicht an Dritte gesendet.</p>
+                <div class="token-icon" aria-hidden="true">🔓</div>
+                <p>Die Oberfläche ist im lokalen Netzwerk und über Tailscale unmittelbar erreichbar. Verpflichtende Admin-Schlüssel, Token-Eingaben und Anmeldemasken sind abgeschafft; öffentliche Internetzugriffe werden abgewiesen.</p>
               </div>
-              <ul class="info-list">
-                <li>Die Mac-App übergibt den Schlüssel beim Öffnen einmalig über den URL-Hash und entfernt ihn danach aus der Adresszeile.</li>
-                <li>Bei ungültigem oder fehlendem Schlüssel werden keine Admin-Daten geladen.</li>
-                <li>Teile den Schlüssel nicht in Chats oder Screenshots.</li>
-              </ul>
             </section>
           </div>
 

@@ -526,9 +526,15 @@ class GroqUiAndDocsTests(unittest.TestCase):
                      ("web/index.html", "web/static/index.html"), ("web/app.js", "web/static/app.js")):
             self.assertEqual((ROOT / a).read_text(encoding="utf-8"), (ROOT / b).read_text(encoding="utf-8"), a)
         html = (ROOT / "web/admin.html").read_text(encoding="utf-8")
-        for token in ('id="smart-mode"', 'id="smart-api-key"', 'type="password"', 'id="smart-external-consent"',
+        for token in ('id="smart-mode"', 'id="smart-external-consent"',
                       "MATEO SMART", "MATEO LOCAL", "GroqCloud", "whisper-large-v3-turbo", "openai/gpt-oss-120b"):
             self.assertIn(token, html)
+        # Owner access is network-based: no admin-key/login/password prompt and no
+        # user-facing API-key input fields remain in the admin surface.
+        for forbidden in ('id="smart-api-key"', 'id="llm-api-key"', 'id="vision-api-key"',
+                          'id="ha-token"', 'id="login-token"', 'type="password"',
+                          'id="login-screen"', 'admin_token'):
+            self.assertNotIn(forbidden, html)
         js = (ROOT / "web/admin.js").read_text(encoding="utf-8")
         for token in ("/api/admin/groq/status", "/api/admin/groq/test", "/api/admin/groq/models", "renderSmartStatus", "smart-mode"):
             self.assertIn(token, js)

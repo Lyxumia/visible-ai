@@ -1,12 +1,10 @@
 // VISIBLE AI – native macOS admin app for the productive Windows Mateo server.
-// Connects directly to the existing Tailscale HTTPS endpoint (system-trusted Tailscale certificate),
-// stores the Windows admin token in the macOS Keychain and loads the Windows admin UI/API/WebSocket.
+// Connects directly to the private Tailscale HTTPS endpoint (system-trusted Tailscale certificate)
+// and loads the Windows admin UI/API/WebSocket. Access is authorized by the private LAN/Tailscale
+// network boundary; no admin key, token entry or login mask is required.
 import Cocoa
 import WebKit
-import Security
 
-let keychainService = "de.visibleai.admin"
-let keychainAccount = "windows-admin-token"
 let defaultsServerKey = "VisibleServerURL"
 let envServerKey = "VISIBLE_ADMIN_SERVER_URL"
 
@@ -39,46 +37,12 @@ func configuredServerURL() -> URL? {
     return nil
 }
 
-func keychainBaseQuery() -> [String: Any] {
-    [
-        kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: keychainService,
-        kSecAttrAccount as String: keychainAccount,
-    ]
-}
-
-func readStoredToken() -> String {
-    var query = keychainBaseQuery()
-    query[kSecReturnData as String] = true
-    query[kSecMatchLimit as String] = kSecMatchLimitOne
-    var item: CFTypeRef?
-    guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess,
-          let data = item as? Data,
-          let token = String(data: data, encoding: .utf8) else { return "" }
-    return token.trimmingCharacters(in: .whitespacesAndNewlines)
-}
-
-@discardableResult
-func saveStoredToken(_ token: String) -> Bool {
-    let base = keychainBaseQuery()
-    SecItemDelete(base as CFDictionary)
-    var add = base
-    add[kSecValueData as String] = Data(token.utf8)
-    add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
-    return SecItemAdd(add as CFDictionary, nil) == errSecSuccess
-}
-
-func deleteStoredToken() {
-    SecItemDelete(keychainBaseQuery() as CFDictionary)
-}
-
 final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate {
     var window: NSWindow!
     var webView: WKWebView!
     var serverURL: URL?
     var session: URLSession!
     var retryWorkItem: DispatchWorkItem?
-    var promptingToken = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         session = URLSession(configuration: .ephemeral)
@@ -159,94 +123,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     }
 
     func loadAdmin() {
-        guard let base = serverURL else { return }
-        if readStoredToken().isEmpty {
-            if !promptingToken { promptForAdminToken() }
-            return
-        }
-        let token = readStoredToken()
-        guard let encoded = token.addingPercentEncoding(withAllowedCharacters: .urlFragmentAllowed),
-              let url = URL(string: base.absoluteString + "/admin#t=" + encoded) else {
+        guard let base = serverURL, let url = URL(string: base.absoluteString + "/admin") else {
             loadShell(message: "Ungültige Admin-URL", detail: "")
             return
         }
         webView.load(URLRequest(url: url))
-    }
-
-    func validateToken(_ token: String, completion: @escaping (Bool, String) -> Void) {
-        guard let base = serverURL, let url = URL(string: base.absoluteString + "/api/admin/overview?profile=marco") else {
-            completion(false, "Keine Server-Adresse konfiguriert.")
-            return
-        }
-        var request = URLRequest(url: url)
-        request.timeoutInterval = 12.0
-        request.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
-        session.dataTask(with: request) { data, response, error in
-            DispatchQueue.main.async {
-                if let http = response as? HTTPURLResponse {
-                    if http.statusCode == 200 {
-                        completion(true, "")
-                    } else if http.statusCode == 401 || http.statusCode == 403 {
-                        completion(false, "Der Admin-Schlüssel wurde vom Windows-Server abgelehnt (HTTP \(http.statusCode)).")
-                    } else {
-                        completion(false, "Der Windows-Server antwortete mit HTTP \(http.statusCode).")
-                    }
-                } else {
-                    completion(false, "Verbindung zum Windows-Server fehlgeschlagen: \(error?.localizedDescription ?? "unbekannter Fehler").")
-                }
-            }
-        }.resume()
-    }
-
-    func promptForAdminToken(initialMessage: String? = nil, invalidMessage: String? = nil) {
-        guard !promptingToken else { return }
-        guard let base = serverURL else { promptForServerURL(firstRun: false); return }
-        promptingToken = true
-        promptTokenAlert(base: base, initialMessage: initialMessage, invalidMessage: invalidMessage) { [weak self] token in
-            guard let self = self else { return }
-            guard let token = token else { self.promptingToken = false; return }
-            self.validateToken(token) { ok, err in
-                self.promptingToken = false
-                if ok {
-                    if !saveStoredToken(token) {
-                        let alert = NSAlert()
-                        alert.messageText = "Schlüssel konnte nicht gesichert werden"
-                        alert.informativeText = "Der macOS-Schlüsselbund hat das Speichern abgelehnt."
-                        alert.addButton(withTitle: "OK")
-                        alert.runModal()
-                    }
-                    self.loadAdmin()
-                } else {
-                    self.promptForAdminToken(invalidMessage: err)
-                }
-            }
-        }
-    }
-
-    func promptTokenAlert(base: URL, initialMessage: String?, invalidMessage: String?, completion: @escaping (String?) -> Void) {
-        let alert = NSAlert()
-        alert.messageText = "Mit Windows-Mateo verbinden"
-        var info = "Bitte den Admin-Schlüssel der Windows-Produktion eingeben.\n\nWindows-Server: \(base.host ?? "")\nZu finden auf dem Windows-Server in: C:\\Program Files\\VisibleAI\\data\\secrets.json → admin_token\n\nDer Schlüssel wird sicher im macOS-Schlüsselbund gespeichert."
-        if let msg = initialMessage, !msg.isEmpty { info = msg + "\n\n" + info }
-        if let msg = invalidMessage, !msg.isEmpty { info = msg + "\n\n" + info }
-        alert.informativeText = info
-        let field = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 380, height: 24))
-        field.placeholderString = "Admin-Schlüssel"
-        alert.accessoryView = field
-        alert.window.initialFirstResponder = field
-        alert.addButton(withTitle: "Verbinden")
-        alert.addButton(withTitle: "Abbrechen")
-        let response = alert.runModal()
-        if response == .alertFirstButtonReturn {
-            let token = field.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
-            if token.isEmpty {
-                promptTokenAlert(base: base, initialMessage: "Bitte einen Admin-Schlüssel eingeben.", invalidMessage: nil, completion: completion)
-                return
-            }
-            completion(token)
-        } else {
-            completion(nil)
-        }
     }
 
     func promptForServerURL(firstRun: Bool = false) {
@@ -281,22 +162,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
 
     @objc func changeServerURL() {
         promptForServerURL(firstRun: false)
-    }
-
-    @objc func changeAdminToken() {
-        guard serverURL != nil else { promptForServerURL(firstRun: false); return }
-        promptForAdminToken(initialMessage: "Bitte den Admin-Schlüssel der Windows-Produktion eingeben.")
-    }
-
-    @objc func clearAdminToken() {
-        deleteStoredToken()
-        let store = WKWebsiteDataStore.default()
-        store.removeData(ofTypes: [WKWebsiteDataTypeLocalStorage, WKWebsiteDataTypeCookies, WKWebsiteDataTypeSessionStorage], modifiedSince: .distantPast) {
-            DispatchQueue.main.async { [weak self] in
-                guard let self = self else { return }
-                if self.serverURL != nil { self.promptForAdminToken(initialMessage: "Admin-Schlüssel und gespeicherte Anmeldung wurden gelöscht.") }
-            }
-        }
     }
 
     func loadShell(message: String, detail: String) {
@@ -385,8 +250,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         appMenu.addItem(.separator())
         let reload = appMenu.addItem(withTitle: "Admin neu laden", action: #selector(reloadAdmin), keyEquivalent: "r"); reload.target = self
         let addr = appMenu.addItem(withTitle: "Server-Adresse ändern …", action: #selector(changeServerURL), keyEquivalent: ""); addr.target = self
-        let token = appMenu.addItem(withTitle: "Admin-Schlüssel eingeben …", action: #selector(changeAdminToken), keyEquivalent: ""); token.target = self
-        let clear = appMenu.addItem(withTitle: "Admin-Schlüssel löschen", action: #selector(clearAdminToken), keyEquivalent: ""); clear.target = self
         appMenu.addItem(.separator())
         let browserAdmin = appMenu.addItem(withTitle: "Admin im Browser öffnen", action: #selector(openAdminInBrowser), keyEquivalent: ""); browserAdmin.target = self
         let browserDisplay = appMenu.addItem(withTitle: "Mateo-Anzeige im Browser öffnen", action: #selector(openDisplayInBrowser), keyEquivalent: ""); browserDisplay.target = self

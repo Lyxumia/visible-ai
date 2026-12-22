@@ -333,13 +333,13 @@ class OutfitAndNudeClientContractsV68Tests(unittest.TestCase):
 
     def test_build_versions_and_sync_v68(self):
         from app import config
-        self.assertEqual(config.WEB_BUILD, "mateo-v75")
+        self.assertEqual(config.WEB_BUILD, "mateo-v76")
         self.assertEqual(self.app, (ROOT / "web/app.js").read_text(encoding="utf-8").replace("\r\n", "\n"))
         self.assertEqual(self.html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v75"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v75';", self.app)
-        self.assertIn("var VERSION = 'mateo-v75';", self.sw)
-        for tok in ("/static/app.js?v=78", "/static/jannik.js?v=16", "/static/avatar3d.js?v=45",
+        self.assertIn('content="mateo-v76"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v76';", self.app)
+        self.assertIn("var VERSION = 'mateo-v76';", self.sw)
+        for tok in ("/static/app.js?v=79", "/static/jannik.js?v=16", "/static/avatar3d.js?v=45",
                     "/static/avatar3d_props.js?v=7", "/static/avatar3d_companion.js?v=18",
                     "/static/styles.css?v=55"):
             self.assertIn(tok, self.html, tok)

@@ -253,16 +253,16 @@ class TextureV60Tests(unittest.TestCase):
 
     def test_build_versions_v60(self):
         from app import config
-        self.assertEqual(config.WEB_BUILD, "mateo-v75")
+        self.assertEqual(config.WEB_BUILD, "mateo-v76")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v75';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v76';", app)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v75"', html)
+        self.assertIn('content="mateo-v76"', html)
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v75';", sw)
-        for tok in ("/static/app.js?v=78", "/static/avatar3d.js?v=45",
+        self.assertIn("var VERSION = 'mateo-v76';", sw)
+        for tok in ("/static/app.js?v=79", "/static/avatar3d.js?v=45",
                     "/static/avatar3d_companion.js?v=18", "/static/styles.css?v=55"):
             self.assertIn(tok, html)
             self.assertIn(tok, sw)

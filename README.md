@@ -10,23 +10,23 @@ Lokaler, sichtbarer KI-Companion nach dem funktionalen Vorbild von **Napster Vis
 
 | Was | Wo |
 |---|---|
-| **Admin-App** | `/Applications/Visible AI.app` · Desktop-Verknüpfung `~/Desktop/Visible AI.app` – native macOS-App für die produktive Windows-Installation über Tailscale HTTPS (Admin-Schlüssel im macOS-Schlüsselbund) |
-| **Admin im Browser** | `https://<WINDOWS-TAILNET-HOST>.ts.net:8443/admin` (Admin-Schlüssel auf dem Windows-Server in `C:\Program Files\VisibleAI\data\secrets.json` → `admin_token`, geheim) |
-| **Mateo-Anzeige (mobil)** | `https://<WINDOWS-TAILNET-HOST>.ts.net:8443/` – Pairing-Code + QR in der Admin-Oberfläche unter „Übersicht“ |
+| **Admin-App** | `/Applications/Visible AI.app` · Desktop-Verknüpfung `~/Desktop/Visible AI.app` – native macOS-App für die produktive Windows-Installation über Tailscale HTTPS; lädt `/admin` direkt ohne Schlüssel- oder Token-Abfrage |
+| **Admin im Browser** | `https://<WINDOWS-TAILNET-HOST>.ts.net:8443/admin` – im privaten Netz (Loopback, LAN, Tailscale) unmittelbar ohne Schlüssel/Anmeldemaske erreichbar |
+| **Mateo-Anzeige (mobil)** | `https://<WINDOWS-TAILNET-HOST>.ts.net:8443/` – im privaten Netz direkt ohne Pairing-Code oder Token nutzbar |
 | **CA-Zertifikat** | `https://<MAC-LAN-IP>:8443/ca.crt` (auf iPhone/iPad/Android installieren und vertrauen) |
 | **Dienststeuerung** | Windows-Dienste `VisibleAI`/`OllamaMateo` (WinSW); der lokale Mac-Dienst ist für Mateos Betrieb nicht erforderlich (Legacy-Dev-Server optional `tools/visible-ai-server`, nicht im Autostart) |
 | **Autostart/Watchdog** | Windows-Dienste + Watchdog/Backup; `tools/install_mac.sh` deaktiviert lokale Mac-LaunchAgents (`de.visibleai.server`, `de.visibleai.lanproxy`); lokale Mac-Daten bleiben erhalten |
-| **Aktueller Pairing-Stand** | Windows-Produktion (`data/pairing_final.json`, QR `data/qr_final.png` auf dem Windows-Server; Codes sind 15 Minuten gültig und einmalig – in der Admin-App jederzeit neu erzeugbar) |
+| **Zugriffsregel** | Im autorisierten privaten Netz (Loopback/LAN/Tailscale) ohne Admin-Schlüssel, Token, Passwort oder Anmeldemaske; öffentliche Clients werden vom Server mit 403/WebSocket 4403 abgewiesen. Drittanbieter-Zugangsdaten bleiben ausschließlich im Hintergrund. Details: `docs/ZUGRIFF_OHNE_SCHLUESSEL_20261222.md` |
 
 ### iPhone 13 verbinden (Safari → PWA)
 
 1. Mit der Tailscale-App im selben Tailnet wie der Windows-Server verbinden (oder im Heimnetz die Windows-LAN-Adresse mit Visible-AI-CA nutzen).
 2. `https://<WINDOWS-TAILNET-HOST>.ts.net:8443/` in Safari öffnen – das Tailscale-Zertifikat ist öffentlich vertrauenswürdig, eine CA-Installation ist für die Tailscale-Adresse nicht nötig (LAN-Fallback nutzt die Visible-AI-CA).
-3. In der Admin-App unter **Übersicht** den QR-Code scannen bzw. `https://<WINDOWS-TAILNET-HOST>.ts.net:8443/#p=<CODE>` öffnen.
+3. Im privaten Netz ist kein Pairing-Code und kein Token nötig; die Oberfläche verbindet sich direkt mit dem Server.
 4. In Safari **Teilen → Zum Home-Bildschirm** (öffnet Mateo im Vollbild). Beim ersten Tippen Audio freigeben; Mikrofon/Kamera nur nach ausdrücklicher Freigabe.
 5. Optional in der App unter Einstellungen: **Lokal** (Canvas-Rig, WebAudio) oder **Server-Video** (H.264 hardwarebeschleunigt via VideoToolbox) wählen. „Auto“ nutzt auf allen Geräten inklusive iPhone das **lokale Client-Rig** mit progressiven WAV-Chunks, damit die Antwort ohne Video-Render-Wartezeit sofort hörbar ist; Server-Video bleibt als explizite Option verfügbar.
 
-**Sicherheit:** Alle Verbindungen sind TLS-verschlüsselt (Tailscale-öffentliches HTTPS bzw. Visible-AI-CA im LAN). Die native Mac-Admin-App akzeptiert ausschließlich `https://<host>.ts.net:8443` mit System-PKI-Zertifikatsprüfung und speichert den Admin-Schlüssel im macOS-Schlüsselbund; API und WebSocket laufen direkt gegen die Windows-Produktion. Admin-API nutzt Bearer-Token, Geräte werden über Einmal-Pairing-Codes gekoppelt und können einzeln widerrufen werden; Medienlinks sind zeitlich signiert; CSP, HSTS, Permissions-Policy und Security-Header sind aktiv. Keine Cloud, keine kostenpflichtigen Dienste.
+**Sicherheit:** Alle Verbindungen sind TLS-verschlüsselt (Tailscale-öffentliches HTTPS bzw. Visible-AI-CA im LAN). Die native Mac-Admin-App akzeptiert ausschließlich `https://<host>.ts.net:8443` mit System-PKI-Zertifikatsprüfung und lädt `/admin` direkt ohne Schlüsselabfrage; API und WebSocket laufen direkt gegen die Windows-Produktion. Der Server autorisiert den Eigentümer im privaten Netz (Loopback, RFC1918, Link-Local, Tailscale 100.64.0.0/10, IPv6 ULA/Link-Local) anhand der Client-IP und weist öffentliche Clients mit 403/WebSocket 4403 ab. Bestehende Geräte-Cookies-Token bleiben kompatibel; Medienlinks sind zeitlich signiert; CSP, HSTS, Permissions-Policy und Security-Header sind aktiv. Keine Cloud, keine kostenpflichtigen Dienste.
 
 ---
 
@@ -74,7 +74,7 @@ Lokaler, sichtbarer KI-Companion nach dem funktionalen Vorbild von **Napster Vis
 - **Grenzen:** Kochunterstützung, Quiz/Sprachspiele und Empfehlungen laufen über den LLM-Prompt (nicht als harte Tools); die Garderobe enthält seit V5.2 sieben echte, animierte Looks (Standard, Oberkörperfrei, Boxershorts, Badehose, Schlafbekleidung, Aktstudie, Entspannt; freizügige Looks nur im Privatmodus), siehe Abschnitte 10–12 des Testberichts. Echte Hintergrund-Web-Push (VAPID) ist nicht implementiert; Benachrichtigungen kommen bei verbundener App an.
 
 ### Geräte & Betrieb
-- **Mac (nur Admin-App):** Native WKWebView-Admin-App für die produktive Windows-Installation über die bestehende Tailscale-Verbindung (System-PKI-Zertifikatsprüfung, Origin-Allowlist nur `https://<host>.ts.net:8443`, Admin-Schlüssel im macOS-Schlüsselbund, API und `wss://`-WebSocket direkt zum Windows-Server), Desktop-Verknüpfung; `tools/install_mac.sh` deaktiviert die früheren lokalen Mac-Server-LaunchAgents, lokale Daten bleiben erhalten; der Mac ist für Mateos Betrieb nicht erforderlich. Der frühere lokale Mac-Dienst bleibt nur als optionaler Dev-Server (`tools/visible-ai-server`) verfügbar.
+- **Mac (nur Admin-App):** Native WKWebView-Admin-App für die produktive Windows-Installation über die bestehende Tailscale-Verbindung (System-PKI-Zertifikatsprüfung, Origin-Allowlist nur `https://<host>.ts.net:8443`, direkter `/admin`-Aufruf ohne Schlüsselabfrage, API und `wss://`-WebSocket direkt zum Windows-Server), Desktop-Verknüpfung; `tools/install_mac.sh` deaktiviert die früheren lokalen Mac-Server-LaunchAgents, lokale Daten bleiben erhalten; der Mac ist für Mateos Betrieb nicht erforderlich. Der frühere lokale Mac-Dienst bleibt nur als optionaler Dev-Server (`tools/visible-ai-server`) verfügbar.
 - **Windows (Spooky-PC)**: `deploy/windows/` enthält Installer (PowerShell, UAC), WinSW-Dienst, Watchdog- und Backup-Task (täglich, 14 Tage, optional Seagate), Restore-Skript, Uninstaller, Firewall-Regel nur privat/Domain, Konfiguration für Ollama + faster-whisper + Piper + Vosk, Hardware-Protokollierung. Staging kopiert inzwischen die kompletten Laufzeit-Atlanten `assets/rig/` (alle Perspektiven/Looks) sowie Web-/App-Code mit Audio-, Augen-, Mund- und Latenz-Korrekturen. Paket liegt unter `\\<SPOOKY-LAN-IP>\Seagate\VISIBLE_AI\SpookyPC`; Installation auf Spooky weiterhin offen.
 - **MATEO SERVER (Windows 11, seit 15.12.2026)**: eigenständiger 24/7-Server `WIN-V6VFS34G5F3` (Tailscale `100.69.82.56`), Dienste `VisibleAI` und `OllamaMateo` (WinSW, Automatic, LocalSystem), Watchdog-/Backup-Tasks, SSH nur vom Entwicklungs-Mac, Tailscale unattended, Standby deaktiviert, Monitor-Aus nach 10 min erlaubt, vertrauenswürdiges HTTPS über Tailscale Serve. **Tailscale-MagicDNS des Windows-Nodes seit 16.12.2026: `macbook-air-von-marco.tail3f381d.ts.net`** (Name des früheren Mac-Nodes für die bestehende iPhone-PWA-Origin übernommen); der Mac-Node heißt jetzt `macbook-air-von-marco-mac`, sein lokaler Dienst ist deaktiviert. Backends: Ollama `qwen2.5:1.5b-instruct-q8_0`, faster-whisper `tiny`, Piper `de_DE-thorsten-medium` + `es_ES-davefx-medium`. Vollständige Doku, Messwerte und Grenzen: [docs/WINDOWS_SERVER.md](docs/WINDOWS_SERVER.md).
 - **Plattformportierung**: TLS-Erzeugung jetzt reines Python (`cryptography`), ASR wählt MLX (macOS arm64) oder faster-whisper (Windows/Linux), Video erkennt VideoToolbox/NVENC/QSV/AMF und fällt auf libx264 zurück, TTS nutzt AVSpeech (macOS) oder Piper (überall).
@@ -113,10 +113,10 @@ Verzeichnisse: `app/` Server, `web/` PWA + Admin (Kopien für `/static/` in `web
 ## 4. Betrieb & Wartung
 
 - **Logs**: `data/logs/visible.log`, `data/logs/server.out`, `data/logs/tts-*.log`, `data/logs/asr.log`.
-- **Pairing neu**: Admin-App → Übersicht → „Neuer Code“; oder `POST /api/admin/pairing/new`.
+- **Geräte**: Im privaten Netz erfolgt der Zugriff direkt als `local-owner`; Pairing-Codes sind im Regelfall nicht mehr erforderlich (bestehende Geräte-Token/Cookies bleiben kompatibel).
 - **Gedächtnis**: Admin → Gedächtnis (profilgetrennt, Export/Import/Löschen).
 - **Zurücksetzen**: `tools/reset_state.sh` (löscht Gespräche, Erinnerungen, Geräte, Lernfortschritt, Medien; behält Zertifikate/Admin-Token/Konfiguration).
-- **Admin-App neu bauen/installieren (Windows-Produktion über Tailscale):** `VISIBLE_SERVER_URL=https://<WINDOWS-TAILNET-HOST>.ts.net:8443 tools/install_mac.sh` (baut und installiert `/Applications/Visible AI.app`; deaktiviert lokale Mac-Server-LaunchAgents; Admin-Schlüssel wird beim ersten Start abgefragt und im macOS-Schlüsselbund gespeichert).
+- **Admin-App neu bauen/installieren (Windows-Produktion über Tailscale):** `VISIBLE_SERVER_URL=https://<WINDOWS-TAILNET-HOST>.ts.net:8443 tools/install_mac.sh` (baut und installiert `/Applications/Visible AI.app`; deaktiviert lokale Mac-Server-LaunchAgents; lädt `/admin` direkt ohne Schlüssel- oder Token-Abfrage).
 - **Backup (Mac)**: `data/` sichern (v. a. `visible.db`, `config.json`, `secrets.json`, `certs/`).
 - **Windows**: siehe `docs/WINDOWS_SPOOKY.md` und `deploy/windows/README.txt`.
 

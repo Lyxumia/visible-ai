@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v75';
+  var CLIENT_BUILD = 'mateo-v76';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -4453,26 +4453,13 @@
   }
 
   function showPairing(message) {
+    // Private-network owner access needs no pairing code, token input or login mask.
+    // Keep the app shell visible and reconnect quietly if a transient error occurs.
     hideUnlockOverlay();
     closeSettings(); closeChat();
     show(els.permSheet, false);
-    var code = parseHashCode();
-    if (code && els.pairCode && !els.pairCode.value) els.pairCode.value = code;
-    if (els.pairName && !els.pairName.value) els.pairName.value = storeGet(NAME_KEY, '') || defaultDeviceName();
-    pairError(message || '');
-    show(els.pairingOverlay, true);
-    setText(els.pairStatusText, 'Server wird geprüft …');
-    fetchHealth();
-    // Ein-Scan-Kopplung: QR-Code (…/#p=CODE) öffnet die Seite und koppelt das Gerät automatisch.
-    if (code && !message && !State.autoPairTried) {
-      State.autoPairTried = true;
-      setTimeout(function () {
-        if (els.pairingOverlay && !els.pairingOverlay.hasAttribute('hidden') && els.pairCode && String(els.pairCode.value || '').trim()) {
-          doPair();
-        }
-      }, 420);
-    }
-    setTimeout(function () { try { (els.pairCode && els.pairCode.value ? els.pairName : els.pairCode).focus({ preventScroll: true }); } catch (e) {} }, 140);
+    if (els.pairingOverlay) show(els.pairingOverlay, false);
+    if (message) showToast(String(message), { ms: 4200 });
   }
 
   function showInstallHintOnce() {

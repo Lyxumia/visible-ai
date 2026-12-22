@@ -160,7 +160,7 @@ class UiAndLiveStabilityTests(unittest.TestCase):
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
         self.assertNotIn("client.navigate", sw)
         self.assertIn("sw-activated", sw)
-        self.assertIn("VERSION = 'mateo-v75'", sw)
+        self.assertIn("VERSION = 'mateo-v76'", sw)
 
 
 if __name__ == "__main__":

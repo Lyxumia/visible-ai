@@ -6,7 +6,7 @@
   <title>Mateo – Visible AI</title>
   <meta name="description" content="Mateo – dein persönlicher KI-Begleiter von Visible AI.">
   <meta name="theme-color" content="#0f0d0c">
-  <meta name="mateo-build" content="mateo-v75">
+  <meta name="mateo-build" content="mateo-v76">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -143,29 +143,8 @@
     <div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
   </div>
 
-  <!-- ============ Pairing-Overlay ============ -->
-  <div id="pairingOverlay" class="overlay" hidden>
-    <div class="card pair-card">
-      <div class="brand-mark"><img src="/static/icons/icon-192.png" alt="" width="72" height="72"></div>
-      <p class="eyebrow">Visible AI</p>
-      <h1 class="display-title">Mateo</h1>
-      <p class="lead">Kopple dieses Gerät mit deinem Mateo-Server.</p>
-      <div id="pairStatus" class="pair-status" data-tone="idle"><span class="dot" aria-hidden="true"></span><span id="pairStatusText">Server wird geprüft …</span></div>
-      <form id="pairForm" class="form" novalidate>
-        <label class="field">
-          <span class="field-label">Kopplungscode</span>
-          <input id="pairCode" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="32" placeholder="z. B. K7M4-Q9PX" required>
-        </label>
-        <label class="field">
-          <span class="field-label">Gerätename <em>(optional)</em></span>
-          <input id="pairName" name="name" type="text" autocomplete="off" maxlength="40" placeholder="z. B. iPhone">
-        </label>
-        <p id="pairError" class="form-error" role="alert" hidden></p>
-        <button id="pairSubmit" class="btn btn-primary" type="submit">Verbinden</button>
-      </form>
-      <p class="fine">Den Code findest du im Adminbereich unter „Geräte“. Dein Gerät merkt sich die Verbindung.</p>
-    </div>
-  </div>
+  <!-- Zugriff im privaten Netzwerk: kein Pairing-Code, keine Token- oder Passwortmaske. -->
+  <div id="pairingOverlay" class="overlay" hidden></div>
 
   <!-- ============ Audio-Unlock-Overlay ============ -->
   <div id="unlockOverlay" class="overlay" hidden>
@@ -796,6 +775,6 @@
 <script src="/static/avatar3d_props.js?v=7"></script>
 <script src="/static/avatar3d_companion.js?v=18"></script>
 <script src="/static/avatar3d_apartment.js?v=8"></script>
-<script src="/static/app.js?v=78"></script>
+<script src="/static/app.js?v=79"></script>
 </body>
 </html>

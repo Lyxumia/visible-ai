@@ -728,6 +728,11 @@
     var boot = byId('boot-screen');
     var login = byId('login-screen');
     var app = byId('app');
+    if (!login) {
+      // Private-network owner mode: never show a login mask or key prompt.
+      if (message) toast(String(message), 'err');
+      return;
+    }
     closeSidebar();
     if (boot) boot.classList.add('hidden');
     if (app) app.classList.add('hidden');
@@ -816,10 +821,19 @@
       if (!state.token) return;
       await enterApp(data);
     } catch (err) {
+      if (!byId('login-screen')) {
+        state.token = 'local-network';
+        if (byId('boot-screen')) {
+          var bc = document.querySelector('#boot-screen .boot-card .muted');
+          if (bc) bc.textContent = 'Server wird erreicht …';
+        }
+        setTimeout(function () { bootWithToken('local-network'); }, 2500);
+        return;
+      }
       state.token = null;
       if (err && (err.status === 401 || err.status === 403)) {
         clearStoredToken();
-        showLogin('Der gespeicherte Admin-Schlüssel ist ungültig. Bitte gib den Schlüssel aus data/secrets.json ein.');
+        showLogin('Zugriff verweigert.');
       } else {
         showLogin(errMessage(err));
       }
@@ -2588,19 +2602,11 @@
   function readHaForm() {
     var enabled = checked('ha-enabled');
     var url = val('ha-url').trim().replace(/\/+$/, '');
-    var token = val('ha-token').trim();
     var allow = checked('ha-allow-control');
-    var clearing = !!state.home.clearToken;
-    var cfg = state.config || {};
-    var ha = cfg.home_assistant || {};
-    var tokenSet = !!ha.token_set;
+    var clearing = false;
     if (enabled) {
       if (!url) throw new Error('Bitte gib die URL deiner Home-Assistant-Instanz an.');
       if (!/^https?:\/\/[^\s]+$/i.test(url)) throw new Error('Bitte gib eine gültige Home-Assistant-URL an (beginnend mit http:// oder https://).');
-      if (clearing && !token) throw new Error('Bitte gib einen neuen Token ein oder deaktiviere Home Assistant, bevor du den Token entfernst.');
-      if (!tokenSet && !token) throw new Error('Bitte gib einen Long-Lived Access Token an.');
-    } else if (clearing && token) {
-      clearing = false;
     }
     var allowedRaw = val('ha-allowed-entities');
     var allowed = allowedRaw.split(/[\n,;]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
@@ -2618,7 +2624,7 @@
         enabled: enabled,
         url: url,
         allow_control: allow,
-        token: token,
+        token: '',
         clear_token: clearing,
         allowed_entities: allowed,
         weather_entity: weather
@@ -2631,8 +2637,6 @@
     var url = val('ha-url').trim().replace(/\/+$/, '');
     if (!url) { toast('Bitte gib zuerst die Home-Assistant-URL ein.', 'err'); return; }
     var body = { url: url };
-    var token = val('ha-token').trim();
-    if (token) body.token = token;
     setBusy(btn, true);
     hideInlineResult('ha-test-result');
     try {
@@ -3135,8 +3139,8 @@
     var tokRaw = val('llm-max-tokens').trim();
     var maxTokens = parseInt(tokRaw, 10);
     if (!/^\d+$/.test(tokRaw) || isNaN(maxTokens) || maxTokens < 40 || maxTokens > 1200) throw new Error('Max. Tokens muss eine ganze Zahl zwischen 40 und 1200 sein.');
-    var keyVal = val('llm-api-key').trim();
-    var clearLlm = !!state.models.clearLlmKey && !keyVal;
+    var keyVal = '';
+    var clearLlm = false;
     var vEnabled = checked('vision-enabled');
     var vUrl = val('vision-base-url').trim().replace(/\/+$/, '');
     var vModel = val('vision-model').trim();
@@ -3144,8 +3148,8 @@
       if (!/^https?:\/\/[^\s]+$/i.test(vUrl)) throw new Error('Bitte gib eine gültige Vision-Base-URL an oder deaktiviere das Bildverständnis.');
       if (!vModel) throw new Error('Bitte gib ein Vision-Modell an oder deaktiviere das Bildverständnis.');
     }
-    var vKey = val('vision-api-key').trim();
-    var clearVision = !!state.models.clearVisionKey && !vKey;
+    var vKey = '';
+    var clearVision = false;
     var sMode = val('smart-mode') || 'local';
     var sConsent = checked('smart-external-consent');
     var sModel = val('smart-model').trim() || 'openai/gpt-oss-120b';
@@ -3159,12 +3163,10 @@
     var sTempoRaw = val('smart-tts-tempo').trim();
     var sTempo = parseFloat(sTempoRaw.replace(',', '.'));
     if (!sTempoRaw || isNaN(sTempo) || sTempo < 0.85 || sTempo > 1.75) throw new Error('Smart-Sprechgeschwindigkeit muss zwischen 0,85 und 1,75 liegen.');
-    var sKey = val('smart-api-key').trim();
-    var clearSmart = !!state.models.clearSmartKey && !sKey;
-    var storedKey = !!(state.config && state.config.smart && state.config.smart.api_key_set);
-    if (sMode === 'smart') {
-      if (!sConsent) throw new Error('Bitte die ausdrückliche Freigabe für externe Verarbeitung bei GroqCloud aktivieren, bevor MATEO SMART aktiviert wird.');
-      if (!sKey && !(storedKey && !clearSmart)) throw new Error('Bitte einen GroqCloud-API-Schlüssel eingeben oder speichern, bevor MATEO SMART aktiviert wird.');
+    var sKey = '';
+    var clearSmart = false;
+    if (sMode === 'smart' && !sConsent) {
+      throw new Error('Bitte die ausdrückliche Freigabe für externe Verarbeitung bei GroqCloud aktivieren, bevor MATEO SMART aktiviert wird.');
     }
     var payload = {
       llm: {
@@ -6782,17 +6784,12 @@
     updateProfileNotes();
     renderFeedStatus();
     bindEvents();
-    var hashToken = readHashToken();
-    if (hashToken) {
-      saveStoredToken(hashToken);
-      stripHashFromUrl();
-    }
-    var token = hashToken || readStoredToken();
-    if (token) {
-      bootWithToken(token);
-    } else {
-      showLogin('');
-    }
+    stripHashFromUrl();
+    clearStoredToken();
+    // Private LAN/Tailscale access is authorized by the server network boundary;
+    // no admin key, token entry or login mask is used.
+    state.token = 'local-network';
+    bootWithToken(state.token);
   }
 
   init();

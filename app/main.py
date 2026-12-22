@@ -186,6 +186,10 @@ app.mount("/static", StaticFiles(directory=str(WEB / "static"), check_dir=False)
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
+    # The application is owner-only inside the private LAN/Tailscale network.
+    # Public internet clients are rejected before any UI/API/admin access.
+    if not security.is_private_client_host(_client_ip(request)):
+        return JSONResponse({"detail": "Nur im privaten Netzwerk erreichbar"}, status_code=403)
     response = await call_next(request)
     headers = response.headers
     headers.setdefault("X-Content-Type-Options", "nosniff")
@@ -361,11 +365,18 @@ def _client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
+def _is_private_request(req) -> bool:
+    client = getattr(req, "client", None)
+    host = getattr(client, "host", None) if client else None
+    return security.is_private_client_host(host)
+
+
 def require_admin(request: Request) -> str:
-    tok = _bearer(request)
-    if not security.verify_admin_token(tok):
-        raise HTTPException(status_code=401, detail="Admin-Authentifizierung erforderlich")
-    return tok or ""
+    # Owner access is granted directly inside the private network. No admin
+    # key, token prompt or login mask is required.
+    if not _is_private_request(request):
+        raise HTTPException(status_code=403, detail="Nur im privaten Netzwerk erreichbar")
+    return "private-network"
 
 
 def _admin_profile(request: Request) -> str:
@@ -381,13 +392,11 @@ def _cookie_token(request: Request) -> str | None:
 
 
 def _device_auth(request: Request, *, touch: bool = True) -> dict | None:
-    """Authorization bearer token OR HttpOnly device session cookie (durable iOS/iPad/Mac login)."""
+    """Resolve the owner directly from the private network or an existing session."""
     tok = _bearer(request)
     dev = None
     via = None
     if tok:
-        if security.verify_admin_token(tok):
-            return {"role": "admin", "device_id": None, "profile": "marco", "via": "admin"}
         dev = db.get_device_by_token_hash(security.sha256_hex(tok))
         via = "bearer" if dev else None
     if not dev:
@@ -395,18 +404,23 @@ def _device_auth(request: Request, *, touch: bool = True) -> dict | None:
         if ctok:
             dev = db.get_device_by_token_hash(security.sha256_hex(ctok))
             via = "cookie" if dev else None
-    if not dev:
-        return None
-    if touch:
-        db.touch_device(dev["id"])
-        db.set_active_profile(dev.get("profile") or "marco")
-    return {"role": "device", "device_id": dev["id"], "profile": dev.get("profile") or "marco", "device": dev, "via": via}
+    private = _is_private_request(request)
+    if dev:
+        if touch:
+            db.touch_device(dev["id"])
+            db.set_active_profile(dev.get("profile") or "marco")
+        return {"role": "admin" if private else "device", "device_id": dev["id"],
+                "profile": dev.get("profile") or "marco", "device": dev, "via": via}
+    if private:
+        # Owner inside LAN/Tailscale: full access without key/token/pairing.
+        return {"role": "admin", "device_id": "local-owner", "profile": "marco", "via": "private_network"}
+    return None
 
 
 def require_device_or_admin(request: Request) -> dict:
     auth = _device_auth(request)
     if not auth:
-        raise HTTPException(status_code=401, detail="Authentifizierung erforderlich")
+        raise HTTPException(status_code=403, detail="Nur im privaten Netzwerk erreichbar")
     return auth
 
 
@@ -611,7 +625,8 @@ async def api_health():
                       "serve_url": ts.get("serve_url") if ts.get("serve_active") else ""},
         "tls": True,
         "uptime_s": round(time.time() - STARTED_AT, 1),
-        "pairing_required": True,
+        "pairing_required": False,
+        "local_network_only": True,
         "smart": groq_cloud.groq_cloud.brief_status(cfg),
     }
 
@@ -643,10 +658,8 @@ async def api_pair(request: Request, payload: dict, response: Response):
 
 @app.get("/api/auth/session")
 async def api_auth_session(request: Request, response: Response):
-    """Restore/verify a device session via HttpOnly cookie or Bearer token; refreshes the cookie transparently."""
+    """Start a direct owner session inside the private LAN/Tailscale network."""
     tok = _bearer(request)
-    if tok and security.verify_admin_token(tok):
-        return {"authenticated": True, "role": "admin"}
     cookie_tok = _cookie_token(request)
     dev = None
     raw_token = None
@@ -658,20 +671,29 @@ async def api_auth_session(request: Request, response: Response):
         dev = db.get_device_by_token_hash(security.sha256_hex(cookie_tok))
         if dev:
             raw_token = cookie_tok
-    if not dev or not raw_token:
-        return {"authenticated": False}
-    db.touch_device(dev["id"])
-    pid = str(dev.get("profile") or "marco")
-    db.set_active_profile(pid)
-    profs = db.list_profiles()
-    pname = next((p["name"] for p in profs if p["id"] == pid), pid.capitalize())
-    response.set_cookie(key=DEVICE_COOKIE, value=raw_token, max_age=DEVICE_COOKIE_MAX_AGE, httponly=True, secure=True, samesite="lax", path="/")
     response.headers["Cache-Control"] = "no-store"
-    return {
-        "authenticated": True, "role": "device",
-        "device": {"id": dev["id"], "name": dev.get("name"), "platform": dev.get("platform"), "profile": pid},
-        "profile": {"id": pid, "name": pname}, "profiles": profs,
-    }
+    if dev and raw_token:
+        db.touch_device(dev["id"])
+        pid = str(dev.get("profile") or "marco")
+        db.set_active_profile(pid)
+        profs = db.list_profiles()
+        pname = next((p["name"] for p in profs if p["id"] == pid), pid.capitalize())
+        response.set_cookie(key=DEVICE_COOKIE, value=raw_token, max_age=DEVICE_COOKIE_MAX_AGE, httponly=True, secure=True, samesite="lax", path="/")
+        return {
+            "authenticated": True, "role": "device",
+            "device": {"id": dev["id"], "name": dev.get("name"), "platform": dev.get("platform"), "profile": pid},
+            "profile": {"id": pid, "name": pname}, "profiles": profs,
+        }
+    if _is_private_request(request):
+        pid = db.get_active_profile() or "marco"
+        profs = db.list_profiles()
+        pname = next((p["name"] for p in profs if p["id"] == pid), pid.capitalize())
+        return {
+            "authenticated": True, "role": "device", "local_network": True,
+            "device": {"id": "local-owner", "name": "Eigentümer", "platform": "Privates Netzwerk", "profile": pid},
+            "profile": {"id": pid, "name": pname}, "profiles": profs,
+        }
+    return {"authenticated": False}
 
 
 @app.post("/api/auth/logout")
@@ -1347,7 +1369,7 @@ async def admin_overview(request: Request, _: str = Depends(require_admin)):
         "tts": svc["tts"],
         "video": svc["video"],
         "wake": svc["wake"],
-        "home_assistant": {"enabled": bool(cfg["home_assistant"].get("enabled")), "url_set": bool(cfg["home_assistant"].get("url")), "allow_control": bool(cfg["home_assistant"].get("allow_control")), "token_set": bool(cfg["home_assistant"].get("token")), "allowed_count": len(homeassistant.home_assistant.approved_entities(cfg)), "controllable_count": len(homeassistant.home_assistant.controllable_entities(cfg))},
+        "home_assistant": {"enabled": bool(cfg["home_assistant"].get("enabled")), "url_set": bool(cfg["home_assistant"].get("url")), "allow_control": bool(cfg["home_assistant"].get("allow_control")), "token_set": bool(cfg["home_assistant"].get("token")), "allowed_count": len(home_assistant.approved_entities(cfg)), "controllable_count": len(home_assistant.controllable_entities(cfg))},
     }
     vm = psutil.virtual_memory()
     try:
@@ -2085,12 +2107,13 @@ async def _ws_auth(ws: WebSocket, first: dict) -> Connection | None:
     role = str(first.get("role") or "device")
     token = str(first.get("token") or "")
     hello = first.get("hello") or {}
+    private_client = security.is_private_client_host(ws.client.host if getattr(ws, "client", None) else None)
     if role == "admin":
-        if not security.verify_admin_token(token):
+        if not (private_client or security.verify_admin_token(token)):
             return None
         return Connection(ws, "admin", name="Admin")
     if role == "admin_test":
-        if not security.verify_admin_token(token):
+        if not (private_client or security.verify_admin_token(token)):
             return None
         mode = hello.get("mode") if hello.get("mode") in ("auto", "client", "server") else "client"
         profile = "niels" if str(hello.get("profile") or first.get("profile") or "").lower() == "niels" else "marco"
@@ -2139,6 +2162,15 @@ async def _ws_auth(ws: WebSocket, first: dict) -> Connection | None:
                 if origin_ok:
                     dev = db.get_device_by_token_hash(security.sha256_hex(ctok))
         if not dev:
+            if private_client:
+                mode_pref = str(hello.get("mode") or "auto")
+                profile = str(hello.get("profile") or first.get("profile") or "marco").lower()
+                return Connection(
+                    ws, "device", device_id="local-owner",
+                    name=str(hello.get("name") or "Eigentümer")[:80] or "Eigentümer",
+                    platform=str(hello.get("platform") or "Privates Netzwerk"),
+                    mode=mode_pref if mode_pref in ("auto", "client", "server") else "auto",
+                    caps=hello.get("caps") or {}, profile="niels" if profile == "niels" else "marco")
             return None
         db.touch_device(dev["id"])
         name = str(hello.get("name") or dev["name"])[:80] or dev["name"]
@@ -2159,13 +2191,17 @@ async def _ws_send(ws: WebSocket, payload: dict) -> bool:
 @app.websocket("/ws")
 async def websocket_endpoint(ws: WebSocket):
     await ws.accept()
+    if not security.is_private_client_host(ws.client.host if getattr(ws, "client", None) else None):
+        await _ws_send(ws, {"type": "auth_error", "message": "Nur im privaten Netzwerk erreichbar"})
+        await ws.close(code=4403)
+        return
     conn: Connection | None = None
     try:
         try:
             raw = await asyncio.wait_for(ws.receive_text(), timeout=12)
             first = json.loads(raw)
         except Exception:
-            await _ws_send(ws, {"type": "auth_error", "message": "Authentifizierung erforderlich"})
+            await _ws_send(ws, {"type": "auth_error", "message": "Verbindung fehlgeschlagen"})
             await ws.close(code=4401)
             return
         if first.get("type") != "auth":
@@ -2174,8 +2210,8 @@ async def websocket_endpoint(ws: WebSocket):
             return
         conn = await _ws_auth(ws, first)
         if conn is None:
-            await _ws_send(ws, {"type": "auth_error", "message": "Token ungültig oder Gerät widerrufen"})
-            await ws.close(code=4401)
+            await _ws_send(ws, {"type": "auth_error", "message": "Zugriff verweigert"})
+            await ws.close(code=4403)
             return
         await manager.register(conn)
         if conn.role == "admin":
