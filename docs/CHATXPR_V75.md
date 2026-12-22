@@ -58,3 +58,25 @@ python -m unittest tests.test_v69_props tests.test_v70_wellness tests.test_v74_k
 ## Installation am 22.12.2026
 
 Auf dem Windows-Ziel wurde der oben genannte Laufzeitstand aus 18 freigegebenen Quell- und Webdateien installiert. Die Ausgangsdateien entsprachen dem Basiscommit. Ein erster fehlgeschlagener Abruf von app.js löste die Rücksicherung aus. Alle 18 Ausgangsdateien waren danach wieder nachweisbar. Beim zweiten Durchlauf mit längerer Abruffrist wurden alle 18 installierten Dateien und alle zwölf über lokales HTTPS ausgelieferten statischen Dateien per SHA-256 abgeglichen. Der lokale HTTPS-Test prüfte den Inhalt ohne Zertifikatsvalidierung. Der Gesundheitsendpunkt antwortete mit HTTP 200. VisibleAI, OllamaMateo und Tailscale liefen. Nur VisibleAI wurde neu gestartet. Keine Übertragung von Modellen, Gesprächen, Pairing-Daten, Zertifikaten oder Konfigurationen. Sicherung und Manifest liegen getrennt vom Programm auf dem Ziel. Kein Test über ein echtes iPhone.
+
+## Nachprüfung von Sitzpositionen und Kontakten am 22.12.2026
+
+Laufzeitstand `ed948b255962289fb6751a80b124ba464ca86034`, Branch `codex/v75-review`, Basis auf Windows `ea1c8e0690a3266db21ba040d2d56e182d8a65a0`.
+
+* Bei Sofaplausch und Sitzdialog verwenden beide Rollen die ungekreuzten Beinbewegungen aus Sofaplausch 2 auf dem jeweiligen Skelett. Oberkörper und Gesprächsgesten bleiben clipspezifisch. Johnny und Jannik wurden einzeln und zusammen aus mehreren Winkeln geprüft. Die stark gekreuzte Haltung entfällt. Bekleidete Seitenansichten ersetzen keine Prüfung jeder Haut- und Kleidungsfalte.
+* Beim Companion konnte der allgemeine Stehplatz den vorgesehenen Sitzplatz ersetzen. Sitzanker werden jetzt auch für Einzelrollen verwendet. Hocker, Blickrichtung, Hindernis und seitlicher Zugang an der Kücheninsel wurden gemeinsam korrigiert.
+* Die Schreibtischpose vermeidet die große Ausholbewegung der Arme. Die Fingeroberfläche bestimmt die Handgelenkneigung. Auf der Tastatur bleiben die Hände getrennt. Das Rühren nutzt einen erweiterten, begrenzten Bewegungsbereich. Die mathematische Löffelspitze traf den Zielpunkt in den Stichproben auf 0,1 mm gerundet. Das ist keine Garantie für Kontakt jeder sichtbaren Fläche.
+* Automatische Sitzplatzwechsel innerhalb einer Aktivität, Computerhilfe ohne Partner, Apfelszenen mit zu engem Beinkontakt und Verschlucken beim Frühstück wurden eingeschränkt. Die Planung bevorzugt einen neuen Tätigkeitszweck und fasst ähnliche Gesprächspaare zusammen. Bei knapper Auswahl, geplanten Abläufen oder manuellen Vorgaben können Wiederholungen bleiben.
+* Beim Raumwechsel wird die Kamera vom letzten angezeigten Stand um die Figur geführt. Beim Prüfweg mit Johnny gab es in allen drei Formaten einschließlich vier Sekunden nach Ankunft keinen Kameraschritt über 0,4 m bei 24 Hz. Möbel können während der Bewegung kurz ausgeblendet werden.
+
+Reproduktion mit lokalem Edge, Three.js r128, Python 3.11 und den vorhandenen Projekt-GLBs. Die Kontaktprüfung verwendet pro Figur neun Clips mit je 50 Zeitpunkten und fünf gerenderten Bildern pro Clip. Die geringsten Abstände zur Tastenkappenebene pro Hand lagen über alle Messpunkte zwischen 0,4 und 7,1 mm. Die vorherige Prüfung allein anhand der Fingergelenke hatte Durchdringungen übersehen. Es werden weder einzelne Tastendrücke simuliert noch alle Kombinationen der gesamten Bibliothek auf Kollisionen geprüft.
+
+```sh
+export VISIBLE_DATA="$(mktemp -d)"
+python tools/check_walk_view.py . --contacts
+python tools/check_walk_view.py .
+```
+
+Die oben aufgeführten elf Python-Testmodule umfassen jetzt 125 bestandene Tests. Beide Node-Cacheprüfungen bestanden. Die 43 Ende-zu-Ende-Prüfungen des früheren Stands wurden für diese Korrektur nicht wiederholt.
+
+Installation auf Spooky am 22.12.2026 abgeschlossen. Zehn Dateien vor dem Austausch gesichert und alle zehn installierten SHA-256-Werte unabhängig bestätigt. Ein HTTPS-Abruf lief beim Start in ein Zeitlimit. Nach Wiederholung stimmten alle sieben statisch ausgelieferten Dateien mit dem Commit überein. Lokaler Gesundheitsendpunkt HTTP 200, VisibleAI, OllamaMateo und Tailscale aktiv. Kein Test über ein physisches Mobilgerät.
