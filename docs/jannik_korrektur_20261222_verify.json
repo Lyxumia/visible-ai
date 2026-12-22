@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-22",
+  "branch": "opencode/dev",
+  "base_commit": "f3f96e4",
+  "feature_commit": "e8086e4",
+  "build": "mateo-v75",
+  "deployment": {
+    "service": "VisibleAI",
+    "service_status": "Running",
+    "start_type": "Automatic",
+    "target_dir": "C:\\Program Files\\VisibleAI\\assets\\avatar3d",
+    "backup_dir": "C:\\Temp\\backup-jannik-v2-20261222",
+    "temp_stage_removed": true,
+    "data_untouched": true,
+    "files": {
+      "jannik_schumann_basis.glb": {
+        "size": 10842040,
+        "sha256": "7becb693c83c1129f4c6b37e9a4716dd810c3af74ac46171f79301a02832ff72",
+        "api_http": 200
+      },
+      "jannik_schumann_alltag.glb": {
+        "size": 9719192,
+        "sha256": "341947658984eb8003d11247562f650028ac816d3f73b3c6eaae7beecb071a67",
+        "api_http": 200
+      },
+      "jannik_schumann_sport.glb": {
+        "size": 9388048,
+        "sha256": "6ac381dc6f1b035f4c9a473c38d8c7dc48c4486c92c517f01d3976ec4948a3eb",
+        "api_http": 200
+      },
+      "jannik_schumann_nude.glb": {
+        "size": 10845396,
+        "sha256": "265e64b43c319b975e17a00476168a16f4545ed084173e3f64a97bb9b27e4ec8",
+        "api_http": 200
+      }
+    }
+  },
+  "health": {
+    "status": "ok",
+    "web_build": "mateo-v75",
+    "platform": "Windows",
+    "tls": true
+  },
+  "unauthenticated_private_gate": {
+    "jannik_schumann_nude_http": 401,
+    "jannik_schumann_basis_http": 401
+  },
+  "tests": {
+    "targeted_python_tests": 61,
+    "targeted_python_ok": 61,
+    "py_compile": "ok",
+    "preexisting_open": "tests.test_avatar_catalog.ActivityCatalogTests.test_catalog_covers_all_animation_packages_without_duplicates (activities_archive_v62.json lacks the 40 private clips from 536ab28)"
+  },
+  "push": "blocked: no git remote configured and gh not authenticated; feature commit stays local on opencode/dev"
+}
