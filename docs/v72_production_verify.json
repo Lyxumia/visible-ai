@@ -276,5 +276,12 @@
  "config_migration_note": "config.json SHA änderte sich durch additive v72-Standardfelder (memory.max_chars/shared_recall/recurring_threshold sowie Home-Assistant-Allowlist-/Wetter-/Zeitfelder); aktive Avatare, Living-Modus/Companion, DB-Zähler, Secrets und Pairing-Dateien blieben identisch.",
  "deployment_runtime_ok": true,
  "strict_hash_verify_result": false,
- "ok_explanation": "Alle 8 Laufzeit-/Datei-/Static-/Galerie-/Gate-/Schutzprüfungen OK; funktionaler Zustand (Secrets, Avatar, Living, DB-Zähler, Pairing) identisch. Einzige Abweichung: config.json-SHA durch additive v72-Standardfelder (memory/HA-Allowlist) – keine Löschung funktionaler Felder; als Migration dokumentiert."
+ "ok_explanation": "Alle 8 Laufzeit-/Datei-/Static-/Galerie-/Gate-/Schutzprüfungen OK; funktionaler Zustand (Secrets, Avatar, Living, DB-Zähler, Pairing) identisch. Einzige Abweichung: config.json-SHA durch additive v72-Standardfelder (memory/HA-Allowlist) – keine Löschung funktionaler Felder; als Migration dokumentiert.",
+ "post_rollout_patch": {
+  "final_commit": "2b0ce0a",
+  "file": "web/static/avatar3d_apartment.js",
+  "sha256": "4ab96374a1728c78f9cc057003eb630b3627c2f987afd036a42984eacb518a44",
+  "service": "Running",
+  "reason": "Stabilisierung des Verdeckungs-Cache-Keys während des 60-Minuten-Laufs; Laufzeitdatei atomar per Stage+Move ersetzt und per SHA-256 auf dem Server geprüft."
+ }
 }
