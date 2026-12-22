@@ -53,7 +53,6 @@ AVATARS = (
     "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer",
 )
 SLOTS = ("basis", "alltag", "sport", "nude")
-DORSAL_AVATARS = ("jannik_schumann", "johnny_schwarz")
 ORIG_BASIS = {
     "mark_phillips": "Mark Phillips/MarkPhillips_base_diffuse.png",
     "colten_derozen": "ColtenDeRozen/ColtenDeRozen_diffuse.png",
@@ -85,12 +84,15 @@ MARK_WAISTBAND_ROI = (0, 2580, 1024, 2895)
 PROFILES = {
     "mark_phillips": {"rgb": (94, 69, 49), "leg_density": 105000.0, "arm_density": 72000.0,
                       "chest_density": 12000.0, "dorsal_density": 16000.0,
+                      "glute_density": 52000.0, "hand_density": 31000.0, "foot_density": 43000.0,
                       "length": 1.00, "width": 0.94, "opacity": 0.94, "curl": 1.00},
     "colten_derozen": {"rgb": (48, 36, 27), "leg_density": 122000.0, "arm_density": 82000.0,
                        "chest_density": 10000.0, "dorsal_density": 16000.0,
+                       "glute_density": 62000.0, "hand_density": 37000.0, "foot_density": 51000.0,
                        "length": 1.03, "width": 0.98, "opacity": 0.96, "curl": 1.04},
     "anton_drieger": {"rgb": (78, 57, 38), "leg_density": 100000.0, "arm_density": 68000.0,
                       "chest_density": 10000.0, "dorsal_density": 15000.0,
+                      "glute_density": 48000.0, "hand_density": 29000.0, "foot_density": 40000.0,
                       "length": 0.97, "width": 0.94, "opacity": 0.92, "curl": 0.96},
     "jannik_schumann": {"rgb": (70, 50, 33), "leg_density": 132000.0, "arm_density": 90000.0,
                         "chest_density": 13000.0, "dorsal_density": 19000.0,
@@ -98,20 +100,27 @@ PROFILES = {
                         "length": 1.06, "width": 1.00, "opacity": 0.98, "curl": 1.06},
     "ian_francis": {"rgb": (90, 68, 50), "leg_density": 58000.0, "arm_density": 42000.0,
                     "chest_density": 5000.0, "dorsal_density": 10000.0,
+                    "glute_density": 26000.0, "hand_density": 18000.0, "foot_density": 22000.0,
                     "length": 0.92, "width": 0.88, "opacity": 0.70, "curl": 0.92},
     "johnny_schwarz": {"rgb": (100, 73, 47), "leg_density": 122000.0, "arm_density": 84000.0,
                        "chest_density": 12000.0, "dorsal_density": 19000.0,
+                       "glute_density": 62000.0, "hand_density": 38000.0, "foot_density": 52000.0,
                        "length": 1.04, "width": 0.98, "opacity": 0.96, "curl": 1.02},
     "mateo_busch": {"rgb": (58, 41, 28), "leg_density": 118000.0, "arm_density": 80000.0,
                     "chest_density": 11000.0, "dorsal_density": 16000.0,
+                    "glute_density": 59000.0, "hand_density": 35000.0, "foot_density": 49000.0,
                     "length": 1.02, "width": 0.96, "opacity": 0.95, "curl": 1.02},
     "matthias_schweighoefer": {"rgb": (88, 63, 40), "leg_density": 145000.0, "arm_density": 96000.0,
                                "chest_density": 16500.0, "dorsal_density": 17000.0,
+                               "glute_density": 76000.0, "hand_density": 45000.0, "foot_density": 63000.0,
                                "length": 1.08, "width": 1.00, "opacity": 1.00, "curl": 1.04},
 }
+DORSAL_AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
+                  "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
 DORSAL_HAND_DENSITY = 19000.0
 DORSAL_FOOT_DENSITY = 22000.0
-GLUTE_AVATARS = ("jannik_schumann",)
+GLUTE_AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
+                 "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
 TONE_FACTORS = (0.78, 1.00, 1.24)
 TONE_WEIGHTS = (0.30, 0.48, 0.22)
 SS = 2  # supersampling factor for hair strokes
@@ -228,8 +237,17 @@ def _build_clean_base(avatar: str, slot: str, final_cache: dict) -> np.ndarray |
     if cfg.get("tone"):
         img = ms.tone_skin(img)
     if cfg.get("warm", 0) > 0:
-        relaxed_highlights = avatar == "jannik_schumann" and slot != "alltag"
-        img = ms.warm_skin(img, cfg["warm"], relaxed_highlights=relaxed_highlights)
+        # Fix bright skin highlights that fail the strict cloth-rejection mask
+        # (pale washes on glutes/feet). On outfit atlases restrict this relaxed
+        # mask to texels that match the raw nude skin reference, so coloured
+        # or beige garments are never graded or included.
+        relaxed_ref = None
+        if slot in ("alltag", "sport"):
+            ref_src = Path(bh.original_diffuse(avatar, "nude"))
+            ref = np.asarray(Image.open(ref_src).convert("RGBA"))[..., :3]
+            if ref.shape == arr[..., :3].shape:
+                relaxed_ref = ref
+        img = ms.warm_skin(img, cfg["warm"], relaxed_highlights=True, relaxed_ref_rgb=relaxed_ref)
     if cfg.get("leg_lift", 1.0) > 1.0:
         glb = ROOT / f"assets/avatar3d/{avatar}_{slot}.glb"
         img = ms.lift_leg_skin(img, ms.leg_region_mask(glb, *img.size), cfg["leg_lift"])
@@ -620,9 +638,19 @@ def _mark_legacy_grade(arr: np.ndarray, mesh) -> np.ndarray:
     if tm.any() and lm.any():
         target = rgb[tm].mean(axis=0) * 0.97
         gain = np.clip(target / np.maximum(rgb[lm].mean(axis=0), 1.0), 1.0, 1.62)
-        # One smooth per-channel gain across the whole exposed leg prevents
-        # any UV/bone-height seam over the knee while matching the torso tone.
-        rgb[lm] = np.clip(rgb[lm] * gain, 0, 255)
+        # One smooth per-channel gain across the exposed leg prevents UV/bone
+        # height seams over knee/ankle and leaves the feet un-lightened (no
+        # polygonal bright patch on the instep/foot).
+        finite = np.isfinite(zmap)
+        w = np.zeros_like(zmap)
+        t = np.clip((zmap[finite] - 0.045) / 0.090, 0.0, 1.0)
+        t = t * t * (3.0 - 2.0 * t)
+        z_hi = zmap[finite]
+        u = np.clip((z_hi - 0.900) / 0.070, 0.0, 1.0)
+        w[finite] = t * (1.0 - u * u * (3.0 - 2.0 * u))
+        zone = finite & skin2 & (w > 1e-4)
+        gain_eff = 1.0 + (gain[None, None, :] - 1.0) * w[..., None]
+        rgb[zone] = np.clip(rgb[zone] * gain_eff[zone], 0, 255)
     out[..., :3] = np.clip(rgb, 0, 255)
     return out.astype(np.uint8)
 

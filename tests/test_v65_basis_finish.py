@@ -99,9 +99,9 @@ class V65BasisFinishTests(unittest.TestCase):
     def test_basis_glans_has_no_ragged_dark_hair_line(self):
         expected = {
             "jannik_schumann": "3825a44962981d4939d9e8d99c09ad9ed12cbaa8b7d7337fb28bc1f8c794dcf3",
-            "colten_derozen": "82814e116dd1028565491b0da4b89fe8b3416a6e98b13c6deb56553d166244eb",
-            "mateo_busch": "fd6a182613910e40526a489494cfd38fd68bf37e5dddf2e5451656e291eec4d0",
-            "johnny_schwarz": "9213e2d1c968052c2e2b812bc95ad34321816beb92c82c9e79da5ee28ccb14cd",
+            "colten_derozen": "e585d2b413d52d81b6e30a2de01e6ae591c1edfd4e3201216e0096fbd470246b",
+            "mateo_busch": "3f1b64876536eed65865d968bbcd4187ea56a4401eb977b0ce854d85327e41bd",
+            "johnny_schwarz": "68ce01aaf9f1dcdabca1762dce9b31766ef5b63d0b3ca5709a7be82cce41b668",
         }
         for av, digest in expected.items():
             arr = _basis_body_image(av)
@@ -117,8 +117,8 @@ class V65BasisFinishTests(unittest.TestCase):
         # Nude glans textures stay untouched (only Nude axilla geometry changes).
         nude_hashes = {
             "jannik_schumann": "26d14d26605d34998707565879e66597e2b14cdb2a4ddef70baa1d88d91e8f18",
-            "colten_derozen": "0e3a670bb7cbc5234d454225f588864690062899fe11f43279a1fc280956f127",
-            "mateo_busch": "014614bc4ad0ff364120593bd6824351c0c497805bdd49e46d7930dd35551c45",
+            "colten_derozen": "c254cd255e5a02ef9cc9174299a5b38a7838ab8e2565e339defbdb1c0cc38505",
+            "mateo_busch": "85da4ad5eb6b57c72ba15d8ccc8a528792a4238445cb4f90297bfe40b179db1d",
         }
         for av, digest in nude_hashes.items():
             doc, imgs = _glb_images(ROOT / f"assets/avatar3d/{av}_nude.glb")
@@ -149,9 +149,9 @@ class V65BasisFinishTests(unittest.TestCase):
                          "30a8e219e107b40cb4599bff20c9d8e557d029ffb826738e9a18c3d621b1caad")
         arr = _basis_body_image("johnny_schwarz")
         self.assertEqual(hashlib.sha256(arr[2860:3190, 1040:2048].tobytes()).hexdigest(),
-                         "b9fc3c955e0ad6238d20c5dd3393d3ec12fa97ad0326f13b4650f79d5042165c")
+                         "3df4f3a329ec41ef42cb4035f790e299031747952ab8ca5ef4b626f80a2375dc")
         self.assertEqual(hashlib.sha256(arr[3750:4096, 0:1024].tobytes()).hexdigest(),
-                         "cf4322ba0f1ec8f210b7f9bd9d2a63e902b1c2036e7fd27b9c19c7aec0dc3267")
+                         "4d22d2ea5c523c04dc66a66fa5537a85456d82570d939394fa5bc44760ff6bd8")
 
     def test_v66_fine_hair_and_axilla_replace_leg_tubes(self):
         v65 = (ROOT / "Avatare/Skripte/avatar_v65_finish.py").read_text(encoding="utf-8")
