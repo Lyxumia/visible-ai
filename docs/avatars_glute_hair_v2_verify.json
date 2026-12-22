@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-22",
+  "branch": "opencode/dev",
+  "base_commit": "f3f96e4",
+  "feature_commit": "ab872ba",
+  "build": "mateo-v75",
+  "deployment": {
+    "service": "VisibleAI",
+    "service_status": "Running",
+    "start_type": "Automatic",
+    "target_dir": "C:\\Program Files\\VisibleAI\\assets\\avatar3d",
+    "backup_dir": "C:\\Temp\\backup-all-avatars-v2-20261222",
+    "temp_stage_removed": true,
+    "data_untouched": true,
+    "files": {
+      "anton_drieger_alltag.glb": {
+        "size": 12880936,
+        "sha256": "9cf44bce49b001814ca26c6e6adbbd7b42a3ef69cba0991154b7d9849bc0e685"
+      },
+      "anton_drieger_basis.glb": {
+        "size": 10069056,
+        "sha256": "7ea18d82efb9143e03505ac67a4283373b2113d89cc116ee6e327cc443e608fa"
+      },
+      "anton_drieger_nude.glb": {
+        "size": 10432376,
+        "sha256": "64cbdb3643b4e9c8d6596541da54fce3cdfbdfc7c8048a048fa5404776323cf3"
+      },
+      "anton_drieger_sport.glb": {
+        "size": 12385356,
+        "sha256": "1d94504b57df7f4aa7c179f4c0c371e93290e1ffd74ef5cf88b50855dce20163"
+      },
+      "colten_derozen_alltag.glb": {
+        "size": 8933500,
+        "sha256": "af698e22aa540e79ab8baf950b54ec8d613186b5f369c507fd61e8ad9df2709c"
+      },
+      "colten_derozen_basis.glb": {
+        "size": 9825968,
+        "sha256": "e7f83953c655e4a5ae29307d18ca04419cd448cca9f5503a69ff6327fe65b8d2"
+      },
+      "colten_derozen_nude.glb": {
+        "size": 9524964,
+        "sha256": "184440751434d6aeef071709c142bcc62bb49daef5035b50b24a00a02093fffa"
+      },
+      "colten_derozen_sport.glb": {
+        "size": 8726528,
+        "sha256": "77636b1674540d8c12fb8ac47fce71c1f7b94d18cf5553ed1a61080fb1858eb8"
+      },
+      "ian_francis_alltag.glb": {
+        "size": 11320684,
+        "sha256": "236d79eec27ccfb6f651e2d345a03ce04ce5783aa78efa08d46526108cd29fba"
+      },
+      "ian_francis_basis.glb": {
+        "size": 7980620,
+        "sha256": "717dc705858ac6f6a972ced1e76e646a8056cc784fe89791b5a12beed8dd9d76"
+      },
+      "ian_francis_nude.glb": {
+        "size": 8420192,
+        "sha256": "be9c1b0d5b67115f299cc11dd76046f6425429cafea27843fe9264acf6acaf96"
+      },
+      "ian_francis_sport.glb": {
+        "size": 8027956,
+        "sha256": "ded36d7934fabc4882cf6e079f41593122a3cf36701596126720ad2cdbb99e0f"
+      },
+      "jannik_schumann_alltag.glb": {
+        "size": 9722652,
+        "sha256": "6fc02aae8c3c03113e8708368aa2f31ea394f951ec7bc08e6024b599c565008f"
+      },
+      "jannik_schumann_basis.glb": {
+        "size": 10842040,
+        "sha256": "7becb693c83c1129f4c6b37e9a4716dd810c3af74ac46171f79301a02832ff72"
+      },
+      "jannik_schumann_nude.glb": {
+        "size": 10845396,
+        "sha256": "265e64b43c319b975e17a00476168a16f4545ed084173e3f64a97bb9b27e4ec8"
+      },
+      "jannik_schumann_sport.glb": {
+        "size": 9388228,
+        "sha256": "46688d24ff0d2a583641741f7011eec7ad67a4573f2d7e250cefea9c43c99692"
+      },
+      "johnny_schwarz_alltag.glb": {
+        "size": 13570028,
+        "sha256": "84c5a600899be1bfa1603e92f00e8902e1994b2581db9d43c0da4179c65791d9"
+      },
+      "johnny_schwarz_basis.glb": {
+        "size": 14014284,
+        "sha256": "e8366cf981feda45a0b301d74ab93dbc0433651476ff9a337ee1e2a61936d41d"
+      },
+      "johnny_schwarz_nude.glb": {
+        "size": 14122556,
+        "sha256": "081169885691e2767ca436767342de1118fda780c3d44901b6396661c4871c76"
+      },
+      "johnny_schwarz_sport.glb": {
+        "size": 11449496,
+        "sha256": "27f4264113af0b20200ac266d838079e112ff22ed0b5255c6f20a23685283f3e"
+      },
+      "mark_phillips_alltag.glb": {
+        "size": 7997432,
+        "sha256": "6e944dde285ca64664f0419491c101583a2040f07878ca0871ae106e28712b42"
+      },
+      "mark_phillips_basis.glb": {
+        "size": 8904836,
+        "sha256": "028efd970581a6f81d2da87af66e5aa6f44f35d667a2342505baa6feffcec768"
+      },
+      "mark_phillips_nude.glb": {
+        "size": 8854728,
+        "sha256": "8ad8e458619fc9ffe6a68e407cd88549cada51f2f7f532e913de28e9afee853c"
+      },
+      "mark_phillips_sport.glb": {
+        "size": 10552900,
+        "sha256": "96abd050ecf695bebec69c32b388796d989d04ffb56d84295d000d9a9146f430"
+      },
+      "mateo_busch_alltag.glb": {
+        "size": 8330652,
+        "sha256": "12ead378a70cba5a267a41edf06ac75bed93724d3807262c354c3f3fd640ea63"
+      },
+      "mateo_busch_basis.glb": {
+        "size": 11521528,
+        "sha256": "fff9ac677dcf44535bfdee51e6110de088622589125ceaa9d60e1277b0bf07a6"
+      },
+      "mateo_busch_nude.glb": {
+        "size": 8882100,
+        "sha256": "2d30122017da90c6c2e2227cac68756d2bb7c4b0d6983091926be8fe78275883"
+      },
+      "mateo_busch_sport.glb": {
+        "size": 9062944,
+        "sha256": "1922dad4b178319f66433e7131bc333b1c955c1a6d3673dba3b96b2199129341"
+      },
+      "matthias_schweighoefer_alltag.glb": {
+        "size": 7480832,
+        "sha256": "848cf3a82dc85ba1c234011bc0f50b785de8737a45912de49cf7d78df4ee58f2"
+      },
+      "matthias_schweighoefer_basis.glb": {
+        "size": 10460072,
+        "sha256": "5f471ba850088abfe6a2d181dfce141bc14747a9f4203fa7d4db7873ab620da4"
+      },
+      "matthias_schweighoefer_nude.glb": {
+        "size": 10196080,
+        "sha256": "4597f34ba0df30ce3708b63f3dc469296ec99cd41fd5cdbac7d7dac98e662120"
+      },
+      "matthias_schweighoefer_sport.glb": {
+        "size": 8463088,
+        "sha256": "70caa7459768ff6fd1922278ff5a2dabc510262a042fef9ac106c6a41443c5fd"
+      }
+    }
+  },
+  "health": {
+    "status": "ok",
+    "web_build": "mateo-v75",
+    "platform": "Windows",
+    "tls": true
+  },
+  "api_model_check": {
+    "total": 32,
+    "ok": 32,
+    "bad": 0
+  },
+  "unauthenticated_private_gate": {
+    "jannik_schumann_nude_http": 401,
+    "mark_phillips_basis_http": 401
+  },
+  "tests": {
+    "targeted_python_tests": 61,
+    "targeted_python_ok": 61,
+    "py_compile": "ok",
+    "geometry_total_verts": 1618651,
+    "geometry_total_tris": 2708509,
+    "geometry_total_bytes": 323190008,
+    "preexisting_open": "tests.test_avatar_catalog.ActivityCatalogTests.test_catalog_covers_all_animation_packages_without_duplicates (activities_archive_v62.json lacks the 40 private clips from 536ab28)"
+  },
+  "push": "blocked: no git remote configured and gh not authenticated; feature commit stays local on opencode/dev"
+}
