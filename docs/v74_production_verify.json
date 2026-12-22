@@ -1,0 +1,30 @@
+{
+  "version": "mateo-v74",
+  "branch": "opencode/v62-fix",
+  "feature_commit": "b11cfa1",
+  "cache_bust_commit": "def7417",
+  "deployed_at": "2026-12-22",
+  "rollout_files": 20,
+  "rollout_verified_sha256": 20,
+  "cache_bust_files": 5,
+  "cache_bust_verified_sha256": 5,
+  "backup": "C:\\Temp\\backup-v74-vor-rollout",
+  "service": "Running",
+  "services": ["VisibleAI=Running", "OllamaMateo=Running", "Tailscale=Running", "sshd=Running"],
+  "health": {"status": "ok", "web_build": "mateo-v74", "platform": "Windows", "tls": true, "pairing_required": true},
+  "static_urls_verified": 14,
+  "static_urls_total": 14,
+  "state_after": {
+    "active_avatar": "johnny_schwarz",
+    "living_mode": "living",
+    "living_music": false,
+    "social_activity": "balanced",
+    "social_frequency": "balanced",
+    "devices": 13,
+    "conversations": 10,
+    "messages": 189,
+    "memories": 14,
+    "secrets_sha_unchanged": true,
+    "pairing_file_present": true
+  }
+}
