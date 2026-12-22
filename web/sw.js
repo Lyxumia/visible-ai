@@ -23,7 +23,7 @@ var CORE = [
   '/static/avatar3d_companion.js?v=18',
   '/static/avatar3d_apartment.js?v=7',
   '/static/avatar3d/pair_animations.json',
-  '/static/avatar3d/prop_bindings.json',
+  '/static/avatar3d/prop_bindings.json?v=76',
   '/static/avatar3d/kitchen_computer_manifest.json',
   '/static/avatar3d/apartment.json',
   '/static/avatar3d/animations_v70.glb',
