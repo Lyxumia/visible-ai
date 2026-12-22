@@ -1,0 +1,32 @@
+{
+  "version": "mateo-v75",
+  "branch": "opencode/v62-fix",
+  "commit": "27d2dee",
+  "deployed_at": "2026-12-22",
+  "rollout_files": 10,
+  "verified_sha256": 10,
+  "bad": [],
+  "backup": "C:\\Temp\\backup-v75-vor-rollout",
+  "service": "Running",
+  "services": ["VisibleAI=Running", "OllamaMateo=Running", "Tailscale=Running", "sshd=Running"],
+  "health": {"status": "ok", "web_build": "mateo-v75", "platform": "Windows", "tls": true, "pairing_required": true},
+  "static_urls_verified": 13,
+  "static_urls_total": 13,
+  "served_markers": {
+    "app.js?v=77": ["__mateoWalkDiag", "audioStartToVisual", "activityClientReady"],
+    "index.html": ["Avatare & Outfits", "Wohnung & Kamera", "Sprache & Audio", "quickActivityModal"],
+    "avatar3d_apartment.js?v=6": ["aptMaxNdc", "aptWalkAnimReady", "aptCompanionBlocks"],
+    "sw.js": ["mateo-v75", "app.js?v=77", "avatar3d_apartment.js?v=6", "styles.css?v=54"]
+  },
+  "state_after": {
+    "active_avatar": "anton_drieger",
+    "living_mode": "paused",
+    "companion": "johnny_schwarz",
+    "social_activity": "balanced",
+    "devices": 13,
+    "conversations": 10,
+    "messages": 190,
+    "memories": 15,
+    "secrets_sha_unchanged": true
+  }
+}
