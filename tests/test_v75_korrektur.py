@@ -46,15 +46,8 @@ class V75WalkingAndClockTests(unittest.TestCase):
         self.assertIn("var now = avatarDirectorClock();", self.app)
 
     def test_walking_only_advances_with_actual_running_walk_animation(self):
-        for tok in ("function aptWalkAnimReady(actor)", "act.paused", "act.isRunning", "getEffectiveWeight",
-                    "if (!(w > 0.08)) return false;", "if (!clip || clip === 'stand') return false;",
-                    "var actorNow = key === 'companion' ? self.companion : self;",
-                    "if (!aptWalkAnimReady(actorNow)) return;"):
-            self.assertIn(tok, self.apt, tok)
-        # Fallback walk clips if the primary library clip is unavailable, never glide in 'stand'.
-        for tok in ("'a2_bewegung_02', 'a2_bewegung_03', 'a2_gehvariante_02', 'k70_stomp_walk'",
-                    "if (!this.clipMap || !this.clipMap[clip])", "if (!(comp && comp.clipMap && comp.clipMap[clip]))"):
-            self.assertIn(tok, self.apt, tok)
+        import subprocess
+        subprocess.run(["node", "tests/test_walk_mixer.js"], cwd=ROOT, check=True)
         # Sequential animation pack loading with retry so a failed library pack does not remove walking.
         for tok in ("_loadAnimsPacks", "_packsFailed", "_packNames", "animations_library.glb", "attempt < 2"):
             self.assertIn(tok, self.base, tok)

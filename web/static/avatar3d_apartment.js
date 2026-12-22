@@ -596,7 +596,7 @@
       phase: standS > 0.02 ? 'stand_up' : 'walk', phaseStart: now, phaseEnd: now + standS,
       start: now, clipStart: now, _force: true, onArrive: opts.onArrive || null,
       fromXBeforeBlend: startX, fromZBeforeBlend: startZ, fromYawBeforeBlend: startYaw,
-      activityId: opts.activityId || '', room: fromRoom, walked: 0, lastT: now,
+      activityId: opts.activityId || '', room: fromRoom, walked: 0, mixer: actor.mixer, mixerTime: actor.mixer && actor.mixer.time,
       _camSide: 0,
     };
     if (actorKey === 'companion') this.compWalkState = ws; else this.walkState = ws;
@@ -617,7 +617,13 @@
   // A walking translation is only allowed while an actual non-static walk clip is
   // playing with visible weight. If the clip/library is still loading or the mixer
   // is paused, the avatar waits instead of gliding in a standing pose.
-  function aptWalkAnimReady(actor) {
+  function walkClipFor(actor, ws) {
+    if (ws.phase === 'stand_up') return ws.standClip;
+    var clips = actor && actor.clipMap;
+    var choices = [ws.clip, 'a2_bewegung_02', 'a2_bewegung_03', 'a2_gehvariante_02'];
+    return choices.find(function (name) { return clips && clips[name]; }) || 'stand';
+  }
+  function aptWalkAnimReady(actor, ws) {
     if (!actor || !actor.action) return false;
     var act = actor.action;
     if (act.paused || act.enabled === false) return false;
@@ -626,7 +632,7 @@
     var w = act.getEffectiveWeight ? act.getEffectiveWeight() : (act.weight || 0);
     if (!(w > 0.08)) return false;
     var clip = String(actor.currentClip || '');
-    if (!clip || clip === 'stand') return false;
+    if (!clip || clip === 'stand' || clip !== walkClipFor(actor, ws)) return false;
     return true;
   }
   A.prototype._aptStepWalks = function () {
@@ -635,15 +641,19 @@
     ['primary', 'companion'].forEach(function (key) {
       var ws = key === 'companion' ? self.compWalkState : self.walkState;
       if (!ws || !ws.active) return;
-      var dt = Math.max(0.001, Math.min(0.12, now - (ws.lastT || now)));
-      ws.lastT = now;
+      // Grounding can run repeatedly between animation frames.
+      var actorNow = key === 'companion' ? self.companion : self;
+      var mixer = actorNow && actorNow.mixer;
+      var dt = mixer && mixer === ws.mixer ? mixer.time - ws.mixerTime : 0;
+      ws.mixer = mixer;
+      ws.mixerTime = mixer && mixer.time;
       if (ws.phase === 'stand_up') {
         if (now >= ws.phaseEnd) { ws.phase = 'walk'; ws.phaseStart = now; ws.clipStart = now; ws._force = true; }
         return;
       }
-      var actorNow = key === 'companion' ? self.companion : self;
-      if (!aptWalkAnimReady(actorNow)) return;
+      if (!(dt > 0) || !aptWalkAnimReady(actorNow, ws)) return;
       var remain = ws.speed * dt;
+      var turnBudget = ws.turnRate * dt;
       var guard = 0;
       while (remain > 1e-5 && ws.idx < ws.route.length && guard++ < 8) {
         var p = ws.route[ws.idx];
@@ -653,12 +663,11 @@
         var desired = Math.atan2(dx, dz);
         var dyaw = desired - ws.yaw;
         while (dyaw > Math.PI) dyaw -= Math.PI * 2; while (dyaw < -Math.PI) dyaw += Math.PI * 2;
-        var maxTurn = ws.turnRate * dt;
-        if (Math.abs(dyaw) > maxTurn) {
-          ws.yaw += Math.sign(dyaw) * maxTurn;
-          // turn in place slightly slower: do not full-speed slide while facing elsewhere
-          remain *= 0.35;
-        } else ws.yaw = desired;
+        var turn = clamp(dyaw, -turnBudget, turnBudget);
+        ws.yaw += turn;
+        turnBudget -= Math.abs(turn);
+        // No backward translation while turning towards the next segment.
+        remain *= Math.max(0, Math.cos(dyaw - turn));
         while (ws.yaw > Math.PI) ws.yaw -= Math.PI * 2; while (ws.yaw < -Math.PI) ws.yaw += Math.PI * 2;
         if (d <= remain + 0.0001) {
           ws.x = p.x; ws.z = p.z; ws.walked += d; remain -= d; ws.idx++;
@@ -666,7 +675,7 @@
           ws.x += (dx / d) * remain; ws.z += (dz / d) * remain; ws.walked += remain; remain = 0;
         }
       }
-      if (ws.idx >= ws.route.length || (ws.idx === ws.route.length - 1 && Math.hypot(ws.route[ws.idx].x - ws.x, ws.route[ws.idx].z - ws.z) <= ws.epsilon)) {
+      if (ws.idx >= ws.route.length) {
         var last = ws.route[ws.route.length - 1];
         ws.x = last.x; ws.z = last.z;
         ws.active = false; ws.phase = 'arrived';
@@ -708,18 +717,9 @@
   A.prototype._play = function (name, time, dt, forceRestart) {
     if (this.apartmentMode && this.walkState && this.walkState.active) {
       var ws = this.walkState;
-      var clip = ws.phase === 'stand_up' ? ws.standClip : ws.clip;
+      var clip = walkClipFor(this, ws);
       var t = Math.max(0, nowS() - (ws.phase === 'stand_up' ? ws.phaseStart : ws.clipStart));
       var fr = !!ws._force; ws._force = false;
-      if (!this.clipMap || !this.clipMap[clip]) {
-        clip = 'stand';
-        if (ws.phase === 'walk') {
-          var alts = [ws.clip, 'a2_bewegung_02', 'a2_bewegung_03', 'a2_gehvariante_02', 'k70_stomp_walk'];
-          for (var ai = 0; ai < alts.length; ai++) {
-            if (alts[ai] && this.clipMap && this.clipMap[alts[ai]]) { clip = alts[ai]; break; }
-          }
-        }
-      }
       var ret = origPlay.call(this, clip, t, dt, fr || forceRestart);
       if (this.action) this.action.timeScale = ws.phase === 'walk' ? (Number(ws.rate) || 1) : 1;
       return ret;
@@ -732,19 +732,10 @@
   A.prototype._playCompanion = function (name, time, forceRestart) {
     if (this.apartmentMode && this.compWalkState && this.compWalkState.active) {
       var ws = this.compWalkState;
-      var clip = ws.phase === 'stand_up' ? ws.standClip : ws.clip;
+      var clip = walkClipFor(this.companion, ws);
       var t = Math.max(0, nowS() - (ws.phase === 'stand_up' ? ws.phaseStart : ws.clipStart));
       var fr = !!ws._force; ws._force = false;
       var comp = this.companion;
-      if (!(comp && comp.clipMap && comp.clipMap[clip])) {
-        clip = 'stand';
-        if (ws.phase === 'walk' && comp && comp.clipMap) {
-          var calts = [ws.clip, 'a2_bewegung_02', 'a2_bewegung_03', 'a2_gehvariante_02', 'k70_stomp_walk'];
-          for (var cai = 0; cai < calts.length; cai++) {
-            if (calts[cai] && comp.clipMap[calts[cai]]) { clip = calts[cai]; break; }
-          }
-        }
-      }
       var ret = origPlayComp.call(this, clip, t, forceRestart || fr);
       if (comp && comp.action) comp.action.timeScale = ws.phase === 'walk' ? (Number(ws.rate) || 1) : 1;
       return ret;

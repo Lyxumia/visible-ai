@@ -819,8 +819,7 @@
   },
   "fast_candidates": [
    "a2_bewegung_03",
-   "a2_gehvariante_02",
-   "k70_stomp_walk"
+   "a2_gehvariante_02"
   ],
   "stand_clip": "stand",
   "turn_rate_rad_s": 4.2,

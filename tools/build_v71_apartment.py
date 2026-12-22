@@ -162,7 +162,7 @@ DOORS = [
 
 WALK = {
     "normal": {"clip": "a2_bewegung_02", "speed": 0.811, "rate": 1.65, "label": "Gehen"},
-    "fast_candidates": ["a2_bewegung_03", "a2_gehvariante_02", "k70_stomp_walk"],
+    "fast_candidates": ["a2_bewegung_03", "a2_gehvariante_02"],
     "stand_clip": "stand",
     "turn_rate_rad_s": 4.2,
     "arrive_epsilon": 0.06,
