@@ -318,6 +318,8 @@ def activity_family(activity_id: str, clip: str = "", scene: str = "", category:
         return "baden"
     if any(t in key for t in ("shav", "stubble", "rasur")):
         return "rasur"
+    if "clean_toilet" in key or "clean_bathtub" in key:
+        return "badreinigung"
     if any(t in key for t in ("wc_use", "toilet", "wc_")):
         return "wc"
     if any(t in key for t in ("bad_care", "ls_date_mirror", "choosing_clothes", "leg_waxing")):
@@ -1186,6 +1188,48 @@ def _score_activity(activity: dict, block: dict, prof: dict, avatar: str, histor
     return max(0.001, score)
 
 
+def _routine_candidates(phase: str, current: dict | None, catalog: dict, history: list[str],
+                        companion: bool) -> list[str]:
+    """Continue the current scheduled task using only available public solo clips."""
+    def available(*ids: str) -> list[str]:
+        rows = [i for i in ids if i in catalog and catalog[i].get("clip")
+                and not catalog[i].get("paired") and not catalog[i].get("private")
+                and not catalog[i].get("incompatible")]
+        return [i for i in rows if i not in history[-5:]] or rows
+
+    if phase == "hygiene":
+        if not current or current.get("phase") != phase:
+            return ["wc_use"] if "wc_use" in catalog else []
+        if current.get("id") == "wc_use":
+            return available("bad_care", "bad_hair", "bad_shave")
+        return []
+    if not current or current.get("phase") != phase or current.get("shared"):
+        return []
+    prev = current.get("id", "")
+    family = activity_family(prev, current.get("clip", ""), current.get("scene", ""))
+    if phase in ("breakfast", "lunch", "dinner", "household"):
+        if prev.startswith("k70_tea_pour"):
+            return available("k70_tea_sip_silent", "k70_tea_sip_talk")
+        if prev.startswith(("k70_mix", "k70_cut")):
+            return available("k70_cook_idle", "k70_cook_talk")
+        if prev.startswith("k70_cook"):
+            return available("k70_bowl_eat_01", "k70_bowl_eat_02")
+        if family == "essen" and prev != "k70_island_sit":
+            return available("k70_dishes_01", "k70_dishes_02", "k70_counter_clean_01")
+        if family == "kuechenreinigung":
+            return available("k70_island_rested", "k70_island_stand_02")
+    if phase == "sport":
+        if family == "fitness":
+            # The shower currently hides a second actor. Preserve their independent track.
+            return available("bad_care") if companion else available("bad_shower", "bad_care")[:1]
+        if prev in ("bad_shower", "bad_care"):
+            return available("relaxed", "breath", "seated")
+    if phase == "work" and family == "computerarbeit" and len(history) >= 2:
+        if activity_family(history[-2]) == family:
+            return available("breath", "relaxed", "k70_island_rested")
+    return []
+
+
 def choose_activity(avatar: str, block: dict, cfg: dict | None = None, now: datetime | None = None,
                     history: list[str] | None = None, music: bool = False,
                     ha: dict | None = None, companion: str | None = None,
@@ -1657,7 +1701,6 @@ class LivingController:
                                         "family": activity_family(hid, str(ent.get("clip") or hid), str(ent.get("scene") or ""), str(ent.get("category") or "")),
                                         "scene": ent.get("scene") or "", "shared": False})
         prev_entry = entries_primary[-1] if entries_primary else {}
-        prev_family = str(prev_entry.get("family") or "")
         prev_shared = bool(prev_entry.get("shared"))
 
         def outfit_for(act: dict, blk: dict, av: str, is_comp: bool) -> str:
@@ -1842,7 +1885,19 @@ class LivingController:
             if same_scene:
                 pool_override = same_scene
         pref_scene_now = block.get("scene") or "living" if (not cur or cur.get("phase") != block.get("phase")) else ((cur or {}).get("scene") or block.get("scene") or "living")
-        if phase == "wellness" and not self.music:
+        routine = []
+        away = (lc.get("ha_react") and self.ha_context.get("enabled")
+                and self.ha_context.get("connected") and self.ha_context.get("presence") == "away")
+        if (not self.music and not away and not block.get("custom") and not lc["playlists"].get(self.avatar)
+                and not pool_override and social_mode not in ("shared", "together")):
+            routine = _routine_candidates(phase, cur, catalog, self.history, bool(comp))
+        if routine == ["wc_use"]:
+            chosen = dict(WC_ACTIVITY)
+        elif routine:
+            chosen, _legacy_shared = choose_activity(
+                self.avatar, block, cfg, dt, history=self.history, music=False, rng=rng,
+                force_shared=False, pool_override=routine, history_entries=entries_primary)
+        elif phase == "wellness" and not self.music:
             if wellness_step == "cooling":
                 chosen = catalog.get("w70_cool_down") or catalog.get("bad_shower")
             else:
@@ -1854,18 +1909,6 @@ class LivingController:
                     force_shared=False, pool_override=wpool, preferred_scene="sauna",
                     history_entries=entries_primary)
         else:
-            chosen, _legacy_shared = choose_activity(
-                self.avatar, block, cfg, dt, history=self.history, music=self.music,
-                ha=self.ha_context, companion=(comp or None), rng=rng,
-                force_shared=False if plan_meta else None, pool_override=pool_override,
-                preferred_scene=pref_scene_now, history_entries=entries_primary)
-        # v74: morning routine chain wake -> WC -> care, and enter the bathroom
-        # promptly rather than forcing an unsuitable room for the whole block.
-        if (block.get("phase") == "hygiene" and not self.music and True
-                and prev_family not in ("wc", "koerperpflege")):
-            chosen = dict(WC_ACTIVITY)
-        elif (block.get("phase") == "hygiene" and prev_family == "koerperpflege"
-              and (cur or {}).get("id") == "wc_use"):
             chosen, _legacy_shared = choose_activity(
                 self.avatar, block, cfg, dt, history=self.history, music=self.music,
                 ha=self.ha_context, companion=(comp or None), rng=rng,
@@ -1888,7 +1931,7 @@ class LivingController:
         keep_sleep_comp = bool(comp and ccur and now < float(ccur.get("ends_at") or 0)
                                and ccur.get("offset_sleep") and phase == "sleep"
                                and ccur.get("scene") == "bedroom" and not force)
-        if comp and not keep_sleep_comp and not (phase == "wellness" and wellness_step == "cooling"):
+        if comp and not routine and not keep_sleep_comp and not (phase == "wellness" and wellness_step == "cooling"):
             comp_phase = comp_block.get("phase", "leisure")
             asleep_mismatch = ((block.get("phase") == "sleep" and comp_phase not in ("sleep", "wakeup", "wind_down"))
                                or (comp_phase == "sleep" and block.get("phase") not in ("sleep", "wakeup", "wind_down")))
