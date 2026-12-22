@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v77';
+  var CLIENT_BUILD = 'mateo-v78';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -4620,7 +4620,7 @@
 
   function fetchConfig() {
     if (!hasAuth()) return Promise.resolve(false);
-    return fetch('/api/client/config', { headers: authHeaders(), cache: 'no-store', credentials: 'same-origin' }).then(function (res) {
+    return fetch('/api/client/config?build=' + encodeURIComponent(CLIENT_BUILD), { headers: authHeaders(), cache: 'no-store', credentials: 'same-origin' }).then(function (res) {
       if (res.status === 401 || res.status === 403) { handleAuthFailure('Deine Sitzung ist abgelaufen. Bitte koppel das Gerät erneut.'); throw new Error('auth'); }
       if (!res.ok) return null;
       return res.json();

@@ -160,7 +160,7 @@
     var url = '/api/avatar/3d/model/' + encodeURIComponent(avatar) + '/' + encodeURIComponent(file) + ver;
     if (ctx) url += (url.indexOf('?') >= 0 ? '&' : '?') + 'context=' + encodeURIComponent(ctx);
     var headers = this.options.authHeaders ? this.options.authHeaders() : {};
-    var animPromise = this._loadAnims();
+    this._loadAnims();
     var got = this._modelBytes(url, headers).then(function (buf) {
       var basisOk = ctx === 'sauna' || ctx === 'bathroom' || self.basisContext || self.sceneName === 'sauna';
       if ((outfit === 'nude' || outfit === 'basis') && !self.privateOn && !(outfit === 'basis' && basisOk)) return null;
@@ -173,12 +173,10 @@
       });
     }).then(function (gltf) {
       if (!gltf || token !== self.companionToken) return null;
-      return animPromise.then(function () {
-        if (token !== self.companionToken) return;
-        self._compRetryCount = 0; self._compRetryAt = 0; self._compFailKey = '';
-        self._installCompanion(gltf, avatar, outfit);
-        if (self.companion) self.companion.modelContext = ctx;
-      });
+      self._compRetryCount = 0; self._compRetryAt = 0; self._compFailKey = '';
+      self._installCompanion(gltf, avatar, outfit);
+      if (self.companion) self.companion.modelContext = ctx;
+      try { if (self._rebuildCompanionClips) self._rebuildCompanionClips(); } catch (e) {}
     }).catch(function (e) {
       if (token !== self.companionToken) return;
       self.compLoading = false;

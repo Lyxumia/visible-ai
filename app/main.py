@@ -748,14 +748,17 @@ def _save_profile_activity_overrides(pid: str, overrides: dict) -> None:
 
 
 @app.get("/api/client/config")
-async def api_client_config(response: Response, auth: dict = Depends(require_device_or_admin)):
+async def api_client_config(response: Response, build: str = "", auth: dict = Depends(require_device_or_admin)):
     cfg = config.load_config()
     profs = db.list_profiles()
     active_persona = config.active_persona(cfg)
     activity_overrides = _profile_activity_overrides(str(auth.get("profile") or "marco"))
     response.headers["Cache-Control"] = "no-store"
-    # Drop stale HTTP-cache entries of old app shells/SW scripts; never clears localStorage, cookies or SW caches.
-    response.headers["Clear-Site-Data"] = '"cache"'
+    # Only clear the HTTP cache when a client runs an older/missing build.
+    # Matching builds keep versioned static assets, animation packs and public
+    # avatar models cached, so reloads and avatar selection stay fast.
+    if build != config.WEB_BUILD:
+        response.headers["Clear-Site-Data"] = '"cache"'
     wake_out = {**cfg.get("wake", {}), "words": config.persona_wake_words(cfg),
                 "enabled": bool(cfg.get("wake", {}).get("enabled", True)) and wake.wake_models.load()}
     return {
@@ -944,7 +947,10 @@ async def api_avatar_3d_model(avatar: str, outfit: str, request: Request):
     path = config.ASSETS_DIR / "avatar3d" / f"{avatar}_{outfit}.glb"
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Modell nicht gefunden")
-    return FileResponse(str(path), media_type="model/gltf-binary", headers={"Cache-Control": "private, no-store"})
+    # Public everyday outfits may be cached browser-private (versioned URL);
+    # protected Nude/Basis models are never cached.
+    cache_control = "private, no-store" if outfit in ("nude", "basis") else "private, max-age=3600"
+    return FileResponse(str(path), media_type="model/gltf-binary", headers={"Cache-Control": cache_control})
 
 
 @app.post("/api/client/apartment")

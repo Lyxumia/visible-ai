@@ -169,10 +169,7 @@
   Avatar3DClient.prototype._err = function (e) { if (this.options && this.options.error) this.options.error(e); };
   Avatar3DClient.prototype._loadAnims = function () {
     var self = this;
-    if (this.anims) {
-      if (this._packsPending && this._loadAnimsPacks) return this._loadAnimsPacks().then(function () { return self.anims; });
-      return Promise.resolve(this.anims);
-    }
+    if (this.anims) return Promise.resolve(this.anims);
     if (this.animPromise) return this.animPromise;
     var fetchParse = function (url) {
       return fetch(url, { cache: 'force-cache' }).then(function (r) {
@@ -188,12 +185,18 @@
       self.anims = gltf.animations || [];
       self.rawBaseMap = {};
       self.anims.forEach(function (c) { self.rawBaseMap[c.name] = c; });
-      self._packNames = ['animations_extra.glb', 'animations_scenes.glb', 'animations_library.glb', 'animations_v70.glb'];
+      // Packs load progressively in the background (library first so walking
+      // and most interaction clips arrive before the large extra pack).
+      self._packNames = ['animations_library.glb', 'animations_v70.glb', 'animations_extra.glb', 'animations_scenes.glb'];
       self._packsLoaded = {}; self._packsFailed = {}; self._packsPending = false;
-      return self._loadAnimsPacks();
-    }).then(function () {
-      if (self.loadedAvatar) self._rebuildClipMap();
+      if (self.loadedAvatar) {
+        self._rebuildClipMap();
+        if (!self.currentClip) self._play('stand', 0, 0.016);
+      }
       if (self._rebuildCompanionClips) self._rebuildCompanionClips();
+      // Do not hold the base animation promise or avatar loading hostage to
+      // the large optional packs; _loop retries failed packs later.
+      self._loadAnimsPacks().catch(function () {});
       return self.anims;
     }).catch(function (e) {
       self.animPromise = null;
@@ -228,6 +231,12 @@
         });
         self._packsLoaded[url] = true;
         if (self._packsFailed) delete self._packsFailed[url];
+        // Make each pack usable immediately after it arrives instead of waiting
+        // for all remaining packs.
+        if (self.loadedAvatar) {
+          try { self._rebuildClipMap(); } catch (e) {}
+        }
+        if (self._rebuildCompanionClips) { try { self._rebuildCompanionClips(); } catch (e) {} }
       }).catch(function () {
         if (attempt < 2) {
           return new Promise(function (res) { setTimeout(res, 450); }).then(function () { return loadOne(url, attempt + 1); });
@@ -632,7 +641,11 @@
       return Promise.resolve(cached);
     }
     if (pending.has(url)) return pending.get(url);
-    var request = fetch(url, { credentials: 'same-origin', headers: headers, cache: 'no-store' })
+    // Public everyday outfits may live in the browser's private HTTP cache
+    // (versioned model URL). Nude/Basis stay strictly no-store.
+    var outfitForCache = urlOutfit(url);
+    var cacheMode = (outfitForCache === 'nude' || outfitForCache === 'basis') ? 'no-store' : 'default';
+    var request = fetch(url, { credentials: 'same-origin', headers: headers, cache: cacheMode })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.arrayBuffer();
@@ -683,7 +696,10 @@
     var headers = this.options.authHeaders ? this.options.authHeaders() : {};
     this._loadingNow = true;
     this._notifyLoading(true, avatar);
-    var animPromise = this._loadAnims();
+    // Start/continue animation loading in parallel, but never block the avatar
+    // on the large animation packs: show the selected model as soon as its
+    // GLB is parsed, then attach motion as clips become available.
+    this._loadAnims();
     var got = this._modelBytes(url, headers);
     got.then(function (buf) {
       if (token !== self.token) return null;
@@ -692,14 +708,17 @@
       });
     }).then(function (gltf) {
       if (!gltf || token !== self.token) return null;
-      return animPromise.then(function () {
-        if (token !== self.token) return;
-        self._loadingNow = false;
-        self._retryCount = 0; self._retryAt = 0;
-        self._install(gltf, avatar, outfit, sameAvatar);
-        self._notifyLoading(false, avatar);
-        self._preloadOutfits(avatar);
-      });
+      self._loadingNow = false;
+      self._retryCount = 0; self._retryAt = 0;
+      self._install(gltf, avatar, outfit, sameAvatar);
+      if (self.anims && !self.currentClip) {
+        try {
+          self._rebuildClipMap();
+          self._play('stand', 0, 0.016);
+        } catch (e) {}
+      }
+      self._notifyLoading(false, avatar);
+      self._preloadOutfits(avatar);
     }).catch(function (e) {
       if (token !== self.token) return;
       self._loadingNow = false;
@@ -714,14 +733,24 @@
   Avatar3DClient.prototype._preloadOutfits = function (avatar) {
     var self = this;
     if (this.basisContext || this._modelCacheLimit() <= 4) return;
-    var list = ['alltag', 'sport'];
+    var list = ['sport'];
     if (this.privateOn) { list.push('nude'); list.push('basis'); }
     var headers = this.options.authHeaders ? this.options.authHeaders() : {};
-    list.forEach(function (o) {
-      var url = avatarModelUrl(avatar, o);
-      if (self.modelCache[url]) return;
-      self._modelBytes(url, headers).catch(function () {});
-    });
+    var schedule = function () {
+      if (self.avatar !== avatar || self._loadingNow) return;
+      list.forEach(function (o) {
+        var url = avatarModelUrl(avatar, o);
+        if (self.modelCache[url]) return;
+        self._modelBytes(url, headers).catch(function () {});
+      });
+    };
+    // Only preload after the background animation packs finished (plus a short
+    // pause), so avatar selection and base motion are never starved on slow links.
+    var wait = this._animsPacksPromise || Promise.resolve();
+    if (!this._animsPacksPromise && this.animPromise) {
+      wait = this.animPromise.then(function () { return self._animsPacksPromise || Promise.resolve(); });
+    }
+    wait.then(function () { setTimeout(schedule, 2200); });
   };
   Avatar3DClient.prototype._disposeRoot = function (obj) {
     if (!obj) return;

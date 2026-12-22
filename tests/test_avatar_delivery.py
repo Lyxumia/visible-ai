@@ -41,5 +41,7 @@ class AvatarDeliveryTests(unittest.TestCase):
                     response = client.get(url + slot, params={'v': main.config.WEB_BUILD})
                     self.assertEqual(response.status_code, 200)
                     self.assertEqual(response.content, file.read_bytes())
-                    self.assertEqual(response.headers['cache-control'], 'private, no-store')
+                    expected_cache = ('private, no-store' if slot in ('basis', 'nude')
+                                      else 'private, max-age=3600')
+                    self.assertEqual(response.headers['cache-control'], expected_cache)
                     self.assertEqual(response.headers['content-type'], 'model/gltf-binary')

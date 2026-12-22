@@ -381,11 +381,11 @@ class ApartmentClientContractTests(unittest.TestCase):
         self.assertEqual(self.app, self.app_static)
         self.assertEqual(self.html, (WEB / "static/index.html").read_text(encoding="utf-8"))
         self.assertEqual(self.css, (WEB / "static/styles.css").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v77"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v77';", self.app)
-        self.assertIn("var VERSION = 'mateo-v77';", self.sw)
-        for tok in ("/static/app.js?v=80", "/static/avatar3d.js?v=46", "/static/avatar3d_layout.js?v=7",
-                    "/static/avatar3d_apartment.js?v=9", "/static/avatar3d_companion.js?v=18",
+        self.assertIn('content="mateo-v78"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v78';", self.app)
+        self.assertIn("var VERSION = 'mateo-v78';", self.sw)
+        for tok in ("/static/app.js?v=81", "/static/avatar3d.js?v=47", "/static/avatar3d_layout.js?v=7",
+                    "/static/avatar3d_apartment.js?v=9", "/static/avatar3d_companion.js?v=19",
                     "/static/avatar3d_props.js?v=7", "/static/styles.css?v=55", "/static/avatar3d/apartment.json"):
             self.assertIn(tok, self.html if tok != "/static/avatar3d/apartment.json" else self.sw, tok)
             self.assertIn(tok, self.sw, tok)
