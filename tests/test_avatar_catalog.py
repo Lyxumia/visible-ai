@@ -57,12 +57,12 @@ class ActivityCatalogTests(unittest.TestCase):
             self.assertEqual(len(names), len(set(names)), f"duplicate clip in {rel}")
             expected_base.extend(names)
         self.assertEqual(len(expected_base), len(set(expected_base)), "clip duplicates across packages")
-        self.assertEqual(len(expected_base), 603)
+        self.assertEqual(len(expected_base), 643)
         v70_names = glb_animation_names(ROOT / "web/static/avatar3d/animations_v70.glb")
         self.assertEqual(len(v70_names), len(set(v70_names)))
         self.assertEqual(len(v70_names), 53)
         expected = list(dict.fromkeys(expected_base + v70_names))
-        self.assertEqual(len(expected), 656)
+        self.assertEqual(len(expected), 696)
         self.assertFalse(set(expected_base) & set(v70_names))
         # Sanierung v62: the full v53 catalogue is archived; the active catalogue is a
         # reviewed subset (105 public + 41 private) whose clips all exist in the packs.
@@ -75,9 +75,9 @@ class ActivityCatalogTests(unittest.TestCase):
             used.setdefault(clip, []).append(item["id"])
         self.assertEqual(sorted(used), sorted(set(expected_base) - {"crossleg"}), "archive must cover every clip")
         self.assertEqual(len(self.ids), len(set(self.ids)))
-        self.assertEqual(len(self.ids), 669)
+        self.assertEqual(len(self.ids), 709)
         self.assertEqual(len([a for a in self.catalog["activities"] if not a["private"]]), 547)
-        self.assertEqual(len([a for a in self.catalog["activities"] if a["private"]]), 122)
+        self.assertEqual(len([a for a in self.catalog["activities"] if a["private"]]), 162)
         active_used = {}
         for item in self.catalog["activities"]:
             clip = item.get("clip", item["id"])
@@ -161,7 +161,7 @@ class ActivityCatalogTests(unittest.TestCase):
             for slug in ("alltag", "sport", "nude", "basis"):
                 self.assertTrue((ROOT / f"assets/avatar3d/{av}_{slug}.glb").is_file(), (av, slug))
         self.assertEqual(len(cfg["movements"]), 547)
-        self.assertEqual(len(cfg["private_movements"]), 122)
+        self.assertEqual(len(cfg["private_movements"]), 162)
         self.assertEqual(cfg["bathroom_outfit"], "basis")
         self.assertEqual(cfg["sauna_outfit"], "basis")
         self.assertEqual(cfg["sauna_required_outfit"], "basis")

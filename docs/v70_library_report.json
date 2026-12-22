@@ -1,17 +1,17 @@
 {
  "version": "v70",
- "active_total": 669,
+ "active_total": 709,
  "active_public": 547,
- "active_private": 122,
+ "active_private": 162,
  "public_total": 547,
- "motion_valid_total": 669,
+ "motion_valid_total": 709,
  "private_pairs": 0,
  "restored_public_clips_from_v67_archive": 287,
  "removed_synthetic_pairs_from_v56": 152,
  "v67_active_public": 194,
  "v67_archived_public": 287,
  "archived_public": 0,
- "neutral_names_assigned_total": 138,
+ "neutral_names_assigned_total": 178,
  "original_names_reconstructed_active_public": 244,
  "renamed_public_clips": [
   {
@@ -311,7 +311,47 @@
   "private_119",
   "private_120",
   "private_121",
-  "private_122"
+  "private_122",
+  "private_123",
+  "private_124",
+  "private_125",
+  "private_126",
+  "private_127",
+  "private_128",
+  "private_129",
+  "private_130",
+  "private_131",
+  "private_132",
+  "private_133",
+  "private_134",
+  "private_135",
+  "private_136",
+  "private_137",
+  "private_138",
+  "private_139",
+  "private_140",
+  "private_141",
+  "private_142",
+  "private_143",
+  "private_144",
+  "private_145",
+  "private_146",
+  "private_147",
+  "private_148",
+  "private_149",
+  "private_150",
+  "private_151",
+  "private_152",
+  "private_153",
+  "private_154",
+  "private_155",
+  "private_156",
+  "private_157",
+  "private_158",
+  "private_159",
+  "private_160",
+  "private_161",
+  "private_162"
  ],
  "incompatible_clips": [],
  "unassigned_reasons": {
@@ -360,7 +400,7 @@
   "kueche": 38,
   "buero": 7,
   "wellness": 13,
-  "nude": 122
+  "nude": 162
  },
  "sections": [
   "alltag",
@@ -382,7 +422,7 @@
   "kueche": 33,
   "buero": 7,
   "wellness": 13,
-  "private": 122
+  "private": 162
  },
  "scenes": [
   "studio",
@@ -490,7 +530,7 @@
   "study": 1,
   "sauna": 1
  },
- "nude_required_total": 122,
+ "nude_required_total": 162,
  "incompatible_total": 0,
  "original_names_imported": 53,
  "source_packages_used": [
@@ -873,5 +913,17 @@
  },
  "prop_summary": {},
  "nook_floor_y": 0.0555,
- "sources": "activities_v69_baseline.json, kitchen_computer_manifest.json, prop_bindings_v69_baseline.json, pair_animations_v69_baseline.json (reproduzierbar; keine Quellpakete im Repo)"
+ "sources": "activities_v69_baseline.json, kitchen_computer_manifest.json, prop_bindings_v69_baseline.json, pair_animations_v69_baseline.json (reproduzierbar; keine Quellpakete im Repo)",
+ "private_motion_posture": {
+  "sitzend": 69,
+  "liegend": 55,
+  "stehend": 38
+ },
+ "private_motion_intensity": {
+  "moderat": 35,
+  "ruhig": 124,
+  "aktiv": 3
+ },
+ "download_private_imported": 40,
+ "upload": "v75 + Download-Privatimport 22.12.2026"
 }

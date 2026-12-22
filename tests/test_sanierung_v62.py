@@ -22,13 +22,13 @@ class CuratedOfferingTests(unittest.TestCase):
 
     def test_archive_keeps_full_catalogue_and_active_set_is_reviewed_subset(self):
         self.assertEqual(len(self.archive["activities"]), 603)
-        self.assertEqual(len(self.active["activities"]), 669)
+        self.assertEqual(len(self.active["activities"]), 709)
         public = [a for a in self.active["activities"] if not a["private"]]
         private = [a for a in self.active["activities"] if a["private"]]
         self.assertEqual(len(public), 547)
-        self.assertEqual(len(private), 122)
+        self.assertEqual(len(private), 162)
         self.assertEqual(self.manifest["active_public"], 547)
-        self.assertEqual(self.manifest["active_private"], 122)
+        self.assertEqual(self.manifest["active_private"], 162)
         self.assertEqual(self.manifest["archived_public"], 0)
         archived_ids = set(self.manifest["archived_public_ids"])
         self.assertEqual(len(archived_ids), 0)

@@ -1,7 +1,7 @@
 {
  "version": "v70",
  "source_root_note": "Lokale Sims-4-Pakete unter Avatare/XXX, nicht im Repository",
- "count": 122,
+ "count": 162,
  "selected_from_xxx": 81,
  "existing_private": 41,
  "clips": [
@@ -3614,6 +3614,1206 @@
     "arm": "erhoben",
     "static_pose": false,
     "mean_speed": 0.035,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_123",
+   "name": "Privatclip 123",
+   "duration": 14.967,
+   "source_package": "WW_CherryPie_Animation_Lunar.package",
+   "source_low": "898ed441",
+   "source_high": "3c402af6",
+   "source_key": "898ed441_3c402af6",
+   "ticks": 449,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 12 · Hände am Körper",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.023,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_124",
+   "name": "Privatclip 124",
+   "duration": 14.967,
+   "source_package": "WW_CherryPie_Animation_Lunar.package",
+   "source_low": "898ed442",
+   "source_high": "3c402af6",
+   "source_key": "898ed442_3c402af6",
+   "ticks": 449,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Stehende ruhige Pose 22 · Arme tief",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.027,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_125",
+   "name": "Privatclip 125",
+   "duration": 21.7,
+   "source_package": "WW_CherryPie_Animation_Lunar.package",
+   "source_low": "898ed443",
+   "source_high": "3c402af6",
+   "source_key": "898ed443_3c402af6",
+   "ticks": 651,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 13 · Hände am Körper",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_126",
+   "name": "Privatclip 126",
+   "duration": 21.7,
+   "source_package": "WW_CherryPie_Animation_Lunar.package",
+   "source_low": "898ed444",
+   "source_high": "3c402af6",
+   "source_key": "898ed444_3c402af6",
+   "ticks": 651,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Stehende ruhige Pose 23 · Arme tief",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.018,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_127",
+   "name": "Privatclip 127",
+   "duration": 24.367,
+   "source_package": "WW_CherryPie_Animation_Lunar.package",
+   "source_low": "f2af4429",
+   "source_high": "5595fa4e",
+   "source_key": "f2af4429_5595fa4e",
+   "ticks": 731,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 14 · Hände am Körper",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.004,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_128",
+   "name": "Privatclip 128",
+   "duration": 24.367,
+   "source_package": "WW_CherryPie_Animation_Lunar.package",
+   "source_low": "f2af442a",
+   "source_high": "5595fa4e",
+   "source_key": "f2af442a_5595fa4e",
+   "ticks": 731,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Stehende ruhige Pose 24 · Arme tief",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_129",
+   "name": "Privatclip 129",
+   "duration": 20.033,
+   "source_package": "WW_CherryPie_Animation_Lunar.package",
+   "source_low": "1fbfeab8",
+   "source_high": "8c8545ba",
+   "source_key": "1fbfeab8_8c8545ba",
+   "ticks": 601,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Stehende ruhige Pose 25 · Arme tief",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_130",
+   "name": "Privatclip 130",
+   "duration": 20.033,
+   "source_package": "WW_CherryPie_Animation_Lunar.package",
+   "source_low": "1fbfeabb",
+   "source_high": "8c8545ba",
+   "source_key": "1fbfeabb_8c8545ba",
+   "ticks": 601,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 15 · Hände am Körper",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_131",
+   "name": "Privatclip 131",
+   "duration": 14.967,
+   "source_package": "WW_CherryPie_Animation_Lunar.package",
+   "source_low": "1fbfeabe",
+   "source_high": "8c8545ba",
+   "source_key": "1fbfeabe_8c8545ba",
+   "ticks": 449,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 16 · Hände am Körper",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_132",
+   "name": "Privatclip 132",
+   "duration": 14.967,
+   "source_package": "WW_CherryPie_Animation_Lunar.package",
+   "source_low": "1fbfeabf",
+   "source_high": "8c8545ba",
+   "source_key": "1fbfeabf_8c8545ba",
+   "ticks": 449,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Stehende ruhige Pose 26 · Arme tief",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.009,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_133",
+   "name": "Privatclip 133",
+   "duration": 16.633,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "11d9af68",
+   "source_high": "08c77122",
+   "source_key": "11d9af68_08c77122",
+   "ticks": 499,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende moderate Bewegung 4 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "moderat",
+    "arm": "erhoben",
+    "static_pose": false,
+    "mean_speed": 0.034,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_134",
+   "name": "Privatclip 134",
+   "duration": 16.633,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "11d9af6a",
+   "source_high": "08c77122",
+   "source_key": "11d9af6a_08c77122",
+   "ticks": 499,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende moderate Bewegung 5 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "moderat",
+    "arm": "erhoben",
+    "static_pose": false,
+    "mean_speed": 0.034,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_135",
+   "name": "Privatclip 135",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "38ee7358",
+   "source_high": "1b102196",
+   "source_key": "38ee7358_1b102196",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 17 · Hände am Körper",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_136",
+   "name": "Privatclip 136",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "38ee735a",
+   "source_high": "1b102196",
+   "source_key": "38ee735a_1b102196",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 18 · Hände am Körper",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.002,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_137",
+   "name": "Privatclip 137",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "38ee735b",
+   "source_high": "1b102196",
+   "source_key": "38ee735b_1b102196",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 19 · Hände am Körper",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.017,
+    "root_travel": 0.002,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_138",
+   "name": "Privatclip 138",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "38ee735c",
+   "source_high": "1b102196",
+   "source_key": "38ee735c_1b102196",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 20 · Hände am Körper",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.017,
+    "root_travel": 0.002,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_139",
+   "name": "Privatclip 139",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "38ee735d",
+   "source_high": "1b102196",
+   "source_key": "38ee735d_1b102196",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 21 · Hände am Körper",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_140",
+   "name": "Privatclip 140",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "38ee735f",
+   "source_high": "1b102196",
+   "source_key": "38ee735f_1b102196",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 22 · Hände am Körper",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.002,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_141",
+   "name": "Privatclip 141",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "fdc6f9e9",
+   "source_high": "304bb73e",
+   "source_key": "fdc6f9e9_304bb73e",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 23 · Hände am Körper",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.011,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_142",
+   "name": "Privatclip 142",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "fdc6f9ea",
+   "source_high": "304bb73e",
+   "source_key": "fdc6f9ea_304bb73e",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 10 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_143",
+   "name": "Privatclip 143",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "fdc6f9ef",
+   "source_high": "304bb73e",
+   "source_key": "fdc6f9ef_304bb73e",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 11 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_144",
+   "name": "Privatclip 144",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "7d094db0",
+   "source_high": "67b69adc",
+   "source_key": "7d094db0_67b69adc",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 12 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.027,
+    "root_travel": 0.004,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_145",
+   "name": "Privatclip 145",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "7d094db2",
+   "source_high": "67b69adc",
+   "source_key": "7d094db2_67b69adc",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 13 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_146",
+   "name": "Privatclip 146",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "7d094db3",
+   "source_high": "67b69adc",
+   "source_key": "7d094db3_67b69adc",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 14 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.002,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_147",
+   "name": "Privatclip 147",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "7d094db4",
+   "source_high": "67b69adc",
+   "source_key": "7d094db4_67b69adc",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 15 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.004,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_148",
+   "name": "Privatclip 148",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "7d094db5",
+   "source_high": "67b69adc",
+   "source_key": "7d094db5_67b69adc",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 16 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.028,
+    "root_travel": 0.004,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_149",
+   "name": "Privatclip 149",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "7d094db7",
+   "source_high": "67b69adc",
+   "source_key": "7d094db7_67b69adc",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 17 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_150",
+   "name": "Privatclip 150",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "251209d0",
+   "source_high": "7cdde02c",
+   "source_key": "251209d0_7cdde02c",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 24 · Arme tief",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_151",
+   "name": "Privatclip 151",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "251209d1",
+   "source_high": "7cdde02c",
+   "source_key": "251209d1_7cdde02c",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 18 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_152",
+   "name": "Privatclip 152",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "251209d4",
+   "source_high": "7cdde02c",
+   "source_key": "251209d4_7cdde02c",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 19 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_153",
+   "name": "Privatclip 153",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "251209d7",
+   "source_high": "7cdde02c",
+   "source_key": "251209d7_7cdde02c",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Sitzende ruhige Pose 25 · Arme tief",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_154",
+   "name": "Privatclip 154",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "61bd4e90",
+   "source_high": "b0fcce05",
+   "source_key": "61bd4e90_b0fcce05",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 20 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.011,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_155",
+   "name": "Privatclip 155",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "61bd4e93",
+   "source_high": "b0fcce05",
+   "source_key": "61bd4e93_b0fcce05",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 11 · Arme tief",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.006,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_156",
+   "name": "Privatclip 156",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "61bd4e95",
+   "source_high": "b0fcce05",
+   "source_key": "61bd4e95_b0fcce05",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 21 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_157",
+   "name": "Privatclip 157",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "61bd4e96",
+   "source_high": "b0fcce05",
+   "source_key": "61bd4e96_b0fcce05",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 12 · Arme tief",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.008,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_158",
+   "name": "Privatclip 158",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "61bd4e9c",
+   "source_high": "b0fcce05",
+   "source_key": "61bd4e9c_b0fcce05",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 22 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.009,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_159",
+   "name": "Privatclip 159",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "61bd4e9d",
+   "source_high": "b0fcce05",
+   "source_key": "61bd4e9d_b0fcce05",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 23 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_160",
+   "name": "Privatclip 160",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "909def51",
+   "source_high": "b8933ccb",
+   "source_key": "909def51_b8933ccb",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 24 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.014,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_161",
+   "name": "Privatclip 161",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "909def52",
+   "source_high": "b8933ccb",
+   "source_key": "909def52_b8933ccb",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 13 · Arme tief",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true
+  },
+  {
+   "id": "private_162",
+   "name": "Privatclip 162",
+   "duration": 33.333,
+   "source_package": "WW_CherryPie_Bondage_Animation.package",
+   "source_low": "909def54",
+   "source_high": "b8933ccb",
+   "source_key": "909def54_b8933ccb",
+   "ticks": 1000,
+   "bones": 175,
+   "source_clip_name": "",
+   "display_name": "Liegende ruhige Pose 25 · Arme erhoben",
+   "original_name": null,
+   "category": "nude",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.014,
     "root_travel": 0.0,
     "traveling": false
    },

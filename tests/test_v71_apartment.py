@@ -59,7 +59,7 @@ class ApartmentLayoutTests(unittest.TestCase):
             self.assertIsInstance(wx, float)
             self.assertIsInstance(wz, float)
         # v70 resources stay intact (669 activities, 65 pairs, existing scenes/effects).
-        self.assertEqual(len(self.cat["activities"]), 669)
+        self.assertEqual(len(self.cat["activities"]), 709)
         self.assertEqual(len(self.pairs["pairs"]), 65)
         self.assertEqual([s["id"] for s in self.cat["scenes"]],
                          ["studio", "living", "sofa", "bedroom", "fitness", "bathroom", "kitchen", "study", "sauna"])

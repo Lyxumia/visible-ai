@@ -31305,6 +31305,1686 @@
     "traveling": false
    },
    "family": "private_liegend"
+  },
+  {
+   "id": "private_123",
+   "clip": "private_123",
+   "name": "Sitzende ruhige Pose 12 · Hände am Körper",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 14.967,
+   "command": "Zeig Privatvorführung 123",
+   "alternatives": [
+    "Sitzende ruhige Pose 12 · Hände am Körper",
+    "Aktiviere Sitzende ruhige Pose 12 · Hände am Körper",
+    "Starte Sitzende ruhige Pose 12 · Hände am Körper"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_123",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.023,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_124",
+   "clip": "private_124",
+   "name": "Stehende ruhige Pose 22 · Arme tief",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 14.967,
+   "command": "Zeig Privatvorführung 124",
+   "alternatives": [
+    "Stehende ruhige Pose 22 · Arme tief",
+    "Aktiviere Stehende ruhige Pose 22 · Arme tief",
+    "Starte Stehende ruhige Pose 22 · Arme tief"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_124",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.027,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_stehend"
+  },
+  {
+   "id": "private_125",
+   "clip": "private_125",
+   "name": "Sitzende ruhige Pose 13 · Hände am Körper",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 21.7,
+   "command": "Zeig Privatvorführung 125",
+   "alternatives": [
+    "Sitzende ruhige Pose 13 · Hände am Körper",
+    "Aktiviere Sitzende ruhige Pose 13 · Hände am Körper",
+    "Starte Sitzende ruhige Pose 13 · Hände am Körper"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_125",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_126",
+   "clip": "private_126",
+   "name": "Stehende ruhige Pose 23 · Arme tief",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 21.7,
+   "command": "Zeig Privatvorführung 126",
+   "alternatives": [
+    "Stehende ruhige Pose 23 · Arme tief",
+    "Aktiviere Stehende ruhige Pose 23 · Arme tief",
+    "Starte Stehende ruhige Pose 23 · Arme tief"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_126",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.018,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_stehend"
+  },
+  {
+   "id": "private_127",
+   "clip": "private_127",
+   "name": "Sitzende ruhige Pose 14 · Hände am Körper",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 24.367,
+   "command": "Zeig Privatvorführung 127",
+   "alternatives": [
+    "Sitzende ruhige Pose 14 · Hände am Körper",
+    "Aktiviere Sitzende ruhige Pose 14 · Hände am Körper",
+    "Starte Sitzende ruhige Pose 14 · Hände am Körper"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_127",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.004,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_128",
+   "clip": "private_128",
+   "name": "Stehende ruhige Pose 24 · Arme tief",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 24.367,
+   "command": "Zeig Privatvorführung 128",
+   "alternatives": [
+    "Stehende ruhige Pose 24 · Arme tief",
+    "Aktiviere Stehende ruhige Pose 24 · Arme tief",
+    "Starte Stehende ruhige Pose 24 · Arme tief"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_128",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_stehend"
+  },
+  {
+   "id": "private_129",
+   "clip": "private_129",
+   "name": "Stehende ruhige Pose 25 · Arme tief",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 20.033,
+   "command": "Zeig Privatvorführung 129",
+   "alternatives": [
+    "Stehende ruhige Pose 25 · Arme tief",
+    "Aktiviere Stehende ruhige Pose 25 · Arme tief",
+    "Starte Stehende ruhige Pose 25 · Arme tief"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_129",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_stehend"
+  },
+  {
+   "id": "private_130",
+   "clip": "private_130",
+   "name": "Sitzende ruhige Pose 15 · Hände am Körper",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 20.033,
+   "command": "Zeig Privatvorführung 130",
+   "alternatives": [
+    "Sitzende ruhige Pose 15 · Hände am Körper",
+    "Aktiviere Sitzende ruhige Pose 15 · Hände am Körper",
+    "Starte Sitzende ruhige Pose 15 · Hände am Körper"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_130",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_131",
+   "clip": "private_131",
+   "name": "Sitzende ruhige Pose 16 · Hände am Körper",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 14.967,
+   "command": "Zeig Privatvorführung 131",
+   "alternatives": [
+    "Sitzende ruhige Pose 16 · Hände am Körper",
+    "Aktiviere Sitzende ruhige Pose 16 · Hände am Körper",
+    "Starte Sitzende ruhige Pose 16 · Hände am Körper"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_131",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_132",
+   "clip": "private_132",
+   "name": "Stehende ruhige Pose 26 · Arme tief",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 14.967,
+   "command": "Zeig Privatvorführung 132",
+   "alternatives": [
+    "Stehende ruhige Pose 26 · Arme tief",
+    "Aktiviere Stehende ruhige Pose 26 · Arme tief",
+    "Starte Stehende ruhige Pose 26 · Arme tief"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_132",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "stehend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.009,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_stehend"
+  },
+  {
+   "id": "private_133",
+   "clip": "private_133",
+   "name": "Liegende moderate Bewegung 4 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 16.633,
+   "command": "Zeig Privatvorführung 133",
+   "alternatives": [
+    "Liegende moderate Bewegung 4 · Arme erhoben",
+    "Aktiviere Liegende moderate Bewegung 4 · Arme erhoben",
+    "Starte Liegende moderate Bewegung 4 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_133",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "moderat",
+    "arm": "erhoben",
+    "static_pose": false,
+    "mean_speed": 0.034,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_134",
+   "clip": "private_134",
+   "name": "Liegende moderate Bewegung 5 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 16.633,
+   "command": "Zeig Privatvorführung 134",
+   "alternatives": [
+    "Liegende moderate Bewegung 5 · Arme erhoben",
+    "Aktiviere Liegende moderate Bewegung 5 · Arme erhoben",
+    "Starte Liegende moderate Bewegung 5 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_134",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "moderat",
+    "arm": "erhoben",
+    "static_pose": false,
+    "mean_speed": 0.034,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_135",
+   "clip": "private_135",
+   "name": "Sitzende ruhige Pose 17 · Hände am Körper",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 135",
+   "alternatives": [
+    "Sitzende ruhige Pose 17 · Hände am Körper",
+    "Aktiviere Sitzende ruhige Pose 17 · Hände am Körper",
+    "Starte Sitzende ruhige Pose 17 · Hände am Körper"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_135",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_136",
+   "clip": "private_136",
+   "name": "Sitzende ruhige Pose 18 · Hände am Körper",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 136",
+   "alternatives": [
+    "Sitzende ruhige Pose 18 · Hände am Körper",
+    "Aktiviere Sitzende ruhige Pose 18 · Hände am Körper",
+    "Starte Sitzende ruhige Pose 18 · Hände am Körper"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_136",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.002,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_137",
+   "clip": "private_137",
+   "name": "Sitzende ruhige Pose 19 · Hände am Körper",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 137",
+   "alternatives": [
+    "Sitzende ruhige Pose 19 · Hände am Körper",
+    "Aktiviere Sitzende ruhige Pose 19 · Hände am Körper",
+    "Starte Sitzende ruhige Pose 19 · Hände am Körper"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_137",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.017,
+    "root_travel": 0.002,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_138",
+   "clip": "private_138",
+   "name": "Sitzende ruhige Pose 20 · Hände am Körper",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 138",
+   "alternatives": [
+    "Sitzende ruhige Pose 20 · Hände am Körper",
+    "Aktiviere Sitzende ruhige Pose 20 · Hände am Körper",
+    "Starte Sitzende ruhige Pose 20 · Hände am Körper"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_138",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.017,
+    "root_travel": 0.002,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_139",
+   "clip": "private_139",
+   "name": "Sitzende ruhige Pose 21 · Hände am Körper",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 139",
+   "alternatives": [
+    "Sitzende ruhige Pose 21 · Hände am Körper",
+    "Aktiviere Sitzende ruhige Pose 21 · Hände am Körper",
+    "Starte Sitzende ruhige Pose 21 · Hände am Körper"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_139",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_140",
+   "clip": "private_140",
+   "name": "Sitzende ruhige Pose 22 · Hände am Körper",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 140",
+   "alternatives": [
+    "Sitzende ruhige Pose 22 · Hände am Körper",
+    "Aktiviere Sitzende ruhige Pose 22 · Hände am Körper",
+    "Starte Sitzende ruhige Pose 22 · Hände am Körper"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_140",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.002,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_141",
+   "clip": "private_141",
+   "name": "Sitzende ruhige Pose 23 · Hände am Körper",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 141",
+   "alternatives": [
+    "Sitzende ruhige Pose 23 · Hände am Körper",
+    "Aktiviere Sitzende ruhige Pose 23 · Hände am Körper",
+    "Starte Sitzende ruhige Pose 23 · Hände am Körper"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_141",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "Bauch",
+    "static_pose": true,
+    "mean_speed": 0.011,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_142",
+   "clip": "private_142",
+   "name": "Liegende ruhige Pose 10 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 142",
+   "alternatives": [
+    "Liegende ruhige Pose 10 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 10 · Arme erhoben",
+    "Starte Liegende ruhige Pose 10 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_142",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_143",
+   "clip": "private_143",
+   "name": "Liegende ruhige Pose 11 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 143",
+   "alternatives": [
+    "Liegende ruhige Pose 11 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 11 · Arme erhoben",
+    "Starte Liegende ruhige Pose 11 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_143",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_144",
+   "clip": "private_144",
+   "name": "Liegende ruhige Pose 12 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 144",
+   "alternatives": [
+    "Liegende ruhige Pose 12 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 12 · Arme erhoben",
+    "Starte Liegende ruhige Pose 12 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_144",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.027,
+    "root_travel": 0.004,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_145",
+   "clip": "private_145",
+   "name": "Liegende ruhige Pose 13 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 145",
+   "alternatives": [
+    "Liegende ruhige Pose 13 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 13 · Arme erhoben",
+    "Starte Liegende ruhige Pose 13 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_145",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_146",
+   "clip": "private_146",
+   "name": "Liegende ruhige Pose 14 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 146",
+   "alternatives": [
+    "Liegende ruhige Pose 14 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 14 · Arme erhoben",
+    "Starte Liegende ruhige Pose 14 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_146",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.002,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_147",
+   "clip": "private_147",
+   "name": "Liegende ruhige Pose 15 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 147",
+   "alternatives": [
+    "Liegende ruhige Pose 15 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 15 · Arme erhoben",
+    "Starte Liegende ruhige Pose 15 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_147",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.02,
+    "root_travel": 0.004,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_148",
+   "clip": "private_148",
+   "name": "Liegende ruhige Pose 16 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 148",
+   "alternatives": [
+    "Liegende ruhige Pose 16 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 16 · Arme erhoben",
+    "Starte Liegende ruhige Pose 16 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_148",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.028,
+    "root_travel": 0.004,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_149",
+   "clip": "private_149",
+   "name": "Liegende ruhige Pose 17 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 149",
+   "alternatives": [
+    "Liegende ruhige Pose 17 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 17 · Arme erhoben",
+    "Starte Liegende ruhige Pose 17 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_149",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.001,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_150",
+   "clip": "private_150",
+   "name": "Sitzende ruhige Pose 24 · Arme tief",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 150",
+   "alternatives": [
+    "Sitzende ruhige Pose 24 · Arme tief",
+    "Aktiviere Sitzende ruhige Pose 24 · Arme tief",
+    "Starte Sitzende ruhige Pose 24 · Arme tief"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_150",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_151",
+   "clip": "private_151",
+   "name": "Liegende ruhige Pose 18 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 151",
+   "alternatives": [
+    "Liegende ruhige Pose 18 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 18 · Arme erhoben",
+    "Starte Liegende ruhige Pose 18 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_151",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_152",
+   "clip": "private_152",
+   "name": "Liegende ruhige Pose 19 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 152",
+   "alternatives": [
+    "Liegende ruhige Pose 19 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 19 · Arme erhoben",
+    "Starte Liegende ruhige Pose 19 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_152",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.015,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_153",
+   "clip": "private_153",
+   "name": "Sitzende ruhige Pose 25 · Arme tief",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 153",
+   "alternatives": [
+    "Sitzende ruhige Pose 25 · Arme tief",
+    "Aktiviere Sitzende ruhige Pose 25 · Arme tief",
+    "Starte Sitzende ruhige Pose 25 · Arme tief"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_153",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "sitzend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.012,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_sitzend"
+  },
+  {
+   "id": "private_154",
+   "clip": "private_154",
+   "name": "Liegende ruhige Pose 20 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 154",
+   "alternatives": [
+    "Liegende ruhige Pose 20 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 20 · Arme erhoben",
+    "Starte Liegende ruhige Pose 20 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_154",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.011,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_155",
+   "clip": "private_155",
+   "name": "Liegende ruhige Pose 11 · Arme tief",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 155",
+   "alternatives": [
+    "Liegende ruhige Pose 11 · Arme tief",
+    "Aktiviere Liegende ruhige Pose 11 · Arme tief",
+    "Starte Liegende ruhige Pose 11 · Arme tief"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_155",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.006,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_156",
+   "clip": "private_156",
+   "name": "Liegende ruhige Pose 21 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 156",
+   "alternatives": [
+    "Liegende ruhige Pose 21 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 21 · Arme erhoben",
+    "Starte Liegende ruhige Pose 21 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_156",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_157",
+   "clip": "private_157",
+   "name": "Liegende ruhige Pose 12 · Arme tief",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 157",
+   "alternatives": [
+    "Liegende ruhige Pose 12 · Arme tief",
+    "Aktiviere Liegende ruhige Pose 12 · Arme tief",
+    "Starte Liegende ruhige Pose 12 · Arme tief"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_157",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.008,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_158",
+   "clip": "private_158",
+   "name": "Liegende ruhige Pose 22 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 158",
+   "alternatives": [
+    "Liegende ruhige Pose 22 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 22 · Arme erhoben",
+    "Starte Liegende ruhige Pose 22 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_158",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.009,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_159",
+   "clip": "private_159",
+   "name": "Liegende ruhige Pose 23 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 159",
+   "alternatives": [
+    "Liegende ruhige Pose 23 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 23 · Arme erhoben",
+    "Starte Liegende ruhige Pose 23 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_159",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_160",
+   "clip": "private_160",
+   "name": "Liegende ruhige Pose 24 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 160",
+   "alternatives": [
+    "Liegende ruhige Pose 24 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 24 · Arme erhoben",
+    "Starte Liegende ruhige Pose 24 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_160",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.014,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_161",
+   "clip": "private_161",
+   "name": "Liegende ruhige Pose 13 · Arme tief",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 161",
+   "alternatives": [
+    "Liegende ruhige Pose 13 · Arme tief",
+    "Aktiviere Liegende ruhige Pose 13 · Arme tief",
+    "Starte Liegende ruhige Pose 13 · Arme tief"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_161",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "unten",
+    "static_pose": true,
+    "mean_speed": 0.01,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
+  },
+  {
+   "id": "private_162",
+   "clip": "private_162",
+   "name": "Liegende ruhige Pose 25 · Arme erhoben",
+   "category": "nude",
+   "category_tags": [
+    "nude",
+    "privat"
+   ],
+   "required_outfit": "nude",
+   "nude_required": true,
+   "duration": 33.333,
+   "command": "Zeig Privatvorführung 162",
+   "alternatives": [
+    "Liegende ruhige Pose 25 · Arme erhoben",
+    "Aktiviere Liegende ruhige Pose 25 · Arme erhoben",
+    "Starte Liegende ruhige Pose 25 · Arme erhoben"
+   ],
+   "private": true,
+   "section": "private",
+   "original_name": null,
+   "original_name_source": "intern (nicht im Web-Manifest)",
+   "source": "Lokale Privatbibliothek",
+   "resource_id": "private_162",
+   "participants": 1,
+   "group": "solo",
+   "furniture": [],
+   "outfits": [
+    "nude"
+   ],
+   "access": "private",
+   "motion": {
+    "posture": "liegend",
+    "intensity": "ruhig",
+    "arm": "erhoben",
+    "static_pose": true,
+    "mean_speed": 0.014,
+    "root_travel": 0.0,
+    "traveling": false
+   },
+   "family": "private_liegend"
   }
  ]
 }

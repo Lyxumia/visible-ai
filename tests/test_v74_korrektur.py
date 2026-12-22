@@ -308,12 +308,12 @@ class V74SocialFrequencyTests(unittest.TestCase):
         # Pair catalog untouched (65 curated pairs) and other catalog counts preserved.
         cat = living.pair_catalog()
         self.assertEqual(cat["count"], 65)
-        self.assertEqual(len(jannik.effective_activities()), 669)
+        self.assertEqual(len(jannik.effective_activities()), 709)
 
 
 class V74CatalogAndLayoutPreserved(unittest.TestCase):
     def test_catalog_counts_and_bath_routes(self):
-        self.assertEqual(len(jannik.effective_activities()), 669)
+        self.assertEqual(len(jannik.effective_activities()), 709)
         self.assertEqual(len([a for a in jannik.effective_activities() if not a.get("private") and not a.get("incompatible")]), 547)
         props = json.loads((WEB / "static/avatar3d/prop_bindings.json").read_text(encoding="utf-8"))
         lay = json.loads((WEB / "static/avatar3d/apartment.json").read_text(encoding="utf-8"))
