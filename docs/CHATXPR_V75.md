@@ -31,3 +31,30 @@ python -m unittest tests.test_v71_apartment tests.test_v72_intelligence tests.te
 ```
 
 52 Tests bestanden. Vor der Kameraänderung verdeckte eine Wand im Hochformat den ganzen Körper. Der Zwischenstand der Kamerafahrt wird nun auf Verdeckung geprüft. Verdeckende Meshes können kurz ausgeblendet werden. Sichtbare Türpfosten, leere Flurflächen, der Schnitt bei der Ankunft und die Kosten zusätzlicher Sichtstrahlen auf Mobilgeräten bleiben zu prüfen. Die drei Bildgrößen sind keine Geräteabnahme.
+
+## Prüfung der Überarbeitung am 22.12.2026
+
+Laufzeitstand `ea1c8e0690a3266db21ba040d2d56e182d8a65a0` auf `codex/v75-review`.
+
+Beim Wechsel vom Gehen zur Raumpose wurde die Verschiebung der Küche zweimal berücksichtigt. Der Zielpunkt lag dadurch bei der Ankunft rund zehn Meter neben der Figur. Vor der lokalen Bodenanpassung werden X und Z zurückgesetzt. Die Körpergrenzen folgen der Überblendung. Der Prüfweg lädt nun auch die Requisiten und prüft bei jedem Schritt den Abstand zwischen Kameraziel und Figur. Im Bild bei Ankunft ist Johnny in allen drei Formaten sichtbar. Ein Schnitt bleibt. Breitere Öffnungen und ein eingerichteter Flur verbinden die bestehenden Räume. Die Raumpositionen blieben erhalten.
+
+Für WC, Arbeitsplatte, Herd, Spüle, Schneidbrett, Schüssel, Tasse und Arbeitsplatz gibt es phasenabhängige Ziele und begrenzte Armkorrekturen. Geprüft wurden lokale Bildfolgen mit Johnny in Alltagskleidung. Die linke Hand hält beim Wischen den Ersatzschwamm. In 50 Stichproben pro Küchenclip blieb beim Rühren in der Schüssel ein Zielabstand bis rund 47 mm. Beim Tippen sind zeitweise Handabstände zur Tastatur sichtbar. Zielabstände sind keine vollständige Kollisionsprüfung. Die Diagnosekamera beim Schneiden wurde hinter die Figur verlegt, weil die erste Perspektive verdeckt war.
+
+Der Tagesplan berücksichtigt Folgehandlungen und Verfügbarkeit. Die Schnellauswahl trennt Hauptfigur, Companion und gemeinsame Aktivitäten. WebKit mit 390 × 844 und Edge wurden mit einem isoliert gestarteten Server geprüft. 422 Einträge für die Hauptfigur, Nachladen auf 120 Zeilen, ein Suchtreffer für die WC-Reinigung und 60 zunächst sichtbare Paarangebote. In Edge schloss sich die Auswahl beim Start eines Paareintrags. Eine vollständige Prüfung aller Einstellungen, Kombinationen, Sitz- und Liegeübergänge sowie realer Mobilgeräte steht aus.
+
+Lokale Nachweise unter macOS mit Python 3.11 und den vorhandenen Projektmodellen. Die erste Ende-zu-Ende-Prüfung scheiterte ohne deutsche Sprachressourcen. Nach Bereitstellung der vorhandenen lokalen Sprachwerkzeuge und Modelle im Prüfbereich waren 43 Prüfungen erfolgreich. Nach der letzten Änderung der Cache-URL bestanden die 39 gezielt wiederholten Tests. Die vollständige Suite wurde davor ausgeführt.
+
+```sh
+export VISIBLE_DATA="$(mktemp -d)"
+python -m unittest tests.test_daily_sequences tests.test_living_mode tests.test_v67_library tests.test_v68_corrections tests.test_v69_props tests.test_v70_wellness tests.test_v71_apartment tests.test_v72_intelligence tests.test_v73_korrektur tests.test_v74_korrektur tests.test_v75_korrektur
+node tests/test_avatar_cache.js
+node tests/test_v68_cache.js
+python tests/run_acceptance.py --python "$(command -v python)"
+python -m unittest tests.test_v69_props tests.test_v70_wellness tests.test_v74_korrektur
+```
+
+122 Python-Tests und beide Node-Prüfungen bestanden. Die Messung des Gehwegs nutzt die obige separate Anleitung. Lokale Bildfolgen, Videos und temporäre Prüfprotokolle verbleiben außerhalb von Git.
+
+## Installation am 22.12.2026
+
+Auf dem Windows-Ziel wurde der oben genannte Laufzeitstand aus 18 freigegebenen Quell- und Webdateien installiert. Die Ausgangsdateien entsprachen dem Basiscommit. Ein erster fehlgeschlagener Abruf von app.js löste die Rücksicherung aus. Alle 18 Ausgangsdateien waren danach wieder nachweisbar. Beim zweiten Durchlauf mit längerer Abruffrist wurden alle 18 installierten Dateien und alle zwölf über lokales HTTPS ausgelieferten statischen Dateien per SHA-256 abgeglichen. Der lokale HTTPS-Test prüfte den Inhalt ohne Zertifikatsvalidierung. Der Gesundheitsendpunkt antwortete mit HTTP 200. VisibleAI, OllamaMateo und Tailscale liefen. Nur VisibleAI wurde neu gestartet. Keine Übertragung von Modellen, Gesprächen, Pairing-Daten, Zertifikaten oder Konfigurationen. Sicherung und Manifest liegen getrennt vom Programm auf dem Ziel. Kein Test über ein echtes iPhone.
