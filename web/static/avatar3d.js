@@ -76,6 +76,7 @@
     var T = root.THREE;
     this.scene = new T.Scene();
     this.camera = new T.PerspectiveCamera(32, 0.75, 0.05, 30);
+    this._syncCanvasSize(true);
     // Soft studio lighting: hemisphere + warm key + cool fill + rim
     this.ambient = new T.HemisphereLight(0xfff7ef, 0x2a2f38, 0.72); this.scene.add(this.ambient);
     var key = new T.DirectionalLight(0xfff0e2, 1.05); key.position.set(-1.5, 2.8, 2.8); this.scene.add(key);
@@ -89,9 +90,57 @@
     this._buildRazor();
     this._buildCylinder();
     this._bindOrbit();
+    if (!this._resizeBound && typeof window !== 'undefined' && window.addEventListener) {
+      this._resizeBound = true;
+      var selfResize = this;
+      var onResize = function () { if (selfResize._syncCanvasSize(true) && selfResize._frame) selfResize._frame(); };
+      window.addEventListener('resize', onResize, { passive: true });
+      window.addEventListener('orientationchange', onResize, { passive: true });
+      if (window.visualViewport && window.visualViewport.addEventListener) window.visualViewport.addEventListener('resize', onResize, { passive: true });
+      if (typeof ResizeObserver !== 'undefined' && this.canvas) {
+        try { new ResizeObserver(onResize).observe(this.canvas); } catch (e) {}
+      }
+    }
     this.fpsEl = (typeof document !== 'undefined') ? document.getElementById('avatarFps') : null;
     this.autoEvery = 30; this.autoNext = 0; this.autoOn = true;
     this.setScene('studio');
+  };
+  // The WebGL drawing buffer must follow the actual CSS viewport (and with it the
+  // camera aspect ratio).  Previously the canvas stayed at its 384x576 fallback
+  // forever, which letterboxed the scene and squeezed the avatar horizontally
+  // whenever the camera was fitted for a different aspect.
+  Avatar3DClient.prototype._syncCanvasSize = function (force) {
+    if (!this.canvas || !this.renderer) return false;
+    if (this.broken) return false;
+    var c = this.canvas, cw = Number(c.clientWidth) || 0, ch = Number(c.clientHeight) || 0;
+    if (cw < 2 || ch < 2) {
+      var p = c.parentElement;
+      if (p && p.getBoundingClientRect) {
+        var pr0 = p.getBoundingClientRect();
+        if (pr0.width > 2 && pr0.height > 2) { cw = pr0.width; ch = pr0.height; }
+      }
+    }
+    if (cw < 2 || ch < 2) { cw = 384; ch = 576; }
+    cw = Math.round(cw); ch = Math.round(ch);
+    var dpr = (typeof window !== 'undefined' && Number(window.devicePixelRatio)) || 1;
+    var maxPr = Math.min(dpr, 1.5);
+    if (!(this._pixelRatio > 0)) this._pixelRatio = maxPr;
+    if (this._pixelRatio > maxPr) this._pixelRatio = maxPr;
+    var pr = Math.max(0.85, Math.min(maxPr, this._pixelRatio));
+    var bw = Math.max(1, Math.round(cw * pr)), bh = Math.max(1, Math.round(ch * pr));
+    var changed = !!(force || cw !== this._cssW || ch !== this._cssH || c.width !== bw || c.height !== bh);
+    if (!changed) return false;
+    this._cssW = cw; this._cssH = ch;
+    this.renderer.setPixelRatio(pr);
+    this.renderer.setSize(cw, ch, false);
+    if (this.camera) {
+      var aspect = Math.max(0.2, c.width / Math.max(1, c.height));
+      if (Math.abs(this.camera.aspect - aspect) > 1e-4) {
+        this.camera.aspect = aspect;
+        this.camera.updateProjectionMatrix();
+      }
+    }
+    return true;
   };
   Avatar3DClient.prototype._err = function (e) { if (this.options && this.options.error) this.options.error(e); };
   Avatar3DClient.prototype._loadAnims = function () {
@@ -825,17 +874,19 @@
     if (client.sceneName === 'bedroom') {
       if (/^k70_laptop_bed_/.test(name)) return {type: 'bed_hang', yaw: 0};
       if (name === 'k70_bed_eat_force') return {type: 'bed_hang', yaw: 0};
-      if (name === 'reclined') return {type: 'bed_flat', yaw: 0};
+      if (name === 'reclined') return {type: 'bed_edge', yaw: 0};
       if (/^ls_waking_up_(?:02|04|05)$/.test(name)) return {type: 'bed_floor', yaw: Math.PI};
-      if (/^a2lie_bettgefuehl_0[1-4]$/.test(name) || /^a2lie_bettgespraech_0[12]$/.test(name)) return {type: 'bed_hang', yaw: 0};
+      if (/^a2lie_bettgefuehl_0[12]$/.test(name)) return {type: 'bed_hang', yaw: 0};
+      if (/^a2lie_bettgespraech_0[12]$/.test(name)) return {type: 'bed_edge', yaw: 0};
       if (/^a2lie_bettgespraech_0[34]$/.test(name)) return {type: 'bed_floor', yaw: 0};
+      if (/^a2lie_bettgefuehl_0[34]$/.test(name)) return {type: 'bed_edge', yaw: 0};
       if (/^ls_waking_up_(?:01|03|06|07)$/.test(name)) return {type: 'bed_flat', yaw: 0, rotateY: -Math.PI / 2};
       if (/^a2lie_/.test(name) || name === 'sleep') return {type: 'bed_flat', yaw: 0, rotateY: 0};
       return {type: 'floor'};
     }
     if (client.sceneName === 'sofa') {
       if (SOFA_LIE.has(name)) return {type: 'sofa_lie', yaw: 0};
-      var sitting = /^a2sit_/.test(name) || /^a2_ausdrucksgespraech_/.test(name) || /^(seated|arms_behind_head|crossleg)$/.test(name) ||
+      var sitting = /^a2sit_/.test(name) || /^a2_ausdrucksgespraech_/.test(name) || /^(seated|arms_behind_head|crossleg|reclined)$/.test(name) ||
         /^rascgal_sit_/.test(name) || /^stormi_sit_/.test(name) || /^ls_conversation_sit_/.test(name) ||
         /^ls_confessing_(?:0[1-9]|1[0-3]|16|17)$/.test(name) ||
         /^ls_rejection_(?:0[3-5]|09|1[12])$/.test(name) || /^ls_sit_chair_/.test(name);
@@ -1821,6 +1872,7 @@
   };
   Avatar3DClient.prototype._frame = function () {
     if (!this.camera || !this.root) return;
+    if (this._syncCanvasSize) this._syncCanvasSize(false);
     var box = new root.THREE.Box3().setFromObject(this.root);
     var h = Math.max(0.5, box.max.y - box.min.y), cy = (box.max.y + box.min.y) / 2;
     if (this.showerOn) { h = Math.max(h, 2.25); cy = 1.12; }
@@ -2051,6 +2103,7 @@
       if (self._debugPaused) return;
       self._sync();
       if (!self.renderer || !self.root) return;
+      if (self._syncCanvasSize(false) && self._frame) self._frame();
       var now = self.options.clock ? self.options.clock() : performance.now() / 1000;
       if (self.epoch === undefined) self.epoch = now;
       if (!self.anims && !self.animPromise) {
@@ -2119,10 +2172,10 @@
     var base = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
     if (this.fps < 25 && this._pixelRatio > 0.85) {
       this._pixelRatio = Math.max(0.85, this._pixelRatio - 0.15);
-      this.renderer.setPixelRatio(this._pixelRatio);
+      this._syncCanvasSize(true);
     } else if (this.fps > 48 && this._pixelRatio < Math.min(base, 1.5)) {
       this._pixelRatio = Math.min(Math.min(base, 1.5), this._pixelRatio + 0.1);
-      this.renderer.setPixelRatio(this._pixelRatio);
+      this._syncCanvasSize(true);
     }
   };
 
@@ -2838,7 +2891,7 @@
         box(g, .055, .018, .03, sx + dx, 1.42, -.767, brass);
       });
       // small olive/eucalyptus plant in a ceramic vase (front left corner)
-      var vx = -1.25, vz = .32;
+      var vx = -1.25, vz = -.55;
       cyl(g, .075, .060, .22, vx, .11, vz, 0xd8d2c6, { roughness: .55 }, 18);
       cyl(g, .013, .018, .32, vx, .36, vz, 0x6d5a48, { roughness: .9 }, 8);
       for (var li = 0; li < 7; li++) {
@@ -3056,7 +3109,7 @@
       bx(g, .18, .022, .13, -0.95, TOP + .013, -0.30, 0xd8c9b4, { roughness: .95 });
       bx(g, .18, .020, .13, -0.95, TOP + .034, -0.30, 0x9cb6ac, { roughness: .95 });
       // bar stool at island end
-      var STY = 0.528, STX = 1.03, STZ = 0.58;
+      var STY = (SC.islandStool && SC.islandStool.seatY) || 0.528, STX = (SC.islandStool && SC.islandStool.x != null) ? SC.islandStool.x : 0.35, STZ = (SC.islandStool && SC.islandStool.z != null) ? SC.islandStool.z : 0.80;
       cyl(g, .18, .185, .06, STX, STY - .03, STZ, 0x3f6d66, { roughness: .72 }, 22);
       cyl(g, .165, .165, .022, STX, STY - .062, STZ, woodDark, { roughness: .6 }, 20);
       [[-.13, -.12], [.13, -.12], [-.13, .12], [.13, .12]].forEach(function (p) {
@@ -3096,18 +3149,19 @@
       ball(g, .038, DX + .03, DT + .13, TCZ + .26, 0x6c9470, { roughness: .8 }, .9, .8, .9);
       // two wooden chairs with teal seat pads (backrests on the far side)
       self._kitchenChairSeats = [];
+      var CHAIR_Z = -0.24;
       [DX - .30, DX + .30].forEach(function (cx) {
-        var sb = bx(g, .44, .058, .43, cx, 0.451, -0.42, wood, woodOpt); sb.userData.keep = true;
-        var sp = bx(g, .40, .03, .39, cx, 0.495, -0.42, 0x3d6660, { roughness: .78 }); sp.userData.keep = true;
+        var sb = bx(g, .44, .058, .43, cx, 0.451, CHAIR_Z, wood, woodOpt); sb.userData.keep = true;
+        var sp = bx(g, .40, .03, .39, cx, 0.495, CHAIR_Z, 0x3d6660, { roughness: .78 }); sp.userData.keep = true;
         self._kitchenChairSeats.push({ x: cx, parts: [{ m: sb, y: 0.451 }, { m: sp, y: 0.495 }] });
-        [[-.18, -.61], [.18, -.61], [-.18, -.23], [.18, -.23]].forEach(function (p) {
-          bx(g, .045, .48, .045, cx + p[0], .24, p[1], 0x4d3629, woodOpt);
+        [[-.18, -.19], [.18, -.19], [-.18, .19], [.18, .19]].forEach(function (p) {
+          bx(g, .045, .48, .045, cx + p[0], .24, CHAIR_Z + p[1], 0x4d3629, woodOpt);
         });
-        bx(g, .045, .52, .05, cx - .19, 0.74, -0.63, 0x4d3629, woodOpt);
-        bx(g, .045, .52, .05, cx + .19, 0.74, -0.63, 0x4d3629, woodOpt);
-        bx(g, .38, .42, .035, cx, 0.76, -0.635, 0x573d2e, woodOpt);
-        bx(g, .32, .30, .018, cx, 0.76, -0.612, 0x3a5f5a, { roughness: .8 });
-        bx(g, .38, .045, .04, cx, .955, -0.63, 0x4f382b, woodOpt);
+        bx(g, .045, .52, .05, cx - .19, 0.74, CHAIR_Z - .21, 0x4d3629, woodOpt);
+        bx(g, .045, .52, .05, cx + .19, 0.74, CHAIR_Z - .21, 0x4d3629, woodOpt);
+        bx(g, .38, .42, .035, cx, 0.76, CHAIR_Z - .215, 0x573d2e, woodOpt);
+        bx(g, .32, .30, .018, cx, 0.76, CHAIR_Z - .192, 0x3a5f5a, { roughness: .8 });
+        bx(g, .38, .045, .04, cx, .955, CHAIR_Z - .21, 0x4f382b, woodOpt);
       });
       // --- breakfast nook: cushions, fruit tray, lamp & plant ---------------
       [[2.76, 0x3d6660], [3.24, 0x8f6e58], [3.70, 0x4f7770]].forEach(function (c) {
@@ -3147,7 +3201,7 @@
       self._kitchenFx = { group: kfx, steam: steam, baseY: TOP + .15, topY: TOP + .62 };
       g.userData.surfaces = {
         island_top: { y: TOP }, sink: { x: -1.85, y: TOP, z: -0.225 },
-        dining_top: { x: 1.85, y: DT, z: 0.18 }, nook: { x: 3.25, y: FY + 0.040, z: -0.52 }
+        dining_top: { x: 2.02, y: DT, z: 0.38 }, nook: { x: 3.25, y: FY + 0.040, z: -0.52 }
       };
       collapseUnitBoxes(g);
       self._kitchen = { geometry: SC, topY: TOP, floorY: FY };
@@ -3434,18 +3488,18 @@
       bx(g, .10, 2.22, .10, -0.115, FY + 1.11, 0.365, wDark);
       bx(g, 2.16, .10, .10, -1.15, FY + 2.17, 0.365, wDark);
       bx(g, 2.16, .075, .105, -1.15, FY + .040, 0.365, wDark);
-      bx(g, .055, 2.02, .06, -2.02, FY + 1.11, 0.375, wTrim);
-      // v71: zur begehbaren Sauna bleibt rechts eine echte Türöffnung (x -0,93..-0,16) frei.
-      bx(g, .055, 2.02, .06, -0.955, FY + 1.11, 0.375, wTrim);
-      bx(g, .98, .045, .06, -1.57, FY + 2.115, 0.375, wTrim);
+      bx(g, .055, 2.02, .06, -1.63, FY + 1.11, 0.375, wTrim);
+      // Breite, barrierefreie Türöffnung (x -1,56..-0,16) links neben dem Ofen;
+      // das schmale Glasfenster bleibt links davon erhalten.
+      bx(g, .52, .045, .06, -1.91, FY + 2.115, 0.375, wTrim);
       var glassMat = new T.MeshPhysicalMaterial({ color: new T.Color(0xd7ecec).convertSRGBToLinear(),
         transparent: true, opacity: .14, roughness: .04, metalness: .0, clearcoat: 1, clearcoatRoughness: .04,
         depthWrite: false, side: T.DoubleSide });
-      var glassPane = new T.Mesh(new T.BoxGeometry(1.22, 2.00, .014), glassMat);
-      glassPane.position.set(-1.59, FY + 1.10, 0.365); g.add(glassPane);
+      var glassPane = new T.Mesh(new T.BoxGeometry(.52, 2.00, .014), glassMat);
+      glassPane.position.set(-1.91, FY + 1.10, 0.365); g.add(glassPane);
       // subtle reflection diagonal strip on the glass (adds depth without extra cost)
-      var sheen = new T.Mesh(new T.PlaneGeometry(.085, 1.72), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .08, depthWrite: false }));
-      sheen.position.set(-1.72, FY + 1.14, 0.374); sheen.rotation.y = -.28; sheen.rotation.z = .22; g.add(sheen);
+      var sheen = new T.Mesh(new T.PlaneGeometry(.075, 1.72), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .08, depthWrite: false }));
+      sheen.position.set(-2.04, FY + 1.14, 0.374); sheen.rotation.y = -.28; sheen.rotation.z = .22; g.add(sheen);
       // Türgriff an der freien Glaskante, Schwelle und dezenter Rahmen.
       cyl(g, .014, .016, .34, -0.205, FY + 1.05, 0.42, brass, metalOpt, 12);
       cyl(g, .022, .026, .035, -0.205, FY + 1.05, 0.405, brass, metalOpt, 12);
@@ -4283,13 +4337,13 @@
     if (phase !== 'idle' || (this.director.action) || this.director.pending) return;
     var byScene = {
       living: ['stand', 'weight_shift', 'relaxed', 'greet', 'breath'],
-      sofa: ['seated', 'arms_behind_head', 'reclined', 'crossleg'],
+      sofa: ['seated', 'arms_behind_head', 'crossleg'],
       bedroom: ['reclined', 'breath', 'relaxed'],
       fitness: ['stretch', 'calisthenics_flow', 'yoga_flow', 'balance_flow', 'stretch_flow'],
       bathroom: ['stand', 'relaxed', 'stretch', 'breath', 'think'],
       kitchen: ['k70_island_stand_02', 'k70_counter_clean_01', 'k70_tea_sip_silent', 'stand', 'relaxed'],
       study: ['k70_laptop_desk', 'k70_pc_help_b', 'stand', 'relaxed'],
-      sauna: ['seated', 'rascgal_sit_04', 'reclined', 'a2lie_bettgefuehl_01', 'stand'],
+      sauna: ['seated', 'rascgal_sit_04', 'a2lie_aufwachen_03', 'a2lie_aufwachen_01', 'a2lie_aufwachen_05'],
       studio: ['stand', 'weight_shift', 'stretch', 'laugh', 'talk', 'breath']
     };
     var list = (byScene[this.sceneName] || byScene.studio).filter(function (id) { return !!self.clipMap[id]; });

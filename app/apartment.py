@@ -140,21 +140,49 @@ def target_local_for(activity_id: str, clip: str, room: str) -> tuple[float, flo
 # ---------------------------------------------------------------------------
 
 def _grid() -> dict:
+    """Navigation mesh shared with the browser client.
+
+    Every walkable point must be inside a room/corridor interior shrunk by the
+    body clearance, or inside a door connector, and must keep the clearance
+    from every obstacle footprint.  The cell occupancy is precomputed once.
+    """
     if _GRID_CACHE:
         return _GRID_CACHE
     lay = layout()
     walk = lay.get("walk") or {}
-    cell = float(walk.get("grid_cell") or 0.15)
-    clearance = float(walk.get("clearance") or 0.14)
-    regions = [r for r in (lay.get("walkable") or []) if not r.get("soft")]
+    cell = float(walk.get("grid_cell") or 0.07)
+    clearance = float(walk.get("clearance") or 0.20)
+    regions = [dict(r) for r in (lay.get("walkable") or [])]
     obstacles = lay.get("obstacles") or []
+    doors = lay.get("doors") or []
     xs0 = min(r["x0"] for r in regions); xs1 = max(r["x1"] for r in regions)
     zs0 = min(r["z0"] for r in regions); zs1 = max(r["z1"] for r in regions)
-    nx = int(math.ceil((xs1 - xs0) / cell))
-    nz = int(math.ceil((zs1 - zs0) / cell))
+    nx = int(math.ceil((xs1 - xs0) / cell)) + 1
+    nz = int(math.ceil((zs1 - zs0) / cell)) + 1
+
+    def center(ix, iz):
+        return xs0 + (ix + 0.5) * cell, zs0 + (iz + 0.5) * cell
 
     def in_rect(x, z, r, margin=0.0):
         return (r["x0"] - margin) <= x <= (r["x1"] + margin) and (r["z0"] - margin) <= z <= (r["z1"] + margin)
+
+    connectors = []
+    by_label = {r.get("label"): r for r in regions}
+    for d in doors:
+        rr = by_label.get(d.get("room"))
+        op = d.get("opening") or []
+        if not rr or len(op) < 2:
+            continue
+        # Keep an extra margin to the expanded wall segments on both sides:
+        # wall footprints are expanded by the same clearance, so exact connector
+        # edges would be rejected by the inclusive obstacle test after rounding.
+        o0, o1 = min(op) + clearance + 0.02, max(op) - clearance - 0.02
+        if o1 <= o0:
+            continue
+        north = d.get("side") != "south"
+        bz = rr["z1"] if north else rr["z0"]
+        connectors.append({"x0": o0, "x1": o1, "z0": bz - clearance - 0.03,
+                           "z1": bz + clearance + 0.03, "room": d.get("room"), "north": north})
 
     def blocked(x, z):
         for ob in obstacles:
@@ -162,18 +190,48 @@ def _grid() -> dict:
                 return True
         return False
 
-    def walkable(x, z):
-        if blocked(x, z):
-            return False
+    def in_interior(x, z):
         for rg in regions:
-            if in_rect(x, z, rg, 0.0):
+            if rg["x0"] + clearance <= x <= rg["x1"] - clearance and rg["z0"] + clearance <= z <= rg["z1"] - clearance:
                 return True
         return False
 
+    def in_connector(x, z):
+        for c in connectors:
+            if c["x0"] <= x <= c["x1"] and c["z0"] <= z <= c["z1"]:
+                return True
+        return False
+
+    def walkable(x, z):
+        if not (math.isfinite(x) and math.isfinite(z)):
+            return False
+        if blocked(x, z):
+            return False
+        return in_interior(x, z) or in_connector(x, z)
+
+    cell_walk = bytearray(nx * nz)
+    cell_room = [""] * (nx * nz)
+    walk_cells = []
+    for iz in range(nz):
+        for ix in range(nx):
+            px, pz = center(ix, iz)
+            if not walkable(px, pz):
+                continue
+            cell_walk[iz * nx + ix] = 1
+            rid = ""
+            for rg in regions:
+                if rg["x0"] <= px <= rg["x1"] and rg["z0"] <= pz <= rg["z1"]:
+                    rid = rg.get("label") or ""
+                    if rid != "hallway":
+                        break
+            cell_room[iz * nx + ix] = rid
+            walk_cells.append((ix, iz, px, pz, rid))
+
     grid = {
         "cell": cell, "clearance": clearance, "x0": xs0, "z0": zs0, "xs1": xs1, "zs1": zs1,
-        "nx": nx, "nz": nz, "regions": regions, "obstacles": obstacles,
-        "in_rect": in_rect, "walkable": walkable, "blocked": blocked, "cache": {},
+        "nx": nx, "nz": nz, "regions": regions, "obstacles": obstacles, "connectors": connectors,
+        "cell_walk": cell_walk, "cell_room": cell_room, "walk_cells": walk_cells, "cache": {},
+        "blocked": blocked, "walkable": walkable,
     }
     _GRID_CACHE.update(grid)
     return _GRID_CACHE
@@ -189,26 +247,35 @@ def cell_of(x: float, z: float) -> tuple[int, int]:
     return int(math.floor((x - g["x0"]) / g["cell"])), int(math.floor((z - g["z0"]) / g["cell"]))
 
 
-def _nearest_walkable(x: float, z: float) -> tuple[int, int]:
+def _is_walk_cell(ix: int, iz: int) -> bool:
+    g = _grid()
+    return 0 <= ix < g["nx"] and 0 <= iz < g["nz"] and g["cell_walk"][iz * g["nx"] + ix] == 1
+
+
+def _cell_at(x: float, z: float):
     g = _grid()
     cx, cz = cell_of(x, z)
-    if 0 <= cx < g["nx"] and 0 <= cz < g["nz"] and g["walkable"](*cell_center(cx, cz)):
+    if not _is_walk_cell(cx, cz):
+        return None
+    px, pz = cell_center(cx, cz)
+    if math.hypot(px - x, pz - z) <= g["cell"] * 0.75:
         return cx, cz
-    best = None; bestd = 1e9
-    for iz in range(g["nz"]):
-        for ix in range(g["nx"]):
-            px, pz = cell_center(ix, iz)
-            if not g["walkable"](px, pz):
-                continue
-            d = (px - x) ** 2 + (pz - z) ** 2
-            if d < bestd:
-                bestd = d; best = (ix, iz)
+    return None
+
+
+def _nearest_walkable(x: float, z: float, prefer_room: str = "") -> tuple[int, int]:
+    g = _grid()
+    best = None; best_score = 1e18
+    for ix, iz, px, pz, rid in g["walk_cells"]:
+        score = (px - x) ** 2 + (pz - z) ** 2 + (2.25 if prefer_room and rid != prefer_room else 0.0)
+        if score < best_score:
+            best_score = score; best = (ix, iz)
     if best is None:
         raise RuntimeError("Keine begehbare Zelle im Wohnungsraster")
     return best
 
 
-def _line_clear(x0, z0, x1, z1, step=0.05) -> bool:
+def _line_clear(x0, z0, x1, z1, step=0.035) -> bool:
     g = _grid(); w = g["walkable"]
     dx, dz = x1 - x0, z1 - z0
     n = max(1, int(math.ceil(math.hypot(dx, dz) / step)))
@@ -219,7 +286,7 @@ def _line_clear(x0, z0, x1, z1, step=0.05) -> bool:
     return True
 
 
-def _simplify(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
+def _simplify(points):
     if len(points) <= 2:
         return points
     out = [points[0]]
@@ -233,82 +300,135 @@ def _simplify(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
     return out
 
 
-def _astar(start: tuple[int, int], goal: tuple[int, int]) -> list[tuple[int, int]]:
-    g = _grid(); cell = g["cell"]
-    # Cache per pair; route requests are cheap and layout static.
+def _astar(start, goal):
+    g = _grid()
     key = (start, goal)
     if key in g["cache"]:
         return g["cache"][key]
     nx, nz = g["nx"], g["nz"]
-    walkable = g["walkable"]
     openq = [(0.0, start)]
     gscore = {start: 0.0}
     came = {}
-    def h(n):
-        return math.hypot(n[0] - goal[0], n[1] - goal[1])
+    dirs = ((1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
+            (1, 1, 1.41421356), (1, -1, 1.41421356), (-1, 1, 1.41421356), (-1, -1, 1.41421356))
     found = False
     while openq:
         _, cur = heapq.heappop(openq)
         if cur == goal:
             found = True; break
         cx, cz = cur; base = gscore[cur]
-        for dx, dz, cost in ((1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1),
-                             (1, 1, 1.41421356), (1, -1, 1.41421356), (-1, 1, 1.41421356), (-1, -1, 1.41421356)):
+        for dx, dz, cost in dirs:
             nx2, nz2 = cx + dx, cz + dz
-            if not (0 <= nx2 < nx and 0 <= nz2 < nz):
+            if not _is_walk_cell(nx2, nz2):
                 continue
-            if not walkable(*cell_center(nx2, nz2)):
+            if dx and dz and (not _is_walk_cell(cx + dx, cz) or not _is_walk_cell(cx, cz + dz)):
                 continue
-            if dx and dz:
-                if not walkable(*cell_center(cx + dx, cz)) or not walkable(*cell_center(cx, cz + dz)):
-                    continue
             ng = base + cost
             nxt = (nx2, nz2)
             if ng < gscore.get(nxt, 1e18):
                 gscore[nxt] = ng
                 came[nxt] = cur
-                heapq.heappush(openq, (ng + h(nxt), nxt))
+                heapq.heappush(openq, (ng + math.hypot(nx2 - goal[0], nz2 - goal[1]), nxt))
     if not found:
         return []
     path = [goal]
     while path[-1] != start:
-        path.append(came[path[-1]])
+        prev = came.get(path[-1])
+        if prev is None:
+            return []
+        path.append(prev)
     path.reverse()
-    if len(g["cache"]) > 1200:
+    if len(g["cache"]) > 2500:
         g["cache"].clear()
     g["cache"][key] = path
     return path
 
 
-def plan_route(start_x: float, start_z: float, target_x: float, target_z: float) -> dict:
-    """Plan a collision-free route from a world start to a world target.
+def _bfs_nearest_reachable(start, tx, tz, prefer_room=""):
+    g = _grid()
+    seen = {start}
+    queue = [start]
+    head = 0
+    best = None; bd = 1e18
+    while head < len(queue):
+        cur = queue[head]; head += 1
+        px, pz = cell_center(*cur)
+        rid = g["cell_room"][cur[1] * g["nx"] + cur[0]]
+        score = (px - tx) ** 2 + (pz - tz) ** 2 + (2.25 if prefer_room and rid != prefer_room else 0.0)
+        if score < bd:
+            bd = score; best = cur
+        cx, cz = cur
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            nx2, nz2 = cx + dx, cz + dz
+            if (nx2, nz2) in seen or not _is_walk_cell(nx2, nz2):
+                continue
+            seen.add((nx2, nz2)); queue.append((nx2, nz2))
+    return best
 
-    Returns route points (start .. walkable approach), exact target, path length
-    and travel time using the matched walking clip speed.  If the exact target
-    lies inside furniture (e.g. a seat/lounger/tub) the route ends at the nearest
-    walkable approach and the client blends the final short pose transition.
+
+def approach_local_for(activity_id: str, clip: str, room: str) -> tuple[float, float] | None:
+    """Safe standing approach point in front of furniture-bound activity anchors."""
+    man = manifest()
+    if room == "bathroom":
+        anchors = man.get("bath_anchors") or {}
+        a = anchors.get(activity_id) or anchors.get(clip)
+    else:
+        anchors = (man.get("scene_anchors") or {}).get(room) or {}
+        a = anchors.get(clip) or anchors.get(activity_id)
+    if isinstance(a, dict):
+        ap = a.get("approach")
+        if isinstance(ap, dict) and "x" in ap and "z" in ap:
+            return float(ap["x"]), float(ap["z"])
+    return None
+
+
+def plan_route(start_x: float, start_z: float, target_x: float, target_z: float,
+               approach: tuple[float, float] | None = None, room: str = "") -> dict:
+    """Plan a collision-free continuous route from world start to world approach/target.
+
+    When an explicit safe approach point is supplied the route ends there and
+    the final pose transition (sit / lie / bathe) is blended by the client.
+    Routes are checked at 3.5 cm intervals so interpolated segments between
+    waypoints stay on walkable floor as well.  No direct wall-crossing fallback
+    is returned; if the exact target is unreachable the nearest reachable cell
+    in the same room is used instead.
     """
     g = _grid()
-    start_cell = _nearest_walkable(start_x, start_z)
-    target_cell = _nearest_walkable(target_x, target_z)
-    cells = _astar(start_cell, target_cell)
+    sc = _cell_at(start_x, start_z) or _nearest_walkable(start_x, start_z, room)
+    route_tx, route_tz, used_approach = target_x, target_z, False
+    if approach is not None and g["walkable"](*approach):
+        route_tx, route_tz, used_approach = float(approach[0]), float(approach[1]), True
+    tc = _cell_at(route_tx, route_tz)
+    if tc is None:
+        tc = _nearest_walkable(route_tx, route_tz, room)
+    cells = _astar(sc, tc)
     if not cells:
-        # Fallback direct room door connection; should not happen on valid layout.
-        pts = [(start_x, start_z), (target_x, target_z)]
-    else:
-        pts = [cell_center(ix, iz) for ix, iz in cells]
-        # Use exact start if it is walkable and visible to the first way segment.
-        if g["walkable"](start_x, start_z):
-            pts.insert(0, (start_x, start_z))
-        # Use exact approach if target itself is walkable; else keep nearest cell.
-        if g["walkable"](target_x, target_z):
-            pts.append((target_x, target_z))
-        pts = _simplify(pts)
-    # Remove duplicate consecutive points.
+        tc = _bfs_nearest_reachable(sc, route_tx, route_tz, room)
+        cells = _astar(sc, tc) if tc is not None else []
+        if not cells:
+            return {"route": [], "target": [round(route_tx, 3), round(route_tz, 3)],
+                    "activity_target": [round(target_x, 3), round(target_z, 3)],
+                    "walked_to": [round(route_tx, 3), round(route_tz, 3)], "used_approach": used_approach,
+                    "length_m": 0.0, "speed_mps": 0.0, "rate": 1.0, "travel_s": 0.0}
+    pts = [cell_center(ix, iz) for ix, iz in cells]
+    if g["walkable"](start_x, start_z) and _line_clear(start_x, start_z, pts[0][0], pts[0][1]):
+        pts.insert(0, (start_x, start_z))
+    if g["walkable"](route_tx, route_tz) and _line_clear(pts[-1][0], pts[-1][1], route_tx, route_tz):
+        pts.append((route_tx, route_tz))
+    # Quantize before simplification/validation so the returned (rounded)
+    # coordinates are exactly the ones checked against walkability below.
+    pts = [(round(p[0], 3), round(p[1], 3)) for p in pts]
+    pts = _simplify(pts)
     clean = []
     for p in pts:
         if not clean or math.hypot(p[0] - clean[-1][0], p[1] - clean[-1][1]) > 1e-4:
             clean.append(p)
+    for i in range(len(clean) - 1):
+        if not _line_clear(clean[i][0], clean[i][1], clean[i + 1][0], clean[i + 1][1]):
+            return {"route": [], "target": [round(route_tx, 3), round(route_tz, 3)],
+                    "activity_target": [round(target_x, 3), round(target_z, 3)],
+                    "walked_to": [round(route_tx, 3), round(route_tz, 3)], "used_approach": used_approach,
+                    "length_m": 0.0, "speed_mps": 0.0, "rate": 1.0, "travel_s": 0.0}
     length = sum(math.hypot(clean[i + 1][0] - clean[i][0], clean[i + 1][1] - clean[i][1])
                  for i in range(len(clean) - 1))
     wc = layout().get("walk") or {}
@@ -316,10 +436,13 @@ def plan_route(start_x: float, start_z: float, target_x: float, target_z: float)
     base_speed = float(wc.get("speed") or norm.get("speed") or 0.811)
     rate = float(wc.get("rate") or norm.get("rate") or 1.0)
     speed = base_speed * rate
-    travel = length / speed
+    travel = length / speed if speed > 0 else 0.0
     return {
-        "route": [[round(x, 3), round(z, 3)] for x, z in clean],
-        "target": [round(target_x, 3), round(target_z, 3)],
+        "route": [[x, z] for x, z in clean],
+        "target": [clean[-1][0], clean[-1][1]],
+        "activity_target": [round(target_x, 3), round(target_z, 3)],
+        "walked_to": [round(route_tx, 3), round(route_tz, 3)],
+        "used_approach": used_approach,
         "length_m": round(length, 3),
         "speed_mps": round(speed, 3),
         "rate": rate,
@@ -465,9 +588,11 @@ def _plan_actor(actor: dict, avatar: str, action_id: str, clip: str, name: str, 
     room = room_for_scene(scene)
     local_x, local_z = target_local_for(action_id, clip, room)
     tx, tz, _ = local_to_world(room, local_x, local_z)
+    ap_local = approach_local_for(action_id, clip, room)
+    ap_world = local_to_world(room, ap_local[0], ap_local[1])[:2] if ap_local else None
     sx, sz = float(actor.get("x") or 0.0), float(actor.get("z") or 0.0)
     from_room = actor.get("room") or room
-    route = plan_route(sx, sz, tx, tz)
+    route = plan_route(sx, sz, tx, tz, approach=ap_world, room=room)
     stand = float((layout().get("walk") or {}).get("stand_up_s") or 0.55)
     was_active = bool(actor.get("activity"))
     travel_s = float(route["travel_s"]) + (stand if was_active else 0.0)

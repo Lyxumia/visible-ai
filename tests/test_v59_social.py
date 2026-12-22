@@ -429,13 +429,13 @@ class SocialIntegrationContractTests(unittest.TestCase):
                     "social_state = social.public_state", "await sess.send_social_state()"):
             self.assertIn(tok, main)
         from app import config as app_config
-        self.assertEqual(app_config.WEB_BUILD, "mateo-v72")
-        self.assertIn("var CLIENT_BUILD = 'mateo-v72';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v72"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(app_config.WEB_BUILD, "mateo-v73")
+        self.assertIn("var CLIENT_BUILD = 'mateo-v73';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
+        self.assertIn('content="mateo-v73"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v72';", sw)
-        for tok in ("/static/app.js?v=74", "/static/avatar3d.js?v=40", "/static/avatar3d_companion.js?v=17",
-                    "/static/styles.css?v=51"):
+        self.assertIn("var VERSION = 'mateo-v73';", sw)
+        for tok in ("/static/app.js?v=75", "/static/avatar3d.js?v=41", "/static/avatar3d_companion.js?v=17",
+                    "/static/styles.css?v=52"):
             self.assertIn(tok, (ROOT / "web/index.html").read_text(encoding="utf-8"))
             self.assertIn(tok, sw)
 

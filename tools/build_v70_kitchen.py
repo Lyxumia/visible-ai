@@ -48,10 +48,10 @@ KITCHEN_GEOMETRY = {
     "prep": {"x": -0.56, "z": -0.20, "topY": 0.995},
     "mixStation": {"x": 0.36, "z": -0.18, "topY": 0.995},
     "wipeStation": {"x": -1.05, "z": -0.20, "topY": 0.995},
-    "islandStool": {"x": 1.03, "z": 0.58, "seatY": 0.528},
+    "islandStool": {"x": 0.35, "z": 0.80, "seatY": 0.528},
     "dining": {"x": 2.02, "z": 0.38, "w": 1.04, "d": 0.80, "topY": 0.775, "thick": 0.034},
-    "chairs": [{"x": 1.72, "z": -0.42, "seatY": 0.48, "yaw": 0.0},
-               {"x": 2.32, "z": -0.42, "seatY": 0.48, "yaw": 0.0}],
+    "chairs": [{"x": 1.72, "z": -0.24, "seatY": 0.48, "yaw": 0.0},
+               {"x": 2.32, "z": -0.24, "seatY": 0.48, "yaw": 0.0}],
     "nook": {"x": 3.24, "z": -0.52, "cushionTop": 0.040},
     "nookSeats": [{"x": 2.76, "z": -0.52}, {"x": 3.70, "z": -0.52}, {"x": 3.24, "z": -0.52}],
 }
@@ -67,7 +67,7 @@ STUDY_GEOMETRY = {
 SAUNA_GEOMETRY = {
     "floorY": 0.0155,
     "room": {"x0": -2.35, "x1": 2.38, "z0": -1.72, "z1": 1.32},
-    "cabin": {"x0": -2.22, "x1": -0.08, "z0": -1.66, "z1": 0.38, "h": 2.22, "glassZ": 0.39},
+    "cabin": {"x0": -2.22, "x1": -0.08, "z0": -1.66, "z1": 0.38, "h": 2.22, "glassZ": 0.39, "glassX0": -2.22, "glassX1": -1.60, "doorX0": -1.56, "doorX1": -0.16},
     "lowerBench": {"x": -1.16, "z": -0.79, "w": 1.78, "d": 0.78, "topY": 0.38},
     "upperBench": {"x": -1.16, "z": -1.27, "w": 1.78, "d": 0.48, "topY": 0.745},
     "seats": {
@@ -85,16 +85,16 @@ SAUNA_GEOMETRY = {
     "sideTable": {"x": 2.24, "z": -0.62, "y": 0.54, "r": 0.14},
 }
 KITCHEN_DEFAULTS = {
-    "primary": {"x": 1.95, "z": 0.82, "yaw": 0.0, "focusX": 1.85, "focusZ": 0.32},
-    "companion": {"x": 1.05, "z": 0.62, "yaw": 0.0, "focusX": 1.45, "focusZ": 0.22},
+    "primary": {"x": -0.90, "z": 0.95, "yaw": 0.0, "focusX": -0.90, "focusZ": 0.55},
+    "companion": {"x": -1.50, "z": 0.95, "yaw": 0.0, "focusX": -1.50, "focusZ": 0.55},
 }
 STUDY_DEFAULTS = {
-    "primary": {"x": 0.28, "z": 0.86, "yaw": 0.0, "focusX": 0.05, "focusZ": -0.25, "camYaw": 0.42},
-    "companion": {"x": -0.68, "z": 0.62, "yaw": 0.0, "focusX": 0.05, "focusZ": -0.20, "camYaw": 0.42},
+    "primary": {"x": 0.85, "z": 0.95, "yaw": 0.0, "focusX": 0.50, "focusZ": 0.20, "camYaw": 0.0},
+    "companion": {"x": -0.75, "z": 0.85, "yaw": 0.0, "focusX": 0.05, "focusZ": 0.20, "camYaw": 0.0},
 }
 SAUNA_DEFAULTS = {
-    "primary": {"x": -0.16, "z": 0.78, "yaw": 0.0, "focusX": -0.30, "focusZ": 0.02, "camYaw": 0.10, "camLift": 0.05},
-    "companion": {"x": 0.36, "z": 0.74, "yaw": 0.0, "focusX": -0.10, "focusZ": -0.05, "camYaw": 0.10, "camLift": 0.05},
+    "primary": {"x": -1.05, "z": -0.05, "yaw": 0.0, "focusX": -1.05, "focusZ": 0.10, "camYaw": 0.0, "camLift": 0.0},
+    "companion": {"x": -1.55, "z": -0.05, "yaw": 0.0, "focusX": -1.55, "focusZ": 0.10, "camYaw": 0.0, "camLift": 0.0},
 }
 
 
@@ -126,7 +126,7 @@ def _kitchen_anchors(fy: dict[str, float]) -> dict[str, dict]:
     for cid in ("k70_dishes_01", "k70_dishes_02"):
         a[cid] = _anchor(fy[cid], K["sink"]["x"], -0.66, -1.80, -0.18)
     a["k70_wash_talk_girl"] = _anchor(fy["k70_wash_talk_girl"], K["sink"]["x"], -0.62, -1.80, -0.18)
-    a["k70_wash_talk_guy"] = _anchor(fy["k70_wash_talk_guy"], -2.55, -0.60, -2.05, -0.18)
+    a["k70_wash_talk_guy"] = _anchor(fy["k70_wash_talk_guy"], -1.15, -0.62, -1.50, -0.18)
     # Wiping countertop / island talk
     a["k70_counter_clean_01"] = _anchor(fy["k70_counter_clean_01"], -1.05, -0.62, -1.02, -0.18)
     a["k70_counter_clean_02"] = _anchor(fy["k70_counter_clean_02"], -1.05, -0.62, -1.02, -0.18)
@@ -142,28 +142,32 @@ def _kitchen_anchors(fy: dict[str, float]) -> dict[str, dict]:
     for cid in ("k70_mix_idle", "k70_mix_talk"):
         a[cid] = _anchor(fy[cid], 0.36, -0.62, 0.32, -0.16)
     a["k70_island_sit"] = _anchor(fy["k70_island_sit"], K["islandStool"]["x"], K["islandStool"]["z"],
-                                  1.12, -0.08)
+                                  1.12, -0.08, extra={"approach": {"x": K["islandStool"]["x"], "z": 1.22}})
     # Dining table
     a["k70_tea_sip_talk"] = _anchor(fy["k70_tea_sip_talk"], K["chairs"][0]["x"], K["chairs"][0]["z"],
-                                    2.02, 0.24, extra={"seatTop": 0.500})
+                                    2.02, 0.24, extra={"seatTop": 0.500,
+                                    "approach": {"x": K["chairs"][0]["x"], "z": -0.80}})
     a["k70_tea_sip_silent"] = _anchor(fy["k70_tea_sip_silent"], K["chairs"][1]["x"], K["chairs"][1]["z"],
-                                      2.02, 0.24, extra={"seatTop": 0.500})
+                                      2.02, 0.24, extra={"seatTop": 0.500,
+                                      "approach": {"x": K["chairs"][1]["x"], "z": -0.80}})
     a["k70_cereal_choke"] = _anchor(fy["k70_cereal_choke"], K["chairs"][0]["x"], K["chairs"][0]["z"],
-                                    2.02, 0.24, extra={"seatTop": 0.467})
+                                    2.02, 0.24, extra={"seatTop": 0.467,
+                                    "approach": {"x": K["chairs"][0]["x"], "z": -0.80}})
     for cid in ("k70_tea_pour_talk", "k70_tea_pour_silent"):
-        a[cid] = _anchor(fy[cid], 2.74, 0.22, 2.15, 0.30, target_f=math.pi - 0.55)
+        a[cid] = _anchor(fy[cid], 1.12, 0.35, 2.02, 0.38, target_f=-math.pi / 2)
     # Breakfast nook on low cushions (right side)
     a["k70_apple_01"] = _anchor(fy["k70_apple_01"], 2.76, -0.52, 3.24, -0.30, target_f=-math.pi / 2,
-                                floor_y=nook_floor)
+                                floor_y=nook_floor, extra={"approach": {"x": 3.24, "z": 0.42}})
     a["k70_apple_03"] = _anchor(fy["k70_apple_03"], 2.76, -0.52, 3.24, -0.30, target_f=-math.pi / 2,
-                                floor_y=nook_floor)
+                                floor_y=nook_floor, extra={"approach": {"x": 3.24, "z": 0.42}})
     a["k70_apple_02"] = _anchor(fy["k70_apple_02"], 3.72, -0.52, 3.24, -0.30, target_f=math.pi / 2,
-                                floor_y=nook_floor)
+                                floor_y=nook_floor, extra={"approach": {"x": 3.24, "z": 0.42}})
     a["k70_apple_04"] = _anchor(fy["k70_apple_04"], 3.72, -0.52, 3.24, -0.30, target_f=math.pi / 2,
-                                floor_y=nook_floor)
+                                floor_y=nook_floor, extra={"approach": {"x": 3.24, "z": 0.42}})
     for cid in ("k70_bowl_drink", "k70_bowl_eat_01", "k70_bowl_eat_02",
                 "k70_bowl_give_01", "k70_bowl_give_02", "k70_bowl_drink_child"):
-        a[cid] = _anchor(fy[cid], 3.24, -0.52, 3.24, -0.28, floor_y=nook_floor)
+        a[cid] = _anchor(fy[cid], 3.24, -0.52, 3.24, -0.28, floor_y=nook_floor,
+                         extra={"approach": {"x": 3.24, "z": 0.42}})
     # Unassigned but still selectable kitchen clips
     a["k70_sweep_plate"] = _anchor(fy["k70_sweep_plate"], 1.02, 0.80, 1.02, 0.62)
     a["k70_tray_walk_collapse"] = _anchor(fy["k70_tray_walk_collapse"], 1.02, 0.82, 1.02, 0.60)
@@ -175,10 +179,10 @@ def _study_anchors(fy: dict[str, float]) -> dict[str, dict]:
     cam = 0.95
     return {
         "k70_laptop_desk": _anchor(fy["k70_laptop_desk"], 0.0, 0.02, 0.05, -0.30, target_f=0.0, cam_yaw=cam,
-                                   extra={"seatTop": 0.453}),
+                                   extra={"seatTop": 0.453, "approach": {"x": 0.0, "z": 0.95}}),
         "k70_pc_help_b": _anchor(fy["k70_pc_help_b"], 0.0, 0.02, 0.05, -0.32, target_f=0.0, cam_yaw=cam,
-                                 extra={"seatTop": 0.496}),
-        "k70_pc_help_a": _anchor(fy["k70_pc_help_a"], 0.64, 0.08, 0.05, -0.32, target_f=fy["k70_pc_help_a"], cam_yaw=cam),
+                                 extra={"seatTop": 0.496, "approach": {"x": 0.0, "z": 0.95}}),
+        "k70_pc_help_a": _anchor(fy["k70_pc_help_a"], 0.66, 0.16, 0.05, -0.32, target_f=fy["k70_pc_help_a"], cam_yaw=cam),
     }
 
 
@@ -215,12 +219,16 @@ def _sauna_anchors(fy: dict[str, float]) -> dict[str, dict]:
         az, acz = _seat_anchor_z(s), _seat_anchor_z(cs)
         own_yaw = yaw if yaw is not None else _yaw_face(fyv if fyv is not None else 0.0, math.pi)
         comp_yaw = yaw if yaw is not None else _yaw_face(fyv if fyv is not None else 0.0, math.pi)
+        apx = s["x"] if s["x"] <= -1.0 else -1.05
+        capx = cs["x"] if cs["x"] <= -1.0 else -1.05
         a = {"x": s["x"], "z": az, "yaw": own_yaw,
              "focusX": s["x"], "focusZ": round(az + 0.38, 3),
              "camYaw": cam, "floorY": s["floorY"], "seatSlot": slot,
-             "seatTop": round(s["topY"] + 0.03, 3)}
+             "seatTop": round(s["topY"] + 0.03, 3),
+             "approach": {"x": apx, "z": -0.08}}
         a["companion"] = _comp_for_seat(comp_slot, yaw=comp_yaw, focus_x=cs["x"],
                                          focus_z=round(acz + 0.38, 3))
+        a["companion"]["approach"] = {"x": capx, "z": -0.08}
         return a
 
     def lie_anchor(clip: str, lounger_id: str, comp_id: str, z_off: float = -0.16) -> dict:
@@ -228,14 +236,15 @@ def _sauna_anchors(fy: dict[str, float]) -> dict[str, dict]:
         # Elevated camera (~41 deg) keeps lying bodies readable on both loungers.
         # z_off centres each clip's body length (head..feet) on the 2.12 m cushion.
         a = {"x": lg["x"], "z": round(lg["z"] + z_off, 3), "yaw": 0.0,
-             "focusX": lg["x"], "focusZ": round(lg["z"], 3), "camYaw": 0.16, "camElev": 0.72,
-             "focusY": 0.64, "floorY": round(lg["topY"] + 0.002, 4), "seatSlot": lounger_id,
-             "seatTop": lg["topY"]}
+             "focusX": lg["x"], "focusZ": round(lg["z"], 3), "camYaw": 0.0, "camElev": 0.24,
+             "focusY": 0.72, "floorY": round(lg["topY"] + 0.002, 4), "seatSlot": lounger_id,
+             "seatTop": lg["topY"], "approach": {"x": lg["x"], "z": 1.47}}
         a["companion"] = {"x": lg2["x"], "z": round(lg2["z"] + z_off, 3), "yaw": 0.0,
-                          "focusX": lg2["x"], "focusZ": round(lg2["z"], 3), "camYaw": 0.16,
-                          "camElev": 0.72, "focusY": 0.64,
+                          "focusX": lg2["x"], "focusZ": round(lg2["z"], 3), "camYaw": 0.0,
+                          "camElev": 0.24, "focusY": 0.72,
                           "floorY": round(lg2["topY"] + 0.002, 4),
-                          "seatSlot": comp_id, "seatTop": lg2["topY"]}
+                          "seatSlot": comp_id, "seatTop": lg2["topY"],
+                          "approach": {"x": lg2["x"], "z": 1.47}}
         return a
 
     out: dict[str, dict] = {}
@@ -250,18 +259,18 @@ def _sauna_anchors(fy: dict[str, float]) -> dict[str, dict]:
     # Aufguss / pouring at the sauna stove (standing inside the cabin).
     sx, sz = geo["stove"]["x"], geo["stove"]["z"]
     for cid in ("k70_tea_pour_silent", "k70_tea_pour_talk"):
-        a = _anchor(fy.get(cid, 0.0), -0.98, -0.10, -0.62, -0.16, target_f=-math.pi / 2, cam_yaw=cam,
+        a = _anchor(fy.get(cid, 0.0), -1.05, -0.08, -0.62, -0.16, target_f=-math.pi / 2, cam_yaw=cam,
                     extra={"floorY": SAUNA_GEOMETRY["floorY"]})
-        a["companion"] = {"x": -1.42, "z": -0.02, "yaw": a["yaw"],
+        a["companion"] = {"x": -1.48, "z": -0.02, "yaw": a["yaw"],
                           "focusX": -0.66, "focusZ": -0.14, "camYaw": cam, "camLift": 0.0,
                           "floorY": SAUNA_GEOMETRY["floorY"], "seatSlot": None,
                           "seatTop": None}
         out[cid] = a
     # Standing stretch in the rest area.
-    out["stretch"] = {"x": 0.00, "z": 0.90, "yaw": 0.0, "focusX": 0.12, "focusZ": 0.45,
+    out["stretch"] = {"x": -0.35, "z": 0.55, "yaw": 0.0, "focusX": -0.35, "focusZ": 0.35,
                       "camYaw": cam, "floorY": SAUNA_GEOMETRY["floorY"],
-                      "companion": {"x": 2.28, "z": 0.90, "yaw": 0.0, "focusX": 1.95,
-                                    "focusZ": 0.45, "camYaw": cam, "floorY": SAUNA_GEOMETRY["floorY"]}}
+                      "companion": {"x": -0.78, "z": 0.48, "yaw": 0.0, "focusX": -0.78,
+                                    "focusZ": 0.30, "camYaw": cam, "floorY": SAUNA_GEOMETRY["floorY"]}}
     # Wellness loungers: truly lying flat clips (bed_flat in the bedroom) use
     # lounger A as primary and lounger B as companion spot; no simulated pair.
     for cid, z_off in (("a2lie_aufwachen_03", -0.228), ("a2lie_aufwachen_01", -0.140),
@@ -835,15 +844,36 @@ def build() -> dict:
     # bath anchors: preserve v69 + new mapped bathtub cleaning clip
     bath_anchors = dict(prop_doc.get("bath_anchors") or {})
     bath_anchors["k70_clean_bathtub"] = {
-        "slot": "tub_clean", "x": 0.62, "z": 0.58, "yaw": _yaw_face(fy["k70_clean_bathtub"], 0.9),
-        "focusX": 0.50, "focusZ": 0.18, "floorY": 0.0155,
+        "slot": "tub_clean", "x": 0.62, "z": 0.75, "yaw": _yaw_face(fy["k70_clean_bathtub"], 0.9),
+        "focusX": 0.50, "focusZ": 0.20, "floorY": 0.0155,
     }
     if "w70_cool_down" not in bath_anchors and "bad_shower" in bath_anchors:
         bath_anchors["w70_cool_down"] = dict(bath_anchors["bad_shower"])
     bath_anchors["k70_clean_toilet"] = {
-        "slot": "bathroom_front", "x": -0.18, "z": 0.58, "yaw": 0.04,
-        "focusX": -0.18, "focusZ": 0.24, "floorY": 0.0155,
+        "slot": "bathroom_front", "x": 0.72, "z": 0.86, "yaw": 0.04,
+        "focusX": 0.72, "focusZ": 0.52, "floorY": 0.0155,
     }
+    # v73: safe approaches for bathtub/stool, walkable shower and sink spots,
+    # and collision-free coordinates inside the compact bathroom.
+    for aid in ("bad_bath", "bad_bathtub_relax", "bad_bathtub_phone"):
+        if aid in bath_anchors:
+            bath_anchors[aid]["approach"] = {"x": 0.43, "z": 0.78}
+    for aid in ("bad_shower", "w70_cool_down"):
+        bath_anchors[aid] = {"slot": "shower", "x": -0.92, "z": 0.62, "yaw": math.pi + 0.08,
+                             "focusX": -0.86, "focusZ": 0.36, "approach": {"x": -0.92, "z": 0.62}}
+    for aid in ("bad_hair", "bad_care", "bad_shave", "bad_shave_talk",
+                "bad_stubble_check_01", "bad_stubble_check_02", "bad_shaving", "ls_date_mirror"):
+        if aid in bath_anchors:
+            bath_anchors[aid] = {"slot": "sink", "x": -1.00, "z": 0.44, "yaw": math.pi - 0.12,
+                                 "focusX": -1.00, "focusZ": 0.10}
+    if "bad_leg_waxing" in bath_anchors:
+        bath_anchors["bad_leg_waxing"]["approach"] = {"x": -0.22, "z": 1.04}
+    if "bad_choosing_clothes" in bath_anchors:
+        bath_anchors["bad_choosing_clothes"]["x"] = 0.35
+        bath_anchors["bad_choosing_clothes"]["z"] = 0.75
+    if "k70_clean_bathtub" in bath_anchors:
+        bath_anchors["k70_clean_bathtub"]["approach"] = None
+        bath_anchors["k70_clean_bathtub"].pop("approach", None)
     prop_doc["bath_anchors"] = bath_anchors
     prop_doc["bath_clip_index"] = {**(prop_doc.get("bath_clip_index") or {}),
                                    "k70_clean_bathtub": "k70_clean_bathtub",

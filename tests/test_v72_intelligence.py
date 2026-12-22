@@ -339,7 +339,7 @@ class PresentationAndVoiceContractsTests(unittest.TestCase):
         for tok in ("presentationMode", "applyPresentationMode", "setPresentationMode", "mateoView",
                     "presentationSwitch", "presentationBackground", "mateoViewExit"):
             self.assertIn(tok, app, tok)
-        for tok in ("setPresentationMode", "presentationMode", "mode: 'presentation'", "fitRoomView(primRoom, pb"):
+        for tok in ("setPresentationMode", "presentationMode", "mode: 'presentation'", "presentationDesired(this, pb0"):
             self.assertIn(tok, apt, tok)
         self.assertIn('id="presentationSwitch"', html)
         self.assertIn('id="mateoViewExit"', html)
@@ -359,12 +359,12 @@ class PresentationAndVoiceContractsTests(unittest.TestCase):
         self.assertIn("setApartmentMode", app)
         self.assertIn("presentationMode: !!settings.presentationMode", app)
         # v72 build / cache tokens
-        self.assertIn('content="mateo-v72"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
+        self.assertIn('content="mateo-v73"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v72';", sw)
-        self.assertIn("/static/app.js?v=74", sw)
-        self.assertIn("/static/styles.css?v=51", sw)
-        self.assertIn("/static/avatar3d_apartment.js?v=3", sw)
+        self.assertIn("var VERSION = 'mateo-v73';", sw)
+        self.assertIn("/static/app.js?v=75", sw)
+        self.assertIn("/static/styles.css?v=52", sw)
+        self.assertIn("/static/avatar3d_apartment.js?v=4", sw)
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
 
 

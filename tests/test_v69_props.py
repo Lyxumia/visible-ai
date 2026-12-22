@@ -137,7 +137,7 @@ class PropBindingV69Tests(unittest.TestCase):
         self.assertIn("sh.low ? 192 : 256", src)
         self.assertIn("this._propLow ? 0.26 : 0.13", src)
         html = (WEB / "index.html").read_text(encoding="utf-8")
-        self.assertIn("/static/avatar3d_props.js?v=3", html)
+        self.assertIn("/static/avatar3d_props.js?v=4", html)
         self.assertEqual(html, (WEB / "static/index.html").read_text(encoding="utf-8"))
         # Companion integration for concurrent multi-avatar props.
         comp = (WEB / "static/avatar3d_companion.js").read_text(encoding="utf-8")
@@ -297,22 +297,22 @@ class LivingV69Tests(unittest.TestCase):
 
 class BuildV69Tests(unittest.TestCase):
     def test_build_versions_assets_and_copy_sync(self):
-        self.assertEqual(config.WEB_BUILD, "mateo-v72")
+        self.assertEqual(config.WEB_BUILD, "mateo-v73")
         html = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (WEB / "static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v72"', html)
+        self.assertIn('content="mateo-v73"', html)
         app = (WEB / "app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (WEB / "static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v72';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v73';", app)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v72';", sw)
-        for tok in ("/static/app.js?v=74", "/static/jannik.js?v=16", "/static/avatar3d.js?v=40",
-                    "/static/avatar3d_props.js?v=3", "/static/avatar3d_companion.js?v=17",
-                    "/static/styles.css?v=51", "/static/avatar3d/prop_bindings.json"):
+        self.assertIn("var VERSION = 'mateo-v73';", sw)
+        for tok in ("/static/app.js?v=75", "/static/jannik.js?v=16", "/static/avatar3d.js?v=41",
+                    "/static/avatar3d_props.js?v=4", "/static/avatar3d_companion.js?v=17",
+                    "/static/styles.css?v=52", "/static/avatar3d/prop_bindings.json"):
             self.assertIn(tok, sw, tok)
-        for tok in ("/static/app.js?v=74", "/static/jannik.js?v=16", "/static/avatar3d.js?v=40",
-                    "/static/avatar3d_props.js?v=3", "/static/avatar3d_companion.js?v=17",
-                    "/static/styles.css?v=51"):
+        for tok in ("/static/app.js?v=75", "/static/jannik.js?v=16", "/static/avatar3d.js?v=41",
+                    "/static/avatar3d_props.js?v=4", "/static/avatar3d_companion.js?v=17",
+                    "/static/styles.css?v=52"):
             self.assertIn(tok, html, tok)
         self.assertEqual((WEB / "styles.css").read_bytes(), (WEB / "static/styles.css").read_bytes())
 

@@ -18,24 +18,177 @@
     stool: { x: -0.22, z: 0.58, topY: 0.50 }
   };
   var BATH_ANCHORS = {
-    bad_bath: { slot: 'tub', x: 0.43, z: -0.23, yaw: 0, focusX: 0.16, focusZ: -0.23, waterY: 0.415, backrest: true },
-    bad_bathtub_relax: { slot: 'tub', x: 0.43, z: -0.23, yaw: 0, focusX: 0.16, focusZ: -0.23, waterY: 0.415, backrest: true },
-    bad_bathtub_phone: { slot: 'tub', x: 0.43, z: -0.23, yaw: 0, focusX: 0.16, focusZ: -0.23, waterY: 0.415, backrest: true },
-    bad_shower: { slot: 'shower', x: -0.88, z: 0.46, yaw: 0.08, focusX: -0.80, focusZ: 0.24 },
-    bad_hair: { slot: 'sink', x: -0.72, z: 0.22, yaw: -0.18, focusX: -0.80, focusZ: 0.10 },
-    bad_care: { slot: 'sink', x: -0.72, z: 0.20, yaw: -0.12, focusX: -0.80, focusZ: 0.08 },
-    bad_shave: { slot: 'sink', x: -0.72, z: 0.20, yaw: -0.12, focusX: -0.80, focusZ: 0.08 },
-    bad_shave_talk: { slot: 'sink', x: -0.72, z: 0.20, yaw: -0.12, focusX: -0.80, focusZ: 0.08 },
-    bad_stubble_check_01: { slot: 'sink', x: -0.72, z: 0.20, yaw: -0.12, focusX: -0.80, focusZ: 0.08 },
-    bad_stubble_check_02: { slot: 'sink', x: -0.72, z: 0.20, yaw: -0.12, focusX: -0.80, focusZ: 0.08 },
-    bad_shaving: { slot: 'sink', x: -0.72, z: 0.20, yaw: -0.12, focusX: -0.80, focusZ: 0.08 },
-    ls_date_mirror: { slot: 'sink', x: -0.72, z: 0.20, yaw: -0.12, focusX: -0.80, focusZ: 0.08 },
-    bad_leg_waxing: { slot: 'stool', x: -0.22, z: 0.58, yaw: 0.15, focusX: -0.24, focusZ: 0.36, seatTopY: 0.50 },
-    bad_choosing_clothes: { slot: 'clothes', x: 0.30, z: 0.54, yaw: 0.10, focusX: 0.20, focusZ: 0.30 },
-    k70_clean_bathtub: { slot: 'tub_clean', x: 0.62, z: 0.58, yaw: 0.1608, focusX: 0.50, focusZ: 0.18, floorY: 0.0155 },
-    k70_clean_toilet: { slot: 'bathroom_front', x: -0.18, z: 0.58, yaw: 0.04, focusX: -0.18, focusZ: 0.24, floorY: 0.0155 }
-  };
-  var BATH_FALLBACK = { slot: 'front', x: 0.12, z: 0.52, yaw: 0, focusX: 0.08, focusZ: 0.24 };
+  "bad_bath": {
+    "slot": "tub",
+    "x": 0.43,
+    "z": -0.23,
+    "yaw": 0.0,
+    "focusX": 0.16,
+    "focusZ": -0.23,
+    "waterY": 0.415,
+    "backrest": true,
+    "approach": {
+      "x": 0.43,
+      "z": 0.78
+    }
+  },
+  "bad_bathtub_relax": {
+    "slot": "tub",
+    "x": 0.43,
+    "z": -0.23,
+    "yaw": 0.0,
+    "focusX": 0.16,
+    "focusZ": -0.23,
+    "waterY": 0.415,
+    "backrest": true,
+    "approach": {
+      "x": 0.43,
+      "z": 0.78
+    }
+  },
+  "bad_bathtub_phone": {
+    "slot": "tub",
+    "x": 0.43,
+    "z": -0.23,
+    "yaw": 0.0,
+    "focusX": 0.16,
+    "focusZ": -0.23,
+    "waterY": 0.415,
+    "backrest": true,
+    "approach": {
+      "x": 0.43,
+      "z": 0.78
+    }
+  },
+  "bad_shower": {
+    "slot": "shower",
+    "x": -0.92,
+    "z": 0.62,
+    "yaw": 3.2216,
+    "focusX": -0.86,
+    "focusZ": 0.36,
+    "approach": {
+      "x": -0.92,
+      "z": 0.62
+    }
+  },
+  "bad_hair": {
+    "slot": "sink",
+    "x": -1.0,
+    "z": 0.44,
+    "yaw": 3.0216,
+    "focusX": -1.0,
+    "focusZ": 0.1
+  },
+  "bad_care": {
+    "slot": "sink",
+    "x": -1.0,
+    "z": 0.44,
+    "yaw": 3.0216,
+    "focusX": -1.0,
+    "focusZ": 0.1
+  },
+  "bad_shave": {
+    "slot": "sink",
+    "x": -1.0,
+    "z": 0.44,
+    "yaw": 3.0216,
+    "focusX": -1.0,
+    "focusZ": 0.1
+  },
+  "bad_shave_talk": {
+    "slot": "sink",
+    "x": -1.0,
+    "z": 0.44,
+    "yaw": 3.0216,
+    "focusX": -1.0,
+    "focusZ": 0.1
+  },
+  "bad_stubble_check_01": {
+    "slot": "sink",
+    "x": -1.0,
+    "z": 0.44,
+    "yaw": 3.0216,
+    "focusX": -1.0,
+    "focusZ": 0.1
+  },
+  "bad_stubble_check_02": {
+    "slot": "sink",
+    "x": -1.0,
+    "z": 0.44,
+    "yaw": 3.0216,
+    "focusX": -1.0,
+    "focusZ": 0.1
+  },
+  "bad_shaving": {
+    "slot": "sink",
+    "x": -1.0,
+    "z": 0.44,
+    "yaw": 3.0216,
+    "focusX": -1.0,
+    "focusZ": 0.1
+  },
+  "ls_date_mirror": {
+    "slot": "sink",
+    "x": -1.0,
+    "z": 0.44,
+    "yaw": 3.0216,
+    "focusX": -1.0,
+    "focusZ": 0.1
+  },
+  "bad_leg_waxing": {
+    "slot": "stool",
+    "x": -0.22,
+    "z": 0.58,
+    "yaw": 0.15,
+    "focusX": -0.24,
+    "focusZ": 0.36,
+    "seatTopY": 0.5,
+    "approach": {
+      "x": -0.22,
+      "z": 1.04
+    }
+  },
+  "bad_choosing_clothes": {
+    "slot": "clothes",
+    "x": 0.35,
+    "z": 0.75,
+    "yaw": 0.1,
+    "focusX": 0.2,
+    "focusZ": 0.3
+  },
+  "k70_clean_bathtub": {
+    "slot": "tub_clean",
+    "x": 0.62,
+    "z": 0.75,
+    "yaw": 0.1608,
+    "focusX": 0.5,
+    "focusZ": 0.2,
+    "floorY": 0.0155
+  },
+  "w70_cool_down": {
+    "slot": "shower",
+    "x": -0.92,
+    "z": 0.62,
+    "yaw": 3.2216,
+    "focusX": -0.86,
+    "focusZ": 0.36,
+    "approach": {
+      "x": -0.92,
+      "z": 0.62
+    }
+  },
+  "k70_clean_toilet": {
+    "slot": "bathroom_front",
+    "x": 0.72,
+    "z": 0.86,
+    "yaw": 0.04,
+    "focusX": 0.72,
+    "focusZ": 0.52,
+    "floorY": 0.0155
+  }
+};
+  var BATH_FALLBACK = { slot: 'front', x: -0.10, z: 0.95, yaw: 0, focusX: 0.0, focusZ: 0.55 };
   var BATH_CLIP_IDS = {
     ds_getready_shower: 'bad_shower', ls_date_bathtub_talk: 'bad_bath', ls_date_bathtub_listen: 'bad_bathtub_relax',
     ls_date_bathtub_text: 'bad_bathtub_phone', ls_date_brushing_hair: 'bad_hair', ds_getready_01: 'bad_care',
@@ -62,9 +215,9 @@
     fridge: { x: 0.86, z: -1.405, w: 0.72, d: 0.67, h: 1.95 },
     sink: { x: -1.85, z: -0.225, topY: 0.995 }, cooktop: { x: -0.05, z: -0.225, topY: 0.995 },
     prep: { x: -0.56, z: -0.20, topY: 0.995 }, mixStation: { x: 0.36, z: -0.18, topY: 0.995 },
-    wipeStation: { x: -1.05, z: -0.20, topY: 0.995 }, islandStool: { x: 1.03, z: 0.58, seatY: 0.528 },
+    wipeStation: { x: -1.05, z: -0.20, topY: 0.995 }, islandStool: { x: 0.35, z: 0.80, seatY: 0.528 },
     dining: { x: 2.02, z: 0.38, w: 1.04, d: 0.80, topY: 0.775, thick: 0.034 },
-    chairs: [{ x: 1.72, z: -0.42, seatY: 0.48, yaw: 0 }, { x: 2.32, z: -0.42, seatY: 0.48, yaw: 0 }],
+    chairs: [{ x: 1.72, z: -0.24, seatY: 0.48, yaw: 0 }, { x: 2.32, z: -0.24, seatY: 0.48, yaw: 0 }],
     nook: { x: 3.24, z: -0.52, cushionTop: 0.040 },
     nookSeats: [{ x: 2.76, z: -0.52 }, { x: 3.70, z: -0.52 }, { x: 3.24, z: -0.52 }]
   };
@@ -80,7 +233,7 @@
   var SAUNA_GEOMETRY = {
     floorY: 0.0155,
     room: { x0: -2.35, x1: 2.38, z0: -1.72, z1: 1.32 },
-    cabin: { x0: -2.22, x1: -0.08, z0: -1.66, z1: 0.38, h: 2.22, glassZ: 0.39 },
+    cabin: { x0: -2.22, x1: -0.08, z0: -1.66, z1: 0.38, h: 2.22, glassZ: 0.39, glassX0: -2.22, glassX1: -1.60, doorX0: -1.56, doorX1: -0.16 },
     lowerBench: { x: -1.16, z: -0.79, w: 1.78, d: 0.78, topY: 0.38 },
     upperBench: { x: -1.16, z: -1.27, w: 1.78, d: 0.48, topY: 0.745 },
     seats: {
@@ -99,16 +252,16 @@
   };
   var SCENE_DEFAULTS = {
     kitchen: {
-      primary: { x: 1.95, z: 0.82, yaw: 0.0, focusX: 1.85, focusZ: 0.32 },
-      companion: { x: 1.05, z: 0.62, yaw: 0.0, focusX: 1.45, focusZ: 0.22 }
+      primary: { x: -0.90, z: 0.95, yaw: 0.0, focusX: -0.90, focusZ: 0.55 },
+      companion: { x: -1.50, z: 0.95, yaw: 0.0, focusX: -1.50, focusZ: 0.55 }
     },
     study: {
-      primary: { x: 0.28, z: 0.86, yaw: 0.0, focusX: 0.05, focusZ: -0.25, camYaw: 0.85 },
-      companion: { x: -0.68, z: 0.62, yaw: 0.0, focusX: 0.05, focusZ: -0.20, camYaw: 0.85 }
+      primary: { x: 0.85, z: 0.95, yaw: 0.0, focusX: 0.50, focusZ: 0.20, camYaw: 0.0 },
+      companion: { x: -0.75, z: 0.85, yaw: 0.0, focusX: 0.05, focusZ: 0.20, camYaw: 0.0 }
     },
     sauna: {
-      primary: { x: -0.16, z: 0.78, yaw: 0.0, focusX: -0.30, focusZ: 0.02, camYaw: 0.10, camLift: 0.05 },
-      companion: { x: 0.36, z: 0.74, yaw: 0.0, focusX: -0.10, focusZ: -0.05, camYaw: 0.10, camLift: 0.05 }
+      primary: { x: -1.05, z: -0.05, yaw: 0.0, focusX: -1.05, focusZ: 0.10, camYaw: 0.0, camLift: 0.0 },
+      companion: { x: -1.55, z: -0.05, yaw: 0.0, focusX: -1.55, focusZ: 0.10, camYaw: 0.0, camLift: 0.0 }
     }
   };
   var PAIR_STATION_CLIPS = {
@@ -1439,7 +1592,7 @@
       boxes.push({ name: 'sauna_cabin_back', x0: CB.x0, x1: CB.x1, y0: FY, y1: CB.h, z0: CB.z0 - .06, z1: CB.z0 + .04 });
       boxes.push({ name: 'sauna_cabin_left', x0: CB.x0 - .08, x1: CB.x0 + .04, y0: FY, y1: CB.h, z0: CB.z0, z1: CB.z1 });
       boxes.push({ name: 'sauna_cabin_right', x0: CB.x1 - .04, x1: CB.x1 + .08, y0: FY, y1: CB.h, z0: CB.z0, z1: CB.z1 });
-      boxes.push({ name: 'sauna_glass_front', x0: CB.x0, x1: CB.x1, y0: FY, y1: CB.h, z0: CB.glassZ - .025, z1: CB.glassZ + .03 });
+      boxes.push({ name: 'sauna_glass_front', x0: CB.glassX0 != null ? CB.glassX0 : CB.x0, x1: CB.glassX1 != null ? CB.glassX1 : CB.x1, y0: FY, y1: CB.h, z0: CB.glassZ - .025, z1: CB.glassZ + .03 });
       boxes.push({ name: 'sauna_stove', x0: STV.x - STV.radius, x1: STV.x + STV.radius, y0: FY, y1: 0.76,
                    z0: STV.z - STV.radius, z1: STV.z + STV.radius });
       boxes.push({ name: 'sauna_lower_bench', x0: LB.x - LB.w / 2, x1: LB.x + LB.w / 2, y0: FY, y1: LB.topY - .015,

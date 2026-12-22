@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v72';
+  var CLIENT_BUILD = 'mateo-v73';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -4808,105 +4808,18 @@
    * 12a. v71 Begehbare Wohnung: Navigation, Gehen, Kamera, Tageslicht, Audio
    * ===================================================================== */
   var worldGridCache = null;
-  function worldGrid() {
-    if (worldGridCache) return worldGridCache;
-    var L = apartmentLayout(); if (!L) return null;
-    var walk = L.walk || {}, cell = Number(walk.grid_cell || 0.15), clearance = Number(walk.clearance || 0.14);
-    var regs = (L.walkable || []).filter(function (r) { return !r.soft; });
-    var obs = L.obstacles || [];
-    var x0 = Math.min.apply(null, regs.map(function (r) { return r.x0; }));
-    var x1 = Math.max.apply(null, regs.map(function (r) { return r.x1; }));
-    var z0 = Math.min.apply(null, regs.map(function (r) { return r.z0; }));
-    var z1 = Math.max.apply(null, regs.map(function (r) { return r.z1; }));
-    var nx = Math.ceil((x1 - x0) / cell), nz = Math.ceil((z1 - z0) / cell);
-    function inR(x, z, r, m) { m = m || 0; return x >= r.x0 - m && x <= r.x1 + m && z >= r.z0 - m && z <= r.z1 + m; }
-    function walkable(x, z) {
-      for (var i = 0; i < obs.length; i++) if (inR(x, z, obs[i], clearance)) return false;
-      for (var j = 0; j < regs.length; j++) if (inR(x, z, regs[j], 0)) return true;
-      return false;
-    }
-    function center(ix, iz) { return [x0 + (ix + 0.5) * cell, z0 + (iz + 0.5) * cell]; }
-    function cellOf(x, z) { return [Math.floor((x - x0) / cell), Math.floor((z - z0) / cell)]; }
-    function nearest(x, z) {
-      var c = cellOf(x, z);
-      if (c[0] >= 0 && c[0] < nx && c[1] >= 0 && c[1] < nz) {
-        var p = center(c[0], c[1]); if (walkable(p[0], p[1])) return c;
-      }
-      var best = null, bd = 1e9;
-      for (var iz = 0; iz < nz; iz++) for (var ix = 0; ix < nx; ix++) {
-        var q = center(ix, iz); if (!walkable(q[0], q[1])) continue;
-        var d = (q[0] - x) * (q[0] - x) + (q[1] - z) * (q[1] - z);
-        if (d < bd) { bd = d; best = [ix, iz]; }
-      }
-      return best;
-    }
-    worldGridCache = { L: L, walk: walk, cell: cell, x0: x0, z0: z0, nx: nx, nz: nz, walkable: walkable, center: center, cellOf: cellOf, nearest: nearest, cache: {} };
-    return worldGridCache;
+  function worldNavReady() {
+    var nav = (typeof window !== 'undefined') ? window.__MATEO_NAV : null;
+    if (!nav || !nav.ensure) return null;
+    if (!nav.ensure()) return null;
+    worldGridCache = nav;
+    return nav;
   }
-  function worldLineClear(g, x0, z0, x1, z1) {
-    var n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 0.05));
-    for (var i = 0; i <= n; i++) { var t = i / n; if (!g.walkable(x0 + (x1 - x0) * t, z0 + (z1 - z0) * t)) return false; }
-    return true;
-  }
-  function worldSimplify(g, pts) {
-    if (pts.length <= 2) return pts;
-    var out = [pts[0]], i = 0;
-    while (i < pts.length - 1) {
-      var j = pts.length - 1;
-      while (j > i + 1 && !worldLineClear(g, pts[i][0], pts[i][1], pts[j][0], pts[j][1])) j--;
-      out.push(pts[j]); i = j;
-    }
-    return out;
-  }
-  function worldAstar(g, start, goal) {
-    var key = start[0] + ',' + start[1] + '>' + goal[0] + ',' + goal[1];
-    if (g.cache[key]) return g.cache[key];
-    function h(a) { return Math.hypot(a[0] - goal[0], a[1] - goal[1]); }
-    var open = [[h(start), start]], came = {}, gs = {}; gs[start.join()] = 0;
-    var dirs = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.4142],[1,-1,1.4142],[-1,1,1.4142],[-1,-1,1.4142]];
-    var endKey = goal.join(), found = false, safety = 0;
-    while (open.length && safety++ < 20000) {
-      var bestI = 0; for (var oi = 1; oi < open.length; oi++) if (open[oi][0] < open[bestI][0]) bestI = oi;
-      var cur = open.splice(bestI, 1)[0][1];
-      if (cur[0] === goal[0] && cur[1] === goal[1]) { found = true; break; }
-      var base = gs[cur.join()] || 0;
-      for (var d = 0; d < dirs.length; d++) {
-        var nx = cur[0] + dirs[d][0], nz = cur[1] + dirs[d][1];
-        if (nx < 0 || nx >= g.nx || nz < 0 || nz >= g.nz) continue;
-        var nc = g.center(nx, nz); if (!g.walkable(nc[0], nc[1])) continue;
-        if (dirs[d][0] && dirs[d][1]) {
-          var c1 = g.center(cur[0] + dirs[d][0], cur[1]), c2 = g.center(cur[0], cur[1] + dirs[d][1]);
-          if (!g.walkable(c1[0], c1[1]) || !g.walkable(c2[0], c2[1])) continue;
-        }
-        var ng = base + dirs[d][2], nk = nx + ',' + nz;
-        if (ng < (gs[nk] == null ? 1e18 : gs[nk])) {
-          gs[nk] = ng; came[nk] = cur; open.push([ng + h([nx, nz]), [nx, nz]]);
-        }
-      }
-    }
-    if (!found) return [];
-    var path = [goal], k = goal.join();
-    while (k !== start.join()) { var prev = came[k]; if (!prev) break; path.push(prev); k = prev.join(); }
-    path.reverse();
-    if (Object.keys(g.cache).length > 500) g.cache = {};
-    g.cache[key] = path; return path;
-  }
-  function worldPlanRoute(startX, startZ, tx, tz) {
-    var g = worldGrid(); if (!g) return null;
-    var sc = g.nearest(startX, startZ), tc = g.nearest(tx, tz);
-    if (!sc || !tc) return null;
-    var cells = worldAstar(g, sc, tc);
-    var pts = cells.length ? cells.map(function (c) { return g.center(c[0], c[1]); }) : [[startX, startZ], [tx, tz]];
-    if (g.walkable(startX, startZ)) pts.unshift([startX, startZ]);
-    if (g.walkable(tx, tz)) pts.push([tx, tz]);
-    pts = worldSimplify(g, pts);
-    var clean = [];
-    pts.forEach(function (p) { if (!clean.length || Math.hypot(p[0] - clean[clean.length - 1][0], p[1] - clean[clean.length - 1][1]) > 1e-4) clean.push(p); });
-    var len = 0; for (var i = 1; i < clean.length; i++) len += Math.hypot(clean[i][0] - clean[i - 1][0], clean[i][1] - clean[i - 1][1]);
-    var wcfg = g.walk || {}, wn = wcfg.normal || {};
-    var baseSpeed = Number(wcfg.speed || wn.speed || 0.811), rate = Number(wcfg.rate || wn.rate || 1);
-    var speed = baseSpeed * rate;
-    return { route: clean.map(function (p) { return { x: p[0], z: p[1] }; }), target: [tx, tz], length_m: len, speed_mps: speed, rate: rate, travel_s: len / speed };
+  function worldPlanRoute(startX, startZ, tx, tz, opts) {
+    var nav = worldNavReady(); if (!nav) return null;
+    var route = nav.planRoute(Number(startX) || 0, Number(startZ) || 0, Number(tx) || 0, Number(tz) || 0, opts || {});
+    if (!route || !route.route || !route.route.length) return null;
+    return route;
   }
   function worldTargetForActivity(room, activityId, clip, scene) {
     var man = (jannikPortrait && jannikPortrait._propManifest) || {};
@@ -4918,7 +4831,12 @@
       a = anchors[clip] || anchors[activityId] || null;
     }
     if (a && isFinite(Number(a.x)) && isFinite(Number(a.z))) {
-      return apartmentLocalToWorld(room, Number(a.x), Number(a.z), Number(a.yaw) || 0);
+      var tp = apartmentLocalToWorld(room, Number(a.x), Number(a.z), Number(a.yaw) || 0);
+      if (a.approach && isFinite(Number(a.approach.x)) && isFinite(Number(a.approach.z))) {
+        var apw = apartmentLocalToWorld(room, Number(a.approach.x), Number(a.approach.z), 0);
+        tp.approach = { x: apw.x, z: apw.z };
+      }
+      return tp;
     }
     return worldDefaultTarget(room, 0, 0);
   }
@@ -4940,7 +4858,7 @@
     var room = roomOverride || roomForScene(scene);
     var tp = worldTargetForActivity(room, activityId, clip || activityId, scene);
     var cur = worldActorCurrentPos(actorKey);
-    var route = worldPlanRoute(cur.x, cur.z, tp.x, tp.z);
+    var route = worldPlanRoute(cur.x, cur.z, tp.x, tp.z, { room: room, approach: tp.approach });
     if (!route) return null;
     var actor = actorKey === 'companion' ? State.world.actors.companion : State.world.actors.primary;
     var av = actorKey === 'companion' ? companionAvatar() : settings.visualAvatar;
@@ -5026,11 +4944,11 @@
           st.target_room = st.room; st.pending = 0;
           pending--;
           if (actorKey === 'primary' && jannikPortrait && jannikPortrait.setApartmentActorRoom) {
-            try { jannikPortrait.setApartmentActorRoom('primary', st.room, plan.scene || sceneForRoom(st.room)); } catch (e) {}
+            try { jannikPortrait.setApartmentActorRoom('primary', st.room, plan.scene || sceneForRoom(st.room), true); } catch (e) {}
             State.world.focusRoom = st.room;
           }
           if (actorKey === 'companion' && jannikPortrait && jannikPortrait.setApartmentActorRoom) {
-            try { jannikPortrait.setApartmentActorRoom('companion', st.room, plan.scene || sceneForRoom(st.room)); } catch (e) {}
+            try { jannikPortrait.setApartmentActorRoom('companion', st.room, plan.scene || sceneForRoom(st.room), true); } catch (e) {}
           }
           applyWorldDayLight(false);
           renderWorldPanel();
@@ -5069,7 +4987,7 @@
     function rolePlan(actorKey, role, av) {
       var tp = worldTargetForActivity(room, role.activity, role.clip || role.activity, room);
       var cur = worldActorCurrentPos(actorKey);
-      var route = worldPlanRoute(cur.x, cur.z, tp.x, tp.z); if (!route) return null;
+      var route = worldPlanRoute(cur.x, cur.z, tp.x, tp.z, { room: room, approach: tp.approach }); if (!route) return null;
       var st = actorKey === 'companion' ? State.living.companionCurrent : State.living.current;
       return { avatar: av, from_room: cur.room, to_room: room, scene: scene, from: [cur.x, cur.z], target: route.target,
         route: route.route, length_m: route.length_m, speed_mps: route.speed_mps, rate: route.rate || 1,
@@ -6039,6 +5957,7 @@
         });
       }
     }
+    try { renderQuickBar(); } catch (e) {}
   }
   function livingSetMode(mode) {
     if (['manual', 'living', 'paused'].indexOf(mode) < 0) return;
@@ -6981,6 +6900,7 @@
     updateEngineChip();
     renderNotifStatus();
     renderSettings();
+    try { renderQuickBar(); } catch (e) {}
     renderLivingBar();
     if (State.ui.controlOpen && State.ui.controlTab === 'living') renderLivingUI();
   }
@@ -7273,6 +7193,236 @@
     showToast((leftSauna ? 'Sauna verlassen · Outfit · ' : 'Outfit · ') + avatarDisplayName(avatarId) + ': ' + outfitLabelFor(avatarId, value), { kind: 'ok', ms: leftSauna ? 2600 : 1600 });
     return true;
   }
+  /* =====================================================================
+   * v73: Vereinfachte Hauptsteuerung (direkte zentrale Bedienung)
+   * ===================================================================== */
+  var quickActivityOpen = false;
+  function quickEl(id) { return document.getElementById(id); }
+  function quickLayout() { return apartmentLayout() || (window.__MATEO_APARTMENT_LAYOUT || null); }
+  function quickRoomCurrent() {
+    var p = State.world && State.world.actors && State.world.actors.primary;
+    if (p && p.room) return p.room;
+    return roomForScene(activeScene);
+  }
+  function quickTravelRoom(roomId) {
+    var L = quickLayout();
+    if (!L || !L.rooms || !L.rooms[roomId]) return;
+    var scene = sceneForRoom(roomId);
+    if (!apartmentWorldEnabled()) { set3DScene(scene, false, { silent: true }); renderQuickBar(); return; }
+    var cur = quickRoomCurrent();
+    if (cur === roomId) {
+      set3DScene(scene, false, { silent: true });
+      State.world.focusRoom = roomId;
+      renderQuickBar();
+      return;
+    }
+    livingNoteManual('');
+    var plan = worldPlanManual('primary', scene, '', '', roomId);
+    if (!plan) {
+      showToast('Dieser Raum ist gerade nicht erreichbar.', { ms: 2400 });
+      return;
+    }
+    showToast('Unterwegs nach ' + ((L.rooms[roomId] || {}).name || roomId) + ' …', { ms: 1600 });
+    worldTravelActors({ primary: plan }, null, function () {
+      set3DScene(scene, false, { silent: true });
+      State.world.focusRoom = roomId;
+      applyWorldCameraMode(); applyWorldDayLight(false);
+      renderQuickBar(); renderWorldPanel(); syncClientContext();
+    });
+    renderQuickBar();
+  }
+  function quickSetOutfit(value) {
+    if (!galleryActiveAvatar()) { showToast('Wähle zuerst einen 3D-Avatar.'); renderQuickBar(); return; }
+    galleryAction('outfit', value);
+    renderQuickBar();
+  }
+  function renderQuickBar() {
+    var bar = quickEl('quickBar'); if (!bar) return;
+    var av = quickEl('quickAvatar');
+    if (av) {
+      var avs = visualAvatarOptions();
+      var sigA = JSON.stringify(avs) + '|' + settings.visualAvatar;
+      if (av.dataset.sig !== sigA) {
+        av.dataset.sig = sigA; av.innerHTML = '';
+        avs.forEach(function (a) { var o = document.createElement('option'); o.value = a.id; o.textContent = a.name; av.appendChild(o); });
+      }
+      if (document.activeElement !== av) av.value = settings.visualAvatar;
+    }
+    var comp = quickEl('quickCompanion');
+    if (comp) {
+      var cands = galleryOptions('avatars').filter(function (a) { return a.id !== settings.visualAvatar; });
+      var compVal = State.living.companion || '';
+      var sigC = settings.visualAvatar + '|' + cands.map(function (a) { return a.id; }).join(',') + '|' + compVal;
+      if (comp.dataset.sig !== sigC) {
+        comp.dataset.sig = sigC; comp.innerHTML = '';
+        var none = document.createElement('option'); none.value = ''; none.textContent = 'Kein Companion'; comp.appendChild(none);
+        cands.forEach(function (a) { var o = document.createElement('option'); o.value = a.id; o.textContent = a.name; comp.appendChild(o); });
+      }
+      if (document.activeElement !== comp) comp.value = compVal;
+    }
+    var out = quickEl('quickOutfit');
+    if (out) {
+      var is3D = !!galleryActiveAvatar();
+      var list = is3D ? outfitOptionsForAvatar(settings.visualAvatar) : [];
+      var curOut = is3D ? outfitForAvatar(settings.visualAvatar) : '';
+      var vis = list.filter(function (o) {
+        if (o.id === 'basis' && !State.isPrivate && !(isBaseModelOnlyArea() || isSaunaArea())) return false;
+        if (o.id === 'nude' && !State.isPrivate) return false;
+        return true;
+      });
+      if (is3D && curOut && !vis.some(function (o) { return o.id === curOut; })) {
+        var found = list.find(function (o) { return o.id === curOut; });
+        vis = vis.concat([found || { id: curOut, name: outfitLabelFor(settings.visualAvatar, curOut) }]);
+      }
+      var sigO = settings.visualAvatar + '|' + State.isPrivate + '|' + curOut + '|' + isBathroomBaseOnly() + '|' + isSaunaArea() + '|' + JSON.stringify(vis);
+      if (out.dataset.sig !== sigO) {
+        out.dataset.sig = sigO; out.innerHTML = '';
+        if (!is3D) { var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '2D-Foto'; out.appendChild(o0); }
+        else vis.forEach(function (o) {
+          var opt = document.createElement('option'); opt.value = o.id;
+          var nm = o.name || o.id;
+          if (o.id === 'basis') nm = 'Original (Basis)';
+          else if (o.id === 'nude') nm = 'Nude';
+          else if (o.id === 'alltag') nm = 'Alltag';
+          else if (o.id === 'sport') nm = 'Sport';
+          opt.textContent = nm; out.appendChild(opt);
+        });
+      }
+      out.disabled = !is3D;
+      if (document.activeElement !== out) out.value = is3D ? curOut : '';
+    }
+    var roomSel = quickEl('quickRoom');
+    if (roomSel) {
+      var L = quickLayout();
+      var rid = quickRoomCurrent();
+      var rooms = (L && L.room_order) ? L.room_order : [];
+      var sigR = rooms.join(',') + '|' + ((L && L.rooms) ? rooms.map(function (r) { return (L.rooms[r] || {}).name || r; }).join(',') : '');
+      if (roomSel.dataset.sig !== sigR) {
+        roomSel.dataset.sig = sigR; roomSel.innerHTML = '';
+        rooms.forEach(function (r) {
+          var opt = document.createElement('option'); opt.value = r;
+          opt.textContent = (L.rooms[r] && L.rooms[r].name) || r; roomSel.appendChild(opt);
+        });
+      }
+      if (document.activeElement !== roomSel) roomSel.value = rid;
+    }
+    var camSel = quickEl('quickCamera');
+    if (camSel) {
+      var Lc = quickLayout();
+      var modes = (Lc && Lc.camera && Lc.camera.modes) || [];
+      var curMode = settings.cameraMode || 'auto';
+      var sigM = modes.map(function (m) { return m.id + ':' + m.name; }).join(',');
+      if (camSel.dataset.sig !== sigM) {
+        camSel.dataset.sig = sigM; camSel.innerHTML = '';
+        modes.forEach(function (m) { var opt = document.createElement('option'); opt.value = m.id; opt.textContent = m.name; camSel.appendChild(opt); });
+      }
+      if (document.activeElement !== camSel) camSel.value = curMode;
+    }
+    var actLabel = quickEl('quickActivityLabel');
+    if (actLabel) {
+      var curAct = State.ui.lastActivityId ? activityById(State.ui.lastActivityId) : null;
+      actLabel.textContent = curAct ? (curAct.name || curAct.id) : 'Aktivität wählen';
+    }
+    var livingBtn = quickEl('quickLivingBtn');
+    if (livingBtn) {
+      var on = State.living.mode === 'living';
+      livingBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      livingBtn.setAttribute('aria-label', on ? 'Living Mode ausschalten' : 'Living Mode einschalten');
+    }
+  }
+  function renderQuickActivityList() {
+    var host = quickEl('quickActivityList'); if (!host) return;
+    var q = String((quickEl('quickActivitySearch') || {}).value || '').trim().toLowerCase();
+    var cat = (quickEl('quickActivityCategory') || {}).value || 'all';
+    var all = activityOptions().filter(function (a) {
+      if (a.private && !State.isPrivate) return false;
+      return true;
+    });
+    var cats = galleryOptions('categories');
+    var catSel = quickEl('quickActivityCategory');
+    if (catSel && !catSel.dataset.sig) {
+      catSel.dataset.sig = '1'; catSel.innerHTML = '';
+      var oa = document.createElement('option'); oa.value = 'all'; oa.textContent = 'Alle Bereiche'; catSel.appendChild(oa);
+      cats.forEach(function (c) { var o = document.createElement('option'); o.value = c.id; o.textContent = c.name; catSel.appendChild(o); });
+    }
+    var rows = all.filter(function (a) {
+      if (cat !== 'all' && a.category !== cat) return false;
+      if (!q) return true;
+      var hay = [a.name, a.id, a.category, a.clip || '', (a.activity_tags || []).join(' '), (a.environment_binding && a.environment_binding.label) || ''].join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    rows.sort(function (a, b) { return String(a.name || a.id).localeCompare(String(b.name || b.id), 'de'); });
+    host.innerHTML = '';
+    if (!rows.length) { var e = document.createElement('div'); e.className = 'quick-activity-empty'; e.textContent = 'Keine passenden Aktivitäten.'; host.appendChild(e); return; }
+    var frag = document.createDocumentFragment();
+    rows.slice(0, 260).forEach(function (entry) {
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'quick-activity-row' + (entry.private ? ' is-private' : '');
+      btn.setAttribute('role', 'option'); btn.setAttribute('data-quick-activity', entry.id);
+      if (entry.incompatible) { btn.disabled = true; }
+      var nm = document.createElement('span'); nm.className = 'qa-name'; nm.textContent = entry.name || entry.id; btn.appendChild(nm);
+      var meta = [];
+      var catFound = cats.find(function (c) { return c.id === entry.category; });
+      if (catFound) meta.push(catFound.name);
+      if (entry.scene) { var sc = scene3dOptions().find(function (x) { return x.id === entry.scene; }); meta.push(sc ? sc.name : entry.scene); }
+      if (entry.required_outfit === 'basis') meta.push('Basismodell');
+      if (entry.paired) meta.push('Gemeinsam');
+      if (entry.incompatible) meta.push('Nicht ausführbar');
+      var mt = document.createElement('span'); mt.className = 'qa-meta'; mt.textContent = meta.join(' · '); btn.appendChild(mt);
+      btn.addEventListener('click', function () {
+        if (entry.incompatible) return;
+        State.ui.activityTarget = 'primary';
+        var ok = galleryAction('movement', entry.id);
+        if (ok !== false) closeQuickActivity();
+      });
+      frag.appendChild(btn);
+    });
+    host.appendChild(frag);
+    if (rows.length > 260) {
+      var more = document.createElement('div'); more.className = 'quick-activity-empty';
+      more.textContent = (rows.length - 260) + ' weitere Treffer – bitte Suche oder Bereich eingrenzen.';
+      host.appendChild(more);
+    }
+  }
+  function openQuickActivity() {
+    var m = quickEl('quickActivityModal'); if (!m) return;
+    quickActivityOpen = true; m.removeAttribute('hidden');
+    var s = quickEl('quickActivitySearch'); if (s) { try { s.focus(); } catch (e) {} }
+    renderQuickActivityList();
+  }
+  function closeQuickActivity() {
+    var m = quickEl('quickActivityModal'); if (!m) return;
+    quickActivityOpen = false; m.setAttribute('hidden', '');
+  }
+  function bindQuickBar() {
+    var av = quickEl('quickAvatar');
+    if (av) av.addEventListener('change', function () { selectVisualAvatar(av.value); renderQuickBar(); });
+    var comp = quickEl('quickCompanion');
+    if (comp) comp.addEventListener('change', function () { setCompanionAvatar(comp.value || ''); renderQuickBar(); });
+    var out = quickEl('quickOutfit');
+    if (out) out.addEventListener('change', function () { if (out.value) quickSetOutfit(out.value); });
+    var room = quickEl('quickRoom');
+    if (room) room.addEventListener('change', function () { quickTravelRoom(room.value); });
+    var cam = quickEl('quickCamera');
+    if (cam) cam.addEventListener('change', function () {
+      settings.cameraMode = cam.value; saveSettings(); applyWorldCameraMode(); renderCameraModes(); renderWorldPanel(); renderQuickBar();
+    });
+    var living = quickEl('quickLivingBtn');
+    if (living) living.addEventListener('click', function () {
+      livingSetMode(State.living.mode === 'living' ? 'manual' : 'living');
+      renderQuickBar();
+    });
+    var actBtn = quickEl('quickActivityBtn');
+    if (actBtn) actBtn.addEventListener('click', openQuickActivity);
+    var close = quickEl('quickActivityClose');
+    if (close) close.addEventListener('click', closeQuickActivity);
+    var modal = quickEl('quickActivityModal');
+    if (modal) modal.addEventListener('click', function (ev) { if (ev.target === modal) closeQuickActivity(); });
+    var search = quickEl('quickActivitySearch');
+    if (search) search.addEventListener('input', renderQuickActivityList);
+    var cat = quickEl('quickActivityCategory');
+    if (cat) cat.addEventListener('change', renderQuickActivityList);
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && quickActivityOpen) closeQuickActivity(); });
+  }
   function renderControl() {
     if (!els.controlSheet) return;
     var hasGallery = galleryOptions('avatars').length > 0;
@@ -7297,6 +7447,7 @@
     else if (tab === 'mode') renderLivingUI();
     else if (tab === 'activities') renderActivitiesPanel(false);
     else if (tab === 'environment') renderScenesPanel();
+    renderQuickBar();
   }
 
   function renderAvatarPanel() {
@@ -8429,6 +8580,7 @@
     });
     on(document.getElementById('quickPrivate'), 'click', togglePrivate);
     on(els.btnPrivate, 'click', togglePrivate);
+    bindQuickBar();
     on(els.btnControl, 'click', function () { openControl(); });
     on(els.controlBackdrop, 'click', closeControl);
     on(els.controlClose, 'click', closeControl);

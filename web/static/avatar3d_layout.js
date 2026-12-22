@@ -37,8 +37,8 @@ window.__MATEO_APARTMENT_LAYOUT = {
     "z": 4.25
    },
    "default_target_local": {
-    "x": 0.0,
-    "z": -0.1
+    "x": -0.9,
+    "z": 0.35
    },
    "camera": {
     "pos": [
@@ -127,8 +127,8 @@ window.__MATEO_APARTMENT_LAYOUT = {
     "z": 1.28
    },
    "default_target_local": {
-    "x": 1.15,
-    "z": 0.55
+    "x": -0.9,
+    "z": 0.95
    },
    "camera": {
     "pos": [
@@ -172,8 +172,8 @@ window.__MATEO_APARTMENT_LAYOUT = {
     "z": 1.25
    },
    "default_target_local": {
-    "x": 0.0,
-    "z": 0.35
+    "x": 0.85,
+    "z": 0.95
    },
    "camera": {
     "pos": [
@@ -213,28 +213,28 @@ window.__MATEO_APARTMENT_LAYOUT = {
     "z1": 1.32
    },
    "door_local": {
-    "x": -1.0,
+    "x": -0.9,
     "z": 1.15
    },
    "default_target_local": {
-    "x": 0.55,
-    "z": 1.15
+    "x": -1.0,
+    "z": -0.05
    },
    "camera": {
     "pos": [
-     0.2,
-     2.25,
-     5.6
+     3.0,
+     1.75,
+     5.95
     ],
     "target": [
-     2.6,
-     0.8,
-     2.9
+     1.0,
+     1.0,
+     3.05
     ],
-    "followYaw": 0.12,
-    "followDist": 3.45,
-    "followElev": 0.3,
-    "followTargetY": 0.8
+    "followYaw": 0.0,
+    "followDist": 3.05,
+    "followElev": 0.2,
+    "followTargetY": 1.02
    }
   },
   "fitness": {
@@ -297,8 +297,8 @@ window.__MATEO_APARTMENT_LAYOUT = {
    },
    "yaw": 0.0,
    "bounds_local": {
-    "x0": -1.25,
-    "x1": 1.25,
+    "x0": -1.38,
+    "x1": 1.38,
     "z0": -0.8,
     "z1": 1.32
    },
@@ -307,8 +307,8 @@ window.__MATEO_APARTMENT_LAYOUT = {
     "z": 1.18
    },
    "default_target_local": {
-    "x": 0.0,
-    "z": 0.52
+    "x": 0.75,
+    "z": 0.85
    },
    "camera": {
     "pos": [
@@ -374,8 +374,8 @@ window.__MATEO_APARTMENT_LAYOUT = {
    "label": "fitness"
   },
   {
-   "x0": 7.55,
-   "x1": 9.85,
+   "x0": 7.32,
+   "x1": 10.08,
    "z0": 1.95,
    "z1": 4.4,
    "label": "bathroom"
@@ -426,13 +426,13 @@ window.__MATEO_APARTMENT_LAYOUT = {
   },
   {
    "x0": 6.4,
-   "x1": 8.2,
+   "x1": 7.3,
    "z0": 4.36,
    "z1": 4.44,
    "label": "hall_n_fb"
   },
   {
-   "x0": 9.2,
+   "x0": 9.9,
    "x1": 10.1,
    "z0": 4.36,
    "z1": 4.44,
@@ -460,108 +460,164 @@ window.__MATEO_APARTMENT_LAYOUT = {
    "label": "hall_s_e"
   },
   {
-   "x0": -12.25,
-   "x1": -9.35,
-   "z0": 2.54,
-   "z1": 3.32,
-   "label": "kitchen_island"
-  },
-  {
-   "x0": -12.35,
-   "x1": -9.25,
-   "z0": 1.3,
-   "z1": 1.9,
+   "x0": -12.36,
+   "x1": -9.24,
+   "z0": 1.14,
+   "z1": 1.8,
    "label": "kitchen_counter"
   },
   {
-   "x0": -9.55,
-   "x1": -8.75,
-   "z0": 1.12,
-   "z1": 1.82,
+   "x0": -9.5,
+   "x1": -8.78,
+   "z0": 1.15,
+   "z1": 1.81,
    "label": "kitchen_fridge"
   },
   {
-   "x0": -8.67,
-   "x1": -7.63,
-   "z0": 2.64,
-   "z1": 3.44,
+   "x0": -12.28,
+   "x1": -9.32,
+   "z0": 2.53,
+   "z1": 3.33,
+   "label": "kitchen_island"
+  },
+  {
+   "x0": -9.83,
+   "x1": -9.47,
+   "z0": 3.52,
+   "z1": 3.88,
+   "label": "kitchen_island_stool"
+  },
+  {
+   "x0": -8.5,
+   "x1": -7.46,
+   "z0": 2.88,
+   "z1": 3.68,
    "label": "kitchen_table"
   },
   {
-   "x0": -7.2,
-   "x1": -6.3,
-   "z0": 1.95,
-   "z1": 2.8,
+   "x0": -8.5,
+   "x1": -8.06,
+   "z0": 2.445,
+   "z1": 2.875,
+   "label": "kitchen_chair_a"
+  },
+  {
+   "x0": -7.9,
+   "x1": -7.46,
+   "z0": 2.445,
+   "z1": 2.875,
+   "label": "kitchen_chair_b"
+  },
+  {
+   "x0": -7.455,
+   "x1": -6.085,
+   "z0": 2.165,
+   "z1": 2.695,
    "label": "kitchen_nook"
   },
   {
-   "x0": -4.23,
-   "x1": -2.17,
-   "z0": 1.97,
-   "z1": 2.72,
+   "x0": -6.95,
+   "x1": -6.57,
+   "z0": 2.67,
+   "z1": 3.05,
+   "label": "kitchen_nook_table"
+  },
+  {
+   "x0": -7.57,
+   "x1": -7.39,
+   "z0": 1.42,
+   "z1": 1.6,
+   "label": "kitchen_plant"
+  },
+  {
+   "x0": -4.255,
+   "x1": -2.145,
+   "z0": 1.975,
+   "z1": 2.725,
    "label": "study_desk"
   },
   {
-   "x0": -3.48,
-   "x1": -2.92,
-   "z0": 2.62,
-   "z1": 3.2,
+   "x0": -3.53,
+   "x1": -2.87,
+   "z0": 2.51,
+   "z1": 3.24,
    "label": "study_chair"
   },
   {
-   "x0": -2.0,
-   "x1": -1.05,
+   "x0": -2.45,
+   "x1": -1.34,
    "z0": 1.1,
-   "z1": 1.5,
+   "z1": 1.56,
    "label": "study_shelf"
   },
   {
+   "x0": -5.2,
+   "x1": -4.95,
+   "z0": 1.4,
+   "z1": 1.85,
+   "label": "study_side_cabinet"
+  },
+  {
+   "x0": -1.47,
+   "x1": -1.08,
+   "z0": 1.37,
+   "z1": 1.76,
+   "label": "study_floor_lamp"
+  },
+  {
    "x0": -0.22,
-   "x1": -0.1,
-   "z0": 1.38,
+   "x1": -0.165,
+   "z0": 1.42,
    "z1": 3.46,
    "label": "sauna_cabin_left"
   },
   {
-   "x0": 1.81,
-   "x1": 1.9,
-   "z0": 1.38,
+   "x0": 1.83,
+   "x1": 1.89,
+   "z0": 1.42,
    "z1": 3.46,
    "label": "sauna_cabin_right"
   },
   {
    "x0": -0.22,
    "x1": 1.92,
-   "z0": 1.36,
-   "z1": 1.54,
+   "z0": 1.39,
+   "z1": 1.45,
    "label": "sauna_cabin_back"
   },
   {
-   "x0": -0.2,
-   "x1": 1.06,
-   "z0": 3.36,
-   "z1": 3.53,
+   "x0": -0.22,
+   "x1": 0.42,
+   "z0": 3.43,
+   "z1": 3.47,
    "label": "sauna_glass_front"
   },
   {
    "x0": -0.05,
    "x1": 1.73,
-   "z0": 1.5,
+   "z0": 1.57,
    "z1": 2.68,
    "label": "sauna_bench"
   },
   {
-   "x0": 1.42,
-   "x1": 1.88,
-   "z0": 2.58,
-   "z1": 3.06,
+   "x0": 1.43,
+   "x1": 1.89,
+   "z0": 2.59,
+   "z1": 3.05,
    "label": "sauna_stove"
+  },
+  {
+   "x0": 1.2,
+   "x1": 1.44,
+   "z0": 2.98,
+   "z1": 3.22,
+   "label": "sauna_bucket"
   },
   {
    "x0": 2.21,
    "x1": 3.07,
    "z0": 2.1,
-   "z1": 4.0,
+   "z1": 4.22,
    "label": "sauna_lounger_a",
    "soft": true
   },
@@ -569,7 +625,7 @@ window.__MATEO_APARTMENT_LAYOUT = {
    "x0": 3.21,
    "x1": 4.07,
    "z0": 2.1,
-   "z1": 4.0,
+   "z1": 4.22,
    "label": "sauna_lounger_b",
    "soft": true
   },
@@ -581,6 +637,13 @@ window.__MATEO_APARTMENT_LAYOUT = {
    "label": "sauna_side_table"
   },
   {
+   "x0": 4.14,
+   "x1": 4.32,
+   "z0": 4.04,
+   "z1": 4.22,
+   "label": "sauna_plant"
+  },
+  {
    "x0": 7.92,
    "x1": 9.68,
    "z0": 2.22,
@@ -589,10 +652,10 @@ window.__MATEO_APARTMENT_LAYOUT = {
    "soft": true
   },
   {
-   "x0": 7.45,
-   "x1": 7.92,
-   "z0": 2.67,
-   "z1": 3.27,
+   "x0": 7.395,
+   "x1": 7.945,
+   "z0": 2.74,
+   "z1": 3.18,
    "label": "bath_sink"
   },
   {
@@ -601,6 +664,13 @@ window.__MATEO_APARTMENT_LAYOUT = {
    "z0": 3.42,
    "z1": 3.78,
    "label": "bath_stool"
+  },
+  {
+   "x0": 7.35,
+   "x1": 7.55,
+   "z0": 2.37,
+   "z1": 2.57,
+   "label": "bath_plant"
   },
   {
    "x0": 0.22,
@@ -619,11 +689,19 @@ window.__MATEO_APARTMENT_LAYOUT = {
    "soft": true
   },
   {
+   "x0": -0.62,
+   "x1": -0.34,
+   "z0": 10.32,
+   "z1": 10.6,
+   "label": "living_lamp_table"
+  },
+  {
    "x0": -11.02,
    "x1": -8.98,
    "z0": 11.47,
    "z1": 13.7,
-   "label": "bed"
+   "label": "bed",
+   "soft": true
   },
   {
    "x0": -11.75,
@@ -696,8 +774,8 @@ window.__MATEO_APARTMENT_LAYOUT = {
     5.3
    ],
    "opening": [
-    8.2,
-    9.2
+    7.3,
+    9.9
    ],
    "side": "north"
   },
@@ -743,8 +821,8 @@ window.__MATEO_APARTMENT_LAYOUT = {
   "arrive_epsilon": 0.06,
   "stand_up_s": 0.55,
   "arrive_blend_s": 0.48,
-  "grid_cell": 0.15,
-  "clearance": 0.14
+  "grid_cell": 0.06,
+  "clearance": 0.18
  },
  "camera": {
   "overview": {
@@ -889,5 +967,5 @@ window.__MATEO_APARTMENT_LAYOUT = {
   }
  },
  "floorY": 0.0155,
- "method": "Modulare Raumgruppen (bestehende v70-Szenen) auf gemeinsamem Grundriss mit Flur, Türen, kollisionsfreier 0,15-m-Raster-Wegfindung (A*) und weichen Kamerapresets; keine Duplizierung von Assets."
+ "method": "Modulare Raumgruppen (bestehende v70-Szenen) auf gemeinsamem Grundriss mit Flur, echten Türöffnungen, Körperradius-Clamping (0,18 m), 0,06-m-Raster-Wegfindung (A*) entlang der tatsächlichen Möbelgeometrie und ruhigen, geprüften Kamerapresets; keine Duplizierung von Assets."
 };

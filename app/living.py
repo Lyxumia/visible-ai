@@ -574,6 +574,19 @@ def variant_payloads(activity: dict, catalog: dict[str, dict], music: bool = Fal
                      and a.get("section") != "unassigned"]
     if len(cands) < 2:
         return []
+    # Never mix activities from another scene, equipment slot or outfit rule:
+    # a bed clip in the sauna or a standing stretch among lounge clips caused
+    # avatars to lie/stand in front of the furniture in earlier versions.
+    base_env = base.get("environment_binding") or {}
+    base_slot = str(base_env.get("slot") or "")
+    if base_slot:
+        same_slot = [c for c in cands if str((c.get("environment_binding") or {}).get("slot") or "") == base_slot]
+        if len(same_slot) >= 2:
+            cands = same_slot
+    base_outfit = base.get("required_outfit") or ""
+    same_outfit = [c for c in cands if (c.get("required_outfit") or "") == base_outfit]
+    if len(same_outfit) >= 2:
+        cands = same_outfit
     # Prefer the same posture (standing vs sitting vs lying) so variants do not
     # visibly jump between furniture levels; relax only if fewer than two remain.
     posture = (base.get("motion") or {}).get("posture") or ""

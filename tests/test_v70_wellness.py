@@ -448,8 +448,8 @@ class V70ClientContractTests(unittest.TestCase):
             self.assertIn(token, self.app, token)
 
     def test_sauna_scene_geometry_fx_camera_and_base_model_requests_in_client(self):
-        for token in ("addGroup('sauna'", "saunaSeats", "glassPane.position.set(-1.59, FY + 1.10, 0.365)",
-                      "new T.MeshPhysicalMaterial", "aufguss", "saunaStep", "_saunaStep",
+        for token in ("addGroup('sauna'", "saunaSeats", "glassPane.position.set(-1.91, FY + 1.10, 0.365)",
+                      "new T.BoxGeometry(.52, 2.00, .014)", "new T.MeshPhysicalMaterial", "aufguss", "saunaStep", "_saunaStep",
                       "function furniturePenetration", "_viewCamElev", "_viewFocusY",
                       "this.sceneName === 'sauna'", "_actorModelContext", "_modelContext",
                       "pose.context === 'sauna'", "pRoom === 'sauna'"):
@@ -473,12 +473,12 @@ class V70ClientContractTests(unittest.TestCase):
         self.assertIn('data-control-tab="environment"', self.html)
         self.assertIn("iconSauna", self.app) if "iconSauna" in self.app else None
         self.assertIn("sauna", self.app)
-        self.assertIn('content="mateo-v72"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v72';", self.app)
-        self.assertIn("var VERSION = 'mateo-v72';", self.sw)
-        for tok in ("/static/app.js?v=74", "/static/jannik.js?v=16", "/static/avatar3d.js?v=40",
-                    "/static/avatar3d_props.js?v=3", "/static/avatar3d_companion.js?v=17",
-                    "/static/styles.css?v=51"):
+        self.assertIn('content="mateo-v73"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v73';", self.app)
+        self.assertIn("var VERSION = 'mateo-v73';", self.sw)
+        for tok in ("/static/app.js?v=75", "/static/jannik.js?v=16", "/static/avatar3d.js?v=41",
+                    "/static/avatar3d_props.js?v=4", "/static/avatar3d_companion.js?v=17",
+                    "/static/styles.css?v=52"):
             self.assertIn(tok, self.html, tok)
             self.assertIn(tok, self.sw, tok)
         self.assertIn("animations_v70.glb", self.sw)

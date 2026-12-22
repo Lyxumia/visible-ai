@@ -1819,3 +1819,109 @@ body.mateo-view .mateo-view-exit:hover, body.mateo-view .mateo-view-exit:focus-v
   body.mateo-view #jannikPortrait { width: 100vw !important; height: 100dvh !important; }
 }
 .presentation-bg-select { max-width: 170px; min-height: 38px; padding: 6px 28px 6px 10px; font-size: 12px; }
+
+/* ============================================================================
+ * v73: Radikal vereinfachte Hauptoberfläche
+ * Avatar im Zentrum; sieben zentrale Funktionen direkt in einer flachen Leiste.
+ * Technische Statuschips und das alte Mehrfach-Menü sind ausgeblendet; alle
+ * Detailkonfigurationen liegen im Einstellungs-Sheet (Zahnrad).
+ * ========================================================================== */
+:root { --quickbar-h: 68px; --rail-w: 64px; --rail-total: 64px; }
+.stage { bottom: var(--quickbar-h); right: var(--rail-total); }
+.ui { bottom: var(--quickbar-h); }
+#topbar .status-pill, #topbar .top-chips, #btnControl, #btnPrivate, #btnPrivate.control-fab { display: none !important; }
+.topbar { padding: calc(var(--sat) + 10px) calc(var(--sar) + 14px) 8px calc(var(--sal) + 16px); pointer-events: none; }
+.topbar .brand-name { font-size: 19px; letter-spacing: .1px; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.quick-bar {
+  display: flex; align-items: stretch;
+  position: fixed; left: 0; right: var(--rail-total); bottom: 0; height: var(--quickbar-h); z-index: 40;
+  padding: 8px 12px calc(8px + var(--sab)); gap: 8px;
+  background: linear-gradient(180deg, rgba(22,17,14,.94), rgba(12,10,9,.985));
+  border-top: 1px solid rgba(255,226,196,.14);
+  box-shadow: 0 -10px 34px rgba(0,0,0,.42);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-sizing: border-box;
+}
+.qb-group { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 0; max-width: 210px; }
+.qb-group.qb-group-activity { max-width: 230px; flex: 1.35 1 0; }
+.qb-group label { font-size: 9.5px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--ink-3); padding-left: 2px; line-height: 1.1; }
+.qb-group select, .qb-button {
+  height: 36px; width: 100%; min-width: 0; padding: 0 24px 0 10px; border-radius: 10px;
+  background-color: rgba(255,236,214,.075); border: 1px solid rgba(255,226,196,.16); color: var(--ink);
+  font: inherit; font-size: 12.5px; font-weight: 580; line-height: 1.2;
+  text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
+  -webkit-appearance: none; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 15px, calc(100% - 10px) 15px;
+  background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
+}
+.qb-group select option { background: #171310; color: var(--ink); }
+.qb-button { padding: 0 10px; background-image: none; text-align: left; cursor: pointer; display: flex; align-items: center; }
+#quickActivityLabel { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qb-button:hover, .qb-group select:hover { border-color: rgba(242,200,143,.50); }
+.qb-button:focus-visible, .qb-group select:focus-visible { outline: 2px solid var(--amber-2); outline-offset: 1px; }
+.qb-living {
+  align-self: flex-end; height: 36px; padding: 0 13px; border-radius: 10px; display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,236,214,.06); border: 1px solid rgba(255,226,196,.16); color: var(--ink-2);
+  font-size: 12px; font-weight: 680; letter-spacing: .02em; white-space: nowrap; cursor: pointer; flex: 0 0 auto;
+}
+.qb-living-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-4); display: inline-block; }
+.qb-living[aria-pressed="true"] { background: linear-gradient(135deg, rgba(242,200,143,.95), rgba(217,139,74,.95)); color: #2a1a0b; border-color: rgba(255,236,210,.7); }
+.qb-living[aria-pressed="true"] .qb-living-dot { background: #2a1a0b; box-shadow: 0 0 0 4px rgba(42,26,11,.16); }
+.controls { background: linear-gradient(180deg, rgba(30,24,20,.84), rgba(14,11,10,.94)); }
+/* Single-level activity picker */
+.quick-modal { position: fixed; inset: 0; z-index: 96; display: flex; align-items: center; justify-content: center; padding: calc(var(--sat) + 14px) 12px calc(var(--sab) + 14px); background: rgba(8,7,6,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.quick-modal-card { width: min(96vw, 620px); max-height: min(84dvh, 760px); display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: linear-gradient(165deg, rgba(42,33,27,.98), rgba(18,14,12,.99)); border: 1px solid var(--line-2); box-shadow: 0 28px 80px rgba(0,0,0,.65); }
+.quick-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 8px; }
+.quick-modal-head h2 { margin: 0; font-size: 18px; font-weight: 650; color: var(--ink); }
+.quick-modal-head .icon-btn { width: 38px; height: 38px; font-size: 22px; line-height: 1; border-radius: 12px; color: var(--ink-2); background: rgba(255,236,214,.06); }
+.quick-modal-tools { display: grid; grid-template-columns: minmax(0,1fr) 170px; gap: 8px; padding: 0 14px 10px; }
+.quick-modal-tools input, .quick-modal-tools select { height: 40px; min-width: 0; border-radius: 11px; padding: 0 11px; background: rgba(8,6,5,.62); border: 1px solid var(--line); color: var(--ink); font-size: 14px; }
+.quick-activity-list { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.quick-activity-row { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; text-align: left; padding: 9px 11px; border-radius: 11px; background: rgba(255,236,214,.04); border: 1px solid transparent; cursor: pointer; }
+.quick-activity-row:hover, .quick-activity-row:focus-visible { background: rgba(242,200,143,.10); border-color: rgba(242,200,143,.36); }
+.quick-activity-row.is-private { opacity: .82; }
+.quick-activity-row .qa-name { font-size: 13px; font-weight: 620; color: var(--ink); line-height: 1.25; }
+.quick-activity-row .qa-meta { font-size: 10.5px; color: var(--ink-3); }
+.quick-activity-empty { padding: 18px 8px; text-align: center; color: var(--ink-3); font-size: 13px; }
+body.mateo-view #quickBar, body.mateo-view #quickActivityModal { display: none !important; }
+body.mateo-view .stage { bottom: 0 !important; right: 0 !important; }
+body.mateo-view .ui { bottom: 0 !important; }
+
+@media (orientation: portrait), (max-width: 899px) {
+  :root { --rail-w: 0px; --rail-total: 0px; --quickbar-h: calc(104px + var(--sab)); }
+  .quick-bar {
+    right: 0; height: var(--quickbar-h); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: auto; align-content: center; gap: 6px; padding: 7px 8px calc(7px + var(--sab));
+  }
+  .qb-group { max-width: none; flex: none; }
+  .qb-group.qb-group-activity { max-width: none; flex: none; }
+  .qb-group label { font-size: 8.5px; letter-spacing: .08em; }
+  .qb-group select, .qb-button { height: 36px; font-size: 12px; padding-left: 8px; padding-right: 20px; background-position: calc(100% - 11px) 15px, calc(100% - 7px) 15px; }
+  .qb-button { padding-right: 6px; }
+  .qb-living { height: 36px; align-self: end; padding: 0 9px; justify-content: center; font-size: 11.5px; }
+  .controls { bottom: calc(var(--sab) + 8px); }
+  .bottom-stack { bottom: calc(var(--sab) + 86px); }
+  .quick-modal-tools { grid-template-columns: 1fr; }
+  .quick-modal-card { width: 100%; max-height: min(82dvh, 700px); }
+}
+@media (orientation: landscape) and (min-width: 900px) {
+  .controls { width: var(--rail-total); padding: calc(var(--sat) + 8px) calc(var(--sar) + 6px) calc(var(--sab) + 8px) 6px; }
+  .ctl { width: 46px; height: 46px; }
+  .mic-btn { width: 54px; height: 54px; }
+  .control-fabs { display: none !important; }
+  .bottom-stack { bottom: calc(var(--sab) + 14px); }
+}
+
+@media (orientation: portrait), (max-width: 899px) {
+  .controls {
+    left: auto; right: 7px; top: 46%; bottom: auto; -webkit-transform: translateY(-50%); transform: translateY(-50%);
+    flex-direction: column; gap: 2px; padding: 5px; border-radius: 28px; max-width: none;
+  }
+  .controls > * { margin: 2px 0; }
+  .ctl { width: 44px; height: 44px; border-radius: 15px; }
+  .mic-btn { width: 52px; height: 52px; margin: 2px 0; }
+  .mic-btn .ic-mic { width: 23px; height: 23px; }
+  .ctl .ic { width: 20px; height: 20px; }
+  .bottom-stack { bottom: calc(var(--sab) + 22px); }
+}

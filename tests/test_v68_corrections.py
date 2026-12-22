@@ -333,15 +333,15 @@ class OutfitAndNudeClientContractsV68Tests(unittest.TestCase):
 
     def test_build_versions_and_sync_v68(self):
         from app import config
-        self.assertEqual(config.WEB_BUILD, "mateo-v72")
+        self.assertEqual(config.WEB_BUILD, "mateo-v73")
         self.assertEqual(self.app, (ROOT / "web/app.js").read_text(encoding="utf-8").replace("\r\n", "\n"))
         self.assertEqual(self.html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v72"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v72';", self.app)
-        self.assertIn("var VERSION = 'mateo-v72';", self.sw)
-        for tok in ("/static/app.js?v=74", "/static/jannik.js?v=16", "/static/avatar3d.js?v=40",
-                    "/static/avatar3d_props.js?v=3", "/static/avatar3d_companion.js?v=17",
-                    "/static/styles.css?v=51"):
+        self.assertIn('content="mateo-v73"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v73';", self.app)
+        self.assertIn("var VERSION = 'mateo-v73';", self.sw)
+        for tok in ("/static/app.js?v=75", "/static/jannik.js?v=16", "/static/avatar3d.js?v=41",
+                    "/static/avatar3d_props.js?v=4", "/static/avatar3d_companion.js?v=17",
+                    "/static/styles.css?v=52"):
             self.assertIn(tok, self.html, tok)
             self.assertIn(tok, self.sw, tok)
         # jannik voice phrase map must skip technically incompatible entries.

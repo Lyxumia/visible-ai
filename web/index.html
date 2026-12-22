@@ -6,7 +6,7 @@
   <title>Mateo – Visible AI</title>
   <meta name="description" content="Mateo – dein persönlicher KI-Begleiter von Visible AI.">
   <meta name="theme-color" content="#0f0d0c">
-  <meta name="mateo-build" content="mateo-v72">
+  <meta name="mateo-build" content="mateo-v73">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/static/icons/icon-512.png">
-  <link rel="stylesheet" href="/static/styles.css?v=51">
+  <link rel="stylesheet" href="/static/styles.css?v=52">
 </head>
 <body>
 
@@ -647,6 +647,54 @@
   <div id="mateoViewHud" class="mateo-view-hud" hidden>MATEO VIEW</div>
   <button id="mateoViewExit" class="mateo-view-exit" type="button" hidden aria-label="MATEO VIEW beenden">MATEO VIEW beenden</button>
 
+  <!-- ============ Vereinfachte Hauptsteuerung (direkt erreichbar) ============ -->
+  <nav id="quickBar" class="quick-bar" aria-label="Hauptsteuerung">
+    <div class="qb-group">
+      <label for="quickAvatar">Avatar</label>
+      <select id="quickAvatar" aria-label="Avatar auswählen"></select>
+    </div>
+    <div class="qb-group">
+      <label for="quickCompanion">Companion</label>
+      <select id="quickCompanion" aria-label="Companion auswählen"></select>
+    </div>
+    <div class="qb-group">
+      <label for="quickOutfit">Bekleidung</label>
+      <select id="quickOutfit" aria-label="Bekleidung auswählen"></select>
+    </div>
+    <div class="qb-group qb-group-activity">
+      <label for="quickActivityBtn">Aktivität</label>
+      <button id="quickActivityBtn" class="qb-button" type="button" aria-haspopup="dialog" aria-controls="quickActivityModal">
+        <span id="quickActivityLabel">Aktivität wählen</span>
+      </button>
+    </div>
+    <div class="qb-group">
+      <label for="quickRoom">Raum</label>
+      <select id="quickRoom" aria-label="Raum auswählen"></select>
+    </div>
+    <div class="qb-group">
+      <label for="quickCamera">Kamera</label>
+      <select id="quickCamera" aria-label="Kameramodus auswählen"></select>
+    </div>
+    <button id="quickLivingBtn" class="qb-living" type="button" aria-pressed="false">
+      <span class="qb-living-dot" aria-hidden="true"></span><span>Living</span>
+    </button>
+  </nav>
+
+  <!-- Einstufige Aktivitätsauswahl -->
+  <div id="quickActivityModal" class="quick-modal" hidden>
+    <div class="quick-modal-card" role="dialog" aria-modal="true" aria-labelledby="quickActivityTitle">
+      <header class="quick-modal-head">
+        <h2 id="quickActivityTitle">Aktivität wählen</h2>
+        <button id="quickActivityClose" class="icon-btn" type="button" aria-label="Aktivitätsauswahl schließen">×</button>
+      </header>
+      <div class="quick-modal-tools">
+        <input id="quickActivitySearch" type="search" placeholder="Aktivität suchen …" autocomplete="off" aria-label="Aktivität suchen">
+        <select id="quickActivityCategory" aria-label="Bereich filtern"></select>
+      </div>
+      <div id="quickActivityList" class="quick-activity-list" role="listbox" aria-label="Aktivitäten"></div>
+    </div>
+  </div>
+
 </div>
 
 <!-- Stiller Loop für Wake-Lock-Fallback (iOS); wird nur nach User-Gesture gestartet, falls /static/wakelock.mp4 existiert -->
@@ -654,13 +702,13 @@
 
 <script src="/static/rig.js?v=24"></script>
 <script src="/static/jannik.js?v=16"></script>
-<script src="/static/avatar3d_layout.js?v=2"></script>
+<script src="/static/avatar3d_layout.js?v=3"></script>
 <script src="/static/vendor/three.min.js"></script>
 <script src="/static/vendor/GLTFLoader.js"></script>
-<script src="/static/avatar3d.js?v=40"></script>
-<script src="/static/avatar3d_props.js?v=3"></script>
+<script src="/static/avatar3d.js?v=41"></script>
+<script src="/static/avatar3d_props.js?v=4"></script>
 <script src="/static/avatar3d_companion.js?v=17"></script>
-<script src="/static/avatar3d_apartment.js?v=3"></script>
-<script src="/static/app.js?v=74"></script>
+<script src="/static/avatar3d_apartment.js?v=4"></script>
+<script src="/static/app.js?v=75"></script>
 </body>
 </html>

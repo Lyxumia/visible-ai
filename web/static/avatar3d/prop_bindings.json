@@ -54,7 +54,11 @@
    "focusX": 0.16,
    "focusZ": -0.23,
    "waterY": 0.415,
-   "backrest": true
+   "backrest": true,
+   "approach": {
+    "x": 0.43,
+    "z": 0.78
+   }
   },
   "bad_bathtub_relax": {
    "slot": "tub",
@@ -64,7 +68,11 @@
    "focusX": 0.16,
    "focusZ": -0.23,
    "waterY": 0.415,
-   "backrest": true
+   "backrest": true,
+   "approach": {
+    "x": 0.43,
+    "z": 0.78
+   }
   },
   "bad_bathtub_phone": {
    "slot": "tub",
@@ -74,79 +82,87 @@
    "focusX": 0.16,
    "focusZ": -0.23,
    "waterY": 0.415,
-   "backrest": true
+   "backrest": true,
+   "approach": {
+    "x": 0.43,
+    "z": 0.78
+   }
   },
   "bad_shower": {
    "slot": "shower",
-   "x": -0.88,
-   "z": 0.46,
-   "yaw": 0.08,
-   "focusX": -0.8,
-   "focusZ": 0.24
+   "x": -0.92,
+   "z": 0.62,
+   "yaw": 3.221592653589793,
+   "focusX": -0.86,
+   "focusZ": 0.36,
+   "approach": {
+    "x": -0.92,
+    "z": 0.62
+   }
   },
   "bad_hair": {
    "slot": "sink",
-   "x": -0.72,
-   "z": 0.22,
-   "yaw": -0.18,
-   "focusX": -0.8,
+   "x": -1.0,
+   "z": 0.44,
+   "yaw": 3.021592653589793,
+   "focusX": -1.0,
    "focusZ": 0.1
   },
   "bad_care": {
    "slot": "sink",
-   "x": -0.72,
-   "z": 0.2,
-   "yaw": -0.12,
-   "focusX": -0.8,
-   "focusZ": 0.08
+   "x": -1.0,
+   "z": 0.44,
+   "yaw": 3.021592653589793,
+   "focusX": -1.0,
+   "focusZ": 0.1
   },
   "bad_shave": {
    "slot": "sink",
-   "x": -0.72,
-   "z": 0.2,
-   "yaw": -0.12,
-   "focusX": -0.8,
-   "focusZ": 0.08
+   "x": -1.0,
+   "z": 0.44,
+   "yaw": 3.021592653589793,
+   "focusX": -1.0,
+   "focusZ": 0.1
   },
   "bad_shave_talk": {
    "slot": "sink",
-   "x": -0.72,
-   "z": 0.2,
-   "yaw": -0.12,
-   "focusX": -0.8,
-   "focusZ": 0.08
+   "x": -1.0,
+   "z": 0.44,
+   "yaw": 3.021592653589793,
+   "focusX": -1.0,
+   "focusZ": 0.1
   },
   "bad_stubble_check_01": {
    "slot": "sink",
-   "x": -0.72,
-   "z": 0.2,
-   "yaw": -0.12,
-   "focusX": -0.8,
-   "focusZ": 0.08
+   "x": -1.0,
+   "z": 0.44,
+   "yaw": 3.021592653589793,
+   "focusX": -1.0,
+   "focusZ": 0.1
   },
   "bad_stubble_check_02": {
    "slot": "sink",
-   "x": -0.72,
-   "z": 0.2,
-   "yaw": -0.12,
-   "focusX": -0.8,
-   "focusZ": 0.08
+   "x": -1.0,
+   "z": 0.44,
+   "yaw": 3.021592653589793,
+   "focusX": -1.0,
+   "focusZ": 0.1
   },
   "bad_shaving": {
    "slot": "sink",
-   "x": -0.72,
-   "z": 0.2,
-   "yaw": -0.12,
-   "focusX": -0.8,
-   "focusZ": 0.08
+   "x": -1.0,
+   "z": 0.44,
+   "yaw": 3.021592653589793,
+   "focusX": -1.0,
+   "focusZ": 0.1
   },
   "ls_date_mirror": {
    "slot": "sink",
-   "x": -0.72,
-   "z": 0.2,
-   "yaw": -0.12,
-   "focusX": -0.8,
-   "focusZ": 0.08
+   "x": -1.0,
+   "z": 0.44,
+   "yaw": 3.021592653589793,
+   "focusX": -1.0,
+   "focusZ": 0.1
   },
   "bad_leg_waxing": {
    "slot": "stool",
@@ -155,12 +171,16 @@
    "yaw": 0.15,
    "focusX": -0.24,
    "focusZ": 0.36,
-   "seatTopY": 0.5
+   "seatTopY": 0.5,
+   "approach": {
+    "x": -0.22,
+    "z": 1.04
+   }
   },
   "bad_choosing_clothes": {
    "slot": "clothes",
-   "x": 0.3,
-   "z": 0.54,
+   "x": 0.35,
+   "z": 0.75,
    "yaw": 0.1,
    "focusX": 0.2,
    "focusZ": 0.3
@@ -168,27 +188,31 @@
   "k70_clean_bathtub": {
    "slot": "tub_clean",
    "x": 0.62,
-   "z": 0.58,
+   "z": 0.75,
    "yaw": 0.1608,
    "focusX": 0.5,
-   "focusZ": 0.18,
+   "focusZ": 0.2,
    "floorY": 0.0155
   },
   "w70_cool_down": {
    "slot": "shower",
-   "x": -0.88,
-   "z": 0.46,
-   "yaw": 0.08,
-   "focusX": -0.8,
-   "focusZ": 0.24
+   "x": -0.92,
+   "z": 0.62,
+   "yaw": 3.221592653589793,
+   "focusX": -0.86,
+   "focusZ": 0.36,
+   "approach": {
+    "x": -0.92,
+    "z": 0.62
+   }
   },
   "k70_clean_toilet": {
    "slot": "bathroom_front",
-   "x": -0.18,
-   "z": 0.58,
+   "x": 0.72,
+   "z": 0.86,
    "yaw": 0.04,
-   "focusX": -0.18,
-   "focusZ": 0.24,
+   "focusX": 0.72,
+   "focusZ": 0.52,
    "floorY": 0.0155
   }
  },
@@ -2622,8 +2646,8 @@
     "topY": 0.995
    },
    "islandStool": {
-    "x": 1.03,
-    "z": 0.58,
+    "x": 0.35,
+    "z": 0.8,
     "seatY": 0.528
    },
    "dining": {
@@ -2637,13 +2661,13 @@
    "chairs": [
     {
      "x": 1.72,
-     "z": -0.42,
+     "z": -0.24,
      "seatY": 0.48,
      "yaw": 0.0
     },
     {
      "x": 2.32,
-     "z": -0.42,
+     "z": -0.24,
      "seatY": 0.48,
      "yaw": 0.0
     }
@@ -2720,7 +2744,11 @@
     "z0": -1.66,
     "z1": 0.38,
     "h": 2.22,
-    "glassZ": 0.39
+    "glassZ": 0.39,
+    "glassX0": -2.22,
+    "glassX1": -1.6,
+    "doorX0": -1.56,
+    "doorX1": -0.16
    },
    "lowerBench": {
     "x": -1.16,
@@ -2831,10 +2859,10 @@
     "focusZ": -0.18
    },
    "k70_wash_talk_guy": {
-    "x": -2.55,
-    "z": -0.6,
+    "x": -1.15,
+    "z": -0.62,
     "yaw": 0.4007,
-    "focusX": -2.05,
+    "focusX": -1.5,
     "focusZ": -0.18
    },
    "k70_counter_clean_01": {
@@ -2943,49 +2971,65 @@
     "focusZ": -0.16
    },
    "k70_island_sit": {
-    "x": 1.03,
-    "z": 0.58,
+    "x": 0.35,
+    "z": 0.8,
     "yaw": -1.6438,
     "focusX": 1.12,
-    "focusZ": -0.08
+    "focusZ": -0.08,
+    "approach": {
+     "x": 0.35,
+     "z": 1.22
+    }
    },
    "k70_tea_sip_talk": {
     "x": 1.72,
-    "z": -0.42,
+    "z": -0.24,
     "yaw": -0.0551,
     "focusX": 2.02,
     "focusZ": 0.24,
-    "seatTop": 0.5
+    "seatTop": 0.5,
+    "approach": {
+     "x": 1.72,
+     "z": -0.8
+    }
    },
    "k70_tea_sip_silent": {
     "x": 2.32,
-    "z": -0.42,
+    "z": -0.24,
     "yaw": -0.0532,
     "focusX": 2.02,
     "focusZ": 0.24,
-    "seatTop": 0.5
+    "seatTop": 0.5,
+    "approach": {
+     "x": 2.32,
+     "z": -0.8
+    }
    },
    "k70_cereal_choke": {
     "x": 1.72,
-    "z": -0.42,
+    "z": -0.24,
     "yaw": 0.0018,
     "focusX": 2.02,
     "focusZ": 0.24,
-    "seatTop": 0.467
+    "seatTop": 0.467,
+    "approach": {
+     "x": 1.72,
+     "z": -0.8
+    }
    },
    "k70_tea_pour_talk": {
-    "x": 2.74,
-    "z": 0.22,
-    "yaw": -0.5301,
-    "focusX": 2.15,
-    "focusZ": 0.3
+    "x": 1.12,
+    "z": 0.35,
+    "yaw": 1.5907,
+    "focusX": 2.02,
+    "focusZ": 0.38
    },
    "k70_tea_pour_silent": {
-    "x": 2.74,
-    "z": 0.22,
-    "yaw": -0.5301,
-    "focusX": 2.15,
-    "focusZ": 0.3
+    "x": 1.12,
+    "z": 0.35,
+    "yaw": 1.5907,
+    "focusX": 2.02,
+    "focusZ": 0.38
    },
    "k70_apple_01": {
     "x": 2.76,
@@ -2993,7 +3037,11 @@
     "yaw": 1.5557,
     "focusX": 3.24,
     "focusZ": -0.3,
-    "floorY": 0.0555
+    "floorY": 0.0555,
+    "approach": {
+     "x": 3.24,
+     "z": 0.42
+    }
    },
    "k70_apple_03": {
     "x": 2.76,
@@ -3001,7 +3049,11 @@
     "yaw": 1.6371,
     "focusX": 3.24,
     "focusZ": -0.3,
-    "floorY": 0.0555
+    "floorY": 0.0555,
+    "approach": {
+     "x": 3.24,
+     "z": 0.42
+    }
    },
    "k70_apple_02": {
     "x": 3.72,
@@ -3009,7 +3061,11 @@
     "yaw": 1.5764,
     "focusX": 3.24,
     "focusZ": -0.3,
-    "floorY": 0.0555
+    "floorY": 0.0555,
+    "approach": {
+     "x": 3.24,
+     "z": 0.42
+    }
    },
    "k70_apple_04": {
     "x": 3.72,
@@ -3017,7 +3073,11 @@
     "yaw": 1.5883,
     "focusX": 3.24,
     "focusZ": -0.3,
-    "floorY": 0.0555
+    "floorY": 0.0555,
+    "approach": {
+     "x": 3.24,
+     "z": 0.42
+    }
    },
    "k70_bowl_drink": {
     "x": 3.24,
@@ -3025,7 +3085,11 @@
     "yaw": -0.0128,
     "focusX": 3.24,
     "focusZ": -0.28,
-    "floorY": 0.0555
+    "floorY": 0.0555,
+    "approach": {
+     "x": 3.24,
+     "z": 0.42
+    }
    },
    "k70_bowl_eat_01": {
     "x": 3.24,
@@ -3033,7 +3097,11 @@
     "yaw": -0.0867,
     "focusX": 3.24,
     "focusZ": -0.28,
-    "floorY": 0.0555
+    "floorY": 0.0555,
+    "approach": {
+     "x": 3.24,
+     "z": 0.42
+    }
    },
    "k70_bowl_eat_02": {
     "x": 3.24,
@@ -3041,7 +3109,11 @@
     "yaw": -0.0867,
     "focusX": 3.24,
     "focusZ": -0.28,
-    "floorY": 0.0555
+    "floorY": 0.0555,
+    "approach": {
+     "x": 3.24,
+     "z": 0.42
+    }
    },
    "k70_bowl_give_01": {
     "x": 3.24,
@@ -3049,7 +3121,11 @@
     "yaw": -0.0238,
     "focusX": 3.24,
     "focusZ": -0.28,
-    "floorY": 0.0555
+    "floorY": 0.0555,
+    "approach": {
+     "x": 3.24,
+     "z": 0.42
+    }
    },
    "k70_bowl_give_02": {
     "x": 3.24,
@@ -3057,7 +3133,11 @@
     "yaw": -3.0935,
     "focusX": 3.24,
     "focusZ": -0.28,
-    "floorY": 0.0555
+    "floorY": 0.0555,
+    "approach": {
+     "x": 3.24,
+     "z": 0.42
+    }
    },
    "k70_bowl_drink_child": {
     "x": 3.24,
@@ -3065,7 +3145,11 @@
     "yaw": -0.0134,
     "focusX": 3.24,
     "focusZ": -0.28,
-    "floorY": 0.0555
+    "floorY": 0.0555,
+    "approach": {
+     "x": 3.24,
+     "z": 0.42
+    }
    },
    "k70_sweep_plate": {
     "x": 1.02,
@@ -3090,7 +3174,11 @@
     "focusX": 0.05,
     "focusZ": -0.3,
     "camYaw": 0.95,
-    "seatTop": 0.453
+    "seatTop": 0.453,
+    "approach": {
+     "x": 0.0,
+     "z": 0.95
+    }
    },
    "k70_pc_help_b": {
     "x": 0.0,
@@ -3099,11 +3187,15 @@
     "focusX": 0.05,
     "focusZ": -0.32,
     "camYaw": 0.95,
-    "seatTop": 0.496
+    "seatTop": 0.496,
+    "approach": {
+     "x": 0.0,
+     "z": 0.95
+    }
    },
    "k70_pc_help_a": {
-    "x": 0.64,
-    "z": 0.08,
+    "x": 0.66,
+    "z": 0.16,
     "yaw": 0.0,
     "focusX": 0.05,
     "focusZ": -0.32,
@@ -3121,6 +3213,10 @@
     "floorY": 0.0155,
     "seatSlot": "lowerA",
     "seatTop": 0.41,
+    "approach": {
+     "x": -1.55,
+     "z": -0.08
+    },
     "companion": {
      "x": -0.77,
      "z": -0.47,
@@ -3130,7 +3226,11 @@
      "floorY": 0.0155,
      "seatSlot": "lowerB",
      "seatTop": 0.41,
-     "camYaw": 0.1
+     "camYaw": 0.1,
+     "approach": {
+      "x": -1.05,
+      "z": -0.08
+     }
     }
    },
    "rascgal_sit_04": {
@@ -3143,6 +3243,10 @@
     "floorY": 0.41,
     "seatSlot": "upperA",
     "seatTop": 0.775,
+    "approach": {
+     "x": -1.55,
+     "z": -0.08
+    },
     "companion": {
      "x": -0.77,
      "z": -1.08,
@@ -3152,7 +3256,11 @@
      "floorY": 0.41,
      "seatSlot": "upperB",
      "seatTop": 0.775,
-     "camYaw": 0.1
+     "camYaw": 0.1,
+     "approach": {
+      "x": -1.05,
+      "z": -0.08
+     }
     }
    },
    "k70_tea_sip_silent": {
@@ -3165,6 +3273,10 @@
     "floorY": 0.0155,
     "seatSlot": "lowerA",
     "seatTop": 0.41,
+    "approach": {
+     "x": -1.55,
+     "z": -0.08
+    },
     "companion": {
      "x": -0.77,
      "z": -0.47,
@@ -3174,7 +3286,11 @@
      "floorY": 0.0155,
      "seatSlot": "lowerB",
      "seatTop": 0.41,
-     "camYaw": 0.1
+     "camYaw": 0.1,
+     "approach": {
+      "x": -1.05,
+      "z": -0.08
+     }
     }
    },
    "k70_tea_sip_talk": {
@@ -3187,6 +3303,10 @@
     "floorY": 0.0155,
     "seatSlot": "lowerA",
     "seatTop": 0.41,
+    "approach": {
+     "x": -1.55,
+     "z": -0.08
+    },
     "companion": {
      "x": -0.77,
      "z": -0.47,
@@ -3196,7 +3316,11 @@
      "floorY": 0.0155,
      "seatSlot": "lowerB",
      "seatTop": 0.41,
-     "camYaw": 0.1
+     "camYaw": 0.1,
+     "approach": {
+      "x": -1.05,
+      "z": -0.08
+     }
     }
    },
    "a2sit_sitzgespraech_01": {
@@ -3209,6 +3333,10 @@
     "floorY": 0.0155,
     "seatSlot": "lowerA",
     "seatTop": 0.41,
+    "approach": {
+     "x": -1.55,
+     "z": -0.08
+    },
     "companion": {
      "x": -0.77,
      "z": -0.47,
@@ -3218,7 +3346,11 @@
      "floorY": 0.0155,
      "seatSlot": "lowerB",
      "seatTop": 0.41,
-     "camYaw": 0.1
+     "camYaw": 0.1,
+     "approach": {
+      "x": -1.05,
+      "z": -0.08
+     }
     }
    },
    "a2sit_sitzgespraech_02": {
@@ -3231,6 +3363,10 @@
     "floorY": 0.0155,
     "seatSlot": "lowerB",
     "seatTop": 0.41,
+    "approach": {
+     "x": -1.05,
+     "z": -0.08
+    },
     "companion": {
      "x": -1.55,
      "z": -0.47,
@@ -3240,19 +3376,23 @@
      "floorY": 0.0155,
      "seatSlot": "lowerA",
      "seatTop": 0.41,
-     "camYaw": 0.1
+     "camYaw": 0.1,
+     "approach": {
+      "x": -1.55,
+      "z": -0.08
+     }
     }
    },
    "k70_tea_pour_silent": {
-    "x": -0.98,
-    "z": -0.1,
+    "x": -1.05,
+    "z": -0.08,
     "yaw": 1.5907,
     "focusX": -0.62,
     "focusZ": -0.16,
     "camYaw": 0.1,
     "floorY": 0.0155,
     "companion": {
-     "x": -1.42,
+     "x": -1.48,
      "z": -0.02,
      "yaw": 1.5907,
      "focusX": -0.66,
@@ -3265,15 +3405,15 @@
     }
    },
    "k70_tea_pour_talk": {
-    "x": -0.98,
-    "z": -0.1,
+    "x": -1.05,
+    "z": -0.08,
     "yaw": 1.5907,
     "focusX": -0.62,
     "focusZ": -0.16,
     "camYaw": 0.1,
     "floorY": 0.0155,
     "companion": {
-     "x": -1.42,
+     "x": -1.48,
      "z": -0.02,
      "yaw": 1.5907,
      "focusX": -0.66,
@@ -3286,19 +3426,19 @@
     }
    },
    "stretch": {
-    "x": 0.0,
-    "z": 0.9,
+    "x": -0.35,
+    "z": 0.55,
     "yaw": 0.0,
-    "focusX": 0.12,
-    "focusZ": 0.45,
+    "focusX": -0.35,
+    "focusZ": 0.35,
     "camYaw": 0.1,
     "floorY": 0.0155,
     "companion": {
-     "x": 2.28,
-     "z": 0.9,
+     "x": -0.78,
+     "z": 0.48,
      "yaw": 0.0,
-     "focusX": 1.95,
-     "focusZ": 0.45,
+     "focusX": -0.78,
+     "focusZ": 0.3,
      "camYaw": 0.1,
      "floorY": 0.0155
     }
@@ -3309,24 +3449,32 @@
     "yaw": 0.0,
     "focusX": 0.64,
     "focusZ": 0.08,
-    "camYaw": 0.16,
-    "camElev": 0.72,
-    "focusY": 0.64,
+    "camYaw": 0.0,
+    "camElev": 0.24,
+    "focusY": 0.72,
     "floorY": 0.502,
     "seatSlot": "loungerA",
     "seatTop": 0.5,
+    "approach": {
+     "x": 0.64,
+     "z": 1.47
+    },
     "companion": {
      "x": 1.64,
      "z": -0.148,
      "yaw": 0.0,
      "focusX": 1.64,
      "focusZ": 0.08,
-     "camYaw": 0.16,
-     "camElev": 0.72,
-     "focusY": 0.64,
+     "camYaw": 0.0,
+     "camElev": 0.24,
+     "focusY": 0.72,
      "floorY": 0.502,
      "seatSlot": "loungerB",
-     "seatTop": 0.5
+     "seatTop": 0.5,
+     "approach": {
+      "x": 1.64,
+      "z": 1.47
+     }
     }
    },
    "a2lie_aufwachen_01": {
@@ -3335,24 +3483,32 @@
     "yaw": 0.0,
     "focusX": 0.64,
     "focusZ": 0.08,
-    "camYaw": 0.16,
-    "camElev": 0.72,
-    "focusY": 0.64,
+    "camYaw": 0.0,
+    "camElev": 0.24,
+    "focusY": 0.72,
     "floorY": 0.502,
     "seatSlot": "loungerA",
     "seatTop": 0.5,
+    "approach": {
+     "x": 0.64,
+     "z": 1.47
+    },
     "companion": {
      "x": 1.64,
      "z": -0.06,
      "yaw": 0.0,
      "focusX": 1.64,
      "focusZ": 0.08,
-     "camYaw": 0.16,
-     "camElev": 0.72,
-     "focusY": 0.64,
+     "camYaw": 0.0,
+     "camElev": 0.24,
+     "focusY": 0.72,
      "floorY": 0.502,
      "seatSlot": "loungerB",
-     "seatTop": 0.5
+     "seatTop": 0.5,
+     "approach": {
+      "x": 1.64,
+      "z": 1.47
+     }
     }
    },
    "a2lie_aufwachen_05": {
@@ -3361,24 +3517,32 @@
     "yaw": 0.0,
     "focusX": 0.64,
     "focusZ": 0.08,
-    "camYaw": 0.16,
-    "camElev": 0.72,
-    "focusY": 0.64,
+    "camYaw": 0.0,
+    "camElev": 0.24,
+    "focusY": 0.72,
     "floorY": 0.502,
     "seatSlot": "loungerA",
     "seatTop": 0.5,
+    "approach": {
+     "x": 0.64,
+     "z": 1.47
+    },
     "companion": {
      "x": 1.64,
      "z": -0.129,
      "yaw": 0.0,
      "focusX": 1.64,
      "focusZ": 0.08,
-     "camYaw": 0.16,
-     "camElev": 0.72,
-     "focusY": 0.64,
+     "camYaw": 0.0,
+     "camElev": 0.24,
+     "focusY": 0.72,
      "floorY": 0.502,
      "seatSlot": "loungerB",
-     "seatTop": 0.5
+     "seatTop": 0.5,
+     "approach": {
+      "x": 1.64,
+      "z": 1.47
+     }
     }
    }
   },
@@ -3388,56 +3552,56 @@
  "scene_defaults": {
   "kitchen": {
    "primary": {
-    "x": 1.95,
-    "z": 0.82,
+    "x": -0.9,
+    "z": 0.95,
     "yaw": 0.0,
-    "focusX": 1.85,
-    "focusZ": 0.32
+    "focusX": -0.9,
+    "focusZ": 0.55
    },
    "companion": {
-    "x": 1.05,
-    "z": 0.62,
+    "x": -1.5,
+    "z": 0.95,
     "yaw": 0.0,
-    "focusX": 1.45,
-    "focusZ": 0.22
+    "focusX": -1.5,
+    "focusZ": 0.55
    }
   },
   "study": {
    "primary": {
-    "x": 0.28,
-    "z": 0.86,
+    "x": 0.85,
+    "z": 0.95,
     "yaw": 0.0,
-    "focusX": 0.05,
-    "focusZ": -0.25,
-    "camYaw": 0.42
+    "focusX": 0.5,
+    "focusZ": 0.2,
+    "camYaw": 0.0
    },
    "companion": {
-    "x": -0.68,
-    "z": 0.62,
+    "x": -0.75,
+    "z": 0.85,
     "yaw": 0.0,
     "focusX": 0.05,
-    "focusZ": -0.2,
-    "camYaw": 0.42
+    "focusZ": 0.2,
+    "camYaw": 0.0
    }
   },
   "sauna": {
    "primary": {
-    "x": -0.16,
-    "z": 0.78,
+    "x": -1.05,
+    "z": -0.05,
     "yaw": 0.0,
-    "focusX": -0.3,
-    "focusZ": 0.02,
-    "camYaw": 0.1,
-    "camLift": 0.05
+    "focusX": -1.05,
+    "focusZ": 0.1,
+    "camYaw": 0.0,
+    "camLift": 0.0
    },
    "companion": {
-    "x": 0.36,
-    "z": 0.74,
+    "x": -1.55,
+    "z": -0.05,
     "yaw": 0.0,
-    "focusX": -0.1,
-    "focusZ": -0.05,
-    "camYaw": 0.1,
-    "camLift": 0.05
+    "focusX": -1.55,
+    "focusZ": 0.1,
+    "camYaw": 0.0,
+    "camLift": 0.0
    }
   }
  },
@@ -3476,8 +3640,8 @@
     "topY": 0.995
    },
    "islandStool": {
-    "x": 1.03,
-    "z": 0.58,
+    "x": 0.35,
+    "z": 0.8,
     "seatY": 0.528
    },
    "dining": {
@@ -3491,13 +3655,13 @@
    "chairs": [
     {
      "x": 1.72,
-     "z": -0.42,
+     "z": -0.24,
      "seatY": 0.48,
      "yaw": 0.0
     },
     {
      "x": 2.32,
-     "z": -0.42,
+     "z": -0.24,
      "seatY": 0.48,
      "yaw": 0.0
     }
@@ -3554,7 +3718,11 @@
     "z0": -1.66,
     "z1": 0.38,
     "h": 2.22,
-    "glassZ": 0.39
+    "glassZ": 0.39,
+    "glassX0": -2.22,
+    "glassX1": -1.6,
+    "doorX0": -1.56,
+    "doorX1": -0.16
    },
    "lowerBench": {
     "x": -1.16,

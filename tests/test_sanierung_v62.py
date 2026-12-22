@@ -109,9 +109,10 @@ class CuratedOfferingTests(unittest.TestCase):
                 self.assertIn(aid, public_ids, (phase, aid))
                 self.assertIn(aid, pair_roles, (phase, aid))
 
-    def test_reclined_is_lying_not_bed_edge_and_tinisims_uses_both_arms(self):
+    def test_reclined_uses_safe_bed_edge_and_tinisims_uses_both_arms(self):
         js = (ROOT / "web/static/avatar3d.js").read_text(encoding="utf-8")
-        self.assertIn("if (name === 'reclined') return {type: 'bed_flat', yaw: 0};", js)
+        self.assertIn("if (name === 'reclined') return {type: 'bed_edge', yaw: 0};", js)
+        self.assertIn("/^(seated|arms_behind_head|crossleg|reclined)$/", js)
         self.assertIn("var angles = [-28 * Math.PI / 180, 28 * Math.PI / 180];", js)
         self.assertIn("b__L_UpperArm__", js)
 
@@ -159,7 +160,7 @@ class UiAndLiveStabilityTests(unittest.TestCase):
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
         self.assertNotIn("client.navigate", sw)
         self.assertIn("sw-activated", sw)
-        self.assertIn("VERSION = 'mateo-v72'", sw)
+        self.assertIn("VERSION = 'mateo-v73'", sw)
 
 
 if __name__ == "__main__":

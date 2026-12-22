@@ -161,7 +161,7 @@ class ApartmentLayoutTests(unittest.TestCase):
         self.assertGreater(phases["evening"]["key"], phases["night"]["key"])
         # Sauna/fitness fixed-room views use their front hallway preset (roofs/signs
         # would block an overhead top-down fit).
-        self.assertEqual(self.lay["rooms"]["sauna"]["camera"]["pos"], [0.2, 2.25, 5.6])
+        self.assertEqual(self.lay["rooms"]["sauna"]["camera"]["pos"], [3.0, 1.75, 5.95])
         self.assertEqual(self.lay["rooms"]["fitness"]["camera"]["pos"], [5.8, 2.0, 5.17])
         sound = self.lay["lighting"]["ambientSound"]
         self.assertTrue(sound["default"])
@@ -374,12 +374,12 @@ class ApartmentClientContractTests(unittest.TestCase):
         self.assertEqual(self.app, self.app_static)
         self.assertEqual(self.html, (WEB / "static/index.html").read_text(encoding="utf-8"))
         self.assertEqual(self.css, (WEB / "static/styles.css").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v72"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v72';", self.app)
-        self.assertIn("var VERSION = 'mateo-v72';", self.sw)
-        for tok in ("/static/app.js?v=74", "/static/avatar3d.js?v=40", "/static/avatar3d_layout.js?v=2",
-                    "/static/avatar3d_apartment.js?v=3", "/static/avatar3d_companion.js?v=17",
-                    "/static/avatar3d_props.js?v=3", "/static/styles.css?v=51", "/static/avatar3d/apartment.json"):
+        self.assertIn('content="mateo-v73"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v73';", self.app)
+        self.assertIn("var VERSION = 'mateo-v73';", self.sw)
+        for tok in ("/static/app.js?v=75", "/static/avatar3d.js?v=41", "/static/avatar3d_layout.js?v=3",
+                    "/static/avatar3d_apartment.js?v=4", "/static/avatar3d_companion.js?v=17",
+                    "/static/avatar3d_props.js?v=4", "/static/styles.css?v=52", "/static/avatar3d/apartment.json"):
             self.assertIn(tok, self.html if tok != "/static/avatar3d/apartment.json" else self.sw, tok)
             self.assertIn(tok, self.sw, tok)
         # Script order: layout before avatar3d, apartment layer after companion, before app.
@@ -390,11 +390,11 @@ class ApartmentClientContractTests(unittest.TestCase):
     def test_walking_transitions_culling_and_camera_controls_exist(self):
         for tok in ("setApartmentMode", "setApartmentActorRoom", "_aptApplyCamera", "_aptDesiredCamera",
                     "apartmentStartWalk", "_aptStepWalks", "stand_up", "arrive_blend_s",
-                    "_aptOverrideWalk", "_aptRoomAtWorld", "actual === 'hallway'", "mode === 'overview'",
-                    "follow_companion", "auto_shared", "fixed_room", "setApartmentDayLight",
-                    "_aptVisibility", "visibleRooms", "getApartmentMetrics", "function clampCamera",
-                    "clampCamera({ x: posX", "roomHasFullOpening", "measureFrame", "blockedAt",
-                    "fixedRoomHasFullDoor", "placeAllRoomGroups", "placeRoomGroup"):
+                    "_aptOverrideWalk", "_aptRoomAtWorld", "actualRoom === 'hallway'", "mode === 'overview'",
+                    "follow_companion", "shared", "fixed_room", "setApartmentDayLight",
+                    "_aptVisibility", "visibleRooms", "getApartmentMetrics", "function roomViewSpec",
+                    "function measureActorsFov", "function presentationDesired", "function overviewDesired",
+                    "_aptViewCache", "measureActorsFov(camW2", "placeAllRoomGroups", "placeRoomGroup"):
             self.assertIn(tok, self.apt, tok)
         self.assertNotIn("http://", self.apt)
         self.assertNotIn("https://", self.apt)
@@ -408,8 +408,8 @@ class ApartmentClientContractTests(unittest.TestCase):
             self.assertIn(tok, self.app, tok)
         # Sauna corridor door opening and apartment shell live in avatar3d.js.
         self.assertIn("addGroup('apartment'", self.base)
-        self.assertIn("bx(g, .055, 2.02, .06, -0.955", self.base)
-        self.assertIn("new T.BoxGeometry(1.22, 2.00, .014)", self.base)
+        self.assertIn("bx(g, .055, 2.02, .06, -1.63", self.base)
+        self.assertIn("new T.BoxGeometry(.52, 2.00, .014)", self.base)
         # v71 regression: per-actor model context (sauna/bathroom) and companion
         # fetch backoff so a companion alone in the sauna never floods 403s.
         comp_src = (ROOT / "web/static/avatar3d_companion.js").read_text(encoding="utf-8")
