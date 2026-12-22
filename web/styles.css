@@ -1487,8 +1487,8 @@ p { margin: 0; }
   border-radius: 24px 24px 0 0;
 }
 .control-sheet .sheet-grab, .control-sheet .control-head { touch-action: none; }
-.control-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.control-tab { min-height: 44px; font-size: 12px; padding: 0 4px; }
+.control-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.control-tab { min-height: 46px; font-size: 10.5px; line-height: 1.08; padding: 2px 2px; }
 .living-bar {
   margin: 0 10px 8px; padding: 10px 10px 9px; border-radius: 16px;
   background: linear-gradient(165deg, rgba(60, 44, 32, .52), rgba(20, 15, 12, .48));
@@ -1873,7 +1873,7 @@ body.mateo-view .mateo-view-exit:hover, body.mateo-view .mateo-view-exit:focus-v
 .control-head-actions { display: flex; align-items: center; gap: 8px; }
 .controls { background: linear-gradient(180deg, rgba(30,24,20,.84), rgba(14,11,10,.94)); }
 /* Single-level activity picker */
-.quick-modal { position: fixed; inset: 0; z-index: 96; display: flex; align-items: center; justify-content: center; padding: calc(var(--sat) + 14px) 12px calc(var(--sab) + 14px); background: rgba(8,7,6,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.quick-modal { position: fixed; inset: 0; z-index: 120; display: flex; pointer-events: auto; align-items: center; justify-content: center; padding: calc(var(--sat) + 14px) 12px calc(var(--sab) + 14px); background: rgba(8,7,6,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .quick-modal-card { width: min(96vw, 620px); max-height: min(84dvh, 760px); display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: linear-gradient(165deg, rgba(42,33,27,.98), rgba(18,14,12,.99)); border: 1px solid var(--line-2); box-shadow: 0 28px 80px rgba(0,0,0,.65); }
 .quick-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 8px; }
 .quick-modal-head h2 { margin: 0; font-size: 18px; font-weight: 650; color: var(--ink); }

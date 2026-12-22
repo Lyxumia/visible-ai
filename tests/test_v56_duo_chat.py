@@ -693,21 +693,21 @@ class PairTuningTests(unittest.TestCase):
 
 class ClientAndOrchestratorContractTests(unittest.TestCase):
     def test_build_and_versions_bumped(self):
-        self.assertEqual(config.WEB_BUILD, "mateo-v74")
+        self.assertEqual(config.WEB_BUILD, "mateo-v75")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v74';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v75';", app)
         for p in ("web/index.html", "web/static/index.html"):
             html = (ROOT / p).read_text(encoding="utf-8")
-            self.assertIn('content="mateo-v74"', html)
+            self.assertIn('content="mateo-v75"', html)
         self.assertEqual((ROOT / "web/index.html").read_text(encoding="utf-8"),
                          (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v74';", sw)
-        self.assertIn("/static/app.js?v=76", sw)
+        self.assertIn("var VERSION = 'mateo-v75';", sw)
+        self.assertIn("/static/app.js?v=77", sw)
         self.assertIn("/static/avatar3d_companion.js?v=17", sw)
-        self.assertIn("/static/avatar3d.js?v=42", sw)
-        self.assertIn("/static/styles.css?v=53", sw)
+        self.assertIn("/static/avatar3d.js?v=43", sw)
+        self.assertIn("/static/styles.css?v=54", sw)
 
     def test_ui_controls_and_duo_audio_client_contracts(self):
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
@@ -722,7 +722,7 @@ class ClientAndOrchestratorContractTests(unittest.TestCase):
                     "function playDuoSpeech(msg)", "function stopDuoAudio(reason)", "function onDuoState(msg)",
                     "function renderDuoUI()", "stopDuoAudio('user')", "stopDuoAudio('interrupt')",
                     "stopDuoAudio('private')", "stopDuoAudio('activity')",
-                    "jannikPortrait.companionTimeline(timeline, startAt, dur)",
+                    "jannikPortrait.companionTimeline(timeline, visualStart, dur)",
                     "jannikPortrait.setCompanionEmotion", "jannikPortrait.playDuoGesture",
                     "livingDuoChatSwitch", "livingDuoChatFreq", "duoConversation:", "duoState:",
                     "companionLipActive:", "primaryLipActive:", "tuning: comp.tuning || null"):

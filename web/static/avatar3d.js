@@ -167,43 +167,32 @@
   Avatar3DClient.prototype._err = function (e) { if (this.options && this.options.error) this.options.error(e); };
   Avatar3DClient.prototype._loadAnims = function () {
     var self = this;
-    if (this.anims) return Promise.resolve(this.anims);
+    if (this.anims) {
+      if (this._packsPending && this._loadAnimsPacks) return this._loadAnimsPacks().then(function () { return self.anims; });
+      return Promise.resolve(this.anims);
+    }
     if (this.animPromise) return this.animPromise;
-    this.animPromise = fetch('/static/avatar3d/animations.glb', { cache: 'force-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.arrayBuffer();
-    }).then(function (buf) {
-      return new Promise(function (resolve, reject) {
-        self.loader.parse(buf, '', function (gltf) {
-          self.anims = gltf.animations || [];
-          self.rawBaseMap = {};
-          self.anims.forEach(function (c) { self.rawBaseMap[c.name] = c; });
-          function loadPack(url) {
-            return fetch(url, { cache: 'force-cache' }).then(function (r) { return r.ok ? r.arrayBuffer() : null; })
-              .then(function (raw) {
-                if (!raw) return;
-                return new Promise(function (done) {
-                  self.loader.parse(raw, '', function (pkg) {
-                    (pkg.animations || []).forEach(function (c) {
-                      self.rawBaseMap[c.name] = c;
-                      if (self.anims.indexOf(c) < 0) self.anims.push(c);
-                    });
-                    done();
-                  }, function () { done(); });
-                });
-              }).catch(function () {});
-          }
-          loadPack('/static/avatar3d/animations_extra.glb')
-            .then(function () { return loadPack('/static/avatar3d/animations_scenes.glb'); })
-            .then(function () { return loadPack('/static/avatar3d/animations_library.glb'); })
-            .then(function () { return loadPack('/static/avatar3d/animations_v70.glb'); })
-            .then(function () {
-              if (self.loadedAvatar) self._rebuildClipMap();
-              if (self._rebuildCompanionClips) self._rebuildCompanionClips();
-              resolve(self.anims);
-            });
-        }, reject);
+    var fetchParse = function (url) {
+      return fetch(url, { cache: 'force-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.arrayBuffer();
+      }).then(function (buf) {
+        return new Promise(function (resolve, reject) {
+          self.loader.parse(buf, '', function (gltf) { resolve(gltf); }, reject);
+        });
       });
+    };
+    this.animPromise = fetchParse('/static/avatar3d/animations.glb').then(function (gltf) {
+      self.anims = gltf.animations || [];
+      self.rawBaseMap = {};
+      self.anims.forEach(function (c) { self.rawBaseMap[c.name] = c; });
+      self._packNames = ['animations_extra.glb', 'animations_scenes.glb', 'animations_library.glb', 'animations_v70.glb'];
+      self._packsLoaded = {}; self._packsFailed = {}; self._packsPending = false;
+      return self._loadAnimsPacks();
+    }).then(function () {
+      if (self.loadedAvatar) self._rebuildClipMap();
+      if (self._rebuildCompanionClips) self._rebuildCompanionClips();
+      return self.anims;
     }).catch(function (e) {
       self.animPromise = null;
       self._animsRetryAt = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + 2500;
@@ -211,6 +200,54 @@
       return [];
     });
     return this.animPromise;
+  };
+  // Load the extra animation packs sequentially (memory-friendly on iPhone) with
+  // retry on transient fetch/parse failures. A missing library pack previously
+  // removed all walking clips silently and left the avatar sliding in stand pose.
+  Avatar3DClient.prototype._loadAnimsPacks = function () {
+    var self = this;
+    if (!this._packNames || !this._packNames.length) return Promise.resolve();
+    if (this._animsPacksPromise) return this._animsPacksPromise;
+    var todo = this._packNames.filter(function (url) { return !(self._packsLoaded && self._packsLoaded[url]); });
+    if (!todo.length) { this._packsPending = false; return Promise.resolve(); }
+    this._packsPending = true;
+    var loadOne = function (url, attempt) {
+      return fetch('/static/avatar3d/' + url, { cache: 'force-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.arrayBuffer();
+      }).then(function (raw) {
+        return new Promise(function (resolve, reject) {
+          self.loader.parse(raw, '', function (pkg) { resolve(pkg); }, reject);
+        });
+      }).then(function (pkg) {
+        (pkg.animations || []).forEach(function (c) {
+          self.rawBaseMap[c.name] = c;
+          if (self.anims.indexOf(c) < 0) self.anims.push(c);
+        });
+        self._packsLoaded[url] = true;
+        if (self._packsFailed) delete self._packsFailed[url];
+      }).catch(function () {
+        if (attempt < 2) {
+          return new Promise(function (res) { setTimeout(res, 450); }).then(function () { return loadOne(url, attempt + 1); });
+        }
+        self._packsFailed = self._packsFailed || {};
+        self._packsFailed[url] = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + 4500;
+      });
+    };
+    var chain = Promise.resolve();
+    todo.forEach(function (url) {
+      chain = chain.then(function () {
+        if (self._packsLoaded[url]) return null;
+        return loadOne(url, 1);
+      });
+    });
+    this._animsPacksPromise = chain.then(function () {
+      self._animsPacksPromise = null;
+      self._packsPending = false;
+      if (self.loadedAvatar) self._rebuildClipMap();
+      if (self._rebuildCompanionClips) self._rebuildCompanionClips();
+    });
+    return this._animsPacksPromise;
   };
   Avatar3DClient.prototype._applyPrivateMap = function () {
     var self = this;
@@ -2141,6 +2178,13 @@
             }
           });
         }
+      } else if (self.anims && self._packsFailed && !self._animsPacksPromise) {
+        var packNow = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+        var retryPack = false;
+        Object.keys(self._packsFailed).forEach(function (url) {
+          if (!self._packsFailed[url] || packNow >= self._packsFailed[url]) { delete self._packsFailed[url]; retryPack = true; }
+        });
+        if (retryPack) self._loadAnimsPacks();
       }
       var state = self.options.state ? self.options.state() : { phase: 'idle', recording: false };
       var playing = self.segments.some(function (s) { return now >= s.start && now < s.start + s.duration; });

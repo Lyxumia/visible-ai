@@ -6,7 +6,7 @@
   <title>Mateo – Visible AI</title>
   <meta name="description" content="Mateo – dein persönlicher KI-Begleiter von Visible AI.">
   <meta name="theme-color" content="#0f0d0c">
-  <meta name="mateo-build" content="mateo-v74">
+  <meta name="mateo-build" content="mateo-v75">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/static/icons/icon-512.png">
-  <link rel="stylesheet" href="/static/styles.css?v=53">
+  <link rel="stylesheet" href="/static/styles.css?v=54">
 </head>
 <body>
 
@@ -425,10 +425,10 @@
     <header class="sheet-head control-head" id="controlHead">
       <div class="control-heading">
         <h2 id="controlTitle" class="sheet-title">Steuerung</h2>
-        <p id="controlSub" class="sheet-sub">Avatare · Betriebsmodus · Aktivitäten · Umgebung</p>
+        <p id="controlSub" class="sheet-sub">Avatare &amp; Outfits · Aktivitäten · Wohnung &amp; Kamera · Living · Sprache &amp; Audio</p>
       </div>
       <div class="control-head-actions">
-        <button id="controlOpenSettings" class="btn btn-ghost btn-small" type="button" aria-label="Profil, Stimme und Gerät öffnen">Profil &amp; Gerät</button>
+        <button id="controlOpenSettings" class="btn btn-ghost btn-small" type="button" aria-label="Erweiterte Einstellungen öffnen">Erweiterte Einstellungen</button>
         <button id="controlClose" class="icon-btn" type="button" aria-label="Steuerung schließen"><svg class="ic" aria-hidden="true"><use xlink:href="#i-close"></use></svg></button>
       </div>
     </header>
@@ -445,10 +445,11 @@
       <div id="livingNowStrip" class="living-now-strip" aria-live="polite"></div>
     </div>
     <div class="control-tabs" id="controlTabs" role="tablist" aria-label="Steuerungsbereiche">
-      <button class="control-tab" type="button" role="tab" id="tabAvatars" aria-controls="panelAvatars" aria-selected="true" data-control-tab="avatars">Avatare</button>
-      <button class="control-tab" type="button" role="tab" id="tabMode" aria-controls="panelMode" aria-selected="false" data-control-tab="mode">Betriebsmodus</button>
-      <button class="control-tab" type="button" role="tab" id="tabActivities" aria-controls="panelActivities" aria-selected="false" data-control-tab="activities">Aktivitäten</button>
-      <button class="control-tab" type="button" role="tab" id="tabEnvironment" aria-controls="panelEnvironment" aria-selected="false" data-control-tab="environment">Umgebung</button>
+      <button class="control-tab" type="button" role="tab" id="tabAvatars" aria-controls="panelAvatars" aria-selected="true" data-control-tab="avatars">Avatare &amp; Outfits</button>
+      <button class="control-tab" type="button" role="tab" id="tabActivities" aria-controls="panelActivities" aria-selected="false" data-control-tab="activities">Aktivitäten &amp; Interaktionen</button>
+      <button class="control-tab" type="button" role="tab" id="tabEnvironment" aria-controls="panelEnvironment" aria-selected="false" data-control-tab="environment">Wohnung &amp; Kamera</button>
+      <button class="control-tab" type="button" role="tab" id="tabMode" aria-controls="panelMode" aria-selected="false" data-control-tab="mode">Living Mode</button>
+      <button class="control-tab" type="button" role="tab" id="tabAudio" aria-controls="panelAudio" aria-selected="false" data-control-tab="audio">Sprache &amp; Audio</button>
     </div>
     <div class="sheet-body control-body">
       <section id="panelAvatars" class="control-panel" role="tabpanel" aria-labelledby="tabAvatars">
@@ -488,10 +489,6 @@
         </div>
         <p id="livingActivity" class="control-lead control-lead-tight">Aktiviere den autonomen Living Mode, damit beide Avatare eigenständig durch den Tag gehen.</p>
         <div class="row">
-          <div class="row-text"><span class="row-title">Musikmodus</span><span class="row-sub">Tanzen und rhythmische Bewegungen zur Musik (WebAudio-Takt)</span></div>
-          <button id="livingMusicSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Musikmodus"></button>
-        </div>
-        <div class="row">
           <div class="row-text"><span class="row-title">Eigenständige Gespräche</span><span class="row-sub">Spontane Ansprachen passend zu Aktivität und Tageszeit (im Privatmodus aus)</span></div>
           <button id="livingChatterSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Eigenständige Gespräche"></button>
         </div>
@@ -510,7 +507,7 @@
           <div id="livingDuoLog" class="living-duo-log" aria-live="polite"></div>
           <p class="hint">Beide Avatare sind einzeln ansprechbar: Nachricht mit Namen beginnen (z. B. „Colten, wie geht’s dir?“) – im Chat, per Sprache oder mit dem Wake-Namen des jeweiligen Avatars. Das Mikrofon wird dabei nie selbstständig aktiviert.</p>
         </div>
-        <details class="sheet-details living-details">
+        <details class="sheet-details living-details" open>
           <summary>Erweiterte Living-Einstellungen</summary>
           <div class="row">
             <div class="row-text"><span class="row-title">Autonomes Sozialleben</span><span class="row-sub">Eigeninitiative, gemeinsame oder individuelle Aktivitäten, Nähe und Rückzug (lokales LLM, im Privatmodus aus)</span></div>
@@ -614,10 +611,6 @@
         <div id="viewModes" class="seg" role="group" aria-label="Ansicht"></div>
         <h3 class="control-subtitle">Kamera</h3>
         <div id="cameraModeSeg" class="seg wrap" role="group" aria-label="Kameramodus"></div>
-        <div class="row">
-          <div class="row-text"><span class="row-title">Umgebungsgeräusche</span><span class="row-sub">Dezente lokale Raumatmosphäre · jederzeit abschaltbar</span></div>
-          <button id="ambientSoundSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Umgebungsgeräusche"></button>
-        </div>
         <div class="row presentation-row">
           <div class="row-text"><span class="row-title">MATEO VIEW</span><span class="row-sub">Hochformat · zentrierter Avatar · ruhige Kamera · reduzierte Bedienung</span></div>
           <button id="presentationSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="MATEO VIEW Präsentationsmodus"></button>
@@ -641,6 +634,42 @@
             <label class="cyl-slider-row" for="cylLight"><span>Beleuchtung</span><input id="cylLight" type="range" min="0.4" max="2" step="0.1" value="1"></label>
           </div>
         </details>
+      </section>
+
+      <section id="panelAudio" class="control-panel" role="tabpanel" aria-labelledby="tabAudio" hidden>
+        <div class="panel-block">
+          <h3 class="control-subtitle">Sprache &amp; Lautstärke</h3>
+          <div class="persona-form living-form">
+            <label for="panelLanguage">Gesprächssprache</label>
+            <select id="panelLanguage">
+              <option value="de">Deutsch</option>
+              <option value="es">Español</option>
+            </select>
+            <label for="panelVolume">Ausgabelautstärke</label>
+            <select id="panelVolume">
+              <option value="100">100 %</option>
+              <option value="75">75 %</option>
+              <option value="50">50 %</option>
+              <option value="25">25 %</option>
+              <option value="0">Stumm</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-block">
+          <h3 class="control-subtitle">Musik, Umgebung &amp; Stimme</h3>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Musikmodus</span><span class="row-sub">Tanzen und rhythmische Bewegungen zur Musik (WebAudio-Takt)</span></div>
+          <button id="livingMusicSwitch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Musikmodus"></button>
+        </div>
+        <div class="row">
+          <div class="row-text"><span class="row-title">Umgebungsgeräusche</span><span class="row-sub">Dezente lokale Raumatmosphäre · jederzeit abschaltbar</span></div>
+          <button id="ambientSoundSwitch" class="switch" type="button" role="switch" aria-checked="true" aria-label="Umgebungsgeräusche"></button>
+        </div>
+          <div class="row">
+            <div class="row-text"><span class="row-title">Mikrofon, Stimme &amp; Persönlichkeit</span><span class="row-sub">Stimmen, Mikrofonfreigaben, Profil, Gerät und erweiterte Wiedergabe</span></div>
+            <button id="audioOpenVoice" class="btn btn-ghost btn-small" type="button">Erweiterte Einstellungen</button>
+          </div>
+        </div>
       </section>
     </div>
   </aside>
@@ -736,22 +765,21 @@
       <button id="quickControlBtn" class="qb-button" type="button" aria-haspopup="dialog" aria-controls="controlSheet">Steuerung</button>
     </div>
   </nav>
+</div>
 
-  <!-- Einstufige Aktivitätsauswahl -->
-  <div id="quickActivityModal" class="quick-modal" hidden>
-    <div class="quick-modal-card" role="dialog" aria-modal="true" aria-labelledby="quickActivityTitle">
-      <header class="quick-modal-head">
-        <h2 id="quickActivityTitle">Aktivität wählen</h2>
-        <button id="quickActivityClose" class="icon-btn" type="button" aria-label="Aktivitätsauswahl schließen">×</button>
-      </header>
-      <div class="quick-modal-tools">
-        <input id="quickActivitySearch" type="search" placeholder="Aktivität suchen …" autocomplete="off" aria-label="Aktivität suchen">
-        <select id="quickActivityCategory" aria-label="Bereich filtern"></select>
-      </div>
-      <div id="quickActivityList" class="quick-activity-list" role="listbox" aria-label="Aktivitäten"></div>
+<!-- Einstufige Aktivitätsauswahl (body-level, damit sie nie hinter/unter UI-Ebenen liegt) -->
+<div id="quickActivityModal" class="quick-modal" hidden>
+  <div class="quick-modal-card" role="dialog" aria-modal="true" aria-labelledby="quickActivityTitle">
+    <header class="quick-modal-head">
+      <h2 id="quickActivityTitle">Aktivität wählen</h2>
+      <button id="quickActivityClose" class="icon-btn" type="button" aria-label="Aktivitätsauswahl schließen">×</button>
+    </header>
+    <div class="quick-modal-tools">
+      <input id="quickActivitySearch" type="search" placeholder="Aktivität suchen …" autocomplete="off" aria-label="Aktivität suchen">
+      <select id="quickActivityCategory" aria-label="Bereich filtern"></select>
     </div>
+    <div id="quickActivityList" class="quick-activity-list" role="listbox" aria-label="Aktivitäten"></div>
   </div>
-
 </div>
 
 <!-- Stiller Loop für Wake-Lock-Fallback (iOS); wird nur nach User-Gesture gestartet, falls /static/wakelock.mp4 existiert -->
@@ -762,10 +790,10 @@
 <script src="/static/avatar3d_layout.js?v=4"></script>
 <script src="/static/vendor/three.min.js"></script>
 <script src="/static/vendor/GLTFLoader.js"></script>
-<script src="/static/avatar3d.js?v=42"></script>
+<script src="/static/avatar3d.js?v=43"></script>
 <script src="/static/avatar3d_props.js?v=5"></script>
 <script src="/static/avatar3d_companion.js?v=17"></script>
-<script src="/static/avatar3d_apartment.js?v=5"></script>
-<script src="/static/app.js?v=76"></script>
+<script src="/static/avatar3d_apartment.js?v=6"></script>
+<script src="/static/app.js?v=77"></script>
 </body>
 </html>

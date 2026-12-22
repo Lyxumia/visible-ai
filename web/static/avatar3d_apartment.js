@@ -466,6 +466,10 @@
     var add = function (r) { if (r && list.indexOf(r) < 0) list.push(r); };
     var primRoom = this.primaryRoom || roomForScene(this.sceneName);
     var compRoom = this.compRoom || roomForScene(this.sceneName);
+    var self = this;
+    var pActual = (this.root && this._aptRoomAtWorld) ? (this._aptRoomAtWorld(this.root.position.x, this.root.position.z) || primRoom) : primRoom;
+    var cActual = (this.companion && this.companion.root && this._aptRoomAtWorld)
+      ? (this._aptRoomAtWorld(this.companion.root.position.x, this.companion.root.position.z) || compRoom) : compRoom;
     if (this.presentationMode) {
       // MATEO VIEW: calm full-body presentation on a pure black background.
       return list;
@@ -474,21 +478,25 @@
     if (mode === 'overview') {
       (layout().room_order || []).forEach(add); add('hallway');
     } else if (mode === 'follow_companion') {
-      add(compRoom); add('hallway');
+      add(cActual); add('hallway');
     } else if (mode === 'fixed_room') {
-      add(this.apartmentFocusRoom || primRoom); add('hallway');
+      add(this.apartmentFocusRoom || primRoom); add(pActual); add(cActual); add('hallway');
     } else if (mode === 'follow_primary') {
-      add(primRoom); add('hallway');
+      add(pActual); add('hallway');
     } else { // auto
-      if (shared) { add(primRoom); add(compRoom); add('hallway'); }
-      else { add(primRoom); add('hallway'); if (this.compAction && compRoom === primRoom) add(compRoom); }
+      if (shared) { add(pActual); add(cActual); add('hallway'); }
+      else { add(pActual); add('hallway'); if (this.compAction && cActual === pActual) add(cActual); }
     }
+    // Camera room must always be visible, whichever room it currently occupies.
+    var camR = (this._aptCamPos && this._aptRoomAtWorld) ? this._aptRoomAtWorld(this._aptCamPos.x, this._aptCamPos.z) : '';
+    if (camR) add(camR);
     // Keep rooms visible while an actor is walking into/out of them (avoid pop-in).
     var ws = this.walkState, cws = this.compWalkState;
     if (ws && ws.active) { add(ws.fromRoom); add(ws.toRoom); add('hallway'); }
-    if (cws && cws.active && (mode === 'follow_companion' || mode === 'overview' || mode === 'fixed_room')) { add(cws.fromRoom); add(cws.toRoom); add('hallway'); }
+    if (cws && cws.active && (mode === 'follow_companion' || mode === 'overview' || mode === 'fixed_room' || adaptiveAutoWalk(self))) { add(cws.fromRoom); add(cws.toRoom); add('hallway'); }
     return list;
   };
+  function adaptiveAutoWalk(self) { return (self.apartmentCameraMode || 'auto') === 'auto'; }
 
   A.prototype._aptVisibility = function () {
     if (!this.apartmentMode) return;
@@ -520,10 +528,22 @@
       }
       g.visible = shown;
     }, this);
-    if (this.root) this.root.visible = !!(this.apartmentMode && vis.indexOf(primRoom) >= 0);
+    var pActualRoom = (this.root && this._aptRoomAtWorld) ? (this._aptRoomAtWorld(this.root.position.x, this.root.position.z) || primRoom) : primRoom;
+    var cActualRoom = (this.companion && this.companion.root && this._aptRoomAtWorld)
+      ? (this._aptRoomAtWorld(this.companion.root.position.x, this.companion.root.position.z) || compRoom) : compRoom;
+    if (this.root) this.root.visible = !!(this.apartmentMode && vis.indexOf(pActualRoom) >= 0);
     if (this.companion && this.companion.root) {
-      this.companion.root.visible = !!(this.apartmentMode && !this.presentationMode && this.duo && this.duo.active && this.compAction !== undefined && vis.indexOf(compRoom) >= 0);
-      if (this.duo && !this.duo.active && vis.indexOf(compRoom) >= 0) this.companion.root.visible = false;
+      this.companion.root.visible = !!(this.apartmentMode && !this.presentationMode && this.duo && this.duo.active && this.compAction !== undefined && vis.indexOf(cActualRoom) >= 0);
+      if (this.duo && !this.duo.active && vis.indexOf(cActualRoom) >= 0) this.companion.root.visible = false;
+    }
+    // If a room fixture was hidden only to clear the camera view, keep it hidden
+    // solely while that camera remains active; room switches/public visibility restore it below.
+    if (this._aptConcealed && this._aptConcealed.length) {
+      for (var ci = 0; ci < this._aptConcealed.length; ci++) {
+        var cm = this._aptConcealed[ci];
+        if (!cm) continue;
+        if (!aptMeshVisible(cm.parent || cm)) { cm.visible = false; }
+      }
     }
   };
 
@@ -594,6 +614,21 @@
     if (actorKey === 'companion') this.compWalkState = null; else this.walkState = null;
   };
 
+  // A walking translation is only allowed while an actual non-static walk clip is
+  // playing with visible weight. If the clip/library is still loading or the mixer
+  // is paused, the avatar waits instead of gliding in a standing pose.
+  function aptWalkAnimReady(actor) {
+    if (!actor || !actor.action) return false;
+    var act = actor.action;
+    if (act.paused || act.enabled === false) return false;
+    if (!(Number(act.timeScale) > 0)) return false;
+    if (act.isRunning && !act.isRunning()) return false;
+    var w = act.getEffectiveWeight ? act.getEffectiveWeight() : (act.weight || 0);
+    if (!(w > 0.08)) return false;
+    var clip = String(actor.currentClip || '');
+    if (!clip || clip === 'stand') return false;
+    return true;
+  }
   A.prototype._aptStepWalks = function () {
     var now = nowS();
     var self = this;
@@ -606,6 +641,8 @@
         if (now >= ws.phaseEnd) { ws.phase = 'walk'; ws.phaseStart = now; ws.clipStart = now; ws._force = true; }
         return;
       }
+      var actorNow = key === 'companion' ? self.companion : self;
+      if (!aptWalkAnimReady(actorNow)) return;
       var remain = ws.speed * dt;
       var guard = 0;
       while (remain > 1e-5 && ws.idx < ws.route.length && guard++ < 8) {
@@ -674,7 +711,15 @@
       var clip = ws.phase === 'stand_up' ? ws.standClip : ws.clip;
       var t = Math.max(0, nowS() - (ws.phase === 'stand_up' ? ws.phaseStart : ws.clipStart));
       var fr = !!ws._force; ws._force = false;
-      if (!this.clipMap || !this.clipMap[clip]) clip = 'stand';
+      if (!this.clipMap || !this.clipMap[clip]) {
+        clip = 'stand';
+        if (ws.phase === 'walk') {
+          var alts = [ws.clip, 'a2_bewegung_02', 'a2_bewegung_03', 'a2_gehvariante_02', 'k70_stomp_walk'];
+          for (var ai = 0; ai < alts.length; ai++) {
+            if (alts[ai] && this.clipMap && this.clipMap[alts[ai]]) { clip = alts[ai]; break; }
+          }
+        }
+      }
       var ret = origPlay.call(this, clip, t, dt, fr || forceRestart);
       if (this.action) this.action.timeScale = ws.phase === 'walk' ? (Number(ws.rate) || 1) : 1;
       return ret;
@@ -691,7 +736,15 @@
       var t = Math.max(0, nowS() - (ws.phase === 'stand_up' ? ws.phaseStart : ws.clipStart));
       var fr = !!ws._force; ws._force = false;
       var comp = this.companion;
-      if (comp && comp.clipMap && !comp.clipMap[clip]) clip = 'stand';
+      if (!(comp && comp.clipMap && comp.clipMap[clip])) {
+        clip = 'stand';
+        if (ws.phase === 'walk' && comp && comp.clipMap) {
+          var calts = [ws.clip, 'a2_bewegung_02', 'a2_bewegung_03', 'a2_gehvariante_02', 'k70_stomp_walk'];
+          for (var cai = 0; cai < calts.length; cai++) {
+            if (calts[cai] && comp.clipMap[calts[cai]]) { clip = calts[cai]; break; }
+          }
+        }
+      }
       var ret = origPlayComp.call(this, clip, t, forceRestart || fr);
       if (comp && comp.action) comp.action.timeScale = ws.phase === 'walk' ? (Number(ws.rate) || 1) : 1;
       return ret;
@@ -1217,8 +1270,13 @@
     }
     return pts;
   }
+  function aptMeshVisible(obj) {
+    var o = obj;
+    while (o) { if (o.visible === false) return false; o = o.parent; }
+    return true;
+  }
   function aptOccluders(self, room) {
-    var key = 'v74-all';
+    var key = 'v75-all';
     if (self._aptOccluders && self._aptOccluders.key === key) return self._aptOccluders.meshes;
     var T = root.THREE; if (!T) return [];
     var roots = [];
@@ -1235,32 +1293,39 @@
         var m = Array.isArray(o.material) ? o.material[0] : o.material;
         if (!m || m.visible === false) return;
         if (m.transparent && (m.opacity == null || m.opacity < 0.58)) return;
-        meshes.push(o);
+        // Avatars/props never occlude themselves.
+        var q = o.parent, skip = false;
+        while (q) { if (q === self.root || (self.companion && q === self.companion.root)) { skip = true; break; } q = q.parent; }
+        if (!skip) meshes.push(o);
       });
     });
     self._aptOccluders = { key: key, meshes: meshes };
     return meshes;
   }
-  function aptSegmentBlocked(T, ray, origin, point, meshes) {
+  function aptFirstBlocker(T, ray, origin, point, meshes) {
     var dx = point.x - origin.x, dy = point.y - origin.y, dz = point.z - origin.z;
     var dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-    if (dist < 0.18) return false;
+    if (dist < 0.18) return null;
     var dir = new T.Vector3(dx / dist, dy / dist, dz / dist);
     ray.set(origin, dir);
-    ray.near = 0.09; ray.far = Math.max(0.14, dist - 0.16);
+    ray.near = 0.07; ray.far = Math.max(0.12, dist - 0.12);
     for (var i = 0; i < meshes.length; i++) {
       var mesh = meshes[i];
+      if (!aptMeshVisible(mesh)) continue;
       try {
         var hits = ray.intersectObject(mesh, false);
         for (var h = 0; h < hits.length; h++) {
           var hp = hits[h].point;
           if (!hp) continue;
           if (hp.y < 0.085) continue; // floor contact is not an occlusion
-          if (hits[h].distance < dist - 0.12) return true;
+          if (hits[h].distance < dist - 0.10) return mesh;
         }
       } catch (e) { /* ignore non-raycastable decorative object */ }
     }
-    return false;
+    return null;
+  }
+  function aptSegmentBlocked(T, ray, origin, point, meshes) {
+    return !!aptFirstBlocker(T, ray, origin, point, meshes);
   }
   function aptCountBlocked(self, camW, actors, boundsList, room) {
     var T = root.THREE; if (!T) return 0;
@@ -1276,59 +1341,160 @@
     }
     return blocked;
   }
+  function aptBlockersFor(self, camW, actors, boundsList) {
+    var T = root.THREE; if (!T) return [];
+    var meshes = aptOccluders(self, '');
+    var origin = new T.Vector3(camW.x, camW.y, camW.z), ray = new T.Raycaster();
+    var out = [];
+    for (var ai = 0; ai < actors.length; ai++) {
+      var pts = aptLandmarks(actors[ai], boundsList[ai], T);
+      for (var pi = 0; pi < pts.length; pi++) {
+        var m = aptFirstBlocker(T, ray, origin, pts[pi], meshes);
+        if (m && out.indexOf(m) < 0) out.push(m);
+      }
+    }
+    return out;
+  }
+  A.prototype._aptRestoreConcealed = function () {
+    var arr = this._aptConcealed || [];
+    for (var i = 0; i < arr.length; i++) {
+      var m = arr[i];
+      if (m && m.userData && m.userData.__aptCamHidden) { m.visible = true; m.userData.__aptCamHidden = false; }
+    }
+    this._aptConcealed = [];
+  };
+  A.prototype._aptConcealBlockers = function (blockers) {
+    this._aptRestoreConcealed();
+    var out = [];
+    for (var i = 0; i < blockers.length && out.length < 30; i++) {
+      var m = blockers[i];
+      if (!m || m.isSkinnedMesh || !aptMeshVisible(m)) continue;
+      var q = m.parent, isActor = false;
+      while (q) { if (q === this.root || (this.companion && q === this.companion.root)) { isActor = true; break; } q = q.parent; }
+      if (isActor) continue;
+      m.visible = false; m.userData.__aptCamHidden = true; out.push(m);
+    }
+    this._aptConcealed = out;
+    return out.length;
+  };
+  function aptDoorForRoom(L, room) {
+    var door = null;
+    ((L && L.doors) || []).forEach(function (d) { if (d.room === room) door = d; });
+    return door;
+  }
+  function aptHallDoorAligned(self, camW, room, L) {
+    var c = (L && L.corridor) || { x0: -15.5, x1: 10.1, z0: 4.4, z1: 6.2, hallZ: 5.3 };
+    if (camW.z < c.z0 + 0.08 || camW.z > c.z1 - 0.08) return false;
+    var door = aptDoorForRoom(L, room);
+    if (!door || !door.opening) return false;
+    var o0 = Math.min(door.opening[0], door.opening[1]) + 0.08;
+    var o1 = Math.max(door.opening[0], door.opening[1]) - 0.08;
+    if (o1 < o0) { o0 = o1 = (door.opening[0] + door.opening[1]) / 2; }
+    return camW.x >= o0 && camW.x <= o1;
+  }
+  function aptCompanionBlocks(self, camW, targetW, actors, aspect, fovDeg) {
+    var comp = self.companion;
+    if (!comp || !comp.root || !comp.root.visible) return false;
+    if (!aptMeshVisible(comp.root)) return false;
+    for (var i = 0; i < actors.length; i++) if (actors[i] === comp) return false; // shared pair includes both
+    if (self.duo && (self.duo.pairId || self._pairSync) && self.compAction) return false;
+    var a0 = actors[0] && actors[0].root;
+    if (!a0) return false;
+    var room = self._aptRoomAtWorld ? self._aptRoomAtWorld(a0.position.x, a0.position.z) : '';
+    var croom = self._aptRoomAtWorld ? self._aptRoomAtWorld(comp.root.position.x, comp.root.position.z) : '';
+    if (room && croom && room !== croom) return false;
+    var cx = comp.root.position.x, cz = comp.root.position.z;
+    var vx = targetW.x - camW.x, vz = targetW.z - camW.z;
+    var distT = Math.hypot(vx, vz);
+    if (distT < 0.2) return false;
+    var rx = cx - camW.x, rz = cz - camW.z;
+    var distC = Math.hypot(rx, rz);
+    if (distC < 0.95) return true; // camera would sit inside the companion
+    var dot = rx * vx + rz * vz;
+    if (dot <= 0) return false; // behind camera
+    var ux = vx / distT, uz = vz / distT;
+    var proj = rx * ux + rz * uz;
+    var perp = Math.abs(rx * (-uz) + rz * ux);
+    // Companion between camera and subject or inside the solo framing cone:
+    var between = proj < distT - 0.12 && perp < 0.55 + 0.24 * distC;
+    var halfH = Math.atan(Math.tan(((fovDeg || 50) * Math.PI / 360)) * (aspect || 1.3));
+    var angDiff = Math.abs(Math.atan2(rx, rz) - Math.atan2(vx, vz));
+    while (angDiff > Math.PI) angDiff = Math.abs(angDiff - Math.PI * 2);
+    var radC = Math.atan2(0.48, Math.max(0.5, distC));
+    var inCone = distC < distT + 1.2 && angDiff < halfH + radC;
+    return between || inCone;
+  }
   function aptCameraAllowedWalk(self, rooms, camW, targetW) {
     if (!camW || !isFinite(camW.x) || !isFinite(camW.y) || !isFinite(camW.z)) return false;
-    if (camW.y < 0.62 || camW.y > 2.55) return false;
-    if (Math.hypot(camW.x - targetW.x, camW.z - targetW.z) < 1.9) return false;
+    if (camW.y < 0.68 || camW.y > 2.45) return false;
+    if (Math.hypot(camW.x - targetW.x, camW.z - targetW.z) < 1.55) return false;
     var L = layout(); if (!L) return true;
     var obstacles = L.obstacles || [];
     for (var i = 0; i < obstacles.length; i++) {
-      var ob = obstacles[i], m = 0.11;
+      var ob = obstacles[i], m = 0.06;
       if (camW.x >= ob.x0 - m && camW.x <= ob.x1 + m && camW.z >= ob.z0 - m && camW.z <= ob.z1 + m) return false;
     }
     var rr = self._aptRoomAtWorld(camW.x, camW.z);
     if (!rr) return false;
-    // A hallway camera is only allowed through the real doorway of the room
-    // the actor currently occupies; otherwise the wall blocks the view as soon
-    // as the actor crosses the threshold.
     if (rr === 'hallway') {
       var ar = self._aptRoomAtWorld(targetW.x, targetW.z);
-      if (ar && ar !== 'hallway') {
-        var L2 = layout(); var door = null;
-        (L2.doors || []).forEach(function (d) { if (d.room === ar) door = d; });
-        var cor = L2.corridor || { x0: -15.5, x1: 10.1, z0: 4.4, z1: 6.2 };
-        if (camW.z < cor.z0 + 0.22 || camW.z > cor.z1 - 0.22) return false;
-        if (door && door.opening) {
-          var o0 = Math.min(door.opening[0], door.opening[1]) + 0.16;
-          var o1 = Math.max(door.opening[0], door.opening[1]) - 0.16;
-          if (camW.x < o0 || camW.x > o1) return false;
-        }
-      }
+      if (ar && ar !== 'hallway') return aptHallDoorAligned(self, camW, ar, L);
+      // Actor also in hallway: camera must stay inside the corridor.
+      var c = L.corridor || { z0: 4.4, z1: 6.2 };
+      return camW.z >= c.z0 + 0.18 && camW.z <= c.z1 - 0.18;
     }
     for (var j = 0; j < rooms.length; j++) if (rooms[j] && rr === rooms[j]) return true;
-    return rr === 'hallway';
+    return false;
   }
   function aptCameraAllowed(self, room, camW, targetW) {
     if (!camW || !isFinite(camW.x) || !isFinite(camW.y) || !isFinite(camW.z)) return false;
-    if (camW.y < 0.62 || camW.y > 2.55) return false;
+    if (camW.y < 0.68 || camW.y > 2.45) return false;
     var dx = camW.x - targetW.x, dz = camW.z - targetW.z;
-    if (Math.hypot(dx, dz) < 0.72) return false;
+    if (Math.hypot(dx, dz) < 0.82) return false;
     var L = layout(); if (!L) return true;
     var obstacles = L.obstacles || [];
     for (var i = 0; i < obstacles.length; i++) {
-      var ob = obstacles[i], m = 0.11;
+      var ob = obstacles[i], m = 0.06;
       if (camW.x >= ob.x0 - m && camW.x <= ob.x1 + m && camW.z >= ob.z0 - m && camW.z <= ob.z1 + m) return false;
     }
     var rr = self._aptRoomAtWorld(camW.x, camW.z);
     if (!rr) return false;
     if (room === 'hallway') return rr === 'hallway';
-    if (rr === room || rr === 'hallway') return true;
+    if (rr === room) return true;
+    if (rr === 'hallway') return aptHallDoorAligned(self, camW, room, L);
     return false;
+  }
+  function aptMaxNdc(self, camW, targetW, actors, boundsList, fovDeg, aspect) {
+    var T = root.THREE; if (!T) return 0;
+    var cam = self._aptProjCam;
+    if (!cam) { cam = new T.PerspectiveCamera(45, aspect || 1, 0.05, 100); self._aptProjCam = cam; }
+    cam.fov = fovDeg; cam.aspect = aspect || 1; cam.near = 0.05; cam.far = 100;
+    cam.position.set(camW.x, camW.y, camW.z); cam.up.set(0, 1, 0);
+    cam.lookAt(targetW.x, targetW.y, targetW.z);
+    cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
+    var v = self._aptProjVec || (self._aptProjVec = new T.Vector3());
+    var mx = 0;
+    function check(pt) {
+      v.copy(pt).project(cam);
+      if (!isFinite(v.x) || !isFinite(v.y) || !isFinite(v.z) || v.z > 1.1) { mx = 99; return; }
+      mx = Math.max(mx, Math.abs(v.x), Math.abs(v.y));
+    }
+    for (var ai = 0; ai < actors.length; ai++) {
+      var pts = aptLandmarks(actors[ai], boundsList[ai], T);
+      for (var pi = 0; pi < pts.length; pi++) check(pts[pi]);
+      var b = boundsList[ai];
+      if (b) {
+        for (var xi = 0; xi < 2; xi++) for (var yi = 0; yi < 2; yi++) for (var zi = 0; zi < 2; zi++) {
+          check(new T.Vector3(xi ? b.maxX : b.minX, yi ? b.maxY : b.minY, zi ? b.maxZ : b.minZ));
+        }
+      }
+    }
+    return mx;
   }
   function aptFitFov(self, camW, targetW, actors, aspect, maxFov) {
     var req = measureActorsFov(camW, targetW, actors, 0.86, 0.82, aspect);
     if (!isFinite(req) || req <= 0) req = 44;
-    return Math.max(24, Math.min(maxFov || 78, req + 1.0));
+    return Math.max(24, Math.min(maxFov || 84, req + 1.0));
   }
   function aptRotationDir(ws) {
     var yaw = Number(ws && ws.yaw) || 0;
@@ -1359,11 +1525,11 @@
     var Lcfg = layout() || {}, corridor = Lcfg.corridor || { x0: -15.5, x1: 10.1, z0: 4.4, z1: 6.2, hallZ: 5.3 };
     var hallZ = Number(corridor.hallZ) || (corridor.z0 + corridor.z1) / 2;
     var camRoomNow = self._aptRoomAtWorld(cur.x, cur.z) || '';
-    function doorFor(rm) { var d = null; (Lcfg.doors || []).forEach(function (x) { if (x.room === rm) d = x; }); return d; }
+    function doorFor(rm) { return aptDoorForRoom(Lcfg, rm); }
     function corridorAligned(rm, ax) {
       var door = doorFor(rm); if (!door || !door.opening) return clamp(ax, corridor.x0 + 0.5, corridor.x1 - 0.5);
-      var o0 = Math.min(door.opening[0], door.opening[1]) + 0.28;
-      var o1 = Math.max(door.opening[0], door.opening[1]) - 0.28;
+      var o0 = Math.min(door.opening[0], door.opening[1]) + 0.24;
+      var o1 = Math.max(door.opening[0], door.opening[1]) - 0.24;
       if (o1 < o0) { var mid = (door.opening[0] + door.opening[1]) / 2; o0 = o1 = mid; }
       return clamp(ax, o0, o1);
     }
@@ -1375,58 +1541,71 @@
     //    the room: move the camera out along the real door opening.
     if (camRoom === 'hallway' && camRoomNow !== 'hallway' && ws.fromRoom) {
       var cOut = corridorCam(ws.fromRoom, rootW.x);
-      var blkOut = aptCountBlocked(self, cOut, [actor], [bUse], ws.fromRoom || 'living');
-      if (blkOut === 0) {
-        return { pos: cOut, target: targetW, fov: aptFitFov(self, cOut, targetW, [actor], aspect, 78), far: 120,
-          mode: mode, viewKey: 'follow-corridor', walking: true, blocked: 0, fitActors: [actor], fitTarget: targetW };
+      var dOut = Math.hypot(cOut.x - rootW.x, cOut.z - rootW.z);
+      var fovOut = aptFitFov(self, cOut, targetW, [actor], aspect, 78);
+      if (dOut >= 2.0 && aptCameraAllowedWalk(self, [ws.fromRoom, ws.toRoom, 'hallway'], cOut, targetW)
+          && aptMaxNdc(self, cOut, targetW, [actor], [bUse], fovOut, aspect) <= 1.0) {
+        var blkOut = aptCountBlocked(self, cOut, [actor], [bUse], ws.fromRoom || 'living');
+        if (blkOut === 0) {
+          return { pos: cOut, target: targetW, fov: fovOut, far: 120,
+            mode: mode, viewKey: 'follow-corridor', walking: true, blocked: 0, fitActors: [actor], fitTarget: targetW };
+        }
       }
     }
-    // 2) Both actor and camera are in the corridor: follow along the corridor
-    //    axis at a stable full-body distance, never pinning to a wall.
-    if (camRoom === 'hallway' && camRoomNow === 'hallway') {
+    // 2) Actor in the corridor: follow along the corridor axis at a stable
+    //    full-body distance, never pinning to a wall or remaining behind a
+    //    room wall when the camera is still in the room it just left.
+    if (camRoom === 'hallway') {
       var relx = cur.x - rootW.x;
       if (relx > 0.55) ws._camSide = 1;
       else if (relx < -0.55) ws._camSide = -1;
       if (ws._camSide !== 1 && ws._camSide !== -1) {
         var moveDx = Math.sin(Number(ws.yaw) || 0);
-        if (Math.abs(moveDx) > 0.25) ws._camSide = moveDx > 0 ? -1 : 1; // trailing side
+        if (Math.abs(moveDx) > 0.25) ws._camSide = moveDx > 0 ? -1 : 1;
         else ws._camSide = (rootW.x + 3.0 <= corridor.x1 - 0.4) ? 1 : -1;
       }
       var side = ws._camSide;
-      var hx = clamp(rootW.x + side * 3.0, corridor.x0 + 0.5, corridor.x1 - 0.5);
-      var hc = { x: hx, y: 1.72, z: clamp(hallZ, corridor.z0 + 0.26, corridor.z1 - 0.26) };
-      var blkH = aptCountBlocked(self, hc, [actor], [bUse], 'hallway');
-      if (blkH === 0) {
-        return { pos: hc, target: targetW, fov: aptFitFov(self, hc, targetW, [actor], aspect, 78), far: 120,
-          mode: mode, viewKey: 'follow-corridor', walking: true, blocked: 0, fitActors: [actor], fitTarget: targetW };
+      for (var ciSide = 0; ciSide < 2; ciSide++) {
+        var useSide = ciSide === 0 ? side : -side;
+        var hx = clamp(rootW.x + useSide * 3.0, corridor.x0 + 0.5, corridor.x1 - 0.5);
+        var hc = { x: hx, y: 1.72, z: clamp(hallZ, corridor.z0 + 0.26, corridor.z1 - 0.26) };
+        if (Math.hypot(hc.x - rootW.x, hc.z - rootW.z) < 2.0) continue;
+        var fovH = aptFitFov(self, hc, targetW, [actor], aspect, 78);
+        if (!aptCameraAllowedWalk(self, ['hallway'], hc, targetW)) continue;
+        if (aptMaxNdc(self, hc, targetW, [actor], [bUse], fovH, aspect) > 1.0) continue;
+        var blkH = aptCountBlocked(self, hc, [actor], [bUse], 'hallway');
+        if (blkH === 0) {
+          ws._camSide = useSide;
+          return { pos: hc, target: targetW, fov: fovH, far: 120,
+            mode: mode, viewKey: 'follow-corridor', walking: true, blocked: 0, fitActors: [actor], fitTarget: targetW };
+        }
       }
     }
-    // 3) Actor entered a room while the camera is still in the corridor:
-    //    stay aligned with the real doorway and follow through it before the
-    //    in-room orbit camera takes over.
+    // 3) Actor just entered a room while the camera is still in the corridor:
+    //    briefly follow through the doorway, then hand over to the room camera.
     if (camRoom && camRoom !== 'hallway' && camRoomNow === 'hallway') {
       var dIn = doorFor(camRoom);
       var doorDist = 0;
       if (dIn && dIn.opening) doorDist = Math.hypot(rootW.x - (dIn.opening[0] + dIn.opening[1]) / 2, rootW.z - (corridor.z0));
-      if (!dIn || doorDist < 3.0) {
+      if (!dIn || doorDist < 1.8) {
         var cIn = corridorCam(camRoom, rootW.x);
-        var blkIn = aptCountBlocked(self, cIn, [actor], [bUse], camRoom);
-        if (blkIn === 0) {
-          return { pos: cIn, target: targetW, fov: aptFitFov(self, cIn, targetW, [actor], aspect, 78), far: 120,
-            mode: mode, viewKey: 'follow-corridor', walking: true, blocked: 0, fitActors: [actor], fitTarget: targetW };
+        var fovIn = aptFitFov(self, cIn, targetW, [actor], aspect, 78);
+        if (Math.hypot(cIn.x - rootW.x, cIn.z - rootW.z) >= 2.0 && aptCameraAllowedWalk(self, [camRoom, 'hallway'], cIn, targetW)
+            && aptMaxNdc(self, cIn, targetW, [actor], [bUse], fovIn, aspect) <= 1.0) {
+          var blkIn = aptCountBlocked(self, cIn, [actor], [bUse], camRoom);
+          if (blkIn === 0) {
+            return { pos: cIn, target: targetW, fov: fovIn, far: 120,
+              mode: mode, viewKey: 'follow-corridor', walking: true, blocked: 0, fitActors: [actor], fitTarget: targetW };
+          }
         }
       }
     }
     var cache = self._aptWalkCam;
     var sameKey = cache && cache.actorKey === actorKey && cache.walkStart === ws.start;
-    // Offset vector from actor to camera, chosen continuously near the current
-    // view so the camera never swings through the avatar or through walls.
     var ox = cur.x - targetW.x, oz = cur.z - targetW.z;
     var horiz = Math.hypot(ox, oz);
     if (horiz < 0.3) { ox = -Math.sin(ws.yaw || 0); oz = -Math.cos(ws.yaw || 0); horiz = 1; }
     else { ox /= horiz; oz /= horiz; }
-    // Candidate directions: current direction first, then nearby angles, then
-    // behind/aligned with the route; distances keep the full body in frame.
     var dirs = [[ox, oz]];
     var baseAng = Math.atan2(ox, oz);
     [0.35, -0.35, 0.7, -0.7, 1.1, -1.1, 1.6, -1.6, 2.2, -2.2, 3.14159].forEach(function (da) {
@@ -1434,17 +1613,16 @@
     });
     var facing = aptRotationDir(ws);
     dirs.push([-facing.x, -facing.z]);
-    var trail = aptTrailPoint(ws, 3.0);
+    var trail = aptTrailPoint(ws, 2.6);
     var tdx = trail.x - rootW.x, tdz = trail.z - rootW.z, tl = Math.hypot(tdx, tdz);
-    if (tl > 0.3) dirs.push([tdx / tl, tdz / tl]);
-    var dists = [3.0, 3.35, 2.65, 3.8, 2.3];
-    var ys = [1.58, 1.86, 1.34];
-    var needPick = !sameKey || !cache.valid || (now - (cache.checkedAt || 0)) > 0.05;
-    var allowedRooms = [camRoom, ws.fromRoom, ws.toRoom, 'hallway'];
-    allowedRooms = allowedRooms.filter(function (v) { return !!v; });
+    if (tl > 0.25) { dirs.push([tdx / tl, tdz / tl]); dirs.unshift([tdx / tl, tdz / tl]); }
+    // Corridor axes and cardinal directions guarantee an escape from wall-pinned angles.
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (dd) { dirs.push(dd); });
+    var dists = [2.35, 2.7, 3.0, 2.05, 3.35, 3.7];
+    var ys = [1.56, 1.82, 1.34];
+    var needPick = !sameKey || !cache.valid || (now - (cache.checkedAt || 0)) > 0.10;
+    var allowedRooms = [camRoom, ws.fromRoom, ws.toRoom, 'hallway'].filter(function (v, i, a) { return !!v && a.indexOf(v) === i; });
     if (allowedRooms.indexOf('hallway') < 0) allowedRooms.push('hallway');
-    if (needPick && !(sameKey && cache.dir && cache.dist)) needPick = true;
-    // Periodic validation: test the cached offset against actual movement.
     if (sameKey && cache.dir && cache.dist) {
       var cx0 = targetW.x + cache.dir[0] * cache.dist, cz0 = targetW.z + cache.dir[1] * cache.dist;
       var curCand = { x: cx0, y: cache.y, z: cz0 };
@@ -1452,43 +1630,44 @@
         var blk0 = needPick ? aptCountBlocked(self, curCand, [actor], [bUse], camRoom || ws.fromRoom || 'living') : 0;
         if (!needPick || blk0 === 0) {
           cache.checkedAt = now;
-          var fov0 = aptFitFov(self, curCand, targetW, [actor], aspect, 76);
+          var fov0 = aptFitFov(self, curCand, targetW, [actor], aspect, 78);
           cache.fov = fov0;
           return { pos: curCand, target: targetW, fov: fov0, far: 120, mode: mode, viewKey: 'follow-corridor', walking: true, blocked: blk0 };
         }
       }
-      // Cached offset blocked/invalid: immediately search from the current position.
       needPick = true;
       dirs.unshift([cache.dir[0], cache.dir[1]]);
     }
-    if (!needPick && sameKey) {
+    if (!needPick && sameKey && cache.dir) {
       cache.checkedAt = now;
       var cx1 = targetW.x + cache.dir[0] * cache.dist, cz1 = targetW.z + cache.dir[1] * cache.dist;
-      var fov1 = aptFitFov(self, { x: cx1, y: cache.y, z: cz1 }, targetW, [actor], aspect, 76);
+      var fov1 = aptFitFov(self, { x: cx1, y: cache.y, z: cz1 }, targetW, [actor], aspect, 78);
       cache.fov = fov1;
       return { pos: { x: cx1, y: cache.y, z: cz1 }, target: targetW, fov: fov1, far: 120, mode: mode, viewKey: 'follow-corridor', walking: true, blocked: 0 };
     }
     var best = null, bestScore = 1e18, fallbackNow = null, fallbackScore = 1e18;
     var nCand = 0;
-    for (var di = 0; di < dirs.length && nCand < 72; di++) {
+    for (var di = 0; di < dirs.length && nCand < 150; di++) {
       var dir = dirs[di];
-      for (var dI = 0; dI < dists.length && nCand < 72; dI++) {
+      for (var dI = 0; dI < dists.length && nCand < 150; dI++) {
         var d = dists[dI];
-        for (var yi = 0; yi < ys.length && nCand < 72; yi++) {
+        for (var yi = 0; yi < ys.length && nCand < 150; yi++) {
           var c = { x: targetW.x + dir[0] * d, y: ys[yi], z: targetW.z + dir[1] * d };
           nCand++;
           if (!aptCameraAllowedWalk(self, allowedRooms, c, targetW)) continue;
           var move = Math.hypot(c.x - cur.x, c.y - cur.y, c.z - cur.z);
-          var fov = aptFitFov(self, c, targetW, [actor], aspect, 76);
-          if (fov > 75) continue;
-          // Filter by wall/furniture occlusion; clear sightlines always win.
-          var blocked = aptCountBlocked(self, c, [actor], [bUse], ws.fromRoom || camRoom || 'living');
+          var fov = aptFitFov(self, c, targetW, [actor], aspect, 78);
+          if (fov > 78) continue;
+          var ndcW = aptMaxNdc(self, c, targetW, [actor], [bUse], fov, aspect);
+          if (ndcW > 1.02) continue;
+          var blocked = aptCountBlocked(self, c, [actor], [bUse], camRoom || ws.fromRoom || 'living');
           if (blocked > 1) continue;
           var angPenalty = Math.abs(Math.atan2(dir[0], dir[1]) - baseAng) * 0.25;
-          var score = blocked * 30 + move * 0.9 + angPenalty + Math.abs(fov - 44) * 0.10 + Math.abs(d - 3.0) * 0.25 + di * 0.01;
-          if (blocked === 0 && (best === null || score < bestScore)) { best = { c: c, fov: fov, dir: dir, dist: d, y: ys[yi], blocked: 0 }; bestScore = score; }
-          if (blocked > 0 && (fallbackNow === null || score < fallbackScore)) { fallbackNow = { c: c, fov: fov, dir: dir, dist: d, y: ys[yi], blocked: blocked }; fallbackScore = score; }
-          if (best && move < 0.6 && fov <= 60) break;
+          var compHitW = aptCompanionBlocks(self, c, targetW, [actor], aspect, fov);
+          var score = blocked * 30 + (compHitW ? 120 : 0) + (ndcW > 0.95 ? 90 : 0) + move * 0.9 + angPenalty + Math.abs(fov - 44) * 0.10 + Math.abs(d - 2.7) * 0.25 + di * 0.01;
+          if (blocked === 0 && !compHitW && (best === null || score < bestScore)) { best = { c: c, fov: fov, dir: dir, dist: d, y: ys[yi], blocked: 0 }; bestScore = score; }
+          if ((blocked > 0 || compHitW) && (fallbackNow === null || score < fallbackScore)) { fallbackNow = { c: c, fov: fov, dir: dir, dist: d, y: ys[yi], blocked: blocked + (compHitW ? 1 : 0) }; fallbackScore = score; }
+          if (best && move < 0.6 && fov <= 62) break;
         }
         if (best && Math.hypot(best.c.x - cur.x, best.c.z - cur.z) < 0.6) break;
       }
@@ -1498,8 +1677,20 @@
     if (!best) {
       var fallbackDir = [-facing.x, -facing.z];
       var c2 = { x: targetW.x + fallbackDir[0] * 2.2, y: 1.65, z: targetW.z + fallbackDir[1] * 2.2 };
-      if (!aptCameraAllowedWalk(self, allowedRooms, c2, targetW)) c2 = { x: targetW.x + ox * 1.9, y: 1.65, z: targetW.z + oz * 1.9 };
-      best = { c: c2, fov: aptFitFov(self, c2, targetW, [actor], aspect, 78), dir: fallbackDir, dist: 2.2, y: 1.65, blocked: 0 };
+      if (!aptCameraAllowedWalk(self, allowedRooms, c2, targetW)) c2 = { x: cur.x, y: cur.y, z: cur.z };
+      best = { c: c2, fov: aptFitFov(self, c2, targetW, [actor], aspect, 80), dir: fallbackDir, dist: 2.2, y: 1.65, blocked: 9 };
+    }
+    if (best.blocked && best.blocked > 0) {
+      // Keep the walk view clear even if every geometric candidate was bordered by a wall/furniture.
+      var bWalk = aptBlockersFor(self, best.c, [actor], [bUse]);
+      if (bWalk.length) {
+        if (!self._aptConcealed || !self._aptConcealed.length) self._aptConcealBlockers(bWalk);
+        best.blocked = 0;
+      }
+    }
+    if (!best.dir) {
+      var bvx = best.c.x - targetW.x, bvz = best.c.z - targetW.z, bvl = Math.hypot(bvx, bvz) || 1;
+      best.dir = [bvx / bvl, bvz / bvl]; best.dist = bvl; best.y = best.c.y;
     }
     self._aptWalkCam = { actorKey: actorKey, walkStart: ws.start, dir: best.dir, dist: best.dist, y: best.y, fov: best.fov,
       valid: true, checkedAt: now };
@@ -1508,33 +1699,52 @@
   }
   function aptRoomCandidatePositions(self, room, targetW, actors, bounds, aspect, preferredCam) {
     var out = [];
-    if (preferredCam) out.push(preferredCam);
-    var rd = roomDef(room), bd = rd.bounds_local;
+    function push(cam, tag, roomTag) {
+      if (!cam || !isFinite(cam.x) || !isFinite(cam.y) || !isFinite(cam.z)) return;
+      for (var i = 0; i < out.length; i++) {
+        if (Math.abs(out[i].x - cam.x) + Math.abs(out[i].z - cam.z) < 0.12 && Math.abs(out[i].y - cam.y) < 0.12) return;
+      }
+      out.push({ x: cam.x, y: cam.y, z: cam.z, tag: tag || 'room', roomTag: roomTag || 'room' });
+    }
+    if (preferredCam) push(preferredCam, 'pref', self._aptRoomAtWorld(preferredCam.x, preferredCam.z) || 'room');
+    var rd = roomDef(room), bd = rd && rd.bounds_local;
     var tLocal = worldToLocalPoint(room, targetW.x, targetW.z);
-    var L = layout(), doors = L.doors || [], door = null;
-    doors.forEach(function (d) { if (d.room === room) door = d; });
-    // Inside-room candidates first (front / diagonals / sides / back), then
-    // corridor positions through the real doorway/full-width opening.
-    var dirs = [[0, 1], [0.62, 0.78], [-0.62, 0.78], [0.88, 0.35], [-0.88, 0.35], [0.7, -0.7], [-0.7, -0.7], [0, -1]];
-    var dists = [2.5, 3.0, 3.5, 2.0, 4.0];
-    var ys = [Math.max(1.05, Math.min(1.9, targetW.y + 0.38)), 1.58, 1.92];
-    dirs.forEach(function (dir) {
-      dists.forEach(function (d) {
-        ys.forEach(function (y) {
-          var lx = tLocal.x + dir[0] * d, lz = tLocal.z + dir[1] * d;
-          if (bd && (lx < bd.x0 + 0.14 || lx > bd.x1 - 0.14 || lz < bd.z0 + 0.14 || lz > bd.z1 - 0.14)) return;
-          var w = localPoint(room, lx, y, lz);
-          out.push({ x: w.x, y: w.y, z: w.z });
+    var L = layout() || {};
+    if (bd) {
+      var margin = 0.15;
+      var dirs = [[0, 1], [0.55, 0.84], [-0.55, 0.84], [0.86, 0.5], [-0.86, 0.5], [0.7, -0.7], [-0.7, -0.7], [1, 0], [-1, 0], [0, -1]];
+      var dists = [1.15, 1.4, 1.7, 2.0, 2.35, 2.75, 3.2, 3.7, 4.2];
+      var ys = [Math.max(1.14, Math.min(1.84, targetW.y + 0.26)), 1.5, 1.78, 1.2];
+      dirs.forEach(function (dir) {
+        var maxD = 99;
+        if (dir[0] > 1e-4) maxD = Math.min(maxD, (bd.x1 - margin - tLocal.x) / dir[0]);
+        else if (dir[0] < -1e-4) maxD = Math.min(maxD, (bd.x0 + margin - tLocal.x) / dir[0]);
+        if (dir[1] > 1e-4) maxD = Math.min(maxD, (bd.z1 - margin - tLocal.z) / dir[1]);
+        else if (dir[1] < -1e-4) maxD = Math.min(maxD, (bd.z0 + margin - tLocal.z) / dir[1]);
+        if (!isFinite(maxD) || maxD < 0.9) return;
+        dists.forEach(function (d) {
+          if (d > maxD + 0.03) return;
+          var lx = clamp(tLocal.x + dir[0] * d, bd.x0 + margin, bd.x1 - margin);
+          var lz = clamp(tLocal.z + dir[1] * d, bd.z0 + margin, bd.z1 - margin);
+          ys.forEach(function (y) {
+            var w = localPoint(room, lx, y, lz);
+            push(w, 'room', room);
+          });
         });
       });
-    });
+    }
+    var door = aptDoorForRoom(L, room);
     if (door && door.opening) {
       var c = L.corridor || { z0: 4.4, z1: 6.2, x0: -15.5, x1: 10.1, hallZ: 5.3 };
       var o0 = Math.min(door.opening[0], door.opening[1]), o1 = Math.max(door.opening[0], door.opening[1]);
       var cz = c.hallZ != null ? c.hallZ : (c.z0 + c.z1) / 2;
-      [0.5, 0.25, 0.75, 0.1, 0.9].forEach(function (f) {
+      [0.5, 0.28, 0.72, 0.1, 0.9].forEach(function (f) {
         var wx = o0 + (o1 - o0) * f;
-        [1.55, 1.82, 1.32].forEach(function (y) { out.push({ x: wx, y: y, z: cz }); });
+        [1.56, 1.8, 1.32].forEach(function (y) { push({ x: wx, y: y, z: cz }, 'corridor', 'corridor'); });
+        [0.28, 0.72].forEach(function (f2) {
+          var wx2 = o0 + (o1 - o0) * f2;
+          push({ x: wx2, y: 1.58, z: clamp(cz + (cz < 5.3 ? 0.5 : -0.5), c.z0 + 0.22, c.z1 - 0.22) }, 'corridor', 'corridor');
+        });
       });
     }
     return out;
@@ -1542,50 +1752,98 @@
   function aptChooseSettledCamera(self, room, actorKey, actors, bounds, aspect, preferredCam, viewKey, clip, preferMove) {
     var T = root.THREE; if (!T) return null;
     var targetW = aptWorldBoundsCenter(bounds) || { x: actors[0].root.position.x, y: 1.0, z: actors[0].root.position.z };
-    targetW = { x: targetW.x, y: Math.max(0.45, Math.min(1.42, targetW.y + 0.04)), z: targetW.z };
+    targetW = { x: targetW.x, y: Math.max(0.48, Math.min(1.38, targetW.y + 0.04)), z: targetW.z };
     var quantTarget = [Math.round(targetW.x * 10), Math.round(targetW.y * 10), Math.round(targetW.z * 10),
-      Math.round((bounds.maxX - bounds.minX) * 10), Math.round((bounds.maxY - bounds.minY) * 10)].join(',');
+      Math.round((bounds.maxX - bounds.minX) * 10), Math.round((bounds.maxY - bounds.minY) * 10),
+      Math.round((bounds.minZ + bounds.maxZ) * 5)].join(',');
     var cacheKey = [room, actorKey, viewKey, clip, actors.length > 1 ? 'pair' : 'single', quantTarget].join('|');
     var now = nowS();
     var cache = self._aptViewCache;
-    var needCheck = !cache || cache.key !== cacheKey || !cache.cam || (now - (cache.checkedAt || 0)) > 0.18;
-    if (cache && cache.key === cacheKey && cache.cam && needCheck) {
-      cache.checkedAt = now;
-      var blockedNow = aptCountBlocked(self, cache.cam, actors, actors.map(function (a) { return boundsForActor(self, a); }), room);
-      if (blockedNow === 0 && aptCameraAllowed(self, room, cache.cam, targetW)) {
-        return { pos: cache.cam, target: targetW, fov: cache.fov, far: 120, mode: cache.mode || 'auto',
-          viewKey: cache.viewKey || viewKey, bounds: bounds, blocked: 0, fitActors: actors, fitTarget: targetW };
-      }
-      cache = null; self._aptViewCache = null;
-    }
-    if (cache && cache.key === cacheKey && cache.cam && !needCheck) {
-      return { pos: cache.cam, target: targetW, fov: cache.fov, far: 120, mode: cache.mode || 'auto',
-        viewKey: cache.viewKey || viewKey, bounds: bounds, blocked: 0, fitActors: actors, fitTarget: targetW };
-    }
-    var candidates = aptRoomCandidatePositions(self, room, targetW, actors, bounds, aspect, preferredCam);
     var bList = actors.map(function (a) { return boundsForActor(self, a); });
-    var best = null, bestScore = 1e18;
+    if (cache && cache.key === cacheKey && cache.cam) {
+      var age = now - (cache.checkedAt || 0);
+      if (age < 0.22) {
+        if (aptCameraAllowed(self, room, cache.cam, targetW)) {
+          return { pos: cache.cam, target: targetW, fov: cache.fov, far: 120, mode: cache.mode || self.apartmentCameraMode || 'auto',
+            viewKey: cache.viewKey || viewKey, bounds: bounds, blocked: 0, fitActors: actors, fitTarget: targetW };
+        }
+        self._aptViewCache = null; cache = null;
+      } else {
+        cache.checkedAt = now;
+        var blockedNow = aptCountBlocked(self, cache.cam, actors, bList, room);
+        if (blockedNow === 0 && aptCameraAllowed(self, room, cache.cam, targetW)) {
+          return { pos: cache.cam, target: targetW, fov: cache.fov, far: 120, mode: cache.mode || self.apartmentCameraMode || 'auto',
+            viewKey: cache.viewKey || viewKey, bounds: bounds, blocked: 0, fitActors: actors, fitTarget: targetW };
+        }
+        self._aptViewCache = null; cache = null;
+      }
+    }
+    if (self._aptConcealed && self._aptConcealed.length) self._aptRestoreConcealed();
+    var rawCandidates = aptRoomCandidatePositions(self, room, targetW, actors, bounds, aspect, preferredCam);
     var prevCam = self._aptCamPos || preferredCam || null;
-    for (var i = 0; i < candidates.length; i++) {
-      var c = candidates[i];
+    // Cheap pre-filter/sort, then raycast only the most promising candidates.
+    var pre = [];
+    for (var i = 0; i < rawCandidates.length; i++) {
+      var c = rawCandidates[i];
       if (!aptCameraAllowed(self, room, c, targetW)) continue;
-      var blocked = aptCountBlocked(self, c, actors, bList, room);
-      var fov = aptFitFov(self, c, targetW, actors, aspect, 82);
-      if (fov > 80) continue;
-      if (i > 0 && blocked > 1) continue;
-      var move = prevCam ? Math.hypot(c.x - prevCam.x, c.y - prevCam.y, c.z - prevCam.z) : 0;
-      var score = (i === 0 && !preferMove ? -120 : 0) + blocked * 30 + Math.max(0, fov - 52) * 0.9 + Math.abs(fov - 43) * 0.10 + move * (preferMove ? 0.95 : 0.22) + i * 0.015;
-      if (best === null || score < bestScore) { best = { cam: c, fov: fov, blocked: blocked }; bestScore = score; }
-      if (i === 0 && blocked === 0) break;
+      var fov0 = aptFitFov(self, c, targetW, actors, aspect, 86);
+      if (fov0 > 86) continue;
+      var ndc0 = aptMaxNdc(self, c, targetW, actors, bList, fov0, aspect);
+      if (ndc0 > 1.04) continue;
+      var rr = self._aptRoomAtWorld(c.x, c.z) || '';
+      var move0 = prevCam ? Math.hypot(c.x - prevCam.x, c.y - prevCam.y, c.z - prevCam.z) : 0;
+      var compHit0 = aptCompanionBlocks(self, c, targetW, actors, aspect, fov0);
+      var cheap = (c.tag === 'pref' ? -55 : 0) + (rr === 'hallway' && room !== 'hallway' ? 90 : 0)
+        + Math.max(0, fov0 - 58) * 1.2 + Math.abs(fov0 - 46) * 0.06 + move0 * (preferMove ? 0.35 : 0.10)
+        + (c.tag === 'room' ? 0 : 4) + (compHit0 ? 240 : 0) + (ndc0 > 0.96 ? 180 : 0);
+      pre.push({ c: c, fov: fov0, rr: rr, move: move0, cheap: cheap, idx: i, compHit: compHit0 });
     }
-    if (!best) {
-      var c0 = preferredCam || { x: targetW.x, y: 1.6, z: targetW.z + 2.4 };
-      best = { cam: c0, fov: aptFitFov(self, c0, targetW, actors, aspect, 82), blocked: 0 };
+    pre.sort(function (a, b) { return a.cheap - b.cheap; });
+    var best = null, bestScore = 1e18, fallback = null, fallbackScore = 1e18;
+    var tested = 0;
+    var maxTest = 36;
+    for (var pi = 0; pi < pre.length && tested < maxTest; pi++) {
+      var cand = pre[pi];
+      if (best && cand.cheap > bestScore + 55 && tested > 6) break;
+      tested++;
+      var blocked = aptCountBlocked(self, cand.c, actors, bList, room);
+      var compHit = cand.compHit || aptCompanionBlocks(self, cand.c, targetW, actors, aspect, cand.fov);
+      var compPenalty = compHit ? 240 : 0;
+      var score = (cand.c.tag === 'pref' ? -55 : 0) + (cand.rr === 'hallway' && room !== 'hallway' ? 90 : 0)
+        + blocked * 180 + compPenalty + Math.max(0, cand.fov - 58) * 1.2 + Math.abs(cand.fov - 46) * 0.06
+        + cand.move * (preferMove ? 0.65 : 0.12) + cand.idx * 0.01;
+      if (blocked === 0 && !compHit && score < bestScore) { best = { cam: cand.c, fov: cand.fov, blocked: 0, rr: cand.rr }; bestScore = score; }
+      if ((blocked > 0 || compHit) && score < fallbackScore) { fallback = { cam: cand.c, fov: cand.fov, blocked: blocked + (compHit ? 1 : 0), rr: cand.rr }; fallbackScore = score; }
+      // A close, unblocked in-room camera is already an excellent stable choice.
+      if (best && tested >= 10 && bestScore < 18) break;
     }
-    self._aptViewCache = { key: cacheKey, cam: best.cam, fov: best.fov, viewKey: viewKey,
+    var chosen = best;
+    if (!chosen && fallback) {
+      chosen = fallback;
+      // No fully free perspective: hide only the blocking wall/furniture meshes for display.
+      var blockers = aptBlockersFor(self, chosen.cam, actors, bList);
+      var hidden = self._aptConcealBlockers(blockers);
+      if (hidden > 0) chosen.blocked = 0;
+    }
+    if (!chosen) {
+      // Last resort: a close camera inside the room bounds or at the door line, then conceal blockers.
+      var rd = roomDef(room), bd = rd && rd.bounds_local;
+      var tL = worldToLocalPoint(room, targetW.x, targetW.z);
+      var lx = tL.x, lz = tL.z;
+      if (bd) { lx = clamp(tL.x, bd.x0 + 0.18, bd.x1 - 0.18); lz = clamp(tL.z + 1.2, bd.z0 + 0.18, bd.z1 - 0.18); }
+      var cFallback = localPoint(room, lx, 1.5, lz);
+      if (Math.hypot(cFallback.x - targetW.x, cFallback.z - targetW.z) < 0.6) {
+        lz = bd ? clamp(tL.z - 1.2, bd.z0 + 0.18, bd.z1 - 0.18) : tL.z - 1.2;
+        cFallback = localPoint(room, lx, 1.5, lz);
+      }
+      var blockers2 = aptBlockersFor(self, cFallback, actors, bList);
+      self._aptConcealBlockers(blockers2);
+      chosen = { cam: cFallback, fov: aptFitFov(self, cFallback, targetW, actors, aspect, 86), blocked: 0, rr: self._aptRoomAtWorld(cFallback.x, cFallback.z) || '' };
+    }
+    self._aptViewCache = { key: cacheKey, cam: chosen.cam, fov: chosen.fov, viewKey: viewKey,
       mode: (self.apartmentCameraMode || 'auto'), checkedAt: now };
-    return { pos: best.cam, target: targetW, fov: best.fov, far: 120, mode: self.apartmentCameraMode || 'auto',
-      viewKey: viewKey, bounds: bounds, blocked: best.blocked, fitActors: actors, fitTarget: targetW };
+    return { pos: chosen.cam, target: targetW, fov: chosen.fov, far: 120, mode: self.apartmentCameraMode || 'auto',
+      viewKey: viewKey, bounds: bounds, blocked: chosen.blocked, fitActors: actors, fitTarget: targetW };
   }
   A.prototype._aptDesiredCamera = function () {
     var self = this, L = layout(), camCfg = (L && L.camera) || {};
@@ -1723,9 +1981,15 @@
     var prefCam = localPoint(room, camLocal[0], camLocal[1], camLocal[2]);
     var chosen = aptChooseSettledCamera(this, room, actorKey, [actor], bounds || boundsForActor(this, actor), aspect, prefCam, view.viewKey, clip);
     if (chosen) return chosen;
-    return { pos: prefCam, target: { x: rootLocal.x, y: 1.0, z: rootLocal.z }, fov: view.fov || 44, far: 120, mode: mode, viewKey: view.viewKey };
+    var fbB = bounds || boundsForActor(this, actor);
+    var fbC = aptWorldBoundsCenter(fbB) || { x: rootW.x, y: rootW.y + 1.0, z: rootW.z };
+    return { pos: prefCam, target: { x: fbC.x, y: fbC.y, z: fbC.z }, fov: view.fov || 44, far: 120, mode: mode, viewKey: view.viewKey };
   };
 
+  function roomForCheckFor(self, targetW) {
+    if (!self || !self._aptRoomAtWorld || !targetW) return '';
+    return self._aptRoomAtWorld(targetW.x, targetW.z) || '';
+  }
   A.prototype._aptApplyCamera = function (force) {
     if (!this.apartmentMode || !this.camera) return;
     if (this._syncCanvasSize && this._syncCanvasSize(false)) force = true;
@@ -1735,7 +1999,7 @@
     this._aptCamLastT = now;
     var smooth = Number((layout().camera || {}).smoothing || 3.6);
     var targetJump = this._aptCamTarget ? Math.hypot(want.target.x - this._aptCamTarget.x, want.target.y - this._aptCamTarget.y, want.target.z - this._aptCamTarget.z) : 99;
-    var snap = !this._aptCamPos || this._aptCamPos.x == null || !this._aptCamTarget || targetJump > (want.walking ? 6.5 : 3.5);
+    var snap = !this._aptCamPos || this._aptCamPos.x == null || !this._aptCamTarget || targetJump > (want.walking ? 2.8 : 2.2);
     var destRoomNow = (this._aptRoomAtWorld && this._aptRoomAtWorld(want.target.x, want.target.z)) || '';
     var curCamRoomNow = (this._aptCamPos && this._aptRoomAtWorld && this._aptRoomAtWorld(this._aptCamPos.x, this._aptCamPos.z)) || '';
     // On arrival in a new room, cut directly to the verified room camera instead
@@ -1788,6 +2052,27 @@
       }
     }
     if (this._aptCamPos.y < 0.58) this._aptCamPos.y = 0.58;
+    // Immediate self-healing: never keep the actual rendered camera outside the
+    // allowed room/door corridor or behind a wall/foreground occluder.
+    if (!want.walking && want.mode !== 'overview' && want.mode !== 'presentation') {
+      var checkRoom = destRoomNow || ((this._aptRoomAtWorld && this._aptRoomAtWorld(want.target.x, want.target.z)) || '');
+      var camOk = !checkRoom || aptCameraAllowed(this, checkRoom, this._aptCamPos, want.target);
+      var blockedActual = false;
+      if (now - (this._aptCamCheckAt || 0) > 0.12 && camOk) {
+        this._aptCamCheckAt = now;
+        try {
+          var fa = want.fitActors || [this];
+          var ba = fa.map(function (a) { return boundsForActor(this, a); }, this);
+          blockedActual = aptCountBlocked(this, this._aptCamPos, fa, ba, checkRoom) > 0;
+        } catch (e) {}
+      }
+      if (!camOk || blockedActual) {
+        this._aptCamPos = { x: want.pos.x, y: want.pos.y, z: want.pos.z };
+        this._aptCamTarget = { x: want.target.x, y: want.target.y, z: want.target.z };
+        this._aptFov = want.fov;
+        this._aptCamCheckAt = now;
+      }
+    }
     this._aptCameraModeEffective = want.mode;
     this._aptCameraViewKey = want.viewKey || '';
     this._aptCameraFar = want.far;
@@ -1799,7 +2084,11 @@
       try {
         var reqLive = measureActorsFov(this.camera.position, want.fitTarget, want.fitActors, 0.90, 0.86, this.camera.aspect || 1);
         if (isFinite(reqLive) && reqLive + 0.8 > this._aptFov) {
-          this._aptFov = Math.min(84, reqLive + 0.8);
+          var needFov = Math.min(88, reqLive + 0.8);
+          // Smooth zoom, but immediately protect against cropping body parts.
+          var nextFov = this._aptFov + (needFov - this._aptFov) * Math.min(1, dt * 9.0);
+          if (reqLive + 0.4 > nextFov) nextFov = needFov;
+          this._aptFov = nextFov;
           this.camera.fov = this._aptFov;
         }
       } catch (e) {}

@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v74';
+  var CLIENT_BUILD = 'mateo-v75';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -563,10 +563,10 @@
     syncPanelClass();
     closePanel(els.chatPanel, els.chatBackdrop);
   }
-  var CONTROL_TABS = ['avatars', 'mode', 'activities', 'environment'];
+  var CONTROL_TABS = ['avatars', 'activities', 'environment', 'mode', 'audio'];
   function normalizeControlTab(tab) {
     var map = { avatar: 'avatars', outfit: 'avatars', living: 'mode', scenes: 'environment', environment: 'environment',
-      mode: 'mode', activities: 'activities', avatars: 'avatars' };
+      mode: 'mode', activities: 'activities', avatars: 'avatars', audio: 'audio', voice: 'audio', sprache: 'audio' };
     return map[tab] || '';
   }
   function openControl(tab) {
@@ -646,28 +646,96 @@
     var lat = Number(audioCtx.outputLatency || 0) || Number(audioCtx.baseLatency || 0) || 0;
     return Math.max(0, Math.min(0.25, isFinite(lat) ? lat : 0));
   }
-  // Visual mouth/rig clock is compensated by the device output latency so lips align
-  // with audible sound. v74: if the AudioContext is suspended/interrupted (iOS Safari
-  // background, silent switch, before the first gesture) the audio clock stands still;
-  // a monotonic carry keeps the 3D animation clock advancing so activities and walking
-  // never freeze in a standing pose. When audio resumes the carry keeps continuity.
-  var _visualClockCarry = 0;
+  // v75: 3D animation & walking use a single monotonic visual clock independent of the
+  // AudioContext. Audio clocks on iOS Safari can stop/freeze while state still reports
+  // "running" (audio interruption, silent switch, PWA backgrounding, suspended output).
+  // Previously movement advanced via performance.now() while the mixer advanced from the
+  // frozen audio clock: avatars glided across the apartment in a standing pose. Speech
+  // timeline start times are converted from audio time into this visual clock domain.
   var _visualClockLastPerf = 0;
   function rigVisualNow() {
-    var perf = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
-    var running = !!(audioCtx && audioCtx.state === 'running');
-    if (!running) {
-      if (_visualClockLastPerf) _visualClockCarry += Math.max(0, Math.min(0.5, perf - _visualClockLastPerf));
-      _visualClockLastPerf = perf;
-      return audioNow() + _visualClockCarry;
-    }
+    var perf = (typeof performance !== 'undefined' && performance.now) ? performance.now() / 1000 : Date.now() / 1000;
+    if (!isFinite(perf)) return _visualClockLastPerf || 0;
     _visualClockLastPerf = perf;
-    return audioNow() - audioOutputLatency() + _visualClockCarry;
+    return perf;
   }
   function avatarClientClock() {
     if (jannikPortrait && typeof jannikPortrait._clientClock === 'function') return jannikPortrait._clientClock();
-    return performance.now() / 1000 - ((jannikPortrait && jannikPortrait.epoch) || 0);
+    return rigVisualNow();
   }
+  function avatarDirectorClock() {
+    return avatarClientClock() - ((jannikPortrait && jannikPortrait.epoch) || 0);
+  }
+  // Convert an AudioContext-time timestamp into the visual clock used by timeline segments.
+  // Keeps the previous output-latency compensation when audio is actually running.
+  function audioStartToVisual(audioT) {
+    var t = Number(audioT);
+    if (!isFinite(t)) return avatarClientClock();
+    var nowA = audioNow();
+    var delay = Math.max(0, Math.min(1.5, t - nowA));
+    if (audioCtx && audioCtx.state === 'running') delay += audioOutputLatency();
+    return avatarClientClock() + delay;
+  }
+
+  function motionDiagnostics() {
+    var c = jannikPortrait;
+    var nowV = avatarClientClock();
+    var act = c && c.action ? c.action : null;
+    var clip = act && act.getClip && act.getClip() ? act.getClip() : null;
+    var ws = c && (c.walkState || c.compWalkState) ? (c.walkState || c.compWalkState) : null;
+    var bonePose = null;
+    try {
+      if (c && c.bones && window.THREE) {
+        var feet = {};
+        ['b__L_Foot__', 'b__R_Foot__', 'b__Pelvis__', 'b__L_Hand__', 'b__R_Hand__'].forEach(function (n) {
+          if (c.bones[n]) { var v = new window.THREE.Vector3(); c.bones[n].getWorldPosition(v); feet[n] = [+v.x.toFixed(3), +v.y.toFixed(3), +v.z.toFixed(3)]; }
+        });
+        bonePose = feet;
+      }
+    } catch (e) {}
+    var comp = c && c.companion ? c.companion : null;
+    var cws = c && c.compWalkState ? c.compWalkState : null;
+    var cact = comp && comp.action ? comp.action : null;
+    return {
+      build: CLIENT_BUILD,
+      pageBuild: (document.querySelector('meta[name="mateo-build"]') || {}).content || '',
+      serviceWorker: (navigator.serviceWorker && navigator.serviceWorker.controller) ? navigator.serviceWorker.controller.scriptURL : '',
+      clock: {
+        visualNow: +nowV.toFixed(3),
+        directorNow: +avatarDirectorClock().toFixed(3),
+        epoch: c && c.epoch !== undefined ? +Number(c.epoch).toFixed(3) : null,
+        audioState: audioCtx ? audioCtx.state : 'none',
+        audioTime: audioCtx ? +Number(audioCtx.currentTime || 0).toFixed(3) : null,
+        hidden: !!document.hidden
+      },
+      client: c ? {
+        active: !!c.active, loadedAvatar: c.loadedAvatar || '', loadedOutfit: c.loadedOutfit || '',
+        currentClip: c.currentClip || '', fps: c.fps || 0,
+        action: act ? {
+          clip: clip ? clip.name : (c.currentClip || ''), time: +Number(act.time || 0).toFixed(3),
+          duration: clip ? +Number(clip.duration || 0).toFixed(3) : 0,
+          timeScale: +Number(act.timeScale || 1).toFixed(3),
+          weight: +Number(act.getEffectiveWeight ? act.getEffectiveWeight() : (act.weight || 0)).toFixed(3),
+          running: !!(act.isRunning && act.isRunning()), paused: !!act.paused, enabled: act.enabled !== false
+        } : null,
+        walk: ws ? {
+          actor: ws === c.compWalkState ? 'companion' : 'primary', active: !!ws.active, phase: ws.phase || '',
+          pos: [+Number(c.root.position.x).toFixed(3), +Number(c.root.position.y).toFixed(3), +Number(c.root.position.z).toFixed(3)],
+          wsPos: ws.x != null ? [+Number(ws.x).toFixed(3), +Number(ws.z).toFixed(3)] : null,
+          yaw: +Number(ws.yaw || 0).toFixed(3), speed: +Number(ws.speed || 0).toFixed(3),
+          fullyWalked: ws.walked != null ? +Number(ws.walked).toFixed(3) : null,
+          routeIndex: ws.idx, routeLen: (ws.route || []).length, clip: ws.clip || '', rate: ws.rate || 1
+        } : null,
+        bones: bonePose
+      } : null,
+      companion: comp ? {
+        active: !!(c.duo && c.duo.active), loadedAvatar: comp.loadedAvatar || '', currentClip: comp.currentClip || '',
+        walk: cws ? { active: !!cws.active, phase: cws.phase || '', pos: [+Number(comp.root.position.x).toFixed(3), +Number(comp.root.position.y).toFixed(3), +Number(comp.root.position.z).toFixed(3)], wsPos: [ +Number(cws.x || 0).toFixed(3), +Number(cws.z || 0).toFixed(3) ], speed: +Number(cws.speed || 0).toFixed(3), clip: cws.clip || '' } : null,
+        action: cact ? { clip: (cact.getClip && cact.getClip() && cact.getClip().name) || comp.currentClip || '', time: +Number(cact.time || 0).toFixed(3), timeScale: +Number(cact.timeScale || 1).toFixed(3), weight: +Number(cact.getEffectiveWeight ? cact.getEffectiveWeight() : (cact.weight || 0)).toFixed(3), running: !!(cact.isRunning && cact.isRunning()) } : null
+      } : null
+    };
+  }
+  try { if (typeof window !== 'undefined') { window.__mateoMotionDiag = motionDiagnostics; window.__mateoWalkDiag = motionDiagnostics; } } catch (e) {}
 
   function ensureAudioContext() {
     if (audioCtx) return audioCtx;
@@ -1371,10 +1439,11 @@
     T.sources.push(src);
     T.localScheduled++;
     if (!State.playback.startedAt) State.playback.startedAt = nowMs() + Math.max(0, startAt - audioCtx.currentTime) * 1000;
-    if (rig) rig.addTimeline(msg.timeline || null, startAt, dur, rigVisualNow);
+    var visualStart = audioStartToVisual(startAt);
+    if (rig) rig.addTimeline(msg.timeline || null, visualStart, dur, rigVisualNow);
     if (jannikPortrait) {
-      if (msg.speaker === 'companion' && jannikPortrait.companionTimeline) jannikPortrait.companionTimeline(msg.timeline || null, startAt, dur);
-      else jannikPortrait.timeline(msg.timeline || null, startAt, dur);
+      if (msg.speaker === 'companion' && jannikPortrait.companionTimeline) jannikPortrait.companionTimeline(msg.timeline || null, visualStart, dur);
+      else jannikPortrait.timeline(msg.timeline || null, visualStart, dur);
     }
     src.onended = function () {
       var idx = T.sources.indexOf(src);
@@ -1496,6 +1565,7 @@
       if (!buffer || !audioCtx) return;
       if (msg.conv_id && State.duo.convId && msg.conv_id !== State.duo.convId) return;
       var startAt = audioCtx.currentTime + 0.04;
+      var visualStart = audioStartToVisual(startAt);
       var dur = (buffer.duration && isFinite(buffer.duration)) ? buffer.duration : durHint;
       var src = audioCtx.createBufferSource(); src.buffer = buffer;
       var gain = audioCtx.createGain(); gain.gain.value = 1.0;
@@ -1511,9 +1581,9 @@
       };
       if (jannikPortrait && timeline) {
         if (msg.speaker === 'companion') {
-          if (jannikPortrait.companionTimeline) jannikPortrait.companionTimeline(timeline, startAt, dur);
+          if (jannikPortrait.companionTimeline) jannikPortrait.companionTimeline(timeline, visualStart, dur);
         } else if (jannikPortrait.timeline) {
-          jannikPortrait.timeline(timeline, startAt, dur);
+          jannikPortrait.timeline(timeline, visualStart, dur);
         }
       }
       try { src.start(startAt); } catch (e) { try { src.start(0); } catch (e2) {} }
@@ -3722,7 +3792,7 @@
     triggerWakeAnimation();
     if (rig) rig.wakeReaction();
     if (jannikPortrait && jannikPortrait.active && jannikPortrait.epoch !== undefined) {
-      jannikPortrait.director.wake(avatarClientClock());
+      jannikPortrait.director.wake(avatarDirectorClock());
     }
     transientStatus('Ich bin da', 2600, true);
     stopPlaybackLocal();
@@ -5287,6 +5357,17 @@
       setText(els.apartmentToggleBtn, settings.apartmentWorld ? 'Wohnung aktiv' : 'Einzelraum');
     }
   }
+  function renderAudioPanel() {
+    var l = document.getElementById('panelLanguage');
+    if (l && document.activeElement !== l) l.value = settings.language === 'es' ? 'es' : 'de';
+    var v = document.getElementById('panelVolume');
+    if (v && document.activeElement !== v) {
+      var volNow = Number(settings.volume); if (!isFinite(volNow)) volNow = 100;
+      v.value = String([0, 25, 50, 75, 100].reduce(function (a, b) { return Math.abs(b - volNow) < Math.abs(a - volNow) ? b : a; }, 100));
+    }
+    if (els.livingMusicSwitch) setAttr(els.livingMusicSwitch, 'aria-checked', (State.living.mode === 'living' && State.living.music) ? 'true' : 'false');
+    if (els.ambientSoundSwitch) setAttr(els.ambientSoundSwitch, 'aria-checked', settings.ambientSound ? 'true' : 'false');
+  }
   function ensureAmbientAudio() {
     var A = State.world.audio;
     if (A.ctx) return A;
@@ -5432,7 +5513,7 @@
         var aid = SHOWER_ACTIVITY_MODES[mode];
         var act = activityOptions().find(function (a) { return a.id === aid; });
         if (act) {
-          jannikPortrait.director.play({ id: act.id, clip: act.clip, duration: act.duration, scene: 'bathroom', effect: mode }, performance.now() / 1000 - (jannikPortrait.epoch || 0));
+          jannikPortrait.director.play({ id: act.id, clip: act.clip, duration: act.duration, scene: 'bathroom', effect: mode }, avatarDirectorClock());
           State.ui.lastActivityId = act.id;
         }
       }
@@ -6044,7 +6125,7 @@
     livingMusicStop();
     if (wsOpen() && State.ready) sockSend({ type: 'living_manual', activity: activity || '' });
     renderLivingBar();
-    if (State.ui.controlOpen && State.ui.controlTab === 'living') renderLivingUI();
+    if (State.ui.controlOpen && State.ui.controlTab === 'mode') renderLivingUI();
   }
   function livingNoteInteraction() {
     if (State.living.mode !== 'living') return;
@@ -6063,7 +6144,7 @@
     if (!cur || !cur.id) return;
     var move = activityOptions().find(function (a) { return a.id === cur.id && !a.private; });
     if (!move) return;
-    var now = performance.now() / 1000 - (jannikPortrait.epoch || 0);
+    var now = avatarDirectorClock();
     var act = jannikPortrait.director.action;
     if (act && act.until > now) return;
     var remaining = 6;
@@ -6150,7 +6231,7 @@
       State.living.naturalTimer = 0;
       if (State.living.mode !== 'living' || document.hidden) { schedule(); return; }
       if (!jannikPortrait || !jannikPortrait.active || !jannikPortrait.director || jannikPortrait.epoch === undefined) { schedule(); return; }
-      var now = avatarClientClock();
+      var now = avatarDirectorClock();
       var act = jannikPortrait.director.action;
       if (act && act.until > now) {
         // Within one long session, cycle to a compatible clip at the loop boundary.
@@ -6431,9 +6512,24 @@
       reqSpec2[targetAvatar] = { outfit: requiredOutfit, activityId: move.id };
       if (!beginRequiredOutfits(reqSpec2, dur * 1000, { activityId: move.id, area: reqArea })) return false;
     }
+    // Wait until a required/changed outfit model is actually visible before the
+    // activity starts (e.g. WC/shower base model, sauna basis, NUDE private looks).
+    if (opts.waitForOutfit !== false && targetAvatar === settings.visualAvatar && jannikPortrait) {
+      var desiredCloth = outfitForAvatar(targetAvatar);
+      var clothReady = !jannikPortrait._loadingNow && jannikPortrait.loadedOutfit === desiredCloth && jannikPortrait.outfit === desiredCloth;
+      if (!clothReady) {
+        opts.__clothWait = (opts.__clothWait || 0) + 1;
+        if (opts.__clothWait <= 70) {
+          opts.__worldArrived = true;
+          setTimeout(function () { try { startGalleryActivity(move, opts); } catch (e) {} }, 180);
+          return true;
+        }
+      }
+    }
     var startAt = (opts.startAt !== undefined && opts.startAt !== null) ? Number(opts.startAt) : avatarClientClock();
+    var dirStartAt = startAt - ((jannikPortrait.epoch || 0));
     jannikPortrait.director.play({ id: move.id, clip: move.clip || move.id, duration: dur, scene: scene, effect: effect,
-      pairId: opts.pairId || '', placement: opts.placement || '', role: 'act' }, startAt);
+      pairId: opts.pairId || '', placement: opts.placement || '', role: 'act' }, dirStartAt);
     if (jannikPortrait.director.action) {
       jannikPortrait.director.action.startedAt = startAt;
       if (opts.pairId) jannikPortrait.director.action.pairId = opts.pairId;
@@ -6754,7 +6850,7 @@
     var payload = { type: 'user_text', text: text, source: source || 'text', persp: State.persp.current || 'face' };
     if (image) payload.image = image;
     if (jannikPortrait && jannikPortrait.active && jannikPortrait.epoch !== undefined) {
-      jannikPortrait.director.request(text, avatarClientClock(), activityOptions(), !!State.isPrivate);
+      jannikPortrait.director.request(text, avatarDirectorClock(), activityOptions(), !!State.isPrivate);
     }
     sockSend(payload);
     enterActiveForUser('user_' + (source || 'text'));
@@ -7012,7 +7108,7 @@
     renderSettings();
     try { renderQuickBar(); } catch (e) {}
     renderLivingBar();
-    if (State.ui.controlOpen && State.ui.controlTab === 'living') renderLivingUI();
+    if (State.ui.controlOpen && State.ui.controlTab === 'mode') renderLivingUI();
   }
 
   /* ---- Profile/Wake-Chips im Settings-Sheet ---- */
@@ -7544,13 +7640,17 @@
   }
   function openQuickActivity() {
     var m = quickEl('quickActivityModal'); if (!m) return;
-    quickActivityOpen = true; m.removeAttribute('hidden');
-    var s = quickEl('quickActivitySearch'); if (s) { try { s.focus(); } catch (e) {} }
+    quickActivityOpen = true;
+    m.removeAttribute('hidden'); m.classList.add('is-open'); m.style.pointerEvents = 'auto';
+    document.body.classList.add('quick-activity-open');
     renderQuickActivityList();
+    var s = quickEl('quickActivitySearch'); if (s) { try { s.focus({ preventScroll: true }); } catch (e) { try { s.focus(); } catch (e2) {} } }
   }
   function closeQuickActivity() {
     var m = quickEl('quickActivityModal'); if (!m) return;
-    quickActivityOpen = false; m.setAttribute('hidden', '');
+    quickActivityOpen = false;
+    m.setAttribute('hidden', ''); m.classList.remove('is-open'); m.style.pointerEvents = '';
+    document.body.classList.remove('quick-activity-open');
   }
   function bindQuickBar() {
     var av = quickEl('quickAvatar');
@@ -7583,14 +7683,14 @@
       settings.language = lang; saveSettings();
       if (wsOpen()) sockSend({ type: 'set_language', language: lang });
       showToast(lang === 'es' ? 'Gesprächssprache: Español' : 'Gesprächssprache: Deutsch', { ms: 1800 });
-      renderQuickBar();
+      renderQuickBar(); renderAudioPanel();
     });
     var volSel = quickEl('quickVolume');
     if (volSel) volSel.addEventListener('change', function () {
       var v = Math.max(0, Math.min(100, Number(volSel.value) || 0));
       settings.volume = v; saveSettings(); applyOutputVolume();
       showToast(v <= 0 ? 'Ton aus (Stumm).' : 'Lautstärke: ' + v + ' %', { ms: 1400 });
-      renderQuickBar();
+      renderQuickBar(); renderAudioPanel();
     });
     var pauseBtn = quickEl('quickLivingPauseBtn');
     if (pauseBtn) pauseBtn.addEventListener('click', function () {
@@ -7608,6 +7708,30 @@
     });
     var memReload = document.getElementById('btnMemoryReload');
     if (memReload) memReload.addEventListener('click', loadClientMemories);
+    var pLang = document.getElementById('panelLanguage');
+    if (pLang) pLang.addEventListener('change', function () {
+      var lang = pLang.value === 'es' ? 'es' : 'de';
+      settings.language = lang; saveSettings();
+      if (wsOpen()) sockSend({ type: 'set_language', language: lang });
+      showToast(lang === 'es' ? 'Gesprächssprache: Español' : 'Gesprächssprache: Deutsch', { ms: 1800 });
+      renderQuickBar(); renderAudioPanel();
+    });
+    var pVol = document.getElementById('panelVolume');
+    if (pVol) pVol.addEventListener('change', function () {
+      var v = Math.max(0, Math.min(100, Number(pVol.value) || 0));
+      settings.volume = v; saveSettings(); applyOutputVolume();
+      showToast(v <= 0 ? 'Ton aus (Stumm).' : 'Lautstärke: ' + v + ' %', { ms: 1400 });
+      renderQuickBar(); renderAudioPanel();
+    });
+    var audioVoice = document.getElementById('audioOpenVoice');
+    if (audioVoice) audioVoice.addEventListener('click', function () {
+      closeControl();
+      openSettings();
+      var det = els.settingsSheet ? els.settingsSheet.querySelector('.sheet-details') : null;
+      if (det) det.open = true;
+      var tgt = document.getElementById('personaVoice');
+      if (tgt && tgt.scrollIntoView) { try { tgt.scrollIntoView({ block: 'center' }); } catch (e) {} }
+    });
     var ctlBtn = quickEl('quickControlBtn');
     if (ctlBtn) ctlBtn.addEventListener('click', function () { openControl(); });
     var wcBtn = document.getElementById('btnWcUse');
@@ -7670,7 +7794,7 @@
       var t = normalizeControlTab(tabs[i].getAttribute('data-control-tab'));
       tabs[i].setAttribute('aria-selected', t === tab ? 'true' : 'false');
     }
-    var panelMap = { avatars: 'panelAvatars', mode: 'panelMode', activities: 'panelActivities', environment: 'panelEnvironment' };
+    var panelMap = { avatars: 'panelAvatars', mode: 'panelMode', activities: 'panelActivities', environment: 'panelEnvironment', audio: 'panelAudio' };
     Object.keys(panelMap).forEach(function (name) {
       var panel = document.getElementById(panelMap[name]);
       if (!panel) return;
@@ -7682,6 +7806,7 @@
     else if (tab === 'mode') { renderLivingUI(); loadClientMemories(); }
     else if (tab === 'activities') renderActivitiesPanel(false);
     else if (tab === 'environment') renderScenesPanel();
+    else if (tab === 'audio') renderAudioPanel();
     renderQuickBar();
   }
 
@@ -8788,8 +8913,8 @@
   }
 
   function bindUI() {
-    [['visualAvatar', 'avatar'], ['quickAvatar', 'avatar'], ['quickOutfit', 'outfit'],
-      ['quickView', 'view'], ['quickMovement', 'movement']].forEach(function (item) {
+    bindQuickBar();
+    [['visualAvatar', 'avatar'], ['quickView', 'view'], ['quickMovement', 'movement']].forEach(function (item) {
       on(document.getElementById(item[0]), 'change', function (ev) {
         if (ev.target.value) galleryAction(item[1], ev.target.value);
         if (item[1] === 'movement') ev.target.value = '';
@@ -8816,7 +8941,6 @@
     });
     on(document.getElementById('quickPrivate'), 'click', togglePrivate);
     on(els.btnPrivate, 'click', togglePrivate);
-    bindQuickBar();
     on(els.btnControl, 'click', function () { openControl(); });
     on(els.controlBackdrop, 'click', closeControl);
     on(els.controlClose, 'click', closeControl);

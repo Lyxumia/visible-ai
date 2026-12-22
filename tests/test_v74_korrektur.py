@@ -61,8 +61,8 @@ class V74ClientContracts(unittest.TestCase):
         self.assertGreater(lay["walk"]["normal"]["rate"], 0)
 
     def test_iphone_clock_queue_and_webgl_context_recovery(self):
-        for tok in ("_visualClockCarry", "_visualClockLastPerf", "audioCtx.state === 'running'",
-                    "function activityClientReady", "function schedulePendingFlush",
+        for tok in ("function rigVisualNow", "avatarDirectorClock", "function audioStartToVisual",
+                    "audioStartToVisual(startAt)", "function activityClientReady", "function schedulePendingFlush",
                     "pendingLivingMsg", "pendingManualActivity", "Aktivität startet, sobald das 3D-Modell bereit ist"):
             self.assertIn(tok, self.app, tok)
         self.assertIn("set_language", self.app)
