@@ -1,0 +1,103 @@
+{
+ "version": "v72",
+ "timestamp": "2026-12-22 02:13:34",
+ "method": "Headless Edge/Chromium; debugPose + Kamerafit; 3 Phasen; Sichtstrahlen zu 7 Landmarks; Sofa-Scan 5 Phasen; Overlay-Zählung.",
+ "camera_viewport_audit": {
+  "scene_clips_checked": 545,
+  "violations_ndc_gt_1": 0,
+  "max_ndc": 0.769,
+  "scenes": {
+   "studio": {
+    "scene_clips": 142,
+    "max_ndc": 0.769,
+    "violations_ndc_gt_1": 0
+   },
+   "sofa": {
+    "scene_clips": 117,
+    "max_ndc": 0.765,
+    "violations_ndc_gt_1": 0
+   },
+   "bedroom": {
+    "scene_clips": 30,
+    "max_ndc": 0.761,
+    "violations_ndc_gt_1": 0
+   },
+   "fitness": {
+    "scene_clips": 16,
+    "max_ndc": 0.748,
+    "violations_ndc_gt_1": 0
+   },
+   "living": {
+    "scene_clips": 172,
+    "max_ndc": 0.766,
+    "violations_ndc_gt_1": 0
+   },
+   "bathroom": {
+    "scene_clips": 16,
+    "max_ndc": 0.746,
+    "violations_ndc_gt_1": 0
+   },
+   "kitchen": {
+    "scene_clips": 37,
+    "max_ndc": 0.769,
+    "violations_ndc_gt_1": 0
+   },
+   "study": {
+    "scene_clips": 3,
+    "max_ndc": 0.756,
+    "violations_ndc_gt_1": 0
+   },
+   "sauna": {
+    "scene_clips": 12,
+    "max_ndc": 0.756,
+    "violations_ndc_gt_1": 0
+   }
+  }
+ },
+ "camera_occlusion_audit": {
+  "strict_landmark_cases": [
+   {
+    "scene": "studio",
+    "clip": "ballet_pose_04",
+    "landmarks": [
+     "b__R_Foot__"
+    ]
+   },
+   {
+    "scene": "studio",
+    "clip": "ballet_pose_07",
+    "landmarks": [
+     "b__L_Foot__"
+    ]
+   },
+   {
+    "scene": "studio",
+    "clip": "a2_ouija_13",
+    "landmarks": [
+     "b__L_Foot__",
+     "b__R_Foot__"
+    ]
+   },
+   {
+    "scene": "fitness",
+    "clip": "a2_sportstunde_01",
+    "landmarks": [
+     "b__L_Foot__",
+     "b__R_Foot__"
+    ]
+   }
+  ],
+  "visible_occlusions_confirmed": 0
+ },
+ "sofa_contact_scan": {
+  "clips": 117,
+  "primary_bad": [],
+  "companion_bad": []
+ },
+ "overlay_audit": {
+  "axilla": [],
+  "bodies": 1
+ },
+ "page_errors": [],
+ "ok": true
+}

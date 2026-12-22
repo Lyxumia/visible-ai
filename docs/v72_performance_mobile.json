@@ -23,22 +23,22 @@
    "samples": 10,
    "debug": {
     "rendererMemory": {
-     "geometries": 142,
-     "textures": 18,
+     "geometries": 127,
+     "textures": 25,
      "calls": 95,
      "triangles": 3712
     },
     "modelCacheCount": 2,
-    "scene3d": "kitchen",
-    "currentClip": "k70_cook_idle",
+    "scene3d": "bathroom",
+    "currentClip": "ls_date_bathtub_talk",
     "propsLow": true,
     "jsHeapMB": null,
     "worldMetrics": {
      "active": true,
      "version": "v71",
-     "primaryRoom": "kitchen",
+     "primaryRoom": "bathroom",
      "companionRoom": "living",
-     "primaryScene": "kitchen",
+     "primaryScene": "bathroom",
      "companionScene": "living",
      "cameraMode": "fixed_room",
      "cameraModeEffective": "fixed_room",
@@ -60,9 +60,9 @@
      "primaryVisible": false,
      "companionVisible": false,
      "primaryPos": [
-      -10.045,
-      0.026,
-      2.298
+      8.614,
+      0.034,
+      2.792
      ],
      "companionPos": null,
      "walking": false,
@@ -71,7 +71,7 @@
      "companionWalkPhase": "",
      "walkClip": "",
      "companionWalkClip": "",
-     "primaryRoomLogical": "kitchen",
+     "primaryRoomLogical": "bathroom",
      "dayPhase": "day",
      "overviewSimplified": false,
      "presentationMode": false,
@@ -88,31 +88,31 @@
    "samples": 10,
    "debug": {
     "rendererMemory": {
-     "geometries": 142,
-     "textures": 18,
-     "calls": 161,
-     "triangles": 20658
+     "geometries": 232,
+     "textures": 28,
+     "calls": 214,
+     "triangles": 16434
     },
     "modelCacheCount": 2,
-    "scene3d": "kitchen",
-    "currentClip": "k70_cook_idle",
+    "scene3d": "bathroom",
+    "currentClip": "stand",
     "propsLow": true,
     "jsHeapMB": null,
     "worldMetrics": {
      "active": true,
      "version": "v71",
-     "primaryRoom": "kitchen",
+     "primaryRoom": "bathroom",
      "companionRoom": "living",
-     "primaryScene": "kitchen",
+     "primaryScene": "bathroom",
      "companionScene": "living",
      "cameraMode": "fixed_room",
      "cameraModeEffective": "fixed_room",
      "cameraPos": [
-      -7.3,
-      1.58,
-      2.6
+      -9.3,
+      11.58,
+      8.68
      ],
-     "cameraFov": 53.3,
+     "cameraFov": 45,
      "visibleRooms": [
       "kitchen",
       "hallway"
@@ -122,12 +122,12 @@
       "apartment"
      ],
      "shellVisible": true,
-     "primaryVisible": true,
+     "primaryVisible": false,
      "companionVisible": false,
      "primaryPos": [
-      -10.046,
-      0.026,
-      2.295
+      8.82,
+      0.016,
+      3.54
      ],
      "companionPos": null,
      "walking": false,
@@ -136,45 +136,45 @@
      "companionWalkPhase": "",
      "walkClip": "",
      "companionWalkClip": "",
-     "primaryRoomLogical": "kitchen",
+     "primaryRoomLogical": "bathroom",
      "dayPhase": "day",
      "overviewSimplified": false,
      "presentationMode": false,
-     "calls": 161,
-     "triangles": 20658
+     "calls": 214,
+     "triangles": 16434
     }
    }
   },
   "fixed_study": {
-   "avg_fps": 55.0,
-   "median_fps": 55.0,
-   "min_fps": 50,
+   "avg_fps": 55.5,
+   "median_fps": 55.5,
+   "min_fps": 51,
    "max_fps": 60,
    "samples": 10,
    "debug": {
     "rendererMemory": {
-     "geometries": 180,
-     "textures": 19,
+     "geometries": 270,
+     "textures": 29,
      "calls": 123,
      "triangles": 7042
     },
     "modelCacheCount": 2,
-    "scene3d": "kitchen",
-    "currentClip": "k70_cook_idle",
+    "scene3d": "bathroom",
+    "currentClip": "weight_shift",
     "propsLow": true,
     "jsHeapMB": null,
     "worldMetrics": {
      "active": true,
      "version": "v71",
-     "primaryRoom": "kitchen",
+     "primaryRoom": "bathroom",
      "companionRoom": "living",
-     "primaryScene": "kitchen",
+     "primaryScene": "bathroom",
      "companionScene": "living",
      "cameraMode": "fixed_room",
      "cameraModeEffective": "fixed_room",
      "cameraPos": [
       -3.2,
-      8.24,
+      8.25,
       6.9
      ],
      "cameraFov": 45,
@@ -190,9 +190,9 @@
      "primaryVisible": false,
      "companionVisible": false,
      "primaryPos": [
-      -10.047,
-      0.026,
-      2.293
+      8.82,
+      0.016,
+      3.54
      ],
      "companionPos": null,
      "walking": false,
@@ -201,7 +201,7 @@
      "companionWalkPhase": "",
      "walkClip": "",
      "companionWalkClip": "",
-     "primaryRoomLogical": "kitchen",
+     "primaryRoomLogical": "bathroom",
      "dayPhase": "day",
      "overviewSimplified": false,
      "presentationMode": false,
@@ -218,22 +218,22 @@
    "samples": 10,
    "debug": {
     "rendererMemory": {
-     "geometries": 238,
-     "textures": 26,
+     "geometries": 328,
+     "textures": 36,
      "calls": 108,
      "triangles": 7772
     },
     "modelCacheCount": 2,
-    "scene3d": "kitchen",
+    "scene3d": "bathroom",
     "currentClip": "weight_shift",
     "propsLow": true,
     "jsHeapMB": null,
     "worldMetrics": {
      "active": true,
      "version": "v71",
-     "primaryRoom": "kitchen",
+     "primaryRoom": "bathroom",
      "companionRoom": "living",
-     "primaryScene": "kitchen",
+     "primaryScene": "bathroom",
      "companionScene": "living",
      "cameraMode": "fixed_room",
      "cameraModeEffective": "fixed_room",
@@ -255,9 +255,9 @@
      "primaryVisible": false,
      "companionVisible": false,
      "primaryPos": [
-      -8.05,
+      8.82,
       0.016,
-      3.72
+      3.54
      ],
      "companionPos": null,
      "walking": false,
@@ -266,7 +266,7 @@
      "companionWalkPhase": "",
      "walkClip": "",
      "companionWalkClip": "",
-     "primaryRoomLogical": "kitchen",
+     "primaryRoomLogical": "bathroom",
      "dayPhase": "day",
      "overviewSimplified": false,
      "presentationMode": false,
@@ -283,31 +283,31 @@
    "samples": 10,
    "debug": {
     "rendererMemory": {
-     "geometries": 330,
-     "textures": 32,
-     "calls": 115,
-     "triangles": 10194
+     "geometries": 338,
+     "textures": 36,
+     "calls": 120,
+     "triangles": 33948
     },
     "modelCacheCount": 2,
-    "scene3d": "kitchen",
+    "scene3d": "bathroom",
     "currentClip": "weight_shift",
     "propsLow": true,
     "jsHeapMB": null,
     "worldMetrics": {
      "active": true,
      "version": "v71",
-     "primaryRoom": "kitchen",
+     "primaryRoom": "bathroom",
      "companionRoom": "living",
-     "primaryScene": "kitchen",
+     "primaryScene": "bathroom",
      "companionScene": "living",
      "cameraMode": "fixed_room",
      "cameraModeEffective": "fixed_room",
      "cameraPos": [
-      8.7,
-      4.91,
-      5.41
+      8.98,
+      1.71,
+      5.96
      ],
-     "cameraFov": 45,
+     "cameraFov": 56.6,
      "visibleRooms": [
       "bathroom",
       "hallway"
@@ -317,12 +317,12 @@
       "apartment"
      ],
      "shellVisible": true,
-     "primaryVisible": false,
+     "primaryVisible": true,
      "companionVisible": false,
      "primaryPos": [
-      -8.05,
+      8.82,
       0.016,
-      3.72
+      3.54
      ],
      "companionPos": null,
      "walking": false,
@@ -331,39 +331,39 @@
      "companionWalkPhase": "",
      "walkClip": "",
      "companionWalkClip": "",
-     "primaryRoomLogical": "kitchen",
+     "primaryRoomLogical": "bathroom",
      "dayPhase": "day",
      "overviewSimplified": false,
      "presentationMode": false,
-     "calls": 115,
-     "triangles": 10194
+     "calls": 120,
+     "triangles": 33948
     }
    }
   },
   "overview": {
-   "avg_fps": 60.0,
+   "avg_fps": 59.8,
    "median_fps": 60.0,
-   "min_fps": 60,
+   "min_fps": 59,
    "max_fps": 60,
    "samples": 10,
    "debug": {
     "rendererMemory": {
-     "geometries": 337,
-     "textures": 39,
-     "calls": 127,
-     "triangles": 12540
+     "geometries": 345,
+     "textures": 43,
+     "calls": 129,
+     "triangles": 26572
     },
     "modelCacheCount": 2,
-    "scene3d": "kitchen",
+    "scene3d": "bathroom",
     "currentClip": "weight_shift",
     "propsLow": true,
     "jsHeapMB": null,
     "worldMetrics": {
      "active": true,
      "version": "v71",
-     "primaryRoom": "kitchen",
+     "primaryRoom": "bathroom",
      "companionRoom": "living",
-     "primaryScene": "kitchen",
+     "primaryScene": "bathroom",
      "companionScene": "living",
      "cameraMode": "overview",
      "cameraModeEffective": "overview",
@@ -390,9 +390,9 @@
      "primaryVisible": true,
      "companionVisible": false,
      "primaryPos": [
-      -8.05,
+      8.82,
       0.016,
-      3.72
+      3.54
      ],
      "companionPos": null,
      "walking": false,
@@ -401,12 +401,12 @@
      "companionWalkPhase": "",
      "walkClip": "",
      "companionWalkClip": "",
-     "primaryRoomLogical": "kitchen",
+     "primaryRoomLogical": "bathroom",
      "dayPhase": "day",
      "overviewSimplified": true,
      "presentationMode": false,
-     "calls": 127,
-     "triangles": 12540
+     "calls": 129,
+     "triangles": 26572
     }
    }
   }

@@ -1,0 +1,2021 @@
+{
+ "version": "v72",
+ "duration_s": 3607.3,
+ "duration_min": 60.1,
+ "avatar": "matthias_schweighoefer",
+ "companion": "mateo_busch",
+ "view": "1280x850 Edge headless Chromium; service_workers block; isolated local server; chatter off; social_life on lively",
+ "schedule": [
+  {
+   "start": "01:33",
+   "end": "01:39",
+   "phase": "work",
+   "label": "work",
+   "scene": "study",
+   "outfit": "alltag"
+  },
+  {
+   "start": "01:39",
+   "end": "01:45",
+   "phase": "household",
+   "label": "household",
+   "scene": "kitchen",
+   "outfit": "alltag"
+  },
+  {
+   "start": "01:45",
+   "end": "01:51",
+   "phase": "wellness",
+   "label": "wellness",
+   "scene": "sauna",
+   "outfit": "basis"
+  },
+  {
+   "start": "01:51",
+   "end": "01:57",
+   "phase": "leisure",
+   "label": "leisure",
+   "scene": "living",
+   "outfit": "alltag"
+  },
+  {
+   "start": "01:57",
+   "end": "02:03",
+   "phase": "dinner",
+   "label": "dinner",
+   "scene": "kitchen",
+   "outfit": "alltag"
+  },
+  {
+   "start": "02:03",
+   "end": "02:09",
+   "phase": "sport",
+   "label": "sport",
+   "scene": "fitness",
+   "outfit": "sport"
+  },
+  {
+   "start": "02:09",
+   "end": "02:15",
+   "phase": "relaxation",
+   "label": "relaxation",
+   "scene": "sofa",
+   "outfit": "alltag"
+  },
+  {
+   "start": "02:15",
+   "end": "02:21",
+   "phase": "hygiene",
+   "label": "hygiene",
+   "scene": "bathroom",
+   "outfit": "alltag"
+  },
+  {
+   "start": "02:21",
+   "end": "02:27",
+   "phase": "work",
+   "label": "work",
+   "scene": "study",
+   "outfit": "alltag"
+  },
+  {
+   "start": "02:27",
+   "end": "02:33",
+   "phase": "wind_down",
+   "label": "wind_down",
+   "scene": "bedroom",
+   "outfit": "alltag"
+  }
+ ],
+ "summary": {
+  "samples_count": 717,
+  "sample_interval_s": 5,
+  "fps_median": 60,
+  "fps_avg": 59.5,
+  "fps_min": 9,
+  "fps_max": 61,
+  "samples_ge_50fps": 710,
+  "underruns_lt_50": 7,
+  "fps_below_50_values": [
+   {
+    "t": 748.4,
+    "fps": 23,
+    "room": "sauna",
+    "act": "w70_rest_stretch",
+    "shared": false
+   },
+   {
+    "t": 839.5,
+    "fps": 13,
+    "room": "bathroom",
+    "act": "w70_cool_down",
+    "shared": false
+   },
+   {
+    "t": 995.5,
+    "fps": 17,
+    "room": "sauna",
+    "act": "w70_lounge_rest",
+    "shared": false
+   },
+   {
+    "t": 1327.9,
+    "fps": 19,
+    "room": "living",
+    "act": "a2_tanzimprovisation_01",
+    "shared": false
+   },
+   {
+    "t": 1409.1,
+    "fps": 27,
+    "room": "kitchen",
+    "act": "k70_bowl_eat_01",
+    "shared": false
+   },
+   {
+    "t": 1786.1,
+    "fps": 25,
+    "room": "fitness",
+    "act": "calisthenics_flow",
+    "shared": false
+   },
+   {
+    "t": 2147.9,
+    "fps": 9,
+    "room": "living",
+    "act": "a2_ausdrucksgespraech_01",
+    "shared": true
+   }
+  ],
+  "calls_median": 105,
+  "calls_min": 21,
+  "calls_max": 314,
+  "tris_median": 25578,
+  "tris_min": 11398,
+  "tris_max": 137231,
+  "heap_min": 268.2,
+  "heap_max": 457.9,
+  "rooms_seen": [
+   "bathroom",
+   "bedroom",
+   "fitness",
+   "kitchen",
+   "living",
+   "sauna",
+   "study"
+  ],
+  "rooms_seen_count": 7,
+  "room_samples_primary": {
+   "living": 146,
+   "study": 142,
+   "kitchen": 144,
+   "sauna": 50,
+   "bathroom": 93,
+   "fitness": 70,
+   "bedroom": 72
+  },
+  "room_samples_companion": {
+   "living": 330,
+   "kitchen": 162,
+   "study": 19,
+   "sauna": 60,
+   "bathroom": 92,
+   "fitness": 35,
+   "bedroom": 19
+  },
+  "pairs_seen": [
+   "pair_apple_snack_01",
+   "pair_apple_snack_02",
+   "pair_bed_talk_01",
+   "pair_bed_talk_02",
+   "pair_confessing_03",
+   "pair_conversation_sit_07",
+   "pair_expression_01",
+   "pair_pc_help",
+   "pair_sauna_bank_talk",
+   "pair_sit_floor_02",
+   "pair_sit_floor_03",
+   "pair_sofa_talk_02",
+   "pair_wash_dishes_talk"
+  ],
+  "pairs_count": 13,
+  "shared_samples": 139,
+  "shared_time_s_approx": 695,
+  "primary_actions_sequence_len": 87,
+  "primary_unique_clip_changes": 71,
+  "companion_unique_clip_changes": 75,
+  "primary_actions": [
+   "",
+   "k70_pc_help_b",
+   "k70_pc_help_a",
+   "k70_pc_help_b",
+   "k70_laptop_desk",
+   "k70_pc_help_b",
+   "k70_laptop_desk",
+   "k70_apple_04",
+   "k70_wash_talk_girl",
+   "k70_apple_03",
+   "k70_cook_talk",
+   "k70_apple_01",
+   "k70_apple_02",
+   "k70_island_stand_01",
+   "k70_island_rested",
+   "k70_cut_idle",
+   "w70_sauna_water_talk",
+   "w70_cool_down",
+   "w70_rest_stretch",
+   "w70_sauna_bank_talk_a",
+   "w70_cool_down",
+   "w70_lounge_calm",
+   "w70_sauna_sit_calm",
+   "w70_cool_down",
+   "w70_lounge_rest",
+   "ls_conversation_sit_07",
+   "a2_gefuehlsgespraech_01",
+   "ls_talk2_06",
+   "a2_rapbewegung_01",
+   "a2_stehgespraech_02",
+   "a2_tanzimprovisation_01",
+   "k70_bowl_eat_01",
+   "k70_island_rested",
+   "k70_tea_sip_talk",
+   "k70_apple_04",
+   "k70_apple_01",
+   "calisthenics_flow",
+   "fitness_squats",
+   "fitness_dumbbell",
+   "stretch_flow",
+   "a2_laufstil_01",
+   "balance_flow",
+   "a2_actionsprung_01",
+   "seated",
+   "a2_ausdrucksgespraech_01",
+   "a2sit_sitzdialog_02",
+   "ls_sit_floor_05",
+   "a2_ausdrucksgespraech_02",
+   "ls_sit_floor_03",
+   "ls_conversation_sit_10",
+   "a2sit_sofagespraech_03",
+   "a2_ausdrucksgespraech_01",
+   "ls_confessing_07",
+   "bad_bathtub_relax",
+   "bad_shave_talk",
+   "bad_stubble_check_01",
+   "ls_date_mirror",
+   "k70_pc_help_a",
+   "k70_laptop_desk",
+   "k70_pc_help_b",
+   "k70_laptop_desk",
+   "k70_pc_help_b",
+   "k70_pc_help_a",
+   "a2lie_bettgespraech_01",
+   "a2lie_bettgespraech_03",
+   "a2lie_bettgespraech_01",
+   "reclined",
+   "a2lie_bettgespraech_01",
+   "reclined",
+   "k70_pc_help_a",
+   "k70_laptop_desk"
+  ],
+  "companion_actions": [
+   "",
+   "k70_tea_sip_silent",
+   "k70_pc_help_b",
+   "k70_island_stand_02",
+   "koya_dance_05",
+   "k70_tea_pour_talk",
+   "a2_gehstil_01",
+   "k70_wash_talk_guy",
+   "k70_apple_04",
+   "k70_cook_idle_left",
+   "k70_apple_02",
+   "k70_cereal_choke",
+   "a2_gehstil_02",
+   "a2_gehdrehung_03",
+   "k70_sad_walk",
+   "w70_rest_stretch",
+   "talk",
+   "w70_lounge_calm",
+   "w70_sauna_bank_talk_b",
+   "think",
+   "w70_lounge_rest",
+   "w70_sauna_sit_relax",
+   "talk",
+   "w70_lounge_wrap",
+   "w70_sauna_water_talk",
+   "k70_step_down_walk",
+   "a2_sportstunde_02",
+   "k70_cook_talk_right",
+   "k70_cook_idle_right",
+   "stretch_flow",
+   "k70_tea_sip_talk",
+   "k70_cut_idle",
+   "k70_jump_object",
+   "a2_gemeinsam_gehen_01",
+   "k70_cereal_choke",
+   "a2_gehdrehung_01",
+   "a2_gehdrehung_03",
+   "utopya_walktalk_02",
+   "a2_gemeinsam_gehen_02",
+   "a2_gehvariante_01",
+   "k70_step_down_walk",
+   "a2_spaziergang_02",
+   "a2_spaziergang_01",
+   "a2_bewegung_04",
+   "k70_crouch_sprint",
+   "a2_laufstil_01",
+   "a2_ausdrucksgespraech_02",
+   "k70_bed_eat_force",
+   "ls_sit_floor_06",
+   "a2_laufstrecke_02",
+   "ls_sit_floor_04",
+   "ls_conversation_sit_11",
+   "a2sit_sofagespraech_04",
+   "a2_ausdrucksgespraech_02",
+   "ls_confessing_06",
+   "talk",
+   "breath",
+   "stand",
+   "relaxed",
+   "think",
+   "k70_pc_help_b",
+   "a2_rapbewegung_01",
+   "utopya_walktalk_03",
+   "a2_gehvariante_03",
+   "a2_rapbewegung_02",
+   "k70_cut_idle",
+   "a2_laufstrecke_01",
+   "a2lie_bettgespraech_04",
+   "a2lie_bettgespraech_02",
+   "a2_gemeinsam_gehen_03",
+   "ks_dance_07",
+   "a2_gehdrehung_01",
+   "a2_gehvariante_02",
+   "a2_gemeinsam_gehen_01",
+   "a2_gehgespraech_01"
+  ],
+  "model_requests_total": 18,
+  "model_requests_ok": 18,
+  "model_requests_bad": [],
+  "errors_count": 0,
+  "console_errors_count": 0,
+  "errors": [],
+  "console_errors": []
+ },
+ "actions": [
+  {
+   "t": 5.0,
+   "primary": "",
+   "scene": "studio",
+   "comp": "",
+   "comp_scene": "",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "living",
+    "k70_pc_help_b"
+   ],
+   "worldC": [
+    "living",
+    "k70_tea_sip_silent"
+   ],
+   "walk": true,
+   "cwalk": true
+  },
+  {
+   "t": 15.0,
+   "primary": "k70_pc_help_b",
+   "scene": "study",
+   "comp": "k70_tea_sip_silent",
+   "comp_scene": "kitchen",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_pc_help_b"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_tea_sip_silent"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 55.1,
+   "primary": "k70_pc_help_a",
+   "scene": "study",
+   "comp": "k70_pc_help_b",
+   "comp_scene": "study",
+   "shared": true,
+   "pair": "pair_pc_help",
+   "worldP": [
+    "study",
+    "k70_pc_help_a"
+   ],
+   "worldC": [
+    "study",
+    "k70_pc_help_b"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 105.4,
+   "primary": "k70_pc_help_b",
+   "scene": "study",
+   "comp": "k70_island_stand_02",
+   "comp_scene": "kitchen",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_pc_help_b"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_island_stand_02"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 135.5,
+   "primary": "k70_laptop_desk",
+   "scene": "study",
+   "comp": "koya_dance_05",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_laptop_desk"
+   ],
+   "worldC": [
+    "living",
+    "koya_dance_05"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 200.8,
+   "primary": "k70_pc_help_b",
+   "scene": "study",
+   "comp": "k70_tea_pour_talk",
+   "comp_scene": "kitchen",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_pc_help_b"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_tea_pour_talk"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 276.2,
+   "primary": "k70_laptop_desk",
+   "scene": "study",
+   "comp": "a2_gehstil_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_laptop_desk"
+   ],
+   "worldC": [
+    "living",
+    "a2_gehstil_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 311.4,
+   "primary": "k70_apple_04",
+   "scene": "kitchen",
+   "comp": "a2_gehstil_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_apple_04"
+   ],
+   "worldC": [
+    "living",
+    "a2_gehstil_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 346.5,
+   "primary": "k70_wash_talk_girl",
+   "scene": "kitchen",
+   "comp": "k70_wash_talk_guy",
+   "comp_scene": "kitchen",
+   "shared": true,
+   "pair": "pair_wash_dishes_talk",
+   "worldP": [
+    "kitchen",
+    "k70_wash_talk_girl"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_wash_talk_guy"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 421.8,
+   "primary": "k70_apple_03",
+   "scene": "kitchen",
+   "comp": "k70_apple_04",
+   "comp_scene": "kitchen",
+   "shared": true,
+   "pair": "pair_apple_snack_02",
+   "worldP": [
+    "kitchen",
+    "k70_apple_03"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_apple_04"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 477.1,
+   "primary": "k70_cook_talk",
+   "scene": "kitchen",
+   "comp": "k70_cook_idle_left",
+   "comp_scene": "kitchen",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_cook_talk"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_cook_idle_left"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 487.2,
+   "primary": "k70_apple_01",
+   "scene": "kitchen",
+   "comp": "k70_apple_02",
+   "comp_scene": "kitchen",
+   "shared": true,
+   "pair": "pair_apple_snack_01",
+   "worldP": [
+    "kitchen",
+    "k70_apple_01"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_apple_02"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 542.3,
+   "primary": "k70_apple_02",
+   "scene": "kitchen",
+   "comp": "k70_cereal_choke",
+   "comp_scene": "kitchen",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_apple_02"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_cereal_choke"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 567.5,
+   "primary": "k70_island_stand_01",
+   "scene": "kitchen",
+   "comp": "a2_gehstil_02",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_island_stand_01"
+   ],
+   "worldC": [
+    "living",
+    "a2_gehstil_02"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 617.8,
+   "primary": "k70_island_stand_01",
+   "scene": "kitchen",
+   "comp": "a2_gehdrehung_03",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_island_stand_01"
+   ],
+   "worldC": [
+    "living",
+    "a2_gehdrehung_03"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 627.8,
+   "primary": "k70_island_rested",
+   "scene": "kitchen",
+   "comp": "a2_gehdrehung_03",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_island_rested"
+   ],
+   "worldC": [
+    "living",
+    "a2_gehdrehung_03"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 632.8,
+   "primary": "k70_cut_idle",
+   "scene": "kitchen",
+   "comp": "k70_sad_walk",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_cut_idle"
+   ],
+   "worldC": [
+    "living",
+    "k70_sad_walk"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 678.0,
+   "primary": "w70_sauna_water_talk",
+   "scene": "sauna",
+   "comp": "k70_sad_walk",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "sauna",
+    "w70_sauna_water_talk"
+   ],
+   "worldC": [
+    "living",
+    "k70_sad_walk"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 703.1,
+   "primary": "w70_sauna_water_talk",
+   "scene": "sauna",
+   "comp": "w70_rest_stretch",
+   "comp_scene": "sauna",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "sauna",
+    "w70_sauna_water_talk"
+   ],
+   "worldC": [
+    "sauna",
+    "w70_rest_stretch"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 718.1,
+   "primary": "w70_cool_down",
+   "scene": "bathroom",
+   "comp": "talk",
+   "comp_scene": "bathroom",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bathroom",
+    "w70_cool_down"
+   ],
+   "worldC": [
+    "bathroom",
+    "talk"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 748.4,
+   "primary": "w70_rest_stretch",
+   "scene": "sauna",
+   "comp": "w70_lounge_calm",
+   "comp_scene": "sauna",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "sauna",
+    "w70_rest_stretch"
+   ],
+   "worldC": [
+    "sauna",
+    "w70_lounge_calm"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 784.2,
+   "primary": "w70_sauna_bank_talk_a",
+   "scene": "sauna",
+   "comp": "w70_sauna_bank_talk_b",
+   "comp_scene": "sauna",
+   "shared": true,
+   "pair": "pair_sauna_bank_talk",
+   "worldP": [
+    "sauna",
+    "w70_sauna_bank_talk_a"
+   ],
+   "worldC": [
+    "sauna",
+    "w70_sauna_bank_talk_b"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 839.5,
+   "primary": "w70_cool_down",
+   "scene": "bathroom",
+   "comp": "think",
+   "comp_scene": "bathroom",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bathroom",
+    "w70_cool_down"
+   ],
+   "worldC": [
+    "bathroom",
+    "think"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 879.8,
+   "primary": "w70_lounge_calm",
+   "scene": "sauna",
+   "comp": "w70_lounge_rest",
+   "comp_scene": "sauna",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "sauna",
+    "w70_sauna_sit_calm"
+   ],
+   "worldC": [
+    "sauna",
+    "w70_sauna_sit_relax"
+   ],
+   "walk": true,
+   "cwalk": true
+  },
+  {
+   "t": 884.8,
+   "primary": "w70_sauna_sit_calm",
+   "scene": "sauna",
+   "comp": "w70_sauna_sit_relax",
+   "comp_scene": "sauna",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "sauna",
+    "w70_sauna_sit_calm"
+   ],
+   "worldC": [
+    "sauna",
+    "w70_sauna_sit_relax"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 965.3,
+   "primary": "w70_cool_down",
+   "scene": "bathroom",
+   "comp": "talk",
+   "comp_scene": "bathroom",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bathroom",
+    "w70_cool_down"
+   ],
+   "worldC": [
+    "bathroom",
+    "talk"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 995.5,
+   "primary": "w70_lounge_rest",
+   "scene": "sauna",
+   "comp": "w70_lounge_wrap",
+   "comp_scene": "sauna",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "sauna",
+    "w70_lounge_rest"
+   ],
+   "worldC": [
+    "sauna",
+    "w70_lounge_wrap"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1036.5,
+   "primary": "ls_conversation_sit_07",
+   "scene": "living",
+   "comp": "w70_sauna_water_talk",
+   "comp_scene": "sauna",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "living",
+    "ls_conversation_sit_07"
+   ],
+   "worldC": [
+    "sauna",
+    "w70_sauna_water_talk"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1106.8,
+   "primary": "a2_gefuehlsgespraech_01",
+   "scene": "living",
+   "comp": "k70_step_down_walk",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "living",
+    "a2_gefuehlsgespraech_01"
+   ],
+   "worldC": [
+    "living",
+    "k70_step_down_walk"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1162.1,
+   "primary": "ls_talk2_06",
+   "scene": "living",
+   "comp": "a2_sportstunde_02",
+   "comp_scene": "fitness",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "living",
+    "ls_talk2_06"
+   ],
+   "worldC": [
+    "fitness",
+    "a2_sportstunde_02"
+   ],
+   "walk": false,
+   "cwalk": true
+  },
+  {
+   "t": 1187.2,
+   "primary": "a2_rapbewegung_01",
+   "scene": "living",
+   "comp": "k70_cook_talk_right",
+   "comp_scene": "kitchen",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "living",
+    "a2_rapbewegung_01"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_cook_talk_right"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1242.5,
+   "primary": "a2_stehgespraech_02",
+   "scene": "living",
+   "comp": "k70_cook_idle_right",
+   "comp_scene": "kitchen",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "living",
+    "a2_stehgespraech_02"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_cook_idle_right"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1327.9,
+   "primary": "a2_tanzimprovisation_01",
+   "scene": "living",
+   "comp": "stretch_flow",
+   "comp_scene": "fitness",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "living",
+    "a2_tanzimprovisation_01"
+   ],
+   "worldC": [
+    "fitness",
+    "stretch_flow"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1409.1,
+   "primary": "k70_bowl_eat_01",
+   "scene": "kitchen",
+   "comp": "k70_tea_sip_talk",
+   "comp_scene": "kitchen",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_bowl_eat_01"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_tea_sip_talk"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1474.5,
+   "primary": "k70_island_rested",
+   "scene": "kitchen",
+   "comp": "k70_cut_idle",
+   "comp_scene": "kitchen",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_island_rested"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_cut_idle"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1559.9,
+   "primary": "k70_tea_sip_talk",
+   "scene": "kitchen",
+   "comp": "k70_jump_object",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_tea_sip_talk"
+   ],
+   "worldC": [
+    "living",
+    "k70_jump_object"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1600.1,
+   "primary": "k70_tea_sip_talk",
+   "scene": "kitchen",
+   "comp": "a2_gemeinsam_gehen_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_tea_sip_talk"
+   ],
+   "worldC": [
+    "living",
+    "a2_gemeinsam_gehen_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1625.2,
+   "primary": "k70_apple_04",
+   "scene": "kitchen",
+   "comp": "k70_cereal_choke",
+   "comp_scene": "kitchen",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_apple_04"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_cereal_choke"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1700.8,
+   "primary": "k70_apple_01",
+   "scene": "kitchen",
+   "comp": "a2_gehdrehung_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "k70_apple_01"
+   ],
+   "worldC": [
+    "living",
+    "a2_gehdrehung_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1750.9,
+   "primary": "k70_apple_01",
+   "scene": "kitchen",
+   "comp": "a2_gehdrehung_03",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "kitchen",
+    "a2_sportstunde_01"
+   ],
+   "worldC": [
+    "living",
+    "a2_gehdrehung_03"
+   ],
+   "walk": true,
+   "cwalk": false
+  },
+  {
+   "t": 1786.1,
+   "primary": "calisthenics_flow",
+   "scene": "fitness",
+   "comp": "utopya_walktalk_02",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "fitness",
+    "calisthenics_flow"
+   ],
+   "worldC": [
+    "living",
+    "utopya_walktalk_02"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1826.4,
+   "primary": "calisthenics_flow",
+   "scene": "fitness",
+   "comp": "a2_gemeinsam_gehen_02",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "fitness",
+    "calisthenics_flow"
+   ],
+   "worldC": [
+    "living",
+    "a2_gemeinsam_gehen_02"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1836.4,
+   "primary": "fitness_squats",
+   "scene": "fitness",
+   "comp": "a2_gehvariante_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "fitness",
+    "fitness_squats"
+   ],
+   "worldC": [
+    "living",
+    "a2_gehvariante_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1901.7,
+   "primary": "fitness_dumbbell",
+   "scene": "fitness",
+   "comp": "k70_step_down_walk",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "fitness",
+    "fitness_dumbbell"
+   ],
+   "worldC": [
+    "living",
+    "k70_step_down_walk"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1911.7,
+   "primary": "stretch_flow",
+   "scene": "fitness",
+   "comp": "a2_spaziergang_02",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "fitness",
+    "stretch_flow"
+   ],
+   "worldC": [
+    "living",
+    "a2_spaziergang_02"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1982.1,
+   "primary": "stretch_flow",
+   "scene": "fitness",
+   "comp": "a2_spaziergang_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "fitness",
+    "stretch_flow"
+   ],
+   "worldC": [
+    "living",
+    "a2_spaziergang_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 1992.1,
+   "primary": "a2_laufstil_01",
+   "scene": "fitness",
+   "comp": "a2_bewegung_04",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "fitness",
+    "a2_laufstil_01"
+   ],
+   "worldC": [
+    "living",
+    "a2_bewegung_04"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2052.4,
+   "primary": "a2_laufstil_01",
+   "scene": "fitness",
+   "comp": "k70_crouch_sprint",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "fitness",
+    "a2_laufstil_01"
+   ],
+   "worldC": [
+    "living",
+    "k70_crouch_sprint"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2057.5,
+   "primary": "balance_flow",
+   "scene": "fitness",
+   "comp": "k70_crouch_sprint",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "fitness",
+    "balance_flow"
+   ],
+   "worldC": [
+    "living",
+    "k70_crouch_sprint"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2077.5,
+   "primary": "a2_actionsprung_01",
+   "scene": "fitness",
+   "comp": "a2_laufstil_01",
+   "comp_scene": "fitness",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "fitness",
+    "a2_actionsprung_01"
+   ],
+   "worldC": [
+    "fitness",
+    "a2_laufstil_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2112.6,
+   "primary": "seated",
+   "scene": "sofa",
+   "comp": "a2_laufstil_01",
+   "comp_scene": "fitness",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "living",
+    "seated"
+   ],
+   "worldC": [
+    "fitness",
+    "a2_laufstil_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2147.9,
+   "primary": "a2_ausdrucksgespraech_01",
+   "scene": "sofa",
+   "comp": "a2_ausdrucksgespraech_02",
+   "comp_scene": "sofa",
+   "shared": true,
+   "pair": "pair_expression_01",
+   "worldP": [
+    "living",
+    "a2_ausdrucksgespraech_01"
+   ],
+   "worldC": [
+    "living",
+    "a2_ausdrucksgespraech_02"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2208.2,
+   "primary": "a2sit_sitzdialog_02",
+   "scene": "sofa",
+   "comp": "k70_bed_eat_force",
+   "comp_scene": "bedroom",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "living",
+    "a2sit_sitzdialog_02"
+   ],
+   "worldC": [
+    "bedroom",
+    "k70_bed_eat_force"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2228.3,
+   "primary": "ls_sit_floor_05",
+   "scene": "sofa",
+   "comp": "ls_sit_floor_06",
+   "comp_scene": "sofa",
+   "shared": true,
+   "pair": "pair_sit_floor_03",
+   "worldP": [
+    "living",
+    "ls_sit_floor_05"
+   ],
+   "worldC": [
+    "living",
+    "ls_sit_floor_06"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2263.5,
+   "primary": "a2_ausdrucksgespraech_02",
+   "scene": "sofa",
+   "comp": "a2_laufstrecke_02",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "living",
+    "a2_ausdrucksgespraech_02"
+   ],
+   "worldC": [
+    "living",
+    "a2_laufstrecke_02"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2283.6,
+   "primary": "ls_sit_floor_03",
+   "scene": "sofa",
+   "comp": "ls_sit_floor_04",
+   "comp_scene": "sofa",
+   "shared": true,
+   "pair": "pair_sit_floor_02",
+   "worldP": [
+    "living",
+    "ls_sit_floor_03"
+   ],
+   "worldC": [
+    "living",
+    "ls_sit_floor_04"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2333.9,
+   "primary": "ls_conversation_sit_10",
+   "scene": "sofa",
+   "comp": "ls_conversation_sit_11",
+   "comp_scene": "sofa",
+   "shared": true,
+   "pair": "pair_conversation_sit_07",
+   "worldP": [
+    "living",
+    "ls_conversation_sit_10"
+   ],
+   "worldC": [
+    "living",
+    "ls_conversation_sit_11"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2359.1,
+   "primary": "a2sit_sofagespraech_03",
+   "scene": "sofa",
+   "comp": "a2sit_sofagespraech_04",
+   "comp_scene": "sofa",
+   "shared": true,
+   "pair": "pair_sofa_talk_02",
+   "worldP": [
+    "living",
+    "a2sit_sofagespraech_03"
+   ],
+   "worldC": [
+    "living",
+    "a2sit_sofagespraech_04"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2404.3,
+   "primary": "a2_ausdrucksgespraech_01",
+   "scene": "sofa",
+   "comp": "a2_ausdrucksgespraech_02",
+   "comp_scene": "sofa",
+   "shared": true,
+   "pair": "pair_expression_01",
+   "worldP": [
+    "living",
+    "a2_ausdrucksgespraech_01"
+   ],
+   "worldC": [
+    "living",
+    "a2_ausdrucksgespraech_02"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2429.5,
+   "primary": "ls_confessing_07",
+   "scene": "sofa",
+   "comp": "ls_confessing_06",
+   "comp_scene": "sofa",
+   "shared": true,
+   "pair": "pair_confessing_03",
+   "worldP": [
+    "living",
+    "ls_confessing_07"
+   ],
+   "worldC": [
+    "living",
+    "ls_confessing_06"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2474.6,
+   "primary": "bad_bathtub_relax",
+   "scene": "bathroom",
+   "comp": "ls_confessing_06",
+   "comp_scene": "sofa",
+   "shared": false,
+   "pair": "pair_confessing_03",
+   "worldP": [
+    "bathroom",
+    "bad_bathtub_relax"
+   ],
+   "worldC": [
+    "living",
+    "ls_confessing_06"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2489.8,
+   "primary": "bad_bathtub_relax",
+   "scene": "bathroom",
+   "comp": "talk",
+   "comp_scene": "bathroom",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bathroom",
+    "bad_bathtub_relax"
+   ],
+   "worldC": [
+    "bathroom",
+    "talk"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2540.1,
+   "primary": "bad_shave_talk",
+   "scene": "bathroom",
+   "comp": "talk",
+   "comp_scene": "bathroom",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bathroom",
+    "bad_shave_talk"
+   ],
+   "worldC": [
+    "bathroom",
+    "talk"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2550.1,
+   "primary": "bad_shave_talk",
+   "scene": "bathroom",
+   "comp": "breath",
+   "comp_scene": "bathroom",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bathroom",
+    "bad_shave_talk"
+   ],
+   "worldC": [
+    "bathroom",
+    "breath"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2615.5,
+   "primary": "bad_shave_talk",
+   "scene": "bathroom",
+   "comp": "stand",
+   "comp_scene": "bathroom",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bathroom",
+    "bad_shave_talk"
+   ],
+   "worldC": [
+    "bathroom",
+    "stand"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2645.6,
+   "primary": "bad_stubble_check_01",
+   "scene": "bathroom",
+   "comp": "stand",
+   "comp_scene": "bathroom",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bathroom",
+    "bad_stubble_check_01"
+   ],
+   "worldC": [
+    "bathroom",
+    "stand"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2685.8,
+   "primary": "bad_stubble_check_01",
+   "scene": "bathroom",
+   "comp": "relaxed",
+   "comp_scene": "bathroom",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bathroom",
+    "bad_stubble_check_01"
+   ],
+   "worldC": [
+    "bathroom",
+    "relaxed"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2731.1,
+   "primary": "ls_date_mirror",
+   "scene": "bathroom",
+   "comp": "relaxed",
+   "comp_scene": "bathroom",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bathroom",
+    "ls_date_mirror"
+   ],
+   "worldC": [
+    "bathroom",
+    "relaxed"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2761.2,
+   "primary": "ls_date_mirror",
+   "scene": "bathroom",
+   "comp": "think",
+   "comp_scene": "bathroom",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bathroom",
+    "ls_date_mirror"
+   ],
+   "worldC": [
+    "bathroom",
+    "think"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2851.7,
+   "primary": "k70_pc_help_a",
+   "scene": "study",
+   "comp": "k70_pc_help_b",
+   "comp_scene": "study",
+   "shared": true,
+   "pair": "pair_pc_help",
+   "worldP": [
+    "study",
+    "k70_pc_help_a"
+   ],
+   "worldC": [
+    "study",
+    "k70_pc_help_b"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2896.9,
+   "primary": "k70_laptop_desk",
+   "scene": "study",
+   "comp": "a2_rapbewegung_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_laptop_desk"
+   ],
+   "worldC": [
+    "living",
+    "a2_rapbewegung_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2912.1,
+   "primary": "k70_pc_help_b",
+   "scene": "study",
+   "comp": "utopya_walktalk_03",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_pc_help_b"
+   ],
+   "worldC": [
+    "living",
+    "utopya_walktalk_03"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2977.4,
+   "primary": "k70_pc_help_b",
+   "scene": "study",
+   "comp": "a2_gehvariante_03",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_pc_help_b"
+   ],
+   "worldC": [
+    "living",
+    "a2_gehvariante_03"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 2987.4,
+   "primary": "k70_laptop_desk",
+   "scene": "study",
+   "comp": "a2_rapbewegung_02",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_laptop_desk"
+   ],
+   "worldC": [
+    "living",
+    "a2_rapbewegung_02"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 3072.9,
+   "primary": "k70_pc_help_b",
+   "scene": "study",
+   "comp": "k70_cut_idle",
+   "comp_scene": "kitchen",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_pc_help_b"
+   ],
+   "worldC": [
+    "kitchen",
+    "k70_cut_idle"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 3148.4,
+   "primary": "k70_pc_help_a",
+   "scene": "study",
+   "comp": "a2_laufstrecke_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_pc_help_a"
+   ],
+   "worldC": [
+    "living",
+    "a2_laufstrecke_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 3193.6,
+   "primary": "a2lie_bettgespraech_01",
+   "scene": "bedroom",
+   "comp": "a2_laufstrecke_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bedroom",
+    "a2lie_bettgespraech_01"
+   ],
+   "worldC": [
+    "living",
+    "a2_laufstrecke_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 3213.8,
+   "primary": "a2lie_bettgespraech_03",
+   "scene": "bedroom",
+   "comp": "a2lie_bettgespraech_04",
+   "comp_scene": "bedroom",
+   "shared": true,
+   "pair": "pair_bed_talk_02",
+   "worldP": [
+    "bedroom",
+    "a2lie_bettgespraech_03"
+   ],
+   "worldC": [
+    "bedroom",
+    "a2lie_bettgespraech_04"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 3248.9,
+   "primary": "a2lie_bettgespraech_01",
+   "scene": "bedroom",
+   "comp": "a2lie_bettgespraech_02",
+   "comp_scene": "bedroom",
+   "shared": true,
+   "pair": "pair_bed_talk_01",
+   "worldP": [
+    "bedroom",
+    "a2lie_bettgespraech_01"
+   ],
+   "worldC": [
+    "bedroom",
+    "a2lie_bettgespraech_02"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 3289.2,
+   "primary": "reclined",
+   "scene": "bedroom",
+   "comp": "a2_gemeinsam_gehen_03",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bedroom",
+    "reclined"
+   ],
+   "worldC": [
+    "living",
+    "a2_gemeinsam_gehen_03"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 3339.5,
+   "primary": "a2lie_bettgespraech_01",
+   "scene": "bedroom",
+   "comp": "a2_gemeinsam_gehen_03",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bedroom",
+    "a2lie_bettgespraech_01"
+   ],
+   "worldC": [
+    "living",
+    "ks_dance_07"
+   ],
+   "walk": false,
+   "cwalk": true
+  },
+  {
+   "t": 3344.5,
+   "primary": "a2lie_bettgespraech_01",
+   "scene": "bedroom",
+   "comp": "ks_dance_07",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bedroom",
+    "a2lie_bettgespraech_01"
+   ],
+   "worldC": [
+    "living",
+    "ks_dance_07"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 3354.6,
+   "primary": "reclined",
+   "scene": "bedroom",
+   "comp": "a2_gehdrehung_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bedroom",
+    "reclined"
+   ],
+   "worldC": [
+    "living",
+    "a2_gehdrehung_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 3420.0,
+   "primary": "reclined",
+   "scene": "bedroom",
+   "comp": "a2_gehvariante_02",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bedroom",
+    "reclined"
+   ],
+   "worldC": [
+    "living",
+    "a2_gehvariante_02"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 3490.4,
+   "primary": "reclined",
+   "scene": "bedroom",
+   "comp": "a2_gemeinsam_gehen_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "bedroom",
+    "reclined"
+   ],
+   "worldC": [
+    "living",
+    "a2_gemeinsam_gehen_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 3555.7,
+   "primary": "k70_pc_help_a",
+   "scene": "study",
+   "comp": "a2_gemeinsam_gehen_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_pc_help_a"
+   ],
+   "worldC": [
+    "living",
+    "a2_gemeinsam_gehen_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  },
+  {
+   "t": 3580.9,
+   "primary": "k70_laptop_desk",
+   "scene": "study",
+   "comp": "a2_gehgespraech_01",
+   "comp_scene": "living",
+   "shared": false,
+   "pair": "",
+   "worldP": [
+    "study",
+    "k70_laptop_desk"
+   ],
+   "worldC": [
+    "living",
+    "a2_gehgespraech_01"
+   ],
+   "walk": false,
+   "cwalk": false
+  }
+ ],
+ "note": "Echter lokaler Browserlauf (Headless Edge/Chromium, isolierter Server, synthetische Testdaten); keine physische Geräteabnahme. Screenshotpfade nicht versioniert."
+}

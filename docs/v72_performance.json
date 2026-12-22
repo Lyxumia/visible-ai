@@ -6,17 +6,17 @@
   "errors": [],
   "network_after_load": {
    "count": 107,
-   "total_transfer": 137794148,
+   "total_transfer": 137794646,
    "by": {
-    "scripts": 1779748,
+    "scripts": 1780591,
     "json": 210658,
     "glb": 97995536,
-    "other": 37808206
+    "other": 37807861
    }
   },
   "cases": {
    "fixed_living": {
-    "avg_fps": 60.1,
+    "avg_fps": 60.4,
     "median_fps": 60.0,
     "min_fps": 60,
     "max_fps": 61,
@@ -32,7 +32,7 @@
      "scene3d": "studio",
      "currentClip": "stand",
      "propsLow": false,
-     "jsHeapMB": 478.6,
+     "jsHeapMB": 343.5,
      "worldMetrics": {
       "active": true,
       "version": "v71",
@@ -97,7 +97,7 @@
      "scene3d": "studio",
      "currentClip": "stand",
      "propsLow": false,
-     "jsHeapMB": 489.4,
+     "jsHeapMB": 354,
      "worldMetrics": {
       "active": true,
       "version": "v71",
@@ -146,8 +146,8 @@
     }
    },
    "fixed_kitchen": {
-    "avg_fps": 59.8,
-    "median_fps": 60.0,
+    "avg_fps": 59.5,
+    "median_fps": 59.5,
     "min_fps": 59,
     "max_fps": 60,
     "samples": 10,
@@ -162,7 +162,7 @@
      "scene3d": "studio",
      "currentClip": "stand",
      "propsLow": false,
-     "jsHeapMB": 199.8,
+     "jsHeapMB": 196,
      "worldMetrics": {
       "active": true,
       "version": "v71",
@@ -227,7 +227,7 @@
      "scene3d": "studio",
      "currentClip": "weight_shift",
      "propsLow": false,
-     "jsHeapMB": 189.8,
+     "jsHeapMB": 209.6,
      "worldMetrics": {
       "active": true,
       "version": "v71",
@@ -239,7 +239,7 @@
       "cameraModeEffective": "fixed_room",
       "cameraPos": [
        -3.2,
-       8.25,
+       8.24,
        6.9
       ],
       "cameraFov": 45,
@@ -277,8 +277,8 @@
    },
    "fixed_sauna": {
     "avg_fps": 59.4,
-    "median_fps": 60.0,
-    "min_fps": 58,
+    "median_fps": 59.0,
+    "min_fps": 59,
     "max_fps": 60,
     "samples": 10,
     "debug": {
@@ -292,7 +292,7 @@
      "scene3d": "studio",
      "currentClip": "weight_shift",
      "propsLow": false,
-     "jsHeapMB": 211.5,
+     "jsHeapMB": 204,
      "worldMetrics": {
       "active": true,
       "version": "v71",
@@ -357,7 +357,7 @@
      "scene3d": "studio",
      "currentClip": "weight_shift",
      "propsLow": false,
-     "jsHeapMB": 203.5,
+     "jsHeapMB": 198.2,
      "worldMetrics": {
       "active": true,
       "version": "v71",
@@ -422,7 +422,7 @@
      "scene3d": "studio",
      "currentClip": "weight_shift",
      "propsLow": false,
-     "jsHeapMB": 196.3,
+     "jsHeapMB": 190.6,
      "worldMetrics": {
       "active": true,
       "version": "v71",
@@ -471,10 +471,10 @@
     }
    },
    "overview": {
-    "avg_fps": 54.0,
-    "median_fps": 61.0,
-    "min_fps": 38,
-    "max_fps": 61,
+    "avg_fps": 58.4,
+    "median_fps": 60.0,
+    "min_fps": 56,
+    "max_fps": 60,
     "samples": 10,
     "debug": {
      "rendererMemory": {
@@ -485,9 +485,9 @@
      },
      "modelCacheCount": 4,
      "scene3d": "studio",
-     "currentClip": "stand",
+     "currentClip": "weight_shift",
      "propsLow": false,
-     "jsHeapMB": 195.8,
+     "jsHeapMB": 198.9,
      "worldMetrics": {
       "active": true,
       "version": "v71",
@@ -500,7 +500,7 @@
       "cameraPos": [
        -2.8,
        36.33,
-       35.85
+       35.86
       ],
       "cameraFov": 45,
       "visibleRooms": [
@@ -557,14 +557,14 @@
      "rendererMemory": {
       "geometries": 484,
       "textures": 46,
-      "calls": 39,
-      "triangles": 14110
+      "calls": 38,
+      "triangles": 13982
      },
      "modelCacheCount": 4,
      "scene3d": "studio",
-     "currentClip": "stand",
+     "currentClip": "breath",
      "propsLow": false,
-     "jsHeapMB": 206.8,
+     "jsHeapMB": 196.1,
      "worldMetrics": {
       "active": true,
       "version": "v71",
@@ -575,9 +575,9 @@
       "cameraMode": "auto",
       "cameraModeEffective": "follow_primary",
       "cameraPos": [
-       1.5,
+       1.48,
        1.6,
-       7.96
+       7.81
       ],
       "cameraFov": 45,
       "visibleRooms": [
@@ -607,13 +607,13 @@
       "dayPhase": "day",
       "overviewSimplified": false,
       "presentationMode": false,
-      "calls": 39,
-      "triangles": 14110
+      "calls": 38,
+      "triangles": 13982
      }
     }
    },
    "activity_kitchen_cook": {
-    "avg_fps": 58.8,
+    "avg_fps": 58.5,
     "median_fps": 58.0,
     "min_fps": 58,
     "max_fps": 60,
@@ -622,14 +622,14 @@
      "rendererMemory": {
       "geometries": 488,
       "textures": 47,
-      "calls": 161,
-      "triangles": 20658
+      "calls": 158,
+      "triangles": 20422
      },
      "modelCacheCount": 4,
      "scene3d": "kitchen",
      "currentClip": "k70_cook_idle",
      "propsLow": false,
-     "jsHeapMB": 191.3,
+     "jsHeapMB": 196.3,
      "worldMetrics": {
       "active": true,
       "version": "v71",
@@ -640,11 +640,11 @@
       "cameraMode": "auto",
       "cameraModeEffective": "follow_primary",
       "cameraPos": [
-       -7.3,
+       -7.31,
        1.58,
-       2.61
+       2.25
       ],
-      "cameraFov": 53.8,
+      "cameraFov": 53.9,
       "visibleRooms": [
        "kitchen",
        "hallway"
@@ -658,7 +658,7 @@
       "companionVisible": false,
       "primaryPos": [
        -10.044,
-       0.026,
+       0.027,
        2.297
       ],
       "companionPos": null,
@@ -672,15 +672,15 @@
       "dayPhase": "night",
       "overviewSimplified": false,
       "presentationMode": false,
-      "calls": 161,
-      "triangles": 20658
+      "calls": 158,
+      "triangles": 20422
      }
     }
    },
    "activity_study_laptop": {
-    "avg_fps": 59.9,
+    "avg_fps": 60.0,
     "median_fps": 60.0,
-    "min_fps": 59,
+    "min_fps": 60,
     "max_fps": 60,
     "samples": 8,
     "debug": {
@@ -694,7 +694,7 @@
      "scene3d": "study",
      "currentClip": "k70_laptop_desk",
      "propsLow": false,
-     "jsHeapMB": 195.4,
+     "jsHeapMB": 196.3,
      "worldMetrics": {
       "active": true,
       "version": "v71",
@@ -706,7 +706,7 @@
       "cameraModeEffective": "follow_primary",
       "cameraPos": [
        -1.38,
-       2.3,
+       2.29,
        4.08
       ],
       "cameraFov": 50.4,
@@ -743,9 +743,9 @@
     }
    },
    "activity_sauna_sit": {
-    "avg_fps": 56.2,
-    "median_fps": 55.0,
-    "min_fps": 55,
+    "avg_fps": 58.1,
+    "median_fps": 58.0,
+    "min_fps": 57,
     "max_fps": 60,
     "samples": 8,
     "debug": {
@@ -759,7 +759,7 @@
      "scene3d": "sauna",
      "currentClip": "seated",
      "propsLow": false,
-     "jsHeapMB": 224.1,
+     "jsHeapMB": 227.4,
      "worldMetrics": {
       "active": true,
       "version": "v71",
@@ -808,10 +808,10 @@
     }
    },
    "activity_bathroom_bath": {
-    "avg_fps": 59.5,
-    "median_fps": 61.0,
-    "min_fps": 57,
-    "max_fps": 61,
+    "avg_fps": 59.2,
+    "median_fps": 60.0,
+    "min_fps": 58,
+    "max_fps": 60,
     "samples": 8,
     "debug": {
      "rendererMemory": {
@@ -824,7 +824,7 @@
      "scene3d": "bathroom",
      "currentClip": "ls_date_bathtub_talk",
      "propsLow": false,
-     "jsHeapMB": 231.8,
+     "jsHeapMB": 228.9,
      "worldMetrics": {
       "active": true,
       "version": "v71",

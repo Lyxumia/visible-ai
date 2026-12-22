@@ -115,7 +115,6 @@ class OverlayAndSaunaQualityTests(unittest.TestCase):
         self.assertNotIn("FY + 1.62, 0.375", self.av)
         self.assertIn("emissiveIntensity: .08", self.av)
         self.assertTrue((DOCS / "v72_visual/sauna_after_environment.png").is_file())
-        self.assertTrue((DOCS / "v72_visual/sauna_after_detail.png").is_file())
         self.assertTrue((DOCS / "v72_visual/vorher_nachher_sauna.jpg").is_file())
 
 

@@ -855,10 +855,11 @@
         // Cache key is purely geometric/clip based (no timer): idle scenes do
         // not re-run raycasts every few hundred milliseconds, keeping mobile
         // frame pacing stable; a new clip or moved body re-evaluates the view.
-        function qb(v) { return Math.round(Number(v || 0) * 3); }
+        // Cache key stays stable during a clip: recompute only on clip, room,
+        // mode or a >0.5 m move of the body centre (no per-frame raycast thrash).
+        function qb(v) { return Math.round(Number(v || 0) * 2); }
         occKey = [opts.mode || mode, room, actorKeys.join(','), self.currentClip || '',
-          (self.companion && self.companion.currentClip) || '', qb(bounds.minX), qb(bounds.maxX),
-          qb(bounds.minY), qb(bounds.maxY), qb(bounds.minZ), qb(bounds.maxZ)].join('|');
+          (self.companion && self.companion.currentClip) || '', qb(target.x), qb(target.y), qb(target.z)].join('|');
         var cached = self._aptOccPlan && self._aptOccPlan.key === occKey ? self._aptOccPlan.plan : null;
         if (cached) {
           plan = cached;

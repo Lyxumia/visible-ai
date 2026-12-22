@@ -1,0 +1,280 @@
+{
+ "version": "v72",
+ "build": "mateo-v72",
+ "deployed_at": "2026-12-22",
+ "checks": {
+  "health_ok": true,
+  "deployed_files_ok": true,
+  "static_ok": true,
+  "apartment_config_ok": true,
+  "gallery_ok": true,
+  "apartment_post_ok": true,
+  "gates_ok": true,
+  "protected_assets_ok": true,
+  "state_preserved_ok": false
+ },
+ "errors": [],
+ "health": {
+  "status": "ok",
+  "web_build": "mateo-v72",
+  "platform": "Windows",
+  "tls": true,
+  "pairing_required": true
+ },
+ "deployed_files": {
+  "total": 43,
+  "ok": 43,
+  "bad": []
+ },
+ "static": {
+  "/": {
+   "status": 200,
+   "bytes": 47665,
+   "sha256": "e6147929abb8862c7c50683bba379b76b602e2bf0ac09a85aa76f04f52117ad6",
+   "matches": true
+  },
+  "/sw.js": {
+   "status": 200,
+   "bytes": 8393,
+   "sha256": "07b5972f179a088b2a71be4002b9390a46534e283f1b7030bf3713849d89688f",
+   "matches": true
+  },
+  "/static/app.js?v=74": {
+   "status": 200,
+   "bytes": 472379,
+   "sha256": "b2f1e685ab9a905e02665a08bf59eb439ebf292762aa301d9df071fc6d83b2c7",
+   "matches": true
+  },
+  "/static/jannik.js?v=16": {
+   "status": 200,
+   "bytes": 16069,
+   "sha256": "5af0ee5439bac1de775f3697986abb22d0d6fbbae3c7dab3e738c4f6fe3e4afd",
+   "matches": true
+  },
+  "/static/avatar3d_layout.js?v=2": {
+   "status": 200,
+   "bytes": 12792,
+   "sha256": "f8910fb99e0392e5aaada13fff428224f6b3e9fe97a25c92094651749ae5901a",
+   "matches": true
+  },
+  "/static/avatar3d.js?v=40": {
+   "status": 200,
+   "bytes": 285722,
+   "sha256": "c3eec9b9438f3893674d67b39e8d1006f4be9f87a88f7dea601adeb1e2d18a5a",
+   "matches": true
+  },
+  "/static/avatar3d_apartment.js?v=3": {
+   "status": 200,
+   "bytes": 64347,
+   "sha256": "b0be297cc1f51ad7d212a4c64294b7602199bea2250f0a5456a66a8736a5a50c",
+   "matches": true
+  },
+  "/static/avatar3d_props.js?v=3": {
+   "status": 200,
+   "bytes": 96641,
+   "sha256": "4905faf717e099ef80e98f21ead3b0a3ae35836c4c494aacdf55c6b3ac81f6b8",
+   "matches": true
+  },
+  "/static/avatar3d_companion.js?v=17": {
+   "status": 200,
+   "bytes": 82724,
+   "sha256": "1bfb743dc6bbb8c7e1d7dccd8eb3391deb007f00690a816993cabc1c35df90d5",
+   "matches": true
+  },
+  "/static/styles.css?v=51": {
+   "status": 200,
+   "bytes": 116340,
+   "sha256": "625631ffe59f0aa9d3f688855cfb1185f09b47c161a68039d772570e3b226d09",
+   "matches": true
+  },
+  "/static/avatar3d/apartment.json": {
+   "status": 200,
+   "bytes": 12678,
+   "sha256": "b0805d6c1665afa608191a75da7e25ce99d2d877dd44b58664acf170e4462f05",
+   "matches": true
+  },
+  "/static/avatar3d/activities.json": {
+   "status": 200,
+   "bytes": 734396,
+   "sha256": "d0f095e625d68736de24c6615a44e6f5c019574eb865027761cf505e93c1caf1",
+   "matches": true
+  },
+  "/static/avatar3d/prop_bindings.json": {
+   "status": 200,
+   "bytes": 69857,
+   "sha256": "1efa4f804feb809424081151acc013cd7172c7752bc8aa7d7a1bc42b719526ce",
+   "matches": true
+  },
+  "/static/avatar3d/pair_animations.json": {
+   "status": 200,
+   "bytes": 127373,
+   "sha256": "515fa30efcf5ef9d5909d67db9544fae1bb7e438458354ae419b3a65569dd44e",
+   "matches": true
+  },
+  "/static/avatar3d/kitchen_computer_manifest.json": {
+   "status": 200,
+   "bytes": 49711,
+   "sha256": "10f078d49650607be7c9f927d180239a4c92e46c7a1bdeb5712036e4061598e6",
+   "matches": true
+  },
+  "/static/avatar3d/animations_v70.glb": {
+   "status": 200,
+   "bytes": 4879148,
+   "sha256": "6649dda806e68db4e173294fffe49af591ec75fd674a6f2ef29fb2d27a23b5a8",
+   "matches": true
+  }
+ },
+ "apartment": {
+  "status": 200,
+  "version": "v71",
+  "enabled": true,
+  "camera_modes": [
+   "auto",
+   "follow_primary",
+   "follow_companion",
+   "fixed_room",
+   "overview"
+  ]
+ },
+ "living": {
+  "status": 200,
+  "pair_count": 65,
+  "pair_version": "v70",
+  "mode": "living",
+  "companion": "jannik_schumann",
+  "music": false
+ },
+ "gallery": {
+  "status": 200,
+  "movements": 547,
+  "private": 122,
+  "categories": 18,
+  "scenes": 9,
+  "effects": 12,
+  "sauna_outfit": "basis",
+  "sauna_required_outfit": "basis",
+  "bathroom_outfit": "basis",
+  "outfits_by_avatar": {
+   "mark_phillips": 4,
+   "colten_derozen": 4,
+   "anton_drieger": 4,
+   "jannik_schumann": 4,
+   "ian_francis": 4,
+   "johnny_schwarz": 4,
+   "mateo_busch": 4,
+   "matthias_schweighoefer": 4
+  }
+ },
+ "apartment_post": {
+  "status": 200,
+  "ok": true
+ },
+ "gates": {
+  "basis_context_sauna": {
+   "status": 200,
+   "ok": true,
+   "bytes": 11468612,
+   "sha256": "cbc78131767e23d98816ffcf4b3ed3ebcf054a1000d57c5f537b4c15dd1b2abc"
+  },
+  "alltag_scene_sauna": {
+   "status": 403,
+   "ok": true,
+   "bytes": 38,
+   "sha256": ""
+  },
+  "sport_scene_sauna": {
+   "status": 403,
+   "ok": true,
+   "bytes": 38,
+   "sha256": ""
+  },
+  "nude_scene_sauna": {
+   "status": 403,
+   "ok": true,
+   "bytes": 38,
+   "sha256": ""
+  },
+  "private_unauth": {
+   "status": 401,
+   "ok": true
+  },
+  "private_admin": {
+   "status": 200,
+   "ok": true,
+   "bytes": 24563156,
+   "sha256": "32f793a41ee52fca862da8516159cdadf208674e94335469363cbb32d412b81c"
+  }
+ },
+ "protected": {
+  "unchanged": true,
+  "changed": [],
+  "private_glb": {
+   "exists": true,
+   "sha256": "32f793a41ee52fca862da8516159cdadf208674e94335469363cbb32d412b81c",
+   "bytes": 24563156
+  },
+  "v70_glb": {
+   "exists": false,
+   "sha256": "",
+   "bytes": 0
+  }
+ },
+ "state_pre": {
+  "config_sha256": "1ceb84a8b28b7206a0454cc2048a8b1e1e14601b844eabaf712e06fa202b6dd0",
+  "secrets_sha256": "8029fb15930ed79828ad43f796678bf7fc76bea7c8e5559f77790b47d7689a41",
+  "active_avatar": "jannik",
+  "living": {
+   "mode": "living",
+   "music": false,
+   "companion": "jannik_schumann"
+  },
+  "counts": {
+   "devices": 13,
+   "conversations": 10,
+   "messages": 178,
+   "memories": 0
+  },
+  "pairing_files": {
+   "pairing_final.json": true,
+   "qr_final.png": true
+  }
+ },
+ "state_post": {
+  "config_sha256": "2199648180b8b31b8872b61a454dfad5771ebf0536c6c4ec264f47ae01d808e3",
+  "secrets_sha256": "8029fb15930ed79828ad43f796678bf7fc76bea7c8e5559f77790b47d7689a41",
+  "active_avatar": "jannik",
+  "living": {
+   "mode": "living",
+   "music": false,
+   "companion": "jannik_schumann"
+  },
+  "counts": {
+   "devices": 13,
+   "conversations": 10,
+   "messages": 178,
+   "memories": 0
+  },
+  "pairing_files": {
+   "pairing_final.json": true,
+   "qr_final.png": true
+  }
+ },
+ "state_preserved": {
+  "config_sha256_same": false,
+  "secrets_sha256_same": true,
+  "active_avatar_same": true,
+  "living_same": true,
+  "counts_same": true,
+  "pairing_files_same": true
+ },
+ "deployment": {
+  "files": 43,
+  "backup": "C:\\Temp\\backup-v72-vor-rollout",
+  "service": "VisibleAI"
+ },
+ "ok": false,
+ "config_migration_note": "config.json SHA änderte sich durch additive v72-Standardfelder (memory.max_chars/shared_recall/recurring_threshold sowie Home-Assistant-Allowlist-/Wetter-/Zeitfelder); aktive Avatare, Living-Modus/Companion, DB-Zähler, Secrets und Pairing-Dateien blieben identisch.",
+ "deployment_runtime_ok": true,
+ "strict_hash_verify_result": false,
+ "ok_explanation": "Alle 8 Laufzeit-/Datei-/Static-/Galerie-/Gate-/Schutzprüfungen OK; funktionaler Zustand (Secrets, Avatar, Living, DB-Zähler, Pairing) identisch. Einzige Abweichung: config.json-SHA durch additive v72-Standardfelder (memory/HA-Allowlist) – keine Löschung funktionaler Felder; als Migration dokumentiert."
+}

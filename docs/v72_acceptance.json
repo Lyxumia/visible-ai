@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22 00:19:00",
+  "timestamp": "2026-12-22 02:16:49",
   "passed": 43,
   "failed": 0,
   "skipped": 0,
@@ -7,7 +7,7 @@
     {
       "name": "HTTPS-Health mit vertrauenswürdigem CA-Zertifikat",
       "ok": true,
-      "detail": "{'status': 'ok', 'name': 'Mateo', 'version': '1.0.0', 'web_build': 'mateo-v72', 'platform': 'Darwin', 'lan_ips': ['[lokale-test-ip]'], 'lan_url': 'https://[lokale-test-ip]:64724', 'base_url': 'https://127.0.0.1:64724', 'tailscale': {'installed': True, 'running': True, 'serve_url': ''}, 'tls': True, 'uptime_"
+      "detail": "{'status': 'ok', 'name': 'Mateo', 'version': '1.0.0', 'web_build': 'mateo-v72', 'platform': 'Darwin', 'lan_ips': ['[lokale-test-ip]'], 'lan_url': 'https://[lokale-test-ip]', 'base_url': 'https://127.0.0.1:52566', 'tailscale': {'installed': True, 'running': True, 'serve_url': ''}, 'tls': True, 'uptime_"
     },
     {
       "name": "Unverschlüsseltes HTTP wird nicht bedient",
@@ -32,7 +32,7 @@
     {
       "name": "Gerät gekoppelt",
       "ok": true,
-      "detail": "dev_22d37413973f4947"
+      "detail": "dev_8550d5f7d6bd4471"
     },
     {
       "name": "Pairing-Code ist einmalig",
@@ -52,17 +52,17 @@
     {
       "name": "WS Ping/Pong",
       "ok": true,
-      "detail": "{'type': 'pong', 'ts': 123, 'server_ts': 1797895045.061815}"
+      "detail": "{'type': 'pong', 'ts': 123, 'server_ts': 1797902112.373673}"
     },
     {
       "name": "Client-Modus: Antwort mit Timeline, Emotion und Audio",
       "ok": true,
-      "detail": "2 Chunks, 1.19s, Emo=calm, Text=Mir geht es gut, hier in Spanien."
+      "detail": "2 Chunks, 1.04s, Emo=calm, Text=Mir geht es gut, hier in Spanien"
     },
     {
       "name": "Signierte Audio-URL liefert WAV",
       "ok": true,
-      "detail": "200, 122776 Bytes"
+      "detail": "200, 126916 Bytes"
     },
     {
       "name": "Manipulierte Medien-Signatur abgewiesen",
@@ -92,7 +92,7 @@
     {
       "name": "Spaced Repetition: Wiederholung wird erfasst",
       "ok": true,
-      "detail": "{'id': 1, 'spanish': '¡Hola!', 'german': 'Hallo!', 'strength': 1.0, 'due_at': '2026-12-22T23:17:29', 'status': 'learning'}"
+      "detail": "{'id': 1, 'spanish': '¡Hola!', 'german': 'Hallo!', 'strength': 1.0, 'due_at': '2026-12-23T01:15:17', 'status': 'learning'}"
     },
     {
       "name": "Einkaufsliste: hinzufügen und vorlesen",
@@ -112,7 +112,7 @@
     {
       "name": "Wetter (Open-Meteo, lokal orchestriert)",
       "ok": true,
-      "detail": "In Esslingen am Neckar ist es morgen leichter Regen mit 3 bis 7 Grad. Die Regenwahrscheinlichkeit liegt bei etwa 70 Proz"
+      "detail": "In Esslingen am Neckar ist es morgen leichter Regen mit 4 bis 7 Grad. Die Regenwahrscheinlichkeit liegt bei etwa 70 Proz"
     },
     {
       "name": "Internetrecherche mit Quellenangaben",
@@ -152,17 +152,17 @@
     {
       "name": "Wake Word lokal: „Hola Mateo“ löst Begrüßung aus",
       "ok": true,
-      "detail": "Hola Mateo / ¡Hola! Te escucho."
+      "detail": "Hey Mateo / Ja, ich bin hier. Was gibt's?"
     },
     {
       "name": "Server-Rendering: Hardware-H.264-Video für schwache Geräte",
       "ok": true,
-      "detail": "encoder=h264_videotoolbox, render=370ms, 1.34s"
+      "detail": "encoder=h264_videotoolbox, render=410ms, 1.43s"
     },
     {
       "name": "Server-Video ist gültiges H.264/AAC-MP4",
       "ok": true,
-      "detail": "{'codec_name': 'h264', 'profile': 'Main', 'width': 1024, 'height': 1024, 'r_frame_rate': '25/1'} dur=0.602676"
+      "detail": "{'codec_name': 'h264', 'profile': 'Main', 'width': 1024, 'height': 1024, 'r_frame_rate': '25/1'} dur=0.639864"
     },
     {
       "name": "Wake Word simuliert (Admin-Teststudio)",
@@ -207,7 +207,7 @@
     {
       "name": "Dienst-Neustart (isolierter Launcher/LaunchAgent)",
       "ok": true,
-      "detail": "mode=cmd, rc=0, uptime 91.7 -> 0.6, server restarted"
+      "detail": "mode=cmd, rc=0, uptime 94.1 -> 0.6, server restarted"
     },
     {
       "name": "Gedächtnis überlebt Neustart (Marco/Niels getrennt)",
