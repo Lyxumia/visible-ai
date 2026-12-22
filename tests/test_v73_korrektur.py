@@ -114,7 +114,7 @@ class V73ClientCorrectionTests(unittest.TestCase):
         self.assertLess(cabin["glassX1"], cabin["doorX0"])
         self.assertLessEqual(cabin["doorX1"] - cabin["doorX0"], 1.45)
         k = self.props["scene_geometry"]["kitchen"]
-        self.assertEqual(k["islandStool"], {"x": 0.35, "z": 0.8, "seatY": 0.528})
+        self.assertEqual(k["islandStool"], {"x": 0.35, "z": 1.1, "seatY": 0.528})
         self.assertEqual([c["z"] for c in k["chairs"]], [-0.24, -0.24])
         for aid in ("bad_bath", "bad_shower", "bad_hair", "bad_leg_waxing", "k70_clean_bathtub"):
             self.assertIn(aid, self.props["bath_anchors"], aid)

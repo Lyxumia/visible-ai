@@ -468,7 +468,7 @@ class UiV67ContractTests(unittest.TestCase):
         self.assertIn('content="mateo-v75"', html)
         self.assertIn("var CLIENT_BUILD = 'mateo-v75';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
         self.assertIn("var VERSION = 'mateo-v75';", sw)
-        for token in ("/static/app.js?v=78", "/static/avatar3d.js?v=44", "/static/avatar3d_companion.js?v=18", "/static/styles.css?v=55"):
+        for token in ("/static/app.js?v=78", "/static/avatar3d.js?v=45", "/static/avatar3d_companion.js?v=18", "/static/styles.css?v=55"):
             self.assertIn(token, html)
             self.assertIn(token, sw)
 

@@ -236,7 +236,7 @@
     fridge: { x: 0.86, z: -1.405, w: 0.72, d: 0.67, h: 1.95 },
     sink: { x: -1.85, z: -0.225, topY: 0.995 }, cooktop: { x: -0.05, z: -0.225, topY: 0.995 },
     prep: { x: -0.56, z: -0.20, topY: 0.995 }, mixStation: { x: 0.36, z: -0.18, topY: 0.995 },
-    wipeStation: { x: -1.05, z: -0.20, topY: 0.995 }, islandStool: { x: 0.35, z: 0.80, seatY: 0.528 },
+    wipeStation: { x: -1.05, z: -0.20, topY: 0.995 }, islandStool: { x: 0.35, z: 1.10, seatY: 0.528 },
     dining: { x: 2.02, z: 0.38, w: 1.04, d: 0.80, topY: 0.775, thick: 0.034 },
     chairs: [{ x: 1.72, z: -0.24, seatY: 0.48, yaw: 0 }, { x: 2.32, z: -0.24, seatY: 0.48, yaw: 0 }],
     nook: { x: 3.24, z: -0.52, cushionTop: 0.040 },
@@ -297,7 +297,7 @@
   };
   root.Avatar3DScenes = root.__MATEO_SCENE_CONST;
 
-  var MANIFEST_URL = '/static/avatar3d/prop_bindings.json?v=76';
+  var MANIFEST_URL = '/static/avatar3d/prop_bindings.json?v=77';
   var _manifestCache = null;
   function loadManifest() {
     if (root.__MATEO_PROP_MANIFEST__) return Promise.resolve(root.__MATEO_PROP_MANIFEST__);
@@ -381,6 +381,9 @@
       if (!(PAIR_STATION_CLIPS[clip] && anchors[clip])) {
         var own = anchors[clip];
         if (own && own.companion) return _sceneAnchorObj(own.companion, clip);
+        // A seated role must never use a free-standing fallback.
+        if (own && (own.seatTop != null || clip === 'k70_island_sit' || own.seatSlot || own.floorY != null))
+          return _sceneAnchorObj(own, clip);
         var cd = defaults.companion || defaults.primary || null;
         return cd ? _sceneAnchorObj(cd, '_companion') : null;
       }
@@ -1215,6 +1218,14 @@
     var mg = sh.laptopMats, mgs = sh.laptopGeos, g = new T.Group(); g.visible = false;
     var base = new T.Mesh(mgs.base, mg.body); g.add(base);
     var keys = new T.Mesh(mgs.keys, mg.keys); keys.position.set(0, .010, .030); g.add(keys);
+    // Shallow keycaps leave room for the trackpad and the hinge.
+    var caps = new T.InstancedMesh(new T.BoxGeometry(.017,.002,.014), mg.touch, 60);
+    for (var row = 0; row < 4; row++) {
+      for (var col = 0; col < 15; col++) {
+        caps.setMatrixAt(row*15+col, new T.Matrix4().makeTranslation((col-7)*.019, .012, -.018+row*.019));
+      }
+    }
+    g.add(caps);
     var touch = new T.Mesh(mgs.touch, mg.touch); touch.position.set(0, .0105, .086); g.add(touch);
     var hinge = new T.Mesh(mgs.hinge, mg.body); hinge.rotation.z = Math.PI / 2; hinge.position.set(0, .010, -.106); g.add(hinge);
     var lid = new T.Group(); lid.position.set(0, .012, -.106); lid.rotation.x = -.30; g.add(lid);
@@ -1241,7 +1252,7 @@
     rig.tex.needsUpdate = true;
   };
   // Correct the animated palm, never translate the prop independently to a distant target.
-  function reachGrip(client, actor, side, goal, range) {
+  function reachGrip(client, actor, side, goal, range, taskPose) {
     var frame = handFrame(actor, side);
     if (!frame || !client._pairRotateBoneToward) return frame;
     var limit = goal.clone().sub(frame.palm).clampLength(0, range || .145).add(frame.palm);
@@ -1259,10 +1270,10 @@
     var along = (a*a - b*b + d*d) / (2*d);
     if (pole.lengthSq() > 1e-6) {
       var direction = axis.multiplyScalar(along).addScaledVector(pole.normalize(), Math.sqrt(Math.max(0, a*a - along*along)));
-      client._pairRotateBoneToward(upper, shoulder, elbow.clone().sub(shoulder), direction, range >= .30 ? .46 : .27);
+      client._pairRotateBoneToward(upper, shoulder, elbow.clone().sub(shoulder), direction, taskPose ? .84 : range >= .30 ? .46 : .27);
       frame = handFrame(actor, side);
       elbow = wp(fore);
-      client._pairRotateBoneToward(fore, elbow, frame.palm.clone().sub(elbow), limit.clone().sub(elbow), range >= .30 ? .56 : .36);
+      client._pairRotateBoneToward(fore, elbow, frame.palm.clone().sub(elbow), limit.clone().sub(elbow), taskPose ? 1.05 : range >= .30 ? .56 : .36);
       frame = handFrame(actor, side);
     }
     var chain = ['Forearm', 'UpperArm'];
@@ -1278,6 +1289,37 @@
       }
     }
     return frame;
+  }
+  // Cache only distal skin vertices on this particular body. Joint centres
+  // alone miss the fingertip extending beyond the last phalanx.
+  var fingertipSets = new WeakMap();
+  function keyClearance(actor, side, surface, inverse) {
+    var mesh = actor.bodyMesh, T = root.THREE;
+    if (!mesh || !mesh.skeleton || !mesh.boneTransform) return Infinity;
+    var sets = fingertipSets.get(mesh);
+    if (!sets) {
+      sets = {L: [], R: []};
+      var digits = mesh.skeleton.bones.map(function (bone) {
+        var match = /^b__([LR])_(Index|Mid|Ring|Pinky|Thumb)[12]__/.exec(bone.name);
+        return match && match[1];
+      });
+      var attr = mesh.geometry.attributes;
+      for (var v = 0; v < attr.position.count; v++) {
+        for (var j = 0; j < 4; j++) {
+          var k = v*4+j, hand = digits[attr.skinIndex.array[k]];
+          if (hand && attr.skinWeight.array[k] > .2) { sets[hand].push(v); break; }
+        }
+      }
+      fingertipSets.set(mesh, sets);
+    }
+    var point = new T.Vector3(), gap = Infinity, ids = sets[side];
+    for (var i = 0; i < ids.length; i++) {
+      mesh.boneTransform(ids[i], point);
+      point.applyMatrix4(mesh.matrixWorld).sub(surface).applyQuaternion(inverse);
+      if (Math.abs(point.x) <= .145 && point.z >= -.027 && point.z <= .048)
+        gap = Math.min(gap, point.y - .013);
+    }
+    return gap;
   }
   function lipPoint(actor) {
     var b = actor.bones;
@@ -1352,11 +1394,28 @@
             var hand = handFrame(actor, side);
             if (!hand) return;
             var point = hand.palm.clone().sub(pos).applyQuaternion(quat.clone().invert());
-            point.x = side === 'R' ? clamp(point.x, .022, .123) : clamp(point.x, -.123, -.022);
-            point.z = clamp(point.z, .016, .076);
-            point.y = clamp(point.y, .049, .072);
-            var grip = reachGrip(self, actor, side, point.applyQuaternion(quat).add(pos), .30);
-            handDist = Math.max(handDist || 0, grip.palm.distanceTo(point));
+            var beat = 4*Math.PI*Math.max(1, Math.round(st.clipDur*.56))*st.clipTime/st.clipDur + (side === 'R' ? Math.PI : 0);
+            point.x = (side === 'R' ? .060 : -.060) + .008*Math.sin(beat*.5);
+            point.z = .124 + .008*Math.cos(beat*.5);
+            point.y = .048 + .006*Math.cos(beat);
+            var grip = reachGrip(self, actor, side, point.applyQuaternion(quat).add(pos), .42, true);
+            if (!self._pairRotateBoneToward || !grip) return;
+            // Direct both wrists towards their own keyboard half. Adjust pitch
+            // against the keycaps using the deformed fingertips.
+            var wrist = actor.bones['b__' + side + '_Hand__'];
+            var aim = new T.Vector3(side === 'R' ? -.18 : .18, -.19, -1).normalize().applyQuaternion(quat);
+            self._pairRotateBoneToward(wrist, grip.wrist, grip.fwd, aim, .95);
+            var normal = new T.Vector3(0,1,0).applyQuaternion(quat);
+            var inverse = quat.clone().invert();
+            var lift = .00095 + .003*(1 + Math.cos(beat));
+            for (var pass = 0; pass < 5; pass++) {
+              var gap = keyClearance(actor, side, pos, inverse);
+              if (!isFinite(gap) || Math.abs(gap-lift) < .0006) break;
+              var forward = handFrame(actor, side).fwd;
+              self._pairRotateBoneToward(wrist, grip.wrist, forward,
+                forward.clone().addScaledVector(normal, (lift-gap)/.16), .21);
+            }
+            handDist = Math.max(handDist || 0, handFrame(actor, side).palm.distanceTo(point));
           });
         } else {
           // on the lap / bed: follow hands and chest, screen tilted up toward face & camera
@@ -1437,7 +1496,7 @@
           } else if (kitchen && type === 'bowl' && b.station === 'prep_mix') {
             var mix = kitchen.mixStation;
             var mixCenter = local(mix.x - .041, mix.topY + .257, mix.z - .074);
-            hf = reachGrip(self, actor, handSpec, mixCenter.clone().addScaledVector(up, -.04), .205);
+            hf = reachGrip(self, actor, handSpec, mixCenter.clone().addScaledVector(up, -.04), .42, true);
             palm = hf.palm;
             pos.copy(palm).addScaledVector(up, .04);
             quat.copy(kitchenQ);
@@ -1451,7 +1510,7 @@
               Math.sin(arc) * radiusStir).applyQuaternion(kitchenQ));
             var shaft = stirring ? .205 : .184;
             var dir = new T.Vector3(.65, -.73, .21).normalize().applyQuaternion(kitchenQ);
-            hf = reachGrip(self, actor, handSpec, contact.clone().addScaledVector(dir, -shaft), .215);
+            hf = reachGrip(self, actor, handSpec, contact.clone().addScaledVector(dir, -shaft), .42, true);
             palm = hf.palm; pos.copy(palm);
             dir.copy(contact).sub(pos).normalize();
             pos.addScaledVector(dir, clamp(pos.distanceTo(contact) - shaft, -.022, .022));

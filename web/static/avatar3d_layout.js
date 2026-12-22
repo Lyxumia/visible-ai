@@ -483,8 +483,8 @@ window.__MATEO_APARTMENT_LAYOUT = {
   {
    "x0": -9.83,
    "x1": -9.47,
-   "z0": 3.52,
-   "z1": 3.88,
+   "z0": 3.82,
+   "z1": 4.18,
    "label": "kitchen_island_stool"
   },
   {

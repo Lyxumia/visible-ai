@@ -706,7 +706,7 @@ class ClientAndOrchestratorContractTests(unittest.TestCase):
         self.assertIn("var VERSION = 'mateo-v75';", sw)
         self.assertIn("/static/app.js?v=78", sw)
         self.assertIn("/static/avatar3d_companion.js?v=18", sw)
-        self.assertIn("/static/avatar3d.js?v=44", sw)
+        self.assertIn("/static/avatar3d.js?v=45", sw)
         self.assertIn("/static/styles.css?v=55", sw)
 
     def test_ui_controls_and_duo_audio_client_contracts(self):

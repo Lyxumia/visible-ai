@@ -48,7 +48,7 @@ KITCHEN_GEOMETRY = {
     "prep": {"x": -0.56, "z": -0.20, "topY": 0.995},
     "mixStation": {"x": 0.36, "z": -0.18, "topY": 0.995},
     "wipeStation": {"x": -1.05, "z": -0.20, "topY": 0.995},
-    "islandStool": {"x": 0.35, "z": 0.80, "seatY": 0.528},
+    "islandStool": {"x": 0.35, "z": 1.10, "seatY": 0.528},
     "dining": {"x": 2.02, "z": 0.38, "w": 1.04, "d": 0.80, "topY": 0.775, "thick": 0.034},
     "chairs": [{"x": 1.72, "z": -0.24, "seatY": 0.48, "yaw": 0.0},
                {"x": 2.32, "z": -0.24, "seatY": 0.48, "yaw": 0.0}],
@@ -142,7 +142,7 @@ def _kitchen_anchors(fy: dict[str, float]) -> dict[str, dict]:
     for cid in ("k70_mix_idle", "k70_mix_talk"):
         a[cid] = _anchor(fy[cid], 0.36, -0.62, 0.32, -0.16)
     a["k70_island_sit"] = _anchor(fy["k70_island_sit"], K["islandStool"]["x"], K["islandStool"]["z"],
-                                  1.12, -0.08, extra={"approach": {"x": K["islandStool"]["x"], "z": 1.22}})
+                                  1.12, -0.08, target_f=math.pi + 3.59, extra={"approach": {"x": -0.25, "z": 1.22}})
     # Dining table
     a["k70_tea_sip_talk"] = _anchor(fy["k70_tea_sip_talk"], K["chairs"][0]["x"], K["chairs"][0]["z"],
                                     2.02, 0.24, extra={"seatTop": 0.500,

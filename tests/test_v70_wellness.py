@@ -476,8 +476,8 @@ class V70ClientContractTests(unittest.TestCase):
         self.assertIn('content="mateo-v75"', self.html)
         self.assertIn("var CLIENT_BUILD = 'mateo-v75';", self.app)
         self.assertIn("var VERSION = 'mateo-v75';", self.sw)
-        for tok in ("/static/app.js?v=78", "/static/jannik.js?v=16", "/static/avatar3d.js?v=44",
-                    "/static/avatar3d_props.js?v=6", "/static/avatar3d_companion.js?v=18",
+        for tok in ("/static/app.js?v=78", "/static/jannik.js?v=16", "/static/avatar3d.js?v=45",
+                    "/static/avatar3d_props.js?v=7", "/static/avatar3d_companion.js?v=18",
                     "/static/styles.css?v=55"):
             self.assertIn(tok, self.html, tok)
             self.assertIn(tok, self.sw, tok)

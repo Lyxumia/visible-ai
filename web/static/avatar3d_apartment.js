@@ -1801,10 +1801,11 @@
       var rr = self._aptRoomAtWorld(c.x, c.z) || '';
       var move0 = prevCam ? Math.hypot(c.x - prevCam.x, c.y - prevCam.y, c.z - prevCam.z) : 0;
       var compHit0 = aptCompanionBlocks(self, c, targetW, actors, aspect, fov0);
-      var cheap = (c.tag === 'pref' ? -55 : 0) + (rr === 'hallway' && room !== 'hallway' ? 90 : 0)
+      var arrivalCost = self._aptWalkCutawayPending ? 32 * move0 : 0;
+      var cheap = arrivalCost + (c.tag === 'pref' ? -55 : 0) + (rr === 'hallway' && room !== 'hallway' ? 90 : 0)
         + Math.max(0, fov0 - 58) * 1.2 + Math.abs(fov0 - 46) * 0.06 + move0 * (preferMove ? 0.35 : 0.10)
         + (c.tag === 'room' ? 0 : 4) + (compHit0 ? 240 : 0) + (ndc0 > 0.96 ? 180 : 0);
-      pre.push({ c: c, fov: fov0, rr: rr, move: move0, cheap: cheap, idx: i, compHit: compHit0 });
+      pre.push({ c: c, fov: fov0, rr: rr, move: move0, arrivalCost: arrivalCost, cheap: cheap, idx: i, compHit: compHit0 });
     }
     pre.sort(function (a, b) { return a.cheap - b.cheap; });
     var best = null, bestScore = 1e18, fallback = null, fallbackScore = 1e18;
@@ -1817,7 +1818,7 @@
       var blocked = aptCountBlocked(self, cand.c, actors, bList, room);
       var compHit = cand.compHit || aptCompanionBlocks(self, cand.c, targetW, actors, aspect, cand.fov);
       var compPenalty = compHit ? 240 : 0;
-      var score = (cand.c.tag === 'pref' ? -55 : 0) + (cand.rr === 'hallway' && room !== 'hallway' ? 90 : 0)
+      var score = cand.arrivalCost + (cand.c.tag === 'pref' ? -55 : 0) + (cand.rr === 'hallway' && room !== 'hallway' ? 90 : 0)
         + blocked * 180 + compPenalty + Math.max(0, cand.fov - 58) * 1.2 + Math.abs(cand.fov - 46) * 0.06
         + cand.move * (preferMove ? 0.65 : 0.12) + cand.idx * 0.01;
       if (blocked === 0 && !compHit && score < bestScore) { best = { cam: cand.c, fov: cand.fov, blocked: 0, rr: cand.rr }; bestScore = score; }
@@ -2006,6 +2007,7 @@
     if (!this.apartmentMode || !this.camera) return;
     if (this._syncCanvasSize && this._syncCanvasSize(false)) force = true;
     if (this._aptWalkCutaway) { this._aptRestoreConcealed(); this._aptWalkCutaway = false; }
+    var displayed = this._aptCamPos && Object.assign({}, this._aptCamPos);
     var want = this._aptDesiredCamera();
     var now = nowS();
     var dt = this._aptCamLastT ? clamp(now - this._aptCamLastT, 0.001, 0.25) : 0.016;
@@ -2014,12 +2016,34 @@
     var targetJump = this._aptCamTarget ? Math.hypot(want.target.x - this._aptCamTarget.x, want.target.y - this._aptCamTarget.y, want.target.z - this._aptCamTarget.z) : 99;
     var snap = !this._aptCamPos || this._aptCamPos.x == null || !this._aptCamTarget || targetJump > (want.walking ? 2.8 : 2.2);
     var destRoomNow = (this._aptRoomAtWorld && this._aptRoomAtWorld(want.target.x, want.target.z)) || '';
-    var curCamRoomNow = (this._aptCamPos && this._aptRoomAtWorld && this._aptRoomAtWorld(this._aptCamPos.x, this._aptCamPos.z)) || '';
-    // On arrival in a new room, cut directly to the verified room camera instead
-    // of panning the lens through the wall/old room for a few frames.
-    if (!snap && !want.walking && destRoomNow && destRoomNow !== 'hallway' && curCamRoomNow && curCamRoomNow !== destRoomNow
-        && want.mode !== 'overview' && want.mode !== 'presentation') snap = true;
-    if (snap) {
+    // Follow the subject around the shortest arc. Recompute from the last
+    // displayed position because grounding may change the destination mid-blend.
+    if (want.walking || snap || !want.fitActors) this._arrivalOrbit = null;
+    else if (this._aptWalkCutawayPending) this._arrivalOrbit = { start: now };
+    var orbit = this._arrivalOrbit;
+    if (orbit) {
+      var endX = want.pos.x - want.target.x, endZ = want.pos.z - want.target.z;
+      var startX = this._aptCamPos.x - this._aptCamTarget.x;
+      var startZ = this._aptCamPos.z - this._aptCamTarget.z;
+      var startAngle = Math.atan2(startZ, startX);
+      var delta = Math.atan2(endZ, endX) - startAngle;
+      delta = Math.atan2(Math.sin(delta), Math.cos(delta));
+      var radius = Math.hypot(startX, startZ), dr = Math.hypot(endX,endZ) - radius;
+      var rate = Math.min(1, (now-orbit.start)*3);
+      var step = Math.min(.06,dt)*rate, limit = 1.65*step;
+      var angle = startAngle + clamp(delta*(1-Math.exp(-4*step)), -limit, limit);
+      radius += clamp(dr*(1-Math.exp(-5*step)), -2*step, 2*step);
+      var target = this._aptCamTarget;
+      ['x','y','z'].forEach(function (axis) {
+        target[axis] += clamp((want.target[axis]-target[axis])*(1-Math.exp(-10*dt)), -2*dt, 2*dt);
+      });
+      this._aptCamPos = { x: target.x + radius*Math.cos(angle),
+        y: this._aptCamPos.y + clamp(want.pos.y-this._aptCamPos.y,-step,step),
+        z: target.z + radius*Math.sin(angle) };
+      this._aptFov += (want.fov-this._aptFov)*(1-Math.exp(-5*step));
+      if (now-orbit.start > 1 && Math.abs(delta)<.012 && Math.abs(dr)<.025 &&
+          targetJump<.05 && Math.abs(want.pos.y-this._aptCamPos.y)<.03) this._arrivalOrbit = null;
+    } else if (snap) {
       this._aptCamPos = { x: want.pos.x, y: want.pos.y, z: want.pos.z };
       this._aptCamTarget = { x: want.target.x, y: want.target.y, z: want.target.z };
       this._aptFov = want.fov;
@@ -2027,7 +2051,7 @@
       var rate = want.walking ? 11.0 : Math.max(8.0, smooth * 2.0);
       var k = 1 - Math.exp(-dt * rate);
       var dx = want.pos.x - this._aptCamPos.x, dy = want.pos.y - this._aptCamPos.y, dz = want.pos.z - this._aptCamPos.z;
-      var maxMove = (want.walking ? 3.2 : 11.0) * dt, dlen = Math.hypot(dx, dy, dz), kp = k;
+      var maxMove = (want.walking ? 3.2 : 3.6) * dt, dlen = Math.hypot(dx, dy, dz), kp = k;
       if (dlen * k > maxMove && dlen > 1e-4) kp = maxMove / dlen;
       this._aptCamPos.x += dx * kp; this._aptCamPos.y += dy * kp; this._aptCamPos.z += dz * kp;
       if (want.walking) {
@@ -2058,7 +2082,7 @@
     if (this._aptCamPos.y < 0.58) this._aptCamPos.y = 0.58;
     // Immediate self-healing: never keep the actual rendered camera outside the
     // allowed room/door corridor or behind a wall/foreground occluder.
-    if (!want.walking && want.mode !== 'overview' && want.mode !== 'presentation') {
+    if (!orbit && !want.walking && want.mode !== 'overview' && want.mode !== 'presentation') {
       var checkRoom = destRoomNow || ((this._aptRoomAtWorld && this._aptRoomAtWorld(want.target.x, want.target.z)) || '');
       var camOk = !checkRoom || aptCameraAllowed(this, checkRoom, this._aptCamPos, want.target);
       var blockedActual = false;
@@ -2077,8 +2101,20 @@
         this._aptCamCheckAt = now;
       }
     }
+    // A changed occlusion result must not snap back to the preset in one frame.
+    var limited = false;
+    if (displayed && !snap && !want.walking && want.fitActors) {
+      var prev = displayed;
+      var sx = this._aptCamPos.x-prev.x, sy = this._aptCamPos.y-prev.y, sz = this._aptCamPos.z-prev.z;
+      var distance = Math.hypot(sx,sy,sz), maxStep = 4.5*Math.min(.06,dt);
+      if (distance > maxStep) {
+        var ratio = maxStep/distance;
+        this._aptCamPos = {x:prev.x+sx*ratio,y:prev.y+sy*ratio,z:prev.z+sz*ratio};
+        limited = true;
+      }
+    }
     // Check the interpolated viewpoint, including frames crossing a doorway.
-    if (want.fitActors && (want.walking || this._aptCameraViewKey !== want.viewKey || snap || this._aptWalkCutawayPending)) {
+    if (want.fitActors && (limited || orbit || want.walking || this._aptCameraViewKey !== want.viewKey || snap || this._aptWalkCutawayPending)) {
       this._aptWalkCutawayPending = !!want.walking;
       this._aptWalkCutaway = !!want.walking;
       var cameraBounds = want.fitActors.map(function (actor) { return boundsForActor(this, actor); }, this);

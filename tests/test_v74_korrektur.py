@@ -40,9 +40,9 @@ class V74ClientContracts(unittest.TestCase):
                     "aptCameraAllowed", "aptChooseSettledCamera", "aptWalkingCamera", "aptTrailPoint",
                     "function aptFitFov", "isSkinnedMesh", "primaryActualRoom", "cameraViewKey"):
             self.assertIn(tok, self.apt, tok)
-        # Camera stays outside the avatar and cuts to verified room camera on arrival.
+        # Camera stays outside the avatar and orbits the target on arrival.
         self.assertIn("var minD = want.walking ? 1.75 : 0.85;", self.apt)
-        self.assertIn("curCamRoomNow !== destRoomNow", self.apt)
+        self.assertIn("this._arrivalOrbit", self.apt)
         self.assertIn("aptBlockersFor(this, this._aptCamPos, want.fitActors, cameraBounds)", self.apt)
         self.assertIn("aptChooseSettledCamera(this, room, 'pair', [this, this.companion]", self.apt)
 

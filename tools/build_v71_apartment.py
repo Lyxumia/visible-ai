@@ -96,7 +96,7 @@ WALLS = [
     world_rect(-12.36, -9.24, 1.14, 1.80, "kitchen_counter"),
     world_rect(-9.50, -8.78, 1.15, 1.81, "kitchen_fridge"),
     world_rect(-12.28, -9.32, 2.53, 3.33, "kitchen_island"),
-    world_rect(-9.83, -9.47, 3.52, 3.88, "kitchen_island_stool"),
+    world_rect(-9.83, -9.47, 3.82, 4.18, "kitchen_island_stool"),
     world_rect(-8.50, -7.46, 2.88, 3.68, "kitchen_table"),
     world_rect(-8.50, -8.06, 2.445, 2.875, "kitchen_chair_a"),
     world_rect(-7.90, -7.46, 2.445, 2.875, "kitchen_chair_b"),

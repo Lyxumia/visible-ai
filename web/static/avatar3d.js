@@ -358,6 +358,7 @@
         }
         cached = this._neutralizeRootClip(cached);
         cached = this._applyClipArmFixes(name, cached);
+        cached = this._seatedTracks(name, cached, raw);
         this._retargetClips[name] = cached;
       }
       map[name] = cached;
@@ -4307,6 +4308,32 @@
   // Rotate both upper arms 28 degrees outward around the character's forward
   // axis (mirrored signs, in each upper-arm parent's local frame, so the
   // correction follows the leaning torso and applies to primary + companion).
+  // Keep the dialogue and gaze, but start the legs from an uncrossed
+  // pose on the same retargeted skeleton. Never modify the shared GLB.
+  Avatar3DClient.prototype._seatedTracks = function (name, clip, raw) {
+    var desk = name === 'k70_laptop_desk';
+    var dialogue = /^a2sit_(sitzdialog_0[1-4]|sofaplausch_0[1-4])$/.test(name);
+    if (!desk && !dialogue) return clip;
+    var source = desk ? clip : raw.a2sit_sofaplausch_02;
+    if (!source) return clip;
+    if (!desk && !this._retarget.identical) source = this._retargetClip(source);
+    var tracks = new Map(source.tracks.map(function (t) { return [t.name, t]; }));
+    var copy = clip.clone();
+    copy.tracks.forEach(function (track) {
+      var match = desk ? /_(UpperArm|Forearm|Hand)__/ : /_(Thigh|Calf|Foot|Toe0)__/;
+      if (!match.test(track.name) || !track.name.endsWith('.quaternion')) return;
+      var ref = tracks.get(track.name);
+      if (!ref) return;
+      var sample = ref.createInterpolant();
+      for (var k = 0; k < track.times.length; k++) {
+        var t = track.times[k] / clip.duration;
+        // Omit the large reaching gesture at the loop seam of the desk clip.
+        var phase = desk ? .5 - .14 * Math.cos(2*Math.PI*t) : t;
+        track.values.set(sample.evaluate(source.duration * phase), 4*k);
+      }
+    });
+    return copy;
+  };
   Avatar3DClient.prototype._applyClipArmFixes = function (name, clip) {
     if (!clip || name !== 'tinisims_gesture_02') return clip;
     var T = root.THREE, sk = this._retarget;
