@@ -1,6 +1,6 @@
 # MATEO VIEW v80 – Qualitätskorrektur, Kontakte, Kamera, Sprache, Mehrbewohner (Build `mateo-v80`, 23.12.2026)
 
-Branch `opencode/dev` · Build `mateo-v80` · alle Messungen mit isoliertem `VISIBLE_DATA` bzw. ausdrücklich auf der Spooky-Produktion · keine Erfolgsbehauptung ohne tatsächlichen Lauf.
+Branch `opencode/dev` · Build `mateo-v80` · Commit `f683359` (auf `origin/opencode/dev` gepusht; die 14 produktiv deployten Laufzeitdateien sind hashidentisch mit diesem Commit) · alle Messungen mit isoliertem `VISIBLE_DATA` bzw. ausdrücklich auf der Spooky-Produktion · keine Erfolgsbehauptung ohne tatsächlichen Lauf.
 
 ## 1. Kurzfassung der Ursachen und Korrekturen
 
