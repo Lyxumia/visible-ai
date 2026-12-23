@@ -1,0 +1,503 @@
+{
+ "method": "accelerated virtual-time LivingController run, 1-s ticks, isolated VISIBLE_DATA, 4 active residents",
+ "start": "2026-12-23T08:00:00",
+ "minutes": 60,
+ "ticks": 3600,
+ "residents": [
+  "mateo_busch",
+  "colten_derozen",
+  "mark_phillips",
+  "matthias_schweighoefer"
+ ],
+ "primary_events": 7,
+ "unique_primary_activities": 7,
+ "immediate_identical_repeats": 0,
+ "same_family_consecutive": 0,
+ "shared_events": 0,
+ "shared_without_colocated_companion": [],
+ "seat_conflicts": [],
+ "resident_activity_changes": {
+  "mateo_busch": 7,
+  "colten_derozen": 11,
+  "mark_phillips": 4,
+  "matthias_schweighoefer": 5
+ },
+ "hold_seconds": {
+  "min": 128.1,
+  "median": 461.6,
+  "max": 1939.8
+ },
+ "scenes_visited": {
+  "bathroom": 4,
+  "kitchen": 3
+ },
+ "top_repeated_activities": [
+  [
+   "wc_use",
+   1
+  ],
+  [
+   "bad_hair",
+   1
+  ],
+  [
+   "bad_stubble_check_02",
+   1
+  ],
+  [
+   "bad_bathtub_relax",
+   1
+  ],
+  [
+   "k70_apple_04",
+   1
+  ],
+  [
+   "k70_counter_clean_01",
+   1
+  ],
+  [
+   "k70_island_stand_02",
+   1
+  ]
+ ],
+ "events": [
+  {
+   "t_s": 0,
+   "actor": "primary",
+   "id": "wc_use",
+   "name": "Toilette benutzen",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 130.6,
+   "shared": false,
+   "pair_id": "",
+   "residents": {
+    "mark_phillips": [
+     "k70_cook_talk",
+     "kitchen",
+     1913.6
+    ],
+    "matthias_schweighoefer": [
+     "a2lie_aufwachen_06",
+     "bedroom",
+     409.0
+    ]
+   }
+  },
+  {
+   "t_s": 131,
+   "actor": "primary",
+   "id": "bad_hair",
+   "name": "Haare pflegen",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 320.3,
+   "shared": false,
+   "pair_id": "",
+   "residents": {
+    "mark_phillips": [
+     "k70_cook_talk",
+     "kitchen",
+     1913.6
+    ],
+    "matthias_schweighoefer": [
+     "a2lie_aufwachen_06",
+     "bedroom",
+     409.0
+    ]
+   }
+  },
+  {
+   "t_s": 452,
+   "actor": "primary",
+   "id": "bad_stubble_check_02",
+   "name": "Stoppeln im Spiegel prüfen",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 332.9,
+   "shared": false,
+   "pair_id": "",
+   "residents": {
+    "mark_phillips": [
+     "k70_cook_talk",
+     "kitchen",
+     1913.6
+    ],
+    "matthias_schweighoefer": [
+     "a2lie_bettgespraech_02",
+     "bedroom",
+     795.9
+    ]
+   }
+  },
+  {
+   "t_s": 785,
+   "actor": "primary",
+   "id": "bad_bathtub_relax",
+   "name": "In der Wanne entspannen",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 1218.8,
+   "shared": false,
+   "pair_id": "",
+   "residents": {
+    "mark_phillips": [
+     "k70_cook_talk",
+     "kitchen",
+     1913.6
+    ],
+    "matthias_schweighoefer": [
+     "a2lie_bettgespraech_02",
+     "bedroom",
+     795.9
+    ]
+   }
+  },
+  {
+   "t_s": 900,
+   "actor": "primary",
+   "id": "k70_apple_04",
+   "name": "Apfelpause · am Boden 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 702.7,
+   "shared": false,
+   "pair_id": "",
+   "residents": {
+    "mark_phillips": [
+     "k70_cook_talk",
+     "kitchen",
+     1913.6
+    ],
+    "matthias_schweighoefer": [
+     "a2lie_bettgespraech_02",
+     "bedroom",
+     795.9
+    ]
+   }
+  },
+  {
+   "t_s": 1603,
+   "actor": "primary",
+   "id": "k70_counter_clean_01",
+   "name": "Arbeitsplatte wischen 1",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 857.3,
+   "shared": false,
+   "pair_id": "",
+   "residents": {
+    "mark_phillips": [
+     "k70_cook_talk",
+     "kitchen",
+     1913.6
+    ],
+    "matthias_schweighoefer": [
+     "ls_phone2_04",
+     "living",
+     895.0
+    ]
+   }
+  },
+  {
+   "t_s": 2461,
+   "actor": "primary",
+   "id": "k70_island_stand_02",
+   "name": "Kücheninsel · Stehgespräch 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 1912.0,
+   "shared": false,
+   "pair_id": "",
+   "residents": {
+    "mark_phillips": [
+     "ls_phone2_02",
+     "living",
+     837.6
+    ],
+    "matthias_schweighoefer": [
+     "k70_tea_pour_silent",
+     "kitchen",
+     1939.8
+    ]
+   }
+  }
+ ],
+ "resident_events": [
+  {
+   "t_s": 0,
+   "avatar": "mateo_busch",
+   "id": "wc_use",
+   "scene": "bathroom",
+   "hold_s": null,
+   "started_at": 1798009200.0,
+   "ended_at": 1798009330.6
+  },
+  {
+   "t_s": 0,
+   "avatar": "colten_derozen",
+   "id": "bad_care",
+   "scene": "bathroom",
+   "hold_s": 461.6,
+   "started_at": 1798009200.0,
+   "ended_at": 1798009661.6
+  },
+  {
+   "t_s": 0,
+   "avatar": "mark_phillips",
+   "id": "k70_cook_talk",
+   "scene": "kitchen",
+   "hold_s": 1913.6,
+   "started_at": 1798009200.0,
+   "ended_at": 1798011113.6
+  },
+  {
+   "t_s": 0,
+   "avatar": "matthias_schweighoefer",
+   "id": "a2lie_aufwachen_06",
+   "scene": "bedroom",
+   "hold_s": 409.0,
+   "started_at": 1798009200.0,
+   "ended_at": 1798009609.0
+  },
+  {
+   "t_s": 131,
+   "avatar": "mateo_busch",
+   "id": "bad_hair",
+   "scene": "bathroom",
+   "hold_s": null,
+   "started_at": 1798009331.0,
+   "ended_at": 1798009651.3
+  },
+  {
+   "t_s": 131,
+   "avatar": "colten_derozen",
+   "id": "k70_clean_toilet",
+   "scene": "bathroom",
+   "hold_s": 128.1,
+   "started_at": 1798009331.0,
+   "ended_at": 1798009459.1
+  },
+  {
+   "t_s": 260,
+   "avatar": "colten_derozen",
+   "id": "w70_cool_down",
+   "scene": "bathroom",
+   "hold_s": 426.6,
+   "started_at": 1798009460.0,
+   "ended_at": 1798009886.6
+  },
+  {
+   "t_s": 409,
+   "avatar": "matthias_schweighoefer",
+   "id": "a2lie_bettgespraech_02",
+   "scene": "bedroom",
+   "hold_s": 795.9,
+   "started_at": 1798009609.0,
+   "ended_at": 1798010404.9
+  },
+  {
+   "t_s": 452,
+   "avatar": "mateo_busch",
+   "id": "bad_stubble_check_02",
+   "scene": "bathroom",
+   "hold_s": null,
+   "started_at": 1798009652.0,
+   "ended_at": 1798009984.9
+  },
+  {
+   "t_s": 687,
+   "avatar": "colten_derozen",
+   "id": "talk",
+   "scene": "bathroom",
+   "hold_s": 696.8,
+   "started_at": 1798009887.0,
+   "ended_at": 1798010583.8
+  },
+  {
+   "t_s": 785,
+   "avatar": "mateo_busch",
+   "id": "bad_bathtub_relax",
+   "scene": "bathroom",
+   "hold_s": null,
+   "started_at": 1798009985.0,
+   "ended_at": 1798011203.8
+  },
+  {
+   "t_s": 900,
+   "avatar": "mateo_busch",
+   "id": "k70_apple_04",
+   "scene": "kitchen",
+   "hold_s": null,
+   "started_at": 1798010100.0,
+   "ended_at": 1798010802.7
+  },
+  {
+   "t_s": 1205,
+   "avatar": "matthias_schweighoefer",
+   "id": "ls_phone2_04",
+   "scene": "living",
+   "hold_s": 895.0,
+   "started_at": 1798010405.0,
+   "ended_at": 1798011300.0
+  },
+  {
+   "t_s": 1384,
+   "avatar": "colten_derozen",
+   "id": "bad_stubble_check_01",
+   "scene": "bathroom",
+   "hold_s": 270.3,
+   "started_at": 1798010584.0,
+   "ended_at": 1798010854.3
+  },
+  {
+   "t_s": 1603,
+   "avatar": "mateo_busch",
+   "id": "k70_counter_clean_01",
+   "scene": "kitchen",
+   "hold_s": null,
+   "started_at": 1798010803.0,
+   "ended_at": 1798011660.3
+  },
+  {
+   "t_s": 1655,
+   "avatar": "colten_derozen",
+   "id": "bad_choosing_clothes",
+   "scene": "bathroom",
+   "hold_s": 298.4,
+   "started_at": 1798010855.0,
+   "ended_at": 1798011153.4
+  },
+  {
+   "t_s": 1914,
+   "avatar": "mark_phillips",
+   "id": "ls_phone2_02",
+   "scene": "living",
+   "hold_s": 837.6,
+   "started_at": 1798011114.0,
+   "ended_at": 1798011951.6
+  },
+  {
+   "t_s": 1954,
+   "avatar": "colten_derozen",
+   "id": "bad_shower",
+   "scene": "bathroom",
+   "hold_s": 435.3,
+   "started_at": 1798011154.0,
+   "ended_at": 1798011589.3
+  },
+  {
+   "t_s": 2100,
+   "avatar": "matthias_schweighoefer",
+   "id": "ls_sit_chair_10",
+   "scene": "sofa",
+   "hold_s": 329.7,
+   "started_at": 1798011300.0,
+   "ended_at": 1798011629.7
+  },
+  {
+   "t_s": 2390,
+   "avatar": "colten_derozen",
+   "id": "ls_waking_up_05",
+   "scene": "bedroom",
+   "hold_s": 417.8,
+   "started_at": 1798011590.0,
+   "ended_at": 1798012007.8
+  },
+  {
+   "t_s": 2430,
+   "avatar": "matthias_schweighoefer",
+   "id": "k70_tea_pour_silent",
+   "scene": "kitchen",
+   "hold_s": 1939.8,
+   "started_at": 1798011630.0,
+   "ended_at": 1798013569.8
+  },
+  {
+   "t_s": 2461,
+   "avatar": "mateo_busch",
+   "id": "k70_island_stand_02",
+   "scene": "kitchen",
+   "hold_s": null,
+   "started_at": 1798011661.0,
+   "ended_at": 1798013573.0
+  },
+  {
+   "t_s": 2752,
+   "avatar": "mark_phillips",
+   "id": "ls_confessing_10",
+   "scene": "sofa",
+   "hold_s": 770.1,
+   "started_at": 1798011952.0,
+   "ended_at": 1798012722.1
+  },
+  {
+   "t_s": 2808,
+   "avatar": "colten_derozen",
+   "id": "bad_hair",
+   "scene": "bathroom",
+   "hold_s": 320.3,
+   "started_at": 1798012008.0,
+   "ended_at": 1798012328.3
+  },
+  {
+   "t_s": 3129,
+   "avatar": "colten_derozen",
+   "id": "bad_stubble_check_02",
+   "scene": "bathroom",
+   "hold_s": 332.9,
+   "started_at": 1798012329.0,
+   "ended_at": 1798012661.9
+  },
+  {
+   "t_s": 3462,
+   "avatar": "colten_derozen",
+   "id": "bad_bathtub_phone",
+   "scene": "bathroom",
+   "hold_s": 1118.6,
+   "started_at": 1798012662.0,
+   "ended_at": 1798013780.6
+  },
+  {
+   "t_s": 3523,
+   "avatar": "mark_phillips",
+   "id": "a2_gehdrehung_02",
+   "scene": "living",
+   "hold_s": 735.2,
+   "started_at": 1798012723.0,
+   "ended_at": 1798013458.2
+  }
+ ],
+ "final_actors": {
+  "primary": {
+   "avatar": "mateo_busch",
+   "room": "kitchen",
+   "activity": "k70_island_stand_02",
+   "activity_name": "Kücheninsel · Stehgespräch 2",
+   "status": "activity"
+  },
+  "companion": {
+   "avatar": "colten_derozen",
+   "room": "bathroom",
+   "activity": "bad_bathtub_phone",
+   "activity_name": "In der Wanne telefonieren",
+   "status": "activity"
+  },
+  "resident_mark_phillips": {
+   "avatar": "mark_phillips",
+   "room": "living",
+   "activity": "a2_gehdrehung_02",
+   "activity_name": "Gehdrehung 2",
+   "status": "activity"
+  },
+  "resident_matthias_schweighoefer": {
+   "avatar": "matthias_schweighoefer",
+   "room": "kitchen",
+   "activity": "k70_tea_pour_silent",
+   "activity_name": "Tee eingießen · still",
+   "status": "activity"
+  }
+ },
+ "ok": true
+}

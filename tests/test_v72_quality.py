@@ -73,7 +73,7 @@ class SofaAndFurnitureGroundingTests(unittest.TestCase):
 
     def test_sofa_seat_uses_whole_contact_set_and_floor_all_vertices(self):
         for tok in ("var contactSet =", "this.seatIndices", "seatShift < 0.88",
-                    "guard++ < 12", "w.depth > 0.015", "liftSeat", "var floorIdxAll = this._furnitureIndices()",
+                    "guard++ < 16", "w.depth > 0.008", "liftSeat", "var floorIdxAll = this._furnitureIndices()",
                     "pen.floor.depth > 0.012", "bFloor2"):
             self.assertIn(tok, self.av, tok)
         for tok in ("cContactSet", "seatShift < 0.88", "guard++ < 12", "cLift",

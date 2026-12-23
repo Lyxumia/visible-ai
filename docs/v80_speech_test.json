@@ -1,0 +1,1231 @@
+{
+ "version": "v80",
+ "timestamp": "2026-12-23 12:52:39",
+ "method": "Headless Edge/WebGL+WebAudio on Mac against isolated local server; 30 different text-triggered German/Spanish interactions; real local LLM + Piper TTS + WebAudio playback; Living mode active with sofa animation and periodic real room travel during speech generation.",
+ "limits": [
+  "Text-triggered interactions (no microphone ASR/acoustic measurement in this run).",
+  "Headless Edge chromium audio timing, not physical iPhone/Safari speaker measurement.",
+  "Local Mac CPU timings; Windows Spooky latency differs and is measured separately where available."
+ ],
+ "rounds": [
+  {
+   "i": 1,
+   "lang": "de",
+   "prompt": "Hey, wie geht es dir heute?",
+   "ok": true,
+   "first_chunk_ms": 8267.3,
+   "turn_done_ms": 8288.5,
+   "first_audio_scheduled_ms": 8449.4,
+   "first_audible_ms": 8466.1,
+   "llm_network_est_ms": 6934.3,
+   "server_cpu_ms": 350.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    1333
+   ],
+   "chunks_duration_s": [
+    2.79
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 2.79,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Mir geht es gut, wir sind im Wohnzimmer."
+  },
+  {
+   "i": 2,
+   "lang": "de",
+   "prompt": "Erzähl mir in drei Sätzen, was du heute Schönes erlebt hast.",
+   "ok": true,
+   "first_chunk_ms": 3289.8,
+   "turn_done_ms": 4739.0,
+   "first_audio_scheduled_ms": 3497.4,
+   "first_audible_ms": 3511.9,
+   "llm_network_est_ms": 1586.8,
+   "server_cpu_ms": 340.0,
+   "chunk_count": 3,
+   "start_count": 3,
+   "chunks_tts_ms": [
+    1703,
+    796,
+    592
+   ],
+   "chunks_duration_s": [
+    2.66,
+    2.77,
+    3.17
+   ],
+   "chunk_arrival_gaps_ms": [
+    821.3,
+    616.4
+   ],
+   "audio_duration_sum_s": 8.6,
+   "audible_gaps_ms": [
+    60.0,
+    45.0
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich habe gerade nichts Besonderes erlebt. Wir sind im Wohnzimmer und nächste ist Mittagessen. Alles entspannt."
+  },
+  {
+   "i": 3,
+   "lang": "de",
+   "prompt": "Ich hatte heute ziemlich viel Stress, ehrlich gesagt.",
+   "ok": true,
+   "first_chunk_ms": 2708.2,
+   "turn_done_ms": 3077.8,
+   "first_audio_scheduled_ms": 2881.0,
+   "first_audible_ms": 2906.7,
+   "llm_network_est_ms": 1581.2,
+   "server_cpu_ms": 250.0,
+   "chunk_count": 2,
+   "start_count": 2,
+   "chunks_tts_ms": [
+    1127,
+    344
+   ],
+   "chunks_duration_s": [
+    3.13,
+    0.63
+   ],
+   "chunk_arrival_gaps_ms": [
+    354.5
+   ],
+   "audio_duration_sum_s": 3.75,
+   "audible_gaps_ms": [
+    56.1
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Das tut mir leid, hoffe es geht jetzt besser."
+  },
+  {
+   "i": 4,
+   "lang": "de",
+   "prompt": "Was hältst du von einem entspannten Abend zu Hause? Beschreibe ihn in drei Sätzen.",
+   "ok": true,
+   "first_chunk_ms": 7552.2,
+   "turn_done_ms": 7575.2,
+   "first_audio_scheduled_ms": 7756.2,
+   "first_audible_ms": 7776.1,
+   "llm_network_est_ms": 5944.2,
+   "server_cpu_ms": 390.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    1608
+   ],
+   "chunks_duration_s": [
+    9.52
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 9.52,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 61,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": {
+    "target": "kitchen",
+    "ok": true,
+    "travel_s": 12.99294317017005
+   },
+   "living_mode": "manual",
+   "answer_preview": "Ein ruhiger Abend klingt gut. Wir sind jetzt im Wohnzimmer und planen Mittagessen in der Küche. Das reicht für heute."
+  },
+  {
+   "i": 5,
+   "lang": "de",
+   "prompt": "Glaubst du, wir sollten morgen früh laufen gehen?",
+   "ok": true,
+   "first_chunk_ms": 11625.1,
+   "turn_done_ms": 11649.5,
+   "first_audio_scheduled_ms": 11811.0,
+   "first_audible_ms": 11829.2,
+   "llm_network_est_ms": 9805.1,
+   "server_cpu_ms": 390.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    1820
+   ],
+   "chunks_duration_s": [
+    6.62
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 6.62,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Nein, morgen früh ist nichts geplant. Heute geht es noch um Mittagessen in der Küche."
+  },
+  {
+   "i": 6,
+   "lang": "de",
+   "prompt": "Was kochst du heute Abend?",
+   "ok": true,
+   "first_chunk_ms": 8570.3,
+   "turn_done_ms": 10805.2,
+   "first_audio_scheduled_ms": 8747.1,
+   "first_audible_ms": 8772.5,
+   "llm_network_est_ms": 6748.3,
+   "server_cpu_ms": 350.0,
+   "chunk_count": 3,
+   "start_count": 3,
+   "chunks_tts_ms": [
+    1822,
+    1687,
+    497
+   ],
+   "chunks_duration_s": [
+    2.28,
+    2.48,
+    0.82
+   ],
+   "chunk_arrival_gaps_ms": [
+    1712.7,
+    505.1
+   ],
+   "audio_duration_sum_s": 5.58,
+   "audible_gaps_ms": [
+    46.5,
+    42.7
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich habe noch keine Pläne für heute Abend. Jetzt ist Mittagessen geplant."
+  },
+  {
+   "i": 7,
+   "lang": "de",
+   "prompt": "Was machst du gerade?",
+   "ok": true,
+   "first_chunk_ms": 7102.7,
+   "turn_done_ms": 7130.3,
+   "first_audio_scheduled_ms": 7286.5,
+   "first_audible_ms": 7312.2,
+   "llm_network_est_ms": 5737.7,
+   "server_cpu_ms": 370.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    1365
+   ],
+   "chunks_duration_s": [
+    6.2
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 6.2,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich bin im Wohnzimmer und mache gerade nichts. Nächstes ist Mittagessen in der Küche."
+  },
+  {
+   "i": 8,
+   "lang": "de",
+   "prompt": "Wo ist Johnny?",
+   "ok": true,
+   "first_chunk_ms": 1759.4,
+   "turn_done_ms": 1784.3,
+   "first_audio_scheduled_ms": 1932.4,
+   "first_audible_ms": 1949.7,
+   "llm_network_est_ms": 1263.4,
+   "server_cpu_ms": 190.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    496
+   ],
+   "chunks_duration_s": [
+    1.38
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 1.38,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": {
+    "target": "bathroom",
+    "ok": true,
+    "travel_s": 16.444131256133346
+   },
+   "living_mode": "manual",
+   "answer_preview": "Johnny ist nicht hier."
+  },
+  {
+   "i": 9,
+   "lang": "de",
+   "prompt": "Wer ist noch zu Hause?",
+   "ok": true,
+   "first_chunk_ms": 4806.7,
+   "turn_done_ms": 4823.8,
+   "first_audio_scheduled_ms": 5009.5,
+   "first_audible_ms": 5029.9,
+   "llm_network_est_ms": 3596.7,
+   "server_cpu_ms": 270.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    1210
+   ],
+   "chunks_duration_s": [
+    4.55
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 4.55,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Nur ich bin da. Alle anderen sind nicht in der Wohnung."
+  },
+  {
+   "i": 10,
+   "lang": "de",
+   "prompt": "Was hast du heute schon gemacht?",
+   "ok": true,
+   "first_chunk_ms": 12393.6,
+   "turn_done_ms": 12426.6,
+   "first_audio_scheduled_ms": 12581.7,
+   "first_audible_ms": 12602.6,
+   "llm_network_est_ms": 10464.6,
+   "server_cpu_ms": 410.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    1929
+   ],
+   "chunks_duration_s": [
+    6.5
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 6.5,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich bin gerade im Wohnzimmer und mache nichts. Nächstes ist Mittagessen in der Küche."
+  },
+  {
+   "i": 11,
+   "lang": "de",
+   "prompt": "Was macht ihr heute Abend?",
+   "ok": true,
+   "first_chunk_ms": 13039.3,
+   "turn_done_ms": 13060.3,
+   "first_audio_scheduled_ms": 13228.8,
+   "first_audible_ms": 13254.3,
+   "llm_network_est_ms": 11249.3,
+   "server_cpu_ms": 370.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    1790
+   ],
+   "chunks_duration_s": [
+    6.27
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 6.27,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich habe heute Abend keine festen Pläne. Nächstes ist Mittagessen in der Küche."
+  },
+  {
+   "i": 12,
+   "lang": "de",
+   "prompt": "Hast du gerade Zeit für mich?",
+   "ok": true,
+   "first_chunk_ms": 11866.4,
+   "turn_done_ms": 11893,
+   "first_audio_scheduled_ms": 12050.5,
+   "first_audible_ms": 12068.1,
+   "llm_network_est_ms": 10584.4,
+   "server_cpu_ms": 340.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    1282
+   ],
+   "chunks_duration_s": [
+    4.24
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 4.24,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": {
+    "target": "living",
+    "ok": true,
+    "travel_s": 8.210917198945527
+   },
+   "living_mode": "manual",
+   "answer_preview": "Ja, ich habe Zeit. Wir sind jetzt im Wohnzimmer."
+  },
+  {
+   "i": 13,
+   "lang": "de",
+   "prompt": "Warum bist du in der Küche?",
+   "ok": true,
+   "first_chunk_ms": 13408.7,
+   "turn_done_ms": 13428.8,
+   "first_audio_scheduled_ms": 13585.2,
+   "first_audible_ms": 13599.5,
+   "llm_network_est_ms": 12624.7,
+   "server_cpu_ms": 330.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    784
+   ],
+   "chunks_duration_s": [
+    2.79
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 2.79,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich bin im Wohnzimmer und mache nichts."
+  },
+  {
+   "i": 14,
+   "lang": "de",
+   "prompt": "Kannst du mir ein paar Wörter auf Spanisch beibringen? Nenne drei und erkläre sie kurz.",
+   "ok": true,
+   "first_chunk_ms": 9223.8,
+   "turn_done_ms": 10548.6,
+   "first_audio_scheduled_ms": 9401.5,
+   "first_audible_ms": 9427.1,
+   "llm_network_est_ms": 7320.8,
+   "server_cpu_ms": 450.0,
+   "chunk_count": 3,
+   "start_count": 3,
+   "chunks_tts_ms": [
+    1903,
+    812,
+    454
+   ],
+   "chunks_duration_s": [
+    2.9,
+    3.16,
+    2.5
+   ],
+   "chunk_arrival_gaps_ms": [
+    841.2,
+    472.7
+   ],
+   "audio_duration_sum_s": 8.56,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich antworte nur auf spanische Eingaben oder Wünsche. Deutsch ist unser gemeinsames Sprachgebiet jetzt."
+  },
+  {
+   "i": 15,
+   "lang": "de",
+   "prompt": "Erzähl mir in drei Sätzen, was du heute erlebt hast.",
+   "ok": true,
+   "first_chunk_ms": 3943.8,
+   "turn_done_ms": 5350.5,
+   "first_audio_scheduled_ms": 4130.4,
+   "first_audible_ms": 4155.9,
+   "llm_network_est_ms": 2100.8,
+   "server_cpu_ms": 350.0,
+   "chunk_count": 3,
+   "start_count": 3,
+   "chunks_tts_ms": [
+    1843,
+    928,
+    408
+   ],
+   "chunks_duration_s": [
+    2.75,
+    2.61,
+    1.67
+   ],
+   "chunk_arrival_gaps_ms": [
+    972.4,
+    422.8
+   ],
+   "audio_duration_sum_s": 7.04,
+   "audible_gaps_ms": [
+    42.5
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 59,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich bin im Wohnzimmer und mache nichts. Nächstes ist Mittagessen in der Küche. Das war mein heutiger Stand."
+  },
+  {
+   "i": 16,
+   "lang": "de",
+   "prompt": "Was ist dir heute Besonderes passiert? Berichte kurz und lebendig.",
+   "ok": true,
+   "first_chunk_ms": 2684.8,
+   "turn_done_ms": 3427.3,
+   "first_audio_scheduled_ms": 2861.1,
+   "first_audible_ms": 2886.9,
+   "llm_network_est_ms": 1448.8,
+   "server_cpu_ms": 300.0,
+   "chunk_count": 2,
+   "start_count": 2,
+   "chunks_tts_ms": [
+    1236,
+    704
+   ],
+   "chunks_duration_s": [
+    2.35,
+    2.64
+   ],
+   "chunk_arrival_gaps_ms": [
+    730.6
+   ],
+   "audio_duration_sum_s": 5.0,
+   "audible_gaps_ms": [
+    40.8
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": {
+    "target": "study",
+    "ok": true,
+    "travel_s": 7.57397420747486
+   },
+   "living_mode": "manual",
+   "answer_preview": "Es ist mir nichts Besonderes passiert. Alles entspannt in meiner Routine."
+  },
+  {
+   "i": 17,
+   "lang": "de",
+   "prompt": "Und was machst du danach?",
+   "ok": true,
+   "first_chunk_ms": 5643.3,
+   "turn_done_ms": 5675.6,
+   "first_audio_scheduled_ms": 5832.3,
+   "first_audible_ms": 5858.0,
+   "llm_network_est_ms": 4403.3,
+   "server_cpu_ms": 260.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    1240
+   ],
+   "chunks_duration_s": [
+    4.45
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 4.45,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Als Nächstes steht Mittagessen an, und ich gehe dafür in die Küche."
+  },
+  {
+   "i": 18,
+   "lang": "de",
+   "prompt": "Wie war das Wetter heute bei dir?",
+   "ok": true,
+   "first_chunk_ms": 1955.1,
+   "turn_done_ms": 1962.1,
+   "first_audio_scheduled_ms": 2141.4,
+   "first_audible_ms": 2167.1,
+   "llm_network_est_ms": 415.1,
+   "server_cpu_ms": 370.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    1540
+   ],
+   "chunks_duration_s": [
+    17.64
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 17.64,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "In Esslingen am Neckar ist es heute leichter Regen mit 2 bis 8 Grad. Aktuell sind es 8 Grad und es fühlt sich wie 5 Grad an. Die Regenwahrscheinlichkeit liegt bei etwa 33 Prozent."
+  },
+  {
+   "i": 19,
+   "lang": "de",
+   "prompt": "Hast du einen guten Filmtipp für heute Abend? Erzähle kurz, worum es geht.",
+   "ok": true,
+   "first_chunk_ms": 10212.8,
+   "turn_done_ms": 11148.7,
+   "first_audio_scheduled_ms": 10385.3,
+   "first_audible_ms": 10410.4,
+   "llm_network_est_ms": 8881.8,
+   "server_cpu_ms": 360.0,
+   "chunk_count": 3,
+   "start_count": 3,
+   "chunks_tts_ms": [
+    1331,
+    598,
+    301
+   ],
+   "chunks_duration_s": [
+    2.68,
+    2.31,
+    0.81
+   ],
+   "chunk_arrival_gaps_ms": [
+    617.4,
+    315.4
+   ],
+   "audio_duration_sum_s": 5.8,
+   "audible_gaps_ms": [
+    49.9
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich habe keinen Filmtipp für heute Abend. Mein nächstes ist Mittagessen in der Küche."
+  },
+  {
+   "i": 20,
+   "lang": "de",
+   "prompt": "Was hilft dir persönlich am besten gegen Stress? Nenne drei Dinge und erkläre sie.",
+   "ok": true,
+   "first_chunk_ms": 9142.2,
+   "turn_done_ms": 10304.6,
+   "first_audio_scheduled_ms": 9321.7,
+   "first_audible_ms": 9338.3,
+   "llm_network_est_ms": 7230.2,
+   "server_cpu_ms": 440.0,
+   "chunk_count": 3,
+   "start_count": 3,
+   "chunks_tts_ms": [
+    1912,
+    659,
+    446
+   ],
+   "chunks_duration_s": [
+    2.58,
+    2.7,
+    2.1
+   ],
+   "chunk_arrival_gaps_ms": [
+    684.2,
+    465.6
+   ],
+   "audio_duration_sum_s": 7.38,
+   "audible_gaps_ms": [
+    52.3,
+    43.9
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": {
+    "target": "bedroom",
+    "ok": true,
+    "travel_s": 9.442139698040627
+   },
+   "living_mode": "manual",
+   "answer_preview": "Ich bin gerade im Wohnzimmer, habe aber keinen persönlichen Stresspunkt und brauche keine drei Dinge."
+  },
+  {
+   "i": 21,
+   "lang": "de",
+   "prompt": "Sag mir drei schöne spanische Wörter und erklär sie kurz.",
+   "ok": true,
+   "first_chunk_ms": 8986.0,
+   "turn_done_ms": 9635.9,
+   "first_audio_scheduled_ms": 9154.5,
+   "first_audible_ms": 9179.8,
+   "llm_network_est_ms": 7378.0,
+   "server_cpu_ms": 330.0,
+   "chunk_count": 2,
+   "start_count": 2,
+   "chunks_tts_ms": [
+    1608,
+    636
+   ],
+   "chunks_duration_s": [
+    2.45,
+    1.14
+   ],
+   "chunk_arrival_gaps_ms": [
+    646.0
+   ],
+   "audio_duration_sum_s": 3.58,
+   "audible_gaps_ms": [
+    44.8
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 59,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich antworte nur auf Deutsch, wenn du Deutsch schreibst."
+  },
+  {
+   "i": 22,
+   "lang": "de",
+   "prompt": "Wie sagt man auf Spanisch: Ich freue mich auf morgen?",
+   "ok": true,
+   "first_chunk_ms": 3092.4,
+   "turn_done_ms": 3827.0,
+   "first_audio_scheduled_ms": 3269.6,
+   "first_audible_ms": 3284.3,
+   "llm_network_est_ms": 1824.4,
+   "server_cpu_ms": 290.0,
+   "chunk_count": 2,
+   "start_count": 2,
+   "chunks_tts_ms": [
+    1268,
+    688
+   ],
+   "chunks_duration_s": [
+    2.98,
+    2.72
+   ],
+   "chunk_arrival_gaps_ms": [
+    729.2
+   ],
+   "audio_duration_sum_s": 5.69,
+   "audible_gaps_ms": [
+    40.5
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich bin gerade im Wohnzimmer und mein nächstes ist Mittagessen in der Küche."
+  },
+  {
+   "i": 23,
+   "lang": "es",
+   "prompt": "Hola Mateo, ¿cómo estás hoy?",
+   "ok": true,
+   "first_chunk_ms": 5894.3,
+   "turn_done_ms": 5919.0,
+   "first_audio_scheduled_ms": 6067.2,
+   "first_audible_ms": 6072.1,
+   "llm_network_est_ms": 4321.3,
+   "server_cpu_ms": 240.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    1573
+   ],
+   "chunks_duration_s": [
+    3.89
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 3.89,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Aquí estoy, en el salón. ¿Y tú cómo estás?"
+  },
+  {
+   "i": 24,
+   "lang": "es",
+   "prompt": "Me gustaría practicar español contigo.",
+   "ok": true,
+   "first_chunk_ms": 1917.9,
+   "turn_done_ms": 1962.2,
+   "first_audio_scheduled_ms": 2119.6,
+   "first_audible_ms": 2145.3,
+   "llm_network_est_ms": 196.9,
+   "server_cpu_ms": 330.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    1721
+   ],
+   "chunks_duration_s": [
+    11.59
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 11.59,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": {
+    "target": "kitchen",
+    "ok": true,
+    "travel_s": 4.974059493787482
+   },
+   "living_mode": "manual",
+   "answer_preview": "Auf Spanisch sagt man „¡Hola!“ – das heißt „Hallo!“. Sprich mir nach: „¡Hola, Mateo! ¿Qué tal?“. Das bedeutet: „Hallo, Mateo! Wie geht's?“."
+  },
+  {
+   "i": 25,
+   "lang": "de",
+   "prompt": "Ich war heute im Park spazieren und habe die Sonne genossen. Erzähl mir etwas Aufmunterndes.",
+   "ok": true,
+   "first_chunk_ms": 4187.0,
+   "turn_done_ms": 5052.2,
+   "first_audio_scheduled_ms": 4356.9,
+   "first_audible_ms": 4382.6,
+   "llm_network_est_ms": 2605.0,
+   "server_cpu_ms": 330.0,
+   "chunk_count": 3,
+   "start_count": 3,
+   "chunks_tts_ms": [
+    1582,
+    507,
+    320
+   ],
+   "chunks_duration_s": [
+    2.64,
+    2.32,
+    1.1
+   ],
+   "chunk_arrival_gaps_ms": [
+    528.3,
+    332.2
+   ],
+   "audio_duration_sum_s": 6.06,
+   "audible_gaps_ms": [
+    45.2,
+    44.8
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Das klingt schön, aber ich bin jetzt im Wohnzimmer und mein nächstes ist Mittagessen."
+  },
+  {
+   "i": 26,
+   "lang": "de",
+   "prompt": "Erzähl mir etwas Aufmunterndes für den Abend.",
+   "ok": true,
+   "first_chunk_ms": 8673.5,
+   "turn_done_ms": 9552.5,
+   "first_audio_scheduled_ms": 8869.7,
+   "first_audible_ms": 8895.4,
+   "llm_network_est_ms": 6859.5,
+   "server_cpu_ms": 420.0,
+   "chunk_count": 3,
+   "start_count": 3,
+   "chunks_tts_ms": [
+    1814,
+    533,
+    297
+   ],
+   "chunks_duration_s": [
+    2.68,
+    2.06,
+    1.13
+   ],
+   "chunk_arrival_gaps_ms": [
+    560.1,
+    314.2
+   ],
+   "audio_duration_sum_s": 5.88,
+   "audible_gaps_ms": [
+    50.3
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich weiß nicht, was heute Abend kommt aber unser nächster Plan ist Mittagessen."
+  },
+  {
+   "i": 27,
+   "lang": "de",
+   "prompt": "Was würdest du heute Abend kochen, wenn du könntest? Beschreibe es in drei Sätzen.",
+   "ok": true,
+   "first_chunk_ms": 9254.7,
+   "turn_done_ms": 10118.3,
+   "first_audio_scheduled_ms": 9438.3,
+   "first_audible_ms": 9463.6,
+   "llm_network_est_ms": 7169.7,
+   "server_cpu_ms": 350.0,
+   "chunk_count": 3,
+   "start_count": 3,
+   "chunks_tts_ms": [
+    2085,
+    535,
+    293
+   ],
+   "chunks_duration_s": [
+    3.94,
+    2.48,
+    0.99
+   ],
+   "chunk_arrival_gaps_ms": [
+    561.3,
+    298.7
+   ],
+   "audio_duration_sum_s": 7.42,
+   "audible_gaps_ms": [
+    43.3,
+    47.8
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich koche heute Mittagessen. Ich erfinde nichts über mögliche Abendpläne oder Gerichte."
+  },
+  {
+   "i": 28,
+   "lang": "de",
+   "prompt": "Kannst du mir einen kurzen Tipp für einen entspannten Abend geben? Erkläre ihn in zwei Sätzen.",
+   "ok": true,
+   "first_chunk_ms": 3843.7,
+   "turn_done_ms": 6006.4,
+   "first_audio_scheduled_ms": 4040.4,
+   "first_audible_ms": 4055.8,
+   "llm_network_est_ms": 1946.7,
+   "server_cpu_ms": 470.0,
+   "chunk_count": 4,
+   "start_count": 4,
+   "chunks_tts_ms": [
+    1897,
+    1215,
+    554,
+    316
+   ],
+   "chunks_duration_s": [
+    2.57,
+    3.71,
+    2.75,
+    1.26
+   ],
+   "chunk_arrival_gaps_ms": [
+    1262.9,
+    565.7,
+    331.0
+   ],
+   "audio_duration_sum_s": 10.29,
+   "audible_gaps_ms": [
+    43.9
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 58,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": {
+    "target": "bathroom",
+    "ok": true,
+    "travel_s": 16.444131256133346
+   },
+   "living_mode": "manual",
+   "answer_preview": "Wir sind jetzt im Wohnzimmer und das Mittagessen steht noch an. Genieße den Moment, ohne über den Abend nachzudenken."
+  },
+  {
+   "i": 29,
+   "lang": "de",
+   "prompt": "Was macht dich glücklich?",
+   "ok": true,
+   "first_chunk_ms": 3105.1,
+   "turn_done_ms": 3708.6,
+   "first_audio_scheduled_ms": 3281.7,
+   "first_audible_ms": 3307.0,
+   "llm_network_est_ms": 2105.1,
+   "server_cpu_ms": 350.0,
+   "chunk_count": 2,
+   "start_count": 2,
+   "chunks_tts_ms": [
+    1000,
+    569
+   ],
+   "chunks_duration_s": [
+    2.63,
+    1.06
+   ],
+   "chunk_arrival_gaps_ms": [
+    583.2
+   ],
+   "audio_duration_sum_s": 3.69,
+   "audible_gaps_ms": [
+    40.9
+   ],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 60,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Ich freue mich auf das Mittagessen hier in der Küche."
+  },
+  {
+   "i": 30,
+   "lang": "de",
+   "prompt": "Danke, das war schön. Bis später!",
+   "ok": true,
+   "first_chunk_ms": 1584.8,
+   "turn_done_ms": 1591.4,
+   "first_audio_scheduled_ms": 1760.3,
+   "first_audible_ms": 1775.9,
+   "llm_network_est_ms": 1109.8,
+   "server_cpu_ms": 180.0,
+   "chunk_count": 1,
+   "start_count": 1,
+   "chunks_tts_ms": [
+    475
+   ],
+   "chunks_duration_s": [
+    0.99
+   ],
+   "chunk_arrival_gaps_ms": [],
+   "audio_duration_sum_s": 0.99,
+   "audible_gaps_ms": [],
+   "underruns": 0,
+   "rebuffers": 0,
+   "streaming": null,
+   "fps": 61,
+   "ws_close_count": 0,
+   "errors": [],
+   "travel": null,
+   "living_mode": "manual",
+   "answer_preview": "Bis später."
+  }
+ ],
+ "start_state": {
+  "clip": "relaxed",
+  "livingMode": "manual",
+  "room": "living",
+  "gpu_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+ },
+ "server_pid": 73085,
+ "barge_in": {
+  "ok": true,
+  "playing_at_interrupt": true,
+  "start_to_audible_ms": 18851.5,
+  "interrupt_to_sources_stopped_ms": 1.8,
+  "interrupt_to_ws_interrupted_ms": 4.9,
+  "interrupted_messages": 1,
+  "followup_ok": true,
+  "followup_first_chunk_ms": 18545.9,
+  "followup_underruns": 0,
+  "followup_rebuffers": 0,
+  "followup_errors": [],
+  "source_report": "docs/v80_bargein_test.json",
+  "note": "Der erste Barge-in-Block im 30er-Lauf nutzte force-click auf einen ausgeblendeten Button und löste den DOM-Handler nicht aus (Testinjektionsfehler, kein Produktfehler). Derselbe Ablauf wurde mit echtem DOM-Klick separat gemessen (test_bargein_v80.py)."
+ },
+ "summary": {
+  "rounds": 30,
+  "ok": 30,
+  "first_chunk_ms": {
+   "n": 30,
+   "median": 6498.5,
+   "p95": 13039.3,
+   "min": 1584.8,
+   "max": 13408.7,
+   "mean": 6657.83
+  },
+  "first_audible_ms": {
+   "n": 30,
+   "median": 6692.15,
+   "p95": 13254.3,
+   "min": 1775.9,
+   "max": 13599.5,
+   "mean": 6862.81
+  },
+  "llm_network_est_ms": {
+   "n": 30,
+   "median": 5070.5,
+   "p95": 11249.3,
+   "min": 196.9,
+   "max": 12624.7,
+   "mean": 5181.26
+  },
+  "server_cpu_ms": {
+   "n": 30,
+   "median": 350.0,
+   "p95": 450.0,
+   "min": 180.0,
+   "max": 470.0,
+   "mean": 339.0
+  },
+  "turn_done_ms": {
+   "n": 30,
+   "median": 6568.35,
+   "p95": 13060.3,
+   "min": 1591.4,
+   "max": 13428.8,
+   "mean": 7215.77
+  },
+  "chunk_tts_ms": {
+   "n": 56,
+   "median": 1063.5,
+   "p95": 1903,
+   "min": 293,
+   "max": 2085,
+   "mean": 1071.18
+  },
+  "chunk_count": {
+   "n": 30,
+   "median": 1.5,
+   "p95": 3,
+   "min": 1,
+   "max": 4,
+   "mean": 1.87
+  },
+  "chunks_with_audible_gap": 14,
+  "underruns_total": 0,
+  "rebuffers_total": 0,
+  "ws_close_total": 0,
+  "travels_during_speech": 7,
+  "errors_total": 0,
+  "barge_in_ok": true
+ },
+ "ok": true,
+ "barge_in_old_force_click_attempt": {
+  "ok": false,
+  "playing_at_interrupt": true,
+  "start_to_audible_ms": 1965.8,
+  "interrupt_to_sources_stopped_ms": null,
+  "interrupt_to_ws_interrupted_ms": null,
+  "interrupted_messages": 0,
+  "followup_ok": true,
+  "followup_first_chunk_ms": 18582.7,
+  "followup_underruns": 0,
+  "followup_rebuffers": 0,
+  "followup_errors": [],
+  "server_cpu_ms": 580.0
+ }
+}

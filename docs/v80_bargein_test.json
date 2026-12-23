@@ -1,0 +1,24 @@
+{
+ "version": "v80",
+ "timestamp": "2026-12-23 13:01:20",
+ "method": "Headless Edge/WebGL+WebAudio against isolated server; long answer starts playing, UI interrupt button clicked mid-audio, follow-up prompt sent.",
+ "limits": [
+  "Text-triggered; no microphone acoustic barge-in.",
+  "Headless Edge/Mac, no physical iPhone."
+ ],
+ "playing_at_interrupt": true,
+ "interrupt_clicked": true,
+ "start_to_audible_ms": 18851.5,
+ "interrupt_to_sources_stopped_ms": 1.8,
+ "interrupt_to_ws_interrupted_ms": 4.9,
+ "stop_calls": 1,
+ "interrupted_messages": 1,
+ "followup_ok": true,
+ "followup_first_chunk_ms": 18545.9,
+ "followup_chunks": 1,
+ "followup_underruns": 0,
+ "followup_rebuffers": 0,
+ "followup_errors": [],
+ "page_errors": [],
+ "ok": true
+}

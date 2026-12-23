@@ -386,7 +386,9 @@ class LivingSyncV67Tests(unittest.TestCase):
         self.assertGreaterEqual(len({a[2] for a in actions}), 1)
         self.assertTrue(pairs_started, "autonomous mode must actually start shared pairs")
         self.assertTrue(all(not ctrl.by_id(a[1]).get("private") for a in actions) if hasattr(ctrl, "by_id") else True)
-        self.assertLessEqual(max(a[5] for a in actions), 120.0)
+        # v80: coherent sessions last minutes (cook/computer/relax up to 60 min), not 120 s.
+        self.assertLessEqual(max(a[5] for a in actions), 3660.0)
+        self.assertGreaterEqual(max(a[5] for a in actions), 300.0)
         cfg = config.load_config(); cfg["living"]["mode"] = "manual"; cfg["living"]["companion"] = ""; config.save_config(cfg)
 
 
@@ -459,16 +461,16 @@ class UiV67ContractTests(unittest.TestCase):
 
     def test_versions_and_copy_sync(self):
         from app import config as cfg
-        self.assertEqual(cfg.WEB_BUILD, "mateo-v79")
+        self.assertEqual(cfg.WEB_BUILD, "mateo-v80")
         for a, b in (("web/app.js", "web/static/app.js"), ("web/index.html", "web/static/index.html"),
                      ("web/styles.css", "web/static/styles.css")):
             self.assertEqual((ROOT / a).read_text(encoding="utf-8"), (ROOT / b).read_text(encoding="utf-8"), a)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn('content="mateo-v79"', html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v79';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var VERSION = 'mateo-v79';", sw)
-        for token in ("/static/app.js?v=82", "/static/avatar3d.js?v=48", "/static/avatar3d_companion.js?v=19", "/static/styles.css?v=55"):
+        self.assertIn('content="mateo-v80"', html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v80';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
+        self.assertIn("var VERSION = 'mateo-v80';", sw)
+        for token in ("/static/app.js?v=83", "/static/avatar3d.js?v=49", "/static/avatar3d_companion.js?v=19", "/static/styles.css?v=55"):
             self.assertIn(token, html)
             self.assertIn(token, sw)
 

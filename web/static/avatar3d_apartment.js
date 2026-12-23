@@ -18,6 +18,21 @@
   var origBathSpot = A.prototype._bathCompanionSpot;
   var origFrame = A.prototype._frame;
   var origStepComp = A.prototype._stepCompanion;
+  var origFitCamera = A.prototype._fitCamera;
+  var origHomeCamera = A.prototype._homeCamera;
+
+  // Base grounding computes its studio camera every frame.  In apartment mode
+  // the apartment camera controller is the only writer; otherwise the studio
+  // camera flashing through before _aptApplyCamera caused visible jitter and
+  // timing-sensitive camera jumps.
+  A.prototype._fitCamera = function () {
+    if (this.apartmentMode) return;
+    return origFitCamera.apply(this, arguments);
+  };
+  A.prototype._homeCamera = function () {
+    if (this.apartmentMode) return;
+    return origHomeCamera.apply(this, arguments);
+  };
 
   function layout() { return root.__MATEO_APARTMENT_LAYOUT || null; }
   var SCENE_ROOM = { living: 'living', sofa: 'living', studio: 'living', bedroom: 'bedroom', kitchen: 'kitchen', study: 'study', sauna: 'sauna', fitness: 'fitness', bathroom: 'bathroom', apartment: 'living' };
@@ -156,9 +171,11 @@
     function astar(start, goal) {
       var sk = start[0] + ',' + start[1], gk = goal[0] + ',' + goal[1], ckey = sk + '>' + gk;
       if (nav.astarCache[ckey]) return nav.astarCache[ckey];
-      var open = [[0, start[0], start[1]]], gs = {}, came = {};
+      var open = [[0, start[0], start[1]]], gs = {}, came = {}, closed = {};
       gs[sk] = 0;
-      var dirs = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.4142],[1,-1,1.4142],[-1,1,1.4142],[-1,-1,1.4142]];
+      // Orthogonal neighbours only: every adjacent grid-centre segment stays
+      // inside the clearance grid; `simplify()` adds clear diagonal shortcuts.
+      var dirs = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1]];
       var found = false, guard = 0, goalKey = gk;
       function push(ix, iz, f) {
         var arr = open; arr.push([f, ix, iz]);
@@ -173,14 +190,21 @@
         }
         return top;
       }
-      while (open.length && guard++ < 120000) {
+      while (open.length && guard++ < 220000) {
         var cur = pop(), cx = cur[1], cz = cur[2], ck = cx + ',' + cz;
+        if (closed[ck]) continue;
+        closed[ck] = 1;
         if (ck === goalKey) { found = true; break; }
         var base = gs[ck];
-        for (var d = 0; d < 8; d++) {
+        for (var d = 0; d < dirs.length; d++) {
           var nx2 = cx + dirs[d][0], nz2 = cz + dirs[d][1];
           if (!isWalkCell(nx2, nz2)) continue;
-          if (dirs[d][0] && dirs[d][1] && (!isWalkCell(cx + dirs[d][0], cz) || !isWalkCell(cx, cz + dirs[d][1]))) continue;
+          var cp0 = center(cx, cz), cp1 = center(nx2, nz2);
+          // Reject a grid step whose connecting segment would clip clearance /
+          // furniture.  Without this check some valid cells produced a raw
+          // path whose simplified route failed the final safety check and made
+          // planRoute() return null for whole bedroom/corridor regions.
+          if (!lineClear(cp0[0], cp0[1], cp1[0], cp1[1])) continue;
           var nk = nx2 + ',' + nz2, ng = base + dirs[d][2];
           if (ng < (gs[nk] == null ? 1e18 : gs[nk])) {
             gs[nk] = ng; came[nk] = [cx, cz];
@@ -239,14 +263,53 @@
       if (walkable(sx, sz) && lineClear(sx, sz, pts[0][0], pts[0][1])) pts.unshift([sx, sz]);
       var endExact = walkable(routeTx, routeTz) && lineClear(pts[pts.length - 1][0], pts[pts.length - 1][1], routeTx, routeTz);
       if (endExact) pts.push([routeTx, routeTz]);
-      pts = simplify(pts);
-      var clean = [];
-      pts.forEach(function (p) {
-        var q = [Math.round(p[0] * 1000) / 1000, Math.round(p[1] * 1000) / 1000];
-        if (!clean.length || Math.hypot(q[0] - clean[clean.length - 1][0], q[1] - clean[clean.length - 1][1]) > 1e-4) clean.push(q);
-      });
-      // Final continuous check: never return a route that cuts through walls/furniture.
-      for (var i = 0; i < clean.length - 1; i++) if (!lineClear(clean[i][0], clean[i][1], clean[i + 1][0], clean[i + 1][1])) return null;
+      function packRoute(ptsIn) {
+        var sp = simplify(ptsIn), cl = [];
+        sp.forEach(function (p) {
+          // Keep full precision: rounding boundary-clear cell centres can push
+          // a tangent segment outside the clearance radius and falsely fail
+          // the final safety check.
+          var q = [p[0], p[1]];
+          if (!cl.length || Math.hypot(q[0] - cl[cl.length - 1][0], q[1] - cl[cl.length - 1][1]) > 1e-4) cl.push(q);
+        });
+        for (var ci = 0; ci < cl.length - 1; ci++) {
+          if (!lineClear(cl[ci][0], cl[ci][1], cl[ci + 1][0], cl[ci + 1][1])) return null;
+        }
+        return cl;
+      }
+      var clean = packRoute(pts);
+      if (!clean) {
+        // Safety fallback: breadth-first search over the clearance grid with
+        // explicit lineClear checks per edge.  Some tight room pockets can make
+        // the simplified A* candidate invalid; never drop the whole route.
+        var bq = [sc], bprev = {}, bseen = {}, bhead = 0, bfound = false;
+        bseen[sc[0] + ',' + sc[1]] = 1;
+        var bdirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        while (bhead < bq.length && !bfound) {
+          var bc = bq[bhead++], bcp = center(bc[0], bc[1]);
+          for (var bd = 0; bd < 4; bd++) {
+            var bnx = bc[0] + bdirs[bd][0], bnz = bc[1] + bdirs[bd][1], bnk = bnx + ',' + bnz;
+            if (bseen[bnk] || !isWalkCell(bnx, bnz)) continue;
+            var bnp = center(bnx, bnz);
+            if (!lineClear(bcp[0], bcp[1], bnp[0], bnp[1])) continue;
+            bseen[bnk] = 1; bprev[bnk] = bc; bq.push([bnx, bnz]);
+            if (bnx === tc[0] && bnz === tc[1]) { bfound = true; break; }
+          }
+        }
+        if (bfound) {
+          var bcells = [], bck = tc[0] + ',' + tc[1];
+          while (bck) { var bparts = bck.split(','); bcells.push([Number(bparts[0]), Number(bparts[1])]);
+            if (bck === sc[0] + ',' + sc[1]) break; var bp = bprev[bck]; if (!bp) break; bck = bp[0] + ',' + bp[1]; }
+          bcells.reverse();
+          var bpts = bcells.map(function (c) { return center(c[0], c[1]); });
+          if (walkable(sx, sz) && lineClear(sx, sz, bpts[0][0], bpts[0][1])) bpts.unshift([sx, sz]);
+          var bEX = walkable(routeTx, routeTz) && lineClear(bpts[bpts.length - 1][0], bpts[bpts.length - 1][1], routeTx, routeTz);
+          if (bEX) bpts.push([routeTx, routeTz]);
+          clean = packRoute(bpts);
+          if (!clean) return null;
+          exactTarget = !!bEX;
+        } else return null;
+      }
       var len = 0; for (var j = 1; j < clean.length; j++) len += Math.hypot(clean[j][0] - clean[j - 1][0], clean[j][1] - clean[j - 1][1]);
       var wcfg = walk, wn = wcfg.normal || {};
       var baseSpeed = Number(wcfg.speed || wn.speed || 1.357), rate = Number(wcfg.rate || wn.rate || 1);
@@ -356,6 +419,32 @@
     return origSetScene.apply(this, arguments);
   };
 
+  A.prototype._aptTuneMaterials = function () {
+    var T = root.THREE; if (!T) return 0;
+    var self = this, tuned = 0;
+    function visit(obj) {
+      if (!obj) return;
+      obj.traverse(function (o) {
+        if (!o.isMesh || o.isSkinnedMesh) return;
+        var mats = Array.isArray(o.material) ? o.material : [o.material];
+        mats.forEach(function (m) {
+          if (!m || !m.transparent) return;
+          if (m.depthWrite) { m.depthWrite = false; m.needsUpdate = true; tuned++; }
+          m.depthTest = true;
+          // Stable transparent ordering: opaque pass first, then regular glass/
+          // water sorted by depth; explicit effect layers keep their higher order.
+          if (!m.renderOrder) { m.renderOrder = 1; }
+        });
+      });
+    }
+    Object.keys(this.sceneGroups || {}).forEach(function (gid) {
+      if (gid !== 'studio') visit(self.sceneGroups[gid]);
+    });
+    if (this._apartmentShell && this._apartmentShell.group) visit(this._apartmentShell.group);
+    this._aptMaterialsTuned = tuned;
+    return tuned;
+  };
+
   A.prototype.setApartmentMode = function (on) {
     on = !!on;
     if (on === this.apartmentMode) return on;
@@ -372,7 +461,7 @@
       };
       this.apartmentCameraMode = this.apartmentCameraMode || 'auto';
       this.presentationMode = !!this.presentationMode;
-      this._aptCamPos = null; this._aptCamTarget = null;
+      this._aptCamPos = null; this._aptCamTarget = null; this._aptStableRoom = ''; this._aptCamPath = null; this._aptReady = false; this._aptStableSince = 0;
       Object.keys(this.sceneGroups || {}).forEach(function (gid) {
         var g = this.sceneGroups[gid]; if (!g) return;
         var room = groupRoom(gid);
@@ -385,12 +474,14 @@
       }, this);
       if (this._apartmentShell) this._apartmentShell.group.position.set(0, 0, 0);
       if (root.THREE) this.scene.background = new root.THREE.Color(0x0b1320);
+      this._aptTuneMaterials();
       this._aptVisibility();
       this._aptApplyCamera(true);
       this.camera.far = Math.max(160, Number((L.camera && L.camera.overview && L.camera.overview.far) || 160));
       this.camera.updateProjectionMatrix();
     } else {
       this.apartmentMode = false;
+      this._aptStableRoom = ''; this._aptCamPath = null; this._aptLastApplyWall = 0; this._aptReady = false; this._aptStableSince = 0;
       this.walkState = null; this.compWalkState = null;
       this._aptBlendPrimary = null; this._aptBlendCompanion = null;
       Object.keys(this.sceneGroups || {}).forEach(function (gid) {
@@ -501,6 +592,15 @@
       if (this.root.position.x < -5.0) add('kitchen');
       if (this.root.position.x > -5.5) add('living');
     }
+    // Additional residents stay loaded/visible in their actual room (simplified
+    // proxies on resource-constrained devices; state is kept in the world model).
+    try {
+      if (this.options && this.options.getResidentMarkers) {
+        var rms = this.options.getResidentMarkers() || [];
+        var rcap = this._propLow ? 1 : 3;
+        for (var rmi = 0; rmi < Math.min(rcap, rms.length); rmi++) if (rms[rmi] && rms[rmi].room) add(rms[rmi].room);
+      }
+    } catch (e0) {}
     // Camera room must always be visible, whichever room it currently occupies.
     var camR = (this._aptCamPos && this._aptRoomAtWorld) ? this._aptRoomAtWorld(this._aptCamPos.x, this._aptCamPos.z) : '';
     if (camR) add(camR);
@@ -2034,6 +2134,54 @@
     return { pos: prefCam, target: { x: fbC.x, y: fbC.y, z: fbC.z }, fov: view.fov || 44, far: 120, mode: mode, viewKey: view.viewKey };
   };
 
+  function aptDoorPointFor(self, room, zone) {
+    var L = layout(); if (!L) return null;
+    var door = null;
+    (L.doors || []).forEach(function (d) { if (d.room === room) door = d; });
+    if (!door || !door.opening) return null;
+    var cor = L.corridor || { z0: 4.4, z1: 6.2 };
+    var x = (Math.min(door.opening[0], door.opening[1]) + Math.max(door.opening[0], door.opening[1])) / 2;
+    var south = door.side === 'south';
+    var z;
+    if (zone === 'room') z = south ? (cor.z1 + 0.52) : (cor.z0 - 0.52);
+    else z = south ? (cor.z1 - 0.32) : (cor.z0 + 0.32);
+    // Keep x inside the actual door opening minus camera body margin.
+    var o0 = Math.min(door.opening[0], door.opening[1]) + 0.22, o1 = Math.max(door.opening[0], door.opening[1]) - 0.22;
+    if (o1 > o0) x = Math.max(o0, Math.min(o1, x));
+    return { x: x, y: 1.62, z: z };
+  }
+  A.prototype._aptStartCamPath = function (destRoom, wantPos, now) {
+    if (!this._aptCamPos || !wantPos || !destRoom || destRoom === 'overview' || destRoom === 'presentation') return null;
+    var curRoom = (this._aptRoomAtWorld && this._aptRoomAtWorld(this._aptCamPos.x, this._aptCamPos.z)) || '';
+    if (!curRoom || curRoom === destRoom) return null;
+    var pts = [];
+    if (curRoom !== 'hallway') {
+      var cr = aptDoorPointFor(this, curRoom, 'room');
+      var cc = aptDoorPointFor(this, curRoom, 'corridor');
+      if (cr) pts.push(cr);
+      if (cc) pts.push(cc);
+    }
+    if (destRoom !== 'hallway') {
+      var dc = aptDoorPointFor(this, destRoom, 'corridor');
+      var dr = aptDoorPointFor(this, destRoom, 'room');
+      if (dc) pts.push(dc);
+      if (dr) pts.push(dr);
+    }
+    if (!pts.length) return null;
+    // Drop waypoints that are already behind/same as the current position, add final goal.
+    var from = { x: this._aptCamPos.x, y: this._aptCamPos.y, z: this._aptCamPos.z };
+    var filtered = [];
+    var prev = from;
+    pts.forEach(function (p) {
+      if (Math.hypot(p.x - prev.x, p.z - prev.z) > 0.22) { filtered.push(p); prev = p; }
+    });
+    filtered.push({ x: wantPos.x, y: wantPos.y, z: wantPos.z });
+    if (filtered.length < 2) return null;
+    var len = 0; var last = from;
+    filtered.forEach(function (p) { len += Math.hypot(p.x - last.x, p.y - last.y, p.z - last.z); last = p; });
+    return { pts: filtered, origin: { x: from.x, y: from.y, z: from.z }, goal: { x: wantPos.x, y: wantPos.y, z: wantPos.z }, idx: 0, start: now,
+      duration: Math.max(0.8, Math.min(5.5, len / 1.02)), len: len };
+  };
   function roomForCheckFor(self, targetW) {
     if (!self || !self._aptRoomAtWorld || !targetW) return '';
     return self._aptRoomAtWorld(targetW.x, targetW.z) || '';
@@ -2042,10 +2190,15 @@
     if (!this.apartmentMode || !this.camera) return;
     if (this._syncCanvasSize && this._syncCanvasSize(false)) force = true;
     if (this._aptWalkCutaway) { this._aptRestoreConcealed(); this._aptWalkCutaway = false; }
-    var displayed = this._aptCamPos && Object.assign({}, this._aptCamPos);
-    var rawWant = this._aptDesiredCamera();
     var now = nowS();
-    var dt = this._aptCamLastT ? clamp(now - this._aptCamLastT, 0.001, 0.25) : 0.016;
+    // Coalesce duplicate camera calls inside the same render frame (event /
+    // scene callbacks plus the regular ground update).  One camera step per
+    // animation frame keeps speed/rotation budgets deterministic.
+    if (this._aptCamPos && this._aptLastApplyWall && (now - this._aptLastApplyWall) < 0.008) return;
+    var displayed = this._aptCamPos && Object.assign({}, this._aptCamPos);
+    var displayedTgt = this._aptCamTarget && Object.assign({}, this._aptCamTarget);
+    var rawWant = this._aptDesiredCamera();
+    var dt = this._aptCamLastT ? clamp(now - this._aptCamLastT, 0.001, 0.035) : 0.016;
     this._aptCamLastT = now;
     // Skeleton breathing/micro-motion must not recompute or nudge the camera.
     // Stationary wants are quantised behind a deadband; real movement, room or
@@ -2073,28 +2226,30 @@
     var want = rawWant;
     var smooth = Number((layout().camera || {}).smoothing || 3.6);
     var targetJump = this._aptCamTarget ? Math.hypot(want.target.x - this._aptCamTarget.x, want.target.y - this._aptCamTarget.y, want.target.z - this._aptCamTarget.z) : 99;
-    var snap = !this._aptCamPos || this._aptCamPos.x == null || !this._aptCamTarget || targetJump > (want.walking ? 2.8 : 2.2);
     var destRoomNow = (this._aptRoomAtWorld && this._aptRoomAtWorld(want.target.x, want.target.z)) || '';
-    // A large same-room view change with an unobstructed straight glide is
-    // eased instead of hard-cut. Wall/door crossings still snap to a verified
-    // camera so no collision or wall clipping is introduced.
-    if (snap && !want.walking && this._aptCamPos && this._aptCamTarget && want.pos && destRoomNow
-        && typeof aptCameraAllowed === 'function') {
-      var safeGlide = true;
-      for (var sg = 1; sg <= 4; sg++) {
-        var st = sg / 5;
-        var gp = { x: this._aptCamPos.x + (want.pos.x - this._aptCamPos.x) * st,
-          y: this._aptCamPos.y + (want.pos.y - this._aptCamPos.y) * st,
-          z: this._aptCamPos.z + (want.pos.z - this._aptCamPos.z) * st };
-        if (!aptCameraAllowed(this, destRoomNow, gp, want.target)) { safeGlide = false; break; }
-      }
-      if (safeGlide) { snap = false; this._aptSmoothGlide = now; }
+    // Only the very first frame snaps.  Everywhere else the camera glides (or
+    // follows a verified doorway path between rooms) with bounded acceleration.
+    var snap = !this._aptCamPos || this._aptCamPos.x == null || !this._aptCamTarget;
+    if (!this._aptReady && !want.walking && destRoomNow && this._aptStableRoom && this._aptStableRoom !== destRoomNow) snap = true;
+    if (snap) { this._aptStableRoom = destRoomNow || ''; this._aptStableSince = 0; }
+    if (want.walking || want.mode === 'overview' || want.mode === 'presentation') this._aptCamPath = null;
+    if (!snap && this._aptReady && !want.walking && !this._aptCamPath && this._aptStableRoom && destRoomNow && this._aptStableRoom !== destRoomNow
+        && want.pos && want.mode !== 'overview' && want.mode !== 'presentation') {
+      this._aptCamPath = this._aptStartCamPath(destRoomNow, want.pos, now);
+    }
+    if (snap && this._aptCamPos && this._aptSnapLog) {
+      this._aptSnapLog.push({ at: now, targetJump: Math.round(targetJump * 1000) / 1000, walking: !!want.walking,
+        viewKey: want.viewKey || '', room: destRoomNow });
+      if (this._aptSnapLog.length > 24) this._aptSnapLog.shift();
     }
     // Follow the subject around the shortest arc. Recompute from the last
     // displayed position because grounding may change the destination mid-blend.
-    if (want.walking || snap || !want.fitActors) this._arrivalOrbit = null;
-    else if (this._aptWalkCutawayPending) this._arrivalOrbit = { start: now };
+    // Arrival orbit is intentionally disabled: the doorway path + smoothing
+    // settle the camera naturally without a fast radial swing around the actor.
+    this._arrivalOrbit = null;
     var orbit = this._arrivalOrbit;
+    var _camBranch = snap ? 'snap' : (orbit ? 'orbit' : (this._aptCamPath ? 'path' : 'smooth'));
+    this._aptLastCamBranch = _camBranch;
     if (orbit) {
       var endX = want.pos.x - want.target.x, endZ = want.pos.z - want.target.z;
       var startX = this._aptCamPos.x - this._aptCamTarget.x;
@@ -2121,49 +2276,120 @@
       this._aptCamPos = { x: want.pos.x, y: want.pos.y, z: want.pos.z };
       this._aptCamTarget = { x: want.target.x, y: want.target.y, z: want.target.z };
       this._aptFov = want.fov;
+    } else if (this._aptCamPath && !want.walking) {
+      // Room transition: glide through the real doorway/corridor along the
+      // planned path while look-at target stays smoothly damped.
+      var cp = this._aptCamPath;
+      var uPath = clamp((now - cp.start) / Math.max(0.2, cp.duration), 0, 1);
+      var eased = uPath * uPath * (3 - 2 * uPath);
+      if (!cp._lens) {
+        var oq = cp.origin; var lens2 = [], tot2 = 0;
+        cp.pts.forEach(function (q) { var l = Math.hypot(q.x - oq.x, q.y - oq.y, q.z - oq.z); lens2.push(l); tot2 += l; oq = q; });
+        cp._lens = lens2; cp._total = tot2;
+      }
+      var lensP = cp._lens, totP = cp._total || 1;
+      var wantDist = totP * eased;
+      var aD = 0, q0 = cp.origin;
+      var px = q0.x, py = q0.y, pz = q0.z;
+      for (var pi2 = 0; pi2 < cp.pts.length; pi2++) {
+        var ln = lensP[pi2] || 0;
+        if (wantDist <= aD + ln || pi2 === cp.pts.length - 1) {
+          var ff = ln > 1e-5 ? Math.max(0, Math.min(1, (wantDist - aD) / ln)) : 1;
+          px = q0.x + (cp.pts[pi2].x - q0.x) * ff; py = q0.y + (cp.pts[pi2].y - q0.y) * ff; pz = q0.z + (cp.pts[pi2].z - q0.z) * ff;
+          break;
+        }
+        aD += ln; q0 = cp.pts[pi2];
+      }
+      // Bound per-frame path speed as a second guard against frame-time spikes.
+      var pdx = px - this._aptCamPos.x, pdy = py - this._aptCamPos.y, pdz = pz - this._aptCamPos.z;
+      var pdl = Math.hypot(pdx, pdy, pdz), pMax = 1.28 * Math.min(Math.max(dt, 0.001), 0.035);
+      if (pdl > pMax && pdl > 1e-5) { var pr = pMax / pdl; pdx *= pr; pdy *= pr; pdz *= pr; }
+      this._aptCamPos.x += pdx; this._aptCamPos.y += pdy; this._aptCamPos.z += pdz;
+      var t2x = want.target.x - this._aptCamTarget.x, t2y = want.target.y - this._aptCamTarget.y, t2z = want.target.z - this._aptCamTarget.z;
+      var t2len = Math.hypot(t2x, t2y, t2z), t2max = 3.6 * dt, kt2 = 1 - Math.exp(-dt * 6.0);
+      if (t2len * kt2 > t2max && t2len > 1e-4) kt2 = t2max / t2len;
+      if (t2len > 0.0025) { this._aptCamTarget.x += t2x * kt2; this._aptCamTarget.y += t2y * kt2; this._aptCamTarget.z += t2z * kt2; }
+      var fk2 = 1 - Math.exp(-dt * 5.0);
+      if (Math.abs(want.fov - this._aptFov) > 0.03) this._aptFov += (want.fov - this._aptFov) * fk2;
+      if (Math.hypot(cp.goal.x - this._aptCamPos.x, cp.goal.y - this._aptCamPos.y, cp.goal.z - this._aptCamPos.z) < 0.06) {
+        this._aptCamPos.x = cp.goal.x; this._aptCamPos.y = cp.goal.y; this._aptCamPos.z = cp.goal.z;
+        this._aptCamPath = null;
+        // Mark the logical view room as reached even if the desired stance
+        // shifted slightly during the transition; otherwise the next frame
+        // would mistake the still-old stable room for a new room change.
+        if (destRoomNow) { this._aptStableRoom = destRoomNow; this._aptStableSince = now; }
+      }
     } else {
-      // Separate time-based smoothing for position and rotation target. Stationary
-      // cameras use a calm rate; true walking keeps a responsive trailing follow.
-      var posRate = want.walking ? 10.0 : Math.max(2.6, smooth * 0.78);
-      var tgtRate = want.walking ? 13.0 : Math.max(3.4, smooth * 1.05);
+      // Separate time-based smoothing for position and look-at target.  Both
+      // axes ease with speed limits; stationary views stay calm, true walking
+      // follows responsively but never snaps.
+      var posRate = want.walking ? 6.4 : Math.max(2.6, smooth * 0.78);
+      var tgtRate = want.walking ? 9.0 : Math.max(3.4, smooth * 1.05);
       var k = 1 - Math.exp(-dt * posRate);
       var dx = want.pos.x - this._aptCamPos.x, dy = want.pos.y - this._aptCamPos.y, dz = want.pos.z - this._aptCamPos.z;
-      var maxMove = (want.walking ? 3.0 : 1.4) * dt, dlen = Math.hypot(dx, dy, dz), kp = k;
+      var maxMove = (want.walking ? 1.35 : 0.95) * dt, dlen = Math.hypot(dx, dy, dz), kp = k;
       if (dlen * k > maxMove && dlen > 1e-4) kp = maxMove / dlen;
-      if (dlen > 0.004) {
+      if (dlen > 0.003) {
         this._aptCamPos.x += dx * kp; this._aptCamPos.y += dy * kp; this._aptCamPos.z += dz * kp;
       }
-      if (want.walking) {
-        this._aptCamTarget.x = want.target.x; this._aptCamTarget.y = want.target.y; this._aptCamTarget.z = want.target.z;
-      } else {
-        var tx = want.target.x - this._aptCamTarget.x, ty = want.target.y - this._aptCamTarget.y, tz = want.target.z - this._aptCamTarget.z;
-        var tmax = 4.2 * dt, tlen = Math.hypot(tx, ty, tz), kt = 1 - Math.exp(-dt * tgtRate);
-        if (tlen * kt > tmax && tlen > 1e-4) kt = tmax / tlen;
-        if (tlen > 0.003) {
-          this._aptCamTarget.x += tx * kt; this._aptCamTarget.y += ty * kt; this._aptCamTarget.z += tz * kt;
-        }
+      var tx = want.target.x - this._aptCamTarget.x, ty = want.target.y - this._aptCamTarget.y, tz = want.target.z - this._aptCamTarget.z;
+      var tmax = (want.walking ? 1.8 : 2.8) * dt, tlen = Math.hypot(tx, ty, tz), kt = 1 - Math.exp(-dt * tgtRate);
+      if (tlen * kt > tmax && tlen > 1e-4) kt = tmax / tlen;
+      if (tlen > 0.0025) {
+        this._aptCamTarget.x += tx * kt; this._aptCamTarget.y += ty * kt; this._aptCamTarget.z += tz * kt;
       }
-      var fk = 1 - Math.exp(-dt * (want.walking ? 11.0 : 5.0));
+      var fk = 1 - Math.exp(-dt * (want.walking ? 7.5 : 5.0));
       if (Math.abs(want.fov - this._aptFov) > 0.03) this._aptFov += (want.fov - this._aptFov) * fk;
     }
     // Never let smoothing/route changes pull the camera into the avatar:
     // enforce a world-space horizontal minimum distance from the live target.
-    var minD = want.walking ? 1.75 : 0.85;
+    var walkingNow = !!(want.walking || (this.walkState && this.walkState.active) || (this.compWalkState && this.compWalkState.active));
+    // Final per-frame guard against timing spikes inside a busy render frame:
+    // even if path/smoothing accumulated before this point, never advance the
+    // camera or look target faster than the calm cinematic budget.
+    var stepDt = Math.min(dt, 0.022);
+    if (displayed) {
+      var gdx0 = this._aptCamPos.x - displayed.x, gdy0 = this._aptCamPos.y - displayed.y, gdz0 = this._aptCamPos.z - displayed.z;
+      var gl0 = Math.hypot(gdx0, gdy0, gdz0), gmax = (walkingNow ? 1.25 : 1.05) * stepDt;
+      if (gl0 > gmax && gl0 > 1e-5) { var gr0 = gmax / gl0; this._aptCamPos.x = displayed.x + gdx0 * gr0; this._aptCamPos.y = displayed.y + gdy0 * gr0; this._aptCamPos.z = displayed.z + gdz0 * gr0; }
+    }
+    if (displayedTgt) {
+      var tdx0 = this._aptCamTarget.x - displayedTgt.x, tdy0 = this._aptCamTarget.y - displayedTgt.y, tdz0 = this._aptCamTarget.z - displayedTgt.z;
+      var tl0 = Math.hypot(tdx0, tdy0, tdz0), tmax0 = (walkingNow ? 1.25 : 1.35) * stepDt;
+      if (tl0 > tmax0 && tl0 > 1e-5) { var tr0 = tmax0 / tl0; this._aptCamTarget.x = displayedTgt.x + tdx0 * tr0; this._aptCamTarget.y = displayedTgt.y + tdy0 * tr0; this._aptCamTarget.z = displayedTgt.z + tdz0 * tr0; }
+    }
+    var minD = walkingNow ? 1.75 : 0.85;
     var gdx = this._aptCamPos.x - this._aptCamTarget.x, gdz = this._aptCamPos.z - this._aptCamTarget.z;
     var gd = Math.hypot(gdx, gdz);
     if (gd < minD) {
+      // Radial minimum-distance guard: nudge smoothly instead of teleporting
+      // the camera when a turning walker temporarily moves toward the lens.
+      this._aptLastCamBranch += '+push';
       if (gd < 0.05) {
         var gy = (this.walkState && this.walkState.yaw) || (this.compWalkState && this.compWalkState.yaw) || 0;
         gdx = -Math.sin(gy); gdz = -Math.cos(gy); gd = 1;
         if (this._aptCamPos.z > -0.5 && this._aptCamPos.z < 4.3) { gdx = 0; gdz = 1; gd = 1; }
       }
-      var gpush = (minD - gd) / gd;
-      this._aptCamPos.x += gdx * gpush; this._aptCamPos.z += gdz * gpush;
+      var gpush = Math.min(Math.max(0, minD - gd), (walkingNow ? 0.7 : 0.6) * dt);
+      this._aptCamPos.x += (gdx / Math.max(1e-4, gd)) * gpush;
+      this._aptCamPos.z += (gdz / Math.max(1e-4, gd)) * gpush;
+    }
+    // Final post-push speed guard: the radial push above must not exceed the
+    // same per-frame camera/target budget as smoothing/path movement.
+    if (displayed) {
+      var pgx = this._aptCamPos.x - displayed.x, pgy = this._aptCamPos.y - displayed.y, pgz = this._aptCamPos.z - displayed.z;
+      var pgl = Math.hypot(pgx, pgy, pgz), pgmax = (walkingNow ? 1.35 : 1.05) * stepDt;
+      if (pgl > pgmax && pgl > 1e-5) { var pgr = pgmax / pgl; this._aptCamPos.x = displayed.x + pgx * pgr; this._aptCamPos.y = displayed.y + pgy * pgr; this._aptCamPos.z = displayed.z + pgz * pgr; }
+    }
+    if (displayedTgt) {
+      var ptgx = this._aptCamTarget.x - displayedTgt.x, ptgy = this._aptCamTarget.y - displayedTgt.y, ptgz = this._aptCamTarget.z - displayedTgt.z;
+      var ptgl = Math.hypot(ptgx, ptgy, ptgz), ptgmax = 1.35 * stepDt;
+      if (ptgl > ptgmax && ptgl > 1e-5) { var ptgr = ptgmax / ptgl; this._aptCamTarget.x = displayedTgt.x + ptgx * ptgr; this._aptCamTarget.y = displayedTgt.y + ptgy * ptgr; this._aptCamTarget.z = displayedTgt.z + ptgz * ptgr; }
     }
     if (this._aptCamPos.y < 0.58) this._aptCamPos.y = 0.58;
     // Immediate self-healing: never keep the actual rendered camera outside the
     // allowed room/door corridor or behind a wall/foreground occluder.
-    if (!orbit && !want.walking && want.mode !== 'overview' && want.mode !== 'presentation') {
+    if (!orbit && !want.walking && !this._aptCamPath && want.mode !== 'overview' && want.mode !== 'presentation') {
       var checkRoom = destRoomNow || ((this._aptRoomAtWorld && this._aptRoomAtWorld(want.target.x, want.target.z)) || '');
       var camOk = !checkRoom || aptCameraAllowed(this, checkRoom, this._aptCamPos, want.target);
       var blockedActual = false;
@@ -2176,10 +2402,27 @@
         } catch (e) {}
       }
       if (!camOk || blockedActual) {
-        this._aptCamPos = { x: want.pos.x, y: want.pos.y, z: want.pos.z };
-        this._aptCamTarget = { x: want.target.x, y: want.target.y, z: want.target.z };
-        this._aptFov = want.fov;
-        this._aptCamCheckAt = now;
+        if (!this._aptReady) {
+          // Initial page/model setup: place the camera directly into the first
+          // settled apartment view instead of animating across the whole flat.
+          this._aptCamPos = { x: want.pos.x, y: want.pos.y, z: want.pos.z };
+          this._aptCamTarget = { x: want.target.x, y: want.target.y, z: want.target.z };
+          this._aptFov = want.fov;
+          this._aptCamPath = null;
+          this._aptCamCheckAt = now;
+        } else {
+          // Re-route via the real doorway or a calm direct glide instead of teleporting.
+          var retryPath = checkRoom ? this._aptStartCamPath(checkRoom, want.pos, now) : null;
+          if (!retryPath) {
+            var fromP = { x: this._aptCamPos.x, y: this._aptCamPos.y, z: this._aptCamPos.z };
+            var lenD = Math.hypot(want.pos.x - fromP.x, want.pos.y - fromP.y, want.pos.z - fromP.z);
+            retryPath = { pts: [{ x: want.pos.x, y: want.pos.y, z: want.pos.z }], origin: fromP,
+              goal: { x: want.pos.x, y: want.pos.y, z: want.pos.z }, idx: 0, start: now,
+              duration: Math.max(0.8, Math.min(4.5, lenD / 1.02)), len: lenD };
+          }
+          this._aptCamPath = retryPath;
+          this._aptCamCheckAt = now;
+        }
       }
     }
     // A changed occlusion result must not snap back to the preset in one frame.
@@ -2195,7 +2438,7 @@
       }
     }
     // Check the interpolated viewpoint, including frames crossing a doorway.
-    if (want.fitActors && (limited || orbit || want.walking || this._aptCameraViewKey !== want.viewKey || snap || this._aptWalkCutawayPending)) {
+    if (want.fitActors && (limited || orbit || want.walking || this._aptCamPath || this._aptCameraViewKey !== want.viewKey || snap || this._aptWalkCutawayPending)) {
       this._aptWalkCutawayPending = !!want.walking;
       this._aptWalkCutaway = !!want.walking;
       var cameraBounds = want.fitActors.map(function (actor) { return boundsForActor(this, actor); }, this);
@@ -2210,11 +2453,36 @@
     }
     this._aptCameraModeEffective = want.mode;
     this._aptCameraViewKey = want.viewKey || '';
-    this._aptCameraFar = want.far;
-    if (this.camera.far !== Math.max(30, want.far)) { this.camera.far = Math.max(30, want.far); }
+    var farTarget = want.mode === 'overview' ? Math.max(120, Number(want.far) || 120) : 58;
+    this._aptCameraFar = farTarget;
+    if (Math.abs(this.camera.far - farTarget) > 0.01) { this.camera.far = farTarget; }
     if (Math.abs(this.camera.fov - this._aptFov) > 0.02) this.camera.fov = this._aptFov;
     this.camera.position.set(this._aptCamPos.x, this._aptCamPos.y, this._aptCamPos.z);
+    this.camera.up.set(0, 1, 0);
     this.camera.lookAt(this._aptCamTarget.x, this._aptCamTarget.y, this._aptCamTarget.z);
+    // Angular-speed guard: a moving target or doorway waypoint may never whip
+    // the view faster than a calm human operator (65°/s walking, 42°/s settled).
+    var TQ = root.THREE;
+    if (TQ) {
+      // A camera that did not move this frame must not keep slerping an old
+      // roll offset: snap the stored orientation to the exact look-at result.
+      var staticCam = !!(displayed && displayedTgt
+        && Math.hypot(this._aptCamPos.x - displayed.x, this._aptCamPos.y - displayed.y, this._aptCamPos.z - displayed.z) < 0.0004
+        && Math.hypot(this._aptCamTarget.x - displayedTgt.x, this._aptCamTarget.y - displayedTgt.y, this._aptCamTarget.z - displayedTgt.z) < 0.0004);
+      if (!this._aptQuat || snap || staticCam) {
+        this._aptQuat = this.camera.quaternion.clone();
+      } else {
+        var qWanted = this.camera.quaternion.clone();
+        var maxRad = (walkingNow ? 38 : 27) * Math.PI / 180 * Math.max(0.001, dt);
+        var qAng = this._aptQuat.angleTo(qWanted);
+        if (isFinite(qAng) && qAng > maxRad) {
+          this._aptQuat.slerp(qWanted, maxRad / qAng);
+        } else if (isFinite(qAng) && qAng > 0.0022) {
+          this._aptQuat.copy(qWanted);
+        }
+        this.camera.quaternion.copy(this._aptQuat);
+      }
+    }
     if (want.fitActors && want.fitTarget) {
       try {
         var reqLive = measureActorsFov(this.camera.position, want.fitTarget, want.fitActors, 0.90, 0.86, this.camera.aspect || 1);
@@ -2230,11 +2498,181 @@
     }
     if (this._camMinDist != null) { this._camDist = Math.hypot(this._aptCamPos.x - this._aptCamTarget.x, this._aptCamPos.z - this._aptCamTarget.z); }
     this.camera.updateProjectionMatrix();
+    if (!snap && !want.walking && !this._aptCamPath && want.pos && want.pos.x != null) {
+      var nearGoal = Math.hypot(this._aptCamPos.x - want.pos.x, this._aptCamPos.z - want.pos.z) < 0.35;
+      if (nearGoal) {
+        // Logical view room is the actor's room; a verified door-aligned camera
+        // spot in the hallway still belongs to that view and must not trigger
+        // another corridor path on the next frame.
+        var nearRoom = destRoomNow || (this._aptRoomAtWorld && this._aptRoomAtWorld(want.pos.x, want.pos.z)) || this._aptStableRoom;
+        if (this._aptStableRoom !== nearRoom) { this._aptStableRoom = nearRoom; this._aptStableSince = now; }
+        if (!this._aptReady) {
+          if (!this._aptStableSince) this._aptStableSince = now;
+          if (now - this._aptStableSince >= 0.9) this._aptReady = true;
+        }
+      }
+    }
+    this._aptLastApplyWall = nowS();
   };
 
+  // -----------------------------------------------------------------------
+  // v80 additional residents: persistent logical actors with lightweight
+  // device-adaptive scene proxies (primary + companion stay fully rigged).
+  // -----------------------------------------------------------------------
+  A.prototype._aptProxyColor = function (avatar) {
+    var palette = [0x3f7f6f, 0x8a5a44, 0x4e6a9c, 0x8c6b3f, 0x69528f, 0x9a4f5f, 0x3f7f8f, 0x7a7444];
+    var h = 0; var s = String(avatar || '');
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) & 0x7fffffff;
+    return palette[h % palette.length];
+  };
+  A.prototype._aptProxyLabel = function (text) {
+    var T = root.THREE;
+    if (typeof document === 'undefined') return null;
+    var cv = document.createElement('canvas'); cv.width = 256; cv.height = 64;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = 'rgba(15,20,25,.72)'; ctx.fillRect(0, 0, 256, 64);
+    ctx.fillStyle = '#f4f1ea'; ctx.font = '600 28px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(text || '').slice(0, 20), 128, 34);
+    var tex = new T.CanvasTexture(cv); tex.needsUpdate = true;
+    var mat = new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false });
+    var sp = new T.Sprite(mat); sp.scale.set(0.82, 0.205, 1); sp.renderOrder = 30;
+    sp.userData = { text: String(text || '') };
+    return sp;
+  };
+  A.prototype._aptCreateProxy = function (key, marker) {
+    var T = root.THREE;
+    var g = new T.Group();
+    g.name = 'resident_proxy_' + key;
+    var col = this._aptProxyColor(marker.avatar);
+    var matBody = new T.MeshStandardMaterial({ color: col, roughness: 0.86, metalness: 0 });
+    var matHead = new T.MeshStandardMaterial({ color: 0xc89f83, roughness: 0.8, metalness: 0 });
+    var matLeg = new T.MeshStandardMaterial({ color: 0x303c4a, roughness: 0.9, metalness: 0 });
+    // three.js r128 has no CapsuleGeometry: build the lightweight proxy from
+    // cylinders + a sphere (body tint tracked via userData.proxyTint).
+    var body = new T.Mesh(new T.CylinderGeometry(0.19, 0.24, 0.86, 10), matBody);
+    body.position.y = 1.04;
+    body.userData.proxyTint = true;
+    var shoulders = new T.Mesh(new T.SphereGeometry(0.225, 10, 8), matBody);
+    shoulders.position.y = 1.43; shoulders.scale.set(1.0, 0.55, 0.85);
+    shoulders.userData.proxyTint = true;
+    var head = new T.Mesh(new T.SphereGeometry(0.16, 12, 10), matHead);
+    head.position.y = 1.70;
+    var legL = new T.Mesh(new T.CylinderGeometry(0.09, 0.105, 0.62, 8), matLeg);
+    legL.position.set(-0.12, 0.40, 0);
+    var legR = new T.Mesh(new T.CylinderGeometry(0.09, 0.105, 0.62, 8), matLeg);
+    legR.position.set(0.12, 0.40, 0);
+    var label = this._aptProxyLabel(marker.name || marker.avatar);
+    if (label) label.position.y = 2.02;
+    g.add(body); g.add(shoulders); g.add(head); g.add(legL); g.add(legR);
+    if (label) g.add(label);
+    g.userData = { key: key, label: label, avatar: marker.avatar, marker: marker,
+      path: [], seg: 0, startedAt: 0, duration: 1, moving: false, sig: '' };
+    return g;
+  };
+  A.prototype._aptSyncResidentProxies = function () {
+    if (!this.scene || !root.THREE) return;
+    if (!this._aptResidentRoot) {
+      this._aptResidentRoot = new root.THREE.Group();
+      this._aptResidentRoot.name = 'resident_proxies';
+      this.scene.add(this._aptResidentRoot);
+    }
+    var rootG = this._aptResidentRoot;
+    if (!this.apartmentMode || this.presentationMode) {
+      rootG.visible = false;
+      return;
+    }
+    rootG.visible = true;
+    var markers = (this.options && this.options.getResidentMarkers) ? (this.options.getResidentMarkers() || []) : [];
+    var cap = this._propLow ? 1 : 3;
+    markers = markers.slice(0, cap);
+    var active = {};
+    var T = root.THREE, self = this;
+    var now = nowS();
+    var visRooms = this._aptVisibleRooms() || [];
+    markers.forEach(function (m, idx) {
+      if (!m || !m.key) return;
+      active[m.key] = 1;
+      var g = rootG.getObjectByName('resident_proxy_' + m.key);
+      if (!g) { g = self._aptCreateProxy(m.key, m); rootG.add(g); }
+      var ud = g.userData;
+      if (ud.avatar !== m.avatar) {
+        ud.avatar = m.avatar;
+        var mc = self._aptProxyColor(m.avatar);
+        g.traverse(function (o) { if (o.isMesh && o.material && o.material.color && o.userData && o.userData.proxyTint) o.material.color.setHex(mc); });
+      }
+      var wantLabel = String(m.name || m.avatar || '');
+      if (ud.label && ud.label.userData && ud.label.userData.text !== wantLabel) {
+        if (ud.label.parent) g.remove(ud.label);
+        var nl = self._aptProxyLabel(wantLabel); if (nl) { nl.position.y = 2.02; g.add(nl); ud.label = nl; }
+      }
+      var sig = [m.room, m.activity_name || '', m.plan_seq || 0].join('|');
+      var route = Array.isArray(m.route) ? m.route : [];
+      var target = m.target || null;
+      if (ud.sig !== sig) {
+        var start = null;
+        if (m.from && isFinite(m.from.x) && isFinite(m.from.z)) start = { x: Number(m.from.x), z: Number(m.from.z) };
+        else if (ud.moving && ud.path && ud.path.length) start = ud.path[ud.path.length - 1];
+        else start = { x: g.position.x, z: g.position.z };
+        var rd = roomDef(m.room || 'living');
+        var dl = rd.default_target_local || { x: 0, z: 0 };
+        if (!isFinite(start.x) || (!start.x && !start.z)) {
+          var dp0 = transformPointByRoom(m.room || 'living', Number(dl.x) || 0, Number(dl.z) || 0);
+          start = { x: dp0.x + idx * 0.34, z: dp0.z };
+        }
+        var pathPts = [];
+        if (m.enter && route.length) pathPts = pathPts.concat(route.map(function (p) { return { x: Number(p.x), z: Number(p.z) }; }));
+        if (m.enter && target && isFinite(target.x) && isFinite(target.z)) pathPts.push({ x: target.x, z: target.z });
+        if (!pathPts.length) {
+          var dp = transformPointByRoom(m.room || 'living', Number(dl.x) || 0, Number(dl.z) || 0);
+          // Spread multiple residents slightly inside the same room.
+          var spread = ((ud.key.length + idx * 3) % 5 - 2) * 0.18;
+          pathPts.push({ x: dp.x + spread, z: dp.z + ((ud.key.length % 3) - 1) * 0.12 });
+        }
+        var pts = [start];
+        pathPts.forEach(function (p) { if (isFinite(p.x) && isFinite(p.z)) { var last = pts[pts.length - 1]; if (Math.hypot(p.x - last.x, p.z - last.z) > 0.02) pts.push(p); } });
+        ud.path = pts; ud.seg = 0; ud.startedAt = now;
+        var len = 0; for (var pi = 1; pi < pts.length; pi++) len += Math.hypot(pts[pi].x - pts[pi - 1].x, pts[pi].z - pts[pi - 1].z);
+        ud.duration = Math.max(0.55, Number(m.travel_s) || (len / 1.28) || 0.7);
+        ud.moving = len > 0.05;
+        ud.sig = sig;
+        if (ud.label) { var panel = ud.label; panel.visible = true; }
+        g.position.set(pts[0].x, 0, pts[0].z);
+      }
+      if (ud.moving && ud.path && ud.path.length > 1) {
+        var t = Math.min(1, (now - ud.startedAt) / Math.max(0.2, ud.duration));
+        var total = 0, lens = [];
+        for (var qi = 1; qi < ud.path.length; qi++) { var sl = Math.hypot(ud.path[qi].x - ud.path[qi - 1].x, ud.path[qi].z - ud.path[qi - 1].z); lens.push(sl); total += sl; }
+        var want = total * t, acc = 0, px = ud.path[0].x, pz = ud.path[0].z, yaw = g.rotation.y;
+        for (var qj = 0; qj < lens.length; qj++) {
+          if (want <= acc + lens[qj] || qj === lens.length - 1) {
+            var f = lens[qj] > 1e-5 ? Math.max(0, Math.min(1, (want - acc) / lens[qj])) : 1;
+            px = ud.path[qj].x + (ud.path[qj + 1].x - ud.path[qj].x) * f;
+            pz = ud.path[qj].z + (ud.path[qj + 1].z - ud.path[qj].z) * f;
+            yaw = Math.atan2(ud.path[qj + 1].x - ud.path[qj].x, ud.path[qj + 1].z - ud.path[qj].z);
+            break;
+          }
+          acc += lens[qj];
+        }
+        g.position.set(px, 0, pz);
+        g.rotation.y = yaw;
+        if (t >= 1) ud.moving = false;
+      }
+      // Gentle idle motion independent from full rigs; height follows room floor.
+      var floorY = Number((layout() || {}).floorY);
+      if (!isFinite(floorY)) floorY = 0;
+      g.position.y = floorY + Math.sin(now * 1.4 + idx * 1.7) * 0.006;
+      g.visible = !!(m.room && visRooms.indexOf(m.room) >= 0) &&
+        ((self._aptRoomAtWorld && self._aptRoomAtWorld(g.position.x, g.position.z)) === m.room || !self._aptRoomAtWorld);
+    });
+    rootG.children.slice().forEach(function (g) {
+      var ud = g.userData || {};
+      if (ud.key && !active[ud.key]) { rootG.remove(g); }
+    });
+  };
   // Keep _frame from overriding the apartment camera on resize/events.
   A.prototype._frame = function () {
-    if (this.apartmentMode) { this._aptApplyCamera(true); return; }
+    if (this.apartmentMode) { this._aptSyncResidentProxies(); this._aptApplyCamera(true); return; }
+    if (this._aptResidentRoot) this._aptResidentRoot.visible = false;
     return origFrame.apply(this, arguments);
   };
 
@@ -2347,6 +2785,11 @@
       presentationMode: !!this.presentationMode,
       calls: (this.renderer && this.renderer.info && this.renderer.info.render) ? this.renderer.info.render.calls : null,
       triangles: (this.renderer && this.renderer.info && this.renderer.info.render) ? this.renderer.info.render.triangles : null,
+      residentProxies: this._aptResidentRoot ? this._aptResidentRoot.children.map(function (g) {
+        var ud = g.userData || {};
+        return { key: ud.key || '', avatar: ud.avatar || '', visible: !!g.visible, moving: !!ud.moving,
+          pos: [Math.round(g.position.x * 1000) / 1000, Math.round(g.position.z * 1000) / 1000] };
+      }) : [],
     };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

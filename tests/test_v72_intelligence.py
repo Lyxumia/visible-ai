@@ -359,12 +359,12 @@ class PresentationAndVoiceContractsTests(unittest.TestCase):
         self.assertIn("setApartmentMode", app)
         self.assertIn("presentationMode: !!settings.presentationMode", app)
         # v72 build / cache tokens
-        self.assertIn('content="mateo-v79"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
+        self.assertIn('content="mateo-v80"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v79';", sw)
-        self.assertIn("/static/app.js?v=82", sw)
+        self.assertIn("var VERSION = 'mateo-v80';", sw)
+        self.assertIn("/static/app.js?v=83", sw)
         self.assertIn("/static/styles.css?v=55", sw)
-        self.assertIn("/static/avatar3d_apartment.js?v=10", sw)
+        self.assertIn("/static/avatar3d_apartment.js?v=11", sw)
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
 
 

@@ -48,8 +48,8 @@ KITCHEN_GEOMETRY = {
     "prep": {"x": -0.56, "z": -0.20, "topY": 0.995},
     "mixStation": {"x": 0.36, "z": -0.18, "topY": 0.995},
     "wipeStation": {"x": -1.05, "z": -0.20, "topY": 0.995},
-    "islandStool": {"x": 0.35, "z": 1.10, "seatY": 0.528},
-    "dining": {"x": 2.02, "z": 0.38, "w": 1.04, "d": 0.80, "topY": 0.775, "thick": 0.034},
+    "islandStool": {"x": 0.35, "z": 1.15, "seatY": 0.528},
+    "dining": {"x": 2.02, "z": 0.38, "w": 1.04, "d": 0.80, "topY": 0.757, "thick": 0.034},
     "chairs": [{"x": 1.72, "z": -0.24, "seatY": 0.48, "yaw": 0.0},
                {"x": 2.32, "z": -0.24, "seatY": 0.48, "yaw": 0.0}],
     "nook": {"x": 3.24, "z": -0.52, "cushionTop": 0.040},
@@ -58,10 +58,10 @@ KITCHEN_GEOMETRY = {
 STUDY_GEOMETRY = {
     "floorY": 0.0155,
     "room": {"x0": -2.35, "x1": 2.35, "z0": -1.78, "z1": 1.45},
-    "desk": {"x": 0.0, "z": -0.55, "w": 2.05, "d": 0.75, "topY": 0.76},
+    "desk": {"x": 0.0, "z": -0.55, "w": 2.05, "d": 0.75, "topY": 0.722, "thick": 0.020},
     "chair": {"x": 0.0, "z": 0.02, "seatY": 0.44},
-    "monitor": {"x": 0.08, "z": -0.56, "y": 0.76, "yaw": 0.10},
-    "laptop": {"x": 0.0, "z": -0.33, "y": 0.76},
+    "monitor": {"x": 0.08, "z": -0.56, "y": 0.722, "yaw": 0.10},
+    "laptop": {"x": 0.0, "z": -0.33, "y": 0.722},
     "bookshelf": {"x": 1.48, "z": -1.60, "w": 0.95, "h": 2.08},
 }
 SAUNA_GEOMETRY = {
@@ -844,8 +844,8 @@ def build() -> dict:
     # bath anchors: preserve v69 + new mapped bathtub cleaning clip
     bath_anchors = dict(prop_doc.get("bath_anchors") or {})
     bath_anchors["k70_clean_bathtub"] = {
-        "slot": "tub_clean", "x": 0.62, "z": 0.75, "yaw": _yaw_face(fy["k70_clean_bathtub"], 0.9),
-        "focusX": 0.50, "focusZ": 0.20, "floorY": 0.0155,
+        "slot": "tub_clean", "x": 0.75, "z": 0.42, "yaw": 0.40,
+        "focusX": 0.65, "focusZ": 0.30, "floorY": 0.0155,
     }
     if "w70_cool_down" not in bath_anchors and "bad_shower" in bath_anchors:
         bath_anchors["w70_cool_down"] = dict(bath_anchors["bad_shower"])
@@ -864,6 +864,10 @@ def build() -> dict:
     for aid in ("bad_bath", "bad_bathtub_relax", "bad_bathtub_phone"):
         if aid in bath_anchors:
             bath_anchors[aid]["approach"] = {"x": 0.43, "z": 0.78}
+    if "bad_bathtub_phone" in bath_anchors:
+        # 6 mm higher tub rest plane: forearm rests on the padded rim instead of
+        # clipping the inner shell edge below the rim contact band.
+        bath_anchors["bad_bathtub_phone"]["floorY"] = 0.116
     for aid in ("bad_shower", "w70_cool_down"):
         bath_anchors[aid] = {"slot": "shower", "x": -0.92, "z": 0.62, "yaw": math.pi + 0.08,
                              "focusX": -0.86, "focusZ": 0.36, "approach": {"x": -0.92, "z": 0.62}}

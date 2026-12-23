@@ -822,8 +822,8 @@
         }
         var bn = (bones[bj] && bones[bj].name) || '';
         var crotch = sx < 0.085 && sz > 0.055 && sy < 0.86;
-        if (/Pelvis/.test(bn) && sy >= 0.76 && sy <= 1.08 && !crotch && (k % 2 === 0 || sy < 0.86)) butt.push(k);
-        if (/Thigh/.test(bn) && sy >= 0.50 && sy <= 0.80 && !crotch && k % 2 === 0) thigh.push(k);
+        if (/Pelvis/.test(bn) && sy >= 0.76 && sy <= 1.08 && !crotch) butt.push(k);
+        if (/Thigh/.test(bn) && sy >= 0.50 && sy <= 0.80 && !crotch) thigh.push(k);
         if (/(Spine|Chest|Neck|Pelvis)/.test(bn) && sy >= 0.78 && sy <= 1.58 && sx <= 0.22 && k % 2 === 0) {
           torso.push(k);
           if (sz <= 0.05) back.push(k);
@@ -1190,10 +1190,10 @@
     var startPen = null, finalPen = null, guard = 0, foldUsed = false, debugDy = 0, debugDz = 0;
 
     if (pose === 'seat' || pose === 'folded') {
-      var sink = 0.012;
-      // The whole seat contact set (buttocks + upper thighs, or folded legs)
-      // defines the cushion contact plane.  Using only the pelvis let thighs
-      // and crossed legs sink several centimetres into the upholstery.
+      var sink = 0.005;
+      // The whole seat contact set (all buttocks + upper thighs, or folded legs)
+      // defines the cushion contact plane.  Using only sampled vertices left
+      // individual glute/thigh surfaces up to 24 mm inside the upholstery.
       var contactSet = (typeof this.seatIndices !== 'undefined' && this.seatIndices && this.seatIndices.length) ? this.seatIndices : butt.concat(thigh);
       var by = minYOf(contactSet); if (by == null) by = minYOf(butt); if (by == null) by = minYOf(idx);
       this.root.position.y = (top - sink) - by;
@@ -1223,27 +1223,26 @@
       var pen = furniturePenetration(body, fIdx, 'sofa', floor);
       startPen = pen && pen.body ? { depth: pen.body.depth, region: pen.body.region, restY: pen.body.restY, y: pen.body.y, z: pen.body.z } : null;
       var y0 = this.root.position.y, z0 = this.root.position.z, seatShift = 0;
-      while (pen && pen.body && pen.body.depth > 0.024 && guard++ < 12) {
+      while (pen && pen.body && pen.body.depth > 0.007 && guard++ < 16) {
         var w = pen.body;
         if (w.region === 'sofa_back') {
-          var fwd = Math.min(0.14, (-1.56) - w.z + 0.012);
+          var fwd = Math.min(0.14, (-1.56) - w.z + 0.008);
           if (fwd > 0.002) this.root.position.z += fwd;
           else break;
         } else if (w.region === 'sofa_arm') {
-          var inward = (w.x >= 0 ? -1 : 1) * Math.min(0.14, w.depth + 0.015);
+          var inward = (w.x >= 0 ? -1 : 1) * Math.min(0.14, w.depth + 0.012);
           this.root.position.x += inward;
         } else if (w.region === 'sofa_seat') {
-          // Soft upholstery: allow at most a small cushion compression (~1.5 cm).
-          // Compact / folded poses whose feet sink into the seat front are slid
-          // forward first; remaining vertical penetration is resolved by lifting
-          // the contact plane instead of hiding thighs/calves inside the seat.
-          if (compact && w.restY < 0.68 && w.depth > 0.02 && w.z > -1.16 && seatShift < 0.26) {
-            var shc = Math.min(0.10, w.depth + 0.01, 0.26 - seatShift);
+          // Soft upholstery: allow at most a few millimetres of cushion
+          // compression; anything deeper is slid clear or lifted so no body
+          // part visibly disappears into the seat.
+          if (compact && w.restY < 0.68 && w.depth > 0.010 && w.z > -1.16 && seatShift < 0.26) {
+            var shc = Math.min(0.10, w.depth + 0.008, 0.26 - seatShift);
             if (shc > 0.002) { this.root.position.z += shc; seatShift += shc; }
-            else if (w.depth > 0.015) this.root.position.y += Math.min(0.035, w.depth - 0.012);
+            else if (w.depth > 0.008) this.root.position.y += Math.min(0.03, w.depth - 0.005);
             else break;
-          } else if (w.depth > 0.015) {
-            var liftSeat = Math.min(0.055, w.depth - 0.012);
+          } else if (w.depth > 0.008) {
+            var liftSeat = Math.min(0.035, w.depth - 0.005);
             if (liftSeat > 0.001) this.root.position.y += liftSeat;
             else break;
           } else break;
@@ -1251,7 +1250,7 @@
           // Legs/feet at the sofa front/base: slide toward the front edge just
           // enough to clear the lower sofa box, keeping the pelvis on the cushion.
           if (seatShift < 0.88) {
-            var sh2 = Math.min(0.12, w.depth + 0.025, 0.88 - seatShift);
+            var sh2 = Math.min(0.10, w.depth + 0.018, 0.88 - seatShift);
             if (sh2 > 0.002) { this.root.position.z += sh2; seatShift += sh2; }
             else break;
           } else break;
@@ -1284,7 +1283,7 @@
       var pen2 = furniturePenetration(body, fIdx2, 'sofa', floor);
       startPen = pen2 && pen2.body ? { depth: pen2.body.depth, region: pen2.body.region, restY: pen2.body.restY, y: pen2.body.y, z: pen2.body.z } : null;
       var lieFoldDone = false;
-      while (pen2 && pen2.body && pen2.body.depth > 0.024 && guard++ < 8) {
+      while (pen2 && pen2.body && pen2.body.depth > 0.008 && guard++ < 12) {
         var w2 = pen2.body;
         if (w2.restY < 0.95 && !lieFoldDone && w2.region !== 'sofa_back') {
           var bestA = 0, bestS = 0, bestD = w2.depth;
@@ -1297,13 +1296,13 @@
               upd();
               var pc = furniturePenetration(body, fIdx2, 'sofa', floor);
               var dc = pc && pc.body ? pc.body.depth : 0;
-              if (dc <= 0.024) { bestA = fc.a; bestS = fc.s; bestD = dc; }
+              if (dc <= 0.009) { bestA = fc.a; bestS = fc.s; bestD = dc; }
               else this._restoreLegFold(true);
             }
           }
           if (!bestS && !(fc && fc.fail)) {
             var cands = [0.3, 0.45, 0.6, 0.75, 0.9, 1.05];
-            for (var si2 = 0; si2 < 2 && bestD > 0.024; si2++) {
+            for (var si2 = 0; si2 < 2 && bestD > 0.009; si2++) {
               var sgn2 = si2 === 0 ? 1 : -1;
               for (var ci = 0; ci < cands.length; ci++) {
                 this._restoreLegFold(true);
@@ -1311,7 +1310,7 @@
                 upd();
                 var p3 = furniturePenetration(body, fIdx2, 'sofa', floor);
                 var d3 = p3 && p3.body ? p3.body.depth : 0;
-                if (d3 < bestD - 0.006) { bestD = d3; bestA = cands[ci]; bestS = sgn2; if (d3 <= 0.024) break; }
+                if (d3 < bestD - 0.004) { bestD = d3; bestA = cands[ci]; bestS = sgn2; if (d3 <= 0.009) break; }
               }
             }
             if (bestS) fcache[fkey2] = { a: bestA, s: bestS };
@@ -1319,13 +1318,13 @@
           }
           this._restoreLegFold(true);
           if (bestS) { this._applyLegFold(bestA, bestS); upd(); lieFoldDone = true; foldUsed = true; }
-          else { this.root.position.y += Math.min(0.02, Math.max(0.001, w2.depth - 0.024)); upd(); }
+          else { this.root.position.y += Math.min(0.02, Math.max(0.001, w2.depth - 0.008)); upd(); }
         } else if (w2.region === 'sofa_back') {
-          var fwd2 = Math.min(0.12, (-1.56) - w2.z + 0.012);
-          if (fwd2 > 0.002) this.root.position.z += fwd2; else this.root.position.y += Math.min(0.02, Math.max(0.001, w2.depth - 0.024));
+          var fwd2 = Math.min(0.12, (-1.56) - w2.z + 0.008);
+          if (fwd2 > 0.002) this.root.position.z += fwd2; else this.root.position.y += Math.min(0.02, Math.max(0.001, w2.depth - 0.008));
           upd();
         } else {
-          this.root.position.y += Math.min(0.02, Math.max(0.001, w2.depth - 0.024));
+          this.root.position.y += Math.min(0.02, Math.max(0.001, w2.depth - 0.008));
           upd();
         }
         pen2 = furniturePenetration(body, fIdx2, 'sofa', floor);
@@ -1340,7 +1339,7 @@
       if (shade) { shade.visible = true; shade.scale.set(1, 2.4, 1); shade.position.z = centerZ; }
       if (contact) contact.visible = false;
     } else if (pose === 'bed_edge') {
-      var sinkB = 0.012;
+      var sinkB = 0.005;
       var byB = minYOf(butt); if (byB == null) byB = minYOf(idx);
       this.root.position.y = (top - sinkB) - byB;
       upd();
@@ -1355,14 +1354,14 @@
       var pen3 = furniturePenetration(body, fIdx3, 'bedroom', floor);
       startPen = pen3 && pen3.body ? { depth: pen3.body.depth, region: pen3.body.region, restY: pen3.body.restY, y: pen3.body.y, z: pen3.body.z } : null;
       var bedShift = 0, y0b = this.root.position.y, z0b = this.root.position.z;
-      while (pen3 && pen3.body && pen3.body.depth > 0.024 && guard++ < 8) {
+      while (pen3 && pen3.body && pen3.body.depth > 0.008 && guard++ < 12) {
         var w3 = pen3.body;
         if (w3.z < edgeZ + 0.06 && bedShift < 0.20) {
           var sh3 = Math.min(0.08, w3.depth + 0.015, 0.20 - bedShift);
           if (sh3 > 0.002) { this.root.position.z += sh3; bedShift += sh3; }
-          else this.root.position.y += Math.min(0.02, Math.max(0.001, w3.depth - 0.024));
+          else this.root.position.y += Math.min(0.02, Math.max(0.001, w3.depth - 0.008));
         } else if (w3.z < edgeZ + 0.06) {
-          this.root.position.y += Math.min(0.02, Math.max(0.001, w3.depth - 0.024));
+          this.root.position.y += Math.min(0.02, Math.max(0.001, w3.depth - 0.008));
         } else {
           this.root.position.z += Math.min(0.08, w3.depth + 0.01);
         }
@@ -1382,7 +1381,7 @@
       if (shade) { shade.visible = true; shade.scale.set(1, 1, 1); shade.position.z = focusZ; }
       if (contact) contact.visible = false;
     } else if (pose === 'bed_hang') {
-      var sinkH = 0.012;
+      var sinkH = 0.005;
       var contactH = torso.concat(butt);
       var byH = minYOf(contactH); if (byH == null) byH = minYOf(butt); if (byH == null) byH = minYOf(idx);
       this.root.position.y = (top - sinkH) - byH;
@@ -1408,18 +1407,18 @@
       var pen4 = furniturePenetration(body, fIdx4, 'bedroom', floor);
       startPen = pen4 && pen4.body ? { depth: pen4.body.depth, region: pen4.body.region, restY: pen4.body.restY, y: pen4.body.y, z: pen4.body.z } : null;
       var hangShift = 0, y0h = this.root.position.y, z0h = this.root.position.z;
-      while (pen4 && pen4.body && pen4.body.depth > 0.024 && guard++ < 10) {
+      while (pen4 && pen4.body && pen4.body.depth > 0.008 && guard++ < 28) {
         var w4 = pen4.body;
         if (w4.y < top - 0.10 && w4.z < edgeZ + 0.045 && hangShift < 0.95) {
           // A leg/foot hanging below the mattress still lies over the bed footprint:
           // slide the whole pose toward the foot edge until the legs hang free.
           var sh4 = Math.min(0.12, (edgeZ + 0.05) - w4.z, 0.95 - hangShift);
           if (sh4 > 0.002) { this.root.position.z += sh4; hangShift += sh4; }
-          else this.root.position.y += Math.min(0.02, Math.max(0.001, w4.depth - 0.024));
+          else this.root.position.y += Math.min(0.02, Math.max(0.001, w4.depth - 0.009));
         } else if (w4.y < top - 0.10) {
           this.root.position.z += Math.min(0.10, w4.depth + 0.01);
-        } else if (w4.depth > 0.045) {
-          this.root.position.y += Math.min(0.03, w4.depth - 0.035);
+        } else if (w4.depth > 0.008) {
+          this.root.position.y += Math.min(0.03, w4.depth - 0.006);
         } else {
           break;
         }
@@ -1462,8 +1461,8 @@
       var pen5 = furniturePenetration(body, fIdx5, 'bedroom', floor);
       startPen = pen5 && pen5.body ? { depth: pen5.body.depth, region: pen5.body.region, restY: pen5.body.restY, y: pen5.body.y, z: pen5.body.z } : null;
       var y0f = this.root.position.y, z0f = this.root.position.z;
-      while (pen5 && pen5.body && pen5.body.depth > 0.024 && guard++ < 6) {
-        this.root.position.y += Math.min(0.04, Math.max(0.001, pen5.body.depth - 0.022));
+      while (pen5 && pen5.body && pen5.body.depth > 0.008 && guard++ < 10) {
+        this.root.position.y += Math.min(0.04, Math.max(0.001, pen5.body.depth - 0.006));
         upd(); pen5 = furniturePenetration(body, fIdx5, 'bedroom', floor);
       }
       if (pen5 && pen5.floor && pen5.floor.depth > 0.014) {
@@ -1720,7 +1719,7 @@
     if (!this._furnitureIdx || this._furnitureIdxBody !== body) {
       var pos = body.geometry.attributes.position, n = pos.count, idx = [];
       for (var i = 0; i < n; i++) {
-        if (pos.getY(i) <= 1.08 || i % 6 === 0) idx.push(i);
+        if (pos.getY(i) <= 1.08 || i % 2 === 0) idx.push(i);
       }
       this._furnitureIdx = idx;
       this._furnitureIdxBody = body;
@@ -1755,6 +1754,7 @@
       this._play(name, 0, 0.016, true);
       if (!this.action || this.currentClip !== name) { out.push({ clip: name, missing: true }); continue; }
       var dur = Math.max(0.05, clipObj.duration || 1), bodyMax = null, legsMax = null, floorMax = null, worstAt = null, midBones = null;
+      var fitAgg = null, bathAgg = null;
       var contact = { maxButt: -Infinity, minButt: Infinity, maxFeet: -Infinity, minFeet: Infinity, maxTorso: -Infinity, minTorso: Infinity, maxLow: -Infinity };
       for (var fi = 0; fi < fracs.length; fi++) {
         var frac = fracs[fi];
@@ -1763,6 +1763,47 @@
         this.mixer.update(0);
         this._groundPose();
         this.root.updateMatrixWorld(true);
+        if (scene === 'kitchen' || scene === 'study' || scene === 'sauna') {
+          if (this._syncStationSeats) this._syncStationSeats();
+          var fm = this.getSceneFitMetrics ? this.getSceneFitMetrics('primary') : null;
+          if (fm) {
+            if (!fitAgg) fitAgg = { collisions: {}, collisionMax: 0, floorMaxDepth: 0, floorMinGap: Infinity,
+              seatGapMin: Infinity, seatGapMax: -Infinity, seatGapAbs: 0, seatGapActualMin: Infinity,
+              seatGapActualMax: -Infinity, seatGapActualAbs: 0, seatTarget: fm.seatTarget, seatActualTop: fm.seatActualTop,
+              anchor: fm.anchor };
+            for (var ck in (fm.collisions || {})) {
+              var cdep = Number((fm.collisions[ck] || {}).depth || 0);
+              if (cdep > (fitAgg.collisions[ck] || 0)) fitAgg.collisions[ck] = Math.round(cdep * 10000) / 10000;
+              if (cdep > fitAgg.collisionMax) { fitAgg.collisionMax = Math.round(cdep * 10000) / 10000; fitAgg.collisionWorst = { name: ck, at: frac, detail: fm.collisions[ck] }; }
+            }
+            fitAgg.floorMaxDepth = Math.max(fitAgg.floorMaxDepth, Number(fm.floorMaxDepth) || 0);
+            if (fm.floorMinGap != null) fitAgg.floorMinGap = Math.min(fitAgg.floorMinGap, Number(fm.floorMinGap) || 0);
+            if (fm.seatGap != null) {
+              fitAgg.seatGapMin = Math.min(fitAgg.seatGapMin, fm.seatGap); fitAgg.seatGapMax = Math.max(fitAgg.seatGapMax, fm.seatGap);
+              if (Math.abs(fm.seatGap) > fitAgg.seatGapAbs) { fitAgg.seatGapAbs = Math.abs(fm.seatGap); fitAgg.seatGapWorst = fm.seatGap; }
+            }
+            if (fm.seatGapActual != null) {
+              fitAgg.seatGapActualMin = Math.min(fitAgg.seatGapActualMin, fm.seatGapActual); fitAgg.seatGapActualMax = Math.max(fitAgg.seatGapActualMax, fm.seatGapActual);
+              if (Math.abs(fm.seatGapActual) > fitAgg.seatGapActualAbs) { fitAgg.seatGapActualAbs = Math.abs(fm.seatGapActual); fitAgg.seatGapActualWorst = fm.seatGapActual; fitAgg.seatActualTop = fm.seatActualTop; }
+            }
+          }
+        } else if (scene === 'bathroom') {
+          var bm = this.getBathFitMetrics ? this.getBathFitMetrics('primary') : null;
+          if (bm) {
+            if (!bathAgg) bathAgg = { maxWall: 0, wallHits: 0, floorDepth: 0, outsideBelowRim: 0, farOutsideBelowRim: 0, rimContact: 0, slot: bm.slot, anchor: bm.anchor, furniture: {}, furnitureMax: 0 };
+            if ((bm.wallHits || 0) > 0) { bathAgg.wallHits = Math.max(bathAgg.wallHits, bm.wallHits); if ((bm.maxWall || 0) > bathAgg.maxWall) { bathAgg.maxWall = bm.maxWall; bathAgg.worstWall = bm.worstWall; } }
+            bathAgg.floorDepth = Math.max(bathAgg.floorDepth, Number(bm.floorDepth) || 0);
+            bathAgg.outsideBelowRim = Math.max(bathAgg.outsideBelowRim, bm.outsideBelowRim || 0);
+            bathAgg.farOutsideBelowRim = Math.max(bathAgg.farOutsideBelowRim, bm.farOutsideBelowRim || 0);
+            bathAgg.rimContact = Math.max(bathAgg.rimContact, bm.rimContact || 0);
+            for (var ofk in (bm.furnitureHits || {})) {
+              var ofv = bm.furnitureHits[ofk];
+              if (!bathAgg.furniture[ofk] || (ofv.depth || 0) > (bathAgg.furniture[ofk].depth || 0)) bathAgg.furniture[ofk] = ofv;
+            }
+            bathAgg.furnitureMax = Math.max(bathAgg.furnitureMax || 0, bm.furnitureMax || 0);
+            if (bm.furnitureMax && bm.furnitureMax >= (bathAgg.furnitureMax || 0)) bathAgg.worstFurniture = bm.worstFurniture;
+          }
+        }
         var m = this._furniturePenetration(scene);
         if (!m) continue;
         if (m.body && (!bodyMax || m.body.depth > bodyMax.depth)) { bodyMax = m.body; worstAt = frac; }
@@ -1781,9 +1822,15 @@
         }
       }
       ['maxButt','minButt','maxFeet','minFeet','maxTorso','minTorso','maxLow'].forEach(function (k) { if (!isFinite(contact[k])) contact[k] = null; else contact[k] = Math.round(contact[k] * 1000) / 1000; });
+      if (fitAgg) {
+        ['floorMaxDepth','floorMinGap','seatGapMin','seatGapMax','seatGapAbs','seatGapActualMin','seatGapActualMax','seatGapActualAbs'].forEach(function (k) {
+          if (fitAgg[k] != null && !isFinite(fitAgg[k])) fitAgg[k] = null; else if (fitAgg[k] != null) fitAgg[k] = Math.round(fitAgg[k] * 1000) / 1000;
+        });
+
+      }
       out.push({ clip: name, pose: homePose(this, name), dur: Math.round(dur * 1000) / 1000,
         body: bodyMax, legs: legsMax, floor: floorMax, worstAt: worstAt, mid: midBones, contact: contact,
-        gdbg: this._lastGroundDebug || null });
+        fit: fitAgg, bath: bathAgg, gdbg: this._lastGroundDebug || null });
     }
     this._restoreLegFold();
     this.mixer.stopAllAction();
@@ -2297,14 +2344,18 @@
   };
   Avatar3DClient.prototype._adaptQuality = function (now) {
     if (!this.renderer || !this.fps) return;
-    if (now - this._qualityChecked < 3) return;
+    if (now - this._qualityChecked < 4) return;
     this._qualityChecked = now;
-    var base = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
-    if (this.fps < 25 && this._pixelRatio > 0.85) {
+    // Monotonic, hysteretic resolution scaling: only lower after two
+    // consecutive very-low-FPS windows (with a long cooldown) and never
+    // auto-raise again while the session runs.  The old 25/48 FPS ping-pong
+    // re-allocated the drawing buffer every 3 s and visibly pulsed the scene.
+    if (this.fps < 24) this._qualityLowStreak = (this._qualityLowStreak || 0) + 1;
+    else this._qualityLowStreak = 0;
+    if (this._qualityLowStreak >= 2 && this._pixelRatio > 0.85 && now - (this._qualityLastDown || 0) > 10) {
       this._pixelRatio = Math.max(0.85, this._pixelRatio - 0.15);
-      this._syncCanvasSize(true);
-    } else if (this.fps > 48 && this._pixelRatio < Math.min(base, 1.5)) {
-      this._pixelRatio = Math.min(Math.min(base, 1.5), this._pixelRatio + 0.1);
+      this._qualityLastDown = now;
+      this._qualityLowStreak = 0;
       this._syncCanvasSize(true);
     }
   };
@@ -3404,7 +3455,7 @@
       var footRing = new T.Mesh(new T.TorusGeometry(.145, .009, 5, 18), sharedMat(brass, metalOpt));
       footRing.rotation.x = Math.PI / 2; footRing.position.set(STX, .19, STZ); g.add(footRing);
       // --- dining table, two chairs, place settings, teapot & fruit bowl ----
-      var DT = 0.775, TZ = 0.38, DX = 2.02, DW = 1.04;
+      var DT = 0.757, TZ = 0.38, DX = 2.02, DW = 1.04;
       bx(g, DW, .034, .80, DX, DT - .017, TZ, wood, woodOpt);
       bx(g, DW - .10, .07, .05, DX, DT - .065, TZ, 0x4f382b, woodOpt);
       [[DX - DW / 2 + .09, TZ - .30], [DX + DW / 2 - .09, TZ - .30],
@@ -3435,7 +3486,7 @@
       ball(g, .038, DX + .03, DT + .13, TCZ + .26, 0x6c9470, { roughness: .8 }, .9, .8, .9);
       // two wooden chairs with teal seat pads (backrests on the far side)
       self._kitchenChairSeats = [];
-      var CHAIR_Z = -0.24;
+      var CHAIR_Z = -0.50;
       [DX - .30, DX + .30].forEach(function (cx) {
         var sb = bx(g, .44, .058, .43, cx, 0.451, CHAIR_Z, wood, woodOpt); sb.userData.keep = true;
         var sp = bx(g, .40, .03, .39, cx, 0.495, CHAIR_Z, 0x3d6660, { roughness: .78 }); sp.userData.keep = true;
@@ -3495,9 +3546,9 @@
 
     addGroup('study', function (g) {
       var SG = (root.__MATEO_SCENE_CONST && root.__MATEO_SCENE_CONST.study && root.__MATEO_SCENE_CONST.study.geometry) || {};
-      var DESK = SG.desk || { x: 0.0, z: -0.55, w: 2.05, d: 0.75, topY: 0.76 };
+      var DESK = SG.desk || { x: 0.0, z: -0.55, w: 2.05, d: 0.75, topY: 0.736 };
       var CHAIR = SG.chair || { x: 0.0, z: 0.02, seatY: 0.44 };
-      var FY = SG.floorY || 0.0155, DTOP = DESK.topY || 0.76;
+      var FY = SG.floorY || 0.0155, DTOP = DESK.topY || 0.722;
       var low = self._propLow;
       var wood = 0x6b4a35, woodDark = 0x3a2a21, teal = 0x355753, stone = 0xd9d3c7;
       var brass = 0xc8ae78, chrome = 0xcdd7de, black = 0x1b1f24, steel = 0xaeb9c1;
@@ -3545,7 +3596,8 @@
         }
       }
       // desk: walnut top, steel legs, drawers, desk mat, monitor/keyboard/mouse
-      bx(g, DESK.w, .048, DESK.d, DESK.x, DTOP - .024, DESK.z, wood, woodOpt);
+      var DTH = Number(DESK.thick) || .020;
+      bx(g, DESK.w, DTH, DESK.d, DESK.x, DTOP - DTH / 2, DESK.z, wood, woodOpt);
       bx(g, DESK.w - .06, .06, .05, DESK.x, DTOP - .07, DESK.z - DESK.d / 2 + .06, 0x4c3528, woodOpt);
       [-1, 1].forEach(function (sx) {
         var lx = DESK.x + sx * (DESK.w / 2 - .08), lz = DESK.z - DESK.d / 2 + .08;

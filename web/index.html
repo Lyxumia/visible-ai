@@ -6,7 +6,7 @@
   <title>Mateo – Visible AI</title>
   <meta name="description" content="Mateo – dein persönlicher KI-Begleiter von Visible AI.">
   <meta name="theme-color" content="#0f0d0c">
-  <meta name="mateo-build" content="mateo-v79">
+  <meta name="mateo-build" content="mateo-v80">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -525,6 +525,12 @@
           <p id="livingSaveStatus" class="hint"></p>
           <h3 class="control-subtitle">Heutiger Tagesplan</h3>
           <div id="livingPlan" class="living-plan"></div>
+          <h3 class="control-subtitle">Aktive Mitbewohner (Mehrbewohner-Wohnung)</h3>
+          <div class="persona-form living-form">
+            <p class="hint">Zusätzliche Bewohner mit eigenem Tagesablauf, eigenem Raum und eigenen Aktivitäten. Geräte mit wenig Speicher rendern nur die sichtbaren Avatare vollständig; alle übrigen behalten ihren Zustand.</p>
+            <div id="livingResidents" class="chip-row residents-picker" role="group" aria-label="Aktive Mitbewohner auswählen"></div>
+            <p id="livingResidentsStatus" class="hint"></p>
+          </div>
           <h3 class="control-subtitle">Anwesende Avatare &amp; gemeinsame Momente</h3>
           <div id="livingCompanions" class="living-companions"></div>
           <h3 class="control-subtitle">Erinnerungen &amp; Gedächtnis</h3>
@@ -771,10 +777,10 @@
 <script src="/static/avatar3d_layout.js?v=7"></script>
 <script src="/static/vendor/three.min.js"></script>
 <script src="/static/vendor/GLTFLoader.js"></script>
-<script src="/static/avatar3d.js?v=48"></script>
-<script src="/static/avatar3d_props.js?v=7"></script>
+<script src="/static/avatar3d.js?v=49"></script>
+<script src="/static/avatar3d_props.js?v=8"></script>
 <script src="/static/avatar3d_companion.js?v=19"></script>
-<script src="/static/avatar3d_apartment.js?v=10"></script>
-<script src="/static/app.js?v=82"></script>
+<script src="/static/avatar3d_apartment.js?v=11"></script>
+<script src="/static/app.js?v=83"></script>
 </body>
 </html>

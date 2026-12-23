@@ -15,7 +15,7 @@ from ipaddress import ip_address, ip_network
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB_BUILD = "mateo-v79"
+WEB_BUILD = "mateo-v80"
 DATA_DIR = Path(os.environ.get("VISIBLE_DATA", ROOT / "data")).resolve()
 CERT_DIR = DATA_DIR / "certs"
 MEDIA_DIR = DATA_DIR / "media"
@@ -413,6 +413,7 @@ DEFAULT_CONFIG["living"] = {
     "music_bpm": 0,                # 0 = avatar profile tempo (music_bpm in living profiles)
     "interaction_resume_s": 8,
     "companion": "",
+    "companions": [],             # weitere aktive Mitbewohner (Mehrbewohner-Wohnung)
     "shared": True,
     "playlists": {},               # avatar -> [activity ids]; "<avatar>:music" or "music" for music mode
     "schedules": {},               # avatar -> [{start,end,phase,label,scene,outfit,activities}]
@@ -594,6 +595,10 @@ def load_config() -> dict:
             for key in ("playlists", "schedules", "profiles", "home_assistant"):
                 if not isinstance(cfg["living"].get(key), dict):
                     cfg["living"][key] = copy.deepcopy(DEFAULT_CONFIG["living"][key])
+            if not isinstance(cfg["living"].get("companions"), list):
+                cfg["living"]["companions"] = []
+            elif cfg["living"].get("companion") and not cfg["living"]["companions"]:
+                cfg["living"]["companions"] = [cfg["living"]["companion"]]
         _migrate_legacy_language_defaults(cfg)
         return cfg
 

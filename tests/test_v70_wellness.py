@@ -322,7 +322,9 @@ class V70LivingWellnessTests(unittest.TestCase):
         self.assertEqual(acts[1]["effect"], "run")
         self.assertEqual(acts[1]["outfit"], "basis")
         self.assertEqual(acts[1]["required_outfit"], "basis")
-        self.assertLessEqual(float(acts[1]["hold_s"]), 38.0)
+        # v80: cooling/rest sessions are minutes long (cooling 3-7 min), not 38 s.
+        self.assertGreaterEqual(float(acts[1]["hold_s"]), 180.0)
+        self.assertLessEqual(float(acts[1]["hold_s"]), 420.0)
         comp1 = acts[1].get("companion")
         self.assertIsNotNone(comp1)
         self.assertEqual(comp1["outfit"], "basis")
@@ -473,11 +475,11 @@ class V70ClientContractTests(unittest.TestCase):
         self.assertIn('data-control-tab="environment"', self.html)
         self.assertIn("iconSauna", self.app) if "iconSauna" in self.app else None
         self.assertIn("sauna", self.app)
-        self.assertIn('content="mateo-v79"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v79';", self.app)
-        self.assertIn("var VERSION = 'mateo-v79';", self.sw)
-        for tok in ("/static/app.js?v=82", "/static/jannik.js?v=16", "/static/avatar3d.js?v=48",
-                    "/static/avatar3d_props.js?v=7", "/static/avatar3d_companion.js?v=19",
+        self.assertIn('content="mateo-v80"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v80';", self.app)
+        self.assertIn("var VERSION = 'mateo-v80';", self.sw)
+        for tok in ("/static/app.js?v=83", "/static/jannik.js?v=16", "/static/avatar3d.js?v=49",
+                    "/static/avatar3d_props.js?v=8", "/static/avatar3d_companion.js?v=19",
                     "/static/styles.css?v=55"):
             self.assertIn(tok, self.html, tok)
             self.assertIn(tok, self.sw, tok)

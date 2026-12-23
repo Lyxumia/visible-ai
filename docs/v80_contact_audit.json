@@ -1,0 +1,217 @@
+{
+ "version": "v80",
+ "timestamp": "2026-12-23 12:35:52",
+ "method": "Headless Edge/WebGL; real GLBs; 6 phases; furniturePenetration + scene box collision + seat contact + tub shell",
+ "thresholds": {
+  "furniture_mm": 12,
+  "scene_collision_mm": 8,
+  "seat_gap_mm": 30,
+  "bath_wall_hits": 0,
+  "floor_mm": 10
+ },
+ "scene_clips": {
+  "sofa": 117,
+  "bedroom": 30,
+  "kitchen": 15,
+  "study": 2,
+  "sauna": 12,
+  "bathroom": 6
+ },
+ "variants": {
+  "mateo_busch/alltag": {
+   "loaded": "mateo_busch/alltag",
+   "bad_clips": 0,
+   "elapsed_s": 12.3,
+   "issues": []
+  },
+  "mateo_busch/basis": {
+   "loaded": "mateo_busch/basis",
+   "bad_clips": 0,
+   "elapsed_s": 50.6,
+   "issues": []
+  },
+  "mateo_busch/nude": {
+   "loaded": "mateo_busch/nude",
+   "bad_clips": 0,
+   "elapsed_s": 13.8,
+   "issues": []
+  },
+  "mateo_busch/sport": {
+   "loaded": "mateo_busch/sport",
+   "bad_clips": 0,
+   "elapsed_s": 14.5,
+   "issues": []
+  },
+  "jannik_schumann/alltag": {
+   "loaded": "jannik_schumann/alltag",
+   "bad_clips": 0,
+   "elapsed_s": 11.8,
+   "issues": []
+  },
+  "jannik_schumann/basis": {
+   "loaded": "jannik_schumann/basis",
+   "bad_clips": 0,
+   "elapsed_s": 30.6,
+   "issues": []
+  },
+  "jannik_schumann/nude": {
+   "loaded": "jannik_schumann/nude",
+   "bad_clips": 0,
+   "elapsed_s": 29.3,
+   "issues": []
+  },
+  "jannik_schumann/sport": {
+   "loaded": "jannik_schumann/sport",
+   "bad_clips": 0,
+   "elapsed_s": 9.7,
+   "issues": []
+  },
+  "mark_phillips/alltag": {
+   "loaded": "mark_phillips/alltag",
+   "bad_clips": 0,
+   "elapsed_s": 9.1,
+   "issues": []
+  },
+  "mark_phillips/basis": {
+   "loaded": "mark_phillips/basis",
+   "bad_clips": 0,
+   "elapsed_s": 31.5,
+   "issues": []
+  },
+  "mark_phillips/nude": {
+   "loaded": "mark_phillips/nude",
+   "bad_clips": 0,
+   "elapsed_s": 19.4,
+   "issues": []
+  },
+  "mark_phillips/sport": {
+   "loaded": "mark_phillips/sport",
+   "bad_clips": 0,
+   "elapsed_s": 32.0,
+   "issues": []
+  },
+  "colten_derozen/alltag": {
+   "loaded": "colten_derozen/alltag",
+   "bad_clips": 0,
+   "elapsed_s": 19.6,
+   "issues": []
+  },
+  "colten_derozen/basis": {
+   "loaded": "colten_derozen/basis",
+   "bad_clips": 0,
+   "elapsed_s": 35.1,
+   "issues": []
+  },
+  "colten_derozen/nude": {
+   "loaded": "colten_derozen/nude",
+   "bad_clips": 0,
+   "elapsed_s": 24.2,
+   "issues": []
+  },
+  "colten_derozen/sport": {
+   "loaded": "colten_derozen/sport",
+   "bad_clips": 0,
+   "elapsed_s": 13.2,
+   "issues": []
+  },
+  "anton_drieger/alltag": {
+   "loaded": "anton_drieger/alltag",
+   "bad_clips": 0,
+   "elapsed_s": 80.1,
+   "issues": []
+  },
+  "anton_drieger/basis": {
+   "loaded": "anton_drieger/basis",
+   "bad_clips": 0,
+   "elapsed_s": 29.6,
+   "issues": []
+  },
+  "anton_drieger/nude": {
+   "loaded": "anton_drieger/nude",
+   "bad_clips": 0,
+   "elapsed_s": 24.6,
+   "issues": []
+  },
+  "anton_drieger/sport": {
+   "loaded": "anton_drieger/sport",
+   "bad_clips": 0,
+   "elapsed_s": 43.1,
+   "issues": []
+  },
+  "ian_francis/alltag": {
+   "loaded": "ian_francis/alltag",
+   "bad_clips": 0,
+   "elapsed_s": 41.7,
+   "issues": []
+  },
+  "ian_francis/basis": {
+   "loaded": "ian_francis/basis",
+   "bad_clips": 0,
+   "elapsed_s": 16.0,
+   "issues": []
+  },
+  "ian_francis/nude": {
+   "loaded": "ian_francis/nude",
+   "bad_clips": 0,
+   "elapsed_s": 13.1,
+   "issues": []
+  },
+  "ian_francis/sport": {
+   "loaded": "ian_francis/sport",
+   "bad_clips": 0,
+   "elapsed_s": 14.5,
+   "issues": []
+  },
+  "johnny_schwarz/alltag": {
+   "loaded": "johnny_schwarz/alltag",
+   "bad_clips": 0,
+   "elapsed_s": 70.3,
+   "issues": []
+  },
+  "johnny_schwarz/basis": {
+   "loaded": "johnny_schwarz/basis",
+   "bad_clips": 0,
+   "elapsed_s": 83.2,
+   "issues": []
+  },
+  "johnny_schwarz/nude": {
+   "loaded": "johnny_schwarz/nude",
+   "bad_clips": 0,
+   "elapsed_s": 75.3,
+   "issues": []
+  },
+  "johnny_schwarz/sport": {
+   "loaded": "johnny_schwarz/sport",
+   "bad_clips": 0,
+   "elapsed_s": 31.2,
+   "issues": []
+  },
+  "matthias_schweighoefer/alltag": {
+   "loaded": "matthias_schweighoefer/alltag",
+   "bad_clips": 0,
+   "elapsed_s": 9.6,
+   "issues": []
+  },
+  "matthias_schweighoefer/basis": {
+   "loaded": "matthias_schweighoefer/basis",
+   "bad_clips": 0,
+   "elapsed_s": 9.5,
+   "issues": []
+  },
+  "matthias_schweighoefer/nude": {
+   "loaded": "matthias_schweighoefer/nude",
+   "bad_clips": 0,
+   "elapsed_s": 7.6,
+   "issues": []
+  },
+  "matthias_schweighoefer/sport": {
+   "loaded": "matthias_schweighoefer/sport",
+   "bad_clips": 0,
+   "elapsed_s": 7.5,
+   "issues": []
+  }
+ },
+ "variants_total": 32,
+ "variants_done": 32,
+ "page_errors": []
+}

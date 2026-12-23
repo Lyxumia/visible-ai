@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v79';
+  var CLIENT_BUILD = 'mateo-v80';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -395,6 +395,7 @@
         primary: { avatar: '', room: 'living', x: 1.5, z: 11.17, status: 'idle', activity: '', activity_name: '', target_room: 'living', target_activity: '', outfit: '', mood: '', social: '', path: [], pending: 0 },
         companion: { avatar: '', room: 'living', x: 2.4, z: 10.7, status: 'off', activity: '', activity_name: '', target_room: 'living', target_activity: '', outfit: '', mood: '', social: '', path: [], pending: 0 }
       },
+      observeKey: 'primary',
       focusRoom: 'living', cameraMode: 'auto', dayPhase: '', dayHour: -1,
       audio: { ctx: null, source: null, gain: null, playing: false },
       skipTravel: false, travelToken: 0, pendingLiving: null, lastLightAt: 0
@@ -407,7 +408,8 @@
       lastActionSeq: 0, activeAction: null, loaded: false, modeWanted: '', modeHoldUntil: 0,
       activeVariants: [], variantCurrentId: '', variantLastTime: null, variantSwitches: 0,
       variantSession: '', variantName: '', variantClip: '',
-      pairs: [], pairIndex: {}, pairCount: 0, pairLoaded: false, pair: '', companionCurrent: null
+      pairs: [], pairIndex: {}, pairCount: 0, pairLoaded: false, pair: '', companionCurrent: null,
+      residentsConfig: [], residentsCurrent: []
     },
     duo: { convId: '', sources: [], log: [], state: null, companionEmotion: null, speaking: '', lastSpeech: null },
     social: { state: null, feed: [] },
@@ -455,7 +457,7 @@
       'livingBar', 'livingStatus', 'livingModeSwitch', 'livingPhase', 'livingMeta', 'livingActivity',
       'livingMusicBadge', 'livingMusicSwitch', 'livingChatterSwitch', 'livingHaSwitch', 'livingHaStatus',
       'livingPlaylist', 'livingMusicPlaylist', 'livingCompanion', 'livingSchedule', 'btnLivingSave',
-      'livingSaveStatus', 'livingPlan', 'livingCompanions', 'livingOutfitPrimary', 'livingCompanionOutfit',
+      'livingSaveStatus', 'livingPlan', 'livingCompanions', 'livingResidents', 'livingResidentsStatus', 'livingOutfitPrimary', 'livingCompanionOutfit',
       'livingPairSelect', 'livingPairPlay', 'livingCompanionPlay', 'livingCompanionActivity',
       'livingDuoChatSwitch', 'livingDuoChatFreq', 'livingDuoStatus', 'livingDuoLog',
       'livingSocialLifeSwitch', 'livingSocialActivity', 'livingSocialIncludeUserSwitch', 'livingSocialStatus', 'livingSocialLog',
@@ -1243,10 +1245,10 @@
   // Adaptive playback jitter buffer: complete (non-streaming) sentence chunks start immediately because the
   // chunk duration itself is the cushion; progressive streamed parts use a rate-based cushion derived from the
   // observed producer speed (audio seconds received per wall second) instead of a fixed large delay.
-  var PLAY_START_CUSHION_S = 0.55;
-  var PLAY_HOLD_MAX_MS = 1400;
-  var PLAY_REBUFFER_CUSHION_S = 0.55;
-  var PLAY_REBUFFER_HOLD_MS = 600;
+  var PLAY_START_CUSHION_S = 0.30;
+  var PLAY_HOLD_MAX_MS = 900;
+  var PLAY_REBUFFER_CUSHION_S = 0.16;
+  var PLAY_REBUFFER_HOLD_MS = 180;
 
   function makeTurn(id) {
     var T = {
@@ -1774,7 +1776,10 @@
       if (T.localQueueDur >= startCushion || localAllReceived(T)) {
         if (T.localHoldTimer) { clearTimeout(T.localHoldTimer); T.localHoldTimer = 0; }
         T.localStarted = true; T.localRebuffer = false;
-        T.localCursor = ctxNow + localStartDelay(T);
+        // Classic Piper chunks arrive complete: start after a short 150 ms
+        // decode/scheduling head start instead of the former 650 ms dead zone.
+        // Streaming Qwen parts keep the measured localStartDelay cushion.
+        T.localCursor = ctxNow + (T.isWakeGreeting ? 0.10 : (T.localStreaming ? localStartDelay(T) : 0.15));
         T.speechStartedAt = nowMs();
         T.localFadeNext = false;
       } else {
@@ -1783,7 +1788,7 @@
             T.localHoldTimer = 0;
             if (State.turn !== T || T.localStarted || !T.localQueue.length) return;
             T.localStarted = true; T.localRebuffer = false;
-            T.localCursor = audioCtx.currentTime + localStartDelay(T);
+            T.localCursor = audioCtx.currentTime + (T.isWakeGreeting ? 0.10 : (T.localStreaming ? localStartDelay(T) : 0.15));
             pumpLocal(T);
           }, PLAY_HOLD_MAX_MS);
         }
@@ -1792,24 +1797,30 @@
     }
     if (!T.localQueue.length) return;
     if (!T.localRebuffer && T.localCursor < ctxNow + 0.012) {
-      // Playback caught up while waiting for TTS/network: rebuffer deliberately instead of rapid stop-and-go.
+      // Playback caught up while waiting for TTS/network: mark an underrun and
+      // resume as soon as the next complete audio block is decoded (or after a
+      // short streaming cushion).  The old fixed 600 ms hold turned every late
+      // sentence into an audible extra pause.
       T.localRebuffer = true; T.localRebufferStart = ctxNow; T.underruns++; T.rebuffers++;
       T.localFadeNext = true;
-      if (T.localRebufferTimer) clearTimeout(T.localRebufferTimer);
-      T.localRebufferTimer = setTimeout(function () {
-        T.localRebufferTimer = 0;
-        if (State.turn === T) pumpLocal(T);
-      }, PLAY_REBUFFER_HOLD_MS);
     }
     if (T.localRebuffer) {
       var waitedMs = (ctxNow - T.localRebufferStart) * 1000;
-      var reCushion = Math.max(PLAY_REBUFFER_CUSHION_S, localCushionNeeded(T));
-      if (T.localQueueDur >= reCushion || localAllReceived(T) || waitedMs >= PLAY_REBUFFER_HOLD_MS) {
+      var completeBlock = T.localStreaming === false;
+      var reCushion = completeBlock ? 0.05 : Math.max(PLAY_REBUFFER_CUSHION_S, localCushionNeeded(T));
+      var holdMs = completeBlock ? 60 : Math.max(PLAY_REBUFFER_HOLD_MS, reCushion * 1000);
+      if (T.localQueueDur >= reCushion || localAllReceived(T) || waitedMs >= holdMs) {
         T.localRebuffer = false;
         if (T.localRebufferTimer) { clearTimeout(T.localRebufferTimer); T.localRebufferTimer = 0; }
-        T.localCursor = ctxNow + 0.06;
+        T.localCursor = ctxNow + (completeBlock ? 0.045 : 0.06);
         T.localFadeNext = true;
       } else {
+        if (!T.localRebufferTimer) {
+          T.localRebufferTimer = setTimeout(function () {
+            T.localRebufferTimer = 0;
+            if (State.turn === T) pumpLocal(T);
+          }, Math.max(20, holdMs - waitedMs));
+        }
         return;
       }
     }
@@ -1821,11 +1832,14 @@
       // sudden multi-second underrun. Only applied when the lookahead buffer is low; fast producers stay gapless.
       if (T.localStreaming === false && T.localChunksScheduled > 0 && !T.localFadeNext) {
         var prodRate = localProducerRate(T);
-        if (prodRate && prodRate < 0.80 && prodRate > 0.35 && (T.localCursor - ctxNow) < 0.10) {
-          var paceCap = T.localPrevEndedSentence ? 0.15 : 0.08;
+        // Only smooth tiny fast/slightly-slow jitter while the lookahead buffer is
+        // healthy.  A genuinely slow producer must never get extra artificial
+        // pauses inserted on top of real late arrivals.
+        if (prodRate && prodRate < 0.98 && prodRate > 0.72 && T.localQueueDur >= 0.22 && (T.localCursor - ctxNow) > 0.10) {
+          var paceCap = T.localPrevEndedSentence ? 0.035 : 0.02;
           var paceExtra = T.localPrevDur * (1 / Math.max(0.5, prodRate) - 1);
           paceExtra = Math.min(paceCap, Math.max(0, paceExtra));
-          if (paceExtra > 0.04) T.localCursor += paceExtra;
+          if (paceExtra > 0.008) T.localCursor += paceExtra;
         }
       }
       scheduleLocalItem(T, item, T.localCursor);
@@ -2393,6 +2407,7 @@
             var cRoom = apartmentActorRoom(cid);
             return { avatar: cid, outfit: cout, private: !!State.isPrivate, active: true, bathroom: bathOnly, room: cRoom, context: apartmentActorContext(cid, cRoom), fallbackOutfit: 'alltag' };
           },
+          getResidentMarkers: residentProxyList,
           visible: on3DVisible,
           loading: on3DLoading,
           error: on3DError
@@ -5072,6 +5087,7 @@
   }
   function worldHandleLiving(msg) {
     var w = msg && msg.world;
+    if (Array.isArray(msg.residents)) applyServerResidentPlansNow(msg.residents);
     var plans = {};
     if (!msg.primary_unchanged) {
       if (w && w.primary && !w.primary.skipped) plans.primary = w.primary;
@@ -5263,12 +5279,37 @@
     }
     if (resumed) State.world.lastResumeKey = key;
   }
+  function applyServerResidentPlans(residents) {
+    if (!residents || !Array.isArray(residents)) return;
+    var keys = {};
+    residents.forEach(function (r) {
+      if (!r || !r.avatar) return;
+      var key = 'resident_' + r.avatar; keys[key] = 1;
+      var dst = State.world.actors[key] || (State.world.actors[key] = { avatar: r.avatar, room: r.room || r.to_room || 'living', x: 0, z: 0, status: 'idle', activity: '', activity_name: '', target_room: r.room || r.to_room || 'living', target_activity: '', outfit: '', mood: '', social: '', path: [], pending: 0 });
+      var room = r.room || r.to_room || (r.scene ? roomForScene(r.scene) : dst.room || 'living');
+      dst.avatar = r.avatar; dst.room = room; dst.target_room = room;
+      dst.activity = r.changed === false ? dst.activity : (r.activity_id || r.id || dst.activity || '');
+      dst.activity_name = (r.changed === false ? dst.activity_name : (r.activity_name || r.name || dst.activity_name || r.activity_id || r.id || ''));
+      dst.scene = r.scene || sceneForRoom(room);
+      dst.status = r.unchanged ? (dst.status || 'activity') : 'activity';
+      dst.outfit = r.outfit || dst.outfit || '';
+      dst.updated_at = r.updated_at || dst.updated_at || 0;
+      dst.plan = r.changed === false ? dst.plan : r;
+      if (r.from && r.target) {
+        dst.path = [{ x: r.from[0], z: r.from[1] }].concat(apartmentLinkRoutePoints(r.route || [])).concat([{ x: r.target[0], z: r.target[1] }]);
+      }
+    });
+    Object.keys(State.world.actors).forEach(function (k) {
+      if (k.indexOf('resident_') === 0 && !keys[k]) delete State.world.actors[k];
+    });
+    if (typeof renderWorldPanel === 'function') renderWorldPanel();
+  }
   function applyServerApartmentState(ap) {
     if (!ap || !ap.actors) return;
     State.world.storedApartment = ap;
-    ['primary', 'companion'].forEach(function (key) {
-      var src = ap.actors[key]; if (!src) return;
-      var dst = State.world.actors[key];
+    Object.keys(ap.actors || {}).forEach(function (key) {
+      var src = ap.actors[key]; if (!src || !src.avatar) return;
+      var dst = State.world.actors[key] || (State.world.actors[key] = { avatar: src.avatar, room: src.room || 'living', x: 0, z: 0, status: 'idle', activity: '', activity_name: '', target_room: src.room || 'living', target_activity: '', outfit: '', mood: '', social: '', path: [], pending: 0 });
       ['avatar', 'room', 'x', 'z', 'status', 'activity', 'activity_name', 'target_room', 'target_activity', 'outfit', 'mood', 'social', 'pair_id', 'used_items', 'arrive_at', 'updated_at'].forEach(function (k) {
         if (src[k] !== undefined) dst[k] = src[k];
       });
@@ -5293,10 +5334,17 @@
       apartmentSyncTimer = 0;
       if (!hasAuth() || !settings.apartmentWorld) return;
       var p = State.world.actors.primary, c = State.world.actors.companion;
-      var body = { actors: { primary: { avatar: p.avatar || settings.visualAvatar, room: p.room || 'living', activity: p.activity || '',
+      var bodyActors = { primary: { avatar: p.avatar || settings.visualAvatar, room: p.room || 'living', activity: p.activity || '',
           activity_name: p.activity_name || '', outfit: p.outfit || '', mood: p.mood || '', social: p.social || '', pair_id: p.pair_id || '' },
         companion: { avatar: companionAvatar() || '', room: c.room || 'living', activity: c.activity || '', activity_name: c.activity_name || '',
-          outfit: c.outfit || '', mood: c.mood || '', social: c.social || '', pair_id: c.pair_id || '' } } };
+          outfit: c.outfit || '', mood: c.mood || '', social: c.social || '', pair_id: c.pair_id || '' } };
+      Object.keys(State.world.actors).forEach(function (k) {
+        if (k.indexOf('resident_') !== 0) return;
+        var r = State.world.actors[k]; if (!r || !r.avatar) return;
+        bodyActors[k] = { avatar: r.avatar, room: r.room || 'living', activity: r.activity || '', activity_name: r.activity_name || '',
+          outfit: r.outfit || '', mood: r.mood || '', scene: r.scene || sceneForRoom(r.room || 'living') };
+      });
+      var body = { actors: bodyActors };
       fetch('/api/client/apartment', { method: 'POST', headers: authHeaders({ 'Content-Type': 'application/json' }), credentials: 'same-origin',
         body: JSON.stringify(body) }).catch(function () {});
     }, 700);
@@ -5309,24 +5357,35 @@
     var p = State.world.actors.primary, c = State.world.actors.companion;
     var canComp = !!companionAvatar();
     function roomName(id) { var rd = L.rooms && L.rooms[id]; return rd ? rd.name : (id || '–'); }
-    function actorLine(label, a, active) {
-      if (!a || !a.avatar || (label === 'Companion' && !canComp)) return '';
+    function actorLine(label, a, key) {
+      if (!a || !a.avatar) return '';
+      if (key === 'companion' && !canComp && a.status === 'off') return '';
       var act = a.status === 'walking' ? (a.activity_name || a.activity || 'geht') : (a.activity_name || a.activity || 'frei');
       var target = a.status === 'walking' && a.target_room ? ' → ' + roomName(a.target_room) : '';
-      return '<div class="world-actor-line' + (active ? ' is-primary' : '') + '"><span class="wa-tag">' + label + '</span><strong>' +
+      var selected = (State.world.observeKey || 'primary') === key;
+      return '<button type="button" class="world-actor-line' + (selected ? ' is-primary' : '') + '" data-world-actor="' + escapeHtml(key) +
+        '" aria-pressed="' + (selected ? 'true' : 'false') + '"><span class="wa-tag">' + escapeHtml(label) + '</span><strong>' +
         escapeHtml(avatarDisplayName(a.avatar)) + '</strong><span class="wa-room">' + escapeHtml(roomName(a.room) + target) + '</span><span class="wa-act">' +
-        escapeHtml(act) + '</span></div>';
+        escapeHtml(act) + '</span></button>';
     }
-    var actorsHtml = '<div class="world-actors">' + actorLine('Hauptavatar', p, true) + actorLine('Companion', c, false) + '</div>';
+    var actorKeys = ['primary', 'companion'].concat(Object.keys(State.world.actors).filter(function (k) { return k.indexOf('resident_') === 0; }));
+    var actorsHtml = '<div class="world-actors">';
+    actorKeys.forEach(function (key) {
+      var a = State.world.actors[key]; if (!a) return;
+      actorsHtml += actorLine(key === 'primary' ? 'Hauptavatar' : (key === 'companion' ? 'Companion' : 'Mitbewohner'), a, key);
+    });
+    actorsHtml += '</div>';
     var roomsHtml = '';
     (L.room_order || []).forEach(function (rid) {
       var rd = L.rooms[rid] || {};
       var occ = [];
-      if (p.avatar && p.room === rid) occ.push('Haupt');
-      if (canComp && c.avatar && c.room === rid) occ.push('Companion');
+      actorKeys.forEach(function (key) {
+        var a = State.world.actors[key];
+        if (a && a.avatar && a.room === rid) occ.push(key === 'primary' ? 'Haupt' : (key === 'companion' ? 'Companion' : avatarDisplayName(a.avatar)));
+      });
       roomsHtml += '<button type="button" class="world-room-card' + (occ.length ? ' is-occupied' : '') + (State.world.focusRoom === rid ? ' is-focus' : '') +
         '" data-world-room="' + rid + '"><span class="wr-name">' + escapeHtml(rd.name || rid) + '</span><span class="wr-sub">' + escapeHtml(rd.sub || '') +
-        '</span>' + (occ.length ? '<span class="pc-badge">' + occ.join(' · ') + '</span>' : '') + '</button>';
+        '</span>' + (occ.length ? '<span class="pc-badge">' + escapeHtml(occ.join(' · ')) + '</span>' : '') + '</button>';
     });
     var phaseTxt = worldPhaseLabel(State.world.dayPhase);
     var camName = (L.camera.modes.find(function (m) { return m.id === (settings.cameraMode || 'auto'); }) || {}).name || 'Auto';
@@ -5339,6 +5398,12 @@
         if (['auto', 'follow_primary', 'follow_companion'].indexOf(settings.cameraMode || 'auto') >= 0) { settings.cameraMode = 'fixed_room'; saveSettings(); }
         if (typeof jannikPortrait.setApartmentFocus === 'function') jannikPortrait.setApartmentFocus(rid);
         applyWorldCameraMode();
+        renderWorldPanel();
+      });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll('[data-world-actor]'), function (btn) {
+      on(btn, 'click', function () {
+        State.world.observeKey = btn.getAttribute('data-world-actor') || 'primary';
         renderWorldPanel();
       });
     });
@@ -5558,6 +5623,30 @@
       }).catch(function () { State.living.pairLoading = false; });
   }
   function companionAvatar() { return (State.living && State.living.companion) || ''; }
+  function residentProxyList() {
+    var out = [];
+    var actors = (State.world && State.world.actors) || {};
+    Object.keys(actors).forEach(function (key) {
+      if (key.indexOf('resident_') !== 0) return;
+      var a = actors[key]; if (!a || !a.avatar) return;
+      var pl = a.plan || null;
+      var route = [];
+      if (pl && Array.isArray(pl.route)) route = apartmentLinkRoutePoints(pl.route);
+      out.push({
+        key: key, avatar: a.avatar, name: avatarDisplayName(a.avatar), room: a.room || 'living',
+        scene: a.scene || sceneForRoom(a.room || 'living'), activity_name: a.activity_name || a.activity || '',
+        status: a.status || 'idle', enter: !!(pl && pl.changed), travel_s: pl && pl.travel_s ? Number(pl.travel_s) : 0,
+        route: route, from: pl && pl.from ? { x: Number(pl.from[0]), z: Number(pl.from[1]) } : null,
+        target: pl && pl.target ? { x: Number(pl.target[0]), z: Number(pl.target[1]) } : null,
+        plan_seq: (pl && pl.seq) || (a.plan && a.plan.seq) || 0
+      });
+    });
+    return out;
+  }
+  function applyServerResidentPlansNow(residents) {
+    if (!Array.isArray(residents) || !residents.length) return;
+    applyServerResidentPlans(residents);
+  }
   function companionActive() {
     var cid = companionAvatar();
     return !!cid && cid !== settings.visualAvatar && settings.visualAvatar !== 'mateo' &&
@@ -6079,6 +6168,24 @@
         });
       }
     }
+    if (els.livingResidents) {
+      var chosen = (State.living.residentsConfig || State.living.config && State.living.config.companions || []).slice();
+      var resSig = settings.visualAvatar + '|' + chosen.join(',');
+      if (els.livingResidents.dataset.sig !== resSig) {
+        els.livingResidents.dataset.sig = resSig;
+        els.livingResidents.innerHTML = '';
+        var avail = galleryOptions('avatars').filter(function (a) { return a.id !== settings.visualAvatar; });
+        avail.forEach(function (a) {
+          var btn = makeEl('button', 'chip resident-chip' + (chosen.indexOf(a.id) >= 0 ? ' is-active' : ''), a.name || a.id);
+          btn.type = 'button'; btn.setAttribute('data-resident-avatar', a.id);
+          btn.setAttribute('aria-pressed', chosen.indexOf(a.id) >= 0 ? 'true' : 'false');
+          els.livingResidents.appendChild(btn);
+        });
+      }
+      if (els.livingResidentsStatus) {
+        setText(els.livingResidentsStatus, chosen.length ? ('Aktiv: ' + (chosen.length + 1) + ' Bewohner · vollständig gerendert werden je nach Gerät bis zu 2, weitere als vereinfachte Präsenz, sofern im Raum.').replace('bis zu 2', 'bis zu 2 (mobil) / 3 (Desktop)') : 'Nur der Hauptavatar ist aktiv.');
+      }
+    }
     if (els.livingCompanions) {
       var comps = State.living.companions || [];
       var compSig = settings.visualAvatar + '|' + State.living.companion + '|' + comps.map(function (c) { return [c.id, c.phase_label, c.shared ? 1 : 0].join(':'); }).join('|');
@@ -6326,7 +6433,11 @@
   }
   function applyLivingPayload(msg, fromReady) {
     if (!msg || typeof msg !== 'object') return;
-    if (msg.config) { State.living.config = msg.config; State.living.loaded = true; }
+    if (msg.config) {
+      State.living.config = msg.config; State.living.loaded = true;
+      if (Array.isArray(msg.config.companions)) State.living.residentsConfig = msg.config.companions.slice(0, 6);
+      else if (State.living.companion) State.living.residentsConfig = [State.living.companion];
+    }
     if (State.living.pendingSave) { if (els.livingSaveStatus) setText(els.livingSaveStatus, State.living.pendingSave); State.living.pendingSave = ''; }
     if (msg.mode && ['manual', 'living', 'paused'].indexOf(msg.mode) >= 0) {
       var nowMode = Date.now();
@@ -6348,6 +6459,10 @@
     if (Array.isArray(msg.music_playlist)) State.living.musicPlaylist = msg.music_playlist;
     if (typeof msg.companion === 'string') State.living.companion = msg.companion;
     if (Array.isArray(msg.companions)) State.living.companions = msg.companions;
+    if (Array.isArray(msg.residents)) {
+      State.living.residentsCurrent = msg.residents;
+      applyServerResidentPlans(msg.residents);
+    }
     if (msg.ha && typeof msg.ha === 'object') { State.living.ha = msg.ha; try { applyWorldDayLight(true); } catch (e) {} }
     if (msg.profile && typeof msg.profile === 'object') State.living.profile = msg.profile;
     if (typeof msg.updated_at === 'number') State.living.updatedAt = msg.updated_at;
@@ -6574,6 +6689,10 @@
   }
   function onLivingAction(msg) {
     if (!msg || typeof msg !== 'object' || !msg.id) return;
+    // Persistent additional residents are part of every living action, even
+    // when the action arrived during startup / before apartment routing or
+    // was queued for clip readiness.  Apply them before any early return.
+    if (Array.isArray(msg.residents)) applyServerResidentPlansNow(msg.residents);
     if (State.living.mode !== 'living') return;
     if (Date.now() < State.living.manualHoldUntil) return;
     if (State.rec || State.transcribing || isTurnActive() || State.sessionState === 'thinking' || State.sessionState === 'speaking') return;
@@ -6736,7 +6855,15 @@
       avatar: settings.visualAvatar,
       playlist: livingResolveActivityList(plText, false),
       music_playlist: livingResolveActivityList(mplText, true),
-      companion: els.livingCompanion ? els.livingCompanion.value : (State.living.companion || '')
+      companion: els.livingCompanion ? els.livingCompanion.value : (State.living.companion || ''),
+      companions: (function () {
+        var picked = [];
+        if (els.livingResidents) Array.prototype.forEach.call(els.livingResidents.querySelectorAll('[data-resident-avatar].is-active'), function (b) {
+          var a = b.getAttribute('data-resident-avatar'); if (a && picked.indexOf(a) < 0) picked.push(a);
+        });
+        if (els.livingCompanion && els.livingCompanion.value && picked.indexOf(els.livingCompanion.value) < 0) picked.unshift(els.livingCompanion.value);
+        return picked;
+      })()
     };
     if (schedText) {
       try {
@@ -9092,6 +9219,20 @@
       livingSend({ ha_react: next, home_assistant: { enabled: next }, avatar: settings.visualAvatar });
     });
     on(els.livingCompanion, 'change', function () { setCompanionAvatar(els.livingCompanion.value || ''); });
+    if (els.livingResidents) on(els.livingResidents, 'click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('[data-resident-avatar]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-resident-avatar') || '';
+      if (!id) return;
+      var chosen = (State.living.residentsConfig || []).slice();
+      var pos = chosen.indexOf(id);
+      if (pos >= 0) chosen.splice(pos, 1);
+      else if (chosen.length < 6) chosen.push(id);
+      State.living.residentsConfig = chosen;
+      if (els.livingResidents) els.livingResidents.dataset.sig = '';
+      renderLivingUI();
+      livingSend({ companions: chosen, avatar: settings.visualAvatar });
+    });
     on(els.livingOutfitPrimary, 'change', function () { applyLivingOutfitChoice(settings.visualAvatar, els.livingOutfitPrimary.value || ''); });
     on(els.livingCompanionOutfit, 'change', function () { if (companionAvatar()) applyLivingOutfitChoice(companionAvatar(), els.livingCompanionOutfit.value || ''); });
     on(els.companionRemove, 'click', function () { setCompanionAvatar(''); });

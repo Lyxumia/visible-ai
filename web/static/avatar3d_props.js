@@ -56,6 +56,7 @@
     "focusZ": -0.23,
     "waterY": 0.415,
     "backrest": true,
+    "floorY": 0.116,
     "approach": {
       "x": 0.43,
       "z": 0.78
@@ -160,11 +161,11 @@
   },
   "k70_clean_bathtub": {
     "slot": "tub_clean",
-    "x": 0.62,
-    "z": 0.75,
-    "yaw": 0.1608,
-    "focusX": 0.5,
-    "focusZ": 0.2,
+    "x": 0.75,
+    "z": 0.42,
+    "yaw": 0.40,
+    "focusX": 0.65,
+    "focusZ": 0.30,
     "floorY": 0.0155
   },
   "w70_cool_down": {
@@ -236,19 +237,19 @@
     fridge: { x: 0.86, z: -1.405, w: 0.72, d: 0.67, h: 1.95 },
     sink: { x: -1.85, z: -0.225, topY: 0.995 }, cooktop: { x: -0.05, z: -0.225, topY: 0.995 },
     prep: { x: -0.56, z: -0.20, topY: 0.995 }, mixStation: { x: 0.36, z: -0.18, topY: 0.995 },
-    wipeStation: { x: -1.05, z: -0.20, topY: 0.995 }, islandStool: { x: 0.35, z: 1.10, seatY: 0.528 },
-    dining: { x: 2.02, z: 0.38, w: 1.04, d: 0.80, topY: 0.775, thick: 0.034 },
-    chairs: [{ x: 1.72, z: -0.24, seatY: 0.48, yaw: 0 }, { x: 2.32, z: -0.24, seatY: 0.48, yaw: 0 }],
+    wipeStation: { x: -1.05, z: -0.20, topY: 0.995 }, islandStool: { x: 0.35, z: 1.15, seatY: 0.528 },
+    dining: { x: 2.02, z: 0.38, w: 1.04, d: 0.80, topY: 0.757, thick: 0.034 },
+    chairs: [{ x: 1.72, z: -0.50, seatY: 0.48, yaw: 0 }, { x: 2.32, z: -0.50, seatY: 0.48, yaw: 0 }],
     nook: { x: 3.24, z: -0.52, cushionTop: 0.040 },
     nookSeats: [{ x: 2.76, z: -0.52 }, { x: 3.70, z: -0.52 }, { x: 3.24, z: -0.52 }]
   };
   var STUDY_GEOMETRY = {
     floorY: 0.0155,
     room: { x0: -2.35, x1: 2.35, z0: -1.78, z1: 1.45 },
-    desk: { x: 0.0, z: -0.55, w: 2.05, d: 0.75, topY: 0.76 },
+    desk: { x: 0.0, z: -0.55, w: 2.05, d: 0.75, topY: 0.722, thick: 0.020 },
     chair: { x: 0.0, z: 0.02, seatY: 0.44 },
-    monitor: { x: 0.08, z: -0.56, y: 0.76, yaw: 0.10 },
-    laptop: { x: 0.0, z: -0.33, y: 0.76 },
+    monitor: { x: 0.08, z: -0.56, y: 0.722, yaw: 0.10 },
+    laptop: { x: 0.0, z: -0.33, y: 0.722 },
     bookshelf: { x: 1.48, z: -1.60, w: 0.95, h: 2.08 }
   };
   var SAUNA_GEOMETRY = {
@@ -297,7 +298,7 @@
   };
   root.Avatar3DScenes = root.__MATEO_SCENE_CONST;
 
-  var MANIFEST_URL = '/static/avatar3d/prop_bindings.json?v=77';
+  var MANIFEST_URL = '/static/avatar3d/prop_bindings.json?v=78';
   var _manifestCache = null;
   function loadManifest() {
     if (root.__MATEO_PROP_MANIFEST__) return Promise.resolve(root.__MATEO_PROP_MANIFEST__);
@@ -1804,12 +1805,27 @@
     var floor = this._groundY();
     if (this.showerOn) floor = 0.07;
     else if (slot === 'tub') floor = 0.110;
+    if (anchor && anchor.floorY != null) floor = Number(anchor.floorY);
     var tub = GEO.tub || BATH_GEOMETRY.tub;
     var tx = tub.cx, tz = tub.cz, iRx = tub.innerRx, iRz = tub.innerRz, oRx = tub.outerRx, oRz = tub.outerRz;
     var bottomY = 0.055, topY = 0.57;
     var minY = Infinity, maxY = -Infinity, floorDepth = 0, floorPts = 0;
     var wallHits = 0, maxWall = 0, outside = 0, farOutside = 0, checked = 0;
     var worst = null, outerHits = 0;
+    var obsBoxes = [];
+    try {
+      var wcG = GEO.wc || { x: 1.0, z: 0.8, seatY: 0.44 };
+      var wcxO = Number(wcG.x) || 1.0, wczO = Number(wcG.z) || 0.8, tankX = Number(wcG.tankX) || 1.29;
+      obsBoxes.push({ name: 'wc_bowl', x0: wcxO - 0.17, x1: wcxO + 0.18, y0: 0.03, y1: 0.50, z0: wczO - 0.22, z1: wczO + 0.22 });
+      obsBoxes.push({ name: 'wc_tank', x0: tankX - 0.09, x1: tankX + 0.09, y0: 0.42, y1: 0.86, z0: wczO - 0.23, z1: wczO + 0.23 });
+      var stG = GEO.stool || { x: -0.22, z: 0.58, topY: 0.50 };
+      obsBoxes.push({ name: 'stool', x0: (Number(stG.x) || -0.22) - 0.255, x1: (Number(stG.x) || -0.22) + 0.255,
+        y0: 0.015, y1: Number(stG.topY) || 0.50, z0: (Number(stG.z) || 0.58) - 0.255, z1: (Number(stG.z) || 0.58) + 0.255 });
+      var skG = GEO.sink || { x: -1.03, z: -0.06, topY: 0.82 };
+      obsBoxes.push({ name: 'sink', x0: (Number(skG.x) || -1.03) - 0.23, x1: (Number(skG.x) || -1.03) + 0.23,
+        y0: 0.015, y1: Number(skG.topY) || 0.82, z0: (Number(skG.z) || -0.06) - 0.20, z1: (Number(skG.z) || -0.06) + 0.20 });
+    } catch (eObs) {}
+    var obsHits = {}, obsMax = 0, obsWorst = null;
     for (var i = 0; i < idx.length; i++) {
       var vi = idx[i];
       body.boneTransform(vi, v); v.applyMatrix4(body.matrixWorld);
@@ -1828,7 +1844,15 @@
         // body surface is inside the solid wall band between inner and outer shell below the rim
         wallHits++;
         var w = Math.min(rIn - 1.0, 1.0 - rOut);
-        if (w > maxWall) { maxWall = w; worst = { x: Math.round(v.x * 1000) / 1000, y: Math.round(v.y * 1000) / 1000, z: Math.round(v.z * 1000) / 1000, restY: Math.round(pos.getY(vi) * 1000) / 1000, rIn: Math.round(rIn * 1000) / 1000, rOut: Math.round(rOut * 1000) / 1000 }; }
+        if (w > maxWall) {
+          maxWall = w;
+          var wbone = '';
+          try {
+            var siW = body.geometry.attributes.skinIndex, swW = body.geometry.attributes.skinWeight, skW = body.skeleton && body.skeleton.bones || [];
+            if (siW && swW) { var bwW = -1, bjW = 0; for (var wwi = 0; wwi < 4; wwi++) { var wwv = swW.getComponent ? swW.getComponent(vi, wwi) : swW.array[vi * 4 + wwi]; if (wwv > bwW) { bwW = wwv; bjW = siW.getComponent ? siW.getComponent(vi, wwi) : siW.array[vi * 4 + wwi]; } } wbone = (skW[bjW] && skW[bjW].name) || ''; }
+          } catch (eWB) {}
+          worst = { x: Math.round(v.x * 1000) / 1000, y: Math.round(v.y * 1000) / 1000, z: Math.round(v.z * 1000) / 1000, restY: Math.round(pos.getY(vi) * 1000) / 1000, rIn: Math.round(rIn * 1000) / 1000, rOut: Math.round(rOut * 1000) / 1000, bone: wbone };
+        }
       } else if (rOut >= 0.995 && v.y < 0.54) {
         outside++;
         if (rOut > 1.10) farOutside++;
@@ -1837,11 +1861,32 @@
         outerHits++;
       }
     }
+    for (var oi = 0; oi < obsBoxes.length; oi++) {
+      var ob = obsBoxes[oi];
+      for (var oj = 0; oj < idx.length; oj++) {
+        var vj = idx[oj];
+        body.boneTransform(vj, v); v.applyMatrix4(body.matrixWorld);
+        if (v.x > ob.x0 + .006 && v.x < ob.x1 - .006 && v.y > ob.y0 + .006 && v.y < ob.y1 - .006 && v.z > ob.z0 + .006 && v.z < ob.z1 - .006) {
+          var od = Math.min(v.x - ob.x0, ob.x1 - v.x, v.y - ob.y0, ob.y1 - v.y, v.z - ob.z0, ob.z1 - v.z);
+          if (!obsHits[ob.name] || od > obsHits[ob.name].depth) {
+            var obone = '';
+            try {
+              var siO = body.geometry.attributes.skinIndex, swO = body.geometry.attributes.skinWeight, skO = body.skeleton && body.skeleton.bones || [];
+              if (siO && swO) { var bwO = -1, bjO = 0; for (var woi = 0; woi < 4; woi++) { var wov = swO.getComponent ? swO.getComponent(vj, woi) : swO.array[vj * 4 + woi]; if (wov > bwO) { bwO = wov; bjO = siO.getComponent ? siO.getComponent(vj, woi) : siO.array[vj * 4 + woi]; } } obone = (skO[bjO] && skO[bjO].name) || ''; }
+            } catch (eOB) {}
+            obsHits[ob.name] = { depth: Math.round(od * 1000) / 1000, bone: obone,
+              point: [Math.round(v.x * 1000) / 1000, Math.round(v.y * 1000) / 1000, Math.round(v.z * 1000) / 1000] };
+          }
+          if (od > obsMax) { obsMax = od; obsWorst = { name: ob.name, depth: Math.round(od * 1000) / 1000, bone: obone }; }
+        }
+      }
+    }
     return {
       actor: isComp ? 'companion' : 'primary', scene: 'bathroom', slot: slot, anchor: anchor ? { x: anchor.x, z: anchor.z, yaw: anchor.yaw } : null,
       points: idx.length, checked: checked, minY: Math.round(minY * 1000) / 1000, floor: floor, floorDepth: Math.round(floorDepth * 1000) / 1000,
       floorPoints: floorPts, wallHits: wallHits, maxWall: Math.round(maxWall * 10000) / 10000, worstWall: worst,
       outsideBelowRim: outside, farOutsideBelowRim: farOutside, rimContact: outerHits,
+      furnitureHits: obsHits, furnitureMax: Math.round(obsMax * 1000) / 1000, worstFurniture: obsWorst,
       bounds: actor._lastBounds || null
     };
   };
@@ -1866,7 +1911,7 @@
       FY = K.floorY || 0.0155;
       var IS = K.island || { x: -0.8, z: 0.03, w: 2.85, d: 0.78, topY: 0.995 };
       TOP = IS.topY || 1.035;
-      var DD = K.dining || { x: 1.85, z: 0.26, w: 1.22, d: 0.80, topY: 0.76 };
+      var DD = K.dining || { x: 2.02, z: 0.38, w: 1.04, d: 0.80, topY: 0.757, thick: 0.034 };
       DT = DD.topY || 0.76; DZ = DD.z != null ? DD.z : 0.26;
       boxes.push({ name: 'island_body', x0: IS.x - IS.w / 2, x1: IS.x + IS.w / 2, y0: FY, y1: TOP - .045, z0: IS.z - IS.d / 2, z1: IS.z + IS.d / 2 });
       boxes.push({ name: 'island_top', x0: IS.x - IS.w / 2 - .05, x1: IS.x + IS.w / 2 + .05, y0: TOP - .05, y1: TOP, z0: IS.z - IS.d / 2 - .02, z1: IS.z + IS.d / 2 + .02 });
@@ -1901,9 +1946,9 @@
     } else {
       var S = geo.study || STUDY_GEOMETRY;
       FY = S.floorY || 0.0155;
-      DS = S.desk || { x: 0, z: -0.55, w: 2.05, d: 0.75, topY: 0.76 };
+      DS = S.desk || { x: 0, z: -0.55, w: 2.05, d: 0.75, topY: 0.722, thick: 0.020 };
       DTOP = DS.topY || 0.76;
-      boxes.push({ name: 'desk_top', x0: DS.x - DS.w / 2 + .03, x1: DS.x + DS.w / 2 - .03, y0: DTOP - .048, y1: DTOP, z0: DS.z - DS.d / 2 + .03, z1: DS.z + DS.d / 2 - .03 });
+      boxes.push({ name: 'desk_top', x0: DS.x - DS.w / 2 + .03, x1: DS.x + DS.w / 2 - .03, y0: DTOP - (DS.thick || .028), y1: DTOP, z0: DS.z - DS.d / 2 + .03, z1: DS.z + DS.d / 2 - .03 });
       boxes.push({ name: 'bookshelf', x0: 0.93, x1: 1.97, y0: FY, y1: 2.12, z0: -1.80, z1: -1.37 });
     }
     var minY = Infinity, maxY = -Infinity, minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
@@ -1915,16 +1960,31 @@
       if (v.y < minY) minY = v.y; if (v.y > maxY) maxY = v.y;
       if (v.x < minX) minX = v.x; if (v.x > maxX) maxX = v.x;
       if (v.z < minZ) minZ = v.z; if (v.z > maxZ) maxZ = v.z;
-      if (v.y < floor - 0.018) { floorHits++; if (floor - v.y > floorWorst) floorWorst = floor - v.y; }
+      if (v.y < floor - 0.010) { floorHits++; if (floor - v.y > floorWorst) floorWorst = floor - v.y; }
       for (var bi = 0; bi < boxes.length; bi++) {
-        var b = boxes[bi], m = 0.02;
+        var b = boxes[bi], m = 0.006;
         // recessed sink cutout in the island top is free space above the basin
         if ((b.name === 'island_top' || b.name === 'island_body') && v.x > -2.16 && v.x < -1.54 && v.z > -0.42 && v.z < -0.03 && v.y > 0.90) continue;
         if (v.x > b.x0 + m && v.x < b.x1 - m && v.z > b.z0 + m && v.z < b.z1 - m && v.y > b.y0 + m && v.y < b.y1 - m) {
           var depth = Math.min(v.x - b.x0, b.x1 - v.x, v.z - b.z0, b.z1 - v.z, v.y - b.y0, b.y1 - v.y);
           var cur = hits[b.name];
-          if (!cur || depth > cur.depth) hits[b.name] = { depth: Math.round(depth * 1000) / 1000,
-            point: [Math.round(v.x * 1000) / 1000, Math.round(v.y * 1000) / 1000, Math.round(v.z * 1000) / 1000], restY: Math.round(pos.getY(vi) * 1000) / 1000 };
+          if (!cur || depth > cur.depth) {
+            var boneName = '';
+            try {
+              var siA = body.geometry.attributes.skinIndex, swA = body.geometry.attributes.skinWeight, skB = body.skeleton && body.skeleton.bones || [];
+              if (siA && swA) {
+                var bwv = -1, bjv = 0;
+                for (var wi = 0; wi < 4; wi++) {
+                  var wv = swA.getComponent ? swA.getComponent(vi, wi) : swA.array[vi * 4 + wi];
+                  if (wv > bwv) { bwv = wv; bjv = siA.getComponent ? siA.getComponent(vi, wi) : siA.array[vi * 4 + wi]; }
+                }
+                boneName = (skB[bjv] && skB[bjv].name) || '';
+              }
+            } catch (eBone) {}
+            hits[b.name] = { depth: Math.round(depth * 1000) / 1000,
+              point: [Math.round(v.x * 1000) / 1000, Math.round(v.y * 1000) / 1000, Math.round(v.z * 1000) / 1000],
+              restY: Math.round(pos.getY(vi) * 1000) / 1000, bone: boneName };
+          }
         }
       }
     }
@@ -1960,6 +2020,11 @@
         }
       }
     }
+    var seatGapActualVal = (actualSeatTop != null && isFinite(seatContact)) ? (seatContact - actualSeatTop) : null;
+    // Side-lying lounger clips rest on the lowest body surface, not the buttock set.
+    if (anchor && /^lounger/.test(String(anchor.seatSlot || '')) && actualSeatTop != null && isFinite(minY)) {
+      seatGapActualVal = minY - actualSeatTop;
+    }
     return {
       scene: scene, actor: isComp ? 'companion' : 'primary', clip: (isComp && actor.currentClip) || this.currentClip || '',
       anchor: anchor ? { key: anchor.key || '', x: anchor.x, z: anchor.z, yaw: anchor.yaw, seatTop: anchor.seatTop != null ? anchor.seatTop : null } : null,
@@ -1973,7 +2038,7 @@
       seatTarget: anchor && anchor.seatTop != null ? Number(anchor.seatTop) : null,
       seatGap: (isFinite(seatContact) && anchor && anchor.seatTop != null) ? Math.round((seatContact - Number(anchor.seatTop)) * 1000) / 1000 : null,
       seatActualTop: actualSeatTop != null ? Math.round(actualSeatTop * 1000) / 1000 : null,
-      seatGapActual: (actualSeatTop != null && isFinite(seatContact)) ? Math.round((seatContact - actualSeatTop) * 1000) / 1000 : null,
+      seatGapActual: seatGapActualVal != null ? Math.round(seatGapActualVal * 1000) / 1000 : null,
       pelvis: [Math.round(pv.x * 1000) / 1000, Math.round(pv.y * 1000) / 1000, Math.round(pv.z * 1000) / 1000],
       collisions: hits, collisionCount: Object.keys(hits).length,
       topY: scene === 'kitchen' ? TOP : DTOP

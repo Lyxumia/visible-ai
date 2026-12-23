@@ -381,12 +381,12 @@ class ApartmentClientContractTests(unittest.TestCase):
         self.assertEqual(self.app, self.app_static)
         self.assertEqual(self.html, (WEB / "static/index.html").read_text(encoding="utf-8"))
         self.assertEqual(self.css, (WEB / "static/styles.css").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v79"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v79';", self.app)
-        self.assertIn("var VERSION = 'mateo-v79';", self.sw)
-        for tok in ("/static/app.js?v=82", "/static/avatar3d.js?v=48", "/static/avatar3d_layout.js?v=7",
-                    "/static/avatar3d_apartment.js?v=10", "/static/avatar3d_companion.js?v=19",
-                    "/static/avatar3d_props.js?v=7", "/static/styles.css?v=55", "/static/avatar3d/apartment.json"):
+        self.assertIn('content="mateo-v80"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v80';", self.app)
+        self.assertIn("var VERSION = 'mateo-v80';", self.sw)
+        for tok in ("/static/app.js?v=83", "/static/avatar3d.js?v=49", "/static/avatar3d_layout.js?v=7",
+                    "/static/avatar3d_apartment.js?v=11", "/static/avatar3d_companion.js?v=19",
+                    "/static/avatar3d_props.js?v=8", "/static/styles.css?v=55", "/static/avatar3d/apartment.json"):
             self.assertIn(tok, self.html if tok != "/static/avatar3d/apartment.json" else self.sw, tok)
             self.assertIn(tok, self.sw, tok)
         # Script order: layout before avatar3d, apartment layer after companion, before app.

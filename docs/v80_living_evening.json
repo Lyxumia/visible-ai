@@ -1,0 +1,291 @@
+{
+ "method": "accelerated virtual-time LivingController run, 1-s ticks, isolated VISIBLE_DATA, 4 active residents",
+ "start": "2026-12-23T18:00:00",
+ "minutes": 60,
+ "ticks": 3600,
+ "residents": [
+  "mateo_busch",
+  "colten_derozen",
+  "mark_phillips",
+  "matthias_schweighoefer"
+ ],
+ "primary_events": 3,
+ "unique_primary_activities": 2,
+ "immediate_identical_repeats": 0,
+ "same_family_consecutive": 0,
+ "shared_events": 1,
+ "shared_without_colocated_companion": [],
+ "seat_conflicts": [],
+ "resident_activity_changes": {
+  "mateo_busch": 3,
+  "colten_derozen": 3,
+  "mark_phillips": 4,
+  "matthias_schweighoefer": 6
+ },
+ "hold_seconds": {
+  "min": 326.6,
+  "median": 772.1,
+  "max": 2077.2
+ },
+ "scenes_visited": {
+  "kitchen": 3
+ },
+ "top_repeated_activities": [
+  [
+   "k70_wash_talk_girl",
+   2
+  ],
+  [
+   "k70_island_rested",
+   1
+  ]
+ ],
+ "events": [
+  {
+   "t_s": 0,
+   "actor": "primary",
+   "id": "k70_wash_talk_girl",
+   "name": "Geschirr spülen & plaudern · Rolle A",
+   "scene": "kitchen",
+   "phase": "dinner",
+   "hold_s": 671.2,
+   "shared": false,
+   "pair_id": "",
+   "residents": {
+    "mark_phillips": [
+     "k70_cut_talk",
+     "kitchen",
+     1644.3
+    ],
+    "matthias_schweighoefer": [
+     "ls_confessing_03",
+     "sofa",
+     803.8
+    ]
+   }
+  },
+  {
+   "t_s": 672,
+   "actor": "primary",
+   "id": "k70_island_rested",
+   "name": "Kücheninsel · angelehnt plaudern",
+   "scene": "kitchen",
+   "phase": "dinner",
+   "hold_s": 1639.8,
+   "shared": false,
+   "pair_id": "",
+   "residents": {
+    "mark_phillips": [
+     "k70_cut_talk",
+     "kitchen",
+     1644.3
+    ],
+    "matthias_schweighoefer": [
+     "ls_confessing_03",
+     "sofa",
+     803.8
+    ]
+   }
+  },
+  {
+   "t_s": 2312,
+   "actor": "primary",
+   "id": "k70_wash_talk_girl",
+   "name": "Geschirr spülen & plaudern · Rolle A",
+   "scene": "kitchen",
+   "phase": "dinner",
+   "hold_s": 1500.0,
+   "shared": true,
+   "pair_id": "pair_wash_dishes_talk",
+   "residents": {
+    "mark_phillips": [
+     "a2_gehvariante_02",
+     "living",
+     686.4
+    ],
+    "matthias_schweighoefer": [
+     "ls_conversation_sit_05",
+     "living",
+     772.1
+    ]
+   }
+  }
+ ],
+ "resident_events": [
+  {
+   "t_s": 0,
+   "avatar": "mateo_busch",
+   "id": "k70_wash_talk_girl",
+   "scene": "kitchen",
+   "hold_s": null,
+   "started_at": 1798045200.0,
+   "ended_at": 1798045871.2
+  },
+  {
+   "t_s": 0,
+   "avatar": "colten_derozen",
+   "id": "k70_laptop_desk",
+   "scene": "study",
+   "hold_s": 2077.2,
+   "started_at": 1798045200.0,
+   "ended_at": 1798047277.2
+  },
+  {
+   "t_s": 0,
+   "avatar": "mark_phillips",
+   "id": "k70_cut_talk",
+   "scene": "kitchen",
+   "hold_s": 1644.3,
+   "started_at": 1798045200.0,
+   "ended_at": 1798046844.3
+  },
+  {
+   "t_s": 0,
+   "avatar": "matthias_schweighoefer",
+   "id": "ls_confessing_03",
+   "scene": "sofa",
+   "hold_s": 803.8,
+   "started_at": 1798045200.0,
+   "ended_at": 1798046003.8
+  },
+  {
+   "t_s": 672,
+   "avatar": "mateo_busch",
+   "id": "k70_island_rested",
+   "scene": "kitchen",
+   "hold_s": null,
+   "started_at": 1798045872.0,
+   "ended_at": 1798047511.8
+  },
+  {
+   "t_s": 804,
+   "avatar": "matthias_schweighoefer",
+   "id": "ls_sit_chair_04",
+   "scene": "sofa",
+   "hold_s": 329.7,
+   "started_at": 1798046004.0,
+   "ended_at": 1798046333.7
+  },
+  {
+   "t_s": 1134,
+   "avatar": "matthias_schweighoefer",
+   "id": "koya_dance_02",
+   "scene": "living",
+   "hold_s": 326.6,
+   "started_at": 1798046334.0,
+   "ended_at": 1798046660.6
+  },
+  {
+   "t_s": 1461,
+   "avatar": "matthias_schweighoefer",
+   "id": "a2_handynutzung_03",
+   "scene": "living",
+   "hold_s": 692.8,
+   "started_at": 1798046661.0,
+   "ended_at": 1798047353.8
+  },
+  {
+   "t_s": 1645,
+   "avatar": "mark_phillips",
+   "id": "a2_dialog_zwei_03",
+   "scene": "living",
+   "hold_s": 551.3,
+   "started_at": 1798046845.0,
+   "ended_at": 1798047396.3
+  },
+  {
+   "t_s": 2078,
+   "avatar": "colten_derozen",
+   "id": "a2lie_aufwachen_03",
+   "scene": "bedroom",
+   "hold_s": 363.5,
+   "started_at": 1798047278.0,
+   "ended_at": 1798047641.5
+  },
+  {
+   "t_s": 2154,
+   "avatar": "matthias_schweighoefer",
+   "id": "ls_conversation_sit_05",
+   "scene": "living",
+   "hold_s": 772.1,
+   "started_at": 1798047354.0,
+   "ended_at": 1798048126.1
+  },
+  {
+   "t_s": 2197,
+   "avatar": "mark_phillips",
+   "id": "a2_gehvariante_02",
+   "scene": "living",
+   "hold_s": 686.4,
+   "started_at": 1798047397.0,
+   "ended_at": 1798048083.4
+  },
+  {
+   "t_s": 2312,
+   "avatar": "mateo_busch",
+   "id": "k70_wash_talk_girl",
+   "scene": "kitchen",
+   "hold_s": null,
+   "started_at": 1798047512.0,
+   "ended_at": 1798049012.0
+  },
+  {
+   "t_s": 2312,
+   "avatar": "colten_derozen",
+   "id": "k70_wash_talk_guy",
+   "scene": "kitchen",
+   "hold_s": 1500.0,
+   "started_at": 1798047512.0,
+   "ended_at": 1798049012.0
+  },
+  {
+   "t_s": 2884,
+   "avatar": "mark_phillips",
+   "id": "fitness_deadlift",
+   "scene": "fitness",
+   "hold_s": 1452.9,
+   "started_at": 1798048084.0,
+   "ended_at": 1798049536.9
+  },
+  {
+   "t_s": 2927,
+   "avatar": "matthias_schweighoefer",
+   "id": "rascgal_sit_05",
+   "scene": "sofa",
+   "hold_s": 1070.5,
+   "started_at": 1798048127.0,
+   "ended_at": 1798049197.5
+  }
+ ],
+ "final_actors": {
+  "primary": {
+   "avatar": "mateo_busch",
+   "room": "kitchen",
+   "activity": "k70_wash_talk_girl",
+   "activity_name": "Geschirr spülen & plaudern · Rolle A",
+   "status": "activity"
+  },
+  "companion": {
+   "avatar": "colten_derozen",
+   "room": "kitchen",
+   "activity": "k70_wash_talk_guy",
+   "activity_name": "Geschirr spülen & plaudern · Rolle B",
+   "status": "activity"
+  },
+  "resident_mark_phillips": {
+   "avatar": "mark_phillips",
+   "room": "fitness",
+   "activity": "fitness_deadlift",
+   "activity_name": "Kreuzheben",
+   "status": "activity"
+  },
+  "resident_matthias_schweighoefer": {
+   "avatar": "matthias_schweighoefer",
+   "room": "living",
+   "activity": "rascgal_sit_05",
+   "activity_name": "Sitzsequenz 4 · ruhige sitzende Pose",
+   "status": "activity"
+  }
+ },
+ "ok": true
+}

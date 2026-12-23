@@ -137,7 +137,7 @@ class PropBindingV69Tests(unittest.TestCase):
         self.assertIn("sh.low ? 192 : 256", src)
         self.assertIn("this._propLow ? 0.26 : 0.13", src)
         html = (WEB / "index.html").read_text(encoding="utf-8")
-        self.assertIn("/static/avatar3d_props.js?v=7", html)
+        self.assertIn("/static/avatar3d_props.js?v=8", html)
         self.assertEqual(html, (WEB / "static/index.html").read_text(encoding="utf-8"))
         # Companion integration for concurrent multi-avatar props.
         comp = (WEB / "static/avatar3d_companion.js").read_text(encoding="utf-8")
@@ -223,11 +223,12 @@ class LivingV69Tests(unittest.TestCase):
         phone = cat["ls_phone_talk1_02"]
         block = {"phase": "leisure", "label": "Freizeit", "scene": "living"}
         hold = living._hold_seconds(phone, block, {"energy": 0.8}, False)
-        self.assertGreaterEqual(hold, 55.0)
-        self.assertLessEqual(hold, 120.0)
+        # v80: coherent session lengths in minutes (computer/leisure 20-60 min).
+        self.assertGreaterEqual(hold, 500.0)
+        self.assertLessEqual(hold, 3600.0)
         bath_hold = living._hold_seconds(cat["bad_bath"], {"phase": "relaxation", "scene": "bathroom"}, {"energy": 0.7}, False)
-        self.assertGreaterEqual(bath_hold, 55.0)
-        self.assertLessEqual(bath_hold, 120.0)
+        self.assertGreaterEqual(bath_hold, 600.0)
+        self.assertLessEqual(bath_hold, 1800.0)
         pvars = living.variant_payloads(phone, cat)
         self.assertGreaterEqual(len(pvars), 4)
         self.assertTrue(all(v["prop_binding"]["mode"] == "call" for v in pvars[1:] if v.get("prop_binding")))
@@ -262,8 +263,8 @@ class LivingV69Tests(unittest.TestCase):
             self.assertIn(act["id"], ("bad_bath", "bad_bathtub_relax"))
             self.assertEqual(act["scene"], "bathroom")
             self.assertEqual(act["effect"], "bath")
-            self.assertGreaterEqual(float(act["hold_s"]), 55.0)
-            self.assertLessEqual(float(act["hold_s"]), 120.0)
+            self.assertGreaterEqual(float(act["hold_s"]), 300.0)
+            self.assertLessEqual(float(act["hold_s"]), 3600.0)
             self.assertEqual({v["id"] for v in act.get("variants", [])}, {"bad_bath", "bad_bathtub_relax"})
             self.assertEqual(act.get("session_group"), "bath_bathe")
             self.assertEqual(ctrl.current.get("session_group"), "bath_bathe")
@@ -297,21 +298,21 @@ class LivingV69Tests(unittest.TestCase):
 
 class BuildV69Tests(unittest.TestCase):
     def test_build_versions_assets_and_copy_sync(self):
-        self.assertEqual(config.WEB_BUILD, "mateo-v79")
+        self.assertEqual(config.WEB_BUILD, "mateo-v80")
         html = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (WEB / "static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v79"', html)
+        self.assertIn('content="mateo-v80"', html)
         app = (WEB / "app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (WEB / "static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v79';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v80';", app)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v79';", sw)
-        for tok in ("/static/app.js?v=82", "/static/jannik.js?v=16", "/static/avatar3d.js?v=48",
-                    "/static/avatar3d_props.js?v=7", "/static/avatar3d_companion.js?v=19",
+        self.assertIn("var VERSION = 'mateo-v80';", sw)
+        for tok in ("/static/app.js?v=83", "/static/jannik.js?v=16", "/static/avatar3d.js?v=49",
+                    "/static/avatar3d_props.js?v=8", "/static/avatar3d_companion.js?v=19",
                     "/static/styles.css?v=55", "/static/avatar3d/prop_bindings.json"):
             self.assertIn(tok, sw, tok)
-        for tok in ("/static/app.js?v=82", "/static/jannik.js?v=16", "/static/avatar3d.js?v=48",
-                    "/static/avatar3d_props.js?v=7", "/static/avatar3d_companion.js?v=19",
+        for tok in ("/static/app.js?v=83", "/static/jannik.js?v=16", "/static/avatar3d.js?v=49",
+                    "/static/avatar3d_props.js?v=8", "/static/avatar3d_companion.js?v=19",
                     "/static/styles.css?v=55"):
             self.assertIn(tok, html, tok)
         self.assertEqual((WEB / "styles.css").read_bytes(), (WEB / "static/styles.css").read_bytes())

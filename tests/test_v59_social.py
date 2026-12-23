@@ -429,12 +429,12 @@ class SocialIntegrationContractTests(unittest.TestCase):
                     "social_state = social.public_state", "await sess.send_social_state()"):
             self.assertIn(tok, main)
         from app import config as app_config
-        self.assertEqual(app_config.WEB_BUILD, "mateo-v79")
-        self.assertIn("var CLIENT_BUILD = 'mateo-v79';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v79"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(app_config.WEB_BUILD, "mateo-v80")
+        self.assertIn("var CLIENT_BUILD = 'mateo-v80';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
+        self.assertIn('content="mateo-v80"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v79';", sw)
-        for tok in ("/static/app.js?v=82", "/static/avatar3d.js?v=48", "/static/avatar3d_companion.js?v=19",
+        self.assertIn("var VERSION = 'mateo-v80';", sw)
+        for tok in ("/static/app.js?v=83", "/static/avatar3d.js?v=49", "/static/avatar3d_companion.js?v=19",
                     "/static/styles.css?v=55"):
             self.assertIn(tok, (ROOT / "web/index.html").read_text(encoding="utf-8"))
             self.assertIn(tok, sw)
@@ -455,7 +455,7 @@ class SocialIntegrationContractTests(unittest.TestCase):
         seat = js[js.index("if (pose === 'seat' || pose === 'folded') {"):js.index("} else if (pose === 'sofa_lie') {")]
         self.assertIn("this.root.position.y = (top - sink) - by;", seat)
         self.assertIn("contactSet =", seat)
-        self.assertIn("var liftSeat = Math.min(0.055, w.depth - 0.012);", seat)
+        self.assertIn("var liftSeat = Math.min(0.035, w.depth - 0.005);", seat)
         self.assertIn("this.root.position.y += liftSeat;", seat)
         self.assertIn("this.root.position.y += Math.min(0.11, pen.floor.depth + 0.003);", seat)
         self.assertNotIn("this.root.position.y = 0.44", seat)

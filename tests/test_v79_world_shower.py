@@ -136,7 +136,7 @@ class WorldStateTruthTests(unittest.TestCase):
         apt = (ROOT / "web/static/avatar3d_apartment.js").read_text(encoding="utf-8")
         for token in ("rawWant = this._aptDesiredCamera()", "_aptWantCache",
                       "cp < 0.045", "ct < 0.038", "cFov < 0.45",
-                      "var posRate = want.walking ? 10.0", "var tgtRate = want.walking ? 13.0",
+                      "var posRate = want.walking ? 6.4", "var tgtRate = want.walking ? 9.0",
                       "_aptConcealBlockers(hidden, 650, now)", "sustainMs", "__aptCamHiddenAt",
                       "companion's real room stays rendered"):
             self.assertIn(token, apt, token)

@@ -8,6 +8,7 @@ private activities or private outfits; private mode disables autonomous chatter.
 from __future__ import annotations
 
 import json
+import logging
 import math
 import random
 import re
@@ -19,6 +20,8 @@ from typing import Any
 from . import apartment, config, emotions, homeassistant, jannik, memory as memory_mod, personas
 
 LIVING_MODES = ("manual", "living", "paused")
+
+log = logging.getLogger("visible.living")
 
 # Phases required by the daily routine. Pools contain public catalog IDs only.
 PHASE_LABELS = {
@@ -419,6 +422,7 @@ def living_config(cfg: dict | None = None) -> dict:
         "music_bpm": int(max(60, min(180, lc.get("music_bpm")))) if lc.get("music_bpm") else 0,
         "interaction_resume_s": float(max(5, min(300, lc.get("interaction_resume_s", 8) or 8))),
         "companion": _norm_avatar(lc.get("companion")) if lc.get("companion") else "",
+        "companions": [],
         "playlists": {},
         "schedules": {},
         "ha_react": bool(lc.get("ha_react", True)),
@@ -435,6 +439,22 @@ def living_config(cfg: dict | None = None) -> dict:
     # legacy social_activity remains the canonical effective level (apply_living_update
     # keeps both values in sync so direct config edits in either field stay consistent).
     out["social_frequency"] = {"calm": "rare", "lively": "frequent"}.get(out["social_activity"], "balanced")
+    # v80 multi-resident list.  ``companion`` stays the first additional resident
+    # for backward compatibility; ``companions`` holds all additional residents.
+    comps: list[str] = []
+    raw_comps = lc.get("companions")
+    if isinstance(raw_comps, list):
+        for x in raw_comps:
+            ax = _norm_avatar(x)
+            if str(x or "").strip() and ax not in comps:
+                comps.append(ax)
+    if not comps and out["companion"]:
+        comps = [out["companion"]]
+    if out["companion"] and out["companion"] not in comps:
+        comps.insert(0, out["companion"])
+    if not out["companion"] and comps:
+        out["companion"] = comps[0]
+    out["companions"] = comps
     for key in ("playlists", "schedules"):
         raw = lc.get(key)
         if isinstance(raw, dict):
@@ -654,9 +674,13 @@ def _prop_manifest() -> dict:
         try:
             raw = json.loads(PROP_FILE.read_text(encoding="utf-8"))
             _PROP_CACHE = {"sessions": raw.get("sessions") or {}, "bindings": raw.get("bindings") or {},
-                           "activity_sessions": raw.get("activity_sessions") or {}}
+                           "activity_sessions": raw.get("activity_sessions") or {},
+                           "bath_anchors": raw.get("bath_anchors") or {},
+                           "bath_clip_index": raw.get("bath_clip_index") or {},
+                           "scene_anchors": raw.get("scene_anchors") or {}}
         except Exception:
-            _PROP_CACHE = {"sessions": {}, "bindings": {}, "activity_sessions": {}}
+            _PROP_CACHE = {"sessions": {}, "bindings": {}, "activity_sessions": {},
+                           "bath_anchors": {}, "bath_clip_index": {}, "scene_anchors": {}}
     return _PROP_CACHE
 
 
@@ -669,6 +693,50 @@ def activity_session_group(activity: dict) -> str:
     pb = manifest.get("bindings", {}).get(aid) or activity.get("prop_binding") or {}
     if pb.get("session_group"):
         return str(pb["session_group"])
+    return ""
+
+
+_SAFE_SHARED_IDS = ("stand", "relaxed", "weight_shift", "breath", "think", "talk", "listen", "greet")
+
+
+def activity_station_slot(activity_id: str | None, clip: str | None, room: str) -> str:
+    """Return the furniture/station slot an activity occupies in a room.
+
+    Empty string means generic floor/standing activity without a furniture or
+    appliance resource.  Used to prevent two residents using the same sink,
+    cooker, chair, bed, tub or shower at the same time.
+    """
+    aid = str(activity_id or "")
+    cl = str(clip or aid)
+    room = str(room or "")
+    if not aid and not cl:
+        return ""
+    man = _prop_manifest()
+    if room == "bathroom":
+        ba = man.get("bath_anchors") or {}
+        idx = man.get("bath_clip_index") or {}
+        key = aid if aid in ba else (idx.get(cl) if idx.get(cl) in ba else "")
+        if not key:
+            return ""
+        anchor = ba.get(key) or {}
+        slot = str(anchor.get("slot") or "")
+        if slot == "tub_clean":
+            slot = "tub"
+        if slot in ("front", "bathroom_front", "clothes"):
+            # generic front/standing spots are not exclusive furniture seats
+            return ""
+        return slot
+    if room in ("kitchen", "study", "sauna"):
+        anchors = (man.get("scene_anchors") or {}).get(room) or {}
+        a = anchors.get(cl) or anchors.get(aid) or {}
+        if not isinstance(a, dict) or not a:
+            return ""
+        slot = str(a.get("slot") or "")
+        if slot:
+            return slot
+        return f"{round(float(a.get('x') or 0.0), 2)}:{round(float(a.get('z') or 0.0), 2)}"
+    if room == "bedroom":
+        return "bed"
     return ""
 
 
@@ -1372,21 +1440,94 @@ def choose_activity(avatar: str, block: dict, cfg: dict | None = None, now: date
 
 
 def _hold_seconds(activity: dict, block: dict, prof: dict, music: bool) -> float:
-    """Plausible session length (v69): short clips stay as a coherent session for
-    ~55-115 s and are varied naturally inside the client; no 20-second churn."""
-    phase = block.get("phase", "leisure")
-    base = float(activity.get("duration") or 8.0)
-    if phase == "sleep":
-        return max(60.0, min(115.0, base * 1.4))
-    if phase == "wakeup":
-        return max(10.0, min(60.0, base * 1.2))
+    """Plausible, individually weighted session length in seconds (v80).
+
+    Earlier versions ended sessions after 28-118 s, which produced ~44 activity
+    changes per hour.  A believable day keeps coherent occupations for minutes:
+    shower 5-10 min, breakfast 10-20 min, cooking 15-40 min, computer work
+    20-60 min, relaxation 10-30 min.  Short animation clips still vary inside
+    the session on the client via ``variants`` without starting a new semantic
+    activity.  Exact values are flexible and deterministic per activity so a
+    ticking controller never re-rolls a session length mid-session.
+    """
     if music:
-        return max(24.0, min(60.0, base * 2.2))
-    energy = float(prof.get("energy", 0.65) or 0.65)
-    session = 34.0 + min(base, 25.0) * 2.0 + energy * 30.0
-    if activity.get("scene") in ("bathroom", "kitchen", "study") or activity.get("prop_binding") or activity.get("category") == "fitness":
-        session += 8.0
-    return max(28.0, min(118.0, session))
+        base = 240.0 + min(240.0, float(activity.get("duration") or 8.0) * 10.0)
+        return round(max(180.0, min(480.0, base)), 1)
+    aid = str(activity.get("id") or "")
+    clip = str(activity.get("clip") or aid)
+    name = f"{activity.get('name') or ''} {aid} {clip}".lower()
+    scene = str(activity.get("scene") or "")
+    category = str(activity.get("category") or "")
+    phase = str(block.get("phase") or "leisure")
+    effect = str(activity.get("effect") or "")
+    family = activity_family(aid, clip, scene, category)
+    prof = prof or {}
+    energy = max(0.0, min(1.2, float(prof.get("energy", 0.65) or 0.65)))
+    sociability = max(0.0, min(1.2, float(prof.get("sociability", 0.55) or 0.55)))
+    # Stable per-session factor (0.88..1.12) from the clip id; no hidden rng state.
+    h = sum((i + 1) * ord(c) for i, c in enumerate(aid)) % 23
+    jitter = 0.88 + h / 23.0 * 0.24
+    if aid == "wc_use" or "toilette" in name:
+        base = 120.0
+    elif phase == "sleep" or family in ("schlafen",) or "sleep" in aid:
+        base = 6.5 * 3600.0
+    elif phase == "wakeup" or "aufwachen" in name or "waking_up" in name:
+        base = 420.0
+    elif scene == "bathroom" or category == "bad" or any(k in name for k in ("dusch", "shower", "hair", "bathtub", "bath", "shave", "rasier", "zähn", "brush")):
+        if family == "duschen" or "shower" in name or effect in ("run", "soap", "rinse", "hair"):
+            base = 420.0 if effect in ("run", "soap", "rinse", "hair") or "dusch" in name or "shower" in name else 300.0
+        elif "bathtub" in name or "bath" in name or "wanne" in name:
+            base = 900.0 if "clean" in name or "rein" in name else 1200.0
+        elif "wc" in aid:
+            base = 120.0
+        else:
+            base = 300.0
+    elif family in ("kochen",) or any(k in name for k in ("cook", "k70_cut", "k70_mix", "koch", "herd", "backen", "zubereit")):
+        base = 1500.0 if "prep" in name or "cut" in name or "mix" in name else 1800.0
+    elif phase == "breakfast" or any(k in name for k in ("frühstück", "breakfast", "bowl_eat", "cereal", "kaffee", "tea_sip")):
+        base = 780.0
+    elif any(k in name for k in ("eat", "essen", "dinner", "lunch", "apple", "bowl_drink", "tray")):
+        base = 720.0
+    elif category in ("buero", "büro") or scene == "study" or any(k in name for k in ("laptop", "computer", "pc_help", "desk")):
+        base = 2400.0 if "pc_help" not in aid and "laptop_bed_movie" not in aid else 900.0
+    elif scene == "sauna" or category == "wellness" or phase == "wellness":
+        if "cool" in aid or "cool" in name or "aufguss" in name:
+            base = 300.0
+        elif "lounge" in name or "rest" in name:
+            base = 900.0
+        else:
+            base = 660.0
+    elif scene == "fitness" or category == "fitness":
+        base = 900.0 + energy * 600.0
+    elif family in ("duschen",):
+        base = 420.0
+    elif category in ("gespraech", "telefon", "beziehung", "sozial") or family in ("gespraech", "telefon"):
+        base = 300.0 + sociability * 480.0
+    elif category in ("tanz",):
+        base = 300.0
+    elif phase in ("relaxation", "quiet", "wind_down") or family in ("entspannung", "lesen") or any(k in name for k in ("relax", "ruhe", "medit", "stretch", "yoga")):
+        base = 900.0 + energy * 360.0
+    elif family in ("hygiene",) or "pflege" in name or "care" in name or "gett" in name:
+        base = 360.0
+    elif any(k in name for k in ("clean", "wipe", "putz", "aufräum", "wash", "spül", "wäsche")):
+        base = 720.0
+    elif scene == "kitchen" or category == "kueche" or phase in ("breakfast", "lunch", "dinner", "household"):
+        base = 780.0
+    else:
+        # Everyday standing, phone, idle activity: still a coherent quarter-hour
+        # instead of a new activity every few seconds.
+        base = 480.0 + energy * 300.0
+    # Personality shifts the session modestly: energetic people keep cooking /
+    # training a bit longer, sociable people converse longer.
+    if family in ("kochen",):
+        base *= 0.92 + energy * 0.16
+    elif category in ("gespraech", "telefon", "beziehung"):
+        base *= 0.85 + sociability * 0.30
+    elif phase in ("relaxation", "quiet", "wind_down"):
+        base *= 1.08 - energy * 0.12
+    if "favorite" in str(prof.get("favorite_activity") or "").lower():
+        base *= 1.1
+    return round(max(90.0, base * jitter), 1)
 
 
 def _emotion_for(phase: str, prof: dict) -> dict:
@@ -1491,6 +1632,8 @@ class LivingController:
         self.current: dict | None = None
         self.companion_current: dict | None = None
         self.companion_history: list[str] = []
+        self.resident_currents: dict[str, dict] = {}
+        self.resident_history: dict[str, list[str]] = {}
         self._companion_avatar = "" 
         self.manual_until = 0.0
         self.interaction_until = 0.0
@@ -1565,12 +1708,29 @@ class LivingController:
             self.history = [str(e.get("id")) for e in _history_entries_for(self._hist_doc, new_avatar) if e.get("id")][-30:]
             self.current = None
             self.companion_current = None
+            self.resident_currents = {}
+            self.resident_history = {}
             self._plan_cache = None
-        comp = living_config(cfg).get("companion") or ""
-        if comp != self._companion_avatar:
+        lc_now = living_config(cfg)
+        comp = lc_now.get("companion") or ""
+        comps = [x for x in (lc_now.get("companions") or ([comp] if comp else []))
+                 if x and x != self.avatar and x != comp]
+        if comp != self._companion_avatar or comps != getattr(self, "_extra_avatars", []):
+            if comp != self._companion_avatar:
+                self.companion_current = None
+                self.companion_history = [str(e.get("id")) for e in _history_entries_for(self._hist_doc, comp) if e.get("id")][-30:]
             self._companion_avatar = comp
-            self.companion_current = None
-            self.companion_history = [str(e.get("id")) for e in _history_entries_for(self._hist_doc, comp) if e.get("id")][-30:]
+            self._extra_avatars = comps
+            keep = {}
+            for av in comps:
+                if av in self.resident_currents:
+                    keep[av] = self.resident_currents[av]
+                else:
+                    keep[av] = self.resident_currents.get(av)
+            self.resident_currents = {av: v for av, v in keep.items() if v}
+            for av in comps:
+                if av not in self.resident_history:
+                    self.resident_history[av] = [str(e.get("id")) for e in _history_entries_for(self._hist_doc, av) if e.get("id")][-30:]
         return self.avatar
 
     def snapshot(self, now: float | None = None) -> dict:
@@ -1595,6 +1755,8 @@ class LivingController:
             "companion": lc.get("companion") or "",
             "companions": self.companion_snapshots(dt, cfg),
             "companion_current": dict(self.companion_current) if self.companion_current else None,
+            "residents": [dict(v) for v in self.resident_currents.values() if v],
+            "resident_currents": {av: dict(v) for av, v in self.resident_currents.items() if v},
             "pair_count": pair_catalog()["count"],
             "ha": dict(self.ha_context),
             "history": self.history[-12:],
@@ -1731,10 +1893,22 @@ class LivingController:
         social_focus = str((plan_meta or {}).get("focus") or "")
         primary_due = force or not cur or now >= float(cur.get("ends_at") or 0) or cur.get("phase") != block.get("phase")
         comp_due = bool(comp) and (not ccur or ccur.get("avatar") != comp or now >= float(ccur.get("ends_at") or 0))
-        if not primary_due and not comp_due:
+        configured_extras = [a for a in (lc.get("companions") or ([comp] if comp else []))
+                             if a and a != self.avatar and a != comp]
+        extras_due = False
+        for _av in configured_extras:
+            _cur_av = self.resident_currents.get(_av)
+            if not _cur_av or now >= float(_cur_av.get("ends_at") or 0):
+                extras_due = True
+                break
+        if not primary_due and not comp_due and not extras_due:
             return None
-        rng = random.Random(int(now * 1000) ^ sum(ord(c) for c in self.avatar) ^ (self.seq * 7919) ^
-                            (sum(ord(c) for c in comp) * 31 if comp else 0))
+        _seed = int(now * 1000) ^ sum(ord(c) for c in self.avatar) ^ (self.seq * 7919)
+        if comp:
+            _seed ^= sum(ord(c) for c in comp) * 31
+        for _av in configured_extras:
+            _seed ^= sum(ord(c) for c in _av) * 53
+        rng = random.Random(_seed)
         phase = "music" if self.music else block.get("phase", "leisure")
         comp_plan = day_plan(comp, cfg, dt) if comp else []
         comp_block = current_block(comp_plan, dt) if comp_plan else block
@@ -1771,40 +1945,43 @@ class LivingController:
         def make_companion_payload(act: dict, blk: dict, *, pair: dict | None = None, role: dict | None = None,
                                    placement: str = "parallel", shared: bool = False, hold_s: float | None = None,
                                    offset_sleep: bool = False, primary_activity: str = "",
-                                   sync_started_at: float | None = None, scene_override: str = "") -> dict:
+                                   sync_started_at: float | None = None, scene_override: str = "",
+                                   actor_avatar: str | None = None, actor_prof: dict | None = None) -> dict:
+            av_this = _norm_avatar(actor_avatar or comp)
+            prof_this = actor_prof or comp_prof
             clip = (role or {}).get("clip") or act.get("clip") or act["id"]
             name = (role or {}).get("name") or act.get("name") or act["id"]
             act_id = (role or {}).get("activity") or act["id"]
             duration = float((role or {}).get("duration") or act.get("duration") or 8.0)
             if hold_s is None:
                 if pair:
-                    hold_s = max(4.0, min(40.0, max(float(pair["roles"]["a"].get("duration") or 8.0),
-                                                     float(pair["roles"]["b"].get("duration") or 8.0))))
+                    hold_s = max(360.0, min(1200.0, max(float(pair["roles"]["a"].get("duration") or 8.0),
+                                                     float(pair["roles"]["b"].get("duration") or 8.0)) * 40.0))
                 else:
-                    hold_s = _hold_seconds(act, blk, comp_prof, self.music)
-            scene = pair.get("scene") if pair else (scene_override or act.get("scene") or block.get("scene") or "living")
+                    hold_s = _hold_seconds(act, blk, prof_this, self.music)
+            scene = pair.get("scene") if pair else (scene_override or act.get("scene") or blk.get("scene") or "living")
             eff = act.get("effect") or ""
             if scene == "fitness":
                 eff = eff or "workout"
-            persona = ((cfg.get("avatar_personas") or {}).get(comp) or {}).get("name", comp)
+            persona = ((cfg.get("avatar_personas") or {}).get(av_this) or {}).get("name", av_this)
             req_outfit = (role or {}).get("required_outfit") or act.get("required_outfit") or ""
             if scene == "sauna":
                 req_outfit = "basis"
             payload = {
-                "avatar": comp, "name": persona,
+                "avatar": av_this, "name": persona,
                 "id": act_id, "activity": primary_activity if shared else act_id,
                 "clip": clip, "activity_name": name,
-                "role": (role or {}).get("role") or "act",
+                "role": (role or {}).get("role") or ("resident" if actor_avatar else "act"),
                 "duration": duration, "hold_s": round(float(hold_s), 2),
                 "scene": scene, "effect": eff,
-                "outfit": req_outfit or outfit_for(act, blk, comp, True),
+                "outfit": req_outfit or outfit_for(act, blk, av_this, True),
                 **({"required_outfit": req_outfit} if req_outfit else {}),
                 "placement": placement, "pair_id": pair["id"] if pair else "",
                 "pair_kind": pair.get("kind") if pair else "",
                 "tuning": pair.get("tuning") if pair else None,
                 "shared": bool(shared), "sync": pair.get("sync", "start") if pair else "start",
                 "gaze": bool(pair.get("gaze", True)) if pair else True,
-                "emotion": _emotion_for(blk.get("phase", "leisure"), comp_prof),
+                "emotion": _emotion_for(blk.get("phase", "leisure"), prof_this),
                 "started_at": float(sync_started_at if sync_started_at is not None else now),
                 "ends_at": float(sync_started_at if sync_started_at is not None else now) + float(hold_s),
                 "sync_started_at": float(sync_started_at if sync_started_at is not None else now),
@@ -1827,6 +2004,148 @@ class LivingController:
                 self.companion_current.pop("variants", None)
             self.companion_history.append(payload.get("id") or "")
             self.companion_history = self.companion_history[-30:]
+
+        def station_conflicts(act_a: dict | str, scene_a: str, act_b: dict | str, scene_b: str) -> bool:
+            try:
+                room_a = apartment.room_for_scene(scene_a or "living")
+                room_b = apartment.room_for_scene(scene_b or "living")
+                if not room_a or room_a != room_b:
+                    return False
+                def _parts(x):
+                    if isinstance(x, dict):
+                        return str(x.get("id") or ""), str(x.get("clip") or x.get("id") or "")
+                    return str(x or ""), str(x or "")
+                aid_a, clip_a = _parts(act_a)
+                aid_b, clip_b = _parts(act_b)
+                sa = activity_station_slot(aid_a, clip_a, room_a)
+                sb = activity_station_slot(aid_b, clip_b, room_b)
+                return bool(sa and sb and sa == sb)
+            except Exception:
+                return False
+
+        def safe_shared_activity(exclude: set[str] | None = None) -> dict | None:
+            ex = set(exclude or set())
+            for sid in _SAFE_SHARED_IDS:
+                if sid in catalog and sid not in ex:
+                    return dict(catalog[sid])
+            return None
+
+        extra_avatars = [a for a in (lc.get("companions") or ([comp] if comp else []))
+                         if a and a != self.avatar and a != comp]
+
+        def extra_history(av: str) -> list[str]:
+            raw = self.resident_history.get(av)
+            if raw is None:
+                raw = [str(e.get("id")) for e in _history_entries_for(self._hist_doc, av) if e.get("id")]
+                self.resident_history[av] = raw[-30:]
+            return list(raw)
+
+        def store_resident(av: str, payload: dict) -> None:
+            av = _norm_avatar(av)
+            self.resident_currents[av] = {k: payload.get(k) for k in (
+                "avatar", "id", "clip", "activity_name", "role", "scene", "effect", "outfit", "placement",
+                "pair_id", "pair_kind", "tuning", "shared", "sync", "gaze", "started_at", "ends_at", "offset_sleep",
+                "sync_started_at", "variants", "session_group", "activity", "name", "duration", "hold_s")}
+            if not self.resident_currents[av].get("variants"):
+                self.resident_currents[av].pop("variants", None)
+            hist = extra_history(av)
+            hist.append(payload.get("id") or "")
+            self.resident_history[av] = hist[-30:]
+
+        def plan_extras(primary_scene: str, primary_activity_id: str, companion_payload: dict | None,
+                        all_extra_avatars: list[str] | None = None) -> list[dict]:
+            """Plan independent activities for all additional residents.
+
+            Extras never reuse primary/companion scene anchors while a resident
+            is already seated/lying there, which prevents implausible multiple
+            occupancy of single chairs/beds/tubs.  Unchanged residents are
+            returned with ``unchanged=True`` so their original timer/route stays
+            untouched while the world state stays complete.
+            """
+            if not extra_avatars:
+                return []
+            occupied_rooms = {apartment.room_for_scene(primary_scene): True}
+            if companion_payload and companion_payload.get("scene"):
+                occupied_rooms[apartment.room_for_scene(str(companion_payload.get("scene")))] = True
+            used_ids = {str(primary_activity_id or "")}
+            if companion_payload and companion_payload.get("id"):
+                used_ids.add(str(companion_payload.get("id")))
+            out = []
+            for av in extra_avatars:
+                av = _norm_avatar(av)
+                if av in (self.avatar, comp):
+                    continue
+                cur_av = self.resident_currents.get(av)
+                av_plan = day_plan(av, cfg, dt)
+                av_blk = current_block(av_plan, dt)
+                due = bool(force or not cur_av or now >= float(cur_av.get("ends_at") or 0))
+                if not due:
+                    payload = dict(cur_av)
+                    payload["unchanged"] = True
+                    out.append(payload)
+                    continue
+                av_prof = profile_for(av, cfg)
+                hist = extra_history(av)
+                hist_entries = _history_entries_for(self._hist_doc, av)
+                exclude = set(used_ids)
+                # Candidate rooms ordered by profile/habit, avoiding rooms with an
+                # already active other resident unless no alternative activity exists.
+                rooms = list(PHASE_ROOMS.get(av_blk.get("phase", "leisure"), tuple(apartment.ROOM_ORDER)))
+                bias = _room_bias_for(av, cfg)
+                preferred = choose_companion_room(av, av_blk, cfg, primary_scene, rng)
+                order = [preferred] + sorted([r for r in rooms if r != preferred],
+                                             key=lambda r: (-(float(bias.get(r, 0.6)) * (0.35 if r in occupied_rooms else 1.0)), r))
+                cact = None; croom = ""
+                for room in order:
+                    if room in occupied_rooms and room in ("bathroom", "bedroom", "study", "sauna"):
+                        continue
+                    try:
+                        cact = choose_room_activity(av, av_blk, cfg, dt, room, history=hist,
+                                                    exclude=exclude, rng=rng, history_entries=hist_entries)
+                    except Exception:
+                        cact = None
+                    if cact and (room not in occupied_rooms or cact.get("category") not in ("sitzen", "liegen", "wellness", "bad")):
+                        croom = room
+                        break
+                    cact = None
+                if cact is None:
+                    # Never drop a resident: fall back to a safe standing activity in a free room.
+                    for room in rooms:
+                        if room in occupied_rooms:
+                            continue
+                        pool = [x for x in ("stand", "relaxed", "weight_shift", "breath", "think", "talk", "listen")
+                                if x in catalog and x not in exclude]
+                        if pool:
+                            cact = catalog[rng.choice(pool)]
+                            croom = apartment.room_for_scene(str(cact.get("scene") or "living"))
+                            break
+                if cact is None:
+                    if cur_av:
+                        payload = dict(cur_av); payload["unchanged"] = True
+                        out.append(payload)
+                    continue
+                cscene = str(cact.get("scene") or apartment.scene_for_room(croom) or "living")
+                payload = make_companion_payload(cact, av_blk, placement="parallel",
+                                                 primary_activity=str(primary_activity_id or ""),
+                                                 scene_override=cscene, hold_s=_hold_seconds(cact, av_blk, av_prof, False),
+                                                 actor_avatar=av, actor_prof=av_prof)
+                payload["changed"] = True
+                store_resident(av, payload)
+                hist.append(str(payload.get("id") or ""))
+                self.resident_history[av] = hist[-30:]
+                try:
+                    _append_history_entry(self._hist_doc, av, cact, scene=cscene,
+                                          hold_s=float(payload.get("hold_s") or 0), now=now)
+                except Exception:
+                    pass
+                used_ids.add(str(payload.get("id") or ""))
+                occupied_rooms[apartment.room_for_scene(cscene)] = True
+                out.append(dict(payload))
+            try:
+                save_living_history(self._hist_doc)
+            except Exception:
+                pass
+            return out
 
         def build_primary_action(activity: dict, scene: str, effect: str, outfit: str, hold_s: float,
                                  *, shared: bool, pair: dict | None = None, source: str | None = None,
@@ -1881,39 +2200,58 @@ class LivingController:
                     action["session_group"] = "music"
             return action
 
-        # Companion-only update while the primary action is still running.
-        if not primary_due and comp_due and comp:
+        # Companion/extra-resident update while the primary action is still running.
+        if not primary_due:
+            if not cur:
+                return None
             scene = (cur or {}).get("scene") or block.get("scene") or "living"
             excl = {cur.get("id")} if cur else set()
             comp_scene = scene
             cact = None
-            if scene == "bathroom" or phase == "wellness":
-                cact = choose_scene_activity(comp, comp_block, cfg, dt, scene,
-                                             history=self.companion_history, exclude=excl, rng=rng,
-                                             history_entries=entries_comp_hist)
-            else:
-                croom = choose_companion_room(comp, comp_block, cfg, scene, rng)
-                cact = choose_room_activity(comp, comp_block, cfg, dt, croom,
-                                            history=self.companion_history, exclude=excl, rng=rng,
-                                            history_entries=entries_comp_hist)
-                comp_scene = (cact.get("scene") if cact else "") or apartment.scene_for_room(croom)
-            if cact is None:
+            payload = None
+            changed_comp = False
+            if comp_due and comp:
+                if scene == "bathroom" or phase == "wellness":
+                    cact = choose_scene_activity(comp, comp_block, cfg, dt, scene,
+                                                 history=self.companion_history, exclude=excl, rng=rng,
+                                                 history_entries=entries_comp_hist)
+                else:
+                    croom = choose_companion_room(comp, comp_block, cfg, scene, rng)
+                    cact = choose_room_activity(comp, comp_block, cfg, dt, croom,
+                                                history=self.companion_history, exclude=excl, rng=rng,
+                                                history_entries=entries_comp_hist)
+                    comp_scene = (cact.get("scene") if cact else "") or apartment.scene_for_room(croom)
+                if cact is not None and station_conflicts(cur or {}, scene, cact, comp_scene):
+                    alt = safe_shared_activity({str(cact.get("id") or "")})
+                    if alt is not None:
+                        cact = alt
+                        comp_scene = scene
+                if cact is not None:
+                    payload = make_companion_payload(cact, comp_block, placement="parallel",
+                                                     primary_activity=(cur or {}).get("id", ""),
+                                                     scene_override=comp_scene,
+                                                     hold_s=_hold_seconds(cact, comp_block, comp_prof, False))
+                    store_companion(payload)
+                    try:
+                        _append_history_entry(self._hist_doc, comp, cact, scene=payload.get("scene") or "",
+                                              hold_s=float(payload.get("hold_s") or 0), now=now)
+                        save_living_history(self._hist_doc)
+                    except Exception:
+                        pass
+                    changed_comp = True
+            extras_list = plan_extras(scene, str(cur.get("id") or ""), payload or self.companion_current)
+            changed_extras = any(not x.get("unchanged") for x in extras_list)
+            if not changed_comp and not changed_extras:
                 return None
-            payload = make_companion_payload(cact, comp_block, placement="parallel",
-                                             primary_activity=(cur or {}).get("id", ""),
-                                             scene_override=comp_scene,
-                                             hold_s=(max(46.0, min(120.0, _hold_seconds(cact, comp_block, comp_prof, False))) if scene != "bathroom" else None))
-            store_companion(payload)
-            action = build_primary_action(catalog.get((cur or {}).get("id"), cact), scene,
+            action = build_primary_action(catalog.get((cur or {}).get("id"), cact or {}), scene,
                                           (cur or {}).get("effect", ""), (cur or {}).get("outfit", "alltag"),
                                           max(0.1, float((cur or {}).get("ends_at", now)) - now),
                                           shared=False, companion_payload=payload, primary_unchanged=True)
-            try:
-                _append_history_entry(self._hist_doc, comp, cact, scene=payload.get("scene") or "",
-                                      hold_s=float(payload.get("hold_s") or 0), now=now)
-                save_living_history(self._hist_doc)
-            except Exception:
-                pass
+            if not changed_comp and self.companion_current is not None:
+                action["companion"] = dict(self.companion_current)
+                action["companion_unchanged"] = True
+            if extras_list:
+                action["residents"] = extras_list
             return self._attach_world(action, cfg, now, primary_unchanged=True)
 
         # Primary due: choose primary activity and coordinated companion plan.
@@ -1982,7 +2320,7 @@ class LivingController:
         keep_sleep_comp = bool(comp and ccur and now < float(ccur.get("ends_at") or 0)
                                and ccur.get("offset_sleep") and phase == "sleep"
                                and ccur.get("scene") == "bedroom" and not force)
-        if comp and not routine and not keep_sleep_comp and not (phase == "wellness" and wellness_step == "cooling"):
+        if comp and not routine and not keep_sleep_comp and not (phase == "wellness" and wellness_step in ("cooling", "rest")):
             comp_phase = comp_block.get("phase", "leisure")
             asleep_mismatch = ((block.get("phase") == "sleep" and comp_phase not in ("sleep", "wakeup", "wind_down"))
                                or (comp_phase == "sleep" and block.get("phase") not in ("sleep", "wakeup", "wind_down")))
@@ -2027,17 +2365,18 @@ class LivingController:
             effect = activity.get("effect") or ("workout" if scene == "fitness" else "")
             if scene == "fitness":
                 effect = effect or "workout"
-            # v69: shared sessions also run longer and loop both roles in sync.
+            # Shared sessions run for minutes like real conversations/meals; short
+            # pair clips loop/vary inside the coherent session.
             base_pair = max(float(role_a.get("duration") or 8.0), float(role_b.get("duration") or 8.0))
-            hold_s = max(30.0, min(86.0, 32.0 + base_pair * 1.6))
-            if lc.get("social_life", True) and phase != "sleep":
-                hold_s = min(90.0, max(hold_s, 52.0 if plan_meta else 46.0))
+            hold_s = max(360.0, min(1500.0, 420.0 + base_pair * 36.0))
             offset_sleep = False  # shared pairs always start and finish on the same time base
             if phase == "wellness":
-                if wellness_step == "rest":
-                    hold_s = min(100.0, max(52.0, hold_s))
+                if wellness_step == "cooling":
+                    hold_s = max(180.0, min(420.0, hold_s * 0.45))
+                elif wellness_step == "rest":
+                    hold_s = max(480.0, min(1500.0, hold_s * 1.10))
                 else:
-                    hold_s = min(92.0, max(48.0, hold_s))
+                    hold_s = max(420.0, min(1200.0, hold_s * 0.85))
             comp_hold = hold_s
             comp_payload = make_companion_payload(comp_activity, comp_block, pair=pair, role=role_b,
                                                   placement=pair.get("placement", "parallel"), shared=True,
@@ -2061,24 +2400,20 @@ class LivingController:
             if scene == "fitness":
                 effect = effect or "workout"
             hold_s = _hold_seconds(activity, block, prof, self.music)
-            if activity.get("id") == "wc_use":
-                hold_s = min(46.0, max(30.0, 32.0 + float(prof.get("energy", 0.65) or 0.65) * 10.0))
             if plan_meta and social_mode == "rest":
-                hold_s = min(120.0, max(55.0, hold_s * 1.15))
+                hold_s = min(2400.0, hold_s * 1.15)
             elif plan_meta and social_mode == "withdraw":
-                hold_s = min(100.0, max(35.0, hold_s * 1.05))
-            elif lc.get("social_life", True) and phase != "sleep":
-                hold_s = min(118.0, max(hold_s, 42.0))
-            # v74: allow longer quiet tasks/pauses in calm phases (bounded).
+                hold_s = min(1800.0, hold_s * 1.05)
+            # Quiet phases keep their calm longer (still bounded to ~90 min).
             if not self.music and not shared and block.get("phase") in ("relaxation", "quiet", "wind_down"):
-                hold_s = min(150.0, hold_s * 1.22)
+                hold_s = min(5400.0, hold_s * 1.12)
             if phase == "wellness":
                 if wellness_step == "cooling":
-                    hold_s = min(38.0, max(22.0, hold_s * 0.40))
+                    hold_s = max(180.0, min(420.0, hold_s * 0.45))
                 elif wellness_step == "sauna":
-                    hold_s = min(84.0, max(48.0, hold_s))
+                    hold_s = max(420.0, min(1200.0, hold_s))
                 else:
-                    hold_s = min(102.0, max(52.0, hold_s * 1.05))
+                    hold_s = max(480.0, min(1500.0, hold_s * 1.05))
             outfit = outfit_for(activity, block, self.avatar, False)
             comp_payload = None
             if comp:
@@ -2090,9 +2425,11 @@ class LivingController:
                     comp_payload["ends_at"] = ccur.get("ends_at", now)
                     comp_payload["shared"] = False
                     self.companion_current = comp_payload
-                elif (ccur and now < float(ccur.get("ends_at") or 0) and not force and not shared):
+                elif (ccur and now < float(ccur.get("ends_at") or 0) and not force and not shared
+                      and not station_conflicts(activity, scene, ccur, ccur.get("scene") or scene)):
                     # v71: primary changes its activity/room while the companion is still
-                    # busy in its own activity – keep the companion exactly where it is.
+                    # busy in its own activity – keep the companion exactly where it is,
+                    # unless the primary now needs the same furniture/station slot.
                     comp_payload = dict(ccur)
                     comp_payload["shared"] = False
                     comp_payload["started_at"] = float(ccur.get("started_at") or now)
@@ -2121,6 +2458,24 @@ class LivingController:
                         cact = catalog.get("stand") or activity
                         if comp_scene == "study":
                             comp_scene = "living"
+                    if cact is not None and station_conflicts(activity, scene, cact, comp_scene):
+                        alt = safe_shared_activity({str(activity.get("id") or "")})
+                        if alt is not None:
+                            cact = alt
+                            comp_scene = scene
+                        else:
+                            # last resort: different room without the occupied slot
+                            for alt_room in apartment.ROOM_ORDER:
+                                if alt_room == apartment.room_for_scene(scene):
+                                    continue
+                                alt = choose_room_activity(comp, comp_block, cfg, dt, alt_room,
+                                                           history=self.companion_history,
+                                                           exclude={str(activity.get("id") or "")}, rng=rng,
+                                                           history_entries=entries_comp_hist)
+                                if alt is not None and not station_conflicts(activity, scene, alt, alt.get("scene") or alt_room):
+                                    cact = alt
+                                    comp_scene = str(alt.get("scene") or apartment.scene_for_room(alt_room))
+                                    break
                     comp_payload = make_companion_payload(cact, comp_block, placement="parallel",
                                                           shared=False, primary_activity=activity["id"],
                                                           scene_override=comp_scene,
@@ -2128,6 +2483,12 @@ class LivingController:
                     store_companion(comp_payload)
             action = build_primary_action(activity, scene, effect, outfit, hold_s, shared=False,
                                           companion_payload=comp_payload)
+        try:
+            extras_list = plan_extras(scene, str(action.get("id") or ""), action.get("companion"))
+            if extras_list:
+                action["residents"] = extras_list
+        except Exception as exc:
+            log.debug("extra residents planning failed: %s", exc)
         if wellness_step:
             action["wellness_step"] = wellness_step
         if action.get("pair_id"):
@@ -2207,6 +2568,10 @@ def living_public_state(cfg: dict | None = None) -> dict:
         "modes": list(LIVING_MODES),
         "mode": lc["mode"], "music": lc["music"], "music_bpm": lc["music_bpm"],
         "companion": lc["companion"],
+        "companions": lc.get("companions") or ([lc["companion"]] if lc["companion"] else []),
+        "residents": [str(cfg.get("active_avatar") or "mateo")] + [
+            x for x in (lc.get("companions") or ([lc["companion"]] if lc["companion"] else []))
+            if x != str(cfg.get("active_avatar") or "mateo")],
         "playlists": lc["playlists"], "schedules": lc["schedules"],
         "ha_react": lc["ha_react"], "home_assistant": lc["home_assistant"],
         "duo_chat": lc.get("duo_chat", True), "duo_chat_frequency": lc.get("duo_chat_frequency", "normal"),
@@ -2252,6 +2617,22 @@ def apply_living_update(payload: dict, cfg: dict | None = None) -> dict:
         if comp and comp not in DEFAULT_LIVING_PROFILES:
             raise ValueError("Unbekannter Companion-Avatar")
         lc["companion"] = "" if not comp or comp == active else comp
+        lc["companions"] = [lc["companion"]] if lc["companion"] else []
+    if "companions" in payload:
+        raw_comps = payload.get("companions")
+        if not isinstance(raw_comps, list):
+            raise ValueError("Mitbewohner müssen eine Liste sein")
+        comps = []
+        for item in raw_comps:
+            av = str(item or "").strip().lower()
+            if not av or av == active:
+                continue
+            if av not in DEFAULT_LIVING_PROFILES:
+                raise ValueError("Unbekannter Mitbewohner-Avatar")
+            if av not in comps:
+                comps.append(av)
+        lc["companions"] = comps[:6]
+        lc["companion"] = comps[0] if comps else ""
     if "ha_react" in payload:
         lc["ha_react"] = bool(payload.get("ha_react"))
     if "chatter" in payload:

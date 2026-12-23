@@ -515,7 +515,8 @@ def save_state(state: dict) -> None:
         pass
 
 
-def ensure_state(primary_avatar: str, companion_avatar: str = "", now: float | None = None) -> dict:
+def ensure_state(primary_avatar: str, companion_avatar: str = "", now: float | None = None,
+                 extras: list[str] | None = None) -> dict:
     st = load_state()
     if st is None:
         st = default_state(primary_avatar, companion_avatar, now)
@@ -532,6 +533,21 @@ def ensure_state(primary_avatar: str, companion_avatar: str = "", now: float | N
             actors["companion"] = freshc; comp = freshc
         else:
             comp.update({"avatar": "", "status": "off", "activity": "", "target_activity": "", "shared_with": ""})
+    # v80 additional persistent residents (arbitrary count, mobile rendering caps full models).
+    if extras is not None:
+        wanted = {"resident_" + str(x): str(x) for x in extras if str(x or "").strip()}
+        for key in list(actors.keys()):
+            if key.startswith("resident_") and key not in wanted:
+                actors.pop(key, None)
+        for key, av in wanted.items():
+            cur = actors.get(key) or {}
+            if cur.get("avatar") != av:
+                room = "living" if av != companion_avatar else "living"
+                fresh = default_state(primary_avatar, companion_avatar, now)["actors"]["primary"]
+                fresh["avatar"] = av
+                fresh["room"] = room
+                fresh["scene"] = scene_for_room(room)
+                actors[key] = fresh
     # Clear stale social link if companion absent.
     if not companion_avatar:
         primary["social"] = ""; primary["pair_id"] = ""
@@ -584,7 +600,7 @@ def _record_history(st: dict, actor_key: str, avatar: str, action_id: str, room:
 
 def _plan_actor(actor: dict, avatar: str, action_id: str, clip: str, name: str, scene: str,
                 outfit: str, mood: str, now: float, shared: bool, pair_id: str = "",
-                is_companion: bool = False, shared_with: str = "") -> dict:
+                is_companion: bool = False, shared_with: str = "", role: str = "") -> dict:
     room = room_for_scene(scene)
     local_x, local_z = target_local_for(action_id, clip, room)
     tx, tz, _ = local_to_world(room, local_x, local_z)
@@ -614,14 +630,14 @@ def _plan_actor(actor: dict, avatar: str, action_id: str, clip: str, name: str, 
         "shared_with": shared_with or ("" if not shared else "companion" if not is_companion else "primary"),
     })
     return {
-        "avatar": avatar, "from_room": from_room, "to_room": room, "scene": scene,
+        "avatar": avatar, "from_room": from_room, "to_room": room, "room": room, "scene": scene,
         "from": [round(sx, 3), round(sz, 3)], "target": route["target"],
         "route": route["route"], "length_m": route["length_m"], "speed_mps": route["speed_mps"],
         "rate": route.get("rate", 1.0), "unchanged": unchanged,
         "travel_s": round(travel_s, 2), "stand_up_s": stand if was_active else 0.0,
         "clip": clip, "activity_id": action_id, "activity_name": name or action_id,
         "outfit": outfit or "", "shared": bool(shared), "pair_id": pair_id or "",
-        "role": "companion" if is_companion else "primary",
+        "role": role or ("companion" if is_companion else "primary"),
     }
 
 
@@ -630,7 +646,13 @@ def apply_action(action: dict, avatar: str, companion: str = "", now: float | No
     """Plan routes for a Living action, persist actor/world state and return the
     ``world`` payload attached to the action."""
     now = float(now if now is not None else time.time())
-    st = ensure_state(avatar, companion, now)
+    explicit_extras = action.get("residents") if isinstance(action.get("residents"), list) else None
+    if explicit_extras is not None:
+        extra_avatars = [str(x.get("avatar") or "") for x in explicit_extras
+                         if isinstance(x, dict) and x.get("avatar") and str(x.get("avatar")) not in (avatar, companion)]
+        st = ensure_state(avatar, companion, now, extras=extra_avatars)
+    else:
+        st = ensure_state(avatar, companion, now)
     actors = st["actors"]
     prim_actor = actors["primary"]; comp_actor = actors["companion"]
     aid = str(action.get("id") or "")
@@ -681,6 +703,36 @@ def apply_action(action: dict, avatar: str, companion: str = "", now: float | No
         pass
     if not primary_unchanged:
         _record_history(st, "primary", avatar, aid, room_for_scene(scene), now)
+    planned_residents = []
+    if explicit_extras is not None:
+        for rmeta in explicit_extras:
+            if not isinstance(rmeta, dict):
+                continue
+            rav = str(rmeta.get("avatar") or "")
+            if not rav or rav in (avatar, companion):
+                continue
+            rkey = "resident_" + rav
+            ractor = actors.setdefault(rkey, {})
+            if rmeta.get("unchanged") and ractor.get("activity"):
+                planned_residents.append({"avatar": rav, "key": rkey, "unchanged": True,
+                                          "room": ractor.get("room") or "living", "role": "resident"})
+                continue
+            rid = str(rmeta.get("id") or "")
+            rclip = str(rmeta.get("clip") or rid)
+            rname = str(rmeta.get("activity_name") or rmeta.get("name") or rid)
+            rscene = str(rmeta.get("scene") or "living")
+            routfit = str(rmeta.get("outfit") or "")
+            rmood = ""
+            if isinstance(rmeta.get("emotion"), dict):
+                rmood = str(rmeta["emotion"].get("id") or "")
+            if not rid:
+                continue
+            rplan = _plan_actor(ractor, rav, rid, rclip, rname, rscene, routfit, rmood, now,
+                                shared=False, pair_id="", is_companion=False, role="resident")
+            rplan["key"] = rkey
+            rplan["role"] = "resident"
+            planned_residents.append(rplan)
+            _record_history(st, rkey, rav, rid, room_for_scene(rscene), now)
     stats = st.setdefault("stats", {"actions": 0, "shared_actions": 0, "room_changes": 0})
     if not primary_unchanged:
         stats["actions"] = int(stats.get("actions") or 0) + 1
@@ -699,6 +751,7 @@ def apply_action(action: dict, avatar: str, companion: str = "", now: float | No
     return {
         "version": layout().get("version", "v71"), "enabled": True,
         "primary": primary, "companion": comp_payload,
+        "residents": planned_residents,
         "primary_unchanged": bool(primary_unchanged),
         "shared": shared, "pair_id": pair_id,
         "day": st.get("day"), "seq": int((st.get("stats") or {}).get("actions") or 0),
@@ -712,15 +765,23 @@ def record_presence(payload: dict, now: float | None = None) -> dict:
     src = payload.get("actors") if isinstance(payload.get("actors"), dict) else payload
     primary_in = src.get("primary") if isinstance(src.get("primary"), dict) else {}
     comp_in = src.get("companion") if isinstance(src.get("companion"), dict) else {}
+    extra_in = [(str(k), v) for k, v in src.items()
+                if str(k).startswith("resident_") and isinstance(v, dict) and v.get("avatar")]
     av = str(primary_in.get("avatar") or "")
     cav = str(comp_in.get("avatar") or "")
     if not av:
         return public_state(now)
-    st = ensure_state(av, cav, now)
-    for key, data in (("primary", primary_in), ("companion", comp_in)):
+    st = ensure_state(av, cav, now, extras=[str(v.get("avatar")) for _, v in extra_in])
+    entries = [("primary", primary_in), ("companion", comp_in)] + extra_in
+    for key, data in entries:
         if key == "companion" and not data.get("avatar"):
             continue
+        if key.startswith("resident_") and not data.get("avatar"):
+            continue
         actor = st["actors"].setdefault(key, {})
+        if key.startswith("resident_"):
+            actor["avatar"] = str(data.get("avatar") or actor.get("avatar") or "")
+            key = "resident_" + str(actor.get("avatar") or "")
         room = str(data.get("room") or actor.get("room") or "living")
         if room not in ROOM_NAMES:
             room = "living"
@@ -770,14 +831,16 @@ def public_state(now: float | None = None) -> dict:
     for rid in ROOM_ORDER:
         rd = (layout().get("rooms") or {}).get(rid) or {}
         occ = []
-        for key in ("primary", "companion"):
+        for key in actors.keys():
             a = actors.get(key) or {}
-            if a.get("avatar") and a.get("room") == rid:
+            if isinstance(a, dict) and a.get("avatar") and a.get("room") == rid:
                 occ.append({"actor": key, "avatar": a.get("avatar"), "activity": a.get("activity"),
                             "activity_name": a.get("activity_name"), "status": _actor_status(a, now)})
         rooms.append({"id": rid, "name": rd.get("name", rid), "sub": rd.get("sub", ""), "occupied": occ})
     out_actors = {}
-    for key in ("primary", "companion"):
+    ordered_keys = ["primary", "companion"] + sorted(k for k in actors.keys()
+                                                     if k not in ("primary", "companion"))
+    for key in ordered_keys:
         a = dict(actors.get(key) or {})
         if a.get("avatar"):
             a["status"] = _actor_status(a, now)

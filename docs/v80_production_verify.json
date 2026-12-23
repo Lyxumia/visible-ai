@@ -1,0 +1,99 @@
+{
+ "version": "v80",
+ "timestamp": "2026-12-23 14:06:54",
+ "target": "Spooky C:\\Program Files\\VisibleAI, Windows service VisibleAI",
+ "backup": "C:\\Temp\\backup-v80-qualitaet-20261223",
+ "stage": "C:\\Temp\\v80_stage (temporär, nach Prüfung entfernt)",
+ "files_total": 14,
+ "files": {
+  "app/apartment.py": {
+   "sha256": "09e5082df786da6d15535e1da234dc5ae705337609cbac019ba15426d59387eb",
+   "bytes": 39465
+  },
+  "app/config.py": {
+   "sha256": "7a3f2785cad9a2a430f3e713fcd3f21e5976b63777d5224a2534a509b7a39daa",
+   "bytes": 53975
+  },
+  "app/living.py": {
+   "sha256": "38ff9c91ce39903e391fb3b9efc7fce9691c1da6558b8a553cad2be1e95db3eb",
+   "bytes": 144517
+  },
+  "app/orchestrator.py": {
+   "sha256": "8f9b7cbdbdde4470561ac0df2df1b3847e644642487d370b134e9c18be271ef5",
+   "bytes": 141334
+  },
+  "app/world_state.py": {
+   "sha256": "71e7b44fc37a31d600ba93497ec6fab6b35c12b63809313f5e670c5d80bd491e",
+   "bytes": 35623
+  },
+  "web/app.js": {
+   "sha256": "46d571b83150433fd9288a8d6204089285658b6935eb7cd5e06114b7f99867f0",
+   "bytes": 514566
+  },
+  "web/index.html": {
+   "sha256": "e383800560d28f4b03daae1d392ccbb7e946ebaeb5fb12e057cc6db2c9719cf1",
+   "bytes": 54519
+  },
+  "web/sw.js": {
+   "sha256": "29dd2261aa28b35f84c8c3c5cb4bbdf26d82a123155291b844a6305644aae0ca",
+   "bytes": 8399
+  },
+  "web/static/app.js": {
+   "sha256": "46d571b83150433fd9288a8d6204089285658b6935eb7cd5e06114b7f99867f0",
+   "bytes": 514566
+  },
+  "web/static/index.html": {
+   "sha256": "e383800560d28f4b03daae1d392ccbb7e946ebaeb5fb12e057cc6db2c9719cf1",
+   "bytes": 54519
+  },
+  "web/static/avatar3d.js": {
+   "sha256": "ed84731d53039e18a4bf300b26222fdfe624f2990e8e45451885b5f59e01df57",
+   "bytes": 313006
+  },
+  "web/static/avatar3d_props.js": {
+   "sha256": "8fa743bbb010858cf316123619635cf3d3f9b175fde2c190aa77470b5b237b5c",
+   "bytes": 119044
+  },
+  "web/static/avatar3d_apartment.js": {
+   "sha256": "d847e493db4bc48ef5a0693601aaf862cc3eedcf4e1592c4bf67f47e60b15404",
+   "bytes": 158128
+  },
+  "web/static/avatar3d/prop_bindings.json": {
+   "sha256": "10e222b5eaf3b03d7e431ce204395051c9fc638a3ddd5882386734277c140736",
+   "bytes": 73222
+  }
+ },
+ "deployed_verify": {
+  "total": 14,
+  "ok": 14,
+  "bad": 0
+ },
+ "service_status": "Running",
+ "health": {
+  "status": "ok",
+  "web_build": "mateo-v80",
+  "platform": "Windows",
+  "tls": true,
+  "pairing_required": false,
+  "local_network_only": true
+ },
+ "live_static_byte_identical": [
+  "/",
+  "/app.js",
+  "/sw.js",
+  "/static/app.js",
+  "/static/index.html",
+  "/static/avatar3d.js",
+  "/static/avatar3d_props.js",
+  "/static/avatar3d_apartment.js",
+  "/static/avatar3d/prop_bindings.json"
+ ],
+ "config_sha256_before": "DD065592FD6990F39E9CD9047824FADB2B9329A23B04F681CF6F024C23F1DF89",
+ "config_sha256_after": "DD065592FD6990F39E9CD9047824FADB2B9329A23B04F681CF6F024C23F1DF89",
+ "secrets_sha256_before": "8029FB15930ED79828AD43F796678BF7FC76BEA7C8E5559F77790B47D7689A41",
+ "secrets_sha256_after": "8029FB15930ED79828AD43F796678BF7FC76BEA7C8E5559F77790B47D7689A41",
+ "notes": [
+  "data/config.json und data/secrets.json byteidentisch vor/nach Rollout (Produktionsdaten nicht als Testdaten verwendet).",
+  "Der 61-min-Echtzeitlauf auf der Produktion läuft separat in docs/v80_long_browser.json."
+ ]
+}

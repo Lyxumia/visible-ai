@@ -828,8 +828,9 @@ class Session:
             if facts and facts not in (messages[-1].get("content") or ""):
                 messages[-1]["content"] = facts + "\n\n" + (messages[-1].get("content") or "")
             messages[-1]["content"] += (
-                "\n\n[Antworte jetzt in 1–2 kurzen, natürlichen Sätzen ausschließlich gemäß dem verbindlichen "
-                "Weltzustand. Erfinde keine Räume, Möbel oder Tätigkeiten; keine langen Erklärungen.]"
+                "\n\n[Antworte jetzt natürlich, kurz und in deiner Persönlichkeit (1–3 Sätze), ausschließlich "
+                "gemäß dem verbindlichen Weltzustand. Erfinde keine Räume, Möbel, Bewohner oder Tätigkeiten; "
+                "keine langen Erklärungen und keine Aufzählung, außer die Frage verlangt danach.]"
             )
             raw = await llm_client.complete_chat(messages, temperature=0.45, max_tokens=95, timeout=18)
             answer = sanitize_for_speech(raw or "").strip().strip('"„“”')
@@ -1917,7 +1918,8 @@ class Session:
             return "Ich konnte das Bild gerade nicht analysieren. Ist das Bildmodell im Adminbereich erreichbar?"
 
     # ------------------------------------------------------------------ turn execution
-    async def _produce(self, tid: int, messages: list[dict], queue: asyncio.Queue, result: dict, lang_de: bool = False, max_sentences: int = 3) -> None:
+    async def _produce(self, tid: int, messages: list[dict], queue: asyncio.Queue, result: dict, lang_de: bool = False, max_sentences: int = 3,
+                       question: str = "", world: dict | None = None) -> None:
         buf = ""
         first = True
         parts: list[str] = []
@@ -2015,6 +2017,24 @@ class Session:
                                     sentence_trimmed = True
                                 piece_sents = piece_sents[:remaining_sents]
                             if sanitize_for_speech(out_piece):
+                                # Ordinary replies must also match the apartment state (no invented
+                                # rooms/residents).  Validate before emitting speech; on contradiction
+                                # replace a not-yet-spoken answer or stop cleanly mid-stream.
+                                if question and world is not None:
+                                    probe = " ".join(spoken_chunks + [out_piece])
+                                    if not world_state.validate_answer(probe, question, world)["ok"]:
+                                        result["world_violation"] = True
+                                        if not spoken_chunks:
+                                            lang = "es" if getattr(self, "response_lang", "de") == "es" else "de"
+                                            fixed = world_state.factual_answer(question, world, lang=lang)
+                                            await queue.put(("chunk", fixed))
+                                            spoken_chunks.append(fixed)
+                                            result["text"] = fixed
+                                        else:
+                                            result["text"] = " ".join(spoken_chunks)
+                                        limit_hit = True
+                                        buf = ""
+                                        break
                                 await queue.put(("chunk", out_piece))
                                 spoken_chunks.append(out_piece)
                                 spoken_sentences += len(piece_sents)
@@ -2365,10 +2385,12 @@ class Session:
                 # Keep the session/prompt language in sync for direct deterministic replies too (e.g. the
                 # bilingual Spanish-practice reply must not inherit an earlier full-Spanish response state).
                 _resolve_turn_language(self, text, lesson=lesson, cfg=cfg)
+            _turn_world = None
             if direct_text is None and text and not image and not (lesson and lesson.get("item")):
                 try:
                     _world = world_state.build_world_state(self, cfg)
-                    if world_state.is_situational_question(text, _world):
+                    _turn_world = _world
+                    if world_state.is_situational_question(text, _world) or world_state.is_world_sensitive(text, _world):
                         direct_text = await self._situational_answer(text, _world, cfg, history)
                 except Exception as exc:
                     log.debug("situational turn skipped: %s", exc)
@@ -2412,7 +2434,8 @@ class Session:
                 except Exception:
                     lang_de = False
                 max_sent = 3 if re.search(r"\b(drei|3)\b|three", (text or "").lower()) else 2
-                producer = asyncio.create_task(self._produce(tid, messages, queue, result, lang_de=lang_de, max_sentences=max_sent))
+                producer = asyncio.create_task(self._produce(tid, messages, queue, result, lang_de=lang_de, max_sentences=max_sent,
+                                                              question=text or "", world=_turn_world))
                 idx = 0
                 error_msg: str | None = None
                 while True:

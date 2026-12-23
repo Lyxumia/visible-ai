@@ -1,0 +1,630 @@
+{
+ "version": "v80",
+ "timestamp": "2026-12-23 13:05:49",
+ "method": "Headless Edge/WebGL real GLBs; debugPose at 40% clip time; one real screenshot per avatar and pose group; contact sheets 4x2.",
+ "limits": [
+  "Representative clip per group; numeric audit covers all clips/phases/outfits.",
+  "Headless Edge/WebGL, not physical iPhone."
+ ],
+ "poses": [
+  "sofa_seat",
+  "bed_lie",
+  "kitchen_stool",
+  "kitchen_chair",
+  "study_desk",
+  "study_help",
+  "sauna_bench",
+  "bath_tub",
+  "bath_clean"
+ ],
+ "page_errors": [],
+ "sheets": {
+  "sofa_seat": "docs/v80_visual/sofa_seat.jpg",
+  "bed_lie": "docs/v80_visual/bed_lie.jpg",
+  "kitchen_stool": "docs/v80_visual/kitchen_stool.jpg",
+  "kitchen_chair": "docs/v80_visual/kitchen_chair.jpg",
+  "study_desk": "docs/v80_visual/study_desk.jpg",
+  "study_help": "docs/v80_visual/study_help.jpg",
+  "sauna_bench": "docs/v80_visual/sauna_bench.jpg",
+  "bath_tub": "docs/v80_visual/bath_tub.jpg",
+  "bath_clean": "docs/v80_visual/bath_clean.jpg"
+ },
+ "screenshots": {
+  "sofa_seat": [
+   {
+    "avatar": "mateo_busch",
+    "name": "Mateo",
+    "outfit": "alltag",
+    "clip": "seated",
+    "scene": "sofa",
+    "ok": true
+   },
+   {
+    "avatar": "jannik_schumann",
+    "name": "Jannik",
+    "outfit": "alltag",
+    "clip": "seated",
+    "scene": "sofa",
+    "ok": true
+   },
+   {
+    "avatar": "mark_phillips",
+    "name": "Mark",
+    "outfit": "alltag",
+    "clip": "seated",
+    "scene": "sofa",
+    "ok": true
+   },
+   {
+    "avatar": "colten_derozen",
+    "name": "Colten",
+    "outfit": "alltag",
+    "clip": "seated",
+    "scene": "sofa",
+    "ok": true
+   },
+   {
+    "avatar": "anton_drieger",
+    "name": "Anton",
+    "outfit": "alltag",
+    "clip": "seated",
+    "scene": "sofa",
+    "ok": true
+   },
+   {
+    "avatar": "ian_francis",
+    "name": "Ian",
+    "outfit": "alltag",
+    "clip": "seated",
+    "scene": "sofa",
+    "ok": true
+   },
+   {
+    "avatar": "johnny_schwarz",
+    "name": "Johnny",
+    "outfit": "alltag",
+    "clip": "seated",
+    "scene": "sofa",
+    "ok": true
+   },
+   {
+    "avatar": "matthias_schweighoefer",
+    "name": "Matthias",
+    "outfit": "alltag",
+    "clip": "seated",
+    "scene": "sofa",
+    "ok": true
+   }
+  ],
+  "bed_lie": [
+   {
+    "avatar": "mateo_busch",
+    "name": "Mateo",
+    "outfit": "alltag",
+    "clip": "a2lie_aufwachen_01",
+    "scene": "bedroom",
+    "ok": true
+   },
+   {
+    "avatar": "jannik_schumann",
+    "name": "Jannik",
+    "outfit": "alltag",
+    "clip": "a2lie_aufwachen_01",
+    "scene": "bedroom",
+    "ok": true
+   },
+   {
+    "avatar": "mark_phillips",
+    "name": "Mark",
+    "outfit": "alltag",
+    "clip": "a2lie_aufwachen_01",
+    "scene": "bedroom",
+    "ok": true
+   },
+   {
+    "avatar": "colten_derozen",
+    "name": "Colten",
+    "outfit": "alltag",
+    "clip": "a2lie_aufwachen_01",
+    "scene": "bedroom",
+    "ok": true
+   },
+   {
+    "avatar": "anton_drieger",
+    "name": "Anton",
+    "outfit": "alltag",
+    "clip": "a2lie_aufwachen_01",
+    "scene": "bedroom",
+    "ok": true
+   },
+   {
+    "avatar": "ian_francis",
+    "name": "Ian",
+    "outfit": "alltag",
+    "clip": "a2lie_aufwachen_01",
+    "scene": "bedroom",
+    "ok": true
+   },
+   {
+    "avatar": "johnny_schwarz",
+    "name": "Johnny",
+    "outfit": "alltag",
+    "clip": "a2lie_aufwachen_01",
+    "scene": "bedroom",
+    "ok": true
+   },
+   {
+    "avatar": "matthias_schweighoefer",
+    "name": "Matthias",
+    "outfit": "alltag",
+    "clip": "a2lie_aufwachen_01",
+    "scene": "bedroom",
+    "ok": true
+   }
+  ],
+  "kitchen_stool": [
+   {
+    "avatar": "mateo_busch",
+    "name": "Mateo",
+    "outfit": "alltag",
+    "clip": "k70_island_sit",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "jannik_schumann",
+    "name": "Jannik",
+    "outfit": "alltag",
+    "clip": "k70_island_sit",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "mark_phillips",
+    "name": "Mark",
+    "outfit": "alltag",
+    "clip": "k70_island_sit",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "colten_derozen",
+    "name": "Colten",
+    "outfit": "alltag",
+    "clip": "k70_island_sit",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "anton_drieger",
+    "name": "Anton",
+    "outfit": "alltag",
+    "clip": "k70_island_sit",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "ian_francis",
+    "name": "Ian",
+    "outfit": "alltag",
+    "clip": "k70_island_sit",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "johnny_schwarz",
+    "name": "Johnny",
+    "outfit": "alltag",
+    "clip": "k70_island_sit",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "matthias_schweighoefer",
+    "name": "Matthias",
+    "outfit": "alltag",
+    "clip": "k70_island_sit",
+    "scene": "kitchen",
+    "ok": true
+   }
+  ],
+  "kitchen_chair": [
+   {
+    "avatar": "mateo_busch",
+    "name": "Mateo",
+    "outfit": "alltag",
+    "clip": "k70_tea_sip_silent",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "jannik_schumann",
+    "name": "Jannik",
+    "outfit": "alltag",
+    "clip": "k70_tea_sip_silent",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "mark_phillips",
+    "name": "Mark",
+    "outfit": "alltag",
+    "clip": "k70_tea_sip_silent",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "colten_derozen",
+    "name": "Colten",
+    "outfit": "alltag",
+    "clip": "k70_tea_sip_silent",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "anton_drieger",
+    "name": "Anton",
+    "outfit": "alltag",
+    "clip": "k70_tea_sip_silent",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "ian_francis",
+    "name": "Ian",
+    "outfit": "alltag",
+    "clip": "k70_tea_sip_silent",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "johnny_schwarz",
+    "name": "Johnny",
+    "outfit": "alltag",
+    "clip": "k70_tea_sip_silent",
+    "scene": "kitchen",
+    "ok": true
+   },
+   {
+    "avatar": "matthias_schweighoefer",
+    "name": "Matthias",
+    "outfit": "alltag",
+    "clip": "k70_tea_sip_silent",
+    "scene": "kitchen",
+    "ok": true
+   }
+  ],
+  "study_desk": [
+   {
+    "avatar": "mateo_busch",
+    "name": "Mateo",
+    "outfit": "alltag",
+    "clip": "k70_laptop_desk",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "jannik_schumann",
+    "name": "Jannik",
+    "outfit": "alltag",
+    "clip": "k70_laptop_desk",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "mark_phillips",
+    "name": "Mark",
+    "outfit": "alltag",
+    "clip": "k70_laptop_desk",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "colten_derozen",
+    "name": "Colten",
+    "outfit": "alltag",
+    "clip": "k70_laptop_desk",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "anton_drieger",
+    "name": "Anton",
+    "outfit": "alltag",
+    "clip": "k70_laptop_desk",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "ian_francis",
+    "name": "Ian",
+    "outfit": "alltag",
+    "clip": "k70_laptop_desk",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "johnny_schwarz",
+    "name": "Johnny",
+    "outfit": "alltag",
+    "clip": "k70_laptop_desk",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "matthias_schweighoefer",
+    "name": "Matthias",
+    "outfit": "alltag",
+    "clip": "k70_laptop_desk",
+    "scene": "study",
+    "ok": true
+   }
+  ],
+  "study_help": [
+   {
+    "avatar": "mateo_busch",
+    "name": "Mateo",
+    "outfit": "alltag",
+    "clip": "k70_pc_help_b",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "jannik_schumann",
+    "name": "Jannik",
+    "outfit": "alltag",
+    "clip": "k70_pc_help_b",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "mark_phillips",
+    "name": "Mark",
+    "outfit": "alltag",
+    "clip": "k70_pc_help_b",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "colten_derozen",
+    "name": "Colten",
+    "outfit": "alltag",
+    "clip": "k70_pc_help_b",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "anton_drieger",
+    "name": "Anton",
+    "outfit": "alltag",
+    "clip": "k70_pc_help_b",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "ian_francis",
+    "name": "Ian",
+    "outfit": "alltag",
+    "clip": "k70_pc_help_b",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "johnny_schwarz",
+    "name": "Johnny",
+    "outfit": "alltag",
+    "clip": "k70_pc_help_b",
+    "scene": "study",
+    "ok": true
+   },
+   {
+    "avatar": "matthias_schweighoefer",
+    "name": "Matthias",
+    "outfit": "alltag",
+    "clip": "k70_pc_help_b",
+    "scene": "study",
+    "ok": true
+   }
+  ],
+  "sauna_bench": [
+   {
+    "avatar": "mateo_busch",
+    "name": "Mateo",
+    "outfit": "basis",
+    "clip": "seated",
+    "scene": "sauna",
+    "ok": true
+   },
+   {
+    "avatar": "jannik_schumann",
+    "name": "Jannik",
+    "outfit": "basis",
+    "clip": "seated",
+    "scene": "sauna",
+    "ok": true
+   },
+   {
+    "avatar": "mark_phillips",
+    "name": "Mark",
+    "outfit": "basis",
+    "clip": "seated",
+    "scene": "sauna",
+    "ok": true
+   },
+   {
+    "avatar": "colten_derozen",
+    "name": "Colten",
+    "outfit": "basis",
+    "clip": "seated",
+    "scene": "sauna",
+    "ok": true
+   },
+   {
+    "avatar": "anton_drieger",
+    "name": "Anton",
+    "outfit": "basis",
+    "clip": "seated",
+    "scene": "sauna",
+    "ok": true
+   },
+   {
+    "avatar": "ian_francis",
+    "name": "Ian",
+    "outfit": "basis",
+    "clip": "seated",
+    "scene": "sauna",
+    "ok": true
+   },
+   {
+    "avatar": "johnny_schwarz",
+    "name": "Johnny",
+    "outfit": "basis",
+    "clip": "seated",
+    "scene": "sauna",
+    "ok": true
+   },
+   {
+    "avatar": "matthias_schweighoefer",
+    "name": "Matthias",
+    "outfit": "basis",
+    "clip": "seated",
+    "scene": "sauna",
+    "ok": true
+   }
+  ],
+  "bath_tub": [
+   {
+    "avatar": "mateo_busch",
+    "name": "Mateo",
+    "outfit": "basis",
+    "clip": "ls_date_bathtub_listen",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "jannik_schumann",
+    "name": "Jannik",
+    "outfit": "basis",
+    "clip": "ls_date_bathtub_listen",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "mark_phillips",
+    "name": "Mark",
+    "outfit": "basis",
+    "clip": "ls_date_bathtub_listen",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "colten_derozen",
+    "name": "Colten",
+    "outfit": "basis",
+    "clip": "ls_date_bathtub_listen",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "anton_drieger",
+    "name": "Anton",
+    "outfit": "basis",
+    "clip": "ls_date_bathtub_listen",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "ian_francis",
+    "name": "Ian",
+    "outfit": "basis",
+    "clip": "ls_date_bathtub_listen",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "johnny_schwarz",
+    "name": "Johnny",
+    "outfit": "basis",
+    "clip": "ls_date_bathtub_listen",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "matthias_schweighoefer",
+    "name": "Matthias",
+    "outfit": "basis",
+    "clip": "ls_date_bathtub_listen",
+    "scene": "bathroom",
+    "ok": true
+   }
+  ],
+  "bath_clean": [
+   {
+    "avatar": "mateo_busch",
+    "name": "Mateo",
+    "outfit": "basis",
+    "clip": "k70_clean_bathtub",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "jannik_schumann",
+    "name": "Jannik",
+    "outfit": "basis",
+    "clip": "k70_clean_bathtub",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "mark_phillips",
+    "name": "Mark",
+    "outfit": "basis",
+    "clip": "k70_clean_bathtub",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "colten_derozen",
+    "name": "Colten",
+    "outfit": "basis",
+    "clip": "k70_clean_bathtub",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "anton_drieger",
+    "name": "Anton",
+    "outfit": "basis",
+    "clip": "k70_clean_bathtub",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "ian_francis",
+    "name": "Ian",
+    "outfit": "basis",
+    "clip": "k70_clean_bathtub",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "johnny_schwarz",
+    "name": "Johnny",
+    "outfit": "basis",
+    "clip": "k70_clean_bathtub",
+    "scene": "bathroom",
+    "ok": true
+   },
+   {
+    "avatar": "matthias_schweighoefer",
+    "name": "Matthias",
+    "outfit": "basis",
+    "clip": "k70_clean_bathtub",
+    "scene": "bathroom",
+    "ok": true
+   }
+  ]
+ },
+ "screenshot_count": 72,
+ "notes": "Einzel-Screenshots waren 49 MB groß und sind nicht versioniert; die 9 Kontaktbögen (72 Aufnahmen, 4x2) sind in docs/v80_visual/*.jpg versioniert."
+}

@@ -41,7 +41,7 @@ class V74ClientContracts(unittest.TestCase):
                     "function aptFitFov", "isSkinnedMesh", "primaryActualRoom", "cameraViewKey"):
             self.assertIn(tok, self.apt, tok)
         # Camera stays outside the avatar and orbits the target on arrival.
-        self.assertIn("var minD = want.walking ? 1.75 : 0.85;", self.apt)
+        self.assertIn("var minD = walkingNow ? 1.75 : 0.85;", self.apt)
         self.assertIn("this._arrivalOrbit", self.apt)
         self.assertIn("aptBlockersFor(this, this._aptCamPos, want.fitActors, cameraBounds)", self.apt)
         self.assertIn("aptChooseSettledCamera(this, room, 'pair', [this, this.companion]", self.apt)
@@ -228,8 +228,9 @@ class V74LivingTests(unittest.TestCase):
             self.assertEqual(a1["scene"], "bathroom")
             self.assertEqual(a1["clip"], "seated")
             self.assertEqual(a1.get("required_outfit"), "basis")
-            self.assertLessEqual(a1["hold_s"], 46.0)
-            self.assertGreaterEqual(a1["hold_s"], 30.0)
+            # v80: WC session remains a plausible short visit (~2 min), shower/cook are minutes.
+            self.assertLessEqual(a1["hold_s"], 240.0)
+            self.assertGreaterEqual(a1["hold_s"], 90.0)
             a2 = ctrl.tick(now=now + 60, force=True)
             self.assertNotEqual(a2["id"], "wc_use")
             self.assertEqual(a2["scene"], "bathroom")
@@ -245,7 +246,8 @@ class V74LivingTests(unittest.TestCase):
     def test_quiet_phase_allows_longer_calm_tasks(self):
         cfg = config.load_config()
         cfg["active_avatar"] = "matthias_schweighoefer"
-        living.apply_living_update({"social_life": False, "companion": ""}, cfg)
+        with mock.patch.object(living.config, "save_config"):
+            living.apply_living_update({"social_life": False, "companion": ""}, cfg)
         with mock.patch.object(config, "load_config", lambda: cfg):
             ctrl = living.LivingController("dev-q")
             ctrl.avatar = "matthias_schweighoefer"
@@ -255,8 +257,9 @@ class V74LivingTests(unittest.TestCase):
             act = ctrl.tick(now=now, force=True)
             self.assertIsNotNone(act)
             self.assertIn(act["phase"], ("relaxation", "quiet", "wind_down"))
-            self.assertGreater(act["hold_s"], 42.0)
-            self.assertLessEqual(act["hold_s"], 150.0)
+            # v80: quiet/relaxation sessions are 10-30+ min instead of 42-150 s.
+            self.assertGreater(act["hold_s"], 600.0)
+            self.assertLessEqual(act["hold_s"], 2400.0)
 
 
 class V74SocialFrequencyTests(unittest.TestCase):
