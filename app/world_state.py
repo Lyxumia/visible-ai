@@ -461,7 +461,7 @@ def prompt_block(world: dict) -> str:
         if recent:
             own_txt += " · zuletzt: " + ", ".join(recent[:3])
     others = world.get("present_others") or []
-    presence = "anwesend: " + (", ".join(others) if others else "niemand weiter") 
+    presence = "anwesend: " + (", ".join(others) if others else "niemand weiter")
     nxt = world.get("next") or {}
     nxt_txt = f" · als Nächstes geplant: {nxt.get('label') or nxt.get('phase')}" if nxt else ""
     return (
