@@ -1,4 +1,4 @@
-# MATEO VIEW v81 – Korrektur der Mehrbewohnerdarstellung (Build `mateo-v81`, 23.12.2026, auf Spooky deployt)
+# MATEO VIEW v81 – Korrektur der Mehrbewohnerdarstellung (Build `mateo-v81`, 23.12.2026, Commit `65dc866` auf `opencode/dev`, auf Spooky deployt)
 
 ## 1. Fehlerbild und Ursache
 
