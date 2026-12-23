@@ -194,6 +194,7 @@
         if (!self.currentClip) self._play('stand', 0, 0.016);
       }
       if (self._rebuildCompanionClips) self._rebuildCompanionClips();
+      if (self._rebuildResidentActorClips) { try { self._rebuildResidentActorClips(); } catch (e) {} }
       // Do not hold the base animation promise or avatar loading hostage to
       // the large optional packs; _loop retries failed packs later.
       self._loadAnimsPacks().catch(function () {});
@@ -237,6 +238,7 @@
           try { self._rebuildClipMap(); } catch (e) {}
         }
         if (self._rebuildCompanionClips) { try { self._rebuildCompanionClips(); } catch (e) {} }
+        if (self._rebuildResidentActorClips) { try { self._rebuildResidentActorClips(); } catch (e) {} }
       }).catch(function () {
         if (attempt < 2) {
           return new Promise(function (res) { setTimeout(res, 450); }).then(function () { return loadOne(url, attempt + 1); });
@@ -257,6 +259,7 @@
       self._packsPending = false;
       if (self.loadedAvatar) self._rebuildClipMap();
       if (self._rebuildCompanionClips) self._rebuildCompanionClips();
+      if (self._rebuildResidentActorClips) { try { self._rebuildResidentActorClips(); } catch (e) {} }
     });
     return this._animsPacksPromise;
   };
@@ -266,6 +269,7 @@
     var wasPrivate = this.currentClip && this.currentClip.indexOf('private_') === 0;
     if (this.loadedAvatar) this._rebuildClipMap();
     if (this._rebuildCompanionClips) this._rebuildCompanionClips();
+    if (this._rebuildResidentActorClips) { try { this._rebuildResidentActorClips(); } catch (e) {} }
     if (!this.privateOn && wasPrivate) {
       this.currentClip = '';
       if (this.action) { try { this.action.stop(); } catch (e) {} }
@@ -2312,6 +2316,7 @@
       if (self._updateActorProp) self._updateActorProp('primary', self.currentClip,
         (self.director && self.director.action && self.director.action.id) || '', { now: now, dt: dt });
       if (self._stepCompanion) self._stepCompanion(now, dt);
+      if (self._stepResidentActors) self._stepResidentActors(now, dt);
       if (self.showerOn) self._showerStep(dt);
       self._sceneStep(dt);
       if (self.virtualCylinder) self._applyOrbit();

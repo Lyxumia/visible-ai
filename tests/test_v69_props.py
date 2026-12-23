@@ -298,21 +298,21 @@ class LivingV69Tests(unittest.TestCase):
 
 class BuildV69Tests(unittest.TestCase):
     def test_build_versions_assets_and_copy_sync(self):
-        self.assertEqual(config.WEB_BUILD, "mateo-v80")
+        self.assertEqual(config.WEB_BUILD, "mateo-v81")
         html = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (WEB / "static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v80"', html)
+        self.assertIn('content="mateo-v81"', html)
         app = (WEB / "app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (WEB / "static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v80';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v81';", app)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v80';", sw)
-        for tok in ("/static/app.js?v=83", "/static/jannik.js?v=16", "/static/avatar3d.js?v=49",
-                    "/static/avatar3d_props.js?v=8", "/static/avatar3d_companion.js?v=19",
+        self.assertIn("var VERSION = 'mateo-v81';", sw)
+        for tok in ("/static/app.js?v=84", "/static/jannik.js?v=16", "/static/avatar3d.js?v=50",
+                    "/static/avatar3d_props.js?v=8", "/static/avatar3d_companion.js?v=20",
                     "/static/styles.css?v=55", "/static/avatar3d/prop_bindings.json"):
             self.assertIn(tok, sw, tok)
-        for tok in ("/static/app.js?v=83", "/static/jannik.js?v=16", "/static/avatar3d.js?v=49",
-                    "/static/avatar3d_props.js?v=8", "/static/avatar3d_companion.js?v=19",
+        for tok in ("/static/app.js?v=84", "/static/jannik.js?v=16", "/static/avatar3d.js?v=50",
+                    "/static/avatar3d_props.js?v=8", "/static/avatar3d_companion.js?v=20",
                     "/static/styles.css?v=55"):
             self.assertIn(tok, html, tok)
         self.assertEqual((WEB / "styles.css").read_bytes(), (WEB / "static/styles.css").read_bytes())

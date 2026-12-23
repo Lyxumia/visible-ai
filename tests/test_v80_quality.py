@@ -180,11 +180,13 @@ class V80DurationsAndMultiResidentTests(unittest.TestCase):
         apt = (WEB / "static/avatar3d_apartment.js").read_text(encoding="utf-8")
         for tok in ("this._aptStableRoom = destRoomNow", "post-push speed guard", "destRoomNow || (this._aptRoomAtWorld"):
             self.assertIn(tok, apt, tok)
-        # Additional resident proxies must not use CapsuleGeometry (absent in
-        # three.js r128); living actions apply residents before early returns.
-        self.assertNotIn("new T.CapsuleGeometry", apt)
-        self.assertIn("new T.CylinderGeometry", apt)
-        self.assertIn("userData.proxyTint", apt)
+        # v81: additional residents are full avatar GLBs, never primitive proxies.
+        for forbidden in ("new T.CapsuleGeometry", "proxyTint", "_aptCreateProxy", "resident_proxy",
+                          "_aptProxyLabel", "_aptResidentRoot", "_aptSyncResidentProxies"):
+            self.assertNotIn(forbidden, apt, forbidden)
+        self.assertIn("_createCompanionActor", (WEB / "static/avatar3d_companion.js").read_text(encoding="utf-8"))
+        self.assertIn("_stepResidentActors", apt)
+        self.assertIn("residentActors", apt)
         self.assertIn("if (Array.isArray(msg.residents)) applyServerResidentPlansNow(msg.residents);",
                       (WEB / "app.js").read_text(encoding="utf-8"))
         # Regular living verification with 4 residents has no station conflicts.

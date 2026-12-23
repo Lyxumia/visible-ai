@@ -1,0 +1,129 @@
+{
+ "version": "v81",
+ "timestamp": "2026-12-23 17:59:38",
+ "target": "Spooky C:\\Program Files\\VisibleAI, Dienst VisibleAI",
+ "backup": "C:\\Temp\\backup-v81-real-residents-20261223",
+ "files_total": 9,
+ "files": {
+  "app/config.py": {
+   "sha256": "137b323077788c6574a9aacd9369e6d5d9d47bffe002853631b3eed11de365dd",
+   "bytes": 53975
+  },
+  "web/app.js": {
+   "sha256": "0e65b2c0182a685da42bb8667a06365b35f6b4a2331425eda685d935ea8bd275",
+   "bytes": 515610
+  },
+  "web/index.html": {
+   "sha256": "65d72af76072a7f11a4b15404fc5eec9a846316a97b820e24c789dbce9273e98",
+   "bytes": 54519
+  },
+  "web/sw.js": {
+   "sha256": "e51fa3a1ec4fa43d318544e37c11719f1c1dded32de63bfcc3ddd6bea04ebc9b",
+   "bytes": 8399
+  },
+  "web/static/app.js": {
+   "sha256": "0e65b2c0182a685da42bb8667a06365b35f6b4a2331425eda685d935ea8bd275",
+   "bytes": 515610
+  },
+  "web/static/index.html": {
+   "sha256": "65d72af76072a7f11a4b15404fc5eec9a846316a97b820e24c789dbce9273e98",
+   "bytes": 54519
+  },
+  "web/static/avatar3d.js": {
+   "sha256": "df648aca0d03c9cf86db66d64ab2e60ace25ffb241c344530d977d8244a6295c",
+   "bytes": 313489
+  },
+  "web/static/avatar3d_companion.js": {
+   "sha256": "876b5f58fbfad0b49d2e74611608df1c7ec2f7ed5cdb2e8791c4ceafef733317",
+   "bytes": 82587
+  },
+  "web/static/avatar3d_apartment.js": {
+   "sha256": "01385e3c88642affd03f04569d8c61716e2f38a06106e6e28ccf84bf7c038544",
+   "bytes": 174762
+  }
+ },
+ "deployed_verify": {
+  "total": 9,
+  "ok": 9,
+  "bad": 0
+ },
+ "service_status": "Running",
+ "health": {
+  "status": "ok",
+  "name": "Jannik",
+  "web_build": "mateo-v81",
+  "platform": "Windows",
+  "tls": true,
+  "pairing_required": false,
+  "local_network_only": true
+ },
+ "live_static": {
+  "/": {
+   "bytes": 54519,
+   "sha256": "65d72af76072a7f11a4b15404fc5eec9a846316a97b820e24c789dbce9273e98",
+   "identical": true
+  },
+  "/app.js": {
+   "bytes": 515610,
+   "sha256": "0e65b2c0182a685da42bb8667a06365b35f6b4a2331425eda685d935ea8bd275",
+   "identical": true
+  },
+  "/sw.js": {
+   "bytes": 8399,
+   "sha256": "e51fa3a1ec4fa43d318544e37c11719f1c1dded32de63bfcc3ddd6bea04ebc9b",
+   "identical": true
+  },
+  "/static/app.js": {
+   "bytes": 515610,
+   "sha256": "0e65b2c0182a685da42bb8667a06365b35f6b4a2331425eda685d935ea8bd275",
+   "identical": true
+  },
+  "/static/index.html": {
+   "bytes": 54519,
+   "sha256": "65d72af76072a7f11a4b15404fc5eec9a846316a97b820e24c789dbce9273e98",
+   "identical": true
+  },
+  "/static/avatar3d.js": {
+   "bytes": 313489,
+   "sha256": "df648aca0d03c9cf86db66d64ab2e60ace25ffb241c344530d977d8244a6295c",
+   "identical": true
+  },
+  "/static/avatar3d_apartment.js": {
+   "bytes": 174762,
+   "sha256": "01385e3c88642affd03f04569d8c61716e2f38a06106e6e28ccf84bf7c038544",
+   "identical": true
+  },
+  "/static/avatar3d_companion.js": {
+   "bytes": 82587,
+   "sha256": "876b5f58fbfad0b49d2e74611608df1c7ec2f7ed5cdb2e8791c4ceafef733317",
+   "identical": true
+  },
+  "/static/avatar3d_props.js": {
+   "bytes": 119044,
+   "sha256": "8fa743bbb010858cf316123619635cf3d3f9b175fde2c190aa77470b5b237b5c",
+   "identical": true
+  }
+ },
+ "html_tokens": {
+  "mateo-v81": true,
+  "app.js?v=84": true,
+  "avatar3d.js?v=50": true,
+  "avatar3d_companion.js?v=20": true,
+  "avatar3d_apartment.js?v=12": true,
+  "avatar3d_props.js?v=8": true
+ },
+ "delivered_code_checks": {
+  "no_primitive_proxy": true,
+  "has_real_avatar_actor": true,
+  "has_cap": true
+ },
+ "config_sha256_before": "70E82014D7B54319FF1759C23799CFC803E5ADB3DB2038382FFFDF0CABED2E8B",
+ "config_sha256_after": "70E82014D7B54319FF1759C23799CFC803E5ADB3DB2038382FFFDF0CABED2E8B",
+ "secrets_sha256_before": "8029FB15930ED79828AD43F796678BF7FC76BEA7C8E5559F77790B47D7689A41",
+ "secrets_sha256_after": "8029FB15930ED79828AD43F796678BF7FC76BEA7C8E5559F77790B47D7689A41",
+ "production_visual_report": "docs/v81_production_visual.json",
+ "notes": [
+  "config.json/secrets.json byteidentisch vor/nach Rollout; Produktionsdaten nicht als Testdaten verwendet.",
+  "Der Live-Visualtest konfigurierte vorübergehend 4 aktive Bewohner und stellte die Living-Konfiguration danach auf mode=manual/companions=[] zurück."
+ ]
+}

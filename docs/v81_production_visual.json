@@ -1,0 +1,108 @@
+{
+ "version": "v81",
+ "timestamp": "2026-12-23 17:57:31",
+ "method": "Real deployed production URL (owner access), actual browser screenshots + scene assertions; temporary companions restored afterwards.",
+ "limits": [
+  "Headless Edge/WebGL on Mac; no physical iPhone."
+ ],
+ "screenshots": [
+  {
+   "file": "docs/v81_production/production_four_active.jpg"
+  },
+  {
+   "file": "docs/v81_production/production_shared_room.jpg"
+  }
+ ],
+ "checks": {
+  "ready": true,
+  "actors_loaded": true,
+  "no_proxy_names": true,
+  "all_visible_are_real_avatars": true,
+  "real_model_urls": [
+   "/api/avatar/3d/model/mark_phillips/alltag",
+   "/api/avatar/3d/model/matthias_schweighoefer/alltag"
+  ]
+ },
+ "original_living": {
+  "mode": "manual",
+  "companion": "",
+  "companions": [],
+  "social_life": true,
+  "social_activity": "balanced"
+ },
+ "setup_residents": [
+  "jannik",
+  "colten_derozen",
+  "mark_phillips",
+  "matthias_schweighoefer"
+ ],
+ "metrics": {
+  "mode": "living",
+  "actors": [
+   {
+    "key": "resident_mark_phillips",
+    "avatar": "mark_phillips",
+    "loaded": true,
+    "isAvatar": true,
+    "visible": true,
+    "skinnedMeshes": 2,
+    "meshes": 2,
+    "clip": "a2_gehdrehung_02",
+    "room": "living",
+    "loading": false,
+    "error": "",
+    "moving": false,
+    "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+    "pos": [
+     4.5,
+     11.08
+    ]
+   },
+   {
+    "key": "resident_matthias_schweighoefer",
+    "avatar": "matthias_schweighoefer",
+    "loaded": true,
+    "isAvatar": true,
+    "visible": true,
+    "skinnedMeshes": 1,
+    "meshes": 1,
+    "clip": "k70_laptop_desk",
+    "room": "study",
+    "loading": false,
+    "error": "",
+    "moving": false,
+    "modelUrl": "/api/avatar/3d/model/matthias_schweighoefer/alltag",
+    "pos": [
+     -3.2,
+     2.92
+    ]
+   }
+  ],
+  "primaryPos": [
+   2.4,
+   0.02,
+   10.72
+  ],
+  "primaryRoom": "living",
+  "companionPos": [
+   -11.151,
+   0.019,
+   2.279
+  ],
+  "companionRoom": "kitchen",
+  "fps": 61,
+  "calls": 160,
+  "triangles": 110635,
+  "proxyNames": [],
+  "avatar": "mateo_busch",
+  "build": "mateo-v81"
+ },
+ "page_errors": [],
+ "restored_living": {
+  "mode": "manual",
+  "companions": [],
+  "social_life": true,
+  "social_activity": "balanced"
+ },
+ "ok": true
+}

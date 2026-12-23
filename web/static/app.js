@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v80';
+  var CLIENT_BUILD = 'mateo-v81';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -2407,7 +2407,7 @@
             var cRoom = apartmentActorRoom(cid);
             return { avatar: cid, outfit: cout, private: !!State.isPrivate, active: true, bathroom: bathOnly, room: cRoom, context: apartmentActorContext(cid, cRoom), fallbackOutfit: 'alltag' };
           },
-          getResidentMarkers: residentProxyList,
+          getResidentActors: residentActorList,
           visible: on3DVisible,
           loading: on3DLoading,
           error: on3DError
@@ -5288,13 +5288,15 @@
       var dst = State.world.actors[key] || (State.world.actors[key] = { avatar: r.avatar, room: r.room || r.to_room || 'living', x: 0, z: 0, status: 'idle', activity: '', activity_name: '', target_room: r.room || r.to_room || 'living', target_activity: '', outfit: '', mood: '', social: '', path: [], pending: 0 });
       var room = r.room || r.to_room || (r.scene ? roomForScene(r.scene) : dst.room || 'living');
       dst.avatar = r.avatar; dst.room = room; dst.target_room = room;
-      dst.activity = r.changed === false ? dst.activity : (r.activity_id || r.id || dst.activity || '');
-      dst.activity_name = (r.changed === false ? dst.activity_name : (r.activity_name || r.name || dst.activity_name || r.activity_id || r.id || ''));
-      dst.scene = r.scene || sceneForRoom(room);
+      var keepPrev = !!(r.changed === false || r.unchanged) && !!(dst.activity || dst.clip);
+      dst.clip = keepPrev ? (dst.clip || r.clip || r.id || '') : (r.clip || r.id || dst.clip || '');
+      dst.activity = keepPrev ? (dst.activity || r.activity_id || r.id || '') : (r.activity_id || r.id || dst.activity || '');
+      dst.activity_name = keepPrev ? (dst.activity_name || r.activity_name || r.name || r.id || '') : (r.activity_name || r.name || dst.activity_name || r.activity_id || r.id || '');
+      dst.scene = r.scene || dst.scene || sceneForRoom(room);
       dst.status = r.unchanged ? (dst.status || 'activity') : 'activity';
-      dst.outfit = r.outfit || dst.outfit || '';
-      dst.updated_at = r.updated_at || dst.updated_at || 0;
-      dst.plan = r.changed === false ? dst.plan : r;
+      dst.outfit = r.outfit || dst.outfit || 'alltag';
+      dst.updated_at = r.updated_at || r.started_at || dst.updated_at || 0;
+      dst.plan = keepPrev && dst.plan ? dst.plan : r;
       if (r.from && r.target) {
         dst.path = [{ x: r.from[0], z: r.from[1] }].concat(apartmentLinkRoutePoints(r.route || [])).concat([{ x: r.target[0], z: r.target[1] }]);
       }
@@ -5623,22 +5625,32 @@
       }).catch(function () { State.living.pairLoading = false; });
   }
   function companionAvatar() { return (State.living && State.living.companion) || ''; }
-  function residentProxyList() {
+  function residentActorList() {
     var out = [];
     var actors = (State.world && State.world.actors) || {};
+    var configured = (State.living && Array.isArray(State.living.residentsConfig)) ? State.living.residentsConfig : [];
+    var compAv = (typeof companionAvatar === 'function') ? companionAvatar() : '';
     Object.keys(actors).forEach(function (key) {
       if (key.indexOf('resident_') !== 0) return;
       var a = actors[key]; if (!a || !a.avatar) return;
+      // Only configured additional residents are visible; persisted old actors
+      // remain background world state when the owner removes them from the
+      // active companions list (never drawn as stale/primitive figures).
+      if (configured.indexOf(a.avatar) < 0 || (compAv && a.avatar === compAv)) return;
       var pl = a.plan || null;
       var route = [];
       if (pl && Array.isArray(pl.route)) route = apartmentLinkRoutePoints(pl.route);
+      var room = a.room || (pl && pl.scene ? roomForScene(pl.scene) : 'living');
       out.push({
-        key: key, avatar: a.avatar, name: avatarDisplayName(a.avatar), room: a.room || 'living',
-        scene: a.scene || sceneForRoom(a.room || 'living'), activity_name: a.activity_name || a.activity || '',
-        status: a.status || 'idle', enter: !!(pl && pl.changed), travel_s: pl && pl.travel_s ? Number(pl.travel_s) : 0,
+        key: key, avatar: a.avatar, name: avatarDisplayName(a.avatar), room: room,
+        scene: a.scene || sceneForRoom(room), clip: a.clip || '',
+        activity: a.activity || (pl && pl.id) || '', activity_name: a.activity_name || a.activity || '',
+        outfit: a.outfit || (pl && pl.outfit) || 'alltag',
+        status: a.status || 'idle', enter: !!(pl && (pl.changed || pl.enter)) && !(pl && pl.unchanged),
+        travel_s: pl && pl.travel_s ? Number(pl.travel_s) : 0,
         route: route, from: pl && pl.from ? { x: Number(pl.from[0]), z: Number(pl.from[1]) } : null,
         target: pl && pl.target ? { x: Number(pl.target[0]), z: Number(pl.target[1]) } : null,
-        plan_seq: (pl && pl.seq) || (a.plan && a.plan.seq) || 0
+        plan_seq: (pl && (pl.seq || pl.started_at)) || a.updated_at || 0
       });
     });
     return out;

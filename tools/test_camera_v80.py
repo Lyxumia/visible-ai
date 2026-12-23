@@ -239,7 +239,7 @@ def main() -> int:
         report["scenarios"]["stationary_living"] = station_analysis
 
         # Page FPS / renderer metrics and errors.
-        report["client"] = page.evaluate("""()=>{const c=window.__mateoDebugClient(); const m=c&&c.getApartmentMetrics?c.getApartmentMetrics():{}; return {fps:c?c.fps:0, frames:c?c.frames:0, cameraMode:m.cameraMode||'', cameraModeEffective:m.cameraModeEffective||'', calls:m.calls, triangles:m.triangles, residentProxies:m.residentProxies||[]};}""")
+        report["client"] = page.evaluate("""()=>{const c=window.__mateoDebugClient(); const m=c&&c.getApartmentMetrics?c.getApartmentMetrics():{}; return {fps:c?c.fps:0, frames:c?c.frames:0, cameraMode:m.cameraMode||'', cameraModeEffective:m.cameraModeEffective||'', calls:m.calls, triangles:m.triangles, residentActors:m.residentActors||[]};}""")
         page.evaluate("()=>{window.__v80CamRec=false;}")
         browser.close()
 

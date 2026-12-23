@@ -187,9 +187,8 @@
       self._err(e);
     });
   };
-  A.prototype._installCompanion = function (gltf, avatar, outfit) {
+  A.prototype._createCompanionActor = function (gltf, avatar, outfit) {
     var T = root.THREE, self = this;
-    if (this.companion && this.companion.root) this._disposeRoot(this.companion.root);
     var comp = {
       root: gltf.scene || gltf.scenes[0], avatar: avatar, outfit: outfit,
       loadedAvatar: avatar, loadedOutfit: outfit,
@@ -274,6 +273,11 @@
     }
     comp.mixer = new T.AnimationMixer(comp.root);
     comp._groundVec = new T.Vector3(); comp._tmpA = new T.Vector3(); comp._tmpB = new T.Vector3();
+    return comp;
+  };
+  A.prototype._installCompanion = function (gltf, avatar, outfit) {
+    if (this.companion && this.companion.root) this._disposeRoot(this.companion.root);
+    var comp = this._createCompanionActor(gltf, avatar, outfit);
     this.companion = comp;
     this.compLoading = false;
     this._duoInit = false;

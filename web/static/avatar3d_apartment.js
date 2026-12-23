@@ -595,8 +595,8 @@
     // Additional residents stay loaded/visible in their actual room (simplified
     // proxies on resource-constrained devices; state is kept in the world model).
     try {
-      if (this.options && this.options.getResidentMarkers) {
-        var rms = this.options.getResidentMarkers() || [];
+      if (this.options && this.options.getResidentActors) {
+        var rms = this.options.getResidentActors() || [];
         var rcap = this._propLow ? 1 : 3;
         for (var rmi = 0; rmi < Math.min(rcap, rms.length); rmi++) if (rms[rmi] && rms[rmi].room) add(rms[rmi].room);
       }
@@ -983,12 +983,12 @@
       if (primRoom === croom) {
         var dxs = comp.root.position.x - this.root.position.x, dzs = comp.root.position.z - this.root.position.z;
         var dist = Math.hypot(dxs, dzs);
-        if (dist < 0.72) {
+        if (dist < 1.02) {
           var rth = Number(roomDef(croom).yaw) || 0;
-          var lx = 0.72, lz = 0.32;
+          var lx = 1.02, lz = 0.32;
           var wx = lx * Math.cos(rth) + lz * Math.sin(rth);
           var wz = -lx * Math.sin(rth) + lz * Math.cos(rth);
-          var push = 0.72 - dist;
+          var push = 1.02 - dist;
           comp.root.position.x += wx * push; comp.root.position.z += wz * push;
           comp.root.updateMatrixWorld(true);
           if (comp._lastBounds) { comp._lastBounds.minX += wx * push; comp._lastBounds.maxX += wx * push; comp._lastBounds.minZ += wz * push; comp._lastBounds.maxZ += wz * push; }
@@ -2516,163 +2516,489 @@
   };
 
   // -----------------------------------------------------------------------
-  // v80 additional residents: persistent logical actors with lightweight
-  // device-adaptive scene proxies (primary + companion stay fully rigged).
+  // v80.1 additional residents: every visible extra resident is rendered with
+  // its real avatar GLB (own skeleton, mixer, clip map and scene node).  No
+  // primitive proxies, no labels and no debug geometry are ever added.
   // -----------------------------------------------------------------------
-  A.prototype._aptProxyColor = function (avatar) {
-    var palette = [0x3f7f6f, 0x8a5a44, 0x4e6a9c, 0x8c6b3f, 0x69528f, 0x9a4f5f, 0x3f7f8f, 0x7a7444];
-    var h = 0; var s = String(avatar || '');
-    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) & 0x7fffffff;
-    return palette[h % palette.length];
-  };
-  A.prototype._aptProxyLabel = function (text) {
-    var T = root.THREE;
-    if (typeof document === 'undefined') return null;
-    var cv = document.createElement('canvas'); cv.width = 256; cv.height = 64;
-    var ctx = cv.getContext('2d');
-    ctx.fillStyle = 'rgba(15,20,25,.72)'; ctx.fillRect(0, 0, 256, 64);
-    ctx.fillStyle = '#f4f1ea'; ctx.font = '600 28px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(String(text || '').slice(0, 20), 128, 34);
-    var tex = new T.CanvasTexture(cv); tex.needsUpdate = true;
-    var mat = new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false });
-    var sp = new T.Sprite(mat); sp.scale.set(0.82, 0.205, 1); sp.renderOrder = 30;
-    sp.userData = { text: String(text || '') };
-    return sp;
-  };
-  A.prototype._aptCreateProxy = function (key, marker) {
-    var T = root.THREE;
-    var g = new T.Group();
-    g.name = 'resident_proxy_' + key;
-    var col = this._aptProxyColor(marker.avatar);
-    var matBody = new T.MeshStandardMaterial({ color: col, roughness: 0.86, metalness: 0 });
-    var matHead = new T.MeshStandardMaterial({ color: 0xc89f83, roughness: 0.8, metalness: 0 });
-    var matLeg = new T.MeshStandardMaterial({ color: 0x303c4a, roughness: 0.9, metalness: 0 });
-    // three.js r128 has no CapsuleGeometry: build the lightweight proxy from
-    // cylinders + a sphere (body tint tracked via userData.proxyTint).
-    var body = new T.Mesh(new T.CylinderGeometry(0.19, 0.24, 0.86, 10), matBody);
-    body.position.y = 1.04;
-    body.userData.proxyTint = true;
-    var shoulders = new T.Mesh(new T.SphereGeometry(0.225, 10, 8), matBody);
-    shoulders.position.y = 1.43; shoulders.scale.set(1.0, 0.55, 0.85);
-    shoulders.userData.proxyTint = true;
-    var head = new T.Mesh(new T.SphereGeometry(0.16, 12, 10), matHead);
-    head.position.y = 1.70;
-    var legL = new T.Mesh(new T.CylinderGeometry(0.09, 0.105, 0.62, 8), matLeg);
-    legL.position.set(-0.12, 0.40, 0);
-    var legR = new T.Mesh(new T.CylinderGeometry(0.09, 0.105, 0.62, 8), matLeg);
-    legR.position.set(0.12, 0.40, 0);
-    var label = this._aptProxyLabel(marker.name || marker.avatar);
-    if (label) label.position.y = 2.02;
-    g.add(body); g.add(shoulders); g.add(head); g.add(legL); g.add(legR);
-    if (label) g.add(label);
-    g.userData = { key: key, label: label, avatar: marker.avatar, marker: marker,
-      path: [], seg: 0, startedAt: 0, duration: 1, moving: false, sig: '' };
-    return g;
-  };
-  A.prototype._aptSyncResidentProxies = function () {
-    if (!this.scene || !root.THREE) return;
-    if (!this._aptResidentRoot) {
-      this._aptResidentRoot = new root.THREE.Group();
-      this._aptResidentRoot.name = 'resident_proxies';
-      this.scene.add(this._aptResidentRoot);
+  function residentHashKey(s) {
+    var h = 0, str = String(s || '');
+    for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) & 0x7fffffff;
+    return h || 1;
+  }
+  A.prototype._aptResidentModelUrl = function (avatar, outfit, ctx) {
+    var ver = '';
+    if (typeof document !== 'undefined' && document.querySelector) {
+      var meta = document.querySelector('meta[name="mateo-build"]');
+      if (meta && meta.content) ver = '?v=' + encodeURIComponent(meta.content);
     }
-    var rootG = this._aptResidentRoot;
-    if (!this.apartmentMode || this.presentationMode) {
-      rootG.visible = false;
+    var file = (outfit === 'nude' || outfit === 'privat') ? 'nude' : outfit;
+    var url = '/api/avatar/3d/model/' + encodeURIComponent(avatar) + '/' + encodeURIComponent(file) + ver;
+    if (ctx) url += (url.indexOf('?') >= 0 ? '&' : '?') + 'context=' + encodeURIComponent(ctx);
+    return url;
+  };
+  A.prototype._aptResidentDesired = function (marker, idx) {
+    var room = String((marker && marker.room) || 'living');
+    var scene = String((marker && marker.scene) || sceneForRoom(room));
+    var baseArea = room === 'sauna' || room === 'bathroom' || scene === 'sauna' || scene === 'bathroom';
+    var ctx = (room === 'sauna' || scene === 'sauna') ? 'sauna' : ((room === 'bathroom' || scene === 'bathroom') ? 'bathroom' : '');
+    var outfit = String((marker && marker.outfit) || 'alltag');
+    if (outfit === 'privat') outfit = 'nude';
+    if (baseArea) outfit = 'basis';
+    if ((outfit === 'nude' || outfit === 'basis') && !this.privateOn && !(outfit === 'basis' && baseArea)) outfit = 'alltag';
+    if (!/^(alltag|sport|nude|basis)$/.test(outfit)) outfit = 'alltag';
+    var clip = String((marker && (marker.clip || marker.activity || '')) || '');
+    return { room: room, scene: scene, ctx: ctx, outfit: outfit, clip: clip, baseArea: baseArea, idx: idx };
+  };
+  A.prototype._aptDisposeResidentActor = function (actor) {
+    if (!actor) return;
+    actor.token = (actor.token || 0) + 1;
+    if (actor.root) {
+      try { if (this._disposeRoot) this._disposeRoot(actor.root); else if (actor.root.parent) actor.root.parent.remove(actor.root); } catch (e) {}
+    }
+    if (actor.actor && actor.actor.root && actor.actor.root.parent) {
+      try { actor.actor.root.parent.remove(actor.actor.root); } catch (e2) {}
+    }
+    actor.root = null; actor.actor = null; actor.loadedOutfit = ''; actor.loading = false;
+  };
+  A.prototype._aptLoadResidentActor = function (actor, want) {
+    var self = this;
+    actor.token = (actor.token || 0) + 1;
+    var token = actor.token;
+    actor.loading = true; actor.error = ''; actor.retryAt = 0;
+    actor.avatar = actor.avatar || '';
+    var url = this._aptResidentModelUrl(actor.avatar, want.outfit, want.ctx);
+    var headers = this.options && this.options.authHeaders ? this.options.authHeaders() : {};
+    try { if (this._loadAnims) this._loadAnims(); } catch (e0) {}
+    this._modelBytes(url, headers).then(function (buf) {
+      if (!buf || actor.token !== token || !self._residentActors || self._residentActors[actor.key] !== actor) return null;
+      return new Promise(function (resolve, reject) {
+        self.loader.parse(buf, '', function (gltf) { resolve(gltf); }, reject);
+      });
+    }).then(function (gltf) {
+      if (!gltf || actor.token !== token || !self._residentActors || self._residentActors[actor.key] !== actor) return;
+      if ((want.outfit === 'nude' || want.outfit === 'basis') && !self.privateOn && !(want.outfit === 'basis' && want.baseArea)) return;
+      var comp = self._createCompanionActor(gltf, actor.avatar, want.outfit);
+      comp.key = actor.key;
+      comp.modelContext = want.ctx || '';
+      comp.root.name = 'resident_actor_' + actor.key;
+      comp.root.visible = false;
+      comp.root.position.set(0, 0, 0); comp.root.rotation.set(0, 0, 0);
+      self.scene.add(comp.root);
+      actor.actor = comp;
+      actor.root = comp.root;
+      actor.loadedOutfit = want.outfit;
+      actor.loadedContext = want.ctx || '';
+      actor.loading = false;
+      actor.error = '';
+      actor.failCount = 0;
+      actor.placed = false;
+      actor.moving = false;
+      actor.clip = '';
+      actor.currentPlay = '';
+      actor.force = true;
+      actor.lastStepAt = 0;
+      actor.placementReady = false;
+    }).catch(function (err) {
+      if (actor.token !== token) return;
+      actor.loading = false;
+      actor.failCount = (actor.failCount || 0) + 1;
+      actor.error = String((err && err.message) || err || 'load failed').slice(0, 180);
+      actor.retryAt = nowS() + Math.min(6000, 900 * Math.pow(1.7, Math.min(5, actor.failCount)));
+    });
+  };
+  A.prototype._aptResidentAnchorLocal = function (key, room, idx) {
+    var rd = roomDef(room) || {};
+    var bounds = rd.bounds_local || null;
+    var dl = rd.default_target_local || { x: 0, z: 0 };
+    var hash = residentHashKey(key);
+    // Prefer side positions instead of the room/camera centre so additional
+    // residents do not stand in front of a seated primary or the camera line.
+    var side = ((hash + (idx || 0)) % 2) ? 1 : -1;
+    var span = bounds ? Math.min(2.1, Math.max(1.25, (bounds.x1 - bounds.x0) * 0.27)) : 1.4;
+    var lx = Number(dl.x) + side * span;
+    var lz = Number(dl.z) - 0.18 + (((hash >> 2) % 3) - 1) * 0.18;
+    if (bounds) {
+      lx = clamp(lx, bounds.x0 + 0.34, bounds.x1 - 0.34);
+      lz = clamp(lz, bounds.z0 + 0.34, bounds.z1 - 0.34);
+    }
+    return { x: lx, z: lz };
+  };
+  A.prototype._aptGroundResidentActor = function (actor, clip) {
+    var comp = actor && actor.actor;
+    if (!comp || !comp.root) return;
+    var room = actor.room || 'living';
+    var scene = actor.scene || sceneForRoom(room);
+    var anchor = actor.anchorLocal || this._aptResidentAnchorLocal(actor.key, room, actor.index || 0);
+    if (!this._aptAnchors) this._aptAnchors = {};
+    var saved = {
+      compRoom: this.compRoom, compLogicalScene: this.compLogicalScene,
+      sceneAnchorComp: this._sceneAnchorCurrentComp, bathAnchorComp: this._bathAnchorCurrentComp,
+      homeActive: this._homeActive, duo: this.duo, duoB: this._duoB, compAction: this.compAction,
+      compWalkState: this.compWalkState, aptAnchorComp: this._aptAnchors.companion,
+      aptBlendComp: this._aptBlendCompanion
+    };
+    try {
+      this.compRoom = room;
+      this.compLogicalScene = scene;
+      this._sceneAnchorCurrentComp = null;
+      this._bathAnchorCurrentComp = null;
+      this._aptAnchors.companion = { x: anchor.x, z: anchor.z };
+      this._duoB = { x: 0, z: 0, yaw: 0 };
+      this.duo = { active: false, pairId: '', placement: 'parallel', gaze: false, tuning: null };
+      this.compAction = null;
+      this.compWalkState = null;
+      this._aptBlendCompanion = null;
+      this._groundCompanionPose(comp, clip);
+    } finally {
+      this.compRoom = saved.compRoom;
+      this.compLogicalScene = saved.compLogicalScene;
+      this._sceneAnchorCurrentComp = saved.sceneAnchorComp;
+      this._bathAnchorCurrentComp = saved.bathAnchorComp;
+      this._homeActive = saved.homeActive;
+      this.duo = saved.duo;
+      this._duoB = saved.duoB;
+      this.compAction = saved.compAction;
+      this.compWalkState = saved.compWalkState;
+      if (this._aptAnchors) this._aptAnchors.companion = saved.aptAnchorComp;
+      this._aptBlendCompanion = saved.aptBlendComp;
+    }
+    comp.root.visible = true;
+  };
+  A.prototype._aptPlayResidentClip = function (actor, clip, time, dt, force) {
+    var comp = actor && actor.actor;
+    if (!comp || !comp.root || !comp.mixer) return false;
+    var savedComp = this.companion, savedLiving = this.living;
+    try {
+      this.companion = comp;
+      var ok = this._playCompanion(clip, time, !!force || actor.force);
+      actor.force = false;
+      if (!ok) return false;
+      this._resetCompanionFace(comp);
+      comp.mixer.update(Math.max(0, Math.min(0.12, Number(dt) || 0)));
+      actor.currentPlay = clip;
+      return true;
+    } finally {
+      this.companion = savedComp;
+      this.living = savedLiving;
+    }
+  };
+  A.prototype._rebuildResidentActorClips = function () {
+    if (!this._residentActors || !this._rebuildClipMap) return;
+    var self = this;
+    Object.keys(this._residentActors).forEach(function (key) {
+      var actor = self._residentActors[key];
+      var comp = actor && actor.actor;
+      if (!comp || !comp._retarget || !comp.root) return;
+      var saved = {
+        root: self.root, bones: self.bones, rest: self.rest, restPos: self.restPos,
+        armTargets: self.armTargets, _retarget: self._retarget, _retargetAvatar: self._retargetAvatar,
+        _retargetClips: self._retargetClips, _rootFrames: self._rootFrames, clipMap: self.clipMap
+      };
+      try {
+        self.root = comp.root; self.bones = comp.bones; self.rest = comp.rest; self.restPos = comp.restPos;
+        self.armTargets = comp.armTargets; self._retarget = comp._retarget; self._retargetAvatar = comp._retargetAvatar;
+        self._retargetClips = comp._retargetClips; self._rootFrames = comp._rootFrames;
+        self._rebuildClipMap();
+        comp.clipMap = self.clipMap; comp._retargetClips = self._retargetClips;
+      } catch (e) {
+      } finally {
+        self.root = saved.root; self.bones = saved.bones; self.rest = saved.rest; self.restPos = saved.restPos;
+        self.armTargets = saved.armTargets; self._retarget = saved._retarget; self._retargetAvatar = saved._retargetAvatar;
+        self._retargetClips = saved._retargetClips; self._rootFrames = saved._rootFrames; self.clipMap = saved.clipMap;
+      }
+    });
+  };
+  A.prototype._aptResidentPathFor = function (marker, actor, anchorLocal) {
+    var room = actor.room;
+    var pts = [];
+    function push(x, z) {
+      if (!isFinite(x) || !isFinite(z)) return;
+      var last = pts[pts.length - 1];
+      if (!last || Math.hypot(x - last.x, z - last.z) > 0.025) pts.push({ x: Number(x), z: Number(z) });
+    }
+    if (marker && marker.enter && marker.from) {
+      push(Number(marker.from.x), Number(marker.from.z));
+      if (Array.isArray(marker.route)) marker.route.forEach(function (p) { push(Number(p.x), Number(p.z)); });
+      if (marker.target) push(Number(marker.target.x), Number(marker.target.z));
+      if (pts.length > 1) return pts;
+    }
+    var wp = transformPointByRoom(room, anchorLocal.x, anchorLocal.z);
+    if (actor.root && actor.placed) {
+      var cur = { x: actor.root.position.x, z: actor.root.position.z };
+      if (Math.hypot(cur.x - wp.x, cur.z - wp.z) > 0.75) { push(cur.x, cur.z); push(wp.x, wp.z); return pts; }
+    }
+    return [{ x: wp.x, z: wp.z }];
+  };
+  A.prototype._stepResidentActors = function (nowIn, dtIn) {
+    var self = this, now = isFinite(Number(nowIn)) ? Number(nowIn) : nowS();
+    var dt = Math.max(0, Math.min(0.12, Number(dtIn) || 0));
+    if (!this._residentActors) this._residentActors = {};
+    var map = this._residentActors;
+    if (!this.apartmentMode || this.presentationMode || !this.scene || !this.options || !this.options.getResidentActors) {
+      Object.keys(map).forEach(function (k) { if (map[k].root) map[k].root.visible = false; });
       return;
     }
-    rootG.visible = true;
-    var markers = (this.options && this.options.getResidentMarkers) ? (this.options.getResidentMarkers() || []) : [];
-    var cap = this._propLow ? 1 : 3;
-    markers = markers.slice(0, cap);
-    var active = {};
-    var T = root.THREE, self = this;
-    var now = nowS();
+    var markers = this.options.getResidentActors() || [];
+    var primaryAv = String(this.avatar || this.loadedAvatar || '');
+    var companionAv = String((this.companion && this.companion.avatar) || '');
+    var seenAv = {};
+    if (primaryAv) seenAv[primaryAv] = 1;
+    if (companionAv) seenAv[companionAv] = 1;
+    var filtered = [];
+    for (var mi = 0; mi < markers.length; mi++) {
+      var mk = markers[mi];
+      if (!mk || !mk.avatar || seenAv[mk.avatar]) continue;
+      seenAv[mk.avatar] = 1;
+      filtered.push(mk);
+    }
+    // Quality first: fully rendered additional residents are capped per device.
+    // Residents above the cap stay fully simulated/persisted in the world state
+    // but are not drawn and never replaced with primitive geometry.
+    var cap = this._propLow ? 1 : 2;
+    var activeMarkers = filtered.slice(0, cap);
+    var activeKeys = {};
     var visRooms = this._aptVisibleRooms() || [];
-    markers.forEach(function (m, idx) {
-      if (!m || !m.key) return;
-      active[m.key] = 1;
-      var g = rootG.getObjectByName('resident_proxy_' + m.key);
-      if (!g) { g = self._aptCreateProxy(m.key, m); rootG.add(g); }
-      var ud = g.userData;
-      if (ud.avatar !== m.avatar) {
-        ud.avatar = m.avatar;
-        var mc = self._aptProxyColor(m.avatar);
-        g.traverse(function (o) { if (o.isMesh && o.material && o.material.color && o.userData && o.userData.proxyTint) o.material.color.setHex(mc); });
+    var placedList = [];
+    activeMarkers.forEach(function (m, idx) {
+      var key = m.key || ('resident_' + m.avatar);
+      var want = self._aptResidentDesired(m, idx);
+      var actor = map[key];
+      if (!actor) actor = map[key] = { key: key, token: 0, loading: false, failCount: 0, retryAt: 0, index: idx, placed: false };
+      actor.index = idx;
+      actor.marker = m;
+      actor.room = want.room;
+      actor.scene = want.scene;
+      actor.anchorLocal = self._aptResidentAnchorLocal(key, want.room, idx);
+      actor.targetClip = want.clip;
+      actor.outfitWant = want.outfit;
+      actor.ctxWant = want.ctx;
+      activeKeys[key] = 1;
+      var avChanged = String(actor.avatar || '') !== String(m.avatar || '');
+      if (avChanged) {
+        // One scene node/actor per resident key.  Never keep an old actor from a
+        // different avatar id visible while loading the replacement.
+        self._aptDisposeResidentActor(actor);
+        actor.avatar = String(m.avatar || '');
+        actor.outfit = ''; actor.loadedOutfit = ''; actor.loadedContext = '';
+        actor.sig = ''; actor.placed = false;
       }
-      var wantLabel = String(m.name || m.avatar || '');
-      if (ud.label && ud.label.userData && ud.label.userData.text !== wantLabel) {
-        if (ud.label.parent) g.remove(ud.label);
-        var nl = self._aptProxyLabel(wantLabel); if (nl) { nl.position.y = 2.02; g.add(nl); ud.label = nl; }
-      }
-      var sig = [m.room, m.activity_name || '', m.plan_seq || 0].join('|');
-      var route = Array.isArray(m.route) ? m.route : [];
-      var target = m.target || null;
-      if (ud.sig !== sig) {
-        var start = null;
-        if (m.from && isFinite(m.from.x) && isFinite(m.from.z)) start = { x: Number(m.from.x), z: Number(m.from.z) };
-        else if (ud.moving && ud.path && ud.path.length) start = ud.path[ud.path.length - 1];
-        else start = { x: g.position.x, z: g.position.z };
-        var rd = roomDef(m.room || 'living');
-        var dl = rd.default_target_local || { x: 0, z: 0 };
-        if (!isFinite(start.x) || (!start.x && !start.z)) {
-          var dp0 = transformPointByRoom(m.room || 'living', Number(dl.x) || 0, Number(dl.z) || 0);
-          start = { x: dp0.x + idx * 0.34, z: dp0.z };
+      if (!actor.root && !actor.loading) {
+        if (!actor.avatar) actor.avatar = String(m.avatar || '');
+        if (!actor.retryAt || now >= actor.retryAt) {
+          if (actor.outfit !== want.outfit || !actor.loadedOutfit || actor.loadedContext !== want.ctx || actor.error) {
+            actor.outfit = want.outfit;
+            self._aptLoadResidentActor(actor, want);
+          }
         }
-        var pathPts = [];
-        if (m.enter && route.length) pathPts = pathPts.concat(route.map(function (p) { return { x: Number(p.x), z: Number(p.z) }; }));
-        if (m.enter && target && isFinite(target.x) && isFinite(target.z)) pathPts.push({ x: target.x, z: target.z });
-        if (!pathPts.length) {
-          var dp = transformPointByRoom(m.room || 'living', Number(dl.x) || 0, Number(dl.z) || 0);
-          // Spread multiple residents slightly inside the same room.
-          var spread = ((ud.key.length + idx * 3) % 5 - 2) * 0.18;
-          pathPts.push({ x: dp.x + spread, z: dp.z + ((ud.key.length % 3) - 1) * 0.12 });
+      } else if (actor.root && (actor.loadedOutfit !== want.outfit || actor.loadedContext !== want.ctx)) {
+        // Outfit/room context change: load the correct real model first and
+        // keep the previous full model hidden (never show a placeholder).
+        if (!actor.loading) {
+          self._aptDisposeResidentActor(actor);
+          actor.outfit = want.outfit;
+          self._aptLoadResidentActor(actor, want);
         }
-        var pts = [start];
-        pathPts.forEach(function (p) { if (isFinite(p.x) && isFinite(p.z)) { var last = pts[pts.length - 1]; if (Math.hypot(p.x - last.x, p.z - last.z) > 0.02) pts.push(p); } });
-        ud.path = pts; ud.seg = 0; ud.startedAt = now;
-        var len = 0; for (var pi = 1; pi < pts.length; pi++) len += Math.hypot(pts[pi].x - pts[pi - 1].x, pts[pi].z - pts[pi - 1].z);
-        ud.duration = Math.max(0.55, Number(m.travel_s) || (len / 1.28) || 0.7);
-        ud.moving = len > 0.05;
-        ud.sig = sig;
-        if (ud.label) { var panel = ud.label; panel.visible = true; }
-        g.position.set(pts[0].x, 0, pts[0].z);
       }
-      if (ud.moving && ud.path && ud.path.length > 1) {
-        var t = Math.min(1, (now - ud.startedAt) / Math.max(0.2, ud.duration));
-        var total = 0, lens = [];
-        for (var qi = 1; qi < ud.path.length; qi++) { var sl = Math.hypot(ud.path[qi].x - ud.path[qi - 1].x, ud.path[qi].z - ud.path[qi - 1].z); lens.push(sl); total += sl; }
-        var want = total * t, acc = 0, px = ud.path[0].x, pz = ud.path[0].z, yaw = g.rotation.y;
-        for (var qj = 0; qj < lens.length; qj++) {
-          if (want <= acc + lens[qj] || qj === lens.length - 1) {
-            var f = lens[qj] > 1e-5 ? Math.max(0, Math.min(1, (want - acc) / lens[qj])) : 1;
-            px = ud.path[qj].x + (ud.path[qj + 1].x - ud.path[qj].x) * f;
-            pz = ud.path[qj].z + (ud.path[qj + 1].z - ud.path[qj].z) * f;
-            yaw = Math.atan2(ud.path[qj + 1].x - ud.path[qj].x, ud.path[qj + 1].z - ud.path[qj].z);
+      var sig = [want.room, want.scene, want.clip, want.outfit, m.plan_seq || 0, m.enter ? 1 : 0].join('|');
+      if (actor.root && (!actor.placed || actor.sig !== sig)) {
+        var path = self._aptResidentPathFor(m, actor, actor.anchorLocal);
+        actor.path = path;
+        var len = 0;
+        for (var pi = 1; pi < path.length; pi++) len += Math.hypot(path[pi].x - path[pi - 1].x, path[pi].z - path[pi - 1].z);
+        if (!actor.placed) {
+          if (len > 0.12) {
+            actor.moving = true; actor.moveStart = now;
+            actor.moveDur = Math.max(0.45, Math.min(20, Number(m.travel_s) || len / 1.28 || 0.7));
+          } else {
+            actor.moving = false; actor.root.position.x = path[0].x; actor.root.position.z = path[0].z;
+            actor.root.position.y = Number((layout() || {}).floorY) || 0.0155;
+            actor.placed = true;
+          }
+        } else if (len > 0.12) {
+          actor.moving = true; actor.moveStart = now;
+          actor.moveDur = Math.max(0.45, Math.min(20, Number(m.travel_s) || len / 1.28 || 0.7));
+        } else {
+          actor.moving = false;
+        }
+        actor.sig = sig;
+        actor.force = true;
+        actor.clipStarted = now;
+      }
+      if (!actor.root) return;
+      var comp = actor.actor;
+      var roomVisible = visRooms.indexOf(actor.room) >= 0;
+      var playingClip = actor.targetClip || 'stand';
+      var playTime = 0;
+      var forcePlay = !!actor.force;
+      if (actor.moving && actor.path && actor.path.length > 1) {
+        var u = Math.max(0, Math.min(1, (now - actor.moveStart) / Math.max(0.2, actor.moveDur)));
+        var total = 0, segs = [];
+        for (var si = 1; si < actor.path.length; si++) {
+          var sl = Math.hypot(actor.path[si].x - actor.path[si - 1].x, actor.path[si].z - actor.path[si - 1].z);
+          segs.push(sl); total += sl;
+        }
+        var targetD = total * u, acc = 0, px = actor.path[0].x, pz = actor.path[0].z, yaw = comp.root.rotation.y;
+        for (var sj = 0; sj < segs.length; sj++) {
+          if (targetD <= acc + segs[sj] || sj === segs.length - 1) {
+            var ff = segs[sj] > 1e-5 ? Math.max(0, Math.min(1, (targetD - acc) / segs[sj])) : 1;
+            px = actor.path[sj].x + (actor.path[sj + 1].x - actor.path[sj].x) * ff;
+            pz = actor.path[sj].z + (actor.path[sj + 1].z - actor.path[sj].z) * ff;
+            yaw = Math.atan2(actor.path[sj + 1].x - actor.path[sj].x, actor.path[sj + 1].z - actor.path[sj].z);
             break;
           }
-          acc += lens[qj];
+          acc += segs[sj];
         }
-        g.position.set(px, 0, pz);
-        g.rotation.y = yaw;
-        if (t >= 1) ud.moving = false;
+        comp.root.position.set(px, Number((layout() || {}).floorY) || 0.0155, pz);
+        comp.root.rotation.set(0, yaw, 0, 'YXZ');
+        comp.root.visible = roomVisible;
+        comp.root.updateMatrixWorld(true);
+        if (u >= 1) {
+          actor.moving = false; actor.placed = true; actor.force = true; actor.clipStarted = now;
+          actor.root.position.x = actor.path[actor.path.length - 1].x;
+          actor.root.position.z = actor.path[actor.path.length - 1].z;
+        } else {
+          playingClip = comp.clipMap && comp.clipMap['a2_gehstil_03'] ? 'a2_gehstil_03' : (comp.clipMap && comp.clipMap['a2_bewegung_02'] ? 'a2_bewegung_02' : (comp.clipMap && comp.clipMap.stand ? 'stand' : ''));
+          playTime = now - actor.moveStart;
+        }
       }
-      // Gentle idle motion independent from full rigs; height follows room floor.
-      var floorY = Number((layout() || {}).floorY);
-      if (!isFinite(floorY)) floorY = 0;
-      g.position.y = floorY + Math.sin(now * 1.4 + idx * 1.7) * 0.006;
-      g.visible = !!(m.room && visRooms.indexOf(m.room) >= 0) &&
-        ((self._aptRoomAtWorld && self._aptRoomAtWorld(g.position.x, g.position.z)) === m.room || !self._aptRoomAtWorld);
+      if (!actor.moving && actor.placed) {
+        if (!comp.clipMap || !comp.clipMap[playingClip]) {
+          var fallback = comp.clipMap && comp.clipMap.stand ? 'stand' : '';
+          if (actor.scene === 'sofa' && comp.clipMap && comp.clipMap.seated) fallback = 'seated';
+          if (!fallback && comp.clipMap) { var ck = Object.keys(comp.clipMap); fallback = ck[0] || ''; }
+          playingClip = fallback;
+        }
+      }
+      if (playingClip && comp.mixer) {
+        if (actor.currentPlay !== playingClip || forcePlay || actor.force) {
+          self._aptPlayResidentClip(actor, playingClip, 0, 0, true);
+          actor.clipStarted = now;
+          actor.currentPlay = playingClip;
+          if (comp.action) comp.action.time = 0;
+        } else {
+          self._aptPlayResidentClip(actor, playingClip, 0, dt, false);
+        }
+        if (comp.mixer) comp.mixer.update(dt);
+      }
+      if (!actor.moving && actor.placed && playingClip) self._aptGroundResidentActor(actor, playingClip);
+      comp.root.visible = roomVisible && !!(comp.bodyMesh || comp.root);
+      placedList.push(actor);
     });
-    rootG.children.slice().forEach(function (g) {
-      var ud = g.userData || {};
-      if (ud.key && !active[ud.key]) { rootG.remove(g); }
+    // Dispose stale residents not present in the configured marker list at all.
+    var markerKeys = {};
+    filtered.forEach(function (m, idx) { markerKeys[m.key || ('resident_' + m.avatar)] = 1; });
+    Object.keys(map).forEach(function (key) {
+      var actor = map[key];
+      if (!markerKeys[key] && actor && !actor.loading) {
+        self._aptDisposeResidentActor(actor);
+        delete map[key];
+      } else if (!activeKeys[key] && actor && actor.root) {
+        actor.root.visible = false;
+      }
     });
+    // Separation: keep extra residents clear of primary, companion and each
+    // other when they share a room.  Furniture animations already encode their
+    // own permitted contacts; this only prevents standing/floor overlaps.
+    function roomOfPos(p) { return self._aptRoomAtWorld ? (self._aptRoomAtWorld(p.x, p.z) || '') : ''; }
+    var occupied = [];
+    if (this.root && this.root.visible) occupied.push({ x: this.root.position.x, z: this.root.position.z, room: roomOfPos(this.root.position) });
+    if (this.companion && this.companion.root && this.companion.root.visible) occupied.push({ x: this.companion.root.position.x, z: this.companion.root.position.z, room: roomOfPos(this.companion.root.position) });
+    placedList.forEach(function (actor) {
+      var comp = actor.actor; if (!comp || !comp.root || !comp.root.visible) return;
+      if (actor.moving) return;
+      var room = roomOfPos(comp.root.position) || actor.room;
+      for (var oi = 0; oi < occupied.length; oi++) {
+        var o = occupied[oi];
+        if (o.room && room && o.room !== room) continue;
+        var dx = comp.root.position.x - o.x, dz = comp.root.position.z - o.z;
+        var dist = Math.hypot(dx, dz);
+        var minSep = 1.02;
+        if (dist < minSep) {
+          var hash = residentHashKey(actor.key + '|' + oi);
+          var ang = dist > 0.02 ? Math.atan2(dz, dx) : ((hash % 360) * Math.PI / 180);
+          var shift = minSep - dist + 0.03;
+          var nx = Math.cos(ang), nz = Math.sin(ang);
+          comp.root.position.x += nx * shift;
+          comp.root.position.z += nz * shift;
+          comp.root.updateMatrixWorld(true);
+          if (comp._lastBounds) {
+            comp._lastBounds.minX += nx * shift; comp._lastBounds.maxX += nx * shift;
+            comp._lastBounds.minZ += nz * shift; comp._lastBounds.maxZ += nz * shift;
+          }
+        }
+      }
+      occupied.push({ x: comp.root.position.x, z: comp.root.position.z, room: room });
+    });
+    // Camera-line clearance: a standing/free-floor extra resident must not block
+    // the current camera view of the primary/companion (e.g. standing right in
+    // front of the lens while the primary sits on the sofa/bed).  Shift the
+    // extra resident laterally inside its room to a walkable side position.
+    try {
+      var cam = this.camera ? this.camera.position : null;
+      var camTgt = this._aptCamTarget || (this.root ? this.root.position : null);
+      if (cam && camTgt) {
+        var lvx = camTgt.x - cam.x, lvz = camTgt.z - cam.z, lvlen = Math.hypot(lvx, lvz);
+        if (lvlen > 0.45) {
+          var tgtRoom = this._aptRoomAtWorld ? (this._aptRoomAtWorld(camTgt.x, camTgt.z) || '') : '';
+          placedList.forEach(function (actor) {
+            var comp = actor.actor; if (!comp || !comp.root || !comp.root.visible || actor.moving) return;
+            if (tgtRoom && actor.room && actor.room !== tgtRoom) return;
+            var ep = self._poseInfoFor ? self._poseInfoFor(comp.currentClip || '') : {};
+            if (/seat|lie|bed_|floor/.test(String((ep && ep.type) || ''))) return;
+            var px = comp.root.position.x, pz = comp.root.position.z;
+            var rx = px - cam.x, rz = pz - cam.z;
+            var t = (rx * lvx + rz * lvz) / (lvlen * lvlen);
+            if (t <= 0.06 || t >= 1.04) return;
+            var lateral = (rx * lvz - rz * lvx) / lvlen;
+            var minLat = 0.82;
+            if (Math.abs(lateral) >= minLat) return;
+            var dir = lateral >= 0 ? 1 : -1;
+            var shift = (minLat - Math.abs(lateral)) + 0.24;
+            var sx = (-lvz / lvlen) * dir * shift, sz = (lvx / lvlen) * dir * shift;
+            var rd = roomDef(actor.room), b = rd && rd.bounds_local;
+            var loc = worldToLocalPoint(actor.room, px + sx, pz + sz);
+            if (b) {
+              loc.x = clamp(loc.x, b.x0 + 0.34, b.x1 - 0.34);
+              loc.z = clamp(loc.z, b.z0 + 0.34, b.z1 - 0.34);
+            }
+            var wp = transformPointByRoom(actor.room, loc.x, loc.z);
+            var nav = root.__MATEO_NAV;
+            if (nav && nav.walkable && !nav.walkable(wp.x, wp.z)) {
+              // Try the opposite side if the first side is outside walkable floor.
+              sx = -sx; sz = -sz;
+              loc = worldToLocalPoint(actor.room, px + sx, pz + sz);
+              if (b) {
+                loc.x = clamp(loc.x, b.x0 + 0.34, b.x1 - 0.34);
+                loc.z = clamp(loc.z, b.z0 + 0.34, b.z1 - 0.34);
+              }
+              wp = transformPointByRoom(actor.room, loc.x, loc.z);
+              if (nav && nav.walkable && !nav.walkable(wp.x, wp.z)) return;
+            }
+            var ddx = wp.x - px, ddz = wp.z - pz;
+            comp.root.position.x = wp.x; comp.root.position.z = wp.z;
+            comp.root.updateMatrixWorld(true);
+            if (comp._lastBounds) {
+              comp._lastBounds.minX += ddx; comp._lastBounds.maxX += ddx;
+              comp._lastBounds.minZ += ddz; comp._lastBounds.maxZ += ddz;
+            }
+          });
+        }
+      }
+    } catch (eCamLine) {}
+    // Keep the apartment camera/render state aware of actor rooms.
+    if (this._aptVisibility) this._aptVisibility();
   };
   // Keep _frame from overriding the apartment camera on resize/events.
   A.prototype._frame = function () {
-    if (this.apartmentMode) { this._aptSyncResidentProxies(); this._aptApplyCamera(true); return; }
-    if (this._aptResidentRoot) this._aptResidentRoot.visible = false;
+    if (this.apartmentMode) {
+      if (this._stepResidentActors) { try { this._stepResidentActors(nowS(), 0); } catch (eRS) {} }
+      this._aptApplyCamera(true); return;
+    }
+    if (this._residentActors) {
+      Object.keys(this._residentActors).forEach(function (k) {
+        var a = this._residentActors[k]; if (a && a.root) a.root.visible = false;
+      }, this);
+    }
     return origFrame.apply(this, arguments);
   };
 
@@ -2785,11 +3111,17 @@
       presentationMode: !!this.presentationMode,
       calls: (this.renderer && this.renderer.info && this.renderer.info.render) ? this.renderer.info.render.calls : null,
       triangles: (this.renderer && this.renderer.info && this.renderer.info.render) ? this.renderer.info.render.triangles : null,
-      residentProxies: this._aptResidentRoot ? this._aptResidentRoot.children.map(function (g) {
-        var ud = g.userData || {};
-        return { key: ud.key || '', avatar: ud.avatar || '', visible: !!g.visible, moving: !!ud.moving,
-          pos: [Math.round(g.position.x * 1000) / 1000, Math.round(g.position.z * 1000) / 1000] };
-      }) : [],
+      residentActors: this._residentActors ? Object.keys(this._residentActors).map(function (key) {
+        var a = this._residentActors[key] || {}, c = a.actor || null, root = a.root || null;
+        var skinned = 0, meshes = 0;
+        if (root) root.traverse(function (o) { if (o.isSkinnedMesh) skinned++; if (o.isMesh) meshes++; });
+        return { key: key, avatar: a.avatar || '', loaded: !!(c && root), isAvatar: !!(c && root && skinned > 0),
+          visible: !!(root && root.visible), skinnedMeshes: skinned, meshes: meshes,
+          clip: (c && c.currentClip) || '', room: a.room || '', loading: !!a.loading, error: a.error || '',
+          moving: !!a.moving, modelUrl: a.avatar ? ('/api/avatar/3d/model/' + a.avatar + '/' + (a.loadedOutfit || '')) : '',
+          pos: root ? [Math.round(root.position.x * 1000) / 1000, Math.round(root.position.z * 1000) / 1000] : null };
+      }, this) : [],
+      residentActorsCap: this._propLow ? 1 : 2,
     };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

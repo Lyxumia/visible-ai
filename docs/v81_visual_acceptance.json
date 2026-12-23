@@ -1,0 +1,1210 @@
+{
+ "version": "v81",
+ "timestamp": "2026-12-23 17:50:20",
+ "method": "Isolated server; real Edge/WebGL screenshots + scene-graph assertions; full avatar GLBs, no primitive geometry.",
+ "limits": [
+  "Headless Edge/WebGL on Mac; low-power via iPhone user-agent/mobile viewport.",
+  "Screenshots are real browser pixels."
+ ],
+ "scenarios": [
+  {
+   "scenario": "01_one_active",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [],
+    "sceneRoots": [],
+    "overlap": {
+     "min_extra_dist": null,
+     "min_independent_dist": null,
+     "overlaps": []
+    },
+    "fps": 61,
+    "calls": 40,
+    "triangles": 33247,
+    "sprites_total": 4
+   }
+  },
+  {
+   "scenario": "02_two_active",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [],
+    "sceneRoots": [],
+    "overlap": {
+     "min_extra_dist": null,
+     "min_independent_dist": 1.09,
+     "overlaps": []
+    },
+    "fps": 60,
+    "calls": 46,
+    "triangles": 76942,
+    "sprites_total": 4
+   }
+  },
+  {
+   "scenario": "03_three_active",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_dishes_01",
+      "room": "kitchen",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       -11.5,
+       3.85
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": null,
+     "min_independent_dist": null,
+     "overlaps": []
+    },
+    "fps": 60,
+    "calls": 109,
+    "triangles": 98289,
+    "sprites_total": 4
+   }
+  },
+  {
+   "scenario": "03b_three_active_same_room",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_dishes_01",
+      "room": "kitchen",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       -11.725,
+       4.499
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": 1.05,
+     "min_independent_dist": 1.05,
+     "overlaps": []
+    },
+    "fps": 60,
+    "calls": 159,
+    "triangles": 101291,
+    "sprites_total": 4
+   }
+  },
+  {
+   "scenario": "04_four_active",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_island_sit",
+      "room": "kitchen",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       -9.656,
+       4.009
+      ]
+     },
+     {
+      "key": "resident_matthias_schweighoefer",
+      "avatar": "matthias_schweighoefer",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 1,
+      "meshes": 1,
+      "clip": "a2lie_handy_im_bett_02",
+      "room": "bedroom",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/matthias_schweighoefer/alltag",
+      "pos": [
+       -10.029,
+       12.52
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     },
+     {
+      "name": "resident_actor_resident_matthias_schweighoefer",
+      "visible": true,
+      "skinned": 1,
+      "meshes": 1,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": null,
+     "min_independent_dist": null,
+     "overlaps": []
+    },
+    "fps": 46,
+    "calls": 112,
+    "triangles": 109491,
+    "sprites_total": 4
+   }
+  },
+  {
+   "scenario": "04b_room_change_kitchen",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_island_sit",
+      "room": "kitchen",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       -9.656,
+       4.009
+      ]
+     },
+     {
+      "key": "resident_matthias_schweighoefer",
+      "avatar": "matthias_schweighoefer",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 1,
+      "meshes": 1,
+      "clip": "a2lie_handy_im_bett_02",
+      "room": "bedroom",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/matthias_schweighoefer/alltag",
+      "pos": [
+       -9.786,
+       12.521
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     },
+     {
+      "name": "resident_actor_resident_matthias_schweighoefer",
+      "visible": true,
+      "skinned": 1,
+      "meshes": 1,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": 2.157,
+     "min_independent_dist": 2.157,
+     "overlaps": []
+    },
+    "fps": 60,
+    "calls": 157,
+    "triangles": 113671,
+    "sprites_total": 4
+   },
+   "travel_ok": true
+  },
+  {
+   "scenario": "04b_room_change_bedroom",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_island_sit",
+      "room": "kitchen",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       -9.656,
+       4.009
+      ]
+     },
+     {
+      "key": "resident_matthias_schweighoefer",
+      "avatar": "matthias_schweighoefer",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 1,
+      "meshes": 1,
+      "clip": "a2lie_handy_im_bett_02",
+      "room": "bedroom",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/matthias_schweighoefer/alltag",
+      "pos": [
+       -10.886,
+       12.653
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     },
+     {
+      "name": "resident_actor_resident_matthias_schweighoefer",
+      "visible": true,
+      "skinned": 1,
+      "meshes": 1,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": 1.05,
+     "min_independent_dist": 1.05,
+     "overlaps": []
+    },
+    "fps": 59,
+    "calls": 132,
+    "triangles": 110701,
+    "sprites_total": 4
+   },
+   "travel_ok": true
+  },
+  {
+   "scenario": "04c_observe_switch",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_island_sit",
+      "room": "kitchen",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       -9.656,
+       4.009
+      ]
+     },
+     {
+      "key": "resident_matthias_schweighoefer",
+      "avatar": "matthias_schweighoefer",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 1,
+      "meshes": 1,
+      "clip": "a2lie_handy_im_bett_02",
+      "room": "bedroom",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/matthias_schweighoefer/alltag",
+      "pos": [
+       -9.864,
+       12.52
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     },
+     {
+      "name": "resident_actor_resident_matthias_schweighoefer",
+      "visible": true,
+      "skinned": 1,
+      "meshes": 1,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": 2.703,
+     "min_independent_dist": 2.703,
+     "overlaps": []
+    },
+    "fps": 60,
+    "calls": 133,
+    "triangles": 111001,
+    "sprites_total": 4
+   },
+   "observed_button_selected": true
+  },
+  {
+   "scenario": "04d_camera_follow_primary",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_island_sit",
+      "room": "kitchen",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       -9.656,
+       4.009
+      ]
+     },
+     {
+      "key": "resident_matthias_schweighoefer",
+      "avatar": "matthias_schweighoefer",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 1,
+      "meshes": 1,
+      "clip": "a2lie_handy_im_bett_02",
+      "room": "bedroom",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/matthias_schweighoefer/alltag",
+      "pos": [
+       -9.741,
+       12.522
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     },
+     {
+      "name": "resident_actor_resident_matthias_schweighoefer",
+      "visible": true,
+      "skinned": 1,
+      "meshes": 1,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": 2.714,
+     "min_independent_dist": 2.714,
+     "overlaps": []
+    },
+    "fps": 60,
+    "calls": 137,
+    "triangles": 111009,
+    "sprites_total": 4
+   }
+  },
+  {
+   "scenario": "04d_camera_overview",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_island_sit",
+      "room": "kitchen",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       -9.656,
+       4.009
+      ]
+     },
+     {
+      "key": "resident_matthias_schweighoefer",
+      "avatar": "matthias_schweighoefer",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 1,
+      "meshes": 1,
+      "clip": "a2lie_handy_im_bett_02",
+      "room": "bedroom",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/matthias_schweighoefer/alltag",
+      "pos": [
+       -9.727,
+       12.521
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     },
+     {
+      "name": "resident_actor_resident_matthias_schweighoefer",
+      "visible": true,
+      "skinned": 1,
+      "meshes": 1,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": 1.072,
+     "min_independent_dist": 1.072,
+     "overlaps": []
+    },
+    "fps": 57,
+    "calls": 206,
+    "triangles": 116215,
+    "sprites_total": 4
+   }
+  },
+  {
+   "scenario": "04d_camera_fixed_room",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_island_sit",
+      "room": "kitchen",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       -9.656,
+       4.009
+      ]
+     },
+     {
+      "key": "resident_matthias_schweighoefer",
+      "avatar": "matthias_schweighoefer",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 1,
+      "meshes": 1,
+      "clip": "a2lie_handy_im_bett_02",
+      "room": "bedroom",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/matthias_schweighoefer/alltag",
+      "pos": [
+       -10.029,
+       12.519
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     },
+     {
+      "name": "resident_actor_resident_matthias_schweighoefer",
+      "visible": true,
+      "skinned": 1,
+      "meshes": 1,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": 2.699,
+     "min_independent_dist": 2.699,
+     "overlaps": []
+    },
+    "fps": 60,
+    "calls": 200,
+    "triangles": 114115,
+    "sprites_total": 4
+   }
+  },
+  {
+   "scenario": "04d_camera_follow_companion",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_island_sit",
+      "room": "kitchen",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       -9.656,
+       4.009
+      ]
+     },
+     {
+      "key": "resident_matthias_schweighoefer",
+      "avatar": "matthias_schweighoefer",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 1,
+      "meshes": 1,
+      "clip": "a2lie_handy_im_bett_02",
+      "room": "bedroom",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/matthias_schweighoefer/alltag",
+      "pos": [
+       -10.029,
+       12.52
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     },
+     {
+      "name": "resident_actor_resident_matthias_schweighoefer",
+      "visible": true,
+      "skinned": 1,
+      "meshes": 1,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": 2.7,
+     "min_independent_dist": 2.7,
+     "overlaps": []
+    },
+    "fps": 59,
+    "calls": 113,
+    "triangles": 107407,
+    "sprites_total": 4
+   }
+  },
+  {
+   "scenario": "05_restart_restore",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_cook_talk_right",
+      "room": "kitchen",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       -11.504,
+       3.832
+      ]
+     },
+     {
+      "key": "resident_matthias_schweighoefer",
+      "avatar": "matthias_schweighoefer",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 1,
+      "meshes": 1,
+      "clip": "a2_gehstil_03",
+      "room": "study",
+      "loading": false,
+      "error": "",
+      "moving": true,
+      "modelUrl": "/api/avatar/3d/model/matthias_schweighoefer/alltag",
+      "pos": [
+       -4.903,
+       6.719
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     },
+     {
+      "name": "resident_actor_resident_matthias_schweighoefer",
+      "visible": true,
+      "skinned": 1,
+      "meshes": 1,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": null,
+     "min_independent_dist": null,
+     "overlaps": []
+    },
+    "fps": 60,
+    "calls": 174,
+    "triangles": 108161,
+    "sprites_total": 4
+   }
+  },
+  {
+   "scenario": "06_desktop_cap",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 2,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer",
+     "resident_anton_drieger"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_jump_object",
+      "room": "living",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       4.5,
+       11.08
+      ]
+     },
+     {
+      "key": "resident_matthias_schweighoefer",
+      "avatar": "matthias_schweighoefer",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 1,
+      "meshes": 1,
+      "clip": "k70_laptop_desk",
+      "room": "study",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/matthias_schweighoefer/alltag",
+      "pos": [
+       -3.2,
+       2.92
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     },
+     {
+      "name": "resident_actor_resident_matthias_schweighoefer",
+      "visible": true,
+      "skinned": 1,
+      "meshes": 1,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": 2.728,
+     "min_independent_dist": 2.728,
+     "overlaps": []
+    },
+    "fps": 61,
+    "calls": 92,
+    "triangles": 108967,
+    "sprites_total": 4
+   }
+  },
+  {
+   "scenario": "07_manual_mode",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "manual",
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_anton_drieger",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_jump_object",
+      "room": "living",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       4.5,
+       11.08
+      ]
+     },
+     {
+      "key": "resident_matthias_schweighoefer",
+      "avatar": "matthias_schweighoefer",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 1,
+      "meshes": 1,
+      "clip": "k70_laptop_desk",
+      "room": "study",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/matthias_schweighoefer/alltag",
+      "pos": [
+       -3.2,
+       2.92
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     },
+     {
+      "name": "resident_actor_resident_matthias_schweighoefer",
+      "visible": true,
+      "skinned": 1,
+      "meshes": 1,
+      "sprites": 0
+     }
+    ],
+    "visible_extra_residents": 2,
+    "overlap": []
+   }
+  },
+  {
+   "scenario": "08_low_power_mobile",
+   "ok": true,
+   "issues": [],
+   "metrics": {
+    "mode": "living",
+    "avatar": "mateo_busch",
+    "outfit": "alltag",
+    "residentCap": 1,
+    "actorKeys": [
+     "primary",
+     "companion",
+     "resident_mark_phillips",
+     "resident_matthias_schweighoefer"
+    ],
+    "residentActors": [
+     {
+      "key": "resident_mark_phillips",
+      "avatar": "mark_phillips",
+      "loaded": true,
+      "isAvatar": true,
+      "visible": true,
+      "skinnedMeshes": 2,
+      "meshes": 2,
+      "clip": "k70_counter_clean_02",
+      "room": "kitchen",
+      "loading": false,
+      "error": "",
+      "moving": false,
+      "modelUrl": "/api/avatar/3d/model/mark_phillips/alltag",
+      "pos": [
+       -11.5,
+       3.85
+      ]
+     }
+    ],
+    "sceneRoots": [
+     {
+      "name": "resident_actor_resident_mark_phillips",
+      "visible": true,
+      "skinned": 2,
+      "meshes": 2,
+      "sprites": 0
+     }
+    ],
+    "overlap": {
+     "min_extra_dist": 2.455,
+     "min_independent_dist": 2.455,
+     "overlaps": []
+    },
+    "fps": 60,
+    "calls": 117,
+    "triangles": 113266,
+    "sprites_total": 4,
+    "mobile_cap": 1,
+    "mobile_visible_extra": 1
+   }
+  }
+ ],
+ "screenshots": [
+  {
+   "scenario": "01_one_active_primary",
+   "file": "docs/v81_visual/01_one_active_primary.jpg"
+  },
+  {
+   "scenario": "02_two_active_primary_companion",
+   "file": "docs/v81_visual/02_two_active_primary_companion.jpg"
+  },
+  {
+   "scenario": "03_three_active_primary_companion_one_resident",
+   "file": "docs/v81_visual/03_three_active_primary_companion_one_resident.jpg"
+  },
+  {
+   "scenario": "03b_three_active_primary_with_extra_real_avatar",
+   "file": "docs/v81_visual/03b_three_active_primary_with_extra_real_avatar.jpg"
+  },
+  {
+   "scenario": "04_four_active_default",
+   "file": "docs/v81_visual/04_four_active_default.jpg"
+  },
+  {
+   "scenario": "04b_four_active_primary_in_kitchen",
+   "file": "docs/v81_visual/04b_four_active_primary_in_kitchen.jpg"
+  },
+  {
+   "scenario": "04b_four_active_primary_in_bedroom",
+   "file": "docs/v81_visual/04b_four_active_primary_in_bedroom.jpg"
+  },
+  {
+   "scenario": "04c_observe_resident_switch",
+   "file": "docs/v81_visual/04c_observe_resident_switch.jpg"
+  },
+  {
+   "scenario": "04d_camera_follow_primary",
+   "file": "docs/v81_visual/04d_camera_follow_primary.jpg"
+  },
+  {
+   "scenario": "04d_camera_overview",
+   "file": "docs/v81_visual/04d_camera_overview.jpg"
+  },
+  {
+   "scenario": "04d_camera_fixed_room",
+   "file": "docs/v81_visual/04d_camera_fixed_room.jpg"
+  },
+  {
+   "scenario": "04d_camera_follow_companion",
+   "file": "docs/v81_visual/04d_camera_follow_companion.jpg"
+  },
+  {
+   "scenario": "05_restart_restore_living_multiresident",
+   "file": "docs/v81_visual/05_restart_restore_living_multiresident.jpg"
+  },
+  {
+   "scenario": "06_desktop_cap_two_extra_real_avatars",
+   "file": "docs/v81_visual/06_desktop_cap_two_extra_real_avatars.jpg"
+  },
+  {
+   "scenario": "07_manual_mode_persisted_residents",
+   "file": "docs/v81_visual/07_manual_mode_persisted_residents.jpg"
+  },
+  {
+   "scenario": "08_low_power_mobile_one_extra_real_avatar",
+   "file": "docs/v81_visual/08_low_power_mobile_one_extra_real_avatar.jpg"
+  }
+ ],
+ "original_living_config": {
+  "mode": "living",
+  "companion": "colten_derozen",
+  "companions": [
+   "colten_derozen",
+   "mark_phillips",
+   "matthias_schweighoefer"
+  ],
+  "social_life": false,
+  "social_activity": "balanced"
+ },
+ "ok": true
+}

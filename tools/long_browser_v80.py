@@ -199,12 +199,12 @@ def main() -> int:
                       const m=c.getApartmentMetrics?c.getApartmentMetrics():{}; const w=window.__mateoDebugWorld?window.__mateoDebugWorld():{};
                       const l=window.__v80Long||{}; const actors=(w.state)||{};
                       let heap=null; try { heap=performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null; } catch(e){}
-                      const res=Array.isArray(m.residentProxies)?m.residentProxies.slice():[];
+                      const res=Array.isArray(m.residentActors)?m.residentActors.slice():[];
                       const pres=Object.keys(actors).filter(k=>k.indexOf('resident_')===0);
                       return {fps:Number(m.fps)||Number(c.fps)||0, calls:Number(m.calls)||0, triangles:Number(m.triangles)||0,
                         heap_mb:heap, room:(w.state&&w.state.primary&&w.state.primary.room)||'', walking:!!m.walking,
                         actors:Object.keys(actors), actor_rooms:Object.fromEntries(Object.entries(actors).map(([k,v])=>[k,{avatar:(v&&v.avatar)||'',room:(v&&v.room)||'',activity:(v&&v.activity)||''}])),
-                        resident_proxies:res.length, resident_present:pres.length,
+                        resident_actors:res.filter(a=>a&&a.isAvatar&&a.visible).length, resident_present:pres.length,
                         clip:(w.state&&w.state.primary&&w.state.primary.activity)||c.currentClip||'',
                         living_mode:!!(window.__mateoDebug&&window.__mateoDebug().livingMode==='living'), ws_closes:Math.max(0,(l.wsCloses||0)-(l.baseCloses||0)), errors:(l.errors||[]).length,
                         console_errors:(l.consoleErrors||[]).length, ws_opens:l.wsOpens||0};}""")
@@ -213,7 +213,7 @@ def main() -> int:
                 s["t_s"] = round(now, 1)
                 samples.append(s)
                 state["rooms"].add(s.get("room") or "")
-                state["max_resident_proxies"] = max(state["max_resident_proxies"], int(s.get("resident_proxies") or len(s.get("actors") or []) - 2))
+                state["max_resident_proxies"] = max(state["max_resident_proxies"], int(s.get("resident_actors") or 0))
                 state["max_actors"] = max(state["max_actors"], len(s.get("actors") or []))
                 if s.get("living_mode"):
                     state["living_seen"] += 1
