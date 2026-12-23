@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from . import config, db, duo, emotions, groq_cloud, jannik, living as living_mod, memory, personas, security, social, spanish, tools as assistant_tools, tts, video, wake
+from . import config, db, duo, emotions, groq_cloud, jannik, living as living_mod, memory, personas, security, social, spanish, tools as assistant_tools, tts, video, wake, world_state
 from .asr import asr_service
 from .homeassistant import home_assistant
 from .llm import LLMError, llm_client
@@ -548,6 +548,12 @@ async def _make_proactive_text(session: "Session", cfg: dict) -> str:
         living_bits += ". "
     if bool((cfg.get("proactive") or {}).get("use_llm", True)):
         try:
+            try:
+                _pworld = world_state.prompt_block(world_state.build_world_state(session, cfg))
+                if _pworld:
+                    living_bits += _pworld[:420] + ". "
+            except Exception:
+                pass
             _pcompact = personas.compact_line(cfg, avatar_key, limit=220)
             system = (
                 f"Du bist {name}, ein warmer, natürlicher deutscher Companion. Charakter: {traits}. Sprechstil: {style}. "
@@ -806,6 +812,49 @@ class Session:
             self.wake_stream = wake.WakeStream()
         except Exception as exc:
             log.warning("wake stream init failed: %s", exc)
+
+    async def _situational_answer(self, text: str, world: dict, cfg: dict, history: list[dict]) -> str:
+        """Truthful answer for explicit current-state questions (validate + retry/fallback).
+
+        Personality/humour still come from the LLM, but facts are constrained by
+        the authoritative world state; a contradictory answer is regenerated
+        once and otherwise the deterministic factual answer is used.
+        """
+        lang = "es" if getattr(self, "response_lang", "de") == "es" else "de"
+        facts = world_state.prompt_block(world)
+        answer = ""
+        try:
+            messages = await self._build_messages(text, history, lesson=None, use_memory=not self.private_mode)
+            if facts and facts not in (messages[-1].get("content") or ""):
+                messages[-1]["content"] = facts + "\n\n" + (messages[-1].get("content") or "")
+            messages[-1]["content"] += (
+                "\n\n[Antworte jetzt in 1–2 kurzen, natürlichen Sätzen ausschließlich gemäß dem verbindlichen "
+                "Weltzustand. Erfinde keine Räume, Möbel oder Tätigkeiten; keine langen Erklärungen.]"
+            )
+            raw = await llm_client.complete_chat(messages, temperature=0.45, max_tokens=95, timeout=18)
+            answer = sanitize_for_speech(raw or "").strip().strip('"„“”')
+            answer = re.sub(r"\s+", " ", answer)[:300]
+            check = world_state.validate_answer(answer, text, world)
+            if answer and not check["ok"]:
+                log.info("situational answer rejected (%s); retrying once", "; ".join(check["issues"]))
+                messages.append({"role": "assistant", "content": answer})
+                messages.append({"role": "user", "content": (
+                    "Korrektur nötig: " + "; ".join(check["issues"]) + ". Antworte jetzt kurz und wahrheitsgemäß "
+                    "ausschließlich mit den Fakten aus dem WELTZUSTAND."
+                )})
+                raw2 = await llm_client.complete_chat(messages, temperature=0.25, max_tokens=80, timeout=15)
+                answer2 = sanitize_for_speech(raw2 or "").strip().strip('"„“”')
+                answer2 = re.sub(r"\s+", " ", answer2)[:300]
+                if answer2 and world_state.validate_answer(answer2, text, world)["ok"]:
+                    answer = answer2
+                else:
+                    answer = ""
+        except Exception as exc:
+            log.debug("situational llm failed, using factual fallback: %s", exc)
+            answer = ""
+        if not answer or not world_state.validate_answer(answer, text, world)["ok"]:
+            answer = world_state.factual_answer(text, world, lang=lang)
+        return answer
 
     def _use_profile(self) -> str:
         pid = db.set_active_profile(self.conn.profile)
@@ -1680,6 +1729,16 @@ class Session:
         ctx: list[str] = []
         if ctx_addressed:
             ctx.append(ctx_addressed)
+        # Central simulation state is authoritative for every answer.  It lives
+        # in the system message so the compact volatile user suffix keeps its
+        # established format/caching semantics.
+        try:
+            world_ctx = world_state.build_world_state(self, cfg, target_avatar=target_avatar)
+            world_block = world_state.prompt_block(world_ctx)
+            if world_block:
+                system_text += "\n\n" + world_block
+        except Exception as exc:
+            log.debug("world state unavailable: %s", exc)
         compact_ctx = bool(llm_cfg.get("context_compact", True)) and not external
         emo_enabled = bool(settings.get("enabled", True))
         if compact_ctx:
@@ -2306,6 +2365,13 @@ class Session:
                 # Keep the session/prompt language in sync for direct deterministic replies too (e.g. the
                 # bilingual Spanish-practice reply must not inherit an earlier full-Spanish response state).
                 _resolve_turn_language(self, text, lesson=lesson, cfg=cfg)
+            if direct_text is None and text and not image and not (lesson and lesson.get("item")):
+                try:
+                    _world = world_state.build_world_state(self, cfg)
+                    if world_state.is_situational_question(text, _world):
+                        direct_text = await self._situational_answer(text, _world, cfg, history)
+                except Exception as exc:
+                    log.debug("situational turn skipped: %s", exc)
             if direct_text is not None:
                 assistant_text = direct_text
                 chunks = tts.split_for_speech(direct_text, first_max=140, max_chars=260) or [direct_text]

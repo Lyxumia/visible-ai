@@ -483,9 +483,18 @@
       add(this.apartmentFocusRoom || primRoom); add(pActual); add(cActual); add('hallway');
     } else if (mode === 'follow_primary') {
       add(pActual); add('hallway');
+      // Keep another resident's actual room loaded so they remain part of the
+      // persistent flat instead of disappearing when the camera focuses primary.
+      if (this.companion && this.companion.root && cActual && cActual !== 'hallway') add(cActual);
     } else { // auto
       if (shared) { add(pActual); add(cActual); add('hallway'); }
-      else { add(pActual); add('hallway'); if (this.compAction && cActual === pActual) add(cActual); }
+      else {
+        add(pActual); add('hallway');
+        // Persistent residential world: companion's real room stays rendered
+        // (and logically simulated) even while primary is elsewhere.
+        if (this.companion && this.companion.root && cActual && cActual !== 'hallway') add(cActual);
+        if (this.compAction && cActual === pActual) add(cActual);
+      }
     }
     // Keep furnishings visible through the two wide openings during a crossing.
     if (!this._propLow && pActual === 'hallway' && mode !== 'overview') {
@@ -498,7 +507,7 @@
     // Keep rooms visible while an actor is walking into/out of them (avoid pop-in).
     var ws = this.walkState, cws = this.compWalkState;
     if (ws && ws.active) { add(ws.fromRoom); add(ws.toRoom); add('hallway'); }
-    if (cws && cws.active && (mode === 'follow_companion' || mode === 'overview' || mode === 'fixed_room' || adaptiveAutoWalk(self))) { add(cws.fromRoom); add(cws.toRoom); add('hallway'); }
+    if (cws && cws.active) { add(cws.fromRoom); add(cws.toRoom); add('hallway'); }
     return list;
   };
   function adaptiveAutoWalk(self) { return (self.apartmentCameraMode || 'auto') === 'auto'; }
@@ -538,8 +547,9 @@
       ? (this._aptRoomAtWorld(this.companion.root.position.x, this.companion.root.position.z) || compRoom) : compRoom;
     if (this.root) this.root.visible = !!(this.apartmentMode && vis.indexOf(pActualRoom) >= 0);
     if (this.companion && this.companion.root) {
-      this.companion.root.visible = !!(this.apartmentMode && !this.presentationMode && this.duo && this.duo.active && this.compAction !== undefined && vis.indexOf(cActualRoom) >= 0);
-      if (this.duo && !this.duo.active && vis.indexOf(cActualRoom) >= 0) this.companion.root.visible = false;
+      // The companion stays visible in its real room whenever that room is in
+      // view; it never disappears merely because the camera follows primary.
+      this.companion.root.visible = !!(this.apartmentMode && !this.presentationMode && this.duo && this.duo.active && vis.indexOf(cActualRoom) >= 0);
     }
     // If a room fixture was hidden only to clear the camera view, keep it hidden
     // solely while that camera remains active; room switches/public visibility restore it below.
@@ -1364,20 +1374,45 @@
     var arr = this._aptConcealed || [];
     for (var i = 0; i < arr.length; i++) {
       var m = arr[i];
-      if (m && m.userData && m.userData.__aptCamHidden) { m.visible = true; m.userData.__aptCamHidden = false; }
+      if (m && m.userData && m.userData.__aptCamHidden) {
+        m.visible = true; m.userData.__aptCamHidden = false; m.userData.__aptCamHiddenAt = 0;
+      }
     }
     this._aptConcealed = [];
   };
-  A.prototype._aptConcealBlockers = function (blockers) {
-    this._aptRestoreConcealed();
-    var out = [];
-    for (var i = 0; i < blockers.length && out.length < 30; i++) {
+  // Occlusion hiding with hysteresis: never toggle the same wall/furniture on
+  // and off every frame. New blockers are hidden immediately; cleared blockers
+  // stay hidden for sustainMs so ray/mesh jitter cannot produce pop/flicker.
+  A.prototype._aptConcealBlockers = function (blockers, sustainMs, now) {
+    sustainMs = Number(sustainMs) || 0;
+    now = now == null ? nowS() : now;
+    var old = (this._aptConcealed || []).filter(function (m) { return m && m.userData && m.userData.__aptCamHidden; });
+    var wanted = [];
+    for (var i = 0; i < blockers.length && wanted.length < 30; i++) {
       var m = blockers[i];
-      if (!m || m.isSkinnedMesh || !aptMeshVisible(m)) continue;
+      if (!m || m.isSkinnedMesh || wanted.indexOf(m) >= 0) continue;
       var q = m.parent, isActor = false;
       while (q) { if (q === this.root || (this.companion && q === this.companion.root)) { isActor = true; break; } q = q.parent; }
       if (isActor) continue;
-      m.visible = false; m.userData.__aptCamHidden = true; out.push(m);
+      wanted.push(m);
+    }
+    var out = [];
+    for (var j = 0; j < wanted.length; j++) {
+      var m2 = wanted[j];
+      if (!m2.userData) m2.userData = {};
+      if (!m2.userData.__aptCamHidden) {
+        m2.visible = false; m2.userData.__aptCamHidden = true; m2.userData.__aptCamHiddenAt = now;
+      }
+      out.push(m2);
+    }
+    for (var k = 0; k < old.length; k++) {
+      var o = old[k];
+      if (out.indexOf(o) >= 0) continue;
+      if (sustainMs > 0 && o.userData && now - Number(o.userData.__aptCamHiddenAt || 0) < sustainMs) {
+        out.push(o);
+      } else {
+        o.visible = true; o.userData.__aptCamHidden = false; o.userData.__aptCamHiddenAt = 0;
+      }
     }
     this._aptConcealed = out;
     return out.length;
@@ -2008,14 +2043,53 @@
     if (this._syncCanvasSize && this._syncCanvasSize(false)) force = true;
     if (this._aptWalkCutaway) { this._aptRestoreConcealed(); this._aptWalkCutaway = false; }
     var displayed = this._aptCamPos && Object.assign({}, this._aptCamPos);
-    var want = this._aptDesiredCamera();
+    var rawWant = this._aptDesiredCamera();
     var now = nowS();
     var dt = this._aptCamLastT ? clamp(now - this._aptCamLastT, 0.001, 0.25) : 0.016;
     this._aptCamLastT = now;
+    // Skeleton breathing/micro-motion must not recompute or nudge the camera.
+    // Stationary wants are quantised behind a deadband; real movement, room or
+    // clip/mode changes exceed it and update immediately.
+    if (rawWant) {
+      var cw = this._aptWantCache;
+      var cPosOk = !!(cw && rawWant.pos && cw.pos), cTgtOk = !!(cw && rawWant.target && cw.target);
+      var cp = cPosOk ? Math.hypot(rawWant.pos.x - cw.pos.x, rawWant.pos.y - cw.pos.y, rawWant.pos.z - cw.pos.z) : 99;
+      var ct = cTgtOk ? Math.hypot(rawWant.target.x - cw.target.x, rawWant.target.y - cw.target.y, rawWant.target.z - cw.target.z) : 99;
+      var cFov = cw ? Math.abs((Number(rawWant.fov) || 0) - Number(cw.fov || 0)) : 99;
+      var sameView = cw && cw.viewKey === rawWant.viewKey && cw.mode === rawWant.mode && !rawWant.walking && !cw.walking;
+      if (sameView && cp < 0.045 && ct < 0.038 && cFov < 0.45) {
+        rawWant.pos = { x: cw.pos.x, y: cw.pos.y, z: cw.pos.z };
+        rawWant.target = { x: cw.target.x, y: cw.target.y, z: cw.target.z };
+        rawWant.fov = cw.fov;
+      } else {
+        this._aptWantCache = {
+          pos: rawWant.pos ? { x: rawWant.pos.x, y: rawWant.pos.y, z: rawWant.pos.z } : null,
+          target: rawWant.target ? { x: rawWant.target.x, y: rawWant.target.y, z: rawWant.target.z } : null,
+          fov: Number(rawWant.fov) || 0, viewKey: rawWant.viewKey, mode: rawWant.mode,
+          walking: !!rawWant.walking
+        };
+      }
+    }
+    var want = rawWant;
     var smooth = Number((layout().camera || {}).smoothing || 3.6);
     var targetJump = this._aptCamTarget ? Math.hypot(want.target.x - this._aptCamTarget.x, want.target.y - this._aptCamTarget.y, want.target.z - this._aptCamTarget.z) : 99;
     var snap = !this._aptCamPos || this._aptCamPos.x == null || !this._aptCamTarget || targetJump > (want.walking ? 2.8 : 2.2);
     var destRoomNow = (this._aptRoomAtWorld && this._aptRoomAtWorld(want.target.x, want.target.z)) || '';
+    // A large same-room view change with an unobstructed straight glide is
+    // eased instead of hard-cut. Wall/door crossings still snap to a verified
+    // camera so no collision or wall clipping is introduced.
+    if (snap && !want.walking && this._aptCamPos && this._aptCamTarget && want.pos && destRoomNow
+        && typeof aptCameraAllowed === 'function') {
+      var safeGlide = true;
+      for (var sg = 1; sg <= 4; sg++) {
+        var st = sg / 5;
+        var gp = { x: this._aptCamPos.x + (want.pos.x - this._aptCamPos.x) * st,
+          y: this._aptCamPos.y + (want.pos.y - this._aptCamPos.y) * st,
+          z: this._aptCamPos.z + (want.pos.z - this._aptCamPos.z) * st };
+        if (!aptCameraAllowed(this, destRoomNow, gp, want.target)) { safeGlide = false; break; }
+      }
+      if (safeGlide) { snap = false; this._aptSmoothGlide = now; }
+    }
     // Follow the subject around the shortest arc. Recompute from the last
     // displayed position because grounding may change the destination mid-blend.
     if (want.walking || snap || !want.fitActors) this._arrivalOrbit = null;
@@ -2048,22 +2122,29 @@
       this._aptCamTarget = { x: want.target.x, y: want.target.y, z: want.target.z };
       this._aptFov = want.fov;
     } else {
-      var rate = want.walking ? 11.0 : Math.max(8.0, smooth * 2.0);
-      var k = 1 - Math.exp(-dt * rate);
+      // Separate time-based smoothing for position and rotation target. Stationary
+      // cameras use a calm rate; true walking keeps a responsive trailing follow.
+      var posRate = want.walking ? 10.0 : Math.max(2.6, smooth * 0.78);
+      var tgtRate = want.walking ? 13.0 : Math.max(3.4, smooth * 1.05);
+      var k = 1 - Math.exp(-dt * posRate);
       var dx = want.pos.x - this._aptCamPos.x, dy = want.pos.y - this._aptCamPos.y, dz = want.pos.z - this._aptCamPos.z;
-      var maxMove = (want.walking ? 3.2 : 3.6) * dt, dlen = Math.hypot(dx, dy, dz), kp = k;
+      var maxMove = (want.walking ? 3.0 : 1.4) * dt, dlen = Math.hypot(dx, dy, dz), kp = k;
       if (dlen * k > maxMove && dlen > 1e-4) kp = maxMove / dlen;
-      this._aptCamPos.x += dx * kp; this._aptCamPos.y += dy * kp; this._aptCamPos.z += dz * kp;
+      if (dlen > 0.004) {
+        this._aptCamPos.x += dx * kp; this._aptCamPos.y += dy * kp; this._aptCamPos.z += dz * kp;
+      }
       if (want.walking) {
         this._aptCamTarget.x = want.target.x; this._aptCamTarget.y = want.target.y; this._aptCamTarget.z = want.target.z;
       } else {
         var tx = want.target.x - this._aptCamTarget.x, ty = want.target.y - this._aptCamTarget.y, tz = want.target.z - this._aptCamTarget.z;
-        var tmax = 11.0 * dt, tlen = Math.hypot(tx, ty, tz), kt = k;
-        if (tlen * k > tmax && tlen > 1e-4) kt = tmax / tlen;
-        this._aptCamTarget.x += tx * kt; this._aptCamTarget.y += ty * kt; this._aptCamTarget.z += tz * kt;
+        var tmax = 4.2 * dt, tlen = Math.hypot(tx, ty, tz), kt = 1 - Math.exp(-dt * tgtRate);
+        if (tlen * kt > tmax && tlen > 1e-4) kt = tmax / tlen;
+        if (tlen > 0.003) {
+          this._aptCamTarget.x += tx * kt; this._aptCamTarget.y += ty * kt; this._aptCamTarget.z += tz * kt;
+        }
       }
-      var fk = 1 - Math.exp(-dt * (want.walking ? 12.0 : 8.0));
-      this._aptFov += (want.fov - this._aptFov) * fk;
+      var fk = 1 - Math.exp(-dt * (want.walking ? 11.0 : 5.0));
+      if (Math.abs(want.fov - this._aptFov) > 0.03) this._aptFov += (want.fov - this._aptFov) * fk;
     }
     // Never let smoothing/route changes pull the camera into the avatar:
     // enforce a world-space horizontal minimum distance from the live target.
@@ -2124,7 +2205,7 @@
         var foreground = aptBlockersFor(this, this._aptCamPos, want.fitActors, cameraBounds);
         if (!foreground.length) break;
         hidden = hidden.concat(foreground);
-        this._aptConcealBlockers(hidden);
+        this._aptConcealBlockers(hidden, 650, now);
       }
     }
     this._aptCameraModeEffective = want.mode;

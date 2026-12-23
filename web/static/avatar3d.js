@@ -2326,13 +2326,15 @@
     var pipe = new T.Mesh(new T.CylinderGeometry(.017, .017, .92, 12), chrome); pipe.position.set(0, 1.94, -.36); g.add(pipe);
     // curved arm to the rainfall head above the avatar
     var arm = new T.Mesh(new T.CylinderGeometry(.013, .013, .30, 10), chrome); arm.rotation.x = Math.PI / 2; arm.position.set(0, 2.02, -.22); g.add(arm);
-    var head = new T.Mesh(new T.CylinderGeometry(.115, .135, .038, 24), chrome); head.position.set(0, 1.99, -.09); head.rotation.x = .16; g.add(head);
+    var head = new T.Mesh(new T.CylinderGeometry(.115, .135, .038, 24), chrome); head.position.set(0, 1.99, -.09); head.rotation.x = -.16; g.add(head);
+    head.name = 'ShowerHead';
     var mixer = new T.Mesh(new T.BoxGeometry(.095, .14, .05), chrome); mixer.position.set(0, 1.08, -.56); g.add(mixer);
     [-.036, .036].forEach(function (dx) { var kn = new T.Mesh(new T.CylinderGeometry(.027, .028, .03, 12), chrome); kn.rotation.x = Math.PI / 2; kn.position.set(dx, 1.08, -.52); g.add(kn); });
     // handheld shower on rail + hose loop
     var rail = new T.Mesh(new T.CylinderGeometry(.010, .010, .72, 10), chrome); rail.position.set(-.34, 1.40, -.50); g.add(rail);
     var handset = new T.Mesh(new T.CylinderGeometry(.026, .017, .13, 12), chrome); handset.position.set(-.25, 1.46, -.41); handset.rotation.z = -.3; g.add(handset);
-    // Water: fine droplets + faster streaks, local to the shower group.
+    // Water particles live in shower-group space; their emitter origin/direction are
+    // derived from the actual head world matrix every step (_showerEmitterLocal).
     var dropTex = null;
     try {
       var dc = document.createElement('canvas'); dc.width = dc.height = 32; var dctx = dc.getContext('2d');
@@ -2341,43 +2343,125 @@
       dctx.fillStyle = dg; dctx.fillRect(0, 0, 32, 32);
       dropTex = new T.CanvasTexture(dc);
     } catch (e) { dropTex = null; }
-    function makeWater(count, size, opacity, speed, radius) {
+    function makeWater(count, size, opacity, speed, spread) {
       var geo = new T.BufferGeometry(); var pos = new Float32Array(count * 3);
-      for (var i = 0; i < count; i++) {
-        var a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * radius;
-        pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = Math.random() * 1.62; pos[i * 3 + 2] = Math.sin(a) * r * .85 - .04;
-      }
       geo.setAttribute('position', new T.BufferAttribute(pos, 3));
       var wmat = new T.PointsMaterial({ color: 0xf2fbff, size: size, transparent: true, opacity: opacity, depthWrite: false, sizeAttenuation: true, blending: T.AdditiveBlending });
       if (dropTex) { wmat.map = dropTex; wmat.alphaTest = 0.04; }
       var pts = new T.Points(geo, wmat);
-      pts.userData.speed = speed; g.add(pts); return pts;
+      pts.userData.speed = speed;
+      pts.userData.spread = spread;
+      pts.userData.vel = new Float32Array(count * 3);
+      pts.frustumCulled = false;
+      g.add(pts); return pts;
     }
     var low = !!this._propLow;
-    var waterFine = makeWater(low ? 360 : 760, .055, .74, 1.85, .27);
-    var waterStreaks = makeWater(low ? 110 : 210, .086, .60, 2.7, .22);
-    var sprayMat = new T.MeshBasicMaterial({ color: 0xbfe9ff, transparent: true, opacity: .075, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending });
-    var sprayOuter = new T.Mesh(new T.CylinderGeometry(.05, .24, 1.72, 20, 1, true), sprayMat); sprayOuter.position.set(0, .90, -.07); g.add(sprayOuter);
-    var sprayMat2 = new T.MeshBasicMaterial({ color: 0xe6f8ff, transparent: true, opacity: .11, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending });
-    var sprayInner = new T.Mesh(new T.CylinderGeometry(.025, .13, 1.72, 16, 1, true), sprayMat2); sprayInner.position.set(0, .90, -.07); g.add(sprayInner);
+    var waterFine = makeWater(low ? 360 : 760, .028, .66, 1.85, .055);
+    var waterStreaks = makeWater(low ? 110 : 210, .044, .54, 2.55, .030);
+    var sprayMat = new T.MeshBasicMaterial({ color: 0xbfe9ff, transparent: true, opacity: .068, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending });
+    var sprayOuter = new T.Mesh(new T.CylinderGeometry(.092, .255, 1, 20, 1, true), sprayMat); g.add(sprayOuter);
+    var sprayMat2 = new T.MeshBasicMaterial({ color: 0xe6f8ff, transparent: true, opacity: .10, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending });
+    var sprayInner = new T.Mesh(new T.CylinderGeometry(.070, .145, 1, 16, 1, true), sprayMat2); g.add(sprayInner);
+    sprayOuter.renderOrder = 3; sprayInner.renderOrder = 4;
     // Steam sprites (cheap Points, no simulation).
     var c = document.createElement('canvas'); c.width = c.height = 64; var cx = c.getContext('2d'); var gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,.5)'); gr.addColorStop(.55, 'rgba(255,255,255,.16)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
     var stex = new T.CanvasTexture(c); var S = low ? 48 : 80, spos = new Float32Array(S * 3);
-    for (var j = 0; j < S; j++) { spos[j * 3] = (Math.random() - .5) * 1.0; spos[j * 3 + 1] = Math.random() * 1.95; spos[j * 3 + 2] = (Math.random() - .5) * .8; }
+    for (var j = 0; j < S; j++) { spos[j * 3] = (Math.random() - .5) * .55; spos[j * 3 + 1] = .10 + Math.random() * 1.75; spos[j * 3 + 2] = -.08 + (Math.random() - .5) * .45; }
     var sgeo = new T.BufferGeometry(); sgeo.setAttribute('position', new T.BufferAttribute(spos, 3));
     var steam = new T.Points(sgeo, new T.PointsMaterial({ map: stex, color: 0xffffff, size: .50, transparent: true, opacity: .15, depthWrite: false }));
-    g.add(steam);
-    var light = new T.PointLight(0x9fd6ff, .85, 3.6); light.position.set(0, 2.05, .10); g.add(light);
+    steam.frustumCulled = false; g.add(steam);
+    var light = new T.PointLight(0x9fd6ff, .85, 3.6); light.position.set(0, 2.02, -.05); g.add(light);
     this.showerGroup = g; this.showerWater = [waterFine, waterStreaks]; this.showerSteam = steam; this.showerLight = light;
+    this.showerHead = head; this.showerTray = tray;
     this.showerSprays = [sprayOuter, sprayInner];
     this.showerOn = false; this.showerMode = ''; this.showerT = 0;
     this.scene.add(g);
+  };
+  // Emitter basis in shower-group local space, derived from the real head world
+  // transform, so moving/rotating the shower or avatar never detaches the stream.
+  Avatar3DClient.prototype._showerEmitterLocal = function () {
+    var T = root.THREE, head = this.showerHead, g = this.showerGroup;
+    if (!T || !head || !g) return null;
+    if (!this._showerEmit) {
+      this._showerEmit = {
+        center: new T.Vector3(), dir: new T.Vector3(), right: new T.Vector3(), up: new T.Vector3(),
+        end: new T.Vector3(), m: new T.Matrix4(), q: new T.Quaternion(), down: new T.Vector3(0, -1, 0),
+        v: new T.Vector3()
+      };
+    }
+    var e = this._showerEmit;
+    g.updateWorldMatrix(true, false); head.updateWorldMatrix(true, false);
+    e.m.copy(g.matrixWorld).invert().multiply(head.matrixWorld);
+    // Underside centre of the cylindrical head (head height .038 m).
+    e.center.set(0, -0.022, 0).applyMatrix4(e.m);
+    e.dir.set(0, -1, 0).transformDirection(e.m).normalize();
+    e.right.set(1, 0, 0).transformDirection(e.m).normalize();
+    e.up.crossVectors(e.dir, e.right).normalize();
+    // The head has an elliptical aperture; keep the stream within its rim.
+    var headScaleX = Math.hypot(e.m.elements[0], e.m.elements[1], e.m.elements[2]) || 1;
+    var headScaleY = Math.hypot(e.m.elements[4], e.m.elements[5], e.m.elements[6]) || 1;
+    e.radius = Math.max(0.055, Math.min(0.115, 0.118 * Math.min(headScaleX, headScaleY) * 0.82));
+    return e;
+  };
+  Avatar3DClient.prototype._resetShowerDrop = function (pts, arr, vel, i, emit, atStart) {
+    var T = root.THREE, e = emit;
+    var a = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random()) * e.radius;
+    var ox = Math.cos(a) * rr, oy = Math.sin(a) * rr;
+    var px = e.center.x + e.right.x * ox + e.up.x * oy;
+    var py = e.center.y + e.right.y * ox + e.up.y * oy;
+    var pz = e.center.z + e.right.z * ox + e.up.z * oy;
+    var speed = pts.userData.speed * (0.88 + Math.random() * 0.24);
+    var spread = pts.userData.spread * (0.35 + Math.random() * 0.65);
+    // Mostly gravity/down-axis, with a small outward cone from the aperture edge.
+    vel[i] = e.dir.x * speed + (e.right.x * ox + e.up.x * oy) / e.radius * spread;
+    vel[i + 1] = e.dir.y * speed + (e.right.y * ox + e.up.y * oy) / e.radius * spread;
+    vel[i + 2] = e.dir.z * speed + (e.right.z * ox + e.up.z * oy) / e.radius * spread;
+    // Both initial seeding and floor resets spawn strictly inside the head
+    // aperture; no particle is ever created mid-air or inside the avatar.
+    arr[i] = px; arr[i + 1] = py; arr[i + 2] = pz;
+  };
+  Avatar3DClient.prototype._seedShowerWater = function () {
+    var emit = this._showerEmitterLocal();
+    if (!emit || !this.showerWater) return;
+    for (var w = 0; w < this.showerWater.length; w++) {
+      var pts = this.showerWater[w];
+      var arr = pts.geometry.attributes.position.array, vel = pts.userData.vel;
+      var count = arr.length / 3;
+      for (var i = 0; i < count; i++) {
+        this._resetShowerDrop(pts, arr, vel, i * 3, emit, true);
+      }
+      pts.geometry.attributes.position.needsUpdate = true;
+      pts.geometry.computeBoundingSphere();
+    }
+    this._fitShowerBeam(emit);
+  };
+  Avatar3DClient.prototype._fitShowerBeam = function (emit, floorY) {
+    var T = root.THREE;
+    if (!T || !emit || !this.showerSprays) return;
+    floorY = floorY == null ? 0.072 : floorY;
+    var dy = emit.dir.y;
+    var t = dy < -0.05 ? (floorY - emit.center.y) / dy : 1.85;
+    t = Math.max(0.6, Math.min(2.4, t));
+    var length = t;
+    var e = this._showerEmit;
+    e.end.copy(emit.center).addScaledVector(emit.dir, length);
+    e.q.setFromUnitVectors(e.down, emit.dir);
+    for (var i = 0; i < this.showerSprays.length; i++) {
+      var sp = this.showerSprays[i];
+      if (!sp) continue;
+      sp.position.copy(emit.center).addScaledVector(emit.dir, length * 0.5);
+      sp.quaternion.copy(e.q);
+      sp.scale.set(1, length, 1);
+      sp.visible = true;
+    }
+    if (this.showerLight) this.showerLight.position.copy(emit.center).addScaledVector(emit.dir, 0.06);
   };
   Avatar3DClient.prototype.startShower = function (mode) {
     if (!this.showerGroup) return;
     mode = mode || 'run';
     this.showerOn = true; this.showerMode = mode; this.showerGroup.visible = true; this.showerT = 0;
     if (this._aptPlaceShower) this._aptPlaceShower();
+    this._seedShowerWater();
     this.sceneEffect = mode;
     this._startShowerSound();
     this._groundPose();
@@ -2421,26 +2505,42 @@
     this._showerAudio = null;
   };
   Avatar3DClient.prototype._showerStep = function (dt) {
-    var T = root.THREE; this.showerT += dt;
+    var T = root.THREE; dt = Math.max(0.001, Math.min(0.06, Number(dt) || 0.016)); this.showerT += dt;
     var self = this;
+    var emit = this._showerEmitterLocal();
+    if (!emit) return;
+    this._fitShowerBeam(emit, 0.072);
     if (this.showerWater) {
       this.showerWater.forEach(function (pts, idx) {
         if (!pts || pts.visible === false) return;
-        var arr = pts.geometry.attributes.position.array; var speed = pts.userData.speed || (idx ? 2.6 : 1.8);
-        for (var i = 1; i < arr.length; i += 3) {
-          arr[i] -= dt * speed;
-          if (arr[i] < 0.06) { arr[i] = 1.54 + Math.random() * .08; arr[i - 1] += (Math.random() - .5) * .012; }
+        var arr = pts.geometry.attributes.position.array, vel = pts.userData.vel || (pts.userData.vel = new Float32Array(arr.length));
+        var count = arr.length / 3;
+        for (var k = 0; k < count; k++) {
+          var i = k * 3;
+          if (!vel[i] && !vel[i + 1] && !vel[i + 2]) self._resetShowerDrop(pts, arr, vel, i, emit, true);
+          arr[i] += vel[i] * dt;
+          arr[i + 1] += vel[i + 1] * dt;
+          arr[i + 2] += vel[i + 2] * dt;
+          var radial = Math.hypot(arr[i] - emit.center.x, arr[i + 2] - emit.center.z);
+          if (arr[i + 1] <= 0.072 || radial > 0.56) {
+            self._resetShowerDrop(pts, arr, vel, i, emit, false);
+          }
         }
         pts.geometry.attributes.position.needsUpdate = true;
+        pts.geometry.computeBoundingSphere();
       });
     }
     if (this.showerSteam) {
       var sa = this.showerSteam.geometry.attributes.position.array;
-      for (var j = 1; j < sa.length; j += 3) { sa[j] += dt * .11; if (sa[j] > 2.15) sa[j] = .05; sa[j - 1] += Math.sin((this.showerT + sa[j]) * .7) * dt * .015; }
+      for (var j = 0; j < sa.length; j += 3) {
+        sa[j + 1] += dt * .11;
+        if (sa[j + 1] > 2.08) { sa[j + 1] = 0.10; sa[j] = emit.center.x + (Math.random() - .5) * .22; sa[j + 2] = emit.center.z + (Math.random() - .5) * .18; }
+        sa[j] += Math.sin((this.showerT + sa[j + 1]) * .7) * dt * .015;
+      }
       this.showerSteam.geometry.attributes.position.needsUpdate = true;
     }
     if (this.showerLight) this.showerLight.intensity = (.84 + Math.sin(this.showerT * 1.2) * .06) * (this.cylLight || 1);
-    if (this.showerSprays) this.showerSprays.forEach(function (sp, i) { sp.material.opacity = (i ? .125 : .095) * (.9 + Math.sin(this.showerT * 2.2 + i) * .1); }, this);
+    if (this.showerSprays) this.showerSprays.forEach(function (sp, i) { sp.material.opacity = (i ? .105 : .075) * (.9 + Math.sin(this.showerT * 2.2 + i) * .08); }, this);
     var b = this.bones, r = this.rest; if (!b) return;
     var t = this.showerT, mode = this.showerMode;
     function add(name, x, y, z) {

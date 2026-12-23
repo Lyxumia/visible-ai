@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v78';
+  var CLIENT_BUILD = 'mateo-v79';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -677,6 +677,26 @@
     return avatarClientClock() + delay;
   }
 
+  function speechDiagnostics() {
+    var T = State.turn;
+    return {
+      turnId: T ? T.id : null,
+      received: T ? T.received : 0,
+      expected: T ? T.expected : null,
+      scheduled: T ? T.localChunksScheduled : 0,
+      queueDur: T ? +(Number(T.localQueueDur) || 0).toFixed(3) : 0,
+      underruns: T ? T.underruns || 0 : 0,
+      rebuffers: T ? T.rebuffers || 0 : 0,
+      streaming: T ? T.localStreaming : null,
+      audioState: audioCtx ? audioCtx.state : 'none',
+      audioTime: audioCtx ? +Number(audioCtx.currentTime || 0).toFixed(3) : null,
+      startedAt: T ? T.speechStartedAt || 0 : 0,
+      localCursor: T ? +(Number(T.localCursor) || 0).toFixed(3) : 0,
+      lastEnd: T ? +(Number(T.lastEnd) || 0).toFixed(3) : 0
+    };
+  }
+  try { if (typeof window !== 'undefined') window.__mateoSpeechDiag = speechDiagnostics; } catch (e) {}
+
   function motionDiagnostics() {
     var c = jannikPortrait;
     var nowV = avatarClientClock();
@@ -728,6 +748,7 @@
         } : null,
         bones: bonePose
       } : null,
+      speech: speechDiagnostics(),
       companion: comp ? {
         active: !!(c.duo && c.duo.active), loadedAvatar: comp.loadedAvatar || '', currentClip: comp.currentClip || '',
         walk: cws ? { active: !!cws.active, phase: cws.phase || '', pos: [+Number(comp.root.position.x).toFixed(3), +Number(comp.root.position.y).toFixed(3), +Number(comp.root.position.z).toFixed(3)], wsPos: [ +Number(cws.x || 0).toFixed(3), +Number(cws.z || 0).toFixed(3) ], speed: +Number(cws.speed || 0).toFixed(3), clip: cws.clip || '' } : null,
@@ -1240,7 +1261,8 @@
       localQueue: [], localQueueDur: 0, localStarted: false, localHoldTimer: 0,
       localRebuffer: false, localRebufferStart: 0, localRebufferTimer: 0,
       localCursor: 0, localFadeNext: false, arrivalLog: [], localStreaming: null,
-      localChunksScheduled: 0, localPrevDur: 0, localPrevEndedSentence: false
+      localChunksScheduled: 0, localPrevDur: 0, localPrevEndedSentence: false,
+      seenChunks: {}, underruns: 0, rebuffers: 0, speechStartedAt: 0, speechDiagnosticsAt: 0
     };
     return T;
   }
@@ -1274,6 +1296,12 @@
   function onSpeakChunk(msg) {
     if (msg.turn_id === undefined || msg.turn_id === null) return;
     var T = ensureTurn(msg.turn_id);
+    // WebSocket reconnect/replay must never start the same chunk twice.
+    if (msg.index !== undefined && msg.index !== null) {
+      var key = String(msg.index) + ':' + String(msg.part === undefined ? '' : msg.part);
+      if (T.seenChunks[key]) return;
+      T.seenChunks[key] = true;
+    }
     T.received++;
     if (State.voice.wakeGreetingTimer) { clearTimeout(State.voice.wakeGreetingTimer); State.voice.wakeGreetingTimer = 0; }
     State.voice.wakeGreetingAt = 0;
@@ -1747,6 +1775,7 @@
         if (T.localHoldTimer) { clearTimeout(T.localHoldTimer); T.localHoldTimer = 0; }
         T.localStarted = true; T.localRebuffer = false;
         T.localCursor = ctxNow + localStartDelay(T);
+        T.speechStartedAt = nowMs();
         T.localFadeNext = false;
       } else {
         if (!T.localHoldTimer) {
@@ -1764,7 +1793,8 @@
     if (!T.localQueue.length) return;
     if (!T.localRebuffer && T.localCursor < ctxNow + 0.012) {
       // Playback caught up while waiting for TTS/network: rebuffer deliberately instead of rapid stop-and-go.
-      T.localRebuffer = true; T.localRebufferStart = ctxNow;
+      T.localRebuffer = true; T.localRebufferStart = ctxNow; T.underruns++; T.rebuffers++;
+      T.localFadeNext = true;
       if (T.localRebufferTimer) clearTimeout(T.localRebufferTimer);
       T.localRebufferTimer = setTimeout(function () {
         T.localRebufferTimer = 0;

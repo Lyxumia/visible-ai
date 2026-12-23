@@ -297,20 +297,20 @@ class LivingV69Tests(unittest.TestCase):
 
 class BuildV69Tests(unittest.TestCase):
     def test_build_versions_assets_and_copy_sync(self):
-        self.assertEqual(config.WEB_BUILD, "mateo-v78")
+        self.assertEqual(config.WEB_BUILD, "mateo-v79")
         html = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (WEB / "static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v78"', html)
+        self.assertIn('content="mateo-v79"', html)
         app = (WEB / "app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (WEB / "static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v78';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v79';", app)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v78';", sw)
-        for tok in ("/static/app.js?v=81", "/static/jannik.js?v=16", "/static/avatar3d.js?v=47",
+        self.assertIn("var VERSION = 'mateo-v79';", sw)
+        for tok in ("/static/app.js?v=82", "/static/jannik.js?v=16", "/static/avatar3d.js?v=48",
                     "/static/avatar3d_props.js?v=7", "/static/avatar3d_companion.js?v=19",
                     "/static/styles.css?v=55", "/static/avatar3d/prop_bindings.json"):
             self.assertIn(tok, sw, tok)
-        for tok in ("/static/app.js?v=81", "/static/jannik.js?v=16", "/static/avatar3d.js?v=47",
+        for tok in ("/static/app.js?v=82", "/static/jannik.js?v=16", "/static/avatar3d.js?v=48",
                     "/static/avatar3d_props.js?v=7", "/static/avatar3d_companion.js?v=19",
                     "/static/styles.css?v=55"):
             self.assertIn(tok, html, tok)

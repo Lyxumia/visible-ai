@@ -459,16 +459,16 @@ class UiV67ContractTests(unittest.TestCase):
 
     def test_versions_and_copy_sync(self):
         from app import config as cfg
-        self.assertEqual(cfg.WEB_BUILD, "mateo-v78")
+        self.assertEqual(cfg.WEB_BUILD, "mateo-v79")
         for a, b in (("web/app.js", "web/static/app.js"), ("web/index.html", "web/static/index.html"),
                      ("web/styles.css", "web/static/styles.css")):
             self.assertEqual((ROOT / a).read_text(encoding="utf-8"), (ROOT / b).read_text(encoding="utf-8"), a)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn('content="mateo-v78"', html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v78';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var VERSION = 'mateo-v78';", sw)
-        for token in ("/static/app.js?v=81", "/static/avatar3d.js?v=47", "/static/avatar3d_companion.js?v=19", "/static/styles.css?v=55"):
+        self.assertIn('content="mateo-v79"', html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v79';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
+        self.assertIn("var VERSION = 'mateo-v79';", sw)
+        for token in ("/static/app.js?v=82", "/static/avatar3d.js?v=48", "/static/avatar3d_companion.js?v=19", "/static/styles.css?v=55"):
             self.assertIn(token, html)
             self.assertIn(token, sw)
 

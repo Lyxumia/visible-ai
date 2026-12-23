@@ -1,0 +1,611 @@
+{
+ "method": "accelerated virtual-time LivingController run, 1-s ticks, isolated VISIBLE_DATA",
+ "start": "2026-12-23T08:00:00",
+ "minutes": 60,
+ "ticks": 3600,
+ "primary_events": 44,
+ "unique_primary_activities": 24,
+ "immediate_identical_repeats": 0,
+ "same_family_consecutive": 1,
+ "shared_events": 1,
+ "shared_without_colocated_companion": [],
+ "scenes_visited": {
+  "bathroom": 11,
+  "kitchen": 33
+ },
+ "top_repeated_activities": [
+  [
+   "k70_island_rested",
+   6
+  ],
+  [
+   "k70_island_stand_02",
+   5
+  ],
+  [
+   "k70_dishes_02",
+   4
+  ],
+  [
+   "k70_apple_01",
+   3
+  ],
+  [
+   "k70_dishes_01",
+   3
+  ],
+  [
+   "bad_shave",
+   2
+  ],
+  [
+   "k70_wash_talk_girl",
+   2
+  ],
+  [
+   "k70_counter_clean_01",
+   2
+  ]
+ ],
+ "companion_activity_assignments": {
+  "a2lie_bettgespraech_01": 4,
+  "w70_cool_down": 3,
+  "bad_leg_waxing": 2,
+  "bad_shower": 2,
+  "bad_stubble_check_02": 2,
+  "bad_shaving": 2,
+  "breath": 2,
+  "bad_hair": 2,
+  "bad_bath": 2,
+  "a2lie_aufwachen_05": 2,
+  "a2lie_handy_im_bett_02": 2,
+  "bad_care": 2
+ },
+ "events": [
+  {
+   "t_s": 0,
+   "id": "wc_use",
+   "name": "Toilette benutzen",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 42.0,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_leg_waxing",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 42,
+   "id": "bad_shave",
+   "name": "Rasieren",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 111.0,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_shower",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 153,
+   "id": "ls_date_mirror",
+   "name": "Im Spiegel prüfen",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 97.27,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "w70_cool_down",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 251,
+   "id": "bad_bathtub_relax",
+   "name": "In der Wanne entspannen",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 73.73,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_stubble_check_02",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 325,
+   "id": "bad_hair",
+   "name": "Haare pflegen",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 78.2,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_shaving",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 404,
+   "id": "bad_shave_talk",
+   "name": "Beim Rasieren reden",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 111.0,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_shave",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 515,
+   "id": "bad_choosing_clothes",
+   "name": "Kleidung aussuchen",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 91.27,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_leg_waxing",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 607,
+   "id": "bad_bathtub_phone",
+   "name": "In der Wanne telefonieren",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 85.47,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "listen",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 693,
+   "id": "bad_bath",
+   "name": "Baden",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 73.73,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "relaxed",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 767,
+   "id": "bad_shave",
+   "name": "Rasieren",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 111.0,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "talk",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 878,
+   "id": "bad_care",
+   "name": "Körperpflege",
+   "scene": "bathroom",
+   "phase": "hygiene",
+   "hold_s": 80.87,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "breath",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 900,
+   "id": "k70_apple_02",
+   "name": "Apfelpause · am Boden 1",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 96.4,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "breath",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 997,
+   "id": "k70_dishes_02",
+   "name": "Geschirr spülen 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 70.33,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_stubble_check_01",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 1068,
+   "id": "k70_island_stand_02",
+   "name": "Kücheninsel · Stehgespräch 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 78.6,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "a2lie_bettgespraech_01",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 1147,
+   "id": "k70_wash_talk_girl",
+   "name": "Geschirr spülen & plaudern · Rolle A",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 83.57,
+   "shared": true,
+   "pair_id": "pair_wash_dishes_talk",
+   "companion_id": "k70_wash_talk_guy",
+   "companion_scene": "kitchen"
+  },
+  {
+   "t_s": 1231,
+   "id": "k70_tea_sip_silent",
+   "name": "Tee trinken · still",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 99.73,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_hair",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 1331,
+   "id": "k70_counter_clean_01",
+   "name": "Arbeitsplatte wischen 1",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 69.73,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_bathtub_relax",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 1401,
+   "id": "k70_island_rested",
+   "name": "Kücheninsel · angelehnt plaudern",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 77.0,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "w70_cool_down",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 1478,
+   "id": "k70_apple_01",
+   "name": "Apfelpause · aufrecht 1",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 96.4,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "w70_cool_down",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 1575,
+   "id": "k70_dishes_01",
+   "name": "Geschirr spülen 1",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 70.33,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "a2lie_bettgefuehl_01",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 1646,
+   "id": "k70_island_stand_02",
+   "name": "Kücheninsel · Stehgespräch 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 78.6,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "k70_bed_eat_force",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 1725,
+   "id": "k70_bowl_eat_01",
+   "name": "Aus der Schüssel essen 1",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 78.4,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_bath",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 1804,
+   "id": "k70_dishes_02",
+   "name": "Geschirr spülen 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 70.33,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "a2lie_bettgespraech_01",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 1875,
+   "id": "k70_island_rested",
+   "name": "Kücheninsel · angelehnt plaudern",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 77.0,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "a2lie_aufwachen_05",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 1952,
+   "id": "k70_apple_03",
+   "name": "Apfelpause · aufrecht 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 96.4,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_shaving",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 2049,
+   "id": "k70_counter_clean_01",
+   "name": "Arbeitsplatte wischen 1",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 69.73,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "a2lie_handy_im_bett_02",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 2119,
+   "id": "k70_island_stand_02",
+   "name": "Kücheninsel · Stehgespräch 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 78.6,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "a2lie_handy_im_bett_02",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 2198,
+   "id": "k70_tea_sip_talk",
+   "name": "Tee trinken · erzählen",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 92.4,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_care",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 2291,
+   "id": "k70_dishes_01",
+   "name": "Geschirr spülen 1",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 70.33,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "a2lie_bettgespraech_04",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 2362,
+   "id": "k70_island_rested",
+   "name": "Kücheninsel · angelehnt plaudern",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 77.0,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "a2lie_bettgefuehl_02",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 2439,
+   "id": "k70_apple_01",
+   "name": "Apfelpause · aufrecht 1",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 96.4,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_stubble_check_02",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 2536,
+   "id": "k70_dishes_02",
+   "name": "Geschirr spülen 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 70.33,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_hair",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 2607,
+   "id": "k70_island_stand_02",
+   "name": "Kücheninsel · Stehgespräch 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 78.6,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "a2lie_bettgespraech_01",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 2686,
+   "id": "k70_wash_talk_girl",
+   "name": "Geschirr spülen & plaudern · Rolle A",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 113.0,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_bathtub_phone",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 2799,
+   "id": "k70_island_rested",
+   "name": "Kücheninsel · angelehnt plaudern",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 77.0,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "k70_laptop_bed_typing_close",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 2876,
+   "id": "k70_wash_talk_guy",
+   "name": "Geschirr spülen & plaudern · Rolle B",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 113.0,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "k70_laptop_bed_typing_close",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 2989,
+   "id": "k70_island_rested",
+   "name": "Kücheninsel · angelehnt plaudern",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 77.0,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_bath",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 3066,
+   "id": "k70_apple_04",
+   "name": "Apfelpause · am Boden 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 96.4,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "ls_waking_up_02",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 3163,
+   "id": "k70_dishes_01",
+   "name": "Geschirr spülen 1",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 70.33,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "k70_laptop_bed_movie_01",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 3234,
+   "id": "k70_island_stand_02",
+   "name": "Kücheninsel · Stehgespräch 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 78.6,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_care",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 3313,
+   "id": "k70_apple_03",
+   "name": "Apfelpause · aufrecht 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 96.4,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "bad_shower",
+   "companion_scene": "bathroom"
+  },
+  {
+   "t_s": 3410,
+   "id": "k70_dishes_02",
+   "name": "Geschirr spülen 2",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 70.33,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "a2lie_bettgespraech_01",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 3481,
+   "id": "k70_island_rested",
+   "name": "Kücheninsel · angelehnt plaudern",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 77.0,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "a2lie_aufwachen_05",
+   "companion_scene": "bedroom"
+  },
+  {
+   "t_s": 3558,
+   "id": "k70_apple_01",
+   "name": "Apfelpause · aufrecht 1",
+   "scene": "kitchen",
+   "phase": "breakfast",
+   "hold_s": 96.4,
+   "shared": false,
+   "pair_id": "",
+   "companion_id": "k70_clean_bathtub",
+   "companion_scene": "bathroom"
+  }
+ ],
+ "final_actors": {
+  "primary": {
+   "avatar": "mateo",
+   "room": "kitchen",
+   "activity": "k70_apple_01",
+   "activity_name": "Apfelpause · aufrecht 1",
+   "status": "activity"
+  },
+  "companion": {
+   "avatar": "johnny_schwarz",
+   "room": "bathroom",
+   "activity": "k70_clean_bathtub",
+   "activity_name": "Badewanne reinigen",
+   "status": "activity"
+  }
+ },
+ "ok": true
+}
