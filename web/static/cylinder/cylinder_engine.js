@@ -1,0 +1,1562 @@
+/* MATEO VIEW – Cylinder Edition engine.
+ * Standalone renderer + animation controller for exactly one full-body avatar on a
+ * fixed, calm camera.  It never loads the apartment engine, furniture, multi-resident
+ * logic, navigation or scene packs.  Only the selected avatar GLB and the curated
+ * cylinder animation pack are loaded.
+ *
+ * Layers (never overwrite each other uncontrolled):
+ *   1 base     – always running postures/breathing (mixer clip + additive breath)
+ *   2 micro    – blink, gaze saccades, head/neck drift, posture sway (procedural additive)
+ *   3 emotion  – blended face + posture offsets (procedural additive, smooth)
+ *   4 gesture  – one-shot clips (crossfade) + procedural nod/shake/shrug
+ *   5 speech   – visemes from the actually played audio timeline + speech gestures
+ * Face bones belong exclusively to layer 2/3/5; limbs/body are crossfaded in the mixer.
+ */
+(function (root) {
+  'use strict';
+  var T = function () { return root.THREE; };
+
+  var EMOTION_DEFS = {
+    neutral:      { label: 'Neutral',     brow_up: 0.02, brow_angry: 0.00, brow_sad: 0.00, eye_open: 1.00, smile: 0.10, frown: 0.00, jaw_drop: 0.00, cheek: 0.05, head_pitch: 0.000, head_tilt: 0.000, shoulder_drop: 0.00, energy: 0.55, gaze_x: 0.00, gaze_y: 0.00 },
+    freundlich:   { label: 'Freundlich',  brow_up: 0.14, brow_angry: 0.00, brow_sad: 0.00, eye_open: 1.00, smile: 0.48, frown: 0.00, jaw_drop: 0.03, cheek: 0.22, head_pitch: -0.005, head_tilt: 0.030, shoulder_drop: 0.00, energy: 0.62, gaze_x: 0.00, gaze_y: 0.00 },
+    froehlich:    { label: 'Fröhlich',    brow_up: 0.24, brow_angry: 0.00, brow_sad: 0.00, eye_open: 1.00, smile: 0.85, frown: 0.00, jaw_drop: 0.14, cheek: 0.52, head_pitch: -0.015, head_tilt: 0.045, shoulder_drop: 0.00, energy: 0.86, gaze_x: 0.00, gaze_y: 0.00 },
+    interessiert: { label: 'Interessiert', brow_up: 0.28, brow_angry: 0.00, brow_sad: 0.00, eye_open: 1.10, smile: 0.22, frown: 0.00, jaw_drop: 0.02, cheek: 0.10, head_pitch: -0.020, head_tilt: -0.055, shoulder_drop: 0.00, energy: 0.70, gaze_x: 0.02, gaze_y: -0.02 },
+    aufmerksam:   { label: 'Aufmerksam',  brow_up: 0.16, brow_angry: 0.00, brow_sad: 0.00, eye_open: 1.08, smile: 0.08, frown: 0.00, jaw_drop: 0.00, cheek: 0.05, head_pitch: -0.015, head_tilt: 0.000, shoulder_drop: 0.00, energy: 0.72, gaze_x: 0.00, gaze_y: 0.00 },
+    nachdenklich: { label: 'Nachdenklich', brow_up: 0.10, brow_angry: 0.05, brow_sad: 0.08, eye_open: 0.94, smile: 0.00, frown: 0.08, jaw_drop: 0.00, cheek: 0.00, head_pitch: 0.030, head_tilt: 0.075, shoulder_drop: 0.02, energy: 0.42, gaze_x: 0.10, gaze_y: -0.14 },
+    ueberrascht:  { label: 'Überrascht',  brow_up: 0.78, brow_angry: 0.00, brow_sad: 0.00, eye_open: 1.30, smile: 0.05, frown: 0.00, jaw_drop: 0.52, cheek: 0.00, head_pitch: -0.030, head_tilt: 0.000, shoulder_drop: 0.00, energy: 0.82, gaze_x: 0.00, gaze_y: 0.00 },
+    verlegen:     { label: 'Verlegen',    brow_up: 0.16, brow_angry: 0.00, brow_sad: 0.14, eye_open: 0.82, smile: 0.32, frown: 0.00, jaw_drop: 0.04, cheek: 0.35, head_pitch: 0.090, head_tilt: 0.095, shoulder_drop: 0.03, energy: 0.38, gaze_x: -0.12, gaze_y: 0.10 },
+    traurig:      { label: 'Traurig',     brow_up: 0.00, brow_angry: 0.00, brow_sad: 0.48, eye_open: 0.80, smile: -0.02, frown: 0.55, jaw_drop: 0.02, cheek: 0.00, head_pitch: 0.130, head_tilt: 0.020, shoulder_drop: 0.05, energy: 0.25, gaze_x: 0.00, gaze_y: 0.12 },
+    genervt:      { label: 'Genervt',     brow_up: 0.00, brow_angry: 0.45, brow_sad: 0.00, eye_open: 0.82, smile: 0.00, frown: 0.34, jaw_drop: 0.02, cheek: 0.00, head_pitch: 0.015, head_tilt: -0.065, shoulder_drop: 0.01, energy: 0.48, gaze_x: 0.08, gaze_y: 0.02 },
+    veraergert:   { label: 'Verärgert',   brow_up: 0.00, brow_angry: 0.82, brow_sad: 0.00, eye_open: 0.84, smile: 0.00, frown: 0.55, jaw_drop: 0.10, cheek: 0.00, head_pitch: 0.020, head_tilt: -0.030, shoulder_drop: 0.00, energy: 0.78, gaze_x: 0.00, gaze_y: 0.00 },
+    muede:        { label: 'Müde',        brow_up: 0.02, brow_angry: 0.00, brow_sad: 0.08, eye_open: 0.46, smile: 0.02, frown: 0.04, jaw_drop: 0.16, cheek: 0.00, head_pitch: 0.100, head_tilt: 0.035, shoulder_drop: 0.055, energy: 0.18, gaze_x: 0.00, gaze_y: 0.06 },
+    zuneigung:    { label: 'Zuneigung',   brow_up: 0.16, brow_angry: 0.00, brow_sad: 0.00, eye_open: 0.90, smile: 0.66, frown: 0.00, jaw_drop: 0.05, cheek: 0.40, head_pitch: -0.010, head_tilt: 0.090, shoulder_drop: 0.00, energy: 0.52, gaze_x: 0.00, gaze_y: 0.00 }
+  };
+  var EMOTION_ALIASES = {
+    calm: 'neutral', entspannt: 'neutral', relax: 'neutral', frohlich: 'froehlich', 'fröhlich': 'froehlich', uberrascht: 'ueberrascht', verargert: 'veraergert', zufrieden: 'freundlich', mude: 'muede', muedigkeit: 'muede', traurigkeit: 'traurig', wut: 'veraergert', angst: 'verlegen',
+    sweet: 'zuneigung', affection: 'zuneigung', liebevoll: 'zuneigung', flirty: 'zuneigung',
+    playful: 'froehlich', happy: 'froehlich', excited: 'ueberrascht', froh: 'froehlich', 'fröhlich': 'froehlich',
+    sassy: 'genervt', annoyed: 'genervt', bored: 'genervt',
+    intellectual: 'nachdenklich', thoughtful: 'nachdenklich', curious: 'interessiert',
+    attentive: 'aufmerksam', listening: 'aufmerksam',
+    sleepy: 'muede', tired: 'muede', 'müde': 'muede',
+    concerned: 'traurig', sad: 'traurig',
+    shy: 'verlegen', surprised: 'ueberrascht', 'überrascht': 'ueberrascht',
+    angry: 'veraergert', 'verärgert': 'veraergert', freundlich: 'freundlich', friendly: 'freundlich',
+    interessiert: 'interessiert', aufmerksam: 'aufmerksam', nachdenklich: 'nachdenklich',
+    traurig: 'traurig', genervt: 'genervt', zuneigung: 'zuneigung'
+  };
+  var EMOTION_KEYS = ['brow_up', 'brow_angry', 'brow_sad', 'eye_open', 'smile', 'frown', 'jaw_drop', 'cheek', 'head_pitch', 'head_tilt', 'shoulder_drop', 'energy', 'gaze_x', 'gaze_y'];
+
+  // Gesture catalog (semantic -> preferred clip / procedural overlay).
+  var GESTURES = {
+    nod: { proc: 'nod', dur: 1.05 },
+    shake: { proc: 'shake', dur: 1.15 },
+    shrug: { proc: 'shrug', dur: 1.25 },
+    wave: { clip: 'greet', max: 4.0 },
+    greet: { clip: 'a2_begruessung_02', max: 5.2 },
+    greet_short: { clip: 'a2_begruessung_03', max: 4.2 },
+    greet_wave: { clip: 'a2_begruessung_06', max: 4.2 },
+    farewell: { clip: 'farewell', max: 4.0 },
+    hands_hips: { clip: 'hands_hips', max: 6.5 },
+    stretch: { clip: 'stretch', max: 5.5 },
+    hands_together: { clip: 'ds_smirk_04', max: 6.5 },
+    arms_crossed: { clip: 'ds_smirk_01', max: 7.0 },
+    think: { clip: 'think', max: 5.0 },
+    laugh: { clip: 'a2_lachen_01', max: 3.6 },
+    laugh_big: { clip: 'a2_lachen_02', max: 4.6 },
+    listen: { clip: 'listen', max: 6.0 },
+    talk: { clip: 'ls_talk2_02', max: 4.6 },
+    expressive_1: { clip: 'a2_ausdrucksgeste_04', max: 3.2 },
+    expressive_2: { clip: 'a2_ausdrucksgeste_05', max: 3.2 },
+    expressive_3: { clip: 'a2_ausdrucksgeste_06', max: 3.2 },
+    expressive_4: { clip: 'a2_ausdrucksgeste_11', max: 3.0 },
+    sad: { clip: 'a2_emotion_06', max: 6.0 },
+    annoyed: { clip: 'a2_emotion_03', max: 4.0 },
+    angry: { clip: 'ls_talk2_05', max: 4.8 },
+    surprised: { clip: 'a2_emotion_05', max: 4.2 },
+    warm_wave: { clip: 'ls_confessing_14', max: 4.6 }
+  };
+
+  var MOUTH = {
+    A: [13, .2, 0], E: [8, .75, 0], I: [4, .9, 0], O: [10, 0, .8], U: [5, 0, 1],
+    M: [0, 0, 0], F: [2, .2, 0], L: [8, .3, 0], S: [3, .7, 0], SCH: [4, 0, .55],
+    W: [3, 0, .55], K: [6, .16, 0], N: [4, .23, 0], D: [5, .2, 0]
+  };
+  var NEUTRAL_MOUTH = [0, 0, 0];
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function mix(a, b, w) { return a.map(function (v, i) { return v + (b[i] - v) * w; }); }
+  function qMulStore(a, ai, b, bi, out, oi) {
+    var ax = a[ai], ay = a[ai + 1], az = a[ai + 2], aw = a[ai + 3];
+    var bx = b[bi], by = b[bi + 1], bz = b[bi + 2], bw = b[bi + 3];
+    out[oi] = ax * bw + aw * bx + ay * bz - az * by;
+    out[oi + 1] = ay * bw + aw * by + az * bx - ax * bz;
+    out[oi + 2] = az * bw + aw * bz + ax * by - ay * bx;
+    out[oi + 3] = aw * bw - ax * bx - ay * by - az * bz;
+  }
+  function qInvCopy(a, ai, out, oi) { out[oi] = -a[ai]; out[oi + 1] = -a[ai + 1]; out[oi + 2] = -a[ai + 2]; out[oi + 3] = a[ai + 3]; }
+  function qRotVec(q, qi, vx, vy, vz, out, oi) {
+    var qx = q[qi], qy = q[qi + 1], qz = q[qi + 2], qw = q[qi + 3];
+    var tx = 2 * (qy * vz - qz * vy), ty = 2 * (qz * vx - qx * vz), tz = 2 * (qx * vy - qy * vx);
+    out[oi] = vx + qw * tx + (qy * tz - qz * ty);
+    out[oi + 1] = vy + qw * ty + (qz * tx - qx * tz);
+    out[oi + 2] = vz + qw * tz + (qx * ty - qy * tx);
+  }
+  function qNormInto(x, y, z, w, out, oi) {
+    var l = Math.sqrt(x * x + y * y + z * z + w * w) || 1;
+    out[oi] = x / l; out[oi + 1] = y / l; out[oi + 2] = z / l; out[oi + 3] = w / l;
+  }
+
+  function mouthAt(segments, now) {
+    for (var i = 0; i < segments.length; i++) {
+      var chunk = segments[i];
+      var t = now - chunk.start;
+      if (t < 0 || t >= chunk.duration) continue;
+      var timeline = chunk.timeline || {};
+      var visemes = timeline.visemes || [];
+      var amp = (timeline.amp || [])[Math.floor(t * (timeline.fps || 50))];
+      if (amp !== undefined && amp < .05) return NEUTRAL_MOUTH;
+      for (var j = 0; j < visemes.length; j++) {
+        var s = visemes[j];
+        if (t < s.t0 || t >= s.t1 || !MOUTH[s.v]) continue;
+        if (s.v === 'M') return NEUTRAL_MOUTH;
+        var prev = visemes[j - 1], next = visemes[j + 1];
+        var from = prev && s.t0 - prev.t1 < .014 && MOUTH[prev.v] || NEUTRAL_MOUTH;
+        var to = next && next.t0 - s.t1 < .014 && MOUTH[next.v] || NEUTRAL_MOUTH;
+        var mouth = mix(from, MOUTH[s.v], ease((t - s.t0) / .025));
+        if (to === NEUTRAL_MOUTH) mouth = mix(NEUTRAL_MOUTH, mouth, ease((s.t1 - t) / .024));
+        return mouth;
+      }
+      return NEUTRAL_MOUTH;
+    }
+    return NEUTRAL_MOUTH;
+  }
+
+  function CylinderEngine(canvas, options) {
+    this.canvas = canvas;
+    this.options = options || {};
+    this.config = {};
+    this.requestedAvatar = String(this.options.avatar || 'mateo_busch');
+    this.requestedOutfit = String(this.options.outfit || 'alltag');
+    this.avatar = '';
+    this.outfit = '';
+    this.loadedAvatar = '';
+    this.loadedOutfit = '';
+    this.modelLoading = false;
+    this.modelToken = 0;
+    this.animationsLoading = false;
+    this.animationsReady = false;
+    this.rig = null;
+    this.catalog = [];
+    this.rawClips = {};
+    this.clipMap = {};
+    this.clipMaps = {};
+    this.clipMapOrder = [];
+    this.bones = {};
+    this.rest = {};
+    this.restPos = {};
+    this._retarget = null;
+    this._retargetClips = {};
+    this._retargetAvatar = '';
+    this.root = null;
+    this.bodyMesh = null;
+    this.mixer = null;
+    this.baseAction = null;
+    this.baseClip = '';
+    this.baseIndex = 0;
+    this.override = null;
+    this.overrideChain = null;
+    this._overrideStopAt = 0;
+    this._mixerTime = 0;
+    this._groundIndices = null;
+    this._groundVec = null;
+    this._bodyAllIndices = null;
+    this._feetSamples = null;
+    this._modelBaseX = 0;
+    this._modelBaseZ = 0;
+    this.clockStart = performance.now() / 1000;
+    this.perfNow = typeof performance !== 'undefined' ? function () { return performance.now(); } : Date.now;
+    this.lastT = 0;
+    this.raf = 0;
+    this.running = false;
+    this.broken = false;
+    this._glLost = false;
+    this.epoch = this.options.clock ? this.options.clock() : this.clockStart;
+    this._lastNow = 0;
+    this._lastTickMs = 0;
+
+    // Conversation / behaviour state machine
+    this.state = 'IDLE';
+    this.stateSince = this.epoch;
+    this.lastInteraction = this.epoch;
+    this.reactUntil = 0;
+    this.emotion = 'neutral';
+    this._emotionCur = {};
+    this._emotionTarget = EMOTION_DEFS.neutral;
+    for (var k in EMOTION_DEFS.neutral) if (k !== 'label') this._emotionCur[k] = EMOTION_DEFS.neutral[k];
+    this.gaze = { x: 0, y: 0, tx: 0, ty: 0, next: 0 };
+    this.blink = { t: 0, next: 2.3, amt: 0, doubleNext: false, count: 0 };
+    this.procOverlay = null;
+    this.spontaneous = { enabled: true, gestures: true, speech: false, greeting: true, rest_after_s: 300, speech_min_gap_s: 420 };
+    this.nextGestureAt = 0;
+    this.nextBaseChangeAt = 0;
+    this.nextSpeechAt = 0;
+    this.lastGestureAt = 0;
+    this.lastGestureName = '';
+    this.gestureCount = 0;
+    this.segments = [];
+    this.speaking = false;
+    this.speechUntil = 0;
+    this.speechGestureAt = 0;
+    this.metrics = { frames: 0, fps: 0, frameMsAvg: 0, frameMsP95: 0, frameTimes: [], headTravel: 0, lastHeadPos: null, lastHeadAt: 0, motionPerSec: 0, footY: 0, rootDrift: 0, feetGrounded: true };
+    this.calibration = {
+      width: 800, height: 1280, avatar_scale: 1, offset_x: 0, offset_y: 0, camera_fov: 30,
+      camera_height: 1, camera_distance: 1, safe_top: 0.03, safe_bottom: 0.04,
+      background: '#000000', projection: 'cylinder', wrap_zoom: 1, fullscreen: true
+    };
+    this._tmpQ = null;
+    this._init();
+  }
+
+  CylinderEngine.prototype._init = function () {
+    var self = this;
+    if (!root.THREE || !root.THREE.GLTFLoader) { this.broken = true; return; }
+    try {
+      var T3 = root.THREE;
+      this.renderer = new T3.WebGLRenderer({ canvas: this.canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+      this.renderer.setPixelRatio(Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1));
+      this.renderer.setClearColor(0x000000, 1);
+      if (T3.sRGBEncoding !== undefined) this.renderer.outputEncoding = T3.sRGBEncoding;
+      if (T3.ACESFilmicToneMapping !== undefined) { this.renderer.toneMapping = T3.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.08; }
+      if (this.canvas && this.canvas.addEventListener) {
+        this.canvas.addEventListener('webglcontextlost', function (ev) { try { ev.preventDefault(); } catch (e) {} self._glLost = true; }, false);
+        this.canvas.addEventListener('webglcontextrestored', function () { self._glLost = false; self.lastT = 0; self._resize(true); }, false);
+      }
+    } catch (e) { this.broken = true; this._err(e); return; }
+    var T3 = root.THREE;
+    this.scene = new T3.Scene();
+    this.scene.background = new T3.Color(0x000000);
+    this.camera = new T3.PerspectiveCamera(30, 0.625, 0.05, 40);
+    this.hemi = new T3.HemisphereLight(0xfff7ef, 0x4a5260, 0.95); this.scene.add(this.hemi);
+    this.keyLight = new T3.DirectionalLight(0xfff3e4, 1.28); this.keyLight.position.set(-1.6, 2.8, 2.9); this.scene.add(this.keyLight);
+    this.fillLight = new T3.DirectionalLight(0xdbe9ff, 0.70); this.fillLight.position.set(1.9, 1.5, 2.2); this.scene.add(this.fillLight);
+    this.rimLight = new T3.DirectionalLight(0xffffff, 0.52); this.rimLight.position.set(0.6, 2.1, -2.6); this.scene.add(this.rimLight);
+    this.avatarFill = new T3.PointLight(0xfff5ea, 0.30, 0, 0); this.scene.add(this.avatarFill);
+    this.loader = new T3.GLTFLoader();
+    this._tmpQ = new T3.Quaternion();
+    this._resize(true);
+    this._loadAssets();
+    this._bindResize();
+    this.start();
+  };
+  CylinderEngine.prototype._err = function (e) {
+    if (this.options.onError) { try { this.options.onError(e); } catch (_) {} }
+    if (typeof console !== 'undefined' && console.warn) console.warn('[cylinder]', e);
+  };
+  CylinderEngine.prototype.now = function () {
+    return this.options.clock ? this.options.clock() : (this.perfNow() / 1000);
+  };
+  CylinderEngine.prototype._loadAssets = function () {
+    var self = this, T3 = root.THREE;
+    this._rigPromise = fetch('/static/cylinder/cylinder_rig.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (j) { self.rig = j; return j; }).catch(function (e) { self._err(e); });
+    this._catalogPromise = fetch('/static/cylinder/cylinder_animations.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (j) { self.catalog = (j && j.clips) || []; self.clipInfo = {}; self.catalog.forEach(function (c) { self.clipInfo[c.clip] = c; }); return j; }).catch(function (e) { self._err(e); });
+    this.animationsLoading = true;
+    this._animPromise = Promise.all([this._rigPromise, this._catalogPromise]).then(function () {
+      return fetch('/static/cylinder/cylinder_animations.glb', { cache: 'force-cache' });
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }).then(function (buf) {
+      return new Promise(function (resolve, reject) { self.loader.parse(buf, '', function (gltf) { resolve(gltf); }, reject); });
+    }).then(function (gltf) {
+      self.animations = gltf.animations || [];
+      self.rawClips = {};
+      self.animations.forEach(function (c) { self.rawClips[c.name] = c; });
+      self.animationsReady = true;
+      self.animationsLoading = false;
+      if (self.loadedAvatar) self._buildClipMapFor(self.loadedAvatar);
+      return self.animations;
+    }).catch(function (e) {
+      self.animationsLoading = false;
+      self._err(e);
+      self._animRetryAt = self.now() + 3;
+      return [];
+    });
+  };
+  CylinderEngine.prototype._bindResize = function () {
+    var self = this;
+    if (this._resizeBound || typeof window === 'undefined' || !window.addEventListener) return;
+    this._resizeBound = true;
+    var fn = function () { if (self._resize(true)) self._applyCamera(); };
+    window.addEventListener('resize', fn, { passive: true });
+    window.addEventListener('orientationchange', fn, { passive: true });
+    if (typeof ResizeObserver !== 'undefined' && this.canvas) {
+      try { new ResizeObserver(fn).observe(this.canvas); } catch (e) {}
+    }
+    if (this.canvas && this.canvas.addEventListener) {
+      var touch = function (ev) {
+        if (!self.canvas || !self.canvas.getBoundingClientRect) return;
+        var r = self.canvas.getBoundingClientRect();
+        self.pointerX = clamp(((ev.clientX - r.left) / Math.max(1, r.width) - .5) * 2, -1, 1);
+        self.pointerY = clamp(((ev.clientY - r.top) / Math.max(1, r.height) - .5) * 2, -1, 1);
+      };
+      this.canvas.addEventListener('pointermove', touch, { passive: true });
+    }
+  };
+  CylinderEngine.prototype._resize = function (force) {
+    if (!this.canvas || !this.renderer) return false;
+    var c = this.canvas, cw = Number(c.clientWidth) || 0, ch = Number(c.clientHeight) || 0;
+    if (cw < 2 || ch < 2) {
+      var p = c.parentElement;
+      if (p && p.getBoundingClientRect) { var pr = p.getBoundingClientRect(); if (pr.width > 2 && pr.height > 2) { cw = pr.width; ch = pr.height; } }
+    }
+    if (cw < 2 || ch < 2) { cw = Number(this.calibration.width) || 800; ch = Number(this.calibration.height) || 1280; }
+    cw = Math.round(cw); ch = Math.round(ch);
+    var dpr = (typeof window !== 'undefined' && Number(window.devicePixelRatio)) || 1;
+    var pr = Math.max(0.8, Math.min(2, Math.min(dpr, 1.5)));
+    var changed = !!(force || cw !== this._cssW || ch !== this._cssH || c.width !== Math.floor(cw * pr) || c.height !== Math.floor(ch * pr));
+    if (!changed) return false;
+    this._cssW = cw; this._cssH = ch;
+    this.renderer.setPixelRatio(pr);
+    this.renderer.setSize(cw, ch, false);
+    if (this.camera) {
+      this.camera.aspect = Math.max(0.2, cw / Math.max(1, ch));
+      this.camera.updateProjectionMatrix();
+    }
+    return true;
+  };
+  CylinderEngine.prototype.setConfig = function (cfg) {
+    if (!cfg || typeof cfg !== 'object') return;
+    this.config = cfg;
+    if (cfg.calibration) this.setCalibration(cfg.calibration);
+    if (cfg.spontaneous) this.setSpontaneous(cfg.spontaneous);
+    if (cfg.avatar || cfg.outfit) {
+      var av = String(cfg.avatar || this.requestedAvatar || 'mateo_busch');
+      var of = String(cfg.outfit || this.requestedOutfit || 'alltag');
+      if (of !== 'alltag' && of !== 'sport') of = 'alltag';
+      var changed = av !== this.requestedAvatar || of !== this.requestedOutfit;
+      this.requestedAvatar = av; this.requestedOutfit = of;
+      if ((changed || (!this.modelReady && !this.modelLoading)) && !this.modelLoading
+          && (this.loadedAvatar !== av || this.loadedOutfit !== of) && this._canSwitchAvatarNow()) {
+        this._requestModel(av, of);
+      }
+    }
+  };
+  CylinderEngine.prototype._canSwitchAvatarNow = function () {
+    // Never visibly reload a model in the middle of an active conversation.
+    return !this.speaking && this.state !== 'SPEAKING' && this.state !== 'THINKING' && this.state !== 'LISTENING' && this.override === null;
+  };
+  CylinderEngine.prototype.setCalibration = function (cal) {
+    if (!cal || typeof cal !== 'object') return;
+    var c = this.calibration, oldBg = c.background;
+    ['width', 'height', 'avatar_scale', 'offset_x', 'offset_y', 'camera_fov', 'camera_height', 'camera_distance', 'safe_top', 'safe_bottom', 'background', 'projection', 'wrap_zoom', 'fullscreen'].forEach(function (k) {
+      if (cal[k] !== undefined && cal[k] !== null) c[k] = cal[k];
+    });
+    c.avatar_scale = clamp(Number(c.avatar_scale) || 1, 0.5, 1.8);
+    c.offset_x = clamp(Number(c.offset_x) || 0, -1, 1);
+    c.offset_y = clamp(Number(c.offset_y) || 0, -1, 1);
+    c.camera_fov = clamp(Number(c.camera_fov) || 30, 12, 60);
+    c.camera_height = clamp(Number(c.camera_height) || 1, 0.4, 1.6);
+    c.wrap_zoom = clamp(Number(c.wrap_zoom) || 1, 0.75, 1.35);
+    c.camera_distance = clamp(Number(c.camera_distance) || 1, 0.6, 2.0);
+    c.safe_top = clamp(Number(c.safe_top) || 0, 0, 0.25);
+    c.safe_bottom = clamp(Number(c.safe_bottom) || 0, 0, 0.25);
+    if (!/^#[0-9a-fA-F]{6}$/.test(String(c.background || ''))) c.background = '#000000';
+    if (this.scene) this.scene.background = new root.THREE.Color(c.background);
+    if (this.renderer) this.renderer.setClearColor(new root.THREE.Color(c.background), 1);
+    if (this.root) this.root.scale.setScalar(c.avatar_scale);
+    if (oldBg !== c.background && this.options.onBackground) this.options.onBackground(c.background);
+    this._applyCamera();
+  };
+  CylinderEngine.prototype.setSpontaneous = function (sp) {
+    if (!sp || typeof sp !== 'object') return;
+    var s = this.spontaneous;
+    ['enabled', 'gestures', 'speech', 'greeting'].forEach(function (k) { if (sp[k] !== undefined) s[k] = !!sp[k]; });
+    if (sp.rest_after_s !== undefined) s.rest_after_s = clamp(Number(sp.rest_after_s) || 300, 45, 3600);
+    if (sp.speech_min_gap_s !== undefined) s.speech_min_gap_s = clamp(Number(sp.speech_min_gap_s) || 420, 60, 3600);
+    if (!s.enabled) { this.nextGestureAt = 0; this.nextSpeechAt = 0; }
+  };
+  CylinderEngine.prototype.setEmotion = function (id) {
+    var raw = String(id || 'neutral').trim().toLowerCase();
+    var canon = EMOTION_DEFS[raw] ? raw : (EMOTION_ALIASES[raw] || 'neutral');
+    if (canon === this.emotion) return canon;
+    this.emotion = canon;
+    this._emotionTarget = EMOTION_DEFS[canon];
+    this._emotionChangedAt = this.now();
+    this.metrics.emotionChanges = (this.metrics.emotionChanges || 0) + 1;
+    if (this.options.onEmotion) { try { this.options.onEmotion(canon); } catch (e) {} }
+    return canon;
+  };
+  CylinderEngine.prototype.setConversationState = function (state, opts) {
+    var s = String(state || 'IDLE').trim().toUpperCase();
+    if (s === 'IDLE' || s === 'ATTENTIVE' || s === 'LISTENING' || s === 'THINKING' || s === 'SPEAKING' || s === 'REACTING' || s === 'RESTING') { /* allowed */ }
+    else if (s === 'TALKING') s = 'SPEAKING';
+    else if (s === 'SILENT') s = 'IDLE';
+    else return this.state;
+    var now = this.now();
+    opts = opts || {};
+    if (s === 'IDLE' && this.speaking && !opts.force) {
+      // Keep SPEAKING while audio is actually playing; page sets IDLE when finished.
+    }
+    if (s !== 'RESTING' || opts.force) this.lastInteraction = now;
+    if (s === this.state) return s;
+    var prev = this.state;
+    this.state = s;
+    this.stateSince = now;
+    if (s === 'REACTING') this.reactUntil = now + (Number(opts.duration) || 1.9);
+    if (s === 'SPEAKING') {
+      this.speaking = true;
+      this.lastInteraction = now;
+      if (opts.emotion) this.setEmotion(opts.emotion);
+    } else if (s === 'IDLE' || s === 'RESTING') {
+      this.speaking = false;
+      this.segments = [];
+    } else if (s === 'ATTENTIVE') {
+      this.lastInteraction = now;
+    } else if (s === 'LISTENING') {
+      this.lastInteraction = now;
+      if (this.emotion === 'neutral') this.setEmotion('aufmerksam');
+    } else if (s === 'THINKING') {
+      this.lastInteraction = now;
+      if (this.emotion === 'neutral') this.setEmotion('nachdenklich');
+    }
+    if (s === 'SPEAKING' || s === 'LISTENING' || s === 'THINKING') {
+      this._stateOverride(prev, s);
+    } else if (s === 'IDLE' || s === 'RESTING') {
+      if (this.override && (this.override.layer === 'state' || this.override.layer === 'speech')) this._endOverride(0.55);
+    }
+    if (this.options.onState) { try { this.options.onState(s, prev); } catch (e) {} }
+    this.metrics.stateChanges = (this.metrics.stateChanges || 0) + 1;
+    return s;
+  };
+  CylinderEngine.prototype._stateOverride = function (prev, next) {
+    var now = this.now();
+    if (next === 'LISTENING') {
+      if (!this.override || this.override.layer !== 'state') this._playOverride('listen', { layer: 'state', fadeIn: 0.65, loop: true });
+    } else if (next === 'THINKING') {
+      if (!this.override || this.override.layer !== 'state') this._playOverride('think', { layer: 'state', fadeIn: 0.55, loop: true });
+    } else if (next === 'SPEAKING') {
+      if (!this.override || (this.override.layer !== 'speech' && this.override.layer !== 'gesture')) {
+        this._playSpeechGesture(now);
+      }
+    }
+  };
+  CylinderEngine.prototype.notifyInteraction = function () {
+    var now = this.now();
+    this.lastInteraction = now;
+    if (this.state === 'RESTING') this.setConversationState('IDLE', { force: true });
+  };
+  CylinderEngine.prototype.triggerAttentive = function () {
+    var now = this.now();
+    this.lastInteraction = now;
+    if (this.state === 'IDLE' || this.state === 'RESTING') {
+      this.setConversationState('ATTENTIVE');
+      this._queueProc('nod', 0.18, 0.8);
+    }
+  };
+  CylinderEngine.prototype.sessionGreeting = function () {
+    var now = this.now();
+    this.lastInteraction = now;
+    this.setEmotion('freundlich');
+    this.playGesture(this.spontaneous.greeting ? 'greet_wave' : 'nod');
+    this.nextGestureAt = now + 9 + Math.random() * 7;
+  };
+  CylinderEngine.prototype.playGesture = function (type, opts) {
+    var now = this.now();
+    opts = opts || {};
+    if (!this.modelReady && false) return false;
+    var name = String(type || '').trim();
+    // Accept direct clip names from the curated catalog as well.
+    var def = GESTURES[name];
+    if (!def && this.clipInfo && this.clipInfo[name]) def = { clip: name, max: Math.min(7, Number(this.clipInfo[name].duration) || 5) };
+    if (!def) return false;
+    if (!opts.spontaneous) this.lastInteraction = now;
+    if (def.proc) {
+      this._queueProc(def.proc, 1, def.dur);
+      this.gestureCount++;
+      this.metrics.gestureCount = this.gestureCount;
+      this.lastGestureAt = now; this.lastGestureName = name;
+      if (this.options.onGesture) { try { this.options.onGesture(name); } catch (e) {} }
+      return true;
+    }
+    if (!this.clipMap || !this.clipMap[def.clip]) return false;
+    this._playOverride(def.clip, { layer: 'gesture', fadeIn: 0.42, max: def.max });
+    this.gestureCount++;
+    this.metrics.gestureCount = this.gestureCount;
+    this.lastGestureAt = now; this.lastGestureName = name;
+    if (this.options.onGesture) { try { this.options.onGesture(name); } catch (e) {} }
+    return true;
+  };
+  CylinderEngine.prototype._queueProc = function (type, amp, dur) {
+    var now = this.now();
+    this.procOverlay = { type: type, amp: amp === undefined ? 1 : amp, dur: dur || 1.0, start: now };
+  };
+  CylinderEngine.prototype._playSpeechGesture = function (now) {
+    var pool = ['talk', 'ls_talk2_02', 'ls_talk2_03', 'a2_stehgespraech_01', 'a2_stehgespraech_03', 'expressive_1', 'expressive_2'];
+    if (this.emotion === 'froehlich') pool = ['a2_stehgespraech_01', 'ls_talk2_03', 'expressive_2', 'talk'];
+    else if (this.emotion === 'veraergert' || this.emotion === 'genervt') pool = ['ls_talk2_05', 'a2_stehgespraech_03'];
+    else if (this.emotion === 'traurig') pool = ['ls_talk2_07', 'a2_stehgespraech_01'];
+    else if (this.emotion === 'nachdenklich') pool = ['talk', 'a2_stehgespraech_01'];
+    pool = pool.filter(function (n) { return !!(this.clipMap && this.clipMap[n]); }, this);
+    if (!pool.length) return;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    this._playOverride(pick, { layer: 'speech', fadeIn: 0.55, loop: true, max: 4.4 + Math.random() * 1.6 });
+    this.speechGestureAt = now + 3.8 + Math.random() * 1.8;
+  };
+  CylinderEngine.prototype.addTimeline = function (timeline, visualStart, duration) {
+    if (!timeline && !(duration > 0)) return;
+    this.segments.push({ timeline: timeline || null, start: Number(visualStart) || this.now(), duration: Math.max(0.05, Number(duration) || 0.5) });
+    if (this.segments.length > 40) this.segments.shift();
+    this.speaking = true;
+    this.lastInteraction = this.now();
+    this.speechUntil = Math.max(this.speechUntil || 0, (Number(visualStart) || this.now()) + Math.max(0.05, Number(duration) || 0.5));
+    if (this.state !== 'SPEAKING') this.setConversationState('SPEAKING');
+  };
+  CylinderEngine.prototype.clearSpeech = function () {
+    this.segments = [];
+    this.speaking = false;
+    this.speechUntil = 0;
+    if (this.state === 'SPEAKING') this.setConversationState('IDLE', { force: true });
+  };
+  CylinderEngine.prototype._playOverride = function (clipName, opts) {
+    this._ensureMixerActions();
+    if (!this.mixer || !this.clipMap || !this.clipMap[clipName]) return false;
+    var T3 = root.THREE;
+    opts = opts || {};
+    var now = this.now();
+    var clip = this.clipMap[clipName];
+    var fadeIn = Number(opts.fadeIn) || 0.45;
+    var maxDur = Number(opts.max) || Math.min(clip.duration || 5, 7);
+    var loop = !!opts.loop;
+    var old = this.override;
+    var act = this.mixer.clipAction(clip);
+    act.stop();
+    act.reset();
+    act.enabled = true;
+    act.setEffectiveTimeScale(1);
+    act.setEffectiveWeight(1);
+    act.clampWhenFinished = !loop;
+    act.setLoop(loop ? T3.LoopRepeat : T3.LoopOnce, loop ? Infinity : 1);
+    if (old && old.action && old.action !== act) {
+      // Crossfade from the currently dominant action (override or base).
+      act.play();
+      if (old.action.isRunning()) act.crossFadeFrom(old.action, Math.min(0.35, fadeIn), false);
+      else if (this.baseAction && this.baseAction.isRunning()) act.crossFadeFrom(this.baseAction, fadeIn, false);
+    } else if (this.baseAction) {
+      act.play();
+      if (this.baseAction.isRunning()) act.crossFadeFrom(this.baseAction, fadeIn, false);
+    } else {
+      act.play();
+    }
+    this.override = { action: act, name: clipName, layer: opts.layer || 'gesture', start: now, until: now + Math.max(0.2, Math.min(maxDur, loop ? maxDur : Math.min(maxDur, clip.duration || maxDur))), fadeIn: fadeIn, loop: loop, grace: now + fadeIn + (clip.duration || maxDur) + 0.3 };
+    this.currentOverride = clipName;
+    this.metrics.gesturePlays = (this.metrics.gesturePlays || 0) + 1;
+    return true;
+  };
+  CylinderEngine.prototype._endOverride = function (fadeOut) {
+    var ov = this.override;
+    if (!ov) return;
+    var fo = fadeOut === undefined ? 0.55 : fadeOut;
+    var base = this.baseAction;
+    if (base && this.mixer) {
+      base.enabled = true;
+      base.setEffectiveWeight(1);
+      if (!base.isRunning()) base.play();
+      if (ov.action && ov.action.isRunning()) base.crossFadeFrom(ov.action, fo, false);
+      else base.setEffectiveWeight(1);
+      // Ensure base timing continues naturally.
+    }
+    this._overrideStopAt = this.now() + fo + 0.12;
+    this._stoppingOverride = ov;
+    this.override = null;
+    this.currentOverride = '';
+  };
+  CylinderEngine.prototype._ensureMixerActions = function () {
+    if (!this.mixer || !this.root) return;
+    if (!this.baseAction && this.baseClip && this.clipMap && this.clipMap[this.baseClip]) {
+      var T3 = root.THREE;
+      var clip = this.clipMap[this.baseClip];
+      var act = this.mixer.clipAction(clip);
+      act.reset(); act.setLoop(T3.LoopRepeat, Infinity); act.enabled = true; act.setEffectiveWeight(1); act.play();
+      this.baseAction = act;
+    }
+  };
+  CylinderEngine.prototype._playBase = function (clipName, fade) {
+    if (!this.mixer || !this.clipMap || !this.clipMap[clipName]) return false;
+    if (this.baseClip === clipName && this.baseAction && this.baseAction.isRunning()) return true;
+    var T3 = root.THREE;
+    var clip = this.clipMap[clipName];
+    var old = this.baseAction;
+    var act = this.mixer.clipAction(clip);
+    act.stop(); act.reset(); act.enabled = true; act.setEffectiveWeight(1); act.setEffectiveTimeScale(1);
+    act.setLoop(T3.LoopRepeat, Infinity);
+    act.play();
+    if (old && old !== act && old.isRunning() && !this.override) act.crossFadeFrom(old, fade === undefined ? 1.0 : fade, false);
+    else if (old && old !== act && this.override) act.setEffectiveWeight(0);
+    this.baseAction = act;
+    this.baseClip = clipName;
+    // When returning from an override, keep the base action available for the crossfade.
+    return true;
+  };
+  CylinderEngine.prototype._changeBaseClip = function (now) {
+    if (!this.clipMap || !Object.keys(this.clipMap).length) return;
+    var pool = ['breath', 'stand', 'relaxed', 'weight_shift'];
+    if (this.state === 'RESTING') pool = ['breath', 'relaxed'];
+    if (this.emotion === 'muede') pool = ['relaxed', 'breath'];
+    if (this.emotion === 'froehlich' || this.emotion === 'aufmerksam') pool = ['breath', 'stand', 'weight_shift'];
+    pool = pool.filter(function (n) { return !!this.clipMap[n] && n !== this.baseClip; }, this);
+    if (!pool.length) return;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    if (!this.override) this._playBase(pick, 1.4);
+    else this._pendingBase = pick;
+    this.baseIndex++;
+    this.nextBaseChangeAt = now + 13 + Math.random() * 13;
+  };
+  CylinderEngine.prototype._buildClipMapFor = function (avatar) {
+    var self = this, T3 = root.THREE;
+    if (!this.rig || !this.animationsReady || !this.loadedAvatar || this.loadedAvatar !== avatar) return;
+    if (this._retarget && this._retargetAvatar !== avatar) this._retarget = null;
+    if (!this._retarget) this._prepareRetarget(avatar);
+    var map = {};
+    var raw = this.rawClips;
+    this._retargetClips = {};
+    for (var name in raw) {
+      try {
+        var cached = this._retarget.identical ? raw[name] : this._retargetClip(raw[name]);
+        cached = this._neutralizeRootClip(cached);
+        this._retargetClips[name] = cached;
+        map[name] = cached;
+      } catch (e) { this._err(e); }
+    }
+    this.clipMap = map; this.clipMapReady = true;
+    this.override = null; this.currentOverride = ''; this._stoppingOverride = null;
+    if (this.mixer) { try { this.mixer.stopAllAction(); } catch (e) {} }
+    this.mixer = new T3.AnimationMixer(this.root);
+    this.baseAction = null; this.baseClip = '';
+    // Base layer starts immediately with the first available breathing/standing clip.
+    var start = map.breath ? 'breath' : (map.stand ? 'stand' : Object.keys(map)[0]);
+    if (start) this._playBase(start, 0);
+    this._resetClipsChanged = false;
+    if (this.options.onClipsReady) { try { this.options.onClipsReady(Object.keys(map)); } catch (e) {} }
+  };
+  CylinderEngine.prototype._captureRootFrames = function () {
+    var T3 = root.THREE;
+    this._rootFrames = {};
+    if (!this.bones || !this.root) return;
+    this.root.updateMatrixWorld(true);
+    for (var i = 0; i < 2; i++) {
+      var name = i ? 'b__ROOT_bind__' : 'b__ROOT__';
+      var bone = this.bones[name];
+      if (!bone || !bone.parent) continue;
+      var pq = new T3.Quaternion(), pp = new T3.Vector3();
+      bone.parent.getWorldQuaternion(pq); bone.parent.getWorldPosition(pp);
+      var rp = (this.restPos && this.restPos[name]) || bone.position;
+      var w = new T3.Vector3(rp.x, rp.y, rp.z).applyQuaternion(pq).add(pp);
+      this._rootFrames[name] = { pq: pq, ipq: new T3.Quaternion(-pq.x, -pq.y, -pq.z, pq.w), pp: pp, w: w };
+    }
+  };
+  CylinderEngine.prototype._neutralizeRootClip = function (clip) {
+    if (!clip) return clip;
+    var T3 = root.THREE, tracks = clip.tracks || [], outTracks = null;
+    var v = new T3.Vector3();
+    for (var i = 0; i < tracks.length; i++) {
+      var tr = tracks[i], name = tr.name || '';
+      if (name !== 'b__ROOT_bind__.position' && name !== 'b__ROOT__.position') continue;
+      var boneName = name.slice(0, -9);
+      var fr = this._rootFrames ? this._rootFrames[boneName] : null;
+      if (!fr || !tr.values) continue;
+      var n = tr.times ? tr.times.length : 0;
+      var vals = new Float32Array(tr.values), dirty = false;
+      for (var k = 0; k < n; k++) {
+        v.set(vals[k * 3], vals[k * 3 + 1], vals[k * 3 + 2]);
+        v.applyQuaternion(fr.pq).add(fr.pp);
+        if (Math.abs(v.x - fr.w.x) > 1e-6 || Math.abs(v.z - fr.w.z) > 1e-6) {
+          dirty = true;
+          v.x = fr.w.x; v.z = fr.w.z;
+          v.sub(fr.pp).applyQuaternion(fr.ipq);
+          vals[k * 3] = v.x; vals[k * 3 + 1] = v.y; vals[k * 3 + 2] = v.z;
+        }
+      }
+      if (dirty) {
+        if (!outTracks) outTracks = tracks.slice();
+        outTracks[i] = new T3.VectorKeyframeTrack(name, tr.times, vals);
+      }
+    }
+    if (!outTracks) return clip;
+    return new T3.AnimationClip(clip.name, clip.duration, outTracks);
+  };
+  CylinderEngine.prototype._prepareRetarget = function (avatar) {
+    var sk = { avatar: avatar, names: [], nameToIdx: {}, parentIdx: [], order: [], identical: true };
+    var bones = this.bones || {};
+    var sourceRot = this.rig.rot, sourcePos = this.rig.pos;
+    var name, bone;
+    for (name in bones) {
+      if (name.indexOf('b__') !== 0 || !sourceRot[name]) continue;
+      sk.nameToIdx[name] = sk.names.length;
+      sk.names.push(name);
+    }
+    var n = sk.names.length;
+    var srcRest = new Float32Array(n * 4), tgtRest = new Float32Array(n * 4);
+    var srcRestPos = new Float32Array(n * 3), tgtRestPos = new Float32Array(n * 3);
+    for (var i = 0; i < n; i++) {
+      name = sk.names[i];
+      var sr = sourceRot[name], tr = this.rest[name];
+      srcRest[i * 4] = sr[0]; srcRest[i * 4 + 1] = sr[1]; srcRest[i * 4 + 2] = sr[2]; srcRest[i * 4 + 3] = sr[3];
+      if (tr) {
+        tgtRest[i * 4] = tr.x; tgtRest[i * 4 + 1] = tr.y; tgtRest[i * 4 + 2] = tr.z; tgtRest[i * 4 + 3] = tr.w;
+        if (Math.abs(sr[0] - tr.x) > 1e-4 || Math.abs(sr[1] - tr.y) > 1e-4 || Math.abs(sr[2] - tr.z) > 1e-4 || Math.abs(sr[3] - tr.w) > 1e-4) sk.identical = false;
+      } else { tgtRest[i * 4] = sr[0]; tgtRest[i * 4 + 1] = sr[1]; tgtRest[i * 4 + 2] = sr[2]; tgtRest[i * 4 + 3] = sr[3]; sk.identical = false; }
+      var sp = sourcePos[name] || [0, 0, 0], tp = this.restPos[name];
+      srcRestPos[i * 3] = sp[0]; srcRestPos[i * 3 + 1] = sp[1]; srcRestPos[i * 3 + 2] = sp[2];
+      if (tp) {
+        tgtRestPos[i * 3] = tp.x; tgtRestPos[i * 3 + 1] = tp.y; tgtRestPos[i * 3 + 2] = tp.z;
+        if (Math.abs(sp[0] - tp.x) > 1e-4 || Math.abs(sp[1] - tp.y) > 1e-4 || Math.abs(sp[2] - tp.z) > 1e-4) sk.identical = false;
+      } else { tgtRestPos[i * 3] = sp[0]; tgtRestPos[i * 3 + 1] = sp[1]; tgtRestPos[i * 3 + 2] = sp[2]; sk.identical = false; }
+    }
+    sk.parentIdx = new Int32Array(n);
+    for (i = 0; i < n; i++) {
+      bone = bones[sk.names[i]];
+      var pname = bone && bone.parent && bone.parent.name;
+      sk.parentIdx[i] = (pname && sk.nameToIdx[pname] !== undefined) ? sk.nameToIdx[pname] : -1;
+    }
+    var visited = new Uint8Array(n), order = [];
+    function visit(idx) { if (visited[idx]) return; var pidx = sk.parentIdx[idx]; if (pidx >= 0) visit(pidx); visited[idx] = 1; order.push(idx); }
+    for (i = 0; i < n; i++) visit(i);
+    sk.order = order;
+    sk.srcW0 = new Float32Array(n * 4); sk.tgtW0 = new Float32Array(n * 4); sk.invSrcW0 = new Float32Array(n * 4);
+    for (var oi = 0; oi < order.length; oi++) {
+      i = order[oi]; var pi = sk.parentIdx[i];
+      if (pi >= 0) {
+        qMulStore(sk.srcW0, pi * 4, srcRest, i * 4, sk.srcW0, i * 4);
+        qMulStore(sk.tgtW0, pi * 4, tgtRest, i * 4, sk.tgtW0, i * 4);
+      } else {
+        sk.srcW0[i * 4] = srcRest[i * 4]; sk.srcW0[i * 4 + 1] = srcRest[i * 4 + 1]; sk.srcW0[i * 4 + 2] = srcRest[i * 4 + 2]; sk.srcW0[i * 4 + 3] = srcRest[i * 4 + 3];
+        sk.tgtW0[i * 4] = tgtRest[i * 4]; sk.tgtW0[i * 4 + 1] = tgtRest[i * 4 + 1]; sk.tgtW0[i * 4 + 2] = tgtRest[i * 4 + 2]; sk.tgtW0[i * 4 + 3] = tgtRest[i * 4 + 3];
+      }
+      qInvCopy(sk.srcW0, i * 4, sk.invSrcW0, i * 4);
+    }
+    sk.srcRest = srcRest; sk.tgtRest = tgtRest; sk.srcRestPos = srcRestPos; sk.tgtRestPos = tgtRestPos;
+    this._retarget = sk; this._retargetAvatar = avatar; this._retargetClips = {};
+  };
+  CylinderEngine.prototype._retargetClip = function (rawClip) {
+    var T3 = root.THREE, sk = this._retarget, n = sk.names.length;
+    var rTracks = new Array(n), pTracks = new Array(n);
+    for (var ti = 0; ti < rawClip.tracks.length; ti++) {
+      var tr = rawClip.tracks[ti], tname = tr.name || '';
+      if (tname.slice(-11) === '.quaternion') {
+        var bidx = sk.nameToIdx[tname.slice(0, -11)];
+        if (bidx !== undefined) rTracks[bidx] = tr;
+      } else if (tname.slice(-9) === '.position') {
+        var pidx = sk.nameToIdx[tname.slice(0, -9)];
+        if (pidx !== undefined) pTracks[pidx] = tr;
+      }
+    }
+    var master = null;
+    for (var i = 0; i < n; i++) {
+      var t1 = rTracks[i], t2 = pTracks[i];
+      if (t1 && (!master || t1.times.length > master.length)) master = t1.times;
+      if (t2 && (!master || t2.times.length > master.length)) master = t2.times;
+    }
+    if (!master || !master.length) return rawClip;
+    var K = master.length, times = new Float32Array(K);
+    for (var k = 0; k < K; k++) times[k] = master[k];
+    var dur = rawClip.duration || (K > 1 ? times[K - 1] : 1);
+    var rConst = new Uint8Array(n), pConst = new Uint8Array(n);
+    function isConst(tr, comps) {
+      if (!tr) return true;
+      var keys = tr.times.length; if (keys <= 1) return true;
+      var v = tr.values;
+      for (var kk = 1; kk < keys; kk++) for (var c = 0; c < comps; c++) if (Math.abs(v[kk * comps + c] - v[c]) > 2e-4) return false;
+      return true;
+    }
+    for (i = 0; i < n; i++) { if (rTracks[i]) rConst[i] = isConst(rTracks[i], 4) ? 1 : 0; if (pTracks[i]) pConst[i] = isConst(pTracks[i], 3) ? 1 : 0; }
+    var rCur = new Int32Array(n), pCur = new Int32Array(n);
+    var sq = new Float32Array(n * 4), sp = new Float32Array(n * 3), sw = new Float32Array(n * 4), tw = new Float32Array(n * 4);
+    var tqOut = new Float32Array(n * K * 4), tpOut = new Float32Array(n * K * 3);
+    var tmpQ = new Float32Array(4), tmpQ2 = new Float32Array(4), tmpV = new Float32Array(3), tmpV2 = new Float32Array(3);
+    function sampleQuat(idx, t, out, off) {
+      var tr = rTracks[idx];
+      if (!tr) { out[off] = sk.srcRest[idx * 4]; out[off + 1] = sk.srcRest[idx * 4 + 1]; out[off + 2] = sk.srcRest[idx * 4 + 2]; out[off + 3] = sk.srcRest[idx * 4 + 3]; return; }
+      var vals = tr.values, nk = tr.times.length;
+      if (rConst[idx] || nk <= 1) { out[off] = vals[0]; out[off + 1] = vals[1]; out[off + 2] = vals[2]; out[off + 3] = vals[3]; return; }
+      var tt = tr.times, ci = rCur[idx];
+      if (ci > nk - 2) ci = nk - 2;
+      while (ci < nk - 2 && t > tt[ci + 1] + 1e-6) ci++;
+      while (ci > 0 && t < tt[ci] - 1e-6) ci--;
+      rCur[idx] = ci;
+      if (t <= tt[0] + 1e-6) { out[off] = vals[0]; out[off + 1] = vals[1]; out[off + 2] = vals[2]; out[off + 3] = vals[3]; return; }
+      if (t >= tt[nk - 1] - 1e-6) { var e = (nk - 1) * 4; out[off] = vals[e]; out[off + 1] = vals[e + 1]; out[off + 2] = vals[e + 2]; out[off + 3] = vals[e + 3]; return; }
+      var t0 = tt[ci], t1 = tt[ci + 1], a = (t - t0) / Math.max(1e-9, t1 - t0), b = 1 - a;
+      qNormInto(vals[ci * 4] * b + vals[(ci + 1) * 4] * a, vals[ci * 4 + 1] * b + vals[(ci + 1) * 4 + 1] * a, vals[ci * 4 + 2] * b + vals[(ci + 1) * 4 + 2] * a, vals[ci * 4 + 3] * b + vals[(ci + 1) * 4 + 3] * a, out, off);
+    }
+    function samplePos(idx, t, out, off) {
+      var tr = pTracks[idx];
+      if (!tr) { out[off] = sk.srcRestPos[idx * 3]; out[off + 1] = sk.srcRestPos[idx * 3 + 1]; out[off + 2] = sk.srcRestPos[idx * 3 + 2]; return; }
+      var vals = tr.values, nk = tr.times.length;
+      if (pConst[idx] || nk <= 1) { out[off] = vals[0]; out[off + 1] = vals[1]; out[off + 2] = vals[2]; return; }
+      var tt = tr.times, ci = pCur[idx];
+      if (ci > nk - 2) ci = nk - 2;
+      while (ci < nk - 2 && t > tt[ci + 1] + 1e-6) ci++;
+      while (ci > 0 && t < tt[ci] - 1e-6) ci--;
+      pCur[idx] = ci;
+      if (t <= tt[0] + 1e-6) { out[off] = vals[0]; out[off + 1] = vals[1]; out[off + 2] = vals[2]; return; }
+      if (t >= tt[nk - 1] - 1e-6) { var e = (nk - 1) * 3; out[off] = vals[e]; out[off + 1] = vals[e + 1]; out[off + 2] = vals[e + 2]; return; }
+      var t0 = tt[ci], t1 = tt[ci + 1], a = (t - t0) / Math.max(1e-9, t1 - t0), b = 1 - a;
+      out[off] = vals[ci * 3] * b + vals[(ci + 1) * 3] * a; out[off + 1] = vals[ci * 3 + 1] * b + vals[(ci + 1) * 3 + 1] * a; out[off + 2] = vals[ci * 3 + 2] * b + vals[(ci + 1) * 3 + 2] * a;
+    }
+    for (k = 0; k < K; k++) {
+      var t = times[k];
+      for (i = 0; i < n; i++) { sampleQuat(i, t, sq, i * 4); if (pTracks[i]) samplePos(i, t, sp, i * 3); }
+      for (var oi = 0; oi < sk.order.length; oi++) {
+        i = sk.order[oi]; var pi = sk.parentIdx[i];
+        if (pi >= 0) qMulStore(sw, pi * 4, sq, i * 4, sw, i * 4); else { sw[i * 4] = sq[i * 4]; sw[i * 4 + 1] = sq[i * 4 + 1]; sw[i * 4 + 2] = sq[i * 4 + 2]; sw[i * 4 + 3] = sq[i * 4 + 3]; }
+        qMulStore(sw, i * 4, sk.invSrcW0, i * 4, tmpQ, 0);
+        qMulStore(tmpQ, 0, sk.tgtW0, i * 4, tw, i * 4);
+        if (pi >= 0) { qInvCopy(tw, pi * 4, tmpQ2, 0); qMulStore(tmpQ2, 0, tw, i * 4, tqOut, (i * K + k) * 4); }
+        else { tqOut[(i * K + k) * 4] = tw[i * 4]; tqOut[(i * K + k) * 4 + 1] = tw[i * 4 + 1]; tqOut[(i * K + k) * 4 + 2] = tw[i * 4 + 2]; tqOut[(i * K + k) * 4 + 3] = tw[i * 4 + 3]; }
+        if (pTracks[i]) {
+          var dx = sp[i * 3] - sk.srcRestPos[i * 3], dy = sp[i * 3 + 1] - sk.srcRestPos[i * 3 + 1], dz = sp[i * 3 + 2] - sk.srcRestPos[i * 3 + 2];
+          if (pi >= 0) {
+            qRotVec(sw, pi * 4, dx, dy, dz, tmpV, 0);
+            qInvCopy(tw, pi * 4, tmpQ2, 0);
+            qRotVec(tmpQ2, 0, tmpV[0], tmpV[1], tmpV[2], tmpV2, 0);
+          } else { tmpV2[0] = dx; tmpV2[1] = dy; tmpV2[2] = dz; }
+          tpOut[(i * K + k) * 3] = sk.tgtRestPos[i * 3] + tmpV2[0];
+          tpOut[(i * K + k) * 3 + 1] = sk.tgtRestPos[i * 3 + 1] + tmpV2[1];
+          tpOut[(i * K + k) * 3 + 2] = sk.tgtRestPos[i * 3 + 2] + tmpV2[2];
+        }
+      }
+    }
+    var outTracks = [];
+    var eqTime = new Float32Array([0, Math.max(dur, 1 / 30)]);
+    for (i = 0; i < n; i++) {
+      var bname = sk.names[i];
+      if (rTracks[i]) {
+        if (rConst[i]) {
+          var qv = new Float32Array(8); var off0 = i * K * 4;
+          qv[0] = tqOut[off0]; qv[1] = tqOut[off0 + 1]; qv[2] = tqOut[off0 + 2]; qv[3] = tqOut[off0 + 3];
+          qv[4] = qv[0]; qv[5] = qv[1]; qv[6] = qv[2]; qv[7] = qv[3];
+          outTracks.push(new T3.QuaternionKeyframeTrack(bname + '.quaternion', eqTime, qv));
+        } else {
+          var rv = new Float32Array(K * 4);
+          for (k = 0; k < K; k++) { var so = (i * K + k) * 4; rv[k * 4] = tqOut[so]; rv[k * 4 + 1] = tqOut[so + 1]; rv[k * 4 + 2] = tqOut[so + 2]; rv[k * 4 + 3] = tqOut[so + 3]; }
+          outTracks.push(new T3.QuaternionKeyframeTrack(bname + '.quaternion', times, rv));
+        }
+      }
+      if (pTracks[i]) {
+        if (pConst[i]) {
+          var pv = new Float32Array(6); var po0 = i * K * 3;
+          var x0 = tpOut[po0], y0 = tpOut[po0 + 1], z0 = tpOut[po0 + 2];
+          if (Math.abs(x0 - sk.tgtRestPos[i * 3]) < 2e-4 && Math.abs(y0 - sk.tgtRestPos[i * 3 + 1]) < 2e-4 && Math.abs(z0 - sk.tgtRestPos[i * 3 + 2]) < 2e-4) continue;
+          pv[0] = x0; pv[1] = y0; pv[2] = z0; pv[3] = x0; pv[4] = y0; pv[5] = z0;
+          outTracks.push(new T3.VectorKeyframeTrack(bname + '.position', eqTime, pv));
+        } else {
+          var pv2 = new Float32Array(K * 3);
+          for (k = 0; k < K; k++) { var so2 = (i * K + k) * 3; pv2[k * 3] = tpOut[so2]; pv2[k * 3 + 1] = tpOut[so2 + 1]; pv2[k * 3 + 2] = tpOut[so2 + 2]; }
+          outTracks.push(new T3.VectorKeyframeTrack(bname + '.position', times, pv2));
+        }
+      }
+    }
+    return new T3.AnimationClip(rawClip.name, dur, outTracks);
+  };
+  CylinderEngine.prototype._requestModel = function (avatar, outfit) {
+    var self = this, token = ++this.modelToken;
+    this.modelLoading = true;
+    var ver = '';
+    try { var meta = document.querySelector('meta[name="mateo-build"]'); if (meta) ver = '?v=' + encodeURIComponent(meta.content || ''); } catch (e) {}
+    var url = '/api/avatar/3d/model/' + encodeURIComponent(avatar) + '/' + encodeURIComponent(outfit) + ver;
+    fetch(url, { credentials: 'same-origin', cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      if (token !== self.modelToken) return;
+      self._installBuffer(buf, avatar, outfit, token);
+    }).catch(function (e) {
+      if (token !== self.modelToken) return;
+      self.modelLoading = false;
+      self._err(e);
+      self._modelRetryAt = self.now() + 2.5;
+    });
+  };
+  CylinderEngine.prototype._installBuffer = function (buf, avatar, outfit, token) {
+    var self = this;
+    new Promise(function (resolve, reject) { self.loader.parse(buf, '', function (gltf) { resolve(gltf); }, reject); }).then(function (gltf) {
+      if (token !== self.modelToken) return;
+      self._installModel(gltf, avatar, outfit);
+    }).catch(function (e) { if (token === self.modelToken) { self.modelLoading = false; self._err(e); self._modelRetryAt = self.now() + 2.5; } });
+  };
+  CylinderEngine.prototype._installModel = function (gltf, avatar, outfit) {
+    var T3 = root.THREE, self = this;
+    if (this.root) { this._disposeRoot(this.root); this.root = null; }
+    this.bones = {}; this.rest = {}; this.restPos = {}; this.bodyMesh = null;
+    this.root = gltf.scene || gltf.scenes[0];
+    this.root.scale.setScalar(this.calibration.avatar_scale);
+    this.root.position.set(0, 0, 0);
+    this.root.traverse(function (o) {
+      if (o.isMesh) {
+        o.frustumCulled = false;
+        var mats = Array.isArray(o.material) ? o.material : [o.material];
+        mats.forEach(function (m) {
+          if (!m) return;
+          m.side = T3.FrontSide;
+          if (m.map) {
+            m.transparent = false; m.alphaTest = 0.4; m.depthWrite = true;
+            try {
+              var maxAniso = (self.renderer && self.renderer.capabilities && self.renderer.capabilities.getMaxAnisotropy) ? self.renderer.capabilities.getMaxAnisotropy() : 1;
+              m.map.anisotropy = Math.min(4, Math.max(1, Number(maxAniso) || 1));
+              if (T3.LinearMipmapLinearFilter !== undefined) m.map.minFilter = T3.LinearMipmapLinearFilter;
+              if (T3.LinearFilter !== undefined) m.map.magFilter = T3.LinearFilter;
+              m.map.generateMipmaps = true; m.map.needsUpdate = true;
+            } catch (e) {}
+          }
+          if (m.roughnessMap) m.roughnessMap = null;
+          if (m.metalnessMap) m.metalnessMap = null;
+          if (m.aoMap && !m.map) m.aoMap = null;
+          if (m.roughness !== undefined) m.roughness = 0.8;
+          if (m.metalness !== undefined) m.metalness = 0;
+          if (m.envMapIntensity !== undefined) m.envMapIntensity = 0.3;
+          if (m.specularIntensity !== undefined) m.specularIntensity = 0.3;
+          m.needsUpdate = true;
+        });
+      }
+      if (o.isBone || (o.name && o.name.indexOf('b__') === 0)) {
+        self.bones[o.name] = o;
+        self.rest[o.name] = o.quaternion.clone();
+        self.restPos[o.name] = o.position.clone();
+      }
+    });
+    this._restWorld = {};
+    var restWorld = function (name) {
+      if (self._restWorld[name]) return self._restWorld[name];
+      var q = self.rest[name]; if (!q) return null;
+      var out = q.clone(); var bone = self.bones[name];
+      var pname = bone && bone.parent ? bone.parent.name : '';
+      if (pname && self.rest[pname]) { var pq = restWorld(pname); if (pq) out.premultiply(pq); }
+      self._restWorld[name] = out; return out;
+    };
+    Object.keys(this.rest).forEach(restWorld);
+    this.scene.add(this.root);
+    this.root.updateMatrixWorld(true);
+    this._captureRootFrames();
+    // Body mesh: highest-vertex skinned mesh with texture.
+    var mesh = null, best = -1;
+    this.root.traverse(function (o) {
+      if (!o.isSkinnedMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.skinIndex) return;
+      var mat = Array.isArray(o.material) ? o.material[0] : o.material;
+      var count = o.geometry.attributes.position ? o.geometry.attributes.position.count : 0;
+      var score = (mat && mat.map ? 1e7 : 0) + count;
+      if (score > best) { best = score; mesh = o; }
+    });
+    this.bodyMesh = mesh;
+    this._prepareGround(mesh);
+    this.loadedAvatar = avatar; this.loadedOutfit = outfit;
+    this.avatar = avatar; this.outfit = outfit;
+    this.modelReady = true; this.modelLoading = false;
+    this.loadedAt = this.now();
+    // Reset animation state; procedural base starts immediately in the next frame even
+    // before the clip map (retargeting) is ready.
+    this.mixer = null; this.baseAction = null; this.baseClip = ''; this.override = null;
+    this.clipMap = {}; this.clipMapReady = false; this._pendingBase = ''; this._retarget = null;
+    this._wasReadyAt = this.now();
+    if (this.options.onLoaded) { try { this.options.onLoaded(avatar, outfit); } catch (e) {} }
+    var tokenAvatar = avatar;
+    // Build clips shortly after first live frames so the avatar is immediately animated.
+    setTimeout(function () {
+      if (self.loadedAvatar === tokenAvatar && self.animationsReady && self.rig) {
+        try { self._buildClipMapFor(tokenAvatar); } catch (e) { self._err(e); }
+      }
+    }, 0);
+  };
+  CylinderEngine.prototype._prepareGround = function (mesh) {
+    if (!mesh) { this._groundIndices = []; return; }
+    var pos = mesh.geometry.attributes.position, n = pos.count;
+    var idx = [], stride = Math.max(1, Math.floor(n / 420));
+    var used = new Uint8Array(n);
+    for (var i = 0; i < n; i += stride) { used[i] = 1; idx.push(i); }
+    for (var j = 0; j < n; j++) {
+      if (pos.getY(j) < 0.24 && !used[j]) { used[j] = 1; idx.push(j); }
+    }
+    this._groundIndices = idx;
+    // Foot contact sets (rest pose): every foot vertex below the ankle, split left/right.
+    var left = [], right = [];
+    for (var k = 0; k < n; k++) {
+      var y = pos.getY(k);
+      if (y < 0.13) {
+        if (pos.getX(k) >= 0) left.push(k); else right.push(k);
+      }
+    }
+    this._footLeft = left;
+    this._footRight = right;
+    this._groundVec = new root.THREE.Vector3();
+  };
+  CylinderEngine.prototype._disposeRoot = function (rootObj) {
+    if (!rootObj) return;
+    var selfDispose = this;
+    try { this.scene.remove(rootObj); } catch (e) {}
+    try { if (rootObj.parent) rootObj.parent.remove(rootObj); } catch (e) {}
+    try {
+      var seenSkeletons = [];
+      rootObj.traverse(function (o) {
+        if (o.skeleton && seenSkeletons.indexOf(o.skeleton) < 0) {
+          seenSkeletons.push(o.skeleton);
+          try { if (o.skeleton.boneTexture) o.skeleton.boneTexture.dispose(); } catch (e) {}
+          try { if (o.skeleton.dispose) o.skeleton.dispose(); } catch (e) {}
+        }
+        if (o.isMesh || o.isSkinnedMesh) {
+          if (o.geometry) o.geometry.dispose();
+          var mats = Array.isArray(o.material) ? o.material : [o.material];
+          mats.forEach(function (m) {
+            if (!m) return;
+            for (var k in m) {
+              var v = m[k];
+              if (v && v.isTexture) {
+                try { if (v.image && typeof v.image.close === 'function') { v.image.close(); selfDispose._disposedBitmaps = (selfDispose._disposedBitmaps || 0) + 1; } } catch (e) {}
+                try { if (v.dispose) v.dispose(); } catch (e) {}
+              }
+            }
+            if (m.dispose) { try { m.dispose(); } catch (e) {} }
+          });
+        }
+      });
+    } catch (e) {}
+    try { if (rootObj.children) rootObj.children.length = 0; } catch (e) {}
+  };
+  CylinderEngine.prototype._restAxisInParent = function (name, axis) {
+    var T3 = root.THREE, b = this.bones && this.bones[name];
+    var parentName = b && b.parent ? b.parent.name : '';
+    var pq = parentName && this._restWorld ? this._restWorld[parentName] : null;
+    var out = axis.clone();
+    if (pq) out.applyQuaternion(pq.clone().conjugate());
+    return out;
+  };
+  CylinderEngine.prototype._restGlobalDeltaInParent = function (name, globalQ) {
+    var T3 = root.THREE, b = this.bones && this.bones[name];
+    var parentName = b && b.parent ? b.parent.name : '';
+    var pq = parentName && this._restWorld ? this._restWorld[parentName] : null;
+    if (!pq) return globalQ.clone();
+    return pq.clone().conjugate().multiply(globalQ).multiply(pq);
+  };
+  CylinderEngine.prototype._applyCamera = function () {
+    if (!this.camera) return;
+    var c = this.calibration;
+    var aspect = this.camera.aspect || 0.625;
+    var fov = clamp(Number(c.camera_fov) || 30, 12, 60);
+    this.camera.fov = fov;
+    var vFov = fov * Math.PI / 180;
+    var hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+    var scale = Number(c.avatar_scale) || 1;
+    // Generous, fixed full-body framing: standing height incl. raised arms and feet,
+    // plus lateral room for waving/stretching gestures inside the cylinder safe area.
+    var bodyHeight = 2.10 * scale;
+    var bodyWidth = 1.72 * scale;
+    var safeV = Math.max(0.5, 1 - c.safe_top - c.safe_bottom);
+    var safeH = Math.max(0.6, 1 - 0.06);
+    var distV = (bodyHeight / 2) / Math.tan(vFov / 2) / safeV;
+    var distH = (bodyWidth / 2) / Math.tan(hFov / 2) / safeH;
+    var dist = Math.max(distV, distH) * clamp(Number(c.camera_distance) || 1, 0.6, 2.0) / clamp(Number(c.wrap_zoom) || 1, 0.75, 1.35);
+    dist = Math.max(1.2, Math.min(12, dist));
+    var centerY = 0.98 * scale * clamp(Number(c.camera_height) || 1, 0.4, 1.6);
+    var visibleH = 2 * Math.tan(vFov / 2) * dist;
+    var visibleW = 2 * Math.tan(hFov / 2) * dist;
+    // Positive offset_x shifts the avatar to the right, positive offset_y upwards.
+    var panX = -(Number(c.offset_x) || 0) * visibleW * 0.5;
+    var panY = (Number(c.offset_y) || 0) * visibleH * 0.5;
+    this.camera.position.set(panX, centerY + panY, dist);
+    this.camera.lookAt(panX, centerY + panY, 0);
+    this.camera.updateProjectionMatrix();
+    if (this.avatarFill) this.avatarFill.position.copy(this.camera.position);
+    this._cameraFixed = true;
+  };
+  CylinderEngine.prototype.start = function () {
+    if (this.running || this.broken) return;
+    this.running = true;
+    if (!this.raf) this._loop();
+    if (this.options.autoLoad !== false && this.requestedAvatar) this._requestModel(this.requestedAvatar, this.requestedOutfit);
+  };
+  CylinderEngine.prototype.stop = function () {
+    this.running = false;
+    if (this.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(this.raf);
+    this.raf = 0;
+  };
+  CylinderEngine.prototype._loop = function () {
+    var self = this;
+    function tick() {
+      if (!self.running) { self.raf = 0; return; }
+      self.raf = requestAnimationFrame(tick);
+      var t0 = self.perfNow();
+      try { self._step(); } catch (e) { self._err(e); }
+      var dtMs = self.perfNow() - t0;
+      self._lastTickMs = dtMs;
+      var m = self.metrics;
+      m.frames++;
+      m.frameTimes.push(dtMs);
+      if (m.frameTimes.length > 180) m.frameTimes.shift();
+      if (!self._frameSince) self._frameSince = self.perfNow();
+      if (self.perfNow() - self._frameSince >= 1000) {
+        self._frameSince = self.perfNow();
+        var arr = m.frameTimes.slice().sort(function (a, b) { return a - b; });
+        if (arr.length) {
+          m.frameMsAvg = Math.round(arr.reduce(function (a, b) { return a + b; }, 0) / arr.length * 100) / 100;
+          m.frameMsP95 = Math.round(arr[Math.min(arr.length - 1, Math.floor(arr.length * 0.95))] * 100) / 100;
+        }
+      }
+    }
+    this.raf = requestAnimationFrame(tick);
+    var countFrame = function () { self.metrics.rendered = (self.metrics.rendered || 0) + 1; };
+    this._countFrame = countFrame;
+    var fpsTimer = setInterval(function () {
+      if (!self.running) return;
+      var now = self.perfNow();
+      if (!self._fpsLast) { self._fpsLast = now; self._fpsLastFrames = self.metrics.rendered || 0; return; }
+      var dt = (now - self._fpsLast) / 1000;
+      var frames = (self.metrics.rendered || 0) - (self._fpsLastFrames || 0);
+      if (dt > 0.25) {
+        self.metrics.fps = Math.round(frames / dt) || 0;
+        self._fpsLast = now; self._fpsLastFrames = self.metrics.rendered || 0;
+      }
+    }, 500);
+    this._fpsTimer = fpsTimer;
+  };
+  CylinderEngine.prototype._step = function () {
+    if (this.broken || this._glLost) return;
+    var now = this.now();
+    if (!this.lastT) this.lastT = now;
+    var dt = Math.min(0.1, Math.max(0.001, now - this.lastT));
+    this.lastT = now;
+    this._resize(false);
+    // Late retries (animations/model) without interrupting any running animation.
+    if (!this.animationsReady && !this.animationsLoading && this._animRetryAt && now >= this._animRetryAt) {
+      this._animRetryAt = 0; this._loadAssets();
+    }
+    if (this.modelReady && !this.clipMapReady && this.animationsReady && this.rig && this.loadedAvatar && !this._clipBuildScheduled && now - (this._wasReadyAt || 0) > 0.03) {
+      this._clipBuildScheduled = true;
+      var self = this;
+      setTimeout(function () { self._clipBuildScheduled = false; if (self.loadedAvatar && self.animationsReady && !Object.keys(self.clipMap || {}).length) { try { self._buildClipMapFor(self.loadedAvatar); } catch (e) { self._err(e); } } }, 0);
+    }
+    if (now >= (this._modelRetryAt || 0) && !this.modelLoading && (!this.modelReady || (this.requestedAvatar && (this.requestedAvatar !== this.loadedAvatar || this.requestedOutfit !== this.loadedOutfit)))) {
+      if (!this.modelReady || this._canSwitchAvatarNow()) this._requestModel(this.requestedAvatar, this.requestedOutfit);
+    }
+    this._updateController(now, dt);
+    if (this.modelReady && this.override && now >= this.override.until && now >= this.override.grace - 0.2) {
+      // one-shot finished or max duration reached
+      this._endOverride(this.override.layer === 'state' ? 0.5 : 0.55);
+    }
+    if (this.override && !this.override.loop && this.override.action && !this.override.action.isRunning() && now > this.override.start + 0.5) {
+      this._endOverride(0.55);
+    }
+    if (this._stoppingOverride && now >= (this._overrideStopAt || 0)) {
+      try { this._stoppingOverride.action.stop(); } catch (e) {}
+      this._stoppingOverride = null;
+    }
+    if (this._pendingBase && !this.override) {
+      var pb = this._pendingBase; this._pendingBase = '';
+      this._playBase(pb, 1.2);
+    }
+    // Constant tracks inside clips are skipped by three.js' change detector, so
+    // every bone owned by the procedural layers is reset to its rest pose BEFORE
+    // the mixer update.  Varying clip tracks overwrite it; constant tracks leave
+    // the clean rest pose; then the additive layers are applied exactly once.
+    this._resetProceduralBones();
+    if (this.mixer) {
+      try { this.mixer.update(dt); } catch (e) { this._err(e); }
+    }
+    this._applyProcedural(now, dt);
+    this._groundPose();
+    if (this.root) this.root.updateMatrixWorld(true);
+    this._trackMotion(now, dt);
+    try {
+      this.renderer.render(this.scene, this.camera);
+      if (this._countFrame) this._countFrame();
+    } catch (e) { this._err(e); }
+    // speech may finish naturally on timeline end when page does not send idle
+    if (this.state === 'SPEAKING' && this.speechUntil && now > this.speechUntil + 0.15 && !this.segments.some(function (s) { return now < s.start + s.duration + 0.2; })) {
+      if (this.options.onSpeechEnded) { try { this.options.onSpeechEnded(); } catch (e) {} }
+      // Do not force IDLE here if the server still streams chunks; page controls state.
+      if (!this.segments.length) { this.speaking = false; this.speechUntil = 0; }
+    }
+  };
+  CylinderEngine.prototype._updateController = function (now, dt) {
+    var c = this.spontaneous;
+    // RESTING after configured inactivity while IDLE.
+    if (c.enabled && this.state === 'IDLE' && now - this.lastInteraction > c.rest_after_s && this.override === null) {
+      this.setConversationState('RESTING', { force: true });
+    }
+    if (this.state === 'REACTING' && now >= this.reactUntil) {
+      this.setConversationState('IDLE', { force: true });
+    }
+    if (this.state === 'SPEAKING' && this.speaking && now >= this.speechGestureAt && !this.override) {
+      this._playSpeechGesture(now);
+    }
+    // Spontaneous base posture variation (IDLE/ATTENTIVE/RESTING) – time-varying, never constant.
+    if (this.modelReady && this.clipMap && Object.keys(this.clipMap).length) {
+      if (!this.nextBaseChangeAt) this.nextBaseChangeAt = now + 8 + Math.random() * 6;
+      if (now >= this.nextBaseChangeAt && (this.state === 'IDLE' || this.state === 'RESTING' || this.state === 'ATTENTIVE')) {
+        this._changeBaseClip(now);
+      }
+    }
+    // Spontaneous gestures.
+    if (c.enabled && c.gestures && this.modelReady && (this.state === 'IDLE' || this.state === 'ATTENTIVE') && !this.override) {
+      if (!this.nextGestureAt) this.nextGestureAt = now + 5 + Math.random() * 7;
+      if (now >= this.nextGestureAt) {
+        this.nextGestureAt = now + 8 + Math.random() * 10;
+        this._spontaneousGesture(now);
+      }
+    }
+    // Optional rare spontaneous speech.
+    if (c.enabled && c.speech && this.modelReady && this.state === 'IDLE' && !this.override && this.options.onSpontaneousSpeech) {
+      if (!this.nextSpeechAt) this.nextSpeechAt = now + Math.min(c.speech_min_gap_s, 180) + Math.random() * 40;
+      if (now >= this.nextSpeechAt) {
+        this.nextSpeechAt = now + c.speech_min_gap_s * (0.85 + Math.random() * 0.45);
+        try { this.options.onSpontaneousSpeech(); } catch (e) {}
+      }
+    }
+    // Emotion interpolation toward target (gradual natural transitions).
+    var tgt = this._emotionTarget, cur = this._emotionCur;
+    var k = 1 - Math.exp(-dt / 0.55);
+    for (var i = 0; i < EMOTION_KEYS.length; i++) {
+      var key = EMOTION_KEYS[i];
+      cur[key] += ((Number(tgt[key]) || 0) - cur[key]) * k;
+    }
+  };
+  CylinderEngine.prototype._spontaneousGesture = function (now) {
+    var emo = this.emotion, pool;
+    if (emo === 'muede') pool = ['stretch', 'hands_together', 'nod'];
+    else if (emo === 'veraergert' || emo === 'genervt') pool = ['arms_crossed', 'expressive_4', 'shrug'];
+    else if (emo === 'verlegen') pool = ['hands_together', 'expressive_1'];
+    else if (emo === 'traurig') pool = ['hands_together', 'nod', 'expressive_1'];
+    else if (emo === 'froehlich') pool = ['hands_hips', 'laugh', 'expressive_2'];
+    else if (emo === 'nachdenklich') pool = ['arms_crossed', 'think', 'hands_together'];
+    else if (emo === 'zuneigung') pool = ['hands_together', 'warm_wave', 'expressive_1'];
+    else if (emo === 'aufmerksam' || emo === 'interessiert') pool = ['hands_hips', 'expressive_3', 'nod'];
+    else pool = ['weight_shift', 'expressive_2', 'hands_hips', 'hands_together', 'stretch', 'nod', 'expressive_1', 'shrug'];
+    pool = pool.filter(function (n) { return n !== this.lastGestureName && (!GESTURES[n] || !GESTURES[n].clip || !!this.clipMap[GESTURES[n].clip]); }, this);
+    if (!pool.length) return;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick === 'weight_shift') {
+      if (this.clipMap && this.clipMap.weight_shift && !this.override) this._playBase('weight_shift', 1.1);
+      this.lastGestureAt = now; this.lastGestureName = pick;
+      return;
+    }
+    if (this.playGesture(pick, { spontaneous: true })) this.lastGestureAt = now;
+  };
+  CylinderEngine.prototype._resetProceduralBones = function () {
+    var b = this.bones, r = this.rest;
+    if (!b || !r) return;
+    var names = ['b__Head__', 'b__Neck__', 'b__Spine0__', 'b__Spine1__', 'b__Spine2__', 'b__L_Clavicle__', 'b__R_Clavicle__',
+      'b__Jaw__', 'b__L_Eye__', 'b__R_Eye__', 'b__L_UpLid__', 'b__R_UpLid__', 'b__L_LoLid__', 'b__R_LoLid__',
+      'b__L_InBrow__', 'b__L_MidBrow__', 'b__L_OutBrow__', 'b__R_InBrow__', 'b__R_MidBrow__', 'b__R_OutBrow__',
+      'b__L_Mouth__', 'b__R_Mouth__', 'b__L_UpLip__', 'b__R_UpLip__', 'b__UpLip__', 'b__LoLip__', 'b__L_LoLip__', 'b__R_LoLip__',
+      'b__L_Cheek__', 'b__R_Cheek__', 'b__L_Squint__', 'b__R_Squint__'];
+    for (var i = 0; i < names.length; i++) {
+      var n = names[i];
+      if (b[n] && r[n]) b[n].quaternion.copy(r[n]);
+    }
+  };
+  CylinderEngine.prototype._applyProcedural = function (now, dt) {
+    var T3 = root.THREE, b = this.bones, r = this.rest;
+    if (!b || !r) return;
+    var t = now - this.epoch;
+    var expr = this._emotionCur;
+    var st = this.state;
+    var mouth = mouthAt(this.segments, now);
+    var speaking = this.speaking && (mouth[0] > 0.02 || mouth[1] > 0.02 || mouth[2] > 0.02 || (this.speechUntil && now < this.speechUntil + 0.1));
+    var q = this._tmpQ;
+    var self = this;
+    function premulLocal(name, ax, ay, az, ang) {
+      var bone = b[name]; if (!bone || !r[name] || !ang) return;
+      q.setFromAxisAngle(new T3.Vector3(ax, ay, az), ang);
+      bone.quaternion.multiply(q);
+    }
+    function premulParent(name, ax, ay, az, ang) {
+      var bone = b[name]; if (!bone || !r[name] || !ang) return;
+      var axis = self._restAxisInParent(name, new T3.Vector3(ax, ay, az));
+      q.setFromAxisAngle(axis, ang);
+      bone.quaternion.premultiply(q);
+    }
+    function premulWorld(name, ax, ay, az, ang) {
+      var bone = b[name]; if (!bone || !r[name] || !ang) return;
+      var dq = new T3.Quaternion().setFromAxisAngle(new T3.Vector3(ax, ay, az), ang);
+      bone.quaternion.premultiply(self._restGlobalDeltaInParent(name, dq));
+    }
+    // ---- Layer 2: micro blink schedule ----
+    var bl = this.blink;
+    bl.t += dt;
+    if (bl.t >= bl.next) {
+      bl.t = 0;
+      bl.next = bl.doubleNext ? 5.5 : (2.1 + Math.random() * 3.1);
+      bl.doubleNext = !bl.doubleNext;
+      bl.count++;
+      this.metrics.blinkCount = bl.count;
+    }
+    var bp = bl.t / 0.16;
+    var blink = bp < 1 ? Math.sin(Math.PI * clamp(bp, 0, 1)) : 0;
+    if (bl.doubleNext && bp >= 1.05 && bp < 1.75) blink = Math.sin(Math.PI * clamp((bp - 1.05) / 0.7, 0, 1));
+    if (st === 'RESTING') blink = Math.max(blink, 0.35 + Math.sin(t * 0.35) * 0.12);
+    bl.amt = blink;
+
+    // ---- Gaze: state/emotion bias + irregular micro-saccades ----
+    var g = this.gaze;
+    if (now >= g.next) {
+      g.next = now + 1.4 + Math.random() * 2.8;
+      g.tx = (Math.random() * 2 - 1) * (st === 'THINKING' ? 0.24 : 0.12) + (Number(expr.gaze_x) || 0);
+      g.ty = (Math.random() * 2 - 1) * (st === 'THINKING' ? 0.18 : 0.07) + (Number(expr.gaze_y) || 0);
+      if (st === 'LISTENING' || st === 'ATTENTIVE' || st === 'SPEAKING') { g.tx *= 0.45; g.ty *= 0.45; }
+    }
+    var gk = 1 - Math.exp(-dt / 0.22);
+    g.x += (g.tx - g.x) * gk;
+    g.y += (g.ty - g.y) * gk;
+    var gazeX = g.x + Math.sin(t * 0.31) * 0.012 + (this.pointerX || 0) * 0.04;
+    var gazeY = g.y + Math.sin(t * 0.27 + 1.3) * 0.010 + (this.pointerY || 0) * 0.025;
+    ['b__L_Eye__', 'b__R_Eye__'].forEach(function (n) {
+      if (!b[n] || !r[n]) return;
+      var ex = self._restAxisInParent(n, new T3.Vector3(1, 0, 0));
+      var ey = self._restAxisInParent(n, new T3.Vector3(0, 0, 1));
+      var dq = new T3.Quaternion().setFromAxisAngle(ey, gazeX).multiply(new T3.Quaternion().setFromAxisAngle(ex, gazeY));
+      b[n].quaternion.premultiply(dq);
+    });
+    // ---- Layer 3 (emotion) + Layer 5 (speech): expression / jaw / lips ----
+    var jawOpen = clamp((speaking ? mouth[0] : 0) / 12, 0, 1);
+    var jawExpr = clamp(Number(expr.jaw_drop) || 0, 0, 0.6);
+    var jawTotal = clamp(jawOpen + jawExpr * (speaking ? 0.45 : 1), 0, 1);
+    if (b['b__Jaw__'] && r['b__Jaw__']) {
+      var hinge = this._restAxisInParent('b__Jaw__', new T3.Vector3(1, 0, 0));
+      var jawAngle = jawOpen * 0.36 + jawExpr * (speaking ? 0.18 : 0.58);
+      b['b__Jaw__'].quaternion.premultiply(new T3.Quaternion().setFromAxisAngle(hinge, -jawAngle));
+    }
+    var w = speaking ? (Number(mouth[1]) || 0) : 0, rd = speaking ? (Number(mouth[2]) || 0) : 0;
+    if (speaking && (mouth[0] > 0.05 || w > 0.05 || rd > 0.05)) {
+      ['b__L_Mouth__', 'b__R_Mouth__'].forEach(function (n, i) {
+        if (b[n] && r[n]) {
+          var sign = i === 0 ? 1 : -1;
+          b[n].quaternion.multiply(new T3.Quaternion().setFromAxisAngle(new T3.Vector3(0, 1, 0), sign * (w * 0.11 - rd * 0.075)));
+        }
+      });
+      ['b__L_UpLip__', 'b__R_UpLip__'].forEach(function (n) {
+        if (b[n] && r[n]) b[n].quaternion.multiply(new T3.Quaternion().setFromAxisAngle(new T3.Vector3(1, 0, 0), jawOpen * (0.055 + rd * 0.035)));
+      });
+      ['b__L_LoLip__', 'b__R_LoLip__'].forEach(function (n) {
+        if (b[n] && r[n]) b[n].quaternion.multiply(new T3.Quaternion().setFromAxisAngle(new T3.Vector3(1, 0, 0), -jawOpen * (0.05 + w * 0.03)));
+      });
+    }
+    // Mouth corners: smile/frown (expression layer).  L/R corner bones rotate vertically.
+    var corner = clamp(Number(expr.smile) || 0, -0.3, 1) * 0.62 - clamp(Number(expr.frown) || 0, 0, 1) * 0.58;
+    if (corner) {
+      // Lift/lower both mouth corners symmetrically around the viewing axis.
+      premulWorld('b__L_Mouth__', 0, 0, 1, corner);
+      premulWorld('b__R_Mouth__', 0, 0, 1, -corner);
+    }
+    // Cheeks/squint: gentle lift on smile, squint on strong negative emotion.
+    var cheek = clamp(Number(expr.cheek) || 0, 0, 1);
+    var squint = cheek * 0.45 + clamp(Number(expr.brow_angry) || 0, 0, 1) * 0.42;
+    if (cheek) {
+      premulWorld('b__L_Cheek__', 0, 0, 1, cheek * 0.22);
+      premulWorld('b__R_Cheek__', 0, 0, 1, -cheek * 0.22);
+    }
+    if (squint) {
+      premulLocal('b__L_Squint__', 1, 0, 0, squint * 0.42);
+      premulLocal('b__R_Squint__', 1, 0, 0, squint * 0.42);
+    }
+    // Brows: raise + sad inner raise + angry inner depression.
+    var browUp = clamp(Number(expr.brow_up) || 0, 0, 1) + (speaking ? jawOpen * 0.08 : 0);
+    var browSad = clamp(Number(expr.brow_sad) || 0, 0, 1);
+    var browAngry = clamp(Number(expr.brow_angry) || 0, 0, 1);
+    ['b__L_InBrow__', 'b__L_MidBrow__', 'b__L_OutBrow__', 'b__R_InBrow__', 'b__R_MidBrow__', 'b__R_OutBrow__'].forEach(function (n) {
+      if (!b[n] || !r[n]) return;
+      var isIn = n.indexOf('InBrow') >= 0;
+      var ang = -browUp * 0.32 - browSad * 0.14 + browAngry * 0.16 + (isIn ? (-browSad * 0.38 + browAngry * 0.46) : 0);
+      b[n].quaternion.multiply(new T3.Quaternion().setFromAxisAngle(new T3.Vector3(1, 0, 0), ang));
+    });
+    // Eyelids: blink + expression eye openness.
+    var eyeOpen = clamp(Number(expr.eye_open) || 1, 0.4, 1.4);
+    var closeBase = clamp(1 - eyeOpen, -0.4, 0.6);
+    var lidUp = blink * 0.38 + closeBase * 0.36;
+    var lidLo = -blink * 0.09 - Math.max(0, closeBase) * 0.10;
+    ['b__L_UpLid__', 'b__R_UpLid__'].forEach(function (n) {
+      if (b[n] && r[n]) b[n].quaternion.multiply(new T3.Quaternion().setFromAxisAngle(new T3.Vector3(1, 0, 0), lidUp));
+    });
+    ['b__L_LoLid__', 'b__R_LoLid__'].forEach(function (n) {
+      if (b[n] && r[n]) b[n].quaternion.multiply(new T3.Quaternion().setFromAxisAngle(new T3.Vector3(1, 0, 0), lidLo));
+    });
+
+    // ---- Layer 1 (base) / Layer 2 (micro) / Layer 3 (emotion) / Layer 4 (gesture): additive body/head motion ----
+    var energy = clamp(Number(expr.energy) || 0.5, 0.15, 1.1);
+    var breath = Math.sin(t * (2 * Math.PI / 4.4));
+    var breathAmt = (this.mixer && this.baseClip ? 0.012 : 0.035) * (0.75 + energy * 0.35) * (st === 'RESTING' ? 1.25 : 1);
+    // chest/shoulder breathing (spine + clavicles)
+    premulParent('b__Spine2__', 1, 0, 0, breath * breathAmt);
+    premulParent('b__Spine1__', 1, 0, 0, breath * breathAmt * 0.45);
+    premulParent('b__L_Clavicle__', 0, 0, 1, breath * breathAmt * 0.45);
+    premulParent('b__R_Clavicle__', 0, 0, 1, -breath * breathAmt * 0.45);
+    // weight sway (subtle pelvis/spine) — time-varying, never zero for long
+    var swayPhase = t * 0.42;
+    premulParent('b__Spine0__', 0, 0, 1, Math.sin(swayPhase) * 0.012 * energy);
+    premulParent('b__Spine1__', 0, 0, 1, Math.sin(swayPhase + 0.4) * 0.008 * energy);
+    // shoulders drop for sad/tired
+    var drop = clamp(Number(expr.shoulder_drop) || 0, 0, 0.2);
+    if (drop) {
+      premulParent('b__L_Clavicle__', 0, 0, 1, -drop);
+      premulParent('b__R_Clavicle__', 0, 0, 1, drop);
+    }
+    // head/neck micro + emotion pose
+    var headYaw = Math.sin(t * 0.29 + 0.4) * (0.026 + energy * 0.016) + Math.sin(t * 0.83 + 1.7) * 0.007 + (this.pointerX || 0) * 0.07;
+    var headPitch = Math.sin(t * 0.23 + 1.1) * 0.018 + (Number(expr.head_pitch) || 0) + (this.pointerY || 0) * -0.045;
+    var headRoll = Math.sin(t * 0.17 + 2.0) * 0.017 + (Number(expr.head_tilt) || 0);
+    // state head orientation
+    if (st === 'LISTENING') { headRoll += 0.025; headPitch -= 0.01; }
+    else if (st === 'THINKING') { headRoll += 0.04; headPitch -= 0.03; headYaw += 0.05; }
+    else if (st === 'ATTENTIVE') { headPitch -= 0.02; }
+    else if (st === 'RESTING') { headPitch += 0.035; }
+    // procedural overlay (nod / shake / shrug)
+    var ov = this.procOverlay;
+    if (ov) {
+      var p = (now - ov.start) / Math.max(0.1, ov.dur);
+      if (p >= 1) {
+        this.procOverlay = null;
+      } else {
+        var env = Math.sin(Math.PI * clamp(p, 0, 1)) * ov.amp;
+        if (ov.type === 'nod') headPitch += Math.sin(p * Math.PI * 2) * 0.085 * env;
+        else if (ov.type === 'shake') headYaw += Math.sin(p * Math.PI * 3) * 0.15 * env;
+        else if (ov.type === 'shrug') {
+          headRoll += 0.05 * env; headPitch -= 0.015 * env;
+          premulParent('b__L_Clavicle__', 0, 0, 1, 0.10 * env);
+          premulParent('b__R_Clavicle__', 0, 0, 1, -0.10 * env);
+          premulLocal('b__L_InBrow__', 1, 0, 0, -0.12 * env);
+          premulLocal('b__R_InBrow__', 1, 0, 0, -0.12 * env);
+        }
+      }
+    }
+    var hq = new T3.Quaternion().setFromEuler(new T3.Euler(headPitch, headYaw, headRoll, 'YXZ'));
+    if (b['b__Head__'] && r['b__Head__']) {
+      b['b__Head__'].quaternion.premultiply(this._restGlobalDeltaInParent('b__Head__', hq));
+    }
+    if (b['b__Neck__'] && r['b__Neck__']) {
+      var nq = new T3.Quaternion().setFromEuler(new T3.Euler(headPitch * 0.32, headYaw * 0.32, headRoll * 0.32, 'YXZ'));
+      b['b__Neck__'].quaternion.premultiply(this._restGlobalDeltaInParent('b__Neck__', nq));
+    }
+    this.metrics.blink = Math.round(blink * 100) / 100;
+    this.metrics.breath = Math.round(breath * 1000) / 1000;
+    this.metrics.mouth = mouth.slice();
+    this.metrics.expression = this.emotion;
+  };
+  CylinderEngine.prototype._groundPose = function () {
+    if (!this.root || !this.bodyMesh || !this._groundIndices) return;
+    var T3 = root.THREE;
+    var body = this.bodyMesh, v = this._groundVec || (this._groundVec = new T3.Vector3());
+    this.root.updateMatrixWorld(true);
+    if (body.skeleton && body.skeleton.update) body.skeleton.update();
+    var idx = this._groundIndices, minY = Infinity;
+    for (var i = 0; i < idx.length; i++) {
+      body.boneTransform(idx[i], v);
+      v.applyMatrix4(body.matrixWorld);
+      if (v.y < minY) minY = v.y;
+    }
+    if (!isFinite(minY)) return;
+    var floor = 0;
+    this.root.position.y += floor - minY;
+    this.root.updateMatrixWorld(true);
+    if (body.skeleton && body.skeleton.update) body.skeleton.update();
+    // Recompute final foot contact for metrics (should be exactly floor).
+    var minY2 = Infinity;
+    for (var j = 0; j < idx.length; j++) {
+      body.boneTransform(idx[j], v); v.applyMatrix4(body.matrixWorld);
+      if (v.y < minY2) minY2 = v.y;
+    }
+    var lY = Infinity, rY = Infinity;
+    if (this._footLeft && this._footLeft.length) {
+      for (var fi = 0; fi < this._footLeft.length; fi++) {
+        body.boneTransform(this._footLeft[fi], v); v.applyMatrix4(body.matrixWorld);
+        if (v.y < lY) lY = v.y;
+      }
+    }
+    if (this._footRight && this._footRight.length) {
+      for (var ri = 0; ri < this._footRight.length; ri++) {
+        body.boneTransform(this._footRight[ri], v); v.applyMatrix4(body.matrixWorld);
+        if (v.y < rY) rY = v.y;
+      }
+    }
+    var drift = Math.sqrt(this.root.position.x * this.root.position.x + this.root.position.z * this.root.position.z);
+    this.metrics.footY = Math.round(minY2 * 10000) / 10000;
+    this.metrics.footLeftY = isFinite(lY) ? Math.round(lY * 10000) / 10000 : null;
+    this.metrics.footRightY = isFinite(rY) ? Math.round(rY * 10000) / 10000 : null;
+    this.metrics.rootDrift = Math.round(drift * 10000) / 10000;
+    this.metrics.feetGrounded = Math.abs(minY2) < 0.012 && Math.abs(lY) < 0.045 && Math.abs(rY) < 0.045;
+    this.metrics.rootPos = [Math.round(this.root.position.x * 1000) / 1000, Math.round(this.root.position.y * 1000) / 1000, Math.round(this.root.position.z * 1000) / 1000];
+  };
+  CylinderEngine.prototype._trackMotion = function (now, dt) {
+    // Head world position travel proves continuous live motion even without network/LLM.
+    var head = this.bones && this.bones['b__Head__'];
+    if (!head) return;
+    var v = this._headMetric || (this._headMetric = new root.THREE.Vector3());
+    head.getWorldPosition(v);
+    var m = this.metrics;
+    if (m.lastHeadPos && dt > 0) {
+      var dx = v.x - m.lastHeadPos.x, dy = v.y - m.lastHeadPos.y, dz = v.z - m.lastHeadPos.z;
+      m.headTravel += Math.sqrt(dx * dx + dy * dy + dz * dz);
+      this._motionWindow = this._motionWindow || { t: now, travel: m.headTravel };
+      var span = now - this._motionWindow.t;
+      if (span >= 1.0) {
+        m.motionPerSec = Math.round((m.headTravel - this._motionWindow.travel) / span * 10000) / 10000;
+        this._motionWindow = { t: now, travel: m.headTravel };
+      }
+    }
+    m.lastHeadPos = m.lastHeadPos || new root.THREE.Vector3();
+    m.lastHeadPos.copy(v);
+  };
+  CylinderEngine.prototype.getMetrics = function () {
+    var m = this.metrics;
+    var out = {};
+    for (var k in m) if (k !== 'frameTimes' && k !== 'lastHeadPos') out[k] = m[k];
+    out.avatar = this.loadedAvatar;
+    out.outfit = this.loadedOutfit;
+    out.state = this.state;
+    out.emotion = this.emotion;
+    out.baseClip = this.baseClip;
+    out.overrideClip = this.override ? this.override.name : '';
+    out.overrideLayer = this.override ? this.override.layer : '';
+    out.clips = Object.keys(this.clipMap || {}).length;
+    out.animationsReady = this.animationsReady;
+    out.modelReady = !!this.modelReady;
+    out.modelLoading = this.modelLoading;
+    out.mixerTime = this.mixer ? Math.round((this.mixer.time || 0) * 100) / 100 : 0;
+    out.calibration = JSON.parse(JSON.stringify(this.calibration));
+    out.spontaneous = JSON.parse(JSON.stringify(this.spontaneous));
+    out.speechActive = !!(this.speaking || this.state === "SPEAKING");
+    out.disposedBitmaps = this._disposedBitmaps || 0;
+    out.segments = this.segments.length;
+    out.time = Math.round((this.now() - this.epoch) * 100) / 100;
+    try {
+      var info = this.renderer && this.renderer.info;
+      if (info) {
+        out.drawCalls = info.render.calls;
+        out.triangles = info.render.triangles;
+        out.geometries = info.memory.geometries;
+        out.textures = info.memory.textures;
+      }
+    } catch (e) {}
+    out.frameMsLast = Math.round((this._lastTickMs || 0) * 100) / 100;
+    out.headWorld = null;
+    if (this.bones && this.bones['b__Head__']) {
+      var v = new root.THREE.Vector3();
+      this.bones['b__Head__'].getWorldPosition(v);
+      out.headWorld = [Math.round(v.x * 1000) / 1000, Math.round(v.y * 1000) / 1000, Math.round(v.z * 1000) / 1000];
+    }
+    return out;
+  };
+  CylinderEngine.prototype.debugPlayPose = function (clipName, time) {
+    // Test helper: freeze a pose from the curated catalog (no production use).
+    if (!this.mixer || !this.clipMap || !this.clipMap[clipName]) return false;
+    this.override = null; this._pendingBase = '';
+    this._ensureMixerActions();
+    this.mixer.stopAllAction();
+    var clip = this.clipMap[clipName];
+    var act = this.mixer.clipAction(clip);
+    act.reset(); act.setLoop(root.THREE.LoopRepeat, Infinity); act.enabled = true; act.setEffectiveWeight(1); act.play();
+    act.time = Math.max(0, Number(time) || 0) % Math.max(0.01, clip.duration);
+    this.baseAction = act; this.baseClip = clipName;
+    this.mixer.update(0.0001);
+    return true;
+  };
+
+  root.CylinderEngine = CylinderEngine;
+  root.CylinderEmotions = Object.keys(EMOTION_DEFS);
+  root.CylinderEmotionAliases = EMOTION_ALIASES;
+  root.CylinderGestures = Object.keys(GESTURES);
+})(typeof window !== 'undefined' ? window : globalThis);

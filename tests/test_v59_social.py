@@ -424,16 +424,16 @@ class SocialIntegrationContractTests(unittest.TestCase):
                     "def _start_proactive_text", "await self.send_social_state()",
                     "\"social\": social.public_state(self, cfg"):
             self.assertIn(tok, orch)
-        for tok in ("from . import __version__, config, db, duo, emotions, groq_cloud, jannik, living as living_mod, security, social",
+        for tok in ("from . import __version__, config, cylinder, db, duo, emotions, groq_cloud, jannik, living as living_mod, security, social",
                     "await session.maybe_social_life()", "await conn.session.maybe_social_life()",
                     "social_state = social.public_state", "await sess.send_social_state()"):
             self.assertIn(tok, main)
         from app import config as app_config
-        self.assertEqual(app_config.WEB_BUILD, "mateo-v81")
-        self.assertIn("var CLIENT_BUILD = 'mateo-v81';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v81"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(app_config.WEB_BUILD, "mateo-v82")
+        self.assertIn("var CLIENT_BUILD = 'mateo-v82';", (ROOT / "web/app.js").read_text(encoding="utf-8"))
+        self.assertIn('content="mateo-v82"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v81';", sw)
+        self.assertIn("var VERSION = 'mateo-v82';", sw)
         for tok in ("/static/app.js?v=84", "/static/avatar3d.js?v=50", "/static/avatar3d_companion.js?v=20",
                     "/static/styles.css?v=55"):
             self.assertIn(tok, (ROOT / "web/index.html").read_text(encoding="utf-8"))

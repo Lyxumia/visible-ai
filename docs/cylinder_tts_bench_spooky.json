@@ -1,0 +1,58 @@
+{
+ "text": "Hallo, ich bin Mateo. Schön, dass du da bist – wie geht es dir heute?",
+ "engine": "piper",
+ "host": "Spooky Windows Celeron N5105",
+ "results": {
+  "piper:de_DE-thorsten-medium": [
+   {
+    "elapsed_s": 3.717,
+    "audio_s": 7.87,
+    "rtf": 0.47
+   },
+   {
+    "elapsed_s": 1.736,
+    "audio_s": 8.37,
+    "rtf": 0.21
+   },
+   {
+    "elapsed_s": 1.735,
+    "audio_s": 8.36,
+    "rtf": 0.21
+   }
+  ],
+  "piper:de_DE-thorsten-high": [
+   {
+    "elapsed_s": 13.183,
+    "audio_s": 7.94,
+    "rtf": 1.66
+   },
+   {
+    "elapsed_s": 11.589,
+    "audio_s": 7.88,
+    "rtf": 1.47
+   },
+   {
+    "elapsed_s": 12.365,
+    "audio_s": 8.17,
+    "rtf": 1.51
+   }
+  ],
+  "piper:de_DE-karlsson-low": [
+   {
+    "elapsed_s": 3.002,
+    "audio_s": 9.4,
+    "rtf": 0.32
+   },
+   {
+    "elapsed_s": 1.698,
+    "audio_s": 9.86,
+    "rtf": 0.17
+   },
+   {
+    "elapsed_s": 1.604,
+    "audio_s": 9.25,
+    "rtf": 0.17
+   }
+  ]
+ }
+}

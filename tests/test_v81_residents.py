@@ -80,9 +80,9 @@ class V81FullResidentContracts(unittest.TestCase):
         cfg = (ROOT / "app/config.py").read_text(encoding="utf-8")
         html = (WEB / "index.html").read_text(encoding="utf-8")
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('WEB_BUILD = "mateo-v81"', cfg)
-        self.assertIn('content="mateo-v81"', html)
-        self.assertIn("var VERSION = 'mateo-v81';", sw)
+        self.assertIn('WEB_BUILD = "mateo-v82"', cfg)
+        self.assertIn('content="mateo-v82"', html)
+        self.assertIn("var VERSION = 'mateo-v82';", sw)
         for tok in ("app.js?v=84", "avatar3d.js?v=50", "avatar3d_companion.js?v=20",
                     "avatar3d_apartment.js?v=12", "avatar3d_props.js?v=8"):
             self.assertIn(tok, html, tok)

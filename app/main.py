@@ -33,7 +33,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile as StarletteUploadFile
 
-from . import __version__, config, db, duo, emotions, groq_cloud, jannik, living as living_mod, security, social, spanish, tts, video, wake
+from . import __version__, config, cylinder, db, duo, emotions, groq_cloud, jannik, living as living_mod, security, social, spanish, tts, video, wake
 from . import memory as memory_mod
 from .asr import asr_service
 from .homeassistant import home_assistant
@@ -206,7 +206,7 @@ async def security_headers(request: Request, call_next):
             "connect-src 'self' ws: wss: blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; "
             "font-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'",
         )
-    if path in ("/", "/sw.js"):
+    if path in ("/", "/sw.js", "/cylinder", "/cylinder/control"):
         # App shell and service worker must never be reused from HTTP cache; the SW keeps its own offline fallback.
         headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
         headers["Pragma"] = "no-cache"
@@ -527,6 +527,16 @@ async def admin_page():
     return _web_file("admin.html", "text/html; charset=utf-8")
 
 
+@app.get("/cylinder")
+async def cylinder_page():
+    return _web_file("static/cylinder/cylinder.html", "text/html; charset=utf-8")
+
+
+@app.get("/cylinder/control")
+async def cylinder_control_page():
+    return _web_file("static/cylinder/control.html", "text/html; charset=utf-8")
+
+
 @app.get("/manifest.webmanifest")
 async def manifest():
     return _web_file("manifest.webmanifest", "application/manifest+json")
@@ -745,6 +755,58 @@ def _save_profile_activity_overrides(pid: str, overrides: dict) -> None:
     finally:
         if switched:
             db.set_active_profile(prev)
+
+
+@app.get("/api/cylinder/config")
+async def api_cylinder_config(auth: dict = Depends(require_device_or_admin)):
+    st = cylinder.public_state()
+    st["runtime"] = cylinder.runtime_status()
+    return st
+
+
+@app.put("/api/cylinder/config")
+async def api_cylinder_config_save(payload: dict, auth: dict = Depends(require_device_or_admin)):
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=422, detail="Ungültige Zylinder-Konfiguration")
+    saved = cylinder.update(payload)
+    db.log_event("cylinder_config_updated", {"by": auth.get("role", "device"), "avatar": saved.get("avatar"),
+                                             "live": saved.get("live"), "calibration": saved.get("calibration")})
+    return {"ok": True, "config": saved, **{k: v for k, v in cylinder.public_state().items() if k != "config"}}
+
+
+@app.post("/api/cylinder/command")
+async def api_cylinder_command(payload: dict, auth: dict = Depends(require_device_or_admin)):
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=422, detail="Ungültiger Befehl")
+    action = str(payload.get("action") or "").strip().lower()
+    if action not in ("live", "mic", "listen_once", "interrupt", "gesture", "greet", "spontaneous", "emotion",
+                      "calibrate", "fullscreen", "reload", "say", "sync"):
+        raise HTTPException(status_code=422, detail="Unbekannter Zylinder-Befehl")
+    out = {"type": "cylinder_command", "action": action}
+    for key in ("value", "name", "gesture", "text"):
+        if key in payload:
+            out[key] = payload[key]
+    delivered = 0
+    for ws, conn in list(manager.connections.items()):
+        if conn.role in ("device", "admin_test") and conn.session is not None:
+            try:
+                await ws.send_text(json.dumps(out, ensure_ascii=False))
+                delivered += 1
+            except Exception:
+                pass
+    return {"ok": True, "delivered": delivered, "action": action}
+
+
+@app.post("/api/cylinder/heartbeat")
+async def api_cylinder_heartbeat(payload: dict, auth: dict = Depends(require_device_or_admin)):
+    if isinstance(payload, dict):
+        cylinder.set_runtime(payload)
+    return {"ok": True}
+
+
+@app.get("/api/cylinder/status")
+async def api_cylinder_status(auth: dict = Depends(require_device_or_admin)):
+    return {"ok": True, "runtime": cylinder.runtime_status()}
 
 
 @app.get("/api/client/config")
@@ -2304,6 +2366,10 @@ async def websocket_endpoint(ws: WebSocket):
                     config.save_config(cfg_l)
                 except Exception:
                     pass
+            elif mtype == "cylinder_greeting":
+                await session.on_cylinder_greeting()
+            elif mtype == "cylinder_spontaneous":
+                await session.on_cylinder_spontaneous()
             elif mtype == "set_living":
                 await session.set_living(msg)
             elif mtype == "living_manual":

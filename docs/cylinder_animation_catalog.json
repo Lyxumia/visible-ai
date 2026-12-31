@@ -1,0 +1,746 @@
+{
+ "version": "cylinder-edition-1",
+ "description": "Kuratierte, stehende Zylinder-Animationen ohne Wohnung, Möbel, Sitzen, Laufen oder Root-Motion-Reisen.",
+ "layers": [
+  "base",
+  "micro",
+  "emotion",
+  "gesture",
+  "speech"
+ ],
+ "clips": [
+  {
+   "clip": "stand",
+   "source": "animations.glb",
+   "layer": "base",
+   "tags": [
+    "posture"
+   ],
+   "purpose": "ruhiger Grundstand",
+   "name": "Ruhig stehen",
+   "duration": 10.0,
+   "loop": true,
+   "root_travel_reported": 0.001,
+   "mean_speed_reported": 0.001,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "breath",
+   "source": "animations.glb",
+   "layer": "base",
+   "tags": [
+    "breathing"
+   ],
+   "purpose": "Atmung",
+   "name": "Ruhig atmen",
+   "duration": 6.5,
+   "loop": true,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.001,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "weight_shift",
+   "source": "animations.glb",
+   "layer": "base",
+   "tags": [
+    "posture",
+    "weight_shift"
+   ],
+   "purpose": "Gewichtsverlagerung",
+   "name": "Gewicht verlagern",
+   "duration": 10.0,
+   "loop": true,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.025,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "relaxed",
+   "source": "animations.glb",
+   "layer": "base",
+   "tags": [
+    "posture",
+    "relaxed"
+   ],
+   "purpose": "entspannte Haltung",
+   "name": "Locker stehen",
+   "duration": 10.0,
+   "loop": true,
+   "root_travel_reported": 0.001,
+   "mean_speed_reported": 0.001,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "blink",
+   "source": "animations.glb",
+   "layer": "micro",
+   "tags": [
+    "blink"
+   ],
+   "purpose": "Blinzeln",
+   "name": "Blinzeln",
+   "duration": 0.583,
+   "loop": true,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.001,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "gaze",
+   "source": "animations.glb",
+   "layer": "micro",
+   "tags": [
+    "gaze"
+   ],
+   "purpose": "Augenbewegung",
+   "name": "Umherschauen",
+   "duration": 5.25,
+   "loop": true,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.001,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "hands_hips",
+   "source": "animations.glb",
+   "layer": "gesture",
+   "tags": [
+    "hands_hips"
+   ],
+   "purpose": "Hände in die Hüften",
+   "name": "Hände an der Hüfte",
+   "duration": 10.0,
+   "loop": false,
+   "root_travel_reported": 0.001,
+   "mean_speed_reported": 0.001,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "stretch",
+   "source": "animations.glb",
+   "layer": "gesture",
+   "tags": [
+    "stretch"
+   ],
+   "purpose": "Strecken",
+   "name": "Strecken",
+   "duration": 7.25,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.137,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "greet",
+   "source": "animations.glb",
+   "layer": "gesture",
+   "tags": [
+    "wave"
+   ],
+   "purpose": "Winken",
+   "name": "Winken",
+   "duration": 3.875,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.071,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "farewell",
+   "source": "animations.glb",
+   "layer": "gesture",
+   "tags": [
+    "wave"
+   ],
+   "purpose": "Verabschieden",
+   "name": "Verabschieden",
+   "duration": 4.375,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.063,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "talk",
+   "source": "animations.glb",
+   "layer": "speech",
+   "tags": [
+    "talk",
+    "gesture"
+   ],
+   "purpose": "Sprechgestik",
+   "name": "Sprechen",
+   "duration": 7.25,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.05,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "listen",
+   "source": "animations.glb",
+   "layer": "speech",
+   "tags": [
+    "listening"
+   ],
+   "purpose": "Zuhörhaltung",
+   "name": "Zuhören",
+   "duration": 8.0,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.004,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "laugh",
+   "source": "animations.glb",
+   "layer": "emotion",
+   "tags": [
+    "laugh",
+    "happy"
+   ],
+   "purpose": "Lachen",
+   "name": "Lachen",
+   "duration": 4.375,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.065,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "think",
+   "source": "animations.glb",
+   "layer": "emotion",
+   "tags": [
+    "thinking"
+   ],
+   "purpose": "Nachdenken",
+   "name": "Nachdenken",
+   "duration": 7.0,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.035,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ds_smirk_01",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "arms_crossed"
+   ],
+   "purpose": "Arme verschränken",
+   "name": "Smirk 1 · Arme verschränken",
+   "duration": 17.733,
+   "loop": true,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.035,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ds_smirk_07",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "arms_crossed"
+   ],
+   "purpose": "Arme verschränken Variante",
+   "name": "Smirk 7 · Arme verschränken",
+   "duration": 17.733,
+   "loop": true,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.035,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ds_smirk_04",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "hands_together"
+   ],
+   "purpose": "Hände zusammenführen",
+   "name": "Smirk 4 · Hände vorn",
+   "duration": 17.733,
+   "loop": true,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.028,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ds_smirk_08",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "hands_together"
+   ],
+   "purpose": "Hände vor dem Körper",
+   "name": "Smirk 8 · Hände vorn",
+   "duration": 17.733,
+   "loop": true,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.028,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_begruessung_02",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "greeting",
+    "friendly"
+   ],
+   "purpose": "freundliche Begrüßung",
+   "name": "Begrüßung 2 · freundlich",
+   "duration": 8.7,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.05,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_begruessung_03",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "greeting"
+   ],
+   "purpose": "kurze Begrüßung",
+   "name": "Begrüßung 3 · kurz",
+   "duration": 5.033,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.055,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_begruessung_06",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "greeting",
+    "wave"
+   ],
+   "purpose": "winkende Begrüßung",
+   "name": "Begrüßung 6 · winkend",
+   "duration": 5.033,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.031,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_lachen_01",
+   "source": "animations_library.glb",
+   "layer": "emotion",
+   "tags": [
+    "laugh",
+    "happy"
+   ],
+   "purpose": "Kichern",
+   "name": "Kichern",
+   "duration": 2.033,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.016,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_lachen_02",
+   "source": "animations_library.glb",
+   "layer": "emotion",
+   "tags": [
+    "laugh",
+    "happy"
+   ],
+   "purpose": "Lautes Lachen",
+   "name": "Laut lachen",
+   "duration": 5.867,
+   "loop": false,
+   "root_travel_reported": 0.039,
+   "mean_speed_reported": 0.091,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_emotion_03",
+   "source": "animations_library.glb",
+   "layer": "emotion",
+   "tags": [
+    "annoyed"
+   ],
+   "purpose": "genervt",
+   "name": "Pfft",
+   "duration": 4.2,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.004,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_emotion_04",
+   "source": "animations_library.glb",
+   "layer": "emotion",
+   "tags": [
+    "annoyed"
+   ],
+   "purpose": "kritisch",
+   "name": "Urteilend",
+   "duration": 5.367,
+   "loop": false,
+   "root_travel_reported": 0.007,
+   "mean_speed_reported": 0.012,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_emotion_05",
+   "source": "animations_library.glb",
+   "layer": "emotion",
+   "tags": [
+    "surprised",
+    "confused"
+   ],
+   "purpose": "überrascht/verwirrt",
+   "name": "Verwirrt",
+   "duration": 5.367,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.003,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_emotion_06",
+   "source": "animations_library.glb",
+   "layer": "emotion",
+   "tags": [
+    "sad"
+   ],
+   "purpose": "traurig/bedrückt",
+   "name": "Bedrückt",
+   "duration": 16.7,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.004,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_ausdrucksgeste_04",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "expressive"
+   ],
+   "purpose": "Ausdrucksgeste",
+   "name": "Ausdrucksgeste 4",
+   "duration": 3.367,
+   "loop": false,
+   "root_travel_reported": 0.004,
+   "mean_speed_reported": 0.058,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_ausdrucksgeste_05",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "expressive"
+   ],
+   "purpose": "Ausdrucksgeste",
+   "name": "Ausdrucksgeste 5",
+   "duration": 3.367,
+   "loop": false,
+   "root_travel_reported": 0.004,
+   "mean_speed_reported": 0.043,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_ausdrucksgeste_06",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "expressive"
+   ],
+   "purpose": "Ausdrucksgeste",
+   "name": "Ausdrucksgeste 6",
+   "duration": 3.367,
+   "loop": false,
+   "root_travel_reported": 0.004,
+   "mean_speed_reported": 0.043,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_ausdrucksgeste_11",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "expressive"
+   ],
+   "purpose": "Ausdrucksgeste",
+   "name": "Ausdrucksgeste 11",
+   "duration": 2.7,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.053,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_stehgespraech_01",
+   "source": "animations_library.glb",
+   "layer": "speech",
+   "tags": [
+    "talk"
+   ],
+   "purpose": "Stehgespräch",
+   "name": "Stehgespräch 1",
+   "duration": 6.8,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.002,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_stehgespraech_02",
+   "source": "animations_library.glb",
+   "layer": "speech",
+   "tags": [
+    "listen"
+   ],
+   "purpose": "Stehgespräch zuhören",
+   "name": "Stehgespräch 2",
+   "duration": 6.8,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.002,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_stehgespraech_03",
+   "source": "animations_library.glb",
+   "layer": "speech",
+   "tags": [
+    "talk"
+   ],
+   "purpose": "Stehgespräch",
+   "name": "Stehgespräch 3",
+   "duration": 6.8,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.007,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "a2_stehgespraech_04",
+   "source": "animations_library.glb",
+   "layer": "speech",
+   "tags": [
+    "listen"
+   ],
+   "purpose": "Stehgespräch zuhören",
+   "name": "Stehgespräch 4",
+   "duration": 6.8,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.007,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ls_talk2_02",
+   "source": "animations_library.glb",
+   "layer": "speech",
+   "tags": [
+    "talk"
+   ],
+   "purpose": "normales Sprechen",
+   "name": "Stehgespräch · Normales Sprechen",
+   "duration": 5.033,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.003,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ls_talk2_03",
+   "source": "animations_library.glb",
+   "layer": "speech",
+   "tags": [
+    "talk",
+    "happy"
+   ],
+   "purpose": "fröhliches Sprechen",
+   "name": "Stehgespräch · Fröhliches Sprechen",
+   "duration": 5.033,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.003,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ls_talk2_04",
+   "source": "animations_library.glb",
+   "layer": "speech",
+   "tags": [
+    "listen"
+   ],
+   "purpose": "normales Zuhören",
+   "name": "Stehgespräch · Normales Zuhören",
+   "duration": 5.033,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.003,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ls_talk2_05",
+   "source": "animations_library.glb",
+   "layer": "emotion",
+   "tags": [
+    "angry",
+    "talk"
+   ],
+   "purpose": "verärgertes Sprechen",
+   "name": "Stehgespräch · Verärgertes Sprechen",
+   "duration": 5.033,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.003,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ls_talk2_06",
+   "source": "animations_library.glb",
+   "layer": "speech",
+   "tags": [
+    "listen",
+    "happy"
+   ],
+   "purpose": "fröhliches Zuhören",
+   "name": "Stehgespräch · Fröhliches Zuhören",
+   "duration": 5.033,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.003,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ls_talk2_07",
+   "source": "animations_library.glb",
+   "layer": "emotion",
+   "tags": [
+    "sad",
+    "talk"
+   ],
+   "purpose": "trauriges Sprechen",
+   "name": "Stehgespräch · Trauriges Sprechen",
+   "duration": 5.033,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.003,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ls_emotions_01",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "nod",
+    "shake"
+   ],
+   "purpose": "Nein-Sagen/Zuhören",
+   "name": "Emotionen · Nein-Sagen (Zuhören)",
+   "duration": 11.067,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.01,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ls_emotions_04",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "nod",
+    "shake"
+   ],
+   "purpose": "Nein-Sagen/Sprechen",
+   "name": "Emotionen · Nein-Sagen (Sprechen)",
+   "duration": 11.067,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.01,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  },
+  {
+   "clip": "ls_confessing_14",
+   "source": "animations_library.glb",
+   "layer": "gesture",
+   "tags": [
+    "affection",
+    "wave"
+   ],
+   "purpose": "warmes Winken",
+   "name": "Vertraulichkeit · Er winkt lächelnd",
+   "duration": 4.867,
+   "loop": false,
+   "root_travel_reported": 0.0,
+   "mean_speed_reported": 0.033,
+   "posture_reported": "stehend",
+   "traveling_reported": false
+  }
+ ],
+ "excluded": {
+  "reason": "Nicht für dauerhaft stehenden Zylinder-Avatar geeignet",
+  "categories": [
+   "sitzen",
+   "liegen",
+   "gehen",
+   "laufen",
+   "tanzen",
+   "Möbel/Props",
+   "Küche/Bad/Arbeit",
+   "Mehrbewohner/Paare"
+  ]
+ }
+}

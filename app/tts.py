@@ -1512,6 +1512,7 @@ async def synthesize(
     engine: str | None = None,
     force_language: str | None = None,
     avatar: str | None = None,
+    voice_es: str | None = None,
 ) -> dict:
     """Synthesize text (possibly mixed German/Spanish + [[laugh]]/[[whisper]]/[[emphasis]]) into WAV + timeline.
 
@@ -1541,7 +1542,7 @@ async def synthesize(
     # Avatar persona voices may be Piper specs ("piper:de_DE-..."); those must never be sent to AVSpeech.
     use_av_de = av is not None and not str(de_voice).lower().startswith("piper:")
     piper_de = _piper_model("de", prefer=dsp.get("base"), explicit_voice=voice or p.get("voice"))
-    piper_es = _piper_model("es", explicit_voice=p.get("voice_es"))
+    piper_es = _piper_model("es", explicit_voice=voice_es or p.get("voice_es"))
     qwen = _qwen_enabled(cfg, voice_key) and engine not in ("piper", "av")
     qwen_speed = 1.0
     if qwen:

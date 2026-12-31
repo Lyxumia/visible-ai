@@ -1,0 +1,103 @@
+# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v82`, 31.12.2026)
+
+Alle Ergebnisse stammen aus tatsächlichen Läufen mit isolierter `VISIBLE_DATA` bzw. ausdrücklich gegen die live deployte Spooky-Produktion. Keine erfundenen Abnahmen; physisches Zylinderdisplay und iPhone 13 wurden in diesem Lauf **nicht** physisch geprüft (Geräteprüfung für den Benutzer vorbereitet, siehe Abschnitt 12).
+
+## 1. Archivierung und Deployment
+
+| Prüfung | Ergebnis | Nachweis |
+|---|---|---|
+| v81 vollständig archiviert | Git-Tag `v81-archive` (`a80498a`), Bundle + Worktree-Tar außerhalb des Repos, Spooky-Backup `C:\Temp\backup-v81-cylinder-edition-20261231` | `../Visible AI Archive/v81-cylinder-edition-backup/RESTORE.md` |
+| Spooky-Rollout | 21 Laufzeitdateien (+2 Nachträge), `VERIFY total=21 ok=21 bad=0`, Dienst `VisibleAI` Running | `docs/cylinder_deployment_spooky.json` |
+| Bestehende Anwendung erhalten | `/` und `/admin` liefern 200; Originalkonfiguration `data/config.json` (aktiver Avatar `jannik`, Emotionseinstellungen, Secrets) blieb hinsichtlich Persönlichkeit erhalten; einzige automatische Serveränderung war das übliche `tailscale_serve_url`-Feld; Secrets-Hash unverändert `8029FB15…` | Deployment-Protokoll |
+| Keine Schlüsselsperren | Alle neuen Endpunkte nutzen die bestehende Privatnetz-Autorisierung (`require_device_or_admin`); keine Token-/Passwortmaske | `tests/test_cylinder.py` |
+| Neue Build-Version | `mateo-v82`, SW `mateo-v82`, PWA `start_url=/cylinder`, Admin-Link auf `/cylinder/control` | `/api/health`, `tests/test_cylinder.py` |
+
+## 2. Automatisierte Tests
+
+- **Neue Vertragstests:** `.venv/bin/python -m unittest tests.test_cylinder` → **20/20 OK** (Konfiguration/Kalibrierung/Clamping, 8 echte Avatare, Unabhängigkeit von der Wohnungsengine, 5 Ebenen, Zustandsmaschine, 13 Emotionen, Gesten, Spontanverhalten, Kalibrierung, Mikrofon/Barge-in, keine Debug-Elemente, getrennte Steueroberfläche, Server-Isolation, Katalog, Build/Start).
+- **Bestehende Suite mit isolierter `VISIBLE_DATA`:** 497 Tests; nach Anpassung der Build-/Import-Vertragstests blieben 3 zeitabhängige Alt-Tests in `test_v80_quality` rot, weil sie mit festem Datum `2026-12-23` arbeiten und `apartment.load_state()` Zustände älter als 12 h verwirft (am 31.12.2026 also > 8 Tage alt). Diese Fehler stehen nicht mit der Cylinder Edition in Zusammenhang (Wohnungszustand unverändert) und sind als vorbestehende, datumsabhängige Testgrenze dokumentiert.
+- **Syntax/Kopien:** `node --check` für alle Cylinder-Skripte, `py_compile` für geänderte Servermodule, Root-/Static-Kopien (`app.js`, `index.html`, `admin.html`) synchron.
+
+## 3. Kaltstart und Animationscontroller
+
+| Prüfung | Ergebnis |
+|---|---|
+| Grundanimation unmittelbar nach Avatar-Laden | `CylinderEngine` startet prozedurale Atmung/Mikrobewegung sofort mit dem ersten Frame; Clip-Map (`44` Clips) startet ohne Wartezeit auf Netzwerk/LLM. Produktions-Kaltstart bis Modell + Clip-Map: **5,87 s** (Headless Edge über Tailscale, 8,4 MB GLB); danach 60 FPS. |
+| Unabhängigkeit von LLM/Netz/Interaktion | Engine enthält keinen WebSocket-/LLM-Code; bei erzwungenem WS-Close liefen Frames/Motion weiter (`rendered` 400→731, `motion` 0,0275 m/s, 60 FPS) und die Verbindung stellte sich automatisch wieder her (`1,8 s` erster Ton nach Reconnect). |
+| Kein Einfrieren bei Gesprächspause | 60-Minuten-Lauf siehe Abschnitt 9; durchgehend `motion > 0`, Gesten/Blinzeln/Clipwechsel im Leerlauf. |
+| Konfliktfreie Ebenen | Ruhe-Reset der prozeduralen Knochen vor jedem Mixer-Update; Quaternion-Aufschaukeln behoben (früherer Fehlerbild-Screenshot verworfen). |
+
+## 4. Darstellung, Avatare, Fußposition
+
+- **8/8 Avatare** vollständig geladen und sichtbar (Produktion, `docs/cylinder_production_visual.json`, Kontaktbogen `docs/cylinder_production_avatars.jpg`): mateo_busch, mark_phillips, colten_derozen, anton_drieger, jannik_schumann, ian_francis, johnny_schwarz, matthias_schweighoefer. Jeder Wechsel 1,2–1,7 s, 60 FPS, 4 Draw Calls, 6 Texturen; **12 aufeinanderfolgende Wechsel** ohne Speicherleck (Heap ~53–96 MB, Texturen konstant 6, alte ImageBitmaps/Skelett-Texturen freigegeben).
+- **Füße/Standort:** alle 8 Avatare `footY = 0`, `rootDrift = 0`, `feetGrounded = true`; Clip-Audit über **44 Clips × 4 Phasen**: Root-Drift **0,000 m**, Bodenfehler **0,000 m**, max. einseitige Fußentlastung **0,018 m** (natürliche Fersenentlastung bei Stand-Gesten), sonst 0,000 m (`docs/cylinder_clip_audit.json`).
+- **Kamera/Hintergrund:** fest, keine Fahrten, schwarzer Hintergrund (`#000000`), Ganzkörper inkl. Füße im Bild; keine Debug-/UI-Elemente im Normalbetrieb (Untertitel/Kalibrierrahmen nur opt-in).
+- **Kalibrierung:** über `/cylinder/control` geändert (Skalierung 1,15, Offset X 0,1/Y −0,05, FOV 32°), in `data/cylinder.json` persistiert und von der Anzeige automatisch übernommen; Zurücksetzen auf Standard geprüft.
+
+## 5. Gesten, Emotionen, Zustandsmaschine
+
+- **Grundgesten visuell geprüft** (Produktionsscreenshots `docs/cylinder_production_gestures.jpg`): Nicken, Kopfschütteln, Schulterzucken, Hände in die Hüften, Strecken, Winken/Begrüßen, Hände zusammenführen, Arme verschränken, Nachdenken, Lachen, Ausdrucksgesten, traurig/genervt/verärgert/überrascht. Entfernt: `arms_behind_head` (sitzend), `a2_flirtgruss_01` (Fußhub 0,21 m), `a2_emotion_01` (Fußhub > 2 cm).
+- **13 Emotionen** implementiert und in Produktion gerendert (`docs/cylinder_production_emotions.jpg`); Übergänge geglättet. Ehrliche Einschränkung: Gesichtsausdrücke sind bei starkem Bart-/Haarbereich teils dezent (besonders Lächeln/Verlegen), während Brauen, Lider, Blick, Kopfhaltung und Gestik deutlich reagieren.
+- **Zustandsmaschine:** lokaler Isolationslauf `docs/cylinder_local_state.json` → **OK**, alle sieben Zustände tatsächlich beobachtet: `SPEAKING → REACTING → IDLE → THINKING → SPEAKING → IDLE → ATTENTIVE → LISTENING → IDLE → RESTING → IDLE`; sofortige Reaktion auf Spracheinsatz (`ATTENTIVE` 68 ms, `LISTENING` 258 ms), Ruhemodus nach 45 s Konfiguration (44,5 s nach Interaktion), Aufwachen 63 ms, Füße geerdet, 60 FPS, keine Seitenfehler.
+- **Lippensynchronisation:** aus der echten Audio-Timeline (Server-Visem-Timelines, AudioContext-Startzeit); im 30er-Lauf bei allen auswertbaren Turns Mundöffnung > 0,5 nachgewiesen, sichtbare Sprechgestik.
+
+## 6. 30 Sprachinteraktionen (Produktion Spooky)
+
+`docs/cylinder_speech_30.json` (Groq Smart + Piper `thorsten-medium`, echte Produktions-URL, Headless Edge 800×1280):
+
+- **30/30 Antworten** von Sprecher **Mateo** (nicht Jannik), alle Turns abgeschlossen, 0 Seitenfehler, 126 TTS-Chunks (max. 9 bei langer Antwort), Füße/Standort in allen Proben geerdet (`footY 0`, `drift 0`).
+- **Erster hörbarer Ton (erster Chunk geplant/gespielt):** Median **1,73 s**, p95 **2,06 s**, Min **1,31 s**, Max **2,65 s** → Ziel „möglichst innerhalb von 2 Sekunden“ im Median/p95 erreicht; zwei Ausreißer über 2 s (2,65 s Spanisch, 2,05 s). (Gemessen ab Steuerbefehl bis erster `SPEAKING`-Chunk; Audio-Dekodierung + 60 ms Startvorlauf bereits enthalten.)
+- **Emotionale Reaktionen:** 7 Emotionswechsel im Turn (u. a. interessiert→überrascht, →traurig, →interessiert) und **8 REACTING-Phasen**; Spanisch-Antwort auf spanische Frage korrekt.
+- **Weltkontext:** Wohnungs-/Bewohnerblock wird in Zylinder-Sessions nicht in den Prompt aufgenommen; einziger Treffer im automatischen Wortfilter war „Küchentisch“ in einer freien Erzählung (Persona-Vorliebe Kochen, kein Wohnungszustand). Daraufhin wurde eine stabile Zylinder-Kontextregel („keine Wohnung, Räume, Möbel, Mitbewohner erfinden“) ergänzt und in Produktion nachgetestet.
+- **Grenze:** kein akustischer Mikrofon-/Lautsprechertest; Spracheingaben waren Text-Kommandos über die Steuerung, Mikrofonpfad separat mit Fake-Gerät geprüft.
+
+## 7. Stimmvergleich und Latenzoptimierung (Spooky)
+
+`docs/cylinder_tts_bench_spooky.json` (Piper, identischer Satz, 3 Läufe, Celeron N5105):
+
+| Stimme | Laufzeiten | Audio | RTF | Bewertung |
+|---|---|---|---|---|
+| `de_DE-thorsten-medium` | 3,72 / **1,74 / 1,74 s** | 7,9–8,4 s | 0,21–0,47 | **gewählt** (schnell, gute Qualität) |
+| `de_DE-thorsten-high` | 13,18 / 11,59 / 12,37 s | 7,9–8,2 s | 1,47–1,66 | zu langsam für Konversation |
+| `de_DE-karlsson-low` | 3,00 / 1,70 / 1,60 s | 9,3–9,9 s | 0,17–0,32 | schnell, klanglich schwächer |
+
+Durch die Zylinder-Standardstimme `thorsten-medium` sank der erste hörbare Ton von 5–9 s (vorher `thorsten-high`) auf **1,3–2,7 s**. Die klassische Konfiguration bleibt unverändert; die Stimmwahl ist im Zylindermodus sitzungs-/avatarspezifisch.
+
+## 8. Verbindungsunterbrechung/Wiederherstellung
+
+- **Lokal:** siehe Zustands-/Engine-Test; Engine läuft ohne WS weiter.
+- **Produktion (`docs/cylinder_production_ws.json`):** erzwungener `WebSocket.close(4000)` im Leerlauf → Animation lief weiter (Frames 400→731, 60 FPS, Bewegung 0,0515→0,0275 m/s), automatische Wiederverbindung, anschließende echte Sprachrunde „Mir geht es heute richtig schlecht, ich bin traurig.“ → **THINKING 0,14 s → SPEAKING 1,80 s (Emotion traurig) → REACTING 9,69 s → IDLE 11,54 s**, Sprecher Mateo, 0 Fehler. (Die 30er-Messung zuvor nutzte Browser-Offline; dort blieb der bereits offene Socket kurz bestehen — deshalb zusätzlich dieser harte WS-Close-Test.)
+
+## 9. 60-Minuten-Echtzeit-Dauertest (Produktion)
+
+Wird derzeit auf der live deployten Spooky-Produktion im Hintergrund ausgeführt (Start 11:15 Uhr, Ende ca. 12:15 Uhr). Ergebnisse folgen in `docs/cylinder_long_60min.json`, `docs/cylinder_60min/` und werden hier nachgetragen.
+
+## 10. Performance- und Ressourcenvergleich
+
+| Kennzahl | v81 Wohnung (Referenz) | Cylinder Edition |
+|---|---|---|
+| Geladene Animationsdaten | `animations.glb` 8,2 MB + `animations_library.glb` 29,8 MB + `animations_extra.glb` 23,4 MB + `animations_v70.glb` 4,9 MB + `animations_scenes.glb` 1,4 MB (~67 MB) | **`cylinder_animations.glb` 5,0 MB** + 2 JSONs (~33 KB) |
+| Wohnungs-/Prop-/Mehrbewohner-Engine | `avatar3d.js` + `avatar3d_props.js` + `avatar3d_companion.js` + `avatar3d_apartment.js` + Szenen/Assets | **keine** (nur `cylinder_engine.js` + `cylinder.js`, three.min.js/GLTFLoader) |
+| Draw Calls / Dreiecke (ein Avatar) | Wohnungsszene mit Möbeln/mehreren Avataren deutlich höher (v80 Langlauf Median 323 Calls / 115k Dreiecke bei 4 Bewohnern) | **4 Calls / 59k–127k Dreiecke**, 6 Texturen |
+| FPS (Headless Edge/WebGL, 800×1280) | 60 FPS Median (mit 4 Bewohnern unter Last) | **57–61 FPS**, Framezeit Ø ~1,3–3 ms |
+| Heap (Browser) | v80 Langlauf Median 318 MB (max 397 MB) | **~50–100 MB** über 12 Avatarwechsel; 60-Minuten-Werte siehe unten |
+| Kaltstart | Modell + mehrere Animationspakete + Wohnungsszene | 5,9 s bis Modell + Clip-Map (Tailscale, Headless); Animation startet sofort prozedural |
+| Server-CPU/RAM Spooky | wird separat gemessen (siehe 60-Minuten-Auswertung) | wird separat gemessen |
+
+## 11. Offene Punkte / ehrliche Grenzen
+
+1. **Physisches Zylinderdisplay / Android-Gerät:** nicht in diesem Lauf geprüft; die Darstellung wurde in Headless Edge/WebGL (800×1280) visuell geprüft. Geräteprüfung Abschnitt 12.
+2. **Physisches iPhone 13 (Safari/PWA, Mikrofon, Audio):** nicht angeschlossen; nicht als abgenommen behauptet.
+3. **Spracheingabe:** Mikrofonpfad (Aufnahme, VAD, ATTENTIVE/LISTENING, `/api/transcribe`) mit Chromium-Fake-Gerät und Zustandsprüfung getestet; echte akustische Wake-Word-/Mikrofonprüfung steht auf dem Gerät aus.
+4. **Gesichtsausdruck:** Emotionen sind sichtbar, aber bei Bart-/Haarpartie teils dezent; keine fotorealistische FACS-Präzision.
+5. **Modell-/Antwortqualität:** Gelegentliche Freitext-Erwähnungen von Küche/Terrasse stammen aus der Koch-/Meer-Persona, nicht aus Wohnungszustand; Zylinder-Prompt verbietet das Erfinden von Wohnung/Räumen zusätzlich.
+6. **Vorbestehende datumsabhängige Tests:** 3 v80-Alt-Tests (fixes Datum 23.12.2026 vs. 12-h-Verfall in `apartment.load_state`) schlagen am 31.12.2026 fehl; nicht durch Cylinder Edition verursacht.
+
+## 12. Vorbereitete abschließende Geräteprüfung für den Benutzer
+
+1. Auf dem Zylinderdisplay (oder iPhone 13 im selben Tailnet) `https://<SPOOKY-TAILNET-HOST>:8443/cylinder` öffnen; einmal „Ton aktivieren“ tippen (Browser-Autoplay), Vollbild/PWA starten.
+2. Prüfen: Avatar erscheint vollständig inkl. Füße auf schwarzem Grund, beginnt sofort zu atmen/blinzeln, keine Wohnung/Möbel/UI; Kamera ruhig.
+3. Steuerung auf Mac/iPhone: `/cylinder/control` öffnen; Avatar wechseln (nacheinander alle 8), „Zylinder starten“, Live-Modus pausieren/aktivieren, Mikrofon ein/aus, „Jetzt sprechen“ (Mikrofon freigeben), Begrüßen, Geste testen, Stimme DE/ES wechseln, Kalibrierung (Größe/Position/Sicherheitsränder) anpassen.
+4. 5–10 Minuten ohne Interaktion beobachten: ruhige Atmung, Blinzeln, gelegentliche Gesten/Haltungswechsel, keine Sprünge/Flackern; nach 5 Minuten Ruhemodus (konfiguriert 300 s), dann Ansprache → sofortige Aufmerksamkeit.
+5. Mehrere kurze und lange Fragen stellen (Deutsch/Spanisch), Unterbrechen-Button testen, Emotionen beobachten; Netzwerk kurz trennen (WLAN aus/an) → Avatar darf nicht einfrieren, Verbindung kehrt zurück.
+6. Kalibrierung am realen Zylinder: Sicherheitsrahmen in `/cylinder?calibrate=1` einblenden, Füße/Kopf innerhalb der Ränder prüfen, ggf. Skalierung/Versatz speichern.

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mateo · Zylinder-Steuerung</title>
+  <meta name="theme-color" content="#0f0d0c">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/static/cylinder/control.css?v=1">
+</head>
+<body>
+  <main class="ctl-wrap">
+    <header class="ctl-head">
+      <div>
+        <p class="eyebrow">MATEO VIEW · CYLINDER EDITION</p>
+        <h1>Zylinder-Steuerung</h1>
+        <p class="sub">Ein Avatar, ruhige Kamera, schwarzer Hintergrund. Die Darstellung läuft getrennt von dieser Bedienoberfläche.</p>
+      </div>
+      <div class="head-actions">
+        <a class="btn btn-primary" href="/cylinder" target="_blank" rel="noopener">Zylinder starten</a>
+        <button id="fullscreenBtn" class="btn" type="button">Vollbild</button>
+      </div>
+    </header>
+
+    <div id="statusCard" class="card status-card" aria-live="polite">
+      <div class="status-row">
+        <span id="statusDot" class="dot"></span>
+        <strong id="statusTitle">Nicht verbunden</strong>
+        <span id="statusMeta" class="muted"></span>
+      </div>
+      <p id="statusDetail" class="muted small">Zylinderanzeige wird gesucht …</p>
+    </div>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="avatarTitle">
+        <h2 id="avatarTitle">Avatar &amp; Live-Modus</h2>
+        <label for="avatarSelect">Avatar</label>
+        <select id="avatarSelect" class="input"></select>
+        <label for="outfitSelect">Outfit</label>
+        <select id="outfitSelect" class="input"></select>
+        <div class="row-buttons">
+          <button id="liveBtn" class="btn" type="button">Live-Modus pausieren</button>
+          <button id="micBtn" class="btn" type="button">Mikrofon einschalten</button>
+        </div>
+        <button id="listenBtn" class="btn btn-ghost" type="button">Jetzt sprechen (einmalig)</button>
+        <button id="interruptBtn" class="btn btn-ghost" type="button">Unterbrechen</button>
+        <p id="avatarHint" class="hint">Der Avatar bleibt auch bei pausiertem Live-Modus ruhig in Bewegung.</p>
+      </section>
+
+      <section class="card" aria-labelledby="spontTitle">
+        <h2 id="spontTitle">Spontane Ansprache</h2>
+        <label class="check"><input id="spEnabled" type="checkbox"> Spontanes Verhalten aktiv</label>
+        <label class="check"><input id="spGestures" type="checkbox"> Gelegentliche Gesten &amp; Haltungswechsel</label>
+        <label class="check"><input id="spGreeting" type="checkbox"> Begrüßung bei Sitzungsbeginn</label>
+        <label class="check"><input id="spSpeech" type="checkbox"> Seltene spontane Ansprache</label>
+        <label for="spGap">Mindestabstand Ansprache (Sekunden)</label>
+        <input id="spGap" class="input" type="number" min="60" max="3600" step="30">
+        <label for="spRest">Ruhemodus nach Inaktivität (Sekunden)</label>
+        <input id="spRest" class="input" type="number" min="45" max="3600" step="15">
+        <p class="hint">Keine Dauerbeschäftigung: Gesten wechseln zeitlich variabel, Ansprache bleibt selten und abschaltbar.</p>
+      </section>
+
+      <section class="card" aria-labelledby="voiceTitle">
+        <h2 id="voiceTitle">Stimme</h2>
+        <label for="voiceDe">Deutsch</label>
+        <select id="voiceDe" class="input"></select>
+        <label for="voiceEs">Spanisch</label>
+        <select id="voiceEs" class="input"></select>
+        <p class="hint">Lokale, kostenlose Stimmen. Die Auswahl gilt für den aktiven Avatar.</p>
+        <div class="row-buttons">
+          <button id="greetBtn" class="btn btn-ghost" type="button">Begrüßen</button>
+          <button id="sayBtn" class="btn btn-ghost" type="button">Testtext sprechen</button>
+        </div>
+        <input id="sayText" class="input" type="text" maxlength="200" placeholder="Kurzer Testtext …" value="Hallo, ich bin da.">
+      </section>
+
+      <section class="card span-2" aria-labelledby="calTitle">
+        <h2 id="calTitle">Zylinderdarstellung kalibrieren</h2>
+        <div class="cal-grid">
+          <div><label for="calWidth">Breite (px)</label><input id="calWidth" class="input" type="number" min="240" max="2400" step="1"></div>
+          <div><label for="calHeight">Höhe (px)</label><input id="calHeight" class="input" type="number" min="240" max="3840" step="1"></div>
+          <div><label for="calScale">Avatargröße</label><input id="calScale" class="input" type="number" min="0.5" max="1.8" step="0.01"></div>
+          <div><label for="calOffsetX">Position X (− links / + rechts)</label><input id="calOffsetX" class="input" type="number" min="-1" max="1" step="0.01"></div>
+          <div><label for="calOffsetY">Position Y (− unten / + oben)</label><input id="calOffsetY" class="input" type="number" min="-1" max="1" step="0.01"></div>
+          <div><label for="calFov">Kamera-Blickwinkel (°)</label><input id="calFov" class="input" type="number" min="12" max="60" step="0.5"></div>
+          <div><label for="calCamH">Kamerahöhe-Faktor</label><input id="calCamH" class="input" type="number" min="0.4" max="1.6" step="0.01"></div>
+          <div><label for="calCamD">Kameraabstand-Faktor</label><input id="calCamD" class="input" type="number" min="0.6" max="2" step="0.01"></div>
+          <div><label for="calWrap">Zylinder-Zoomfaktor</label><input id="calWrap" class="input" type="number" min="0.75" max="1.35" step="0.01"></div>
+          <div><label for="calSafeTop">Sicherheitsrand oben (%)</label><input id="calSafeTop" class="input" type="number" min="0" max="25" step="0.5"></div>
+          <div><label for="calSafeBottom">Sicherheitsrand unten (%)</label><input id="calSafeBottom" class="input" type="number" min="0" max="25" step="0.5"></div>
+          <div><label for="calBg">Hintergrund</label><input id="calBg" class="input" type="color" value="#000000"></div>
+          <div><label for="calProjection">Projektion</label><select id="calProjection" class="input"><option value="cylinder">Zylinderprojektion (800×1280)</option><option value="flat">Flach / neutral</option></select></div>
+        </div>
+        <div class="row-buttons">
+          <button id="calSaveBtn" class="btn btn-primary" type="button">Kalibrierung speichern</button>
+          <button id="calGuideBtn" class="btn" type="button">Sicherheitsrahmen anzeigen</button>
+          <button id="calResetBtn" class="btn btn-ghost" type="button">Zurücksetzen</button>
+        </div>
+        <p class="hint">Die Anzeige übernimmt Änderungen automatisch. Der Avatar bleibt dabei immer vollständig inklusive Füßen im Bild und steht fest am Boden.</p>
+      </section>
+    </div>
+    <p class="footer-links"><a href="/admin">Administration</a> · <a href="/cylinder" target="_blank" rel="noopener">Zylinderansicht öffnen</a></p>
+  </main>
+  <script src="/static/cylinder/control.js?v=1"></script>
+</body>
+</html>

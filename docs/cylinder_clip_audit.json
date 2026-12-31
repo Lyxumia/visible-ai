@@ -1,0 +1,1337 @@
+{
+ "version": "v82",
+ "method": "Isolated local server, headless Edge/WebGL, mateo_busch, 4 phases per clip; foot contact vertices below ankle split left/right; root drift measured.",
+ "tolerance_m": {
+  "foot_lift_warn": 0.045,
+  "root_drift_warn": 0.005
+ },
+ "clips": [
+  {
+   "clip": "stand",
+   "layer": "base",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "breath",
+   "layer": "base",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "weight_shift",
+   "layer": "base",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "relaxed",
+   "layer": "base",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "blink",
+   "layer": "micro",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "gaze",
+   "layer": "micro",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "hands_hips",
+   "layer": "gesture",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     -0.0,
+     0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "stretch",
+   "layer": "gesture",
+   "maxLiftL": 0.002,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.002,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "greet",
+   "layer": "gesture",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "farewell",
+   "layer": "gesture",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "talk",
+   "layer": "speech",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "listen",
+   "layer": "speech",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "laugh",
+   "layer": "emotion",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "think",
+   "layer": "emotion",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ds_smirk_01",
+   "layer": "gesture",
+   "maxLiftL": 0.018,
+   "maxLiftR": 0.006,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.013,
+     0,
+     0
+    ],
+    [
+     0.018,
+     0,
+     0
+    ],
+    [
+     0,
+     0.006,
+     0
+    ],
+    [
+     -0.0,
+     0.004,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ds_smirk_07",
+   "layer": "gesture",
+   "maxLiftL": 0.017,
+   "maxLiftR": 0.006,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.013,
+     -0.0,
+     0
+    ],
+    [
+     0.017,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     0.006,
+     0
+    ],
+    [
+     -0.0,
+     0.004,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ds_smirk_04",
+   "layer": "gesture",
+   "maxLiftL": 0.017,
+   "maxLiftR": 0.006,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.013,
+     -0.0,
+     0
+    ],
+    [
+     0.017,
+     -0.0,
+     0
+    ],
+    [
+     -0.0,
+     0.006,
+     0
+    ],
+    [
+     -0.0,
+     0.003,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ds_smirk_08",
+   "layer": "gesture",
+   "maxLiftL": 0.018,
+   "maxLiftR": 0.006,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.013,
+     0,
+     0
+    ],
+    [
+     0.018,
+     0,
+     0
+    ],
+    [
+     -0.0,
+     0.006,
+     0
+    ],
+    [
+     -0.0,
+     0.004,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_begruessung_02",
+   "layer": "gesture",
+   "maxLiftL": 0,
+   "maxLiftR": 0.003,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0.002,
+     0
+    ],
+    [
+     -0.0,
+     0.003,
+     0
+    ],
+    [
+     0,
+     0.003,
+     0
+    ],
+    [
+     -0.0,
+     0.002,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_begruessung_03",
+   "layer": "gesture",
+   "maxLiftL": 0,
+   "maxLiftR": 0.006,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0.005,
+     0
+    ],
+    [
+     -0.0,
+     0.006,
+     0
+    ],
+    [
+     0,
+     0.005,
+     0
+    ],
+    [
+     -0.0,
+     0.005,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_begruessung_06",
+   "layer": "gesture",
+   "maxLiftL": 0,
+   "maxLiftR": 0.011,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     -0.0,
+     0.01,
+     0
+    ],
+    [
+     -0.0,
+     0.011,
+     0
+    ],
+    [
+     -0.0,
+     0.01,
+     0
+    ],
+    [
+     -0.0,
+     0.01,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_lachen_01",
+   "layer": "emotion",
+   "maxLiftL": 0,
+   "maxLiftR": 0.0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     -0.0,
+     0.0,
+     0
+    ],
+    [
+     0,
+     0.0,
+     0
+    ],
+    [
+     -0.0,
+     0.0,
+     0
+    ],
+    [
+     -0.0,
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_lachen_02",
+   "layer": "emotion",
+   "maxLiftL": 0.0,
+   "maxLiftR": 0.001,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0.001,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0,
+     0.001,
+     0
+    ],
+    [
+     0,
+     0.001,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_emotion_03",
+   "layer": "emotion",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_emotion_04",
+   "layer": "emotion",
+   "maxLiftL": 0,
+   "maxLiftR": 0.001,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     -0.0,
+     0,
+     0
+    ],
+    [
+     -0.0,
+     0.0,
+     0
+    ],
+    [
+     -0.0,
+     0.0,
+     0
+    ],
+    [
+     0,
+     0.001,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_emotion_05",
+   "layer": "emotion",
+   "maxLiftL": 0,
+   "maxLiftR": 0.003,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0.003,
+     0
+    ],
+    [
+     0,
+     0.003,
+     0
+    ],
+    [
+     -0.0,
+     0.003,
+     0
+    ],
+    [
+     0,
+     0.003,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_emotion_06",
+   "layer": "emotion",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     -0.0,
+     0,
+     0
+    ],
+    [
+     -0.0,
+     0,
+     0
+    ],
+    [
+     -0.0,
+     0,
+     0
+    ],
+    [
+     -0.0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_ausdrucksgeste_04",
+   "layer": "gesture",
+   "maxLiftL": 0.001,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.001,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.001,
+     -0.0,
+     0
+    ],
+    [
+     0.001,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_ausdrucksgeste_05",
+   "layer": "gesture",
+   "maxLiftL": 0.001,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.001,
+     0,
+     0
+    ],
+    [
+     0.001,
+     0,
+     0
+    ],
+    [
+     0.001,
+     0,
+     0
+    ],
+    [
+     0.001,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_ausdrucksgeste_06",
+   "layer": "gesture",
+   "maxLiftL": 0.001,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.001,
+     -0.0,
+     0
+    ],
+    [
+     0.001,
+     -0.0,
+     0
+    ],
+    [
+     0.001,
+     -0.0,
+     0
+    ],
+    [
+     0.001,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_ausdrucksgeste_11",
+   "layer": "gesture",
+   "maxLiftL": 0.001,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.001,
+     -0.0,
+     0
+    ],
+    [
+     0.001,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.001,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_stehgespraech_01",
+   "layer": "speech",
+   "maxLiftL": 0.0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_stehgespraech_02",
+   "layer": "speech",
+   "maxLiftL": 0.0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_stehgespraech_03",
+   "layer": "speech",
+   "maxLiftL": 0.001,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.001,
+     -0.0,
+     0
+    ],
+    [
+     0.001,
+     0,
+     0
+    ],
+    [
+     0.001,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "a2_stehgespraech_04",
+   "layer": "speech",
+   "maxLiftL": 0.001,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.001,
+     0,
+     0
+    ],
+    [
+     0.001,
+     -0.0,
+     0
+    ],
+    [
+     0.001,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ls_talk2_02",
+   "layer": "speech",
+   "maxLiftL": 0.0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ls_talk2_03",
+   "layer": "speech",
+   "maxLiftL": 0.0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ls_talk2_04",
+   "layer": "speech",
+   "maxLiftL": 0.0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ls_talk2_05",
+   "layer": "emotion",
+   "maxLiftL": 0.0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ls_talk2_06",
+   "layer": "speech",
+   "maxLiftL": 0.0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ls_talk2_07",
+   "layer": "emotion",
+   "maxLiftL": 0.0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ],
+    [
+     0.0,
+     -0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ls_emotions_01",
+   "layer": "gesture",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ls_emotions_04",
+   "layer": "gesture",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "clip": "ls_confessing_14",
+   "layer": "gesture",
+   "maxLiftL": 0,
+   "maxLiftR": 0,
+   "drift": 0,
+   "foot": 0,
+   "phases": [
+    [
+     -0.0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ ],
+ "summary": {
+  "clips": 44,
+  "max_left_lift_m": 0.018,
+  "max_right_lift_m": 0.011,
+  "max_root_drift_m": 0,
+  "max_ground_error_m": 0
+ }
+}

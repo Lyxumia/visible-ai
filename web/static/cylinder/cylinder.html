@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mateo · Zylinder</title>
+  <meta name="description" content="Mateo Cylinder Edition – ein Avatar, ruhige Kamera, schwarzer Hintergrund.">
+  <meta name="theme-color" content="#000000">
+  <meta name="mateo-build" content="mateo-v82">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/cylinder/cylinder.css?v=1">
+</head>
+<body class="cylinder-body">
+  <main id="cylinderStage" class="cylinder-stage" aria-label="Mateo Zylinderdarstellung">
+    <canvas id="cylinderCanvas" class="cylinder-canvas" aria-label="Mateo"></canvas>
+    <div id="calibrationGuide" class="calibration-guide" hidden aria-hidden="true">
+      <div id="calibrationSafe" class="calibration-safe"></div>
+      <div class="calibration-cross"></div>
+    </div>
+    <div id="captions" class="cylinder-captions" hidden aria-live="polite"></div>
+    <div id="audioUnlock" class="audio-unlock" hidden>
+      <button id="audioUnlockBtn" type="button">Ton aktivieren</button>
+    </div>
+    <div id="cylinderToast" class="cylinder-toast" hidden role="status" aria-live="polite"></div>
+  </main>
+  <div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
+  <script src="/static/vendor/three.min.js"></script>
+  <script src="/static/vendor/GLTFLoader.js"></script>
+  <script src="/static/cylinder/cylinder_engine.js?v=2"></script>
+  <script src="/static/cylinder/cylinder.js?v=8"></script>
+</body>
+</html>

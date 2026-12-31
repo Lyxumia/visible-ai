@@ -507,7 +507,8 @@ def _scene_label(scene: str) -> str:
 async def _make_proactive_text(session: "Session", cfg: dict) -> str:
     """Compose one short situational utterance in the active avatar persona (LLM with deterministic fallback)."""
     import random
-    avatar_key = str(cfg.get("active_avatar") or "mateo")
+    _pctx = getattr(session, "client_context", {}) or {}
+    avatar_key = str((_pctx.get("avatar") if _pctx.get("cylinder") else "") or cfg.get("active_avatar") or "mateo")
     ap = (cfg.get("avatar_personas") or {}).get(avatar_key) or {}
     name = str(ap.get("name") or cfg.get("personality", {}).get("name") or "Mateo")
     traits = str(ap.get("traits") or cfg.get("personality", {}).get("traits") or "")
@@ -532,12 +533,13 @@ async def _make_proactive_text(session: "Session", cfg: dict) -> str:
         like_item = re.split(r"[,;/]", str(prefs.get("likes")))[0].strip()[:60]
     elif likes:
         like_item = re.split(r"[,;/]", likes)[0].strip()[:60]
-    scene_label = _scene_label(scene)
-    if shower:
+    cylinder_mode = bool(ctx.get("cylinder"))
+    scene_label = "Zylinderbühne" if cylinder_mode else _scene_label(scene)
+    if shower and not cylinder_mode:
         scene_label = "unter der Dusche"
     living = getattr(session, "living", None)
     living_bits = ""
-    if living is not None and getattr(living, "mode", "") == "living":
+    if not cylinder_mode and living is not None and getattr(living, "mode", "") == "living":
         snap = living.snapshot()
         cur = snap.get("current") or {}
         living_bits = f"Living Mode aktiv: {snap.get('phase_label') or snap.get('phase')}"
@@ -548,20 +550,21 @@ async def _make_proactive_text(session: "Session", cfg: dict) -> str:
         living_bits += ". "
     if bool((cfg.get("proactive") or {}).get("use_llm", True)):
         try:
-            try:
-                _pworld = world_state.prompt_block(world_state.build_world_state(session, cfg))
-                if _pworld:
-                    living_bits += _pworld[:420] + ". "
-            except Exception:
-                pass
+            if not cylinder_mode:
+                try:
+                    _pworld = world_state.prompt_block(world_state.build_world_state(session, cfg))
+                    if _pworld:
+                        living_bits += _pworld[:420] + ". "
+                except Exception:
+                    pass
             _pcompact = personas.compact_line(cfg, avatar_key, limit=220)
             system = (
                 f"Du bist {name}, ein warmer, natürlicher deutscher Companion. Charakter: {traits}. Sprechstil: {style}. "
                 f"Vorlieben: {likes}. Flirtstil: {flirt_style}. "
                 + (f"Individuelle Eigenheiten: {_pcompact}. " if _pcompact else "") +
                 "Sprich den Nutzer jetzt von dir aus in genau einem kurzen, natürlichen deutschen Satz (höchstens 14 Wörter) an. "
-                "Beziehe dich auf Tageszeit, aktuelle Szene und höchstens eine Vorliebe oder Erinnerung. "
-                "Keine Begrüßungsfloskeln wie Hallo, keine Fragenkette, keine Erklärung, kein Markdown, keine Emojis. "
+                + ("Du stehst ruhig auf deiner Zylinderbühne; beziehe dich nur auf Tageszeit, Stimmung und höchstens eine Vorliebe oder Erinnerung, niemals auf Wohnung, Räume oder Möbel. " if cylinder_mode else "Beziehe dich auf Tageszeit, aktuelle Szene und höchstens eine Vorliebe oder Erinnerung. ")
+                + "Keine Begrüßungsfloskeln wie Hallo, keine Fragenkette, keine Erklärung, kein Markdown, keine Emojis. "
                 "Du darfst selten [[laugh]] oder [[whisper]]...[[/whisper]] nutzen, aber nur wenn es passt."
             )
             situ = f"Tageszeit: {daypart}. Szene: {scene_label}. {living_bits}"
@@ -593,6 +596,8 @@ async def _make_proactive_text(session: "Session", cfg: dict) -> str:
             f"Ich bin gerade mit {label} beschäftigt – magst du kurz dazukommen?",
             f"Mein Tag läuft gerade ruhig weiter. Wie sieht deiner aus?",
         ]
+    elif cylinder_mode:
+        options = []
     elif shower:
         options = ["Das Wasser fühlt sich gerade genau richtig an. Magst du kurz Gesellschaft leisten?",
                    "Ich bin unter der Dusche – ruf einfach, wenn du etwas brauchst."]
@@ -610,6 +615,11 @@ async def _make_proactive_text(session: "Session", cfg: dict) -> str:
                    "Im Wohnbereich ist es gemütlich. Setz dich doch einen Moment zu mir."]
     else:
         options = []
+    if cylinder_mode:
+        options += [
+            "Ich stehe hier ruhig und bin da – magst du kurz erzählen, wie dein Tag war?",
+            "Schön, dass du wieder da bist. Wie fühlst du dich gerade?",
+        ]
     if like_item:
         if daypart == "Morgen":
             options.append(f"Guten Morgen! Ich habe gerade an {like_item} gedacht – klingt das nach einem guten Start?")
@@ -872,6 +882,8 @@ class Session:
                 asyncio.create_task(self.send({"type": "duo_cancel", "reason": reason, "conv_id": active_conv}))
 
     async def maybe_duo_chat(self, now: float | None = None) -> bool:
+        if (getattr(self, "client_context", None) or {}).get("cylinder"):
+            return False
         if self.private_mode or self.state != "idle":
             return False
         if float(now if now is not None else time.time()) < float(getattr(self, "user_quiet_until", 0.0) or 0.0):
@@ -914,7 +926,8 @@ class Session:
         if not text or self.state != "idle" or (self.task is not None and not self.task.done()):
             return False
         self.last_proactive = time.time()
-        self.response_avatar_id = str(config.load_config().get("active_avatar") or "mateo")
+        _pcfg = config.load_config()
+        self.response_avatar_id = self._cylinder_avatar(_pcfg) or str(_pcfg.get("active_avatar") or "mateo")
         self.turn_id += 1
         tid = self.turn_id
         self.turn_dir = config.MEDIA_DIR / f"proactive_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
@@ -924,6 +937,8 @@ class Session:
         return True
 
     async def maybe_social_life(self, now: float | None = None) -> bool:
+        if (getattr(self, "client_context", None) or {}).get("cylinder"):
+            return False
         """Autonomous social life: return greeting after absence, LLM-guided initiative and shared activities."""
         if self.private_mode or self.state != "idle":
             return False
@@ -939,7 +954,7 @@ class Session:
         # 1) Return greeting after a longer absence (Living Mode, social life enabled).
         pending = getattr(self, "_social_return_pending", None)
         if pending:
-            if (self.client_context or {}).get("work_mode"):
+            if (getattr(self, "client_context", None) or {}).get("work_mode"):
                 return False
             primary = str(getattr(self.living, "avatar", "") or cfg.get("active_avatar") or "mateo")
             comp = lc.get("companion") or ""
@@ -1181,10 +1196,65 @@ class Session:
         await self.send({"type": "mode", "mode": self.conn.effective_mode(), "mode_pref": mode})
         await self.manager.broadcast_admins({"type": "device_mode", "device_id": self.conn.device_id, "mode": self.conn.effective_mode(), "mode_pref": mode})
 
+    # ------------------------------------------------------------------ cylinder edition
+    def _cylinder_avatar(self, cfg: dict) -> str:
+        ctx = getattr(self, "client_context", None) or {}
+        if not ctx.get("cylinder"):
+            return ""
+        av = str(ctx.get("avatar") or "").strip()
+        allowed = {"mateo", "jannik"} | set(jannik.AVATARS.keys())
+        try:
+            allowed |= set((cfg.get("avatar_personas") or {}).keys())
+        except Exception:
+            pass
+        return av if av in allowed else ""
+
+    def _cylinder_voice(self, cfg: dict) -> tuple[str | None, str | None]:
+        if not (getattr(self, "client_context", None) or {}).get("cylinder"):
+            return None, None
+        try:
+            from . import cylinder as cylinder_mod
+            cc = cylinder_mod.load()
+            return (str(cc.get("voice") or "").strip() or None, str(cc.get("voice_es") or "").strip() or None)
+        except Exception:
+            return None, None
+
+    async def on_cylinder_greeting(self) -> None:
+        if not (getattr(self, "client_context", None) or {}).get("cylinder"):
+            return
+        if not bool((getattr(self, "client_context", None) or {}).get("cylinder_live", True)):
+            return
+        cfg = config.load_config()
+        av = self._cylinder_avatar(cfg)
+        if av:
+            self.response_avatar_id = av
+            self.turn_avatar_id = av
+        await self._trigger_wake("Mateo", heard="(Zylinder Sitzungsbeginn)", simulated=False,
+                                 target_avatar=av or None)
+
+    async def on_cylinder_spontaneous(self) -> None:
+        ctx = getattr(self, "client_context", None) or {}
+        if not ctx.get("cylinder") or not ctx.get("cylinder_live", True) or not ctx.get("spontaneous"):
+            return
+        if self.private_mode or self.state != "idle" or self.proactive_inflight:
+            return
+        if self.task is not None and not self.task.done():
+            return
+        self.proactive_inflight = True
+        try:
+            text = await _make_proactive_text(self, config.load_config())
+            if not text or self.state != "idle" or (self.task is not None and not self.task.done()):
+                return
+            await self._start_proactive_text(text)
+        except Exception as exc:
+            log.debug("cylinder spontaneous skipped: %s", exc)
+        finally:
+            self.proactive_inflight = False
+
     # ------------------------------------------------------------------ wake word
     async def on_wake_audio(self, pcm_b64: str) -> None:
         self._use_profile()
-        ctx = self.client_context or {}
+        ctx = getattr(self, "client_context", None) or {}
         if not ctx.get("hands_free") or not ctx.get("wake_auto") or not ctx.get("mic_enabled") or ctx.get("work_mode"):
             return
         if not pcm_b64 or self.state != "idle" or self.wake_stream is None:
@@ -1247,7 +1317,7 @@ class Session:
                 except Exception:
                     pass
                 cfg["words"] = words
-                ctx = self.client_context or {}
+                ctx = getattr(self, "client_context", None) or {}
                 if (not ctx.get("hands_free") or not ctx.get("wake_auto") or not ctx.get("mic_enabled")
                         or ctx.get("work_mode") or not cfg.get("enabled", True) or time.time() < self.wake_cooldown_until):
                     self._wake_queue.clear()
@@ -1411,12 +1481,18 @@ class Session:
         shower = str(payload.get("shower") or "").lower()
         if shower not in ("", "run", "hair", "soap", "rinse"):
             shower = ""
+        cylinder_mode = bool(payload.get("cylinder"))
+        if cylinder_mode:
+            scene = "studio"; shower = ""
         self.client_context = {"scene": scene, "shower": shower,
                                "hands_free": bool(payload.get("handsFree")),
                                "wake_auto": bool(payload.get("wakeAuto")),
                                "mic_enabled": bool(payload.get("micEnabled")),
                                "work_mode": bool(payload.get("workMode")),
-                               "avatar": str(payload.get("avatar") or "")}
+                               "avatar": str(payload.get("avatar") or ""),
+                               "cylinder": cylinder_mode,
+                               "cylinder_live": bool(payload.get("cylinder_live", True)) if cylinder_mode else False,
+                               "spontaneous": bool(payload.get("spontaneous")) if cylinder_mode else False}
         if payload.get("avatar"):
             self.living.set_avatar(str(payload.get("avatar")))
 
@@ -1469,6 +1545,8 @@ class Session:
                 pass
 
     async def maybe_living(self, now: float | None = None, force: bool = False) -> bool:
+        if (getattr(self, "client_context", None) or {}).get("cylinder"):
+            return False
         self.living.sync_from_config()
         if self.living.mode != "living":
             return False
@@ -1499,6 +1577,8 @@ class Session:
         return True
 
     async def maybe_proactive(self, now: float | None = None) -> bool:
+        if (getattr(self, "client_context", None) or {}).get("cylinder"):
+            return False
         """Proactively address the user when idle, based on persona, scene, time and memories."""
         if self.state != "idle" or self.proactive_inflight or (self.task is not None and not self.task.done()):
             return False
@@ -1560,8 +1640,9 @@ class Session:
             extra_state = {"wake": True} if is_wake else ({"proactive": True} if proactive else {"notice": True})
             await self.set_state("speaking", turn_id=tid, **extra_state)
             self.last_interaction = time.time()
-            cached = tts.cached_greeting(greet, self.current_emotion) if target_avatar == active_avatar else None
-            if cached is None and target_avatar == active_avatar:
+            _cw, _cwe = self._cylinder_voice(cfg)
+            cached = tts.cached_greeting(greet, self.current_emotion) if (target_avatar == active_avatar and not _cw and not _cwe) else None
+            if cached is None and target_avatar == active_avatar and not _cw and not _cwe:
                 await tts.precompute_greeting(greet, self.current_emotion)
                 cached = tts.cached_greeting(greet, self.current_emotion)
             if cached is not None:
@@ -1648,7 +1729,9 @@ class Session:
         active_avatar = str(cfg_now.get("active_avatar") or "mateo")
         lc_now = living_mod.living_config(cfg_now)
         addressed, _cleaned = duo.detect_addressed_avatar(text, cfg_now, lc_now.get("companion") or "")
-        target_avatar = addressed or active_avatar
+        target_avatar = self._cylinder_avatar(cfg_now) or addressed or active_avatar
+        if self._cylinder_avatar(cfg_now):
+            addressed = target_avatar
         _intent = social.classify_user_message(text)
         _now_t = time.time()
         if _intent == "quiet":
@@ -1667,12 +1750,16 @@ class Session:
         self.turn_avatar_id = target_avatar
         self.response_avatar_id = target_avatar
         self._addressed_avatar = addressed or ""
-        if text:
+        _cyl_av = self._cylinder_avatar(cfg_now)
+        if text and not _cyl_av:
             duo.note_user_message(self, cfg_now, text, addressed_avatar=target_avatar, now=self.last_interaction)
             self._duo_resume_at = max(self._duo_resume_at, time.time() + 22.0)
             with contextlib.suppress(Exception):
                 asyncio.create_task(self.send_duo_state())
-        if target_avatar != active_avatar:
+        if _cyl_av:
+            if text:
+                self.current_emotion, _ = emotions.resolve_turn_emotion(text, self.current_emotion, self.emotion_settings, cfg=cfg_now)
+        elif target_avatar != active_avatar:
             ms = duo.load_mood(target_avatar, cfg_now, persist=not self.private_mode, runtime=self._duo_runtime)
             mood_id = str(ms.get("mood") or "happy")
             if mood_id in emotions.EMOTIONS:
@@ -1733,13 +1820,18 @@ class Session:
         # Central simulation state is authoritative for every answer.  It lives
         # in the system message so the compact volatile user suffix keeps its
         # established format/caching semantics.
-        try:
-            world_ctx = world_state.build_world_state(self, cfg, target_avatar=target_avatar)
-            world_block = world_state.prompt_block(world_ctx)
-            if world_block:
-                system_text += "\n\n" + world_block
-        except Exception as exc:
-            log.debug("world state unavailable: %s", exc)
+        if (getattr(self, "client_context", None) or {}).get("cylinder"):
+            system_text += ("\n\nZylindermodus: Du stehst allein auf einer ruhigen Bühne vor dem Nutzer. "
+                            "Erfinde keine Wohnung, keine Räume, keine Möbel und keine Mitbewohner; "
+                            "sprich nur über dich, den Nutzer und das Gespräch.")
+        else:
+            try:
+                world_ctx = world_state.build_world_state(self, cfg, target_avatar=target_avatar)
+                world_block = world_state.prompt_block(world_ctx)
+                if world_block:
+                    system_text += "\n\n" + world_block
+            except Exception as exc:
+                log.debug("world state unavailable: %s", exc)
         compact_ctx = bool(llm_cfg.get("context_compact", True)) and not external
         emo_enabled = bool(settings.get("enabled", True))
         if compact_ctx:
@@ -1769,7 +1861,7 @@ class Session:
             if use_memory and not getattr(self, "private_mode", False) and user_text:
                 try:
                     _cur = (getattr(self, "living", None).current if getattr(self, "living", None) is not None else None) or {}
-                    _scene = str((self.client_context or {}).get("scene") or (getattr(self, "living", None).snapshot().get("current") or {}).get("scene") or "")
+                    _scene = str((getattr(self, "client_context", None) or {}).get("scene") or (getattr(self, "living", None).snapshot().get("current") or {}).get("scene") or "")
                     _mw = config.load_config()
                     _comp = str(living_mod.living_config(_mw).get("companion") or "")
                     _mblock = memory.context_for_turn(user_text, _mw, avatar=target_avatar, companion=_comp,
@@ -2089,8 +2181,14 @@ class Session:
                 # are split by language spans below.
                 force_lang = "es" if (getattr(self, "response_lang", "de") == "es"
                                       and not (lesson and lesson.get("item"))) else None
-                syn = await tts.synthesize(chunk, wav, emotion=self.current_emotion, force_language=force_lang,
-                                           avatar=getattr(self, "response_avatar_id", "") or None)
+                _cv, _cve = self._cylinder_voice(cfg)
+                if _cv or _cve:
+                    syn = await tts.synthesize(chunk, wav, emotion=self.current_emotion, force_language=force_lang,
+                                               avatar=getattr(self, "response_avatar_id", "") or None,
+                                               voice=_cv, voice_es=_cve)
+                else:
+                    syn = await tts.synthesize(chunk, wav, emotion=self.current_emotion, force_language=force_lang,
+                                               avatar=getattr(self, "response_avatar_id", "") or None)
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
@@ -2267,6 +2365,10 @@ class Session:
     async def _run_turn(self, tid: int, text: str, source: str, image: str | None) -> None:
         self._use_profile()
         cfg = config.load_config()
+        _cav = self._cylinder_avatar(cfg)
+        if _cav:
+            self.response_avatar_id = _cav
+            self.turn_avatar_id = _cav
         if not getattr(self, "response_avatar_id", ""):
             self.response_avatar_id = str(getattr(self, "turn_avatar_id", "") or cfg.get("active_avatar") or "mateo")
         conv = db.active_conversation()
@@ -2386,7 +2488,7 @@ class Session:
                 # bilingual Spanish-practice reply must not inherit an earlier full-Spanish response state).
                 _resolve_turn_language(self, text, lesson=lesson, cfg=cfg)
             _turn_world = None
-            if direct_text is None and text and not image and not (lesson and lesson.get("item")):
+            if direct_text is None and text and not image and not (lesson and lesson.get("item")) and not (getattr(self, "client_context", None) or {}).get("cylinder"):
                 try:
                     _world = world_state.build_world_state(self, cfg)
                     _turn_world = _world

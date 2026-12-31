@@ -8,7 +8,7 @@
  */
 'use strict';
 
-var VERSION = 'mateo-v81';
+var VERSION = 'mateo-v82';
 var CACHE_STATIC = 'mateo-static-' + VERSION;
 var CACHE_PAGES = 'mateo-pages-' + VERSION;
 
@@ -33,6 +33,12 @@ var CORE = [
   '/static/rig/atlas.json',
   '/static/avatar/mateo.jpg',
   '/static/avatar/mateo-poster.jpg',
+  '/static/cylinder/cylinder.css?v=1',
+  '/static/cylinder/cylinder_engine.js?v=2',
+  '/static/cylinder/cylinder.js?v=8',
+  '/static/cylinder/cylinder_animations.glb',
+  '/static/cylinder/cylinder_animations.json',
+  '/static/cylinder/cylinder_rig.json',
   '/static/icons/apple-touch-icon-180.png',
   '/static/icons/icon-192.png',
   '/static/icons/icon-512.png',
@@ -125,7 +131,7 @@ function offlineResponse() {
 
 function cachedShell() {
   return caches.open(CACHE_PAGES).then(function (cache) {
-    return cache.match('/').then(function (hit) { return hit || null; });
+    return cache.match('/cylinder').then(function (hit) { return hit || cache.match('/'); }).then(function (hit) { return hit || null; });
   }).catch(function () { return null; });
 }
 
@@ -135,8 +141,11 @@ function handleNavigation(request) {
   var network = fetch(request, { credentials: 'same-origin', cache: 'no-store' }).then(function (res) {
     if (res && res.ok && res.type === 'basic') {
       try {
-        var copy = res.clone();
-        caches.open(CACHE_PAGES).then(function (cache) { return cache.put('/', copy); }).catch(function () {});
+        var reqUrl = new URL(request.url);
+        if (reqUrl.pathname === '/' || reqUrl.pathname === '/cylinder') {
+          var copy = res.clone();
+          caches.open(CACHE_PAGES).then(function (cache) { return cache.put(reqUrl.pathname, copy); }).catch(function () {});
+        }
       } catch (e) {}
     }
     return res;
