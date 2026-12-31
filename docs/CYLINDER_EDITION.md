@@ -1,4 +1,4 @@
-# MATEO VIEW – CYLINDER EDITION (Build `mateo-v84`, 31.12.2026)
+# MATEO VIEW – CYLINDER EDITION (Build `mateo-v85`, 31.12.2026)
 
 Eigenständiger Zylindermodus für einen einzelnen, dauerhaft lebendigen Avatar auf dem zylindrischen Display. Die bisherige Wohnungs-/Mehrbewohner-Engine wird nicht weiterentwickelt und vom Zylindermodus **nicht geladen**; der v81-Stand bleibt als Rückfalloption vollständig erhalten.
 
@@ -7,6 +7,7 @@ Eigenständiger Zylindermodus für einen einzelnen, dauerhaft lebendigen Avatar 
 - **Archivstand v81:** Git-Tag `v81-archive` auf `a80498a` (enthält v81 `65dc866`), Branch `opencode/dev`.
 - **Archivstand v82:** Git-Tag `v82-archive` auf `d79611b`, Bundle/Worktree-Tar unter `../Visible AI Archive/v82-cylinder-edition-backup/`, Spooky-Backups `C:\Temp\backup-v82-cylinder-edition-20261231` und `C:\Temp\backup-v82-before-v83`.
 - **Archivstand v83:** Git-Tag `v83-archive` auf `56afd7a`, Bundle/Worktree-Tar unter `../Visible AI Archive/v83-cylinder-edition-backup/`, Spooky-Backups `C:\Temp\backup-v83-cylinder-edition-20261231` und `C:\Temp\backup-v83-before-v84`.
+- **Archivstand v84:** Git-Tag `v84-archive` auf `ecb73e6`, Bundle/Worktree-Tar unter `../Visible AI Archive/v84-cylinder-edition-backup/`, Spooky-Backups `C:\Temp\backup-v84-cylinder-edition-20261231` und `C:\Temp\backup-v84-before-v85`.
 - **Archivdateien (außerhalb des Repositorys):** `../Visible AI Archive/v81-cylinder-edition-backup/` mit `v81-opencode-dev.bundle`, `v81-worktree-a80498a.tar.gz` und `RESTORE.md`.
 - **Spooky-Sicherung vor dem Rollout:** `C:\Temp\backup-v81-cylinder-edition-20261231\` (vollständige `app/` und `web/` des v81-Produktionsstands).
 - **Arbeitsbranch:** `opencode/cylinder-edition`.
@@ -22,6 +23,7 @@ Eigenständiger Zylindermodus für einen einzelnen, dauerhaft lebendigen Avatar 
 | Darstellung | Schwarzer/neutraler Hintergrund, feste ruhige Kamera, Ganzkörper inkl. Füße, keine Kamerafahrten, keine Debug-/UI-Elemente im Regelbetrieb (Untertitel und Kalibrierhilfe nur opt-in) |
 | Modellwechsel | Avatarwechsel nur im Leerlauf (nicht während Gespräch/Sprache); **Outfitwechsel desselben Avatars sofort** (auch während SPEAKING, ohne Engine-Neustart, Kamera-/Positionsversatz oder Gesprächsunterbrechung); sequenziell mit vollständiger GPU-/Bitmap-Freigabe; wiederholte Wechsel ohne Speicherleck (12 Wechsel geprüft) |
 | Natural Life (v84) | 127 kuratierte Clips (15 Gruppen) aus dem gesamten Animationsarchiv; kontrollierter Bewegungsbereich (Radius 0,33 m, z −0,16…+0,22 m), Drehungen 45/90/180/360°, kleine Schritte, Sitzen/Liegen/Knien/Hocke mit Bodenkontakt, Zylinderscheiben-Interaktion mit Zwei-Knochen-Arm-IK, intelligenter Activity Controller mit 24 Aktivitäten, Aktivitätslevel Nacht/Ruhig/Normal/Lebhaft + optionaler Tagesrhythmus, private Ruheaktivitäten nur bei Privatmodus + Nude |
+| Erweiterung v85 | **149 Clips (19,6 MB)**: manuelle Animationsbibliothek mit Kategorien (Alltag, Gestik & Emotionen, Zylinderinteraktionen, Entspannung, Yoga 5, Ballett 10, Gymnastik 4, Tanz 5, Privat 20), Warteschlange/Playlists (max. 20×60, speichern/laden/löschen), Pause/Fortsetzen/Stopp/Zurück/Weiter/Wiederholung/Auto, Haltungsübergänge (`a2_knien_02`/`a2_knien_08`), manuelle Wiedergabe mit Vorrang vor Auto; Privat-Gating (nur Privatmodus + Nude, sofortiger Stopp/Entfernung bei Entzug); Anatomie-Korrekturen (Swing-Twist-Grenzen, Arm-Kollisionskapseln, Zwei-Knochen-Arm-IK, Reach-Clamp, Bodenkontakt) mit Audit (`docs/cylinder_v85/anatomy_audit.json`: 120 automatisch zugelassen, 29 ausgeschlossen); Körperbehaarung aller 8 Avatare als separate v85-GLBs (`assets/avatar3d_v85/`, 32 Dateien, individuelle Haarfarbe, einzelne Strähnen, `hair=0` für Vorher-Vergleich) |
 | Outfits | Alle 4 vorhandenen Outfits pro Avatar: **Alltag, Sport, Basis, Nude**; Auswahl pro Avatar in `data/cylinder.json` (`outfits_by_avatar`) persistiert; Basis/Nude nur bei aktivem Privatmodus (sonst 403 auf dem Zylinder-Modellpfad und Fallback auf Alltag) |
 | Privatmodus | Schalter in `/cylinder/control` mit sichtbarem Status; persistiert in `data/cylinder.json`; synchronisiert die bestehende Gesprächssitzung per WS `set_private`; bei Avatarwechsel konsistent; keine neue Schlüssel-/Passwortmaske; private Aktivitäten nur bei Privatmodus **und** Outfit Nude, sonst sofortiger kontrollierter Abbruch |
 | Kalibrierung | Persistiert in `data/cylinder.json`: Auflösung, Avatargröße, Position X/Y, Kamera-Blickwinkel, Kamerahöhe/-abstand, Zylinder-Zoom, Sicherheitsränder oben/unten, Hintergrund, Projektionsmodus; Anzeige übernimmt automatisch; optionaler Sicherheitsrahmen |
@@ -44,9 +46,9 @@ Eigenständiger Zylindermodus für einen einzelnen, dauerhaft lebendigen Avatar 
 
 **Root Motion & Füße:** `_neutralizeRootClip` sperrt die horizontale Weltposition der Root-Knochen in allen Clips; `_groundPose` setzt den tiefsten Fuß-/Körperpunkt jedes Frames auf Bodenhöhe 0 und misst zusätzlich linken/rechten Fuß separat. Geprüft: Root-Drift 0,000 m in allen 44 Clips; Bodenfehler 0,000 m; maximale einseitige Fußentlastung 0,018 m bei einzelnen Stand-Gesten (natürliche Fersenentlastung), sonst 0,000 m (`docs/cylinder_clip_audit.json`). `a2_flirtgruss_01` (Fußhub 0,21 m), `arms_behind_head` (sitzend) und `a2_emotion_01` wurden aus dem Katalog entfernt.
 
-## 4. Animationskatalog (44 Clips, ca. 5,0 MB)
+## 4. Animationskatalog (149 Clips, ca. 19,6 MB)
 
-`tools/build_cylinder_assets.py` extrahiert ausschließlich kuratierte stehende Clips aus den vorhandenen Paketen in `web/static/cylinder/cylinder_animations.glb` und erzeugt `cylinder_animations.json` (Katalog) sowie `cylinder_rig.json` (Retarget-Ruhepose). Kriterien: stehend, keine Fortbewegung, keine Möbel-/Sitz-/Laufanimation, keine Root-Reise; tatsächliche Eignung zusätzlich numerisch (Fuß-/Root-Audit) und visuell geprüft. Wohnungs-, Raum-, Sitz-, Tanz-, Küchen-/Bad-/Arbeits- und Paaranimationen werden nicht geladen. Details: `docs/cylinder_animation_catalog.json`.
+`tools/build_cylinder_assets.py` extrahiert kuratierte Clips aus den vorhandenen Paketen in `web/static/cylinder/cylinder_animations.glb` und erzeugt `cylinder_animations.json` (Katalog inkl. `manual_category`, `static_pose`, `hold_s`, `auto_allowed`, `anatomy_flags`) sowie `cylinder_rig.json`. v85 enthält zusätzlich Yoga, Ballett-Posen, Gymnastik, Tanz, Alltag/Gestik/Entspannung und 20 nicht-explizite private Clips; Möbel-/Wohnungs-/Küchen-/Bad-/Arbeits-/Paar-/explizite Clips werden nicht geladen. Details: `docs/cylinder_animation_catalog.json`, `docs/cylinder_v85/REPORT.md`.
 
 ## 5. Gesprächszustandsmaschine
 
@@ -89,15 +91,15 @@ Verbindliche Zustände: `IDLE`, `ATTENTIVE`, `LISTENING`, `THINKING`, `SPEAKING`
 
 ## 9. Bedienoberfläche
 
-- `/cylinder/control`: Avatar, **Outfit (Alltag/Sport/Basis/Nude, privatmodus-gesteuert)**, **Privatmodus (Schalter + Status)**, Live-Modus pausieren/aktivieren, Mikrofon ein/aus, einmaliges Sprechen, Unterbrechen, spontane Ansprache (aktiv, Gesten, Begrüßung, seltene Ansprache, Abstände, Ruhemodus), Stimme DE/ES mit **direkter Hörprobe** (5 Kategorien, Audio-Player, Synthesezeit), Kalibrierung inkl. Zurücksetzen und Sicherheitsrahmen, Live-Status der Anzeige (Zustand, Outfit, Emotion, FPS, Clip, Bewegung, Fußkontakt, Standortabweichung, Mikrofon, privat).
+- `/cylinder/control`: Avatar, **Outfit (Alltag/Sport/Basis/Nude, privatmodus-gesteuert)**, **Privatmodus (Schalter + Status)**, **Animationen & Wiedergabe** (Kategorie-/Clip-Liste, Sofort abspielen, Warteschlange hinzufügen/umsortieren/entfernen/leeren/abspielen, Pause/Fortsetzen/Stopp/Zurück/Weiter/Auto, Loop für Clip/Liste, Playlists speichern/laden/löschen, Status), **Aktivität & Tagesrhythmus**, Live-Modus pausieren/aktivieren, Mikrofon ein/aus, einmaliges Sprechen, Unterbrechen, spontane Ansprache, Stimme DE/ES mit **direkter Hörprobe** (5 Kategorien, Audio-Player, Synthesezeit), Kalibrierung inkl. Zurücksetzen und Sicherheitsrahmen, Live-Status der Anzeige.
 - `/cylinder`: ausschließlich Darstellung. Status über `POST /api/cylinder/heartbeat` und `GET /api/cylinder/status` (nur im Speicher, keine Secrets/Inhalte).
 - Administration verlinkt auf `/cylinder/control`; `/` und `/admin` (klassischer v81-Fallback) bleiben funktionsfähig.
 
 ## 10. Server-API (privates Netz, ohne Schlüssel/Anmeldemaske)
 
 - `GET /cylinder`, `GET /cylinder/control`
-- `GET/PUT /api/cylinder/config`
-- `POST /api/cylinder/command` (`live`, `mic`, `listen_once`, `interrupt`, `gesture`, `greet`, `spontaneous`, `emotion`, `calibrate`, `fullscreen`, `reload`, `say`, `sync`)
+- `GET/PUT /api/cylinder/config` (inkl. `playlists` und `activity`; `manual*`-Felder im Heartbeat/Status)
+- `POST /api/cylinder/command` (`live`, `mic`, `listen_once`, `interrupt`, `gesture`, `greet`, `spontaneous`, `emotion`, `calibrate`, `fullscreen`, `reload`, `say`, `sync`, `manual_play`, `manual_pause`, `manual_resume`, `manual_stop`, `manual_next`, `manual_prev`, `manual_auto`, `manual_loop`, `manual_set_queue`)
 - `POST /api/cylinder/heartbeat`, `GET /api/cylinder/status`
 - `POST /api/cylinder/voice/preview` (direkte lokale Hörprobe, liefert WAV-URL/Dauer/Timeline/`tts_ms`)
 - Neue WS-Nachrichten: `cylinder_greeting`, `cylinder_spontaneous`; nutzt bestehendes `set_private`/`private` für den Privatmodus
@@ -105,4 +107,4 @@ Verbindliche Zustände: `IDLE`, `ATTENTIVE`, `LISTENING`, `THINKING`, `SPEAKING`
 
 ## 11. Abnahme und Nachweise
 
-Siehe `docs/cylinder_acceptance.md` (laufend aktualisiert), den v84-Bericht `docs/cylinder_v84/REPORT.md` und den v83-Bericht `docs/cylinder_v83/REPORT.md`: lokale Tests, Produktions-Visualprüfung, Avatarwechsel, Gesten-/Fußaudit, Lippensynchronisations-Videos/Kontaktbögen (Deutsch + Spanisch), Stimmenvergleich (lokal + Spooky), Privatmodus/Outfit-Wechsel, 30 Sprachinteraktionen (lokal + Produktion), Verbindungsunterbrechung, Messwerte und ehrliche Grenzen (kein physisches Zylinderdisplay/iPhone in diesem Lauf).
+Siehe `docs/cylinder_acceptance.md` (laufend aktualisiert), den v85-Bericht `docs/cylinder_v85/REPORT.md`, den v84-Bericht `docs/cylinder_v84/REPORT.md` und den v83-Bericht `docs/cylinder_v83/REPORT.md`: lokale Tests, Produktions-Visualprüfung, Avatarwechsel, Gesten-/Fußaudit, Lippensynchronisations-Videos/Kontaktbögen (Deutsch + Spanisch), Stimmenvergleich (lokal + Spooky), Privatmodus/Outfit-Wechsel, 30 Sprachinteraktionen (lokal + Produktion), Verbindungsunterbrechung, Messwerte und ehrliche Grenzen (kein physisches Zylinderdisplay/iPhone in diesem Lauf).

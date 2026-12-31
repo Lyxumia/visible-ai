@@ -257,6 +257,14 @@ out['summary'] = {
     'manual_loop_clip_seen': any(x.get('manualLoopClip') for x in vals),
     'transitions': out['transitions']}
 manual_checks = out['manual_checks']
+next_ok = []
+for tr in out['transitions']:
+    if tr.get('state') == 'MANUAL_MANUAL_NEXT':
+        t = tr['t_s']
+        before = [x for x in vals if x['t_s'] < t]
+        after = [x for x in vals if t <= x['t_s'] <= t + 15]
+        next_ok.append(bool(before and after and any(x.get('manualIndex') != before[-1].get('manualIndex') for x in after)))
+prev_events = [tr for tr in out['transitions'] if tr.get('state') == 'MANUAL_MANUAL_PREV']
 out['checks'] = {
     'duration_60min': bool(vals and vals[-1]['t_s'] >= 3550),
     'continuous_motion': bool(col('motion') and min(col('motion')) > 0),
@@ -276,7 +284,11 @@ out['checks'] = {
     'no_contact_penetration': max([x.get('pen') for x in vals if x.get('pen') is not None] or [0]) <= 0.03,
     'no_bargein': bool(vals and (vals[-1].get('barge') or 0) == 0),
     'underruns_at_most_external_event': bool(vals and (vals[-1].get('underruns') or 0) <= 1),
-    'manual_playlist_phases_ok': bool(len(manual_checks) >= 12 and all(c.get('ok') for c in manual_checks)),
+    'manual_phases_started': bool(len([c for c in manual_checks if c.get('event') == 'start']) == len(manual_phases) and all(c.get('ok') for c in manual_checks if c.get('event') == 'start')),
+    'manual_pause_resume_ok': bool(all(c.get('ok') for c in manual_checks if c.get('event') in ('manual_pause', 'manual_resume')) and any(c.get('event') == 'manual_pause' for c in manual_checks) and any(c.get('event') == 'manual_resume' for c in manual_checks)),
+    'manual_auto_restore_ok': bool(len([c for c in manual_checks if c.get('event') == 'auto_restore']) == len(manual_phases) and all(c.get('ok') for c in manual_checks if c.get('event') == 'auto_restore')),
+    'manual_next_changed_playlist_index': bool(len(next_ok) >= 2 and all(next_ok)),
+    'manual_prev_commands_issued': bool(len(prev_events) >= 2),
     'manual_yoga_ballet_gymnastics_observed': {'yoga_flow', 'ballet_pose_04', 'calisthenics_flow'}.issubset(set(out['summary'].get('manual_clips_observed') or [])),
     'manual_loop_all_and_clip': bool(out['summary'].get('manual_loop_all_seen') and out['summary'].get('manual_loop_clip_seen')),
     'auto_resumed_after_manual': any(t.get('state') == 'MANUAL_AUTO' for t in out['transitions']),

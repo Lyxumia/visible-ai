@@ -1,0 +1,161 @@
+{
+ "version": "v85",
+ "timestamp": "2026-12-31 18:22:03",
+ "base_url": "https://macbook-air-von-marco.tail3f381d.ts.net:8443",
+ "magicdns_host": "macbook-air-von-marco.tail3f381d.ts.net",
+ "tailscale_ip": "100.69.82.56",
+ "tls_verification": "system trust store (no -k; ssl_verify_result=0)",
+ "urls": {
+  "display": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/cylinder",
+  "control": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/cylinder/control",
+  "health": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/api/health",
+  "config": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/api/cylinder/config",
+  "status": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/api/cylinder/status",
+  "catalog": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/static/cylinder/cylinder_animations.json",
+  "wss": "wss://macbook-air-von-marco.tail3f381d.ts.net:8443/ws"
+ },
+ "tailscale_config": {
+  "spooky_magicdns": "macbook-air-von-marco.tail3f381d.ts.net",
+  "spooky_tailscale_ip": "100.69.82.56",
+  "serve_mapping": "https://macbook-air-von-marco.tail3f381d.ts.net:8443 -> https+insecure://127.0.0.1:8443 (tailnet only)",
+  "existing_other_serve_ports_preserved": [
+   8444,
+   8445,
+   8446
+  ],
+  "funnel": "tailnet only (no public Funnel)",
+  "router_port_forwarding": "unchanged / none added",
+  "auth": "owner/private Tailscale network; no additional app keys/passwords"
+ },
+ "checks": {
+  "display_https_200": true,
+  "control_https_200": true,
+  "control_manual_ui_present": true,
+  "health_mateo_v85": true,
+  "manifest_start_cylinder": true,
+  "https_no_key_prompt": true,
+  "catalog_v85_https": true,
+  "settings_sync_external_client": true,
+  "settings_restored": true,
+  "display_v85_client_ready": true,
+  "manual_play_sync_https_wss": true,
+  "manual_pause_sync_https_wss": true,
+  "manual_resume_sync_https_wss": true,
+  "manual_stop_sync_https_wss": true,
+  "wss_secure_turn_ok": true,
+  "wss_audio_https_ok": true,
+  "wss_reply_deterministic": true,
+  "secure_context_for_safari_mic": true
+ },
+ "http": {
+  "cylinder": {
+   "status": 200,
+   "has_engine": true,
+   "has_build": true
+  },
+  "control": {
+   "status": 200,
+   "has_control": true,
+   "has_activity": true,
+   "has_private": true,
+   "has_manual_category": true,
+   "has_playlists": true,
+   "has_manual_controls": true
+  },
+  "health": {
+   "status": 200,
+   "build": "mateo-v85",
+   "state": "ok",
+   "tls": true,
+   "pairing_required": false,
+   "local_network_only": true
+  },
+  "manifest": {
+   "status": 200,
+   "start_url": "/cylinder",
+   "display": "standalone"
+  },
+  "config": {
+   "status": 200,
+   "build_outfits": 4
+  },
+  "catalog": {
+   "status": 200,
+   "clips": 149,
+   "categories": [
+    "ballet",
+    "dance",
+    "everyday",
+    "gesture",
+    "gymnastics",
+    "private",
+    "relax",
+    "yoga"
+   ],
+   "auto_allowed": 120,
+   "private_clips": 20
+  }
+ },
+ "wss": {
+  "ws_url": "wss://macbook-air-von-marco.tail3f381d.ts.net:8443/ws",
+  "messages": [
+   {
+    "type": "ready"
+   }
+  ],
+  "chunks": [
+   {
+    "text": "Es ist 18:23 Uhr.",
+    "duration": 2.243,
+    "tts_ms": 991,
+    "has_audio": true,
+    "has_timeline": true
+   }
+  ],
+  "ok": true,
+  "ready": true,
+  "reply": "Es ist 18:23 Uhr.",
+  "turn_done": {
+   "type": "turn_done",
+   "turn_id": 1,
+   "chunks": 1,
+   "total_duration": 2.24,
+   "latency_ms": 1041
+  },
+  "audio_url": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/media/turn_1798737783427_5b305e/0.wav?exp=1798744984&sig=7MSshSRg_inCa40fV9fFYWK2kcjmyAtV67B8X--GH4o",
+  "audio_http_status": 200,
+  "audio_bytes": 98970
+ },
+ "manual_sync": {
+  "checks": {
+   "display_v85_client_ready": true,
+   "manual_play_sync_https_wss": true,
+   "manual_pause_sync_https_wss": true,
+   "manual_resume_sync_https_wss": true,
+   "manual_stop_sync_https_wss": true
+  },
+  "steps": [
+   {
+    "manual_play": {
+     "manualActive": true,
+     "manualClip": "yoga_flow",
+     "manualPlaying": true
+    }
+   },
+   {
+    "manual_pause": {
+     "manualPaused": true,
+     "manualClip": "yoga_flow"
+    }
+   },
+   {
+    "manual_stop": {
+     "manualActive": false,
+     "manualClip": ""
+    }
+   }
+  ],
+  "page_errors": []
+ },
+ "ok": true
+}

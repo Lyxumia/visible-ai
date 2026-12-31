@@ -1,6 +1,28 @@
-# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v84`, 31.12.2026)
+# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v85`, 31.12.2026)
 
-> **Aktueller Stand: v84.** Vollständiger v84-Bericht mit allen Nachweisen: **`docs/cylinder_v84/REPORT.md`**. v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+> **Aktueller Stand: v85.** Vollständiger v85-Bericht mit allen Nachweisen: **`docs/cylinder_v85/REPORT.md`**. v84-, v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+
+## v85 – Kurzübersicht (Build `mateo-v85`)
+
+| Prüfung | Ergebnis | Nachweis |
+|---|---|---|
+| Archivierung v84 | Git-Tag `v84-archive` (`ecb73e6`), Bundle/Tar unter `../Visible AI Archive/v84-cylinder-edition-backup/`, Spooky-Backup `C:\Temp\backup-v84-before-v85` | `docs/cylinder_v85/deployment_spooky.json` |
+| Animationspaket/Manuell | **149 Clips (19,6 MB)**; Kategorien Alltag, Gestik & Emotionen, Zylinderinteraktionen, Entspannung, Yoga (5), Ballett (10), Gymnastik (4), Tanz (5), Privat (20); Warteschlange/Playlists (max. 20×60), Pause/Fortsetzen/Stopp/Zurück/Weiter/Loop/Auto, Übergänge `a2_knien_02/08`; lokale UI **24/24**, API **11/11** | `docs/cylinder_v85/REPORT.md`, `docs/cylinder_v85/videos/` |
+| Private Gating | Private Clips nur bei Privatmodus + Nude; server-/clientseitig, laufender Clip stoppt und Einträge werden bei Entzug entfernt; im Normalfall ausgeblendet/gesperrt | `tests/test_cylinder.py`, `production_verify.json` |
+| Anatomie | Audit 149 Clips: vorher 7 Clips >1,5 cm (max 0,054 m), nachher 5 (max 0,040 m), 5 korrigiert; **120 automatisch zugelassen, 29 ausgeschlossen** (9 nicht-private + 20 private) | `docs/cylinder_v85/anatomy_audit.json` |
+| Körperbehaarung | 8 Avatare × 4 Outfits = **32 v85-GLBs** (161 MB) in `assets/avatar3d_v85/`, Originale unverändert; individuelle Haarfarbe, 19,6k–41k einzelne Strähnen/GLB, Hautmaskierung gegen Kleidung, Regionen Brust/Bauch/Arme/Achseln/Hände/Beine/Füße/Zehen; `?cylinder=1` routet v85, `hair=0` Original; 128 Vorher-Nachher-/Detailbilder | `docs/cylinder_v85/hair_generation_stats.json`, `hair_visual/` |
+| Videos/Visuell | 4 echte MP4 (Yoga 9 s, Ballett-Pose 8 s, Gymnastik 9 s, Playlist-Übergänge 24 s) + Zustandsverläufe; Sichtprüfung neuer Clips | `docs/cylinder_v85/videos/`, `visual_audit/` |
+| Tests | `tests/test_cylinder.py` **42/42 OK**; Gesamtsuite **519 Tests**, 516 bestanden, 3 vorbestehende datumsabhängige `test_v80_quality`-Fehler | `tests/test_cylinder.py` |
+| Deployment Spooky | **48/48 Dateien SHA-256-verifiziert** (16 App/Web + 32 Hair-GLBs), Dienst Running, `/api/health` `mateo-v85`, Produktions-UI **49/49 Checks**; `config.json` `4F8460FA…`, `secrets.json` `8029FB15…`, `cylinder.json` `3E95D1A9…` byteidentisch erhalten | `docs/cylinder_v85/production_verify.json`, `deployment_spooky.json` |
+| Tailscale-Sync | **18/18 Checks**: HTTPS Anzeige/Steuerung/Katalog, manuelle Wiedergabe/Pause/Resume/Stopp über HTTPS-Befehl synchron mit Anzeige-Client über WSS, Settings-Sync, WSS-Turn + Audio, Secure Context; Ports 8444–8446/kein Funnel unverändert | `docs/cylinder_v85/tailscale_access.json` |
+| 60 Minuten | **3594,0 s**, 357 Proben, FPS 60 (Min 58/Max 62), 4 Level à 15 min, 18 Aktivitäten/12 Gruppen, 4 Posturen, Kontakte knock/peek/wipe, Stage ≤0,16 m, Penetration 0, Fußkontakt 0, 788 Blinks, Heap 33 MB (Max 141), 0 Page-Fehler/Barge-ins/Underruns; 3 manuelle Phasen (56 Proben, Yoga/Ballett/Gymnastik/Crossleg, LoopAll+LoopClip, Pause/Resume, Next-Indexwechsel, Prev-Befehle, Auto-Rückkehr 3/3); 2 echte Zeitfragen 1,19 s/1,85 s | `docs/cylinder_v85/long_60min.json`, `long60/` |
+| Grenzen | Kein physisches Zylinderdisplay/iPhone; Headless-Edge/WebGL; Groq-Tageskontingent fast erschöpft (kein neuer 30er-Produktionslauf); Haarverbesserung texturbasiert; visuelle/auditive Endabnahme offen | `docs/cylinder_v85/REPORT.md` |
+
+---
+
+## v84 – Kurzübersicht (Build `mateo-v84`, 31.12.2026)
+
+> Historischer Nachweis. Vollständiger v84-Bericht: **`docs/cylinder_v84/REPORT.md`**.
 
 ## v84 – Kurzübersicht (Build `mateo-v84`)
 

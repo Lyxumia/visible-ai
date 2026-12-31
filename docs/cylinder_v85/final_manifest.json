@@ -1,0 +1,49 @@
+{
+ "version": "v85",
+ "timestamp": "2026-12-31 19:26:27",
+ "commit": "bbb0db1",
+ "branch": "opencode/cylinder-edition",
+ "files_verified": 48,
+ "data_preserved": {
+  "config.json": "4F8460FAF3D8015EF7D4FBF45B633098799B6C1487671B3A96B67AD854A54CAC",
+  "secrets.json": "8029FB15930ED79828AD43F796678BF7FC76BEA7C8E5559F77790B47D7689A41",
+  "cylinder.json": "3E95D1A9FD491D3DF96DC1A5CE0E533839AD1A90BC8D69BB7B3AE3429BD36ED4"
+ },
+ "production_verify": {
+  "ok": true,
+  "checks": "49/49"
+ },
+ "tailscale": {
+  "ok": true,
+  "checks": "18/18"
+ },
+ "long_60min": {
+  "report": "docs/cylinder_v85/long_60min.json",
+  "ok": true,
+  "duration_s": 3594.0,
+  "samples": 357,
+  "fps_median": 60,
+  "fps_min": 58,
+  "fps_max": 62,
+  "page_errors": 0,
+  "barge_in": 0,
+  "audio_underruns": 0,
+  "activities": 18,
+  "groups": 12,
+  "postures": 4,
+  "manual_active_samples": 56,
+  "manual_phases": 3,
+  "manual_clips_observed": [
+   "a2_knien_02",
+   "a2_knien_08",
+   "ballet_pose_04",
+   "calisthenics_flow",
+   "crossleg",
+   "yoga_flow"
+  ],
+  "interactions_ttfs_s": [
+   1.19,
+   1.85
+  ]
+ }
+}
