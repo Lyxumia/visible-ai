@@ -1,0 +1,2148 @@
+{
+ "version": "v83",
+ "method": "GLB JSON/binary inspection of all 8 avatars (alltag; basis/nude/sport share rig/geometry), morph targets + skin weights.",
+ "avatars": [
+  {
+   "file": "anton_drieger_alltag.glb",
+   "morph_targets": [
+    "ArmFlex_L",
+    "ArmFlex_R"
+   ],
+   "has_lip_morph_targets": false,
+   "face_bones": [
+    "b__CAS_Chin__",
+    "b__CAS_Glasses__",
+    "b__CAS_JawComp__",
+    "b__CAS_L_Breast__",
+    "b__CAS_L_EyeArea__",
+    "b__CAS_L_EyeScale__",
+    "b__CAS_L_Nostril__",
+    "b__CAS_LowerMouthArea__",
+    "b__CAS_NoseArea__",
+    "b__CAS_NoseBridge__",
+    "b__CAS_NoseTip__",
+    "b__CAS_R_Breast__",
+    "b__CAS_R_EyeArea__",
+    "b__CAS_R_EyeScale__",
+    "b__CAS_R_Nostril__",
+    "b__CAS_UpperMouthArea__",
+    "b__Jaw__",
+    "b__L_Cheek__",
+    "b__L_Eye__",
+    "b__L_InBrow__",
+    "b__L_LoLid__",
+    "b__L_LoLip__",
+    "b__L_MidBrow__",
+    "b__L_Mouth__",
+    "b__L_OutBrow__",
+    "b__L_Squint__",
+    "b__L_UpLid__",
+    "b__L_UpLip__",
+    "b__LoLip__",
+    "b__R_Cheek__",
+    "b__R_Eye__",
+    "b__R_InBrow__",
+    "b__R_LoLid__",
+    "b__R_LoLip__",
+    "b__R_MidBrow__",
+    "b__R_Mouth__",
+    "b__R_OutBrow__",
+    "b__R_Squint__",
+    "b__R_UpLid__",
+    "b__R_UpLip__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3",
+    "b__UpLip__"
+   ],
+   "face_bones_weighted": {
+    "b__L_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__L_LoLid__": {
+     "total_weight": 9.8,
+     "dominant_vertices": 9
+    },
+    "b__L_UpLid__": {
+     "total_weight": 61.3,
+     "dominant_vertices": 67
+    },
+    "b__CAS_L_EyeScale__": {
+     "total_weight": 55.7,
+     "dominant_vertices": 61
+    },
+    "b__L_InBrow__": {
+     "total_weight": 12.4,
+     "dominant_vertices": 10
+    },
+    "b__L_MidBrow__": {
+     "total_weight": 31.5,
+     "dominant_vertices": 0
+    },
+    "b__L_OutBrow__": {
+     "total_weight": 30.2,
+     "dominant_vertices": 2
+    },
+    "b__CAS_L_EyeArea__": {
+     "total_weight": 9.1,
+     "dominant_vertices": 10
+    },
+    "b__CAS_L_Nostril__": {
+     "total_weight": 10.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseBridge__": {
+     "total_weight": 5.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseTip__": {
+     "total_weight": 15.4,
+     "dominant_vertices": 11
+    },
+    "b__CAS_R_Nostril__": {
+     "total_weight": 10.2,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseArea__": {
+     "total_weight": 77.0,
+     "dominant_vertices": 109
+    },
+    "b__R_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__R_LoLid__": {
+     "total_weight": 9.6,
+     "dominant_vertices": 9
+    },
+    "b__R_UpLid__": {
+     "total_weight": 59.8,
+     "dominant_vertices": 65
+    },
+    "b__CAS_R_EyeScale__": {
+     "total_weight": 54.5,
+     "dominant_vertices": 60
+    },
+    "b__R_InBrow__": {
+     "total_weight": 12.4,
+     "dominant_vertices": 10
+    },
+    "b__R_MidBrow__": {
+     "total_weight": 20.5,
+     "dominant_vertices": 0
+    },
+    "b__R_OutBrow__": {
+     "total_weight": 24.2,
+     "dominant_vertices": 2
+    },
+    "b__CAS_R_EyeArea__": {
+     "total_weight": 9.1,
+     "dominant_vertices": 10
+    },
+    "b__L_Mouth__": {
+     "total_weight": 42.8,
+     "dominant_vertices": 56
+    },
+    "b__L_UpLip__": {
+     "total_weight": 12.2,
+     "dominant_vertices": 10
+    },
+    "b__R_Mouth__": {
+     "total_weight": 41.4,
+     "dominant_vertices": 54
+    },
+    "b__R_UpLip__": {
+     "total_weight": 12.1,
+     "dominant_vertices": 10
+    },
+    "b__UpLip__": {
+     "total_weight": 23.1,
+     "dominant_vertices": 22
+    },
+    "b__CAS_UpperMouthArea__": {
+     "total_weight": 161.8,
+     "dominant_vertices": 143
+    },
+    "b__CAS_Chin__": {
+     "total_weight": 25.4,
+     "dominant_vertices": 22
+    },
+    "b__CAS_JawComp__": {
+     "total_weight": 124.9,
+     "dominant_vertices": 97
+    },
+    "b__L_LoLip__": {
+     "total_weight": 8.1,
+     "dominant_vertices": 4
+    },
+    "b__LoLip__": {
+     "total_weight": 12.9,
+     "dominant_vertices": 18
+    },
+    "b__R_LoLip__": {
+     "total_weight": 8.2,
+     "dominant_vertices": 4
+    },
+    "b__CAS_LowerMouthArea__": {
+     "total_weight": 112.5,
+     "dominant_vertices": 134
+    },
+    "b__Jaw__": {
+     "total_weight": 0.3,
+     "dominant_vertices": 0
+    },
+    "b__L_Cheek__": {
+     "total_weight": 8.4,
+     "dominant_vertices": 0
+    },
+    "b__L_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    },
+    "b__R_Cheek__": {
+     "total_weight": 8.5,
+     "dominant_vertices": 0
+    },
+    "b__R_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    }
+   },
+   "face_bones_without_weight": [
+    "b__CAS_Glasses__",
+    "b__CAS_L_Breast__",
+    "b__CAS_R_Breast__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3"
+   ],
+   "meshes": [
+    {
+     "name": "AntonDrieger_AxillaHair_alltag.001",
+     "primitives": 3,
+     "targets": 0,
+     "targetNames": null
+    },
+    {
+     "name": "AntonDrieger_alltag",
+     "primitives": 1,
+     "targets": 2,
+     "targetNames": [
+      "ArmFlex_L",
+      "ArmFlex_R"
+     ]
+    }
+   ],
+   "images": 3,
+   "joints": 185
+  },
+  {
+   "file": "colten_derozen_alltag.glb",
+   "morph_targets": [
+    "ArmFlex_L",
+    "ArmFlex_R"
+   ],
+   "has_lip_morph_targets": false,
+   "face_bones": [
+    "b__CAS_Chin__",
+    "b__CAS_Glasses__",
+    "b__CAS_JawComp__",
+    "b__CAS_L_Breast__",
+    "b__CAS_L_EyeArea__",
+    "b__CAS_L_EyeScale__",
+    "b__CAS_L_Nostril__",
+    "b__CAS_LowerMouthArea__",
+    "b__CAS_NoseArea__",
+    "b__CAS_NoseBridge__",
+    "b__CAS_NoseTip__",
+    "b__CAS_R_Breast__",
+    "b__CAS_R_EyeArea__",
+    "b__CAS_R_EyeScale__",
+    "b__CAS_R_Nostril__",
+    "b__CAS_UpperMouthArea__",
+    "b__Jaw__",
+    "b__L_Cheek__",
+    "b__L_Eye__",
+    "b__L_InBrow__",
+    "b__L_LoLid__",
+    "b__L_LoLip__",
+    "b__L_MidBrow__",
+    "b__L_Mouth__",
+    "b__L_OutBrow__",
+    "b__L_Squint__",
+    "b__L_UpLid__",
+    "b__L_UpLip__",
+    "b__LoLip__",
+    "b__R_Cheek__",
+    "b__R_Eye__",
+    "b__R_InBrow__",
+    "b__R_LoLid__",
+    "b__R_LoLip__",
+    "b__R_MidBrow__",
+    "b__R_Mouth__",
+    "b__R_OutBrow__",
+    "b__R_Squint__",
+    "b__R_UpLid__",
+    "b__R_UpLip__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3",
+    "b__UpLip__"
+   ],
+   "face_bones_weighted": {
+    "b__L_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__L_LoLid__": {
+     "total_weight": 9.8,
+     "dominant_vertices": 9
+    },
+    "b__L_UpLid__": {
+     "total_weight": 61.3,
+     "dominant_vertices": 67
+    },
+    "b__CAS_L_EyeScale__": {
+     "total_weight": 55.7,
+     "dominant_vertices": 61
+    },
+    "b__L_InBrow__": {
+     "total_weight": 11.3,
+     "dominant_vertices": 10
+    },
+    "b__L_MidBrow__": {
+     "total_weight": 9.4,
+     "dominant_vertices": 0
+    },
+    "b__L_OutBrow__": {
+     "total_weight": 6.6,
+     "dominant_vertices": 2
+    },
+    "b__CAS_L_EyeArea__": {
+     "total_weight": 8.7,
+     "dominant_vertices": 10
+    },
+    "b__CAS_L_Nostril__": {
+     "total_weight": 10.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseBridge__": {
+     "total_weight": 5.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseTip__": {
+     "total_weight": 15.4,
+     "dominant_vertices": 11
+    },
+    "b__CAS_R_Nostril__": {
+     "total_weight": 10.2,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseArea__": {
+     "total_weight": 77.0,
+     "dominant_vertices": 109
+    },
+    "b__R_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__R_LoLid__": {
+     "total_weight": 9.6,
+     "dominant_vertices": 9
+    },
+    "b__R_UpLid__": {
+     "total_weight": 59.8,
+     "dominant_vertices": 65
+    },
+    "b__CAS_R_EyeScale__": {
+     "total_weight": 54.5,
+     "dominant_vertices": 60
+    },
+    "b__R_InBrow__": {
+     "total_weight": 11.3,
+     "dominant_vertices": 10
+    },
+    "b__R_MidBrow__": {
+     "total_weight": 9.4,
+     "dominant_vertices": 0
+    },
+    "b__R_OutBrow__": {
+     "total_weight": 6.6,
+     "dominant_vertices": 2
+    },
+    "b__CAS_R_EyeArea__": {
+     "total_weight": 8.7,
+     "dominant_vertices": 10
+    },
+    "b__L_Mouth__": {
+     "total_weight": 42.7,
+     "dominant_vertices": 56
+    },
+    "b__L_UpLip__": {
+     "total_weight": 12.3,
+     "dominant_vertices": 10
+    },
+    "b__R_Mouth__": {
+     "total_weight": 43.4,
+     "dominant_vertices": 57
+    },
+    "b__R_UpLip__": {
+     "total_weight": 12.4,
+     "dominant_vertices": 10
+    },
+    "b__UpLip__": {
+     "total_weight": 23.1,
+     "dominant_vertices": 22
+    },
+    "b__CAS_UpperMouthArea__": {
+     "total_weight": 160.7,
+     "dominant_vertices": 143
+    },
+    "b__CAS_Chin__": {
+     "total_weight": 25.4,
+     "dominant_vertices": 22
+    },
+    "b__CAS_JawComp__": {
+     "total_weight": 124.7,
+     "dominant_vertices": 97
+    },
+    "b__L_LoLip__": {
+     "total_weight": 8.1,
+     "dominant_vertices": 4
+    },
+    "b__LoLip__": {
+     "total_weight": 12.9,
+     "dominant_vertices": 18
+    },
+    "b__R_LoLip__": {
+     "total_weight": 8.2,
+     "dominant_vertices": 4
+    },
+    "b__CAS_LowerMouthArea__": {
+     "total_weight": 111.8,
+     "dominant_vertices": 133
+    },
+    "b__Jaw__": {
+     "total_weight": 0.3,
+     "dominant_vertices": 0
+    },
+    "b__L_Cheek__": {
+     "total_weight": 7.8,
+     "dominant_vertices": 0
+    },
+    "b__L_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    },
+    "b__R_Cheek__": {
+     "total_weight": 7.8,
+     "dominant_vertices": 0
+    },
+    "b__R_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    }
+   },
+   "face_bones_without_weight": [
+    "b__CAS_Glasses__",
+    "b__CAS_L_Breast__",
+    "b__CAS_R_Breast__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3"
+   ],
+   "meshes": [
+    {
+     "name": "ColtenDeRozen_AxillaHair_alltag.001",
+     "primitives": 3,
+     "targets": 0,
+     "targetNames": null
+    },
+    {
+     "name": "ColtenDeRozen_alltag",
+     "primitives": 1,
+     "targets": 2,
+     "targetNames": [
+      "ArmFlex_L",
+      "ArmFlex_R"
+     ]
+    }
+   ],
+   "images": 3,
+   "joints": 185
+  },
+  {
+   "file": "ian_francis_alltag.glb",
+   "morph_targets": [
+    "ArmFlex_L",
+    "ArmFlex_R"
+   ],
+   "has_lip_morph_targets": false,
+   "face_bones": [
+    "b__CAS_Chin__",
+    "b__CAS_Glasses__",
+    "b__CAS_JawComp__",
+    "b__CAS_L_Breast__",
+    "b__CAS_L_EyeArea__",
+    "b__CAS_L_EyeScale__",
+    "b__CAS_L_Nostril__",
+    "b__CAS_LowerMouthArea__",
+    "b__CAS_NoseArea__",
+    "b__CAS_NoseBridge__",
+    "b__CAS_NoseTip__",
+    "b__CAS_R_Breast__",
+    "b__CAS_R_EyeArea__",
+    "b__CAS_R_EyeScale__",
+    "b__CAS_R_Nostril__",
+    "b__CAS_UpperMouthArea__",
+    "b__Jaw__",
+    "b__L_Cheek__",
+    "b__L_Eye__",
+    "b__L_InBrow__",
+    "b__L_LoLid__",
+    "b__L_LoLip__",
+    "b__L_MidBrow__",
+    "b__L_Mouth__",
+    "b__L_OutBrow__",
+    "b__L_Squint__",
+    "b__L_UpLid__",
+    "b__L_UpLip__",
+    "b__LoLip__",
+    "b__R_Cheek__",
+    "b__R_Eye__",
+    "b__R_InBrow__",
+    "b__R_LoLid__",
+    "b__R_LoLip__",
+    "b__R_MidBrow__",
+    "b__R_Mouth__",
+    "b__R_OutBrow__",
+    "b__R_Squint__",
+    "b__R_UpLid__",
+    "b__R_UpLip__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3",
+    "b__UpLip__"
+   ],
+   "face_bones_weighted": {
+    "b__L_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__L_LoLid__": {
+     "total_weight": 9.8,
+     "dominant_vertices": 9
+    },
+    "b__L_UpLid__": {
+     "total_weight": 60.6,
+     "dominant_vertices": 66
+    },
+    "b__CAS_L_EyeScale__": {
+     "total_weight": 55.5,
+     "dominant_vertices": 61
+    },
+    "b__L_InBrow__": {
+     "total_weight": 15.4,
+     "dominant_vertices": 10
+    },
+    "b__L_MidBrow__": {
+     "total_weight": 11.7,
+     "dominant_vertices": 0
+    },
+    "b__L_OutBrow__": {
+     "total_weight": 9.8,
+     "dominant_vertices": 2
+    },
+    "b__CAS_L_EyeArea__": {
+     "total_weight": 9.8,
+     "dominant_vertices": 10
+    },
+    "b__CAS_L_Nostril__": {
+     "total_weight": 10.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseBridge__": {
+     "total_weight": 5.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseTip__": {
+     "total_weight": 15.4,
+     "dominant_vertices": 11
+    },
+    "b__CAS_R_Nostril__": {
+     "total_weight": 10.2,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseArea__": {
+     "total_weight": 77.0,
+     "dominant_vertices": 109
+    },
+    "b__R_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__R_LoLid__": {
+     "total_weight": 9.6,
+     "dominant_vertices": 9
+    },
+    "b__R_UpLid__": {
+     "total_weight": 59.8,
+     "dominant_vertices": 65
+    },
+    "b__CAS_R_EyeScale__": {
+     "total_weight": 54.5,
+     "dominant_vertices": 60
+    },
+    "b__R_InBrow__": {
+     "total_weight": 15.9,
+     "dominant_vertices": 10
+    },
+    "b__R_MidBrow__": {
+     "total_weight": 12.2,
+     "dominant_vertices": 0
+    },
+    "b__R_OutBrow__": {
+     "total_weight": 9.4,
+     "dominant_vertices": 2
+    },
+    "b__CAS_R_EyeArea__": {
+     "total_weight": 10.4,
+     "dominant_vertices": 10
+    },
+    "b__L_Mouth__": {
+     "total_weight": 42.7,
+     "dominant_vertices": 56
+    },
+    "b__L_UpLip__": {
+     "total_weight": 12.3,
+     "dominant_vertices": 10
+    },
+    "b__R_Mouth__": {
+     "total_weight": 42.7,
+     "dominant_vertices": 56
+    },
+    "b__R_UpLip__": {
+     "total_weight": 12.3,
+     "dominant_vertices": 10
+    },
+    "b__UpLip__": {
+     "total_weight": 23.1,
+     "dominant_vertices": 22
+    },
+    "b__CAS_UpperMouthArea__": {
+     "total_weight": 160.5,
+     "dominant_vertices": 143
+    },
+    "b__CAS_Chin__": {
+     "total_weight": 25.4,
+     "dominant_vertices": 22
+    },
+    "b__CAS_JawComp__": {
+     "total_weight": 136.3,
+     "dominant_vertices": 97
+    },
+    "b__L_LoLip__": {
+     "total_weight": 8.1,
+     "dominant_vertices": 4
+    },
+    "b__LoLip__": {
+     "total_weight": 12.9,
+     "dominant_vertices": 18
+    },
+    "b__R_LoLip__": {
+     "total_weight": 8.2,
+     "dominant_vertices": 4
+    },
+    "b__CAS_LowerMouthArea__": {
+     "total_weight": 112.5,
+     "dominant_vertices": 134
+    },
+    "b__Jaw__": {
+     "total_weight": 0.3,
+     "dominant_vertices": 0
+    },
+    "b__L_Cheek__": {
+     "total_weight": 11.5,
+     "dominant_vertices": 0
+    },
+    "b__L_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    },
+    "b__R_Cheek__": {
+     "total_weight": 11.4,
+     "dominant_vertices": 0
+    },
+    "b__R_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    }
+   },
+   "face_bones_without_weight": [
+    "b__CAS_Glasses__",
+    "b__CAS_L_Breast__",
+    "b__CAS_R_Breast__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3"
+   ],
+   "meshes": [
+    {
+     "name": "IanFrancis_AxillaHair_alltag.001",
+     "primitives": 3,
+     "targets": 0,
+     "targetNames": null
+    },
+    {
+     "name": "IanFrancis_alltag",
+     "primitives": 1,
+     "targets": 2,
+     "targetNames": [
+      "ArmFlex_L",
+      "ArmFlex_R"
+     ]
+    }
+   ],
+   "images": 3,
+   "joints": 185
+  },
+  {
+   "file": "jannik_schumann_alltag.glb",
+   "morph_targets": [
+    "ArmFlex_L",
+    "ArmFlex_R"
+   ],
+   "has_lip_morph_targets": false,
+   "face_bones": [
+    "b__CAS_Chin__",
+    "b__CAS_Glasses__",
+    "b__CAS_JawComp__",
+    "b__CAS_L_Breast__",
+    "b__CAS_L_EyeArea__",
+    "b__CAS_L_EyeScale__",
+    "b__CAS_L_Nostril__",
+    "b__CAS_LowerMouthArea__",
+    "b__CAS_NoseArea__",
+    "b__CAS_NoseBridge__",
+    "b__CAS_NoseTip__",
+    "b__CAS_R_Breast__",
+    "b__CAS_R_EyeArea__",
+    "b__CAS_R_EyeScale__",
+    "b__CAS_R_Nostril__",
+    "b__CAS_UpperMouthArea__",
+    "b__Jaw__",
+    "b__L_Cheek__",
+    "b__L_Eye__",
+    "b__L_InBrow__",
+    "b__L_LoLid__",
+    "b__L_LoLip__",
+    "b__L_MidBrow__",
+    "b__L_Mouth__",
+    "b__L_OutBrow__",
+    "b__L_Squint__",
+    "b__L_UpLid__",
+    "b__L_UpLip__",
+    "b__LoLip__",
+    "b__R_Cheek__",
+    "b__R_Eye__",
+    "b__R_InBrow__",
+    "b__R_LoLid__",
+    "b__R_LoLip__",
+    "b__R_MidBrow__",
+    "b__R_Mouth__",
+    "b__R_OutBrow__",
+    "b__R_Squint__",
+    "b__R_UpLid__",
+    "b__R_UpLip__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3",
+    "b__UpLip__"
+   ],
+   "face_bones_weighted": {
+    "b__L_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__L_LoLid__": {
+     "total_weight": 9.8,
+     "dominant_vertices": 9
+    },
+    "b__L_UpLid__": {
+     "total_weight": 61.3,
+     "dominant_vertices": 67
+    },
+    "b__CAS_L_EyeScale__": {
+     "total_weight": 55.7,
+     "dominant_vertices": 61
+    },
+    "b__L_InBrow__": {
+     "total_weight": 11.5,
+     "dominant_vertices": 10
+    },
+    "b__L_MidBrow__": {
+     "total_weight": 9.6,
+     "dominant_vertices": 0
+    },
+    "b__L_OutBrow__": {
+     "total_weight": 7.8,
+     "dominant_vertices": 2
+    },
+    "b__CAS_L_EyeArea__": {
+     "total_weight": 8.7,
+     "dominant_vertices": 10
+    },
+    "b__CAS_L_Nostril__": {
+     "total_weight": 10.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseBridge__": {
+     "total_weight": 5.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseTip__": {
+     "total_weight": 15.4,
+     "dominant_vertices": 11
+    },
+    "b__CAS_R_Nostril__": {
+     "total_weight": 10.2,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseArea__": {
+     "total_weight": 77.0,
+     "dominant_vertices": 109
+    },
+    "b__R_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__R_LoLid__": {
+     "total_weight": 9.6,
+     "dominant_vertices": 9
+    },
+    "b__R_UpLid__": {
+     "total_weight": 59.8,
+     "dominant_vertices": 65
+    },
+    "b__CAS_R_EyeScale__": {
+     "total_weight": 54.5,
+     "dominant_vertices": 60
+    },
+    "b__R_InBrow__": {
+     "total_weight": 11.3,
+     "dominant_vertices": 10
+    },
+    "b__R_MidBrow__": {
+     "total_weight": 9.4,
+     "dominant_vertices": 0
+    },
+    "b__R_OutBrow__": {
+     "total_weight": 6.6,
+     "dominant_vertices": 2
+    },
+    "b__CAS_R_EyeArea__": {
+     "total_weight": 8.7,
+     "dominant_vertices": 10
+    },
+    "b__L_Mouth__": {
+     "total_weight": 42.1,
+     "dominant_vertices": 55
+    },
+    "b__L_UpLip__": {
+     "total_weight": 12.1,
+     "dominant_vertices": 10
+    },
+    "b__R_Mouth__": {
+     "total_weight": 42.7,
+     "dominant_vertices": 56
+    },
+    "b__R_UpLip__": {
+     "total_weight": 12.3,
+     "dominant_vertices": 10
+    },
+    "b__UpLip__": {
+     "total_weight": 23.1,
+     "dominant_vertices": 22
+    },
+    "b__CAS_UpperMouthArea__": {
+     "total_weight": 160.3,
+     "dominant_vertices": 143
+    },
+    "b__CAS_Chin__": {
+     "total_weight": 25.4,
+     "dominant_vertices": 22
+    },
+    "b__CAS_JawComp__": {
+     "total_weight": 124.7,
+     "dominant_vertices": 97
+    },
+    "b__L_LoLip__": {
+     "total_weight": 8.1,
+     "dominant_vertices": 4
+    },
+    "b__LoLip__": {
+     "total_weight": 12.9,
+     "dominant_vertices": 18
+    },
+    "b__R_LoLip__": {
+     "total_weight": 8.2,
+     "dominant_vertices": 4
+    },
+    "b__CAS_LowerMouthArea__": {
+     "total_weight": 111.8,
+     "dominant_vertices": 133
+    },
+    "b__Jaw__": {
+     "total_weight": 0.3,
+     "dominant_vertices": 0
+    },
+    "b__L_Cheek__": {
+     "total_weight": 7.8,
+     "dominant_vertices": 0
+    },
+    "b__L_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    },
+    "b__R_Cheek__": {
+     "total_weight": 7.8,
+     "dominant_vertices": 0
+    },
+    "b__R_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    }
+   },
+   "face_bones_without_weight": [
+    "b__CAS_Glasses__",
+    "b__CAS_L_Breast__",
+    "b__CAS_R_Breast__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3"
+   ],
+   "meshes": [
+    {
+     "name": "JannikSchumann_AxillaHair_alltag",
+     "primitives": 3,
+     "targets": 0,
+     "targetNames": null
+    },
+    {
+     "name": "JannikSchumann_alltag",
+     "primitives": 1,
+     "targets": 2,
+     "targetNames": [
+      "ArmFlex_L",
+      "ArmFlex_R"
+     ]
+    }
+   ],
+   "images": 3,
+   "joints": 185
+  },
+  {
+   "file": "johnny_schwarz_alltag.glb",
+   "morph_targets": [
+    "ArmFlex_L",
+    "ArmFlex_R"
+   ],
+   "has_lip_morph_targets": false,
+   "face_bones": [
+    "b__CAS_Chin__",
+    "b__CAS_Glasses__",
+    "b__CAS_JawComp__",
+    "b__CAS_L_Breast__",
+    "b__CAS_L_EyeArea__",
+    "b__CAS_L_EyeScale__",
+    "b__CAS_L_Nostril__",
+    "b__CAS_LowerMouthArea__",
+    "b__CAS_NoseArea__",
+    "b__CAS_NoseBridge__",
+    "b__CAS_NoseTip__",
+    "b__CAS_R_Breast__",
+    "b__CAS_R_EyeArea__",
+    "b__CAS_R_EyeScale__",
+    "b__CAS_R_Nostril__",
+    "b__CAS_UpperMouthArea__",
+    "b__Jaw__",
+    "b__L_Cheek__",
+    "b__L_Eye__",
+    "b__L_InBrow__",
+    "b__L_LoLid__",
+    "b__L_LoLip__",
+    "b__L_MidBrow__",
+    "b__L_Mouth__",
+    "b__L_OutBrow__",
+    "b__L_Squint__",
+    "b__L_UpLid__",
+    "b__L_UpLip__",
+    "b__LoLip__",
+    "b__R_Cheek__",
+    "b__R_Eye__",
+    "b__R_InBrow__",
+    "b__R_LoLid__",
+    "b__R_LoLip__",
+    "b__R_MidBrow__",
+    "b__R_Mouth__",
+    "b__R_OutBrow__",
+    "b__R_Squint__",
+    "b__R_UpLid__",
+    "b__R_UpLip__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3",
+    "b__UpLip__"
+   ],
+   "face_bones_weighted": {
+    "b__L_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__L_LoLid__": {
+     "total_weight": 9.8,
+     "dominant_vertices": 9
+    },
+    "b__L_UpLid__": {
+     "total_weight": 60.6,
+     "dominant_vertices": 66
+    },
+    "b__CAS_L_EyeScale__": {
+     "total_weight": 55.5,
+     "dominant_vertices": 61
+    },
+    "b__L_InBrow__": {
+     "total_weight": 13.2,
+     "dominant_vertices": 10
+    },
+    "b__L_MidBrow__": {
+     "total_weight": 10.7,
+     "dominant_vertices": 0
+    },
+    "b__L_OutBrow__": {
+     "total_weight": 7.2,
+     "dominant_vertices": 2
+    },
+    "b__CAS_L_EyeArea__": {
+     "total_weight": 9.4,
+     "dominant_vertices": 10
+    },
+    "b__CAS_L_Nostril__": {
+     "total_weight": 10.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseBridge__": {
+     "total_weight": 5.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseTip__": {
+     "total_weight": 15.4,
+     "dominant_vertices": 11
+    },
+    "b__CAS_R_Nostril__": {
+     "total_weight": 10.2,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseArea__": {
+     "total_weight": 77.0,
+     "dominant_vertices": 109
+    },
+    "b__R_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__R_LoLid__": {
+     "total_weight": 9.6,
+     "dominant_vertices": 9
+    },
+    "b__R_UpLid__": {
+     "total_weight": 59.8,
+     "dominant_vertices": 65
+    },
+    "b__CAS_R_EyeScale__": {
+     "total_weight": 54.5,
+     "dominant_vertices": 60
+    },
+    "b__R_InBrow__": {
+     "total_weight": 13.3,
+     "dominant_vertices": 10
+    },
+    "b__R_MidBrow__": {
+     "total_weight": 10.8,
+     "dominant_vertices": 0
+    },
+    "b__R_OutBrow__": {
+     "total_weight": 7.2,
+     "dominant_vertices": 2
+    },
+    "b__CAS_R_EyeArea__": {
+     "total_weight": 9.6,
+     "dominant_vertices": 10
+    },
+    "b__L_Mouth__": {
+     "total_weight": 43.8,
+     "dominant_vertices": 57
+    },
+    "b__L_UpLip__": {
+     "total_weight": 12.3,
+     "dominant_vertices": 10
+    },
+    "b__R_Mouth__": {
+     "total_weight": 43.1,
+     "dominant_vertices": 56
+    },
+    "b__R_UpLip__": {
+     "total_weight": 12.3,
+     "dominant_vertices": 10
+    },
+    "b__UpLip__": {
+     "total_weight": 23.1,
+     "dominant_vertices": 22
+    },
+    "b__CAS_UpperMouthArea__": {
+     "total_weight": 160.7,
+     "dominant_vertices": 143
+    },
+    "b__CAS_Chin__": {
+     "total_weight": 36.0,
+     "dominant_vertices": 37
+    },
+    "b__CAS_JawComp__": {
+     "total_weight": 131.5,
+     "dominant_vertices": 99
+    },
+    "b__L_LoLip__": {
+     "total_weight": 10.0,
+     "dominant_vertices": 4
+    },
+    "b__LoLip__": {
+     "total_weight": 17.9,
+     "dominant_vertices": 25
+    },
+    "b__R_LoLip__": {
+     "total_weight": 10.1,
+     "dominant_vertices": 4
+    },
+    "b__CAS_LowerMouthArea__": {
+     "total_weight": 115.7,
+     "dominant_vertices": 139
+    },
+    "b__Jaw__": {
+     "total_weight": 0.3,
+     "dominant_vertices": 0
+    },
+    "b__L_Cheek__": {
+     "total_weight": 8.5,
+     "dominant_vertices": 0
+    },
+    "b__L_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    },
+    "b__R_Cheek__": {
+     "total_weight": 8.5,
+     "dominant_vertices": 0
+    },
+    "b__R_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    }
+   },
+   "face_bones_without_weight": [
+    "b__CAS_Glasses__",
+    "b__CAS_L_Breast__",
+    "b__CAS_R_Breast__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3"
+   ],
+   "meshes": [
+    {
+     "name": "JohnnySchwarz_AxillaHair_alltag.001",
+     "primitives": 3,
+     "targets": 0,
+     "targetNames": null
+    },
+    {
+     "name": "JohnnySchwarz_alltag",
+     "primitives": 1,
+     "targets": 2,
+     "targetNames": [
+      "ArmFlex_L",
+      "ArmFlex_R"
+     ]
+    }
+   ],
+   "images": 3,
+   "joints": 185
+  },
+  {
+   "file": "mark_phillips_alltag.glb",
+   "morph_targets": [
+    "ArmFlex_L",
+    "ArmFlex_R"
+   ],
+   "has_lip_morph_targets": false,
+   "face_bones": [
+    "b__CAS_Chin__",
+    "b__CAS_Glasses__",
+    "b__CAS_JawComp__",
+    "b__CAS_L_Breast__",
+    "b__CAS_L_EyeArea__",
+    "b__CAS_L_EyeScale__",
+    "b__CAS_L_Nostril__",
+    "b__CAS_LowerMouthArea__",
+    "b__CAS_NoseArea__",
+    "b__CAS_NoseBridge__",
+    "b__CAS_NoseTip__",
+    "b__CAS_R_Breast__",
+    "b__CAS_R_EyeArea__",
+    "b__CAS_R_EyeScale__",
+    "b__CAS_R_Nostril__",
+    "b__CAS_UpperMouthArea__",
+    "b__Jaw__",
+    "b__L_Cheek__",
+    "b__L_Eye__",
+    "b__L_InBrow__",
+    "b__L_LoLid__",
+    "b__L_LoLip__",
+    "b__L_MidBrow__",
+    "b__L_Mouth__",
+    "b__L_OutBrow__",
+    "b__L_Squint__",
+    "b__L_UpLid__",
+    "b__L_UpLip__",
+    "b__LoLip__",
+    "b__R_Cheek__",
+    "b__R_Eye__",
+    "b__R_InBrow__",
+    "b__R_LoLid__",
+    "b__R_LoLip__",
+    "b__R_MidBrow__",
+    "b__R_Mouth__",
+    "b__R_OutBrow__",
+    "b__R_Squint__",
+    "b__R_UpLid__",
+    "b__R_UpLip__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3",
+    "b__UpLip__"
+   ],
+   "face_bones_weighted": {
+    "b__L_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__L_LoLid__": {
+     "total_weight": 9.8,
+     "dominant_vertices": 9
+    },
+    "b__L_UpLid__": {
+     "total_weight": 61.3,
+     "dominant_vertices": 67
+    },
+    "b__CAS_L_EyeScale__": {
+     "total_weight": 55.7,
+     "dominant_vertices": 61
+    },
+    "b__L_InBrow__": {
+     "total_weight": 11.3,
+     "dominant_vertices": 10
+    },
+    "b__L_MidBrow__": {
+     "total_weight": 9.4,
+     "dominant_vertices": 0
+    },
+    "b__L_OutBrow__": {
+     "total_weight": 6.6,
+     "dominant_vertices": 2
+    },
+    "b__CAS_L_EyeArea__": {
+     "total_weight": 8.7,
+     "dominant_vertices": 10
+    },
+    "b__CAS_L_Nostril__": {
+     "total_weight": 10.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseBridge__": {
+     "total_weight": 5.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseTip__": {
+     "total_weight": 15.4,
+     "dominant_vertices": 11
+    },
+    "b__CAS_R_Nostril__": {
+     "total_weight": 10.2,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseArea__": {
+     "total_weight": 77.0,
+     "dominant_vertices": 109
+    },
+    "b__R_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__R_LoLid__": {
+     "total_weight": 9.6,
+     "dominant_vertices": 9
+    },
+    "b__R_UpLid__": {
+     "total_weight": 59.8,
+     "dominant_vertices": 65
+    },
+    "b__CAS_R_EyeScale__": {
+     "total_weight": 57.3,
+     "dominant_vertices": 63
+    },
+    "b__R_InBrow__": {
+     "total_weight": 11.3,
+     "dominant_vertices": 10
+    },
+    "b__R_MidBrow__": {
+     "total_weight": 9.4,
+     "dominant_vertices": 0
+    },
+    "b__R_OutBrow__": {
+     "total_weight": 6.6,
+     "dominant_vertices": 2
+    },
+    "b__CAS_R_EyeArea__": {
+     "total_weight": 8.7,
+     "dominant_vertices": 10
+    },
+    "b__L_Mouth__": {
+     "total_weight": 42.7,
+     "dominant_vertices": 56
+    },
+    "b__L_UpLip__": {
+     "total_weight": 12.3,
+     "dominant_vertices": 10
+    },
+    "b__R_Mouth__": {
+     "total_weight": 42.7,
+     "dominant_vertices": 56
+    },
+    "b__R_UpLip__": {
+     "total_weight": 12.3,
+     "dominant_vertices": 10
+    },
+    "b__UpLip__": {
+     "total_weight": 23.1,
+     "dominant_vertices": 22
+    },
+    "b__CAS_UpperMouthArea__": {
+     "total_weight": 160.5,
+     "dominant_vertices": 143
+    },
+    "b__CAS_Chin__": {
+     "total_weight": 25.4,
+     "dominant_vertices": 22
+    },
+    "b__CAS_JawComp__": {
+     "total_weight": 125.4,
+     "dominant_vertices": 97
+    },
+    "b__L_LoLip__": {
+     "total_weight": 8.1,
+     "dominant_vertices": 4
+    },
+    "b__LoLip__": {
+     "total_weight": 12.9,
+     "dominant_vertices": 18
+    },
+    "b__R_LoLip__": {
+     "total_weight": 8.2,
+     "dominant_vertices": 4
+    },
+    "b__CAS_LowerMouthArea__": {
+     "total_weight": 113.9,
+     "dominant_vertices": 136
+    },
+    "b__Jaw__": {
+     "total_weight": 0.3,
+     "dominant_vertices": 0
+    },
+    "b__L_Cheek__": {
+     "total_weight": 7.8,
+     "dominant_vertices": 0
+    },
+    "b__L_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    },
+    "b__R_Cheek__": {
+     "total_weight": 7.8,
+     "dominant_vertices": 0
+    },
+    "b__R_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    }
+   },
+   "face_bones_without_weight": [
+    "b__CAS_Glasses__",
+    "b__CAS_L_Breast__",
+    "b__CAS_R_Breast__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3"
+   ],
+   "meshes": [
+    {
+     "name": "MarkPhillips_AxillaHair_alltag.001",
+     "primitives": 3,
+     "targets": 0,
+     "targetNames": null
+    },
+    {
+     "name": "MarkPhillips_alltag",
+     "primitives": 1,
+     "targets": 2,
+     "targetNames": [
+      "ArmFlex_L",
+      "ArmFlex_R"
+     ]
+    }
+   ],
+   "images": 3,
+   "joints": 185
+  },
+  {
+   "file": "mateo_busch_alltag.glb",
+   "morph_targets": [
+    "ArmFlex_L",
+    "ArmFlex_R"
+   ],
+   "has_lip_morph_targets": false,
+   "face_bones": [
+    "b__CAS_Chin__",
+    "b__CAS_Glasses__",
+    "b__CAS_JawComp__",
+    "b__CAS_L_Breast__",
+    "b__CAS_L_EyeArea__",
+    "b__CAS_L_EyeScale__",
+    "b__CAS_L_Nostril__",
+    "b__CAS_LowerMouthArea__",
+    "b__CAS_NoseArea__",
+    "b__CAS_NoseBridge__",
+    "b__CAS_NoseTip__",
+    "b__CAS_R_Breast__",
+    "b__CAS_R_EyeArea__",
+    "b__CAS_R_EyeScale__",
+    "b__CAS_R_Nostril__",
+    "b__CAS_UpperMouthArea__",
+    "b__Jaw__",
+    "b__L_Cheek__",
+    "b__L_Eye__",
+    "b__L_InBrow__",
+    "b__L_LoLid__",
+    "b__L_LoLip__",
+    "b__L_MidBrow__",
+    "b__L_Mouth__",
+    "b__L_OutBrow__",
+    "b__L_Squint__",
+    "b__L_UpLid__",
+    "b__L_UpLip__",
+    "b__LoLip__",
+    "b__R_Cheek__",
+    "b__R_Eye__",
+    "b__R_InBrow__",
+    "b__R_LoLid__",
+    "b__R_LoLip__",
+    "b__R_MidBrow__",
+    "b__R_Mouth__",
+    "b__R_OutBrow__",
+    "b__R_Squint__",
+    "b__R_UpLid__",
+    "b__R_UpLip__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3",
+    "b__UpLip__"
+   ],
+   "face_bones_weighted": {
+    "b__L_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__L_LoLid__": {
+     "total_weight": 9.8,
+     "dominant_vertices": 9
+    },
+    "b__L_UpLid__": {
+     "total_weight": 61.3,
+     "dominant_vertices": 67
+    },
+    "b__CAS_L_EyeScale__": {
+     "total_weight": 55.7,
+     "dominant_vertices": 61
+    },
+    "b__L_InBrow__": {
+     "total_weight": 13.7,
+     "dominant_vertices": 10
+    },
+    "b__L_MidBrow__": {
+     "total_weight": 11.5,
+     "dominant_vertices": 0
+    },
+    "b__L_OutBrow__": {
+     "total_weight": 9.8,
+     "dominant_vertices": 2
+    },
+    "b__CAS_L_EyeArea__": {
+     "total_weight": 9.4,
+     "dominant_vertices": 10
+    },
+    "b__CAS_L_Nostril__": {
+     "total_weight": 10.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseBridge__": {
+     "total_weight": 5.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseTip__": {
+     "total_weight": 15.4,
+     "dominant_vertices": 11
+    },
+    "b__CAS_R_Nostril__": {
+     "total_weight": 10.2,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseArea__": {
+     "total_weight": 77.0,
+     "dominant_vertices": 109
+    },
+    "b__R_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__R_LoLid__": {
+     "total_weight": 9.6,
+     "dominant_vertices": 9
+    },
+    "b__R_UpLid__": {
+     "total_weight": 59.8,
+     "dominant_vertices": 65
+    },
+    "b__CAS_R_EyeScale__": {
+     "total_weight": 54.5,
+     "dominant_vertices": 60
+    },
+    "b__R_InBrow__": {
+     "total_weight": 13.4,
+     "dominant_vertices": 10
+    },
+    "b__R_MidBrow__": {
+     "total_weight": 11.1,
+     "dominant_vertices": 0
+    },
+    "b__R_OutBrow__": {
+     "total_weight": 8.7,
+     "dominant_vertices": 2
+    },
+    "b__CAS_R_EyeArea__": {
+     "total_weight": 9.4,
+     "dominant_vertices": 10
+    },
+    "b__L_Mouth__": {
+     "total_weight": 41.4,
+     "dominant_vertices": 54
+    },
+    "b__L_UpLip__": {
+     "total_weight": 12.1,
+     "dominant_vertices": 10
+    },
+    "b__R_Mouth__": {
+     "total_weight": 41.4,
+     "dominant_vertices": 54
+    },
+    "b__R_UpLip__": {
+     "total_weight": 12.1,
+     "dominant_vertices": 10
+    },
+    "b__UpLip__": {
+     "total_weight": 23.1,
+     "dominant_vertices": 22
+    },
+    "b__CAS_UpperMouthArea__": {
+     "total_weight": 159.7,
+     "dominant_vertices": 143
+    },
+    "b__CAS_Chin__": {
+     "total_weight": 25.4,
+     "dominant_vertices": 22
+    },
+    "b__CAS_JawComp__": {
+     "total_weight": 124.7,
+     "dominant_vertices": 97
+    },
+    "b__L_LoLip__": {
+     "total_weight": 8.1,
+     "dominant_vertices": 4
+    },
+    "b__LoLip__": {
+     "total_weight": 12.9,
+     "dominant_vertices": 18
+    },
+    "b__R_LoLip__": {
+     "total_weight": 8.2,
+     "dominant_vertices": 4
+    },
+    "b__CAS_LowerMouthArea__": {
+     "total_weight": 111.6,
+     "dominant_vertices": 133
+    },
+    "b__Jaw__": {
+     "total_weight": 0.3,
+     "dominant_vertices": 0
+    },
+    "b__L_Cheek__": {
+     "total_weight": 9.8,
+     "dominant_vertices": 0
+    },
+    "b__L_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    },
+    "b__R_Cheek__": {
+     "total_weight": 9.6,
+     "dominant_vertices": 0
+    },
+    "b__R_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    }
+   },
+   "face_bones_without_weight": [
+    "b__CAS_Glasses__",
+    "b__CAS_L_Breast__",
+    "b__CAS_R_Breast__",
+    "b__Tounge__1",
+    "b__Tounge__2",
+    "b__Tounge__3"
+   ],
+   "meshes": [
+    {
+     "name": "MateoBusch_AxillaHair_alltag.001",
+     "primitives": 3,
+     "targets": 0,
+     "targetNames": null
+    },
+    {
+     "name": "MateoBusch_alltag",
+     "primitives": 1,
+     "targets": 2,
+     "targetNames": [
+      "ArmFlex_L",
+      "ArmFlex_R"
+     ]
+    }
+   ],
+   "images": 3,
+   "joints": 185
+  },
+  {
+   "file": "matthias_schweighoefer_alltag.glb",
+   "morph_targets": [
+    "ArmFlex_L",
+    "ArmFlex_R"
+   ],
+   "has_lip_morph_targets": false,
+   "face_bones": [
+    "b__CAS_Chin__",
+    "b__CAS_Glasses__",
+    "b__CAS_JawComp__",
+    "b__CAS_L_Breast__",
+    "b__CAS_L_EyeArea__",
+    "b__CAS_L_EyeScale__",
+    "b__CAS_L_Nostril__",
+    "b__CAS_LowerMouthArea__",
+    "b__CAS_NoseArea__",
+    "b__CAS_NoseBridge__",
+    "b__CAS_NoseTip__",
+    "b__CAS_R_Breast__",
+    "b__CAS_R_EyeArea__",
+    "b__CAS_R_EyeScale__",
+    "b__CAS_R_Nostril__",
+    "b__CAS_UpperMouthArea__",
+    "b__Jaw__",
+    "b__L_Cheek__",
+    "b__L_Eye__",
+    "b__L_InBrow__",
+    "b__L_LoLid__",
+    "b__L_LoLip__",
+    "b__L_MidBrow__",
+    "b__L_Mouth__",
+    "b__L_OutBrow__",
+    "b__L_Squint__",
+    "b__L_UpLid__",
+    "b__L_UpLip__",
+    "b__LoLip__",
+    "b__R_Cheek__",
+    "b__R_Eye__",
+    "b__R_InBrow__",
+    "b__R_LoLid__",
+    "b__R_LoLip__",
+    "b__R_MidBrow__",
+    "b__R_Mouth__",
+    "b__R_OutBrow__",
+    "b__R_Squint__",
+    "b__R_UpLid__",
+    "b__R_UpLip__",
+    "b__UpLip__"
+   ],
+   "face_bones_weighted": {
+    "b__L_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__L_LoLid__": {
+     "total_weight": 9.8,
+     "dominant_vertices": 9
+    },
+    "b__L_UpLid__": {
+     "total_weight": 61.3,
+     "dominant_vertices": 67
+    },
+    "b__CAS_L_EyeScale__": {
+     "total_weight": 55.7,
+     "dominant_vertices": 61
+    },
+    "b__L_InBrow__": {
+     "total_weight": 12.7,
+     "dominant_vertices": 10
+    },
+    "b__L_MidBrow__": {
+     "total_weight": 10.3,
+     "dominant_vertices": 0
+    },
+    "b__L_OutBrow__": {
+     "total_weight": 7.3,
+     "dominant_vertices": 2
+    },
+    "b__CAS_L_EyeArea__": {
+     "total_weight": 9.1,
+     "dominant_vertices": 10
+    },
+    "b__CAS_L_Nostril__": {
+     "total_weight": 10.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseBridge__": {
+     "total_weight": 5.0,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseTip__": {
+     "total_weight": 15.4,
+     "dominant_vertices": 11
+    },
+    "b__CAS_R_Nostril__": {
+     "total_weight": 10.2,
+     "dominant_vertices": 0
+    },
+    "b__CAS_NoseArea__": {
+     "total_weight": 77.0,
+     "dominant_vertices": 109
+    },
+    "b__R_Eye__": {
+     "total_weight": 87.0,
+     "dominant_vertices": 87
+    },
+    "b__R_LoLid__": {
+     "total_weight": 9.6,
+     "dominant_vertices": 9
+    },
+    "b__R_UpLid__": {
+     "total_weight": 59.8,
+     "dominant_vertices": 65
+    },
+    "b__CAS_R_EyeScale__": {
+     "total_weight": 54.5,
+     "dominant_vertices": 60
+    },
+    "b__R_InBrow__": {
+     "total_weight": 12.4,
+     "dominant_vertices": 10
+    },
+    "b__R_MidBrow__": {
+     "total_weight": 10.2,
+     "dominant_vertices": 0
+    },
+    "b__R_OutBrow__": {
+     "total_weight": 7.3,
+     "dominant_vertices": 2
+    },
+    "b__CAS_R_EyeArea__": {
+     "total_weight": 9.1,
+     "dominant_vertices": 10
+    },
+    "b__L_Mouth__": {
+     "total_weight": 42.7,
+     "dominant_vertices": 56
+    },
+    "b__L_UpLip__": {
+     "total_weight": 12.3,
+     "dominant_vertices": 10
+    },
+    "b__R_Mouth__": {
+     "total_weight": 41.4,
+     "dominant_vertices": 54
+    },
+    "b__R_UpLip__": {
+     "total_weight": 12.1,
+     "dominant_vertices": 10
+    },
+    "b__UpLip__": {
+     "total_weight": 23.1,
+     "dominant_vertices": 22
+    },
+    "b__CAS_UpperMouthArea__": {
+     "total_weight": 160.1,
+     "dominant_vertices": 143
+    },
+    "b__CAS_Chin__": {
+     "total_weight": 25.4,
+     "dominant_vertices": 22
+    },
+    "b__CAS_JawComp__": {
+     "total_weight": 125.7,
+     "dominant_vertices": 97
+    },
+    "b__L_LoLip__": {
+     "total_weight": 8.1,
+     "dominant_vertices": 4
+    },
+    "b__LoLip__": {
+     "total_weight": 12.9,
+     "dominant_vertices": 18
+    },
+    "b__R_LoLip__": {
+     "total_weight": 8.2,
+     "dominant_vertices": 4
+    },
+    "b__CAS_LowerMouthArea__": {
+     "total_weight": 111.7,
+     "dominant_vertices": 133
+    },
+    "b__Jaw__": {
+     "total_weight": 0.3,
+     "dominant_vertices": 0
+    },
+    "b__L_Cheek__": {
+     "total_weight": 8.6,
+     "dominant_vertices": 0
+    },
+    "b__L_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    },
+    "b__R_Cheek__": {
+     "total_weight": 8.7,
+     "dominant_vertices": 0
+    },
+    "b__R_Squint__": {
+     "total_weight": 6.2,
+     "dominant_vertices": 0
+    }
+   },
+   "face_bones_without_weight": [
+    "b__CAS_Glasses__",
+    "b__CAS_L_Breast__",
+    "b__CAS_R_Breast__"
+   ],
+   "meshes": [
+    {
+     "name": "MatthiasSchweighofer_alltag",
+     "primitives": 1,
+     "targets": 2,
+     "targetNames": [
+      "ArmFlex_L",
+      "ArmFlex_R"
+     ]
+    }
+   ],
+   "images": 3,
+   "joints": 173
+  }
+ ],
+ "outfit_consistency": {
+  "anton_drieger": {
+   "alltag": {
+    "bytes": 12920676,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "sport": {
+    "bytes": 12398848,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "basis": {
+    "bytes": 10138696,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "nude": {
+    "bytes": 10499260,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   }
+  },
+  "colten_derozen": {
+   "alltag": {
+    "bytes": 8933548,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "sport": {
+    "bytes": 8726508,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "basis": {
+    "bytes": 9902192,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "nude": {
+    "bytes": 9600084,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   }
+  },
+  "ian_francis": {
+   "alltag": {
+    "bytes": 11331412,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "sport": {
+    "bytes": 8097828,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "basis": {
+    "bytes": 8052392,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "nude": {
+    "bytes": 8490764,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   }
+  },
+  "jannik_schumann": {
+   "alltag": {
+    "bytes": 9732600,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "sport": {
+    "bytes": 9487752,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "basis": {
+    "bytes": 10915360,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "nude": {
+    "bytes": 10911156,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   }
+  },
+  "johnny_schwarz": {
+   "alltag": {
+    "bytes": 13572108,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "sport": {
+    "bytes": 11458732,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "basis": {
+    "bytes": 14133040,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "nude": {
+    "bytes": 14237564,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   }
+  },
+  "mark_phillips": {
+   "alltag": {
+    "bytes": 8007788,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "sport": {
+    "bytes": 10563580,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "basis": {
+    "bytes": 8967252,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "nude": {
+    "bytes": 8945016,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   }
+  },
+  "mateo_busch": {
+   "alltag": {
+    "bytes": 8416600,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "sport": {
+    "bytes": 9147840,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "basis": {
+    "bytes": 11608692,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "nude": {
+    "bytes": 8966336,
+    "face_bones": 44,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   }
+  },
+  "matthias_schweighoefer": {
+   "alltag": {
+    "bytes": 7590504,
+    "face_bones": 41,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "sport": {
+    "bytes": 8574056,
+    "face_bones": 41,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "basis": {
+    "bytes": 10569508,
+    "face_bones": 41,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   },
+   "nude": {
+    "bytes": 10305520,
+    "face_bones": 41,
+    "morph_targets": [
+     "ArmFlex_L",
+     "ArmFlex_R"
+    ]
+   }
+  }
+ }
+}

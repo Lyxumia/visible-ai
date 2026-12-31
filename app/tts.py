@@ -784,10 +784,51 @@ def _trim_edge_silence_wav(wav: Path, lead_ms: float = 20.0, tail_ms: float = 30
         pass
 
 
+def _piper_voice_tuning(model: Path) -> dict[str, float]:
+    """Per-voice prosody defaults (length-independent): natural pauses, stable but lively delivery."""
+    name = model.stem.lower()
+    if "sharvard" in name:
+        tune = {"noise_scale": 0.667, "noise_w_scale": 0.82, "sentence_silence": 0.12}
+    elif "davefx" in name:
+        tune = {"noise_scale": 0.667, "noise_w_scale": 0.82, "sentence_silence": 0.12}
+    elif "karlsson" in name:
+        tune = {"noise_scale": 0.70, "noise_w_scale": 0.88, "sentence_silence": 0.14}
+    elif "thorsten" in name:
+        # v83 benchmark: livelier prosody (0.75/0.95/0.18) lowered ASR word errors on
+        # long German text from 0.118 to 0.029 while staying near-instant locally.
+        tune = {"noise_scale": 0.75, "noise_w_scale": 0.95, "sentence_silence": 0.18}
+    else:
+        tune = {"noise_scale": 0.667, "noise_w_scale": 0.80, "sentence_silence": 0.12}
+    for key, env in (("noise_scale", "VISIBLE_PIPER_NOISE_SCALE"), ("noise_w_scale", "VISIBLE_PIPER_NOISE_W"), ("sentence_silence", "VISIBLE_PIPER_SENTENCE_SILENCE")):
+        raw = os.environ.get(env, "").strip()
+        if raw:
+            try:
+                tune[key] = float(raw)
+            except ValueError:
+                pass
+    return tune
+
+
+def _pronunciation_for_tts(text: str, lang: str) -> str:
+    """Small pronunciation lexicon so names/numbers are spoken naturally by Piper/espeak.
+    Display text, captions and viseme timeline keep the original spelling."""
+    out = str(text or "")
+    if lang == "de":
+        # German espeak tends to swallow the first vowel of "Mateo"; "Matteo" is clearer
+        # without changing the name's sound (verified with local ASR on the real pipeline).
+        out = re.sub(r"\bMateo\b", "Matteo", out)
+    return out
+
+
 async def _synthesize_piper(text: str, wav: Path, model: Path, length_scale: float, lang: str = "de") -> dict:
     t0 = time.perf_counter()
     w = _worker("piper")
-    resp = await w.request({"out": str(wav), "model": str(model), "text": text, "length_scale": max(0.6, min(1.75, float(length_scale)))}, timeout=90)
+    tune = _piper_voice_tuning(model)
+    spoken_text = _pronunciation_for_tts(text, lang)
+    resp = await w.request({"out": str(wav), "model": str(model), "text": spoken_text,
+                            "length_scale": max(0.6, min(1.75, float(length_scale))),
+                            "noise_scale": tune["noise_scale"], "noise_w_scale": tune["noise_w_scale"],
+                            "sentence_silence": tune["sentence_silence"]}, timeout=90)
     if not resp.get("ok") or not wav.exists() or wav.stat().st_size < 1000:
         raise RuntimeError(f"Piper failed: {resp.get('error', 'unknown error')}")
     await asyncio.to_thread(_trim_edge_silence_wav, wav)

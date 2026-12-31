@@ -31,10 +31,22 @@ AVATAR_LABELS = {
     "matthias_schweighoefer": "Matthias Schweighöfer",
 }
 
+OUTFITS: list[dict[str, Any]] = [
+    {"id": "alltag", "name": "Alltag", "private": False},
+    {"id": "sport", "name": "Sport", "private": False},
+    {"id": "basis", "name": "Basis", "private": True},
+    {"id": "nude", "name": "Nude", "private": True},
+]
+OUTFIT_IDS = {o["id"] for o in OUTFITS}
+PRIVATE_OUTFITS = {o["id"] for o in OUTFITS if o["private"]}
+PUBLIC_OUTFITS = OUTFIT_IDS - PRIVATE_OUTFITS
+
 DEFAULT_CONFIG: dict[str, Any] = {
-    "version": 1,
+    "version": 2,
     "avatar": "mateo_busch",
     "outfit": "alltag",
+    "outfits_by_avatar": {},
+    "private_mode": False,
     "live": True,
     "mic_enabled": True,
     "voice": "",
@@ -124,8 +136,25 @@ def _normalize(raw: Any) -> dict[str, Any]:
     avatars = {a["id"] for a in available_avatars()}
     if str(raw.get("avatar") or "") in avatars:
         out["avatar"] = str(raw["avatar"])
-    if str(raw.get("outfit") or "") in ("alltag", "sport"):
-        out["outfit"] = str(raw["outfit"])
+    out["private_mode"] = _bool(raw.get("private_mode"), False)
+    # Per-avatar outfit selection (session-scoped in data/cylinder.json). Private
+    # selections (basis/nude) are kept while private mode is off but never applied.
+    stored: dict[str, str] = {}
+    raw_map = raw.get("outfits_by_avatar")
+    if isinstance(raw_map, dict):
+        for aid, val in raw_map.items():
+            if str(aid) in avatars and str(val) in OUTFIT_IDS:
+                stored[str(aid)] = str(val)
+    # Legacy v82 configs only had a single outfit: migrate it once.
+    if not stored:
+        selected = str(raw.get("outfit") or "")
+        if selected in PUBLIC_OUTFITS or (selected in PRIVATE_OUTFITS and out["private_mode"]):
+            stored[out["avatar"]] = selected
+    out["outfits_by_avatar"] = stored
+    effective = stored.get(out["avatar"], "alltag")
+    if effective in PRIVATE_OUTFITS and not out["private_mode"]:
+        effective = "alltag"
+    out["outfit"] = effective
     for key in ("live", "mic_enabled"):
         if key in raw:
             out[key] = _bool(raw.get(key), out[key])
@@ -208,9 +237,26 @@ def update(patch: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(patch, dict):
         return cur
     merged = copy.deepcopy(cur)
-    for key in ("avatar", "outfit", "live", "mic_enabled", "voice", "voice_es"):
+    for key in ("avatar", "private_mode", "live", "mic_enabled", "voice", "voice_es"):
         if key in patch:
             merged[key] = patch[key]
+    if isinstance(patch.get("outfits_by_avatar"), dict):
+        merged["outfits_by_avatar"] = patch["outfits_by_avatar"]
+    if "avatar" in patch:
+        merged["avatar"] = patch["avatar"]
+    # Outfit selection is stored per avatar. Private outfits are only accepted while
+    # private mode is active (existing private access rule); the stored map is kept.
+    if "outfit" in patch:
+        av = str(merged.get("avatar") or "")
+        want = str(patch.get("outfit") or "")
+        private_on = _bool(merged.get("private_mode"), False)
+        if want in OUTFIT_IDS and (want not in PRIVATE_OUTFITS or private_on):
+            om = dict(merged.get("outfits_by_avatar") or {})
+            om[av] = want
+            merged["outfits_by_avatar"] = om
+        merged["outfit"] = want
+    else:
+        merged["outfit"] = ""
     if isinstance(patch.get("spontaneous"), dict):
         merged["spontaneous"].update(patch["spontaneous"])
     if isinstance(patch.get("calibration"), dict):
@@ -221,12 +267,27 @@ def update(patch: dict[str, Any]) -> dict[str, Any]:
     return saved
 
 
+def available_outfits(avatar: str | None = None) -> list[dict[str, Any]]:
+    """Outfits that really exist on disk, with private gating metadata."""
+    base = config.ASSETS_DIR / "avatar3d"
+    out: list[dict[str, Any]] = []
+    for o in OUTFITS:
+        if avatar:
+            if not (base / f"{avatar}_{o['id']}.glb").is_file():
+                continue
+        out.append(dict(o))
+    return out
+
+
 def public_state() -> dict[str, Any]:
+    avatars = available_avatars()
+    by_avatar = {a["id"]: [o["id"] for o in available_outfits(a["id"])] for a in avatars}
     return {
         "config": load(),
-        "avatars": available_avatars(),
+        "avatars": avatars,
         "voices": available_voices(),
-        "outfits": [{"id": "alltag", "name": "Alltag"}, {"id": "sport", "name": "Sport"}],
+        "outfits": available_outfits(),
+        "outfits_by_avatar": by_avatar,
         "projections": [{"id": "cylinder", "name": "Zylinderprojektion (800×1280)"}, {"id": "flat", "name": "Flach / neutral"}],
         "emotions": ["neutral", "freundlich", "fröhlich", "interessiert", "aufmerksam", "nachdenklich", "überrascht", "verlegen", "traurig", "genervt", "verärgert", "müde", "zuneigung"],
     }
@@ -235,11 +296,12 @@ def public_state() -> dict[str, Any]:
 def set_runtime(payload: dict[str, Any]) -> dict[str, Any]:
     """Store the latest display heartbeat in memory (never persisted, no secrets)."""
     data = {k: payload.get(k) for k in (
-        "connected", "state", "emotion", "avatar", "baseClip", "overrideClip", "fps",
+        "connected", "state", "emotion", "avatar", "outfit", "privateMode", "baseClip", "overrideClip", "fps",
         "frameMsAvg", "frameMsP95", "clips", "footY", "rootDrift", "feetGrounded",
         "motionPerSec", "blinkCount", "gestureCount", "rendered", "micEnabled",
         "livePaused", "speaking", "modelReady", "modelLoading", "animationsReady",
-        "lastError", "width", "height", "viewport", "userAgent")}
+        "lastError", "width", "height", "viewport", "userAgent",
+        "mouthState", "jawAngleDeg", "lipClosure", "speechMouthActive")}
     data["ts"] = time.time()
     with _RUNTIME_LOCK:
         _RUNTIME.clear()

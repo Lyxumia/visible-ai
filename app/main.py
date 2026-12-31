@@ -809,6 +809,61 @@ async def api_cylinder_status(auth: dict = Depends(require_device_or_admin)):
     return {"ok": True, "runtime": cylinder.runtime_status()}
 
 
+VOICE_PREVIEW_SAMPLES = {
+    "greeting": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+    "chat": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+    "emotional": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel.",
+    "long": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+    "spanish": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+}
+VOICE_PREVIEW_LOCK = asyncio.Lock()
+
+
+@app.post("/api/cylinder/voice/preview")
+async def api_cylinder_voice_preview(payload: dict, auth: dict = Depends(require_device_or_admin)):
+    """Direct local TTS preview for the cylinder control (never touches the live turn)."""
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=422, detail="Ungültige Hörprobe")
+    cc = cylinder.load()
+    sample = str(payload.get("sample") or "").strip().lower()
+    lang = str(payload.get("lang") or "de").strip().lower()
+    if sample in VOICE_PREVIEW_SAMPLES:
+        text = VOICE_PREVIEW_SAMPLES[sample]
+        if sample == "spanish":
+            lang = "es"
+    else:
+        text = str(payload.get("text") or "").strip()
+    text = text[:400]
+    if not text:
+        raise HTTPException(status_code=422, detail="Leerer Hörproben-Text")
+    voice = str(payload.get("voice") or "").strip() or None
+    voice_es = str(payload.get("voice_es") or "").strip() or None
+    if voice is None and lang != "es":
+        voice = str(cc.get("voice") or "").strip() or None
+    if voice_es is None and lang == "es":
+        voice_es = str(cc.get("voice_es") or "").strip() or None
+    avatar = str(payload.get("avatar") or cc.get("avatar") or "").strip() or None
+    emotion = str(payload.get("emotion") or "freundlich").strip() or None
+    out = config.MEDIA_DIR / f"cylinder_preview_{uuid.uuid4().hex[:10]}.wav"
+    try:
+        async with VOICE_PREVIEW_LOCK:
+            syn = await tts.synthesize(
+                text, out, voice=voice, voice_es=voice_es, avatar=avatar, emotion=emotion,
+                force_language=("es" if lang == "es" else None),
+            )
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Sprachsynthese fehlgeschlagen: {exc}")
+    rel = out.relative_to(config.MEDIA_DIR).as_posix()
+    signed = security.sign_media(rel, ttl=900)
+    return {
+        "ok": True, "url": signed["url"], "text": syn["text"], "duration": syn["duration"],
+        "tts_ms": syn.get("tts_ms", 0), "timeline": syn.get("timeline"), "sample": sample or None,
+        "lang": lang, "voice": (voice_es or syn.get("voice")) if lang == "es" else (voice or syn.get("voice")),
+        "voice_es": voice_es or syn.get("voice_es"),
+        "spans": syn.get("spans"), "avatar": avatar, "emotion": emotion,
+    }
+
+
 @app.get("/api/client/config")
 async def api_client_config(response: Response, build: str = "", auth: dict = Depends(require_device_or_admin)):
     cfg = config.load_config()
@@ -1003,6 +1058,9 @@ async def api_avatar_3d_model(avatar: str, outfit: str, request: Request):
     if sauna_ctx and outfit != "basis":
         raise HTTPException(status_code=403, detail="Sauna nur mit Basismodell")
     bathroom_basis = outfit == "basis" and (_bathroom_model_context(request) or sauna_ctx)
+    cylinder_ctx = str(request.query_params.get("cylinder") or "").strip().lower() in ("1", "true", "yes")
+    if cylinder_ctx and outfit in ("nude", "basis") and not bool(cylinder.load().get("private_mode")):
+        raise HTTPException(status_code=403, detail="Privatmodus erforderlich")
     if (outfit in ("nude", "basis") and auth.get("role") != "admin"
             and not _device_private(auth.get("device_id")) and not bathroom_basis):
         raise HTTPException(status_code=403, detail="Privatmodus erforderlich")

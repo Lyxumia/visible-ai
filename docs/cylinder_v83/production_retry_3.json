@@ -1,0 +1,25 @@
+{
+ "version": "v83",
+ "timestamp": "2026-12-31 14:44:08",
+ "method": "Real deployed Spooky production retry of failed interaction #3 (\"Wie geht es dir heute?\") from speech_30_production.json.",
+ "prompt": "Wie geht es dir heute?",
+ "attempts": [
+  {
+   "attempt": 1,
+   "ttfs_s": 1.732,
+   "end_s": 6.378,
+   "reply": "Ganz entspannt, ein bisschen Sonne im Kopf und ein neuer Song im Ohr. Und bei dir?",
+   "speaker": "Mateo",
+   "chunks": 3,
+   "emotion": "interessiert",
+   "jaw": 0.8,
+   "lip": 0,
+   "fps": 60,
+   "footY": 0,
+   "drift": 0,
+   "err": ""
+  }
+ ],
+ "page_errors": [],
+ "ok": true
+}

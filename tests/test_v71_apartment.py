@@ -381,9 +381,9 @@ class ApartmentClientContractTests(unittest.TestCase):
         self.assertEqual(self.app, self.app_static)
         self.assertEqual(self.html, (WEB / "static/index.html").read_text(encoding="utf-8"))
         self.assertEqual(self.css, (WEB / "static/styles.css").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v82"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v82';", self.app)
-        self.assertIn("var VERSION = 'mateo-v82';", self.sw)
+        self.assertIn('content="mateo-v83"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v83';", self.app)
+        self.assertIn("var VERSION = 'mateo-v83';", self.sw)
         for tok in ("/static/app.js?v=84", "/static/avatar3d.js?v=50", "/static/avatar3d_layout.js?v=7",
                     "/static/avatar3d_apartment.js?v=12", "/static/avatar3d_companion.js?v=20",
                     "/static/avatar3d_props.js?v=8", "/static/styles.css?v=55", "/static/avatar3d/apartment.json"):

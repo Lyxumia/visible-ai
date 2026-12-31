@@ -77,13 +77,12 @@
     warm_wave: { clip: 'ls_confessing_14', max: 4.6 }
   };
 
-  var MOUTH = {
-    A: [13, .2, 0], E: [8, .75, 0], I: [4, .9, 0], O: [10, 0, .8], U: [5, 0, 1],
-    M: [0, 0, 0], F: [2, .2, 0], L: [8, .3, 0], S: [3, .7, 0], SCH: [4, 0, .55],
-    W: [3, 0, .55], K: [6, .16, 0], N: [4, .23, 0], D: [5, .2, 0]
-  };
-  var NEUTRAL_MOUTH = [0, 0, 0];
-
+  // ---- Viseme model (v83) -------------------------------------------------
+  // Real rig analysis (docs/cylinder_v83/face_rig_analysis.json): all avatars have no lip
+  // morph targets, but a fully weighted facial bone rig (Jaw, CAS_UpperMouthArea,
+  // CAS_LowerMouthArea, UpLip/LoLip, L/R_UpLip/LoLip, L/R_Mouth, cheeks/lids/brows).
+  // Shapes are normalised 0..1 per articulation dimension; the bone layer maps them
+  // with anatomically bounded angles (jaw max ~7 degrees, lips carry the opening).
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
   function mix(a, b, w) { return a.map(function (v, i) { return v + (b[i] - v) * w; }); }
@@ -107,8 +106,40 @@
     var l = Math.sqrt(x * x + y * y + z * z + w * w) || 1;
     out[oi] = x / l; out[oi + 1] = y / l; out[oi + 2] = z / l; out[oi + 3] = w / l;
   }
-
+  var NEUTRAL_SHAPE = { jaw: 0, lower: 0, upper: 0, upperLip: 0, lowerLip: 0, width: 0, round: 0, close: 0, amp: 0 };
+  var VISEME_SHAPES = {
+    A:   { jaw: 0.82, lower: 0.80, upper: 0.65, upperLip: 0.35, lowerLip: 0.65, width: 0.35, round: 0.00, close: 0.00 },
+    E:   { jaw: 0.45, lower: 0.42, upper: 0.30, upperLip: 0.30, lowerLip: 0.38, width: 0.72, round: 0.00, close: 0.00 },
+    I:   { jaw: 0.24, lower: 0.18, upper: 0.20, upperLip: 0.35, lowerLip: 0.22, width: 0.95, round: 0.00, close: 0.00 },
+    O:   { jaw: 0.55, lower: 0.55, upper: 0.42, upperLip: 0.45, lowerLip: 0.55, width: -0.25, round: 0.82, close: 0.00 },
+    U:   { jaw: 0.30, lower: 0.32, upper: 0.24, upperLip: 0.55, lowerLip: 0.50, width: -0.55, round: 1.00, close: 0.00 },
+    M:   { jaw: 0.00, lower: 0.00, upper: 0.00, upperLip: -0.35, lowerLip: -0.45, width: 0.00, round: 0.10, close: 1.00 },
+    F:   { jaw: 0.10, lower: 0.10, upper: 0.10, upperLip: 0.55, lowerLip: -0.25, width: 0.25, round: 0.00, close: 0.30 },
+    L:   { jaw: 0.24, lower: 0.25, upper: 0.15, upperLip: 0.20, lowerLip: 0.35, width: 0.35, round: 0.05, close: 0.00 },
+    S:   { jaw: 0.12, lower: 0.12, upper: 0.10, upperLip: 0.25, lowerLip: 0.25, width: 0.55, round: 0.00, close: 0.25 },
+    SCH: { jaw: 0.18, lower: 0.18, upper: 0.12, upperLip: 0.40, lowerLip: 0.30, width: -0.35, round: 0.65, close: 0.10 },
+    W:   { jaw: 0.14, lower: 0.14, upper: 0.12, upperLip: 0.45, lowerLip: 0.35, width: -0.45, round: 0.85, close: 0.00 },
+    K:   { jaw: 0.22, lower: 0.22, upper: 0.12, upperLip: 0.10, lowerLip: 0.25, width: 0.10, round: 0.05, close: 0.00 },
+    N:   { jaw: 0.16, lower: 0.16, upper: 0.10, upperLip: 0.10, lowerLip: 0.20, width: 0.15, round: 0.00, close: 0.00 },
+    D:   { jaw: 0.18, lower: 0.18, upper: 0.12, upperLip: 0.15, lowerLip: 0.22, width: 0.20, round: 0.00, close: 0.00 }
+  };
+  var SHAPE_KEYS = ['jaw', 'lower', 'upper', 'upperLip', 'lowerLip', 'width', 'round', 'close'];
+  function easeSmooth(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function mixShape(a, b, w) {
+    var out = {};
+    for (var i = 0; i < SHAPE_KEYS.length; i++) { var k = SHAPE_KEYS[i]; out[k] = (Number(a[k]) || 0) + ((Number(b[k]) || 0) - (Number(a[k]) || 0)) * w; }
+    out.amp = (Number(a.amp) || 0) + ((Number(b.amp) || 0) - (Number(a.amp) || 0)) * w;
+    return out;
+  }
+  function neutralShape(active, amp) {
+    var o = {}; for (var i = 0; i < SHAPE_KEYS.length; i++) o[SHAPE_KEYS[i]] = 0;
+    o.amp = amp || 0; o.active = !!active; return o;
+  }
   function mouthAt(segments, now) {
+    // Returns the continuous articulation target at the actually played audio time.
+    // Co-articulation blends the last 40 ms of a viseme into the next and carries
+    // the previous shape 28 ms into the new one; temporal smoothing happens in the engine.
+    if (!segments || !segments.length) return neutralShape(false, 0);
     for (var i = 0; i < segments.length; i++) {
       var chunk = segments[i];
       var t = now - chunk.start;
@@ -116,21 +147,35 @@
       var timeline = chunk.timeline || {};
       var visemes = timeline.visemes || [];
       var amp = (timeline.amp || [])[Math.floor(t * (timeline.fps || 50))];
-      if (amp !== undefined && amp < .05) return NEUTRAL_MOUTH;
+      if (amp !== undefined && amp < 0.04) return neutralShape(true, 0);
       for (var j = 0; j < visemes.length; j++) {
-        var s = visemes[j];
-        if (t < s.t0 || t >= s.t1 || !MOUTH[s.v]) continue;
-        if (s.v === 'M') return NEUTRAL_MOUTH;
-        var prev = visemes[j - 1], next = visemes[j + 1];
-        var from = prev && s.t0 - prev.t1 < .014 && MOUTH[prev.v] || NEUTRAL_MOUTH;
-        var to = next && next.t0 - s.t1 < .014 && MOUTH[next.v] || NEUTRAL_MOUTH;
-        var mouth = mix(from, MOUTH[s.v], ease((t - s.t0) / .025));
-        if (to === NEUTRAL_MOUTH) mouth = mix(NEUTRAL_MOUTH, mouth, ease((s.t1 - t) / .024));
-        return mouth;
+        var seg = visemes[j];
+        if (t < seg.t0 || t >= seg.t1) continue;
+        var base = VISEME_SHAPES[seg.v] || NEUTRAL_SHAPE;
+        var shape = {};
+        for (var k = 0; k < SHAPE_KEYS.length; k++) shape[SHAPE_KEYS[k]] = Number(base[SHAPE_KEYS[k]]) || 0;
+        var next = visemes[j + 1], prev = visemes[j - 1];
+        if (next && next.t0 - seg.t1 < 0.02) {
+          var remain = seg.t1 - t;
+          if (remain < 0.040) {
+            var wN = easeSmooth(1 - remain / 0.040) * 0.55;
+            shape = mixShape(shape, VISEME_SHAPES[next.v] || NEUTRAL_SHAPE, wN);
+          }
+        }
+        if (prev && seg.t0 - prev.t1 < 0.02) {
+          var elapsed = t - seg.t0;
+          if (elapsed < 0.028) {
+            var wP = easeSmooth(1 - elapsed / 0.028) * 0.45;
+            shape = mixShape(shape, VISEME_SHAPES[prev.v] || NEUTRAL_SHAPE, wP);
+          }
+        }
+        shape.amp = amp === undefined ? 0.85 : amp;
+        shape.active = true;
+        return shape;
       }
-      return NEUTRAL_MOUTH;
+      return neutralShape(true, amp === undefined ? 0 : amp);
     }
-    return NEUTRAL_MOUTH;
+    return neutralShape(false, 0);
   }
 
   function CylinderEngine(canvas, options) {
@@ -207,6 +252,8 @@
     this.gestureCount = 0;
     this.segments = [];
     this.speaking = false;
+    this._mouth = neutralShape(false, 0);
+    this._debugMouth = null;
     this.speechUntil = 0;
     this.speechGestureAt = 0;
     this.metrics = { frames: 0, fps: 0, frameMsAvg: 0, frameMsP95: 0, frameTimes: [], headTravel: 0, lastHeadPos: null, lastHeadAt: 0, motionPerSec: 0, footY: 0, rootDrift: 0, feetGrounded: true };
@@ -331,12 +378,14 @@
     if (cfg.avatar || cfg.outfit) {
       var av = String(cfg.avatar || this.requestedAvatar || 'mateo_busch');
       var of = String(cfg.outfit || this.requestedOutfit || 'alltag');
-      if (of !== 'alltag' && of !== 'sport') of = 'alltag';
-      var changed = av !== this.requestedAvatar || of !== this.requestedOutfit;
+      if (of !== 'alltag' && of !== 'sport' && of !== 'basis' && of !== 'nude') of = 'alltag';
       this.requestedAvatar = av; this.requestedOutfit = of;
-      if ((changed || (!this.modelReady && !this.modelLoading)) && !this.modelLoading
-          && (this.loadedAvatar !== av || this.loadedOutfit !== of) && this._canSwitchAvatarNow()) {
-        this._requestModel(av, of);
+      var need = (this.loadedAvatar !== av || this.loadedOutfit !== of);
+      if (need && !this.modelLoading) {
+        // Outfit swaps on the same avatar apply immediately, even while speaking:
+        // the engine keeps camera, position, conversation state and lip sync.
+        var outfitOnly = (this.loadedAvatar === av && this.loadedOutfit !== of);
+        if (outfitOnly || !this.modelReady || this._canSwitchAvatarNow()) this._requestModel(av, of);
       }
     }
   };
@@ -862,7 +911,7 @@
     this.modelLoading = true;
     var ver = '';
     try { var meta = document.querySelector('meta[name="mateo-build"]'); if (meta) ver = '?v=' + encodeURIComponent(meta.content || ''); } catch (e) {}
-    var url = '/api/avatar/3d/model/' + encodeURIComponent(avatar) + '/' + encodeURIComponent(outfit) + ver;
+    var url = '/api/avatar/3d/model/' + encodeURIComponent(avatar) + '/' + encodeURIComponent(outfit) + (ver ? ver + '&cylinder=1' : '?cylinder=1');
     fetch(url, { credentials: 'same-origin', cache: 'force-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.arrayBuffer();
@@ -1136,7 +1185,8 @@
       setTimeout(function () { self._clipBuildScheduled = false; if (self.loadedAvatar && self.animationsReady && !Object.keys(self.clipMap || {}).length) { try { self._buildClipMapFor(self.loadedAvatar); } catch (e) { self._err(e); } } }, 0);
     }
     if (now >= (this._modelRetryAt || 0) && !this.modelLoading && (!this.modelReady || (this.requestedAvatar && (this.requestedAvatar !== this.loadedAvatar || this.requestedOutfit !== this.loadedOutfit)))) {
-      if (!this.modelReady || this._canSwitchAvatarNow()) this._requestModel(this.requestedAvatar, this.requestedOutfit);
+      var outfitOnly = (this.loadedAvatar === this.requestedAvatar && this.loadedOutfit !== this.requestedOutfit);
+      if (!this.modelReady || outfitOnly || this._canSwitchAvatarNow()) this._requestModel(this.requestedAvatar, this.requestedOutfit);
     }
     this._updateController(now, dt);
     if (this.modelReady && this.override && now >= this.override.until && now >= this.override.grace - 0.2) {
@@ -1248,6 +1298,7 @@
       'b__Jaw__', 'b__L_Eye__', 'b__R_Eye__', 'b__L_UpLid__', 'b__R_UpLid__', 'b__L_LoLid__', 'b__R_LoLid__',
       'b__L_InBrow__', 'b__L_MidBrow__', 'b__L_OutBrow__', 'b__R_InBrow__', 'b__R_MidBrow__', 'b__R_OutBrow__',
       'b__L_Mouth__', 'b__R_Mouth__', 'b__L_UpLip__', 'b__R_UpLip__', 'b__UpLip__', 'b__LoLip__', 'b__L_LoLip__', 'b__R_LoLip__',
+      'b__CAS_UpperMouthArea__', 'b__CAS_LowerMouthArea__',
       'b__L_Cheek__', 'b__R_Cheek__', 'b__L_Squint__', 'b__R_Squint__'];
     for (var i = 0; i < names.length; i++) {
       var n = names[i];
@@ -1260,8 +1311,8 @@
     var t = now - this.epoch;
     var expr = this._emotionCur;
     var st = this.state;
-    var mouth = mouthAt(this.segments, now);
-    var speaking = this.speaking && (mouth[0] > 0.02 || mouth[1] > 0.02 || mouth[2] > 0.02 || (this.speechUntil && now < this.speechUntil + 0.1));
+    var speaking = false;
+    var jawOpen = 0;
     var q = this._tmpQ;
     var self = this;
     function premulLocal(name, ax, ay, az, ang) {
@@ -1316,30 +1367,52 @@
       var dq = new T3.Quaternion().setFromAxisAngle(ey, gazeX).multiply(new T3.Quaternion().setFromAxisAngle(ex, gazeY));
       b[n].quaternion.premultiply(dq);
     });
-    // ---- Layer 3 (emotion) + Layer 5 (speech): expression / jaw / lips ----
-    var jawOpen = clamp((speaking ? mouth[0] : 0) / 12, 0, 1);
+    // ---- Layer 3 (emotion) + Layer 5 (speech): viseme-driven lips with bounded jaw ----
+    // Target is sampled from the actually played audio timeline; smooth attack/release
+    // gives co-articulation and a relaxed closed mouth during pauses.
+    var speechTarget = this._debugMouth ? Object.assign({}, this._debugMouth, { active: true }) : mouthAt(this.segments, now);
+    var ms = this._mouth;
+    for (var mi = 0; mi < SHAPE_KEYS.length; mi++) {
+      var mk = SHAPE_KEYS[mi];
+      var curV = Number(ms[mk]) || 0;
+      var tgtV = Number(speechTarget[mk]) || 0;
+      var tau = mk === 'close' ? (tgtV > curV ? 0.018 : 0.045) : (tgtV < curV ? 0.068 : 0.028);
+      ms[mk] = curV + (tgtV - curV) * (1 - Math.exp(-dt / tau));
+    }
+    ms.amp = Number(speechTarget.amp) || 0;
+    var mouthActive = !!(speechTarget.active || Math.abs(ms.jaw) + Math.abs(ms.lower) + Math.abs(ms.close) > 0.02);
+    var speakingMouth = mouthActive && !!(this.speaking || this.state === 'SPEAKING' || (this.speechUntil && now < this.speechUntil + 0.15));
+    speaking = speakingMouth;
+    jawOpen = clamp(Number(ms.jaw) || 0, 0, 1);
+    var closeAmt = clamp(Number(ms.close) || 0, 0, 1);
+    var openScale = 1 - closeAmt * 0.96;
+    var energyLip = 0.92 + 0.08 * clamp(Number(ms.amp) || 0, 0, 1);
     var jawExpr = clamp(Number(expr.jaw_drop) || 0, 0, 0.6);
-    var jawTotal = clamp(jawOpen + jawExpr * (speaking ? 0.45 : 1), 0, 1);
-    if (b['b__Jaw__'] && r['b__Jaw__']) {
-      var hinge = this._restAxisInParent('b__Jaw__', new T3.Vector3(1, 0, 0));
-      var jawAngle = jawOpen * 0.36 + jawExpr * (speaking ? 0.18 : 0.58);
-      b['b__Jaw__'].quaternion.premultiply(new T3.Quaternion().setFromAxisAngle(hinge, -jawAngle));
+    var jawSpeech = 0.100 * clamp(Number(ms.jaw) || 0, 0, 1) * openScale;
+    var jawExprAngle = jawExpr * (speakingMouth ? 0.055 : 0.16);
+    var jawAngle = clamp(jawSpeech + jawExprAngle, 0, 0.125); // anatomical limit ~7.2 deg
+    var lowerAngle = clamp(-0.185 * clamp(Number(ms.lower) || 0, 0, 1) * openScale + 0.050 * closeAmt - jawExpr * (speakingMouth ? 0.02 : 0.12), -0.22, 0.075);
+    var upperAngle = clamp(0.095 * clamp(Number(ms.upper) || 0, 0, 1) * openScale - 0.045 * closeAmt + jawExpr * (speakingMouth ? 0.01 : 0.035), -0.07, 0.12);
+    var upLipAngle = clamp((0.190 * (Number(ms.upperLip) || 0) * openScale * energyLip) - 0.075 * closeAmt, -0.12, 0.13);
+    var loLipAngle = clamp((-0.190 * (Number(ms.lowerLip) || 0) * openScale * energyLip) + 0.075 * closeAmt, -0.13, 0.12);
+    if (b['b__Jaw__'] && r['b__Jaw__'] && jawAngle) premulWorld('b__Jaw__', 1, 0, 0, -jawAngle);
+    if (b['b__CAS_LowerMouthArea__'] && r['b__CAS_LowerMouthArea__'] && lowerAngle) premulWorld('b__CAS_LowerMouthArea__', 1, 0, 0, lowerAngle);
+    if (b['b__CAS_UpperMouthArea__'] && r['b__CAS_UpperMouthArea__'] && upperAngle) premulWorld('b__CAS_UpperMouthArea__', 1, 0, 0, upperAngle);
+    if (b['b__UpLip__'] && r['b__UpLip__'] && upLipAngle) premulWorld('b__UpLip__', 1, 0, 0, upLipAngle);
+    if (b['b__LoLip__'] && r['b__LoLip__'] && loLipAngle) premulWorld('b__LoLip__', 1, 0, 0, loLipAngle);
+    if (b['b__L_UpLip__'] && r['b__L_UpLip__'] && upLipAngle) premulWorld('b__L_UpLip__', 1, 0, 0, upLipAngle * 0.55);
+    if (b['b__R_UpLip__'] && r['b__R_UpLip__'] && upLipAngle) premulWorld('b__R_UpLip__', 1, 0, 0, upLipAngle * 0.55);
+    if (b['b__L_LoLip__'] && r['b__L_LoLip__'] && loLipAngle) premulWorld('b__L_LoLip__', 1, 0, 0, loLipAngle * 0.55);
+    if (b['b__R_LoLip__'] && r['b__R_LoLip__'] && loLipAngle) premulWorld('b__R_LoLip__', 1, 0, 0, loLipAngle * 0.55);
+    // Lip width/rounding: opposite rotations of the mouth corners around the vertical axis.
+    var wideAmt = clamp(Number(ms.width) || 0, 0, 1);
+    var roundAmt = clamp((Number(ms.round) || 0) + Math.max(0, -(Number(ms.width) || 0)) * 0.5, 0, 1);
+    var cornerShape = 0.300 * wideAmt - 0.300 * roundAmt;
+    if (cornerShape) {
+      premulWorld('b__L_Mouth__', 0, 1, 0, -cornerShape);
+      premulWorld('b__R_Mouth__', 0, 1, 0, cornerShape);
     }
-    var w = speaking ? (Number(mouth[1]) || 0) : 0, rd = speaking ? (Number(mouth[2]) || 0) : 0;
-    if (speaking && (mouth[0] > 0.05 || w > 0.05 || rd > 0.05)) {
-      ['b__L_Mouth__', 'b__R_Mouth__'].forEach(function (n, i) {
-        if (b[n] && r[n]) {
-          var sign = i === 0 ? 1 : -1;
-          b[n].quaternion.multiply(new T3.Quaternion().setFromAxisAngle(new T3.Vector3(0, 1, 0), sign * (w * 0.11 - rd * 0.075)));
-        }
-      });
-      ['b__L_UpLip__', 'b__R_UpLip__'].forEach(function (n) {
-        if (b[n] && r[n]) b[n].quaternion.multiply(new T3.Quaternion().setFromAxisAngle(new T3.Vector3(1, 0, 0), jawOpen * (0.055 + rd * 0.035)));
-      });
-      ['b__L_LoLip__', 'b__R_LoLip__'].forEach(function (n) {
-        if (b[n] && r[n]) b[n].quaternion.multiply(new T3.Quaternion().setFromAxisAngle(new T3.Vector3(1, 0, 0), -jawOpen * (0.05 + w * 0.03)));
-      });
-    }
+    // Mouth-corner lift (expression) is added after shaping so emotions remain visible while speaking.
     // Mouth corners: smile/frown (expression layer).  L/R corner bones rotate vertically.
     var corner = clamp(Number(expr.smile) || 0, -0.3, 1) * 0.62 - clamp(Number(expr.frown) || 0, 0, 1) * 0.58;
     if (corner) {
@@ -1437,7 +1510,11 @@
     }
     this.metrics.blink = Math.round(blink * 100) / 100;
     this.metrics.breath = Math.round(breath * 1000) / 1000;
-    this.metrics.mouth = mouth.slice();
+    this.metrics.mouth = [Math.round(clamp(ms.jaw, 0, 1) * 12 * 100) / 100, Math.round(clamp(ms.width, 0, 1) * 100) / 100, Math.round(clamp(ms.round, 0, 1) * 100) / 100];
+    this.metrics.mouthState = { jaw: Math.round(ms.jaw * 1000) / 1000, lower: Math.round(ms.lower * 1000) / 1000, upper: Math.round(ms.upper * 1000) / 1000, upperLip: Math.round(ms.upperLip * 1000) / 1000, lowerLip: Math.round(ms.lowerLip * 1000) / 1000, width: Math.round(ms.width * 1000) / 1000, round: Math.round(ms.round * 1000) / 1000, close: Math.round(ms.close * 1000) / 1000, active: mouthActive };
+    this.metrics.jawAngleDeg = Math.round(jawAngle * 180 / Math.PI * 10) / 10;
+    this.metrics.lipClosure = Math.round(closeAmt * 100) / 100;
+    this.metrics.speechMouthActive = speakingMouth;
     this.metrics.expression = this.emotion;
   };
   CylinderEngine.prototype._groundPose = function () {
@@ -1543,6 +1620,11 @@
       out.headWorld = [Math.round(v.x * 1000) / 1000, Math.round(v.y * 1000) / 1000, Math.round(v.z * 1000) / 1000];
     }
     return out;
+  };
+  CylinderEngine.prototype.debugSetMouth = function (params) {
+    // Test/QA helper: freeze a viseme target (normalised dimensions) or clear it with null.
+    this._debugMouth = params ? params : null;
+    return true;
   };
   CylinderEngine.prototype.debugPlayPose = function (clipName, time) {
     // Test helper: freeze a pose from the curated catalog (no production use).

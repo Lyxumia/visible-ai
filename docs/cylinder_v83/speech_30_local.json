@@ -1,0 +1,1481 @@
+{
+ "version": "v83",
+ "timestamp": "2026-12-31 14:31:10",
+ "method": "Isolated local server (fresh VISIBLE_DATA, LM Studio local model, Piper thorsten-medium mit v83-Prosodie), headless Edge/WebGL; no physical cylinder display.",
+ "interactions": [
+  {
+   "n": 1,
+   "prompt": "Hallo!",
+   "ttfs_s": 2.611,
+   "first_chunk_s": 2.611,
+   "end_s": 5.559,
+   "state_ms": [
+    {
+     "t": 0.065,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 2.611,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 5.329,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Hallo. Wie geht es dir heute?",
+   "speaker": "Mateo Busch",
+   "chunks": 1,
+   "max_mouth_open": 9.69,
+   "max_jaw_deg": 4.6,
+   "max_lip_closure": 0.21,
+   "close_frames": 0,
+   "width_frames": 19,
+   "round_frames": 8,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 2,
+   "prompt": "Wie heißt du?",
+   "ttfs_s": 0.918,
+   "first_chunk_s": 0.918,
+   "end_s": 2.256,
+   "state_ms": [
+    {
+     "t": 0.07,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 0.918,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 2.031,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Ich bin Mateo.",
+   "speaker": "Mateo Busch",
+   "chunks": 1,
+   "max_mouth_open": 7.84,
+   "max_jaw_deg": 3.6,
+   "max_lip_closure": 0.9,
+   "close_frames": 2,
+   "width_frames": 9,
+   "round_frames": 3,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 3,
+   "prompt": "Wie geht es dir heute?",
+   "ttfs_s": 1.43,
+   "first_chunk_s": 1.43,
+   "end_s": 4.96,
+   "state_ms": [
+    {
+     "t": 0.07,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 1.43,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 4.736,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Ganz gut, entspannt. Und dir?",
+   "speaker": "Mateo Busch",
+   "chunks": 1,
+   "max_mouth_open": 8.68,
+   "max_jaw_deg": 4.1,
+   "max_lip_closure": 0.24,
+   "close_frames": 0,
+   "width_frames": 14,
+   "round_frames": 7,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 4,
+   "prompt": "Ich bin heute so glücklich, ich habe etwas Tolles geschafft!",
+   "ttfs_s": 1.1,
+   "first_chunk_s": 1.1,
+   "end_s": 6.518,
+   "state_ms": [
+    {
+     "t": 0.067,
+     "state": "THINKING",
+     "emotion": "ueberrascht"
+    },
+    {
+     "t": 1.1,
+     "state": "SPEAKING",
+     "emotion": "ueberrascht"
+    },
+    {
+     "t": 4.521,
+     "state": "REACTING",
+     "emotion": "ueberrascht"
+    },
+    {
+     "t": 6.291,
+     "state": "IDLE",
+     "emotion": "ueberrascht"
+    }
+   ],
+   "emotion_start": "ueberrascht",
+   "emotion_end": "ueberrascht",
+   "emotions_seen": [
+    "ueberrascht"
+   ],
+   "reacting": true,
+   "reply": "Das klingt großartig. Erzähl mir davon.",
+   "speaker": "Mateo Busch",
+   "chunks": 1,
+   "max_mouth_open": 9.28,
+   "max_jaw_deg": 6,
+   "max_lip_closure": 0.77,
+   "close_frames": 1,
+   "width_frames": 26,
+   "round_frames": 5,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 5,
+   "prompt": "Mir geht es heute richtig schlecht, ich bin traurig.",
+   "ttfs_s": 1.168,
+   "first_chunk_s": 1.168,
+   "end_s": 8.298,
+   "state_ms": [
+    {
+     "t": 0.073,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.168,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 6.26,
+     "state": "REACTING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 8.075,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": true,
+   "reply": "Das tut mir leid, wenn du heute schlecht drauf bist. Was brauchst du gerade?",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.83,
+   "max_jaw_deg": 4.8,
+   "max_lip_closure": 0.84,
+   "close_frames": 2,
+   "width_frames": 33,
+   "round_frames": 14,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 6,
+   "prompt": "Das nervt mich total, ich bin genervt.",
+   "ttfs_s": 1.496,
+   "first_chunk_s": 1.496,
+   "end_s": 7.248,
+   "state_ms": [
+    {
+     "t": 0.073,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.496,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 7.024,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": false,
+   "reply": "Lass den Ärger einfach los. Ein guter Spaziergang hilft meistens.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.56,
+   "max_jaw_deg": 4.6,
+   "max_lip_closure": 0.56,
+   "close_frames": 1,
+   "width_frames": 46,
+   "round_frames": 8,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 7,
+   "prompt": "Erzähl mir etwas Lustiges!",
+   "ttfs_s": 1.685,
+   "first_chunk_s": 1.685,
+   "end_s": 7.822,
+   "state_ms": [
+    {
+     "t": 0.066,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.685,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 7.597,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": false,
+   "reply": "Ich hab neulich einen echt komischen Fischmarkt gesehen. Was möchtest du hören?",
+   "speaker": "Mateo Busch",
+   "chunks": 3,
+   "max_mouth_open": 8.64,
+   "max_jaw_deg": 4.1,
+   "max_lip_closure": 0.86,
+   "close_frames": 3,
+   "width_frames": 42,
+   "round_frames": 18,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 8,
+   "prompt": "Was magst du an einem ruhigen Abend?",
+   "ttfs_s": 1.453,
+   "first_chunk_s": 1.453,
+   "end_s": 7.687,
+   "state_ms": [
+    {
+     "t": 0.074,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 1.453,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 7.46,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Ein guter Wein, Musik und Sonnenuntergang am Meer. Einfach perfekt.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.7,
+   "max_jaw_deg": 4.6,
+   "max_lip_closure": 1,
+   "close_frames": 5,
+   "width_frames": 40,
+   "round_frames": 15,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 9,
+   "prompt": "Guten Morgen! Wie fühlst du dich?",
+   "ttfs_s": 1.293,
+   "first_chunk_s": 1.293,
+   "end_s": 4.915,
+   "state_ms": [
+    {
+     "t": 0.072,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 1.293,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 4.689,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Mir geht es gut, es ist ein schöner Tag. Und dir?",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 7.18,
+   "max_jaw_deg": 3.4,
+   "max_lip_closure": 0.59,
+   "close_frames": 1,
+   "width_frames": 27,
+   "round_frames": 9,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 10,
+   "prompt": "Hola Mateo, ¿cómo estás?",
+   "ttfs_s": 1.306,
+   "first_chunk_s": 1.306,
+   "end_s": 4.662,
+   "state_ms": [
+    {
+     "t": 0.067,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 1.306,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 4.437,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Bien, gracias. ¿Y tú cómo estás hoy?",
+   "speaker": "Mateo Busch",
+   "chunks": 1,
+   "max_mouth_open": 9.39,
+   "max_jaw_deg": 4.4,
+   "max_lip_closure": 1,
+   "close_frames": 4,
+   "width_frames": 23,
+   "round_frames": 13,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 11,
+   "prompt": "Was ist deine Lieblingsjahreszeit?",
+   "ttfs_s": 1.567,
+   "first_chunk_s": 1.567,
+   "end_s": 5.179,
+   "state_ms": [
+    {
+     "t": 0.066,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 1.567,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 4.953,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Der Sommer, wenn ich am Meer bin und Sonne genieße.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 8.88,
+   "max_jaw_deg": 3.6,
+   "max_lip_closure": 0.93,
+   "close_frames": 5,
+   "width_frames": 30,
+   "round_frames": 11,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 12,
+   "prompt": "Ich habe heute viel Stress gehabt.",
+   "ttfs_s": 1.239,
+   "first_chunk_s": 1.239,
+   "end_s": 7.846,
+   "state_ms": [
+    {
+     "t": 0.069,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.238,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 5.804,
+     "state": "REACTING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 7.621,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": true,
+   "reply": "Das tut mir leid, ich hoffe, du kannst den Stress jetzt abschütteln.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 8.47,
+   "max_jaw_deg": 4.1,
+   "max_lip_closure": 0.92,
+   "close_frames": 2,
+   "width_frames": 29,
+   "round_frames": 14,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 13,
+   "prompt": "Kannst du mir einen kurzen Tipp für mehr Gelassenheit geben?",
+   "ttfs_s": 1.236,
+   "first_chunk_s": 1.236,
+   "end_s": 5.661,
+   "state_ms": [
+    {
+     "t": 0.068,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 1.236,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 5.436,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Atme einfach tief durch und konzentriere dich auf den Moment.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.67,
+   "max_jaw_deg": 4.6,
+   "max_lip_closure": 0.77,
+   "close_frames": 4,
+   "width_frames": 37,
+   "round_frames": 11,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 14,
+   "prompt": "Erzähl mir ausführlich, was dich als Companion ausmacht und was dir wichtig ist.",
+   "ttfs_s": 1.351,
+   "first_chunk_s": 1.351,
+   "end_s": 6.362,
+   "state_ms": [
+    {
+     "t": 0.07,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 1.351,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 6.132,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Ich bin echt, authentisch und finde einfache Momente zählen.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.56,
+   "max_jaw_deg": 4.6,
+   "max_lip_closure": 0.89,
+   "close_frames": 2,
+   "width_frames": 45,
+   "round_frames": 10,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 15,
+   "prompt": "Danke für deine Gesellschaft.",
+   "ttfs_s": 1.622,
+   "first_chunk_s": 1.622,
+   "end_s": 5.259,
+   "state_ms": [
+    {
+     "t": 0.071,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 1.622,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 5.036,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Gerne geschehen, es war angenehm dabei zu sein.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.7,
+   "max_jaw_deg": 4.6,
+   "max_lip_closure": 0.87,
+   "close_frames": 2,
+   "width_frames": 35,
+   "round_frames": 5,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 16,
+   "prompt": "Was machst du gerade?",
+   "ttfs_s": 1.165,
+   "first_chunk_s": 1.165,
+   "end_s": 4.909,
+   "state_ms": [
+    {
+     "t": 0.067,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 1.165,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 4.68,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Ich denke über den nächsten guten Tapas-Abend nach.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.63,
+   "max_jaw_deg": 4.5,
+   "max_lip_closure": 0.87,
+   "close_frames": 5,
+   "width_frames": 33,
+   "round_frames": 6,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 17,
+   "prompt": "Ich freue mich riesig auf das Wochenende!",
+   "ttfs_s": 1.035,
+   "first_chunk_s": 1.035,
+   "end_s": 3.96,
+   "state_ms": [
+    {
+     "t": 0.068,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 1.035,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 3.734,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Ich auch. Was hast du vor?",
+   "speaker": "Mateo Busch",
+   "chunks": 1,
+   "max_mouth_open": 8.75,
+   "max_jaw_deg": 4,
+   "max_lip_closure": 0.25,
+   "close_frames": 0,
+   "width_frames": 8,
+   "round_frames": 9,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 18,
+   "prompt": "Bist du eher ruhig oder verspielt?",
+   "ttfs_s": 1.247,
+   "first_chunk_s": 1.247,
+   "end_s": 4.749,
+   "state_ms": [
+    {
+     "t": 0.073,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 1.247,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 4.523,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Heute bin ich entspannt, aber auch dafür offen.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 8.92,
+   "max_jaw_deg": 4.2,
+   "max_lip_closure": 0.79,
+   "close_frames": 3,
+   "width_frames": 22,
+   "round_frames": 10,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 19,
+   "prompt": "Gib mir bitte eine längere, ausführliche Antwort über Freundschaft.",
+   "ttfs_s": 1.504,
+   "first_chunk_s": 1.504,
+   "end_s": 9.204,
+   "state_ms": [
+    {
+     "t": 0.071,
+     "state": "THINKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 1.504,
+     "state": "SPEAKING",
+     "emotion": "neutral"
+    },
+    {
+     "t": 8.979,
+     "state": "IDLE",
+     "emotion": "neutral"
+    }
+   ],
+   "emotion_start": "neutral",
+   "emotion_end": "neutral",
+   "emotions_seen": [
+    "neutral"
+   ],
+   "reacting": false,
+   "reply": "Ich bin lieber ehrlich und spontan in Freundschaften. Das ist doch das Wichtigste, oder?",
+   "speaker": "Mateo Busch",
+   "chunks": 3,
+   "max_mouth_open": 8.96,
+   "max_jaw_deg": 4.3,
+   "max_lip_closure": 0.9,
+   "close_frames": 3,
+   "width_frames": 56,
+   "round_frames": 18,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 20,
+   "prompt": "Ich fühle mich heute ein bisschen einsam.",
+   "ttfs_s": 1.432,
+   "first_chunk_s": 1.432,
+   "end_s": 8.152,
+   "state_ms": [
+    {
+     "t": 0.069,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.432,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 6.096,
+     "state": "REACTING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 7.921,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": true,
+   "reply": "Das kenne ich. Erzähl einfach, wenn dir danach ist.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.44,
+   "max_jaw_deg": 4.5,
+   "max_lip_closure": 0.25,
+   "close_frames": 0,
+   "width_frames": 43,
+   "round_frames": 2,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 21,
+   "prompt": "Was würdest du heute Abend gern machen?",
+   "ttfs_s": 1.169,
+   "first_chunk_s": 1.169,
+   "end_s": 5.131,
+   "state_ms": [
+    {
+     "t": 0.072,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.169,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 4.906,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": false,
+   "reply": "Ich würde bei gutem Essen und Musik entspannen.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.19,
+   "max_jaw_deg": 4.2,
+   "max_lip_closure": 0.88,
+   "close_frames": 1,
+   "width_frames": 32,
+   "round_frames": 13,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 22,
+   "prompt": "Sag mir etwas Aufmunterndes.",
+   "ttfs_s": 1.297,
+   "first_chunk_s": 1.297,
+   "end_s": 5.628,
+   "state_ms": [
+    {
+     "t": 0.069,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.297,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 5.403,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": false,
+   "reply": "Dieser Tag ist vorbei, nächstes Jahr kommt dann ganz neu.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.61,
+   "max_jaw_deg": 4.6,
+   "max_lip_closure": 0.77,
+   "close_frames": 2,
+   "width_frames": 34,
+   "round_frames": 9,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 23,
+   "prompt": "Wie klingt ein schöner spanischer Gruß?",
+   "ttfs_s": 1.686,
+   "first_chunk_s": 1.686,
+   "end_s": 5.411,
+   "state_ms": [
+    {
+     "t": 0.065,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.686,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 5.186,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": false,
+   "reply": "Ein einfaches \"¡Hola!\" reicht doch schon echt.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.78,
+   "max_jaw_deg": 4.7,
+   "max_lip_closure": 0.26,
+   "close_frames": 0,
+   "width_frames": 26,
+   "round_frames": 9,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 24,
+   "prompt": "Du bist manchmal ganz schön frech, oder?",
+   "ttfs_s": 1.11,
+   "first_chunk_s": 1.11,
+   "end_s": 3.897,
+   "state_ms": [
+    {
+     "t": 0.069,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.11,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 3.671,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": false,
+   "reply": "Manchmal ja, aber ehrlich gemeint.",
+   "speaker": "Mateo Busch",
+   "chunks": 1,
+   "max_mouth_open": 9.65,
+   "max_jaw_deg": 4.7,
+   "max_lip_closure": 0.81,
+   "close_frames": 3,
+   "width_frames": 24,
+   "round_frames": 0,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 25,
+   "prompt": "Ich bin gerade sehr müde.",
+   "ttfs_s": 1.043,
+   "first_chunk_s": 1.043,
+   "end_s": 5.326,
+   "state_ms": [
+    {
+     "t": 0.071,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.043,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 5.099,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": false,
+   "reply": "Dann ruh dich einfach aus, das klingt nach einem langen Tag.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.53,
+   "max_jaw_deg": 4.6,
+   "max_lip_closure": 0.77,
+   "close_frames": 1,
+   "width_frames": 36,
+   "round_frames": 6,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 26,
+   "prompt": "Was ist dir bei einem guten Gespräch wichtig?",
+   "ttfs_s": 1.697,
+   "first_chunk_s": 1.697,
+   "end_s": 5.886,
+   "state_ms": [
+    {
+     "t": 0.068,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.697,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 5.665,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": false,
+   "reply": "Echtheit und dass wir beide dabei sind das ist alles.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.58,
+   "max_jaw_deg": 4.6,
+   "max_lip_closure": 0.67,
+   "close_frames": 2,
+   "width_frames": 41,
+   "round_frames": 4,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 27,
+   "prompt": "Erzähl mir eine kleine Geschichte über einen ruhigen Nachmittag.",
+   "ttfs_s": 1.538,
+   "first_chunk_s": 1.538,
+   "end_s": 5.474,
+   "state_ms": [
+    {
+     "t": 0.066,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.538,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 5.249,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": false,
+   "reply": "Wir könnten einfach am Meer sitzen und Musik hören.",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.43,
+   "max_jaw_deg": 4.5,
+   "max_lip_closure": 0.99,
+   "close_frames": 2,
+   "width_frames": 30,
+   "round_frames": 15,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 28,
+   "prompt": "Bist du bereit für ein neues Gespräch?",
+   "ttfs_s": 1.299,
+   "first_chunk_s": 1.299,
+   "end_s": 5.675,
+   "state_ms": [
+    {
+     "t": 0.067,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.299,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 5.45,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": false,
+   "reply": "Klar, ich bin immer für dich da. Was liegt dir gerade am Herzen?",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.84,
+   "max_jaw_deg": 4.8,
+   "max_lip_closure": 0.8,
+   "close_frames": 3,
+   "width_frames": 42,
+   "round_frames": 3,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 29,
+   "prompt": "Schön, dass du da bist.",
+   "ttfs_s": 1.411,
+   "first_chunk_s": 1.411,
+   "end_s": 5.381,
+   "state_ms": [
+    {
+     "t": 0.069,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.411,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 5.158,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": false,
+   "reply": "Fühlt sich gut an, ehrlich gesagt. Was geht denn so?",
+   "speaker": "Mateo Busch",
+   "chunks": 2,
+   "max_mouth_open": 9.39,
+   "max_jaw_deg": 4.5,
+   "max_lip_closure": 0.25,
+   "close_frames": 0,
+   "width_frames": 29,
+   "round_frames": 11,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 30,
+   "prompt": "Bis später, Mateo!",
+   "ttfs_s": 1.174,
+   "first_chunk_s": 1.174,
+   "end_s": 4.151,
+   "state_ms": [
+    {
+     "t": 0.069,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.174,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 3.929,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig"
+   ],
+   "reacting": false,
+   "reply": "Bis dann. Bis später.",
+   "speaker": "Mateo Busch",
+   "chunks": 1,
+   "max_mouth_open": 9.79,
+   "max_jaw_deg": 4.7,
+   "max_lip_closure": 0.9,
+   "close_frames": 3,
+   "width_frames": 17,
+   "round_frames": 2,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  }
+ ],
+ "checks": {
+  "all_responded": true,
+  "all_finished": true,
+  "speaker_is_mateo": true,
+  "offline_avatar_kept_alive": true,
+  "offline_reconnected": true,
+  "no_page_errors": true,
+  "no_world_terms": true,
+  "emotions_reacted": true,
+  "lip_sync_active": true,
+  "lip_shapes_width_round": true,
+  "bilabial_closure_observed": true,
+  "jaw_bounded": true,
+  "fps_no_regression": true,
+  "feet_grounded": true
+ },
+ "limits": [
+  "Headless Edge on Mac; no physical iPhone/cylinder hardware."
+ ],
+ "offline_interruption": {
+  "method": "WebSocket close(4000) while idle; animation controller keeps rendering; automatic reconnect; next interaction works.",
+  "before": {
+   "rendered": 4725,
+   "motion": 0.0166,
+   "ws": true
+  },
+  "during": {
+   "rendered": 5085,
+   "motion": 0.019,
+   "state": "IDLE",
+   "ws": true,
+   "fps": 60
+  },
+  "after": {
+   "rendered": 5101,
+   "motion": 0.008,
+   "state": "IDLE",
+   "ws": true,
+   "fps": 60
+  },
+  "reconnected": true,
+  "alive_during_disconnect": true
+ },
+ "page_errors": [],
+ "states_observed": [
+  "IDLE",
+  "REACTING",
+  "SPEAKING",
+  "THINKING"
+ ],
+ "stats": {
+  "n": 30,
+  "responded": 30,
+  "ttfs_median_s": 1.3025,
+  "ttfs_p95_s": 1.697,
+  "ttfs_min_s": 0.918,
+  "ttfs_max_s": 2.611,
+  "speakers": [
+   "Mateo Busch"
+  ],
+  "reacting_turns": 4,
+  "emotion_changes": 0,
+  "chunks_total": 54,
+  "max_chunks": 3,
+  "max_jaw_deg": 6,
+  "max_lip_closure": 1,
+  "close_frames_total": 62,
+  "width_frames_total": 928,
+  "round_frames_total": 268,
+  "fps_median": 60.0
+ },
+ "world_term_hits": [],
+ "informal_place_words": [],
+ "ok": true
+}

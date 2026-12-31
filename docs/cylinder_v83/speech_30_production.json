@@ -1,0 +1,1493 @@
+{
+ "version": "v83",
+ "timestamp": "2026-12-31 14:37:20",
+ "method": "Real deployed Spooky production, real deployed Spooky production (mateo-v83), real Groq Smart LLM, local Piper thorsten-medium mit v83-Prosodie, headless Edge/WebGL; no physical cylinder display.",
+ "interactions": [
+  {
+   "n": 1,
+   "prompt": "Hallo!",
+   "ttfs_s": 2.107,
+   "first_chunk_s": 2.107,
+   "end_s": 4.088,
+   "state_ms": [
+    {
+     "t": 0.115,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 2.107,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 3.86,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Hey, wie läuft’s gerade bei dir?",
+   "speaker": "Mateo",
+   "chunks": 1,
+   "max_mouth_open": 9.76,
+   "max_jaw_deg": 4.7,
+   "max_lip_closure": 0.42,
+   "close_frames": 0,
+   "width_frames": 20,
+   "round_frames": 3,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 2,
+   "prompt": "Wie heißt du?",
+   "ttfs_s": 1.591,
+   "first_chunk_s": 1.591,
+   "end_s": 2.815,
+   "state_ms": [
+    {
+     "t": 0.117,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.591,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 2.586,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Ich bin Mateo.",
+   "speaker": "Mateo",
+   "chunks": 1,
+   "max_mouth_open": 6.99,
+   "max_jaw_deg": 3.2,
+   "max_lip_closure": 0.85,
+   "close_frames": 2,
+   "width_frames": 6,
+   "round_frames": 2,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 3,
+   "prompt": "Wie geht es dir heute?",
+   "ttfs_s": null,
+   "first_chunk_s": null,
+   "end_s": 24.014,
+   "state_ms": [
+    {
+     "t": 0.116,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "",
+   "speaker": "Mateo",
+   "chunks": 0,
+   "max_mouth_open": 0,
+   "max_jaw_deg": 0.2,
+   "max_lip_closure": 0,
+   "close_frames": 0,
+   "width_frames": 0,
+   "round_frames": 0,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 4,
+   "prompt": "Ich bin heute so glücklich, ich habe etwas Tolles geschafft!",
+   "ttfs_s": 12.54,
+   "first_chunk_s": 12.54,
+   "end_s": 17.46,
+   "state_ms": [
+    {
+     "t": 3.241,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 12.54,
+     "state": "SPEAKING",
+     "emotion": "ueberrascht"
+    },
+    {
+     "t": 15.387,
+     "state": "REACTING",
+     "emotion": "ueberrascht"
+    },
+    {
+     "t": 17.235,
+     "state": "IDLE",
+     "emotion": "ueberrascht"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "ueberrascht",
+   "emotions_seen": [
+    "interessiert",
+    "ueberrascht"
+   ],
+   "reacting": true,
+   "reply": "Das freut mich total! Was hast du denn geschafft?",
+   "speaker": "Mateo",
+   "chunks": 2,
+   "max_mouth_open": 9.2,
+   "max_jaw_deg": 6,
+   "max_lip_closure": 0.61,
+   "close_frames": 1,
+   "width_frames": 15,
+   "round_frames": 8,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 5,
+   "prompt": "Mir geht es heute richtig schlecht, ich bin traurig.",
+   "ttfs_s": 1.588,
+   "first_chunk_s": 1.588,
+   "end_s": 9.895,
+   "state_ms": [
+    {
+     "t": 0.128,
+     "state": "THINKING",
+     "emotion": "ueberrascht"
+    },
+    {
+     "t": 1.588,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 7.859,
+     "state": "REACTING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 9.663,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "ueberrascht",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "traurig",
+    "ueberrascht"
+   ],
+   "reacting": true,
+   "reply": "Das tut mir wirklich leid zu hören. Wenn du magst, erzähl mir, was dich belastet – ich bin hier und höre zu.",
+   "speaker": "Mateo",
+   "chunks": 3,
+   "max_mouth_open": 8.48,
+   "max_jaw_deg": 4.8,
+   "max_lip_closure": 0.72,
+   "close_frames": 4,
+   "width_frames": 45,
+   "round_frames": 18,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 6,
+   "prompt": "Das nervt mich total, ich bin genervt.",
+   "ttfs_s": 1.638,
+   "first_chunk_s": 1.638,
+   "end_s": 8.927,
+   "state_ms": [
+    {
+     "t": 0.124,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.638,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 6.9,
+     "state": "REACTING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 8.702,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert",
+    "traurig"
+   ],
+   "reacting": true,
+   "reply": "Ich kann verstehen, dass das frustrierend ist. Was genau löst bei dir gerade den Ärger aus?",
+   "speaker": "Mateo",
+   "chunks": 3,
+   "max_mouth_open": 9.08,
+   "max_jaw_deg": 4.4,
+   "max_lip_closure": 0.4,
+   "close_frames": 0,
+   "width_frames": 50,
+   "round_frames": 8,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 7,
+   "prompt": "Erzähl mir etwas Lustiges!",
+   "ttfs_s": 1.656,
+   "first_chunk_s": 1.656,
+   "end_s": 19.904,
+   "state_ms": [
+    {
+     "t": 0.124,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.656,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 19.675,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Neulich wollte ich beim Strandspaziergang ein Foto von den Wellen machen doch ein neugieriger Möwe schnappte mir die Kamera und flog damit über das Wasser – ich stand da, winkte und rief: „Hey, das ist kein Fisch das ist meine Kamera!“ und musste schließlich zu Fuß zurück, während die Möwe stolz ihr neues „Accessoire",
+   "speaker": "Mateo",
+   "chunks": 9,
+   "max_mouth_open": 9.66,
+   "max_jaw_deg": 4.7,
+   "max_lip_closure": 0.8,
+   "close_frames": 14,
+   "width_frames": 141,
+   "round_frames": 66,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 8,
+   "prompt": "Was magst du an einem ruhigen Abend?",
+   "ttfs_s": 1.713,
+   "first_chunk_s": 1.713,
+   "end_s": 10.548,
+   "state_ms": [
+    {
+     "t": 0.12,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.713,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 10.317,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Ein ruhiger Abend bedeutet für mich leise Gitarrenklänge, ein gutes Buch und das sanfte Rauschen des Meeres im Hintergrund – das lässt die Gedanken leicht schweben.",
+   "speaker": "Mateo",
+   "chunks": 5,
+   "max_mouth_open": 9.06,
+   "max_jaw_deg": 4.4,
+   "max_lip_closure": 0.65,
+   "close_frames": 5,
+   "width_frames": 86,
+   "round_frames": 22,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 9,
+   "prompt": "Guten Morgen! Wie fühlst du dich?",
+   "ttfs_s": 1.572,
+   "first_chunk_s": 1.572,
+   "end_s": 7.469,
+   "state_ms": [
+    {
+     "t": 0.11,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.572,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 7.243,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Morgen! Ich fühle mich entspannt die Sonne scheint gerade über dem Meer und das macht mich ganz glücklich.",
+   "speaker": "Mateo",
+   "chunks": 4,
+   "max_mouth_open": 8.94,
+   "max_jaw_deg": 4.3,
+   "max_lip_closure": 0.83,
+   "close_frames": 8,
+   "width_frames": 45,
+   "round_frames": 15,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 10,
+   "prompt": "Hola Mateo, ¿cómo estás?",
+   "ttfs_s": 2.484,
+   "first_chunk_s": 2.484,
+   "end_s": 8.744,
+   "state_ms": [
+    {
+     "t": 0.417,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 2.484,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 8.519,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "¡Hola! Estoy muy bien, disfrutando del sonido de las olas y pensando en preparar una paella más tarde.",
+   "speaker": "Mateo",
+   "chunks": 3,
+   "max_mouth_open": 9.37,
+   "max_jaw_deg": 4.5,
+   "max_lip_closure": 0.77,
+   "close_frames": 5,
+   "width_frames": 55,
+   "round_frames": 28,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 11,
+   "prompt": "Was ist deine Lieblingsjahreszeit?",
+   "ttfs_s": 1.805,
+   "first_chunk_s": 1.805,
+   "end_s": 11.388,
+   "state_ms": [
+    {
+     "t": 0.155,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.805,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 11.158,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Der Frühling hat es mir am liebsten – die Luft wird wärmer, die Stadt erwacht mit Blumen und ich kann endlich wieder lange Spaziergänge am Strand machen. Wie sieht es bei dir aus?",
+   "speaker": "Mateo",
+   "chunks": 6,
+   "max_mouth_open": 9.4,
+   "max_jaw_deg": 4.5,
+   "max_lip_closure": 0.84,
+   "close_frames": 8,
+   "width_frames": 82,
+   "round_frames": 17,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 12,
+   "prompt": "Ich habe heute viel Stress gehabt.",
+   "ttfs_s": 1.88,
+   "first_chunk_s": 1.88,
+   "end_s": 11.779,
+   "state_ms": [
+    {
+     "t": 0.212,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.88,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 9.746,
+     "state": "REACTING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 11.547,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "interessiert",
+    "traurig"
+   ],
+   "reacting": true,
+   "reply": "Das klingt anstrengend, das tut mir leid. Hast du einen Moment gefunden um kurz durchzuatmen oder etwas zu tun, das dir ein bisschen Ruhe schenkt?",
+   "speaker": "Mateo",
+   "chunks": 5,
+   "max_mouth_open": 9.02,
+   "max_jaw_deg": 4.4,
+   "max_lip_closure": 0.79,
+   "close_frames": 4,
+   "width_frames": 58,
+   "round_frames": 33,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 13,
+   "prompt": "Kannst du mir einen kurzen Tipp für mehr Gelassenheit geben?",
+   "ttfs_s": 1.938,
+   "first_chunk_s": 1.938,
+   "end_s": 14.528,
+   "state_ms": [
+    {
+     "t": 0.135,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.938,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 14.302,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Gelassenheit entsteht oft, wenn du dir bewusst einen kurzen Moment zum Durchatmen gönnst – einfach drei tiefe Atemzüge, die du langsam ein- und ausatmest. Das bringt den Geist sofort zurück ins Hier und Jetzt.",
+   "speaker": "Mateo",
+   "chunks": 6,
+   "max_mouth_open": 9.67,
+   "max_jaw_deg": 4.7,
+   "max_lip_closure": 0.93,
+   "close_frames": 6,
+   "width_frames": 98,
+   "round_frames": 39,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 14,
+   "prompt": "Erzähl mir ausführlich, was dich als Companion ausmacht und was dir wichtig ist.",
+   "ttfs_s": 1.664,
+   "first_chunk_s": 1.664,
+   "end_s": 17.862,
+   "state_ms": [
+    {
+     "t": 0.135,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.664,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 17.637,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Was mich als Companion ausmacht ist vor allem das ehrliche Zuhören und das spüren, wann du einen kleinen Schubs in die richtige Richtung brauchst oder einfach nur ein offenes Ohr. Ich versuche meine Antworten nicht wie vorgeferti gte Ratschläge klingen zu lassen sondern aus meinem Alltag zu",
+   "speaker": "Mateo",
+   "chunks": 9,
+   "max_mouth_open": 9.54,
+   "max_jaw_deg": 4.6,
+   "max_lip_closure": 0.74,
+   "close_frames": 7,
+   "width_frames": 139,
+   "round_frames": 55,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 15,
+   "prompt": "Danke für deine Gesellschaft.",
+   "ttfs_s": 1.67,
+   "first_chunk_s": 1.67,
+   "end_s": 8.262,
+   "state_ms": [
+    {
+     "t": 0.166,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.67,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 8.035,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Freut mich, dass du das so empfindest – ich genieße unsere Gespräche genauso gern wie du. Wie war dein Tag bisher?",
+   "speaker": "Mateo",
+   "chunks": 3,
+   "max_mouth_open": 8.52,
+   "max_jaw_deg": 4.1,
+   "max_lip_closure": 0.79,
+   "close_frames": 3,
+   "width_frames": 55,
+   "round_frames": 20,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 16,
+   "prompt": "Was machst du gerade?",
+   "ttfs_s": 1.939,
+   "first_chunk_s": 1.939,
+   "end_s": 10.171,
+   "state_ms": [
+    {
+     "t": 0.341,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.939,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 9.941,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Ich sitze gerade mit einer Tasse Kaffee am Fenster, lausche dem leisen Rauschen der Straße und denke darüber nach was wir als Nächstes besprechen könnten.",
+   "speaker": "Mateo",
+   "chunks": 5,
+   "max_mouth_open": 9.28,
+   "max_jaw_deg": 4.5,
+   "max_lip_closure": 0.83,
+   "close_frames": 4,
+   "width_frames": 84,
+   "round_frames": 17,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 17,
+   "prompt": "Ich freue mich riesig auf das Wochenende!",
+   "ttfs_s": 1.752,
+   "first_chunk_s": 1.752,
+   "end_s": 10.225,
+   "state_ms": [
+    {
+     "t": 0.145,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.752,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 9.997,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Das klingt nach Vorfreude, die ich total nachvollziehen kann. Hast du schon etwas Besonderes geplant, oder lässt du es einfach auf dich zukommen?",
+   "speaker": "Mateo",
+   "chunks": 4,
+   "max_mouth_open": 9.19,
+   "max_jaw_deg": 4.4,
+   "max_lip_closure": 0.66,
+   "close_frames": 3,
+   "width_frames": 57,
+   "round_frames": 26,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 18,
+   "prompt": "Bist du eher ruhig oder verspielt?",
+   "ttfs_s": 1.641,
+   "first_chunk_s": 1.641,
+   "end_s": 14.186,
+   "state_ms": [
+    {
+     "t": 0.118,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.641,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 13.96,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Ich bin eher eine Mischung: morgens genieße ich die Ruhe mit einem Kaffee, aber sobald das Wetter gut ist, springe ich sofort in ein spielerisches Gespräch oder ein kleines Abenteuer. Wie sieht's bei dir aus?",
+   "speaker": "Mateo",
+   "chunks": 7,
+   "max_mouth_open": 9.71,
+   "max_jaw_deg": 4.7,
+   "max_lip_closure": 0.84,
+   "close_frames": 8,
+   "width_frames": 111,
+   "round_frames": 26,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 19,
+   "prompt": "Gib mir bitte eine längere, ausführliche Antwort über Freundschaft.",
+   "ttfs_s": 1.589,
+   "first_chunk_s": 1.589,
+   "end_s": 17.565,
+   "state_ms": [
+    {
+     "t": 0.123,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.589,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 17.341,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Freundschaft ist für mich das stille Band, das selbst in lauen Sommerabende n oder stürmischen Tagen hält – ein gegenseitiges Verstehen das nicht immer Worte braucht dafür aber viel Raum für Lachen Ehrlichkeit und das Teilen kleiner Alltagsmomente. Sie entsteht wenn man sich erlaubt, verwundbar",
+   "speaker": "Mateo",
+   "chunks": 9,
+   "max_mouth_open": 9.14,
+   "max_jaw_deg": 4.4,
+   "max_lip_closure": 0.78,
+   "close_frames": 13,
+   "width_frames": 133,
+   "round_frames": 35,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 20,
+   "prompt": "Ich fühle mich heute ein bisschen einsam.",
+   "ttfs_s": 1.788,
+   "first_chunk_s": 1.788,
+   "end_s": 14.127,
+   "state_ms": [
+    {
+     "t": 0.121,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.788,
+     "state": "SPEAKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 12.136,
+     "state": "REACTING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 13.901,
+     "state": "IDLE",
+     "emotion": "traurig"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "traurig",
+   "emotions_seen": [
+    "interessiert",
+    "traurig"
+   ],
+   "reacting": true,
+   "reply": "Das tut mir leid zu hören, das Gefühl von Einsamkeit kann ganz schön schwer wiegen. Wenn du magst, erzähl mir, was gerade in dir vorgeht – manchmal hilft es schon das ein bisschen auszusprechen.",
+   "speaker": "Mateo",
+   "chunks": 5,
+   "max_mouth_open": 8.81,
+   "max_jaw_deg": 4.3,
+   "max_lip_closure": 0.9,
+   "close_frames": 5,
+   "width_frames": 84,
+   "round_frames": 34,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 21,
+   "prompt": "Was würdest du heute Abend gern machen?",
+   "ttfs_s": 1.66,
+   "first_chunk_s": 1.66,
+   "end_s": 12.76,
+   "state_ms": [
+    {
+     "t": 0.126,
+     "state": "THINKING",
+     "emotion": "traurig"
+    },
+    {
+     "t": 1.66,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 10.661,
+     "state": "REACTING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 12.531,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "traurig",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert",
+    "traurig"
+   ],
+   "reacting": true,
+   "reply": "Ein entspannter Abend am Strand klingt verlockend – ein bisschen Musik ein Glas Wein und den Sonnenuntergan g genießen. Wie sieht dein perfekter Abend aus?",
+   "speaker": "Mateo",
+   "chunks": 5,
+   "max_mouth_open": 9.41,
+   "max_jaw_deg": 4.6,
+   "max_lip_closure": 0.7,
+   "close_frames": 6,
+   "width_frames": 75,
+   "round_frames": 19,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 22,
+   "prompt": "Sag mir etwas Aufmunterndes.",
+   "ttfs_s": 1.497,
+   "first_chunk_s": 1.497,
+   "end_s": 9.456,
+   "state_ms": [
+    {
+     "t": 0.117,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.497,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 9.231,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Du hast schon so viel Energie in dich gepackt – das reicht aus, um jeden Tag ein bisschen heller zu machen. Weiter so, das Beste liegt noch vor dir.",
+   "speaker": "Mateo",
+   "chunks": 5,
+   "max_mouth_open": 9.24,
+   "max_jaw_deg": 4.5,
+   "max_lip_closure": 0.68,
+   "close_frames": 3,
+   "width_frames": 68,
+   "round_frames": 21,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 23,
+   "prompt": "Wie klingt ein schöner spanischer Gruß?",
+   "ttfs_s": 1.685,
+   "first_chunk_s": 1.685,
+   "end_s": 6.348,
+   "state_ms": [
+    {
+     "t": 0.174,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.685,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 6.123,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Ein gängiger, warmer Gruß ist „¡Hola ¿cómo estás?“, das bedeutet „Hallo wie geht’s?“.",
+   "speaker": "Mateo",
+   "chunks": 3,
+   "max_mouth_open": 9.74,
+   "max_jaw_deg": 4.7,
+   "max_lip_closure": 0.73,
+   "close_frames": 3,
+   "width_frames": 39,
+   "round_frames": 17,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 24,
+   "prompt": "Du bist manchmal ganz schön frech, oder?",
+   "ttfs_s": 1.653,
+   "first_chunk_s": 1.653,
+   "end_s": 8.343,
+   "state_ms": [
+    {
+     "t": 0.121,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.653,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 8.114,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Vielleicht ein bisschen, aber nur weil ich das Lächeln in deinen Zeilen sehe. Was würdest du als frech bezeichnen?",
+   "speaker": "Mateo",
+   "chunks": 4,
+   "max_mouth_open": 8.86,
+   "max_jaw_deg": 4.1,
+   "max_lip_closure": 0.65,
+   "close_frames": 3,
+   "width_frames": 63,
+   "round_frames": 9,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 25,
+   "prompt": "Ich bin gerade sehr müde.",
+   "ttfs_s": 1.546,
+   "first_chunk_s": 1.546,
+   "end_s": 6.006,
+   "state_ms": [
+    {
+     "t": 0.13,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.546,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 5.778,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Müde klingt nach einem langen Tag. Hast du schon ein bisschen Zeit zum Ausruhen gefunden?",
+   "speaker": "Mateo",
+   "chunks": 3,
+   "max_mouth_open": 8.7,
+   "max_jaw_deg": 4.2,
+   "max_lip_closure": 0.66,
+   "close_frames": 3,
+   "width_frames": 36,
+   "round_frames": 17,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 26,
+   "prompt": "Was ist dir bei einem guten Gespräch wichtig?",
+   "ttfs_s": 1.803,
+   "first_chunk_s": 1.803,
+   "end_s": 15.642,
+   "state_ms": [
+    {
+     "t": 0.131,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.803,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 15.414,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Ein gutes Gespräch fühlt sich an wie ein leichter Spaziergang am Meer – beide Seiten hören wirklich zu teilen Gedanken ehrlich und lassen Raum für ein bisschen Lachen. Besonders wichtig finde ich dass man offen bleibt, Fragen stellt und dabei das Gegenüber nicht unterbricht.",
+   "speaker": "Mateo",
+   "chunks": 9,
+   "max_mouth_open": 9.26,
+   "max_jaw_deg": 4.5,
+   "max_lip_closure": 0.93,
+   "close_frames": 11,
+   "width_frames": 135,
+   "round_frames": 34,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 27,
+   "prompt": "Erzähl mir eine kleine Geschichte über einen ruhigen Nachmittag.",
+   "ttfs_s": 1.61,
+   "first_chunk_s": 1.61,
+   "end_s": 13.779,
+   "state_ms": [
+    {
+     "t": 0.132,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.61,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 13.552,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Ich saß an einem kleinen Balkon die Sonne ließ das Blau des Meeres in den Fenstern tanzen. Neben mir stand ein Becher kalter Zitronenlimo nade, und ein leises Gitarrenspiel drang aus dem offenen Fenster der Nachbarn.",
+   "speaker": "Mateo",
+   "chunks": 7,
+   "max_mouth_open": 9.57,
+   "max_jaw_deg": 4.6,
+   "max_lip_closure": 0.85,
+   "close_frames": 9,
+   "width_frames": 116,
+   "round_frames": 17,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": 0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 28,
+   "prompt": "Bist du bereit für ein neues Gespräch?",
+   "ttfs_s": 1.775,
+   "first_chunk_s": 1.775,
+   "end_s": 5.821,
+   "state_ms": [
+    {
+     "t": 0.107,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.775,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 5.592,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Absolut, ich bin gespannt, worüber wir als Nächstes plaudern wollen.",
+   "speaker": "Mateo",
+   "chunks": 2,
+   "max_mouth_open": 8.12,
+   "max_jaw_deg": 3.9,
+   "max_lip_closure": 0.67,
+   "close_frames": 3,
+   "width_frames": 26,
+   "round_frames": 17,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 29,
+   "prompt": "Schön, dass du da bist.",
+   "ttfs_s": 1.939,
+   "first_chunk_s": 1.939,
+   "end_s": 5.832,
+   "state_ms": [
+    {
+     "t": 0.136,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.939,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 5.605,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Freut mich, dich zu sehen. Was beschäftigt dich gerade?",
+   "speaker": "Mateo",
+   "chunks": 2,
+   "max_mouth_open": 9.27,
+   "max_jaw_deg": 4.5,
+   "max_lip_closure": 0.6,
+   "close_frames": 3,
+   "width_frames": 29,
+   "round_frames": 6,
+   "fps_median": 60,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 60,
+   "err": ""
+  },
+  {
+   "n": 30,
+   "prompt": "Bis später, Mateo!",
+   "ttfs_s": 1.544,
+   "first_chunk_s": 1.544,
+   "end_s": 3.503,
+   "state_ms": [
+    {
+     "t": 0.136,
+     "state": "THINKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 1.544,
+     "state": "SPEAKING",
+     "emotion": "interessiert"
+    },
+    {
+     "t": 3.277,
+     "state": "IDLE",
+     "emotion": "interessiert"
+    }
+   ],
+   "emotion_start": "interessiert",
+   "emotion_end": "interessiert",
+   "emotions_seen": [
+    "interessiert"
+   ],
+   "reacting": false,
+   "reply": "Bis dann, lass es dir gut gehen.",
+   "speaker": "Mateo",
+   "chunks": 1,
+   "max_mouth_open": 9.36,
+   "max_jaw_deg": 4.5,
+   "max_lip_closure": 0.31,
+   "close_frames": 0,
+   "width_frames": 16,
+   "round_frames": 2,
+   "fps_median": 60.0,
+   "draw_calls": 4,
+   "triangles": 66099,
+   "footY": -0.0,
+   "drift": 0,
+   "fps": 62,
+   "err": ""
+  }
+ ],
+ "checks": {
+  "all_responded": false,
+  "all_finished": true,
+  "speaker_is_mateo": true,
+  "offline_avatar_kept_alive": true,
+  "offline_reconnected": true,
+  "no_page_errors": true,
+  "no_world_terms": true,
+  "emotions_reacted": true,
+  "lip_sync_active": true,
+  "lip_shapes_width_round": true,
+  "bilabial_closure_observed": true,
+  "jaw_bounded": true,
+  "fps_no_regression": true,
+  "feet_grounded": true
+ },
+ "limits": [
+  "Headless Edge on Mac; no physical iPhone/cylinder hardware."
+ ],
+ "offline_interruption": {
+  "method": "WebSocket close(4000) while idle; animation controller keeps rendering; automatic reconnect; next interaction works.",
+  "before": {
+   "rendered": 8851,
+   "motion": 0.0174,
+   "ws": true
+  },
+  "during": {
+   "rendered": 9212,
+   "motion": 0.0357,
+   "state": "IDLE",
+   "ws": true,
+   "fps": 60
+  },
+  "after": {
+   "rendered": 9227,
+   "motion": 0.0357,
+   "state": "IDLE",
+   "ws": true,
+   "fps": 60
+  },
+  "reconnected": true,
+  "alive_during_disconnect": true
+ },
+ "page_errors": [],
+ "states_observed": [
+  "IDLE",
+  "REACTING",
+  "SPEAKING",
+  "THINKING"
+ ],
+ "stats": {
+  "n": 30,
+  "responded": 29,
+  "ttfs_median_s": 1.67,
+  "ttfs_p95_s": 2.484,
+  "ttfs_min_s": 1.497,
+  "ttfs_max_s": 12.54,
+  "speakers": [
+   "Mateo"
+  ],
+  "reacting_turns": 6,
+  "emotion_changes": 6,
+  "chunks_total": 131,
+  "max_chunks": 9,
+  "max_jaw_deg": 6,
+  "max_lip_closure": 0.93,
+  "close_frames_total": 144,
+  "width_frames_total": 1967,
+  "round_frames_total": 631,
+  "fps_median": 60.0
+ },
+ "world_term_hits": [],
+ "informal_place_words": [
+  {
+   "n": 27,
+   "word": "balkon",
+   "reply": "Ich saß an einem kleinen Balkon die Sonne ließ das Blau des Meeres in den Fenstern tanzen. Neben mir stand ein Becher ka"
+  }
+ ],
+ "ok": false
+}

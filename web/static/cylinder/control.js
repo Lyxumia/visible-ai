@@ -42,10 +42,43 @@
       e.value = current;
     }
   }
+  function renderOutfits(c) {
+    var sel = $('outfitSelect'); if (!sel) return;
+    var priv = !!c.private_mode;
+    var avail = (data && data.outfits_by_avatar && data.outfits_by_avatar[c.avatar]) || ((data && data.outfits) || []).map(function (o) { return o.id; });
+    sel.innerHTML = '';
+    ((data && data.outfits) || []).forEach(function (o) {
+      var opt = document.createElement('option');
+      var isPriv = !!o.private;
+      var ok = (!isPriv || priv) && avail.indexOf(o.id) >= 0;
+      opt.value = o.id;
+      opt.textContent = o.name + (isPriv && !priv ? ' (Privatmodus)' : '') + (avail.indexOf(o.id) < 0 ? ' (nicht verfügbar)' : '');
+      opt.disabled = !ok;
+      sel.appendChild(opt);
+    });
+    var cur = c.outfit || 'alltag';
+    var exists = Array.prototype.some.call(sel.options, function (o) { return o.value === cur && !o.disabled; });
+    if (!exists && cur !== 'alltag') {
+      var o2 = document.createElement('option'); o2.value = cur; o2.textContent = cur; o2.disabled = true; sel.appendChild(o2);
+    }
+    sel.value = cur;
+    var hint = $('outfitHint');
+    if (hint) hint.textContent = priv ? 'Alle verfügbaren Outfits sind freigeschaltet (Auswahl wird pro Avatar gespeichert).' : 'Basis und Nude sind nur im Privatmodus verfügbar.';
+  }
+  function renderPrivate(c) {
+    var on = !!c.private_mode;
+    setCheck('privateToggle', on);
+    var st = $('privateStatus');
+    if (st) {
+      st.textContent = on ? 'An · Gesprächssitzung privat, Basis und Nude freigeschaltet.' : 'Aus · Basis und Nude sind gesperrt.';
+      st.className = 'private-status ' + (on ? 'on' : 'off');
+    }
+  }
   function renderConfig() {
     var c = (data && data.config) || {};
     fillSelect('avatarSelect', data.avatars || [], c.avatar);
-    fillSelect('outfitSelect', data.outfits || [], c.outfit);
+    renderOutfits(c);
+    renderPrivate(c);
     var voices = data.voices || {};
     fillSelect('voiceDe', voices.de || [], c.voice || '');
     fillSelect('voiceEs', voices.es || [], c.voice_es || '');
@@ -83,7 +116,8 @@
         } else {
           var c = j.config;
           fillSelect('avatarSelect', j.avatars || [], c.avatar);
-          fillSelect('outfitSelect', j.outfits || [], c.outfit);
+          renderOutfits(c);
+          renderPrivate(c);
         }
       }
     }).catch(function () {});
@@ -102,7 +136,7 @@
       var dot = $('statusDot'), title = $('statusTitle'), meta = $('statusMeta'), detail = $('statusDetail');
       if (dot) dot.className = 'dot ' + (online ? 'on' : 'warn');
       if (title) title.textContent = online ? ('Zylinder aktiv · ' + (r.state || 'IDLE')) : 'Zylinderanzeige nicht verbunden';
-      if (meta) meta.textContent = online ? ((r.avatar || '–') + ' · ' + (r.emotion || '–') + ' · ' + (r.fps || 0) + ' FPS') : '';
+      if (meta) meta.textContent = online ? ((r.avatar || '–') + ' · ' + (r.outfit || '–') + ' · ' + (r.emotion || '–') + ' · ' + (r.fps || 0) + ' FPS' + (r.privateMode ? ' · privat' : '')) : '';
       if (detail) {
         if (!online) detail.textContent = 'Öffne die Zylinderansicht auf dem Anzeigegerät oder im Browser (/cylinder).';
         else detail.textContent = 'Clip: ' + (r.overrideClip || r.baseClip || '–') + ' · Bewegung: ' + (r.motionPerSec || 0) + ' m/s · Füße am Boden: ' + (r.feetGrounded ? 'ja' : 'nein') + ' (' + (r.footY || 0) + ' m) · Standortabweichung: ' + (r.rootDrift || 0) + ' m · Mikrofon: ' + (r.micEnabled ? 'an' : 'aus') + (r.lastError ? ' · Fehler: ' + r.lastError : '');
@@ -110,11 +144,57 @@
     }).catch(function () {});
   }
 
+  function applyImmediate() {
+    command('sync');
+  }
+  function previewVoice(useText) {
+    var c = (data && data.config) || {};
+    var sample = ($('voiceSample') && $('voiceSample').value) || 'greeting';
+    var payload = {
+      sample: useText ? '' : sample,
+      voice: ($('voiceDe') && $('voiceDe').value) || c.voice || '',
+      voice_es: ($('voiceEs') && $('voiceEs').value) || c.voice_es || '',
+      avatar: ($('avatarSelect') && $('avatarSelect').value) || c.avatar || '',
+      emotion: (sample === 'spanish' ? 'fröhlich' : 'freundlich')
+    };
+    if (useText) {
+      var t = (($('sayText') && $('sayText').value) || '').trim();
+      if (!t) { showHint('Bitte zuerst einen Text eingeben.'); return; }
+      payload.text = t;
+    }
+    var audio = $('previewAudio'), info = $('previewInfo'), btn = $('previewBtn');
+    if (btn) btn.disabled = true;
+    if (info) info.textContent = 'Synthetisiere Hörprobe lokal …';
+    api('/api/cylinder/voice/preview', { method: 'POST', body: JSON.stringify(payload) }).then(function (j) {
+      if (audio) {
+        audio.src = j.url;
+        try { audio.currentTime = 0; } catch (e) {}
+        var p = audio.play(); if (p && p.catch) p.catch(function () {});
+      }
+      if (info) info.textContent = 'Hörprobe: ' + j.text + ' · ' + Number(j.duration || 0).toFixed(2) + ' s Audio · ' + Math.round(j.tts_ms || 0) + ' ms Synthese · ' + (j.voice || '');
+    }).catch(function (e) {
+      if (info) info.textContent = 'Hörprobe fehlgeschlagen: ' + e.message;
+    }).then(function () { if (btn) btn.disabled = false; });
+  }
   function bind() {
-    $('avatarSelect').addEventListener('change', function (e) { saveConfig({ avatar: e.target.value }); });
-    $('outfitSelect').addEventListener('change', function (e) { saveConfig({ outfit: e.target.value }); });
-    $('voiceDe').addEventListener('change', function (e) { saveConfig({ voice: e.target.value }); });
-    $('voiceEs').addEventListener('change', function (e) { saveConfig({ voice_es: e.target.value }); });
+    $('avatarSelect').addEventListener('change', function (e) {
+      saveConfig({ avatar: e.target.value }).then(applyImmediate);
+    });
+    $('outfitSelect').addEventListener('change', function (e) {
+      saveConfig({ outfit: e.target.value }).then(applyImmediate);
+    });
+    $('privateToggle').addEventListener('change', function (e) {
+      saveConfig({ private_mode: !!e.target.checked }).then(applyImmediate);
+    });
+    $('voiceDe').addEventListener('change', function (e) { saveConfig({ voice: e.target.value }).then(applyImmediate); });
+    $('voiceEs').addEventListener('change', function (e) { saveConfig({ voice_es: e.target.value }).then(applyImmediate); });
+    $('previewBtn').addEventListener('click', function () { previewVoice(false); });
+    $('previewStopBtn').addEventListener('click', function () {
+      var a = $('previewAudio'); if (a) { try { a.pause(); } catch (e) {} }
+    });
+    $('sayText').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); previewVoice(true); }
+    });
     ['spEnabled', 'spGestures', 'spGreeting', 'spSpeech'].forEach(function (id) {
       $(id).addEventListener('change', saveSpontaneous);
     });

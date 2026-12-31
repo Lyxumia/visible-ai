@@ -1,0 +1,77 @@
+{
+ "version": "v83",
+ "timestamp": "2026-12-31 14:35:52",
+ "base": "Spooky production (HTTPS owner network)",
+ "checks": {
+  "web_build_v83": true,
+  "cylinder_route": true,
+  "control_route": true,
+  "outfits_all_four": true,
+  "outfits_by_avatar_present": true,
+  "voice_preview_de_ok": true,
+  "voice_preview_es_ok": true,
+  "control_private_off_disables_basis_nude": true,
+  "control_private_on": true,
+  "set_private_ws_sent": true,
+  "control_private_on_enables_all": true,
+  "basis_applied_live": true,
+  "same_engine_object": true,
+  "camera_unchanged": true,
+  "nude_applied_live": true,
+  "avatar_switch_consistent": true,
+  "mark_sport_applied": true,
+  "mateo_nude_persisted": true,
+  "private_off_fallback_alltag": true,
+  "stored_map_kept": true,
+  "private_on_restores_nude": true,
+  "control_preview_played": true,
+  "no_page_errors": true,
+  "restored_original": true
+ },
+ "steps": [],
+ "errors": [],
+ "limits": [
+  "Headless Edge on Mac against real Spooky service; no physical cylinder/iPhone."
+ ],
+ "health": {
+  "status": "ok",
+  "web_build": "mateo-v83"
+ },
+ "original_config": {
+  "avatar": "jannik_schumann",
+  "outfit": "alltag",
+  "private_mode": false,
+  "outfits_by_avatar": {
+   "jannik_schumann": "alltag"
+  },
+  "voice": "piper:de_DE-thorsten-medium",
+  "voice_es": "piper:es_ES-sharvard-medium",
+  "live": true,
+  "mic_enabled": true
+ },
+ "preview": {
+  "de": {
+   "tts_ms": 1012,
+   "duration": 2.954,
+   "bytes": 130326,
+   "voice": "piper:de_DE-thorsten-medium"
+  },
+  "es": {
+   "tts_ms": 1347,
+   "duration": 4.392,
+   "bytes": 193714,
+   "voice": "piper:es_ES-sharvard-medium"
+  }
+ },
+ "control_preview_info": "Hörprobe: Hallo, ich bin Mateo. Schön, dass du da bist! · 3.04 s Audio · 1159 ms Synthese · piper:de_DE-thorsten-medium",
+ "page_errors": [],
+ "restored": {
+  "avatar": "jannik_schumann",
+  "outfit": "alltag",
+  "private_mode": false,
+  "outfits_by_avatar": {
+   "jannik_schumann": "alltag"
+  }
+ },
+ "ok": true
+}

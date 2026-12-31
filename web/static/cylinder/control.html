@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0f0d0c">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="/static/cylinder/control.css?v=1">
+  <link rel="stylesheet" href="/static/cylinder/control.css?v=2">
 </head>
 <body>
   <main class="ctl-wrap">
@@ -39,6 +39,7 @@
         <select id="avatarSelect" class="input"></select>
         <label for="outfitSelect">Outfit</label>
         <select id="outfitSelect" class="input"></select>
+        <p id="outfitHint" class="hint">Basis und Nude sind nur im Privatmodus verfügbar.</p>
         <div class="row-buttons">
           <button id="liveBtn" class="btn" type="button">Live-Modus pausieren</button>
           <button id="micBtn" class="btn" type="button">Mikrofon einschalten</button>
@@ -46,6 +47,13 @@
         <button id="listenBtn" class="btn btn-ghost" type="button">Jetzt sprechen (einmalig)</button>
         <button id="interruptBtn" class="btn btn-ghost" type="button">Unterbrechen</button>
         <p id="avatarHint" class="hint">Der Avatar bleibt auch bei pausiertem Live-Modus ruhig in Bewegung.</p>
+      </section>
+
+      <section class="card" aria-labelledby="privateTitle">
+        <h2 id="privateTitle">Privatmodus</h2>
+        <label class="check"><input id="privateToggle" type="checkbox"> Privatmodus aktiv</label>
+        <p id="privateStatus" class="private-status off">Aus · Basis und Nude sind gesperrt.</p>
+        <p class="hint">Gilt für die Gesprächssitzung und die Outfit-Auswahl. Die Einstellung wird gespeichert und beim Avatarwechsel beibehalten.</p>
       </section>
 
       <section class="card" aria-labelledby="spontTitle">
@@ -68,9 +76,23 @@
         <label for="voiceEs">Spanisch</label>
         <select id="voiceEs" class="input"></select>
         <p class="hint">Lokale, kostenlose Stimmen. Die Auswahl gilt für den aktiven Avatar.</p>
+        <label for="voiceSample">Hörprobe</label>
+        <select id="voiceSample" class="input">
+          <option value="greeting">Freundliche Begrüßung</option>
+          <option value="chat">Normales Gespräch</option>
+          <option value="emotional">Emotionale Antwort</option>
+          <option value="long">Längerer deutscher Text</option>
+          <option value="spanish">Spanischer Satz</option>
+        </select>
+        <div class="row-buttons">
+          <button id="previewBtn" class="btn btn-primary" type="button">Hörprobe abspielen</button>
+          <button id="previewStopBtn" class="btn btn-ghost" type="button">Stopp</button>
+        </div>
+        <audio id="previewAudio" class="preview-audio" controls preload="none"></audio>
+        <p id="previewInfo" class="hint">Direkte lokale Sprachsynthese zur Kontrolle von Stimme, Tempo und Aussprache.</p>
         <div class="row-buttons">
           <button id="greetBtn" class="btn btn-ghost" type="button">Begrüßen</button>
-          <button id="sayBtn" class="btn btn-ghost" type="button">Testtext sprechen</button>
+          <button id="sayBtn" class="btn btn-ghost" type="button">Im Gespräch sprechen</button>
         </div>
         <input id="sayText" class="input" type="text" maxlength="200" placeholder="Kurzer Testtext …" value="Hallo, ich bin da.">
       </section>
@@ -102,6 +124,6 @@
     </div>
     <p class="footer-links"><a href="/admin">Administration</a> · <a href="/cylinder" target="_blank" rel="noopener">Zylinderansicht öffnen</a></p>
   </main>
-  <script src="/static/cylinder/control.js?v=1"></script>
+  <script src="/static/cylinder/control.js?v=2"></script>
 </body>
 </html>

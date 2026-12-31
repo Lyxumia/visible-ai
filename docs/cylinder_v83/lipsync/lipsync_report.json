@@ -1,0 +1,205 @@
+{
+ "version": "v83",
+ "timestamp": "2026-12-31 14:25:35",
+ "method": "Real server TTS preview WAV + viseme timeline played in real Cylinder page (headless Edge/WebGL); canvas + same audio recorded via MediaRecorder, converted with ffmpeg. Visual inspection via extracted contact sheets.",
+ "limits": [
+  "Headless desktop browser; no physical cylinder/iPhone/microphone."
+ ],
+ "samples": [
+  {
+   "id": "de_greeting",
+   "title": "Deutsch · Begrüßung",
+   "text": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+   "emotion": "freundlich",
+   "preview_tts_ms": 177,
+   "audio_duration": 4.072,
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": null,
+   "video": "docs/cylinder_v83/lipsync/de_greeting.mp4",
+   "webm": "docs/cylinder_v83/lipsync/de_greeting.webm",
+   "wav": "docs/cylinder_v83/lipsync/de_greeting.wav",
+   "contact_sheet": "docs/cylinder_v83/lipsync/de_greeting_contact.jpg",
+   "video_info": {
+    "duration": 5.31,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 125,
+    "max_jaw_deg": 4.8,
+    "max_lip_closure": 0.93,
+    "open_frames": 76,
+    "close_frames": 8,
+    "width_frames": 36,
+    "round_frames": 15,
+    "expressions_seen": [
+     "freundlich"
+    ]
+   },
+   "recording_bytes": 1211082
+  },
+  {
+   "id": "de_emotional",
+   "title": "Deutsch · emotionale Antwort",
+   "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel!",
+   "emotion": "fröhlich",
+   "preview_tts_ms": 171,
+   "audio_duration": 4.593,
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": null,
+   "video": "docs/cylinder_v83/lipsync/de_emotional.mp4",
+   "webm": "docs/cylinder_v83/lipsync/de_emotional.webm",
+   "wav": "docs/cylinder_v83/lipsync/de_emotional.wav",
+   "contact_sheet": "docs/cylinder_v83/lipsync/de_emotional_contact.jpg",
+   "video_info": {
+    "duration": 5.83,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 138,
+    "max_jaw_deg": 4.8,
+    "max_lip_closure": 0.77,
+    "open_frames": 90,
+    "close_frames": 4,
+    "width_frames": 57,
+    "round_frames": 15,
+    "expressions_seen": [
+     "froehlich"
+    ]
+   },
+   "recording_bytes": 1445139
+  },
+  {
+   "id": "de_long",
+   "title": "Deutsch · längerer Text",
+   "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+   "emotion": "freundlich",
+   "preview_tts_ms": 382,
+   "audio_duration": 12.635,
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": null,
+   "video": "docs/cylinder_v83/lipsync/de_long.mp4",
+   "webm": "docs/cylinder_v83/lipsync/de_long.webm",
+   "wav": "docs/cylinder_v83/lipsync/de_long.wav",
+   "contact_sheet": "docs/cylinder_v83/lipsync/de_long_contact.jpg",
+   "video_info": {
+    "duration": 13.91,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 339,
+    "max_jaw_deg": 4.6,
+    "max_lip_closure": 0.98,
+    "open_frames": 274,
+    "close_frames": 14,
+    "width_frames": 174,
+    "round_frames": 38,
+    "expressions_seen": [
+     "freundlich"
+    ]
+   },
+   "recording_bytes": 3559331
+  },
+  {
+   "id": "es_sentence",
+   "title": "Spanisch · Satz",
+   "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+   "emotion": "fröhlich",
+   "preview_tts_ms": 203,
+   "audio_duration": 5.873,
+   "voice": "piper:es_ES-sharvard-medium",
+   "voice_es": "piper:es_ES-sharvard-medium",
+   "video": "docs/cylinder_v83/lipsync/es_sentence.mp4",
+   "webm": "docs/cylinder_v83/lipsync/es_sentence.webm",
+   "wav": "docs/cylinder_v83/lipsync/es_sentence.wav",
+   "contact_sheet": "docs/cylinder_v83/lipsync/es_sentence_contact.jpg",
+   "video_info": {
+    "duration": 7.13,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 170,
+    "max_jaw_deg": 5.1,
+    "max_lip_closure": 0.86,
+    "open_frames": 126,
+    "close_frames": 15,
+    "width_frames": 56,
+    "round_frames": 44,
+    "expressions_seen": [
+     "froehlich"
+    ]
+   },
+   "recording_bytes": 1818932
+  }
+ ],
+ "checks": {
+  "all_videos_recorded": true,
+  "all_videos_have_audio": true,
+  "max_jaw_deg": 5.1,
+  "jaw_within_limit": true,
+  "lip_closure_observed": true,
+  "width_and_round_shapes_observed": true,
+  "expressions_visible_while_speaking": true,
+  "page_errors": []
+ },
+ "page_errors": []
+}

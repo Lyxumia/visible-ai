@@ -1,0 +1,855 @@
+{
+ "version": "v83",
+ "timestamp": "2026-12-31 14:33:35",
+ "host": "Spooky production (Windows 11, Celeron N5105), local Piper only",
+ "method": "Real /api/cylinder/voice/preview calls against deployed Spooky; downloaded WAVs; optional local MLX Whisper ASR pass on the downloaded files.",
+ "samples": {
+  "greeting": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+  "chat": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+  "emotional": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel!",
+  "long": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+  "spanish": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español."
+ },
+ "configs": [
+  {
+   "id": "A_thorsten_medium_sharvard",
+   "label": "Thorsten medium (v83-Prosodie) + Sharvard",
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": "piper:es_ES-sharvard-medium",
+   "samples": {
+    "greeting": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/A_thorsten_medium_sharvard__greeting.wav",
+     "text": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 1045,
+     "wall_ms": 20982,
+     "audio_s": 3.044,
+     "rtf": 0.15,
+     "voice_used": "piper:de_DE-thorsten-medium",
+     "spans": [
+      {
+       "text": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-thorsten-medium",
+       "ms": 915
+      }
+     ],
+     "stats": {
+      "duration_s": 3.044,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1775,
+      "clipped": false,
+      "pause_ratio": 0.455
+     },
+     "asr_text": "Hallo, ich bin Matteo. Schön, dass du da bist.",
+     "asr_wer": 0.111
+    },
+    "chat": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/A_thorsten_medium_sharvard__chat.wav",
+     "text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 1360,
+     "wall_ms": 1505,
+     "audio_s": 3.787,
+     "rtf": 2.52,
+     "voice_used": "piper:de_DE-thorsten-medium",
+     "spans": [
+      {
+       "text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-thorsten-medium",
+       "ms": 1207
+      }
+     ],
+     "stats": {
+      "duration_s": 3.787,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.2051,
+      "clipped": false,
+      "pause_ratio": 0.344
+     },
+     "asr_text": "Heute ist ein ruhiger Tag. Erzählen wir, wie es dir gerade geht.",
+     "asr_wer": 0.167
+    },
+    "emotional": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/A_thorsten_medium_sharvard__emotional.wav",
+     "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel!",
+     "emotion": "playful",
+     "lang": "de",
+     "tts_ms": 1119,
+     "wall_ms": 1175,
+     "audio_s": 3.288,
+     "rtf": 2.8,
+     "voice_used": "piper:de_DE-thorsten-medium",
+     "spans": [
+      {
+       "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-thorsten-medium",
+       "ms": 986
+      }
+     ],
+     "stats": {
+      "duration_s": 3.288,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1966,
+      "clipped": false,
+      "pause_ratio": 0.381
+     },
+     "asr_text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel.",
+     "asr_wer": 0.0
+    },
+    "long": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/A_thorsten_medium_sharvard__long.wav",
+     "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 3124,
+     "wall_ms": 3191,
+     "audio_s": 10.182,
+     "rtf": 3.19,
+     "voice_used": "piper:de_DE-thorsten-medium",
+     "spans": [
+      {
+       "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-thorsten-medium",
+       "ms": 2957
+      }
+     ],
+     "stats": {
+      "duration_s": 10.182,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1914,
+      "clipped": false,
+      "pause_ratio": 0.292
+     },
+     "asr_text": "Guten Abend. Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen, von einem Spaziergang am Meer, einem warmen Café und dem Gefühl, dass alles hinaus so sein darf, wie es ist.",
+     "asr_wer": 0.059
+    },
+    "spanish": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/A_thorsten_medium_sharvard__spanish.wav",
+     "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+     "emotion": "playful",
+     "lang": "es",
+     "tts_ms": 1343,
+     "wall_ms": 1471,
+     "audio_s": 4.309,
+     "rtf": 2.93,
+     "voice_used": "piper:es_ES-sharvard-medium",
+     "spans": [
+      {
+       "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+       "lang": "es",
+       "engine": "piper",
+       "model": "es_ES-sharvard-medium",
+       "ms": 1198
+      }
+     ],
+     "stats": {
+      "duration_s": 4.309,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1733,
+      "clipped": false,
+      "pause_ratio": 0.186
+     },
+     "asr_text": "Hola, ¿cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+     "asr_wer": 0.0
+    }
+   },
+   "summary": {
+    "ok_samples": 5,
+    "total_samples": 5,
+    "median_tts_ms": 1343,
+    "max_tts_ms": 3124,
+    "de_median_tts_ms": 1239,
+    "de_max_tts_ms": 3124,
+    "median_rtf": 2.8,
+    "median_asr_wer": 0.059
+   }
+  },
+  {
+   "id": "B_thorsten_high_sharvard",
+   "label": "Thorsten high + Sharvard",
+   "voice": "piper:de_DE-thorsten-high",
+   "voice_es": "piper:es_ES-sharvard-medium",
+   "samples": {
+    "greeting": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/B_thorsten_high_sharvard__greeting.wav",
+     "text": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 6617,
+     "wall_ms": 6676,
+     "audio_s": 2.807,
+     "rtf": 0.42,
+     "voice_used": "piper:de_DE-thorsten-high",
+     "spans": [
+      {
+       "text": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-thorsten-high",
+       "ms": 6490
+      }
+     ],
+     "stats": {
+      "duration_s": 2.807,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1693,
+      "clipped": false,
+      "pause_ratio": 0.33
+     },
+     "asr_text": "Hallo, ich bin Matteo. Schön, dass du da bist.",
+     "asr_wer": 0.111
+    },
+    "chat": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/B_thorsten_high_sharvard__chat.wav",
+     "text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 8337,
+     "wall_ms": 8475,
+     "audio_s": 3.637,
+     "rtf": 0.43,
+     "voice_used": "piper:de_DE-thorsten-high",
+     "spans": [
+      {
+       "text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-thorsten-high",
+       "ms": 8178
+      }
+     ],
+     "stats": {
+      "duration_s": 3.637,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.2145,
+      "clipped": false,
+      "pause_ratio": 0.3
+     },
+     "asr_text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+     "asr_wer": 0.0
+    },
+    "emotional": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/B_thorsten_high_sharvard__emotional.wav",
+     "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel!",
+     "emotion": "playful",
+     "lang": "de",
+     "tts_ms": 8053,
+     "wall_ms": 8110,
+     "audio_s": 3.472,
+     "rtf": 0.43,
+     "voice_used": "piper:de_DE-thorsten-high",
+     "spans": [
+      {
+       "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-thorsten-high",
+       "ms": 7927
+      }
+     ],
+     "stats": {
+      "duration_s": 3.472,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1675,
+      "clipped": false,
+      "pause_ratio": 0.367
+     },
+     "asr_text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel.",
+     "asr_wer": 0.0
+    },
+    "long": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/B_thorsten_high_sharvard__long.wav",
+     "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 24901,
+     "wall_ms": 24966,
+     "audio_s": 10.331,
+     "rtf": 0.41,
+     "voice_used": "piper:de_DE-thorsten-high",
+     "spans": [
+      {
+       "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-thorsten-high",
+       "ms": 24729
+      }
+     ],
+     "stats": {
+      "duration_s": 10.331,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1812,
+      "clipped": false,
+      "pause_ratio": 0.266
+     },
+     "asr_text": "Guten Abend. Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+     "asr_wer": 0.0
+    },
+    "spanish": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/B_thorsten_high_sharvard__spanish.wav",
+     "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+     "emotion": "playful",
+     "lang": "es",
+     "tts_ms": 1345,
+     "wall_ms": 1410,
+     "audio_s": 4.377,
+     "rtf": 3.1,
+     "voice_used": "piper:es_ES-sharvard-medium",
+     "spans": [
+      {
+       "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+       "lang": "es",
+       "engine": "piper",
+       "model": "es_ES-sharvard-medium",
+       "ms": 1215
+      }
+     ],
+     "stats": {
+      "duration_s": 4.377,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1864,
+      "clipped": false,
+      "pause_ratio": 0.176
+     },
+     "asr_text": "Hola, ¿cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+     "asr_wer": 0.0
+    }
+   },
+   "summary": {
+    "ok_samples": 5,
+    "total_samples": 5,
+    "median_tts_ms": 8053,
+    "max_tts_ms": 24901,
+    "de_median_tts_ms": 8195,
+    "de_max_tts_ms": 24901,
+    "median_rtf": 0.43,
+    "median_asr_wer": 0.0
+   }
+  },
+  {
+   "id": "C_karlsson_low_sharvard",
+   "label": "Karlsson low + Sharvard",
+   "voice": "piper:de_DE-karlsson-low",
+   "voice_es": "piper:es_ES-sharvard-medium",
+   "samples": {
+    "greeting": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/C_karlsson_low_sharvard__greeting.wav",
+     "text": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 918,
+     "wall_ms": 973,
+     "audio_s": 3.68,
+     "rtf": 3.78,
+     "voice_used": "piper:de_DE-karlsson-low",
+     "spans": [
+      {
+       "text": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-karlsson-low",
+       "ms": 795
+      }
+     ],
+     "stats": {
+      "duration_s": 3.68,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.2388,
+      "clipped": false,
+      "pause_ratio": 0.188
+     },
+     "asr_text": "Hallo, ich bin Matteo. Schön, dass du da bist.",
+     "asr_wer": 0.111
+    },
+    "chat": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/C_karlsson_low_sharvard__chat.wav",
+     "text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 1062,
+     "wall_ms": 1124,
+     "audio_s": 4.377,
+     "rtf": 3.89,
+     "voice_used": "piper:de_DE-karlsson-low",
+     "spans": [
+      {
+       "text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-karlsson-low",
+       "ms": 936
+      }
+     ],
+     "stats": {
+      "duration_s": 4.377,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.226,
+      "clipped": false,
+      "pause_ratio": 0.227
+     },
+     "asr_text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+     "asr_wer": 0.0
+    },
+    "emotional": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/C_karlsson_low_sharvard__emotional.wav",
+     "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel!",
+     "emotion": "playful",
+     "lang": "de",
+     "tts_ms": 937,
+     "wall_ms": 992,
+     "audio_s": 3.648,
+     "rtf": 3.68,
+     "voice_used": "piper:de_DE-karlsson-low",
+     "spans": [
+      {
+       "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-karlsson-low",
+       "ms": 803
+      }
+     ],
+     "stats": {
+      "duration_s": 3.648,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.2539,
+      "clipped": false,
+      "pause_ratio": 0.225
+     },
+     "asr_text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel.",
+     "asr_wer": 0.0
+    },
+    "long": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/C_karlsson_low_sharvard__long.wav",
+     "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 3060,
+     "wall_ms": 3126,
+     "audio_s": 11.838,
+     "rtf": 3.79,
+     "voice_used": "piper:de_DE-karlsson-low",
+     "spans": [
+      {
+       "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-karlsson-low",
+       "ms": 2894
+      }
+     ],
+     "stats": {
+      "duration_s": 11.838,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.2083,
+      "clipped": false,
+      "pause_ratio": 0.188
+     },
+     "asr_text": "Guten Abend, ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzehlen. Von einem Spaziergang kam mehr einem warmen Café und dem Gefühl, dass alles genauso sein darf, wie es ist.",
+     "asr_wer": 0.176
+    },
+    "spanish": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/C_karlsson_low_sharvard__spanish.wav",
+     "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+     "emotion": "playful",
+     "lang": "es",
+     "tts_ms": 1323,
+     "wall_ms": 1378,
+     "audio_s": 4.331,
+     "rtf": 3.14,
+     "voice_used": "piper:es_ES-sharvard-medium",
+     "spans": [
+      {
+       "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+       "lang": "es",
+       "engine": "piper",
+       "model": "es_ES-sharvard-medium",
+       "ms": 1184
+      }
+     ],
+     "stats": {
+      "duration_s": 4.331,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1756,
+      "clipped": false,
+      "pause_ratio": 0.204
+     },
+     "asr_text": "Hola, ¿cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+     "asr_wer": 0.0
+    }
+   },
+   "summary": {
+    "ok_samples": 5,
+    "total_samples": 5,
+    "median_tts_ms": 1062,
+    "max_tts_ms": 3060,
+    "de_median_tts_ms": 999,
+    "de_max_tts_ms": 3060,
+    "median_rtf": 3.78,
+    "median_asr_wer": 0.0
+   }
+  },
+  {
+   "id": "D_karlsson_low_davefx",
+   "label": "Karlsson low + DaveFX",
+   "voice": "piper:de_DE-karlsson-low",
+   "voice_es": "piper:es_ES-davefx-medium",
+   "samples": {
+    "greeting": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/D_karlsson_low_davefx__greeting.wav",
+     "text": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 823,
+     "wall_ms": 926,
+     "audio_s": 3.131,
+     "rtf": 3.38,
+     "voice_used": "piper:de_DE-karlsson-low",
+     "spans": [
+      {
+       "text": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-karlsson-low",
+       "ms": 700
+      }
+     ],
+     "stats": {
+      "duration_s": 3.131,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.2653,
+      "clipped": false,
+      "pause_ratio": 0.183
+     },
+     "asr_text": "Hallo, ich bin Matteo. Schön, dass du da bist.",
+     "asr_wer": 0.111
+    },
+    "chat": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/D_karlsson_low_davefx__chat.wav",
+     "text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 1070,
+     "wall_ms": 1124,
+     "audio_s": 4.444,
+     "rtf": 3.95,
+     "voice_used": "piper:de_DE-karlsson-low",
+     "spans": [
+      {
+       "text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-karlsson-low",
+       "ms": 941
+      }
+     ],
+     "stats": {
+      "duration_s": 4.444,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.2284,
+      "clipped": false,
+      "pause_ratio": 0.223
+     },
+     "asr_text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+     "asr_wer": 0.0
+    },
+    "emotional": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/D_karlsson_low_davefx__emotional.wav",
+     "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel!",
+     "emotion": "playful",
+     "lang": "de",
+     "tts_ms": 924,
+     "wall_ms": 980,
+     "audio_s": 3.632,
+     "rtf": 3.71,
+     "voice_used": "piper:de_DE-karlsson-low",
+     "spans": [
+      {
+       "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-karlsson-low",
+       "ms": 800
+      }
+     ],
+     "stats": {
+      "duration_s": 3.632,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.2672,
+      "clipped": false,
+      "pause_ratio": 0.182
+     },
+     "asr_text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel.",
+     "asr_wer": 0.0
+    },
+    "long": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/D_karlsson_low_davefx__long.wav",
+     "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 2935,
+     "wall_ms": 2993,
+     "audio_s": 12.973,
+     "rtf": 4.33,
+     "voice_used": "piper:de_DE-karlsson-low",
+     "spans": [
+      {
+       "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-karlsson-low",
+       "ms": 2738
+      }
+     ],
+     "stats": {
+      "duration_s": 12.973,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.2013,
+      "clipped": false,
+      "pause_ratio": 0.213
+     },
+     "asr_text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen, von einem Spaziergang, kam mehr einem warmen Café und dem Gefühl, dass alles genauso sein darf, wie es ist.",
+     "asr_wer": 0.147
+    },
+    "spanish": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/D_karlsson_low_davefx__spanish.wav",
+     "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+     "emotion": "playful",
+     "lang": "es",
+     "tts_ms": 3071,
+     "wall_ms": 3130,
+     "audio_s": 5.275,
+     "rtf": 1.69,
+     "voice_used": "piper:es_ES-davefx-medium",
+     "spans": [
+      {
+       "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+       "lang": "es",
+       "engine": "piper",
+       "model": "es_ES-davefx-medium",
+       "ms": 2927
+      }
+     ],
+     "stats": {
+      "duration_s": 5.275,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1667,
+      "clipped": false,
+      "pause_ratio": 0.395
+     },
+     "asr_text": "¡Pobre! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+     "asr_wer": 0.071
+    }
+   },
+   "summary": {
+    "ok_samples": 5,
+    "total_samples": 5,
+    "median_tts_ms": 1070,
+    "max_tts_ms": 3071,
+    "de_median_tts_ms": 997,
+    "de_max_tts_ms": 2935,
+    "median_rtf": 3.71,
+    "median_asr_wer": 0.071
+   }
+  },
+  {
+   "id": "E_thorsten_medium_sharvard_davefx",
+   "label": "Thorsten medium + DaveFX",
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": "piper:es_ES-davefx-medium",
+   "samples": {
+    "greeting": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/E_thorsten_medium_sharvard_davefx__greeting.wav",
+     "text": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 1065,
+     "wall_ms": 1311,
+     "audio_s": 2.972,
+     "rtf": 2.27,
+     "voice_used": "piper:de_DE-thorsten-medium",
+     "spans": [
+      {
+       "text": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-thorsten-medium",
+       "ms": 925
+      }
+     ],
+     "stats": {
+      "duration_s": 2.972,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1931,
+      "clipped": false,
+      "pause_ratio": 0.385
+     },
+     "asr_text": "Hallo, ich bin Matteo. Schön, dass du da bist.",
+     "asr_wer": 0.111
+    },
+    "chat": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/E_thorsten_medium_sharvard_davefx__chat.wav",
+     "text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 1266,
+     "wall_ms": 1353,
+     "audio_s": 3.851,
+     "rtf": 2.85,
+     "voice_used": "piper:de_DE-thorsten-medium",
+     "spans": [
+      {
+       "text": "Heute ist ein ruhiger Tag. Erzähl mir, wie es dir gerade geht.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-thorsten-medium",
+       "ms": 1130
+      }
+     ],
+     "stats": {
+      "duration_s": 3.851,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1896,
+      "clipped": false,
+      "pause_ratio": 0.37
+     },
+     "asr_text": "Heute ist ein ruhiger Tag. Erzählen wir wie es dir gerade geht.",
+     "asr_wer": 0.167
+    },
+    "emotional": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/E_thorsten_medium_sharvard_davefx__emotional.wav",
+     "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel!",
+     "emotion": "playful",
+     "lang": "de",
+     "tts_ms": 1181,
+     "wall_ms": 1258,
+     "audio_s": 3.441,
+     "rtf": 2.73,
+     "voice_used": "piper:de_DE-thorsten-medium",
+     "spans": [
+      {
+       "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-thorsten-medium",
+       "ms": 1052
+      }
+     ],
+     "stats": {
+      "duration_s": 3.441,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1878,
+      "clipped": false,
+      "pause_ratio": 0.356
+     },
+     "asr_text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel.",
+     "asr_wer": 0.0
+    },
+    "long": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/E_thorsten_medium_sharvard_davefx__long.wav",
+     "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+     "emotion": "calm",
+     "lang": "de",
+     "tts_ms": 3205,
+     "wall_ms": 3333,
+     "audio_s": 10.476,
+     "rtf": 3.14,
+     "voice_used": "piper:de_DE-thorsten-medium",
+     "spans": [
+      {
+       "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+       "lang": "de",
+       "engine": "piper",
+       "model": "de_DE-thorsten-medium",
+       "ms": 3030
+      }
+     ],
+     "stats": {
+      "duration_s": 10.476,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.2049,
+      "clipped": false,
+      "pause_ratio": 0.297
+     },
+     "asr_text": "Guten Abend. Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen, von einem Spätzig an am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+     "asr_wer": 0.059
+    },
+    "spanish": {
+     "file": "docs/cylinder_v83/voice_samples_spooky/E_thorsten_medium_sharvard_davefx__spanish.wav",
+     "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+     "emotion": "playful",
+     "lang": "es",
+     "tts_ms": 1845,
+     "wall_ms": 1936,
+     "audio_s": 5.429,
+     "rtf": 2.8,
+     "voice_used": "piper:es_ES-davefx-medium",
+     "spans": [
+      {
+       "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+       "lang": "es",
+       "engine": "piper",
+       "model": "es_ES-davefx-medium",
+       "ms": 1694
+      }
+     ],
+     "stats": {
+      "duration_s": 5.429,
+      "sample_rate": 22050,
+      "peak": 0.974,
+      "rms": 0.1634,
+      "clipped": false,
+      "pause_ratio": 0.391
+     },
+     "asr_text": "Hola, ¿cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+     "asr_wer": 0.0
+    }
+   },
+   "summary": {
+    "ok_samples": 5,
+    "total_samples": 5,
+    "median_tts_ms": 1266,
+    "max_tts_ms": 3205,
+    "de_median_tts_ms": 1223,
+    "de_max_tts_ms": 3205,
+    "median_rtf": 2.8,
+    "median_asr_wer": 0.059
+   }
+  }
+ ]
+}

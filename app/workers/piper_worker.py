@@ -83,6 +83,7 @@ def main() -> None:
                 noise_w_scale=float(req.get("noise_w_scale") or 0.8),
                 normalize_audio=True,
                 volume=1.0,
+                sentence_silence=float(req.get("sentence_silence") or 0.0),
             )
             out = req["out"]
             with contextlib.redirect_stdout(sys.stderr):

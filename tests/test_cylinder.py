@@ -302,15 +302,178 @@ class CylinderEngineContracts(unittest.TestCase):
 
     def test_build_version_and_start_entry(self):
         cfg = (ROOT / "app/config.py").read_text(encoding="utf-8")
-        self.assertIn('WEB_BUILD = "mateo-v82"', cfg)
+        self.assertIn('WEB_BUILD = "mateo-v83"', cfg)
         manifest = json.loads((WEB / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("start_url"), "/cylinder")
         admin = (WEB / "admin.html").read_text(encoding="utf-8")
         self.assertIn('href="/cylinder/control"', admin)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v82';", sw)
+        self.assertIn("var VERSION = 'mateo-v83';", sw)
         self.assertIn("/static/cylinder/cylinder_animations.glb", sw)
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CylinderV83Tests(unittest.TestCase):
+    """v83: viseme lip sync, private mode, per-avatar outfits, voice preview/tuning."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.patch = mock.patch.object(cylinder, "CYLINDER_PATH", Path(self.tmp.name) / "cylinder.json")
+        self.patch.start()
+
+    def tearDown(self):
+        self.patch.stop()
+        self.tmp.cleanup()
+
+    def test_private_mode_gates_basis_and_nude(self):
+        saved = cylinder.update({"outfit": "nude"})
+        self.assertEqual(saved["outfit"], "alltag")
+        self.assertFalse(saved["private_mode"])
+        saved = cylinder.update({"outfit": "basis"})
+        self.assertEqual(saved["outfit"], "alltag")
+        saved = cylinder.update({"private_mode": True})
+        self.assertTrue(saved["private_mode"])
+        saved = cylinder.update({"outfit": "basis"})
+        self.assertEqual(saved["outfit"], "basis")
+        saved = cylinder.update({"outfit": "nude"})
+        self.assertEqual(saved["outfit"], "nude")
+        # turning private off falls back to a public outfit but keeps the stored selection
+        saved = cylinder.update({"private_mode": False})
+        self.assertEqual(saved["outfit"], "alltag")
+        self.assertEqual(saved["outfits_by_avatar"]["mateo_busch"], "nude")
+        # reload preserves private flag + stored map
+        again = cylinder.load()
+        self.assertFalse(again["private_mode"])
+        self.assertEqual(again["outfit"], "alltag")
+        self.assertEqual(again["outfits_by_avatar"]["mateo_busch"], "nude")
+        # private on restores the stored private selection
+        saved = cylinder.update({"private_mode": True})
+        self.assertEqual(saved["outfit"], "nude")
+
+    def test_outfits_persist_per_avatar_and_switch_consistently(self):
+        cylinder.update({"avatar": "mateo_busch", "private_mode": True, "outfit": "nude"})
+        saved = cylinder.update({"avatar": "mark_phillips", "outfit": "sport"})
+        self.assertEqual(saved["outfit"], "sport")
+        self.assertEqual(saved["outfits_by_avatar"], {"mateo_busch": "nude", "mark_phillips": "sport"})
+        saved = cylinder.update({"avatar": "mateo_busch"})
+        self.assertEqual(saved["outfit"], "nude")
+        saved = cylinder.update({"avatar": "colten_derozen"})
+        self.assertEqual(saved["outfit"], "alltag")
+        saved = cylinder.update({"avatar": "mark_phillips"})
+        self.assertEqual(saved["outfit"], "sport")
+        # private off: no avatar may show a private outfit
+        saved = cylinder.update({"private_mode": False})
+        self.assertEqual(saved["outfit"], "sport")
+        saved = cylinder.update({"avatar": "mateo_busch"})
+        self.assertEqual(saved["outfit"], "alltag")
+
+    def test_public_state_lists_all_outfits_with_private_flags(self):
+        st = cylinder.public_state()
+        outfits = {o["id"]: o for o in st["outfits"]}
+        self.assertEqual(set(outfits), {"alltag", "sport", "basis", "nude"})
+        self.assertFalse(outfits["alltag"]["private"])
+        self.assertFalse(outfits["sport"]["private"])
+        self.assertTrue(outfits["basis"]["private"])
+        self.assertTrue(outfits["nude"]["private"])
+        self.assertEqual(set(st["outfits_by_avatar"]["mateo_busch"]), {"alltag", "sport", "basis", "nude"})
+        self.assertIn("private_mode", st["config"])
+        self.assertIn("outfits_by_avatar", st["config"])
+
+    def test_viseme_controller_lips_bounded_jaw_and_coarticulation(self):
+        engine = (ROOT / "web/static/cylinder/cylinder_engine.js").read_text(encoding="utf-8")
+        for token in ("VISEME_SHAPES", "NEUTRAL_SHAPE", "SHAPE_KEYS", "mixShape", "easeSmooth",
+                      "speechTarget", "mouthState", "jawAngleDeg", "lipClosure", "debugSetMouth",
+                      "b__CAS_LowerMouthArea__", "b__CAS_UpperMouthArea__", "b__UpLip__", "b__LoLip__",
+                      "b__L_UpLip__", "b__L_LoLip__", "cornerShape"):
+            self.assertIn(token, engine, token)
+        # anatomical jaw limit and bilabial closure present
+        self.assertIn("anatomical limit", engine)
+        self.assertIn("closeAmt", engine)
+        for vis in ("A:", "E:", "I:", "O:", "U:", "M:", "F:", "L:", "S:", "SCH:", "W:", "K:", "N:", "D:"):
+            self.assertIn(vis, engine, vis)
+        # smoothing/coarticulation windows
+        self.assertIn("0.018", engine)
+        self.assertIn("0.040", engine)
+        self.assertIn("0.028", engine)
+        self.assertIn("0.068", engine)
+
+    def test_outfit_swap_is_immediate_and_uses_cylinder_private_gate(self):
+        engine = (ROOT / "web/static/cylinder/cylinder_engine.js").read_text(encoding="utf-8")
+        self.assertIn("outfitOnly", engine)
+        self.assertIn("outfitOnly || !this.modelReady || this._canSwitchAvatarNow()", engine)
+        self.assertIn("of !== 'basis' && of !== 'nude'", engine)
+        self.assertIn("&cylinder=1", engine)
+        self.assertIn("camera, position, conversation state and lip sync", engine)
+        main = (ROOT / "app/main.py").read_text(encoding="utf-8")
+        self.assertIn('cylinder_ctx = str(request.query_params.get("cylinder")', main)
+        self.assertIn('cylinder_ctx and outfit in ("nude", "basis") and not bool(cylinder.load().get("private_mode"))', main)
+
+    def test_private_mode_syncs_existing_session_and_control(self):
+        client = (ROOT / "web/static/cylinder/cylinder.js").read_text(encoding="utf-8")
+        self.assertIn("syncPrivate", client)
+        self.assertIn("type: 'set_private'", client)
+        self.assertIn("case 'private':", client)
+        self.assertIn("state.config.private_mode", client)
+        self.assertIn("privateMode", client)
+        control_html = (ROOT / "web/static/cylinder/control.html").read_text(encoding="utf-8")
+        control_js = (ROOT / "web/static/cylinder/control.js").read_text(encoding="utf-8")
+        self.assertIn('id="privateToggle"', control_html)
+        self.assertIn('id="privateStatus"', control_html)
+        self.assertIn('id="outfitSelect"', control_html)
+        self.assertIn("Basis und Nude", control_html)
+        self.assertIn("renderOutfits", control_js)
+        self.assertIn("renderPrivate", control_js)
+        self.assertIn("private_mode", control_js)
+        # minimal UI remains: required sections only, no apartment controls
+        for token in ("avatarSelect", "outfitSelect", "privateToggle", "liveBtn", "micBtn",
+                      "voiceDe", "voiceEs", "previewBtn", "previewAudio", "spEnabled",
+                      "calWidth", "calHeight"):
+            self.assertIn(token, control_html, token)
+        for forbidden in ("Wohnzimmer", "Schlafzimmer", "Küche", "Badezimmer", "Sauna", "Mitbewohner",
+                          "Möbel", "Raum", "Living Mode", "Wohnung"):
+            self.assertNotIn(forbidden, control_html, forbidden)
+        # display page stays control-free
+        cylinder_html = (ROOT / "web/static/cylinder/cylinder.html").read_text(encoding="utf-8")
+        for forbidden in ("privateToggle", "outfitSelect", "avatarSelect", "previewBtn", "<button"):
+            self.assertNotIn(forbidden, cylinder_html.replace('<button id="audioUnlockBtn"', ''))
+
+    def test_voice_preview_endpoint_and_control(self):
+        main = (ROOT / "app/main.py").read_text(encoding="utf-8")
+        self.assertIn('@app.post("/api/cylinder/voice/preview")', main)
+        self.assertIn("VOICE_PREVIEW_SAMPLES", main)
+        for key in ("greeting", "chat", "emotional", "long", "spanish"):
+            self.assertIn(f'"{key}":', main)
+        idx = main.find("async def api_cylinder_voice_preview")
+        self.assertGreater(idx, 0)
+        line = main[idx:main.find("\n", idx)]
+        self.assertIn("require_device_or_admin", line)
+        control_js = (ROOT / "web/static/cylinder/control.js").read_text(encoding="utf-8")
+        control_html = (ROOT / "web/static/cylinder/control.html").read_text(encoding="utf-8")
+        for token in ("previewVoice", "/api/cylinder/voice/preview", "previewAudio", "voiceSample",
+                      "previewBtn", "previewStopBtn"):
+            self.assertIn(token, control_js + control_html, token)
+        for token in ("Freundliche Begrüßung", "Normales Gespräch", "Emotionale Antwort",
+                      "Längerer deutscher Text", "Spanischer Satz"):
+            self.assertIn(token, control_html, token)
+
+    def test_piper_voice_tuning_and_prosody_parameters(self):
+        from app import tts
+        p = ROOT / "assets/voices/de/de_DE-thorsten-medium.onnx"
+        tune = tts._piper_voice_tuning(p)
+        self.assertGreater(tune["noise_w_scale"], 0.5)
+        self.assertGreater(tune["sentence_silence"], 0.0)
+        with mock.patch.dict("os.environ", {"VISIBLE_PIPER_NOISE_W": "0.95", "VISIBLE_PIPER_SENTENCE_SILENCE": "0.18"}):
+            tune2 = tts._piper_voice_tuning(p)
+        self.assertEqual(tune2["noise_w_scale"], 0.95)
+        self.assertEqual(tune2["sentence_silence"], 0.18)
+        src = (ROOT / "app/tts.py").read_text(encoding="utf-8")
+        self.assertIn('"noise_scale": tune["noise_scale"]', src)
+        self.assertIn('"noise_w_scale": tune["noise_w_scale"]', src)
+        self.assertIn('"sentence_silence": tune["sentence_silence"]', src)
+        worker = (ROOT / "app/workers/piper_worker.py").read_text(encoding="utf-8")
+        self.assertIn('req.get("noise_scale")', worker)
+        self.assertIn('req.get("noise_w_scale")', worker)
+        self.assertIn('req.get("sentence_silence")', worker)

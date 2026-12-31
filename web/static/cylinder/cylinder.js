@@ -21,7 +21,7 @@
     wakePassiveSent: 0, followUpUntil: 0, speechOnsetAt: 0, speakingSince: 0,
     pendingCommand: '', wakeTurnId: null, greetingSent: false,
     heartbeatTimer: 0, configTimer: 0,
-    lastError: '', commandLog: [],
+    lastError: '', commandLog: [], serverPrivate: null,
     lastReplyText: '', lastSpeakerName: '', lastChunkCount: 0
   };
 
@@ -99,8 +99,16 @@
     }
     updateCalibrationGuide(cfg.calibration || {});
     syncMicDesired();
+    syncPrivate(false);
     sendClientContext();
     if (state.wsReady) maybeGreet();
+  }
+  function syncPrivate(force) {
+    if (!state.wsReady || !state.config) return;
+    var want = !!state.config.private_mode;
+    if (!force && state.serverPrivate === want) return;
+    state.serverPrivate = want;
+    wsSend({ type: 'set_private', enabled: want });
   }
   function loadConfig() {
     return fetch('/api/cylinder/config', { credentials: 'same-origin', cache: 'no-store' })
@@ -201,6 +209,12 @@
       case 'notification': if (msg.body) { setCaption(msg.title ? msg.title + ': ' + msg.body : msg.body); } break;
       case 'error': state.lastError = msg.message || msg.code || 'error'; if (msg.code !== 'living_invalid') { engineStateSafe('IDLE'); } break;
       case 'cylinder_command': onCommand(msg); break;
+      case 'private':
+        state.serverPrivate = !!msg.enabled;
+        if (state.config && !!state.config.private_mode !== state.serverPrivate) {
+          state.config.private_mode = state.serverPrivate;
+        }
+        break;
       case 'auth_error': state.wsReady = false; break;
       case 'pong': break;
       default: break;
@@ -216,6 +230,8 @@
     if (msg.emotion && msg.emotion.id) { state.dbEmotion = msg.emotion.id; state.engine.setEmotion(mapEmotion(msg.emotion.id)); }
     wsSend({ type: 'set_mode', mode: 'client' });
     wsSend({ type: 'set_language', language: 'de' });
+    state.serverPrivate = null;
+    syncPrivate(true);
     sendClientContext();
     if (state.micEnabled) sendWakeState(true, false, 'cylinder_ready');
     if (state.livePaused) engineStateSafe('IDLE');
@@ -787,11 +803,14 @@
     var m = state.engine.getMetrics();
     var payload = {
       connected: !!state.wsReady,
-      state: m.state, emotion: m.emotion, avatar: m.avatar, baseClip: m.baseClip, overrideClip: m.overrideClip,
+      state: m.state, emotion: m.emotion, avatar: m.avatar, outfit: m.outfit,
+      privateMode: !!(state.config && state.config.private_mode), baseClip: m.baseClip, overrideClip: m.overrideClip,
       fps: m.fps, frameMsAvg: m.frameMsAvg, frameMsP95: m.frameMsP95, clips: m.clips,
       footY: m.footY, rootDrift: m.rootDrift, feetGrounded: m.feetGrounded, motionPerSec: m.motionPerSec,
       blinkCount: m.blinkCount || 0, gestureCount: m.gestureCount || 0, rendered: m.rendered || 0,
       micEnabled: !!state.micEnabled, livePaused: !!state.livePaused, speaking: m.speechActive,
+      mouthState: m.mouthState || null, jawAngleDeg: m.jawAngleDeg || 0, lipClosure: m.lipClosure || 0,
+      speechMouthActive: !!m.speechMouthActive,
       modelReady: !!m.modelReady, modelLoading: !!m.modelLoading, animationsReady: !!m.animationsReady,
       lastError: state.lastError || '', width: state.engine._cssW || 0, height: state.engine._cssH || 0,
       viewport: [window.innerWidth, window.innerHeight], userAgent: navigator.userAgent.slice(0, 120)

@@ -1,10 +1,11 @@
-# MATEO VIEW – CYLINDER EDITION (Build `mateo-v82`, 31.12.2026)
+# MATEO VIEW – CYLINDER EDITION (Build `mateo-v83`, 31.12.2026)
 
 Eigenständiger Zylindermodus für einen einzelnen, dauerhaft lebendigen Avatar auf dem zylindrischen Display. Die bisherige Wohnungs-/Mehrbewohner-Engine wird nicht weiterentwickelt und vom Zylindermodus **nicht geladen**; der v81-Stand bleibt als Rückfalloption vollständig erhalten.
 
 ## 1. Archivierung v81 und Rollen
 
-- **Archivstand:** Git-Tag `v81-archive` auf `a80498a` (enthält v81 `65dc866`), Branch `opencode/dev`.
+- **Archivstand v81:** Git-Tag `v81-archive` auf `a80498a` (enthält v81 `65dc866`), Branch `opencode/dev`.
+- **Archivstand v82:** Git-Tag `v82-archive` auf `d79611b`, Bundle/Worktree-Tar unter `../Visible AI Archive/v82-cylinder-edition-backup/`, Spooky-Backups `C:\Temp\backup-v82-cylinder-edition-20261231` und `C:\Temp\backup-v82-before-v83`.
 - **Archivdateien (außerhalb des Repositorys):** `../Visible AI Archive/v81-cylinder-edition-backup/` mit `v81-opencode-dev.bundle`, `v81-worktree-a80498a.tar.gz` und `RESTORE.md`.
 - **Spooky-Sicherung vor dem Rollout:** `C:\Temp\backup-v81-cylinder-edition-20261231\` (vollständige `app/` und `web/` des v81-Produktionsstands).
 - **Arbeitsbranch:** `opencode/cylinder-edition`.
@@ -18,12 +19,14 @@ Eigenständiger Zylindermodus für einen einzelnen, dauerhaft lebendigen Avatar 
 | Engine | `web/static/cylinder/cylinder_engine.js` lädt ausschließlich `three.min.js`, `GLTFLoader.js`, `cylinder_rig.json` und das kuratierte `cylinder_animations.glb`; **keine** Abhängigkeit von `avatar3d.js`, `avatar3d_apartment.js`, `avatar3d_props.js`, `avatar3d_companion.js`, `apartment.json`, Möbeln, Wegfindung oder Mehrbewohnern |
 | Avatar | Genau ein ausgewähltes vollständiges Original-GLB (`/api/avatar/3d/model/{avatar}/{outfit}`) aller 8 vorhandenen Avatare; kein Proxy, keine Ersatzfigur, kein Namensschild |
 | Darstellung | Schwarzer/neutraler Hintergrund, feste ruhige Kamera, Ganzkörper inkl. Füße, keine Kamerafahrten, keine Debug-/UI-Elemente im Regelbetrieb (Untertitel und Kalibrierhilfe nur opt-in) |
-| Modellwechsel | Nur im Leerlauf (nicht während Gespräch/Sprache), sequenziell mit vollständiger GPU-/Bitmap-Freigabe (Skelett-Bone-Texturen, ImageBitmaps, Geometrien, Materialien); wiederholte Wechsel ohne Speicherleck (12 Wechsel geprüft) |
+| Modellwechsel | Avatarwechsel nur im Leerlauf (nicht während Gespräch/Sprache); **Outfitwechsel desselben Avatars sofort** (auch während SPEAKING, ohne Engine-Neustart, Kamera-/Positionsversatz oder Gesprächsunterbrechung); sequenziell mit vollständiger GPU-/Bitmap-Freigabe; wiederholte Wechsel ohne Speicherleck (12 Wechsel geprüft) |
+| Outfits | Alle 4 vorhandenen Outfits pro Avatar: **Alltag, Sport, Basis, Nude**; Auswahl pro Avatar in `data/cylinder.json` (`outfits_by_avatar`) persistiert; Basis/Nude nur bei aktivem Privatmodus (sonst 403 auf dem Zylinder-Modellpfad und Fallback auf Alltag) |
+| Privatmodus | Schalter in `/cylinder/control` mit sichtbarem Status; persistiert in `data/cylinder.json`; synchronisiert die bestehende Gesprächssitzung per WS `set_private`; bei Avatarwechsel konsistent; keine neue Schlüssel-/Passwortmaske |
 | Kalibrierung | Persistiert in `data/cylinder.json`: Auflösung, Avatargröße, Position X/Y, Kamera-Blickwinkel, Kamerahöhe/-abstand, Zylinder-Zoom, Sicherheitsränder oben/unten, Hintergrund, Projektionsmodus; Anzeige übernimmt automatisch; optionaler Sicherheitsrahmen |
 
 ### Startmodi
 - `/cylinder` – eigenständige Anzeige (Vollbild, ohne Bedienelemente außer einmaligem Browser-Ton-Start, falls Autoplay blockiert).
-- `/cylinder/control` – reduzierte Steuerung: Avatar, Zylinder starten, Live-Modus, Mikrofon, einmaliges Sprechen, Unterbrechen, spontane Ansprache, Stimme, Kalibrierung. Keine Wohnungs-, Raum-, Möbel- oder Mitbewohnerfunktionen.
+- `/cylinder/control` – reduzierte Steuerung: Avatar, Outfit, Privatmodus, Zylinder starten, Live-Modus, Mikrofon, einmaliges Sprechen, Unterbrechen, spontane Ansprache, Stimme mit direkter Hörprobe, Kalibrierung. Keine Wohnungs-, Raum-, Möbel- oder Mitbewohnerfunktionen.
 
 ## 3. Animationscontroller (5 Ebenen)
 
@@ -33,7 +36,7 @@ Eigenständiger Zylindermodus für einen einzelnen, dauerhaft lebendigen Avatar 
 2. **Mikrobewegungen:** unregelmäßiges Blinzeln (2,1–5,2 s, Doppelblinzeln), Blicksakkaden, Augen-/Kopfdriften, Gewichtsverlagerung/Schulteratmung (prozedural additiv).
 3. **Emotionen:** 13 Zustände (neutral/entspannt, freundlich, fröhlich, interessiert, aufmerksam, nachdenklich, überrascht, verlegen, traurig, genervt, verärgert, müde, Zuneigung) mit Gesichtsausdruck (Brauen, Lider, Wangen, Mundwinkel, Kiefer), Kopf-/Körperhaltung und geglätteter Interpolation (τ ≈ 0,55 s). Server-Emotionen werden semantisch zugeordnet.
 4. **Gesten:** Clip-Gesten mit Crossfade (Hände in die Hüften, Strecken, Winken/Begrüßen/Verabschieden, Hände zusammenführen, Arme verschränken, Nachdenken, Lachen, Ausdrucksgesten, Zuhören/Sprechen) und prozedurale Overlays (Nicken, Kopfschütteln, Schulterzucken). Explizite Gesten ersetzen laufende Gesten weich; spontane Gesten wiederholen sich nicht direkt und respektieren laufende Sprache.
-5. **Sprache:** Lippensynchronisation aus der **tatsächlich geplanten Audiowiedergabe** (Server-Visem-Timeline, AudioContext-Startzeit), sprechbegleitende Gestik passend zur Emotion, Sprechpausen schließen den Mund.
+5. **Sprache (v83 Viseme-Controller):** Lippensynchronisation aus der **tatsächlich geplanten Audiowiedergabe** (Server-Visem-Timeline, AudioContext-Startzeit). 14 Viseme (A/E/I/O/U/M/F/L/S/SCH/W/K/N/D) steuern Kiefer (anatomisch auf ~7,2° begrenzt), Ober-/Unterlippe, Mundbereich, Breite/Rundung und bilabialen Verschluss (M/B/P); Co-Artikulation (40 ms Übergang, 28 ms Träger-Einfluss) und Glättung (Angriff 28 ms, Ablösen 68 ms, Verschluss 18 ms); Pausen schließen den Mund entspannt; Emotion bleibt additiv sichtbar. Nachweise/Videos: `docs/cylinder_v83/REPORT.md`.
 
 **Konfliktvermeidung:** Prozedurale Ebenen besitzen ausschließlich definierte Gesichts-/Kopf-/Wirbelsäulen-/Schlüsselbeinknochen. Vor jedem `AnimationMixer.update` werden diese Knochen auf ihre Ruhepose zurückgesetzt; der Mixer überschreibt sie nur mit tatsächlich animierten Tracks, anschließend werden die additiven Ebenen genau einmal angewandt. Dadurch gibt es kein Aufschaukeln/Knochenflackern (die bei der Entwicklung gefundene Quaternion-Akkumulation bei konstanten Tracks ist behoben und durch den Vertragstest `_resetProceduralBones` abgesichert).
 
@@ -67,12 +70,13 @@ Verbindliche Zustände: `IDLE`, `ATTENTIVE`, `LISTENING`, `THINKING`, `SPEAKING`
 - **Entkopplung:** Rendering/Animation im Browser unabhängig von WS/LLM; Audio-Dekodierung und Pufferung getrennt; Gesprächszustand über die bestehende WS-Session.
 - **Kontextbereinigung:** Für Zylinder-Sessions werden Weltzustand, Wohnungs-/Bewohnerblock, situationsbezogene Wohnungsantworten und die autonome Living-/Social-/Duo-Simulation vollständig übersprungen (`client_context.cylinder=true`). Der kompakte Persona-Prompt, relevante Erinnerungen und die bisherige Sprachpipeline bleiben erhalten. Die Persona des **gewählten Avatars** (Name, Stimme, Charakter) wird sitzungsbezogen verwendet, ohne den globalen aktiven Avatar zu ändern.
 - **Streaming/Satz-Chunking:** bestehende Server-Pipeline; der Zylinder-Client startet den ersten dekodierten Chunk mit 60 ms Vorlauf und plant Folgechunks lückenlos in AudioContext-Zeit; Turn-Abschluss mit Watchdog gegen Chunk-Zähler-Differenzen.
-- **Stimmenvergleich auf Spooky (Celeron N5105, Piper, identischer Satz, 3 Läufe):** siehe `docs/cylinder_tts_bench_spooky.json`:
+- **Stimmenvergleich v83 (5 Konfigurationen × 5 Kategorien, lokal + Spooky):** siehe `docs/cylinder_v83/REPORT.md`, `docs/cylinder_v83/voice_benchmark.json` und `voice_benchmark_spooky.json`. Standard: `de_DE-thorsten-medium` mit v83-Prosodie (0,75/0,95/0,18) + `es_ES-sharvard-medium`; `thorsten-high` auf Spooky 8–25 s (ungeeignet), `karlsson-low` als schnelle Alternative wählbar. Aussprache-Lexikon für `Mateo` (nur Synthese) verbessert die Erkennbarkeit.
+- **Stimmenvergleich v82 (Celeron N5105, Piper, identischer Satz, 3 Läufe):** siehe `docs/cylinder_tts_bench_spooky.json`:
   - `de_DE-thorsten-medium`: 3,72 s (kalt) / **1,74 s** / 1,74 s (Audio 7,9–8,4 s) → RTF ≈ 0,21–0,47
   - `de_DE-thorsten-high`: **11,59–13,18 s** (RTF 1,47–1,66) → ungeeignet für Latenz
   - `de_DE-karlsson-low`: 3,00 / 1,70 / 1,60 s (RTF 0,17–0,32)
   - **Entscheidung:** Zylinder-Standardstimme Deutsch = `piper:de_DE-thorsten-medium` (deutlich schneller als high bei vergleichbarer Qualität; low bleibt wählbar).
-- **Messung 30 Sprachinteraktionen (Produktion Spooky, Groq Smart + Piper medium):** siehe Abschnitt 11 / `docs/cylinder_speech_30.json`.
+- **Messung 30 Sprachinteraktionen v83:** lokal 30/30 (Median erster Ton 1,30 s, p95 1,70 s, 60 FPS) und Produktion 29/30 + erfolgreicher Retry (Median 1,67 s, p95 2,48 s, 60 FPS): `docs/cylinder_v83/REPORT.md`, `docs/cylinder_v83/speech_30_local.json`, `speech_30_production.json`, `production_retry_3.json`; v82-Referenz `docs/cylinder_speech_30.json`.
 
 ## 8. Performance
 
@@ -83,7 +87,7 @@ Verbindliche Zustände: `IDLE`, `ATTENTIVE`, `LISTENING`, `THINKING`, `SPEAKING`
 
 ## 9. Bedienoberfläche
 
-- `/cylinder/control`: Avatar, Outfit, Live-Modus pausieren/aktivieren, Mikrofon ein/aus, einmaliges Sprechen, Unterbrechen, spontane Ansprache (aktiv, Gesten, Begrüßung, seltene Ansprache, Abstände, Ruhemodus), Stimme DE/ES, Kalibrierung inkl. Zurücksetzen und Sicherheitsrahmen, Live-Status der Anzeige (Zustand, Emotion, FPS, Clip, Bewegung, Fußkontakt, Standortabweichung, Mikrofon).
+- `/cylinder/control`: Avatar, **Outfit (Alltag/Sport/Basis/Nude, privatmodus-gesteuert)**, **Privatmodus (Schalter + Status)**, Live-Modus pausieren/aktivieren, Mikrofon ein/aus, einmaliges Sprechen, Unterbrechen, spontane Ansprache (aktiv, Gesten, Begrüßung, seltene Ansprache, Abstände, Ruhemodus), Stimme DE/ES mit **direkter Hörprobe** (5 Kategorien, Audio-Player, Synthesezeit), Kalibrierung inkl. Zurücksetzen und Sicherheitsrahmen, Live-Status der Anzeige (Zustand, Outfit, Emotion, FPS, Clip, Bewegung, Fußkontakt, Standortabweichung, Mikrofon, privat).
 - `/cylinder`: ausschließlich Darstellung. Status über `POST /api/cylinder/heartbeat` und `GET /api/cylinder/status` (nur im Speicher, keine Secrets/Inhalte).
 - Administration verlinkt auf `/cylinder/control`; `/` und `/admin` (klassischer v81-Fallback) bleiben funktionsfähig.
 
@@ -93,9 +97,10 @@ Verbindliche Zustände: `IDLE`, `ATTENTIVE`, `LISTENING`, `THINKING`, `SPEAKING`
 - `GET/PUT /api/cylinder/config`
 - `POST /api/cylinder/command` (`live`, `mic`, `listen_once`, `interrupt`, `gesture`, `greet`, `spontaneous`, `emotion`, `calibrate`, `fullscreen`, `reload`, `say`, `sync`)
 - `POST /api/cylinder/heartbeat`, `GET /api/cylinder/status`
-- Neue WS-Nachrichten: `cylinder_greeting`, `cylinder_spontaneous`
+- `POST /api/cylinder/voice/preview` (direkte lokale Hörprobe, liefert WAV-URL/Dauer/Timeline/`tts_ms`)
+- Neue WS-Nachrichten: `cylinder_greeting`, `cylinder_spontaneous`; nutzt bestehendes `set_private`/`private` für den Privatmodus
 - Alle Endpunkte nutzen `require_device_or_admin` (privates Netz Loopback/LAN/Tailscale); öffentliche Clients werden weiter mit 403/4403 abgewiesen. Keine zusätzlichen Schlüsselabfragen.
 
 ## 11. Abnahme und Nachweise
 
-Siehe `docs/cylinder_acceptance.md` (laufend aktualisiert): lokale Tests, Produktions-Visualprüfung, Avatarwechsel, Gesten-/Fußaudit, 30 Sprachinteraktionen, Verbindungsunterbrechung, 60-Minuten-Echtzeitlauf, Messwerte und ehrliche Grenzen (kein physisches Zylinderdisplay/iPhone in diesem Lauf).
+Siehe `docs/cylinder_acceptance.md` (laufend aktualisiert) und den vollständigen v83-Bericht `docs/cylinder_v83/REPORT.md`: lokale Tests, Produktions-Visualprüfung, Avatarwechsel, Gesten-/Fußaudit, Lippensynchronisations-Videos/Kontaktbögen (Deutsch + Spanisch), Stimmenvergleich (lokal + Spooky), Privatmodus/Outfit-Wechsel, 30 Sprachinteraktionen (lokal + Produktion), Verbindungsunterbrechung, Messwerte und ehrliche Grenzen (kein physisches Zylinderdisplay/iPhone in diesem Lauf).

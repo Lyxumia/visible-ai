@@ -1,4 +1,26 @@
-# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v82`, 31.12.2026)
+# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v83`, 31.12.2026)
+
+> **Aktueller Stand: v83.** Der vollständige v83-Bericht mit allen Messwerten, Videos, Hörproben und Grenzen steht in **`docs/cylinder_v83/REPORT.md`**. Das v82-Detailprotokoll bleibt darunter als historischer Nachweis erhalten.
+
+## v83 – Kurzübersicht (Build `mateo-v83`)
+
+| Prüfung | Ergebnis | Nachweis |
+|---|---|---|
+| Archivierung v82 | Git-Tag `v82-archive` (`d79611b`) gepusht; Bundle/Tar unter `../Visible AI Archive/v82-cylinder-edition-backup/`; Spooky-Backups vorhanden | `docs/cylinder_v83/deployment_spooky.json` |
+| Lippensynchronisation | Neuer Viseme-Controller (14 Viseme, Lippenöffnung/-schluss/-rundung/-breite, bilabialer Verschluss, Co-Artikulation, Kiefer ≤ 7,2°); 4 echte Videos DE/ES mit Audio + Kontaktbögen; Sichtprüfung ok; 30 Interaktionen max. Kiefer 6,0° | `docs/cylinder_v83/lipsync/`, `docs/cylinder_v83/REPORT.md` |
+| Stimmenvergleich | 5 lokale Konfigurationen × 5 Kategorien, echte WAVs + ASR: lokal Median 0,000 WER (Standard) vs. 0,111 klassisch; Spooky Standard 1,34 s Median, high 8–25 s (ungeeignet); Standard `thorsten-medium` (v83-Prosodie) + `sharvard` | `docs/cylinder_v83/voice_benchmark*.json`, `voice_samples*/` |
+| Hörprobe in Steuerung | `POST /api/cylinder/voice/preview` + UI-Auswahl (5 Kategorien) + Audio-Player; lokal & Produktion abgespielt | `production_verify.json`, `tests/test_cylinder.py` |
+| Privatmodus | Schalter + Status, persistiert, WS `set_private`-Sync, Basis/Nude nur privat, Modell-Endpunkt 403 ohne Privatmodus, bei Avatarwechsel konsistent | `production_verify.json` 24/24 |
+| Outfits | Alltag/Sport/Basis/Nude pro Avatar persistiert; Outfitwechsel während SPEAKING sofort (~173 ms), gleiche Engine, Kamera unverändert, Turn läuft zu Ende | `REPORT.md`, `production_verify.json` |
+| Persistenz | Privatmodus + Outfits + Stimmen über Neustart erhalten (isolierter lokaler Server) | `REPORT.md` |
+| Tests | `tests/test_cylinder.py` **29/29 OK**; Gesamtsuite 506 Tests, 3 vorbestehende datumsabhängige `test_v80_quality`-Fehler; lokaler Zustandstest 13/13 | `tests/test_cylinder.py`, `docs/cylinder_v83/cylinder_local_state.json` |
+| 30 Interaktionen | Lokal 30/30 (Median 1,30 s, p95 1,70 s, 60 FPS); Produktion 29/30 + Retry erfolgreich (1,73 s) → 30/30, Median 1,67 s, p95 2,48 s, 60 FPS | `docs/cylinder_v83/speech_30_local.json`, `speech_30_production.json`, `production_retry_3.json` |
+| Deployment Spooky | 16/16 Dateien SHA-256-verifiziert, Dienst Running, `/api/health` `mateo-v83`, Routen 200; `data/config.json` `51D0B21E…` und `secrets.json` `8029FB15…` byteidentisch, `cylinder.json` auf Originalstand | `docs/cylinder_v83/deployment_spooky.json`, `final_manifest.json` |
+| Grenzen | Kein physisches Zylinderdisplay/iPhone; auditive Endabnahme der Stimmen durch Eigentümer offen; Headless-Edge/WebGL-Emulation | `docs/cylinder_v83/REPORT.md` |
+
+---
+
+## v82 – Detailprotokoll (archiviert, Build `mateo-v82`, 31.12.2026)
 
 Alle Ergebnisse stammen aus tatsächlichen Läufen mit isolierter `VISIBLE_DATA` bzw. ausdrücklich gegen die live deployte Spooky-Produktion. Keine erfundenen Abnahmen; physisches Zylinderdisplay und iPhone 13 wurden in diesem Lauf **nicht** physisch geprüft (Geräteprüfung für den Benutzer vorbereitet, siehe Abschnitt 12).
 

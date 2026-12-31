@@ -38,3 +38,8 @@ label.check input { width: 18px; height: 18px; accent-color: #f2b880; }
 .footer-links { margin-top: 22px; font-size: 13px; color: #b9aaa0; text-align: center; }
 .footer-links a { color: #f2b880; }
 @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .ctl-wrap { padding: 16px 12px 36px; } }
+
+.private-status { margin: 10px 0 0; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: #221d19; border: 1px solid #3a3029; }
+.private-status.on { background: rgba(242,184,128,.14); border-color: #f2b880; color: #ffd7ae; }
+.preview-audio { width: 100%; margin-top: 10px; }
+select option:disabled { color: #6b6159; }

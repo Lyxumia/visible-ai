@@ -1,0 +1,114 @@
+{
+ "version": "v82",
+ "timestamp": "2026-12-31 14:29:29",
+ "method": "Isolated local server (fresh VISIBLE_DATA), headless Edge/WebGL, fake microphone stream; no physical device.",
+ "transitions": [
+  {
+   "context": "greeting",
+   "t": 0.062,
+   "state": "SPEAKING",
+   "emotion": "zuneigung"
+  },
+  {
+   "context": "greeting",
+   "t": 5.358,
+   "state": "REACTING",
+   "emotion": "zuneigung"
+  },
+  {
+   "context": "greeting",
+   "t": 7.204,
+   "state": "IDLE",
+   "emotion": "zuneigung"
+  },
+  {
+   "context": "text_turn",
+   "t": 0.063,
+   "state": "THINKING",
+   "emotion": "neutral"
+  },
+  {
+   "context": "text_turn",
+   "t": 0.187,
+   "state": "SPEAKING",
+   "emotion": "neutral"
+  },
+  {
+   "context": "text_turn",
+   "t": 3.242,
+   "state": "IDLE",
+   "emotion": "neutral"
+  },
+  {
+   "context": "mic_listen_once",
+   "t": 0.065,
+   "state": "ATTENTIVE",
+   "emotion": "neutral"
+  },
+  {
+   "context": "mic_listen_once",
+   "t": 0.263,
+   "state": "LISTENING",
+   "emotion": "aufmerksam"
+  },
+  {
+   "context": "live_paused",
+   "t": 0.066,
+   "state": "IDLE",
+   "emotion": "aufmerksam"
+  },
+  {
+   "context": "resting_wait",
+   "t": 44.701,
+   "state": "RESTING",
+   "emotion": "aufmerksam"
+  },
+  {
+   "context": "wake_from_rest",
+   "t": 0.063,
+   "state": "IDLE",
+   "emotion": "aufmerksam"
+  }
+ ],
+ "states_observed": [
+  "SPEAKING",
+  "REACTING",
+  "IDLE",
+  "THINKING",
+  "ATTENTIVE",
+  "LISTENING",
+  "RESTING"
+ ],
+ "checks": {
+  "greeting_played": true,
+  "reacting_after_emotion": true,
+  "mic_attached": true,
+  "text_turn_answered": true,
+  "text_latency_s": 3.24,
+  "attentive_on_onset": true,
+  "listening_visible": true,
+  "resting_after_inactivity": true,
+  "wakes_from_resting": true,
+  "all_seven_states": true,
+  "feet_grounded": true,
+  "live_motion": true,
+  "no_page_errors": true
+ },
+ "limits": [
+  "Fake audio device; no physical microphone/cylinder."
+ ],
+ "final_metrics": {
+  "state": "IDLE",
+  "fps": 60,
+  "footY": 0,
+  "drift": 0,
+  "grounded": true,
+  "motion": 0.0239,
+  "rendered": 3774,
+  "clips": 44,
+  "avatar": "mateo_busch",
+  "err": ""
+ },
+ "page_errors": [],
+ "ok": true
+}
