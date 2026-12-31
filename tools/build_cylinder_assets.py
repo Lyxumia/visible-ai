@@ -43,6 +43,9 @@ GROUPS: dict[str, dict] = {
     "talk": {"layer": "speech", "tags": ["talk", "conversation"], "purpose": "Sprechen / Gesprächshaltung", "levels": ["nacht", "ruhig", "normal", "lebhaft"]},
     "listen": {"layer": "speech", "tags": ["listen", "conversation"], "purpose": "Zuhören / Gesprächshaltung", "levels": ["nacht", "ruhig", "normal", "lebhaft"]},
     "emotion": {"layer": "emotion", "tags": ["emotion", "expression"], "purpose": "Emotionaler Ausdruck", "levels": ["ruhig", "normal", "lebhaft"]},
+    "ballet": {"layer": "activity", "tags": ["ballet", "dance", "fitness"], "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance", "levels": ["ruhig", "normal", "lebhaft"]},
+    "yoga": {"layer": "activity", "tags": ["yoga", "balance", "breathing", "stretch"], "purpose": "Yoga: stehende/sitzende Haltungen, Balance, Atem/Meditation, Dehnung", "levels": ["ruhig", "normal", "lebhaft"]},
+    "gymnastics": {"layer": "activity", "tags": ["gymnastics", "warmup", "squat", "stretch", "balance"], "purpose": "Gymnastik: Aufwärmen, Ganzkörperstreckung, Kniebeugen, Lockerung, Balance, Beweglichkeit", "levels": ["ruhig", "normal", "lebhaft"]},
     "private": {"layer": "private", "tags": ["private", "nude"], "purpose": "Private ruhige Pose (nur Privatmodus + Nude)", "levels": ["nacht", "ruhig", "normal"]},
 }
 
@@ -78,8 +81,15 @@ SELECTION_GROUPS: dict[str, list[str]] = {
              "a2_alltagsgespraech_06"],
     "listen": ["listen", "ls_talk2_01", "ls_talk2_04", "ls_talk2_06", "a2_stehgespraech_02", "a2_stehgespraech_04",
                "a2_entschuldigung_02", "a2_entschuldigung_03", "a2_entschuldigung_04", "a2_entschuldigung_06"],
+    "ballet": ["ballet_pose_01", "ballet_pose_02", "ballet_pose_03", "ballet_pose_04",
+               "ballet_pose_05", "ballet_pose_06", "ballet_pose_08", "ballet_pose_09",
+               "ballet_pose_10", "ballet_pose_11"],
+    "yoga": ["yoga_flow", "stretch_flow", "balance_flow", "breath", "crossleg"],
+    "gymnastics": ["calisthenics_flow", "stretch", "eliza_squats", "eliza_deadlift"],
     "private": [
         "private_14", "private_15", "private_16", "private_17", "private_73",
+        "private_21", "private_23", "private_24", "private_26", "private_30", "private_40",
+        "private_89", "private_104", "private_107", "private_109", "private_124", "private_132",
         "private_71", "private_87", "private_97",
     ],
 }
@@ -371,12 +381,23 @@ def main() -> int:
         is_private = clip_name.startswith("private_")
         root_allowed = bool(curve is not None and rmeta["max_excursion"] <= 0.55 and abs(rmeta["yaw_delta_deg"]) <= 400
                             and not is_private and group in ("turn", "step", "social", "talk", "leisure", "look"))
+        is_static_pose = bool(dur < 0.5)
+        hold_s = 3.0 if is_static_pose else 0.0
+        def manual_cat(clip, grp):
+            if clip.startswith("private_"): return "private"
+            if grp == "ballet": return "ballet"
+            if grp == "yoga" or clip in ("yoga_flow", "stretch_flow", "balance_flow", "crossleg", "breath"): return "yoga"
+            if grp == "gymnastics" or clip in ("calisthenics_flow", "stretch", "eliza_squats", "eliza_deadlift"): return "gymnastics"
+            if clip in ("dance_groove", "dance_step_touch", "koya_dance_03", "koya_dance_04", "a2_tanzimprovisation_02"): return "dance"
+            if grp in ("social", "talk", "listen", "emotion"): return "gesture"
+            if grp in ("base_sit", "base_lie", "base_kneel"): return "relax"
+            return "everyday"
         catalog.append({
             "clip": clip_name, "source": src_name, "layer": g["layer"], "group": group,
             "tags": list(g["tags"]), "purpose": g["purpose"], "activity_levels": list(g["levels"]),
             "name": meta.get("name") or clip_name, "duration": dur,
             "loop": group in ("base_stand", "base_sit", "base_lie", "base_kneel", "private") or clip_name in ("ds_smirk_01", "ds_smirk_04", "ds_smirk_07", "ds_smirk_08"),
-            "posture": motion.get("posture") or ("liegend" if group == "base_lie" else "sitzend" if group in ("base_sit", "base_kneel") else "stehend"),
+            "posture": (("sitzend" if clip_name in ("ballet_pose_02", "ballet_pose_03", "ballet_pose_07") else "stehend") if group == "ballet" else (motion.get("posture") or ("liegend" if group == "base_lie" else "sitzend" if group in ("base_sit", "base_kneel") else "stehend"))),
             "intensity": motion.get("intensity") or "ruhig",
             "arm": motion.get("arm") or "unten",
             "static_pose": bool(motion.get("static_pose")),
@@ -385,6 +406,10 @@ def main() -> int:
             "traveling_reported": bool(motion.get("traveling")),
             "root_metrics": rmeta,
             "root_motion": curve if root_allowed else None,
+            "manual_category": manual_cat(clip_name, group),
+            "static_pose": is_static_pose,
+            "hold_s": hold_s,
+            "auto_allowed": True,
             "root_motion_allowed": root_allowed,
             "private": is_private,
             "required_outfit": "nude" if is_private else "",

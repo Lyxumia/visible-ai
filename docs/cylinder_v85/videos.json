@@ -1,0 +1,540 @@
+{
+ "videos": [
+  {
+   "name": "yoga_flow",
+   "mp4": "docs/cylinder_v85/videos/yoga_flow.mp4",
+   "seconds": 9.0,
+   "trim_start_s": 1.17,
+   "states": [
+    {
+     "t": 0.0,
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 63
+    },
+    {
+     "t": 1.01,
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 2.03,
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 3.04,
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 4.04,
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 5.05,
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 6.06,
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 7.07,
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 8.08,
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    }
+   ],
+   "page_errors": []
+  },
+  {
+   "name": "ballet_pose_04",
+   "mp4": "docs/cylinder_v85/videos/ballet_pose_04.mp4",
+   "seconds": 8.0,
+   "trim_start_s": 0.89,
+   "states": [
+    {
+     "t": 0.0,
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 0
+    },
+    {
+     "t": 1.01,
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 2.02,
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 3.03,
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 4.04,
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 5.05,
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 6.06,
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 7.07,
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    }
+   ],
+   "page_errors": []
+  },
+  {
+   "name": "gymnastics_calisthenics",
+   "mp4": "docs/cylinder_v85/videos/gymnastics_calisthenics.mp4",
+   "seconds": 9.0,
+   "trim_start_s": 0.89,
+   "states": [
+    {
+     "t": 0.0,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 0
+    },
+    {
+     "t": 1.01,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 2.02,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 3.03,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 4.04,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 5.04,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 6.05,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 7.07,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 8.07,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 0,
+     "count": 1,
+     "posture": "standing",
+     "fps": 60
+    }
+   ],
+   "page_errors": []
+  },
+  {
+   "name": "playlist_transitions",
+   "mp4": "docs/cylinder_v85/videos/playlist_transitions.mp4",
+   "seconds": 24.0,
+   "trim_start_s": 0.9,
+   "states": [
+    {
+     "t": 0.0,
+     "clip": "a2_knien_02",
+     "label": "Übergang",
+     "active": true,
+     "index": 0,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 1.01,
+     "clip": "a2_knien_02",
+     "label": "Übergang",
+     "active": true,
+     "index": 0,
+     "count": 3,
+     "posture": "kneeling",
+     "fps": 60
+    },
+    {
+     "t": 2.02,
+     "clip": "crossleg",
+     "label": "crossleg",
+     "active": true,
+     "index": 0,
+     "count": 3,
+     "posture": "sitting",
+     "fps": 60
+    },
+    {
+     "t": 3.03,
+     "clip": "crossleg",
+     "label": "crossleg",
+     "active": true,
+     "index": 0,
+     "count": 3,
+     "posture": "sitting",
+     "fps": 60
+    },
+    {
+     "t": 4.04,
+     "clip": "crossleg",
+     "label": "crossleg",
+     "active": true,
+     "index": 0,
+     "count": 3,
+     "posture": "sitting",
+     "fps": 60
+    },
+    {
+     "t": 5.05,
+     "clip": "crossleg",
+     "label": "crossleg",
+     "active": true,
+     "index": 0,
+     "count": 3,
+     "posture": "sitting",
+     "fps": 60
+    },
+    {
+     "t": 6.06,
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "active": true,
+     "index": 1,
+     "count": 3,
+     "posture": "sitting",
+     "fps": 60
+    },
+    {
+     "t": 7.08,
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "active": true,
+     "index": 1,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 8.09,
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "active": true,
+     "index": 1,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 9.1,
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "active": true,
+     "index": 1,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 10.1,
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "active": true,
+     "index": 1,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 11.11,
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "active": true,
+     "index": 1,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 12.13,
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "active": true,
+     "index": 1,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 13.14,
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "active": true,
+     "index": 1,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 14.14,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 2,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 15.15,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 2,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 16.16,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 2,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 17.18,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 2,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 18.19,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 2,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 19.2,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 2,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 20.21,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 2,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 21.22,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 2,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 22.23,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 2,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    },
+    {
+     "t": 23.24,
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "active": true,
+     "index": 2,
+     "count": 3,
+     "posture": "standing",
+     "fps": 60
+    }
+   ],
+   "page_errors": []
+  }
+ ]
+}

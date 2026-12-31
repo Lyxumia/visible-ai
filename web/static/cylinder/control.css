@@ -48,3 +48,11 @@ select option:disabled { color: #6b6159; }
 .act-check { margin-top: 28px; }
 .schedule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 12px; margin-top: 10px; }
 .schedule-grid label { margin-top: 0; }
+
+.manual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px 20px; }
+.manual-list { margin-top: 2px; }
+.manual-status { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #221d19; border: 1px solid #3a3029; font-size: 14px; }
+.manual-status.active { border-color: #f2b880; color: #ffd7ae; }
+.playlist-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 14px; align-items: end; margin-top: 14px; border-top: 1px solid #2a231e; padding-top: 10px; }
+.playlist-buttons { margin-top: 0; align-items: end; }
+.manual-list option:disabled { color: #6b6159; }

@@ -780,10 +780,12 @@ async def api_cylinder_command(payload: dict, auth: dict = Depends(require_devic
         raise HTTPException(status_code=422, detail="Ungültiger Befehl")
     action = str(payload.get("action") or "").strip().lower()
     if action not in ("live", "mic", "listen_once", "interrupt", "gesture", "greet", "spontaneous", "emotion",
-                      "calibrate", "fullscreen", "reload", "say", "sync"):
+                      "calibrate", "fullscreen", "reload", "say", "sync",
+                      "manual_play", "manual_pause", "manual_resume", "manual_stop", "manual_next", "manual_prev",
+                      "manual_auto", "manual_loop", "manual_set_queue"):
         raise HTTPException(status_code=422, detail="Unbekannter Zylinder-Befehl")
     out = {"type": "cylinder_command", "action": action}
-    for key in ("value", "name", "gesture", "text"):
+    for key in ("value", "name", "gesture", "text", "entries", "index", "loopAll", "loopClip", "clip", "activity"):
         if key in payload:
             out[key] = payload[key]
     delivered = 0
@@ -1065,6 +1067,11 @@ async def api_avatar_3d_model(avatar: str, outfit: str, request: Request):
             and not _device_private(auth.get("device_id")) and not bathroom_basis):
         raise HTTPException(status_code=403, detail="Privatmodus erforderlich")
     path = config.ASSETS_DIR / "avatar3d" / f"{avatar}_{outfit}.glb"
+    hair = str(request.query_params.get("hair") or "").strip().lower()
+    if cylinder_ctx and hair != "0":
+        enhanced = config.ASSETS_DIR / "avatar3d_v85" / f"{avatar}_{outfit}.glb"
+        if enhanced.is_file():
+            path = enhanced
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Modell nicht gefunden")
     # Public everyday outfits may be cached browser-private (versioned URL);

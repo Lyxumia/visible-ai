@@ -1,0 +1,234 @@
+{
+ "mateo_busch": {
+  "hair_color": [
+   64,
+   47,
+   34
+  ],
+  "outfits": {
+   "alltag": {
+    "bytes": 3845260,
+    "webp_bytes": 812602,
+    "strands": 25600
+   },
+   "sport": {
+    "bytes": 4285132,
+    "webp_bytes": 1015626,
+    "strands": 39251
+   },
+   "basis": {
+    "bytes": 6982268,
+    "webp_bytes": 924920,
+    "strands": 39791
+   },
+   "nude": {
+    "bytes": 4157640,
+    "webp_bytes": 1013058,
+    "strands": 40991
+   }
+  }
+ },
+ "mark_phillips": {
+  "hair_color": [
+   62,
+   47,
+   34
+  ],
+  "outfits": {
+   "alltag": {
+    "bytes": 3417856,
+    "webp_bytes": 941754,
+    "strands": 37199
+   },
+   "sport": {
+    "bytes": 5871748,
+    "webp_bytes": 853920,
+    "strands": 25013
+   },
+   "basis": {
+    "bytes": 4514240,
+    "webp_bytes": 989148,
+    "strands": 40202
+   },
+   "nude": {
+    "bytes": 4105148,
+    "webp_bytes": 1001504,
+    "strands": 41030
+   }
+  }
+ },
+ "colten_derozen": {
+  "hair_color": [
+   49,
+   38,
+   31
+  ],
+  "outfits": {
+   "alltag": {
+    "bytes": 4650980,
+    "webp_bytes": 826476,
+    "strands": 21445
+   },
+   "sport": {
+    "bytes": 4426164,
+    "webp_bytes": 1012488,
+    "strands": 35075
+   },
+   "basis": {
+    "bytes": 5466964,
+    "webp_bytes": 1104574,
+    "strands": 40598
+   },
+   "nude": {
+    "bytes": 5009368,
+    "webp_bytes": 1180998,
+    "strands": 40905
+   }
+  }
+ },
+ "anton_drieger": {
+  "hair_color": [
+   84,
+   62,
+   43
+  ],
+  "outfits": {
+   "alltag": {
+    "bytes": 7363476,
+    "webp_bytes": 1000254,
+    "strands": 26265
+   },
+   "sport": {
+    "bytes": 6505392,
+    "webp_bytes": 1091730,
+    "strands": 26805
+   },
+   "basis": {
+    "bytes": 4832628,
+    "webp_bytes": 1022212,
+    "strands": 40486
+   },
+   "nude": {
+    "bytes": 5024384,
+    "webp_bytes": 1107142,
+    "strands": 41026
+   }
+  }
+ },
+ "jannik_schumann": {
+  "hair_color": [
+   68,
+   50,
+   35
+  ],
+  "outfits": {
+   "alltag": {
+    "bytes": 4881100,
+    "webp_bytes": 958074,
+    "strands": 29329
+   },
+   "sport": {
+    "bytes": 4507044,
+    "webp_bytes": 1032824,
+    "strands": 39377
+   },
+   "basis": {
+    "bytes": 5983140,
+    "webp_bytes": 983178,
+    "strands": 40039
+   },
+   "nude": {
+    "bytes": 5789712,
+    "webp_bytes": 1051436,
+    "strands": 40930
+   }
+  }
+ },
+ "ian_francis": {
+  "hair_color": [
+   41,
+   34,
+   28
+  ],
+  "outfits": {
+   "alltag": {
+    "bytes": 6544676,
+    "webp_bytes": 1197582,
+    "strands": 37207
+   },
+   "sport": {
+    "bytes": 4029404,
+    "webp_bytes": 1059440,
+    "strands": 35040
+   },
+   "basis": {
+    "bytes": 4058648,
+    "webp_bytes": 1051288,
+    "strands": 40561
+   },
+   "nude": {
+    "bytes": 4153760,
+    "webp_bytes": 1147134,
+    "strands": 40826
+   }
+  }
+ },
+ "johnny_schwarz": {
+  "hair_color": [
+   108,
+   78,
+   50
+  ],
+  "outfits": {
+   "alltag": {
+    "bytes": 8076624,
+    "webp_bytes": 1041334,
+    "strands": 25594
+   },
+   "sport": {
+    "bytes": 6330868,
+    "webp_bytes": 1039312,
+    "strands": 33359
+   },
+   "basis": {
+    "bytes": 8849212,
+    "webp_bytes": 1050806,
+    "strands": 39900
+   },
+   "nude": {
+    "bytes": 8888280,
+    "webp_bytes": 1112622,
+    "strands": 40091
+   }
+  }
+ },
+ "matthias_schweighoefer": {
+  "hair_color": [
+   76,
+   55,
+   38
+  ],
+  "outfits": {
+   "alltag": {
+    "bytes": 2117088,
+    "webp_bytes": 969112,
+    "strands": 19595
+   },
+   "sport": {
+    "bytes": 3602252,
+    "webp_bytes": 1060892,
+    "strands": 35211
+   },
+   "basis": {
+    "bytes": 5314416,
+    "webp_bytes": 1131592,
+    "strands": 40799
+   },
+   "nude": {
+    "bytes": 5050428,
+    "webp_bytes": 1131592,
+    "strands": 40799
+   }
+  }
+ }
+}

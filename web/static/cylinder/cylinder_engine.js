@@ -259,6 +259,9 @@
       posture: 'standing', resumePosture: 'standing', privateActive: false, manualLevel: '', manualSlot: '', effectiveLevel: 'normal',
       conversationPaused: false, lastContactAt: 0, lastPrivateAt: 0, lastTurnAt: 0, lastDiscAt: 0, seqCount: 0 };
     this._debugActivityMinutes = null;
+    this.anatomy = { enabled: true, limits: true, debugNoCorrect: false, corrections: 0 };
+    this.manual = { active: false, playing: false, paused: false, pausedByConv: false, entries: [], index: -1, loopAll: false, loopClip: false,
+      current: null, currentEntry: null, currentClip: '', currentLabel: '', transition: null, pausedAt: 0, autoReturnAt: 0 };
     this.nextGestureAt = 0;
     this.nextBaseChangeAt = 0;
     this.nextSpeechAt = 0;
@@ -967,7 +970,9 @@
     this.modelLoading = true;
     var ver = '';
     try { var meta = document.querySelector('meta[name="mateo-build"]'); if (meta) ver = '?v=' + encodeURIComponent(meta.content || ''); } catch (e) {}
-    var url = '/api/avatar/3d/model/' + encodeURIComponent(avatar) + '/' + encodeURIComponent(outfit) + (ver ? ver + '&cylinder=1' : '?cylinder=1');
+    var noHair = '';
+    try { if (typeof location !== 'undefined' && /[?&]hair=0(?:&|$)/.test(location.search || '')) noHair = '&hair=0'; } catch (e) {}
+    var url = '/api/avatar/3d/model/' + encodeURIComponent(avatar) + '/' + encodeURIComponent(outfit) + (ver ? ver + '&cylinder=1' : '?cylinder=1') + noHair;
     fetch(url, { credentials: 'same-origin', cache: 'force-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.arrayBuffer();
@@ -1253,11 +1258,12 @@
     }
     this._updateController(now, dt);
     this._updateStage(now, dt);
-    if (this.modelReady && this.override && now >= this.override.until && now >= this.override.grace - 0.2) {
+    this._updateManual(now, dt);
+    if (this.modelReady && this.override && this.override.layer !== 'manual' && this.override.layer !== 'manual_transition' && now >= this.override.until && now >= this.override.grace - 0.2) {
       // one-shot finished or max duration reached
       this._endOverride(this.override.layer === 'state' ? 0.5 : 0.55);
     }
-    if (this.override && !this.override.loop && this.override.action && !this.override.action.isRunning() && now > this.override.start + 0.5) {
+    if (this.override && this.override.layer !== 'manual' && this.override.layer !== 'manual_transition' && !this.override.loop && this.override.action && !this.override.action.isRunning() && now > this.override.start + 0.5) {
       this._endOverride(0.55);
     }
     if (this._stoppingOverride && now >= (this._overrideStopAt || 0)) {
@@ -1277,6 +1283,7 @@
       try { this.mixer.update(dt); } catch (e) { this._err(e); }
     }
     this._applyProcedural(now, dt);
+    this._applyAnatomy(now, dt);
     this._groundPose();
     if (this.root) this.root.updateMatrixWorld(true);
     this._applyContactIK(now, dt);
@@ -1386,6 +1393,13 @@
       this.metrics.activityId = ''; this.metrics.activityGroup = ''; this.metrics.activityPhase = 0;
       this.metrics.privateBlocked = (this.metrics.privateBlocked || 0) + 1;
     }
+    if (this.manual) {
+      var curPriv = this._manualEntryIsPrivate(this.manual.currentEntry);
+      var filtered = this._filterManualQueue();
+      if (filtered && this.manual.active && (curPriv || !this.manual.entries.length)) {
+        this._manualStop(this.now(), { private: true });
+      }
+    }
   };
   CylinderEngine.prototype._activityMinutes = function () {
     if (this._debugActivityMinutes !== null && this._debugActivityMinutes !== undefined) return Number(this._debugActivityMinutes);
@@ -1459,12 +1473,25 @@
     this._activityConfigInit = true;
     this._recomputeActivityLevel(now);
   };
+  CylinderEngine.prototype._pickFromClipList = function (clips) {
+    var self = this, allowed = this.privateMode && this.loadedOutfit === 'nude';
+    var recent = (this.activity.recentClips || []).slice(-7);
+    var pool = (clips || []).filter(function (name) {
+      var info = self.clipInfo && self.clipInfo[name];
+      return !!(info && self.clipMap && self.clipMap[name] && info.auto_allowed !== false && (!info.private || allowed));
+    });
+    if (!pool.length) return '';
+    var fresh = pool.filter(function (n) { return recent.indexOf(n) < 0 && n !== self.activity.lastClip; });
+    if (fresh.length) pool = fresh;
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
   CylinderEngine.prototype._pickActivityClip = function (group, opts) {
     opts = opts || {};
     var self = this, cat = this.catalog || [], allowed = this.privateMode && this.loadedOutfit === 'nude';
     var recent = (this.activity.recentClips || []).slice(-7);
     var pool = cat.filter(function (c) {
       if (c.group !== group || !self.clipMap || !self.clipMap[c.clip]) return false;
+      if (c.auto_allowed === false) return false;
       if (c.private && !allowed) return false;
       if (opts.tags && opts.tags.length) { var ok = false; for (var i = 0; i < opts.tags.length; i++) if ((c.tags || []).indexOf(opts.tags[i]) >= 0) ok = true; if (!ok) return false; }
       if (opts.posture && !/^base_/.test(group)) {
@@ -1631,6 +1658,26 @@
           seq.push(ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.2, fade: 1.0 }));
           return seq;
         } },
+      { id: 'yoga_sequence', group: 'yoga', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 1.1, normal: 1.0, lebhaft: 0.9 },
+        build: function () {
+          return [ph({ pickClips: ['yoga_flow', 'stretch_flow', 'balance_flow'], dur: 8.0 + Math.random() * 3.0, loop: true, fade: 0.6, posture: 'standing' }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.2, fade: 1.0 })];
+        } },
+      { id: 'yoga_meditation', group: 'yoga', levels: ['ruhig', 'normal'], weights: { ruhig: 1.0, normal: 0.6 },
+        build: function () {
+          return [ph({ pickGroup: 'base_sit', prefer: ['crossleg', 'ls_sit_floor_05', 'ls_sit_floor_06'], base: true, posture: 'sitting', dur: 12 + Math.random() * 8, fade: 1.1 }),
+            ph({ proc: 'nod', dur: 1.0, amp: 0.08 })];
+        } },
+      { id: 'ballet_sequence', group: 'ballet', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.5, normal: 1.0, lebhaft: 1.2 },
+        build: function () {
+          return [ph({ pickClips: ['ballet_flow', 'ballet_pose_04', 'ballet_pose_05', 'ballet_pose_06', 'ballet_pose_08', 'ballet_pose_09', 'ballet_pose_10', 'ballet_pose_11'], dur: 5.5 + Math.random() * 2.0, loop: true, fade: 0.7, posture: 'standing' }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.2, fade: 1.0 })];
+        } },
+      { id: 'gymnastics_sequence', group: 'gymnastics', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.7, normal: 1.0, lebhaft: 1.1 },
+        build: function () {
+          return [ph({ pickClips: ['calisthenics_flow', 'stretch', 'eliza_deadlift', 'balance_flow'], dur: 5.0 + Math.random() * 2.5, loop: true, fade: 0.55, posture: 'standing' }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.2, fade: 1.0 })];
+        } },
       { id: 'private_rest', group: 'private', private: true, levels: ['nacht', 'ruhig', 'normal'], weights: { nacht: 3.0, ruhig: 1.6, normal: 0.9 },
         build: function () {
           var clip = self._pickActivityClip('private', {});
@@ -1658,6 +1705,7 @@
       this._moveStage({ dx: mv.dx, dz: mv.dz, dyaw: mv.dyaw, dur: mv.dur, absolute: !!mv.absolute, x: mv.x, z: mv.z, yaw: mv.yaw, front: !!mv.front });
     }
     var clip = phase.clip || '';
+    if (!clip && phase.pickClips) clip = this._pickFromClipList(phase.pickClips);
     if (!clip && phase.pickGroup) clip = this._pickActivityClip(phase.pickGroup, phase);
     if (clip && this.clipMap && this.clipMap[clip]) {
       a.currentClip = clip; a.lastClip = clip;
@@ -1686,6 +1734,7 @@
     if (!phases || !phases.length) return false;
     a.active = true; a.id = def.id; a.group = def.group; a.def = def; a.seq = phases; a.phase = 0; a.phaseStart = now; a.start = now;
     a.privateActive = !!def.private;
+    a.manualMode = !!this.manual.active;
     if (def.group === 'disc') a.lastDiscAt = now;
     if (def.private) a.lastPrivateAt = now;
     a.currentClip = '';
@@ -1698,6 +1747,8 @@
   };
   CylinderEngine.prototype._finishActivity = function (now) {
     var a = this.activity;
+    var wasManual = !!a.manualMode;
+    a.manualMode = false;
     if (a.overrideLayer === 'activity') { /* noop */ }
     if (this.override && this.override.layer === 'activity') this._endOverride(0.6);
     if (this.posture === 'standing' && this.clipMap) {
@@ -1708,6 +1759,7 @@
     a.nextAt = now + this._activityInterval();
     this.metrics.activityId = ''; this.metrics.activityGroup = ''; this.metrics.activityPhase = 0;
     this.activity.seqCount = (this.activity.seqCount || 0) + 1;
+    if (wasManual && this.manual.active) this._manualAdvance(now);
   };
   CylinderEngine.prototype._activityInterval = function () {
     var lvl = this.activity.effectiveLevel || 'normal';
@@ -1777,7 +1829,7 @@
       if (a.resumeId && def.id === a.resumeId) w *= 2.2;
       if (needsStand && (def.id === 'sit_to_stand' || def.id === 'kneel_sequence')) w *= 2.0;
       if (lvl === 'nacht') {
-        if (def.group === 'disc' || def.group === 'turn' || def.group === 'step' || def.group === 'leisure' || def.group === 'social' || def.group === 'look' || def.group === 'stretch' || def.group === 'selfcare') return;
+        if (def.group === 'disc' || def.group === 'turn' || def.group === 'step' || def.group === 'leisure' || def.group === 'social' || def.group === 'look' || def.group === 'stretch' || def.group === 'selfcare' || def.group === 'yoga' || def.group === 'ballet' || def.group === 'gymnastics') return;
       }
       if (self.state === 'RESTING' && ['relax', 'sit', 'lie', 'private', 'kneel'].indexOf(def.group) < 0) return;
       if (lvl === 'ruhig' && def.group === 'leisure') return;
@@ -1795,6 +1847,21 @@
     if (!this._activityConfigInit) this.setActivityConfig(this.activityConfig);
     if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
     this._validatePrivateAccess();
+    if (this.manual.active) {
+      if (!a.manualMode) return;
+      if (this.manual.paused) return;
+      if (!a.active || !a.seq || !a.seq.length) return;
+      var mphase = a.seq[a.phase];
+      if (!mphase) { this._finishActivity(now); return; }
+      var melapsed = now - a.phaseStart, mdur = Number(mphase.dur) || (mphase.move ? mphase.move.dur : 1.0);
+      if (melapsed >= mdur) {
+        if (mphase.contact) this._endContact();
+        a.phase++;
+        if (a.phase >= a.seq.length) { this._finishActivity(now); return; }
+        a.phaseStart = now; this.metrics.activityPhase = a.phase; this._beginPhase(now, a.seq[a.phase]);
+      }
+      return;
+    }
     var busy = (this.state === 'ATTENTIVE' || this.state === 'LISTENING' || this.state === 'THINKING' || this.state === 'SPEAKING');
     if (busy) { this._interruptActivityForConversation(now); return; }
     if (a.conversationPaused) {
@@ -1846,6 +1913,7 @@
       return;
     }
     if (!b || !b['b__R_UpperArm__'] || !b['b__R_Forearm__'] || !b['b__R_Hand__']) return;
+    if (this.manual && this.manual.paused && this.manual.pausedAt) now = this.manual.pausedAt;
     var T3 = root.THREE, side = c.side === 'L' ? 'L' : 'R', sign = side === 'L' ? -1 : 1;
     var upper = b['b__' + side + '_UpperArm__'], fore = b['b__' + side + '_Forearm__'], hand = b['b__' + side + '_Hand__'];
     if (!upper || !fore || !hand) return;
@@ -2322,6 +2390,7 @@
     out.calibration = JSON.parse(JSON.stringify(this.calibration));
     out.spontaneous = JSON.parse(JSON.stringify(this.spontaneous));
     out.speechActive = !!(this.speaking || this.state === "SPEAKING");
+    out.manual = this.getManualState();
     out.disposedBitmaps = this._disposedBitmaps || 0;
     out.segments = this.segments.length;
     out.time = Math.round((this.now() - this.epoch) * 100) / 100;
@@ -2343,6 +2412,575 @@
     }
     return out;
   };
+  // ====================================================================== v85 manual playback + playlists
+  CylinderEngine.prototype._manualEntryInfo = function (entry) {
+    if (!entry) return null;
+    if (typeof entry === 'string') return { type: 'clip', clip: entry };
+    if (entry.type === 'activity' || entry.id) return { type: 'activity', id: String(entry.id || entry.activity || ''), name: entry.name || '' };
+    return { type: 'clip', clip: String(entry.clip || ''), name: entry.name || '' };
+  };
+  CylinderEngine.prototype._manualEntryIsPrivate = function (entry) {
+    var e = this._manualEntryInfo(entry); if (!e) return false;
+    if (e.type === 'activity') {
+      if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
+      var def = this._activityDefs.filter(function (d) { return d.id === e.id; })[0];
+      return !!(def && def.private);
+    }
+    var info = this.clipInfo && this.clipInfo[e.clip];
+    return !!(info && info.private);
+  };
+  CylinderEngine.prototype._manualEntryAllowed = function (entry) {
+    var e = this._manualEntryInfo(entry); if (!e) return false;
+    var allowed = !!(this.privateMode && this.loadedOutfit === 'nude');
+    if (e.type === 'activity') {
+      if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
+      var def = this._activityDefs.filter(function (d) { return d.id === e.id; })[0];
+      if (!def) return false;
+      if (def.private && !allowed) return false;
+      return true;
+    }
+    var info = this.clipInfo && this.clipInfo[e.clip];
+    if (!info || !this.clipMap || !this.clipMap[e.clip]) return false;
+    if (info.private && !allowed) return false;
+    return true;
+  };
+  CylinderEngine.prototype._manualNormalizeEntries = function (entries) {
+    var out = [], self = this;
+    (entries || []).forEach(function (en) {
+      var e = self._manualEntryInfo(en); if (!e) return;
+      if (e.type === 'activity') out.push({ type: 'activity', id: e.id, name: e.name || e.id });
+      else if (e.clip) out.push({ type: 'clip', clip: e.clip, name: e.name || ((self.clipInfo && self.clipInfo[e.clip] && self.clipInfo[e.clip].name) || e.clip) });
+    });
+    return out;
+  };
+  CylinderEngine.prototype._filterManualQueue = function () {
+    var self = this, changed = false;
+    var cur = this.manual.currentEntry;
+    var filtered = [];
+    var newIndex = -1;
+    (this.manual.entries || []).forEach(function (en, i) {
+      if (self._manualEntryAllowed(en)) {
+        if (i === self.manual.index) newIndex = filtered.length;
+        filtered.push(en);
+      } else changed = true;
+    });
+    if (changed) {
+      this.manual.entries = filtered;
+      if (newIndex >= 0) this.manual.index = newIndex;
+      else if (this.manual.index >= filtered.length) this.manual.index = filtered.length - 1;
+      if (cur && !this._manualEntryAllowed(cur)) { this.manual.index = Math.max(-1, newIndex - 1); }
+    }
+    return changed;
+  };
+  CylinderEngine.prototype._manualPlay = function (payload, now) {
+    payload = payload || {};
+    now = now || this.now();
+    var entries = payload.entries !== undefined ? payload.entries : (payload.clip ? [{ type: 'clip', clip: payload.clip, name: payload.name }] : (payload.activity ? [{ type: 'activity', id: payload.activity, name: payload.name }] : null));
+    if (entries !== null) {
+      this.manual.entries = this._manualNormalizeEntries(entries);
+      this.manual.index = Number.isFinite(Number(payload.index)) ? Math.max(0, Math.min(this.manual.entries.length - 1, Number(payload.index))) : 0;
+    }
+    if (payload.loopAll !== undefined) this.manual.loopAll = !!payload.loopAll;
+    if (payload.loopClip !== undefined) this.manual.loopClip = !!payload.loopClip;
+    if (!this.manual.entries.length) return false;
+    this.manual.active = true; this.manual.playing = true; this.manual.paused = false; this.manual.pausedByConv = false; this.manual.pausedAt = 0;
+    this.manual.transition = null;
+    this.activity.active = false; this.activity.seq = []; this.activity.phase = 0; this.activity.manualMode = false; this.activity.privateActive = false;
+    this._endContact();
+    if (this.override && this.override.layer !== 'manual') this._endOverride(0.45);
+    this._manualStartIndex(this.manual.index, now);
+    return true;
+  };
+  CylinderEngine.prototype._manualPostureOfClip = function (clip) {
+    var info = this.clipInfo && this.clipInfo[clip];
+    if (!info) return 'standing';
+    var p = String(info.posture || 'stehend');
+    if (p === 'sitzend') return 'sitting';
+    if (p === 'liegend') return 'lying';
+    if (p === 'kniend') return 'kneeling';
+    return 'standing';
+  };
+  CylinderEngine.prototype._manualStartIndex = function (index, now) {
+    now = now || this.now();
+    var m = this.manual;
+    if (!m.active) return false;
+    if (!m.entries.length) { this._manualStop(now, { auto: true }); return false; }
+    if (!Number.isFinite(index)) index = 0;
+    if (index < 0 || index >= m.entries.length) {
+      if (m.loopAll) index = ((index % m.entries.length) + m.entries.length) % m.entries.length;
+      else { this._manualStop(now, { auto: true }); return false; }
+    }
+    var entry = m.entries[index];
+    if (!this._manualEntryAllowed(entry)) {
+      this._filterManualQueue();
+      if (!m.entries.length) { this._manualStop(now, { auto: true }); return false; }
+      return this._manualStartIndex(Math.max(0, Math.min(m.entries.length - 1, index)), now);
+    }
+    m.index = index; m.currentEntry = entry; m.transition = null;
+    var e = this._manualEntryInfo(entry);
+    if (e.type === 'activity') {
+      if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
+      var def = this._activityDefs.filter(function (d) { return d.id === e.id; })[0];
+      if (!def) return this._manualAdvance(now);
+      if (this.override) this._endOverride(0.45);
+      this._endContact();
+      m.current = { type: 'activity', id: def.id, start: now, dur: Infinity };
+      m.currentClip = def.id; m.currentLabel = e.name || def.id; m.playing = true; m.paused = false;
+      this._startActivity(def, now);
+      this._updateManualMetrics();
+      return true;
+    }
+    var info = this.clipInfo && this.clipInfo[e.clip];
+    if (!info) return this._manualAdvance(now);
+    var targetPosture = this._manualPostureOfClip(e.clip);
+    var curPosture = this.posture;
+    var needsTrans = false;
+    if (curPosture !== targetPosture) {
+      var floorP = function (p) { return p === 'sitting' || p === 'lying' || p === 'kneeling'; };
+      if ((curPosture === 'standing' && (targetPosture === 'sitting' || targetPosture === 'lying' || targetPosture === 'kneeling')) ||
+          (floorP(curPosture) && targetPosture === 'standing')) needsTrans = true;
+    }
+    if (needsTrans) this._manualBeginTransition(entry, targetPosture, now);
+    else this._manualStartClip(entry, now);
+    this._updateManualMetrics();
+    return true;
+  };
+  CylinderEngine.prototype._manualStartClip = function (entry, now) {
+    var e = this._manualEntryInfo(entry); if (!e || !e.clip) return this._manualAdvance(now);
+    var info = this.clipInfo && this.clipInfo[e.clip];
+    if (!info || !this.clipMap || !this.clipMap[e.clip]) return this._manualAdvance(now);
+    this._setPosture(this._manualPostureOfClip(e.clip));
+    var isStatic = !!info.static_pose || (Number(info.duration) || 0) < 0.5;
+    var hold = Number(info.hold_s) || (isStatic ? 3.0 : 0);
+    var repeat = !!this.manual.loopClip;
+    var dur = repeat ? Infinity : (isStatic ? hold : Math.max(0.4, Number(info.duration) || 3.0));
+    var loop = repeat || isStatic;
+    this._endContact();
+    if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' || this.override.layer === 'activity')) this._endOverride(0.55);
+    this._playOverride(e.clip, { layer: 'manual', fadeIn: 0.85, max: repeat ? 1e9 : Math.max(0.4, dur), loop: loop, rootMotion: false });
+    this.manual.transition = null;
+    this.manual.current = { type: 'clip', clip: e.clip, start: now, dur: dur, hold: hold, isStatic: isStatic, loop: loop };
+    this.manual.currentClip = e.clip; this.manual.currentLabel = info.name || e.clip;
+    this.manual.playing = true; this.manual.paused = false; this.manual.pausedAt = 0;
+    this._pushRecentClip(e.clip);
+    this._updateManualMetrics();
+  };
+  CylinderEngine.prototype._manualBeginTransition = function (entry, targetPosture, now) {
+    var cur = this.posture, phases = [];
+    var floorP = function (p) { return p === 'sitting' || p === 'lying' || p === 'kneeling'; };
+    if (cur === 'standing' && (targetPosture === 'sitting' || targetPosture === 'lying')) {
+      phases = [{ clip: 'a2_knien_02', dur: 1.8, posture: 'kneeling' }];
+    } else if (cur === 'kneeling' && targetPosture === 'standing') {
+      phases = [{ clip: 'a2_knien_08', dur: 5.4, posture: 'standing' }];
+    } else if ((cur === 'sitting' || cur === 'lying') && targetPosture === 'standing') {
+      if (cur === 'lying') phases.push({ clip: 'a2_knien_02', dur: 1.8, posture: 'kneeling' });
+      phases.push({ clip: 'a2_knien_08', dur: 5.4, posture: 'standing' });
+    } else if (cur === 'standing' && targetPosture === 'kneeling') {
+      phases = [];
+    } else if (floorP(cur) && targetPosture === 'sitting' && cur === 'kneeling') {
+      phases = [];
+    }
+    if (!phases.length) { this._manualStartClip(entry, now); return; }
+    this._endContact();
+    if (this.override) this._endOverride(0.55);
+    this.manual.transition = { phases: phases, phase: 0, phaseStart: now, targetEntry: entry, targetPosture: targetPosture };
+    this.manual.current = { type: 'transition', clip: phases[0].clip, start: now, dur: phases[0].dur };
+    this.manual.currentClip = phases[0].clip; this.manual.currentLabel = 'Übergang'; this.manual.playing = true; this.manual.paused = false;
+    this._setPosture(phases[0].posture);
+    this._playOverride(phases[0].clip, { layer: 'manual_transition', fadeIn: 0.75, max: phases[0].dur, loop: false, rootMotion: false });
+  };
+  CylinderEngine.prototype._manualAdvance = function (now) {
+    now = now || this.now();
+    var m = this.manual;
+    if (!m.active) return false;
+    var next = m.index + 1;
+    if (next >= m.entries.length) {
+      if (m.loopAll) next = 0;
+      else { this._manualStop(now, { auto: true }); return false; }
+    }
+    return this._manualStartIndex(next, now);
+  };
+  CylinderEngine.prototype._manualPrev = function (now) {
+    now = now || this.now();
+    var m = this.manual;
+    if (!m.active || !m.entries.length) return false;
+    var prev = m.index - 1;
+    if (prev < 0) prev = m.loopAll ? m.entries.length - 1 : 0;
+    return this._manualStartIndex(prev, now);
+  };
+  CylinderEngine.prototype._manualPause = function (fromConv, now) {
+    now = now || this.now();
+    var m = this.manual;
+    if (!m.active || !m.playing || m.paused) return false;
+    m.paused = true; m.pausedAt = now;
+    if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' || this.override.layer === 'activity')) {
+      try { this.override.action.paused = true; } catch (e) {}
+    }
+    this._updateManualMetrics();
+    return true;
+  };
+  CylinderEngine.prototype._manualResume = function (fromConv, now) {
+    now = now || this.now();
+    var m = this.manual;
+    if (!m.active || !m.paused) return false;
+    var dt = m.pausedAt ? Math.max(0, now - m.pausedAt) : 0;
+    m.paused = false; m.pausedAt = 0;
+    if (this.override) {
+      try { this.override.action.paused = false; } catch (e) {}
+      if (this.activity.manualMode || m.transition || (m.current && m.current.type === 'activity')) {
+        this.override.start += dt; this.override.until += dt; this.override.grace += dt;
+      }
+    }
+    if (this.activity.manualMode) {
+      this.activity.phaseStart += dt;
+      if (this.contact.active) this.contact.start += dt;
+    }
+    if (m.transition) m.transition.phaseStart += dt;
+    else if (m.current && m.current.type === 'clip') m.current.start += dt;
+    else if (m.current && m.current.type === 'activity') m.current.start += dt;
+    this._updateManualMetrics();
+    return true;
+  };
+  CylinderEngine.prototype._manualCancelActivity = function (now) {
+    var a = this.activity;
+    this._endContact();
+    if (this.override && this.override.layer === 'activity') this._endOverride(0.45);
+    a.active = false; a.seq = []; a.phase = 0; a.privateActive = false; a.def = null; a.manualMode = false;
+    this.metrics.activityId = ''; this.metrics.activityGroup = ''; this.metrics.activityPhase = 0;
+  };
+  CylinderEngine.prototype._manualStop = function (now, opts) {
+    now = now || this.now(); opts = opts || {};
+    var m = this.manual;
+    if (!m) return false;
+    var wasActive = m.active;
+    m.active = false; m.playing = false; m.paused = false; m.pausedByConv = false; m.pausedAt = 0; m.transition = null; m.current = null; m.currentEntry = null; m.currentClip = ''; m.currentLabel = '';
+    if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition')) this._endOverride(0.55);
+    if (this.activity.manualMode || (this.activity.active && opts.hard)) this._manualCancelActivity(now);
+    if (this.posture !== 'standing') {
+      var self = this, pg = this._postureGroup(this.posture);
+      var pool = (this.catalog || []).filter(function (c) { return c.group === pg && self.clipMap && self.clipMap[c.clip] && !c.private; }).map(function (c) { return c.clip; });
+      if (pool.length) this._playBase(pool[Math.floor(Math.random() * pool.length)], 0.9);
+      else if (this.clipMap && this.clipMap.relaxed) this._playBase('relaxed', 0.9);
+    } else if (this.clipMap && (this.clipMap.breath || this.clipMap.stand)) {
+      if (!this.override) this._playBase(this.clipMap.breath ? 'breath' : 'stand', 0.8);
+    }
+    this.activity.nextAt = now + (opts.auto ? 2.6 : 2.0);
+    this._updateManualMetrics();
+    return wasActive;
+  };
+  CylinderEngine.prototype._manualSetLoop = function (payload) {
+    payload = payload || {};
+    if (payload.loopAll !== undefined) this.manual.loopAll = !!payload.loopAll;
+    if (payload.loopClip !== undefined) this.manual.loopClip = !!payload.loopClip;
+    this._updateManualMetrics();
+    return true;
+  };
+  CylinderEngine.prototype._updateManualMetrics = function () {
+    var m = this.manual, out = this.metrics;
+    out.manualActive = !!m.active; out.manualPlaying = !!m.playing; out.manualPaused = !!m.paused;
+    out.manualIndex = m.index; out.manualCount = (m.entries || []).length;
+    out.manualClip = m.currentClip || ''; out.manualLabel = m.currentLabel || '';
+    out.manualLoopAll = !!m.loopAll; out.manualLoopClip = !!m.loopClip;
+    out.manualTransition = !!(m.transition);
+  };
+  CylinderEngine.prototype._updateManual = function (now, dt) {
+    var m = this.manual;
+    if (!m) return;
+    if (!m.active) { this._updateManualMetrics(); return; }
+    var busy = (this.state === 'ATTENTIVE' || this.state === 'LISTENING' || this.state === 'THINKING' || this.state === 'SPEAKING');
+    if (busy) {
+      if (!m.pausedByConv && m.playing) { this._manualPause(true, now); m.pausedByConv = true; }
+      this._updateManualMetrics(); return;
+    }
+    if (m.pausedByConv) { m.pausedByConv = false; this._manualResume(true, now); }
+    if (m.paused) { this._updateManualMetrics(); return; }
+    if (m.transition) {
+      var tr = m.transition, ph = tr.phases[tr.phase];
+      if (now - tr.phaseStart >= ph.dur) {
+        tr.phase++;
+        if (tr.phase >= tr.phases.length) {
+          var te = tr.targetEntry; m.transition = null; this._manualStartClip(te, now);
+        } else {
+          tr.phaseStart = now;
+          var np = tr.phases[tr.phase];
+          this._setPosture(np.posture);
+          m.current = { type: 'transition', clip: np.clip, start: now, dur: np.dur };
+          m.currentClip = np.clip; m.currentLabel = 'Übergang';
+          this._playOverride(np.clip, { layer: 'manual_transition', fadeIn: 0.7, max: np.dur, loop: false, rootMotion: false });
+        }
+      }
+      this._updateManualMetrics(); return;
+    }
+    if (this.activity.manualMode) { this._updateManualMetrics(); return; }
+    var cur = m.current;
+    if (cur && cur.type === 'clip') {
+      if (cur.dur !== Infinity && now - cur.start >= cur.dur) { this._manualAdvance(now); }
+    }
+    this._updateManualMetrics();
+  };
+  CylinderEngine.prototype.manualPlay = function (payload) { return this._manualPlay(payload || {}, this.now()); };
+  CylinderEngine.prototype.manualPause = function () { return this._manualPause(false, this.now()); };
+  CylinderEngine.prototype.manualResume = function () { return this._manualResume(false, this.now()); };
+  CylinderEngine.prototype.manualStop = function () { return this._manualStop(this.now(), { auto: false }); };
+  CylinderEngine.prototype.manualNext = function () { return this._manualAdvance(this.now()); };
+  CylinderEngine.prototype.manualPrev = function () { return this._manualPrev(this.now()); };
+  CylinderEngine.prototype.manualAuto = function () { return this._manualStop(this.now(), { auto: true }); };
+  CylinderEngine.prototype.manualSetLoop = function (payload) { return this._manualSetLoop(payload || {}); };
+  CylinderEngine.prototype.manualSetQueue = function (payload) {
+    payload = payload || {};
+    this.manual.entries = this._manualNormalizeEntries(payload.entries || []);
+    var idx = Number.isFinite(Number(payload.index)) ? Number(payload.index) : 0;
+    this.manual.index = Math.max(0, Math.min(Math.max(0, this.manual.entries.length - 1), idx));
+    if (payload.loopAll !== undefined) this.manual.loopAll = !!payload.loopAll;
+    if (payload.loopClip !== undefined) this.manual.loopClip = !!payload.loopClip;
+    this._filterManualQueue();
+    if (!this.manual.active) { this.manual.currentClip = ''; this.manual.currentLabel = ''; }
+    this._updateManualMetrics();
+    return true;
+  };
+  CylinderEngine.prototype.getManualState = function () {
+    var m = this.manual;
+    return { active: !!m.active, playing: !!m.playing, paused: !!m.paused, pausedByConv: !!m.pausedByConv,
+      index: m.index, count: (m.entries || []).length, loopAll: !!m.loopAll, loopClip: !!m.loopClip,
+      currentClip: m.currentClip || '', currentLabel: m.currentLabel || '', transition: !!m.transition,
+      entries: (m.entries || []).map(function (e) { return { type: e.type, clip: e.clip || '', id: e.id || '', name: e.name || '' }; }) };
+  };
+
+  // ====================================================================== v85 anatomy correction
+  CylinderEngine.prototype._anatomyCapsules = function () {
+    var T3 = root.THREE, b = this.bones;
+    if (!b) return [];
+    var scale = Number(this.calibration.avatar_scale) || 1;
+    var caps = [];
+    function pos(name) { var v = new T3.Vector3(); if (b[name]) { b[name].getWorldPosition(v); return v; } return null; }
+    var pel = pos('b__Pelvis__'), sp1 = pos('b__Spine1__'), sp2 = pos('b__Spine2__'), nk = pos('b__Neck__'), hd = pos('b__Head__');
+    if (pel && sp1) caps.push({ a: pel, b: sp1, r: 0.115 * scale, name: 'pelvis' });
+    if (sp1 && sp2) caps.push({ a: sp1, b: sp2, r: 0.125 * scale, name: 'torso' });
+    if (sp2 && nk) caps.push({ a: sp2, b: nk, r: 0.105 * scale, name: 'chest' });
+    if (nk && hd) caps.push({ a: nk, b: hd, r: 0.09 * scale, name: 'head' });
+    ['L', 'R'].forEach(function (s) {
+      var th = pos('b__' + s + '_Thigh__'), ca = pos('b__' + s + '_Calf__');
+      if (th && ca) caps.push({ a: th, b: ca, r: 0.062 * scale, name: 'thigh' + s });
+    });
+    return caps;
+  };
+  CylinderEngine.prototype._capsuleClosest = function (p, cap, out) {
+    var T3 = root.THREE;
+    var ab = cap.b.clone().sub(cap.a), ap = p.clone().sub(cap.a);
+    var denom = ab.lengthSq() || 1e-9, t = clamp(ap.dot(ab) / denom, 0, 1);
+    var c = cap.a.clone().add(ab.multiplyScalar(t));
+    var d = p.clone().sub(c), len = d.length();
+    if (out) { out.normal = len > 1e-6 ? d.clone().multiplyScalar(1 / len) : new T3.Vector3(1, 0, 0); out.closest = c; out.dist = len; }
+    return len;
+  };
+  CylinderEngine.prototype._computeSelfPenetration = function () {
+    var T3 = root.THREE, b = this.bones;
+    if (!b) return { max: 0, side: '', part: '', normal: null };
+    this.root.updateMatrixWorld(true);
+    var caps = this._anatomyCapsules();
+    var out = { max: 0, side: '', part: '', normal: null };
+    var tmp = {};
+    ['L', 'R'].forEach(function (s) {
+      var hand = b['b__' + s + '_Hand__'], fore = b['b__' + s + '_Forearm__'];
+      if (!hand || !fore) return;
+      var hp = new T3.Vector3(), fp = new T3.Vector3();
+      hand.getWorldPosition(hp); fore.getWorldPosition(fp);
+      var mid = hp.clone().add(fp).multiplyScalar(0.5);
+      var samples = [{ p: hp, part: 'hand' }, { p: mid, part: 'forearm' }];
+      var tip = b['b__' + s + '_Index2__'];
+      if (tip) { var tp = new T3.Vector3(); tip.getWorldPosition(tp); samples.push({ p: tp, part: 'fingers' }); }
+      samples.forEach(function (sm) {
+        caps.forEach(function (cap) {
+          if (cap.name === 'head') return;
+          if (cap.name.indexOf('thigh') === 0) {
+            // allow resting hands on own thigh surface; only deep penetration counts
+          }
+          var d = this._capsuleClosest(sm.p, cap, tmp);
+          var pen = cap.r - d;
+          if (pen > out.max) { out.max = pen; out.side = s; out.part = sm.part; out.normal = tmp.normal.clone(); out.capsule = cap.name; out.point = sm.p.clone(); }
+        }, this);
+      }, this);
+    }, this);
+    out.max = Math.max(0, out.max);
+    return out;
+  };
+  CylinderEngine.prototype._solveArmIK = function (side, target, weight) {
+    var T3 = root.THREE, b = this.bones;
+    var upper = b['b__' + side + '_UpperArm__'], fore = b['b__' + side + '_Forearm__'], hand = b['b__' + side + '_Hand__'];
+    if (!upper || !fore || !hand) return false;
+    this.root.updateMatrixWorld(true);
+    var upPos = new T3.Vector3(), foPos = new T3.Vector3(), haPos = new T3.Vector3();
+    upper.getWorldPosition(upPos); fore.getWorldPosition(foPos); hand.getWorldPosition(haPos);
+    var L1 = upPos.distanceTo(foPos), L2 = foPos.distanceTo(haPos);
+    var toT = target.clone().sub(upPos), dist = toT.length();
+    if (dist < 1e-4) return false;
+    var dir = toT.clone().multiplyScalar(1 / dist);
+    var d = clamp(dist, Math.abs(L1 - L2) + 0.02, L1 + L2 - 0.012);
+    var aim = upPos.clone().add(dir.clone().multiplyScalar(d));
+    var d1 = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+    var h = Math.sqrt(Math.max(0, L1 * L1 - d1 * d1));
+    var sign = side === 'L' ? -1 : 1;
+    var pole = new T3.Vector3(sign * 0.45, -0.85, -0.25);
+    pole.sub(dir.clone().multiplyScalar(pole.dot(dir)));
+    if (pole.lengthSq() < 1e-5) pole.set(sign * 0.4, -0.8, -0.2);
+    pole.normalize();
+    var elbow = upPos.clone().add(dir.clone().multiplyScalar(d1)).add(pole.multiplyScalar(h));
+    var self = this;
+    function applyDelta(bone, qDelta, w) {
+      if (!bone.parent) return;
+      var pq = new T3.Quaternion(); bone.parent.getWorldQuaternion(pq);
+      var qUse = new T3.Quaternion(); qUse.slerpQuaternions(new T3.Quaternion(), qDelta, w);
+      var pqInv = pq.clone().invert();
+      bone.quaternion.premultiply(pqInv.multiply(qUse).multiply(pq));
+      bone.updateMatrixWorld(true);
+    }
+    var curDir = foPos.clone().sub(upPos).normalize();
+    var desDir = elbow.clone().sub(upPos).normalize();
+    var q1 = new T3.Quaternion().setFromUnitVectors(curDir, desDir);
+    applyDelta(upper, q1, weight);
+    this.root.updateMatrixWorld(true);
+    fore.getWorldPosition(foPos); hand.getWorldPosition(haPos);
+    var cur2 = haPos.clone().sub(foPos).normalize();
+    var des2 = target.clone().sub(foPos).normalize();
+    var q2 = new T3.Quaternion().setFromUnitVectors(cur2, des2);
+    applyDelta(fore, q2, weight);
+    this.root.updateMatrixWorld(true);
+    return true;
+  };
+  CylinderEngine.prototype._clampJointLimits = function () {
+    var T3 = root.THREE, b = this.bones, r = this.rest;
+    if (!b || !r) return 0;
+    var limits = {
+      'b__L_UpperArm__': 3.12, 'b__R_UpperArm__': 3.12, 'b__L_Forearm__': 2.85, 'b__R_Forearm__': 2.85,
+      'b__L_Hand__': 1.5, 'b__R_Hand__': 1.5, 'b__L_Thigh__': 2.6, 'b__R_Thigh__': 2.6,
+      'b__L_Calf__': 2.8, 'b__R_Calf__': 2.8, 'b__L_Foot__': 1.1, 'b__R_Foot__': 1.1,
+      'b__Spine0__': 0.95, 'b__Spine1__': 0.95, 'b__Spine2__': 0.95, 'b__Neck__': 1.0, 'b__Head__': 1.05
+    };
+    var fixed = 0, restInv = new T3.Quaternion(), delta = new T3.Quaternion();
+    for (var name in limits) {
+      var bone = b[name], rq = r[name]; if (!bone || !rq) continue;
+      restInv.copy(rq).invert();
+      delta.copy(restInv).multiply(bone.quaternion);
+      if (delta.w < 0) { delta.x = -delta.x; delta.y = -delta.y; delta.z = -delta.z; delta.w = -delta.w; }
+      var ang = 2 * Math.acos(clamp(delta.w, -1, 1));
+      var max = limits[name];
+      if (ang > max && ang > 1e-5) {
+        var s = Math.sin(ang / 2) || 1e-6;
+        var ax = delta.x / s, ay = delta.y / s, az = delta.z / s;
+        var qc = new T3.Quaternion().setFromAxisAngle(new T3.Vector3(ax, ay, az), max);
+        bone.quaternion.copy(rq).multiply(qc);
+        fixed++;
+      }
+    }
+    return fixed;
+  };
+  CylinderEngine.prototype._applyAnatomy = function (now, dt) {
+    if (!this.anatomy || !this.anatomy.enabled || !this.bones || !this.root) return;
+    if (this.anatomy.debugNoCorrect) { this.metrics.anatomyCorrections = 0; this.metrics.anatomyMaxPenetration = 0; return; }
+    var T3 = root.THREE;
+    var corrected = 0;
+    if (this.anatomy.limits) corrected += this._clampJointLimits();
+    this.root.updateMatrixWorld(true);
+    var pen = this._computeSelfPenetration();
+    for (var it = 0; it < 2 && pen.max > 0.018 && pen.side && pen.normal; it++) {
+      if (this.contact && this.contact.active && this.contact.side === pen.side) break;
+      var hand = this.bones['b__' + pen.side + '_Hand__'];
+      if (!hand) break;
+      var hp = new T3.Vector3(); hand.getWorldPosition(hp);
+      var push = pen.normal.clone().multiplyScalar(pen.max + 0.025);
+      var target = hp.clone().add(push);
+      if (this._solveArmIK(pen.side, target, 0.95)) corrected++;
+      pen = this._computeSelfPenetration();
+    }
+    this.metrics.anatomyMaxPenetration = Math.round(pen.max * 1000) / 1000;
+    this.metrics.anatomyCollisions = pen.max > 0.018 ? 1 : 0;
+    // Prevent overstretched elbows (reach clamp) without limiting natural full extension.
+    ['L', 'R'].forEach(function (s) {
+      var upper = this.bones['b__' + s + '_UpperArm__'], fore = this.bones['b__' + s + '_Forearm__'], hand = this.bones['b__' + s + '_Hand__'];
+      if (!upper || !fore || !hand) return;
+      if (this.contact && this.contact.active && this.contact.side === s) return;
+      var up = new T3.Vector3(), fo = new T3.Vector3(), ha = new T3.Vector3();
+      upper.getWorldPosition(up); fore.getWorldPosition(fo); hand.getWorldPosition(ha);
+      var L1 = up.distanceTo(fo), L2 = fo.distanceTo(ha), maxReach = L1 + L2 - 0.015;
+      var d = up.distanceTo(ha);
+      if (d > maxReach) {
+        var target = up.clone().add(ha.clone().sub(up).normalize().multiplyScalar(maxReach - 0.004));
+        if (this._solveArmIK(s, target, 0.85)) corrected++;
+      }
+    }, this);
+    if (corrected) { this.metrics.anatomyCorrections = (this.metrics.anatomyCorrections || 0) + 1; this.anatomy.corrections++; }
+    this.root.updateMatrixWorld(true);
+  };
+  CylinderEngine.prototype.debugSetAnatomy = function (enabled, limits) {
+    if (!this.anatomy) return;
+    if (enabled !== undefined) this.anatomy.enabled = !!enabled;
+    if (limits !== undefined) this.anatomy.limits = !!limits;
+    this.anatomy.debugNoCorrect = !this.anatomy.enabled;
+    return { enabled: this.anatomy.enabled, limits: this.anatomy.limits };
+  };
+  CylinderEngine.prototype.debugPoseMetrics = function () {
+    var T3 = root.THREE, b = this.bones, r = this.rest;
+    if (!b || !this.root) return null;
+    this.root.updateMatrixWorld(true);
+    function wp(name) { var v = new T3.Vector3(); if (b[name]) b[name].getWorldPosition(v); return v; }
+    function ang(a, b, c) {
+      var v1 = a.clone().sub(b), v2 = c.clone().sub(b);
+      if (v1.lengthSq() < 1e-8 || v2.lengthSq() < 1e-8) return 0;
+      return Math.acos(clamp(v1.normalize().dot(v2.normalize()), -1, 1)) * 180 / Math.PI;
+    }
+    var out = { elbow: {}, knee: {}, shoulder: {}, wrist: {}, wristDev: {}, spineTwist: 0, bounds: {}, footY: 0 };
+    ['L', 'R'].forEach(function (s) {
+      out.elbow[s] = Math.round(ang(wp('b__' + s + '_UpperArm__'), wp('b__' + s + '_Forearm__'), wp('b__' + s + '_Hand__')) * 10) / 10;
+      out.knee[s] = Math.round(ang(wp('b__' + s + '_Thigh__'), wp('b__' + s + '_Calf__'), wp('b__' + s + '_Foot__')) * 10) / 10;
+      out.shoulder[s] = Math.round(ang(wp('b__' + s + '_Clavicle__'), wp('b__' + s + '_UpperArm__'), wp('b__' + s + '_Forearm__')) * 10) / 10;
+      var hb = b['b__' + s + '_Hand__'], hr = r && r['b__' + s + '_Hand__'];
+      var wd = 0;
+      if (hb && hr) { var hd = hr.clone().invert().multiply(hb.quaternion); wd = 2 * Math.acos(clamp(Math.abs(hd.w), -1, 1)) * 180 / Math.PI; }
+      out.wrist[s] = Math.round(wd * 10) / 10;
+      out.wristDev[s] = Math.round(wd * 10) / 10;
+    });
+    function yawOf(name) { var q = new T3.Quaternion(); if (!b[name]) return 0; b[name].getWorldQuaternion(q); var e = new T3.Euler().setFromQuaternion(q, 'YXZ'); return e.y * 180 / Math.PI; }
+    function relYaw(name) {
+      var q = new T3.Quaternion(); if (!b[name]) return 0; b[name].getWorldQuaternion(q);
+      var rq = this._restWorld && this._restWorld[name]; if (!rq) return 0;
+      var d = rq.clone().invert().multiply(q); var e = new T3.Euler().setFromQuaternion(d, 'YXZ');
+      return e.y * 180 / Math.PI;
+    }
+    function rightAngle(name) {
+      var q = new T3.Quaternion(); if (!b[name]) return 0; b[name].getWorldQuaternion(q);
+      var v = new T3.Vector3(1, 0, 0).applyQuaternion(q);
+      return Math.atan2(v.z, v.x) * 180 / Math.PI;
+    }
+    var rwH = this._restWorld && this._restWorld['b__Head__'], rwP = this._restWorld && this._restWorld['b__Pelvis__'];
+    var restDiff = 0;
+    if (rwH && rwP) {
+      var vh = new T3.Vector3(1, 0, 0).applyQuaternion(rwH), vp = new T3.Vector3(1, 0, 0).applyQuaternion(rwP);
+      restDiff = Math.atan2(vh.z, vh.x) * 180 / Math.PI - Math.atan2(vp.z, vp.x) * 180 / Math.PI;
+    }
+    var tw = (rightAngle('b__Head__') - rightAngle('b__Pelvis__')) - restDiff;
+    while (tw > 180) tw -= 360; while (tw < -180) tw += 360;
+    out.spineTwist = Math.round(tw * 10) / 10;
+    var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9, minZ = 1e9, maxZ = -1e9;
+    ['b__Head__', 'b__L_Hand__', 'b__R_Hand__', 'b__L_Foot__', 'b__R_Foot__', 'b__L_Toe__', 'b__R_Toe__', 'b__Pelvis__'].forEach(function (n) {
+      var p = wp(n); if (!b[n]) return;
+      minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z);
+    });
+    out.bounds = { minX: Math.round(minX * 100) / 100, maxX: Math.round(maxX * 100) / 100, minY: Math.round(minY * 100) / 100, maxY: Math.round(maxY * 100) / 100, minZ: Math.round(minZ * 100) / 100, maxZ: Math.round(maxZ * 100) / 100 };
+    try {
+      this.camera.updateMatrixWorld(true);
+      var nx = 0, ny = 0, nz = 0;
+      ['b__Head__', 'b__L_Hand__', 'b__R_Hand__', 'b__L_Index2__', 'b__R_Index2__', 'b__L_Foot__', 'b__R_Foot__', 'b__L_Toe__', 'b__R_Toe__', 'b__L_Forearm__', 'b__R_Forearm__'].forEach(function (n) {
+        if (!b[n]) return;
+        var p = wp(n).project(this.camera);
+        nx = Math.max(nx, Math.abs(p.x)); ny = Math.max(ny, Math.abs(p.y)); nz = Math.max(nz, Math.abs(p.z));
+      }, this);
+      out.ndc = { maxX: Math.round(nx * 1000) / 1000, maxY: Math.round(ny * 1000) / 1000, maxZ: Math.round(nz * 1000) / 1000 };
+    } catch (e) { out.ndc = { maxX: 0, maxY: 0, maxZ: 0 }; }
+    var pen = this._computeSelfPenetration();
+    out.penetration = Math.round(pen.max * 1000) / 1000; out.penetrationSide = pen.side; out.penetrationPart = pen.part;
+    return out;
+  };
+
   CylinderEngine.prototype.debugActivityIds = function () {
     if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
     return this._activityDefs.map(function (d) { return d.id; });

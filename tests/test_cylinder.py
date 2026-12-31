@@ -279,7 +279,11 @@ class CylinderEngineContracts(unittest.TestCase):
         for name, c in clips.items():
             self.assertFalse(c["traveling_reported"], name)
             self.assertIn(c["posture"], ("stehend", "sitzend", "liegend"), name)
-            self.assertGreater(c["duration"], 0.1, name)
+            if c.get("static_pose"):
+                self.assertGreater(c["duration"], 0.02, name)
+                self.assertGreaterEqual(c.get("hold_s", 0), 1.0, name)
+            else:
+                self.assertGreater(c["duration"], 0.1, name)
             self.assertIn(c["layer"], ("base", "activity", "emotion", "gesture", "speech", "private"), name)
             for key in ("activity_levels", "root_metrics", "root_motion_allowed", "private", "required_outfit",
                         "conversation_safe", "outfit_compatible"):
@@ -325,13 +329,13 @@ class CylinderEngineContracts(unittest.TestCase):
 
     def test_build_version_and_start_entry(self):
         cfg = (ROOT / "app/config.py").read_text(encoding="utf-8")
-        self.assertIn('WEB_BUILD = "mateo-v84"', cfg)
+        self.assertIn('WEB_BUILD = "mateo-v85"', cfg)
         manifest = json.loads((WEB / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("start_url"), "/cylinder")
         admin = (WEB / "admin.html").read_text(encoding="utf-8")
         self.assertIn('href="/cylinder/control"', admin)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v84';", sw)
+        self.assertIn("var VERSION = 'mateo-v85';", sw)
         self.assertIn("/static/cylinder/cylinder_animations.glb", sw)
 
 
@@ -632,3 +636,158 @@ class CylinderV84Tests(unittest.TestCase):
         self.assertIn("own speaker output must", client)
         # no unconditional barge-in inside assistantBusy anymore
         self.assertNotIn("if (assistantBusy) {\n          // barge-in: stop local playback immediately", client)
+
+
+class CylinderV85Tests(unittest.TestCase):
+    """v85: manual animation library/queue/playlists, private gating, anatomy/auto filter,
+    v85 body-hair GLBs + model routing and Tailscale control sync contracts."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.patch = mock.patch.object(cylinder, "CYLINDER_PATH", Path(self.tmp.name) / "cylinder.json")
+        self.patch.start()
+
+    def tearDown(self):
+        self.patch.stop()
+        self.tmp.cleanup()
+
+    def test_catalog_v85_categories_private_and_auto_allowed(self):
+        cat = json.loads((CYL / "cylinder_animations.json").read_text(encoding="utf-8"))
+        clips = {c["clip"]: c for c in cat["clips"]}
+        self.assertGreaterEqual(len(clips), 145)
+        cats = {c.get("manual_category") for c in clips.values()}
+        for required in ("everyday", "gesture", "relax", "yoga", "ballet", "gymnastics", "dance", "private"):
+            self.assertIn(required, cats, required)
+        self.assertGreaterEqual(sum(1 for c in clips.values() if c.get("manual_category") == "ballet"), 8)
+        self.assertGreaterEqual(sum(1 for c in clips.values() if c.get("manual_category") == "yoga"), 4)
+        self.assertGreaterEqual(sum(1 for c in clips.values() if c.get("manual_category") == "gymnastics"), 3)
+        # private clips are only allowed with private mode + nude, never auto
+        priv = [c for c in clips.values() if c.get("private")]
+        self.assertGreaterEqual(len(priv), 20)
+        for c in priv:
+            self.assertEqual(c.get("manual_category"), "private", c["clip"])
+            self.assertFalse(c.get("auto_allowed"), c["clip"])
+        # auto_allowed flags synchronized with anatomy audit
+        audit_path = ROOT / "docs" / "cylinder_v85" / "anatomy_audit.json"
+        self.assertTrue(audit_path.is_file())
+        audit = json.loads(audit_path.read_text(encoding="utf-8"))
+        self.assertEqual(audit["summary"]["total"], len(clips))
+        for r in audit["clips"]:
+            c = clips[r["clip"]]
+            self.assertEqual(bool(c.get("auto_allowed")), bool(r["auto_allowed"]), r["clip"])
+        excluded = [c for c in clips.values() if not c.get("auto_allowed")]
+        self.assertGreaterEqual(len(excluded), 10)
+        self.assertLessEqual(audit["summary"]["max_penetration_after"], 0.05)
+
+    def test_engine_v85_manual_playlist_private_and_anatomy_contracts(self):
+        engine = (CYL / "cylinder_engine.js").read_text(encoding="utf-8")
+        for token in ("_manualPlay", "_manualStartClip", "_manualBeginTransition", "_manualAdvance", "_manualPrev",
+                      "_manualPause", "_manualResume", "_manualStop", "_manualSetLoop", "manualSetQueue",
+                      "manualPlay", "manualPause", "manualResume", "manualStop", "manualNext", "manualPrev",
+                      "manualAuto", "manualSetLoop", "manualSetQueue", "getManualState",
+                      "manual_transition", "a2_knien_02", "a2_knien_08", "_manualEntryAllowed",
+                      "yoga_sequence", "yoga_meditation", "ballet_sequence", "gymnastics_sequence",
+                      "auto_allowed", "_applyAnatomy", "_clampJointLimits", "_computeSelfPenetration",
+                      "_solveArmIK", "debugSetAnatomy", "debugPoseMetrics"):
+            self.assertIn(token, engine, token)
+        # manual playback takes precedence over the automatic activity controller
+        self.assertIn("if (this.manual.active) {", engine)
+        # private gating on manual queue: requires private mode + nude, stops active private clip on revoke
+        self.assertIn("private", engine)
+        self.assertIn("_validatePrivateAccess", engine)
+
+    def test_server_manual_commands_playlists_runtime_and_hair_routing(self):
+        main_src = (ROOT / "app/main.py").read_text(encoding="utf-8")
+        for cmd in ("manual_play", "manual_pause", "manual_resume", "manual_stop", "manual_next", "manual_prev",
+                    "manual_auto", "manual_loop", "manual_set_queue"):
+            self.assertIn(cmd, main_src, cmd)
+        for key in ("entries", "loopAll", "loopClip", "index"):
+            self.assertIn('"' + key + '"', main_src, key)
+        self.assertIn("avatar3d_v85", main_src)
+        self.assertIn('hair != "0"', main_src)
+        # playlists normalization/limits
+        saved = cylinder.update({"playlists": [
+            {"id": "pl1", "name": "Liste", "loop_all": True, "entries": [
+                {"type": "clip", "clip": "yoga_flow", "name": "Yoga"},
+                {"type": "activity", "id": "disc_knock", "name": "Klopfen"},
+                {"type": "clip", "clip": ""}]},
+            {"name": "", "entries": []},
+        ]})
+        self.assertEqual(len(saved["playlists"]), 1)
+        pl = saved["playlists"][0]
+        self.assertEqual(pl["name"], "Liste")
+        self.assertTrue(pl["loop_all"])
+        self.assertEqual([e["type"] for e in pl["entries"]], ["clip", "activity"])
+        self.assertEqual(pl["entries"][1]["id"], "disc_knock")
+        again = cylinder.load()
+        self.assertEqual(len(again["playlists"]), 1)
+        # runtime fields accepted by heartbeat status
+        st = cylinder.set_runtime({"manual": {"active": True, "currentClip": "yoga_flow", "playing": True}})
+        self.assertEqual(st["manual"]["currentClip"], "yoga_flow")
+
+    def test_control_ui_manual_library_queue_playlists_and_private_filter(self):
+        html = (CYL.parent / "cylinder" / "control.html").read_text(encoding="utf-8")
+        js = (CYL / "control.js").read_text(encoding="utf-8")
+        for token in ("manualCategory", "manualClip", "manualQueueList", "manualStatus", "playlistSelect",
+                      "manualPlayBtn", "manualPauseBtn", "manualStopBtn", "manualNextBtn", "manualPrevBtn",
+                      "manualAutoBtn", "manualLoopAll", "manualLoopClip", "playlistSaveBtn", "playlistLoadBtn"):
+            self.assertIn(token, html, token)
+        for token in ("renderManualClips", "renderManualQueue", "renderManualStatus", "syncManualRuntime",
+                      "renderPlaylists", "manualPrivateAllowed", "manualEntryAllowed", "filterManualQueue",
+                      "manual_play", "manual_pause", "manual_resume", "manual_stop", "manual_next",
+                      "manual_prev", "manual_auto", "manual_set_queue", "cylinder_animations.json"):
+            self.assertIn(token, js, token)
+        for label in ("Yoga", "Ballett", "Gymnastik", "Privat", "Zylinderinteraktionen"):
+            self.assertIn(label, html, label)
+        # display page stays control-free
+        disp = (CYL / "cylinder.html").read_text(encoding="utf-8")
+        for forbidden in ("manualCategory", "playlistSelect", "manualQueueList"):
+            self.assertNotIn(forbidden, disp, forbidden)
+
+    def test_tailscale_control_sync_heartbeat_and_command_contracts(self):
+        client = (CYL / "cylinder.js").read_text(encoding="utf-8")
+        for token in ("case 'manual_play'", "case 'manual_set_queue'", "case 'manual_pause'", "case 'manual_resume'",
+                      "case 'manual_stop'", "case 'manual_next'", "case 'manual_prev'", "case 'manual_auto'",
+                      "case 'manual_loop'", "manual: m.manual || null", "manualClip", "manualIndex", "manualCount"):
+            self.assertIn(token, client, token)
+        ctrl = (CYL / "control.js").read_text(encoding="utf-8")
+        self.assertIn("syncManualRuntime(r.manual || null)", ctrl)
+        # command relay uses authenticated WSS/Tailscale channel in app
+        main_src = (ROOT / "app/main.py").read_text(encoding="utf-8")
+        self.assertIn("/api/cylinder/command", main_src)
+
+    def test_v85_hair_assets_for_all_avatars_and_outfits(self):
+        stats_path = ROOT / "docs" / "cylinder_v85" / "hair_generation_stats.json"
+        self.assertTrue(stats_path.is_file())
+        stats = json.loads(stats_path.read_text(encoding="utf-8"))
+        avatars = ["mateo_busch", "mark_phillips", "colten_derozen", "anton_drieger",
+                   "jannik_schumann", "ian_francis", "johnny_schwarz", "matthias_schweighoefer"]
+        self.assertEqual(sorted(stats.keys()), sorted(avatars))
+        colors = set()
+        for av in avatars:
+            colors.add(tuple(stats[av]["hair_color"]))
+            for outfit in ("alltag", "sport", "basis", "nude"):
+                src = ROOT / "assets" / "avatar3d" / f"{av}_{outfit}.glb"
+                dst = ROOT / "assets" / "avatar3d_v85" / f"{av}_{outfit}.glb"
+                self.assertTrue(src.is_file(), src)
+                self.assertTrue(dst.is_file(), dst)
+                self.assertGreater(dst.stat().st_size, 100000)
+                o = stats[av]["outfits"][outfit]
+                self.assertGreater(o.get("strands", 0), 100, f"{av}_{outfit}")
+                self.assertEqual(o["bytes"], dst.stat().st_size)
+        # individual hair colour per avatar (at least 7 distinct tones)
+        self.assertGreaterEqual(len(colors), 7)
+        # originals untouched: no webp mime in original GLBs, enhanced use webp
+        orig = (ROOT / "assets" / "avatar3d" / "mateo_busch_nude.glb").read_bytes()
+        enh = (ROOT / "assets" / "avatar3d_v85" / "mateo_busch_nude.glb").read_bytes()
+        self.assertNotIn(b"image/webp", orig)
+        self.assertIn(b"image/webp", enh)
+
+    def test_v85_hair_generator_tool_contracts(self):
+        tool = (ROOT / "tools" / "enhance_avatar_hair_v85.py").read_text(encoding="utf-8")
+        for token in ("region_for_vertex", "texture_skin_mask", "collect_region_triangles", "build_strand_layer",
+                      "hair_color_for", "replace_texture_in_glb", "avatar3d_v85", "armpit", "forearm", "calf",
+                      "foot", "toe", "hand", "chest", "belly", "thigh", "WEBP"):
+            self.assertIn(token, tool, token)
+        # hair colour taken from the avatar's own axilla hair materials
+        self.assertIn("achsel", tool.lower())

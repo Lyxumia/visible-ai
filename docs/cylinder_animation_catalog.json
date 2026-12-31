@@ -159,6 +159,33 @@
     "lebhaft"
    ]
   },
+  "ballet": {
+   "layer": "activity",
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ]
+  },
+  "yoga": {
+   "layer": "activity",
+   "purpose": "Yoga: stehende/sitzende Haltungen, Balance, Atem/Meditation, Dehnung",
+   "levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ]
+  },
+  "gymnastics": {
+   "layer": "activity",
+   "purpose": "Gymnastik: Aufwärmen, Ganzkörperstreckung, Kniebeugen, Lockerung, Balance, Beweglichkeit",
+   "levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ]
+  },
   "private": {
    "layer": "private",
    "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
@@ -192,7 +219,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.001,
    "root_travel_reported": 0.001,
    "traveling_reported": false,
@@ -205,6 +232,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -216,7 +246,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "breath",
@@ -240,7 +272,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.001,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -253,6 +285,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "yoga",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -264,7 +299,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "relaxed",
@@ -288,7 +325,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.001,
    "root_travel_reported": 0.001,
    "traveling_reported": false,
@@ -301,6 +338,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -312,7 +352,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "weight_shift",
@@ -336,7 +378,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.025,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -349,6 +391,9 @@
     "yaw_range_deg": 9.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -360,7 +405,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "gaze",
@@ -384,7 +431,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.001,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -397,6 +444,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -408,7 +458,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "stormi_idle_01",
@@ -432,7 +484,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.005,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -445,6 +497,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -456,7 +511,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_gehstil_01",
@@ -493,6 +550,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -504,7 +564,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_gehstil_02",
@@ -541,6 +603,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -552,7 +617,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "crossleg",
@@ -589,6 +656,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "yoga",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -600,7 +670,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.015
   },
   {
    "clip": "rascgal_sit_01",
@@ -624,7 +696,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.001,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -637,6 +709,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -648,7 +723,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "rascgal_sit_10",
@@ -672,7 +749,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.001,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -685,6 +762,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -696,7 +776,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.003
   },
   {
    "clip": "rascgal_sit_12",
@@ -720,7 +802,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "Bauch",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.001,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -733,6 +815,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -744,7 +829,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.006
   },
   {
    "clip": "rascgal_sit_13",
@@ -768,7 +855,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "Bauch",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.001,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -781,6 +868,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -792,7 +882,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.007
   },
   {
    "clip": "ls_sit_floor_01",
@@ -816,7 +908,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "Brust",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.002,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -829,6 +921,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -840,7 +935,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_sit_floor_02",
@@ -864,7 +961,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "Brust",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.002,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -877,6 +974,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -888,7 +988,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_sit_floor_05",
@@ -912,7 +1014,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "Bauch",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.003,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -925,6 +1027,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -936,7 +1041,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.018
   },
   {
    "clip": "ls_sit_floor_06",
@@ -960,7 +1067,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "Bauch",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.003,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -973,6 +1080,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -984,7 +1094,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.012
   },
   {
    "clip": "ls_sit_floor_07",
@@ -1008,7 +1120,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.006,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1021,6 +1133,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1032,7 +1147,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_sit_floor_08",
@@ -1056,7 +1173,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.006,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1069,6 +1186,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1080,7 +1200,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2lie_aufwachen_01",
@@ -1103,7 +1225,7 @@
    "posture": "liegend",
    "intensity": "ruhig",
    "arm": "erhoben",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.001,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1116,6 +1238,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1127,7 +1252,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2lie_aufwachen_03",
@@ -1150,7 +1277,7 @@
    "posture": "liegend",
    "intensity": "ruhig",
    "arm": "erhoben",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.001,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1163,6 +1290,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1174,7 +1304,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2lie_aufwachen_04",
@@ -1210,6 +1342,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1221,7 +1356,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_knien_02",
@@ -1244,7 +1381,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.004,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1257,6 +1394,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1268,7 +1408,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_knien_03",
@@ -1291,7 +1433,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.006,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1304,6 +1446,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1315,7 +1460,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_knien_05",
@@ -1338,7 +1485,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.004,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1351,6 +1498,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1362,7 +1512,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_knien_06",
@@ -1385,7 +1537,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.005,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1398,6 +1550,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1409,7 +1564,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_knien_08",
@@ -1432,7 +1589,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.004,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1445,6 +1602,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1456,7 +1616,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.001
   },
   {
    "clip": "a2_knien_09",
@@ -1479,7 +1641,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.009,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1492,6 +1654,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "relax",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1503,7 +1668,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.001
   },
   {
    "clip": "eliza_squats",
@@ -1539,6 +1706,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gymnastics",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1550,7 +1720,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_looks_01",
@@ -1573,7 +1745,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.006,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1586,6 +1758,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1597,7 +1772,11 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme"
+   ],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_looks_03",
@@ -1620,7 +1799,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.003,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1633,6 +1812,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1644,7 +1826,11 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme"
+   ],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_looks_04",
@@ -1667,7 +1853,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.005,
    "root_travel_reported": 0.005,
    "traveling_reported": false,
@@ -1680,6 +1866,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1691,7 +1880,11 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme"
+   ],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_looks_06",
@@ -1714,7 +1907,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.004,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1727,6 +1920,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1738,7 +1934,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_look_up_01",
@@ -1761,7 +1959,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.005,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1774,6 +1972,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1785,7 +1986,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_look_up_02",
@@ -1808,7 +2011,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.005,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -1821,6 +2024,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1832,7 +2038,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_random_04",
@@ -1868,6 +2076,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -1879,7 +2090,11 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme"
+   ],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_gehdrehung_01",
@@ -2018,6 +2233,9 @@
      -123.2
     ]
    },
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -2029,7 +2247,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.028
   },
   {
    "clip": "a2_gehdrehung_02",
@@ -2168,6 +2388,9 @@
      -123.2
     ]
    },
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -2179,7 +2402,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.03
   },
   {
    "clip": "a2_ausdrucksgeste_08",
@@ -2318,6 +2543,9 @@
      -372.53
     ]
    },
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -2329,7 +2557,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_alltagsgespraech_03",
@@ -2468,6 +2698,9 @@
      31.69
     ]
    },
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -2479,7 +2712,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "dance_step_touch",
@@ -2617,6 +2852,9 @@
      -6.65
     ]
    },
+   "manual_category": "dance",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -2628,7 +2866,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_gespraech_winken_02",
@@ -2766,6 +3006,9 @@
      5.89
     ]
    },
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -2777,7 +3020,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_gespraech_winken_03",
@@ -2915,6 +3160,9 @@
      5.89
     ]
    },
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -2926,7 +3174,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_knien_01",
@@ -2962,6 +3212,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -2973,7 +3226,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_knien_04",
@@ -3009,6 +3264,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3020,7 +3278,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_knien_07",
@@ -3056,6 +3316,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3067,7 +3330,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.001
   },
   {
    "clip": "stretch",
@@ -3105,6 +3370,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gymnastics",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3116,7 +3384,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "stretch_flow",
@@ -3154,6 +3424,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "yoga",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3165,7 +3438,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "balance_flow",
@@ -3203,6 +3478,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "yoga",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3214,7 +3492,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "calisthenics_flow",
@@ -3252,6 +3532,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gymnastics",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3263,7 +3546,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "yoga_flow",
@@ -3301,6 +3586,9 @@
     "yaw_range_deg": 12.0
    },
    "root_motion": null,
+   "manual_category": "yoga",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3312,7 +3600,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_date_brushing_hair",
@@ -3348,6 +3638,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3359,7 +3652,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_date_mirror",
@@ -3382,7 +3677,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.017,
    "root_travel_reported": 0.012,
    "traveling_reported": false,
@@ -3395,6 +3690,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3406,7 +3704,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_date_choosing_clothes",
@@ -3429,7 +3729,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "Kopf",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.003,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -3442,6 +3742,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3453,7 +3756,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.012
   },
   {
    "clip": "a2_verletzung_01",
@@ -3489,6 +3794,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3500,7 +3808,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_verletzung_02",
@@ -3536,6 +3846,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3547,7 +3860,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_verletzung_03",
@@ -3583,6 +3898,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3594,7 +3912,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_verletzung_04",
@@ -3630,6 +3950,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3641,7 +3964,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_emotions_02",
@@ -3664,7 +3989,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.026,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -3677,6 +4002,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "everyday",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -3688,7 +4016,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "dance_groove",
@@ -3828,6 +4158,9 @@
      -0.09
     ]
    },
+   "manual_category": "dance",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -3839,7 +4172,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "koya_dance_04",
@@ -3979,6 +4314,9 @@
      -0.0
     ]
    },
+   "manual_category": "dance",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -3990,7 +4328,11 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme"
+   ],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "koya_dance_03",
@@ -4130,6 +4472,9 @@
      0.0
     ]
    },
+   "manual_category": "dance",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -4141,7 +4486,11 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme"
+   ],
+   "anatomy_penetration_after": 0.014
   },
   {
    "clip": "a2_tanzimprovisation_02",
@@ -4281,6 +4630,9 @@
      1.2
     ]
    },
+   "manual_category": "dance",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -4292,7 +4644,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "eliza_deadlift",
@@ -4432,6 +4786,9 @@
      0.0
     ]
    },
+   "manual_category": "gymnastics",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -4443,7 +4800,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.006
   },
   {
    "clip": "hands_hips",
@@ -4466,7 +4825,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.001,
    "root_travel_reported": 0.001,
    "traveling_reported": false,
@@ -4479,6 +4838,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -4490,7 +4852,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "greet",
@@ -4629,6 +4993,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -4640,7 +5007,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "farewell",
@@ -4779,6 +5148,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -4790,7 +5162,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_begruessung_01",
@@ -4826,6 +5200,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -4837,7 +5214,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_begruessung_02",
@@ -4873,6 +5252,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -4884,7 +5266,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.009
   },
   {
    "clip": "a2_begruessung_03",
@@ -4920,6 +5304,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -4931,7 +5318,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_begruessung_04",
@@ -4967,6 +5356,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -4978,7 +5370,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_begruessung_06",
@@ -5014,6 +5408,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -5025,7 +5422,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_flirtgruss_01",
@@ -5048,7 +5447,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "Bauch",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.015,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -5061,6 +5460,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -5072,7 +5474,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_date_wink",
@@ -5108,6 +5512,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -5119,7 +5526,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_ausdrucksgeste_02",
@@ -5258,6 +5667,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -5269,7 +5681,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_ausdrucksgeste_03",
@@ -5408,6 +5822,9 @@
      -0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -5419,7 +5836,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_ausdrucksgeste_04",
@@ -5558,6 +5977,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -5569,7 +5991,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_ausdrucksgeste_05",
@@ -5708,6 +6132,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -5719,7 +6146,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_ausdrucksgeste_06",
@@ -5858,6 +6287,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -5869,7 +6301,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_ausdrucksgeste_07",
@@ -6008,6 +6442,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -6019,7 +6456,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_ausdrucksgeste_10",
@@ -6158,6 +6597,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -6169,7 +6611,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_ausdrucksgeste_11",
@@ -6308,6 +6752,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -6319,7 +6766,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_ausdrucksgeste_12",
@@ -6458,6 +6907,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -6469,7 +6921,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ds_smirk_01",
@@ -6608,6 +7062,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -6619,7 +7076,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ds_smirk_04",
@@ -6642,7 +7101,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.028,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -6758,6 +7217,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -6769,7 +7231,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ds_smirk_07",
@@ -6908,6 +7372,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -6919,7 +7386,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ds_smirk_08",
@@ -6942,7 +7411,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.028,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -7058,6 +7527,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -7069,7 +7541,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ds_smirk_05",
@@ -7092,7 +7566,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.03,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -7208,6 +7682,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -7219,7 +7696,11 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "persistent_self_penetration"
+   ],
+   "anatomy_penetration_after": 0.04
   },
   {
    "clip": "laugh",
@@ -7255,6 +7736,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -7266,7 +7750,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_lachen_01",
@@ -7289,7 +7775,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "Kopf",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.016,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -7405,6 +7891,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -7416,7 +7905,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_lachen_02",
@@ -7555,6 +8046,9 @@
      -0.01
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -7566,7 +8060,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.013
   },
   {
    "clip": "think",
@@ -7602,6 +8098,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -7613,7 +8112,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.008
   },
   {
    "clip": "ls_confessing_14",
@@ -7649,6 +8150,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -7660,7 +8164,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_emotions_01",
@@ -7683,7 +8189,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.01,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -7696,6 +8202,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -7707,7 +8216,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_emotions_04",
@@ -7730,7 +8241,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.01,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -7743,6 +8254,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -7754,7 +8268,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_emotion_01",
@@ -7790,6 +8306,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -7801,7 +8320,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_emotion_03",
@@ -7824,7 +8345,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.004,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -7837,6 +8358,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -7848,7 +8372,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_emotion_04",
@@ -7871,7 +8397,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "Bauch",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.012,
    "root_travel_reported": 0.007,
    "traveling_reported": false,
@@ -7884,6 +8410,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -7895,7 +8424,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_emotion_05",
@@ -7918,7 +8449,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "Kopf",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.003,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -7931,6 +8462,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -7942,7 +8476,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_emotion_06",
@@ -7965,7 +8501,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.004,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -7978,6 +8514,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -7989,7 +8528,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.023
   },
   {
    "clip": "talk",
@@ -8129,6 +8670,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -8140,7 +8684,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_talk2_02",
@@ -8164,7 +8710,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.003,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -8177,6 +8723,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -8188,7 +8737,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_talk2_03",
@@ -8212,7 +8763,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.003,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -8225,6 +8776,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -8236,7 +8790,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_talk2_05",
@@ -8260,7 +8816,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.003,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -8273,6 +8829,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -8284,7 +8843,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_talk2_07",
@@ -8308,7 +8869,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.003,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -8321,6 +8882,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -8332,7 +8896,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_stehgespraech_01",
@@ -8356,7 +8922,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.002,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -8369,6 +8935,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -8380,7 +8949,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_stehgespraech_03",
@@ -8404,7 +8975,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.007,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -8417,6 +8988,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -8428,7 +9002,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.005
   },
   {
    "clip": "a2_gefuehlsgespraech_01",
@@ -8568,6 +9144,9 @@
      0.0
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -8579,7 +9158,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.011
   },
   {
    "clip": "a2_alltagsgespraech_06",
@@ -8719,6 +9300,9 @@
      -13.22
     ]
    },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": true,
    "private": false,
    "required_outfit": "",
@@ -8730,7 +9314,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "listen",
@@ -8754,7 +9340,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.004,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -8767,6 +9353,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -8778,7 +9367,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_talk2_01",
@@ -8802,7 +9393,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.003,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -8815,6 +9406,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -8826,7 +9420,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_talk2_04",
@@ -8850,7 +9446,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.003,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -8863,6 +9459,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -8874,7 +9473,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "ls_talk2_06",
@@ -8898,7 +9499,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.003,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -8911,6 +9512,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -8922,7 +9526,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_stehgespraech_02",
@@ -8946,7 +9552,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.002,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -8959,6 +9565,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -8970,7 +9579,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_stehgespraech_04",
@@ -8994,7 +9605,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.007,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -9007,6 +9618,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -9018,7 +9632,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0.006
   },
   {
    "clip": "a2_entschuldigung_02",
@@ -9055,6 +9671,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -9066,7 +9685,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_entschuldigung_03",
@@ -9090,7 +9711,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.023,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -9103,6 +9724,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -9114,7 +9738,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_entschuldigung_04",
@@ -9138,7 +9764,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.023,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -9151,6 +9777,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -9162,7 +9791,9 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "a2_entschuldigung_06",
@@ -9186,7 +9817,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "Bauch",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.025,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -9199,6 +9830,9 @@
     "yaw_range_deg": 18.1
    },
    "root_motion": null,
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
    "root_motion_allowed": false,
    "private": false,
    "required_outfit": "",
@@ -9210,7 +9844,543 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "ballet_pose_01",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Pose 1",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "ballet_pose_02",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Pose 2",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "sitzend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "ballet_pose_03",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Pose 3",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "sitzend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme"
+   ],
+   "anatomy_penetration_after": 0.006
+  },
+  {
+   "clip": "ballet_pose_04",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Pose 4",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "ballet_pose_05",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Pose 5",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "ballet_pose_06",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Pose 6",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "ballet_pose_08",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Pose 8",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "ballet_pose_09",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Pose 9",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "ballet_pose_10",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Pose 10",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "ballet_pose_11",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Pose 11",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "Kopf",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "private_14",
@@ -9233,7 +10403,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.015,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -9246,6 +10416,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": false,
    "private": true,
    "required_outfit": "nude",
@@ -9254,7 +10427,12 @@
    "outfit_compatible": [
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme",
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "private_15",
@@ -9277,7 +10455,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.004,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -9290,6 +10468,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": false,
    "private": true,
    "required_outfit": "nude",
@@ -9298,7 +10479,11 @@
    "outfit_compatible": [
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "private_16",
@@ -9321,7 +10506,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.01,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -9334,6 +10519,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": false,
    "private": true,
    "required_outfit": "nude",
@@ -9342,7 +10530,11 @@
    "outfit_compatible": [
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "private_17",
@@ -9365,7 +10557,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.017,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -9378,6 +10570,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": false,
    "private": true,
    "required_outfit": "nude",
@@ -9386,7 +10581,12 @@
    "outfit_compatible": [
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme",
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "private_73",
@@ -9409,7 +10609,7 @@
    "posture": "stehend",
    "intensity": "ruhig",
    "arm": "unten",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.013,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -9422,6 +10622,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": false,
    "private": true,
    "required_outfit": "nude",
@@ -9430,7 +10633,628 @@
    "outfit_compatible": [
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "private_21",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Stehende ruhige Pose 5 · Arme tief",
+   "duration": 13.375,
+   "loop": true,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.018,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "private_23",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Stehende ruhige Pose 6 · Arme tief",
+   "duration": 13.375,
+   "loop": true,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.004,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "private_24",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Stehende ruhige Pose 7 · Arme tief",
+   "duration": 13.375,
+   "loop": true,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.016,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.1,
+    "yaw_delta_deg": -0.0,
+    "yaw_range_deg": 3.7
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "private_26",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Stehende ruhige Pose 8 · Arme tief",
+   "duration": 13.375,
+   "loop": true,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.028,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme",
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "private_30",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Stehende ruhige Pose 9 · Arme tief",
+   "duration": 15.042,
+   "loop": true,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.021,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.1,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 3.7
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme",
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "private_40",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Stehende ruhige Pose 10 · Arme tief",
+   "duration": 25.042,
+   "loop": true,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.002,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "private_89",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Stehende ruhige Pose 15 · Arme tief",
+   "duration": 14.967,
+   "loop": true,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.027,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme",
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "private_104",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Stehende ruhige Pose 18 · Arme tief",
+   "duration": 10.7,
+   "loop": true,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.021,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.058,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "private_107",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Stehende ruhige Pose 19 · Arme tief",
+   "duration": 11.367,
+   "loop": true,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.014,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.035,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "private_109",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Stehende ruhige Pose 20 · Arme tief",
+   "duration": 10.7,
+   "loop": true,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.004,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.016,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 1.2
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "private_124",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Stehende ruhige Pose 22 · Arme tief",
+   "duration": 14.967,
+   "loop": true,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.027,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme",
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
+  },
+  {
+   "clip": "private_132",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Stehende ruhige Pose 26 · Arme tief",
+   "duration": 14.967,
+   "loop": true,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.009,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true,
+   "anatomy_flags": [
+    "spine_twist_extreme",
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "private_71",
@@ -9466,6 +11290,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": false,
    "private": true,
    "required_outfit": "nude",
@@ -9474,7 +11301,11 @@
    "outfit_compatible": [
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "private_87",
@@ -9497,7 +11328,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "Bauch",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.023,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -9510,6 +11341,9 @@
     "yaw_range_deg": 0.0
    },
    "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": false,
    "private": true,
    "required_outfit": "nude",
@@ -9518,7 +11352,11 @@
    "outfit_compatible": [
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
   },
   {
    "clip": "private_97",
@@ -9541,7 +11379,7 @@
    "posture": "sitzend",
    "intensity": "ruhig",
    "arm": "Bauch",
-   "static_pose": true,
+   "static_pose": false,
    "mean_speed_reported": 0.015,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
@@ -9554,6 +11392,9 @@
     "yaw_range_deg": 4.4
    },
    "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
    "root_motion_allowed": false,
    "private": true,
    "required_outfit": "nude",
@@ -9562,11 +11403,15 @@
    "outfit_compatible": [
     "nude"
    ],
-   "private_compatible": true
+   "private_compatible": true,
+   "anatomy_flags": [
+    "private_only"
+   ],
+   "anatomy_penetration_after": 0
   }
  ],
  "stats": {
-  "total": 127,
+  "total": 149,
   "by_group": {
    "base_stand": 8,
    "base_sit": 11,
@@ -9582,16 +11427,18 @@
    "social": 36,
    "talk": 9,
    "listen": 10,
-   "private": 8
+   "ballet": 10,
+   "private": 20
   },
   "by_source": {
-   "animations.glb": 20,
+   "animations.glb": 30,
    "animations_extra.glb": 7,
    "animations_library.glb": 92,
-   "animations_private.glb": 8
+   "animations_private.glb": 20
   },
-  "private": 8,
-  "with_root_motion": 33
+  "private": 20,
+  "with_root_motion": 33,
+  "auto_allowed": 120
  },
  "excluded": {
   "reason": "Möbel-/Wohnungs-/Küchen-/Bad-/Arbeits-/Telefon-/Mehrpersonen-/Szenenclips und nicht passende Clips werden nicht übernommen (siehe docs/cylinder_v84/animation_inventory.json)."

@@ -59,6 +59,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "rest_after_s": 300,
         "speech_min_gap_s": 420,
     },
+    "playlists": [],
     "activity": {
         "level": "normal",
         "schedule_enabled": False,
@@ -199,6 +200,31 @@ def _normalize(raw: Any) -> dict[str, Any]:
                     clean.append({"start": st.zfill(5), "end": en.zfill(5), "level": sl})
             if clean:
                 a["schedule"] = clean
+    raw_pl = raw.get("playlists")
+    if isinstance(raw_pl, list):
+        pls = []
+        for pl in raw_pl[:20]:
+            if not isinstance(pl, dict):
+                continue
+            name = str(pl.get("name") or "").strip()[:80] or "Wiedergabeliste"
+            entries = []
+            for en in (pl.get("entries") or [])[:60]:
+                if not isinstance(en, dict):
+                    continue
+                typ = "activity" if str(en.get("type") or "") == "activity" else "clip"
+                item = {"type": typ, "name": str(en.get("name") or "")[:80]}
+                if typ == "activity":
+                    aid = str(en.get("id") or en.get("activity") or "").strip()[:60]
+                    if aid:
+                        item["id"] = aid; entries.append(item)
+                else:
+                    cid = str(en.get("clip") or "").strip()[:80]
+                    if cid:
+                        item["clip"] = cid; entries.append(item)
+            if entries:
+                pls.append({"id": str(pl.get("id") or f"pl{len(pls)+1}")[:40], "name": name,
+                            "loop_all": _bool(pl.get("loop_all"), False), "entries": entries})
+        out["playlists"] = pls
     cal = raw.get("calibration")
     if isinstance(cal, dict):
         c = out["calibration"]
@@ -292,6 +318,8 @@ def update(patch: dict[str, Any]) -> dict[str, Any]:
         merged["spontaneous"].update(patch["spontaneous"])
     if isinstance(patch.get("activity"), dict):
         merged["activity"].update(patch["activity"])
+    if isinstance(patch.get("playlists"), list):
+        merged["playlists"] = patch["playlists"]
     if isinstance(patch.get("calibration"), dict):
         merged["calibration"].update(patch["calibration"])
     saved = save(merged)
@@ -338,7 +366,9 @@ def set_runtime(payload: dict[str, Any]) -> dict[str, Any]:
         "activityLevel", "activityId", "activityGroup", "activityPhase", "activityScheduled",
         "posture", "groundContact", "stageX", "stageZ", "stageYawDeg",
         "contactActive", "contactKind", "contactWeight", "contactPenetration", "privateBlocked",
-        "bargeInCount", "audioUnderruns", "outputLevel")}
+        "bargeInCount", "audioUnderruns", "outputLevel",
+        "manual", "manualActive", "manualPlaying", "manualPaused", "manualClip", "manualLabel",
+        "manualIndex", "manualCount", "manualLoopAll", "manualLoopClip")}
     data["ts"] = time.time()
     with _RUNTIME_LOCK:
         _RUNTIME.clear()

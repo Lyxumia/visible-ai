@@ -822,6 +822,19 @@
         loadConfig();
         sendClientContext();
         break;
+      case 'manual_play':
+        if (state.engine) state.engine.manualPlay({ entries: msg.entries, index: msg.index, loopAll: msg.loopAll, loopClip: msg.loopClip, clip: msg.clip, activity: msg.activity, name: msg.name });
+        break;
+      case 'manual_set_queue':
+        if (state.engine) state.engine.manualSetQueue({ entries: msg.entries, index: msg.index, loopAll: msg.loopAll, loopClip: msg.loopClip });
+        break;
+      case 'manual_pause': if (state.engine) state.engine.manualPause(); break;
+      case 'manual_resume': if (state.engine) state.engine.manualResume(); break;
+      case 'manual_stop': if (state.engine) state.engine.manualStop(); break;
+      case 'manual_next': if (state.engine) state.engine.manualNext(); break;
+      case 'manual_prev': if (state.engine) state.engine.manualPrev(); break;
+      case 'manual_auto': if (state.engine) state.engine.manualAuto(); break;
+      case 'manual_loop': if (state.engine) state.engine.manualSetLoop({ loopAll: msg.loopAll, loopClip: msg.loopClip }); break;
       default: break;
     }
     sendHeartbeat();
@@ -853,6 +866,11 @@
       stageX: m.stageX || 0, stageZ: m.stageZ || 0, stageYawDeg: m.stageYawDeg || 0,
       contactActive: !!m.contactActive, contactKind: m.contactKind || '', contactWeight: m.contactWeight || 0,
       contactPenetration: m.contactPenetration, privateBlocked: m.privateBlocked || 0,
+      manual: m.manual || null, manualActive: !!(m.manual && m.manual.active), manualPlaying: !!(m.manual && m.manual.playing),
+      manualPaused: !!(m.manual && m.manual.paused), manualClip: (m.manual && m.manual.currentClip) || '',
+      manualLabel: (m.manual && m.manual.currentLabel) || '', manualIndex: (m.manual && m.manual.index) || 0,
+      manualCount: (m.manual && m.manual.count) || 0, manualLoopAll: !!(m.manual && m.manual.loopAll),
+      manualLoopClip: !!(m.manual && m.manual.loopClip),
       bargeInCount: state.bargeInCount || 0, audioUnderruns: state.audioUnderruns || 0,
       outputLevel: Math.round((state.outputLevel || 0) * 1000) / 1000,
       modelReady: !!m.modelReady, modelLoading: !!m.modelLoading, animationsReady: !!m.animationsReady,
