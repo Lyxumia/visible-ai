@@ -1,0 +1,58 @@
+{
+ "version": "v84",
+ "timestamp": "2026-12-31 16:08:48",
+ "host": "Spooky Windows 11 (Celeron N5105), install dir C:\\Program Files\\VisibleAI",
+ "commit": "7abca27",
+ "branch": "opencode/cylinder-edition",
+ "archive": {
+  "git_tag": "v83-archive",
+  "commit": "56afd7a",
+  "bundle": "../Visible AI Archive/v83-cylinder-edition-backup/v83-opencode-dev.bundle",
+  "worktree_tar": "../Visible AI Archive/v83-cylinder-edition-backup/v83-worktree-56afd7a.tar.gz"
+ },
+ "backup_before_rollout": "C:\\Temp\\backup-v83-before-v84 (app, web, data/cylinder.json); C:\\Temp\\backup-v83-cylinder-edition-20261231",
+ "update_zip": "C:\\Temp\\v84-update.zip (17 files)",
+ "files_verified": {
+  "total": 17,
+  "ok": 17,
+  "bad": []
+ },
+ "health": {
+  "web_build": "mateo-v84",
+  "status": "ok",
+  "cylinder_route": 200,
+  "control_route": 200
+ },
+ "data_preservation": {
+  "config_json_sha256": "51D0B21E038E3D876CA927DD351D109237704459080BDCA20CBDD1EC885C1826",
+  "secrets_json_sha256": "8029FB15930ED79828AD43F796678BF7FC76BEA7C8E5559F77790B47D7689A41",
+  "config_note": "Startup auto-populated only server.tailscale_serve_url; original restored from C:\\Temp\\restore-v81-cfg\\config.json and verified byte-identical. cylinder.json restored from C:\\Temp\\backup-v83-before-v84\\cylinder.json.",
+  "cylinder_json_backup": "C:\\Temp\\backup-v83-before-v84\\cylinder.json"
+ },
+ "production_verify": {
+  "report": "docs/cylinder_v84/production_verify.json",
+  "ok": true,
+  "checks_true": 28,
+  "checks_total": 28
+ },
+ "production_speech_note": "Groq Smart daily quota exhausted during second production 30-run; see docs/cylinder_v84/production_speech_quota_note.json. Local 30/30 full run + production 60-min interactions/TTS preview/UI verification.",
+ "files": {
+  "app/config.py": "FD76449871581C7E93EAEBC203951673C1DC9DE85308FB1D2126E7DE010C74D8",
+  "app/cylinder.py": "DE90C0B280AB79857A0BEA8A5C8EAC5135BB0734A80F7B027A7E2E455E0062CF",
+  "app/orchestrator.py": "BF5004C64C77584CBD10550D1D57F82CFACF44CFE8EF3514B984F0F5522D4C12",
+  "app/tts.py": "453BC3B99E957C44DB24DDBC90630C6EA0710A83075861DF7065E8DAB08D2B51",
+  "web/sw.js": "8D5CD42E8F837A166B29860D0F60A080A2CE5338F4CD4FE01A21F531A348CF39",
+  "web/index.html": "4FB182191779CE51612BC9544D7F0E9D202C593039BD4A1EB986FF959691EF1C",
+  "web/static/index.html": "4FB182191779CE51612BC9544D7F0E9D202C593039BD4A1EB986FF959691EF1C",
+  "web/app.js": "B1CA83CABDC80729A652853F14EA700293D6307E5C1C450B185DD82EAEC13690",
+  "web/static/app.js": "B1CA83CABDC80729A652853F14EA700293D6307E5C1C450B185DD82EAEC13690",
+  "web/static/cylinder/cylinder.html": "E8C0CCCC8A30DE539470B3B67456A3D97F3925838E31AFB1C14E04FE5CA3086D",
+  "web/static/cylinder/cylinder.js": "4B27B8E417CFE77386E5C450223054CE200DD9B06F25AC285C1C32779DA5D93B",
+  "web/static/cylinder/cylinder_engine.js": "06702D642FC179B6466943AA21294E21B3108DBE77FD6C6612840444C75BEC91",
+  "web/static/cylinder/control.html": "CF7D192F447B0623FB254ACBDA564BE3E816BCFE82E119A465BF49A35BD11DFA",
+  "web/static/cylinder/control.css": "41CCAFE2A8C456C5DB469B16860E012EAA648680B17BE083F1CED993133D129E",
+  "web/static/cylinder/control.js": "3BE7B45C8586D3BB0C99B5DCFBE8F96CF0D3F194828D64884CBF9B4018448E75",
+  "web/static/cylinder/cylinder_animations.glb": "D78E8595CDCA39A3FDCE608387F9E8D01BB69A6B078B1C4B31779DC950AC68E3",
+  "web/static/cylinder/cylinder_animations.json": "C8FE9B64F650E6BB5E9583E205210AF4646FB3CFE71DB8F5AF8B066386DD568E"
+ }
+}

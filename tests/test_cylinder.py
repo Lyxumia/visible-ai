@@ -626,7 +626,8 @@ class CylinderV84Tests(unittest.TestCase):
     def test_echo_aware_barge_in_client_contract(self):
         client = (ROOT / "web/static/cylinder/cylinder.js").read_text(encoding="utf-8")
         for token in ("createAnalyser", "getFloatTimeDomainData", "bargeGate", "bargeOnsetAt", "bargeInCount",
-                      "outRms * 0.55", "state.audioUnderruns", "outputLevel"):
+                      "outRms * 0.55", "state.audioUnderruns", "outputLevel", "iOS Safari requires",
+                      "addEventListener('online'", "addEventListener('offline'"):
             self.assertIn(token, client, token)
         self.assertIn("own speaker output must", client)
         # no unconditional barge-in inside assistantBusy anymore

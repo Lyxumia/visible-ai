@@ -1,0 +1,109 @@
+{
+ "version": "v84",
+ "timestamp": "2026-12-31 17:05:38",
+ "base_url": "https://macbook-air-von-marco.tail3f381d.ts.net:8443",
+ "magicdns_host": "macbook-air-von-marco.tail3f381d.ts.net",
+ "tailscale_ip": "100.69.82.56",
+ "tls_verification": "system trust store (no -k; ssl_verify_result=0)",
+ "urls": {
+  "display": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/cylinder",
+  "control": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/cylinder/control",
+  "health": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/api/health",
+  "config": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/api/cylinder/config",
+  "wss": "wss://macbook-air-von-marco.tail3f381d.ts.net:8443/ws"
+ },
+ "tailscale_config": {
+  "spooky_magicdns": "macbook-air-von-marco.tail3f381d.ts.net",
+  "spooky_tailscale_ip": "100.69.82.56",
+  "serve_mapping": "https://macbook-air-von-marco.tail3f381d.ts.net:8443 -> https+insecure://127.0.0.1:8443 (tailnet only)",
+  "existing_other_serve_ports_preserved": [
+   8444,
+   8445,
+   8446
+  ],
+  "funnel": "tailnet only (no public Funnel)",
+  "router_port_forwarding": "unchanged / none added",
+  "auth": "owner/private Tailscale network; no additional app keys/passwords"
+ },
+ "checks": {
+  "display_https_200": true,
+  "control_https_200": true,
+  "health_mateo_v84": true,
+  "manifest_start_cylinder": true,
+  "https_no_key_prompt": true,
+  "settings_sync_external_client": true,
+  "settings_restored": true,
+  "wss_secure_turn_ok": true,
+  "wss_audio_https_ok": true,
+  "wss_reply_deterministic": true,
+  "secure_context_for_safari_mic": true
+ },
+ "http": {
+  "cylinder": {
+   "status": 200,
+   "has_engine": true,
+   "has_build": true
+  },
+  "control": {
+   "status": 200,
+   "has_control": true,
+   "has_activity": true,
+   "has_private": true,
+   "has_preview": true
+  },
+  "health": {
+   "status": 200,
+   "build": "mateo-v84",
+   "state": "ok",
+   "tls": true,
+   "pairing_required": false,
+   "local_network_only": true
+  },
+  "manifest": {
+   "status": 200,
+   "start_url": "/cylinder",
+   "display": "standalone"
+  },
+  "config": {
+   "status": 200,
+   "build_outfits": 4,
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ]
+  }
+ },
+ "wss": {
+  "ws_url": "wss://macbook-air-von-marco.tail3f381d.ts.net:8443/ws",
+  "messages": [
+   {
+    "type": "ready"
+   }
+  ],
+  "chunks": [
+   {
+    "text": "Es ist 17:05 Uhr.",
+    "duration": 1.751,
+    "tts_ms": 1157,
+    "has_audio": true,
+    "has_timeline": true
+   }
+  ],
+  "ok": true,
+  "ready": true,
+  "reply": "Es ist 17:05 Uhr.",
+  "turn_done": {
+   "type": "turn_done",
+   "turn_id": 1,
+   "chunks": 1,
+   "total_duration": 1.75,
+   "latency_ms": 1199
+  },
+  "audio_url": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/media/turn_1798733139699_973ce7/0.wav?exp=1798740340&sig=jDdwLy6HxGvETpMOqhkTFJ2aWgUEBYEHdHBHeYAD3K4",
+  "audio_http_status": 200,
+  "audio_bytes": 77282
+ },
+ "ok": true
+}

@@ -883,7 +883,13 @@
     if (OPT_CAPTIONS && els.captions) els.captions.hidden = true;
     initEngine();
     window.__cylinder = { state: state, engine: state.engine, send: wsSend, loadConfig: loadConfig };
-    if (els.unlockBtn) els.unlockBtn.addEventListener('click', function () { tryUnlockAudio().then(function () { syncMicDesired(); }); });
+    if (els.unlockBtn) els.unlockBtn.addEventListener('click', function () {
+      // iOS Safari requires AudioContext.resume() and getUserMedia() inside the user gesture.
+      tryUnlockAudio();
+      if (state.config && state.config.mic_enabled !== false && !state.livePaused) {
+        enableMic(true).then(function () { syncMicDesired(); });
+      }
+    });
     tryUnlockAudio();
     loadConfig().then(function (j) {
       if (!j) { state.engine.setConfig({ avatar: 'mateo_busch', outfit: 'alltag' }); }
@@ -901,6 +907,13 @@
       }
     });
     window.addEventListener('error', function (e) { state.lastError = String((e && e.message) || e); });
+    // Network switch / reconnect: re-open the WSS session and resync settings immediately.
+    window.addEventListener('online', function () {
+      if (!state.wsReady) { state.wsRetry = 0; connectWs(); }
+      loadConfig();
+      sendHeartbeat();
+    });
+    window.addEventListener('offline', function () { sendHeartbeat(); });
     sendHeartbeat();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

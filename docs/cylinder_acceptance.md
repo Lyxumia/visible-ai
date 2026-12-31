@@ -16,7 +16,8 @@
 | Videos | 8 repräsentative MP4 + Kontaktbögen (4 Level + Turn-/Disc-/Sit-Rest-/Private-Sequenz), alle Checks true | `docs/cylinder_v84/videos/videos_report.json` |
 | Tests | `tests/test_cylinder.py` **35/35**; Gesamtsuite 512 Tests, 3 vorbestehende datumsabhängige `test_v80_quality`-Fehler | `tests/test_cylinder.py` |
 | Deployment Spooky | 17/17 Dateien SHA-256-verifiziert, Dienst Running, `/api/health` `mateo-v84`, Produktions-UI **28/28 Checks**; `config.json`/`secrets.json` byteidentisch, `cylinder.json` Originalstand | `docs/cylinder_v84/production_verify.json`, `deployment_spooky.json` |
-| 60 Minuten | 4 Level à 15 min, echte Aktivitäten/Posturen/Kontakte, 2 echte Zeitfragen, FPS/Heap/Stage/Penetration | `docs/cylinder_v84/long_60min.json` |
+| 60 Minuten | **3590,3 s**, 357 Proben, FPS 60 (Min 58/Max 62), 4 Level à 15 min, 19 Aktivitäten/12 Gruppen, 4 Posturen, Kontakte peek/place, Stage ≤0,16 m, Penetration 0, Fußkontakt 0, 784 Blinks, Heap 42 MB, 0 Page-Fehler, 0 Barge-ins, 2 echte Zeitfragen 1,24 s/0,96 s; 1 extern verursachter Underrun bei 57:02 (Level-/Begrüßungsereignis) | `docs/cylinder_v84/long_60min.json` |
+| Tailscale-Fernzugriff | Bestehende Serve-Konfiguration 8443 (tailnet only, kein Funnel, Ports 8444–8446 erhalten); HTTPS-Anzeige/Steuerung/Health 200 mit gültigem Zertifikat, WSS-Turn „Es ist 17:05 Uhr.“ + Audio 77 KB, Settings-Sync, keine Schlüssel; Safari-Mikro-Geste/Online-Reconnect ergänzt | `docs/cylinder_v84/tailscale_access.json`, `REPORT.md` Abschnitt 10 |
 | Grenzen | Kein physisches Zylinderdisplay/iPhone; Headless-Edge/WebGL; Groq-Smart-Tageskontingent für erneuten 30er-Produktionslauf erschöpft (`production_speech_quota_note.json`), lokaler 30/30-Lauf vollständig; auditive Endabnahme offen | `docs/cylinder_v84/REPORT.md` |
 
 ---
