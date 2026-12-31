@@ -51,5 +51,7 @@
   "web/static/cylinder/control.html": "287F0BAB9D4C06BA43822543CE9B018EF1819FE739EDC9883748C8906E0DE4D3",
   "web/static/cylinder/control.css": "37DEF7ED8762F238B8E98E991075FA58849A86853EA59463C8BF9F117A1ED681",
   "web/static/cylinder/control.js": "9016A7FFE94BEB71AFCF9806B011541D5B7814CA9E921861B7741FD093A8A5E2"
- }
+ },
+ "commit": "1402226",
+ "branch": "opencode/cylinder-edition"
 }
