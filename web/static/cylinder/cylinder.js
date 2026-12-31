@@ -21,7 +21,7 @@
     wakePassiveSent: 0, followUpUntil: 0, speechOnsetAt: 0, speakingSince: 0,
     pendingCommand: '', wakeTurnId: null, greetingSent: false,
     heartbeatTimer: 0, configTimer: 0,
-    lastError: '', commandLog: [], serverPrivate: null,
+    lastError: '', commandLog: [], serverPrivate: null, bargeOnsetAt: 0, bargeInCount: 0, audioUnderruns: 0, outputLevel: 0,
     lastReplyText: '', lastSpeakerName: '', lastChunkCount: 0
   };
 
@@ -319,6 +319,13 @@
       state.master = state.audioCtx.createGain();
       state.master.gain.value = 1.0;
       state.master.connect(state.audioCtx.destination);
+      try {
+        state.analyser = state.audioCtx.createAnalyser();
+        state.analyser.fftSize = 1024;
+        state.analyser.smoothingTimeConstant = 0.25;
+        state.analyserBuf = new Float32Array(1024);
+        state.master.connect(state.analyser);
+      } catch (e) { state.analyser = null; }
     } catch (e) { state.audioCtx = null; }
     return state.audioCtx;
   }
@@ -400,7 +407,10 @@
         var ctx = ensureAudio();
         if (!ctx) return null;
         if (ctx.state === 'suspended') { showUnlock(); }
-        var startAt = Math.max(ctx.currentTime + 0.06, T.cursor || 0);
+        var startAt = Math.max(ctx.currentTime + 0.08, T.cursor || 0);
+        if (T.cursor && startAt > T.cursor + 0.12) {
+          state.audioUnderruns = (state.audioUnderruns || 0) + 1;
+        }
         T.cursor = startAt + dur;
         var engineStart = state.engine.now() + Math.max(0, startAt - ctx.currentTime);
         state.engine.addTimeline(msg.timeline || null, engineStart, dur);
@@ -598,20 +608,46 @@
       if (dur > 15.0) { stopRecording(true); return; }
       return;
     }
-    // Speech onset (barge-in / follow-up / attentive reaction)
-    if (speakingNow) {
-      if (!state.speechOnsetAt) state.speechOnsetAt = now;
-      var onsetDur = now - state.speechOnsetAt;
-      if (onsetDur >= 0.22) {
-        state.speechOnsetAt = 0;
-        if (assistantBusy) {
-          // barge-in: stop local playback immediately and interrupt the server turn
+    // Echo-aware barge-in: while the assistant is thinking/speaking, own speaker output must
+    // never be mistaken for a user interruption. Measure the actual output level and require
+    // clearly louder, sustained speech (0.45 s) above the echo estimate.
+    var outRms = 0;
+    if (state.analyser && state.analyserBuf) {
+      try {
+        state.analyser.getFloatTimeDomainData(state.analyserBuf);
+        var os = 0, oc = 0;
+        for (var oi = 0; oi < state.analyserBuf.length; oi += 4) { os += state.analyserBuf[oi] * state.analyserBuf[oi]; oc++; }
+        outRms = Math.sqrt(os / Math.max(1, oc));
+      } catch (e) { outRms = 0; }
+    }
+    state.outputLevel = outRms;
+    if (assistantBusy) {
+      var bargeGate = Math.max(0.055, state.micNoise * 6.0, outRms * 0.55);
+      var bargeNow = rms > bargeGate && (now - (state.speakingSince || 0) > 0.30);
+      if (bargeNow) {
+        if (!state.bargeOnsetAt) state.bargeOnsetAt = now;
+        if (now - state.bargeOnsetAt >= 0.45) {
+          state.bargeOnsetAt = 0;
+          state.bargeInCount = (state.bargeInCount || 0) + 1;
           resetTurn();
           wsSend({ type: 'interrupt' });
           state.engine.clearSpeech();
           startRecording('auto');
           return;
         }
+      } else {
+        state.bargeOnsetAt = 0;
+      }
+      state.speechOnsetAt = 0;
+      return;
+    }
+    state.bargeOnsetAt = 0;
+    // Speech onset (follow-up / attentive reaction) while the assistant is not busy.
+    if (speakingNow) {
+      if (!state.speechOnsetAt) state.speechOnsetAt = now;
+      var onsetDur = now - state.speechOnsetAt;
+      if (onsetDur >= 0.22) {
+        state.speechOnsetAt = 0;
         var inFollow = now < state.followUpUntil || state.serverState === 'idle';
         if (inFollow) {
           state.engine.triggerAttentive();
@@ -811,6 +847,14 @@
       micEnabled: !!state.micEnabled, livePaused: !!state.livePaused, speaking: m.speechActive,
       mouthState: m.mouthState || null, jawAngleDeg: m.jawAngleDeg || 0, lipClosure: m.lipClosure || 0,
       speechMouthActive: !!m.speechMouthActive,
+      activityLevel: m.activityLevel || '', activityId: m.activityId || '', activityGroup: m.activityGroup || '',
+      activityPhase: m.activityPhase || 0, activityScheduled: !!m.activityScheduled,
+      posture: m.posture || 'standing', groundContact: m.groundContact || '',
+      stageX: m.stageX || 0, stageZ: m.stageZ || 0, stageYawDeg: m.stageYawDeg || 0,
+      contactActive: !!m.contactActive, contactKind: m.contactKind || '', contactWeight: m.contactWeight || 0,
+      contactPenetration: m.contactPenetration, privateBlocked: m.privateBlocked || 0,
+      bargeInCount: state.bargeInCount || 0, audioUnderruns: state.audioUnderruns || 0,
+      outputLevel: Math.round((state.outputLevel || 0) * 1000) / 1000,
       modelReady: !!m.modelReady, modelLoading: !!m.modelLoading, animationsReady: !!m.animationsReady,
       lastError: state.lastError || '', width: state.engine._cssW || 0, height: state.engine._cssH || 0,
       viewport: [window.innerWidth, window.innerHeight], userAgent: navigator.userAgent.slice(0, 120)

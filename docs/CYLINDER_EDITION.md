@@ -1,4 +1,4 @@
-# MATEO VIEW – CYLINDER EDITION (Build `mateo-v83`, 31.12.2026)
+# MATEO VIEW – CYLINDER EDITION (Build `mateo-v84`, 31.12.2026)
 
 Eigenständiger Zylindermodus für einen einzelnen, dauerhaft lebendigen Avatar auf dem zylindrischen Display. Die bisherige Wohnungs-/Mehrbewohner-Engine wird nicht weiterentwickelt und vom Zylindermodus **nicht geladen**; der v81-Stand bleibt als Rückfalloption vollständig erhalten.
 
@@ -6,6 +6,7 @@ Eigenständiger Zylindermodus für einen einzelnen, dauerhaft lebendigen Avatar 
 
 - **Archivstand v81:** Git-Tag `v81-archive` auf `a80498a` (enthält v81 `65dc866`), Branch `opencode/dev`.
 - **Archivstand v82:** Git-Tag `v82-archive` auf `d79611b`, Bundle/Worktree-Tar unter `../Visible AI Archive/v82-cylinder-edition-backup/`, Spooky-Backups `C:\Temp\backup-v82-cylinder-edition-20261231` und `C:\Temp\backup-v82-before-v83`.
+- **Archivstand v83:** Git-Tag `v83-archive` auf `56afd7a`, Bundle/Worktree-Tar unter `../Visible AI Archive/v83-cylinder-edition-backup/`, Spooky-Backups `C:\Temp\backup-v83-cylinder-edition-20261231` und `C:\Temp\backup-v83-before-v84`.
 - **Archivdateien (außerhalb des Repositorys):** `../Visible AI Archive/v81-cylinder-edition-backup/` mit `v81-opencode-dev.bundle`, `v81-worktree-a80498a.tar.gz` und `RESTORE.md`.
 - **Spooky-Sicherung vor dem Rollout:** `C:\Temp\backup-v81-cylinder-edition-20261231\` (vollständige `app/` und `web/` des v81-Produktionsstands).
 - **Arbeitsbranch:** `opencode/cylinder-edition`.
@@ -20,13 +21,14 @@ Eigenständiger Zylindermodus für einen einzelnen, dauerhaft lebendigen Avatar 
 | Avatar | Genau ein ausgewähltes vollständiges Original-GLB (`/api/avatar/3d/model/{avatar}/{outfit}`) aller 8 vorhandenen Avatare; kein Proxy, keine Ersatzfigur, kein Namensschild |
 | Darstellung | Schwarzer/neutraler Hintergrund, feste ruhige Kamera, Ganzkörper inkl. Füße, keine Kamerafahrten, keine Debug-/UI-Elemente im Regelbetrieb (Untertitel und Kalibrierhilfe nur opt-in) |
 | Modellwechsel | Avatarwechsel nur im Leerlauf (nicht während Gespräch/Sprache); **Outfitwechsel desselben Avatars sofort** (auch während SPEAKING, ohne Engine-Neustart, Kamera-/Positionsversatz oder Gesprächsunterbrechung); sequenziell mit vollständiger GPU-/Bitmap-Freigabe; wiederholte Wechsel ohne Speicherleck (12 Wechsel geprüft) |
+| Natural Life (v84) | 127 kuratierte Clips (15 Gruppen) aus dem gesamten Animationsarchiv; kontrollierter Bewegungsbereich (Radius 0,33 m, z −0,16…+0,22 m), Drehungen 45/90/180/360°, kleine Schritte, Sitzen/Liegen/Knien/Hocke mit Bodenkontakt, Zylinderscheiben-Interaktion mit Zwei-Knochen-Arm-IK, intelligenter Activity Controller mit 24 Aktivitäten, Aktivitätslevel Nacht/Ruhig/Normal/Lebhaft + optionaler Tagesrhythmus, private Ruheaktivitäten nur bei Privatmodus + Nude |
 | Outfits | Alle 4 vorhandenen Outfits pro Avatar: **Alltag, Sport, Basis, Nude**; Auswahl pro Avatar in `data/cylinder.json` (`outfits_by_avatar`) persistiert; Basis/Nude nur bei aktivem Privatmodus (sonst 403 auf dem Zylinder-Modellpfad und Fallback auf Alltag) |
-| Privatmodus | Schalter in `/cylinder/control` mit sichtbarem Status; persistiert in `data/cylinder.json`; synchronisiert die bestehende Gesprächssitzung per WS `set_private`; bei Avatarwechsel konsistent; keine neue Schlüssel-/Passwortmaske |
+| Privatmodus | Schalter in `/cylinder/control` mit sichtbarem Status; persistiert in `data/cylinder.json`; synchronisiert die bestehende Gesprächssitzung per WS `set_private`; bei Avatarwechsel konsistent; keine neue Schlüssel-/Passwortmaske; private Aktivitäten nur bei Privatmodus **und** Outfit Nude, sonst sofortiger kontrollierter Abbruch |
 | Kalibrierung | Persistiert in `data/cylinder.json`: Auflösung, Avatargröße, Position X/Y, Kamera-Blickwinkel, Kamerahöhe/-abstand, Zylinder-Zoom, Sicherheitsränder oben/unten, Hintergrund, Projektionsmodus; Anzeige übernimmt automatisch; optionaler Sicherheitsrahmen |
 
 ### Startmodi
 - `/cylinder` – eigenständige Anzeige (Vollbild, ohne Bedienelemente außer einmaligem Browser-Ton-Start, falls Autoplay blockiert).
-- `/cylinder/control` – reduzierte Steuerung: Avatar, Outfit, Privatmodus, Zylinder starten, Live-Modus, Mikrofon, einmaliges Sprechen, Unterbrechen, spontane Ansprache, Stimme mit direkter Hörprobe, Kalibrierung. Keine Wohnungs-, Raum-, Möbel- oder Mitbewohnerfunktionen.
+- `/cylinder/control` – reduzierte Steuerung: Avatar, Outfit, Privatmodus, Zylinder starten, Live-Modus, Mikrofon, einmaliges Sprechen, Unterbrechen, **Aktivität & Tagesrhythmus**, spontane Ansprache, Stimme mit direkter Hörprobe, Kalibrierung. Keine Wohnungs-, Raum-, Möbel- oder Mitbewohnerfunktionen.
 
 ## 3. Animationscontroller (5 Ebenen)
 
@@ -103,4 +105,4 @@ Verbindliche Zustände: `IDLE`, `ATTENTIVE`, `LISTENING`, `THINKING`, `SPEAKING`
 
 ## 11. Abnahme und Nachweise
 
-Siehe `docs/cylinder_acceptance.md` (laufend aktualisiert) und den vollständigen v83-Bericht `docs/cylinder_v83/REPORT.md`: lokale Tests, Produktions-Visualprüfung, Avatarwechsel, Gesten-/Fußaudit, Lippensynchronisations-Videos/Kontaktbögen (Deutsch + Spanisch), Stimmenvergleich (lokal + Spooky), Privatmodus/Outfit-Wechsel, 30 Sprachinteraktionen (lokal + Produktion), Verbindungsunterbrechung, Messwerte und ehrliche Grenzen (kein physisches Zylinderdisplay/iPhone in diesem Lauf).
+Siehe `docs/cylinder_acceptance.md` (laufend aktualisiert), den v84-Bericht `docs/cylinder_v84/REPORT.md` und den v83-Bericht `docs/cylinder_v83/REPORT.md`: lokale Tests, Produktions-Visualprüfung, Avatarwechsel, Gesten-/Fußaudit, Lippensynchronisations-Videos/Kontaktbögen (Deutsch + Spanisch), Stimmenvergleich (lokal + Spooky), Privatmodus/Outfit-Wechsel, 30 Sprachinteraktionen (lokal + Produktion), Verbindungsunterbrechung, Messwerte und ehrliche Grenzen (kein physisches Zylinderdisplay/iPhone in diesem Lauf).

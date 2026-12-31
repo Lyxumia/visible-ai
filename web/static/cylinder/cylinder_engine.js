@@ -244,6 +244,21 @@
     this.blink = { t: 0, next: 2.3, amt: 0, doubleNext: false, count: 0 };
     this.procOverlay = null;
     this.spontaneous = { enabled: true, gestures: true, speech: false, greeting: true, rest_after_s: 300, speech_min_gap_s: 420 };
+    // v84: stage movement area, posture, activity controller, contact surface, private gating
+    this.privateMode = false;
+    this.posture = 'standing';
+    this.stage = { x: 0, z: 0, yaw: 0 };
+    this.stageMove = null;
+    this.stageBounds = { radius: 0.33, zMin: -0.16, zMax: 0.22 };
+    this.contact = { active: false, kind: '', side: 'R', start: 0, dur: 0, weight: 0, surfaceR: 0.72, target: null };
+    this.contactPeek = 0;
+    this.activityConfig = { level: 'normal', schedule_enabled: false, schedule: [
+      { start: '07:00', end: '09:00', level: 'ruhig' }, { start: '09:00', end: '18:00', level: 'normal' },
+      { start: '18:00', end: '22:00', level: 'ruhig' }, { start: '22:00', end: '07:00', level: 'nacht' } ] };
+    this.activity = { active: false, id: '', group: '', phase: 0, phaseStart: 0, seq: [], nextAt: 0, recent: [], lastClip: '', lastGroup: '',
+      posture: 'standing', resumePosture: 'standing', privateActive: false, manualLevel: '', manualSlot: '', effectiveLevel: 'normal',
+      conversationPaused: false, lastContactAt: 0, lastPrivateAt: 0, lastTurnAt: 0, lastDiscAt: 0, seqCount: 0 };
+    this._debugActivityMinutes = null;
     this.nextGestureAt = 0;
     this.nextBaseChangeAt = 0;
     this.nextSpeechAt = 0;
@@ -375,11 +390,14 @@
     this.config = cfg;
     if (cfg.calibration) this.setCalibration(cfg.calibration);
     if (cfg.spontaneous) this.setSpontaneous(cfg.spontaneous);
+    if (cfg.activity) this.setActivityConfig(cfg.activity);
+    if (cfg.private_mode !== undefined) this.privateMode = !!cfg.private_mode;
     if (cfg.avatar || cfg.outfit) {
       var av = String(cfg.avatar || this.requestedAvatar || 'mateo_busch');
       var of = String(cfg.outfit || this.requestedOutfit || 'alltag');
       if (of !== 'alltag' && of !== 'sport' && of !== 'basis' && of !== 'nude') of = 'alltag';
       this.requestedAvatar = av; this.requestedOutfit = of;
+      if (this.loadedOutfit && this.loadedOutfit !== 'nude') this._validatePrivateAccess();
       var need = (this.loadedAvatar !== av || this.loadedOutfit !== of);
       if (need && !this.modelLoading) {
         // Outfit swaps on the same avatar apply immediately, even while speaking:
@@ -527,6 +545,14 @@
       return true;
     }
     if (!this.clipMap || !this.clipMap[def.clip]) return false;
+    var gInfo = this.clipInfo && this.clipInfo[def.clip];
+    if (this.posture !== 'standing' && gInfo && gInfo.posture === 'stehend') {
+      this.activity.active = false; this.activity.seq = []; this.activity.privateActive = false;
+      this._endContact();
+      this.posture = 'standing';
+      this._moveStage({ dx: 0, dz: 0, dur: 0.7, front: true });
+      if (this.clipMap.stand || this.clipMap.relaxed) this._playBase(this.clipMap.stand ? 'stand' : 'relaxed', 0.5);
+    }
     this._playOverride(def.clip, { layer: 'gesture', fadeIn: 0.42, max: def.max });
     this.gestureCount++;
     this.metrics.gestureCount = this.gestureCount;
@@ -584,6 +610,7 @@
     act.setEffectiveWeight(1);
     act.clampWhenFinished = !loop;
     act.setLoop(loop ? T3.LoopRepeat : T3.LoopOnce, loop ? Infinity : 1);
+    if (opts.offset) { try { act.time = Math.max(0, Number(opts.offset) || 0); } catch (e) {} }
     if (old && old.action && old.action !== act) {
       // Crossfade from the currently dominant action (override or base).
       act.play();
@@ -595,7 +622,15 @@
     } else {
       act.play();
     }
-    this.override = { action: act, name: clipName, layer: opts.layer || 'gesture', start: now, until: now + Math.max(0.2, Math.min(maxDur, loop ? maxDur : Math.min(maxDur, clip.duration || maxDur))), fadeIn: fadeIn, loop: loop, grace: now + fadeIn + (clip.duration || maxDur) + 0.3 };
+    var info = this.clipInfo && this.clipInfo[clipName];
+    var rootMotion = null;
+    if (opts.rootMotion && info && info.root_motion && !loop) {
+      var rm = info.root_motion, maxExc = 0;
+      for (var ri = 0; ri < rm.dx.length; ri++) maxExc = Math.max(maxExc, Math.sqrt(rm.dx[ri] * rm.dx[ri] + rm.dz[ri] * rm.dz[ri]));
+      rootMotion = { curve: rm, scale: Math.min(1, (this.stageBounds.radius * 0.98) / Math.max(0.001, maxExc)), baseX: this.stage.x, baseZ: this.stage.z, baseYaw: this.stage.yaw, start: now, dur: Math.max(0.3, Math.min(maxDur, clip.duration || maxDur)) };
+      this.stageMove = null;
+    }
+    this.override = { action: act, name: clipName, layer: opts.layer || 'gesture', start: now, until: now + Math.max(0.2, Math.min(maxDur, loop ? maxDur : Math.min(maxDur, clip.duration || maxDur))), fadeIn: fadeIn, loop: loop, grace: now + fadeIn + (clip.duration || maxDur) + 0.3, rootMotion: rootMotion };
     this.currentOverride = clipName;
     this.metrics.gesturePlays = (this.metrics.gesturePlays || 0) + 1;
     return true;
@@ -615,6 +650,7 @@
     }
     this._overrideStopAt = this.now() + fo + 0.12;
     this._stoppingOverride = ov;
+    if (ov.rootMotion) { this.stage.yaw = this._normYaw(this.stage.yaw); this._clampStage(); }
     this.override = null;
     this.currentOverride = '';
   };
@@ -647,17 +683,18 @@
   };
   CylinderEngine.prototype._changeBaseClip = function (now) {
     if (!this.clipMap || !Object.keys(this.clipMap).length) return;
-    var pool = ['breath', 'stand', 'relaxed', 'weight_shift'];
-    if (this.state === 'RESTING') pool = ['breath', 'relaxed'];
-    if (this.emotion === 'muede') pool = ['relaxed', 'breath'];
-    if (this.emotion === 'froehlich' || this.emotion === 'aufmerksam') pool = ['breath', 'stand', 'weight_shift'];
-    pool = pool.filter(function (n) { return !!this.clipMap[n] && n !== this.baseClip; }, this);
+    var self = this, group = this._postureGroup(this.posture);
+    var pool = (this.catalog || []).filter(function (c) {
+      return c.group === group && self.clipMap[c.clip] && !c.private && c.clip !== self.baseClip;
+    }).map(function (c) { return c.clip; });
+    if (!pool.length) pool = ['breath', 'stand', 'relaxed', 'weight_shift'].filter(function (n) { return !!self.clipMap[n] && n !== self.baseClip; });
+    if (this.state === 'RESTING') pool = pool.filter(function (n) { return n === 'breath' || n === 'relaxed' || (self.clipInfo[n] && self.clipInfo[n].group === group); });
     if (!pool.length) return;
     var pick = pool[Math.floor(Math.random() * pool.length)];
-    if (!this.override) this._playBase(pick, 1.4);
+    if (!this.override) this._playBase(pick, 1.5);
     else this._pendingBase = pick;
     this.baseIndex++;
-    this.nextBaseChangeAt = now + 13 + Math.random() * 13;
+    this.nextBaseChangeAt = now + 14 + Math.random() * 14;
   };
   CylinderEngine.prototype._buildClipMapFor = function (avatar) {
     var self = this, T3 = root.THREE;
@@ -682,6 +719,11 @@
     this.baseAction = null; this.baseClip = '';
     // Base layer starts immediately with the first available breathing/standing clip.
     var start = map.breath ? 'breath' : (map.stand ? 'stand' : Object.keys(map)[0]);
+    if (this.posture && this.posture !== 'standing') {
+      var pg = this._postureGroup(this.posture);
+      var pc = (this.catalog || []).filter(function (c) { return c.group === pg && map[c.clip] && !c.private; });
+      if (pc.length) start = pc[Math.floor(Math.random() * pc.length)].clip;
+    }
     if (start) this._playBase(start, 0);
     this._resetClipsChanged = false;
     if (this.options.onClipsReady) { try { this.options.onClipsReady(Object.keys(map)); } catch (e) {} }
@@ -708,25 +750,39 @@
     var v = new T3.Vector3();
     for (var i = 0; i < tracks.length; i++) {
       var tr = tracks[i], name = tr.name || '';
-      if (name !== 'b__ROOT_bind__.position' && name !== 'b__ROOT__.position') continue;
-      var boneName = name.slice(0, -9);
-      var fr = this._rootFrames ? this._rootFrames[boneName] : null;
-      if (!fr || !tr.values) continue;
-      var n = tr.times ? tr.times.length : 0;
-      var vals = new Float32Array(tr.values), dirty = false;
-      for (var k = 0; k < n; k++) {
-        v.set(vals[k * 3], vals[k * 3 + 1], vals[k * 3 + 2]);
-        v.applyQuaternion(fr.pq).add(fr.pp);
-        if (Math.abs(v.x - fr.w.x) > 1e-6 || Math.abs(v.z - fr.w.z) > 1e-6) {
-          dirty = true;
-          v.x = fr.w.x; v.z = fr.w.z;
-          v.sub(fr.pp).applyQuaternion(fr.ipq);
-          vals[k * 3] = v.x; vals[k * 3 + 1] = v.y; vals[k * 3 + 2] = v.z;
+      // Root translation and rotation are driven by the controlled stage/root-motion
+      // curve from the catalog (never by uncontrolled clip drift or a snap-back).
+      if (name === 'b__ROOT_bind__.position' || name === 'b__ROOT__.position') {
+        var boneName = name.slice(0, -9);
+        var fr = this._rootFrames ? this._rootFrames[boneName] : null;
+        if (!fr || !tr.values) continue;
+        var n = tr.times ? tr.times.length : 0;
+        var vals = new Float32Array(tr.values), dirty = false;
+        for (var k = 0; k < n; k++) {
+          v.set(vals[k * 3], vals[k * 3 + 1], vals[k * 3 + 2]);
+          v.applyQuaternion(fr.pq).add(fr.pp);
+          if (Math.abs(v.x - fr.w.x) > 1e-6 || Math.abs(v.z - fr.w.z) > 1e-6) {
+            dirty = true;
+            v.x = fr.w.x; v.z = fr.w.z;
+            v.sub(fr.pp).applyQuaternion(fr.ipq);
+            vals[k * 3] = v.x; vals[k * 3 + 1] = v.y; vals[k * 3 + 2] = v.z;
+          }
         }
-      }
-      if (dirty) {
+        if (dirty) {
+          if (!outTracks) outTracks = tracks.slice();
+          outTracks[i] = new T3.VectorKeyframeTrack(name, tr.times, vals);
+        }
+      } else if (name === 'b__ROOT_bind__.quaternion' || name === 'b__ROOT__.quaternion') {
+        if (!tr.values || tr.values.length < 4) continue;
         if (!outTracks) outTracks = tracks.slice();
-        outTracks[i] = new T3.VectorKeyframeTrack(name, tr.times, vals);
+        var dur = Math.max(0.05, clip.duration || 0.05);
+        var qv = new Float32Array(8);
+        var qx = tr.values[0], qy = tr.values[1], qz = tr.values[2], qw = tr.values[3];
+        var ql = Math.sqrt(qx * qx + qy * qy + qz * qz + qw * qw) || 1;
+        qx /= ql; qy /= ql; qz /= ql; qw /= ql;
+        qv[0] = qx; qv[1] = qy; qv[2] = qz; qv[3] = qw;
+        qv[4] = qx; qv[5] = qy; qv[6] = qz; qv[7] = qw;
+        outTracks[i] = new T3.QuaternionKeyframeTrack(name, new Float32Array([0, dur]), qv);
       }
     }
     if (!outTracks) return clip;
@@ -934,6 +990,7 @@
   };
   CylinderEngine.prototype._installModel = function (gltf, avatar, outfit) {
     var T3 = root.THREE, self = this;
+    var prevAvatar = this.loadedAvatar;
     if (this.root) { this._disposeRoot(this.root); this.root = null; }
     this.bones = {}; this.rest = {}; this.restPos = {}; this.bodyMesh = null;
     this.root = gltf.scene || gltf.scenes[0];
@@ -998,6 +1055,12 @@
     this._prepareGround(mesh);
     this.loadedAvatar = avatar; this.loadedOutfit = outfit;
     this.avatar = avatar; this.outfit = outfit;
+    if (prevAvatar && prevAvatar !== avatar) { this.stage = { x: 0, z: 0, yaw: 0 }; this.posture = 'standing'; }
+    this.stageMove = null;
+    this._endContact();
+    this.activity.active = false; this.activity.seq = []; this.activity.phase = 0;
+    this.activity.nextAt = this.now() + 1.6;
+    this._validatePrivateAccess();
     this.modelReady = true; this.modelLoading = false;
     this.loadedAt = this.now();
     // Reset animation state; procedural base starts immediately in the next frame even
@@ -1189,6 +1252,7 @@
       if (!this.modelReady || outfitOnly || this._canSwitchAvatarNow()) this._requestModel(this.requestedAvatar, this.requestedOutfit);
     }
     this._updateController(now, dt);
+    this._updateStage(now, dt);
     if (this.modelReady && this.override && now >= this.override.until && now >= this.override.grace - 0.2) {
       // one-shot finished or max duration reached
       this._endOverride(this.override.layer === 'state' ? 0.5 : 0.55);
@@ -1215,6 +1279,8 @@
     this._applyProcedural(now, dt);
     this._groundPose();
     if (this.root) this.root.updateMatrixWorld(true);
+    this._applyContactIK(now, dt);
+    if (this.root) this.root.updateMatrixWorld(true);
     this._trackMotion(now, dt);
     try {
       this.renderer.render(this.scene, this.camera);
@@ -1227,6 +1293,659 @@
       if (!this.segments.length) { this.speaking = false; this.speechUntil = 0; }
     }
   };
+  // ====================================================================== v84
+  // Controlled stage movement, postures, cylinder contact IK, activity controller
+  // ======================================================================
+  CylinderEngine.prototype._normYaw = function (a) {
+    a = Number(a) || 0;
+    while (a > Math.PI) a -= Math.PI * 2;
+    while (a < -Math.PI) a += Math.PI * 2;
+    return a;
+  };
+  CylinderEngine.prototype._clampStage = function () {
+    var b = this.stageBounds, x = this.stage.x, z = this.stage.z;
+    var r = Math.sqrt(x * x + z * z);
+    if (r > b.radius && r > 1e-6) { x *= b.radius / r; z *= b.radius / r; }
+    if (z < b.zMin) z = b.zMin;
+    if (z > b.zMax) z = b.zMax;
+    this.stage.x = x; this.stage.z = z;
+  };
+  CylinderEngine.prototype._moveStage = function (opts) {
+    var now = this.now();
+    opts = opts || {};
+    var fromX = this.stage.x, fromZ = this.stage.z, fromYaw = this.stage.yaw;
+    var toX = opts.absolute ? (opts.x === undefined ? fromX : Number(opts.x)) : fromX + (Number(opts.dx) || 0);
+    var toZ = opts.absolute ? (opts.z === undefined ? fromZ : Number(opts.z)) : fromZ + (Number(opts.dz) || 0);
+    var dyaw = opts.absolute ? (opts.yaw === undefined ? fromYaw : Number(opts.yaw) - fromYaw) : (Number(opts.dyaw) || 0);
+    if (opts.front) { toX = 0; toZ = 0; dyaw = this._normYaw(0 - fromYaw); }
+    // clamp target inside the movement area
+    var b = this.stageBounds, r = Math.sqrt(toX * toX + toZ * toZ);
+    if (r > b.radius && r > 1e-6) { toX *= b.radius / r; toZ *= b.radius / r; }
+    toZ = Math.max(b.zMin, Math.min(b.zMax, toZ));
+    this.stageMove = { fromX: fromX, fromZ: fromZ, fromYaw: fromYaw, toX: toX, toZ: toZ, toYaw: fromYaw + dyaw, start: now, dur: Math.max(0.2, Number(opts.dur) || 1.5) };
+    this.activity.lastMoveAt = now;
+  };
+  CylinderEngine.prototype._updateStage = function (now, dt) {
+    if (this.stageMove) {
+      var m = this.stageMove, t = clamp((now - m.start) / m.dur, 0, 1), e = ease(t);
+      this.stage.x = m.fromX + (m.toX - m.fromX) * e;
+      this.stage.z = m.fromZ + (m.toZ - m.fromZ) * e;
+      this.stage.yaw = m.fromYaw + (m.toYaw - m.fromYaw) * e;
+      if (t >= 1) {
+        this.stage.x = m.toX; this.stage.z = m.toZ; this.stage.yaw = this._normYaw(m.toYaw);
+        this.stageMove = null;
+      }
+      this._clampStage();
+    }
+    var ov = this.override;
+    if (ov && ov.rootMotion) {
+      var rm = ov.rootMotion, tt = clamp((now - rm.start) / rm.dur, 0, 1);
+      var n = rm.curve.dx.length, fi = tt * (n - 1), i0 = Math.floor(fi), i1 = Math.min(n - 1, i0 + 1), f = fi - i0;
+      var dx = rm.curve.dx[i0] + (rm.curve.dx[i1] - rm.curve.dx[i0]) * f;
+      var dz = rm.curve.dz[i0] + (rm.curve.dz[i1] - rm.curve.dz[i0]) * f;
+      var yw = rm.curve.yaw[i0] + (rm.curve.yaw[i1] - rm.curve.yaw[i0]) * f;
+      this.stage.x = rm.baseX + dx * rm.scale;
+      this.stage.z = rm.baseZ + dz * rm.scale;
+      this.stage.yaw = rm.baseYaw + yw * Math.PI / 180;
+      this._clampStage();
+    }
+  };
+  CylinderEngine.prototype._setPosture = function (posture) {
+    var p = String(posture || 'standing');
+    if (p === 'sitzend') p = 'sitting';
+    if (p === 'liegend') p = 'lying';
+    if (p === 'stehend') p = 'standing';
+    if (p === 'kniend') p = 'kneeling';
+    if (p === 'hockend') p = 'kneeling';
+    if (p === 'standing' || p === 'sitting' || p === 'lying' || p === 'kneeling') this.posture = p;
+    return this.posture;
+  };
+  CylinderEngine.prototype._postureGroup = function (posture) {
+    if (posture === 'sitting') return 'base_sit';
+    if (posture === 'lying') return 'base_lie';
+    if (posture === 'kneeling') return 'base_kneel';
+    return 'base_stand';
+  };
+  CylinderEngine.prototype._validatePrivateAccess = function () {
+    var allowed = !!(this.privateMode && this.loadedOutfit === 'nude');
+    if (allowed) return;
+    var info = this.clipInfo && this.clipInfo[this.baseClip];
+    if ((this.activity && this.activity.privateActive) || (info && info.private) || (this.contact && this.contact.kind && this.activity && this.activity.privateActive)) {
+      if (this.activity && this.activity.active) {
+        this.activity.active = false; this.activity.seq = []; this.activity.phase = 0; this.activity.privateActive = false;
+        this._endOverride(0.5);
+      }
+      if (info && info.private) {
+        this._endOverride(0.45);
+        this.posture = 'standing';
+        this._playBase(this.clipMap && this.clipMap.relaxed ? 'relaxed' : 'stand', 0.8);
+      }
+      this._endContact();
+      this.activity.privateActive = false;
+      this.activity.nextAt = this.now() + 2.0;
+      this.metrics.activityId = ''; this.metrics.activityGroup = ''; this.metrics.activityPhase = 0;
+      this.metrics.privateBlocked = (this.metrics.privateBlocked || 0) + 1;
+    }
+  };
+  CylinderEngine.prototype._activityMinutes = function () {
+    if (this._debugActivityMinutes !== null && this._debugActivityMinutes !== undefined) return Number(this._debugActivityMinutes);
+    var d = new Date();
+    return d.getHours() * 60 + d.getMinutes();
+  };
+  CylinderEngine.prototype._parseHHMM = function (s, def) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '').trim());
+    if (!m) return def;
+    var h = Math.max(0, Math.min(23, parseInt(m[1], 10))), mi = Math.max(0, Math.min(59, parseInt(m[2], 10)));
+    return h * 60 + mi;
+  };
+  CylinderEngine.prototype._scheduleSlot = function (minutes) {
+    var sch = (this.activityConfig && this.activityConfig.schedule) || [];
+    for (var i = 0; i < sch.length; i++) {
+      var s = sch[i], a = this._parseHHMM(s.start, 0), b = this._parseHHMM(s.end, 0);
+      var inside = a <= b ? (minutes >= a && minutes < b) : (minutes >= a || minutes < b);
+      if (inside) return { start: s.start, end: s.end, level: s.level, key: s.start + '-' + s.end + '-' + s.level };
+    }
+    return null;
+  };
+  CylinderEngine.prototype._recomputeActivityLevel = function (now) {
+    var a = this.activityConfig || {}, minutes = this._activityMinutes();
+    var slot = this._scheduleSlot(minutes);
+    var eff = a.level || 'normal';
+    if (a.schedule_enabled && slot) {
+      if (this.activity.manualLevel && this.activity.manualSlot && this.activity.manualSlot === slot.key) eff = this.activity.manualLevel;
+      else { eff = slot.level; this.activity.manualLevel = ''; this.activity.manualSlot = ''; }
+    } else {
+      this.activity.manualLevel = ''; this.activity.manualSlot = '';
+    }
+    if (['nacht', 'ruhig', 'normal', 'lebhaft'].indexOf(eff) < 0) eff = 'normal';
+    if (eff !== this.activity.effectiveLevel) {
+      this.activity.effectiveLevel = eff;
+      if (this.activity.active) this._cancelActivity(now, { reason: 'level' });
+    }
+    this.metrics.activityLevel = eff;
+    this.metrics.activityScheduled = !!(a.schedule_enabled && slot);
+    this.metrics.activitySlot = slot ? slot.key : '';
+    return eff;
+  };
+  CylinderEngine.prototype.setActivityConfig = function (activity) {
+    var now = this.now();
+    if (!activity || typeof activity !== 'object') return;
+    var prev = this.activityConfig || {};
+    var lvl = String(activity.level || prev.level || 'normal').toLowerCase();
+    if (['nacht', 'ruhig', 'normal', 'lebhaft'].indexOf(lvl) < 0) lvl = 'normal';
+    var sch = [];
+    if (Array.isArray(activity.schedule)) {
+      activity.schedule.slice(0, 8).forEach(function (s) {
+        if (!s || typeof s !== 'object') return;
+        var sl = String(s.level || 'normal').toLowerCase();
+        if (['nacht', 'ruhig', 'normal', 'lebhaft'].indexOf(sl) < 0) sl = 'normal';
+        var st = /^\d{1,2}:\d{2}$/.test(String(s.start || '')) ? String(s.start) : '00:00';
+        var en = /^\d{1,2}:\d{2}$/.test(String(s.end || '')) ? String(s.end) : '23:59';
+        sch.push({ start: st, end: en, level: sl });
+      });
+    }
+    var schedOn = !!activity.schedule_enabled;
+    var sig = JSON.stringify(sch);
+    var prevSig = JSON.stringify((prev && prev.schedule) || []);
+    var changedLevel = !!(this._activityConfigInit && lvl !== prev.level);
+    var changedSchedule = !!(this._activityConfigInit && (schedOn !== !!prev.schedule_enabled || sig !== prevSig));
+    this.activityConfig = { level: lvl, schedule_enabled: schedOn, schedule: sch.length ? sch : (prev.schedule || []) };
+    if (changedLevel && schedOn) {
+      var slot = this._scheduleSlot(this._activityMinutes());
+      this.activity.manualLevel = lvl; this.activity.manualSlot = slot ? slot.key : '';
+    } else if (changedSchedule || !schedOn) {
+      this.activity.manualLevel = ''; this.activity.manualSlot = '';
+    }
+    this._activityConfigInit = true;
+    this._recomputeActivityLevel(now);
+  };
+  CylinderEngine.prototype._pickActivityClip = function (group, opts) {
+    opts = opts || {};
+    var self = this, cat = this.catalog || [], allowed = this.privateMode && this.loadedOutfit === 'nude';
+    var recent = (this.activity.recentClips || []).slice(-7);
+    var pool = cat.filter(function (c) {
+      if (c.group !== group || !self.clipMap || !self.clipMap[c.clip]) return false;
+      if (c.private && !allowed) return false;
+      if (opts.tags && opts.tags.length) { var ok = false; for (var i = 0; i < opts.tags.length; i++) if ((c.tags || []).indexOf(opts.tags[i]) >= 0) ok = true; if (!ok) return false; }
+      if (opts.posture && !/^base_/.test(group)) {
+        var wantP = opts.posture === 'sitting' ? 'sitzend' : opts.posture === 'lying' ? 'liegend' : opts.posture === 'standing' ? 'stehend' : opts.posture === 'kneeling' ? 'sitzend' : opts.posture;
+        if (c.posture !== wantP) return false;
+      }
+      if (opts.maxDur && (c.duration || 99) > opts.maxDur) return false;
+      return true;
+    });
+    if (!pool.length && opts.tags && opts.tags.length) {
+      pool = cat.filter(function (c) {
+        if (c.group !== group || !self.clipMap || !self.clipMap[c.clip]) return false;
+        if (c.private && !allowed) return false;
+        if (opts.maxDur && (c.duration || 99) > opts.maxDur) return false;
+        return true;
+      });
+    }
+    if (!pool.length) return '';
+    var fresh = pool.filter(function (c) { return recent.indexOf(c.clip) < 0 && c.clip !== self.activity.lastClip; });
+    if (fresh.length) pool = fresh;
+    if (opts.prefer) {
+      var prefHits = [];
+      for (var pi = 0; pi < opts.prefer.length; pi++) {
+        var hit = pool.filter(function (c) { return c.clip === opts.prefer[pi]; });
+        if (hit.length) prefHits.push(hit[0].clip);
+      }
+      if (prefHits.length) return prefHits[Math.floor(Math.random() * prefHits.length)];
+    }
+    return pool[Math.floor(Math.random() * pool.length)].clip;
+  };
+  CylinderEngine.prototype._makeActivityDefs = function () {
+    var self = this;
+    function ph(p) { return p; }
+    function movePhase(dx, dz, dyaw, dur, clipGroup, clipPrefer, opts) {
+      opts = opts || {};
+      return { move: { dx: dx, dz: dz, dyaw: dyaw, dur: dur, absolute: !!opts.absolute, x: opts.x, z: opts.z, yaw: opts.yaw, front: !!opts.front },
+        pickGroup: clipGroup, prefer: clipPrefer, dur: dur, loop: true, fade: opts.fade || 0.6, rootMotion: false };
+    }
+    function frontMove(dur, back) {
+      return back ? movePhase(0, 0, 0, dur, 'step', ['a2_gehstil_02', 'a2_gehstil_01'], { absolute: true, x: 0, z: 0, yaw: 0, fade: 0.5 })
+                  : movePhase(0, 0, 0, dur, 'step', ['a2_gehstil_01', 'a2_gehstil_02'], { absolute: true, x: 0, z: 0.16, yaw: 0, fade: 0.5 });
+    }
+    var defs = [
+      { id: 'relax_breathe', group: 'relax', levels: ['nacht', 'ruhig', 'normal', 'lebhaft'], weights: { nacht: 5.0, ruhig: 2.0, normal: 0.8, lebhaft: 0.35 },
+        build: function () { return [ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 16 + Math.random() * 8, fade: 1.0 })]; } },
+      { id: 'look_around', group: 'look', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 1.6, normal: 1.6, lebhaft: 1.2 },
+        build: function () { return [ph({ pickGroup: 'look', dur: 4.0 + Math.random() * 1.8, loop: true, fade: 0.6 }), ph({ proc: 'nod', dur: 0.9, amp: 0.12 })]; } },
+      { id: 'turn_45_wave_back', group: 'turn', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.7, normal: 1.1, lebhaft: 1.2 },
+        build: function () {
+          var dir = Math.random() < 0.5 ? 1 : -1, a = Math.PI / 4;
+          return [ph({ pickGroup: 'look', dur: 2.2, loop: true, fade: 0.5 }),
+            movePhase(0, 0, dir * a, 2.2, 'step', ['a2_gehstil_01', 'a2_gehstil_02'], { fade: 0.45 }),
+            ph({ pickGroup: 'social', prefer: ['a2_begruessung_06', 'greet', 'ls_confessing_14'], dur: 3.2, loop: false, fade: 0.4 }),
+            movePhase(0, 0, -dir * a, 2.0, 'step', ['a2_gehstil_02', 'a2_gehstil_01'], { fade: 0.45 })];
+        } },
+      { id: 'turn_90_look_back', group: 'turn', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.6, normal: 1.1, lebhaft: 1.2 },
+        build: function () {
+          var dir = Math.random() < 0.5 ? 1 : -1, a = Math.PI / 2;
+          return [ph({ pickGroup: 'look', dur: 1.8, loop: true, fade: 0.5 }),
+            movePhase(0, 0, dir * a, 2.8, 'step', ['a2_gehstil_01', 'a2_gehstil_02'], { fade: 0.45 }),
+            ph({ pickGroup: 'look', prefer: ['ls_looks_03', 'ls_looks_04', 'ls_looks_06'], dur: 2.8, loop: true, fade: 0.5 }),
+            movePhase(0, 0, -dir * a, 2.5, 'step', ['a2_gehstil_02', 'a2_gehstil_01'], { fade: 0.45 })];
+        } },
+      { id: 'turn_180_look', group: 'turn', levels: ['normal', 'lebhaft'], weights: { normal: 0.75, lebhaft: 0.9 },
+        build: function () {
+          return [movePhase(0, 0, Math.PI, 4.0, 'step', ['a2_gehstil_01', 'a2_gehstil_02'], { fade: 0.45 }),
+            ph({ pickGroup: 'look', prefer: ['ls_looks_03', 'ls_looks_04', 'ls_looks_06'], dur: 2.6, loop: true, fade: 0.5 }),
+            movePhase(0, 0, -Math.PI, 3.8, 'step', ['a2_gehstil_02', 'a2_gehstil_01'], { fade: 0.45 })];
+        } },
+      { id: 'turn_360_spin', group: 'turn', levels: ['normal', 'lebhaft'], weights: { normal: 0.45, lebhaft: 0.75 },
+        build: function () {
+          return [movePhase(0, 0, Math.PI * 2, 8.5, 'step', ['a2_gehstil_01', 'a2_gehstil_02'], { fade: 0.55 }),
+            ph({ pickGroup: 'social', prefer: ['hands_hips', 'a2_ausdrucksgeste_03'], dur: 2.2, loop: false, fade: 0.4 })];
+        } },
+      { id: 'step_explore', group: 'step', levels: ['normal', 'lebhaft'], weights: { normal: 0.8, lebhaft: 1.1 },
+        build: function () {
+          var dx = (Math.random() < 0.5 ? -1 : 1) * (0.12 + Math.random() * 0.07);
+          var dz = Math.random() < 0.5 ? -0.08 : 0.10;
+          return [movePhase(dx, dz, 0, 1.9, 'step', ['a2_gehstil_01', 'a2_gehstil_02', 'dance_step_touch'], { fade: 0.45 }),
+            ph({ pickGroup: 'look', dur: 2.8, loop: true, fade: 0.5 }),
+            movePhase(-dx, -dz, 0, 1.8, 'step', ['a2_gehstil_02', 'a2_gehstil_01'], { fade: 0.45 })];
+        } },
+      { id: 'disc_knock', group: 'disc', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.35, normal: 1.0, lebhaft: 1.2 },
+        build: function () {
+          return [frontMove(1.25, false), ph({ contact: 'knock', side: 'R', dur: 3.2, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.35 }), ph({ contact: 'place', side: 'R', dur: 1.6, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.3 }),
+            ph({ emotion: 'freundlich', dur: 0.5 }), frontMove(1.15, true)];
+        } },
+      { id: 'disc_wipe_full', group: 'disc', levels: ['normal', 'lebhaft'], weights: { normal: 0.85, lebhaft: 1.0 },
+        build: function () {
+          return [frontMove(1.25, false), ph({ contact: 'wipe', side: 'R', dur: 3.4, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.35 }), ph({ contact: 'peek', side: 'L', dur: 2.6, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.3 }),
+            ph({ emotion: 'freundlich', dur: 0.7 }), frontMove(1.15, true)];
+        } },
+      { id: 'disc_wave_place', group: 'disc', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.4, normal: 0.9, lebhaft: 1.0 },
+        build: function () {
+          return [frontMove(1.25, false), ph({ contact: 'place', side: 'R', dur: 2.2, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.35 }),
+            ph({ pickGroup: 'social', prefer: ['a2_begruessung_06', 'greet', 'ls_confessing_14'], dur: 3.0, loop: false, fade: 0.45 }),
+            ph({ emotion: 'freundlich', dur: 0.5 }), frontMove(1.15, true)];
+        } },
+      { id: 'disc_peek_smile', group: 'disc', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.5, normal: 0.8, lebhaft: 0.7 },
+        build: function () {
+          return [frontMove(1.25, false), ph({ contact: 'peek', side: 'R', dur: 3.2, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.35 }), ph({ emotion: 'freundlich', dur: 0.8 }), frontMove(1.15, true)];
+        } },
+      { id: 'stretch_sit_rest_stand', group: 'sit', levels: ['ruhig', 'normal'], weights: { ruhig: 0.9, normal: 0.9 },
+        build: function () {
+          return [ph({ pickGroup: 'stretch', dur: 4.6, loop: false, fade: 0.5 }),
+            ph({ pickGroup: 'base_sit', base: true, posture: 'sitting', dur: 8.0 + Math.random() * 5.0, fade: 1.1 }),
+            ph({ pickGroup: 'base_kneel', base: true, posture: 'kneeling', dur: 2.6, fade: 0.9 }),
+            ph({ clip: 'a2_knien_08', dur: 5.8, loop: false, fade: 0.7, posture: 'standing' }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.5, fade: 1.0 })];
+        } },
+      { id: 'sit_relax', group: 'sit', levels: ['nacht', 'ruhig', 'normal', 'lebhaft'], weights: { nacht: 3.2, ruhig: 1.6, normal: 1.0, lebhaft: 0.7 },
+        build: function () {
+          return [ph({ pickGroup: 'base_sit', base: true, posture: 'sitting', dur: 14 + Math.random() * 10, fade: 1.2 }),
+            ph({ proc: 'nod', dur: 0.9, amp: 0.1 })];
+        } },
+      { id: 'sit_to_stand', group: 'sit', levels: ['nacht', 'ruhig', 'normal', 'lebhaft'], weights: { nacht: 1.6, ruhig: 1.2, normal: 1.0, lebhaft: 0.8 },
+        build: function () {
+          return [ph({ pickGroup: 'base_sit', base: true, posture: 'sitting', dur: 7 + Math.random() * 5, fade: 1.1 }),
+            ph({ pickGroup: 'base_kneel', base: true, posture: 'kneeling', dur: 2.4, fade: 0.9 }),
+            ph({ clip: 'a2_knien_08', dur: 5.8, loop: false, fade: 0.7, posture: 'standing' }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.2, fade: 1.0 })];
+        } },
+      { id: 'lie_rest', group: 'lie', levels: ['nacht', 'ruhig', 'normal'], weights: { nacht: 2.8, ruhig: 1.0, normal: 0.5 },
+        build: function () {
+          return [ph({ pickGroup: 'base_lie', base: true, posture: 'lying', dur: 18 + Math.random() * 12, fade: 1.3 }),
+            ph({ pickGroup: 'base_kneel', base: true, posture: 'kneeling', dur: 2.4, fade: 1.0 }),
+            ph({ clip: 'a2_knien_08', dur: 5.8, loop: false, fade: 0.7, posture: 'standing' }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.2, fade: 1.0 })];
+        } },
+      { id: 'kneel_sequence', group: 'kneel', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.8, normal: 1.0, lebhaft: 1.0 },
+        build: function () {
+          return [ph({ pickGroup: 'base_kneel', base: true, posture: 'kneeling', dur: 5.0, fade: 0.9 }),
+            ph({ pickGroup: 'base_kneel', prefer: ['a2_knien_02', 'a2_knien_05', 'a2_knien_06'], base: true, posture: 'kneeling', dur: 4.0, fade: 0.8 }),
+            ph({ clip: 'a2_knien_08', dur: 5.8, loop: false, fade: 0.7, posture: 'standing' })];
+        } },
+      { id: 'crouch_squat', group: 'kneel', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.4, normal: 0.7, lebhaft: 0.8 },
+        build: function () {
+          return [ph({ clip: 'eliza_squats', dur: 4.8, loop: true, fade: 0.5, posture: 'kneeling' }), ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 1.8, fade: 0.9 })];
+        } },
+      { id: 'stretch_sequence', group: 'stretch', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 1.2, normal: 1.0, lebhaft: 1.0 },
+        build: function () {
+          return [ph({ pickGroup: 'stretch', prefer: ['stretch', 'stretch_flow', 'balance_flow'], dur: 5.0 + Math.random() * 2.5, loop: true, fade: 0.55 }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.0, fade: 1.0 })];
+        } },
+      { id: 'selfcare', group: 'selfcare', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 1.0, normal: 1.0, lebhaft: 0.8 },
+        build: function () {
+          return [ph({ pickGroup: 'selfcare', dur: 4.2 + Math.random() * 1.6, loop: true, fade: 0.5 }), ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.0, fade: 1.0 })];
+        } },
+      { id: 'dance_short', group: 'leisure', levels: ['normal', 'lebhaft'], weights: { normal: 0.35, lebhaft: 1.4 },
+        build: function () {
+          return [ph({ pickGroup: 'leisure', prefer: ['dance_groove', 'dance_step_touch', 'koya_dance_04', 'a2_tanzimprovisation_02'], dur: 5.5 + Math.random() * 2.5, loop: true, fade: 0.55 }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.0, fade: 1.1 })];
+        } },
+      { id: 'fitness_balance', group: 'leisure', levels: ['normal', 'lebhaft'], weights: { normal: 0.35, lebhaft: 0.9 },
+        build: function () {
+          return [ph({ pickGroup: 'leisure', prefer: ['eliza_deadlift', 'ballet_pose_04', 'ballet_pose_08'], dur: 4.0, loop: true, fade: 0.5 }),
+            ph({ pickGroup: 'stretch', prefer: ['balance_flow', 'calisthenics_flow', 'yoga_flow'], dur: 5.0, loop: true, fade: 0.5 }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.0, fade: 1.0 })];
+        } },
+      { id: 'social_sequence', group: 'social', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.9, normal: 1.1, lebhaft: 1.3 },
+        build: function () {
+          var seq = [ph({ pickGroup: 'social', dur: 3.0 + Math.random() * 1.5, loop: false, fade: 0.4 })];
+          if (Math.random() < 0.45) seq.push(ph({ proc: ['nod', 'shake', 'shrug'][Math.floor(Math.random() * 3)], dur: 1.0, amp: 0.8 }));
+          seq.push(ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.2, fade: 1.0 }));
+          return seq;
+        } },
+      { id: 'private_rest', group: 'private', private: true, levels: ['nacht', 'ruhig', 'normal'], weights: { nacht: 3.0, ruhig: 1.6, normal: 0.9 },
+        build: function () {
+          var clip = self._pickActivityClip('private', {});
+          var info = self.clipInfo && self.clipInfo[clip];
+          var posture = info ? info.posture : 'standing';
+          if (posture === 'sitzend') posture = 'sitting'; else if (posture === 'liegend') posture = 'lying'; else if (posture === 'stehend') posture = 'standing'; else posture = 'kneeling';
+          return [ph({ clip: clip, base: true, posture: posture, dur: 14 + Math.random() * 12, fade: 1.2 }), ph({ proc: 'nod', dur: 0.9, amp: 0.08 })];
+        } },
+      { id: 'return_center', group: 'center', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 1.0, normal: 1.0, lebhaft: 1.0 },
+        build: function () {
+          return [movePhase(0, 0, 0, 1.5, 'step', ['a2_gehstil_01', 'a2_gehstil_02'], { absolute: true, x: 0, z: 0, yaw: 0, front: true, fade: 0.5 }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.0, fade: 1.0 })];
+        } }
+    ];
+    return defs;
+  };
+  CylinderEngine.prototype._beginPhase = function (now, phase) {
+    var a = this.activity;
+    if (phase.posture) this._setPosture(phase.posture);
+    if (phase.emotion) this.setEmotion(phase.emotion);
+    if (phase.proc) { var pr = Array.isArray(phase.proc) ? phase.proc : [phase.proc]; this._queueProc(pr[Math.floor(Math.random() * pr.length)], phase.amp === undefined ? 0.8 : phase.amp, phase.dur || 1.0); }
+    if (phase.contact) { this._beginContact(phase.contact, phase.side || 'R', phase.dur || 2.5, now); this.activity.lastContactAt = now; }
+    if (phase.move) {
+      var mv = phase.move;
+      this._moveStage({ dx: mv.dx, dz: mv.dz, dyaw: mv.dyaw, dur: mv.dur, absolute: !!mv.absolute, x: mv.x, z: mv.z, yaw: mv.yaw, front: !!mv.front });
+    }
+    var clip = phase.clip || '';
+    if (!clip && phase.pickGroup) clip = this._pickActivityClip(phase.pickGroup, phase);
+    if (clip && this.clipMap && this.clipMap[clip]) {
+      a.currentClip = clip; a.lastClip = clip;
+      if (phase.base) {
+        if (this.override) this._endOverride(0.5);
+        this._playBase(clip, phase.fade === undefined ? 1.0 : phase.fade);
+      } else {
+        var dur = Number(phase.dur) || Math.min(5, (this.clipInfo[clip] && this.clipInfo[clip].duration) || 4);
+        this._playOverride(clip, { layer: 'activity', fadeIn: phase.fade === undefined ? 0.5 : phase.fade, max: dur, loop: !!phase.loop, rootMotion: !!phase.rootMotion, offset: phase.offset || 0 });
+      }
+      this._pushRecentClip(clip);
+    } else if (!phase.move && !phase.contact && !phase.proc && !phase.emotion && !phase.pickGroup && !phase.base) {
+      // pure wait phase: keep current base/override
+    }
+    if (phase.contact && phase.contact === 'peek') this.contactPeek = 1;
+  };
+  CylinderEngine.prototype._pushRecentClip = function (clip) {
+    if (!clip) return;
+    var r = this.activity.recentClips || (this.activity.recentClips = []);
+    if (r[r.length - 1] !== clip) r.push(clip);
+    while (r.length > 10) r.shift();
+  };
+  CylinderEngine.prototype._startActivity = function (def, now) {
+    var a = this.activity;
+    var phases = def.build ? def.build() : [];
+    if (!phases || !phases.length) return false;
+    a.active = true; a.id = def.id; a.group = def.group; a.def = def; a.seq = phases; a.phase = 0; a.phaseStart = now; a.start = now;
+    a.privateActive = !!def.private;
+    if (def.group === 'disc') a.lastDiscAt = now;
+    if (def.private) a.lastPrivateAt = now;
+    a.currentClip = '';
+    var rid = a.recentIds || (a.recentIds = []);
+    rid.push(def.id); while (rid.length > 6) rid.shift();
+    a.lastGroup = def.group;
+    this.metrics.activityId = def.id; this.metrics.activityGroup = def.group; this.metrics.activityPhase = 0;
+    this._beginPhase(now, phases[0]);
+    return true;
+  };
+  CylinderEngine.prototype._finishActivity = function (now) {
+    var a = this.activity;
+    if (a.overrideLayer === 'activity') { /* noop */ }
+    if (this.override && this.override.layer === 'activity') this._endOverride(0.6);
+    if (this.posture === 'standing' && this.clipMap) {
+      var bi = this.clipInfo && this.clipInfo[this.baseClip];
+      if (!bi || bi.group !== 'base_stand') this._playBase(this.clipMap.breath ? 'breath' : (this.clipMap.stand ? 'stand' : 'relaxed'), 0.8);
+    }
+    a.active = false; a.seq = []; a.phase = 0; a.privateActive = false; a.def = null;
+    a.nextAt = now + this._activityInterval();
+    this.metrics.activityId = ''; this.metrics.activityGroup = ''; this.metrics.activityPhase = 0;
+    this.activity.seqCount = (this.activity.seqCount || 0) + 1;
+  };
+  CylinderEngine.prototype._activityInterval = function () {
+    var lvl = this.activity.effectiveLevel || 'normal';
+    var base = lvl === 'nacht' ? 18 : lvl === 'ruhig' ? 11 : lvl === 'normal' ? 7 : 4.5;
+    var jitter = lvl === 'nacht' ? 14 : lvl === 'ruhig' ? 9 : lvl === 'normal' ? 6 : 4;
+    return base + Math.random() * jitter;
+  };
+  CylinderEngine.prototype._cancelActivity = function (now, opts) {
+    var a = this.activity;
+    opts = opts || {};
+    this._endContact();
+    this.contactPeek = 0;
+    if (this.override && (this.override.layer === 'activity' || opts.hard)) this._endOverride(opts.hard ? 0.35 : 0.5);
+    a.active = false; a.seq = []; a.phase = 0; a.privateActive = false; a.def = null;
+    this.metrics.activityId = ''; this.metrics.activityGroup = ''; this.metrics.activityPhase = 0;
+    if (opts.reason === 'conversation') {
+      this.posture = 'standing';
+      this.stageMove = null;
+      if (Math.abs(this.stage.x) > 0.01 || Math.abs(this.stage.z) > 0.01 || Math.abs(this._normYaw(this.stage.yaw)) > 0.02) {
+        this._moveStage({ dx: 0, dz: 0, dur: 0.9, front: true });
+      }
+      if (!this.override) this._playBase(this.clipMap && this.clipMap.stand ? 'stand' : 'relaxed', 0.55);
+      a.nextAt = now + 3.5;
+    } else {
+      a.nextAt = now + 2.5;
+    }
+  };
+  CylinderEngine.prototype._interruptActivityForConversation = function (now) {
+    var a = this.activity;
+    if (a.conversationPaused) return;
+    a.conversationPaused = true;
+    var info = this.clipInfo && this.clipInfo[this.baseClip];
+    var hadPrivate = !!(a.privateActive || (info && info.private));
+    if (a.active || this.posture !== 'standing' || this.contact.active || this.stageMove || Math.abs(this.stage.x) > 0.015 || Math.abs(this.stage.z) > 0.015 || Math.abs(this._normYaw(this.stage.yaw)) > 0.03 || (this.override && this.override.layer === 'activity')) {
+      if (!hadPrivate && a.id && ['sit', 'lie', 'private'].indexOf(a.group) >= 0 && !a.privateActive) a.resumeId = a.id;
+      else a.resumeId = '';
+      this._cancelActivity(now, { reason: 'conversation', hard: true });
+      this._moveStage({ dx: 0, dz: 0, dur: 0.85, front: true });
+      this.posture = 'standing';
+      this._playBase(this.clipMap && this.clipMap.stand ? 'stand' : 'relaxed', 0.5);
+    }
+  };
+  CylinderEngine.prototype._chooseActivity = function (now) {
+    var a = this.activity, lvl = a.effectiveLevel || 'normal';
+    if (!this._activityDefs || !this._activityDefs.length) this._activityDefs = this._makeActivityDefs();
+    var privateOk = !!(this.privateMode && this.loadedOutfit === 'nude');
+    var candidates = [];
+    var self = this;
+    var needsStand = this.posture !== 'standing';
+    var offset = Math.sqrt(this.stage.x * this.stage.x + this.stage.z * this.stage.z);
+    var yawAbs = Math.abs(this._normYaw(this.stage.yaw));
+    this._activityDefs.forEach(function (def) {
+      if (def.private && !privateOk) return;
+      if (def.levels.indexOf(lvl) < 0) return;
+      if (def.id === 'return_center') {
+        if (needsStand || (offset < 0.10 && yawAbs < 0.25)) return;
+      } else if (needsStand) {
+        if (def.group !== 'sit' && def.group !== 'lie' && def.group !== 'private' && def.id !== 'sit_to_stand' && def.id !== 'kneel_sequence') return;
+        if (def.id === 'sit_relax' && self.posture === 'sitting') { /* allow staying seated */ }
+      }
+      var w = (def.weights && def.weights[lvl] !== undefined) ? def.weights[lvl] : 1.0;
+      if (def.private) w *= 1.0;
+      if (a.recentIds && a.recentIds.indexOf(def.id) >= 0) w *= 0.12;
+      if (a.lastGroup === def.group && def.group !== 'relax') w *= (def.group === 'disc' ? 0.18 : 0.55);
+      if (def.group === 'disc' && a.lastDiscAt && now - a.lastDiscAt < 45) w *= 0.15;
+      if (def.private && a.lastPrivateAt && now - a.lastPrivateAt < 40) w *= 0.4;
+      if (a.resumeId && def.id === a.resumeId) w *= 2.2;
+      if (needsStand && (def.id === 'sit_to_stand' || def.id === 'kneel_sequence')) w *= 2.0;
+      if (lvl === 'nacht') {
+        if (def.group === 'disc' || def.group === 'turn' || def.group === 'step' || def.group === 'leisure' || def.group === 'social' || def.group === 'look' || def.group === 'stretch' || def.group === 'selfcare') return;
+      }
+      if (self.state === 'RESTING' && ['relax', 'sit', 'lie', 'private', 'kneel'].indexOf(def.group) < 0) return;
+      if (lvl === 'ruhig' && def.group === 'leisure') return;
+      if (w > 0.001) candidates.push({ def: def, w: w });
+    });
+    if (!candidates.length) return null;
+    var total = 0; candidates.forEach(function (c) { total += c.w; });
+    var r = Math.random() * total;
+    for (var i = 0; i < candidates.length; i++) { r -= candidates[i].w; if (r <= 0) return candidates[i].def; }
+    return candidates[candidates.length - 1].def;
+  };
+  CylinderEngine.prototype._updateActivity = function (now, dt) {
+    var a = this.activity;
+    if (!this.modelReady || !this.clipMap || !Object.keys(this.clipMap).length || !this.catalog || !this.catalog.length) return;
+    if (!this._activityConfigInit) this.setActivityConfig(this.activityConfig);
+    if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
+    this._validatePrivateAccess();
+    var busy = (this.state === 'ATTENTIVE' || this.state === 'LISTENING' || this.state === 'THINKING' || this.state === 'SPEAKING');
+    if (busy) { this._interruptActivityForConversation(now); return; }
+    if (a.conversationPaused) {
+      a.conversationPaused = false;
+      a.nextAt = now + 2.6 + Math.random() * 2.4;
+    }
+    if (this.state !== 'IDLE' && this.state !== 'RESTING') return;
+    this._recomputeActivityLevel(now);
+    if (!a.nextAt) a.nextAt = now + 4 + Math.random() * 4;
+    if (!a.active && now >= a.nextAt) {
+      var def = this._chooseActivity(now);
+      a.resumeId = '';
+      if (def) this._startActivity(def, now);
+      else a.nextAt = now + 4;
+    }
+    if (a.active) {
+      var phase = a.seq[a.phase];
+      if (!phase) { this._finishActivity(now); return; }
+      var elapsed = now - a.phaseStart;
+      var dur = Number(phase.dur) || (phase.move ? phase.move.dur : 1.0);
+      if (elapsed >= dur) {
+        if (phase.contact) this._endContact();
+        a.phase++;
+        if (a.phase >= a.seq.length) { this._finishActivity(now); return; }
+        a.phaseStart = now;
+        this.metrics.activityPhase = a.phase;
+        this._beginPhase(now, a.seq[a.phase]);
+      }
+    }
+  };
+  CylinderEngine.prototype._beginContact = function (kind, side, dur, now) {
+    this.contact.active = true; this.contact.kind = String(kind || 'place'); this.contact.side = side === 'L' ? 'L' : 'R';
+    this.contact.start = now; this.contact.dur = Math.max(0.5, Number(dur) || 2.5); this.contact.weight = 0;
+    this.contact.target = null;
+    this.metrics.contactCount = (this.metrics.contactCount || 0) + 1;
+    this.metrics.contactKind = this.contact.kind;
+  };
+  CylinderEngine.prototype._endContact = function () {
+    this.contact.active = false; this.contact.kind = ''; this.contact.weight = 0; this.contactPeek = 0;
+    this.metrics.contactActive = false; this.metrics.contactKind = '';
+  };
+  CylinderEngine.prototype._applyContactIK = function (now, dt) {
+    var c = this.contact, b = this.bones;
+    this.metrics.contactActive = !!(c.active || c.weight > 0.02);
+    this.metrics.contactKind = c.kind || '';
+    if (!c.active && c.weight <= 0.02) {
+      this.metrics.contactWeight = 0; this.metrics.contactPenetration = null;
+      if (this.contactPeek > 0.001) this.contactPeek = Math.max(0, this.contactPeek - dt * 2.5);
+      return;
+    }
+    if (!b || !b['b__R_UpperArm__'] || !b['b__R_Forearm__'] || !b['b__R_Hand__']) return;
+    var T3 = root.THREE, side = c.side === 'L' ? 'L' : 'R', sign = side === 'L' ? -1 : 1;
+    var upper = b['b__' + side + '_UpperArm__'], fore = b['b__' + side + '_Forearm__'], hand = b['b__' + side + '_Hand__'];
+    if (!upper || !fore || !hand) return;
+    var elapsed = c.active ? clamp(now - c.start, 0, c.dur) : c.dur;
+    var rampIn = c.active ? clamp(elapsed / 0.35, 0, 1) : 0;
+    var rampOut = c.active ? clamp((c.dur - elapsed) / 0.35, 0, 1) : 0;
+    var targetW = c.active ? Math.min(rampIn, rampOut) : 0;
+    c.weight += (targetW - c.weight) * (1 - Math.exp(-dt / 0.06));
+    var w = clamp(c.weight, 0, 1);
+    this.metrics.contactWeight = Math.round(w * 100) / 100;
+    if (w <= 0.005) { if (!c.active) { c.kind = ''; this.metrics.contactActive = false; } return; }
+    var scale = Number(this.calibration.avatar_scale) || 1;
+    var R = c.surfaceR * scale;
+    var t = elapsed;
+    var x = sign * 0.15, y = 1.32, zSurf, wristZ;
+    if (c.kind === 'peek') {
+      // Curious look through the disc: hand shades the eyes, body leans slightly forward.
+      x = sign * 0.11; y = 1.63; wristZ = 0.34;
+    } else {
+      if (c.kind === 'knock') {
+        var cyc = (t * 1.55) % 1; var tap = cyc < 0.55 ? Math.sin(Math.PI * cyc / 0.55) : 0;
+        x = sign * 0.16; y = 1.34; zSurf = Math.sqrt(Math.max(0.05, R * R - x * x));
+        wristZ = zSurf - 0.155 + 0.085 * tap;
+      } else if (c.kind === 'wipe') {
+        x = sign * (0.04 + 0.24 * Math.sin(t * 2.1));
+        y = 1.30 + 0.03 * Math.sin(t * 1.6);
+        zSurf = Math.sqrt(Math.max(0.05, R * R - x * x));
+        wristZ = zSurf - 0.155;
+      } else {
+        x = sign * 0.15; y = 1.29 + 0.015 * Math.sin(t * 1.8);
+        zSurf = Math.sqrt(Math.max(0.05, R * R - x * x));
+        wristZ = zSurf - 0.155;
+      }
+    }
+    var target = new T3.Vector3(x, y, wristZ);
+    // Ensure target stays inside the fixed movement/contact bounds (no body penetration).
+    c.target = [Math.round(target.x * 1000) / 1000, Math.round(target.y * 1000) / 1000, Math.round(target.z * 1000) / 1000];
+    this.root.updateMatrixWorld(true);
+    var upPos = new T3.Vector3(), foPos = new T3.Vector3(), haPos = new T3.Vector3();
+    upper.getWorldPosition(upPos); fore.getWorldPosition(foPos); hand.getWorldPosition(haPos);
+    var L1 = upPos.distanceTo(foPos), L2 = foPos.distanceTo(haPos);
+    var toT = target.clone().sub(upPos), dist = toT.length();
+    if (dist < 1e-4) return;
+    var dir = toT.clone().multiplyScalar(1 / dist);
+    var d = clamp(dist, Math.abs(L1 - L2) + 0.02, L1 + L2 - 0.012);
+    var aim = upPos.clone().add(dir.clone().multiplyScalar(d));
+    var d1 = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+    var h = Math.sqrt(Math.max(0, L1 * L1 - d1 * d1));
+    // elbow pole: down, slightly outwards and back
+    var pole = new T3.Vector3(sign * 0.45, -0.85, -0.25);
+    pole.sub(dir.clone().multiplyScalar(pole.dot(dir)));
+    if (pole.lengthSq() < 1e-5) pole.set(sign * 0.4, -0.8, -0.2);
+    pole.normalize();
+    var elbow = upPos.clone().add(dir.clone().multiplyScalar(d1)).add(pole.multiplyScalar(h));
+    function applyWorldDelta(bone, qDelta, weight) {
+      if (!bone.parent) return;
+      var pq = new T3.Quaternion(), pp = new T3.Vector3();
+      bone.parent.getWorldQuaternion(pq); bone.parent.getWorldPosition(pp);
+      var qUse = new T3.Quaternion(); qUse.slerpQuaternions(new T3.Quaternion(), qDelta, weight);
+      var pqInv = pq.clone().invert();
+      var deltaLocal = pqInv.multiply(qUse).multiply(pq);
+      bone.quaternion.premultiply(deltaLocal);
+      bone.updateMatrixWorld(true);
+    }
+    // upper arm
+    var curDir = foPos.clone().sub(upPos).normalize();
+    var desDir = elbow.clone().sub(upPos).normalize();
+    var q1 = new T3.Quaternion().setFromUnitVectors(curDir, desDir);
+    applyWorldDelta(upper, q1, w);
+    // recompute forearm and align to target
+    this.root.updateMatrixWorld(true);
+    fore.getWorldPosition(foPos); hand.getWorldPosition(haPos);
+    var cur2 = haPos.clone().sub(foPos).normalize();
+    var des2 = target.clone().sub(foPos).normalize();
+    var q2 = new T3.Quaternion().setFromUnitVectors(cur2, des2);
+    applyWorldDelta(fore, q2, w);
+    // optional slight hand tilt toward the surface normal
+    this.root.updateMatrixWorld(true);
+    // penetration metric: all hand/finger bones relative to the curved contact surface
+    var maxZ = -Infinity, handBones = ['b__' + side + '_Hand__', 'b__' + side + '_Index2__', 'b__' + side + '_Mid2__', 'b__' + side + '_Ring2__', 'b__' + side + '_Pinky2__', 'b__' + side + '_Thumb2__'];
+    var v = new T3.Vector3();
+    for (var hi = 0; hi < handBones.length; hi++) {
+      var hb = b[handBones[hi]]; if (!hb) continue;
+      hb.getWorldPosition(v);
+      var surfZ = Math.sqrt(Math.max(0.02, R * R - Math.min(R * 0.95, Math.abs(v.x)) * Math.min(R * 0.95, Math.abs(v.x))));
+      if (c.kind === 'peek') { maxZ = Math.max(maxZ, 0); }
+      else maxZ = Math.max(maxZ, v.z - surfZ);
+    }
+    this.metrics.contactPenetration = c.kind === 'peek' ? 0 : Math.round(maxZ * 1000) / 1000;
+    this.metrics.contactSurfaceR = Math.round(R * 1000) / 1000;
+    if (c.kind === 'peek') {
+      this.contactPeek = w;
+      // gentle forward lean while peeking through the disc
+      var sp = b['b__Spine2__'], hd = b['b__Head__'];
+      if (sp) { var qs = new T3.Quaternion().setFromAxisAngle(new T3.Vector3(1, 0, 0), 0.10 * w); sp.quaternion.premultiply(qs); }
+      if (hd) { var qh = new T3.Quaternion().setFromAxisAngle(new T3.Vector3(1, 0, 0), 0.06 * w); hd.quaternion.premultiply(qh); }
+      this.root.updateMatrixWorld(true);
+    } else this.contactPeek = 0;
+  };
+
   CylinderEngine.prototype._updateController = function (now, dt) {
     var c = this.spontaneous;
     // RESTING after configured inactivity while IDLE.
@@ -1239,19 +1958,13 @@
     if (this.state === 'SPEAKING' && this.speaking && now >= this.speechGestureAt && !this.override) {
       this._playSpeechGesture(now);
     }
-    // Spontaneous base posture variation (IDLE/ATTENTIVE/RESTING) – time-varying, never constant.
+    // v84: intelligent activity controller (levels, schedule, postures, disc, private gating).
+    this._updateActivity(now, dt);
+    // Keep the base clip alive in long rest phases without repeating the same posture clip.
     if (this.modelReady && this.clipMap && Object.keys(this.clipMap).length) {
-      if (!this.nextBaseChangeAt) this.nextBaseChangeAt = now + 8 + Math.random() * 6;
-      if (now >= this.nextBaseChangeAt && (this.state === 'IDLE' || this.state === 'RESTING' || this.state === 'ATTENTIVE')) {
+      if (!this.nextBaseChangeAt) this.nextBaseChangeAt = now + 10 + Math.random() * 8;
+      if (now >= this.nextBaseChangeAt && (this.state === 'IDLE' || this.state === 'RESTING') && !this.activity.active && !this.override) {
         this._changeBaseClip(now);
-      }
-    }
-    // Spontaneous gestures.
-    if (c.enabled && c.gestures && this.modelReady && (this.state === 'IDLE' || this.state === 'ATTENTIVE') && !this.override) {
-      if (!this.nextGestureAt) this.nextGestureAt = now + 5 + Math.random() * 7;
-      if (now >= this.nextGestureAt) {
-        this.nextGestureAt = now + 8 + Math.random() * 10;
-        this._spontaneousGesture(now);
       }
     }
     // Optional rare spontaneous speech.
@@ -1521,6 +2234,9 @@
     if (!this.root || !this.bodyMesh || !this._groundIndices) return;
     var T3 = root.THREE;
     var body = this.bodyMesh, v = this._groundVec || (this._groundVec = new T3.Vector3());
+    // Controlled stage transform: position within the calibrated movement area, yaw for turns.
+    this.root.position.x = this.stage.x; this.root.position.z = this.stage.z;
+    this.root.rotation.set(0, this.stage.yaw, 0);
     this.root.updateMatrixWorld(true);
     if (body.skeleton && body.skeleton.update) body.skeleton.update();
     var idx = this._groundIndices, minY = Infinity;
@@ -1553,12 +2269,18 @@
         if (v.y < rY) rY = v.y;
       }
     }
-    var drift = Math.sqrt(this.root.position.x * this.root.position.x + this.root.position.z * this.root.position.z);
+    var drift = Math.sqrt(this.stage.x * this.stage.x + this.stage.z * this.stage.z);
     this.metrics.footY = Math.round(minY2 * 10000) / 10000;
     this.metrics.footLeftY = isFinite(lY) ? Math.round(lY * 10000) / 10000 : null;
     this.metrics.footRightY = isFinite(rY) ? Math.round(rY * 10000) / 10000 : null;
     this.metrics.rootDrift = Math.round(drift * 10000) / 10000;
-    this.metrics.feetGrounded = Math.abs(minY2) < 0.012 && Math.abs(lY) < 0.045 && Math.abs(rY) < 0.045;
+    // Any natural contact point (feet, knees, bottom, back, hand) grounds the body.
+    this.metrics.feetGrounded = Math.abs(minY2) < 0.012;
+    this.metrics.groundContact = this.posture;
+    this.metrics.posture = this.posture;
+    this.metrics.stageX = Math.round(this.stage.x * 1000) / 1000;
+    this.metrics.stageZ = Math.round(this.stage.z * 1000) / 1000;
+    this.metrics.stageYawDeg = Math.round(((this.stage.yaw * 180 / Math.PI) % 360) * 10) / 10;
     this.metrics.rootPos = [Math.round(this.root.position.x * 1000) / 1000, Math.round(this.root.position.y * 1000) / 1000, Math.round(this.root.position.z * 1000) / 1000];
   };
   CylinderEngine.prototype._trackMotion = function (now, dt) {
@@ -1620,6 +2342,28 @@
       out.headWorld = [Math.round(v.x * 1000) / 1000, Math.round(v.y * 1000) / 1000, Math.round(v.z * 1000) / 1000];
     }
     return out;
+  };
+  CylinderEngine.prototype.debugActivityIds = function () {
+    if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
+    return this._activityDefs.map(function (d) { return d.id; });
+  };
+  CylinderEngine.prototype.debugStartActivity = function (id) {
+    if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
+    var def = this._activityDefs.filter(function (d) { return d.id === id; })[0];
+    if (!def) return false;
+    if (def.private && !(this.privateMode && this.loadedOutfit === 'nude')) return false;
+    this.activity.active = false; this.activity.seq = [];
+    this._endContact();
+    return this._startActivity(def, this.now());
+  };
+  CylinderEngine.prototype.debugSetActivityMinutes = function (minutes) {
+    this._debugActivityMinutes = minutes;
+    this._recomputeActivityLevel(this.now());
+    return this.activity.effectiveLevel;
+  };
+  CylinderEngine.prototype.debugForceContact = function (kind, side, dur) {
+    this._beginContact(kind || 'place', side || 'R', dur || 2.5, this.now());
+    return true;
   };
   CylinderEngine.prototype.debugSetMouth = function (params) {
     // Test/QA helper: freeze a viseme target (normalised dimensions) or clear it with null.

@@ -1,0 +1,28 @@
+{
+ "version": "v84",
+ "timestamp": "2026-12-31 16:07:30",
+ "note": "Production 30-interaction rerun on Spooky was aborted after 9 turns because the Groq Smart daily request quota was exhausted (requests_remaining 0, fallback to local Ollama with cooldown/timeouts). The first turns succeeded with real Groq; later turns timed out at ~24s in local fallback. Full 30/30 interactions were therefore validated locally with real LM Studio + Piper (docs/cylinder_v84/speech_30_local.json). Production live speech was additionally validated via the two real deterministic interactions in the 60-minute run (docs/cylinder_v84/long_60min.json), voice preview endpoint, and production UI verification.",
+ "observed_log_tail": [
+  "1 ttfs 2.05 end 3.908 emo interessiert -> interessiert react False speaker Mateo reply Hey, wie läuft dein Tag so?",
+  "2 ttfs 1.672 end 3.471 emo interessiert -> interessiert react False speaker Mateo reply Ich bin Mateo.Ich bin Mateo.",
+  "3 ttfs 2.444 end 7.88 emo interessiert -> interessiert react False speaker Mateo reply Mir geht's gut, ein bisschen Musik im Hintergrund und das Wetter lässt",
+  "4 ttfs None end 24.032 emo interessiert -> ueberrascht react False speaker Mateo reply ",
+  "5 ttfs 11.683 end 21.523 emo ueberrascht -> traurig react True speaker Mateo reply Das tut mir wirklich leid zu hören. Wenn du magst, erzähl mir ein biss",
+  "6 ttfs 2.078 end 8.939 emo traurig -> interessiert react True speaker Mateo reply Klingt, als würde dich das gerade richtig aus der Bahn werfen. Was gen",
+  "7 ttfs None end 24.048 emo interessiert -> interessiert react False speaker Mateo reply ",
+  "8 ttfs None end 24.062 emo interessiert -> interessiert react False speaker Mateo reply ",
+  "9 ttfs None end 24.022 emo interessiert -> interessiert react False speaker Mateo reply ",
+  "10 ttfs None end 24.012 emo interessiert -> interessiert react False speaker Mateo reply "
+ ],
+ "health_smart_at_abort": {
+  "mode": "local",
+  "configured_mode": "smart",
+  "fallback_reason": "cooldown",
+  "requests_today": 129,
+  "requests_remaining": "0",
+  "tokens_remaining": "3067"
+ },
+ "limits": [
+  "No production Groq Smart quota left on 2026-12-31; local Ollama fallback on Spooky not usable for 30 real turns."
+ ]
+}

@@ -1,4 +1,27 @@
-# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v83`, 31.12.2026)
+# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v84`, 31.12.2026)
+
+> **Aktueller Stand: v84.** Vollständiger v84-Bericht mit allen Nachweisen: **`docs/cylinder_v84/REPORT.md`**. v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+
+## v84 – Kurzübersicht (Build `mateo-v84`)
+
+| Prüfung | Ergebnis | Nachweis |
+|---|---|---|
+| Archivierung v83 | Git-Tag `v83-archive` (`56afd7a`), Bundle/Tar unter `../Visible AI Archive/v83-cylinder-edition-backup/`, Spooky-Backups | `docs/cylinder_v84/deployment_spooky.json` |
+| Animationsarchiv | 696 Clips aus 6 Paketen inventarisiert/klassifiziert; 127 kuratierte Clips (15,2 MB, 15 Gruppen) inkl. Sitzen/Liegen/Knien/Hocke, Selfcare, Tanz/Fitness, Social, 8 private ruhige Posen; 9 visuelle Kontaktbögen | `docs/cylinder_v84/animation_inventory.json`, `visual_audit/` |
+| Bewegung & Scheibe | Kontrollierter Bereich 0,33 m; Drehungen 45/90/180/360°, kleine Schritte, Umsehen; Bodenkontakt für alle Posturen; Disc-IK (Klopfen/Wischen/Anlegen/Hinausschauen), max. Penetration ≤0,00 m im Audit (Video +0,004 m), Stage ≤0,16 m | `activity_audit/`, `videos/` |
+| Activity Controller | 24 Aktivitäten, Sequenzen, Ruhephasen, Gesprächsunterbrechung + Rückkehr, keine Wiederholungsschleifen; Level Nacht/Ruhig/Normal/Lebhaft + Tagesrhythmus (4 Slots, manueller Override), persistent, UI | `tests/test_cylinder.py`, `production_verify.json` 28/28 |
+| Private Gating | `private_rest` nur bei Privatmodus + Nude; sofortiger Abbruch bei Privatmodus aus oder Outfitwechsel; im Normalfall gesperrt | `test_v84_cfg`, `production_verify.json` |
+| Sprachunterbrechungen | Ursachen reproduziert (Satz-Splits, 0,88 s Pausen, Fake-Mikrofon-Barge-in); satzweise Chunks, Pausenkompression, Echo-Barge-in-Schwelle; danach keine Satz-Splits, interne Pausen max. 0,29 s, kein Fehl-Barge-in | `audio_probe_*`, `barge_probe_*`, `speech_30_local.json` |
+| 30 Interaktionen | Lokal **30/30**, Median erster Ton 1,24 s/p95 1,77 s, max. Kiefer 6,0°, 60 FPS, keine Barge-ins/Underruns | `docs/cylinder_v84/speech_30_local.json` |
+| Videos | 8 repräsentative MP4 + Kontaktbögen (4 Level + Turn-/Disc-/Sit-Rest-/Private-Sequenz), alle Checks true | `docs/cylinder_v84/videos/videos_report.json` |
+| Tests | `tests/test_cylinder.py` **35/35**; Gesamtsuite 512 Tests, 3 vorbestehende datumsabhängige `test_v80_quality`-Fehler | `tests/test_cylinder.py` |
+| Deployment Spooky | 17/17 Dateien SHA-256-verifiziert, Dienst Running, `/api/health` `mateo-v84`, Produktions-UI **28/28 Checks**; `config.json`/`secrets.json` byteidentisch, `cylinder.json` Originalstand | `docs/cylinder_v84/production_verify.json`, `deployment_spooky.json` |
+| 60 Minuten | 4 Level à 15 min, echte Aktivitäten/Posturen/Kontakte, 2 echte Zeitfragen, FPS/Heap/Stage/Penetration | `docs/cylinder_v84/long_60min.json` |
+| Grenzen | Kein physisches Zylinderdisplay/iPhone; Headless-Edge/WebGL; Groq-Smart-Tageskontingent für erneuten 30er-Produktionslauf erschöpft (`production_speech_quota_note.json`), lokaler 30/30-Lauf vollständig; auditive Endabnahme offen | `docs/cylinder_v84/REPORT.md` |
+
+---
+
+## v83 – Detailprotokoll (Build `mateo-v83`, 31.12.2026)
 
 > **Aktueller Stand: v83.** Der vollständige v83-Bericht mit allen Messwerten, Videos, Hörproben und Grenzen steht in **`docs/cylinder_v83/REPORT.md`**. Das v82-Detailprotokoll bleibt darunter als historischer Nachweis erhalten.
 

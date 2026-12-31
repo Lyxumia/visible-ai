@@ -59,6 +59,16 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "rest_after_s": 300,
         "speech_min_gap_s": 420,
     },
+    "activity": {
+        "level": "normal",
+        "schedule_enabled": False,
+        "schedule": [
+            {"start": "07:00", "end": "09:00", "level": "ruhig"},
+            {"start": "09:00", "end": "18:00", "level": "normal"},
+            {"start": "18:00", "end": "22:00", "level": "ruhig"},
+            {"start": "22:00", "end": "07:00", "level": "nacht"},
+        ],
+    },
     "calibration": {
         "width": 800,
         "height": 1280,
@@ -168,6 +178,27 @@ def _normalize(raw: Any) -> dict[str, Any]:
                 out["spontaneous"][key] = _bool(sp[key], out["spontaneous"][key])
         out["spontaneous"]["rest_after_s"] = int(_clamp(sp.get("rest_after_s", out["spontaneous"]["rest_after_s"]), 45, 3600, 300))
         out["spontaneous"]["speech_min_gap_s"] = int(_clamp(sp.get("speech_min_gap_s", out["spontaneous"]["speech_min_gap_s"]), 60, 3600, 420))
+    act = raw.get("activity")
+    if isinstance(act, dict):
+        a = out["activity"]
+        lvl = str(act.get("level") or a["level"]).strip().lower()
+        a["level"] = lvl if lvl in ("nacht", "ruhig", "normal", "lebhaft") else "normal"
+        a["schedule_enabled"] = _bool(act.get("schedule_enabled"), False)
+        sch = act.get("schedule")
+        if isinstance(sch, list):
+            clean = []
+            for slot in sch[:8]:
+                if not isinstance(slot, dict):
+                    continue
+                st = str(slot.get("start") or "").strip()
+                en = str(slot.get("end") or "").strip()
+                sl = str(slot.get("level") or "normal").strip().lower()
+                if sl not in ("nacht", "ruhig", "normal", "lebhaft"):
+                    sl = "normal"
+                if len(st) in (4, 5) and ":" in st and len(en) in (4, 5) and ":" in en:
+                    clean.append({"start": st.zfill(5), "end": en.zfill(5), "level": sl})
+            if clean:
+                a["schedule"] = clean
     cal = raw.get("calibration")
     if isinstance(cal, dict):
         c = out["calibration"]
@@ -259,6 +290,8 @@ def update(patch: dict[str, Any]) -> dict[str, Any]:
         merged["outfit"] = ""
     if isinstance(patch.get("spontaneous"), dict):
         merged["spontaneous"].update(patch["spontaneous"])
+    if isinstance(patch.get("activity"), dict):
+        merged["activity"].update(patch["activity"])
     if isinstance(patch.get("calibration"), dict):
         merged["calibration"].update(patch["calibration"])
     saved = save(merged)
@@ -301,7 +334,11 @@ def set_runtime(payload: dict[str, Any]) -> dict[str, Any]:
         "motionPerSec", "blinkCount", "gestureCount", "rendered", "micEnabled",
         "livePaused", "speaking", "modelReady", "modelLoading", "animationsReady",
         "lastError", "width", "height", "viewport", "userAgent",
-        "mouthState", "jawAngleDeg", "lipClosure", "speechMouthActive")}
+        "mouthState", "jawAngleDeg", "lipClosure", "speechMouthActive",
+        "activityLevel", "activityId", "activityGroup", "activityPhase", "activityScheduled",
+        "posture", "groundContact", "stageX", "stageZ", "stageYawDeg",
+        "contactActive", "contactKind", "contactWeight", "contactPenetration", "privateBlocked",
+        "bargeInCount", "audioUnderruns", "outputLevel")}
     data["ts"] = time.time()
     with _RUNTIME_LOCK:
         _RUNTIME.clear()

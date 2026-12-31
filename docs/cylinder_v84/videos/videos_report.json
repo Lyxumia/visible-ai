@@ -1,0 +1,262 @@
+{
+ "version": "v84",
+ "timestamp": "2026-12-31 15:49:38",
+ "method": "Real /cylinder page in headless Edge/WebGL 800x1280; canvas captureStream + MediaRecorder -> ffmpeg MP4; contact sheets extracted from the actual recordings.",
+ "scenarios": [
+  {
+   "id": "level_nacht",
+   "title": "Aktivitätslevel Nacht (echter Controller, 25 s)",
+   "mode": "level",
+   "level": "nacht",
+   "activity": null,
+   "private": false,
+   "video": "docs/cylinder_v84/videos/level_nacht.mp4",
+   "contact_sheet": "docs/cylinder_v84/videos/level_nacht_contact.jpg",
+   "video_info": {
+    "duration": 25.28,
+    "video": true
+   },
+   "samples": 83,
+   "activity_ids": [
+    "lie_rest",
+    "sit_to_stand"
+   ],
+   "activity_groups": [
+    "lie",
+    "sit"
+   ],
+   "postures": [
+    "kneeling",
+    "sitting",
+    "standing"
+   ],
+   "contact_kinds": [],
+   "max_stage_offset": 0,
+   "max_penetration": 0,
+   "fps_median": 60
+  },
+  {
+   "id": "level_ruhig",
+   "title": "Aktivitätslevel Ruhig (echter Controller, 25 s)",
+   "mode": "level",
+   "level": "ruhig",
+   "activity": null,
+   "private": false,
+   "video": "docs/cylinder_v84/videos/level_ruhig.mp4",
+   "contact_sheet": "docs/cylinder_v84/videos/level_ruhig_contact.jpg",
+   "video_info": {
+    "duration": 25.23,
+    "video": true
+   },
+   "samples": 83,
+   "activity_ids": [
+    "disc_wave_place",
+    "look_around"
+   ],
+   "activity_groups": [
+    "disc",
+    "look"
+   ],
+   "postures": [
+    "standing"
+   ],
+   "contact_kinds": [
+    "place"
+   ],
+   "max_stage_offset": 0.16,
+   "max_penetration": -0.001,
+   "fps_median": 60
+  },
+  {
+   "id": "level_normal",
+   "title": "Aktivitätslevel Normal (echter Controller, 30 s)",
+   "mode": "level",
+   "level": "normal",
+   "activity": null,
+   "private": false,
+   "video": "docs/cylinder_v84/videos/level_normal.mp4",
+   "contact_sheet": "docs/cylinder_v84/videos/level_normal_contact.jpg",
+   "video_info": {
+    "duration": 30.13,
+    "video": true
+   },
+   "samples": 99,
+   "activity_ids": [
+    "crouch_squat",
+    "sit_relax"
+   ],
+   "activity_groups": [
+    "kneel",
+    "sit"
+   ],
+   "postures": [
+    "kneeling",
+    "sitting",
+    "standing"
+   ],
+   "contact_kinds": [],
+   "max_stage_offset": 0,
+   "max_penetration": 0,
+   "fps_median": 60
+  },
+  {
+   "id": "level_lebhaft",
+   "title": "Aktivitätslevel Lebhaft (echter Controller, 25 s)",
+   "mode": "level",
+   "level": "lebhaft",
+   "activity": null,
+   "private": false,
+   "video": "docs/cylinder_v84/videos/level_lebhaft.mp4",
+   "contact_sheet": "docs/cylinder_v84/videos/level_lebhaft_contact.jpg",
+   "video_info": {
+    "duration": 25.26,
+    "video": true
+   },
+   "samples": 83,
+   "activity_ids": [
+    "stretch_sequence",
+    "turn_360_spin"
+   ],
+   "activity_groups": [
+    "stretch",
+    "turn"
+   ],
+   "postures": [
+    "standing"
+   ],
+   "contact_kinds": [],
+   "max_stage_offset": 0,
+   "max_penetration": 0,
+   "fps_median": 60
+  },
+  {
+   "id": "seq_turn_90_wave",
+   "title": "Sequenz: Umsehen → 90° drehen → winken → zurückdrehen",
+   "mode": "activity",
+   "level": null,
+   "activity": "turn_90_look_back",
+   "private": false,
+   "video": "docs/cylinder_v84/videos/seq_turn_90_wave.mp4",
+   "contact_sheet": "docs/cylinder_v84/videos/seq_turn_90_wave_contact.jpg",
+   "video_info": {
+    "duration": 13.1,
+    "video": true
+   },
+   "samples": 43,
+   "activity_ids": [
+    "turn_90_look_back"
+   ],
+   "activity_groups": [
+    "turn"
+   ],
+   "postures": [
+    "standing"
+   ],
+   "contact_kinds": [],
+   "max_stage_offset": 0,
+   "max_penetration": 0,
+   "fps_median": 60
+  },
+  {
+   "id": "seq_disc_wipe",
+   "title": "Sequenz: zur Scheibe treten → abwischen → hinausschauen → lächeln → zurücktreten",
+   "mode": "activity",
+   "level": null,
+   "activity": "disc_wipe_full",
+   "private": false,
+   "video": "docs/cylinder_v84/videos/seq_disc_wipe.mp4",
+   "contact_sheet": "docs/cylinder_v84/videos/seq_disc_wipe_contact.jpg",
+   "video_info": {
+    "duration": 12.17,
+    "video": true
+   },
+   "samples": 40,
+   "activity_ids": [
+    "disc_wipe_full"
+   ],
+   "activity_groups": [
+    "disc"
+   ],
+   "postures": [
+    "standing"
+   ],
+   "contact_kinds": [
+    "peek",
+    "wipe"
+   ],
+   "max_stage_offset": 0.16,
+   "max_penetration": 0.004,
+   "fps_median": 60
+  },
+  {
+   "id": "seq_sit_rest_stand",
+   "title": "Sequenz: Strecken → hinsetzen → entspannen → aufstehen",
+   "mode": "activity",
+   "level": null,
+   "activity": "stretch_sit_rest_stand",
+   "private": false,
+   "video": "docs/cylinder_v84/videos/seq_sit_rest_stand.mp4",
+   "contact_sheet": "docs/cylinder_v84/videos/seq_sit_rest_stand_contact.jpg",
+   "video_info": {
+    "duration": 24.03,
+    "video": true
+   },
+   "samples": 79,
+   "activity_ids": [
+    "stretch_sit_rest_stand"
+   ],
+   "activity_groups": [
+    "sit"
+   ],
+   "postures": [
+    "kneeling",
+    "sitting",
+    "standing"
+   ],
+   "contact_kinds": [],
+   "max_stage_offset": 0,
+   "max_penetration": 0,
+   "fps_median": 60
+  },
+  {
+   "id": "seq_private_rest",
+   "title": "Privater Ruhemodus (nur Privatmodus + Outfit Nude)",
+   "mode": "activity",
+   "level": null,
+   "activity": "private_rest",
+   "private": true,
+   "video": "docs/cylinder_v84/videos/seq_private_rest.mp4",
+   "contact_sheet": "docs/cylinder_v84/videos/seq_private_rest_contact.jpg",
+   "video_info": {
+    "duration": 12.17,
+    "video": true
+   },
+   "samples": 40,
+   "activity_ids": [
+    "private_rest"
+   ],
+   "activity_groups": [
+    "private"
+   ],
+   "postures": [
+    "standing"
+   ],
+   "contact_kinds": [],
+   "max_stage_offset": 0,
+   "max_penetration": 0,
+   "fps_median": 60
+  }
+ ],
+ "limits": [
+  "Headless desktop browser; no physical cylinder/iPhone."
+ ],
+ "page_errors": [],
+ "checks": {
+  "all_videos_recorded": true,
+  "all_four_levels_tested": true,
+  "stage_within_bounds": true,
+  "no_contact_penetration": true,
+  "private_scenario_only_with_gate": true,
+  "page_errors": []
+ }
+}

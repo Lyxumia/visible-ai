@@ -253,22 +253,45 @@ class CylinderEngineContracts(unittest.TestCase):
         docs = json.loads((ROOT / "docs/cylinder_animation_catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(catalog, docs)
         clips = {c["clip"]: c for c in catalog["clips"]}
-        self.assertGreaterEqual(len(clips), 40)
-        self.assertLessEqual(len(clips), 60)
-        for required in ("stand", "breath", "weight_shift", "relaxed", "blink", "gaze",
+        self.assertGreaterEqual(len(clips), 120)
+        self.assertLessEqual(len(clips), 160)
+        for required in ("stand", "breath", "weight_shift", "relaxed", "gaze",
                          "hands_hips", "stretch", "greet", "farewell", "talk", "listen",
                          "laugh", "think", "ds_smirk_01", "ds_smirk_04",
-                         "ds_smirk_07", "ds_smirk_08"):
+                         "ds_smirk_07", "ds_smirk_08", "crossleg", "rascgal_sit_10",
+                         "ls_sit_floor_01", "ls_sit_floor_05", "ls_sit_floor_07", "ls_sit_floor_08",
+                         "a2lie_aufwachen_01", "a2_knien_01", "a2_knien_02", "a2_knien_08", "eliza_squats",
+                         "a2_gehdrehung_01", "a2_gehdrehung_02", "a2_ausdrucksgeste_08", "dance_step_touch",
+                         "a2_gehstil_01", "a2_gehstil_02", "ls_looks_01", "ls_look_up_01",
+                         "ls_date_brushing_hair", "ls_date_mirror", "a2_verletzung_01", "ls_emotions_02",
+                         "dance_groove", "balance_flow", "stretch_flow", "yoga_flow", "koya_dance_03",
+                         "ls_date_wink", "a2_begruessung_06", "private_14", "private_87"):
             self.assertIn(required, clips, required)
-        self.assertNotIn("a2_flirtgruss_01", clips)
-        self.assertNotIn("a2_emotion_01", clips)
-        self.assertNotIn("arms_behind_head", clips)
+        # v84: excluded chair/furniture/prop/travelling clips must not be in the cylinder pack
+        for bad in ("seated", "reclined", "a2sit_sitzgespraech_01", "a2sit_sitznickerchen_01",
+                    "a2_ausdrucksgespraech_01", "arms_behind_head", "ls_sit_chair_01", "ls_waking_up_01",
+                    "k70_cook_idle", "utopya_walktalk_01", "a2_bewegung_01", "a2_gehvariante_01"):
+            self.assertNotIn(bad, clips, bad)
+        groups = set(c["group"] for c in clips.values())
+        for g in ("base_stand", "base_sit", "base_lie", "base_kneel", "look", "turn", "step",
+                  "stand_up", "stretch", "selfcare", "leisure", "social", "talk", "listen", "private"):
+            self.assertIn(g, groups, g)
         for name, c in clips.items():
             self.assertFalse(c["traveling_reported"], name)
-            self.assertIn(c["posture_reported"], ("stehend", None), name)
-            self.assertFalse(any(tag in name for tag in ("_sit", "rascgal", "geh", "lauf", "walk", "dance_sit")), name)
+            self.assertIn(c["posture"], ("stehend", "sitzend", "liegend"), name)
             self.assertGreater(c["duration"], 0.1, name)
-            self.assertIn(c["layer"], ("base", "micro", "emotion", "gesture", "speech"), name)
+            self.assertIn(c["layer"], ("base", "activity", "emotion", "gesture", "speech", "private"), name)
+            for key in ("activity_levels", "root_metrics", "root_motion_allowed", "private", "required_outfit",
+                        "conversation_safe", "outfit_compatible"):
+                self.assertIn(key, c, name + ":" + key)
+            if c["private"]:
+                self.assertEqual(c["group"], "private", name)
+                self.assertEqual(c["required_outfit"], "nude", name)
+                self.assertTrue(c["nude_required"], name)
+                self.assertFalse(c["root_motion_allowed"], name)
+            if c["root_motion_allowed"]:
+                self.assertIsNotNone(c["root_motion"], name)
+                self.assertLessEqual(c["root_metrics"]["max_excursion"], 0.56, name)
 
 
     def test_cylinder_voice_avatar_session_scope_and_projection(self):
@@ -298,17 +321,17 @@ class CylinderEngineContracts(unittest.TestCase):
         self.assertIn("b__Head__", rig["rot"])
         glb = (CYL / "cylinder_animations.glb").read_bytes()
         self.assertEqual(glb[:4], b"glTF")
-        self.assertLess(len(glb), 12_000_000)
+        self.assertLess(len(glb), 20_000_000)
 
     def test_build_version_and_start_entry(self):
         cfg = (ROOT / "app/config.py").read_text(encoding="utf-8")
-        self.assertIn('WEB_BUILD = "mateo-v83"', cfg)
+        self.assertIn('WEB_BUILD = "mateo-v84"', cfg)
         manifest = json.loads((WEB / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("start_url"), "/cylinder")
         admin = (WEB / "admin.html").read_text(encoding="utf-8")
         self.assertIn('href="/cylinder/control"', admin)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v83';", sw)
+        self.assertIn("var VERSION = 'mateo-v84';", sw)
         self.assertIn("/static/cylinder/cylinder_animations.glb", sw)
 
 
@@ -477,3 +500,134 @@ class CylinderV83Tests(unittest.TestCase):
         self.assertIn('req.get("noise_scale")', worker)
         self.assertIn('req.get("noise_w_scale")', worker)
         self.assertIn('req.get("sentence_silence")', worker)
+
+
+class CylinderV84Tests(unittest.TestCase):
+    """v84: activity levels/schedule, postures, controlled root motion, disc contact IK,
+    private activity gating, audio chunking/pause compression and echo-aware barge-in."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.patch = mock.patch.object(cylinder, "CYLINDER_PATH", Path(self.tmp.name) / "cylinder.json")
+        self.patch.start()
+
+    def tearDown(self):
+        self.patch.stop()
+        self.tmp.cleanup()
+
+    def test_activity_config_defaults_validation_and_persistence(self):
+        cfg = cylinder.load()
+        act = cfg["activity"]
+        self.assertEqual(act["level"], "normal")
+        self.assertFalse(act["schedule_enabled"])
+        self.assertEqual(len(act["schedule"]), 4)
+        self.assertEqual([s["level"] for s in act["schedule"]], ["ruhig", "normal", "ruhig", "nacht"])
+        saved = cylinder.update({"activity": {"level": "lebhaft", "schedule_enabled": True,
+                                               "schedule": [{"start": "7:00", "end": "9:00", "level": "ruhig"},
+                                                            {"start": "22:00", "end": "07:00", "level": "bogus"}]}})
+        self.assertEqual(saved["activity"]["level"], "lebhaft")
+        self.assertTrue(saved["activity"]["schedule_enabled"])
+        self.assertEqual(saved["activity"]["schedule"][0], {"start": "07:00", "end": "09:00", "level": "ruhig"})
+        self.assertEqual(saved["activity"]["schedule"][1]["level"], "normal")
+        again = cylinder.load()
+        self.assertEqual(again["activity"]["level"], "lebhaft")
+        self.assertTrue(again["activity"]["schedule_enabled"])
+        # invalid level falls back
+        saved = cylinder.update({"activity": {"level": "turbo"}})
+        self.assertEqual(saved["activity"]["level"], "normal")
+
+    def test_engine_v84_activity_stage_contact_private_contracts(self):
+        engine = (ROOT / "web/static/cylinder/cylinder_engine.js").read_text(encoding="utf-8")
+        for token in ("_updateStage", "_moveStage", "_clampStage", "stageBounds", "rootMotion", "root_motion",
+                      "_setPosture", "_postureGroup", "posture", "groundContact",
+                      "_makeActivityDefs", "_chooseActivity", "_updateActivity", "_startActivity",
+                      "_finishActivity", "_cancelActivity", "_interruptActivityForConversation",
+                      "relax_breathe", "look_around", "turn_45_wave_back",
+                      "turn_90_look_back", "turn_180_look", "turn_360_spin", "step_explore",
+                      "disc_knock", "disc_wipe_full", "disc_wave_place", "disc_peek_smile",
+                      "stretch_sit_rest_stand", "sit_relax", "lie_rest", "kneel_sequence",
+                      "selfcare", "dance_short", "fitness_balance", "social_sequence", "private_rest",
+                      "return_center", "debugSetActivityMinutes", "debugStartActivity"):
+            self.assertIn(token, engine, token)
+        # controlled movement bounds + no teleport/scaling in stage
+        self.assertIn("radius: 0.33", engine)
+        self.assertIn("zMin: -0.16", engine)
+        self.assertIn("zMax: 0.22", engine)
+        self.assertIn("root.rotation.set(0, this.stage.yaw, 0)", engine)
+        # root clip tracks are neutralized and replaced by catalog root-motion curves
+        self.assertIn("b__ROOT_bind__.quaternion", engine)
+        self.assertIn("_neutralizeRootClip", engine)
+        # contact IK two-bone arm solver + penetration metric
+        for token in ("_applyContactIK", "_beginContact", "_endContact", "contactPenetration", "contactSurfaceR",
+                      "b__R_UpperArm__", "b__R_Forearm__", "b__R_Hand__", "setFromUnitVectors", "surfaceR: 0.72",
+                      "'knock'", "'wipe'", "'place'", "'peek'"):
+            self.assertIn(token, engine, token)
+        # private gating requires BOTH privateMode and nude outfit
+        self.assertIn("this.privateMode && this.loadedOutfit === 'nude'", engine)
+        self.assertIn("_validatePrivateAccess", engine)
+        # postures no longer require both feet on the floor
+        self.assertIn("Any natural contact point", engine)
+        self.assertNotIn("Math.abs(lY) < 0.045", engine)
+
+    def test_activity_ui_contracts(self):
+        html = (ROOT / "web/static/cylinder/control.html").read_text(encoding="utf-8")
+        js = (ROOT / "web/static/cylinder/control.js").read_text(encoding="utf-8")
+        for token in ("activityLevel", "activityScheduleEnabled", "activitySaveBtn", "schStart0", "schEnd0", "schLevel0",
+                      "schStart3", "schEnd3", "schLevel3"):
+            self.assertIn(token, html, token)
+        for token in ("renderActivity", "readActivity", "saveActivity", "schedule_enabled"):
+            self.assertIn(token, js, token)
+        for label in ("Nacht", "Ruhig", "Normal", "Lebhaft"):
+            self.assertIn(label, html, label)
+        # display page remains control-free
+        disp = (ROOT / "web/static/cylinder/cylinder.html").read_text(encoding="utf-8")
+        for forbidden in ("activityLevel", "privateToggle", "outfitSelect", "calibrationGuide\" class"):
+            if forbidden.endswith("class"):
+                continue
+            self.assertNotIn(forbidden, disp, forbidden)
+
+    def test_audio_chunking_keeps_sentences_together(self):
+        from app import orchestrator
+        # short sentence with comma must wait for the sentence end instead of splitting mid-sentence
+        self.assertIsNone(orchestrator.cut_point("Freundschaft ist echt und ehrlich, ", first=True, streaming=False))
+        self.assertEqual(orchestrator.cut_point("Freundschaft ist echt und ehrlich, ohne Schein. ", first=True, streaming=False),
+                         len("Freundschaft ist echt und ehrlich, ohne Schein. "))
+        # complete first sentence is emitted as one chunk
+        s = "Ich bin einfach ich, authentisch und ehrlich. Vor allem zählt die Verbindung. "
+        cp = orchestrator.cut_point(s, first=True, streaming=False)
+        self.assertEqual(s[:cp].strip(), "Ich bin einfach ich, authentisch und ehrlich.")
+        # later chunks coalesce whole sentences up to ~200 chars
+        s2 = "Erster Satz mit genug Inhalt für die Antwort. Zweiter Satz kommt direkt danach. "
+        cp2 = orchestrator.cut_point(s2, first=False, streaming=False, prev_len=40)
+        self.assertEqual(cp2, len(s2))
+
+    def test_tts_internal_pause_compression_and_tuning(self):
+        from app import tts
+        import numpy as np
+        import soundfile as sf
+        import tempfile as _tf
+        sr = 22050
+        # 0.4s tone, 1.0s silence, 0.4s tone -> internal silence must be compressed below 0.38s
+        t = np.arange(int(sr * 0.4)) / sr
+        tone = (0.3 * np.sin(2 * np.pi * 220 * t)).astype(np.float32)
+        x = np.concatenate([tone, np.zeros(int(sr * 1.0), dtype=np.float32), tone])
+        with _tf.TemporaryDirectory() as td:
+            p = Path(td) / "x.wav"
+            sf.write(str(p), x, sr)
+            tts._compress_internal_silence_wav(p, max_gap_s=0.38, target_gap_s=0.27)
+            y, sr2 = sf.read(str(p))
+            self.assertLess(len(y) / sr2, 1.25)
+            self.assertGreater(len(y) / sr2, 0.9)
+        p_model = ROOT / "assets/voices/de/de_DE-thorsten-medium.onnx"
+        tune = tts._piper_voice_tuning(p_model)
+        self.assertLessEqual(tune["sentence_silence"], 0.10)
+        self.assertIn("_compress_internal_silence_wav", (ROOT / "app/tts.py").read_text(encoding="utf-8"))
+
+    def test_echo_aware_barge_in_client_contract(self):
+        client = (ROOT / "web/static/cylinder/cylinder.js").read_text(encoding="utf-8")
+        for token in ("createAnalyser", "getFloatTimeDomainData", "bargeGate", "bargeOnsetAt", "bargeInCount",
+                      "outRms * 0.55", "state.audioUnderruns", "outputLevel"):
+            self.assertIn(token, client, token)
+        self.assertIn("own speaker output must", client)
+        # no unconditional barge-in inside assistantBusy anymore
+        self.assertNotIn("if (assistantBusy) {\n          // barge-in: stop local playback immediately", client)

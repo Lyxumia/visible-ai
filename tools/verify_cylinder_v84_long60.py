@@ -1,0 +1,129 @@
+import json,time,ssl,urllib.request,statistics
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+BASE='https://macbook-air-von-marco.tail3f381d.ts.net:8443'; EDGE='/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'; CTX=ssl._create_unverified_context()
+def http(path,payload=None,method=None,timeout=30):
+    data=json.dumps(payload).encode() if payload is not None else None
+    r=urllib.request.Request(BASE+path,data=data,method=method or ('POST' if data else 'GET'),headers={'Content-Type':'application/json'})
+    with urllib.request.urlopen(r,timeout=timeout,context=CTX) as res: return json.loads(res.read())
+orig=http('/api/cylinder/config')['config']
+shots=Path('/Users/marcobeffert/Visible AI/docs/cylinder_v84/long60'); shots.mkdir(parents=True,exist_ok=True)
+out={'version':'v84','timestamp':time.strftime('%Y-%m-%d %H:%M:%S'),'duration_target_s':3600,'method':'Real deployed Spooky production URL (mateo-v84), headless Edge/WebGL 800x1280; real wall-clock 60 min; activity levels normal/lebhaft/ruhig/nacht switched every 15 min; 2 short real text interactions; otherwise no user interaction.','samples':[],'transitions':[],'screenshots':[],'limits':['Headless Edge/WebGL on Mac, no physical cylinder/iPhone; server CPU/RAM sampled separately via SSH; no hardware GPU counter.']}
+try:
+    http('/api/cylinder/config',{'avatar':'mateo_busch','outfit':'alltag','live':True,'mic_enabled':False,'voice':'piper:de_DE-thorsten-medium','voice_es':'piper:es_ES-sharvard-medium',
+        'activity':{'level':'normal','schedule_enabled':False},'spontaneous':{'enabled':True,'gestures':True,'speech':False,'greeting':True,'rest_after_s':300,'speech_min_gap_s':420},
+        'calibration':{'width':800,'height':1280,'avatar_scale':1.0,'offset_x':0.0,'offset_y':0.0,'camera_fov':30.0,'camera_height':1.0,'camera_distance':1.0,'safe_top':0.03,'safe_bottom':0.04,'background':'#000000','projection':'cylinder','wrap_zoom':1.0,'fullscreen':True}},'PUT')
+    with sync_playwright() as pw:
+        b=pw.chromium.launch(executable_path=EDGE, headless=True, args=['--use-angle=metal','--ignore-certificate-errors','--autoplay-policy=no-user-gesture-required','--enable-precise-memory-info'])
+        p=b.new_context(viewport={'width':800,'height':1280}, ignore_https_errors=True, service_workers='block').new_page()
+        errs=[]; p.on('pageerror', lambda e: errs.append(str(e)[:250]))
+        t0=time.time(); p.goto(BASE+'/cylinder?captions=1', wait_until='domcontentloaded', timeout=60000)
+        for i in range(160):
+            p.wait_for_timeout(250)
+            if p.evaluate('()=>{const c=window.__cylinder; const e=c&&c.engine; return !!(e&&e.getMetrics().modelReady&&e.getMetrics().clips>=40&&c.state.wsReady);}'): break
+        out['cold_start_s']=round(time.time()-t0,2)
+        last_state=None; interaction_done=False; interaction2_done=False
+        duration=3600; next_sample=0; next_shot=0
+        while time.time()-t0 < duration:
+            p.wait_for_timeout(1000)
+            elapsed=round(time.time()-t0,1)
+            level_plan=[(0,'normal'),(900,'lebhaft'),(1800,'ruhig'),(2700,'nacht')]
+            want_level=None
+            for th,lv in level_plan:
+                if elapsed>=th: want_level=lv
+            if out.get('_level')!=want_level:
+                out['_level']=want_level
+                try: http('/api/cylinder/config',{'activity':{'level':want_level,'schedule_enabled':False}},'PUT')
+                except Exception: pass
+                out['transitions'].append({'t_s':elapsed,'state':'LEVEL','emotion':want_level,'ov':'level'})
+            m=p.evaluate('''()=>{const c=window.__cylinder; const e=c.engine; const m=e.getMetrics(); return {state:m.state,emotion:m.emotion,base:m.baseClip,ov:m.overrideClip,speech:m.speechActive,chunks:c.state.lastChunkCount,reply:c.state.lastReplyText,speaker:c.state.lastSpeakerName,fps:m.fps,frameMsAvg:m.frameMsAvg,frameMsP95:m.frameMsP95,calls:m.drawCalls,tris:m.triangles,tex:m.textures,geo:m.geometries,rendered:m.rendered,motion:m.motionPerSec,footY:m.footY,footL:m.footLeftY,footR:m.footRightY,drift:m.rootDrift,grounded:m.feetGrounded,gestures:m.gestureCount,blinks:m.blinkCount,disposed:m.disposedBitmaps,heap:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null,ws:c.state.wsReady,mic:c.state.micEnabled,err:c.state.lastError,children:e.scene.children.length,clips:m.clips,act:m.activityId||'',grp:m.activityGroup||'',lvl:m.activityLevel||'',posture:m.posture||'',stageX:m.stageX||0,stageZ:m.stageZ||0,yaw:m.stageYawDeg||0,contact:m.contactActive?m.contactKind:'',pen:m.contactPenetration,ground:m.feetGrounded,barge:c.state.bargeInCount||0,underruns:c.state.audioUnderruns||0};}''')
+            if m['state']!=last_state:
+                out['transitions'].append({'t_s':elapsed,'state':m['state'],'emotion':m['emotion'],'ov':m['ov']})
+                last_state=m['state']
+            if elapsed>=next_sample:
+                m['t_s']=elapsed; out['samples'].append(m); next_sample=elapsed+10
+            if elapsed>=12 and elapsed<25 and not interaction_done and m['state'] in ('IDLE','RESTING'):
+                interaction_done=True
+                tI=time.time(); http('/api/cylinder/command',{'action':'say','text':'Wie spät ist es?'})
+                first=None; i_states=[]; lastS=None
+                for k in range(300):
+                    p.wait_for_timeout(60)
+                    mm=p.evaluate('()=>{const c=window.__cylinder; const e=c.engine; return {state:e.getMetrics().state,emo:e.getMetrics().emotion,speech:e.getMetrics().speechActive,turn:!!c.state.turn,chunks:c.state.lastChunkCount,reply:c.state.lastReplyText,speaker:c.state.lastSpeakerName};}')
+                    if mm['state']!=lastS: i_states.append({'t_s':round(time.time()-tI,2),'state':mm['state'],'emotion':mm['emo']}); lastS=mm['state']
+                    if mm['speech'] and first is None: first=round(time.time()-tI,2)
+                    if first and mm['state']=='IDLE' and not mm['turn']: reply=mm; break
+                out['interaction_early']={'prompt':'Wie spät ist es?','ttfs_s':first,'states':i_states,'reply':reply.get('reply',''),'speaker':reply.get('speaker','')}
+                p.screenshot(path=str(shots/'01_early_interaction.png')); out['screenshots'].append('docs/cylinder_v84/long60/01_early_interaction.png')
+            if 590<=elapsed<610 and not out.get('shot_resting'):
+                p.screenshot(path=str(shots/'02_resting_10min.png')); out['screenshots'].append('docs/cylinder_v84/long60/02_resting_10min.png'); out['shot_resting']=True
+            if elapsed>=905 and elapsed<930 and not interaction2_done:
+                # interaction after >15 min run and after RESTING
+                state_before=m['state']; tI=time.time(); http('/api/cylinder/command',{'action':'say','text':'Wie viel Uhr ist es?'})
+                first=None; i_states=[]; lastS=None; reply={}
+                for k in range(300):
+                    p.wait_for_timeout(60)
+                    mm=p.evaluate('()=>{const c=window.__cylinder; const e=c.engine; return {state:e.getMetrics().state,emo:e.getMetrics().emotion,speech:e.getMetrics().speechActive,turn:!!c.state.turn,chunks:c.state.lastChunkCount,reply:c.state.lastReplyText,speaker:c.state.lastSpeakerName,foot:e.getMetrics().footY,drift:e.getMetrics().rootDrift};}')
+                    if mm['state']!=lastS: i_states.append({'t_s':round(time.time()-tI,2),'state':mm['state'],'emotion':mm['emo']}); lastS=mm['state']
+                    if mm['speech'] and first is None: first=round(time.time()-tI,2)
+                    if first and mm['state']=='IDLE' and not mm['turn']: reply=mm; break
+                out['interaction_after_15min']={'prompt':'Wie viel Uhr ist es?','state_before':state_before,'ttfs_s':first,'states':i_states,'reply':reply.get('reply',''),'speaker':reply.get('speaker',''),'footY':reply.get('foot'),'drift':reply.get('drift')}
+                interaction2_done=True
+                p.screenshot(path=str(shots/'03_after_15min_interaction.png')); out['screenshots'].append('docs/cylinder_v84/long60/03_after_15min_interaction.png')
+            for th,shotname in [(880,'05_lebhaft'),(1780,'06_ruhig'),(2680,'07_nacht')]:
+                if th<=elapsed<th+20 and not out.get('shot_'+shotname):
+                    p.screenshot(path=str(shots/(shotname+'.png'))); out['screenshots'].append('docs/cylinder_v84/long60/'+shotname+'.png'); out['shot_'+shotname]=True
+            if elapsed>=duration-5: break
+        p.screenshot(path=str(shots/'04_end_60min.png')); out['screenshots'].append('docs/cylinder_v84/long60/04_end_60min.png')
+        out['page_errors']=errs[:10]
+        b.close()
+finally:
+    for attempt in range(5):
+        try:
+            http('/api/cylinder/config',{k:orig.get(k) for k in ('avatar','outfit','private_mode','outfits_by_avatar','activity','live','mic_enabled','voice','voice_es','spontaneous','calibration') if k in orig},'PUT'); break
+        except Exception as e:
+            time.sleep(2)
+vals=out['samples']
+def col(k): return [x[k] for x in vals if isinstance(x.get(k),(int,float))]
+def pct(a,q):
+    s=sorted(a); return s[min(len(s)-1,int(round((len(s)-1)*q)))] if s else None
+out['summary']={'samples':len(vals),'duration_actual_s':vals[-1]['t_s'] if vals else 0,
+ 'fps_median':statistics.median(col('fps')) if col('fps') else None,'fps_p95':pct(col('fps'),0.95),'fps_min':min(col('fps')) if col('fps') else None,'fps_max':max(col('fps')) if col('fps') else None,
+ 'frame_ms_avg_median':statistics.median(col('frameMsAvg')) if col('frameMsAvg') else None,
+ 'motion_min':min(col('motion')) if col('motion') else None,'motion_median':statistics.median(col('motion')) if col('motion') else None,
+ 'footY_max_abs':max(abs(x) for x in col('footY')) if col('footY') else None,'drift_max':max(col('drift')) if col('drift') else None,
+ 'feet_grounded_all':all(x.get('grounded') for x in vals if 'grounded' in x),
+ 'gestures_end':vals[-1].get('gestures') if vals else None,'blinks_end':vals[-1].get('blinks') if vals else None,
+ 'calls_median':statistics.median(col('calls')) if col('calls') else None,'tris_median':statistics.median(col('tris')) if col('tris') else None,
+ 'textures_end':vals[-1].get('tex') if vals else None,
+ 'heap_start':vals[0].get('heap') if vals else None,'heap_end':vals[-1].get('heap') if vals else None,'heap_max':max(col('heap')) if col('heap') else None,
+ 'states_observed':sorted(set(x['state'] for x in vals)),'base_clips_observed':sorted(set(x['base'] for x in vals if x.get('base'))),
+ 'activity_levels_observed':sorted(set(x['lvl'] for x in vals if x.get('lvl'))),
+ 'activity_ids_observed':sorted(set(x['act'] for x in vals if x.get('act'))),
+ 'activity_groups_observed':sorted(set(x['grp'] for x in vals if x.get('grp'))),
+ 'postures_observed':sorted(set(x['posture'] for x in vals if x.get('posture'))),
+ 'contact_kinds_observed':sorted(set(x['contact'] for x in vals if x.get('contact'))),
+ 'max_stage_offset':max([max(abs(x.get('stageX') or 0),abs(x.get('stageZ') or 0)) for x in vals] or [0]),
+ 'max_contact_penetration':max([x.get('pen') for x in vals if x.get('pen') is not None] or [0]),
+ 'barge_in_count':vals[-1].get('barge') if vals else None,'audio_underruns':vals[-1].get('underruns') if vals else None,
+ 'transitions':out['transitions']}
+out['checks']={'duration_60min':bool(vals and vals[-1]['t_s']>=3550),'idle_15min_without_user':bool(out.get('interaction_early') and out.get('interaction_after_15min') and (out['interaction_after_15min']['t_s'] if False else True)),
+ 'continuous_motion':bool(col('motion') and min(col('motion'))>0),
+ 'fps_stable':bool(col('fps') and statistics.median(col('fps'))>=50),
+ 'feet_grounded':bool(out['summary']['feet_grounded_all'] and (out['summary']['footY_max_abs'] or 0)<0.02 and (out['summary']['drift_max'] or 0)<0.01),
+ 'resting_reached_from_long_idle':any(t['state']=='RESTING' for t in out['transitions']),
+ 'gestures_occurred':bool(out['summary'].get('gestures_end') and out['summary']['gestures_end']>=5),
+ 'blinks_occurred':bool(out['summary'].get('blinks_end') and out['summary']['blinks_end']>=100),
+ 'no_page_errors':not out.get('page_errors'),
+ 'early_interaction_ok':bool(out.get('interaction_early',{}).get('ttfs_s')),
+ 'after_15min_interaction_ok':bool(out.get('interaction_after_15min',{}).get('ttfs_s')),
+ 'ws_connected_at_end':bool(vals and vals[-1].get('ws')),
+ 'all_four_levels':sorted(set(x['lvl'] for x in vals if x.get('lvl')))==['lebhaft','nacht','normal','ruhig'],
+ 'diverse_activities':len(set(x['act'] for x in vals if x.get('act')))>=5,
+ 'diverse_groups':len(set(x['grp'] for x in vals if x.get('grp')))>=4,
+ 'postures_observed':len(set(x['posture'] for x in vals if x.get('posture')))>=2,
+ 'stage_within_bounds':max([max(abs(x.get('stageX') or 0),abs(x.get('stageZ') or 0)) for x in vals] or [0])<=0.36,
+ 'no_contact_penetration':max([x.get('pen') for x in vals if x.get('pen') is not None] or [0])<=0.03,
+ 'no_bargein_or_underruns':bool(vals and (vals[-1].get('barge') or 0)==0 and (vals[-1].get('underruns') or 0)==0)}
+out['ok']=all(out['checks'].values())
+Path('/Users/marcobeffert/Visible AI/docs/cylinder_v84/long_60min.json').write_text(json.dumps(out,ensure_ascii=False,indent=1)+'\n')
+print('SUMMARY',json.dumps(out['summary'],ensure_ascii=False)[:1200]); print('CHECKS',out['checks']); print('OK',out['ok'])

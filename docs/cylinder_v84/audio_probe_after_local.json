@@ -1,0 +1,170 @@
+{
+ "version": "v84",
+ "timestamp": "2026-12-31 15:31:20",
+ "base": "http://127.0.0.1:19460",
+ "method": "Real /cylinder page in headless Edge; state.master tapped to ScriptProcessor -> real WAV; speak_chunk WS frames and AudioBufferSource.start times logged; gaps measured from actual output RMS.",
+ "turns": [
+  {
+   "id": "long_companion",
+   "prompt": "Erzähl mir ausführlich, was dich als Companion ausmacht und was dir wichtig ist.",
+   "first_audio_s": 2.265,
+   "wall_s": 9.5,
+   "reply": "Ich bin ehrlich, authentisch und halte auch mal selbst die Meinung durch ohne unnötig herumzuhüpfen.",
+   "chunk_count": 2,
+   "chunks": [
+    {
+     "index": 0,
+     "text": "Ich bin ehrlich, authentisch und halte auch mal selbst die Meinung durch",
+     "duration": 4.621,
+     "tts_ms": 267
+    },
+    {
+     "index": 1,
+     "text": "ohne unnötig herumzuhüpfen.",
+     "duration": 2.177,
+     "tts_ms": 109
+    }
+   ],
+   "turn_events": [
+    {
+     "t": 1798727484.413,
+     "type": "turn_done",
+     "state": null,
+     "chunks": 2
+    }
+   ],
+   "interrupt_sent": false,
+   "scheduling": [
+    {
+     "gap_s": 0.0,
+     "late_s": -4.594,
+     "when": 8.02,
+     "now": 3.42
+    }
+   ],
+   "audio": {
+    "audio_s": 9.39,
+    "peak_rms": 0.4603,
+    "gaps": [
+     {
+      "start": 3.28,
+      "dur": 0.27
+     },
+     {
+      "start": 4.43,
+      "dur": 0.25
+     },
+     {
+      "start": 8.73,
+      "dur": 0.19
+     }
+    ],
+    "gap_count": 3,
+    "max_gap_s": 0.27,
+    "leading_s": 2.32,
+    "trailing_s": 0.33
+   },
+   "wav": "docs/cylinder_v84/audio_after_local/after_long_companion.wav",
+   "max_sched_gap_s": 0.0,
+   "max_late_s": -4.594
+  },
+  {
+   "id": "story",
+   "prompt": "Erzähl mir eine kleine Geschichte über einen ruhigen Nachmittag am Meer.",
+   "first_audio_s": 2.109,
+   "wall_s": 8.07,
+   "reply": "Wir saßen da, die Sonne sank langsam und das Rauschen des Meeres war unser Soundtrack.",
+   "chunk_count": 1,
+   "chunks": [
+    {
+     "index": 0,
+     "text": "Wir saßen da, die Sonne sank langsam und das Rauschen des Meeres war unser Soundtrack.",
+     "duration": 5.551,
+     "tts_ms": 228
+    }
+   ],
+   "turn_events": [
+    {
+     "t": 1798727493.644,
+     "type": "turn_done",
+     "state": null,
+     "chunks": 1
+    }
+   ],
+   "interrupt_sent": false,
+   "scheduling": [],
+   "audio": {
+    "audio_s": 8.02,
+    "peak_rms": 0.4235,
+    "gaps": [
+     {
+      "start": 4.79,
+      "dur": 0.18
+     }
+    ],
+    "gap_count": 1,
+    "max_gap_s": 0.18,
+    "leading_s": 2.15,
+    "trailing_s": 0.37
+   },
+   "wav": "docs/cylinder_v84/audio_after_local/after_story.wav",
+   "max_sched_gap_s": 0,
+   "max_late_s": 0
+  },
+  {
+   "id": "friendship",
+   "prompt": "Gib mir bitte eine längere, ausführliche Antwort über Freundschaft.",
+   "first_audio_s": 1.787,
+   "wall_s": 8.98,
+   "reply": "Freundschaft ist dieses einfache Gefühl, wenn man einfach verstanden wird und gemeinsam lachen kann.",
+   "chunk_count": 1,
+   "chunks": [
+    {
+     "index": 0,
+     "text": "Freundschaft ist dieses einfache Gefühl, wenn man einfach verstanden wird und gemeinsam lachen kann.",
+     "duration": 6.731,
+     "tts_ms": 253
+    }
+   ],
+   "turn_events": [
+    {
+     "t": 1798727501.456,
+     "type": "turn_done",
+     "state": null,
+     "chunks": 1
+    }
+   ],
+   "interrupt_sent": false,
+   "scheduling": [],
+   "audio": {
+    "audio_s": 8.96,
+    "peak_rms": 0.4267,
+    "gaps": [
+     {
+      "start": 4.65,
+      "dur": 0.29
+     },
+     {
+      "start": 6.87,
+      "dur": 0.25
+     }
+    ],
+    "gap_count": 2,
+    "max_gap_s": 0.29,
+    "leading_s": 2.07,
+    "trailing_s": 0.32
+   },
+   "wav": "docs/cylinder_v84/audio_after_local/after_friendship.wav",
+   "max_sched_gap_s": 0,
+   "max_late_s": 0
+  }
+ ],
+ "checks": {
+  "all_turns_answered": true,
+  "no_interrupt_sent": true,
+  "no_chunk_gap_gt_0_18": true,
+  "no_audio_gap_gt_0_42": true,
+  "median_first_audio_s": 2.109
+ },
+ "page_errors": []
+}

@@ -1,0 +1,81 @@
+{
+ "version": "v84",
+ "timestamp": "2026-12-31 15:59:42",
+ "base": "Spooky production (HTTPS owner network)",
+ "checks": {
+  "web_build_v84": true,
+  "cylinder_route": true,
+  "control_route": true,
+  "outfits_all_four": true,
+  "outfits_by_avatar_present": true,
+  "voice_preview_de_ok": true,
+  "voice_preview_es_ok": true,
+  "control_private_off_disables_basis_nude": true,
+  "control_private_on": true,
+  "set_private_ws_sent": true,
+  "control_private_on_enables_all": true,
+  "basis_applied_live": true,
+  "same_engine_object": true,
+  "camera_unchanged": true,
+  "nude_applied_live": true,
+  "avatar_switch_consistent": true,
+  "mark_sport_applied": true,
+  "mateo_nude_persisted": true,
+  "private_off_fallback_alltag": true,
+  "stored_map_kept": true,
+  "private_on_restores_nude": true,
+  "control_activity_ui": true,
+  "activity_level_applied": true,
+  "schedule_night_ruhig": true,
+  "private_activity_blocked_normal": true,
+  "control_preview_played": true,
+  "no_page_errors": true,
+  "restored_original": true
+ },
+ "steps": [],
+ "errors": [],
+ "limits": [
+  "Headless Edge on Mac against real Spooky service; no physical cylinder/iPhone."
+ ],
+ "health": {
+  "status": "ok",
+  "web_build": "mateo-v84"
+ },
+ "original_config": {
+  "avatar": "jannik_schumann",
+  "outfit": "alltag",
+  "private_mode": false,
+  "outfits_by_avatar": {
+   "jannik_schumann": "alltag"
+  },
+  "voice": "piper:de_DE-thorsten-medium",
+  "voice_es": "piper:es_ES-sharvard-medium",
+  "live": true,
+  "mic_enabled": true
+ },
+ "preview": {
+  "de": {
+   "tts_ms": 1089,
+   "duration": 2.853,
+   "bytes": 125854,
+   "voice": "piper:de_DE-thorsten-medium"
+  },
+  "es": {
+   "tts_ms": 1332,
+   "duration": 4.109,
+   "bytes": 181248,
+   "voice": "piper:es_ES-sharvard-medium"
+  }
+ },
+ "control_preview_info": "Hörprobe: Hallo, ich bin Mateo. Schön, dass du da bist! · 2.86 s Audio · 1084 ms Synthese · piper:de_DE-thorsten-medium",
+ "page_errors": [],
+ "restored": {
+  "avatar": "jannik_schumann",
+  "outfit": "alltag",
+  "private_mode": false,
+  "outfits_by_avatar": {
+   "jannik_schumann": "alltag"
+  }
+ },
+ "ok": true
+}

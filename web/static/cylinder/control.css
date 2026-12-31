@@ -43,3 +43,8 @@ label.check input { width: 18px; height: 18px; accent-color: #f2b880; }
 .private-status.on { background: rgba(242,184,128,.14); border-color: #f2b880; color: #ffd7ae; }
 .preview-audio { width: 100%; margin-top: 10px; }
 select option:disabled { color: #6b6159; }
+
+.act-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 18px; align-items: start; }
+.act-check { margin-top: 28px; }
+.schedule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 12px; margin-top: 10px; }
+.schedule-grid label { margin-top: 0; }

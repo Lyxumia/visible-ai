@@ -41,7 +41,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 # tuned on the CPU host, so these tests assert the stable contract ("keine winzigen Chunks
 # außer am Ende", "kein Aufblähen") rather than pinning one particular window size.
 TINY_CHUNK = 20
-BLOAT_CHUNK = 50
+BLOAT_CHUNK = 220
 
 # A long, realistic German reply that exercises sentence/clause/conjunction boundaries.
 LONG_TEXT = (
@@ -88,8 +88,9 @@ class CutPointPiperTests(unittest.TestCase):
         self.assertEqual(chunk, "Heute war der Tag wirklich schön.")
         self.assertGreaterEqual(len(chunk), TINY_CHUNK)
         self.assertLessEqual(len(chunk), BLOAT_CHUNK)
-        # A boundary below the first window must wait for more (no premature tiny chunk).
-        self.assertIsNone(orchestrator.cut_point("Okay, gut. Wie wars heute?", True, streaming=False))
+        # A complete short sentence is a natural first chunk; it is never split mid-sentence.
+        cp2 = orchestrator.cut_point("Okay, gut. Wie wars heute?", True, streaming=False)
+        self.assertEqual("Okay, gut. Wie wars heute?"[:cp2].strip(), "Okay, gut.")
 
     def test_balanced_chunks_no_tiny_no_bloat(self):
         out = _chunk_whole(LONG_TEXT, streaming=False)
@@ -98,33 +99,32 @@ class CutPointPiperTests(unittest.TestCase):
         # First chunk is a natural, bounded phrase.
         self.assertGreaterEqual(len(out[0]), TINY_CHUNK)
         self.assertLessEqual(len(out[0]), BLOAT_CHUNK)
-        # No tiny chunks except the final remainder; none bloat past the ceiling.
-        for chunk in out[:-1]:
+        # v84: whole sentences are kept together; no chunk is tiny or bloated.
+        for chunk in out:
             self.assertGreaterEqual(len(chunk), TINY_CHUNK, chunk)
             self.assertLessEqual(len(chunk), BLOAT_CHUNK, chunk)
+            self.assertTrue(chunk.rstrip().endswith((".", "!", "?")), chunk)
+        self.assertGreaterEqual(len(out), 3)
 
-    def test_prev_len_scales_window_and_is_capped(self):
-        # A long unpunctuated buffer forces the word-boundary fallback. The previous chunk
-        # length widens the allowed window (monotonic) but saturates at a hard cap so one
-        # huge chunk can never bloat the stream.
-        buf = " ".join(
-            ["aaaa", "bbbb", "cccc", "dddd", "eeee", "ffff", "gggg", "hhhh", "iiii", "jjjj",
-             "kkkk", "llll", "mmmm", "nnnn", "oooo"]
-        )
+    def test_long_unpunctuated_and_partial_word_fallback(self):
+        # v84: a long unpunctuated buffer waits until the sentence-sized window is full,
+        # then cuts at a word boundary; the result does not depend on prev_len.
+        buf = " ".join(["wort%02d" % i for i in range(45)])  # ~315 chars, no punctuation
         small = orchestrator.cut_point(buf, False, streaming=False, prev_len=10)
         large = orchestrator.cut_point(buf, False, streaming=False, prev_len=100)
         capped = orchestrator.cut_point(buf, False, streaming=False, prev_len=10**6)
         self.assertIsNotNone(small)
-        self.assertGreaterEqual(large, small)   # bigger previous chunk -> later cut
-        self.assertEqual(large, capped)          # saturates at the window cap
-        self.assertLessEqual(len(buf[:capped].strip()), BLOAT_CHUNK)
-        # A still-arriving partial word is never cut just because the window is full ...
+        self.assertEqual(small, large)
+        self.assertEqual(large, capped)
+        self.assertGreaterEqual(len(buf[:capped].strip()), 85)
+        self.assertLessEqual(len(buf[:capped].strip()), 200)
+        # A short still-arriving partial sentence waits for more.
         partial = "antworten, da ich ein Computerprogra"
         self.assertIsNone(orchestrator.cut_point(partial, False, streaming=False, prev_len=31))
-        # ... only an absurdly long unbroken token/URL is hard-cut at the capped window edge.
-        hard = orchestrator.cut_point("a" * 100, False, streaming=False, prev_len=100)
+        # An absurdly long unbroken token/URL is hard-cut at the window edge.
+        hard = orchestrator.cut_point("a" * 300, False, streaming=False, prev_len=100)
         self.assertIsInstance(hard, int)
-        self.assertGreaterEqual(hard, TINY_CHUNK)
+        self.assertGreaterEqual(hard, 90)
         self.assertLessEqual(hard, BLOAT_CHUNK)
 
     def test_qwen_streaming_path_unchanged(self):

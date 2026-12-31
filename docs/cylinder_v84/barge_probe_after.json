@@ -1,0 +1,45 @@
+{
+ "turns": [
+  {
+   "n": 0,
+   "interrupted": false,
+   "bargeInCount": 0,
+   "reply": "Ich bin ehrlich, authentisch und halte es einfach locker bei dir durch.",
+   "chunks": 1,
+   "states": [
+    {
+     "t": 1.79,
+     "state": "SPEAKING",
+     "rec": false
+    },
+    {
+     "t": 6.39,
+     "state": "IDLE",
+     "rec": false
+    }
+   ],
+   "wall": 6.39
+  },
+  {
+   "n": 1,
+   "interrupted": false,
+   "bargeInCount": 0,
+   "reply": "Ich bin dein Freund, ehrlich und mit gutem Sinn für Humor.",
+   "chunks": 1,
+   "states": [
+    {
+     "t": 1.88,
+     "state": "SPEAKING",
+     "rec": false
+    },
+    {
+     "t": 5.91,
+     "state": "IDLE",
+     "rec": false
+    }
+   ],
+   "wall": 5.91
+  }
+ ],
+ "page_errors": []
+}

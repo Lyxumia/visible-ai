@@ -278,47 +278,44 @@ def cut_point(buf: str, first: bool, streaming: bool = True, prev_len: int | Non
                 return sp + 1
             return 680
         return None
-    # Classic full-chunk synthesis (Piper / AVSpeech fallback): keep natural sentence prosody and only split
-    # at a clause/word boundary when a very long sentence has no punctuation yet.
-    # Chunks are kept roughly uniform in size: on the CPU-only Windows host the LLM generates ~16-19
-    # characters/s while calmer Piper speech consumes ~16-17 characters/s. If a short chunk is followed by a
-    # much longer one, the next chunk (LLM + Piper) arrives after the short audio ended and playback gaps.
-    # A balanced window prevents those size jumps and keeps the spoken stream gapless without a large pre-roll.
+    # Classic full-chunk synthesis (Piper / AVSpeech fallback): keep related sentence parts
+    # together instead of cutting mid-clause. The first chunk stays small (first complete
+    # sentence or a natural clause of a long sentence) for fast response; later chunks
+    # coalesce whole sentences up to ~200 chars so playback has a comfortable buffer and
+    # no artificial mid-sentence TTS boundary is heard.
     if first:
-        min_chars, max_chars = 32, 42
-    else:
-        prev = int(prev_len or 36)
-        min_chars = 28
-        max_chars = max(36, min(44, prev + 2))
-    cands = []
-    for m in sentences:
-        if min_chars <= m.end() <= max_chars:
-            cands.append(m.end())
-            break
+        if sentences:
+            for m in sentences:
+                if m.end() <= 120:
+                    return m.end()
+                break
+        for cm in clauses:
+            if 60 <= cm.end() <= 110:
+                return cm.end()
+        if len(buf) >= 105:
+            sp = buf.rfind(" ", 48, 105)
+            if sp > 0:
+                return sp + 1
+            if len(buf) >= 160:
+                return 105
+        return None
+    if sentences:
+        ends = [m.end() for m in sentences if m.end() <= 210]
+        if ends:
+            if ends[-1] >= 85 or len(ends) >= 2:
+                return ends[-1]
+            return None
     for cm in clauses:
-        if min_chars <= cm.end() <= max_chars:
-            cands.append(cm.end())
-            break
-    for cm in CONJ_RE.finditer(buf):
-        if min_chars <= cm.start() <= max_chars:
-            cands.append(cm.start())
-            break
-    if cands:
-        return min(cands)
-    # No natural punctuation boundary in the target window: cut at a word boundary only once the window is full
-    # so we neither fragment phrases early nor wait for an arbitrarily long unpunctuated sentence.
-    if len(buf) >= max_chars:
-        sp = buf.rfind(" ", min_chars, max_chars + 1)
+        if 85 <= cm.end() <= 190:
+            return cm.end()
+    if len(buf) >= 190:
+        sp = buf.rfind(" ", 92, 190)
         if sp > 0:
             return sp + 1
-        sp = buf.rfind(" ", 0, max_chars + 1)
-        if sp + 1 >= min_chars:
+        sp = buf.rfind(" ", 0, 190)
+        if sp + 1 >= 80:
             return sp + 1
-        # Do not cut a still-arriving word just because the window is full: wait for the next space
-        # (streaming deltas are partial words). Only an absurdly long unbroken token/URL is hard-cut
-        # at the window edge so processing always terminates and never emits empty/tiny chunks.
-        if len(buf) >= max_chars * 2:
-            return max_chars
+        return 190
     return None
 
 

@@ -103,8 +103,34 @@
     setVal('calSafeBottom', Math.round((Number(cal.safe_bottom) || 0) * 1000) / 10);
     setVal('calBg', cal.background || '#000000');
     setVal('calProjection', cal.projection || 'cylinder');
+    renderActivity(c.activity || {});
     var liveBtn = $('liveBtn'); if (liveBtn) liveBtn.textContent = c.live === false ? 'Live-Modus aktivieren' : 'Live-Modus pausieren';
     var micBtn = $('micBtn'); if (micBtn) micBtn.textContent = c.mic_enabled === false ? 'Mikrofon einschalten' : 'Mikrofon ausschalten';
+  }
+  function renderActivity(a) {
+    setVal('activityLevel', a.level || 'normal');
+    setCheck('activityScheduleEnabled', !!a.schedule_enabled);
+    var sch = a.schedule || [];
+    for (var i = 0; i < 4; i++) {
+      var s = sch[i] || { start: ['07:00','09:00','18:00','22:00'][i], end: ['09:00','18:00','22:00','07:00'][i], level: 'normal' };
+      setVal('schStart' + i, s.start || '00:00'); setVal('schEnd' + i, s.end || '23:59'); setVal('schLevel' + i, s.level || 'normal');
+    }
+    var hint = $('activityHint');
+    if (hint) hint.textContent = a.schedule_enabled ? 'Tagesrhythmus aktiv – manuelle Auswahl gilt sofort bis zum nächsten geplanten Wechsel.' : 'Manuelle Auswahl wird sofort übernommen und gespeichert.';
+  }
+  function readActivity() {
+    var sch = [];
+    for (var i = 0; i < 4; i++) {
+      var st = ($('schStart' + i) && $('schStart' + i).value) || '00:00';
+      var en = ($('schEnd' + i) && $('schEnd' + i).value) || '23:59';
+      var lv = ($('schLevel' + i) && $('schLevel' + i).value) || 'normal';
+      sch.push({ start: st, end: en, level: lv });
+    }
+    return { level: ($('activityLevel') && $('activityLevel').value) || 'normal', schedule_enabled: !!($('activityScheduleEnabled') && $('activityScheduleEnabled').checked), schedule: sch };
+  }
+  function saveActivity() {
+    saveConfig({ activity: readActivity() }).then(applyImmediate);
+    showHint('Aktivität gespeichert – die Zylinderanzeige übernimmt sie sofort.');
   }
   function loadConfig() {
     return api('/api/cylinder/config').then(function (j) {
@@ -139,7 +165,7 @@
       if (meta) meta.textContent = online ? ((r.avatar || '–') + ' · ' + (r.outfit || '–') + ' · ' + (r.emotion || '–') + ' · ' + (r.fps || 0) + ' FPS' + (r.privateMode ? ' · privat' : '')) : '';
       if (detail) {
         if (!online) detail.textContent = 'Öffne die Zylinderansicht auf dem Anzeigegerät oder im Browser (/cylinder).';
-        else detail.textContent = 'Clip: ' + (r.overrideClip || r.baseClip || '–') + ' · Bewegung: ' + (r.motionPerSec || 0) + ' m/s · Füße am Boden: ' + (r.feetGrounded ? 'ja' : 'nein') + ' (' + (r.footY || 0) + ' m) · Standortabweichung: ' + (r.rootDrift || 0) + ' m · Mikrofon: ' + (r.micEnabled ? 'an' : 'aus') + (r.lastError ? ' · Fehler: ' + r.lastError : '');
+        else detail.textContent = 'Clip: ' + (r.overrideClip || r.baseClip || '–') + ' · Aktivität: ' + (r.activityLevel || '–') + (r.activityId ? ' / ' + r.activityId : '') + ' · Haltung: ' + (r.posture || '–') + ' · Bewegung: ' + (r.motionPerSec || 0) + ' m/s · Füße/Kontakt: ' + (r.feetGrounded ? 'ja' : 'nein') + ' (' + (r.footY || 0) + ' m) · Standort: ' + (r.stageX || 0) + '/' + (r.stageZ || 0) + ' m, ' + (r.stageYawDeg || 0) + '°' + (r.contactActive ? ' · Scheibenkontakt: ' + (r.contactKind || 'an') : '') + ' · Mikrofon: ' + (r.micEnabled ? 'an' : 'aus') + (r.lastError ? ' · Fehler: ' + r.lastError : '');
       }
     }).catch(function () {});
   }
@@ -217,6 +243,9 @@
       var t = ($('sayText') && $('sayText').value || '').trim();
       if (t) command('say', { text: t });
     });
+    $('activityLevel').addEventListener('change', saveActivity);
+    $('activityScheduleEnabled').addEventListener('change', saveActivity);
+    $('activitySaveBtn').addEventListener('click', saveActivity);
     $('calSaveBtn').addEventListener('click', function () {
       saveConfig({ calibration: readCalibration() });
       showHint('Kalibrierung gespeichert – die Zylinderanzeige übernimmt sie automatisch.');

@@ -1,0 +1,76 @@
+{
+ "interrupts": 0,
+ "events": [],
+ "turns": [
+  {
+   "n": 0,
+   "interrupted": false,
+   "interrupt_frames": 0,
+   "reply": "Worüber genau möchtest du reden? Ich höre zu.",
+   "chunks": 2,
+   "states": [
+    {
+     "t": 0.17,
+     "state": "THINKING",
+     "rec": false
+    },
+    {
+     "t": 1.12,
+     "state": "ATTENTIVE",
+     "rec": true
+    },
+    {
+     "t": 1.33,
+     "state": "LISTENING",
+     "rec": true
+    },
+    {
+     "t": 2.48,
+     "state": "SPEAKING",
+     "rec": true
+    },
+    {
+     "t": 3.0,
+     "state": "THINKING",
+     "rec": false
+    },
+    {
+     "t": 4.34,
+     "state": "SPEAKING",
+     "rec": false
+    },
+    {
+     "t": 7.39,
+     "state": "IDLE",
+     "rec": false
+    }
+   ],
+   "wall": 7.39
+  },
+  {
+   "n": 1,
+   "interrupted": false,
+   "interrupt_frames": 0,
+   "reply": "Ich bin echt, humorvoll und halte auch einfach mit. Dein Zuhören ist mir wichtig.",
+   "chunks": 2,
+   "states": [
+    {
+     "t": 0.11,
+     "state": "THINKING",
+     "rec": false
+    },
+    {
+     "t": 1.37,
+     "state": "SPEAKING",
+     "rec": false
+    },
+    {
+     "t": 6.77,
+     "state": "IDLE",
+     "rec": false
+    }
+   ],
+   "wall": 6.77
+  }
+ ]
+}

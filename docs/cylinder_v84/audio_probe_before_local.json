@@ -1,0 +1,292 @@
+{
+ "version": "v84",
+ "timestamp": "2026-12-31 15:07:41",
+ "base": "http://127.0.0.1:19460",
+ "method": "Real /cylinder page in headless Edge; state.master tapped to ScriptProcessor -> real WAV; speak_chunk WS frames and AudioBufferSource.start times logged; gaps measured from actual output RMS.",
+ "turns": [
+  {
+   "id": "long_companion",
+   "prompt": "Erzähl mir ausführlich, was dich als Companion ausmacht und was dir wichtig ist.",
+   "first_audio_s": 11.446,
+   "wall_s": 19.06,
+   "reply": "Ich bin einfach ich, authentisch und ehrlich. Vor allem zählt die Verbindung zwischen uns.",
+   "chunk_count": 3,
+   "chunks": [
+    {
+     "index": 0,
+     "text": "Ich bin einfach ich, authentisch",
+     "duration": 2.479,
+     "tts_ms": 218
+    },
+    {
+     "index": 1,
+     "text": "und ehrlich. Vor allem zählt die",
+     "duration": 3.109,
+     "tts_ms": 141
+    },
+    {
+     "index": 2,
+     "text": "Verbindung zwischen uns.",
+     "duration": 1.6,
+     "tts_ms": 92
+    }
+   ],
+   "turn_events": [
+    {
+     "t": 1798726074.659,
+     "type": "turn_done",
+     "state": null,
+     "chunks": 3
+    }
+   ],
+   "interrupt_sent": false,
+   "scheduling": [
+    {
+     "gap_s": 0.0,
+     "late_s": -2.389,
+     "when": 14.91,
+     "now": 12.52
+    },
+    {
+     "gap_s": 0.0,
+     "late_s": -5.408,
+     "when": 18.02,
+     "now": 12.61
+    }
+   ],
+   "audio": {
+    "audio_s": 18.94,
+    "peak_rms": 0.5625,
+    "gaps": [
+     {
+      "start": 0,
+      "dur": 11.51
+     },
+     {
+      "start": 12.84,
+      "dur": 0.25
+     },
+     {
+      "start": 14.9,
+      "dur": 0.8
+     },
+     {
+      "start": 18.41,
+      "dur": 0.51
+     }
+    ],
+    "gap_count": 4,
+    "max_gap_s": 11.51,
+    "internal_gaps": [
+     {
+      "start": 12.84,
+      "dur": 0.25
+     },
+     {
+      "start": 14.9,
+      "dur": 0.8
+     }
+    ],
+    "max_internal_gap_s": 0.8,
+    "internal_gap_count": 2
+   },
+   "wav": "docs/cylinder_v84/audio_before_local/before_long_companion.wav",
+   "max_sched_gap_s": 0.0,
+   "max_late_s": -2.389
+  },
+  {
+   "id": "story",
+   "prompt": "Erzähl mir eine kleine Geschichte über einen ruhigen Nachmittag am Meer.",
+   "first_audio_s": 1.425,
+   "wall_s": 8.17,
+   "reply": "Wir saßen, Sonne sank langsam, Musik im Hintergrund. War einfach perfekt.",
+   "chunk_count": 2,
+   "chunks": [
+    {
+     "index": 0,
+     "text": "Wir saßen, Sonne sank langsam, Musik im",
+     "duration": 3.273,
+     "tts_ms": 177
+    },
+    {
+     "index": 1,
+     "text": "Hintergrund. War einfach perfekt.",
+     "duration": 3.065,
+     "tts_ms": 132
+    }
+   ],
+   "turn_events": [
+    {
+     "t": 1798726083.585,
+     "type": "turn_done",
+     "state": null,
+     "chunks": 2
+    }
+   ],
+   "interrupt_sent": false,
+   "scheduling": [
+    {
+     "gap_s": 0.0,
+     "late_s": -3.195,
+     "when": 24.74,
+     "now": 21.54
+    }
+   ],
+   "audio": {
+    "audio_s": 8.11,
+    "peak_rms": 0.4992,
+    "gaps": [
+     {
+      "start": 0,
+      "dur": 1.49
+     },
+     {
+      "start": 2.41,
+      "dur": 0.22
+     },
+     {
+      "start": 3.76,
+      "dur": 0.23
+     },
+     {
+      "start": 5.66,
+      "dur": 0.88
+     },
+     {
+      "start": 7.77,
+      "dur": 0.31
+     }
+    ],
+    "gap_count": 5,
+    "max_gap_s": 1.49,
+    "internal_gaps": [
+     {
+      "start": 2.41,
+      "dur": 0.22
+     },
+     {
+      "start": 3.76,
+      "dur": 0.23
+     },
+     {
+      "start": 5.66,
+      "dur": 0.88
+     }
+    ],
+    "max_internal_gap_s": 0.88,
+    "internal_gap_count": 3
+   },
+   "wav": "docs/cylinder_v84/audio_before_local/before_story.wav",
+   "max_sched_gap_s": 0.0,
+   "max_late_s": -3.195
+  },
+  {
+   "id": "friendship",
+   "prompt": "Gib mir bitte eine längere, ausführliche Antwort über Freundschaft.",
+   "first_audio_s": 1.426,
+   "wall_s": 8.94,
+   "reply": "Freundschaft ist echt, wenn man einfach da ist und versteht, ohne viel reden zu müssen.",
+   "chunk_count": 3,
+   "chunks": [
+    {
+     "index": 0,
+     "text": "Freundschaft ist echt, wenn man einfach",
+     "duration": 3.136,
+     "tts_ms": 167
+    },
+    {
+     "index": 1,
+     "text": "da ist und versteht, ohne viel reden zu",
+     "duration": 3.308,
+     "tts_ms": 158
+    },
+    {
+     "index": 2,
+     "text": "müssen.",
+     "duration": 0.593,
+     "tts_ms": 71
+    }
+   ],
+   "turn_events": [
+    {
+     "t": 1798726092.058,
+     "type": "turn_done",
+     "state": null,
+     "chunks": 3
+    }
+   ],
+   "interrupt_sent": false,
+   "scheduling": [
+    {
+     "gap_s": 0.0,
+     "late_s": -2.833,
+     "when": 32.78,
+     "now": 29.95
+    },
+    {
+     "gap_s": 0.0,
+     "late_s": -6.072,
+     "when": 36.09,
+     "now": 30.02
+    }
+   ],
+   "audio": {
+    "audio_s": 8.87,
+    "peak_rms": 0.5383,
+    "gaps": [
+     {
+      "start": 0,
+      "dur": 1.54
+     },
+     {
+      "start": 2.98,
+      "dur": 0.55
+     },
+     {
+      "start": 5.01,
+      "dur": 0.21
+     },
+     {
+      "start": 6.09,
+      "dur": 0.36
+     },
+     {
+      "start": 8.42,
+      "dur": 0.43
+     }
+    ],
+    "gap_count": 5,
+    "max_gap_s": 1.54,
+    "internal_gaps": [
+     {
+      "start": 2.98,
+      "dur": 0.55
+     },
+     {
+      "start": 5.01,
+      "dur": 0.21
+     },
+     {
+      "start": 6.09,
+      "dur": 0.36
+     }
+    ],
+    "max_internal_gap_s": 0.55,
+    "internal_gap_count": 3
+   },
+   "wav": "docs/cylinder_v84/audio_before_local/before_friendship.wav",
+   "max_sched_gap_s": 0.0,
+   "max_late_s": -2.833
+  }
+ ],
+ "checks": {
+  "all_turns_answered": true,
+  "no_interrupt_sent": true,
+  "no_chunk_gap_gt_0_18": true,
+  "no_audio_gap_gt_0_35": false,
+  "median_first_audio_s": 1.426,
+  "no_audio_gap_gt_0_42": false
+ },
+ "page_errors": [],
+ "note": "Baseline v83 run; gaps list includes leading/trailing silence, internal_gaps added by analysis for direct comparison."
+}

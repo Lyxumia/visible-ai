@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0f0d0c">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="/static/cylinder/control.css?v=2">
+  <link rel="stylesheet" href="/static/cylinder/control.css?v=3">
 </head>
 <body>
   <main class="ctl-wrap">
@@ -97,6 +97,43 @@
         <input id="sayText" class="input" type="text" maxlength="200" placeholder="Kurzer Testtext …" value="Hallo, ich bin da.">
       </section>
 
+      <section class="card span-2" aria-labelledby="activityTitle">
+        <h2 id="activityTitle">Aktivität &amp; Tagesrhythmus</h2>
+        <div class="act-grid">
+          <div>
+            <label for="activityLevel">Aktivitätslevel</label>
+            <select id="activityLevel" class="input">
+              <option value="nacht">Nacht · sehr ruhig, Sitzen/Entspannen</option>
+              <option value="ruhig">Ruhig · entspannt, gelegentliche Bewegung</option>
+              <option value="normal">Normal · ausgewogene Mischung</option>
+              <option value="lebhaft">Lebhaft · mehr Gesten und Bewegung</option>
+            </select>
+          </div>
+          <div>
+            <label class="check act-check"><input id="activityScheduleEnabled" type="checkbox"> Tagesrhythmus automatisch</label>
+            <p id="activityHint" class="hint">Manuelle Auswahl wird sofort übernommen und gespeichert.</p>
+          </div>
+        </div>
+        <div id="scheduleRows" class="schedule-grid">
+          <div><label for="schStart0">Von 1</label><input id="schStart0" class="input" type="time" value="07:00"></div>
+          <div><label for="schEnd0">Bis 1</label><input id="schEnd0" class="input" type="time" value="09:00"></div>
+          <div><label for="schLevel0">Level 1</label><select id="schLevel0" class="input"><option value="nacht">Nacht</option><option value="ruhig">Ruhig</option><option value="normal">Normal</option><option value="lebhaft">Lebhaft</option></select></div>
+          <div><label for="schStart1">Von 2</label><input id="schStart1" class="input" type="time" value="09:00"></div>
+          <div><label for="schEnd1">Bis 2</label><input id="schEnd1" class="input" type="time" value="18:00"></div>
+          <div><label for="schLevel1">Level 2</label><select id="schLevel1" class="input"><option value="nacht">Nacht</option><option value="ruhig">Ruhig</option><option value="normal">Normal</option><option value="lebhaft">Lebhaft</option></select></div>
+          <div><label for="schStart2">Von 3</label><input id="schStart2" class="input" type="time" value="18:00"></div>
+          <div><label for="schEnd2">Bis 3</label><input id="schEnd2" class="input" type="time" value="22:00"></div>
+          <div><label for="schLevel2">Level 3</label><select id="schLevel2" class="input"><option value="nacht">Nacht</option><option value="ruhig">Ruhig</option><option value="normal">Normal</option><option value="lebhaft">Lebhaft</option></select></div>
+          <div><label for="schStart3">Von 4</label><input id="schStart3" class="input" type="time" value="22:00"></div>
+          <div><label for="schEnd3">Bis 4</label><input id="schEnd3" class="input" type="time" value="07:00"></div>
+          <div><label for="schLevel3">Level 4</label><select id="schLevel3" class="input"><option value="nacht">Nacht</option><option value="ruhig">Ruhig</option><option value="normal">Normal</option><option value="lebhaft">Lebhaft</option></select></div>
+        </div>
+        <div class="row-buttons">
+          <button id="activitySaveBtn" class="btn btn-primary" type="button">Aktivität &amp; Rhythmus speichern</button>
+        </div>
+        <p class="hint">Das Level steuert Aktivitätsauswahl, Häufigkeit und Intensität – nicht die Animationsgeschwindigkeit. Privatmodus-Aktivitäten laufen nur bei aktivem Privatmodus und Outfit Nude.</p>
+      </section>
+
       <section class="card span-2" aria-labelledby="calTitle">
         <h2 id="calTitle">Zylinderdarstellung kalibrieren</h2>
         <div class="cal-grid">
@@ -124,6 +161,6 @@
     </div>
     <p class="footer-links"><a href="/admin">Administration</a> · <a href="/cylinder" target="_blank" rel="noopener">Zylinderansicht öffnen</a></p>
   </main>
-  <script src="/static/cylinder/control.js?v=2"></script>
+  <script src="/static/cylinder/control.js?v=3"></script>
 </body>
 </html>

@@ -693,17 +693,17 @@ class PairTuningTests(unittest.TestCase):
 
 class ClientAndOrchestratorContractTests(unittest.TestCase):
     def test_build_and_versions_bumped(self):
-        self.assertEqual(config.WEB_BUILD, "mateo-v83")
+        self.assertEqual(config.WEB_BUILD, "mateo-v84")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v83';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v84';", app)
         for p in ("web/index.html", "web/static/index.html"):
             html = (ROOT / p).read_text(encoding="utf-8")
-            self.assertIn('content="mateo-v83"', html)
+            self.assertIn('content="mateo-v84"', html)
         self.assertEqual((ROOT / "web/index.html").read_text(encoding="utf-8"),
                          (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v83';", sw)
+        self.assertIn("var VERSION = 'mateo-v84';", sw)
         self.assertIn("/static/app.js?v=84", sw)
         self.assertIn("/static/avatar3d_companion.js?v=20", sw)
         self.assertIn("/static/avatar3d.js?v=50", sw)

@@ -788,15 +788,15 @@ def _piper_voice_tuning(model: Path) -> dict[str, float]:
     """Per-voice prosody defaults (length-independent): natural pauses, stable but lively delivery."""
     name = model.stem.lower()
     if "sharvard" in name:
-        tune = {"noise_scale": 0.667, "noise_w_scale": 0.82, "sentence_silence": 0.12}
+        tune = {"noise_scale": 0.667, "noise_w_scale": 0.82, "sentence_silence": 0.05}
     elif "davefx" in name:
-        tune = {"noise_scale": 0.667, "noise_w_scale": 0.82, "sentence_silence": 0.12}
+        tune = {"noise_scale": 0.667, "noise_w_scale": 0.82, "sentence_silence": 0.05}
     elif "karlsson" in name:
-        tune = {"noise_scale": 0.70, "noise_w_scale": 0.88, "sentence_silence": 0.14}
+        tune = {"noise_scale": 0.70, "noise_w_scale": 0.88, "sentence_silence": 0.06}
     elif "thorsten" in name:
         # v83 benchmark: livelier prosody (0.75/0.95/0.18) lowered ASR word errors on
         # long German text from 0.118 to 0.029 while staying near-instant locally.
-        tune = {"noise_scale": 0.75, "noise_w_scale": 0.95, "sentence_silence": 0.18}
+        tune = {"noise_scale": 0.75, "noise_w_scale": 0.95, "sentence_silence": 0.06}
     else:
         tune = {"noise_scale": 0.667, "noise_w_scale": 0.80, "sentence_silence": 0.12}
     for key, env in (("noise_scale", "VISIBLE_PIPER_NOISE_SCALE"), ("noise_w_scale", "VISIBLE_PIPER_NOISE_W"), ("sentence_silence", "VISIBLE_PIPER_SENTENCE_SILENCE")):
@@ -820,6 +820,63 @@ def _pronunciation_for_tts(text: str, lang: str) -> str:
     return out
 
 
+def _compress_internal_silence_wav(wav: Path, max_gap_s: float = 0.38, target_gap_s: float = 0.27) -> None:
+    """Shorten technically generated over-long pauses between sentences while keeping natural pauses.
+    Piper's model emits long trailing silence per sentence; without this, concatenated sentences
+    contain ~0.8-1.0 s pauses that listeners perceive as interrupted speech."""
+    try:
+        import numpy as np
+        import soundfile as sf
+        x, sr = sf.read(str(wav), dtype="float32", always_2d=True)
+        mono = x[:, 0]
+        if len(mono) < int(sr * 0.5):
+            return
+        hop = max(1, int(sr * 0.01))
+        n = len(mono) // hop
+        frames = mono[: n * hop].reshape(n, hop)
+        rms = np.sqrt((frames * frames).mean(axis=1))
+        peak = float(rms.max()) if len(rms) else 0.0
+        if peak <= 1e-4:
+            return
+        active = rms >= max(0.004, peak * 0.06)
+        act_idx = np.where(active)[0]
+        if len(act_idx) < 2:
+            return
+        first, last = int(act_idx[0]), int(act_idx[-1])
+        cuts = []  # (start_sample, end_sample)
+        i = first
+        min_run = int(0.12 / 0.01)
+        while i <= last:
+            if active[i]:
+                i += 1
+                continue
+            j = i
+            while j <= last and not active[j]:
+                j += 1
+            run = j - i
+            if run >= min_run:
+                dur = run * 0.01
+                if dur > max_gap_s:
+                    keep = int(round(target_gap_s / 0.01))
+                    # keep a small lead/tail around the actual pause, cut the excess middle
+                    cut_start = (i + max(1, keep // 3)) * hop
+                    cut_end = (j - max(1, keep // 3)) * hop
+                    if cut_end - cut_start > hop * 4:
+                        cuts.append((cut_start, cut_end))
+            i = j
+        if not cuts:
+            return
+        out = []
+        pos = 0
+        for a, b in cuts:
+            out.append(mono[pos:a]); pos = b
+        out.append(mono[pos:])
+        new_mono = np.concatenate(out) if out else mono
+        sf.write(str(wav), new_mono, sr, subtype="PCM_16")
+    except Exception:
+        pass
+
+
 async def _synthesize_piper(text: str, wav: Path, model: Path, length_scale: float, lang: str = "de") -> dict:
     t0 = time.perf_counter()
     w = _worker("piper")
@@ -832,6 +889,7 @@ async def _synthesize_piper(text: str, wav: Path, model: Path, length_scale: flo
     if not resp.get("ok") or not wav.exists() or wav.stat().st_size < 1000:
         raise RuntimeError(f"Piper failed: {resp.get('error', 'unknown error')}")
     await asyncio.to_thread(_trim_edge_silence_wav, wav)
+    await asyncio.to_thread(_compress_internal_silence_wav, wav)
     words, duration, sr = _estimate_words(wav, text, lang)
     return {"wav": wav, "words": words, "duration": duration, "sample_rate": sr, "ms": round((time.perf_counter() - t0) * 1000), "engine": "piper", "model": model.stem}
 
