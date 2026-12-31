@@ -1,6 +1,6 @@
 # Cylinder Edition v84 – Abschlussbericht (Build `mateo-v84`, 31.12.2026)
 
-Branch: `opencode/cylinder-edition` · Basis: v83 (`v83-archive`, Commit `56afd7a`) · v83-Archiv: `../Visible AI Archive/v83-cylinder-edition-backup/`, Spooky-Backup `C:\Temp\backup-v83-cylinder-edition-20261231` und `C:\Temp\backup-v83-before-v84`.
+Branch: `opencode/cylinder-edition` · Commit: `1912504` · Basis: v83 (`v83-archive`, Commit `56afd7a`) · v83-Archiv: `../Visible AI Archive/v83-cylinder-edition-backup/`, Spooky-Backup `C:\Temp\backup-v83-cylinder-edition-20261231` und `C:\Temp\backup-v83-before-v84`.
 
 Alle Nachweise entstanden mit echten Renderings (Headless Edge/WebGL), echten WAV-Audioaufnahmen, echten Videos und der realen Spooky-Produktion. **Ehrliche Grenze:** physisches Zylinderdisplay und iPhone 13 wurden nicht physisch geprüft; die visuelle und auditive Endabnahme durch den Eigentümer anhand der bereitgestellten Dateien bleibt offen.
 

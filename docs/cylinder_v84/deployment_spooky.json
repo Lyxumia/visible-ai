@@ -2,7 +2,7 @@
  "version": "v84",
  "timestamp": "2026-12-31 16:08:48",
  "host": "Spooky Windows 11 (Celeron N5105), install dir C:\\Program Files\\VisibleAI",
- "commit": "7abca27",
+ "commit": "1912504",
  "branch": "opencode/cylinder-edition",
  "archive": {
   "git_tag": "v83-archive",
@@ -47,12 +47,29 @@
   "web/app.js": "B1CA83CABDC80729A652853F14EA700293D6307E5C1C450B185DD82EAEC13690",
   "web/static/app.js": "B1CA83CABDC80729A652853F14EA700293D6307E5C1C450B185DD82EAEC13690",
   "web/static/cylinder/cylinder.html": "E8C0CCCC8A30DE539470B3B67456A3D97F3925838E31AFB1C14E04FE5CA3086D",
-  "web/static/cylinder/cylinder.js": "4B27B8E417CFE77386E5C450223054CE200DD9B06F25AC285C1C32779DA5D93B",
+  "web/static/cylinder/cylinder.js": "32D5D0207042E5D866907E34EECEBF6D8F10D9D2F4E8949CC3D8AB2A887EE05F",
   "web/static/cylinder/cylinder_engine.js": "06702D642FC179B6466943AA21294E21B3108DBE77FD6C6612840444C75BEC91",
   "web/static/cylinder/control.html": "CF7D192F447B0623FB254ACBDA564BE3E816BCFE82E119A465BF49A35BD11DFA",
   "web/static/cylinder/control.css": "41CCAFE2A8C456C5DB469B16860E012EAA648680B17BE083F1CED993133D129E",
   "web/static/cylinder/control.js": "3BE7B45C8586D3BB0C99B5DCFBE8F96CF0D3F194828D64884CBF9B4018448E75",
   "web/static/cylinder/cylinder_animations.glb": "D78E8595CDCA39A3FDCE608387F9E8D01BB69A6B078B1C4B31779DC950AC68E3",
   "web/static/cylinder/cylinder_animations.json": "C8FE9B64F650E6BB5E9583E205210AF4646FB3CFE71DB8F5AF8B066386DD568E"
- }
+ },
+ "tailscale": {
+  "magicdns_host": "macbook-air-von-marco.tail3f381d.ts.net",
+  "tailscale_ip": "100.69.82.56",
+  "display": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/cylinder",
+  "control": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/cylinder/control",
+  "wss": "wss://macbook-air-von-marco.tail3f381d.ts.net:8443/ws",
+  "serve_mapping": "https://macbook-air-von-marco.tail3f381d.ts.net:8443 -> https+insecure://127.0.0.1:8443 (tailnet only)",
+  "existing_ports_preserved": [
+   8444,
+   8445,
+   8446
+  ],
+  "funnel": "none (tailnet only)",
+  "evidence": "docs/cylinder_v84/tailscale_access.json"
+ },
+ "evidence_60min": "docs/cylinder_v84/long_60min.json (3590.3 s, 4 levels, 19 activities, 60 FPS, 0 page errors, 0 barge-ins, 1 externally caused underrun at 57:02)",
+ "production_speech_quota_note": "docs/cylinder_v84/production_speech_quota_note.json"
 }
