@@ -7,14 +7,14 @@ Alle Ergebnisse stammen aus tatsächlichen Läufen mit isolierter `VISIBLE_DATA`
 | Prüfung | Ergebnis | Nachweis |
 |---|---|---|
 | v81 vollständig archiviert | Git-Tag `v81-archive` (`a80498a`), Bundle + Worktree-Tar außerhalb des Repos, Spooky-Backup `C:\Temp\backup-v81-cylinder-edition-20261231` | `../Visible AI Archive/v81-cylinder-edition-backup/RESTORE.md` |
-| Spooky-Rollout | 21 Laufzeitdateien (+2 Nachträge), `VERIFY total=21 ok=21 bad=0`, Dienst `VisibleAI` Running | `docs/cylinder_deployment_spooky.json` |
+| Spooky-Rollout | 23 Laufzeitdateien (inkl. Nachträge), final `VERIFY total=23 ok=23 bad=0`, Dienst `VisibleAI` Running | `docs/cylinder_deployment_spooky.json`, `docs/cylinder_final_manifest.json` |
 | Bestehende Anwendung erhalten | `/` und `/admin` liefern 200; Originalkonfiguration `data/config.json` (aktiver Avatar `jannik`, Emotionseinstellungen, Secrets) blieb hinsichtlich Persönlichkeit erhalten; einzige automatische Serveränderung war das übliche `tailscale_serve_url`-Feld; Secrets-Hash unverändert `8029FB15…` | Deployment-Protokoll |
 | Keine Schlüsselsperren | Alle neuen Endpunkte nutzen die bestehende Privatnetz-Autorisierung (`require_device_or_admin`); keine Token-/Passwortmaske | `tests/test_cylinder.py` |
 | Neue Build-Version | `mateo-v82`, SW `mateo-v82`, PWA `start_url=/cylinder`, Admin-Link auf `/cylinder/control` | `/api/health`, `tests/test_cylinder.py` |
 
 ## 2. Automatisierte Tests
 
-- **Neue Vertragstests:** `.venv/bin/python -m unittest tests.test_cylinder` → **20/20 OK** (Konfiguration/Kalibrierung/Clamping, 8 echte Avatare, Unabhängigkeit von der Wohnungsengine, 5 Ebenen, Zustandsmaschine, 13 Emotionen, Gesten, Spontanverhalten, Kalibrierung, Mikrofon/Barge-in, keine Debug-Elemente, getrennte Steueroberfläche, Server-Isolation, Katalog, Build/Start).
+- **Neue Vertragstests:** `.venv/bin/python -m unittest tests.test_cylinder` → **21/21 OK** (Konfiguration/Kalibrierung/Clamping, 8 echte Avatare, Unabhängigkeit von der Wohnungsengine, 5 Ebenen, Zustandsmaschine, 13 Emotionen, Gesten, Spontanverhalten, Kalibrierung, Mikrofon/Barge-in, keine Debug-Elemente, getrennte Steueroberfläche, Server-Isolation, Katalog, Build/Start).
 - **Bestehende Suite mit isolierter `VISIBLE_DATA`:** 497 Tests; nach Anpassung der Build-/Import-Vertragstests blieben 3 zeitabhängige Alt-Tests in `test_v80_quality` rot, weil sie mit festem Datum `2026-12-23` arbeiten und `apartment.load_state()` Zustände älter als 12 h verwirft (am 31.12.2026 also > 8 Tage alt). Diese Fehler stehen nicht mit der Cylinder Edition in Zusammenhang (Wohnungszustand unverändert) und sind als vorbestehende, datumsabhängige Testgrenze dokumentiert.
 - **Syntax/Kopien:** `node --check` für alle Cylinder-Skripte, `py_compile` für geänderte Servermodule, Root-/Static-Kopien (`app.js`, `index.html`, `admin.html`) synchron.
 
@@ -50,6 +50,7 @@ Alle Ergebnisse stammen aus tatsächlichen Läufen mit isolierter `VISIBLE_DATA`
 - **Emotionale Reaktionen:** 7 Emotionswechsel im Turn (u. a. interessiert→überrascht, →traurig, →interessiert) und **8 REACTING-Phasen**; Spanisch-Antwort auf spanische Frage korrekt.
 - **Weltkontext:** Wohnungs-/Bewohnerblock wird in Zylinder-Sessions nicht in den Prompt aufgenommen; einziger Treffer im automatischen Wortfilter war „Küchentisch“ in einer freien Erzählung (Persona-Vorliebe Kochen, kein Wohnungszustand). Daraufhin wurde eine stabile Zylinder-Kontextregel („keine Wohnung, Räume, Möbel, Mitbewohner erfinden“) ergänzt und in Produktion nachgetestet.
 - **Grenze:** kein akustischer Mikrofon-/Lautsprechertest; Spracheingaben waren Text-Kommandos über die Steuerung, Mikrofonpfad separat mit Fake-Gerät geprüft.
+- **Wiederholung auf isoliertem Lokalserver mit finalem Client/Server-Stand (`docs/cylinder_speech_30_local.json`, LM Studio lokal + Piper `thorsten-medium`, frische `VISIBLE_DATA`):** **30/30 OK, `ok=true`**, erster Ton Median **1,35 s** / p95 1,71 s (Min 0,98 s, Max 1,82 s; erster kalter Lauf 10,44 s im Vortest), 4 REACTING-Phasen, Lippensync aktiv, Füße geerdet, **0 Weltbegriff-Treffer**, 0 Page-Errors; Sprecher lokal „Mateo Busch“ (Standard-Persona-Name der frischen Konfiguration; auf Spooky „Mateo“).
 
 ## 7. Stimmvergleich und Latenzoptimierung (Spooky)
 
@@ -70,7 +71,14 @@ Durch die Zylinder-Standardstimme `thorsten-medium` sank der erste hörbare Ton 
 
 ## 9. 60-Minuten-Echtzeit-Dauertest (Produktion)
 
-Wird derzeit auf der live deployten Spooky-Produktion im Hintergrund ausgeführt (Start 11:15 Uhr, Ende ca. 12:15 Uhr). Ergebnisse folgen in `docs/cylinder_long_60min.json`, `docs/cylinder_60min/` und werden hier nachgetragen.
+**Tatsächlicher Wanduhr-Lauf auf der live deployten Spooky-Produktion (Headless Edge/WebGL, 800×1280, `docs/cylinder_long_60min.json`, Screenshots `docs/cylinder_60min/`): 3595,8 s (59,93 min; Abbruch 4 s vor 3600 s durch Schleifenbedingung), `ok=true`, 356 Proben.**
+
+- **Stabilität:** 0 Page-/JS-Fehler, durchgehend WebSocket verbunden, 356/356 Proben mit `feetGrounded=true`, `footY=0,000 m`, `rootDrift=0,000 m`.
+- **Animation:** `motionPerSec` Minimum **0,0017 m/s** (nie eingefroren), Median 0,0067 m/s; **47** automatische Gesten und **789** Blinzelbewegungen; alle vier Grundclips (`breath`, `stand`, `weight_shift`, `relaxed`) automatisch genutzt; nach 327 s Inaktivität → `RESTING`, nach 5 min weiterer Ruhe erneut; Interaktion nach 15 min (917 s) weckte aus `RESTING`.
+- **Gespräche:** frühe Interaktion nach 12 s → erster Ton **1,52 s**, Sprecher Mateo; Interaktion nach >15 min (aus `RESTING`) → erster Ton **1,85 s**, Sprecher Mateo, Füße geerdet; beide Antworten ohne Fehler.
+- **Performance:** FPS Median **60**, p95 60, Min 58, Max 62; mittlere Framezeit Median 2,265 ms; **4 Draw Calls**, 66.099 Dreiecke, 6 Texturen; JS-Heap 42 MB Start → 19 MB Ende (Max 42 MB, kein Wachstum).
+- **Server (Spooky, `docs/cylinder_server_60min.json`, 95 Proben über 47 min des Laufs):** Python-Dienst Working Set **592,8–593,0 MB** (stabil), CPU-Zuwachs 5,5 s über 2820 s = **0,2 % eines Kerns** im Leerlauf mit verbundener Zylinderanzeige (nur 2 kurze LLM/TTS-Interaktionen; keine GPU-Hardwarezähler verfügbar).
+- **Grenzen:** Headless Edge/WebGL auf dem Mac, kein physisches Zylinderdisplay; Server-CPU-Sampler deckte 47 der 60 Minuten ab; nur 2 echte LLM-Interaktionen im Dauerlauf (Kontingentschonung), die 30 Interaktionen liefen separat (Abschnitt 6).
 
 ## 10. Performance- und Ressourcenvergleich
 
@@ -80,9 +88,9 @@ Wird derzeit auf der live deployten Spooky-Produktion im Hintergrund ausgeführt
 | Wohnungs-/Prop-/Mehrbewohner-Engine | `avatar3d.js` + `avatar3d_props.js` + `avatar3d_companion.js` + `avatar3d_apartment.js` + Szenen/Assets | **keine** (nur `cylinder_engine.js` + `cylinder.js`, three.min.js/GLTFLoader) |
 | Draw Calls / Dreiecke (ein Avatar) | Wohnungsszene mit Möbeln/mehreren Avataren deutlich höher (v80 Langlauf Median 323 Calls / 115k Dreiecke bei 4 Bewohnern) | **4 Calls / 59k–127k Dreiecke**, 6 Texturen |
 | FPS (Headless Edge/WebGL, 800×1280) | 60 FPS Median (mit 4 Bewohnern unter Last) | **57–61 FPS**, Framezeit Ø ~1,3–3 ms |
-| Heap (Browser) | v80 Langlauf Median 318 MB (max 397 MB) | **~50–100 MB** über 12 Avatarwechsel; 60-Minuten-Werte siehe unten |
+| Heap (Browser) | v80 Langlauf Median 318 MB (max 397 MB) | **42 MB Start → 19 MB Ende** über 60 min (Max 42 MB); ~50–100 MB über 12 Avatarwechsel |
 | Kaltstart | Modell + mehrere Animationspakete + Wohnungsszene | 5,9 s bis Modell + Clip-Map (Tailscale, Headless); Animation startet sofort prozedural |
-| Server-CPU/RAM Spooky | wird separat gemessen (siehe 60-Minuten-Auswertung) | wird separat gemessen |
+| Server-CPU/RAM Spooky (Leerlauf, Zylinder verbunden) | v80 unter Living-Last deutlich höher | **0,2 % eines Kerns**, Working Set 592,8–593,0 MB stabil (95 Proben/47 min) |
 
 ## 11. Offene Punkte / ehrliche Grenzen
 

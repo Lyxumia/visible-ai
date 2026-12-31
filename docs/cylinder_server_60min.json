@@ -1,0 +1,27 @@
+{
+ "method": "Detached PowerShell sampler on Spooky, every 30 s (two overlapping sampler files merged by timestamp dedupe); visible.log process CPU seconds/total and WorkingSet64 for python.exe.",
+ "samples": 95,
+ "span_s": 2820,
+ "cpu_seconds_start": 121.9,
+ "cpu_seconds_end": 127.4,
+ "cpu_seconds_delta": 5.5,
+ "avg_cpu_pct_of_one_core": 0.2,
+ "working_set_mb": {
+  "min": 592.8,
+  "median": 593.0,
+  "max": 593.0
+ },
+ "first": [
+  "2026-12-31T11:30:27",
+  0.1123227,
+  121.9,
+  592.8
+ ],
+ "last": [
+  "2026-12-31T12:17:05",
+  3631.5837492,
+  127.4,
+  593.0
+ ],
+ "note": "Server idle with cylinder page connected; LLM/TTS calls only 2 short interactions, so CPU is mostly idle; no GPU hardware counter available."
+}

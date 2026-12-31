@@ -1,0 +1,63 @@
+{
+ "version": "v82",
+ "timestamp": "2026-12-31 11:32:11",
+ "host": "Spooky Windows 11 (Celeron N5105), install dir C:\\Program Files\\VisibleAI",
+ "archive": {
+  "git_tag": "v81-archive",
+  "commit": "a80498a",
+  "bundle": "../Visible AI Archive/v81-cylinder-edition-backup/v81-opencode-dev.bundle",
+  "worktree_tar": "../Visible AI Archive/v81-cylinder-edition-backup/v81-worktree-a80498a.tar.gz"
+ },
+ "backup_before_rollout": "C:\\Temp\\backup-v81-cylinder-edition-20261231",
+ "initial_verify": {
+  "total": 21,
+  "ok": 21,
+  "bad": 0
+ },
+ "updates": [
+  "update2..update8: cylinder static/client, orchestrator/cylinder/tts, admin static sync, engine projection branch"
+ ],
+ "final_verify": {
+  "total": 23,
+  "ok": 23,
+  "bad": 0,
+  "manifest": "docs/cylinder_final_manifest.json"
+ },
+ "health": {
+  "web_build": "mateo-v82",
+  "status": "ok",
+  "cylinder_route": 200,
+  "control_route": 200
+ },
+ "data_preservation": {
+  "config_json_original_sha256": "51D0B21E038E3D876CA927DD351D109237704459080BDCA20CBDD1EC885C1826",
+  "config_json_final_sha256": "B377D73EA1633C09CCB5A507A508FB9A836EE88F94C72CA12E572F726CB809F1",
+  "config_change_note": "Original v81 config restored after rollout; server added standard tailscale_serve_url and explicit Cylinder voice choice updated avatar_personas.mateo_busch.voice to piper:de_DE-thorsten-medium only. Global active avatar (jannik), personality, memories and all other settings preserved.",
+  "secrets_json_sha256": "8029FB15930ED79828AD43F796678BF7FC76BEA7C8E5559F77790B47D7689A41"
+ },
+ "files": {
+  "app/cylinder.py": "6056d17f2a1dcf4582736371c42102916f36a4b5cd4fc278a9357214be7375fe",
+  "app/config.py": "7fd91872241146187547d322b340dc0042c6bfa17e77f4df718e52d441fb0ee6",
+  "app/main.py": "3f641db6facc841e10652740edf9a192ad6ee00e51e40d1ebd7fd61a7d532abd",
+  "app/orchestrator.py": "ba14ec289f74846c6ef470cc286bfddfa1c7b34c4ea853f1b437aec83f9c7b1e",
+  "app/tts.py": "b77f3c718fc6bc3e5a9b7e704ed2d5fdecf49cec46734428dfd7080fdf2911ce",
+  "web/sw.js": "659cea40678973c3b81b82b24e9a4eba880e6405dc2d8ad871d178975399e33b",
+  "web/manifest.webmanifest": "7eb75a47bb3c0df35850ec4fdceb5430ab6ab8fc4717a5c3485254a329e4d257",
+  "web/admin.html": "3f7b4380e6bf3c696513dfa3f804f76a85161b9da9baa4959838992150ae721b",
+  "web/static/admin.html": "3f7b4380e6bf3c696513dfa3f804f76a85161b9da9baa4959838992150ae721b",
+  "web/index.html": "7fd025560ccfac717b55188af844b6f6aaf3f50da2db373b26c2a01d9f45b57b",
+  "web/static/index.html": "7fd025560ccfac717b55188af844b6f6aaf3f50da2db373b26c2a01d9f45b57b",
+  "web/app.js": "ec50bd76e6b7e330abaae987ffbe8235309aebc49bdb09d304526c2edc1fe34e",
+  "web/static/app.js": "ec50bd76e6b7e330abaae987ffbe8235309aebc49bdb09d304526c2edc1fe34e",
+  "web/static/cylinder/cylinder.html": "f8bb04b76608456fb483745e5fba38c648a46134659888d2f4ea1b8a28c97657",
+  "web/static/cylinder/cylinder.css": "74cd49574d344bec3c9a1011136fb6c85a6fda449f34574b7486d5a8e5333097",
+  "web/static/cylinder/cylinder.js": "96ede4cdb9749e7d2141c90da00c1c5ff9b0c14a99aa2e8d149bd53d5c757791",
+  "web/static/cylinder/cylinder_engine.js": "1e22ff1b4e19e83a26330afe5c200f6e695b4c412a190f9bd9cd8cd47fff9bf4",
+  "web/static/cylinder/control.html": "2a72bea567837687bf71635a2992b5bc7e14eb9a5698402167642f580bc1b1a5",
+  "web/static/cylinder/control.css": "1bb41037325bf1aef274722b6abcd34e34feb2a5b3adf439168e071159cf9894",
+  "web/static/cylinder/control.js": "d63b73db60fe49440d1db9007719e49a2b42275a43796ab6ee15564e5d24972d",
+  "web/static/cylinder/cylinder_animations.glb": "8e2ba79ad33e478a12778df815833e48dcb23ebbaede912797a7a11a0ca715a0",
+  "web/static/cylinder/cylinder_animations.json": "5e004f694e1c0a833b34836147ef0884814ad36cc91982f0e741c2b9a3244f24",
+  "web/static/cylinder/cylinder_rig.json": "55580ea9b601dedc0457fddafb24a6b87fd320f8bf4cd90f55e5f77bc10f6f84"
+ }
+}

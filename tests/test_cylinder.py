@@ -270,6 +270,25 @@ class CylinderEngineContracts(unittest.TestCase):
             self.assertGreater(c["duration"], 0.1, name)
             self.assertIn(c["layer"], ("base", "micro", "emotion", "gesture", "speech"), name)
 
+
+    def test_cylinder_voice_avatar_session_scope_and_projection(self):
+        orch = (ROOT / "app/orchestrator.py").read_text(encoding="utf-8")
+        tts = (ROOT / "app/tts.py").read_text(encoding="utf-8")
+        cyl = (ROOT / "app/cylinder.py").read_text(encoding="utf-8")
+        for token in ("def _cylinder_avatar", "def _cylinder_voice", "target_avatar = self._cylinder_avatar(cfg_now)",
+                      "self.response_avatar_id = _cav", "Zylindermodus: Du stehst allein", "def on_cylinder_spontaneous"):
+            self.assertIn(token, orch, token)
+        self.assertIn("voice_es: str | None = None", tts)
+        self.assertIn("explicit_voice=voice_es or p.get(\"voice_es\")", tts)
+        # Cylinder avatar/voice must not rewrite the global active_avatar on ordinary avatar switches.
+        self.assertNotIn('cfg["active_avatar"] = "mateo"', cyl)
+        self.assertIn("never rewrites the global", cyl)
+        self.assertIn("var flat = c.projection === 'flat';", self.engine)
+        self.assertIn("c.projection === 'flat'", self.engine)
+        self.assertIn("state.turnEmotionStart = state.engine ? state.engine.emotion", self.client)
+        self.assertIn("state.engine.emotion !== 'neutral'", self.client)
+        self.assertIn("state.engine.state !== 'REACTING'", self.client)
+
     def test_build_assets_script_and_retarget_rig_present(self):
         self.assertIn("SELECTION", (ROOT / "tools/build_cylinder_assets.py").read_text(encoding="utf-8"))
         rig = json.loads((CYL / "cylinder_rig.json").read_text(encoding="utf-8"))

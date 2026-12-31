@@ -1047,11 +1047,15 @@
     // plus lateral room for waving/stretching gestures inside the cylinder safe area.
     var bodyHeight = 2.10 * scale;
     var bodyWidth = 1.72 * scale;
+    var flat = c.projection === 'flat';
     var safeV = Math.max(0.5, 1 - c.safe_top - c.safe_bottom);
-    var safeH = Math.max(0.6, 1 - 0.06);
+    // Cylinder projection keeps a tighter horizontal wrap zone for the physical
+    // cylindrical display; flat uses a neutral wider side margin and no wrap zoom.
+    var safeH = Math.max(0.6, 1 - (flat ? 0.16 : 0.06));
     var distV = (bodyHeight / 2) / Math.tan(vFov / 2) / safeV;
     var distH = (bodyWidth / 2) / Math.tan(hFov / 2) / safeH;
-    var dist = Math.max(distV, distH) * clamp(Number(c.camera_distance) || 1, 0.6, 2.0) / clamp(Number(c.wrap_zoom) || 1, 0.75, 1.35);
+    var zoom = flat ? 1.0 : clamp(Number(c.wrap_zoom) || 1, 0.75, 1.35);
+    var dist = Math.max(distV, distH) * clamp(Number(c.camera_distance) || 1, 0.6, 2.0) / zoom;
     dist = Math.max(1.2, Math.min(12, dist));
     var centerY = 0.98 * scale * clamp(Number(c.camera_height) || 1, 0.4, 1.6);
     var visibleH = 2 * Math.tan(vFov / 2) * dist;

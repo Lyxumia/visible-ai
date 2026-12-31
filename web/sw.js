@@ -34,7 +34,7 @@ var CORE = [
   '/static/avatar/mateo.jpg',
   '/static/avatar/mateo-poster.jpg',
   '/static/cylinder/cylinder.css?v=1',
-  '/static/cylinder/cylinder_engine.js?v=2',
+  '/static/cylinder/cylinder_engine.js?v=3',
   '/static/cylinder/cylinder.js?v=8',
   '/static/cylinder/cylinder_animations.glb',
   '/static/cylinder/cylinder_animations.json',
