@@ -8,7 +8,7 @@ Alle Ergebnisse stammen aus tatsächlichen Läufen mit isolierter `VISIBLE_DATA`
 |---|---|---|
 | v81 vollständig archiviert | Git-Tag `v81-archive` (`a80498a`), Bundle + Worktree-Tar außerhalb des Repos, Spooky-Backup `C:\Temp\backup-v81-cylinder-edition-20261231` | `../Visible AI Archive/v81-cylinder-edition-backup/RESTORE.md` |
 | Spooky-Rollout | 23 Laufzeitdateien (inkl. Nachträge), final `VERIFY total=23 ok=23 bad=0`, Dienst `VisibleAI` Running | `docs/cylinder_deployment_spooky.json`, `docs/cylinder_final_manifest.json` |
-| Bestehende Anwendung erhalten | `/` und `/admin` liefern 200; Originalkonfiguration `data/config.json` (aktiver Avatar `jannik`, Emotionseinstellungen, Secrets) blieb hinsichtlich Persönlichkeit erhalten; einzige automatische Serveränderung war das übliche `tailscale_serve_url`-Feld; Secrets-Hash unverändert `8029FB15…` | Deployment-Protokoll |
+| Bestehende Anwendung erhalten | `/` und `/admin` liefern 200; Originalkonfiguration `data/config.json` (aktiver Avatar `jannik`, Emotionseinstellungen, Avatar-Stimmen, Secrets) blieb unverändert erhalten; keine Änderung an `data/config.json` (SHA-256 byteidentisch `51D0B21E…` zum v81-Backup), Secrets-Hash unverändert `8029FB15…` | Deployment-Protokoll |
 | Keine Schlüsselsperren | Alle neuen Endpunkte nutzen die bestehende Privatnetz-Autorisierung (`require_device_or_admin`); keine Token-/Passwortmaske | `tests/test_cylinder.py` |
 | Neue Build-Version | `mateo-v82`, SW `mateo-v82`, PWA `start_url=/cylinder`, Admin-Link auf `/cylinder/control` | `/api/health`, `tests/test_cylinder.py` |
 

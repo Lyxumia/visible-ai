@@ -216,21 +216,8 @@ def update(patch: dict[str, Any]) -> dict[str, Any]:
     if isinstance(patch.get("calibration"), dict):
         merged["calibration"].update(patch["calibration"])
     saved = save(merged)
-    # The cylinder avatar/voice is session-scoped and never rewrites the global
-    # active avatar (the existing classic application stays untouched).  Only an
-    # explicit voice choice updates the chosen avatar persona's voice so TTS follows it.
-    if str(patch.get("voice") or "").strip() or str(patch.get("voice_es") or "").strip():
-        try:
-            cfg = config.load_config()
-            preset = (cfg.get("avatar_personas") or {}).get(saved["avatar"])
-            if isinstance(preset, dict):
-                if str(patch.get("voice") or "").strip():
-                    preset["voice"] = saved["voice"]
-                if str(patch.get("voice_es") or "").strip():
-                    preset["voice_es"] = saved["voice_es"]
-                config.save_config(cfg)
-        except Exception:
-            pass
+    # Cylinder avatar/voice/calibration are session-scoped in data/cylinder.json and
+    # never rewrite the classic configuration (data/config.json) or its personas.
     return saved
 
 

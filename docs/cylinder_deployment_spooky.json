@@ -31,12 +31,12 @@
  },
  "data_preservation": {
   "config_json_original_sha256": "51D0B21E038E3D876CA927DD351D109237704459080BDCA20CBDD1EC885C1826",
-  "config_json_final_sha256": "B377D73EA1633C09CCB5A507A508FB9A836EE88F94C72CA12E572F726CB809F1",
-  "config_change_note": "Original v81 config restored after rollout; server added standard tailscale_serve_url and explicit Cylinder voice choice updated avatar_personas.mateo_busch.voice to piper:de_DE-thorsten-medium only. Global active avatar (jannik), personality, memories and all other settings preserved.",
+  "config_json_final_sha256": "51D0B21E038E3D876CA927DD351D109237704459080BDCA20CBDD1EC885C1826",
+  "config_change_note": "Exact v81 data/config.json restored from backup after rollout and verified byte-identical (SHA-256 51D0B21E...). Global active avatar (jannik), personality, avatar voices, emotions and all settings preserved. Cylinder avatar/voice/calibration are session-scoped in data/cylinder.json; voice selection uses a session-scoped TTS override and does not rewrite config.json.",
   "secrets_json_sha256": "8029FB15930ED79828AD43F796678BF7FC76BEA7C8E5559F77790B47D7689A41"
  },
  "files": {
-  "app/cylinder.py": "6056d17f2a1dcf4582736371c42102916f36a4b5cd4fc278a9357214be7375fe",
+  "app/cylinder.py": "39d82e328398d547da2bf43b361cc175723fd2ffedb827fb6c69bcfc9882ba3f",
   "app/config.py": "7fd91872241146187547d322b340dc0042c6bfa17e77f4df718e52d441fb0ee6",
   "app/main.py": "3f641db6facc841e10652740edf9a192ad6ee00e51e40d1ebd7fd61a7d532abd",
   "app/orchestrator.py": "ba14ec289f74846c6ef470cc286bfddfa1c7b34c4ea853f1b437aec83f9c7b1e",

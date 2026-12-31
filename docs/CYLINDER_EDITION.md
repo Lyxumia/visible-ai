@@ -8,7 +8,7 @@ Eigenständiger Zylindermodus für einen einzelnen, dauerhaft lebendigen Avatar 
 - **Archivdateien (außerhalb des Repositorys):** `../Visible AI Archive/v81-cylinder-edition-backup/` mit `v81-opencode-dev.bundle`, `v81-worktree-a80498a.tar.gz` und `RESTORE.md`.
 - **Spooky-Sicherung vor dem Rollout:** `C:\Temp\backup-v81-cylinder-edition-20261231\` (vollständige `app/` und `web/` des v81-Produktionsstands).
 - **Arbeitsbranch:** `opencode/cylinder-edition`.
-- **Erhalten:** Sämtliche Avatar-GLB-Modelle, Texturen, Animationspakete, Stimmen, Persönlichkeitsprofile, klassische Oberfläche (`/`, `/admin`) und `data/`-Bestände. Die bestehende Persönlichkeit/Konfiguration auf Spooky (aktiver Avatar `jannik`, globale Emotionseinstellungen) blieb unverändert; der Zylindermodus verwendet die Persona des gewählten Avatars **sitzungsbezogen** und schreibt den globalen aktiven Avatar nicht um. Eine explizite Stimmauswahl in der Zylinder-Steuerung aktualisiert die Stimme des gewählten Avatar-Profils.
+- **Erhalten:** Sämtliche Avatar-GLB-Modelle, Texturen, Animationspakete, Stimmen, Persönlichkeitsprofile, klassische Oberfläche (`/`, `/admin`) und `data/`-Bestände. Die bestehende Persönlichkeit/Konfiguration auf Spooky (aktiver Avatar `jannik`, globale Emotionseinstellungen) blieb unverändert; der Zylindermodus verwendet die Persona des gewählten Avatars **sitzungsbezogen** und schreibt den globalen aktiven Avatar nicht um. Die Stimmauswahl der Zylinder-Steuerung wird sitzungsbezogen in `data/cylinder.json` gespeichert und überschreibt die klassische Persona-Konfiguration nicht.
 
 ## 2. Eigenständiger Zylindermodus
 

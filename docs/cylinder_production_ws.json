@@ -7,42 +7,42 @@
    "emotion": "interessiert"
   },
   {
-   "t_s": 1.8,
+   "t_s": 5.8,
    "state": "REACTING",
    "emotion": "interessiert"
   },
   {
-   "t_s": 3.6,
+   "t_s": 7.6,
    "state": "IDLE",
    "emotion": "interessiert"
   }
  ],
  "greeting": {
-  "speaker": "Mateo",
+  "speaker": "Jannik",
   "chunks": 1,
-  "reply": "Hallo! Schön, dass du da bist. Wie geht's dir?",
+  "reply": "Willkommen zurück! Schön, dass du wieder da bist.",
   "emotion_end": "interessiert",
   "mic": false,
   "err": ""
  },
  "disconnect": {
   "before": {
-   "rendered": 400,
-   "motion": 0.0515,
+   "rendered": 775,
+   "motion": 0.0037,
    "fps": 60,
    "ws": true
   },
   "during": {
-   "rendered": 731,
-   "motion": 0.0275,
+   "rendered": 1106,
+   "motion": 0.003,
    "fps": 60,
    "ws": true,
    "state": "IDLE",
    "emotion": "interessiert"
   },
   "after": {
-   "rendered": 743,
-   "motion": 0.0275,
+   "rendered": 1118,
+   "motion": 0.003,
    "fps": 60,
    "ws": true
   },
@@ -51,7 +51,7 @@
  },
  "turn_after_reconnect": {
   "prompt": "Mir geht es heute richtig schlecht, ich bin traurig.",
-  "ttfs_s": 1.8,
+  "ttfs_s": 2.01,
   "states": [
    [
     0.14,
@@ -59,23 +59,23 @@
     "interessiert"
    ],
    [
-    1.8,
+    2.01,
     "SPEAKING",
     "traurig"
    ],
    [
-    9.69,
+    13.51,
     "REACTING",
     "traurig"
    ],
    [
-    11.54,
+    15.29,
     "IDLE",
     "traurig"
    ]
   ],
   "reacting": true,
-  "reply": "Das tut mir sehr leid zu hören. Manchmal hilft es, sich einen Moment zu nehmen, um einfach nur zu fühlen, was gerade in dir ist ohne es zu verdrängen.",
+  "reply": "Das klingt wirklich schwer. Vielleicht hilft es, dir etwas zu gönnen das dich ein wenig tröstet – ein Lieblingslied, ein warmes Getränk oder ein kurzer Moment in dem du einfach nur still sitzt und deine Gedanken zulässt.",
   "speaker": "Mateo",
   "err": ""
  },

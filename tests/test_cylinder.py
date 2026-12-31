@@ -282,7 +282,8 @@ class CylinderEngineContracts(unittest.TestCase):
         self.assertIn("explicit_voice=voice_es or p.get(\"voice_es\")", tts)
         # Cylinder avatar/voice must not rewrite the global active_avatar on ordinary avatar switches.
         self.assertNotIn('cfg["active_avatar"] = "mateo"', cyl)
-        self.assertIn("never rewrites the global", cyl)
+        self.assertIn("never rewrite the classic", cyl)
+        self.assertNotIn("config.save_config", cyl)
         self.assertIn("var flat = c.projection === 'flat';", self.engine)
         self.assertIn("c.projection === 'flat'", self.engine)
         self.assertIn("state.turnEmotionStart = state.engine ? state.engine.emotion", self.client)
