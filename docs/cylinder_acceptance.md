@@ -1,6 +1,23 @@
-# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v86`, 01.01.2027)
+# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v87`, 01.01.2027)
 
-> **Aktueller Stand: v86.** Vollständiger v86-Bericht mit allen Nachweisen: **`docs/cylinder_v86/REPORT.md`**. Der v85-Bericht bleibt als historische Negativreferenz erhalten (v85-Körperbehaarung abgelehnt und entfernt). v84-, v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+> **Aktueller Stand: v87.** Vollständiger v87-Bericht: **`docs/cylinder_v87/REPORT.md`**. v86-Bericht: `docs/cylinder_v86/REPORT.md`; v85-Bericht bleibt historische Negativreferenz. v84-, v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+
+## v87 – Kurzübersicht (Build `mateo-v87`)
+
+| Prüfung | Ergebnis | Nachweis |
+|---|---|---|
+| Bildausfälle | Ursache reproduziert: NaN in PropertyMixer-Vergleichsslots bei Teil-Track-Clips/Crossfades (ls_sit_floor_05 332, ls_looks_03 403 schwarze Frames, headWorld NaN); Fix Always-Write-Bindings ohne NaN, voller Knochen-/Positions-Reset, `_sanitizePose`, direkte Crossfades, Aktions-Retirement; 116-Clip-Live-Sweep 0 schwarze Frames/0 NaN | `docs/cylinder_v87/REPORT.md`, `all_clips_live_sweep.json` |
+| Wiedergabeliste | Eindeutige Zustandsmaschine: Start/Pause/Resume/Stop/Prev/Next/Auto-Advance/Loop/Live; Änderung der Auswahl während Wiedergabe unterbricht nicht; Entfernen des laufenden Eintrags wechselt sauber; Activity Controller überschreibt manuell nicht | `acceptance_playlist.json`, `tests/test_cylinder.py` 49/49 |
+| UI mit Kontrollkästchen | Eine Oberfläche: 1 Kategorie · 2 Checkbox-Liste (sofortiges Hinzufügen/Entfernen, Kategorieerhalt, Alle auswählen, Zurücksetzen, keine Duplikate) · 3 Wiedergabeliste (↑/↓/✕, aktuelle Animation markiert) · 4 Steuerung; Screenshots Desktop/Mobil | `control_ui_desktop.png`, `control_ui_mobile.png`, lokaler UI-Test 38/38 |
+| Synchronisation | Echtzeit-Heartbeat nach jedem Befehl, `online`-Status (8 s), kein Fehl-„läuft“ ohne Anzeige, Pending-Schutz gegen alte Heartbeats, Reconnect-Test 5/5 | lokaler Offline-Test, `tailscale_access.json` 19/19 |
+| 11-Clip-Abnahme | 11 Animationen/8 Kategorien, 108 s: alle Ziele, Stehen↔Sitzen, Yoga→Ballett, Gymnastik→Entspannung, Pause/Resume, Next/Prev, Auswahländerung, Loop-Wrap auf Index 0, Rückkehr Live; **15/15 Checks**, 6.759 Engine-Frames und 2.726 Videoframes **0 schwarz/fehlend**, 0 NaN | `acceptance_playlist.json`, `videos/playlist_11_categories.mp4`, `acceptance/playlist_transition_sheet.jpg` |
+| Tests | `tests/test_cylinder.py` **49/49 OK**; Gesamtsuite **526 Tests**, 523 bestanden, 3 vorbestehende datumsabhängige `test_v80_quality`-Fehler | `tests/test_cylinder.py` |
+| Deployment Spooky | 48/48 Dateien SHA-256-verifiziert (16 geänderte App/Web + 32 unveränderte v86-Haare), Dienst Running, `/api/health` `mateo-v87`, Produktionsprüfung **61/61**, Tailscale/HTTPS/WSS **19/19**; `config.json` `4F8460FA…`, `secrets.json` `8029FB15…`, `cylinder.json` `3E95D1A9…` byteidentisch erhalten | `production_verify.json`, `tailscale_access.json`, `deployment_spooky.json` |
+| Grenzen | Kein physisches Zylinderdisplay/iPhone; Headless-Edge/WebGL; subjektive Übergangsbewertung anhand Video/Kontaktbogen offen | `docs/cylinder_v87/REPORT.md` |
+
+---
+
+## v86 – Kurzübersicht (Build `mateo-v86`, 01.01.2027)
 
 ## v86 – Kurzübersicht (Build `mateo-v86`)
 

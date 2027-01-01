@@ -329,13 +329,13 @@ class CylinderEngineContracts(unittest.TestCase):
 
     def test_build_version_and_start_entry(self):
         cfg = (ROOT / "app/config.py").read_text(encoding="utf-8")
-        self.assertIn('WEB_BUILD = "mateo-v86"', cfg)
+        self.assertIn('WEB_BUILD = "mateo-v87"', cfg)
         manifest = json.loads((WEB / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("start_url"), "/cylinder")
         admin = (WEB / "admin.html").read_text(encoding="utf-8")
         self.assertIn('href="/cylinder/control"', admin)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v86';", sw)
+        self.assertIn("var VERSION = 'mateo-v87';", sw)
         self.assertIn("/static/cylinder/cylinder_animations.glb", sw)
 
 
@@ -739,12 +739,18 @@ class CylinderV85Tests(unittest.TestCase):
     def test_control_ui_manual_library_queue_playlists_and_private_filter(self):
         html = (CYL.parent / "cylinder" / "control.html").read_text(encoding="utf-8")
         js = (CYL / "control.js").read_text(encoding="utf-8")
-        for token in ("manualCategory", "manualClip", "manualQueueList", "manualStatus", "playlistSelect",
-                      "manualPlayBtn", "manualPauseBtn", "manualStopBtn", "manualNextBtn", "manualPrevBtn",
-                      "manualAutoBtn", "manualLoopAll", "manualLoopClip", "playlistSaveBtn", "playlistLoadBtn"):
+        for token in ("manualCategory", "manualCheckList", "manualQueueList", "manualQueueCount", "manualCatAll",
+                      "manualQueueClearBtn", "manualStatus", "manualPlayQueueBtn", "manualPauseBtn", "manualResumeBtn",
+                      "manualStopBtn", "manualNextBtn", "manualPrevBtn", "manualAutoBtn", "manualLoopAll", "manualLoopClip",
+                      "playlistSelect", "playlistName", "playlistSaveBtn", "playlistLoadBtn", "playlistDeleteBtn"):
             self.assertIn(token, html, token)
-        for token in ("renderManualClips", "renderManualQueue", "renderManualStatus", "syncManualRuntime",
-                      "renderPlaylists", "manualPrivateAllowed", "manualEntryAllowed", "filterManualQueue",
+        # v87 simplified single surface: old select/add/play buttons are gone
+        for gone in ("manualClip", "manualAddBtn", "manualPlayBtn", "manualQueueUpBtn", "manualQueueDownBtn", "manualQueueRemoveBtn"):
+            self.assertNotIn(gone, html, gone)
+        for token in ("renderManualList", "renderManualQueue", "renderManualStatus", "syncManualRuntime",
+                      "renderPlaylists", "manualPrivateAllowed", "manualEntryAllowed", "filterManualQueueLocal",
+                      "entryKey", "serializeEntry", "queueSnapshotKey", "toggleManualEntry", "selectAllCategory",
+                      "moveManualEntry", "removeManualEntryByIndex", "manualPendingKey",
                       "manual_play", "manual_pause", "manual_resume", "manual_stop", "manual_next",
                       "manual_prev", "manual_auto", "manual_set_queue", "cylinder_animations.json"):
             self.assertIn(token, js, token)
@@ -762,7 +768,7 @@ class CylinderV85Tests(unittest.TestCase):
                       "case 'manual_loop'", "manual: m.manual || null", "manualClip", "manualIndex", "manualCount"):
             self.assertIn(token, client, token)
         ctrl = (CYL / "control.js").read_text(encoding="utf-8")
-        self.assertIn("syncManualRuntime(r.manual || null)", ctrl)
+        self.assertIn("syncManualRuntime(r.manual || null, online)", ctrl)
         # command relay uses authenticated WSS/Tailscale channel in app
         main_src = (ROOT / "app/main.py").read_text(encoding="utf-8")
         self.assertIn("/api/cylinder/command", main_src)
@@ -848,3 +854,61 @@ class CylinderV86Tests(unittest.TestCase):
         self.assertNotEqual(orig, enh)
         self.assertIn(b"image/webp", enh)
         self.assertNotIn(b"image/webp", orig)
+
+
+class CylinderV87Tests(unittest.TestCase):
+    """v87: blackout-free animation switching (safe PropertyMixer always-write), no NaN poses,
+    robust manual playlist state machine, checkbox-based single-surface animation UI and honest
+    online/offline playback status sync."""
+
+    def test_v87_engine_blackout_and_nan_fixes(self):
+        engine = (CYL / "cylinder_engine.js").read_text(encoding="utf-8")
+        for token in ("_v87AlwaysApply", "a.setValue(b, idx);", "_sanitizePose", "poseSanitized",
+                      "_retireAction", "_retiringActions", "this._sanitizePose();",
+                      "v87: three.js r128 PropertyMixer.apply()", "reset ALL bones/positions"):
+            self.assertIn(token, engine, token)
+        # old NaN compare-slot hack that caused NaN bone transforms/blackouts is gone
+        force = engine[engine.index("CylinderEngine.prototype._forceMixerWrite"):engine.index("CylinderEngine.prototype._resetProceduralBones")]
+        self.assertNotIn("b[k] = NaN", force)
+        # partial clips / crossfades cleaned: all bones reset before every mixer update
+        reset = engine[engine.index("CylinderEngine.prototype._resetProceduralBones"):engine.index("CylinderEngine.prototype._sanitizePose")]
+        self.assertIn("for (var n in r)", reset)
+        self.assertIn("for (var pn in rp)", reset)
+
+    def test_v87_manual_playlist_state_machine_and_controller_isolation(self):
+        engine = (CYL / "cylinder_engine.js").read_text(encoding="utf-8")
+        for token in ("if (this.manual && this.manual.active && layer !== 'manual' && layer !== 'manual_transition'",
+                      "!(this.activity && this.activity.manualMode)", "!this.manual.active",
+                      "Current entry was removed while playing", "Reorder/add/remove other entries without interrupting",
+                      "_manualEntryKey", "manualSetQueue = function", "if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true)",
+                      "this._playOverride(e.clip, { layer: 'manual'", "this._manualStop(now, { auto: true })"):
+            self.assertIn(token, engine, token)
+        # manual stop returns to live via crossfade to base (no black frame)
+        stop = engine[engine.index("CylinderEngine.prototype._manualStop = function"):engine.index("CylinderEngine.prototype._manualSetLoop")]
+        self.assertIn("this._endOverride(0.55)", stop)
+        self.assertIn("this.posture = 'standing'", stop)
+
+    def test_v87_control_ui_checkbox_flow_and_online_status(self):
+        html = (CYL / "control.html").read_text(encoding="utf-8")
+        css = (CYL / "control.css").read_text(encoding="utf-8")
+        js = (CYL / "control.js").read_text(encoding="utf-8")
+        for token in ("manual-layout", "manual-check-list", "manual-queue-list", "manual-item", "manual-queue-item", "is-current", ".manual-status.warn"):
+            self.assertIn(token, css, token)
+        for token in ("1. Kategorie", "2. Animationen auswählen", "3. Aktuelle Wiedergabeliste", "4. Wiedergabesteuerung",
+                      "Alle in dieser Kategorie", "Auswahl zurücksetzen", "Wiedergabe starten", "Zurück zu Live"):
+            self.assertIn(token, html, token)
+        for token in ("manualOnline", "Zylinderanzeige nicht verbunden – keine Wiedergabe aktiv",
+                      "manualQueue.some(function (x) { return entryKey(runtimeEntry(x) || x) === key; })",
+                      "if (r && r.entries && manualOnline && r.active)",
+                      "manualPendingKey && (Date.now() - manualPendingAt < 3500)",
+                      "selectAllCategory", "moveManualEntry", "removeManualEntryByIndex"):
+            self.assertIn(token, js, token)
+
+    def test_v87_server_manual_commands_still_whitelisted(self):
+        main_src = (ROOT / "app/main.py").read_text(encoding="utf-8")
+        for cmd in ("manual_play", "manual_pause", "manual_resume", "manual_stop", "manual_next", "manual_prev",
+                    "manual_auto", "manual_loop", "manual_set_queue"):
+            self.assertIn(cmd, main_src, cmd)
+        # status endpoint exposes online/age for honest control sync
+        cylinder_src = (ROOT / "app/cylinder.py").read_text(encoding="utf-8")
+        self.assertIn('data["online"] = bool(data and age <= 8.0)', cylinder_src)

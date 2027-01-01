@@ -1,0 +1,596 @@
+{
+ "version": "v87",
+ "clips_tested": 116,
+ "frames": 3704,
+ "minBright": 183,
+ "minAvg": 3.89,
+ "nan": 0,
+ "visLost": 0,
+ "bad": [],
+ "bad_clips": [],
+ "all_active": true,
+ "all_head_finite": true,
+ "page_errors": [],
+ "results": [
+  {
+   "clip": "stand",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "breath",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "relaxed",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "weight_shift",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "gaze",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "stormi_idle_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "rascgal_sit_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "rascgal_sit_10",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "rascgal_sit_12",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "rascgal_sit_13",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_sit_floor_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_sit_floor_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_sit_floor_05",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_sit_floor_06",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_sit_floor_07",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_sit_floor_08",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2lie_aufwachen_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2lie_aufwachen_03",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2lie_aufwachen_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_03",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_05",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_06",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_08",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_09",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "eliza_squats",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_08",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_looks_03",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_looks_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_looks_06",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_look_up_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_look_up_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_random_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_gehdrehung_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_gehdrehung_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_ausdrucksgeste_08",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_alltagsgespraech_03",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "dance_step_touch",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_gespraech_winken_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_gespraech_winken_03",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_gehstil_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_gehstil_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_07",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "stretch",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "stretch_flow",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "balance_flow",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "calisthenics_flow",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "yoga_flow",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_date_brushing_hair",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_date_mirror",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_date_choosing_clothes",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_verletzung_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_verletzung_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_verletzung_03",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_verletzung_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_emotions_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "dance_groove",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_tanzimprovisation_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "eliza_deadlift",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "hands_hips",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "greet",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "farewell",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_begruessung_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_begruessung_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_begruessung_03",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_begruessung_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_begruessung_06",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_flirtgruss_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_ausdrucksgeste_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_ausdrucksgeste_03",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_ausdrucksgeste_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_ausdrucksgeste_05",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_ausdrucksgeste_06",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_ausdrucksgeste_07",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_ausdrucksgeste_11",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_ausdrucksgeste_12",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ds_smirk_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ds_smirk_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ds_smirk_07",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ds_smirk_08",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "laugh",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_lachen_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_lachen_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "think",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_confessing_14",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_emotions_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_emotions_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_emotion_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_emotion_03",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_emotion_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_emotion_05",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_emotion_06",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "talk",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_talk2_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_talk2_03",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_talk2_05",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_talk2_07",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_stehgespraech_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_stehgespraech_03",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_gefuehlsgespraech_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_alltagsgespraech_06",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "listen",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_talk2_01",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_talk2_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "ls_talk2_06",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_stehgespraech_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_stehgespraech_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_entschuldigung_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_entschuldigung_03",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_entschuldigung_04",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_entschuldigung_06",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_02",
+   "active": true,
+   "headFinite": true
+  },
+  {
+   "clip": "a2_knien_08",
+   "active": true,
+   "headFinite": true
+  }
+ ]
+}

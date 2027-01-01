@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0f0d0c">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="/static/cylinder/control.css?v=5">
+  <link rel="stylesheet" href="/static/cylinder/control.css?v=6">
 </head>
 <body>
   <main class="ctl-wrap">
@@ -99,9 +99,9 @@
 
       <section class="card span-2" aria-labelledby="manualTitle">
         <h2 id="manualTitle">Animationen &amp; Wiedergabe</h2>
-        <div class="manual-grid">
-          <div>
-            <label for="manualCategory">Kategorie</label>
+        <div class="manual-layout">
+          <div class="manual-panel manual-library">
+            <label for="manualCategory">1. Kategorie</label>
             <select id="manualCategory" class="input">
               <option value="everyday">Alltag</option>
               <option value="gesture">Gestik und Emotionen</option>
@@ -113,49 +113,48 @@
               <option value="dance">Tanz</option>
               <option value="private">Privat (nur Privatmodus + Nude)</option>
             </select>
-            <label for="manualClip">Animation</label>
-            <select id="manualClip" class="input manual-list" size="9"></select>
-            <div class="row-buttons">
-              <button id="manualAddBtn" class="btn" type="button">Zur Warteschlange</button>
-              <button id="manualPlayBtn" class="btn btn-primary" type="button">▶ Sofort abspielen</button>
+            <div class="manual-list-head">
+              <span class="manual-step">2. Animationen auswählen</span>
+              <label class="check manual-cat-all"><input id="manualCatAll" type="checkbox"> Alle in dieser Kategorie</label>
             </div>
+            <div id="manualCheckList" class="manual-check-list" role="group" aria-label="Animationen"></div>
+            <p id="manualListHint" class="hint"></p>
           </div>
-          <div>
-            <label>Wiedergabestatus</label>
-            <p id="manualStatus" class="manual-status">Automatischer Live-Modus</p>
-            <div class="row-buttons">
-              <button id="manualPauseBtn" class="btn" type="button">⏸ Pausieren</button>
-              <button id="manualResumeBtn" class="btn" type="button">▶ Fortsetzen</button>
-              <button id="manualStopBtn" class="btn" type="button">⏹ Stoppen</button>
-              <button id="manualPrevBtn" class="btn" type="button">⏮ Zurück</button>
-              <button id="manualNextBtn" class="btn" type="button">⏭ Weiter</button>
-              <button id="manualAutoBtn" class="btn btn-ghost" type="button">Zurück zu Auto/Live</button>
+          <div class="manual-panel manual-playlist">
+            <div class="manual-list-head">
+              <span class="manual-step">3. Aktuelle Wiedergabeliste <span id="manualQueueCount" class="muted"></span></span>
+              <button id="manualQueueClearBtn" class="btn btn-ghost btn-small" type="button">Auswahl zurücksetzen</button>
             </div>
-            <label class="check"><input id="manualLoopClip" type="checkbox"> Einzelne Animation wiederholen</label>
-            <label for="manualQueueList">Warteschlange / Wiedergabeliste</label>
-            <select id="manualQueueList" class="input manual-list" size="5"></select>
-            <div class="row-buttons">
-              <button id="manualQueueUpBtn" class="btn btn-ghost" type="button">↑ Nach oben</button>
-              <button id="manualQueueDownBtn" class="btn btn-ghost" type="button">↓ Nach unten</button>
-              <button id="manualQueueRemoveBtn" class="btn btn-ghost" type="button">Entfernen</button>
-              <button id="manualQueueClearBtn" class="btn btn-ghost" type="button">Liste leeren</button>
-            </div>
-            <label class="check"><input id="manualLoopAll" type="checkbox"> Gesamte Liste wiederholen</label>
-            <div class="row-buttons">
-              <button id="manualPlayQueueBtn" class="btn btn-primary" type="button">Warteschlange abspielen</button>
+            <div id="manualQueueList" class="manual-queue-list" aria-label="Aktuelle Wiedergabeliste"></div>
+            <div class="playlist-row">
+              <div><label for="playlistName">Name der Wiedergabeliste</label><input id="playlistName" class="input" type="text" maxlength="80" placeholder="z. B. Morgen-Yoga"></div>
+              <div><label for="playlistSelect">Gespeicherte Wiedergabelisten</label><select id="playlistSelect" class="input"></select></div>
+              <div class="row-buttons playlist-buttons">
+                <button id="playlistSaveBtn" class="btn" type="button">Speichern</button>
+                <button id="playlistLoadBtn" class="btn" type="button">Laden</button>
+                <button id="playlistDeleteBtn" class="btn btn-ghost" type="button">Löschen</button>
+              </div>
             </div>
           </div>
         </div>
-        <div class="playlist-row">
-          <div><label for="playlistName">Name der Wiedergabeliste</label><input id="playlistName" class="input" type="text" maxlength="80" placeholder="z. B. Morgen-Yoga"></div>
-          <div><label for="playlistSelect">Gespeicherte Wiedergabelisten</label><select id="playlistSelect" class="input"></select></div>
-          <div class="row-buttons playlist-buttons">
-            <button id="playlistSaveBtn" class="btn" type="button">Speichern</button>
-            <button id="playlistLoadBtn" class="btn" type="button">Laden</button>
-            <button id="playlistDeleteBtn" class="btn btn-ghost" type="button">Löschen</button>
+        <div class="manual-controls">
+          <span class="manual-step">4. Wiedergabesteuerung</span>
+          <p id="manualStatus" class="manual-status">Automatischer Live-Modus</p>
+          <div class="row-buttons">
+            <button id="manualPlayQueueBtn" class="btn btn-primary" type="button">▶ Wiedergabe starten</button>
+            <button id="manualPauseBtn" class="btn" type="button">⏸ Pause</button>
+            <button id="manualResumeBtn" class="btn" type="button">▶ Fortsetzen</button>
+            <button id="manualStopBtn" class="btn" type="button">⏹ Stopp</button>
+            <button id="manualPrevBtn" class="btn" type="button">⏮ Vorherige</button>
+            <button id="manualNextBtn" class="btn" type="button">⏭ Nächste</button>
+            <button id="manualAutoBtn" class="btn btn-ghost" type="button">Zurück zu Live</button>
+          </div>
+          <div class="row-buttons manual-loop-row">
+            <label class="check"><input id="manualLoopAll" type="checkbox"> Gesamte Wiedergabeliste wiederholen</label>
+            <label class="check"><input id="manualLoopClip" type="checkbox"> Aktuelle Animation wiederholen</label>
           </div>
         </div>
-        <p class="hint">Manuelle Wiedergabe hat Vorrang vor der automatischen Aktivitätsauswahl; bei Ansprache pausiert sie und läuft danach weiter. Private Einträge werden bei deaktiviertem Privatmodus oder anderem Outfit automatisch entfernt.</p>
+        <p class="hint">Aktivieren einer Animation fügt sie sofort zur Wiedergabeliste hinzu, Deaktivieren entfernt sie. Die laufende Animation ist mit ▶ markiert. Manuelle Wiedergabe hat Vorrang vor dem automatischen Live-Modus; bei Ansprache pausiert sie und läuft danach weiter. Private Einträge sind nur mit Privatmodus + Outfit Nude verfügbar und werden sonst automatisch entfernt.</p>
       </section>
 
       <section class="card span-2" aria-labelledby="activityTitle">
@@ -222,6 +221,6 @@
     </div>
     <p class="footer-links"><a href="/admin">Administration</a> · <a href="/cylinder" target="_blank" rel="noopener">Zylinderansicht öffnen</a></p>
   </main>
-  <script src="/static/cylinder/control.js?v=5"></script>
+  <script src="/static/cylinder/control.js?v=7"></script>
 </body>
 </html>

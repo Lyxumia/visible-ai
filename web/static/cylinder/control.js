@@ -46,11 +46,14 @@
   var manualCatalogReady = false;
   var manualList = [];
   var manualQueue = [];
-  var manualQueueSel = 0;
   var manualLoopAllState = false;
   var manualLoopClipState = false;
   var manualRuntime = null;
+  var manualOnline = false;
   var manualLastRuntimeKey = '';
+  var manualLastViewKey = '';
+  var manualPendingKey = '';
+  var manualPendingAt = 0;
   var DISC_ENTRIES = [
     { type: 'activity', id: 'disc_knock', name: 'An die Scheibe klopfen' },
     { type: 'activity', id: 'disc_wipe_full', name: 'Scheibe abwischen & hinausschauen' },
@@ -59,27 +62,49 @@
   ];
   var MANUAL_CAT_LABELS = { everyday: 'Alltag', gesture: 'Gestik und Emotionen', disc: 'Zylinderinteraktionen', relax: 'Entspannung', yoga: 'Yoga', ballet: 'Ballett', gymnastics: 'Gymnastik', dance: 'Tanz', private: 'Privat' };
 
+  function entryKey(en) {
+    if (!en) return '';
+    return en.type === 'activity' ? ('activity:' + (en.id || '')) : ('clip:' + (en.clip || ''));
+  }
+  function serializeEntry(en) {
+    return en.type === 'activity'
+      ? { type: 'activity', id: en.id, name: en.name || manualEntryLabel(en) }
+      : { type: 'clip', clip: en.clip, name: en.name || manualEntryLabel(en) };
+  }
+  function runtimeEntry(en) {
+    if (!en) return null;
+    if (en.type === 'activity' || en.id) return { type: 'activity', id: String(en.id || en.clip || ''), name: en.name || '' };
+    if (en.clip) return { type: 'clip', clip: String(en.clip), name: en.name || '' };
+    return null;
+  }
+  function queueSnapshotKey(entries, loopAll, loopClip) {
+    return JSON.stringify({ e: (entries || []).map(function (en) {
+      var e = runtimeEntry(en); return e ? (e.type === 'activity' ? 'a:' + e.id : 'c:' + e.clip) : '';
+    }).filter(Boolean), la: !!loopAll, lc: !!loopClip });
+  }
   function manualPrivateAllowed() {
     var c = (data && data.config) || {};
     return !!(c.private_mode && c.outfit === 'nude');
   }
   function manualEntryAllowed(en) {
-    if (!en) return false;
-    if (en.type === 'activity') return true;
-    if (!en.clip) return false;
+    var e = runtimeEntry(en);
+    if (!e) return false;
+    if (e.type === 'activity') return DISC_ENTRIES.some(function (a) { return a.id === e.id; });
+    if (!e.clip) return false;
     if (!manualCatalogReady) return true;
-    var c = manualCatalog.filter(function (x) { return x.clip === en.clip; })[0];
+    var c = manualCatalog.filter(function (x) { return x.clip === e.clip; })[0];
     if (!c) return false;
     if (c.private && !manualPrivateAllowed()) return false;
     return true;
   }
   function manualEntryLabel(en) {
+    if (!en) return '';
     if (en.name) return en.name;
-    if (en.type === 'activity') { var a = DISC_ENTRIES.filter(function (x) { return x.id === en.id; })[0]; return a ? a.name : en.id; }
+    if (en.type === 'activity') { var a = DISC_ENTRIES.filter(function (x) { return x.id === en.id; })[0]; return a ? a.name : (en.id || ''); }
     var c = manualCatalog.filter(function (x) { return x.clip === en.clip; })[0];
     return c ? (c.name || en.clip) : (en.clip || '');
   }
-  function manualEntriesForCategory(cat) {
+  function entriesForCategory(cat) {
     if (cat === 'disc') return DISC_ENTRIES.map(function (e) { return Object.assign({}, e); });
     var out = [];
     manualCatalog.forEach(function (c) {
@@ -90,79 +115,228 @@
     out.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'de'); });
     return out;
   }
-  function renderManualClips() {
-    var cat = ($('manualCategory') && $('manualCategory').value) || 'everyday';
-    var sel = $('manualClip'); if (!sel) return;
-    manualList = manualEntriesForCategory(cat);
-    sel.innerHTML = '';
-    if (!manualList.length) {
-      var o = document.createElement('option'); o.textContent = cat === 'private' ? 'Nur mit Privatmodus + Outfit Nude verfügbar' : 'Keine Animationen'; o.disabled = true; sel.appendChild(o);
-      return;
-    }
-    manualList.forEach(function (en, i) {
-      var o = document.createElement('option'); o.value = String(i); o.textContent = en.name || en.clip || en.id; sel.appendChild(o);
+  function queueKeys() {
+    var m = {};
+    manualQueue.forEach(function (en) { var k = entryKey(runtimeEntry(en) || en); if (k) m[k] = 1; });
+    return m;
+  }
+  function filterManualQueueLocal() {
+    var changed = false, seen = {}, kept = [];
+    manualQueue.forEach(function (en) {
+      var e = runtimeEntry(en);
+      if (!e) { changed = true; return; }
+      var k = entryKey(e);
+      if (seen[k]) { changed = true; return; }
+      if (!manualEntryAllowed(e)) { changed = true; return; }
+      seen[k] = 1; kept.push({ type: e.type, clip: e.clip, id: e.id, name: en.name || manualEntryLabel(e) });
     });
-  }
-  function renderManualQueue() {
-    var sel = $('manualQueueList'); if (!sel) return;
-    sel.innerHTML = '';
-    if (!manualQueue.length) {
-      var o = document.createElement('option'); o.textContent = 'Warteschlange ist leer'; o.disabled = true; sel.appendChild(o);
-    } else {
-      manualQueue.forEach(function (en, i) {
-        var o = document.createElement('option'); o.value = String(i); o.textContent = (i + 1) + '. ' + manualEntryLabel(en); sel.appendChild(o);
-      });
-      if (manualQueueSel >= manualQueue.length) manualQueueSel = manualQueue.length - 1;
-      if (manualQueueSel < 0) manualQueueSel = 0;
-      sel.value = String(manualQueueSel);
-    }
-    setCheck('manualLoopAll', manualLoopAllState);
-    setCheck('manualLoopClip', manualLoopClipState);
-  }
-  function filterManualQueue() {
-    var changed = false;
-    var kept = [];
-    manualQueue.forEach(function (en) { if (manualEntryAllowed(en)) kept.push(en); else changed = true; });
-    if (changed) {
-      manualQueue = kept;
-      if (manualQueueSel >= manualQueue.length) manualQueueSel = Math.max(0, manualQueue.length - 1);
-      renderManualQueue();
-    }
+    if (changed) manualQueue = kept;
     return changed;
   }
-  function sendManual(action, extra) {
-    return command(action, extra).then(function () { setTimeout(pollStatus, 250); });
+  function currentManualState() {
+    if (!manualRuntime || !manualOnline || !manualRuntime.active) {
+      return { active: false, online: manualOnline, key: '', label: '', paused: false, transition: false, index: 0, count: manualQueue.length, loopAll: manualLoopAllState, loopClip: manualLoopClipState };
+    }
+    var entries = manualRuntime.entries || [];
+    var idx = Number(manualRuntime.index);
+    if (!isFinite(idx) || idx < 0 || idx >= entries.length) idx = 0;
+    var cur = runtimeEntry(entries[idx]);
+    var label = manualRuntime.currentLabel || (cur ? (cur.name || manualEntryLabel(cur)) : '') || '–';
+    return { active: true, online: true, key: entryKey(cur), label: label, paused: !!manualRuntime.paused,
+      transition: !!manualRuntime.transition, index: idx, count: entries.length || manualQueue.length,
+      loopAll: !!manualRuntime.loopAll, loopClip: !!manualRuntime.loopClip };
   }
-  function manualQueueChanged(play) {
-    filterManualQueue();
-    var payload = { entries: manualQueue, index: manualQueueSel, loopAll: manualLoopAllState, loopClip: manualLoopClipState };
-    if (play) sendManual('manual_play', payload);
-    else sendManual('manual_set_queue', payload);
+  function sendManual(action, extra) {
+    return command(action, extra).then(function () {
+      setTimeout(pollStatus, 120); setTimeout(pollStatus, 420); setTimeout(pollStatus, 1100);
+    });
+  }
+  function markManualPending() {
+    manualPendingKey = queueSnapshotKey(manualQueue, manualLoopAllState, manualLoopClipState);
+    manualPendingAt = Date.now();
+  }
+  function manualQueueChanged(play, index) {
+    filterManualQueueLocal();
+    var payload = {
+      entries: manualQueue.map(serializeEntry),
+      index: (index === undefined ? 0 : index),
+      loopAll: manualLoopAllState, loopClip: manualLoopClipState
+    };
+    markManualPending();
+    renderManualList();
+    sendManual(play ? 'manual_play' : 'manual_set_queue', payload);
   }
   function renderManualStatus() {
     var el = $('manualStatus'); if (!el) return;
-    var r = manualRuntime;
-    if (r && r.active) {
-      var st = r.paused ? 'pausiert' : (r.transition ? 'Übergang' : 'läuft');
-      el.textContent = 'Aktuell: ' + (r.currentLabel || r.currentClip || '–') + ' · ' + st + ' · ' + ((r.index || 0) + 1) + '/' + (r.count || 1) + (r.loopAll ? ' · Liste wiederholt' : '') + (r.loopClip ? ' · Einzelwiederholung' : '');
-      el.className = 'manual-status active';
+    var cur = currentManualState();
+    if (cur.active) {
+      var st = cur.paused ? 'pausiert' : (cur.transition ? 'Übergang' : 'läuft');
+      el.textContent = 'Aktuell: ' + cur.label + ' · ' + st + ' · ' + ((cur.index || 0) + 1) + '/' + Math.max(1, cur.count) + (cur.loopAll ? ' · Liste wiederholt' : '') + (cur.loopClip ? ' · Einzelwiederholung' : '');
+      el.className = 'manual-status active' + (cur.paused ? ' paused' : '');
+    } else if (!cur.online) {
+      el.textContent = 'Zylinderanzeige nicht verbunden – keine Wiedergabe aktiv';
+      el.className = 'manual-status warn';
     } else {
       el.textContent = 'Automatischer Live-Modus';
       el.className = 'manual-status';
     }
   }
-  function syncManualRuntime(r) {
+  function renderManualList() {
+    var box = $('manualCheckList'); if (!box) return;
+    var cat = ($('manualCategory') && $('manualCategory').value) || 'everyday';
+    var entries = entriesForCategory(cat);
+    manualList = entries;
+    var cur = currentManualState();
+    var keys = queueKeys();
+    box.innerHTML = '';
+    var hint = $('manualListHint');
+    if (!entries.length) {
+      var empty = document.createElement('p');
+      empty.className = 'hint';
+      empty.textContent = cat === 'private' ? 'Nur mit Privatmodus und Outfit Nude verfügbar.' : 'Keine Animationen verfügbar.';
+      box.appendChild(empty);
+      if (hint) hint.textContent = cat === 'private' ? 'Privatmodus aktivieren und Outfit Nude wählen, um private Animationen auszuwählen.' : '';
+    } else {
+      entries.forEach(function (en) {
+        var key = entryKey(en);
+        var isCur = cur.active && cur.key === key;
+        var row = document.createElement('label');
+        row.className = 'manual-item' + (isCur ? ' is-current' : '');
+        row.setAttribute('data-key', key);
+        var cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.value = key; cb.checked = !!keys[key];
+        cb.addEventListener('change', function () { toggleManualEntry(en, cb.checked); });
+        var name = document.createElement('span');
+        name.className = 'manual-item-name'; name.textContent = manualEntryLabel(en);
+        row.appendChild(cb); row.appendChild(name);
+        if (isCur) {
+          var badge = document.createElement('span');
+          badge.className = 'manual-item-badge';
+          badge.textContent = cur.paused ? '⏸ pausiert' : (cur.transition ? '↔ Übergang' : '▶ läuft');
+          row.appendChild(badge);
+        }
+        box.appendChild(row);
+      });
+      if (hint) hint.textContent = (cat === 'private' ? 'Private Animationen erfordern Privatmodus + Outfit Nude. ' : '') + 'Aktivieren fügt sofort zur Wiedergabeliste hinzu; Auswahl bleibt beim Kategorienwechsel erhalten.';
+    }
+    var catAll = $('manualCatAll');
+    if (catAll) {
+      var total = entries.length;
+      var selected = entries.filter(function (en) { return !!keys[entryKey(en)]; }).length;
+      catAll.disabled = !total;
+      catAll.checked = total > 0 && selected === total;
+      catAll.indeterminate = selected > 0 && selected < total;
+    }
+    renderManualQueue();
+  }
+  function renderManualQueue() {
+    var box = $('manualQueueList'); if (!box) return;
+    var cur = currentManualState();
+    box.innerHTML = '';
+    if (!manualQueue.length) {
+      var ph = document.createElement('p'); ph.className = 'hint'; ph.textContent = 'Noch keine Animationen ausgewählt.'; box.appendChild(ph);
+    } else {
+      manualQueue.forEach(function (en, i) {
+        var key = entryKey(runtimeEntry(en) || en);
+        var isCur = cur.active && cur.key === key;
+        var row = document.createElement('div');
+        row.className = 'manual-queue-item' + (isCur ? ' is-current' : '');
+        row.setAttribute('data-key', key);
+        var num = document.createElement('span'); num.className = 'q-index'; num.textContent = (i + 1) + '.';
+        var lab = document.createElement('span'); lab.className = 'q-label'; lab.textContent = manualEntryLabel(en);
+        row.appendChild(num); row.appendChild(lab);
+        if (isCur) {
+          var badge = document.createElement('span'); badge.className = 'q-badge';
+          badge.textContent = cur.paused ? '⏸ pausiert' : (cur.transition ? '↔ Übergang' : '▶ läuft');
+          row.appendChild(badge);
+        }
+        var actions = document.createElement('span'); actions.className = 'q-actions';
+        function mkBtn(txt, title, disabled, fn) {
+          var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn btn-ghost q-btn';
+          bt.textContent = txt; bt.title = title; bt.setAttribute('aria-label', title); bt.disabled = !!disabled;
+          bt.addEventListener('click', fn); return bt;
+        }
+        actions.appendChild(mkBtn('↑', 'Nach oben', i === 0, function () { moveManualEntry(i, -1); }));
+        actions.appendChild(mkBtn('↓', 'Nach unten', i === manualQueue.length - 1, function () { moveManualEntry(i, 1); }));
+        actions.appendChild(mkBtn('✕', 'Entfernen', false, function () { removeManualEntryByIndex(i); }));
+        row.appendChild(actions);
+        box.appendChild(row);
+      });
+    }
+    var cnt = $('manualQueueCount');
+    if (cnt) cnt.textContent = '(' + manualQueue.length + ' ' + (manualQueue.length === 1 ? 'Animation' : 'Animationen') + ')';
+    setCheck('manualLoopAll', manualLoopAllState);
+    setCheck('manualLoopClip', manualLoopClipState);
+  }
+  function toggleManualEntry(en, checked) {
+    var e = runtimeEntry(en); if (!e) return;
+    var key = entryKey(e);
+    if (checked) {
+      if (!manualEntryAllowed(e)) { showHint('Diese Animation ist im aktuellen Modus nicht verfügbar.'); renderManualList(); return; }
+      if (!manualQueue.some(function (x) { return entryKey(runtimeEntry(x) || x) === key; })) {
+        manualQueue.push({ type: e.type, clip: e.clip, id: e.id, name: en.name || manualEntryLabel(e) });
+      }
+    } else {
+      manualQueue = manualQueue.filter(function (x) { return entryKey(runtimeEntry(x) || x) !== key; });
+    }
+    manualQueueChanged(false);
+  }
+  function removeManualEntryByIndex(i) {
+    if (i < 0 || i >= manualQueue.length) return;
+    manualQueue.splice(i, 1);
+    manualQueueChanged(false);
+  }
+  function moveManualEntry(i, dir) {
+    var j = i + dir;
+    if (i < 0 || j < 0 || i >= manualQueue.length || j >= manualQueue.length) return;
+    var tmp = manualQueue[i]; manualQueue[i] = manualQueue[j]; manualQueue[j] = tmp;
+    manualQueueChanged(false);
+  }
+  function selectAllCategory(checked) {
+    var cat = ($('manualCategory') && $('manualCategory').value) || 'everyday';
+    var entries = entriesForCategory(cat);
+    if (!entries.length) return;
+    if (checked) {
+      entries.forEach(function (en) {
+        var e = runtimeEntry(en); if (!e || !manualEntryAllowed(e)) return;
+        var key = entryKey(e);
+        if (!manualQueue.some(function (x) { return entryKey(runtimeEntry(x) || x) === key; })) {
+          manualQueue.push({ type: e.type, clip: e.clip, id: e.id, name: en.name || manualEntryLabel(e) });
+        }
+      });
+    } else {
+      var remove = {}; entries.forEach(function (en) { remove[entryKey(runtimeEntry(en) || en)] = 1; });
+      manualQueue = manualQueue.filter(function (x) { return !remove[entryKey(runtimeEntry(x) || x)]; });
+    }
+    manualQueueChanged(false);
+  }
+  function syncManualRuntime(r, online) {
     manualRuntime = r || null;
+    manualOnline = !!online;
+    if (r && r.entries && manualOnline && r.active) {
+      var rtEntries = [];
+      (r.entries || []).forEach(function (en) { var e = runtimeEntry(en); if (e) rtEntries.push(e); });
+      var rtKey = queueSnapshotKey(rtEntries, r.loopAll, r.loopClip);
+      var localKey = queueSnapshotKey(manualQueue, manualLoopAllState, manualLoopClipState);
+      var pending = manualPendingKey && (Date.now() - manualPendingAt < 3500);
+      if (pending && rtKey === manualPendingKey) {
+        manualPendingKey = ''; manualPendingAt = 0; pending = false;
+      }
+      if (!pending && rtKey !== localKey) {
+        manualQueue = rtEntries.map(function (e) { return { type: e.type, clip: e.clip, id: e.id, name: e.name || '' }; });
+        manualLoopAllState = !!r.loopAll; manualLoopClipState = !!r.loopClip;
+        filterManualQueueLocal();
+        manualLastRuntimeKey = '';
+      }
+    } else if (!manualOnline && manualPendingKey && Date.now() - manualPendingAt > 3500) {
+      manualPendingKey = ''; manualPendingAt = 0;
+    }
+    var cur = currentManualState();
+    var viewKey = JSON.stringify({ a: cur.active, o: cur.online, k: cur.key, p: cur.paused, t: cur.transition, i: cur.index, n: cur.count, la: cur.loopAll, lc: cur.loopClip, q: queueSnapshotKey(manualQueue, manualLoopAllState, manualLoopClipState) });
     renderManualStatus();
-    if (!r || !r.active) return;
-    var key = JSON.stringify({ e: r.entries || [], i: r.index || 0, la: !!r.loopAll, lc: !!r.loopClip });
-    if (key !== manualLastRuntimeKey) {
-      manualLastRuntimeKey = key;
-      manualQueue = (r.entries || []).map(function (en) { return en.type === 'activity' ? { type: 'activity', id: en.id || en.clip, name: en.name || '' } : { type: 'clip', clip: en.clip, name: en.name || '' }; });
-      filterManualQueue();
-      manualQueueSel = Math.max(0, Math.min(Math.max(0, manualQueue.length - 1), Number(r.index) || 0));
-      manualLoopAllState = !!r.loopAll; manualLoopClipState = !!r.loopClip;
-      renderManualQueue();
+    if (viewKey !== manualLastViewKey) {
+      manualLastViewKey = viewKey;
+      renderManualList();
     }
   }
   function renderPlaylists() {
@@ -181,25 +355,14 @@
   function loadManualCatalog() {
     return fetch('/static/cylinder/cylinder_animations.json', { credentials: 'same-origin', cache: 'no-store' })
       .then(function (r) { return r.json(); })
-      .then(function (j) { manualCatalog = (j && j.clips) || []; manualCatalogReady = true; if (filterManualQueue()) manualQueueChanged(false); renderManualClips(); renderManualQueue(); })
+      .then(function (j) {
+        manualCatalog = (j && j.clips) || [];
+        manualCatalogReady = true;
+        if (filterManualQueueLocal()) manualQueueChanged(false);
+        renderManualList();
+      })
       .catch(function () {});
   }
-  function playManualEntry(en) {
-    if (!en || !manualEntryAllowed(en)) { showHint('Diese Animation ist im aktuellen Modus nicht verfügbar.'); return; }
-    manualQueue = [en]; manualQueueSel = 0; renderManualQueue();
-    sendManual('manual_play', { entries: manualQueue, index: 0, loopAll: manualLoopAllState, loopClip: manualLoopClipState });
-  }
-  function selectedManualEntry() {
-    var sel = $('manualClip'); if (!sel) return null;
-    var idx = Number(sel.value);
-    return manualList[idx] || null;
-  }
-  function selectedQueueIndex() {
-    var sel = $('manualQueueList'); if (!sel) return manualQueueSel;
-    var n = Number(sel.value);
-    return isFinite(n) && n >= 0 && n < manualQueue.length ? n : manualQueueSel;
-  }
-
   function renderOutfits(c) {
     var sel = $('outfitSelect'); if (!sel) return;
     var priv = !!c.private_mode;
@@ -237,9 +400,9 @@
     fillSelect('avatarSelect', data.avatars || [], c.avatar);
     renderOutfits(c);
     renderPrivate(c);
-    filterManualQueue();
-    renderManualClips();
-    renderManualQueue();
+    if (filterManualQueueLocal()) manualQueueChanged(false);
+    renderManualList();
+    renderManualStatus();
     renderPlaylists();
     var voices = data.voices || {};
     fillSelect('voiceDe', voices.de || [], c.voice || '');
@@ -306,8 +469,8 @@
           fillSelect('avatarSelect', j.avatars || [], c.avatar);
           renderOutfits(c);
           renderPrivate(c);
-          if (filterManualQueue()) manualQueueChanged(false);
-          renderManualClips(); renderManualQueue(); renderPlaylists();
+          if (filterManualQueueLocal()) manualQueueChanged(false);
+          renderManualList(); renderManualStatus(); renderPlaylists();
         }
       }
     }).catch(function () {});
@@ -322,8 +485,8 @@
   function pollStatus() {
     api('/api/cylinder/status').then(function (j) {
       var r = (j && j.runtime) || {};
-      syncManualRuntime(r.manual || null);
       var online = !!r.online;
+      syncManualRuntime(r.manual || null, online);
       var dot = $('statusDot'), title = $('statusTitle'), meta = $('statusMeta'), detail = $('statusDetail');
       if (dot) dot.className = 'dot ' + (online ? 'on' : 'warn');
       if (title) title.textContent = online ? ('Zylinder aktiv · ' + (r.state || 'IDLE')) : 'Zylinderanzeige nicht verbunden';
@@ -408,12 +571,13 @@
       var t = ($('sayText') && $('sayText').value || '').trim();
       if (t) command('say', { text: t });
     });
-    $('manualCategory').addEventListener('change', function () { renderManualClips(); });
-    $('manualPlayBtn').addEventListener('click', function () { var en = selectedManualEntry(); if (en) playManualEntry(en); });
-    $('manualAddBtn').addEventListener('click', function () {
-      var en = selectedManualEntry(); if (!en || !manualEntryAllowed(en)) return;
-      manualQueue.push(Object.assign({}, en)); manualQueueSel = manualQueue.length - 1; renderManualQueue();
-      manualQueueChanged(false);
+    $('manualCategory').addEventListener('change', function () { renderManualList(); });
+    $('manualCatAll').addEventListener('change', function () { selectAllCategory(!!this.checked); });
+    $('manualQueueClearBtn').addEventListener('click', function () { manualQueue = []; manualQueueChanged(false); showHint('Animationsauswahl zurückgesetzt.'); });
+    $('manualPlayQueueBtn').addEventListener('click', function () {
+      filterManualQueueLocal();
+      if (!manualQueue.length) { showHint('Bitte zuerst mindestens eine Animation auswählen.'); renderManualList(); return; }
+      manualQueueChanged(true, 0);
     });
     $('manualPauseBtn').addEventListener('click', function () { sendManual('manual_pause'); });
     $('manualResumeBtn').addEventListener('click', function () { sendManual('manual_resume'); });
@@ -421,50 +585,37 @@
     $('manualPrevBtn').addEventListener('click', function () { sendManual('manual_prev'); });
     $('manualNextBtn').addEventListener('click', function () { sendManual('manual_next'); });
     $('manualAutoBtn').addEventListener('click', function () { sendManual('manual_auto'); });
-    $('manualLoopClip').addEventListener('change', function () { manualLoopClipState = !!this.checked; manualQueueChanged(!!(manualRuntime && manualRuntime.active)); });
-    $('manualLoopAll').addEventListener('change', function () { manualLoopAllState = !!this.checked; manualQueueChanged(!!(manualRuntime && manualRuntime.active)); });
-    $('manualPlayQueueBtn').addEventListener('click', function () {
-      filterManualQueue();
-      if (!manualQueue.length) { showHint('Die Warteschlange ist leer.'); return; }
-      manualQueueSel = Math.max(0, Math.min(manualQueue.length - 1, selectedQueueIndex()));
-      manualQueueChanged(true);
-    });
-    $('manualQueueList').addEventListener('change', function () { manualQueueSel = selectedQueueIndex(); });
-    $('manualQueueUpBtn').addEventListener('click', function () {
-      var i = selectedQueueIndex(); if (i <= 0) return;
-      var tmp = manualQueue[i - 1]; manualQueue[i - 1] = manualQueue[i]; manualQueue[i] = tmp; manualQueueSel = i - 1; renderManualQueue(); manualQueueChanged(false);
-    });
-    $('manualQueueDownBtn').addEventListener('click', function () {
-      var i = selectedQueueIndex(); if (i >= manualQueue.length - 1) return;
-      var tmp = manualQueue[i + 1]; manualQueue[i + 1] = manualQueue[i]; manualQueue[i] = tmp; manualQueueSel = i + 1; renderManualQueue(); manualQueueChanged(false);
-    });
-    $('manualQueueRemoveBtn').addEventListener('click', function () {
-      var i = selectedQueueIndex(); if (i < 0 || i >= manualQueue.length) return;
-      manualQueue.splice(i, 1); manualQueueSel = Math.max(0, Math.min(manualQueue.length - 1, i)); renderManualQueue(); manualQueueChanged(false);
-    });
-    $('manualQueueClearBtn').addEventListener('click', function () {
-      manualQueue = []; manualQueueSel = 0; renderManualQueue(); manualQueueChanged(false);
-    });
+    function onLoopChange() {
+      manualLoopAllState = !!($('manualLoopAll') && $('manualLoopAll').checked);
+      manualLoopClipState = !!($('manualLoopClip') && $('manualLoopClip').checked);
+      if (manualRuntime && manualRuntime.active && manualOnline) {
+        markManualPending();
+        sendManual('manual_loop', { loopAll: manualLoopAllState, loopClip: manualLoopClipState });
+      }
+      renderManualList();
+    }
+    $('manualLoopAll').addEventListener('change', onLoopChange);
+    $('manualLoopClip').addEventListener('change', onLoopChange);
     $('playlistSaveBtn').addEventListener('click', function () {
-      filterManualQueue();
-      if (!manualQueue.length) { showHint('Die Warteschlange ist leer.'); return; }
+      filterManualQueueLocal();
+      if (!manualQueue.length) { showHint('Die Wiedergabeliste ist leer.'); return; }
       var name = ($('playlistName') && $('playlistName').value || '').trim() || ('Wiedergabeliste ' + (((data && data.config && data.config.playlists) || []).length + 1));
       var pls = ((data && data.config && data.config.playlists) || []).slice();
       var existing = pls.filter(function (p) { return p.name === name; })[0];
-      var entry = { id: existing ? existing.id : ('pl' + Date.now().toString(36)), name: name, loop_all: manualLoopAllState, entries: manualQueue.map(function (e) { return e.type === 'activity' ? { type: 'activity', id: e.id, name: e.name || manualEntryLabel(e) } : { type: 'clip', clip: e.clip, name: e.name || manualEntryLabel(e) }; }) };
-      if (existing) { pls[pls.indexOf(existing)] = entry; } else pls.push(entry);
+      var entry = { id: existing ? existing.id : ('pl' + Date.now().toString(36)), name: name, loop_all: manualLoopAllState, entries: manualQueue.map(serializeEntry) };
+      if (existing) { pls[pls.indexOf(existing)] = entry; } else { pls.push(entry); }
       savePlaylists(pls).then(function () { showHint('Wiedergabeliste „' + name + '“ gespeichert.'); });
     });
     $('playlistLoadBtn').addEventListener('click', function () {
       var id = ($('playlistSelect') && $('playlistSelect').value) || '';
       var pl = ((data && data.config && data.config.playlists) || []).filter(function (p) { return p.id === id; })[0];
       if (!pl) { showHint('Keine Wiedergabeliste ausgewählt.'); return; }
-      manualQueue = (pl.entries || []).map(function (e) { return e.type === 'activity' ? { type: 'activity', id: e.id || e.clip, name: e.name || '' } : { type: 'clip', clip: e.clip, name: e.name || '' }; });
-      filterManualQueue();
-      manualQueueSel = 0; manualLoopAllState = !!pl.loop_all; renderManualQueue();
-      if ($('playlistName')) $('playlistName').value = pl.name || '';
+      manualQueue = (pl.entries || []).map(runtimeEntry).filter(Boolean).map(function (e) { return { type: e.type, clip: e.clip, id: e.id, name: e.name || '' }; });
+      manualLoopAllState = !!pl.loop_all;
+      manualLoopClipState = false;
       manualQueueChanged(false);
-      showHint('Wiedergabeliste „' + (pl.name || pl.id) + '“ geladen (' + manualQueue.length + ' Einträge).');
+      if ($('playlistName')) $('playlistName').value = pl.name || '';
+      showHint('Wiedergabeliste „' + (pl.name || pl.id) + '“ geladen (' + manualQueue.length + ' Einträge) – mit „Wiedergabe starten“ abspielen.');
     });
     $('playlistDeleteBtn').addEventListener('click', function () {
       var id = ($('playlistSelect') && $('playlistSelect').value) || '';

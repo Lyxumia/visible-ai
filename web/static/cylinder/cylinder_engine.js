@@ -599,6 +599,12 @@
     if (!this.mixer || !this.clipMap || !this.clipMap[clipName]) return false;
     var T3 = root.THREE;
     opts = opts || {};
+    var layer = opts.layer || 'gesture';
+    // v87: only manual playback (or phases of a manual playlist activity) may take
+    // over while manual mode is active. Activity Controller / spontaneous / speech
+    // overrides must never overwrite a running manual playlist.
+    if (this.manual && this.manual.active && layer !== 'manual' && layer !== 'manual_transition' &&
+        !(this.activity && this.activity.manualMode)) return false;
     var now = this.now();
     var clip = this.clipMap[clipName];
     var fadeIn = Number(opts.fadeIn) || 0.45;
@@ -606,7 +612,8 @@
     var loop = !!opts.loop;
     var old = this.override;
     var act = this.mixer.clipAction(clip);
-    act.stop();
+    var same = !!(old && old.action === act);
+    if (!same) act.stop();
     act.reset();
     act.enabled = true;
     act.setEffectiveTimeScale(1);
@@ -614,11 +621,16 @@
     act.clampWhenFinished = !loop;
     act.setLoop(loop ? T3.LoopRepeat : T3.LoopOnce, loop ? Infinity : 1);
     if (opts.offset) { try { act.time = Math.max(0, Number(opts.offset) || 0); } catch (e) {} }
-    if (old && old.action && old.action !== act) {
-      // Crossfade from the currently dominant action (override or base).
+    var fadeUsed = 0;
+    if (old && old.action && !same) {
+      // Direct crossfade from the previous clip/override so the avatar never becomes invisible.
+      fadeUsed = Math.min(0.45, fadeIn);
       act.play();
-      if (old.action.isRunning()) act.crossFadeFrom(old.action, Math.min(0.35, fadeIn), false);
+      if (old.action.isRunning()) act.crossFadeFrom(old.action, fadeUsed, false);
       else if (this.baseAction && this.baseAction.isRunning()) act.crossFadeFrom(this.baseAction, fadeIn, false);
+      this._retireAction(old.action, now + fadeUsed + 0.2);
+    } else if (same) {
+      act.play();
     } else if (this.baseAction) {
       act.play();
       if (this.baseAction.isRunning()) act.crossFadeFrom(this.baseAction, fadeIn, false);
@@ -656,6 +668,11 @@
     if (ov.rootMotion) { this.stage.yaw = this._normYaw(this.stage.yaw); this._clampStage(); }
     this.override = null;
     this.currentOverride = '';
+  };
+  CylinderEngine.prototype._retireAction = function (action, at) {
+    if (!action) return;
+    if (!this._retiringActions) this._retiringActions = [];
+    if (this._retiringActions.indexOf(action) < 0) this._retiringActions.push({ action: action, at: at });
   };
   CylinderEngine.prototype._ensureMixerActions = function () {
     if (!this.mixer || !this.root) return;
@@ -1271,25 +1288,34 @@
       try { this._stoppingOverride.action.stop(); } catch (e) {}
       this._stoppingOverride = null;
     }
+    if (this._retiringActions && this._retiringActions.length) {
+      for (var rq = this._retiringActions.length - 1; rq >= 0; rq--) {
+        var ret = this._retiringActions[rq];
+        if (now >= ret.at) {
+          try { if (ret.action !== (this.override && this.override.action) && ret.action !== this.baseAction) ret.action.stop(); } catch (e) {}
+          this._retiringActions.splice(rq, 1);
+        }
+      }
+    }
     if (this._pendingBase && !this.override) {
       var pb = this._pendingBase; this._pendingBase = '';
       this._playBase(pb, 1.2);
     }
-    // Constant tracks inside clips are skipped by three.js' change detector, so
-    // every bone owned by the procedural layers is reset to its rest pose BEFORE
-    // the mixer update.  three.js r128 PropertyMixer skips writing when a track's
-    // value equals the previously applied value (constant/held tracks); clearing
-    // its cached compare slots forces the mixer to reapply ALL clip tracks every
-    // frame, so constant pose tracks and additive procedural layers stay correct.
+    // v87: clean rest pose for ALL bones/positions before the mixer; the patched
+    // always-write mixer then applies every tracked channel (constant + varying),
+    // partial clips fall back cleanly to rest and crossfades never leave NaN/stale
+    // transforms.  Sanitize guards ensure invalid values can never blank the render.
     this._resetProceduralBones();
     if (this.mixer) {
       try { this._forceMixerWrite(); this.mixer.update(dt); } catch (e) { this._err(e); }
     }
     this._applyProcedural(now, dt);
     this._applyAnatomy(now, dt);
+    this._sanitizePose();
     this._groundPose();
     if (this.root) this.root.updateMatrixWorld(true);
     this._applyContactIK(now, dt);
+    this._sanitizePose();
     if (this.root) this.root.updateMatrixWorld(true);
     this._trackMotion(now, dt);
     try {
@@ -2077,7 +2103,7 @@
     // Keep the base clip alive in long rest phases without repeating the same posture clip.
     if (this.modelReady && this.clipMap && Object.keys(this.clipMap).length) {
       if (!this.nextBaseChangeAt) this.nextBaseChangeAt = now + 10 + Math.random() * 8;
-      if (now >= this.nextBaseChangeAt && (this.state === 'IDLE' || this.state === 'RESTING') && !this.activity.active && !this.override) {
+      if (now >= this.nextBaseChangeAt && (this.state === 'IDLE' || this.state === 'RESTING') && !this.activity.active && !this.override && !this.manual.active) {
         this._changeBaseClip(now);
       }
     }
@@ -2119,27 +2145,69 @@
     if (this.playGesture(pick, { spontaneous: true })) this.lastGestureAt = now;
   };
   CylinderEngine.prototype._forceMixerWrite = function () {
+    // v87: three.js r128 PropertyMixer.apply() only writes when the accumulated value
+    // differs from the previous slot.  We replace apply() once per binding with an
+    // equivalent implementation that ALWAYS writes the accumulated value (including
+    // constant/held tracks and rest fallbacks), without ever storing NaN in slots.
     var m = this.mixer, bs = m && m._bindings;
     if (!bs) return;
     for (var i = 0; i < bs.length; i++) {
-      var bm = bs[i], b = bm && bm.buffer, e = bm && bm.valueSize;
-      if (!b || !e || b.length < 3 * e) continue;
-      for (var k = e; k < 3 * e; k++) b[k] = NaN;
+      var bm = bs[i];
+      if (!bm || bm._v87AlwaysApply) continue;
+      bm._v87AlwaysApply = true;
+      bm.apply = function (accuIndex) {
+        var e = this.valueSize, b = this.buffer, idx = accuIndex * e + e;
+        var r = this.cumulativeWeight, s = this.cumulativeWeightAdditive, a = this.binding;
+        this.cumulativeWeight = 0; this.cumulativeWeightAdditive = 0;
+        if (r < 1) { var orig = e * this._origIndex; this._mixBufferRegion(b, idx, orig, 1 - r, e); }
+        if (s > 0) this._mixBufferRegionAdditive(b, idx, this._addIndex * e, 1, e);
+        a.setValue(b, idx);
+      };
     }
   };
   CylinderEngine.prototype._resetProceduralBones = function () {
-    var b = this.bones, r = this.rest;
+    // v87: reset ALL bones/positions to the clean rest pose before the mixer update.
+    // Partial clips (not all 185 bones tracked) and crossfades must never inherit stale
+    // transforms from a previous clip; the always-write mixer re-applies every tracked
+    // channel afterwards, untracked channels stay cleanly at rest.
+    var b = this.bones, r = this.rest, rp = this.restPos;
     if (!b || !r) return;
-    var names = ['b__Head__', 'b__Neck__', 'b__Spine0__', 'b__Spine1__', 'b__Spine2__', 'b__L_Clavicle__', 'b__R_Clavicle__',
-      'b__Jaw__', 'b__L_Eye__', 'b__R_Eye__', 'b__L_UpLid__', 'b__R_UpLid__', 'b__L_LoLid__', 'b__R_LoLid__',
-      'b__L_InBrow__', 'b__L_MidBrow__', 'b__L_OutBrow__', 'b__R_InBrow__', 'b__R_MidBrow__', 'b__R_OutBrow__',
-      'b__L_Mouth__', 'b__R_Mouth__', 'b__L_UpLip__', 'b__R_UpLip__', 'b__UpLip__', 'b__LoLip__', 'b__L_LoLip__', 'b__R_LoLip__',
-      'b__CAS_UpperMouthArea__', 'b__CAS_LowerMouthArea__',
-      'b__L_Cheek__', 'b__R_Cheek__', 'b__L_Squint__', 'b__R_Squint__'];
-    for (var i = 0; i < names.length; i++) {
-      var n = names[i];
+    for (var n in r) {
       if (b[n] && r[n]) b[n].quaternion.copy(r[n]);
     }
+    if (rp) {
+      for (var pn in rp) {
+        if (b[pn] && rp[pn]) b[pn].position.copy(rp[pn]);
+      }
+    }
+  };
+  CylinderEngine.prototype._sanitizePose = function () {
+    // v87 safety: no NaN/Infinity bone or root transform may ever reach WebGL.
+    var b = this.bones, r = this.rest, rp = this.restPos;
+    if (!b || !r) return 0;
+    var fixed = 0;
+    for (var n in r) {
+      var bn = b[n];
+      if (!bn) continue;
+      var q = bn.quaternion;
+      if (!isFinite(q.x) || !isFinite(q.y) || !isFinite(q.z) || !isFinite(q.w)) {
+        q.copy(r[n]); fixed++;
+      }
+      if (rp && rp[n]) {
+        var p = bn.position;
+        if (!isFinite(p.x) || !isFinite(p.y) || !isFinite(p.z)) {
+          p.copy(rp[n]); fixed++;
+        }
+      }
+    }
+    if (this.root) {
+      var pos = this.root.position, rot = this.root.rotation, sc = this.root.scale;
+      if (!isFinite(pos.x) || !isFinite(pos.y) || !isFinite(pos.z)) { pos.set(this.stage.x || 0, 0, this.stage.z || 0); fixed++; }
+      if (!isFinite(rot.x) || !isFinite(rot.y) || !isFinite(rot.z)) { rot.set(0, this.stage.yaw || 0, 0); fixed++; }
+      if (!isFinite(sc.x) || !isFinite(sc.y) || !isFinite(sc.z) || sc.x <= 0) { var s = Number(this.calibration.avatar_scale) || 1; sc.set(s, s, s); fixed++; }
+    }
+    if (fixed) { this.metrics.poseSanitized = (this.metrics.poseSanitized || 0) + fixed; }
+    return fixed;
   };
   CylinderEngine.prototype._applyProcedural = function (now, dt) {
     var T3 = root.THREE, b = this.bones, r = this.rest;
@@ -2465,7 +2533,12 @@
       v.applyMatrix4(body.matrixWorld);
       if (v.y < minY) minY = v.y;
     }
-    if (!isFinite(minY)) return;
+    if (!isFinite(minY)) {
+      this._sanitizePose();
+      this.root.position.y = 0;
+      this.root.updateMatrixWorld(true);
+      return;
+    }
     var floor = 0;
     this.root.position.y += floor - minY;
     this.root.updateMatrixWorld(true);
@@ -2596,12 +2669,21 @@
     if (info.private && !allowed) return false;
     return true;
   };
+  CylinderEngine.prototype._manualEntryKey = function (entry) {
+    var e = this._manualEntryInfo(entry); if (!e) return '';
+    return e.type === 'activity' ? ('activity:' + e.id) : ('clip:' + e.clip);
+  };
   CylinderEngine.prototype._manualNormalizeEntries = function (entries) {
-    var out = [], self = this;
+    var out = [], seen = {}, self = this;
     (entries || []).forEach(function (en) {
       var e = self._manualEntryInfo(en); if (!e) return;
-      if (e.type === 'activity') out.push({ type: 'activity', id: e.id, name: e.name || e.id });
-      else if (e.clip) out.push({ type: 'clip', clip: e.clip, name: e.name || ((self.clipInfo && self.clipInfo[e.clip] && self.clipInfo[e.clip].name) || e.clip) });
+      var item;
+      if (e.type === 'activity') item = { type: 'activity', id: e.id, name: e.name || e.id };
+      else if (e.clip) item = { type: 'clip', clip: e.clip, name: e.name || ((self.clipInfo && self.clipInfo[e.clip] && self.clipInfo[e.clip].name) || e.clip) };
+      if (!item) return;
+      var key = self._manualEntryKey(item);
+      if (!key || seen[key]) return;
+      seen[key] = 1; out.push(item);
     });
     return out;
   };
@@ -2637,9 +2719,9 @@
     if (!this.manual.entries.length) return false;
     this.manual.active = true; this.manual.playing = true; this.manual.paused = false; this.manual.pausedByConv = false; this.manual.pausedAt = 0;
     this.manual.transition = null;
+    if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
     this.activity.active = false; this.activity.seq = []; this.activity.phase = 0; this.activity.manualMode = false; this.activity.privateActive = false;
     this._endContact();
-    if (this.override && this.override.layer !== 'manual') this._endOverride(0.45);
     this._manualStartIndex(this.manual.index, now);
     return true;
   };
@@ -2674,7 +2756,7 @@
       if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
       var def = this._activityDefs.filter(function (d) { return d.id === e.id; })[0];
       if (!def) return this._manualAdvance(now);
-      if (this.override) this._endOverride(0.45);
+      if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
       this._endContact();
       m.current = { type: 'activity', id: def.id, start: now, dur: Infinity };
       m.currentClip = def.id; m.currentLabel = e.name || def.id; m.playing = true; m.paused = false;
@@ -2692,6 +2774,7 @@
       if ((curPosture === 'standing' && (targetPosture === 'sitting' || targetPosture === 'lying' || targetPosture === 'kneeling')) ||
           (floorP(curPosture) && targetPosture === 'standing')) needsTrans = true;
     }
+    if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
     if (needsTrans) this._manualBeginTransition(entry, targetPosture, now);
     else this._manualStartClip(entry, now);
     this._updateManualMetrics();
@@ -2708,7 +2791,7 @@
     var dur = repeat ? Infinity : (isStatic ? hold : Math.max(0.4, Number(info.duration) || 3.0));
     var loop = repeat || isStatic;
     this._endContact();
-    if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' || this.override.layer === 'activity')) this._endOverride(0.55);
+    if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
     this._playOverride(e.clip, { layer: 'manual', fadeIn: 0.85, max: repeat ? 1e9 : Math.max(0.4, dur), loop: loop, rootMotion: false });
     this.manual.transition = null;
     this.manual.current = { type: 'clip', clip: e.clip, start: now, dur: dur, hold: hold, isStatic: isStatic, loop: loop };
@@ -2734,7 +2817,7 @@
     }
     if (!phases.length) { this._manualStartClip(entry, now); return; }
     this._endContact();
-    if (this.override) this._endOverride(0.55);
+    if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
     this.manual.transition = { phases: phases, phase: 0, phaseStart: now, targetEntry: entry, targetPosture: targetPosture };
     this.manual.current = { type: 'transition', clip: phases[0].clip, start: now, dur: phases[0].dur };
     this.manual.currentClip = phases[0].clip; this.manual.currentLabel = 'Übergang'; this.manual.playing = true; this.manual.paused = false;
@@ -2793,10 +2876,10 @@
     this._updateManualMetrics();
     return true;
   };
-  CylinderEngine.prototype._manualCancelActivity = function (now) {
+  CylinderEngine.prototype._manualCancelActivity = function (now, keepOverride) {
     var a = this.activity;
     this._endContact();
-    if (this.override && this.override.layer === 'activity') this._endOverride(0.45);
+    if (!keepOverride && this.override && this.override.layer === 'activity') this._endOverride(0.45);
     a.active = false; a.seq = []; a.phase = 0; a.privateActive = false; a.def = null; a.manualMode = false;
     this.metrics.activityId = ''; this.metrics.activityGroup = ''; this.metrics.activityPhase = 0;
   };
@@ -2806,15 +2889,14 @@
     if (!m) return false;
     var wasActive = m.active;
     m.active = false; m.playing = false; m.paused = false; m.pausedByConv = false; m.pausedAt = 0; m.transition = null; m.current = null; m.currentEntry = null; m.currentClip = ''; m.currentLabel = '';
-    if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition')) this._endOverride(0.55);
-    if (this.activity.manualMode || (this.activity.active && opts.hard)) this._manualCancelActivity(now);
-    if (this.posture !== 'standing') {
-      var self = this, pg = this._postureGroup(this.posture);
-      var pool = (this.catalog || []).filter(function (c) { return c.group === pg && self.clipMap && self.clipMap[c.clip] && !c.private; }).map(function (c) { return c.clip; });
-      if (pool.length) this._playBase(pool[Math.floor(Math.random() * pool.length)], 0.9);
-      else if (this.clipMap && this.clipMap.relaxed) this._playBase('relaxed', 0.9);
-    } else if (this.clipMap && (this.clipMap.breath || this.clipMap.stand)) {
-      if (!this.override) this._playBase(this.clipMap.breath ? 'breath' : 'stand', 0.8);
+    var wasManualActivity = this.activity.manualMode || this.activity.active;
+    if (wasManualActivity) this._manualCancelActivity(now, true);
+    if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' || this.override.layer === 'activity')) this._endOverride(0.55);
+    this.posture = 'standing';
+    var baseStand = this.baseClip === 'stand' || this.baseClip === 'breath' || this.baseClip === 'relaxed' || this.baseClip === 'weight_shift' || this.baseClip === 'gaze' || this.baseClip === 'stormi_idle_01';
+    if (!this.override) {
+      if (!this.baseAction) this._playBase(this.clipMap && this.clipMap.breath ? 'breath' : 'stand', 0.6);
+      else if (!baseStand) this._pendingBase = this.clipMap && this.clipMap.breath ? 'breath' : 'stand';
     }
     this.activity.nextAt = now + (opts.auto ? 2.6 : 2.0);
     this._updateManualMetrics();
@@ -2880,13 +2962,42 @@
   CylinderEngine.prototype.manualSetLoop = function (payload) { return this._manualSetLoop(payload || {}); };
   CylinderEngine.prototype.manualSetQueue = function (payload) {
     payload = payload || {};
-    this.manual.entries = this._manualNormalizeEntries(payload.entries || []);
-    var idx = Number.isFinite(Number(payload.index)) ? Number(payload.index) : 0;
-    this.manual.index = Math.max(0, Math.min(Math.max(0, this.manual.entries.length - 1), idx));
-    if (payload.loopAll !== undefined) this.manual.loopAll = !!payload.loopAll;
-    if (payload.loopClip !== undefined) this.manual.loopClip = !!payload.loopClip;
+    var now = this.now(), m = this.manual;
+    var newEntries = this._manualNormalizeEntries(payload.entries || []);
+    var oldIndex = m.index, oldEntry = m.currentEntry, oldKey = this._manualEntryKey(oldEntry);
+    m.entries = newEntries;
+    if (payload.loopAll !== undefined) m.loopAll = !!payload.loopAll;
+    if (payload.loopClip !== undefined) m.loopClip = !!payload.loopClip;
     this._filterManualQueue();
-    if (!this.manual.active) { this.manual.currentClip = ''; this.manual.currentLabel = ''; }
+    if (!m.active) {
+      var idx = Number.isFinite(Number(payload.index)) ? Number(payload.index) : 0;
+      m.index = Math.max(0, Math.min(Math.max(0, m.entries.length - 1), idx));
+      m.currentEntry = null; m.currentClip = ''; m.currentLabel = '';
+      this._updateManualMetrics();
+      return true;
+    }
+    if (oldKey) {
+      var found = -1;
+      for (var i = 0; i < m.entries.length; i++) { if (this._manualEntryKey(m.entries[i]) === oldKey) { found = i; break; } }
+      if (found >= 0) {
+        // Reorder/add/remove other entries without interrupting the current playback.
+        m.index = found; m.currentEntry = m.entries[found];
+        this._updateManualMetrics();
+        return true;
+      }
+      // Current entry was removed while playing: switch cleanly to the next remaining
+      // entry (or stop to Live if the playlist became empty).
+      if (!m.entries.length) {
+        this._manualStop(now, { auto: true });
+        return true;
+      }
+      var target = Math.max(0, Math.min(m.entries.length - 1, oldIndex));
+      return this._manualStartIndex(target, now);
+    }
+    if (!m.entries.length) { this._manualStop(now, { auto: true }); return true; }
+    if (!m.current) { this._manualStartIndex(m.index, now); return true; }
+    var idx2 = Number.isFinite(Number(payload.index)) ? Number(payload.index) : 0;
+    m.index = Math.max(0, Math.min(m.entries.length - 1, idx2));
     this._updateManualMetrics();
     return true;
   };

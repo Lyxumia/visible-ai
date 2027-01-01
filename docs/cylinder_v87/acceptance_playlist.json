@@ -1,0 +1,4228 @@
+{
+ "version": "v87",
+ "playlist": [
+  "stand",
+  "crossleg",
+  "yoga_flow",
+  "ballet_pose_04",
+  "ballet_pose_02",
+  "calisthenics_flow",
+  "eliza_squats",
+  "ls_sit_floor_05",
+  "a2_ausdrucksgeste_12",
+  "dance_groove",
+  "disc_knock"
+ ],
+ "checks": {
+  "playlist_11": true,
+  "all_target_clips_seen": true,
+  "disc_activity_seen": true,
+  "standing_to_sitting_transition": true,
+  "sitting_to_standing_transition": true,
+  "yoga_to_ballet": true,
+  "gymnastics_to_relax": true,
+  "pause_resume": true,
+  "selection_change_while_playing": true,
+  "next_prev_played": true,
+  "loop_all_wrapped": true,
+  "returned_live": true,
+  "no_black_frames_in_engine": true,
+  "no_black_frames_in_video": true,
+  "no_page_errors": true
+ },
+ "events": [
+  {
+   "t_s": 0.1,
+   "active": true,
+   "clip": "stand",
+   "label": "Ruhig stehen",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 0,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Ruhig stehen · läuft · 1/11"
+  },
+  {
+   "t_s": 10.1,
+   "active": true,
+   "clip": "a2_knien_02",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 1,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "kneeling",
+   "activity": "",
+   "contact": "",
+   "fps": 62,
+   "status": "Aktuell: Ruhig stehen · läuft · 1/11"
+  },
+  {
+   "t_s": 11.9,
+   "active": true,
+   "clip": "crossleg",
+   "label": "crossleg",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 1,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "sitting",
+   "activity": "",
+   "contact": "",
+   "fps": 62,
+   "status": "Aktuell: Ruhig stehen · läuft · 1/11"
+  },
+  {
+   "t_s": 11.9,
+   "action": "pause_click"
+  },
+  {
+   "t_s": 12.0,
+   "active": true,
+   "clip": "crossleg",
+   "label": "crossleg",
+   "playing": true,
+   "paused": true,
+   "count": 11,
+   "index": 1,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "sitting",
+   "activity": "",
+   "contact": "",
+   "fps": 62,
+   "status": "Aktuell: crossleg · pausiert · 2/11"
+  },
+  {
+   "t_s": 12.0,
+   "action": "paused_detected",
+   "status": "Aktuell: crossleg · pausiert · 2/11"
+  },
+  {
+   "t_s": 13.4,
+   "action": "resume_click"
+  },
+  {
+   "t_s": 13.6,
+   "active": true,
+   "clip": "crossleg",
+   "label": "crossleg",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 1,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "sitting",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: crossleg · pausiert · 2/11"
+  },
+  {
+   "t_s": 13.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 13.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 13.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 13.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 14.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 14.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 14.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 14.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 14.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 14.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 14.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 14.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 15.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 15.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 15.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 15.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 15.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 15.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 15.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 15.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 16.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 16.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 16.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 16.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 16.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 16.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 16.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 16.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 17.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 17.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 17.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 17.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 17.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 17.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 17.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 17.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 18.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 18.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 18.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 18.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 18.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 18.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 18.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 18.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 19.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 19.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 19.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 19.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 19.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 19.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 19.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 19.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 20.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 20.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 20.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 20.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 20.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 20.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 20.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 20.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 21.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 21.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 21.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 21.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 21.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 21.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 21.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 21.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 22.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 22.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 22.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 22.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 22.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 22.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 22.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 22.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 22.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 23.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 23.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 23.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 23.4,
+   "active": true,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 2,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: crossleg · läuft · 2/11"
+  },
+  {
+   "t_s": 23.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 23.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 23.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 23.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 24.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 24.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 24.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 24.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 24.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 24.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 24.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 24.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 25.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 25.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 25.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 25.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 25.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 25.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 25.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 25.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 26.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 26.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 26.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 26.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 26.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 26.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 26.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 26.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 27.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 27.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 27.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 27.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 27.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 27.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 27.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 27.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 27.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 28.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 28.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 28.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 28.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 28.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 28.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 28.8,
+   "active": true,
+   "clip": "yoga_flow",
+   "label": "Yoga",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 2,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 3/11"
+  },
+  {
+   "t_s": 28.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 28.8,
+   "action": "add_selection_while_playing",
+   "clip": "yoga_flow"
+  },
+  {
+   "t_s": 30.0,
+   "action": "added_while_playing",
+   "count": 12,
+   "clip": "yoga_flow"
+  },
+  {
+   "t_s": 30.8,
+   "action": "removed_while_playing",
+   "count": 11,
+   "clip": "yoga_flow"
+  },
+  {
+   "t_s": 30.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 31.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 31.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 31.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 31.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 31.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 31.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 31.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 31.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 32.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 32.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 32.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 32.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 32.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 32.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 32.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 32.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 33.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 33.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 33.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 33.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 33.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 33.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 33.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 33.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 34.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 34.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 34.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 34.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 34.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 34.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 34.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 34.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 35.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 35.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 35.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 35.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 35.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 35.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 35.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 35.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 36.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 36.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 36.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 36.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 36.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 36.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 36.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 36.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 37.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 37.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 37.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 37.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 37.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 37.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 37.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 37.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 38.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 38.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 38.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 38.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 38.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 38.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 38.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 38.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 38.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 39.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 39.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 39.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 39.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 39.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 39.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 39.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 39.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 40.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 40.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 40.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 40.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 40.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 40.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 40.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 40.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 41.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 41.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 41.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 41.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 41.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 41.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 41.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 41.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 42.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 42.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 42.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 42.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 42.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 42.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 42.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 42.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 43.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 43.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 43.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 43.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 43.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 43.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 43.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 43.9,
+   "active": true,
+   "clip": "ballet_pose_04",
+   "label": "Ballett · Pose 4",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 3,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Yoga · läuft · 3/11"
+  },
+  {
+   "t_s": 43.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 43.9,
+   "action": "next_click_1",
+   "index": 3
+  },
+  {
+   "t_s": 44.1,
+   "active": true,
+   "clip": "a2_knien_02",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 4,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "kneeling",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Yoga · läuft · 3/11"
+  },
+  {
+   "t_s": 44.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 44.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 44.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 44.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 44.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 44.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 44.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 45.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 45.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 45.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 45.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 45.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 45.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 45.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 45.9,
+   "active": true,
+   "clip": "ballet_pose_02",
+   "label": "Ballett · Pose 2",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 4,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "sitting",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 5/11"
+  },
+  {
+   "t_s": 45.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 45.9,
+   "action": "next1_reached_ballet02",
+   "index": 4
+  },
+  {
+   "t_s": 46.0,
+   "active": true,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 3,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 5/11"
+  },
+  {
+   "t_s": 46.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 46.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 46.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 46.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 46.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 46.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 46.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 46.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 47.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 47.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 47.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 47.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 47.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 47.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 47.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 47.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 48.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 48.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 48.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 48.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 48.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 48.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 48.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 48.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 49.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 49.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 49.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 49.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 49.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 49.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 49.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 49.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 50.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 50.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 50.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 50.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 50.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 50.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 50.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 50.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 51.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 51.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 51.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 51.4,
+   "active": true,
+   "clip": "ballet_pose_04",
+   "label": "Ballett · Pose 4",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 3,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 4/11"
+  },
+  {
+   "t_s": 51.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 51.4,
+   "action": "prev_reached_ballet04",
+   "index": 3
+  },
+  {
+   "t_s": 51.6,
+   "active": true,
+   "clip": "a2_knien_02",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 4,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "kneeling",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 4/11"
+  },
+  {
+   "t_s": 51.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 51.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 51.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 52.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 52.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 52.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 52.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 52.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 52.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 52.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 52.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 53.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 53.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 53.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 53.3,
+   "active": true,
+   "clip": "ballet_pose_02",
+   "label": "Ballett · Pose 2",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 4,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "sitting",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 5/11"
+  },
+  {
+   "t_s": 53.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 53.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 53.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 53.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 53.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 54.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 54.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 54.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 54.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 54.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 54.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 54.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 54.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 55.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 55.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 55.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 55.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 55.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 55.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 55.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 55.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 56.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 56.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 56.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 56.3,
+   "active": true,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 5,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Ballett · Pose 2 · läuft · 5/11"
+  },
+  {
+   "t_s": 56.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 56.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 56.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 56.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 56.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 57.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 57.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 57.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 57.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 57.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 57.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 57.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 57.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 58.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 58.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 58.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 58.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 58.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 58.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 58.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 58.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 59.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 59.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 59.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 59.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 59.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 59.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 59.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 59.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 60.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 60.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 60.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 60.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 60.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 60.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 60.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 60.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 61.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 61.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 61.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 61.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 61.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 61.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 61.7,
+   "active": true,
+   "clip": "calisthenics_flow",
+   "label": "Gymnastik",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 5,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 6/11"
+  },
+  {
+   "t_s": 61.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 61.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 62.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 62.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 62.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 62.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 62.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 62.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 62.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 62.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 63.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 63.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 63.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 63.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 63.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 63.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 63.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 63.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 64.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 64.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 64.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 64.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 64.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 64.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 64.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 64.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 65.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 65.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 65.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 65.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 65.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 65.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 65.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 65.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 66.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 66.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 66.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 66.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 66.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 66.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 66.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 66.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 66.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 67.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 67.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 67.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 67.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 67.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 67.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 67.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 67.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 68.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 68.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 68.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 68.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 68.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 68.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 68.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 68.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 69.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 69.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 69.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 69.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 69.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 69.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 69.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 69.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 70.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 70.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 70.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 70.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 70.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 70.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 70.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 70.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 71.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 71.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 71.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 71.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 71.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 71.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 71.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 71.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 72.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 72.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 72.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 72.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 72.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 72.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 72.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 72.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 73.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 73.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 73.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 73.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 73.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 73.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 73.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 73.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 74.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 74.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 74.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 74.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 74.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 74.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 74.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 74.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 75.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 75.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 75.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 75.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 75.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 75.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 75.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 75.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 76.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 76.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 76.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 76.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 76.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 76.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 76.7,
+   "active": true,
+   "clip": "a2_knien_02",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 6,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "kneeling",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Gymnastik · läuft · 6/11"
+  },
+  {
+   "t_s": 76.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 76.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 77.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 77.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 77.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 77.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 77.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 77.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 77.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 77.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 78.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 78.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 78.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 78.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 78.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 78.6,
+   "active": true,
+   "clip": "eliza_squats",
+   "label": "Kniebeugen",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 6,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "sitting",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 7/11"
+  },
+  {
+   "t_s": 78.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 78.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 78.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 79.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 79.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 79.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 79.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 79.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 79.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 79.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 79.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 80.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 80.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 80.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 80.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 80.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 80.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 80.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 80.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 81.0,
+   "active": true,
+   "clip": "ls_sit_floor_05",
+   "label": "Bodensitz · Gespräch 3 (Schneidersitz)",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 7,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "sitting",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Kniebeugen · läuft · 7/11"
+  },
+  {
+   "t_s": 81.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 81.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 81.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 81.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 81.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 81.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 81.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 81.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 82.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 82.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 82.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 82.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 82.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 82.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 82.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 82.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 83.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 83.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 83.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 83.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 83.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 83.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 83.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 83.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 84.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 84.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 84.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 84.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 84.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 84.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 84.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 84.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 85.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 85.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 85.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 85.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 85.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 85.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 85.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 85.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 86.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 86.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 86.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 86.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 86.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 86.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 86.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 86.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 87.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 87.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 87.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 87.4,
+   "active": true,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 8,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Bodensitz · Gespräch 3 (Schneidersitz) · läuft · 8/11"
+  },
+  {
+   "t_s": 87.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 87.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 87.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 87.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 87.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 88.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 88.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 88.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 88.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 88.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 88.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 88.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 88.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 89.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 89.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 89.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 89.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 89.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 89.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 89.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 89.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 90.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 90.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 90.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 90.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 90.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 90.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 90.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 90.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 91.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 91.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 91.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 91.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 91.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 91.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 91.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 91.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 92.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 92.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 92.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 92.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 92.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 92.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 92.8,
+   "active": true,
+   "clip": "a2_ausdrucksgeste_12",
+   "label": "Ausdrucksgeste 12",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 8,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 9/11"
+  },
+  {
+   "t_s": 92.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 93.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 93.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 93.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 93.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 93.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 93.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 93.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 93.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 93.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 94.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 94.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 94.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 94.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 94.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 94.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 94.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 94.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 95.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 95.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 95.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 95.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 95.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 95.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 95.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 95.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 96.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 96.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 96.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 96.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 96.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 96.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 96.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 96.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 97.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 97.2,
+   "active": true,
+   "clip": "dance_groove",
+   "label": "Tanzen",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 9,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Ausdrucksgeste 12 · läuft · 9/11"
+  },
+  {
+   "t_s": 97.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 97.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 97.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 97.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 97.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 97.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 98.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 98.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 98.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 98.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 98.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 98.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 98.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 98.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 99.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 99.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 99.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 99.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 99.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 99.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 99.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 99.8,
+   "active": true,
+   "clip": "disc_knock",
+   "label": "An die Scheibe klopfen",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 10,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "disc_knock",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Tanzen · läuft · 10/11"
+  },
+  {
+   "t_s": 99.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 99.8,
+   "action": "set_loop_all",
+   "index": 10
+  },
+  {
+   "t_s": 100.0,
+   "active": true,
+   "clip": "disc_knock",
+   "label": "An die Scheibe klopfen",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 10,
+   "transition": false,
+   "loopAll": true,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "disc_knock",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Tanzen · läuft · 10/11"
+  },
+  {
+   "t_s": 100.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 100.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 100.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 100.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 100.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 100.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 100.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 100.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 101.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 101.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 101.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 101.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 101.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 101.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 101.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 101.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 102.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 102.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 102.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 102.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 102.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 102.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 102.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 102.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 103.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 103.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 103.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 103.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 103.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 103.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 103.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 103.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 104.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 104.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 104.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 104.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 104.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 104.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 104.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 104.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 105.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 105.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 105.3,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 105.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 105.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 105.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 105.8,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 105.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 106.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 106.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 106.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 106.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 106.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 106.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 106.7,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 106.9,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 107.0,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 107.1,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 107.2,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 107.4,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 107.5,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 107.6,
+   "active": true,
+   "clip": "stand",
+   "label": "Ruhig stehen",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 0,
+   "transition": false,
+   "loopAll": true,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: An die Scheibe klopfen · läuft · 11/11 · Liste wiederholt"
+  },
+  {
+   "t_s": 107.6,
+   "action": "resumed_detected"
+  },
+  {
+   "t_s": 107.6,
+   "action": "loop_wrapped_to_start",
+   "index": 0
+  },
+  {
+   "t_s": 107.8,
+   "active": false,
+   "clip": "",
+   "label": "",
+   "playing": false,
+   "paused": false,
+   "count": 11,
+   "index": 0,
+   "transition": false,
+   "loopAll": true,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: An die Scheibe klopfen · läuft · 11/11 · Liste wiederholt"
+  },
+  {
+   "t_s": 108.0,
+   "action": "returned_live",
+   "status": "Automatischer Live-Modus"
+  }
+ ],
+ "states": [
+  {
+   "t_s": 0.1,
+   "active": true,
+   "clip": "stand",
+   "label": "Ruhig stehen",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 0,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Ruhig stehen · läuft · 1/11"
+  },
+  {
+   "t_s": 4.6,
+   "active": true,
+   "clip": "stand",
+   "label": "Ruhig stehen",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 0,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Ruhig stehen · läuft · 1/11"
+  },
+  {
+   "t_s": 9.1,
+   "active": true,
+   "clip": "stand",
+   "label": "Ruhig stehen",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 0,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Ruhig stehen · läuft · 1/11"
+  },
+  {
+   "t_s": 14.7,
+   "active": true,
+   "clip": "crossleg",
+   "label": "crossleg",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 1,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "sitting",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: crossleg · läuft · 2/11"
+  },
+  {
+   "t_s": 19.1,
+   "active": true,
+   "clip": "crossleg",
+   "label": "crossleg",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 1,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "sitting",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: crossleg · läuft · 2/11"
+  },
+  {
+   "t_s": 23.4,
+   "active": true,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 2,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: crossleg · läuft · 2/11"
+  },
+  {
+   "t_s": 27.9,
+   "active": true,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 2,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 3/11"
+  },
+  {
+   "t_s": 34.3,
+   "active": true,
+   "clip": "yoga_flow",
+   "label": "Yoga",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 2,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Yoga · läuft · 3/11"
+  },
+  {
+   "t_s": 38.7,
+   "active": true,
+   "clip": "yoga_flow",
+   "label": "Yoga",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 2,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Yoga · läuft · 3/11"
+  },
+  {
+   "t_s": 43.2,
+   "active": true,
+   "clip": "yoga_flow",
+   "label": "Yoga",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 2,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Yoga · läuft · 3/11"
+  },
+  {
+   "t_s": 47.6,
+   "active": true,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 3,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 4/11"
+  },
+  {
+   "t_s": 52.0,
+   "active": true,
+   "clip": "a2_knien_02",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 4,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "kneeling",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 5/11"
+  },
+  {
+   "t_s": 56.3,
+   "active": true,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 5,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Ballett · Pose 2 · läuft · 5/11"
+  },
+  {
+   "t_s": 60.8,
+   "active": true,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 5,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 6/11"
+  },
+  {
+   "t_s": 65.2,
+   "active": true,
+   "clip": "calisthenics_flow",
+   "label": "Gymnastik",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 5,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Gymnastik · läuft · 6/11"
+  },
+  {
+   "t_s": 69.7,
+   "active": true,
+   "clip": "calisthenics_flow",
+   "label": "Gymnastik",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 5,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Gymnastik · läuft · 6/11"
+  },
+  {
+   "t_s": 74.1,
+   "active": true,
+   "clip": "calisthenics_flow",
+   "label": "Gymnastik",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 5,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Gymnastik · läuft · 6/11"
+  },
+  {
+   "t_s": 78.5,
+   "active": true,
+   "clip": "a2_knien_02",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 6,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "kneeling",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 7/11"
+  },
+  {
+   "t_s": 82.8,
+   "active": true,
+   "clip": "ls_sit_floor_05",
+   "label": "Bodensitz · Gespräch 3 (Schneidersitz)",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 7,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "sitting",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Kniebeugen · läuft · 7/11"
+  },
+  {
+   "t_s": 87.2,
+   "active": true,
+   "clip": "ls_sit_floor_05",
+   "label": "Bodensitz · Gespräch 3 (Schneidersitz)",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 7,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "sitting",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Bodensitz · Gespräch 3 (Schneidersitz) · läuft · 8/11"
+  },
+  {
+   "t_s": 91.5,
+   "active": true,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 8,
+   "transition": true,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Übergang · Übergang · 9/11"
+  },
+  {
+   "t_s": 95.9,
+   "active": true,
+   "clip": "a2_ausdrucksgeste_12",
+   "label": "Ausdrucksgeste 12",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 8,
+   "transition": false,
+   "loopAll": false,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: Ausdrucksgeste 12 · läuft · 9/11"
+  },
+  {
+   "t_s": 100.2,
+   "active": true,
+   "clip": "disc_knock",
+   "label": "An die Scheibe klopfen",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 10,
+   "transition": false,
+   "loopAll": true,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "disc_knock",
+   "contact": "",
+   "fps": 60,
+   "status": "Aktuell: An die Scheibe klopfen · läuft · 11/11 · Liste wiederholt"
+  },
+  {
+   "t_s": 104.4,
+   "active": true,
+   "clip": "disc_knock",
+   "label": "An die Scheibe klopfen",
+   "playing": true,
+   "paused": false,
+   "count": 11,
+   "index": 10,
+   "transition": false,
+   "loopAll": true,
+   "loopClip": false,
+   "posture": "standing",
+   "activity": "disc_knock",
+   "contact": "place",
+   "fps": 60,
+   "status": "Aktuell: An die Scheibe klopfen · läuft · 11/11 · Liste wiederholt"
+  }
+ ],
+ "screenshots": [
+  "docs/cylinder_v87/acceptance/clip_01_stand.png",
+  "docs/cylinder_v87/acceptance/clip_02_a2_knien_02.png",
+  "docs/cylinder_v87/acceptance/clip_03_crossleg.png",
+  "docs/cylinder_v87/acceptance/clip_04_a2_knien_08.png",
+  "docs/cylinder_v87/acceptance/clip_05_yoga_flow.png",
+  "docs/cylinder_v87/acceptance/clip_06_ballet_pose_04.png",
+  "docs/cylinder_v87/acceptance/clip_07_a2_knien_02.png",
+  "docs/cylinder_v87/acceptance/clip_08_ballet_pose_02.png",
+  "docs/cylinder_v87/acceptance/clip_09_a2_knien_08.png",
+  "docs/cylinder_v87/acceptance/clip_10_ballet_pose_04.png",
+  "docs/cylinder_v87/acceptance/clip_11_a2_knien_02.png",
+  "docs/cylinder_v87/acceptance/clip_12_ballet_pose_02.png",
+  "docs/cylinder_v87/acceptance/clip_13_a2_knien_08.png",
+  "docs/cylinder_v87/acceptance/clip_14_calisthenics_flow.png",
+  "docs/cylinder_v87/acceptance/clip_15_a2_knien_02.png",
+  "docs/cylinder_v87/acceptance/clip_16_eliza_squats.png",
+  "docs/cylinder_v87/acceptance/clip_17_ls_sit_floor_05.png",
+  "docs/cylinder_v87/acceptance/clip_18_a2_knien_08.png",
+  "docs/cylinder_v87/acceptance/clip_19_a2_ausdrucksgeste_12.png",
+  "docs/cylinder_v87/acceptance/clip_20_dance_groove.png",
+  "docs/cylinder_v87/acceptance/clip_21_disc_knock.png",
+  "docs/cylinder_v87/acceptance/clip_22_stand.png"
+ ],
+ "built_queue": [
+  "clip:stand",
+  "clip:crossleg",
+  "clip:yoga_flow",
+  "clip:ballet_pose_04",
+  "clip:ballet_pose_02",
+  "clip:calisthenics_flow",
+  "clip:eliza_squats",
+  "clip:ls_sit_floor_05",
+  "clip:a2_ausdrucksgeste_12",
+  "clip:dance_groove",
+  "activity:disc_knock"
+ ],
+ "categories": [
+  "ballet",
+  "dance",
+  "disc",
+  "everyday",
+  "gesture",
+  "gymnastics",
+  "relax",
+  "yoga"
+ ],
+ "engine_checks": {
+  "frames": 6759,
+  "minBright": 397,
+  "maxBright": 684,
+  "minAvg": 9.63,
+  "bad_frames": [],
+  "bad_count": 0,
+  "boneNaN": 0,
+  "visibilityLost": 0,
+  "nanEvents": []
+ },
+ "seen": [
+  {
+   "t_s": 0.1,
+   "clip": "stand",
+   "label": "Ruhig stehen",
+   "index": 0,
+   "posture": "standing"
+  },
+  {
+   "t_s": 10.1,
+   "clip": "a2_knien_02",
+   "label": "Übergang",
+   "index": 1,
+   "posture": "kneeling"
+  },
+  {
+   "t_s": 11.9,
+   "clip": "crossleg",
+   "label": "crossleg",
+   "index": 1,
+   "posture": "sitting"
+  },
+  {
+   "t_s": 23.4,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "index": 2,
+   "posture": "standing"
+  },
+  {
+   "t_s": 28.8,
+   "clip": "yoga_flow",
+   "label": "Yoga",
+   "index": 2,
+   "posture": "standing"
+  },
+  {
+   "t_s": 43.9,
+   "clip": "ballet_pose_04",
+   "label": "Ballett · Pose 4",
+   "index": 3,
+   "posture": "standing"
+  },
+  {
+   "t_s": 44.1,
+   "clip": "a2_knien_02",
+   "label": "Übergang",
+   "index": 4,
+   "posture": "kneeling"
+  },
+  {
+   "t_s": 45.9,
+   "clip": "ballet_pose_02",
+   "label": "Ballett · Pose 2",
+   "index": 4,
+   "posture": "sitting"
+  },
+  {
+   "t_s": 46.0,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "index": 3,
+   "posture": "standing"
+  },
+  {
+   "t_s": 51.4,
+   "clip": "ballet_pose_04",
+   "label": "Ballett · Pose 4",
+   "index": 3,
+   "posture": "standing"
+  },
+  {
+   "t_s": 51.6,
+   "clip": "a2_knien_02",
+   "label": "Übergang",
+   "index": 4,
+   "posture": "kneeling"
+  },
+  {
+   "t_s": 53.3,
+   "clip": "ballet_pose_02",
+   "label": "Ballett · Pose 2",
+   "index": 4,
+   "posture": "sitting"
+  },
+  {
+   "t_s": 56.3,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "index": 5,
+   "posture": "standing"
+  },
+  {
+   "t_s": 61.7,
+   "clip": "calisthenics_flow",
+   "label": "Gymnastik",
+   "index": 5,
+   "posture": "standing"
+  },
+  {
+   "t_s": 76.7,
+   "clip": "a2_knien_02",
+   "label": "Übergang",
+   "index": 6,
+   "posture": "kneeling"
+  },
+  {
+   "t_s": 78.6,
+   "clip": "eliza_squats",
+   "label": "Kniebeugen",
+   "index": 6,
+   "posture": "sitting"
+  },
+  {
+   "t_s": 81.0,
+   "clip": "ls_sit_floor_05",
+   "label": "Bodensitz · Gespräch 3 (Schneidersitz)",
+   "index": 7,
+   "posture": "sitting"
+  },
+  {
+   "t_s": 87.4,
+   "clip": "a2_knien_08",
+   "label": "Übergang",
+   "index": 8,
+   "posture": "standing"
+  },
+  {
+   "t_s": 92.8,
+   "clip": "a2_ausdrucksgeste_12",
+   "label": "Ausdrucksgeste 12",
+   "index": 8,
+   "posture": "standing"
+  },
+  {
+   "t_s": 97.2,
+   "clip": "dance_groove",
+   "label": "Tanzen",
+   "index": 9,
+   "posture": "standing"
+  },
+  {
+   "t_s": 99.8,
+   "clip": "disc_knock",
+   "label": "An die Scheibe klopfen",
+   "index": 10,
+   "posture": "standing"
+  },
+  {
+   "t_s": 107.6,
+   "clip": "stand",
+   "label": "Ruhig stehen",
+   "index": 0,
+   "posture": "standing"
+  }
+ ],
+ "actions": {
+  "paused": true,
+  "resumed": true,
+  "selection_changed": true,
+  "next_done": true,
+  "prev_done": true,
+  "next2_done": true,
+  "loop_set": true,
+  "wrapped": true,
+  "live": true,
+  "selection_change_detail": {
+   "added": {
+    "active": true,
+    "clip": "yoga_flow",
+    "label": "Yoga",
+    "playing": true,
+    "paused": false,
+    "count": 12,
+    "index": 2,
+    "transition": false,
+    "loopAll": false,
+    "loopClip": false,
+    "posture": "standing",
+    "activity": "",
+    "contact": "",
+    "fps": 60
+   },
+   "removed": {
+    "active": true,
+    "clip": "yoga_flow",
+    "label": "Yoga",
+    "playing": true,
+    "paused": false,
+    "count": 11,
+    "index": 2,
+    "transition": false,
+    "loopAll": false,
+    "loopClip": false,
+    "posture": "standing",
+    "activity": "",
+    "contact": "",
+    "fps": 60
+   },
+   "before": "yoga_flow"
+  },
+  "live_click": true
+ },
+ "status_final": "Automatischer Live-Modus",
+ "duration_s": 108.0,
+ "page_errors": [],
+ "video": "docs/cylinder_v87/videos/playlist_11_categories.mp4",
+ "video_bytes": 3333444,
+ "video_trim_start_s": 5.24,
+ "video_raw": "/tmp/v87_video_raw/page@2cbbd71523fbb9e0bf16f879f146c1aa.webm",
+ "video_analysis": {
+  "frames": 2726,
+  "fps": 25.0,
+  "min_bright_px": 2464,
+  "max_bright_px": 4069,
+  "min_mean": 9.92,
+  "max_mean": 16.24,
+  "black_or_missing_frames": [],
+  "black_or_missing_count": 0
+ },
+ "ok": true
+}
