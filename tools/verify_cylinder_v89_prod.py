@@ -239,12 +239,12 @@ def main() -> int:
             ctl.uncheck("#manualCatAll"); ctl.wait_for_timeout(400)
             out["checks"]["manual_reset_selection"] = ctl.evaluate("()=>document.querySelectorAll('#manualQueueList .manual-queue-item').length") == 0
             # queue: crossleg -> ls_seductive_03; start, pause/resume, selection change, next/prev
-            set_clip("crossleg", True); set_clip("ls_seductive_03", True); ctl.wait_for_timeout(400)
+            set_clip("yoga_flow", True); set_clip("ls_seductive_03", True); ctl.wait_for_timeout(400)
             out["checks"]["manual_queue_build"] = ctl.evaluate("()=>document.querySelectorAll('#manualQueueList .manual-queue-item').length") == 2
             ctl.click("#manualPlayQueueBtn")
-            e = wait_eng(lambda e: e["active"] and e["count"] == 2 and e["mode"] == "manual" and e["clip"] == "crossleg" and not e["transition"], 18.0)
+            e = wait_eng(lambda e: e["active"] and e["count"] == 2 and e["mode"] == "manual" and e["clip"] == "yoga_flow" and not e["transition"], 18.0)
             out["steps"].append({"manual_play": e})
-            out["checks"]["manual_play_start"] = bool(e["active"] and e["clip"] == "crossleg" and e["mode"] == "manual")
+            out["checks"]["manual_play_start"] = bool(e["active"] and e["clip"] == "yoga_flow" and e["mode"] == "manual")
             ack_ok = ""; act_ok = ""
             for _ in range(50):
                 ack_ok = ctl.inner_text("#manualAckText"); act_ok = ctl.inner_text("#currentActivity")
@@ -255,10 +255,14 @@ def main() -> int:
             cur_marked = ""
             for _ in range(30):
                 cur_marked = ctl.evaluate("()=>{const r=document.querySelector('#manualQueueList .manual-queue-item.is-current'); return r?r.getAttribute('data-key'):'';}")
-                if cur_marked == "clip:crossleg": break
+                if cur_marked == "clip:yoga_flow": break
                 ctl.wait_for_timeout(200)
-            out["checks"]["manual_current_marked"] = cur_marked == "clip:crossleg"
+            out["checks"]["manual_current_marked"] = cur_marked == "clip:yoga_flow"
             out["checks"]["manual_progress_visible"] = ctl.evaluate("()=>!document.getElementById('globalProgressWrap').hidden")
+            
+            for _ in range(40):
+                if not ctl.is_disabled("#manualPauseBtn"): break
+                ctl.wait_for_timeout(150)
             ctl.click("#manualPauseBtn"); e = wait_eng(lambda e: e["active"] and e["paused"], 6.0)
             out["checks"]["manual_pause_ui"] = bool(e["active"] and e["paused"])
             ctl.click("#manualResumeBtn"); e = wait_eng(lambda e: e["active"] and not e["paused"], 6.0)
@@ -266,12 +270,12 @@ def main() -> int:
             set_clip("a2_ausdrucksgeste_12", True); ctl.wait_for_timeout(600)
             ea = wait_eng(lambda e: e["active"] and e["count"] == 3, 7.0)
             set_clip("a2_ausdrucksgeste_12", False); ctl.wait_for_timeout(600)
-            er = wait_eng(lambda e: e["active"] and e["count"] == 2 and e["clip"] == "crossleg", 7.0)
-            out["checks"]["manual_selection_change_while_playing"] = bool(ea["active"] and ea["count"] == 3 and er["active"] and er["count"] == 2 and er["clip"] == "crossleg")
+            er = wait_eng(lambda e: e["active"] and e["count"] == 2 and e["clip"] == "yoga_flow", 7.0)
+            out["checks"]["manual_selection_change_while_playing"] = bool(ea["active"] and ea["count"] == 3 and er["active"] and er["count"] == 2 and er["clip"] == "yoga_flow")
             ctl.click("#manualNextBtn"); e1 = wait_eng(lambda e: e["active"] and e["index"] == 1 and e["clip"] == "ls_seductive_03" and not e["transition"], 18.0)
             out["checks"]["manual_next"] = bool(e1["active"] and e1["index"] == 1 and e1["clip"] == "ls_seductive_03")
-            ctl.click("#manualPrevBtn"); e2 = wait_eng(lambda e: e["active"] and e["index"] == 0 and e["clip"] == "crossleg" and not e["transition"], 18.0)
-            out["checks"]["manual_prev"] = bool(e2["active"] and e2["index"] == 0 and e2["clip"] == "crossleg")
+            ctl.click("#manualPrevBtn"); e2 = wait_eng(lambda e: e["active"] and e["index"] == 0 and e["clip"] == "yoga_flow" and not e["transition"], 18.0)
+            out["checks"]["manual_prev"] = bool(e2["active"] and e2["index"] == 0 and e2["clip"] == "yoga_flow")
             # save/load/play/delete playlist
             ctl.click(".playlist-save summary"); ctl.wait_for_timeout(200)
             ctl.fill("#playlistName", "Prod Testliste"); ctl.click("#playlistSaveBtn"); ctl.wait_for_timeout(700)
@@ -289,7 +293,7 @@ def main() -> int:
             plid = [p["id"] for p in pls if p.get("name") == "Prod Testliste"][0]
             ctl.select_option("#playlistSelect", plid); ctl.wait_for_timeout(200); ctl.click("#playlistLoadBtn"); ctl.wait_for_timeout(500)
             out["checks"]["manual_playlist_load"] = ctl.evaluate("()=>document.querySelectorAll('#manualQueueList .manual-queue-item').length") == 2
-            ctl.click("#manualPlayQueueBtn"); e = wait_eng(lambda e: e["active"] and e["count"] == 2 and e["clip"] == "crossleg" and not e["transition"], 18.0)
+            ctl.click("#manualPlayQueueBtn"); e = wait_eng(lambda e: e["active"] and e["count"] == 2 and e["clip"] == "yoga_flow" and not e["transition"], 18.0)
             out["checks"]["manual_playlist_play"] = bool(e["active"] and e["count"] == 2)
             ctl.click("#manualStopBtn"); ctl.wait_for_timeout(500)
             ctl.select_option("#playlistSelect", plid); ctl.wait_for_timeout(150); ctl.click("#playlistDeleteBtn"); ctl.wait_for_timeout(600)
