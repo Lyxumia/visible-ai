@@ -793,6 +793,20 @@ async def api_cylinder_command(payload: dict, auth: dict = Depends(require_devic
         raise HTTPException(status_code=422, detail="Unbekannter Zylinder-Befehl")
     command_id = str(payload.get("commandId") or "")[:80]
     target_client = str(payload.get("clientId") or "").strip()[:80]
+    mode_state = cylinder.desired_mode_state()
+    # Live mode is server-authoritative and always available, independent of display connectivity.
+    if action == "manual_auto":
+        mode_state = cylinder.set_desired_mode("live")
+    elif action.startswith("manual_"):
+        # Reject stale in-flight manual commands after a live switch / newer mode revision.
+        req_rev = payload.get("modeRevision")
+        if req_rev is not None:
+            try:
+                if int(req_rev) < int(mode_state["revision"]):
+                    return {"ok": True, "delivered": 0, "stale": True, "action": action, "commandId": command_id,
+                            "desired_mode": mode_state["mode"], "desired_mode_revision": mode_state["revision"]}
+            except (TypeError, ValueError):
+                pass
     out = {"type": "cylinder_command", "action": action, "commandId": command_id}
     for key in ("value", "name", "gesture", "text", "entries", "index", "loopAll", "loopClip", "clip", "activity"):
         if key in payload:
@@ -816,6 +830,10 @@ async def api_cylinder_command(payload: dict, auth: dict = Depends(require_devic
             # explicit clientId is known by both sides.
             legacy = [t for t in use if not getattr(t[1], "client_id", "")]
             use = legacy if len(legacy) == 1 and len(use) == 1 else []
+    if action == "manual_play" and use:
+        # Persist desired manual mode BEFORE delivering the WS command so the
+        # immediate heartbeat/ACK can never race with an old desired_mode=live.
+        mode_state = cylinder.set_desired_mode("manual")
     for ws, conn, _ in use:
         try:
             await ws.send_text(json.dumps(out, ensure_ascii=False))
@@ -823,6 +841,7 @@ async def api_cylinder_command(payload: dict, auth: dict = Depends(require_devic
         except Exception:
             pass
     return {"ok": True, "delivered": delivered, "action": action, "commandId": command_id,
+            "desired_mode": mode_state["mode"], "desired_mode_revision": mode_state["revision"],
             "clients": [getattr(conn, "device_id", "") for _, conn, _ in use][:8]}
 
 
@@ -830,12 +849,15 @@ async def api_cylinder_command(payload: dict, auth: dict = Depends(require_devic
 async def api_cylinder_heartbeat(payload: dict, auth: dict = Depends(require_device_or_admin)):
     if isinstance(payload, dict):
         cylinder.set_runtime(payload)
-    return {"ok": True}
+    dm = cylinder.desired_mode_state()
+    return {"ok": True, "desired_mode": dm["mode"], "desired_mode_revision": dm["revision"]}
 
 
 @app.get("/api/cylinder/status")
 async def api_cylinder_status(client: str | None = None, auth: dict = Depends(require_device_or_admin)):
-    return {"ok": True, "build": config.WEB_BUILD, "runtime": cylinder.runtime_status(client)}
+    dm = cylinder.desired_mode_state()
+    return {"ok": True, "build": config.WEB_BUILD, "desired_mode": dm["mode"],
+            "desired_mode_revision": dm["revision"], "runtime": cylinder.runtime_status(client)}
 
 
 VOICE_PREVIEW_SAMPLES = {

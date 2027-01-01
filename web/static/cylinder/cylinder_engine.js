@@ -3108,11 +3108,41 @@
     m.elapsed = 0; m.duration = 0; m.progress = 0; m.lastError = '';
     this.operatingMode = 'live';
     this.activity.conversationPaused = false;
-    this.activity.nextAt = now + 2.2 + Math.random() * 1.6;
+    // v89: resume automatic live activities immediately after returning to live.
+    this.activity.nextAt = now + 0.35 + Math.random() * 0.45;
+    this.nextBaseChangeAt = now + 8 + Math.random() * 6;
     this.nextGestureAt = now + 6 + Math.random() * 6;
+    this._pendingBase = '';
+    this.manual.transitionFade = 0;
     this._updateManualMetrics(now);
     return wasManual;
   };
+  CylinderEngine.prototype.manualEnterRest = function () {
+    // Server desired mode = manual while the display (re)loads or reconnects:
+    // stay in manual rest without starting live activities or a stale playlist.
+    var now = this.now();
+    if (this.activity.manualMode || this.activity.active) this._manualCancelActivity(now, true);
+    this._endContact(); this.contactPeek = 0;
+    this._ensureCalmBase(0.6);
+    if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' ||
+        this.override.layer === 'activity' || this.override.layer === 'state' || this.override.layer === 'speech')) {
+      this._endOverride(0.75);
+    }
+    this.posture = 'standing';
+    if (Math.abs(this.stage.x) > 0.01 || Math.abs(this.stage.z) > 0.01 || Math.abs(this._normYaw(this.stage.yaw)) > 0.02) {
+      this._moveStage({ dx: 0, dz: 0, dur: 0.9, front: true });
+    }
+    var m = this.manual;
+    m.active = false; m.playing = false; m.paused = false; m.pausedByConv = false; m.pausedAt = 0;
+    m.transition = null; m.current = null; m.currentEntry = null; m.currentClip = ''; m.currentLabel = '';
+    m.pending = false; m.pendingPayload = null; m.pendingSince = 0;
+    m.elapsed = 0; m.duration = 0; m.progress = 0; m.lastError = '';
+    this.operatingMode = 'manual';
+    this.activity.nextAt = Infinity;
+    this._updateManualMetrics(now);
+    return true;
+  };
+  CylinderEngine.prototype.getDesiredMode = function () { return this.operatingMode === 'manual' ? 'manual' : 'live'; };
   CylinderEngine.prototype._manualSetLoop = function (payload) {
     payload = payload || {};
     if (payload.loopAll !== undefined) this.manual.loopAll = !!payload.loopAll;

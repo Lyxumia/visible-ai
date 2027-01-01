@@ -20,6 +20,53 @@ CYLINDER_PATH = config.DATA_DIR / "cylinder.json"
 _RUNTIME_LOCK = threading.Lock()
 _RUNTIME: dict[str, Any] = {}
 _RUNTIMES: dict[str, dict[str, Any]] = {}
+_MODE_LOCK = threading.RLock()
+
+
+def _mode_path() -> Path:
+    # separate tiny runtime file so config.json/cylinder.json secrets/settings stay untouched
+    return CYLINDER_PATH.with_name("cylinder_mode.json")
+
+
+def desired_mode_state() -> dict[str, Any]:
+    """Server-side desired operating mode independent from display connectivity."""
+    with _MODE_LOCK:
+        raw = {}
+        try:
+            p = _mode_path()
+            if p.is_file():
+                raw = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            raw = {}
+        mode = "manual" if str(raw.get("mode") or "") == "manual" else "live"
+        try:
+            rev = int(raw.get("revision") or 0)
+        except (TypeError, ValueError):
+            rev = 0
+        return {"mode": mode, "revision": rev, "updated_at": float(raw.get("updated_at") or 0.0)}
+
+
+def set_desired_mode(mode: str) -> dict[str, Any]:
+    """Persist desired mode (live/manual) and bump revision on every change/request."""
+    want = "manual" if str(mode or "").lower() == "manual" else "live"
+    with _MODE_LOCK:
+        st = desired_mode_state()
+        # manual_auto/live requests always bump revision so stale in-flight manual
+        # commands can be rejected deterministically.
+        if want == st["mode"] and want == "manual":
+            return st
+        st["mode"] = want
+        st["revision"] = int(st["revision"]) + 1
+        st["updated_at"] = time.time()
+        try:
+            p = _mode_path()
+            p.parent.mkdir(parents=True, exist_ok=True)
+            tmp = p.with_suffix(".json.tmp")
+            tmp.write_text(json.dumps({"mode": st["mode"], "revision": st["revision"], "updated_at": st["updated_at"]}, indent=1) + "\n", encoding="utf-8")
+            tmp.replace(p)
+        except Exception:
+            pass
+        return dict(st)
 
 AVATAR_LABELS = {
     "mateo_busch": "Mateo Busch",
@@ -344,8 +391,11 @@ def available_outfits(avatar: str | None = None) -> list[dict[str, Any]]:
 def public_state() -> dict[str, Any]:
     avatars = available_avatars()
     by_avatar = {a["id"]: [o["id"] for o in available_outfits(a["id"])] for a in avatars}
+    dm = desired_mode_state()
     return {
         "config": load(),
+        "desired_mode": dm["mode"],
+        "desired_mode_revision": dm["revision"],
         "avatars": avatars,
         "voices": available_voices(),
         "outfits": available_outfits(),
@@ -391,7 +441,7 @@ def _decorate_runtime(raw: dict[str, Any]) -> dict[str, Any]:
     data = dict(raw or {})
     age = (time.time() - float(data.get("ts") or 0.0)) if data else 1e9
     data["age_s"] = round(age, 2)
-    data["online"] = bool(data and age <= 5.0)
+    data["online"] = bool(data and age <= 12.0)
     connected = bool(data.get("online") and data.get("connected"))
     data["wsConnected"] = connected
     try:

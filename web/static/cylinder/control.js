@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var BUILD = 'mateo-v88';
+  var BUILD = 'mateo-v89';
   var statusTimer = 0, configTimer = 0, hintTimer = 0, queueSyncTimer = 0;
   var data = null, runtime = null;
   var manualCatalog = [], manualCatalogReady = false;
@@ -9,6 +9,7 @@
   var pendingCmd = null, pendingPlay = null;
   var pendingQueueKey = '', pendingQueueAt = 0, queueDirty = false, lastLocalQueueEdit = 0;
   var cmdSeq = 0, reloading = false, targetClientId = '';
+  var desiredMode = 'live', desiredRevision = 0, liveRequestPending = false, liveRequestBaseRev = 0;
   var activeTab = 'animations';
   var DISC_ENTRIES = [
     { type: 'activity', id: 'disc_knock', name: 'An die Scheibe klopfen' },
@@ -46,7 +47,7 @@
   }
   function saveConfig(patch) {
     return api('/api/cylinder/config', { method: 'PUT', body: JSON.stringify(patch) })
-      .then(function (j) { if (j && j.config) { if (!data) data = {}; data.config = j.config; renderConfig(); } return j; })
+      .then(function (j) { if (j && j.desired_mode) applyModeFromServer(j.desired_mode, j.desired_mode_revision, false); if (j && j.config) { if (!data) data = {}; data.config = j.config; renderConfig(); } return j; })
       .catch(function (e) { showHint('Speichern fehlgeschlagen: ' + e.message); });
   }
 
@@ -153,16 +154,25 @@
     var id = newCmdId();
     var payload = Object.assign({ action: action, commandId: id }, extra || {});
     if (targetClientId) payload.clientId = targetClientId;
+    if (action.indexOf('manual_') === 0 && action !== 'manual_auto') payload.modeRevision = desiredRevision;
     var rec = { id: id, action: action, sentAt: Date.now(), delivered: 0, acked: false, isPlay: action === 'manual_play' };
     pendingCmd = rec;
     return api('/api/cylinder/command', { method: 'POST', body: JSON.stringify(payload) }).then(function (j) {
       rec.delivered = Number((j && j.delivered) || 0);
       rec.response = j || {};
+      if (j && j.desired_mode) applyModeFromServer(j.desired_mode, j.desired_mode_revision, false);
+      if (j && j.stale) {
+        if (pendingCmd === rec) pendingCmd = null;
+        updateUi();
+        return j;
+      }
       if (rec.delivered > 0) {
         setTimeout(pollStatus, 120); setTimeout(pollStatus, 360); setTimeout(pollStatus, 800);
       }
       if (rec.delivered === 0) {
-        if (rec.isPlay) {
+        if (rec.action === 'manual_auto') {
+          // server persisted desired live even without a display connection
+        } else if (rec.isPlay) {
           pendingPlay = { at: opts.pendingAt || Date.now() };
           showHint('Zylinderanzeige nicht verbunden – Wiedergabe wartet kurz auf Verbindung.');
         } else {
@@ -247,6 +257,60 @@
     if (!isConnected()) { showHint('Zylinderanzeige nicht verbunden – Aktion wurde nicht gesendet.'); updateUi(); return; }
     sendCommand(action, {}, {});
     updateUi();
+  }
+  function discardPendingManual() {
+    pendingPlay = null;
+    if (queueSyncTimer) { clearTimeout(queueSyncTimer); queueSyncTimer = 0; }
+    queueDirty = false; pendingQueueKey = ''; pendingQueueAt = 0;
+    if (pendingCmd && pendingCmd.action !== 'manual_auto') pendingCmd = null;
+  }
+  function applyModeFromServer(mode, rev, fromRequest) {
+    if (!mode) return;
+    mode = mode === 'manual' ? 'manual' : 'live';
+    var rv = Number(rev);
+    if (isFinite(rv) && rv > 0 && rv < desiredRevision) return;
+    if (liveRequestPending) {
+      if (mode === 'live') {
+        liveRequestPending = false; desiredMode = 'live';
+        if (isFinite(rv) && rv > 0) desiredRevision = Math.max(desiredRevision, rv);
+        discardPendingManual();
+      } else if (isFinite(rv) && rv > liveRequestBaseRev) {
+        // a newer authoritative manual change from another controller
+        liveRequestPending = false; desiredMode = 'manual'; desiredRevision = rv;
+      } else {
+        return; // stale pre-live response
+      }
+    } else {
+      var changed = mode !== desiredMode;
+      desiredMode = mode;
+      if (isFinite(rv) && rv > 0) desiredRevision = Math.max(desiredRevision, rv);
+      if (mode === 'live' && (changed || fromRequest)) discardPendingManual();
+    }
+    if (mode === 'live' && fromRequest) discardPendingManual();
+  }
+  function requestLiveMode() {
+    // "Zurück zu Live" is always available, independent of connection/session state.
+    // Discard pending manual commands locally, preserve queue and saved playlists,
+    // let the server persist desired_mode=live; display applies it immediately or on reconnect.
+    liveRequestPending = true; liveRequestBaseRev = desiredRevision;
+    discardPendingManual();
+    desiredMode = 'live';
+    if (hintTimer) { clearTimeout(hintTimer); hintTimer = 0; }
+    var h = $('controlHint'); if (h) h.textContent = '';
+    updateUi();
+    var id = newCmdId();
+    var payload = { action: 'manual_auto', commandId: id };
+    if (targetClientId) payload.clientId = targetClientId;
+    api('/api/cylinder/command', { method: 'POST', body: JSON.stringify(payload) }).then(function (j) {
+      if (j && j.desired_mode) applyModeFromServer(j.desired_mode, j.desired_mode_revision, true);
+      else liveRequestPending = false;
+      setTimeout(pollStatus, 120); setTimeout(pollStatus, 420); setTimeout(pollStatus, 1100);
+      updateUi();
+    }).catch(function (e) {
+      liveRequestPending = false;
+      showHint('Zurück zu Live konnte nicht gespeichert werden: ' + e.message);
+      setTimeout(pollStatus, 400); updateUi();
+    });
   }
   function handleAck(r) {
     if (!pendingCmd) return;
@@ -452,8 +516,9 @@
   }
 
   /* --------------------------- Status + UI sync --------------------------- */
-  function syncRuntime(r, build) {
+  function syncRuntime(r, build, desired, desiredRev) {
     runtime = r || {};
+    if (desired) applyModeFromServer(desired, desiredRev, false);
     if (runtime.clientId) targetClientId = runtime.clientId;
     handleAck(runtime);
     var m = runtime.manual || {};
@@ -508,46 +573,68 @@
   }
   function updateUi() {
     var online = isOnline(), conn = isConnected(), ready = isReady();
-    var m = manual(), mode = currentMode();
+    var m = manual(), actualMode = currentMode();
+    var wantLive = desiredMode === 'live';
+    var confirmedLive = ready && actualMode === 'live' && !m.active && !m.pending;
     var dot = $('statusDot'), title = $('statusTitle'), meta = $('statusMeta');
     if (!online) {
-      if (dot) dot.className = 'dot bad';
-      if (title) title.textContent = 'Zylinderanzeige nicht verbunden';
-      if (meta) meta.textContent = 'Automatische Wiederverbindung läuft …';
+      if (dot) dot.className = 'dot ' + (wantLive ? 'warn' : 'bad');
+      if (title) title.textContent = wantLive ? 'Live vorgemerkt – wartet auf Anzeigeverbindung' : 'Zylinderanzeige nicht verbunden';
+      if (meta) meta.textContent = wantLive ? 'Automatische Wiederverbindung läuft …' : 'Verbindung wird wiederhergestellt – automatische Wiederverbindung läuft …';
     } else if (!conn) {
-      if (dot) dot.className = 'dot bad';
-      if (title) title.textContent = 'Zylinderanzeige getrennt – Verbindung wird wiederhergestellt';
-      if (meta) meta.textContent = 'Befehle können gerade nicht zugestellt werden.';
+      if (dot) dot.className = 'dot warn';
+      if (title) title.textContent = wantLive ? 'Live vorgemerkt – wartet auf Anzeigeverbindung' : 'Verbindung wird wiederhergestellt …';
+      if (meta) meta.textContent = 'Anzeige-Sitzung getrennt – automatische Wiederverbindung läuft …';
     } else if (!ready) {
       if (dot) dot.className = 'dot warn';
       if (title) title.textContent = 'Zylinderanzeige verbunden · lädt noch';
       if (meta) meta.textContent = (rt().modelLoading ? 'Modell wird geladen' : 'Anzeige wird vorbereitet') + ' · ' + (rt().clips || 0) + ' Animationen';
+    } else if (wantLive && actualMode !== 'live') {
+      if (dot) dot.className = 'dot warn';
+      if (title) title.textContent = 'Zylinderanzeige verbunden · Live wird angewendet …';
+      if (meta) meta.textContent = (rt().avatar || '–') + ' · ' + (rt().outfit || '–') + ' · ' + (rt().fps || 0) + ' FPS';
     } else {
       if (dot) dot.className = 'dot on';
-      if (title) title.textContent = 'Zylinderanzeige verbunden · bereit';
+      if (title) title.textContent = actualMode === 'manual' ? 'Zylinderanzeige verbunden · Manuell' : 'Zylinderanzeige verbunden · Live aktiv';
       if (meta) meta.textContent = (rt().avatar || '–') + ' · ' + (rt().outfit || '–') + ' · ' + (rt().fps || 0) + ' FPS' + (rt().privateMode ? ' · privat' : '');
     }
     var badge = $('modeBadge');
     if (badge) {
-      if (!online) { badge.textContent = '–'; badge.className = 'badge'; }
-      else if (mode === 'manual') { badge.textContent = 'Manuell'; badge.className = 'badge badge-manual'; }
-      else { badge.textContent = 'Live'; badge.className = 'badge badge-live'; }
+      if (!online) {
+        badge.textContent = wantLive ? 'Live vorgemerkt' : '–';
+        badge.className = 'badge ' + (wantLive ? 'badge-live' : '');
+      } else if (!conn) {
+        badge.textContent = wantLive ? 'Live vorgemerkt' : 'Verbindung';
+        badge.className = 'badge ' + (wantLive ? 'badge-live' : 'badge-manual');
+      } else if (wantLive && actualMode !== 'live') {
+        badge.textContent = 'Live wird angewendet'; badge.className = 'badge badge-live';
+      } else if (wantLive) {
+        badge.textContent = 'Live'; badge.className = 'badge badge-live';
+      } else {
+        badge.textContent = 'Manuell'; badge.className = 'badge badge-manual';
+      }
     }
     var actEl = $('currentActivity');
     var progressWrap = $('globalProgressWrap'), progressBar = $('globalProgressBar');
     var showProgress = false, progressPct = 0;
     if (actEl) {
-      if (!online) actEl.textContent = 'Aktuelle Aktivität: nicht verbunden';
-      else if (!conn) actEl.textContent = 'Aktuelle Aktivität: Verbindung unterbrochen';
-      else if (!ready) actEl.textContent = 'Aktuelle Aktivität: Anzeige lädt …';
-      else if (mode === 'manual') {
-        if (m.pending || (pendingCmd && pendingCmd.isPlay && pendingCmd.acked && !m.active)) actEl.textContent = 'Aktuelle Animation: wird vorbereitet …';
+      if (!online) actEl.textContent = wantLive ? 'Live vorgemerkt – wartet auf Anzeigeverbindung' : 'Verbindung wird wiederhergestellt – Manuell';
+      else if (!conn) actEl.textContent = wantLive ? 'Live vorgemerkt – wartet auf Anzeigeverbindung' : 'Verbindung wird wiederhergestellt …';
+      else if (!ready) actEl.textContent = wantLive ? 'Live vorgemerkt – wartet auf Anzeigebereitschaft' : 'Anzeige lädt …';
+      else if (wantLive && actualMode !== 'live') actEl.textContent = 'Live wird angewendet …';
+      else if (actualMode === 'live') {
+        var liveId = rt().activityId || rt().overrideClip || rt().baseClip || '';
+        actEl.textContent = 'Live aktiv · ' + activityLabel(liveId);
+      } else {
+        if (m.pending || (pendingCmd && pendingCmd.isPlay && pendingCmd.acked && !m.active)) actEl.textContent = 'Manuelle Wiedergabe wird vorbereitet …';
         else if (m.active) {
           var lab = m.currentLabel || '–';
-          var st = m.paused ? 'pausiert' : (m.transition ? 'Übergang' : 'läuft');
           var idx = (Number(m.index) || 0) + 1 + '/' + Math.max(1, Number(m.count) || manualQueue.length);
           var dur = Number(m.duration) || 0;
-          var head = (m.transition && (lab === 'Übergang' || !lab)) ? 'Aktueller Übergang' : ('Aktuelle Animation: ' + lab + ' · ' + st);
+          var head;
+          if (m.paused) head = 'Manuelle Wiedergabe pausiert · ' + lab;
+          else if (m.transition) head = 'Manuelle Wiedergabe aktiv · Übergang';
+          else head = 'Manuelle Wiedergabe aktiv · ' + lab;
           if (dur > 0) {
             showProgress = true; progressPct = Math.round((Number(m.progress) || 0) * 100);
             actEl.textContent = head + ' · ' + idx + ' · ' + progressPct + '% (' + (Number(m.elapsed) || 0).toFixed(1) + ' / ' + dur.toFixed(1) + ' s)';
@@ -555,13 +642,10 @@
             actEl.textContent = head + ' · ' + idx;
           }
         } else if (isManualStopped()) {
-          actEl.textContent = 'Manuell · natürliche Ruhehaltung (bis „Zurück zu Live“)';
+          actEl.textContent = 'Manuelle Wiedergabe beendet · Ruhehaltung';
         } else {
           actEl.textContent = 'Manuell';
         }
-      } else {
-        var liveId = rt().activityId || rt().overrideClip || rt().baseClip || '';
-        actEl.textContent = 'Aktuelle Aktivität: Live · ' + activityLabel(liveId);
       }
     }
     if (progressWrap && progressBar) {
@@ -570,12 +654,23 @@
     }
     var banner = $('connectionBanner'), bannerText = $('connectionBannerText');
     if (banner && bannerText) {
-      if (!online) { bannerText.textContent = 'Zylinderanzeige nicht verbunden. Automatische Wiederverbindung läuft – öffne die Anzeige bei Bedarf.'; banner.classList.remove('hidden'); }
-      else if (!conn) { bannerText.textContent = 'Verbindung zur Zylinderanzeige unterbrochen – Wiederverbindung läuft.'; banner.classList.remove('hidden'); }
-      else if (!ready) { bannerText.textContent = 'Zylinderanzeige verbunden, lädt noch – Wiedergabe wird vorbereitet.'; banner.classList.remove('hidden'); }
-      else banner.classList.add('hidden');
+      if (!online) {
+        bannerText.textContent = wantLive ? 'Live vorgemerkt – wartet auf Anzeigeverbindung. Automatische Wiederverbindung läuft – öffne die Anzeige bei Bedarf.'
+          : 'Zylinderanzeige nicht verbunden – Verbindung wird wiederhergestellt. Automatische Wiederverbindung läuft.';
+        banner.classList.remove('hidden');
+      } else if (!conn) {
+        bannerText.textContent = wantLive ? 'Live vorgemerkt – Verbindung zur Anzeige wird wiederhergestellt.'
+          : 'Verbindung zur Zylinderanzeige unterbrochen – Wiederverbindung läuft.';
+        banner.classList.remove('hidden');
+      } else if (!ready) {
+        bannerText.textContent = wantLive ? 'Live vorgemerkt – Anzeige lädt noch.'
+          : 'Zylinderanzeige verbunden, lädt noch – Wiedergabe wird vorbereitet.';
+        banner.classList.remove('hidden');
+      } else if (wantLive && actualMode !== 'live') {
+        bannerText.textContent = 'Live wird auf der Zylinderanzeige angewendet …'; banner.classList.remove('hidden');
+      } else banner.classList.add('hidden');
     }
-    // Honest status directly next to the start controls (only confirmed playback is reported as running).
+    // Single honest ACK line next to the start controls with clear state names.
     if (pendingPlay) {
       if (online && conn && !ready) setAck('warn', 'Anzeige lädt – Wiedergabe wird vorbereitet …', true);
       else setAck('warn', 'Wartet auf Verbindung – Start wird nach Verbinden ausgeführt …', true);
@@ -584,36 +679,43 @@
       else setAck('warn', 'Startbefehl gesendet – warte auf Bestätigung der Zylinderanzeige …', false);
     } else if (pendingCmd) {
       setAck('warn', 'Befehl gesendet – warte auf Bestätigung der Zylinderanzeige …', false);
-    } else if (!online) {
-      setAck('bad', 'Zylinderanzeige nicht verbunden – keine Wiedergabe aktiv', false);
-    } else if (!conn) {
-      setAck('bad', 'Anzeige-Sitzung getrennt – Verbindung wird wiederhergestellt …', false);
+    } else if (wantLive && !confirmedLive) {
+      if (!online || !conn) setAck('warn', 'Live vorgemerkt – wartet auf Anzeigeverbindung', false);
+      else if (!ready) setAck('warn', 'Live vorgemerkt – wartet auf Anzeigebereitschaft', false);
+      else if (actualMode !== 'live') setAck('warn', 'Live wird angewendet …', false);
+      else setAck('warn', 'Live vorgemerkt – wartet auf Bestätigung der Zylinderanzeige', false);
+    } else if (wantLive) {
+      setAck('ok', 'Bestätigt · Live aktiv', false);
+    } else if (!online || !conn) {
+      setAck('warn', 'Verbindung wird wiederhergestellt – gewünschter Modus: Manuell', false);
     } else if (!ready) {
       setAck('warn', 'Anzeige lädt noch – Wiedergabe wird vorbereitet, sobald bereit', false);
-    } else if (m.error && mode === 'manual' && !m.active) {
+    } else if (m.error && actualMode === 'manual' && !m.active) {
       setAck('bad', 'Fehler: ' + m.error, false);
-    } else if (isManualStopped()) {
-      setAck('ok', 'Bestätigt · Manueller Modus · Ruhehaltung', false);
-    } else if (isManualActive()) {
+    } else if (actualMode === 'manual' && isManualStopped()) {
+      setAck('ok', 'Bestätigt · Manuelle Wiedergabe beendet · Ruhehaltung', false);
+    } else if (actualMode === 'manual' && isManualActive()) {
       if (m.transition) setAck('ok', 'Bestätigt · Übergang', false);
-      else setAck('ok', 'Bestätigt · ' + (m.paused ? 'pausiert' : 'läuft') + ' · ' + (m.currentLabel || 'Animation'), false);
+      else if (m.paused) setAck('ok', 'Bestätigt · Manuelle Wiedergabe pausiert · ' + (m.currentLabel || 'Animation'), false);
+      else setAck('ok', 'Bestätigt · Manuelle Wiedergabe aktiv · ' + (m.currentLabel || 'Animation'), false);
     } else {
-      setAck('ok', 'Bereit · Zylinderanzeige verbunden · Live-Modus', false);
+      setAck('warn', 'Manuell wird angewendet …', false);
     }
-    // Buttons reflect actual confirmed state.
+    // Buttons: "Zurück zu Live" is ALWAYS selectable; no permanent traps.
     var playBtn = $('manualPlayQueueBtn'), pauseBtn = $('manualPauseBtn'), resumeBtn = $('manualResumeBtn');
     var stopBtn = $('manualStopBtn'), prevBtn = $('manualPrevBtn'), nextBtn = $('manualNextBtn'), autoBtn = $('manualAutoBtn');
     var running = isManualActive();
     var paused = !!m.paused;
-    if (playBtn) { playBtn.disabled = !manualQueue.length || !!pendingPlay || !!(pendingCmd && pendingCmd.isPlay); playBtn.setAttribute('aria-busy', (pendingPlay || (pendingCmd && pendingCmd.isPlay)) ? 'true' : 'false'); }
+    if (playBtn) { playBtn.disabled = !manualQueue.length || !!pendingPlay || liveRequestPending || !!(pendingCmd && pendingCmd.isPlay); playBtn.setAttribute('aria-busy', (pendingPlay || (pendingCmd && pendingCmd.isPlay)) ? 'true' : 'false'); }
     if (pauseBtn) pauseBtn.disabled = !running || paused || !!pendingCmd;
     if (resumeBtn) resumeBtn.disabled = !(running && paused) || !!pendingCmd;
     if (stopBtn) stopBtn.disabled = !(running || !!pendingPlay) || !!(pendingCmd && !pendingPlay);
     if (prevBtn) prevBtn.disabled = !running || !!pendingCmd;
     if (nextBtn) nextBtn.disabled = !running || !!pendingCmd;
-    if (autoBtn) autoBtn.disabled = !(mode === 'manual' || !!pendingPlay) || !!(pendingCmd && !pendingPlay);
+    if (autoBtn) { autoBtn.disabled = false; autoBtn.setAttribute('aria-disabled', 'false'); }
     var tech = $('techInfo');
-    if (tech) tech.textContent = 'Build ' + BUILD + ' · Modus ' + (mode === 'unknown' ? '–' : mode) +
+    if (tech) tech.textContent = 'Build ' + BUILD + ' · Modus ' + (actualMode === 'unknown' ? '–' : actualMode) +
+      ' · gewünscht ' + desiredMode + ' (Rev ' + desiredRevision + ')' +
       ' · Sitzungen ' + ((rt().sessions || []).length || (rt().clientId ? 1 : 0)) +
       ' · online ' + (online ? 'ja' : 'nein') + ' · WS ' + (conn ? 'verbunden' : 'getrennt') + ' · bereit ' + (ready ? 'ja' : 'nein') +
       ' · Modell ' + (rt().modelReady ? 'geladen' : (rt().modelLoading ? 'lädt' : '–')) + ' · Clips ' + (rt().clips || 0) +
@@ -625,10 +727,10 @@
   function pollStatus() {
     api('/api/cylinder/status').then(function (j) {
       if (!j) return;
-      syncRuntime((j && j.runtime) || {}, j.build || '');
+      syncRuntime((j && j.runtime) || {}, j.build || '', j.desired_mode, j.desired_mode_revision);
     }).catch(function () {
       // Treat transport errors as stale/offline; never show a running state without a fresh heartbeat.
-      syncRuntime({ online: false }, '');
+      syncRuntime({ online: false }, '', null, null);
     });
   }
 
@@ -774,7 +876,7 @@
             updateUi();
           }
         }
-        syncRuntime((j.runtime) || {}, j.build || '');
+        syncRuntime((j.runtime) || {}, j.build || '', j.desired_mode, j.desired_mode_revision);
       }
     }).catch(function () {});
   }
@@ -915,11 +1017,7 @@
     });
     $('manualPrevBtn').addEventListener('click', function () { manualAction('manual_prev'); });
     $('manualNextBtn').addEventListener('click', function () { manualAction('manual_next'); });
-    $('manualAutoBtn').addEventListener('click', function () {
-      if (pendingPlay) { pendingPlay = null; updateUi(); }
-      if (!isConnected()) { updateUi(); return; }
-      manualAction('manual_auto');
-    });
+    $('manualAutoBtn').addEventListener('click', requestLiveMode);
     $('manualCancelPendingBtn').addEventListener('click', cancelPending);
     function onLoopChange() {
       manualLoopAllState = !!($('manualLoopAll') && $('manualLoopAll').checked);

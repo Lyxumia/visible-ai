@@ -330,13 +330,13 @@ class CylinderEngineContracts(unittest.TestCase):
 
     def test_build_version_and_start_entry(self):
         cfg = (ROOT / "app/config.py").read_text(encoding="utf-8")
-        self.assertIn('WEB_BUILD = "mateo-v88"', cfg)
+        self.assertIn('WEB_BUILD = "mateo-v89"', cfg)
         manifest = json.loads((WEB / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("start_url"), "/cylinder")
         admin = (WEB / "admin.html").read_text(encoding="utf-8")
         self.assertIn('href="/cylinder/control"', admin)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v88';", sw)
+        self.assertIn("var VERSION = 'mateo-v89';", sw)
         self.assertIn("/static/cylinder/cylinder_animations.glb", sw)
 
 
@@ -789,7 +789,7 @@ class CylinderV85Tests(unittest.TestCase):
                       "case 'manual_loop'", "manual: m.manual || null", "manualClip", "manualIndex", "manualCount"):
             self.assertIn(token, client, token)
         ctrl = (CYL / "control.js").read_text(encoding="utf-8")
-        self.assertIn("syncRuntime((j && j.runtime) || {}, j.build || '')", ctrl)
+        self.assertIn("syncRuntime((j && j.runtime) || {}, j.build || '', j.desired_mode", ctrl)
         self.assertIn("lastAckId", ctrl)
         # command relay uses authenticated WSS/Tailscale channel in app
         main_src = (ROOT / "app/main.py").read_text(encoding="utf-8")
@@ -923,7 +923,7 @@ class CylinderV87Tests(unittest.TestCase):
                       "Alle in dieser Kategorie", "Auswahl zurücksetzen", "Wiedergabe starten", "Zurück zu Live",
                       "Posen &amp; Entspannung", "Übersicht", "Sprache", "Einstellungen"):
             self.assertIn(token, html, token)
-        for token in ("isOnline", "isConnected", "isReady", "Zylinderanzeige nicht verbunden – keine Wiedergabe aktiv",
+        for token in ("isOnline", "isConnected", "isReady", "Verbindung wird wiederhergestellt – gewünschter Modus: Manuell",
                       "manualQueue.some(function (x) { return entryKey(x) === key; })",
                       "pendingPlayAlive", "pendingCmd", "handleAck", "lastAckId",
                       "selectAllCategory", "moveManualEntry", "removeManualEntryByIndex"):
@@ -936,7 +936,7 @@ class CylinderV87Tests(unittest.TestCase):
             self.assertIn(cmd, main_src, cmd)
         # status endpoint exposes online/age for honest control sync
         cylinder_src = (ROOT / "app/cylinder.py").read_text(encoding="utf-8")
-        self.assertIn('data["online"] = bool(data and age <= 5.0)', cylinder_src)
+        self.assertIn('data["online"] = bool(data and age <= 12.0)', cylinder_src)
 
 
 class CylinderV88Tests(unittest.TestCase):
@@ -993,7 +993,7 @@ class CylinderV88Tests(unittest.TestCase):
                       "manualAckText", "manualCancelPendingBtn", "manualAckDot", "techInfo",
                       "Zylinderanzeige öffnen", "Betriebsmodi", "Privatmodus", "Aktivitätslevel &amp; Tagesrhythmus",
                       "Zylinderkalibrierung", "Erweiterte technische Einstellungen", "Spontane Ansprache",
-                      "mateo-v88"):
+                      "mateo-v89"):
             self.assertIn(token, html, token)
         for token in ("newCmdId", "commandId", "sendCommand", "handleAck", "lastAckId", "lastAckOk",
                       "pendingPlayAlive", "flushPendingPlay", "cancelPending", "pendingCmd",
@@ -1026,7 +1026,7 @@ class CylinderV88Tests(unittest.TestCase):
                       "fetch('/api/cylinder/heartbeat'", "sendBeacon", "onCommand(msg)",
                       "window.__v88MaybeReload"):
             self.assertIn(token, js, token)
-        self.assertIn("mateo-v88", sw)
+        self.assertIn("mateo-v89", sw)
         self.assertIn("url.pathname.indexOf('/static/cylinder/') === 0", sw)
         self.assertIn("cache: 'no-store'", sw)
         # runtime ready/online logic
@@ -1065,3 +1065,88 @@ class CylinderV88Tests(unittest.TestCase):
             finally:
                 cylinder._RUNTIMES.clear()
                 cylinder._RUNTIME.clear()
+
+
+class CylinderV89Tests(unittest.TestCase):
+    """v89: server-side desired operating mode independent from display connectivity,
+    always-available Zurück zu Live, pending live applied on reconnect, stale manual
+    command rejection, background/reconnect robustness and clear status states."""
+
+    def test_v89_desired_mode_persisted_independently(self):
+        with tempfile.TemporaryDirectory() as td:
+            old = cylinder.CYLINDER_PATH
+            cylinder.CYLINDER_PATH = Path(td) / "cylinder.json"
+            try:
+                st = cylinder.desired_mode_state()
+                self.assertEqual(st["mode"], "live")
+                st2 = cylinder.set_desired_mode("manual")
+                self.assertEqual(st2["mode"], "manual")
+                self.assertGreater(st2["revision"], st["revision"])
+                # persisted across function/model reload (file-backed)
+                self.assertEqual(cylinder.desired_mode_state()["mode"], "manual")
+                st3 = cylinder.set_desired_mode("live")
+                self.assertEqual(st3["mode"], "live")
+                self.assertGreater(st3["revision"], st2["revision"])
+                # live request always bumps revision so stale in-flight manual cmds can be rejected
+                st4 = cylinder.set_desired_mode("live")
+                self.assertGreater(st4["revision"], st3["revision"])
+                self.assertEqual(cylinder.desired_mode_state()["mode"], "live")
+                pub = cylinder.public_state()
+                self.assertEqual(pub["desired_mode"], "live")
+                self.assertIn("desired_mode_revision", pub)
+                # mode file is separate from cylinder.json data
+                self.assertTrue((Path(td) / "cylinder_mode.json").is_file())
+                self.assertFalse(Path(td, "cylinder.json").exists())
+            finally:
+                cylinder.CYLINDER_PATH = old
+
+    def test_v89_engine_return_to_live_immediate_and_clean(self):
+        engine = (CYL / "cylinder_engine.js").read_text(encoding="utf-8")
+        for token in ("manualEnterRest", "getDesiredMode", "this.activity.nextAt = now + 0.35 + Math.random() * 0.45",
+                      "m.pending = false; m.pendingPayload = null;", "this.operatingMode = 'live'",
+                      "this.activity.nextAt = Infinity", "this._endOverride(0.75)", "this._ensureCalmBase"):
+            self.assertIn(token, engine, token)
+        live = engine[engine.index("CylinderEngine.prototype._manualReturnToLive = function"):engine.index("CylinderEngine.prototype.manualEnterRest")]
+        self.assertNotIn("_requestModel", live)
+        rest = engine[engine.index("CylinderEngine.prototype.manualEnterRest = function"):engine.index("CylinderEngine.prototype.getDesiredMode")]
+        self.assertIn("this.operatingMode = 'manual'", rest)
+        self.assertIn("this.activity.nextAt = Infinity", rest)
+        self.assertNotIn("_requestModel", rest)
+
+    def test_v89_control_live_always_selectable_and_status_states(self):
+        js = (CYL / "control.js").read_text(encoding="utf-8")
+        for token in ("requestLiveMode", "applyModeFromServer", "discardPendingManual", "liveRequestPending",
+                      "desiredMode = 'live'", "modeRevision", "autoBtn.disabled = false",
+                      "Live vorgemerkt – wartet auf Anzeigeverbindung",
+                      "Verbindung wird wiederhergestellt – gewünschter Modus: Manuell",
+                      "Live aktiv", "Manuelle Wiedergabe aktiv", "Manuelle Wiedergabe pausiert",
+                      "Manuelle Wiedergabe beendet", "Live wird angewendet",
+                      "Bestätigt · Live aktiv", "Bestätigt · Manuelle Wiedergabe beendet · Ruhehaltung",
+                      "if (j && j.stale)", "action: 'manual_auto'", "targetClientId"):
+            self.assertIn(token, js, token)
+        self.assertNotIn("autoBtn.disabled = !(", js)
+        # saved playlists / local selection are not cleared when returning to live
+        live_fn = js[js.index("function requestLiveMode()"):js.index("function handleAck(r)")]
+        self.assertNotIn("manualQueue = []", live_fn)
+        self.assertNotIn("manualQueue =", live_fn)
+
+    def test_v89_server_mode_authority_stale_rejection_and_client_sync(self):
+        main_src = (ROOT / "app/main.py").read_text(encoding="utf-8")
+        cyl_src = (ROOT / "app/cylinder.py").read_text(encoding="utf-8")
+        client = (CYL / "cylinder.js").read_text(encoding="utf-8")
+        for token in ("set_desired_mode", "desired_mode_state", "desired_mode_revision", '"stale": True',
+                      'action == "manual_auto"', 'action == "manual_play" and use',
+                      'payload.get("modeRevision")'):
+            self.assertIn(token, main_src, token)
+        for token in ("_MODE_LOCK = threading.RLock()", "cylinder_mode.json", "def desired_mode_state",
+                      "def set_desired_mode", '"desired_mode": dm["mode"]'):
+            self.assertIn(token, cyl_src, token)
+        for token in ("applyDesiredMode", "desired_mode", "resumeConnection", "visibilitychange",
+                      "window.addEventListener('focus', resumeConnection)",
+                      "window.addEventListener('pageshow', resumeConnection)",
+                      "state.heartbeatTimer = setInterval(function () { sendHeartbeat(); }, 1000)",
+                      "state.configTimer = setInterval(function () { loadConfig(); }, 1500)",
+                      "e.manualEnterRest()", "e.manualAuto()"):
+            self.assertIn(token, client, token)
+        # heartbeat timeout raised to avoid false offline on slow/Tailscale/background displays
+        self.assertIn('data["online"] = bool(data and age <= 12.0)', cyl_src)

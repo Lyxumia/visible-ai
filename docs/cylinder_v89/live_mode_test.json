@@ -1,0 +1,231 @@
+{
+ "checks": {
+  "manual_started": true,
+  "offline_auto_still_enabled": true,
+  "offline_status_reconnecting": true,
+  "offline_live_pending_visible": true,
+  "queue_preserved_offline_live": true,
+  "reconnect_applies_live_and_activity": true,
+  "repeated_live_manual_cycles": true,
+  "no_model_reinit_on_mode_switch": true,
+  "paused_manual_to_live": true,
+  "playlist_complete_to_live": true,
+  "ws_reconnects_after_drop": true,
+  "not_falsely_offline": true,
+  "no_page_errors": true
+ },
+ "steps": [
+  {
+   "manual_started": {
+    "mode": "manual",
+    "active": true,
+    "paused": false,
+    "clip": "ls_date_wink",
+    "tr": false,
+    "override": "ls_date_wink"
+   }
+  },
+  {
+   "offline": {
+    "title": "Zylinderanzeige nicht verbunden",
+    "ack": "Verbindung wird wiederhergestellt – gewünschter Modus: Manuell",
+    "activity": "Verbindung wird wiederhergestellt – Manuell",
+    "auto_disabled": false,
+    "badge": "–"
+   }
+  },
+  {
+   "live_pending_offline": {
+    "title": "Live vorgemerkt – wartet auf Anzeigeverbindung",
+    "ack": "Live vorgemerkt – wartet auf Anzeigeverbindung",
+    "activity": "Live vorgemerkt – wartet auf Anzeigeverbindung",
+    "badge": "Live vorgemerkt",
+    "queue": [
+     "clip:ls_date_wink"
+    ]
+   }
+  },
+  {
+   "reconnected_live": {
+    "engine": {
+     "mode": "live",
+     "active": false,
+     "override": "",
+     "liveActive": false,
+     "id": ""
+    },
+    "activity": {
+     "liveActive": true,
+     "id": "look_around",
+     "mode": "live",
+     "override": "ls_looks_03",
+     "manual": false
+    },
+    "ack": "Bestätigt · Live aktiv",
+    "activityText": "Live aktiv · Ruhig atmen"
+   }
+  },
+  {
+   "cycles": [
+    {
+     "i": 0,
+     "clip": "ls_date_wink",
+     "manual": "ls_date_wink",
+     "live": {
+      "mode": "live",
+      "active": false,
+      "paused": false,
+      "override": "",
+      "liveActive": false,
+      "activityId": "look_around"
+     },
+     "activity": {
+      "activity": true,
+      "id": "step_explore",
+      "mode": "live",
+      "manual": false
+     },
+     "model": {
+      "root": true,
+      "tok": true,
+      "loading": false,
+      "override": "a2_gehstil_02",
+      "mode": "live",
+      "manual": false
+     }
+    },
+    {
+     "i": 1,
+     "clip": "ls_seductive_03",
+     "manual": "ls_seductive_03",
+     "live": {
+      "mode": "live",
+      "active": false,
+      "paused": false,
+      "override": "",
+      "liveActive": false,
+      "activityId": "step_explore"
+     },
+     "activity": {
+      "activity": true,
+      "id": "kneel_sequence",
+      "mode": "live",
+      "manual": false
+     },
+     "model": {
+      "root": true,
+      "tok": true,
+      "loading": false,
+      "override": "",
+      "mode": "live",
+      "manual": false
+     }
+    },
+    {
+     "i": 2,
+     "clip": "ds_smirk_02",
+     "manual": "ds_smirk_02",
+     "live": {
+      "mode": "live",
+      "active": false,
+      "paused": false,
+      "override": "",
+      "liveActive": false,
+      "activityId": "kneel_sequence"
+     },
+     "activity": {
+      "activity": true,
+      "id": "crouch_squat",
+      "mode": "live",
+      "manual": false
+     },
+     "model": {
+      "root": true,
+      "tok": true,
+      "loading": false,
+      "override": "eliza_squats",
+      "mode": "live",
+      "manual": false
+     }
+    },
+    {
+     "i": 3,
+     "clip": "a2_begruessung_05",
+     "manual": "a2_begruessung_05",
+     "live": {
+      "mode": "live",
+      "active": false,
+      "paused": false,
+      "override": "",
+      "liveActive": false,
+      "activityId": "crouch_squat"
+     },
+     "activity": {
+      "activity": true,
+      "id": "turn_90_look_back",
+      "mode": "live",
+      "manual": false
+     },
+     "model": {
+      "root": true,
+      "tok": true,
+      "loading": false,
+      "override": "ls_look_up_01",
+      "mode": "live",
+      "manual": false
+     }
+    },
+    {
+     "i": 4,
+     "clip": "ls_date_wink",
+     "manual": "ls_date_wink",
+     "live": {
+      "mode": "live",
+      "active": false,
+      "paused": false,
+      "override": "",
+      "liveActive": false,
+      "activityId": "turn_90_look_back"
+     },
+     "activity": {
+      "activity": true,
+      "id": "disc_peek_smile",
+      "mode": "live",
+      "manual": false
+     },
+     "model": {
+      "root": true,
+      "tok": true,
+      "loading": false,
+      "override": "a2_gehstil_02",
+      "mode": "live",
+      "manual": false
+     }
+    }
+   ]
+  },
+  {
+   "playlist_end": {
+    "mode": "manual",
+    "active": false,
+    "stopped": true,
+    "clip": ""
+   },
+   "to_live": {
+    "mode": "live",
+    "active": false,
+    "paused": false,
+    "override": "",
+    "liveActive": false,
+    "activityId": "turn_180_look"
+   },
+   "live_activity": true
+  },
+  {
+   "background_ws": "reconnected",
+   "runtime_online": true
+  }
+ ],
+ "page_errors": [],
+ "ok": true
+}

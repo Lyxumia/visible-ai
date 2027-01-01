@@ -1,6 +1,21 @@
-# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v88`, 01.01.2027)
+# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v89`, 01.01.2027)
 
-> **Aktueller Stand: v88.** Vollständiger v88-Bericht: **`docs/cylinder_v88/REPORT.md`**. v87-Bericht: `docs/cylinder_v87/REPORT.md`; v86-Bericht: `docs/cylinder_v86/REPORT.md`; v85-Bericht bleibt historische Negativreferenz. v84-, v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+> **Aktueller Stand: v89.** Vollständiger v89-Bericht: **`docs/cylinder_v89/REPORT.md`**. v88-Bericht: `docs/cylinder_v88/REPORT.md`; v87-Bericht: `docs/cylinder_v87/REPORT.md`; v86-Bericht: `docs/cylinder_v86/REPORT.md`; v85-Bericht bleibt historische Negativreferenz. v84-, v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+
+## v89 – Kurzübersicht (Build `mateo-v89`)
+
+| Prüfung | Ergebnis | Nachweis |
+|---|---|---|
+| Reproduktion / Ursache | Zurück-zu-Live war offline deaktiviert (Modus nur aus Heartbeat abgeleitet), Wunsch nicht serverseitig gespeichert, 5-s-Timeout/Hidden-Heartbeat und fehlender Revisionsschutz | `docs/cylinder_v89/REPORT.md` |
+| Betriebsmodus serverseitig | Persistenter `desired_mode` + Revision (`data/cylinder_mode.json`), unabhängig von Anzeigeverbindung; `manual_auto` speichert Live auch bei `delivered:0`; veraltete manuelle Befehle werden serverseitig verworfen | `live_mode_test.json` 13/13, Tests 58/58 |
+| Zurück zu Live | Immer auswählbar; beendet manuelle Wiedergabe/Pause/Pending/Overrides, hebt Activity-Sperre auf, startet automatische Aktivitäten unmittelbar; kein Modell-Reload; Auswahl/Playlists bleiben | `live_mode_test.json` (5× Wechsel, pausiert→live, Playlist-Ende→live, offline vorgemerkt→Reconnect live) |
+| Verbindung/Status | Heartbeat ohne Hidden-Sperre, Reconnect bei Sichtbarkeit/Fokus/Pageshow/Online, 12-s-Timeout; klare Zustände Live aktiv / Manuelle Wiedergabe aktiv/pausiert/beendet / Verbindung wird wiederhergestellt / Live vorgemerkt | `live_mode_test.json`, `production_verify.json` 69/69 |
+| Spooky/Tailscale | _wird nach Rollout ergänzt_ | `production_verify.json`, `tailscale_access.json`, `deployment_spooky.json` |
+| Grenzen | Kein physisches Display/iPhone; Headless-Edge/WebGL; OS-Suspend pausiert Anzeige weiterhin ehrlich | `docs/cylinder_v89/REPORT.md` |
+
+---
+
+## v88 – Kurzübersicht (Build `mateo-v88`, 01.01.2027)
 
 ## v88 – Kurzübersicht (Build `mateo-v88`)
 

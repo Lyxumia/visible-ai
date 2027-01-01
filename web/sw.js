@@ -8,12 +8,12 @@
  */
 'use strict';
 
-var VERSION = 'mateo-v88';
+var VERSION = 'mateo-v89';
 var CACHE_STATIC = 'mateo-static-' + VERSION;
 var CACHE_PAGES = 'mateo-pages-' + VERSION;
 
 var CORE = [
-  '/static/app.js?v=88',
+  '/static/app.js?v=89',
   '/static/jannik.js?v=16',
   '/static/vendor/three.min.js',
   '/static/vendor/GLTFLoader.js',
@@ -34,12 +34,12 @@ var CORE = [
   '/static/avatar/mateo.jpg',
   '/static/avatar/mateo-poster.jpg',
   '/static/cylinder/cylinder.css?v=1',
-  '/static/cylinder/cylinder_engine.js?v=9',
-  '/static/cylinder/cylinder.js?v=13',
-  '/static/cylinder/control.js?v=8',
-  '/static/cylinder/control.css?v=8',
-  '/static/cylinder/cylinder_animations.glb?v=mateo-v88',
-  '/static/cylinder/cylinder_animations.json?v=mateo-v88',
+  '/static/cylinder/cylinder_engine.js?v=10',
+  '/static/cylinder/cylinder.js?v=14',
+  '/static/cylinder/control.js?v=9',
+  '/static/cylinder/control.css?v=9',
+  '/static/cylinder/cylinder_animations.glb?v=mateo-v89',
+  '/static/cylinder/cylinder_animations.json?v=mateo-v89',
   '/static/cylinder/cylinder_rig.json',
   '/static/icons/apple-touch-icon-180.png',
   '/static/icons/icon-192.png',

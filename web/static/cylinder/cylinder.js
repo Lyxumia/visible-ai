@@ -24,7 +24,8 @@
     lastError: '', commandLog: [], serverPrivate: null, bargeOnsetAt: 0, bargeInCount: 0, audioUnderruns: 0, outputLevel: 0,
     lastReplyText: '', lastSpeakerName: '', lastChunkCount: 0,
     clientId: 'cyl-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8),
-    sessionStart: Date.now(), lastAck: null, updatePending: false
+    sessionStart: Date.now(), lastAck: null, updatePending: false,
+    desiredMode: 'live', desiredModeRevision: 0
   };
 
   var els = {};
@@ -104,6 +105,7 @@
       state.engine.setConfig(cfg);
       state.engine.setSpontaneous(cfg.spontaneous || {});
     }
+    if (cfg.desired_mode) applyDesiredMode(cfg.desired_mode, cfg.desired_mode_revision);
     updateCalibrationGuide(cfg.calibration || {});
     syncMicDesired();
     syncPrivate(false);
@@ -117,10 +119,39 @@
     state.serverPrivate = want;
     wsSend({ type: 'set_private', enabled: want });
   }
+  function applyDesiredMode(mode, rev) {
+    if (!mode || !state.engine) return;
+    mode = mode === 'manual' ? 'manual' : 'live';
+    var rv = Number(rev);
+    if (isFinite(rv) && rv > 0) {
+      if (rv < Number(state.desiredModeRevision || 0)) return;
+      state.desiredModeRevision = rv;
+    }
+    state.desiredMode = mode;
+    var e = state.engine;
+    var m = e.getManualState ? e.getManualState() : { active: false, pending: false };
+    if (mode === 'live') {
+      if (e.operatingMode !== 'live' || m.active || m.pending || m.paused) {
+        try { e.manualAuto(); } catch (err) {}
+        sendHeartbeat();
+      }
+    } else {
+      if (e.operatingMode === 'live') {
+        try { e.manualEnterRest(); } catch (err) {}
+        sendHeartbeat();
+      }
+    }
+  }
   function loadConfig() {
     return fetch('/api/cylinder/config', { credentials: 'same-origin', cache: 'no-store' })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.config) applyConfig(j.config); return j; })
+      .then(function (j) {
+        if (j && j.config) {
+          if (j.desired_mode !== undefined) { j.config.desired_mode = j.desired_mode; j.config.desired_mode_revision = j.desired_mode_revision; }
+          applyConfig(j.config);
+        }
+        return j;
+      })
       .catch(function () {});
   }
   function updateCalibrationGuide(cal) {
@@ -904,9 +935,11 @@
     };
     var body = JSON.stringify(payload);
     try {
-      // v88: normal same-origin fetch (no keepalive quota/poisoning issues in Chromium);
-      // sendBeacon only as fallback when fetch fails synchronously/network drop.
+      // v88/v89: normal same-origin fetch (no keepalive quota/poisoning issues in Chromium);
+      // heartbeat response carries server-authoritative desired_mode for reconnect/reload.
       fetch('/api/cylinder/heartbeat', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: body })
+        .then(function (r) { if (!r.ok) throw new Error('hb'); return r.json(); })
+        .then(function (j) { if (j && j.desired_mode) applyDesiredMode(j.desired_mode, j.desired_mode_revision); })
         .catch(function () { try { if (navigator.sendBeacon) navigator.sendBeacon('/api/cylinder/heartbeat', new Blob([body], { type: 'application/json' })); } catch (e2) {} });
     } catch (e) {
       try { if (navigator.sendBeacon) navigator.sendBeacon('/api/cylinder/heartbeat', new Blob([body], { type: 'application/json' })); } catch (e2) {}
@@ -939,17 +972,24 @@
       if (!j) { state.engine.setConfig({ avatar: 'mateo_busch', outfit: 'alltag' }); }
     });
     connectWs();
-    state.configTimer = setInterval(function () {
-      if (document.hidden) return;
-      loadConfig();
-    }, 1500);
-    state.heartbeatTimer = setInterval(function () { if (!document.hidden) sendHeartbeat(); }, 1000);
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) {
-        if (state.audioCtx && state.audioCtx.state === 'suspended' && state.unlocked) { try { state.audioCtx.resume(); } catch (e) {} }
-        sendHeartbeat();
+    state.configTimer = setInterval(function () { loadConfig(); }, 1500);
+    state.heartbeatTimer = setInterval(function () { sendHeartbeat(); }, 1000);
+    function resumeConnection() {
+      if (state.audioCtx && state.audioCtx.state === 'suspended' && state.unlocked) { try { state.audioCtx.resume(); } catch (e) {} }
+      if (!state.wsReady) {
+        if (state.wsTimer) { clearTimeout(state.wsTimer); state.wsTimer = 0; }
+        state.wsRetry = 0;
+        connectWs();
       }
+      loadConfig();
+      sendHeartbeat();
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) resumeConnection();
+      else sendHeartbeat();
     });
+    window.addEventListener('focus', resumeConnection);
+    window.addEventListener('pageshow', resumeConnection);
     window.addEventListener('error', function (e) { state.lastError = String((e && e.message) || e); });
     try {
       if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) {
@@ -971,11 +1011,7 @@
     };
     setInterval(function () { try { window.__v88MaybeReload(); } catch (e) {} }, 4000);
     // Network switch / reconnect: re-open the WSS session and resync settings immediately.
-    window.addEventListener('online', function () {
-      if (!state.wsReady) { state.wsRetry = 0; connectWs(); }
-      loadConfig();
-      sendHeartbeat();
-    });
+    window.addEventListener('online', resumeConnection);
     window.addEventListener('offline', function () { sendHeartbeat(); });
     sendHeartbeat();
   }
