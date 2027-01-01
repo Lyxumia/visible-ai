@@ -2,7 +2,7 @@
  "version": "v87",
  "timestamp": "2027-01-01 13:34:42",
  "host": "Spooky Windows 11 (Celeron N5105), install dir C:\\Program Files\\VisibleAI",
- "commit": "53049af",
+ "commit": "78a2b42",
  "branch": "opencode/cylinder-edition",
  "backup_before_rollout": "C:\\Temp\\backup-v86-before-v87 (app, web, data/config.json, data/secrets.json, data/cylinder.json); C:\\Temp\\backup-v84-before-v85 remains original data backup",
  "update_zip": "C:\\Temp\\v87-update.zip (16 app/web files, 6.6 MB; v86 hair GLBs unchanged and hash-verified)",
