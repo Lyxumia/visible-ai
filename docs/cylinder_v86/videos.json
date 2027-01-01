@@ -1,0 +1,1470 @@
+{
+ "version": "v86",
+ "videos": [
+  {
+   "name": "idle_natural",
+   "mp4": "docs/cylinder_v86/videos/idle_natural.mp4",
+   "seconds": 8.96,
+   "trim_start_s": 1.86,
+   "states": [
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.0
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.81
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 1.62
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 2.43
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 3.24
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.05
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.86
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 5.67
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 6.47
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 7.28
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 8.09
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 8.9
+    }
+   ],
+   "page_errors": []
+  },
+  {
+   "name": "yoga_flow",
+   "mp4": "docs/cylinder_v86/videos/yoga_flow.mp4",
+   "seconds": 10.0,
+   "trim_start_s": 0.87,
+   "states": [
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 0,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.0
+    },
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.81
+    },
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 1.61
+    },
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 2.42
+    },
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 3.23
+    },
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.04
+    },
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.85
+    },
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 5.66
+    },
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 6.47
+    },
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 7.28
+    },
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 8.08
+    },
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 8.89
+    },
+    {
+     "clip": "yoga_flow",
+     "label": "Yoga",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 9.7
+    }
+   ],
+   "page_errors": []
+  },
+  {
+   "name": "stretch_arms",
+   "mp4": "docs/cylinder_v86/videos/stretch_arms.mp4",
+   "seconds": 9.0,
+   "trim_start_s": 0.87,
+   "states": [
+    {
+     "clip": "stretch",
+     "label": "Strecken",
+     "posture": "standing",
+     "fps": 0,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.0
+    },
+    {
+     "clip": "stretch",
+     "label": "Strecken",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.81
+    },
+    {
+     "clip": "stretch",
+     "label": "Strecken",
+     "posture": "standing",
+     "fps": 58,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 1.62
+    },
+    {
+     "clip": "stretch",
+     "label": "Strecken",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 2.43
+    },
+    {
+     "clip": "stretch",
+     "label": "Strecken",
+     "posture": "standing",
+     "fps": 58,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 3.24
+    },
+    {
+     "clip": "stretch",
+     "label": "Strecken",
+     "posture": "standing",
+     "fps": 58,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.04
+    },
+    {
+     "clip": "stretch",
+     "label": "Strecken",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.85
+    },
+    {
+     "clip": "stretch",
+     "label": "Strecken",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 5.65
+    },
+    {
+     "clip": "stretch",
+     "label": "Strecken",
+     "posture": "standing",
+     "fps": 58,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 6.46
+    },
+    {
+     "clip": "stretch",
+     "label": "Strecken",
+     "posture": "standing",
+     "fps": 58,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 7.27
+    },
+    {
+     "clip": "stretch",
+     "label": "Strecken",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 8.08
+    },
+    {
+     "clip": "stretch",
+     "label": "Strecken",
+     "posture": "standing",
+     "fps": 62,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 8.89
+    }
+   ],
+   "page_errors": []
+  },
+  {
+   "name": "gymnastics_calisthenics",
+   "mp4": "docs/cylinder_v86/videos/gymnastics_calisthenics.mp4",
+   "seconds": 9.0,
+   "trim_start_s": 0.87,
+   "states": [
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 0,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.0
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.81
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 1.62
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 2.43
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 3.24
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.05
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.85
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 5.66
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 6.47
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 7.27
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 8.08
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 8.9
+    }
+   ],
+   "page_errors": []
+  },
+  {
+   "name": "ballet_pose_04",
+   "mp4": "docs/cylinder_v86/videos/ballet_pose_04.mp4",
+   "seconds": 8.0,
+   "trim_start_s": 0.87,
+   "states": [
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 0,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.0
+    },
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.81
+    },
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 1.62
+    },
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 2.43
+    },
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 3.23
+    },
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.04
+    },
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.85
+    },
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 5.65
+    },
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 6.46
+    },
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 7.27
+    }
+   ],
+   "page_errors": []
+  },
+  {
+   "name": "ballet_pose_02",
+   "mp4": "docs/cylinder_v86/videos/ballet_pose_02.mp4",
+   "seconds": 7.96,
+   "trim_start_s": 2.73,
+   "states": [
+    {
+     "clip": "ballet_pose_02",
+     "label": "Ballett · Pose 2",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.0
+    },
+    {
+     "clip": "ballet_pose_02",
+     "label": "Ballett · Pose 2",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.81
+    },
+    {
+     "clip": "ballet_pose_02",
+     "label": "Ballett · Pose 2",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 1.62
+    },
+    {
+     "clip": "ballet_pose_02",
+     "label": "Ballett · Pose 2",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 2.42
+    },
+    {
+     "clip": "ballet_pose_02",
+     "label": "Ballett · Pose 2",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 3.23
+    },
+    {
+     "clip": "ballet_pose_02",
+     "label": "Ballett · Pose 2",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.04
+    },
+    {
+     "clip": "ballet_pose_02",
+     "label": "Ballett · Pose 2",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.85
+    },
+    {
+     "clip": "ballet_pose_02",
+     "label": "Ballett · Pose 2",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 5.66
+    },
+    {
+     "clip": "ballet_pose_02",
+     "label": "Ballett · Pose 2",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 6.47
+    },
+    {
+     "clip": "ballet_pose_02",
+     "label": "Ballett · Pose 2",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 7.28
+    }
+   ],
+   "page_errors": []
+  },
+  {
+   "name": "dance_groove",
+   "mp4": "docs/cylinder_v86/videos/dance_groove.mp4",
+   "seconds": 8.0,
+   "trim_start_s": 0.87,
+   "states": [
+    {
+     "clip": "dance_groove",
+     "label": "Tanzen",
+     "posture": "standing",
+     "fps": 0,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.0
+    },
+    {
+     "clip": "dance_groove",
+     "label": "Tanzen",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.81
+    },
+    {
+     "clip": "dance_groove",
+     "label": "Tanzen",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 1.62
+    },
+    {
+     "clip": "dance_groove",
+     "label": "Tanzen",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 2.43
+    },
+    {
+     "clip": "dance_groove",
+     "label": "Tanzen",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 3.23
+    },
+    {
+     "clip": "dance_groove",
+     "label": "Tanzen",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.04
+    },
+    {
+     "clip": "dance_groove",
+     "label": "Tanzen",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.85
+    },
+    {
+     "clip": "dance_groove",
+     "label": "Tanzen",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 5.66
+    },
+    {
+     "clip": "dance_groove",
+     "label": "Tanzen",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 6.47
+    },
+    {
+     "clip": "dance_groove",
+     "label": "Tanzen",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 7.27
+    }
+   ],
+   "page_errors": []
+  },
+  {
+   "name": "playlist_transitions",
+   "mp4": "docs/cylinder_v86/videos/playlist_transitions.mp4",
+   "seconds": 23.96,
+   "trim_start_s": 0.86,
+   "states": [
+    {
+     "clip": "a2_knien_02",
+     "label": "Übergang",
+     "posture": "standing",
+     "fps": 0,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.0
+    },
+    {
+     "clip": "a2_knien_02",
+     "label": "Übergang",
+     "posture": "kneeling",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 0.81
+    },
+    {
+     "clip": "a2_knien_02",
+     "label": "Übergang",
+     "posture": "kneeling",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 1.62
+    },
+    {
+     "clip": "crossleg",
+     "label": "crossleg",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 2.43
+    },
+    {
+     "clip": "crossleg",
+     "label": "crossleg",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 3.24
+    },
+    {
+     "clip": "crossleg",
+     "label": "crossleg",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.05
+    },
+    {
+     "clip": "crossleg",
+     "label": "crossleg",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 4.86
+    },
+    {
+     "clip": "crossleg",
+     "label": "crossleg",
+     "posture": "sitting",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 5.67
+    },
+    {
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 6.48
+    },
+    {
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 7.29
+    },
+    {
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 8.09
+    },
+    {
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 8.9
+    },
+    {
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 9.71
+    },
+    {
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 10.51
+    },
+    {
+     "clip": "a2_knien_08",
+     "label": "Übergang",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 11.32
+    },
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 12.13
+    },
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 12.94
+    },
+    {
+     "clip": "ballet_pose_04",
+     "label": "Ballett · Pose 4",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 13.75
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 14.56
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 15.36
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 16.18
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 16.98
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 17.79
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 18.6
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 19.41
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 20.21
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 21.02
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 21.83
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 22.64
+    },
+    {
+     "clip": "calisthenics_flow",
+     "label": "Gymnastik",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 23.45
+    }
+   ],
+   "page_errors": []
+  },
+  {
+   "name": "disc_wipe_full",
+   "mp4": "docs/cylinder_v86/videos/disc_wipe_full.mp4",
+   "seconds": 14.0,
+   "trim_start_s": 1.27,
+   "states": [
+    {
+     "clip": "a2_gehstil_01",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "disc_wipe_full",
+     "contact": "",
+     "pen": null,
+     "z": 0.036,
+     "t": 0.0
+    },
+    {
+     "clip": "relaxed",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "disc_wipe_full",
+     "contact": "wipe",
+     "pen": 0.002,
+     "z": 0.16,
+     "t": 1.81
+    },
+    {
+     "clip": "relaxed",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "disc_wipe_full",
+     "contact": "wipe",
+     "pen": -0.048,
+     "z": 0.16,
+     "t": 3.42
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "disc_wipe_full",
+     "contact": "peek",
+     "pen": 0,
+     "z": 0.16,
+     "t": 5.24
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "disc_wipe_full",
+     "contact": "",
+     "pen": null,
+     "z": 0.16,
+     "t": 7.06
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 8.88
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 10.69
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 12.3
+    }
+   ],
+   "page_errors": []
+  },
+  {
+   "name": "disc_knock",
+   "mp4": "docs/cylinder_v86/videos/disc_knock.mp4",
+   "seconds": 12.96,
+   "trim_start_s": 1.26,
+   "states": [
+    {
+     "clip": "a2_gehstil_02",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "disc_knock",
+     "contact": "",
+     "pen": null,
+     "z": 0.039,
+     "t": 0.0
+    },
+    {
+     "clip": "relaxed",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "disc_knock",
+     "contact": "knock",
+     "pen": 0.003,
+     "z": 0.16,
+     "t": 1.62
+    },
+    {
+     "clip": "relaxed",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "disc_knock",
+     "contact": "knock",
+     "pen": -0.016,
+     "z": 0.16,
+     "t": 3.23
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "disc_knock",
+     "contact": "place",
+     "pen": -0.009,
+     "z": 0.16,
+     "t": 4.84
+    },
+    {
+     "clip": "a2_gehstil_01",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "disc_knock",
+     "contact": "",
+     "pen": null,
+     "z": 0.136,
+     "t": 6.45
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 8.07
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 9.88
+    },
+    {
+     "clip": "breath",
+     "label": "",
+     "posture": "standing",
+     "fps": 60,
+     "act": "",
+     "contact": "",
+     "pen": null,
+     "z": 0,
+     "t": 11.7
+    }
+   ],
+   "page_errors": []
+  }
+ ]
+}

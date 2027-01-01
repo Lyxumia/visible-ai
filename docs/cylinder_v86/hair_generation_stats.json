@@ -1,0 +1,2060 @@
+{
+ "mateo_busch": {
+  "hair_color": [
+   64,
+   47,
+   34
+  ],
+  "params": {
+   "chest": 1.0,
+   "belly": 1.0,
+   "upperarm": 1.0,
+   "forearm": 1.0,
+   "legs": 1.0,
+   "feet": 1.0,
+   "curl": 1.35,
+   "len_scale": 1.06,
+   "alpha_scale": 1.0
+  },
+  "outfits": {
+   "alltag": {
+    "bytes": 3937404,
+    "webp_bytes": 904748,
+    "strands": 4346,
+    "regions": {
+     "calf": {
+      "strands": 1562,
+      "triangles": 370,
+      "target": 1248.5,
+      "local_hair": true
+     },
+     "foot": {
+      "strands": 67,
+      "triangles": 274,
+      "target": 216.0,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 53,
+      "triangles": 136,
+      "target": 53.8,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1504,
+      "triangles": 303,
+      "target": 1033.4,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1414,
+      "target": 37.2,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 1136,
+      "triangles": 1378,
+      "target": 1300.0,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 0,
+      "triangles": 198,
+      "target": 335.1,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 24,
+      "triangles": 872,
+      "target": 119.7,
+      "local_hair": true
+     }
+    }
+   },
+   "sport": {
+    "bytes": 4278908,
+    "webp_bytes": 1009404,
+    "strands": 4897,
+    "regions": {
+     "foot": {
+      "strands": 61,
+      "triangles": 260,
+      "target": 280.0,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 43,
+      "triangles": 796,
+      "target": 75.0,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1516,
+      "triangles": 308,
+      "target": 1210.5,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1623,
+      "triangles": 349,
+      "target": 1195.7,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 258,
+      "triangles": 344,
+      "target": 1350.0,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 37.3,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 1123,
+      "triangles": 1392,
+      "target": 1300.0,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 243,
+      "triangles": 627,
+      "target": 1550.0,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 30,
+      "triangles": 792,
+      "target": 113.8,
+      "local_hair": true
+     }
+    }
+   },
+   "basis": {
+    "bytes": 7002032,
+    "webp_bytes": 944684,
+    "strands": 4893,
+    "regions": {
+     "foot": {
+      "strands": 60,
+      "triangles": 260,
+      "target": 279.9,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 59,
+      "triangles": 796,
+      "target": 75.0,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1493,
+      "triangles": 3451,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1685,
+      "triangles": 7334,
+      "target": 1450.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 256,
+      "triangles": 5161,
+      "target": 1350.0,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 23860,
+      "target": 38.5,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 1047,
+      "triangles": 6202,
+      "target": 1300.0,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 270,
+      "triangles": 8482,
+      "target": 1374.1,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 23,
+      "triangles": 5602,
+      "target": 120.0,
+      "local_hair": true
+     }
+    }
+   },
+   "nude": {
+    "bytes": 4145736,
+    "webp_bytes": 1001156,
+    "strands": 5096,
+    "regions": {
+     "foot": {
+      "strands": 56,
+      "triangles": 260,
+      "target": 280.0,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 50,
+      "triangles": 796,
+      "target": 75.0,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1502,
+      "triangles": 800,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 1,
+      "triangles": 1686,
+      "target": 45.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 241,
+      "triangles": 1296,
+      "target": 1340.3,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1780,
+      "triangles": 1245,
+      "target": 1450.0,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 1153,
+      "triangles": 1370,
+      "target": 1300.0,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 36,
+      "triangles": 874,
+      "target": 120.0,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 277,
+      "triangles": 665,
+      "target": 1539.3,
+      "local_hair": true
+     }
+    }
+   }
+  }
+ },
+ "mark_phillips": {
+  "hair_color": [
+   62,
+   47,
+   34
+  ],
+  "params": {
+   "chest": 1.0,
+   "belly": 0.872,
+   "upperarm": 0.597,
+   "forearm": 0.635,
+   "legs": 1.0,
+   "feet": 0.754,
+   "curl": 0.75,
+   "len_scale": 0.88,
+   "alpha_scale": 0.94
+  },
+  "outfits": {
+   "alltag": {
+    "bytes": 3245968,
+    "webp_bytes": 769868,
+    "strands": 4043,
+    "regions": {
+     "foot": {
+      "strands": 3,
+      "triangles": 52,
+      "target": 27.7,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1496,
+      "triangles": 308,
+      "target": 1168.9,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 0,
+      "triangles": 1,
+      "target": 1.5,
+      "local_hair": false
+     },
+     "thigh": {
+      "strands": 1723,
+      "triangles": 529,
+      "target": 1428.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 212,
+      "triangles": 452,
+      "target": 1176.6,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1414,
+      "target": 36.0,
+      "local_hair": false
+     },
+     "forearm": {
+      "strands": 331,
+      "triangles": 1378,
+      "target": 825.7,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 266,
+      "triangles": 588,
+      "target": 1543.0,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 12,
+      "triangles": 872,
+      "target": 71.6,
+      "local_hair": false
+     }
+    }
+   },
+   "sport": {
+    "bytes": 5823544,
+    "webp_bytes": 805716,
+    "strands": 3173,
+    "regions": {
+     "foot": {
+      "strands": 3,
+      "triangles": 52,
+      "target": 27.7,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1499,
+      "triangles": 322,
+      "target": 1216.1,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 0,
+      "triangles": 1,
+      "target": 1.5,
+      "local_hair": false
+     },
+     "thigh": {
+      "strands": 1243,
+      "triangles": 248,
+      "target": 793.7,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 52,
+      "triangles": 182,
+      "target": 240.7,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 313,
+      "triangles": 3868,
+      "target": 766.0,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 12,
+      "triangles": 2716,
+      "target": 62.0,
+      "local_hair": false
+     },
+     "chest": {
+      "strands": 51,
+      "triangles": 1967,
+      "target": 661.2,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 6260,
+      "target": 35.3,
+      "local_hair": false
+     }
+    }
+   },
+   "basis": {
+    "bytes": 4306852,
+    "webp_bytes": 781760,
+    "strands": 3980,
+    "regions": {
+     "foot": {
+      "strands": 23,
+      "triangles": 1984,
+      "target": 184.2,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1407,
+      "triangles": 3672,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 25,
+      "triangles": 7484,
+      "target": 56.5,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1664,
+      "triangles": 7337,
+      "target": 1419.7,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 200,
+      "triangles": 3328,
+      "target": 1176.6,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 36.1,
+      "local_hair": false
+     },
+     "forearm": {
+      "strands": 372,
+      "triangles": 1370,
+      "target": 819.9,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 11,
+      "triangles": 874,
+      "target": 71.0,
+      "local_hair": false
+     },
+     "chest": {
+      "strands": 278,
+      "triangles": 578,
+      "target": 1545.5,
+      "local_hair": true
+     }
+    }
+   },
+   "nude": {
+    "bytes": 3914308,
+    "webp_bytes": 810664,
+    "strands": 4238,
+    "regions": {
+     "foot": {
+      "strands": 21,
+      "triangles": 260,
+      "target": 211.1,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 28,
+      "triangles": 796,
+      "target": 56.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1551,
+      "triangles": 3452,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1778,
+      "triangles": 7335,
+      "target": 1449.7,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 224,
+      "triangles": 2731,
+      "target": 1172.3,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 2006,
+      "target": 45.0,
+      "local_hair": false
+     },
+     "forearm": {
+      "strands": 366,
+      "triangles": 1370,
+      "target": 825.7,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 10,
+      "triangles": 874,
+      "target": 71.7,
+      "local_hair": false
+     },
+     "chest": {
+      "strands": 260,
+      "triangles": 578,
+      "target": 1550.0,
+      "local_hair": true
+     }
+    }
+   }
+  }
+ },
+ "colten_derozen": {
+  "hair_color": [
+   49,
+   38,
+   31
+  ],
+  "params": {
+   "chest": 1.0,
+   "belly": 0.875,
+   "upperarm": 0.864,
+   "forearm": 0.778,
+   "legs": 1.0,
+   "feet": 0.938,
+   "curl": 0.95,
+   "len_scale": 0.88,
+   "alpha_scale": 1.0
+  },
+  "outfits": {
+   "alltag": {
+    "bytes": 4640052,
+    "webp_bytes": 815546,
+    "strands": 3192,
+    "regions": {
+     "calf": {
+      "strands": 1325,
+      "triangles": 295,
+      "target": 1156.6,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1260,
+      "triangles": 248,
+      "target": 855.3,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 33,
+      "triangles": 44,
+      "target": 160.1,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1406,
+      "target": 37.1,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 559,
+      "triangles": 1390,
+      "target": 1011.3,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 0,
+      "triangles": 137,
+      "target": 185.6,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 15,
+      "triangles": 884,
+      "target": 103.1,
+      "local_hair": true
+     }
+    }
+   },
+   "sport": {
+    "bytes": 4292076,
+    "webp_bytes": 878400,
+    "strands": 3856,
+    "regions": {
+     "calf": {
+      "strands": 1235,
+      "triangles": 264,
+      "target": 1077.7,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1553,
+      "triangles": 363,
+      "target": 1210.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 228,
+      "triangles": 381,
+      "target": 1125.6,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 37.3,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 580,
+      "triangles": 1372,
+      "target": 1011.3,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 245,
+      "triangles": 740,
+      "target": 1550.0,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 15,
+      "triangles": 892,
+      "target": 103.5,
+      "local_hair": true
+     }
+    }
+   },
+   "basis": {
+    "bytes": 5294036,
+    "webp_bytes": 931648,
+    "strands": 4045,
+    "regions": {
+     "foot": {
+      "strands": 61,
+      "triangles": 1984,
+      "target": 262.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1309,
+      "triangles": 3672,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 53,
+      "triangles": 7484,
+      "target": 70.3,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1631,
+      "triangles": 7337,
+      "target": 1450.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 163,
+      "triangles": 3289,
+      "target": 1160.6,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 37.3,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 535,
+      "triangles": 1370,
+      "target": 1011.3,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 19,
+      "triangles": 894,
+      "target": 103.7,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 274,
+      "triangles": 576,
+      "target": 1550.0,
+      "local_hair": true
+     }
+    }
+   },
+   "nude": {
+    "bytes": 4884596,
+    "webp_bytes": 1056226,
+    "strands": 4055,
+    "regions": {
+     "foot": {
+      "strands": 72,
+      "triangles": 1984,
+      "target": 262.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1306,
+      "triangles": 1020,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 41,
+      "triangles": 7484,
+      "target": 70.3,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1686,
+      "target": 45.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 182,
+      "triangles": 1275,
+      "target": 1177.8,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1637,
+      "triangles": 1247,
+      "target": 1450.0,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 544,
+      "triangles": 1370,
+      "target": 1011.3,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 24,
+      "triangles": 894,
+      "target": 103.7,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 249,
+      "triangles": 576,
+      "target": 1550.0,
+      "local_hair": true
+     }
+    }
+   }
+  }
+ },
+ "anton_drieger": {
+  "hair_color": [
+   84,
+   62,
+   43
+  ],
+  "params": {
+   "chest": 1.0,
+   "belly": 0.918,
+   "upperarm": 0.615,
+   "forearm": 0.66,
+   "legs": 1.0,
+   "feet": 0.766,
+   "curl": 0.85,
+   "len_scale": 1.0,
+   "alpha_scale": 0.88
+  },
+  "outfits": {
+   "alltag": {
+    "bytes": 7351684,
+    "webp_bytes": 988464,
+    "strands": 3020,
+    "regions": {
+     "hand": {
+      "strands": 0,
+      "triangles": 1510,
+      "target": 41.1,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 383,
+      "triangles": 1546,
+      "target": 857.7,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 14,
+      "triangles": 1251,
+      "target": 674.3,
+      "local_hair": true
+     },
+     "foot": {
+      "strands": 6,
+      "triangles": 112,
+      "target": 94.3,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1207,
+      "triangles": 992,
+      "target": 1193.4,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1401,
+      "triangles": 1408,
+      "target": 1170.7,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 9,
+      "triangles": 864,
+      "target": 73.6,
+      "local_hair": false
+     }
+    }
+   },
+   "sport": {
+    "bytes": 6485172,
+    "webp_bytes": 1071510,
+    "strands": 2944,
+    "regions": {
+     "chest": {
+      "strands": 63,
+      "triangles": 1338,
+      "target": 857.4,
+      "local_hair": true
+     },
+     "foot": {
+      "strands": 1,
+      "triangles": 52,
+      "target": 39.8,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1197,
+      "triangles": 992,
+      "target": 1191.6,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 0,
+      "triangles": 2,
+      "target": 2.5,
+      "local_hair": false
+     },
+     "thigh": {
+      "strands": 1293,
+      "triangles": 1408,
+      "target": 1170.7,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1414,
+      "target": 40.2,
+      "local_hair": false
+     },
+     "forearm": {
+      "strands": 379,
+      "triangles": 1378,
+      "target": 857.7,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 11,
+      "triangles": 864,
+      "target": 73.6,
+      "local_hair": false
+     }
+    }
+   },
+   "basis": {
+    "bytes": 4690688,
+    "webp_bytes": 880272,
+    "strands": 3635,
+    "regions": {
+     "foot": {
+      "strands": 36,
+      "triangles": 1984,
+      "target": 214.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1212,
+      "triangles": 1020,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 28,
+      "triangles": 7484,
+      "target": 57.5,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 221,
+      "triangles": 1362,
+      "target": 1208.6,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1516,
+      "triangles": 1270,
+      "target": 1450.0,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 40.3,
+      "local_hair": false
+     },
+     "forearm": {
+      "strands": 360,
+      "triangles": 1370,
+      "target": 857.7,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 9,
+      "triangles": 866,
+      "target": 73.7,
+      "local_hair": false
+     },
+     "chest": {
+      "strands": 253,
+      "triangles": 578,
+      "target": 1502.2,
+      "local_hair": true
+     }
+    }
+   },
+   "nude": {
+    "bytes": 4871984,
+    "webp_bytes": 954742,
+    "strands": 3702,
+    "regions": {
+     "chest": {
+      "strands": 271,
+      "triangles": 1542,
+      "target": 1550.0,
+      "local_hair": true
+     },
+     "foot": {
+      "strands": 33,
+      "triangles": 1984,
+      "target": 214.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1163,
+      "triangles": 1020,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 23,
+      "triangles": 7484,
+      "target": 57.5,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1686,
+      "target": 45.0,
+      "local_hair": false
+     },
+     "belly": {
+      "strands": 187,
+      "triangles": 1278,
+      "target": 1236.3,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1595,
+      "triangles": 1245,
+      "target": 1450.0,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 422,
+      "triangles": 1370,
+      "target": 857.7,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 8,
+      "triangles": 866,
+      "target": 73.7,
+      "local_hair": false
+     }
+    }
+   }
+  }
+ },
+ "jannik_schumann": {
+  "hair_color": [
+   68,
+   50,
+   35
+  ],
+  "params": {
+   "chest": 1.0,
+   "belly": 1.0,
+   "upperarm": 0.932,
+   "forearm": 0.747,
+   "legs": 1.0,
+   "feet": 0.864,
+   "curl": 0.95,
+   "len_scale": 0.88,
+   "alpha_scale": 1.0
+  },
+  "outfits": {
+   "alltag": {
+    "bytes": 4837824,
+    "webp_bytes": 914800,
+    "strands": 3208,
+    "regions": {
+     "foot": {
+      "strands": 2,
+      "triangles": 289,
+      "target": 86.3,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 4,
+      "triangles": 175,
+      "target": 17.1,
+      "local_hair": false
+     },
+     "calf": {
+      "strands": 1103,
+      "triangles": 308,
+      "target": 1127.8,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1485,
+      "triangles": 496,
+      "target": 1450.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 62,
+      "triangles": 244,
+      "target": 839.4,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1414,
+      "target": 37.0,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 518,
+      "triangles": 1378,
+      "target": 971.4,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 16,
+      "triangles": 208,
+      "target": 345.7,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 18,
+      "triangles": 884,
+      "target": 111.6,
+      "local_hair": false
+     }
+    }
+   },
+   "sport": {
+    "bytes": 4434184,
+    "webp_bytes": 959968,
+    "strands": 3686,
+    "regions": {
+     "foot": {
+      "strands": 33,
+      "triangles": 260,
+      "target": 242.0,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 37,
+      "triangles": 796,
+      "target": 48.4,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1095,
+      "triangles": 308,
+      "target": 1129.0,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1548,
+      "triangles": 410,
+      "target": 1438.8,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 207,
+      "triangles": 380,
+      "target": 1203.4,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 37.1,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 466,
+      "triangles": 1370,
+      "target": 971.4,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 22,
+      "triangles": 886,
+      "target": 111.9,
+      "local_hair": false
+     },
+     "chest": {
+      "strands": 278,
+      "triangles": 574,
+      "target": 1550.0,
+      "local_hair": true
+     }
+    }
+   },
+   "basis": {
+    "bytes": 5912032,
+    "webp_bytes": 912072,
+    "strands": 3695,
+    "regions": {
+     "foot": {
+      "strands": 49,
+      "triangles": 1984,
+      "target": 242.0,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1128,
+      "triangles": 3672,
+      "target": 1221.9,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 46,
+      "triangles": 7484,
+      "target": 64.8,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1453,
+      "triangles": 7342,
+      "target": 1450.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 257,
+      "triangles": 3198,
+      "target": 1225.5,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 37.0,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 483,
+      "triangles": 1370,
+      "target": 963.5,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 18,
+      "triangles": 898,
+      "target": 111.9,
+      "local_hair": false
+     },
+     "chest": {
+      "strands": 261,
+      "triangles": 574,
+      "target": 1533.5,
+      "local_hair": true
+     }
+    }
+   },
+   "nude": {
+    "bytes": 5714688,
+    "webp_bytes": 976412,
+    "strands": 3883,
+    "regions": {
+     "foot": {
+      "strands": 49,
+      "triangles": 1984,
+      "target": 242.0,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1147,
+      "triangles": 3672,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 41,
+      "triangles": 7484,
+      "target": 64.8,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1566,
+      "triangles": 6166,
+      "target": 1450.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 256,
+      "triangles": 3398,
+      "target": 1349.8,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 1,
+      "triangles": 2006,
+      "target": 45.0,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 498,
+      "triangles": 1370,
+      "target": 971.4,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 24,
+      "triangles": 886,
+      "target": 111.9,
+      "local_hair": false
+     },
+     "chest": {
+      "strands": 301,
+      "triangles": 574,
+      "target": 1550.0,
+      "local_hair": true
+     }
+    }
+   }
+  }
+ },
+ "ian_francis": {
+  "hair_color": [
+   41,
+   34,
+   28
+  ],
+  "params": {
+   "chest": 0.973,
+   "belly": 1.0,
+   "upperarm": 0.565,
+   "forearm": 0.795,
+   "legs": 1.0,
+   "feet": 0.846,
+   "curl": 1.35,
+   "len_scale": 0.88,
+   "alpha_scale": 0.94
+  },
+  "outfits": {
+   "alltag": {
+    "bytes": 6334296,
+    "webp_bytes": 987206,
+    "strands": 4552,
+    "regions": {
+     "forearm": {
+      "strands": 676,
+      "triangles": 4577,
+      "target": 1031.0,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 283,
+      "triangles": 15768,
+      "target": 1392.7,
+      "local_hair": true
+     },
+     "foot": {
+      "strands": 4,
+      "triangles": 812,
+      "target": 139.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1478,
+      "triangles": 308,
+      "target": 1209.4,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 2,
+      "triangles": 564,
+      "target": 54.1,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 205,
+      "triangles": 11445,
+      "target": 987.8,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1894,
+      "triangles": 441,
+      "target": 1450.0,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 10,
+      "triangles": 2662,
+      "target": 60.3,
+      "local_hair": false
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 6260,
+      "target": 38.0,
+      "local_hair": true
+     }
+    }
+   },
+   "sport": {
+    "bytes": 3768820,
+    "webp_bytes": 798856,
+    "strands": 4364,
+    "regions": {
+     "forearm": {
+      "strands": 661,
+      "triangles": 2185,
+      "target": 1033.1,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 354,
+      "triangles": 682,
+      "target": 1478.9,
+      "local_hair": true
+     },
+     "foot": {
+      "strands": 29,
+      "triangles": 260,
+      "target": 230.7,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 33,
+      "triangles": 796,
+      "target": 61.7,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1550,
+      "triangles": 318,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 167,
+      "triangles": 194,
+      "target": 481.1,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1564,
+      "triangles": 310,
+      "target": 1055.5,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 38.8,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 6,
+      "triangles": 878,
+      "target": 67.8,
+      "local_hair": false
+     }
+    }
+   },
+   "basis": {
+    "bytes": 3768524,
+    "webp_bytes": 761168,
+    "strands": 4592,
+    "regions": {
+     "chest": {
+      "strands": 334,
+      "triangles": 682,
+      "target": 1478.9,
+      "local_hair": true
+     },
+     "foot": {
+      "strands": 46,
+      "triangles": 184,
+      "target": 237.0,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 21,
+      "triangles": 96,
+      "target": 63.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1505,
+      "triangles": 800,
+      "target": 1249.9,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 250,
+      "triangles": 1377,
+      "target": 1315.3,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1816,
+      "triangles": 1270,
+      "target": 1450.0,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 38.8,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 614,
+      "triangles": 1370,
+      "target": 1032.9,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 6,
+      "triangles": 878,
+      "target": 67.8,
+      "local_hair": false
+     }
+    }
+   },
+   "nude": {
+    "bytes": 3867076,
+    "webp_bytes": 860456,
+    "strands": 4630,
+    "regions": {
+     "chest": {
+      "strands": 317,
+      "triangles": 682,
+      "target": 1478.9,
+      "local_hair": true
+     },
+     "foot": {
+      "strands": 32,
+      "triangles": 184,
+      "target": 237.0,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 31,
+      "triangles": 96,
+      "target": 63.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1456,
+      "triangles": 800,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 282,
+      "triangles": 1305,
+      "target": 1339.3,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1871,
+      "triangles": 1245,
+      "target": 1450.0,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1852,
+      "target": 45.0,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 634,
+      "triangles": 1370,
+      "target": 1033.1,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 7,
+      "triangles": 878,
+      "target": 67.8,
+      "local_hair": false
+     }
+    }
+   }
+  }
+ },
+ "johnny_schwarz": {
+  "hair_color": [
+   108,
+   78,
+   50
+  ],
+  "params": {
+   "chest": 0.89,
+   "belly": 0.946,
+   "upperarm": 0.612,
+   "forearm": 0.67,
+   "legs": 1.0,
+   "feet": 0.998,
+   "curl": 1.15,
+   "len_scale": 0.88,
+   "alpha_scale": 1.0
+  },
+  "outfits": {
+   "alltag": {
+    "bytes": 8078388,
+    "webp_bytes": 1043100,
+    "strands": 2853,
+    "regions": {
+     "foot": {
+      "strands": 2,
+      "triangles": 142,
+      "target": 26.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1159,
+      "triangles": 993,
+      "target": 1241.5,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 0,
+      "triangles": 20,
+      "target": 0.3,
+      "local_hair": false
+     },
+     "thigh": {
+      "strands": 1237,
+      "triangles": 1402,
+      "target": 1151.8,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 366,
+      "triangles": 3786,
+      "target": 805.3,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 10,
+      "triangles": 2750,
+      "target": 64.6,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 59,
+      "triangles": 1964,
+      "target": 583.5,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 20,
+      "triangles": 138,
+      "target": 70.3,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 6260,
+      "target": 38.0,
+      "local_hair": false
+     }
+    }
+   },
+   "sport": {
+    "bytes": 6239996,
+    "webp_bytes": 948438,
+    "strands": 3320,
+    "regions": {
+     "toe": {
+      "strands": 40,
+      "triangles": 127,
+      "target": 37.9,
+      "local_hair": true
+     },
+     "foot": {
+      "strands": 15,
+      "triangles": 179,
+      "target": 99.7,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1207,
+      "triangles": 308,
+      "target": 1210.0,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1260,
+      "triangles": 349,
+      "target": 1170.2,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 148,
+      "triangles": 2212,
+      "target": 563.9,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 23860,
+      "target": 40.1,
+      "local_hair": false
+     },
+     "forearm": {
+      "strands": 376,
+      "triangles": 6010,
+      "target": 871.5,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 264,
+      "triangles": 8574,
+      "target": 1254.3,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 10,
+      "triangles": 5324,
+      "target": 73.5,
+      "local_hair": true
+     }
+    }
+   },
+   "basis": {
+    "bytes": 8769484,
+    "webp_bytes": 971080,
+    "strands": 3533,
+    "regions": {
+     "foot": {
+      "strands": 67,
+      "triangles": 184,
+      "target": 279.5,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 45,
+      "triangles": 96,
+      "target": 74.9,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1174,
+      "triangles": 800,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 203,
+      "triangles": 1371,
+      "target": 1113.4,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1391,
+      "triangles": 1246,
+      "target": 1433.7,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 38.8,
+      "local_hair": false
+     },
+     "forearm": {
+      "strands": 406,
+      "triangles": 1370,
+      "target": 871.5,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 9,
+      "triangles": 866,
+      "target": 73.5,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 238,
+      "triangles": 578,
+      "target": 1380.2,
+      "local_hair": true
+     }
+    }
+   },
+   "nude": {
+    "bytes": 8785696,
+    "webp_bytes": 1010038,
+    "strands": 3476,
+    "regions": {
+     "foot": {
+      "strands": 47,
+      "triangles": 183,
+      "target": 278.7,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 58,
+      "triangles": 96,
+      "target": 74.9,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1156,
+      "triangles": 799,
+      "target": 1248.6,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 194,
+      "triangles": 1240,
+      "target": 1086.8,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1378,
+      "triangles": 1264,
+      "target": 1443.3,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1852,
+      "target": 45.0,
+      "local_hair": false
+     },
+     "forearm": {
+      "strands": 398,
+      "triangles": 1370,
+      "target": 871.5,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 15,
+      "triangles": 866,
+      "target": 73.5,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 230,
+      "triangles": 578,
+      "target": 1380.2,
+      "local_hair": true
+     }
+    }
+   }
+  }
+ },
+ "matthias_schweighoefer": {
+  "hair_color": [
+   76,
+   55,
+   38
+  ],
+  "params": {
+   "chest": 1.0,
+   "belly": 0.624,
+   "upperarm": 0.647,
+   "forearm": 0.648,
+   "legs": 1.0,
+   "feet": 0.914,
+   "curl": 1.25,
+   "len_scale": 0.94,
+   "alpha_scale": 0.88
+  },
+  "outfits": {
+   "alltag": {
+    "bytes": 2205536,
+    "webp_bytes": 1057556,
+    "strands": 1695,
+    "regions": {
+     "foot": {
+      "strands": 49,
+      "triangles": 184,
+      "target": 255.8,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 45,
+      "triangles": 96,
+      "target": 68.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1058,
+      "triangles": 318,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 214,
+      "triangles": 75,
+      "target": 207.3,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 45.0,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 318,
+      "triangles": 1370,
+      "target": 841.8,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 11,
+      "triangles": 832,
+      "target": 71.1,
+      "local_hair": true
+     },
+     "chest": {
+      "strands": 0,
+      "triangles": 99,
+      "target": 125.4,
+      "local_hair": false
+     }
+    }
+   },
+   "sport": {
+    "bytes": 3493152,
+    "webp_bytes": 951792,
+    "strands": 2844,
+    "regions": {
+     "foot": {
+      "strands": 48,
+      "triangles": 184,
+      "target": 255.8,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 55,
+      "triangles": 96,
+      "target": 68.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1106,
+      "triangles": 318,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1026,
+      "triangles": 304,
+      "target": 944.1,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 45.0,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 324,
+      "triangles": 1370,
+      "target": 841.8,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 8,
+      "triangles": 890,
+      "target": 77.6,
+      "local_hair": false
+     },
+     "chest": {
+      "strands": 232,
+      "triangles": 568,
+      "target": 1550.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 45,
+      "triangles": 156,
+      "target": 348.9,
+      "local_hair": false
+     }
+    }
+   },
+   "basis": {
+    "bytes": 5210396,
+    "webp_bytes": 1027570,
+    "strands": 3228,
+    "regions": {
+     "foot": {
+      "strands": 48,
+      "triangles": 184,
+      "target": 255.8,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 51,
+      "triangles": 96,
+      "target": 68.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1084,
+      "triangles": 318,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 97,
+      "triangles": 334,
+      "target": 842.0,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1359,
+      "triangles": 492,
+      "target": 1423.0,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 45.0,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 344,
+      "triangles": 1370,
+      "target": 841.8,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 11,
+      "triangles": 890,
+      "target": 77.6,
+      "local_hair": false
+     },
+     "chest": {
+      "strands": 234,
+      "triangles": 568,
+      "target": 1550.0,
+      "local_hair": true
+     }
+    }
+   },
+   "nude": {
+    "bytes": 4946408,
+    "webp_bytes": 1027570,
+    "strands": 3228,
+    "regions": {
+     "foot": {
+      "strands": 48,
+      "triangles": 184,
+      "target": 255.8,
+      "local_hair": true
+     },
+     "toe": {
+      "strands": 51,
+      "triangles": 96,
+      "target": 68.5,
+      "local_hair": true
+     },
+     "calf": {
+      "strands": 1084,
+      "triangles": 318,
+      "target": 1250.0,
+      "local_hair": true
+     },
+     "belly": {
+      "strands": 97,
+      "triangles": 334,
+      "target": 842.0,
+      "local_hair": true
+     },
+     "thigh": {
+      "strands": 1359,
+      "triangles": 492,
+      "target": 1423.0,
+      "local_hair": true
+     },
+     "hand": {
+      "strands": 0,
+      "triangles": 1420,
+      "target": 45.0,
+      "local_hair": true
+     },
+     "forearm": {
+      "strands": 344,
+      "triangles": 1370,
+      "target": 841.8,
+      "local_hair": true
+     },
+     "upperarm": {
+      "strands": 11,
+      "triangles": 890,
+      "target": 77.6,
+      "local_hair": false
+     },
+     "chest": {
+      "strands": 234,
+      "triangles": 568,
+      "target": 1550.0,
+      "local_hair": true
+     }
+    }
+   }
+  }
+ }
+}

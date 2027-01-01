@@ -1,0 +1,754 @@
+{
+ "version": "v86",
+ "audited_total": 149,
+ "kept": 134,
+ "removed": 15,
+ "note": "Alle 149 v85-Clips wurden einer numerischen 12-Phasen-Prüfung und visuellen Kontaktbogen-Prüfung unterzogen. Entfernte Clips bleiben in den Originalarchiven unangetastet und sind weder im GLB-Paket noch im manuellen Katalog enthalten.",
+ "clips": [
+  {
+   "clip": "stand",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "breath",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "relaxed",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "weight_shift",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "gaze",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "stormi_idle_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_gehstil_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_gehstil_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "crossleg",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "rascgal_sit_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "rascgal_sit_10",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "rascgal_sit_12",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "rascgal_sit_13",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_sit_floor_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_sit_floor_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_sit_floor_05",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_sit_floor_06",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_sit_floor_07",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_sit_floor_08",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2lie_aufwachen_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2lie_aufwachen_03",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2lie_aufwachen_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_knien_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_knien_03",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_knien_05",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_knien_06",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_knien_08",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_knien_09",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "eliza_squats",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_looks_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_looks_03",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_looks_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_looks_06",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_look_up_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_look_up_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_random_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_gehdrehung_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_gehdrehung_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_ausdrucksgeste_08",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_alltagsgespraech_03",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "dance_step_touch",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_gespraech_winken_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_gespraech_winken_03",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_knien_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_knien_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_knien_07",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "stretch",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "stretch_flow",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "balance_flow",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "calisthenics_flow",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "yoga_flow",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_date_brushing_hair",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_date_mirror",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_date_choosing_clothes",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_verletzung_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_verletzung_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_verletzung_03",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_verletzung_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_emotions_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "dance_groove",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "koya_dance_04",
+   "decision": "remove",
+   "reason": "Lange Tanzsequenz mit Handgelenksrotation bis 168° und verschränkten Armen vor dem Gesicht"
+  },
+  {
+   "clip": "koya_dance_03",
+   "decision": "remove",
+   "reason": "Lange Tanzsequenz mit auffälligen Haltungen/Handgelenk, für Zylinder ungeeignet"
+  },
+  {
+   "clip": "a2_tanzimprovisation_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "eliza_deadlift",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "hands_hips",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "greet",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "farewell",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_begruessung_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_begruessung_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_begruessung_03",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_begruessung_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_begruessung_06",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_flirtgruss_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_date_wink",
+   "decision": "remove",
+   "reason": "Steife Flugzeug-/Doppel-Daumen-Geste mit unnatürlich ausgebreiteten Armen"
+  },
+  {
+   "clip": "a2_ausdrucksgeste_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_ausdrucksgeste_03",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_ausdrucksgeste_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_ausdrucksgeste_05",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_ausdrucksgeste_06",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_ausdrucksgeste_07",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_ausdrucksgeste_10",
+   "decision": "remove",
+   "reason": "Finger dringen bis 3,8 cm in den Torso ein"
+  },
+  {
+   "clip": "a2_ausdrucksgeste_11",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_ausdrucksgeste_12",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ds_smirk_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ds_smirk_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ds_smirk_07",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ds_smirk_08",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ds_smirk_05",
+   "decision": "remove",
+   "reason": "Finger dringen bis 5,3 cm in Hüfte/Torso ein"
+  },
+  {
+   "clip": "laugh",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_lachen_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_lachen_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "think",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_confessing_14",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_emotions_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_emotions_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_emotion_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_emotion_03",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_emotion_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_emotion_05",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_emotion_06",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "talk",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_talk2_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_talk2_03",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_talk2_05",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_talk2_07",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_stehgespraech_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_stehgespraech_03",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_gefuehlsgespraech_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_alltagsgespraech_06",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "listen",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_talk2_01",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_talk2_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ls_talk2_06",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_stehgespraech_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_stehgespraech_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_entschuldigung_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_entschuldigung_03",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_entschuldigung_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "a2_entschuldigung_06",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ballet_pose_01",
+   "decision": "remove",
+   "reason": "Extreme Boden-/Kontorsionspose (Kopf am Boden, Bein weit ausgestreckt), nicht alltagstauglich"
+  },
+  {
+   "clip": "ballet_pose_02",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ballet_pose_03",
+   "decision": "remove",
+   "reason": "Spagat-Kontorsion (Bein senkrecht, Arm gestützt), stark abweichende Haltung"
+  },
+  {
+   "clip": "ballet_pose_04",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "ballet_pose_05",
+   "decision": "remove",
+   "reason": "Schwebende/verschränkte Pose mit Handgelenksauffälligkeit"
+  },
+  {
+   "clip": "ballet_pose_06",
+   "decision": "remove",
+   "reason": "Extreme Balance-/Spagatpose, Handgelenk stark verdreht, ausgeprägte Bildrandnähe"
+  },
+  {
+   "clip": "ballet_pose_08",
+   "decision": "remove",
+   "reason": "Stark zurückgelehnte Einbeinhaltung mit Rumpfverdrehung, Höhe 2,09 m"
+  },
+  {
+   "clip": "ballet_pose_09",
+   "decision": "remove",
+   "reason": "Vollständiger Rückwärtsbogen mit Kopf nahe Boden (Kontorsion)"
+  },
+  {
+   "clip": "ballet_pose_10",
+   "decision": "remove",
+   "reason": "Bein extrem hoch seitlich, Körperhöhe 2,20 m über Rahmung"
+  },
+  {
+   "clip": "ballet_pose_11",
+   "decision": "remove",
+   "reason": "Bein bis z=1,05 m nach vorn, deutlich außerhalb der Zylinder-Sicherheitsfläche"
+  },
+  {
+   "clip": "private_14",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_15",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_16",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_17",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_73",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_21",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_23",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_24",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_26",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_30",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_40",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_89",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_104",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_107",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_109",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_124",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_132",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_71",
+   "decision": "remove",
+   "reason": "Sitzt auf unsichtbarem Stuhl (Gesäß ohne Auflage, Oberschenkel waagerecht)"
+  },
+  {
+   "clip": "private_87",
+   "decision": "keep",
+   "reason": "Visuelle und metrische Prüfung unauffällig; Engine-Fixes (Konstant-Track, natürliche Grundhaltung, Anatomie-Korrekturen) wirken global."
+  },
+  {
+   "clip": "private_97",
+   "decision": "remove",
+   "reason": "Sitzt auf unsichtbarem Stuhl (Gesäß ohne Auflage, Beine waagerecht)"
+  }
+ ]
+}

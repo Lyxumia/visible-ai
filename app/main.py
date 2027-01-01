@@ -1066,10 +1066,12 @@ async def api_avatar_3d_model(avatar: str, outfit: str, request: Request):
     if (outfit in ("nude", "basis") and auth.get("role") != "admin"
             and not _device_private(auth.get("device_id")) and not bathroom_basis):
         raise HTTPException(status_code=403, detail="Privatmodus erforderlich")
+    # v86: original v84 skin textures remain the base; natural anatomical hair enhancement
+    # (v86) is served only for cylinder mode. hair=0 / classic views use the originals.
     path = config.ASSETS_DIR / "avatar3d" / f"{avatar}_{outfit}.glb"
     hair = str(request.query_params.get("hair") or "").strip().lower()
     if cylinder_ctx and hair != "0":
-        enhanced = config.ASSETS_DIR / "avatar3d_v85" / f"{avatar}_{outfit}.glb"
+        enhanced = config.ASSETS_DIR / "avatar3d_v86" / f"{avatar}_{outfit}.glb"
         if enhanced.is_file():
             path = enhanced
     if not path.is_file():

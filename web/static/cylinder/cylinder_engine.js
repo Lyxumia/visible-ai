@@ -259,7 +259,7 @@
       posture: 'standing', resumePosture: 'standing', privateActive: false, manualLevel: '', manualSlot: '', effectiveLevel: 'normal',
       conversationPaused: false, lastContactAt: 0, lastPrivateAt: 0, lastTurnAt: 0, lastDiscAt: 0, seqCount: 0 };
     this._debugActivityMinutes = null;
-    this.anatomy = { enabled: true, limits: true, debugNoCorrect: false, corrections: 0 };
+    this.anatomy = { enabled: false, limits: false, debugNoCorrect: false, corrections: 0 };
     this.manual = { active: false, playing: false, paused: false, pausedByConv: false, entries: [], index: -1, loopAll: false, loopClip: false,
       current: null, currentEntry: null, currentClip: '', currentLabel: '', transition: null, pausedAt: 0, autoReturnAt: 0 };
     this.nextGestureAt = 0;
@@ -687,8 +687,9 @@
   CylinderEngine.prototype._changeBaseClip = function (now) {
     if (!this.clipMap || !Object.keys(this.clipMap).length) return;
     var self = this, group = this._postureGroup(this.posture);
+    var baseExclude = { a2_gehstil_01: 1, a2_gehstil_02: 1, dance_step_touch: 1, a2_gespraech_winken_02: 1, a2_gespraech_winken_03: 1 };
     var pool = (this.catalog || []).filter(function (c) {
-      return c.group === group && self.clipMap[c.clip] && !c.private && c.clip !== self.baseClip;
+      return c.group === group && self.clipMap[c.clip] && !c.private && c.clip !== self.baseClip && !baseExclude[c.clip];
     }).map(function (c) { return c.clip; });
     if (!pool.length) pool = ['breath', 'stand', 'relaxed', 'weight_shift'].filter(function (n) { return !!self.clipMap[n] && n !== self.baseClip; });
     if (this.state === 'RESTING') pool = pool.filter(function (n) { return n === 'breath' || n === 'relaxed' || (self.clipInfo[n] && self.clipInfo[n].group === group); });
@@ -1276,11 +1277,13 @@
     }
     // Constant tracks inside clips are skipped by three.js' change detector, so
     // every bone owned by the procedural layers is reset to its rest pose BEFORE
-    // the mixer update.  Varying clip tracks overwrite it; constant tracks leave
-    // the clean rest pose; then the additive layers are applied exactly once.
+    // the mixer update.  three.js r128 PropertyMixer skips writing when a track's
+    // value equals the previously applied value (constant/held tracks); clearing
+    // its cached compare slots forces the mixer to reapply ALL clip tracks every
+    // frame, so constant pose tracks and additive procedural layers stay correct.
     this._resetProceduralBones();
     if (this.mixer) {
-      try { this.mixer.update(dt); } catch (e) { this._err(e); }
+      try { this._forceMixerWrite(); this.mixer.update(dt); } catch (e) { this._err(e); }
     }
     this._applyProcedural(now, dt);
     this._applyAnatomy(now, dt);
@@ -1642,12 +1645,12 @@
         } },
       { id: 'dance_short', group: 'leisure', levels: ['normal', 'lebhaft'], weights: { normal: 0.35, lebhaft: 1.4 },
         build: function () {
-          return [ph({ pickGroup: 'leisure', prefer: ['dance_groove', 'dance_step_touch', 'koya_dance_04', 'a2_tanzimprovisation_02'], dur: 5.5 + Math.random() * 2.5, loop: true, fade: 0.55 }),
+          return [ph({ pickGroup: 'leisure', prefer: ['dance_groove', 'a2_tanzimprovisation_02'], dur: 5.5 + Math.random() * 2.5, loop: true, fade: 0.55 }),
             ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.0, fade: 1.1 })];
         } },
       { id: 'fitness_balance', group: 'leisure', levels: ['normal', 'lebhaft'], weights: { normal: 0.35, lebhaft: 0.9 },
         build: function () {
-          return [ph({ pickGroup: 'leisure', prefer: ['eliza_deadlift', 'ballet_pose_04', 'ballet_pose_08'], dur: 4.0, loop: true, fade: 0.5 }),
+          return [ph({ pickGroup: 'leisure', prefer: ['eliza_deadlift', 'eliza_squats'], dur: 4.0, loop: true, fade: 0.5 }),
             ph({ pickGroup: 'stretch', prefer: ['balance_flow', 'calisthenics_flow', 'yoga_flow'], dur: 5.0, loop: true, fade: 0.5 }),
             ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.0, fade: 1.0 })];
         } },
@@ -1670,7 +1673,7 @@
         } },
       { id: 'ballet_sequence', group: 'ballet', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.5, normal: 1.0, lebhaft: 1.2 },
         build: function () {
-          return [ph({ pickClips: ['ballet_flow', 'ballet_pose_04', 'ballet_pose_05', 'ballet_pose_06', 'ballet_pose_08', 'ballet_pose_09', 'ballet_pose_10', 'ballet_pose_11'], dur: 5.5 + Math.random() * 2.0, loop: true, fade: 0.7, posture: 'standing' }),
+          return [ph({ pickClips: ['ballet_pose_04'], dur: 5.5 + Math.random() * 2.0, loop: true, fade: 0.7, posture: 'standing' }),
             ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.2, fade: 1.0 })];
         } },
       { id: 'gymnastics_sequence', group: 'gymnastics', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.7, normal: 1.0, lebhaft: 1.1 },
@@ -1914,7 +1917,7 @@
     }
     if (!b || !b['b__R_UpperArm__'] || !b['b__R_Forearm__'] || !b['b__R_Hand__']) return;
     if (this.manual && this.manual.paused && this.manual.pausedAt) now = this.manual.pausedAt;
-    var T3 = root.THREE, side = c.side === 'L' ? 'L' : 'R', sign = side === 'L' ? -1 : 1;
+    var T3 = root.THREE, side = c.side === 'L' ? 'L' : 'R', sign = side === 'L' ? 1 : -1;
     var upper = b['b__' + side + '_UpperArm__'], fore = b['b__' + side + '_Forearm__'], hand = b['b__' + side + '_Hand__'];
     if (!upper || !fore || !hand) return;
     var elapsed = c.active ? clamp(now - c.start, 0, c.dur) : c.dur;
@@ -1928,24 +1931,24 @@
     var scale = Number(this.calibration.avatar_scale) || 1;
     var R = c.surfaceR * scale;
     var t = elapsed;
-    var x = sign * 0.15, y = 1.32, zSurf, wristZ;
+    var x = sign * 0.15, y = 1.32, zSurf, wristZ, tap = 0;
     if (c.kind === 'peek') {
       // Curious look through the disc: hand shades the eyes, body leans slightly forward.
-      x = sign * 0.11; y = 1.63; wristZ = 0.34;
+      x = sign * 0.115; y = 1.68; wristZ = 0.32;
     } else {
       if (c.kind === 'knock') {
-        var cyc = (t * 1.55) % 1; var tap = cyc < 0.55 ? Math.sin(Math.PI * cyc / 0.55) : 0;
+        var cyc = (t * 1.55) % 1; tap = cyc < 0.55 ? Math.sin(Math.PI * cyc / 0.55) : 0;
         x = sign * 0.16; y = 1.34; zSurf = Math.sqrt(Math.max(0.05, R * R - x * x));
-        wristZ = zSurf - 0.155 + 0.085 * tap;
+        wristZ = zSurf - 0.050 + 0.022 * tap;
       } else if (c.kind === 'wipe') {
         x = sign * (0.04 + 0.24 * Math.sin(t * 2.1));
         y = 1.30 + 0.03 * Math.sin(t * 1.6);
         zSurf = Math.sqrt(Math.max(0.05, R * R - x * x));
-        wristZ = zSurf - 0.155;
+        wristZ = zSurf - 0.042;
       } else {
         x = sign * 0.15; y = 1.29 + 0.015 * Math.sin(t * 1.8);
         zSurf = Math.sqrt(Math.max(0.05, R * R - x * x));
-        wristZ = zSurf - 0.155;
+        wristZ = zSurf - 0.042;
       }
     }
     var target = new T3.Vector3(x, y, wristZ);
@@ -1990,7 +1993,50 @@
     var des2 = target.clone().sub(foPos).normalize();
     var q2 = new T3.Quaternion().setFromUnitVectors(cur2, des2);
     applyWorldDelta(fore, q2, w);
-    // optional slight hand tilt toward the surface normal
+    // Orient the hand anatomically: palm toward the cylinder surface with fingers up
+    // (knock/wipe/place) or shading the brow (peek). Prevents cross-body/twisted wrists.
+    this.root.updateMatrixWorld(true);
+    try {
+      var hIdx = b['b__' + side + '_Index0__'], hPink = b['b__' + side + '_Pinky0__'], hMid = b['b__' + side + '_Mid0__'], hMid2 = b['b__' + side + '_Mid2__'];
+      if (hIdx && hPink && hMid) {
+        var pW = new T3.Vector3(), pI = new T3.Vector3(), pP = new T3.Vector3(), pM = new T3.Vector3(), pM2 = new T3.Vector3();
+        hand.getWorldPosition(pW); hIdx.getWorldPosition(pI); hPink.getWorldPosition(pP); hMid.getWorldPosition(pM);
+        if (hMid2) hMid2.getWorldPosition(pM2); else pM2.copy(pM);
+        var vCur = pM.clone().sub(pW);
+        if (vCur.lengthSq() < 1e-6) vCur.copy(pM2).sub(pW);
+        if (vCur.lengthSq() > 1e-8) {
+          vCur.normalize();
+          var uRaw = pI.clone().sub(pP);
+          var uCur = uRaw.sub(vCur.clone().multiplyScalar(uRaw.dot(vCur)));
+          if (uCur.lengthSq() > 1e-8) {
+            uCur.normalize();
+            var nCur = new T3.Vector3().crossVectors(uCur, vCur).normalize();
+            // choose the palm side (faces medially in a relaxed arm)
+            var medial = new T3.Vector3(-sign, 0, 0);
+            if (nCur.dot(medial) < 0) { nCur.negate(); uCur.crossVectors(vCur, nCur).normalize(); }
+            var vDes, nDes;
+            if (c.kind === 'peek') {
+              vDes = new T3.Vector3(-sign * 0.85, 0.22, 0.05).normalize();
+              nDes = new T3.Vector3(0, -0.92, -0.38).normalize();
+            } else {
+              vDes = new T3.Vector3(sign * 0.07, 0.99, 0.09).normalize();
+              nDes = new T3.Vector3(0, -0.04, 1.0).normalize();
+            }
+            nDes.addScaledVector(vDes, -nDes.dot(vDes));
+            if (nDes.lengthSq() > 1e-8) {
+              nDes.normalize();
+              var uDes = new T3.Vector3().crossVectors(vDes, nDes).normalize();
+              var mCur = new T3.Matrix4().makeBasis(uCur, vCur, nCur);
+              var mDes = new T3.Matrix4().makeBasis(uDes, vDes, nDes);
+              var qCur = new T3.Quaternion().setFromRotationMatrix(mCur);
+              var qDes = new T3.Quaternion().setFromRotationMatrix(mDes);
+              var qHand = qDes.multiply(qCur.clone().invert());
+              applyWorldDelta(hand, qHand, w);
+            }
+          }
+        }
+      }
+    } catch (e) {}
     this.root.updateMatrixWorld(true);
     // penetration metric: all hand/finger bones relative to the curved contact surface
     var maxZ = -Infinity, handBones = ['b__' + side + '_Hand__', 'b__' + side + '_Index2__', 'b__' + side + '_Mid2__', 'b__' + side + '_Ring2__', 'b__' + side + '_Pinky2__', 'b__' + side + '_Thumb2__'];
@@ -2071,6 +2117,15 @@
       return;
     }
     if (this.playGesture(pick, { spontaneous: true })) this.lastGestureAt = now;
+  };
+  CylinderEngine.prototype._forceMixerWrite = function () {
+    var m = this.mixer, bs = m && m._bindings;
+    if (!bs) return;
+    for (var i = 0; i < bs.length; i++) {
+      var bm = bs[i], b = bm && bm.buffer, e = bm && bm.valueSize;
+      if (!b || !e || b.length < 3 * e) continue;
+      for (var k = e; k < 3 * e; k++) b[k] = NaN;
+    }
   };
   CylinderEngine.prototype._resetProceduralBones = function () {
     var b = this.bones, r = this.rest;
@@ -2297,6 +2352,103 @@
     this.metrics.lipClosure = Math.round(closeAmt * 100) / 100;
     this.metrics.speechMouthActive = speakingMouth;
     this.metrics.expression = this.emotion;
+    // v86: natural relaxed standing base posture for all avatars (faded in only on
+    // standing idle base clips; never overrides gestures, activities, manual clips or contact IK).
+    this._applyNaturalIdle(now, dt);
+  };
+  CylinderEngine.prototype._applyNaturalIdle = function (now, dt) {
+    var T3 = root.THREE, b = this.bones, r = this.rest;
+    if (!b || !r) return;
+    var base = this.baseClip || '';
+    var idleBase = (base === 'stand' || base === 'breath' || base === 'relaxed' || base === 'weight_shift' || base === 'gaze' || base === 'stormi_idle_01');
+    var standingIdle = this.posture === 'standing' && idleBase && !this.contact.active &&
+      (!this.override || this.override.layer === 'base' || this.override.layer === 'idle');
+    var target = standingIdle ? 1 : 0;
+    if (this._idleW === undefined) this._idleW = target;
+    var rate = target > this._idleW ? 1.6 : 4.5;
+    this._idleW += (target - this._idleW) * (1 - Math.exp(-dt * rate));
+    if (this._idleW < 0.01) return;
+    var av = this.loadedAvatar || this.requestedAvatar || '';
+    if (!this._idleParams || this._idleParams.avatar !== av) {
+      var seed = 2166136261;
+      for (var i = 0; i < av.length; i++) { seed ^= av.charCodeAt(i); seed = (seed * 16777619) >>> 0; }
+      function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+      var side = rnd() < 0.5 ? 1 : -1;
+      this._idleParams = {
+        avatar: av, side: side,
+        hipRoll: (0.014 + rnd() * 0.007) * side,
+        hipYaw: (0.014 + rnd() * 0.014) * (rnd() < 0.5 ? -1 : 1),
+        spineRoll: -(0.008 + rnd() * 0.006) * side,
+        spineLean: 0.010 + rnd() * 0.008,
+        armInL: 0.036 + rnd() * 0.014, armInR: 0.036 + rnd() * 0.014,
+        armFwdL: -(0.040 + rnd() * 0.030), armFwdR: -(0.035 + rnd() * 0.030),
+        elbowL: -(0.13 + rnd() * 0.055), elbowR: -(0.17 + rnd() * 0.06),
+        wristL: 0.025 + rnd() * 0.02, wristR: -(0.025 + rnd() * 0.02),
+        clavDrop: 0.011 + rnd() * 0.007,
+        headYaw: (rnd() * 2 - 1) * 0.055, headPitch: 0.010 + rnd() * 0.012, headRoll: (rnd() * 2 - 1) * 0.018,
+        footOutL: 0.09 + rnd() * 0.035, footOutR: 0.09 + rnd() * 0.035,
+        kneeL: 0.025 + rnd() * 0.018, kneeR: 0.025 + rnd() * 0.018,
+        relaxLeg: side > 0 ? 'R' : 'L', relaxFwd: 0.035 + rnd() * 0.015, relaxKnee: 0.065 + rnd() * 0.03,
+        fingerScale: 0.86 + rnd() * 0.24, thumbScale: 0.85 + rnd() * 0.3, phase: rnd() * 6.28
+      };
+    }
+    var pr = this._idleParams, w = this._idleW, t = now - this.epoch;
+    var micro = Math.sin(t * 0.45 + pr.phase), self = this;
+    function R(name, ax, ay, az, ang) {
+      var bone = b[name]; if (!bone || !r[name] || !ang) return;
+      var axis = self._restAxisInParent(name, new T3.Vector3(ax, ay, az));
+      bone.quaternion.premultiply(new T3.Quaternion().setFromAxisAngle(axis, ang * w));
+    }
+    R('b__L_Clavicle__', 0, 0, 1, -pr.clavDrop - micro * 0.002);
+    R('b__R_Clavicle__', 0, 0, 1, pr.clavDrop * 0.92 + micro * 0.002);
+    R('b__L_Clavicle__', 0, 1, 0, 0.018);
+    R('b__R_Clavicle__', 0, 1, 0, -0.022);
+    R('b__Spine0__', 1, 0, 0, pr.spineLean * 0.55);
+    R('b__Spine1__', 1, 0, 0, pr.spineLean * 0.60);
+    R('b__Spine2__', 1, 0, 0, pr.spineLean * 0.45);
+    R('b__Spine0__', 0, 0, 1, pr.spineRoll * 0.45);
+    R('b__Spine1__', 0, 0, 1, pr.spineRoll * 0.55);
+    R('b__Spine2__', 0, 0, 1, pr.spineRoll * 0.40);
+    R('b__L_UpperArm__', 0, 0, 1, -pr.armInL);
+    R('b__R_UpperArm__', 0, 0, 1, pr.armInR * 0.90);
+    R('b__L_UpperArm__', 1, 0, 0, pr.armFwdL + micro * 0.006);
+    R('b__R_UpperArm__', 1, 0, 0, pr.armFwdR - micro * 0.006);
+    R('b__L_Forearm__', 1, 0, 0, pr.elbowL + Math.sin(t * 0.37 + pr.phase) * 0.012);
+    R('b__R_Forearm__', 1, 0, 0, pr.elbowR + Math.sin(t * 0.33 + pr.phase + 1.1) * 0.014);
+    R('b__L_Hand__', 0, 0, 1, pr.wristL);
+    R('b__R_Hand__', 0, 0, 1, pr.wristR);
+    var fcfg = { Index: [0.05, 0.19, 0.24], Mid: [0.06, 0.23, 0.28], Ring: [0.08, 0.27, 0.32], Pinky: [0.09, 0.31, 0.36] };
+    for (var si = 0; si < 2; si++) {
+      var s = si ? 'R' : 'L', sgn = si ? 1 : -1;
+      for (var fn in fcfg) {
+        var arr = fcfg[fn], wob = Math.sin(t * 0.41 + pr.phase + arr[0] * 20) * 0.008;
+        for (var fi = 0; fi < 3; fi++) R('b__' + s + '_' + fn + fi + '__', 0, 0, 1, sgn * (arr[fi] * pr.fingerScale + wob * (fi ? 1 : 0.4)));
+      }
+      R('b__' + s + '_Thumb0__', 0, 0, 1, -sgn * 0.10 * pr.thumbScale);
+      R('b__' + s + '_Thumb1__', 0, 0, 1, sgn * 0.12 * pr.thumbScale);
+      R('b__' + s + '_Thumb2__', 0, 0, 1, sgn * 0.14 * pr.thumbScale);
+    }
+    R('b__Pelvis__', 0, 0, 1, pr.hipRoll);
+    R('b__Pelvis__', 0, 1, 0, pr.hipYaw);
+    R('b__L_Thigh__', 0, 1, 0, pr.footOutL * 0.55);
+    R('b__R_Thigh__', 0, 1, 0, -pr.footOutR * 0.55);
+    R('b__L_Foot__', 0, 1, 0, pr.footOutL * 0.35);
+    R('b__R_Foot__', 0, 1, 0, -pr.footOutR * 0.35);
+    R('b__L_Calf__', 1, 0, 0, pr.kneeL);
+    R('b__R_Calf__', 1, 0, 0, pr.kneeR);
+    if (pr.relaxLeg === 'R') {
+      R('b__R_Thigh__', 1, 0, 0, -pr.relaxFwd);
+      R('b__R_Calf__', 1, 0, 0, pr.relaxKnee);
+      R('b__R_Foot__', 1, 0, 0, -pr.relaxKnee * 0.62 + pr.relaxFwd * 0.55);
+    } else {
+      R('b__L_Thigh__', 1, 0, 0, -pr.relaxFwd);
+      R('b__L_Calf__', 1, 0, 0, pr.relaxKnee);
+      R('b__L_Foot__', 1, 0, 0, -pr.relaxKnee * 0.62 + pr.relaxFwd * 0.55);
+    }
+    R('b__Neck__', 0, 1, 0, pr.headYaw * 0.35);
+    R('b__Head__', 0, 1, 0, pr.headYaw * 0.65);
+    R('b__Head__', 1, 0, 0, pr.headPitch);
+    R('b__Head__', 0, 0, 1, pr.headRoll);
   };
   CylinderEngine.prototype._groundPose = function () {
     if (!this.root || !this.bodyMesh || !this._groundIndices) return;
@@ -2819,7 +2971,7 @@
     var aim = upPos.clone().add(dir.clone().multiplyScalar(d));
     var d1 = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
     var h = Math.sqrt(Math.max(0, L1 * L1 - d1 * d1));
-    var sign = side === 'L' ? -1 : 1;
+    var sign = side === 'L' ? 1 : -1;
     var pole = new T3.Vector3(sign * 0.45, -0.85, -0.25);
     pole.sub(dir.clone().multiplyScalar(pole.dot(dir)));
     if (pole.lengthSq() < 1e-5) pole.set(sign * 0.4, -0.8, -0.2);
@@ -3019,6 +3171,7 @@
     act.reset(); act.setLoop(root.THREE.LoopRepeat, Infinity); act.enabled = true; act.setEffectiveWeight(1); act.play();
     act.time = Math.max(0, Number(time) || 0) % Math.max(0.01, clip.duration);
     this.baseAction = act; this.baseClip = clipName;
+    this._forceMixerWrite();
     this.mixer.update(0.0001);
     return true;
   };

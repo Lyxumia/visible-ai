@@ -8,12 +8,12 @@
  */
 'use strict';
 
-var VERSION = 'mateo-v85';
+var VERSION = 'mateo-v86';
 var CACHE_STATIC = 'mateo-static-' + VERSION;
 var CACHE_PAGES = 'mateo-pages-' + VERSION;
 
 var CORE = [
-  '/static/app.js?v=85',
+  '/static/app.js?v=86',
   '/static/jannik.js?v=16',
   '/static/vendor/three.min.js',
   '/static/vendor/GLTFLoader.js',
@@ -34,8 +34,8 @@ var CORE = [
   '/static/avatar/mateo.jpg',
   '/static/avatar/mateo-poster.jpg',
   '/static/cylinder/cylinder.css?v=1',
-  '/static/cylinder/cylinder_engine.js?v=6',
-  '/static/cylinder/cylinder.js?v=11',
+  '/static/cylinder/cylinder_engine.js?v=7',
+  '/static/cylinder/cylinder.js?v=12',
   '/static/cylinder/cylinder_animations.glb',
   '/static/cylinder/cylinder_animations.json',
   '/static/cylinder/cylinder_rig.json',

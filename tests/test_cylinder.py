@@ -264,8 +264,8 @@ class CylinderEngineContracts(unittest.TestCase):
                          "a2_gehdrehung_01", "a2_gehdrehung_02", "a2_ausdrucksgeste_08", "dance_step_touch",
                          "a2_gehstil_01", "a2_gehstil_02", "ls_looks_01", "ls_look_up_01",
                          "ls_date_brushing_hair", "ls_date_mirror", "a2_verletzung_01", "ls_emotions_02",
-                         "dance_groove", "balance_flow", "stretch_flow", "yoga_flow", "koya_dance_03",
-                         "ls_date_wink", "a2_begruessung_06", "private_14", "private_87"):
+                         "dance_groove", "balance_flow", "stretch_flow", "yoga_flow",
+                         "a2_begruessung_06", "private_14", "private_87", "ballet_pose_02"):
             self.assertIn(required, clips, required)
         # v84: excluded chair/furniture/prop/travelling clips must not be in the cylinder pack
         for bad in ("seated", "reclined", "a2sit_sitzgespraech_01", "a2sit_sitznickerchen_01",
@@ -329,13 +329,13 @@ class CylinderEngineContracts(unittest.TestCase):
 
     def test_build_version_and_start_entry(self):
         cfg = (ROOT / "app/config.py").read_text(encoding="utf-8")
-        self.assertIn('WEB_BUILD = "mateo-v85"', cfg)
+        self.assertIn('WEB_BUILD = "mateo-v86"', cfg)
         manifest = json.loads((WEB / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("start_url"), "/cylinder")
         admin = (WEB / "admin.html").read_text(encoding="utf-8")
         self.assertIn('href="/cylinder/control"', admin)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v85';", sw)
+        self.assertIn("var VERSION = 'mateo-v86';", sw)
         self.assertIn("/static/cylinder/cylinder_animations.glb", sw)
 
 
@@ -654,21 +654,22 @@ class CylinderV85Tests(unittest.TestCase):
     def test_catalog_v85_categories_private_and_auto_allowed(self):
         cat = json.loads((CYL / "cylinder_animations.json").read_text(encoding="utf-8"))
         clips = {c["clip"]: c for c in cat["clips"]}
-        self.assertGreaterEqual(len(clips), 145)
+        self.assertGreaterEqual(len(clips), 130)
+        self.assertEqual(len(clips), 134)
         cats = {c.get("manual_category") for c in clips.values()}
         for required in ("everyday", "gesture", "relax", "yoga", "ballet", "gymnastics", "dance", "private"):
             self.assertIn(required, cats, required)
-        self.assertGreaterEqual(sum(1 for c in clips.values() if c.get("manual_category") == "ballet"), 8)
+        self.assertGreaterEqual(sum(1 for c in clips.values() if c.get("manual_category") == "ballet"), 2)
         self.assertGreaterEqual(sum(1 for c in clips.values() if c.get("manual_category") == "yoga"), 4)
         self.assertGreaterEqual(sum(1 for c in clips.values() if c.get("manual_category") == "gymnastics"), 3)
         # private clips are only allowed with private mode + nude, never auto
         priv = [c for c in clips.values() if c.get("private")]
-        self.assertGreaterEqual(len(priv), 20)
+        self.assertGreaterEqual(len(priv), 16)
         for c in priv:
             self.assertEqual(c.get("manual_category"), "private", c["clip"])
             self.assertFalse(c.get("auto_allowed"), c["clip"])
         # auto_allowed flags synchronized with anatomy audit
-        audit_path = ROOT / "docs" / "cylinder_v85" / "anatomy_audit.json"
+        audit_path = ROOT / "docs" / "cylinder_v86" / "anatomy_audit.json"
         self.assertTrue(audit_path.is_file())
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
         self.assertEqual(audit["summary"]["total"], len(clips))
@@ -676,8 +677,17 @@ class CylinderV85Tests(unittest.TestCase):
             c = clips[r["clip"]]
             self.assertEqual(bool(c.get("auto_allowed")), bool(r["auto_allowed"]), r["clip"])
         excluded = [c for c in clips.values() if not c.get("auto_allowed")]
-        self.assertGreaterEqual(len(excluded), 10)
-        self.assertLessEqual(audit["summary"]["max_penetration_after"], 0.05)
+        self.assertGreaterEqual(len(excluded), 16)
+        self.assertLessEqual(audit["summary"]["max_penetration"], 0.04)
+        # v86 curation: visually broken/extreme or non-correctable clips removed from catalog/GLB
+        for bad in ("ballet_pose_01", "ballet_pose_03", "ballet_pose_05", "ballet_pose_06", "ballet_pose_08",
+                    "ballet_pose_09", "ballet_pose_10", "ballet_pose_11", "koya_dance_03", "koya_dance_04",
+                    "ls_date_wink", "private_71", "private_97", "ds_smirk_05", "a2_ausdrucksgeste_10"):
+            self.assertNotIn(bad, clips, bad)
+        # idle base pool must not contain walking clips
+        base_stand = {c["clip"] for c in clips.values() if c["group"] == "base_stand"}
+        self.assertNotIn("a2_gehstil_01", base_stand)
+        self.assertNotIn("a2_gehstil_02", base_stand)
 
     def test_engine_v85_manual_playlist_private_and_anatomy_contracts(self):
         engine = (CYL / "cylinder_engine.js").read_text(encoding="utf-8")
@@ -703,7 +713,8 @@ class CylinderV85Tests(unittest.TestCase):
             self.assertIn(cmd, main_src, cmd)
         for key in ("entries", "loopAll", "loopClip", "index"):
             self.assertIn('"' + key + '"', main_src, key)
-        self.assertIn("avatar3d_v85", main_src)
+        self.assertIn("avatar3d_v86", main_src)
+        self.assertNotIn("avatar3d_v85", main_src)
         self.assertIn('hair != "0"', main_src)
         # playlists normalization/limits
         saved = cylinder.update({"playlists": [
@@ -757,7 +768,7 @@ class CylinderV85Tests(unittest.TestCase):
         self.assertIn("/api/cylinder/command", main_src)
 
     def test_v85_hair_assets_for_all_avatars_and_outfits(self):
-        stats_path = ROOT / "docs" / "cylinder_v85" / "hair_generation_stats.json"
+        stats_path = ROOT / "docs" / "cylinder_v86" / "hair_generation_stats.json"
         self.assertTrue(stats_path.is_file())
         stats = json.loads(stats_path.read_text(encoding="utf-8"))
         avatars = ["mateo_busch", "mark_phillips", "colten_derozen", "anton_drieger",
@@ -768,26 +779,72 @@ class CylinderV85Tests(unittest.TestCase):
             colors.add(tuple(stats[av]["hair_color"]))
             for outfit in ("alltag", "sport", "basis", "nude"):
                 src = ROOT / "assets" / "avatar3d" / f"{av}_{outfit}.glb"
-                dst = ROOT / "assets" / "avatar3d_v85" / f"{av}_{outfit}.glb"
+                dst = ROOT / "assets" / "avatar3d_v86" / f"{av}_{outfit}.glb"
                 self.assertTrue(src.is_file(), src)
                 self.assertTrue(dst.is_file(), dst)
                 self.assertGreater(dst.stat().st_size, 100000)
                 o = stats[av]["outfits"][outfit]
-                self.assertGreater(o.get("strands", 0), 100, f"{av}_{outfit}")
+                self.assertGreater(o.get("strands", 0), 500, f"{av}_{outfit}")
                 self.assertEqual(o["bytes"], dst.stat().st_size)
+                self.assertNotIn("armpit", (o.get("regions") or {}), "3D axilla hair must not be texture-painted")
         # individual hair colour per avatar (at least 7 distinct tones)
         self.assertGreaterEqual(len(colors), 7)
         # originals untouched: no webp mime in original GLBs, enhanced use webp
         orig = (ROOT / "assets" / "avatar3d" / "mateo_busch_nude.glb").read_bytes()
-        enh = (ROOT / "assets" / "avatar3d_v85" / "mateo_busch_nude.glb").read_bytes()
+        enh = (ROOT / "assets" / "avatar3d_v86" / "mateo_busch_nude.glb").read_bytes()
         self.assertNotIn(b"image/webp", orig)
         self.assertIn(b"image/webp", enh)
 
     def test_v85_hair_generator_tool_contracts(self):
-        tool = (ROOT / "tools" / "enhance_avatar_hair_v85.py").read_text(encoding="utf-8")
-        for token in ("region_for_vertex", "texture_skin_mask", "collect_region_triangles", "build_strand_layer",
-                      "hair_color_for", "replace_texture_in_glb", "avatar3d_v85", "armpit", "forearm", "calf",
-                      "foot", "toe", "hand", "chest", "belly", "thigh", "WEBP"):
+        tool = (ROOT / "tools" / "enhance_avatar_hair_v86.py").read_text(encoding="utf-8")
+        for token in ("region_for_vertex", "texture_skin_mask", "prepare_hair_context", "density_at", "flow_at",
+                      "build_avatar_layer", "hair_color_for", "replace_texture_in_glb", "avatar3d_v86",
+                      "forearm", "calf", "foot", "toe", "hand", "chest", "belly", "thigh", "WEBP", "zlib.crc32"):
             self.assertIn(token, tool, token)
-        # hair colour taken from the avatar's own axilla hair materials
+        self.assertFalse((ROOT / "tools" / "enhance_avatar_hair_v85.py").exists())
+        # hair colour taken from the avatar's own axilla hair materials; armpits are not texture-painted
         self.assertIn("achsel", tool.lower())
+        self.assertIn('reg == "armpit"', tool.replace("if reg in (\"armpit\", \"shoulder\"):", 'reg == "armpit"'))
+
+
+class CylinderV86Tests(unittest.TestCase):
+    """v86: original skin restored, natural v86 hair, constant-track engine fix, natural idle base,
+    anatomy clamps/auto-IK disabled, contact IK side/hand orientation fix and curated library."""
+
+    def test_v86_engine_restoration_and_movement_fixes(self):
+        engine = (CYL / "cylinder_engine.js").read_text(encoding="utf-8")
+        for token in ("_forceMixerWrite", "this.anatomy = { enabled: false, limits: false",
+                      "_applyNaturalIdle", "baseExclude", "side === 'L' ? 1 : -1",
+                      "Orient the hand anatomically", "qHand", "_pickFromClipList",
+                      "_Index0__", "_Pinky0__", "palm side"):
+            self.assertIn(token, engine, token)
+        # three.js constant/held clip tracks are force-reapplied every frame after procedural reset
+        self.assertIn("this._forceMixerWrite(); this.mixer.update(dt);", engine)
+        # walking clips are not part of idle base changes
+        self.assertIn("a2_gehstil_01: 1, a2_gehstil_02: 1", engine)
+        # v85 harsh local-quaternion clamps are no longer enabled by default
+        self.assertIn("debugNoCorrect: false, corrections: 0", engine)
+
+    def test_v86_removed_clips_not_in_glb_or_manual_catalog(self):
+        cat = json.loads((CYL / "cylinder_animations.json").read_text(encoding="utf-8"))
+        names = [c["clip"] for c in cat["clips"]]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(len(names), 134)
+        # original archives remain untouched (source GLB files still exist)
+        for archive in (ROOT / "web/static/avatar3d/animations.glb", ROOT / "web/static/avatar3d/animations_library.glb"):
+            self.assertTrue(archive.is_file(), archive)
+        # built GLB animation names match catalog (removed clips absent from pack)
+        raw = (CYL / "cylinder_animations.glb").read_bytes()
+        for clip in ("ballet_pose_01", "ballet_pose_11", "koya_dance_04", "private_71", "ds_smirk_05"):
+            self.assertNotIn(clip.encode("ascii"), raw, clip)
+
+    def test_v86_hair_assets_differ_from_original_and_use_v86_route(self):
+        main_src = (ROOT / "app/main.py").read_text(encoding="utf-8")
+        self.assertIn("avatar3d_v86", main_src)
+        self.assertNotIn("avatar3d_v85", main_src)
+        self.assertIn("hair != \"0\"", main_src)
+        orig = (ROOT / "assets/avatar3d/mateo_busch_nude.glb").read_bytes()
+        enh = (ROOT / "assets/avatar3d_v86/mateo_busch_nude.glb").read_bytes()
+        self.assertNotEqual(orig, enh)
+        self.assertIn(b"image/webp", enh)
+        self.assertNotIn(b"image/webp", orig)

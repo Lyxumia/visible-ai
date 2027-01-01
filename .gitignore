@@ -115,6 +115,7 @@ models/
 # Generated avatar runtime binaries/masters (reproducible via Avatare/Skripte)
 /assets/avatar3d/
 /assets/avatar3d_v85/
+/assets/avatar3d_v86/
 /Avatare/Master/
 /Avatare/Mark_Phillips/Modell/*.blend
 /web/static/avatar3d/*.glb
