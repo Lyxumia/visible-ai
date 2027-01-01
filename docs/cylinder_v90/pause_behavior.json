@@ -1,0 +1,935 @@
+{
+ "version": "v90",
+ "timestamp": "2027-01-01 18:31:29",
+ "base": "http://127.0.0.1:19461",
+ "checks": {
+  "default_setting_off": true,
+  "conversation_does_not_pause_default": true,
+  "setting_enabled_reaches_engine": true,
+  "conversation_pause_trigger_logged": true,
+  "auto_resume_same_position": true,
+  "setting_off_while_busy_resumes": true,
+  "user_pause_trigger_logged": true,
+  "user_resume_works": true,
+  "connection_loss_does_not_pause_or_stop": true,
+  "ws_reconnects_without_pause": true,
+  "stale_pause_rejected": true,
+  "stale_pause_does_not_pause": true,
+  "live_from_lying_uses_archive_rise": true,
+  "return_to_live_has_no_model_reload": true,
+  "mic_toggle_during_playback_no_pause": true,
+  "control_checkbox_present_default_off": true,
+  "control_checkbox_persists": true,
+  "control_pause_trigger_visible": true,
+  "no_page_errors": true
+ },
+ "steps": {
+  "default_off": {
+   "before": {
+    "el": 0.69,
+    "clip": "stand",
+    "index": 0,
+    "active": true,
+    "paused": false,
+    "pbconv": false,
+    "trig": "",
+    "pcount": 0,
+    "log": [],
+    "pace": false,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   },
+   "during": {
+    "el": 2.46,
+    "clip": "stand",
+    "index": 0,
+    "active": true,
+    "paused": false,
+    "pbconv": false,
+    "trig": "",
+    "pcount": 0,
+    "log": [],
+    "pace": false,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   },
+   "later": {
+    "el": 2.96,
+    "clip": "stand",
+    "index": 0,
+    "active": true,
+    "paused": false,
+    "pbconv": false,
+    "trig": "",
+    "pcount": 0,
+    "log": [],
+    "pace": false,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   }
+  },
+  "pause_on_conversation": {
+   "paused": {
+    "el": 0.92,
+    "clip": "stand",
+    "index": 0,
+    "active": true,
+    "paused": true,
+    "pbconv": true,
+    "trig": "conversation",
+    "pcount": 1,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": true,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   },
+   "held": {
+    "el": 0.92,
+    "clip": "stand",
+    "index": 0,
+    "active": true,
+    "paused": true,
+    "pbconv": true,
+    "trig": "conversation",
+    "pcount": 1,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": true,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   }
+  },
+  "resume_after_conversation": {
+   "el": 1.57,
+   "clip": "stand",
+   "index": 0,
+   "active": true,
+   "paused": false,
+   "pbconv": false,
+   "trig": "conversation",
+   "pcount": 1,
+   "log": [
+    {
+     "at": 7.22,
+     "trigger": "conversation",
+     "state": "LISTENING",
+     "clip": "stand",
+     "index": 0
+    }
+   ],
+   "pace": true,
+   "mode": "manual",
+   "layer": "manual",
+   "posture": "standing",
+   "transition": false,
+   "ws": true,
+   "micEnabled": false,
+   "micDesired": false,
+   "rootSame": true,
+   "tokSame": true,
+   "serverState": "idle"
+  },
+  "setting_off_while_busy": {
+   "paused": {
+    "el": 1.58,
+    "clip": "stand",
+    "index": 0,
+    "active": true,
+    "paused": true,
+    "pbconv": true,
+    "trig": "conversation",
+    "pcount": 2,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 9.38,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": true,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   },
+   "after_off": {
+    "el": 2.58,
+    "clip": "stand",
+    "index": 0,
+    "active": true,
+    "paused": false,
+    "pbconv": false,
+    "trig": "conversation",
+    "pcount": 2,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 9.38,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": false,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   },
+   "later": {
+    "el": 3.08,
+    "clip": "stand",
+    "index": 0,
+    "active": true,
+    "paused": false,
+    "pbconv": false,
+    "trig": "conversation",
+    "pcount": 2,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 9.38,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": false,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   }
+  },
+  "user_pause": {
+   "el": 5.11,
+   "clip": "stand",
+   "index": 0,
+   "active": true,
+   "paused": true,
+   "pbconv": false,
+   "trig": "user",
+   "pcount": 3,
+   "log": [
+    {
+     "at": 7.22,
+     "trigger": "conversation",
+     "state": "LISTENING",
+     "clip": "stand",
+     "index": 0
+    },
+    {
+     "at": 9.38,
+     "trigger": "conversation",
+     "state": "LISTENING",
+     "clip": "stand",
+     "index": 0
+    },
+    {
+     "at": 14.26,
+     "trigger": "user",
+     "state": "IDLE",
+     "clip": "stand",
+     "index": 0
+    }
+   ],
+   "pace": true,
+   "mode": "manual",
+   "layer": "manual",
+   "posture": "standing",
+   "transition": false,
+   "ws": true,
+   "micEnabled": false,
+   "micDesired": false,
+   "rootSame": true,
+   "tokSame": true,
+   "serverState": "idle"
+  },
+  "ws_loss": {
+   "before": {
+    "el": 0.8,
+    "clip": "breath",
+    "index": 0,
+    "active": true,
+    "paused": false,
+    "pbconv": false,
+    "trig": "user",
+    "pcount": 3,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 9.38,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 14.26,
+      "trigger": "user",
+      "state": "IDLE",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": false,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   },
+   "during": {
+    "el": 3.21,
+    "clip": "breath",
+    "index": 0,
+    "active": true,
+    "paused": false,
+    "pbconv": false,
+    "trig": "user",
+    "pcount": 3,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 9.38,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 14.26,
+      "trigger": "user",
+      "state": "IDLE",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": false,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   },
+   "after": {
+    "el": 3.81,
+    "clip": "breath",
+    "index": 0,
+    "active": true,
+    "paused": false,
+    "pbconv": false,
+    "trig": "user",
+    "pcount": 3,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 9.38,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 14.26,
+      "trigger": "user",
+      "state": "IDLE",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": false,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   }
+  },
+  "stale_pause": {
+   "live": {
+    "ok": true,
+    "delivered": 1,
+    "action": "manual_auto",
+    "commandId": "v90b-live",
+    "desired_mode": "live",
+    "desired_mode_revision": 42,
+    "clients": [
+     "local-owner"
+    ]
+   },
+   "stale": {
+    "ok": true,
+    "delivered": 0,
+    "stale": true,
+    "action": "manual_pause",
+    "commandId": "v90b-stale-pause",
+    "desired_mode": "live",
+    "desired_mode_revision": 42
+   },
+   "engine": {
+    "el": 0,
+    "clip": "",
+    "index": 0,
+    "active": false,
+    "paused": false,
+    "pbconv": false,
+    "trig": "user",
+    "pcount": 3,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 9.38,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 14.26,
+      "trigger": "user",
+      "state": "IDLE",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": false,
+    "mode": "live",
+    "layer": "activity",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   }
+  },
+  "live_from_lying": {
+   "before": {
+    "el": 0.58,
+    "clip": "a2lie_aufwachen_03",
+    "index": 0,
+    "active": true,
+    "paused": false,
+    "pbconv": false,
+    "trig": "user",
+    "pcount": 3,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 9.38,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 14.26,
+      "trigger": "user",
+      "state": "IDLE",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": false,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "lying",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   },
+   "seq": [
+    [
+     "live",
+     "a2_knien_02",
+     "lying",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_02",
+     "lying",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_02",
+     "lying",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_02",
+     "lying",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_02",
+     "lying",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_02",
+     "lying",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_02",
+     "lying",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_02",
+     "lying",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "a2_knien_01",
+     "kneeling",
+     "manual_transition",
+     false
+    ],
+    [
+     "live",
+     "",
+     "standing",
+     "",
+     false
+    ]
+   ]
+  },
+  "mic_toggle": {
+   "before": {
+    "el": 0.9,
+    "clip": "breath",
+    "index": 0,
+    "active": true,
+    "paused": false,
+    "pbconv": false,
+    "trig": "user",
+    "pcount": 3,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 9.38,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 14.26,
+      "trigger": "user",
+      "state": "IDLE",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": false,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   },
+   "on": {
+    "el": 1.84,
+    "clip": "breath",
+    "index": 0,
+    "active": true,
+    "paused": false,
+    "pbconv": false,
+    "trig": "user",
+    "pcount": 3,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 9.38,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 14.26,
+      "trigger": "user",
+      "state": "IDLE",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": false,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": true,
+    "micDesired": true,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   },
+   "off": {
+    "el": 3.05,
+    "clip": "breath",
+    "index": 0,
+    "active": true,
+    "paused": false,
+    "pbconv": false,
+    "trig": "user",
+    "pcount": 3,
+    "log": [
+     {
+      "at": 7.22,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 9.38,
+      "trigger": "conversation",
+      "state": "LISTENING",
+      "clip": "stand",
+      "index": 0
+     },
+     {
+      "at": 14.26,
+      "trigger": "user",
+      "state": "IDLE",
+      "clip": "stand",
+      "index": 0
+     }
+    ],
+    "pace": false,
+    "mode": "manual",
+    "layer": "manual",
+    "posture": "standing",
+    "transition": false,
+    "ws": true,
+    "micEnabled": false,
+    "micDesired": false,
+    "rootSame": true,
+    "tokSame": true,
+    "serverState": "idle"
+   },
+   "mic_enabled_observed": true
+  },
+  "control_ui": {
+   "checkbox_present": true,
+   "label_text": "Wiedergabe bei Gesprächen unterbrechen",
+   "diag_text_default": "Pausenauslöser: explizite Benutzereingabe · Pausen: 3 · Gesprächsunterbrechung: aus",
+   "checked_default": false,
+   "checked_after_click": true,
+   "config_after_click": true,
+   "diag_text_after_pause": "Pausenauslöser: explizite Benutzereingabe · Pausen: 4 · Gesprächsunterbrechung: an"
+  }
+ },
+ "errors": [],
+ "ok": true
+}

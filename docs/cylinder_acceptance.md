@@ -1,6 +1,20 @@
-# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v89`, 01.01.2027)
+# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v90`, 01.01.2027)
 
-> **Aktueller Stand: v89.** Vollständiger v89-Bericht: **`docs/cylinder_v89/REPORT.md`**. v88-Bericht: `docs/cylinder_v88/REPORT.md`; v87-Bericht: `docs/cylinder_v87/REPORT.md`; v86-Bericht: `docs/cylinder_v86/REPORT.md`; v85-Bericht bleibt historische Negativreferenz. v84-, v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+> **Aktueller Stand: v90.** Vollständiger v90-Bericht: **`docs/cylinder_v90/REPORT.md`**. v89-Bericht: `docs/cylinder_v89/REPORT.md`; v88-Bericht: `docs/cylinder_v88/REPORT.md`; v87-Bericht: `docs/cylinder_v87/REPORT.md`; v86-Bericht: `docs/cylinder_v86/REPORT.md`; v85-Bericht bleibt historische Negativreferenz. v84-, v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+
+## v90 – Kurzübersicht (Build `mateo-v90`)
+
+| Prüfung | Ergebnis | Nachweis |
+|---|---|---|
+| Wiedergabe ohne unbeabsichtigte Pausen | Automatische Gesprächspause aus `_updateManual` ist jetzt optionale Einstellung „Wiedergabe bei Gesprächen unterbrechen“ (Standard aus); Pausenauslöser-Diagnose (Auslöser, Zeit, Clip/Index, Log, Zähler) in Engine/Heartbeat/Server/UI; automatische Fortsetzung an gleicher Position; Einstellung aus setzt sofort fort; WS-Abbruch und veraltete Pause-Befehle stoppen nicht | `pause_behavior.json` 19/19, `playlist_30min.json` (1831,6 s kontinuierlich, 60 Einträge, 16 Gruppen, 4 Haltungen, 0 unbeabsichtigte Pausen, LoopClip, Mikro an/aus, 2 Loop-Wraps, 0 schwarze Frames), `conversation_during_playback.json` 9/9 (reales Gespräch während Wiedergabe auf Produktion/Tailscale) |
+| Scheibeninteraktionen | Klopfen mit lockerer Faust (Knöchelkontakt bis 1 mm Abstand, keine Durchdringung), Hinausschauen (beide Augen in allen Posen-Frames frei, Hand über Augenbrauen, Handfläche unten, Ellenbogen seitlich, Vorbeugen/Knie/Gewicht), Wischen mit separatem 3D-Mikrofasertuch (4 Varianten, nur während Aktivität sichtbar, Kontakt zur gekrümmten Scheibe, keine Durchdringung) | `visual_acceptance.json` 35/35, `videos/disc_interactions.mp4` (46,8 s, 1171 Frames, 0 schwarz), `acceptance/disc_contact_sheet.jpg` |
+| Übergänge | Letzte gültige Haltung als Crossfade-Quelle; Stehen→Stehen, Sitzen→Sitzen, Liegen→Liegen direkt; Sitzen↔Liegen über `a2lie_aufwachen_05`; Stehen↔Boden über `a2_knien_01`-Segmente und `a2_knien_02`; sanfte Rückkehr Live vom Boden; keine zentrale Rückkehr, keine abrupte Orientierungsrücksetzung, kein Modell-Reload, Bodenkontakt erhalten | `visual_acceptance.json`, `videos/transitions.mp4` (24,0 s, 601 Frames, 0 schwarz), `acceptance/transitions_contact_sheet.jpg` |
+| Oberfläche | Neue Checkbox „Wiedergabe bei Gesprächen unterbrechen“ + Zeile „Pausenauslöser“ in Animationen; Interaktionsnamen (Faust, Hinausschauen, Mikrofasertuch) | `control_ui.png`, `production_control.png` |
+| Tests / lokal | `tests/test_cylinder.py` 63/63; Gesamtsuite 540 Tests (537 bestanden, 3 vorbekannte datumsabhängige `test_v80_quality`-Altfehler); visuell 35/35, Pause-Verhalten 19/19, lokale Produktionsprüfung 77/77 | `visual_acceptance.json`, `pause_behavior.json`, `local_prod_verify.json` |
+| Spooky/Tailscale | **48/48 Dateien SHA-256-verifiziert** (12 geändert), Dienst Running, Health `mateo-v90`, Backup `C:\Temp\backup-v89-before-v90`; Produktionsprüfung **77/77**, Tailscale/HTTPS/WSS **26/26**, praktische Live↔Manuell-Abnahme über Tailscale **15/15**; Daten `config.json`/`secrets.json`/`cylinder.json` byteidentisch erhalten, `cylinder_mode.json` entfernt | `production_verify.json`, `tailscale_access.json`, `tailscale_live_mode.json`, `deployment_spooky.json` |
+| Grenzen | Kein physisches Display/iPhone; Headless-Edge/WebGL; 30,5-min-Playlist lokal isoliert (nicht auf Spooky-Celeron) gefahren; visuelle/gerätebezogene Endabnahme durch Eigentümer offen | `docs/cylinder_v90/REPORT.md` |
+
+---
 
 ## v89 – Kurzübersicht (Build `mateo-v89`)
 

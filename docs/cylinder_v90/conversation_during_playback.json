@@ -1,0 +1,85 @@
+{
+ "version": "v90",
+ "timestamp": "2027-01-01 19:05:56",
+ "base": "https://macbook-air-von-marco.tail3f381d.ts.net:8443",
+ "checks": {
+  "manual_play_started": true,
+  "pause_setting_default_off": true,
+  "real_conversation_state_or_reply": true,
+  "real_conversation_reply_audio": true,
+  "turn_completed": true,
+  "manual_stays_active_not_paused": true,
+  "no_pause_triggered": true,
+  "playback_advanced_during_conversation": true,
+  "no_page_errors": true
+ },
+ "steps": [
+  {
+   "play_command": {
+    "ok": true,
+    "delivered": 1,
+    "action": "manual_play",
+    "commandId": "v90-conv-play",
+    "desired_mode": "manual",
+    "desired_mode_revision": 3,
+    "clients": [
+     "local-owner"
+    ]
+   },
+   "clientId": "cyl-mydb09cg-wt11n7",
+   "before": {
+    "active": true,
+    "paused": false,
+    "el": 0.25,
+    "clip": "stand",
+    "pcount": 0,
+    "pace": false
+   },
+   "after": {
+    "active": true,
+    "paused": false,
+    "el": 1.25,
+    "clip": "stand",
+    "pcount": 0,
+    "pace": false
+   },
+   "samples": [
+    {
+     "t": 0.5,
+     "active": true,
+     "paused": false,
+     "el": 0.75,
+     "clip": "stand",
+     "pcount": 0
+    },
+    {
+     "t": 1.0,
+     "active": true,
+     "paused": false,
+     "el": 1.25,
+     "clip": "stand",
+     "pcount": 0
+    }
+   ],
+   "final": {
+    "active": true,
+    "paused": false,
+    "el": 1.25,
+    "clip": "stand",
+    "pcount": 0,
+    "pace": false,
+    "done": true,
+    "reply": "Es ist 19:06 Uhr.",
+    "errors": []
+   },
+   "chunks": 1,
+   "chunks_with_audio": 1,
+   "states": [
+    "thinking",
+    "speaking"
+   ]
+  }
+ ],
+ "errors": [],
+ "ok": true
+}

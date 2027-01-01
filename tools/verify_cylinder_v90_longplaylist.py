@@ -140,7 +140,7 @@ def main() -> int:
             t_eng0 = None
             sim_done = set()
             real_turn = {"sent_at": None, "states": [], "done": False, "reply": ""}
-            p.evaluate("()=>{window.__longStates=[]; window.__longReply=''; window.__longDone=false; const c=window.__cylinder; if(c&&c.ws){c.ws.addEventListener('message',function(ev){try{const m=JSON.parse(ev.data); if(m.type==='state') window.__longStates.push(m.state||m.value||''); if(m.type==='speak_chunk') window.__longReply=(window.__longReply||'')+String(m.text||''); if(m.type==='turn_done') window.__longDone=true;}catch(e){}});}}")
+            p.evaluate("()=>{window.__longStates=[]; window.__longReply=''; window.__longDone=false; const c=window.__cylinder; const w=c&&c.state&&c.state.ws; if(w){w.addEventListener('message',function(ev){try{const m=JSON.parse(ev.data); if(m.type==='state') window.__longStates.push(m.state||m.value||''); if(m.type==='speak_chunk') window.__longReply=(window.__longReply||'')+String(m.text||''); if(m.type==='turn_done') window.__longDone=true;}catch(e){}});}}")
             next_shot = t_wall0 + 20
             sample_no = 0
             frame_ok = 0; frame_bad = 0; frame_min_lum = 999; frame_min_bright = 10**9
