@@ -34,9 +34,14 @@ An der realen Oberfläche reproduziert (Playwright/Edge, echte Checkbox-/Button-
 - **Cylinder-Unit-Tests:** `tests/test_cylinder.py` **58/58 OK** (neu `CylinderV89Tests`: persistierter Modus/Revision, Engine-Rückkehr ohne Modell-Reload, immer bedienbares Zurück-zu-Live und Statusbegriffe, Server-Revisionsschutz/Stale-Verwerfen/Client-Sync).
 - **Gesamtsuite isolierte `VISIBLE_DATA`:** **535 Tests**, **532 bestanden**, ausschließlich die **3 vorbekannten datumsabhängigen `test_v80_quality`-Altfehler** (unverändert).
 
-## 4. Produktion / Tailscale
+## 4. Produktion / Tailscale (`mateo-v89`)
 
-_wird nach Rollout auf Spooky mit Produktionsprüfung, Tailscale-/HTTPS-/WSS-Prüfung und praktischer Live↔Manuell-Abnahme über die Tailscale-Adresse ergänzt._
+- **Rollout Spooky:** 13 geänderte App/Web-Dateien per `C:\Temp\v89-update.zip`; **48/48 Dateien SHA-256-verifiziert** (13 neu + 32 unveränderte v86-Hair-GLBs + unveränderte Animations-GLB/JSON + Rig). Backup `C:\Temp\backup-v88-before-v89`; Dienst `VisibleAI` Running; `/api/health` `web_build=mateo-v89`; `/cylinder` und `/cylinder/control` 200.
+- **Daten:** `config.json` `4F8460FA…`, `secrets.json` `8029FB15…`, `cylinder.json` `3E95D1A9…` byteidentisch erhalten/wiederhergestellt; temporäre `cylinder_mode.json` nach Tests entfernt (Standard `desired_mode=live`).
+- **Produktionsprüfung:** `docs/cylinder_v89/production_verify.json` **69/69 Checks** (Build `mateo-v89`, Tab-/Checkbox-/ACK-Fluss, `manual_auto_never_disabled`, `manual_auto_desired_live`, Start/Pause/Resume/Stopp/Next/Prev, Auswahländerung, Playlist speichern/laden/abspielen/löschen, Stopp-Ruhehaltung ohne Live, Rückkehr Live, Privat-/Outfit-Gating, Level/Zeitplan, Hair-Routing, Hörproben, Avatar-/Outfitwechsel, Wiederherstellung der Ausgangskonfiguration, keine Page-Fehler; Screenshot `docs/cylinder_v89/production_control.png`).
+- **Tailscale/HTTPS/WSS:** `docs/cylinder_v89/tailscale_access.json` **22/22 Checks** (HTTPS-Anzeige/Steuerung mit v89-UI/Katalog, Health `mateo-v89`, manuelle Wiedergabe/Pause/Resume/Stopp/`manual_auto` über HTTPS/WSS synchron mit `clientId` und ACK, danach `desired_mode=live`, WSS-Turn/Audio, Secure Context; Port 8443 tailnet-only, 8444–8446 erhalten, kein Funnel, keine Schlüssel).
+- **Praktische Live↔Manuell-Abnahme über die tatsächliche Tailscale-Oberfläche:** `docs/cylinder_v89/tailscale_live_mode.json` **13/13 Checks** (echte Produktionsseite über `https://…ts.net:8443`, Edge/WebGL): manuelle Wiedergabe → Anzeige getrennt → Offline-„Zurück zu Live“ weiterhin aktiv → „Live vorgemerkt – wartet auf Anzeigeverbindung“ → Anzeige neu verbunden → automatisch „Bestätigt · Live aktiv“ und automatische Aktivität gestartet; 5× Live↔Manuell ohne Modell-Neuinitialisierung (Root/`modelToken` identisch) mit jeweils anschließender Live-Aktivität; pausierte Wiedergabe → Live; Playlist vollständig → beendet → Live; WebSocket-Trennung → automatischer Reconnect, keine falsche Offline-Meldung; keine Page-Fehler.
+- **Wiederholbarkeit:** `tools/verify_cylinder_v89_prod.py`, `tools/verify_cylinder_v89_tailscale.py`, `tools/verify_cylinder_v89_prod_live.py`; Manifeste `deployment_spooky.json`, `final_manifest.json`; Commit `7d84772` auf `opencode/cylinder-edition`.
 
 ## 5. Grenzen
 

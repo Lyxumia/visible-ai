@@ -10,7 +10,7 @@
 | Betriebsmodus serverseitig | Persistenter `desired_mode` + Revision (`data/cylinder_mode.json`), unabhängig von Anzeigeverbindung; `manual_auto` speichert Live auch bei `delivered:0`; veraltete manuelle Befehle werden serverseitig verworfen | `live_mode_test.json` 13/13, Tests 58/58 |
 | Zurück zu Live | Immer auswählbar; beendet manuelle Wiedergabe/Pause/Pending/Overrides, hebt Activity-Sperre auf, startet automatische Aktivitäten unmittelbar; kein Modell-Reload; Auswahl/Playlists bleiben | `live_mode_test.json` (5× Wechsel, pausiert→live, Playlist-Ende→live, offline vorgemerkt→Reconnect live) |
 | Verbindung/Status | Heartbeat ohne Hidden-Sperre, Reconnect bei Sichtbarkeit/Fokus/Pageshow/Online, 12-s-Timeout; klare Zustände Live aktiv / Manuelle Wiedergabe aktiv/pausiert/beendet / Verbindung wird wiederhergestellt / Live vorgemerkt | `live_mode_test.json`, `production_verify.json` 69/69 |
-| Spooky/Tailscale | _wird nach Rollout ergänzt_ | `production_verify.json`, `tailscale_access.json`, `deployment_spooky.json` |
+| Spooky/Tailscale | **48/48 Dateien SHA-256-verifiziert** (13 neu + unveränderte v86-Haare/Animationen/Rig), Dienst Running, Health `mateo-v89`, Backup `C:\Temp\backup-v88-before-v89`; Produktionsprüfung **69/69**, Tailscale/HTTPS/WSS **22/22**, praktische Live↔Manuell-Abnahme über Tailscale **13/13**; `config.json`/`secrets.json`/`cylinder.json` byteidentisch erhalten | `production_verify.json`, `tailscale_access.json`, `tailscale_live_mode.json`, `deployment_spooky.json` |
 | Grenzen | Kein physisches Display/iPhone; Headless-Edge/WebGL; OS-Suspend pausiert Anzeige weiterhin ehrlich | `docs/cylinder_v89/REPORT.md` |
 
 ---

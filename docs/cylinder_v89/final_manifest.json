@@ -1,0 +1,27 @@
+{
+ "version": "v89",
+ "timestamp": "2027-01-01 17:22:19",
+ "commit": "7d84772",
+ "branch": "opencode/cylinder-edition",
+ "files_verified": 48,
+ "data_preserved": {
+  "config.json": "4F8460FAF3D8015EF7D4FBF45B633098799B6C1487671B3A96B67AD854A54CAC",
+  "secrets.json": "8029FB15930ED79828AD43F796678BF7FC76BEA7C8E5559F77790B47D7689A41",
+  "cylinder.json": "3E95D1A9FD491D3DF96DC1A5CE0E533839AD1A90BC8D69BB7B3AE3429BD36ED4"
+ },
+ "production_verify": {
+  "ok": true,
+  "checks": "69/69"
+ },
+ "tailscale": {
+  "ok": true,
+  "checks": "22/22",
+  "live_mode_ok": true,
+  "live_mode_checks": "13/13"
+ },
+ "tests": {
+  "cylinder": "58/58",
+  "suite": "535 tests, 532 passed, 3 pre-existing date-dependent test_v80_quality failures"
+ },
+ "local_live_mode": "13/13"
+}

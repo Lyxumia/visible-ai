@@ -1,0 +1,163 @@
+{
+ "version": "v89",
+ "timestamp": "2027-01-01 17:16:40",
+ "base": "Spooky production (HTTPS owner network)",
+ "checks": {
+  "web_build_v89": true,
+  "cylinder_route": true,
+  "control_route": true,
+  "outfits_all_four": true,
+  "outfits_by_avatar_present": true,
+  "catalog_v89_https": true,
+  "catalog_v89_bad_clips_removed": true,
+  "catalog_v89_private_not_auto": true,
+  "catalog_v89_poses_restored": true,
+  "catalog_v89_private_diverse": true,
+  "hair_model_v89_routed": true,
+  "voice_preview_de_ok": true,
+  "voice_preview_es_ok": true,
+  "control_private_off_disables_basis_nude": true,
+  "control_private_on": true,
+  "set_private_ws_sent": true,
+  "control_private_on_enables_all": true,
+  "basis_applied_live": true,
+  "same_engine_object": true,
+  "camera_unchanged": true,
+  "nude_applied_live": true,
+  "avatar_switch_consistent": true,
+  "mark_sport_applied": true,
+  "mateo_nude_persisted": true,
+  "private_off_fallback_alltag": true,
+  "stored_map_kept": true,
+  "private_on_restores_nude": true,
+  "control_activity_ui": true,
+  "activity_level_applied": true,
+  "schedule_night_ruhig": true,
+  "private_activity_blocked_normal": true,
+  "control_v89_tabs": true,
+  "control_manual_ui": true,
+  "control_status_ready": true,
+  "manual_poses_category": true,
+  "manual_checkbox_adds_queue": true,
+  "manual_selection_no_autostart": true,
+  "manual_selection_preserved_category": true,
+  "manual_select_all_category": true,
+  "manual_reset_selection": true,
+  "manual_queue_build": true,
+  "manual_play_start": true,
+  "manual_ack_confirmed_ui": true,
+  "manual_auto_never_disabled": true,
+  "manual_current_marked": true,
+  "manual_progress_visible": true,
+  "manual_pause_ui": true,
+  "manual_resume_ui": true,
+  "manual_selection_change_while_playing": true,
+  "manual_next": true,
+  "manual_prev": true,
+  "manual_playlist_save": true,
+  "manual_stop_rest_mode": true,
+  "manual_rest_no_live": true,
+  "manual_playlist_load": true,
+  "manual_playlist_play": true,
+  "manual_playlist_delete": true,
+  "manual_return_live": true,
+  "manual_auto_desired_live": true,
+  "idle_base_not_walking": true,
+  "manual_private_hidden_off": true,
+  "manual_private_listed_on": true,
+  "manual_private_play_allowed": true,
+  "manual_private_revoked_stops": true,
+  "manual_private_hidden_again": true,
+  "control_preview_played": true,
+  "no_page_errors": true,
+  "restored_original": true,
+  "desired_mode_restored_live": true
+ },
+ "steps": [
+  {
+   "manual_play": {
+    "mode": "manual",
+    "active": true,
+    "clip": "yoga_flow",
+    "label": "Yoga",
+    "playing": true,
+    "paused": false,
+    "count": 2,
+    "index": 0,
+    "transition": false,
+    "progress": 0.007,
+    "outfit": "alltag",
+    "avatar": "mateo_busch"
+   }
+  }
+ ],
+ "errors": [],
+ "limits": [
+  "Headless Edge on Mac against real Spooky service; no physical cylinder/iPhone."
+ ],
+ "health": {
+  "status": "ok",
+  "web_build": "mateo-v89"
+ },
+ "original_config": {
+  "avatar": "jannik_schumann",
+  "outfit": "nude",
+  "private_mode": true,
+  "outfits_by_avatar": {
+   "jannik_schumann": "nude"
+  },
+  "voice": "piper:de_DE-thorsten-medium",
+  "voice_es": "piper:es_ES-sharvard-medium",
+  "live": true,
+  "mic_enabled": true
+ },
+ "catalog": {
+  "clips": 146,
+  "categories": [
+   "ballet",
+   "dance",
+   "everyday",
+   "gesture",
+   "gymnastics",
+   "poses",
+   "private",
+   "relax",
+   "yoga"
+  ],
+  "auto_allowed": 134,
+  "private": 12
+ },
+ "hair_model": {
+  "original_bytes": 8416600,
+  "v89_bytes": 3937404,
+  "status": [
+   200,
+   200
+  ]
+ },
+ "preview": {
+  "de": {
+   "tts_ms": 1030,
+   "duration": 2.632,
+   "bytes": 116112,
+   "voice": "piper:de_DE-thorsten-medium"
+  },
+  "es": {
+   "tts_ms": 1305,
+   "duration": 4.046,
+   "bytes": 178482,
+   "voice": "piper:es_ES-sharvard-medium"
+  }
+ },
+ "control_preview_info": "Hörprobe: Hallo, ich bin Mateo. Schön, dass du da bist! · 2.92 s Audio · 1193 ms Synthese · piper:de_DE-thorsten-medium",
+ "page_errors": [],
+ "restored": {
+  "avatar": "jannik_schumann",
+  "outfit": "nude",
+  "private_mode": true,
+  "outfits_by_avatar": {
+   "jannik_schumann": "nude"
+  }
+ },
+ "ok": true
+}
