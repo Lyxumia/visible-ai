@@ -8,7 +8,7 @@
  */
 'use strict';
 
-var VERSION = 'mateo-v89';
+var VERSION = 'mateo-v90';
 var CACHE_STATIC = 'mateo-static-' + VERSION;
 var CACHE_PAGES = 'mateo-pages-' + VERSION;
 
@@ -38,8 +38,8 @@ var CORE = [
   '/static/cylinder/cylinder.js?v=14',
   '/static/cylinder/control.js?v=9',
   '/static/cylinder/control.css?v=9',
-  '/static/cylinder/cylinder_animations.glb?v=mateo-v89',
-  '/static/cylinder/cylinder_animations.json?v=mateo-v89',
+  '/static/cylinder/cylinder_animations.glb?v=mateo-v90',
+  '/static/cylinder/cylinder_animations.json?v=mateo-v90',
   '/static/cylinder/cylinder_rig.json',
   '/static/icons/apple-touch-icon-180.png',
   '/static/icons/icon-192.png',

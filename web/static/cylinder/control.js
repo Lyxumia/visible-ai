@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var BUILD = 'mateo-v89';
+  var BUILD = 'mateo-v90';
   var statusTimer = 0, configTimer = 0, hintTimer = 0, queueSyncTimer = 0;
   var data = null, runtime = null;
   var manualCatalog = [], manualCatalogReady = false;
@@ -12,16 +12,16 @@
   var desiredMode = 'live', desiredRevision = 0, liveRequestPending = false, liveRequestBaseRev = 0;
   var activeTab = 'animations';
   var DISC_ENTRIES = [
-    { type: 'activity', id: 'disc_knock', name: 'An die Scheibe klopfen' },
-    { type: 'activity', id: 'disc_wipe_full', name: 'Scheibe abwischen & hinausschauen' },
+    { type: 'activity', id: 'disc_knock', name: 'An die Scheibe klopfen (Faust)' },
+    { type: 'activity', id: 'disc_wipe_full', name: 'Scheibe wischen (Mikrofasertuch)' },
     { type: 'activity', id: 'disc_wave_place', name: 'Hand anlegen & winken' },
-    { type: 'activity', id: 'disc_peek_smile', name: 'Durch die Scheibe schauen & lächeln' }
+    { type: 'activity', id: 'disc_peek_smile', name: 'Hinausschauen (Hand über den Augen)' }
   ];
   var ACTIVITY_LABELS = {
     relax_breathe: 'Ruhig atmen', look_around: 'Umherschauen', turn_45_wave_back: 'Drehung & Winken',
     turn_90_look_back: 'Blick zurück', turn_180_look: 'Drehung & Umsehen', turn_360_spin: 'Ganze Drehung',
-    step_explore: 'Schritte', disc_knock: 'An die Scheibe klopfen', disc_wipe_full: 'Scheibe abwischen',
-    disc_wave_place: 'Hand anlegen & winken', disc_peek_smile: 'Durch die Scheibe schauen',
+    step_explore: 'Schritte', disc_knock: 'An die Scheibe klopfen (Faust)', disc_wipe_full: 'Scheibe wischen (Mikrofasertuch)',
+    disc_wave_place: 'Hand anlegen & winken', disc_peek_smile: 'Hinausschauen (Hand über den Augen)',
     stretch_sit_rest_stand: 'Strecken & Sitzen', sit_relax: 'Entspannt sitzen', sit_to_stand: 'Aufstehen',
     lie_rest: 'Liegen & entspannen', kneel_sequence: 'Knien', crouch_squat: 'Kniebeugen',
     stretch_sequence: 'Dehnen', selfcare: 'Pflegen', dance_short: 'Tanzen', fitness_balance: 'Gymnastik & Balance',
@@ -713,13 +713,23 @@
     if (prevBtn) prevBtn.disabled = !running || !!pendingCmd;
     if (nextBtn) nextBtn.disabled = !running || !!pendingCmd;
     if (autoBtn) { autoBtn.disabled = false; autoBtn.setAttribute('aria-disabled', 'false'); }
+    var pauseDiag = $('manualPauseDiag');
+    if (pauseDiag) {
+      var trig = m.lastPauseTrigger || '';
+      var trigDe = trig === 'conversation' ? 'Gespräch' : (trig === 'user' ? 'explizite Benutzereingabe' : (trig || 'noch keine Pause erfasst'));
+      var speechCfg = !!(rt().manualPauseOnSpeech || (m.manual && m.manual.pauseOnSpeech));
+      pauseDiag.textContent = 'Pausenauslöser: ' + trigDe +
+        ((m.pauseCount || (m.manual && m.manual.pauseCount)) ? ' · Pausen: ' + (m.pauseCount || (m.manual && m.manual.pauseCount)) : '') +
+        ' · Gesprächsunterbrechung: ' + (speechCfg ? 'an' : 'aus');
+    }
     var tech = $('techInfo');
     if (tech) tech.textContent = 'Build ' + BUILD + ' · Modus ' + (actualMode === 'unknown' ? '–' : actualMode) +
       ' · gewünscht ' + desiredMode + ' (Rev ' + desiredRevision + ')' +
       ' · Sitzungen ' + ((rt().sessions || []).length || (rt().clientId ? 1 : 0)) +
       ' · online ' + (online ? 'ja' : 'nein') + ' · WS ' + (conn ? 'verbunden' : 'getrennt') + ' · bereit ' + (ready ? 'ja' : 'nein') +
       ' · Modell ' + (rt().modelReady ? 'geladen' : (rt().modelLoading ? 'lädt' : '–')) + ' · Clips ' + (rt().clips || 0) +
-      ' · FPS ' + (rt().fps || 0) + (rt().lastError ? ' · Fehler: ' + rt().lastError : '');
+      ' · FPS ' + (rt().fps || 0) + (m.lastPauseTrigger ? ' · letzte Pause: ' + (m.lastPauseTrigger === 'conversation' ? 'Gespräch' : (m.lastPauseTrigger === 'user' ? 'Benutzer' : m.lastPauseTrigger)) : '') +
+      (rt().lastError ? ' · Fehler: ' + rt().lastError : '');
     setVal('techBuild', BUILD);
     setVal('techSession', rt().clientId || '–');
     setVal('techAck', pendingCmd ? pendingCmd.id : (rt().lastAckId || '–'));
@@ -821,6 +831,7 @@
     setCheck('spGestures', sp.gestures !== false);
     setCheck('spGreeting', sp.greeting !== false);
     setCheck('spSpeech', !!sp.speech);
+    setCheck('manualPauseOnSpeech', !!c.manual_pause_on_speech);
     setVal('spGap', sp.speech_min_gap_s || 420);
     setVal('spRest', sp.rest_after_s || 300);
     var cal = c.calibration || {};
@@ -1030,6 +1041,10 @@
     }
     $('manualLoopAll').addEventListener('change', onLoopChange);
     $('manualLoopClip').addEventListener('change', onLoopChange);
+    var pauseOnSpeechEl = $('manualPauseOnSpeech');
+    if (pauseOnSpeechEl) pauseOnSpeechEl.addEventListener('change', function () {
+      saveConfig({ manual_pause_on_speech: !!pauseOnSpeechEl.checked }).then(applyImmediate);
+    });
     $('playlistSaveBtn').addEventListener('click', function () {
       filterManualQueueLocal();
       if (!manualQueue.length) { showHint('Die Wiedergabeliste ist leer.'); return; }

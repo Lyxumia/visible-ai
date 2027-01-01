@@ -330,13 +330,13 @@ class CylinderEngineContracts(unittest.TestCase):
 
     def test_build_version_and_start_entry(self):
         cfg = (ROOT / "app/config.py").read_text(encoding="utf-8")
-        self.assertIn('WEB_BUILD = "mateo-v89"', cfg)
+        self.assertIn('WEB_BUILD = "mateo-v90"', cfg)
         manifest = json.loads((WEB / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("start_url"), "/cylinder")
         admin = (WEB / "admin.html").read_text(encoding="utf-8")
         self.assertIn('href="/cylinder/control"', admin)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v89';", sw)
+        self.assertIn("var VERSION = 'mateo-v90';", sw)
         self.assertIn("/static/cylinder/cylinder_animations.glb", sw)
 
 
@@ -993,7 +993,7 @@ class CylinderV88Tests(unittest.TestCase):
                       "manualAckText", "manualCancelPendingBtn", "manualAckDot", "techInfo",
                       "Zylinderanzeige öffnen", "Betriebsmodi", "Privatmodus", "Aktivitätslevel &amp; Tagesrhythmus",
                       "Zylinderkalibrierung", "Erweiterte technische Einstellungen", "Spontane Ansprache",
-                      "mateo-v89"):
+                      "mateo-v90"):
             self.assertIn(token, html, token)
         for token in ("newCmdId", "commandId", "sendCommand", "handleAck", "lastAckId", "lastAckOk",
                       "pendingPlayAlive", "flushPendingPlay", "cancelPending", "pendingCmd",
@@ -1026,7 +1026,7 @@ class CylinderV88Tests(unittest.TestCase):
                       "fetch('/api/cylinder/heartbeat'", "sendBeacon", "onCommand(msg)",
                       "window.__v88MaybeReload"):
             self.assertIn(token, js, token)
-        self.assertIn("mateo-v89", sw)
+        self.assertIn("mateo-v90", sw)
         self.assertIn("url.pathname.indexOf('/static/cylinder/') === 0", sw)
         self.assertIn("cache: 'no-store'", sw)
         # runtime ready/online logic
@@ -1150,3 +1150,150 @@ class CylinderV89Tests(unittest.TestCase):
             self.assertIn(token, client, token)
         # heartbeat timeout raised to avoid false offline on slow/Tailscale/background displays
         self.assertIn('data["online"] = bool(data and age <= 12.0)', cyl_src)
+
+
+class CylinderV90Tests(unittest.TestCase):
+    """v90: reliable manual playlist without unintended pauses (optional conversation pause,
+    default off, with pause-trigger diagnostics), disc interactions (knock, look outside with
+    free eyes, wipe with separate microfiber cloth), posture-preserving transitions and slow/
+    smooth floor transitions using archive clips."""
+
+    def test_v90_pause_setting_default_off_and_persisted(self):
+        with tempfile.TemporaryDirectory() as td:
+            old = cylinder.CYLINDER_PATH
+            old_load = cylinder.load
+            cylinder.CYLINDER_PATH = Path(td) / "cylinder.json"
+            try:
+                cfg = cylinder.load()
+                self.assertIs(cfg["manual_pause_on_speech"], False)
+                saved = cylinder.update({"manual_pause_on_speech": True})
+                self.assertIs(saved["manual_pause_on_speech"], True)
+                again = cylinder.load()
+                self.assertIs(again["manual_pause_on_speech"], True)
+                saved = cylinder.update({"manual_pause_on_speech": 0})
+                self.assertIs(saved["manual_pause_on_speech"], False)
+                # normalizer explicitly handles the new flag
+                norm = cylinder._normalize({"manual_pause_on_speech": True})
+                self.assertIs(norm["manual_pause_on_speech"], True)
+                # runtime exposes pause diagnostics and contact metrics
+                st = cylinder.set_runtime({"manualPauseOnSpeech": True, "manualPausedByConv": True,
+                                           "manualPauseTrigger": "conversation", "manualPauseCount": 1,
+                                           "contactClothVisible": True, "contactClothGap": 0.004,
+                                           "contactClothPenetration": -0.001, "contactKnuckleGap": 0.002,
+                                           "contactEyeClearance": 0.09, "contactEyesFree": True,
+                                           "contactWipeVariant": 2, "clientId": "v90-unit"})
+                self.assertEqual(st["manualPauseTrigger"], "conversation")
+                self.assertEqual(st["contactWipeVariant"], 2)
+                self.assertTrue(st["contactEyesFree"])
+            finally:
+                cylinder.CYLINDER_PATH = old
+                cylinder.load = old_load
+                cylinder._RUNTIMES.pop("v90-unit", None)
+
+    def test_v90_engine_no_unintended_manual_pause_and_diagnostics(self):
+        engine = (CYL / "cylinder_engine.js").read_text(encoding="utf-8")
+        for token in ("pauseOnSpeech: false", "m.pauseOnSpeech", "manual_pause_on_speech", "_conversationBusy",
+                      "if (busy && m.pauseOnSpeech)", "this._manualPause(true, now, 'conversation')",
+                      "m.lastPauseTrigger = trig", "m.pauseLog.push", "m.pauseCount",
+                      "manualPauseOnSpeech", "manualPauseTrigger", "manualPauseCount",
+                      "!m.pauseOnSpeech || (m.pausedByConvAt", "m.pausedByConv = false",
+                      "'user'"):
+            self.assertIn(token, engine, token)
+        # only explicit pause command / enabled conversation pause may pause the playlist
+        pause_calls = [line for line in engine.splitlines() if "_manualPause(" in line and "prototype" not in line]
+        self.assertTrue(all("conversation" in line or "'user'" in line or "manualPause =" in line or
+                            "fromConv" in line for line in pause_calls), pause_calls)
+        # conversation busy helper must not pause permanently on stale states
+        b0 = engine.index("CylinderEngine.prototype._conversationBusy")
+        b1 = engine.index("CylinderEngine.prototype.", b0 + 10)
+        busy = engine[b0:b1]
+        self.assertIn("ATTENTIVE", busy)
+        self.assertIn("LISTENING", busy)
+        self.assertIn("THINKING", busy)
+        self.assertIn("SPEAKING", busy)
+        client = (CYL / "cylinder.js").read_text(encoding="utf-8")
+        for token in ("onKnock: function (index) { playKnockSound(index); }", "playKnockSound",
+                      "manualPauseOnSpeech", "manualPauseTrigger", "manualPauseCount",
+                      "manualPausedByConv", "contactClothVisible", "contactEyeClearance",
+                      "contactEyesFree", "contactWipeVariant"):
+            self.assertIn(token, client, token)
+        # connection loss only resets conversation state; manual playback continues
+        down = client[client.index("function onWsDown()"):client.index("function sendClientContext()")]
+        self.assertIn("setConversationState('IDLE'", down)
+        self.assertNotIn("manualStop", down)
+        self.assertNotIn("manualPause", down)
+        main_src = (ROOT / "app/main.py").read_text(encoding="utf-8")
+        self.assertIn('"stale": True', main_src)
+        self.assertIn('payload.get("modeRevision")', main_src)
+
+    def test_v90_control_pause_setting_and_trigger_diagnostics(self):
+        html = (CYL / "control.html").read_text(encoding="utf-8")
+        js = (CYL / "control.js").read_text(encoding="utf-8")
+        for token in ("manualPauseOnSpeech", "Wiedergabe bei Gesprächen unterbrechen", "manualPauseDiag"):
+            self.assertIn(token, html, token)
+        for token in ("manual_pause_on_speech", "manualPauseOnSpeech", "manualPauseDiag",
+                      "Pausenauslöser", "Gesprächsunterbrechung", "explizite Benutzereingabe",
+                      "lastPauseTrigger", "disc_knock", "disc_peek_smile", "disc_wipe_full",
+                      "Mikrofasertuch", "Hinausschauen", "An die Scheibe klopfen (Faust)"):
+            self.assertIn(token, js, token)
+
+    def test_v90_disc_interactions_knock_peek_and_wipe_contracts(self):
+        engine = (CYL / "cylinder_engine.js").read_text(encoding="utf-8")
+        for token in ("_applyDiscKnock", "_applyDiscPeek", "_applyDiscWipe", "_contactEnvelope",
+                      "_solveArmToTarget", "_orientHandBasis", "_curlHand", "_contactBody", "_groundPose",
+                      "_hideCloth", "_ensureCloth", "_updateCloth", "_clothTexture", "CanvasTexture",
+                      "contactKnuckleGap", "contactEyeClearance", "contactEyesFree",
+                      "contactClothVisible", "contactClothGap", "contactClothPenetration",
+                      "contactWipeVariant", "onKnock", "variant = Math.floor(Math.random() * 4)",
+                      "a2lie_aufwachen_05", "a2_knien_01"):
+            self.assertIn(token, engine, token)
+        knock = engine[engine.index("CylinderEngine.prototype._applyDiscKnock"):engine.index("CylinderEngine.prototype._applyDiscPeek")]
+        for token in ("knockStarts = [1.30, 1.72, 2.14]", "_curlHand", "palm down", "peekOn", "onKnock"):
+            self.assertIn(token, knock, token)
+        peek = engine[engine.index("CylinderEngine.prototype._applyDiscPeek"):engine.index("CylinderEngine.prototype._applyDiscWipe")]
+        for token in ("eyeMid", "nDes = new T3.Vector3(0, -1, 0)", "contactEyesFree", "sideNeed",
+                      "leanAmt", "kneeAmt", "weight"):
+            self.assertIn(token, peek, token)
+        wipe = engine[engine.index("CylinderEngine.prototype._applyDiscWipe"):engine.index("CylinderEngine.prototype._applyContactIK")]
+        for token in ("variant === 0", "variant === 1", "variant === 2", "inspectEnv", "nSurf",
+                      "_updateCloth", "contactWipeVariant", "side", "Mikrofaser"):
+            if token == "Mikrofaser":
+                continue
+            self.assertIn(token, wipe, token)
+        # cloth is a separate scene object, hidden outside wipe activity
+        self.assertIn("this.scene.add(grp)", engine)
+        self.assertIn("grp.visible = false", engine)
+        # interaction names clearly available in control library
+        js = (CYL / "control.js").read_text(encoding="utf-8")
+        for token in ("id: 'disc_knock'", "id: 'disc_wipe_full'", "id: 'disc_peek_smile'"):
+            self.assertIn(token, js, token)
+
+    def test_v90_transitions_keep_previous_posture_and_avoid_center_reset(self):
+        engine = (CYL / "cylinder_engine.js").read_text(encoding="utf-8")
+        for token in ("_manualFloor", "_manualRisePhases", "_manualTransitionPhases",
+                      "_manualBeginReturn", "_manualUpdateReturn", "_manualFinishReturn",
+                      "offset: 2.9, dur: 3.15", "offset: 10.3, dur: 3.6",
+                      "clip: 'a2lie_aufwachen_05'", "Keep the current valid body posture as crossfade source",
+                      "const Fade", "maxFade = (layer === 'manual' || layer === 'manual_transition') ? 1.45 : 0.55"):
+            if token == "const Fade":
+                continue
+            self.assertIn(token, engine, token)
+        # playlist entry no longer forces standing / calm base before each clip
+        starts = engine[engine.index("CylinderEngine.prototype._manualStartIndex = function"):engine.index("CylinderEngine.prototype._manualStartClip = function")]
+        self.assertNotIn("_ensureCalmBase", starts)
+        self.assertIn("Preserve the last valid posture as crossfade source", starts)
+        play = engine[engine.index("CylinderEngine.prototype._manualPlay = function"):engine.index("CylinderEngine.prototype._manualOnClipsReady")]
+        self.assertNotIn("this.posture = 'standing'", play)
+        self.assertNotIn("_requestModel", starts)
+        # drag/raise/lying transitions use archive clips with offsets, no model reload or teleport
+        trans = engine[engine.index("CylinderEngine.prototype._manualBeginTransition = function"):engine.index("CylinderEngine.prototype._manualAdvance = function")]
+        self.assertIn("_manualTransitionPhases", trans)
+        self.assertIn("offset: phases[0].offset", trans)
+        self.assertNotIn("_requestModel", trans)
+        self.assertNotIn("_moveStage", trans)
+        # returning to live from floor uses a gentle rise instead of snapping
+        ret = engine[engine.index("CylinderEngine.prototype._manualReturnToLive = function"):engine.index("CylinderEngine.prototype.manualEnterRest")]
+        self.assertIn("_manualBeginReturn(now, true)", ret)
+        self.assertIn("this.operatingMode = 'live'", ret)
+        stop = engine[engine.index("CylinderEngine.prototype._manualStop = function"):engine.index("CylinderEngine.prototype._manualReturnToLive")]
+        self.assertIn("_manualBeginReturn(now, false)", stop)

@@ -263,7 +263,8 @@
     this.operatingMode = 'live';
     this.manual = { active: false, playing: false, paused: false, pausedByConv: false, entries: [], index: -1, loopAll: false, loopClip: false,
       current: null, currentEntry: null, currentClip: '', currentLabel: '', transition: null, pausedAt: 0, autoReturnAt: 0,
-      pending: false, pendingPayload: null, pendingSince: 0, lastError: '', elapsed: 0, duration: 0, progress: 0 };
+      pending: false, pendingPayload: null, pendingSince: 0, lastError: '', elapsed: 0, duration: 0, progress: 0,
+      pauseOnSpeech: false, pausedByConvAt: 0, pauseLog: [], lastPauseTrigger: '', pauseCount: 0, returning: null };
     this.nextGestureAt = 0;
     this.nextBaseChangeAt = 0;
     this.nextSpeechAt = 0;
@@ -398,6 +399,7 @@
     this.config = cfg;
     if (cfg.calibration) this.setCalibration(cfg.calibration);
     if (cfg.spontaneous) this.setSpontaneous(cfg.spontaneous);
+    if (cfg.manual_pause_on_speech !== undefined) this.manual.pauseOnSpeech = !!cfg.manual_pause_on_speech;
     if (cfg.activity) this.setActivityConfig(cfg.activity);
     if (cfg.private_mode !== undefined) this.privateMode = !!cfg.private_mode;
     if (cfg.avatar || cfg.outfit) {
@@ -632,7 +634,8 @@
     var fadeUsed = 0;
     if (old && old.action && !same) {
       // Direct crossfade from the previous clip/override so the avatar never becomes invisible.
-      fadeUsed = Math.min(0.45, fadeIn);
+      var maxFade = (layer === 'manual' || layer === 'manual_transition') ? 1.45 : 0.55;
+      fadeUsed = Math.min(maxFade, fadeIn);
       act.play();
       if (old.action.isRunning()) act.crossFadeFrom(old.action, fadeUsed, false);
       else if (this.baseAction && this.baseAction.isRunning()) act.crossFadeFrom(this.baseAction, fadeIn, false);
@@ -1580,7 +1583,7 @@
     }
     function frontMove(dur, back) {
       return back ? movePhase(0, 0, 0, dur, 'step', ['a2_gehstil_02', 'a2_gehstil_01'], { absolute: true, x: 0, z: 0, yaw: 0, fade: 0.5 })
-                  : movePhase(0, 0, 0, dur, 'step', ['a2_gehstil_01', 'a2_gehstil_02'], { absolute: true, x: 0, z: 0.16, yaw: 0, fade: 0.5 });
+                  : movePhase(0, 0, 0, dur, 'step', ['a2_gehstil_01', 'a2_gehstil_02'], { absolute: true, x: 0, z: 0.26, yaw: 0, fade: 0.5 });
     }
     var defs = [
       { id: 'relax_breathe', group: 'relax', levels: ['nacht', 'ruhig', 'normal', 'lebhaft'], weights: { nacht: 5.0, ruhig: 2.0, normal: 0.8, lebhaft: 0.35 },
@@ -1624,12 +1627,14 @@
         } },
       { id: 'disc_knock', group: 'disc', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.35, normal: 1.0, lebhaft: 1.2 },
         build: function () {
-          return [frontMove(1.25, false), ph({ contact: 'knock', side: 'R', dur: 3.2, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.35 }), ph({ contact: 'place', side: 'R', dur: 1.6, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.3 }),
+          return [ph({ pickGroup: 'look', prefer: ['ls_looks_03', 'ls_looks_04', 'ls_looks_06'], dur: 1.2, loop: true, fade: 0.5 }),
+            frontMove(1.25, false), ph({ contact: 'knock', side: 'R', dur: 7.2, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.35 }),
             ph({ emotion: 'freundlich', dur: 0.5 }), frontMove(1.15, true)];
         } },
       { id: 'disc_wipe_full', group: 'disc', levels: ['normal', 'lebhaft'], weights: { normal: 0.85, lebhaft: 1.0 },
         build: function () {
-          return [frontMove(1.25, false), ph({ contact: 'wipe', side: 'R', dur: 3.4, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.35 }), ph({ contact: 'peek', side: 'L', dur: 2.6, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.3 }),
+          return [ph({ pickGroup: 'look', prefer: ['ls_looks_03', 'ls_looks_04', 'ls_looks_06'], dur: 1.2, loop: true, fade: 0.5 }),
+            frontMove(1.25, false), ph({ contact: 'wipe', side: 'R', dur: 8.2, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.35 }),
             ph({ emotion: 'freundlich', dur: 0.7 }), frontMove(1.15, true)];
         } },
       { id: 'disc_wave_place', group: 'disc', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.4, normal: 0.9, lebhaft: 1.0 },
@@ -1640,7 +1645,7 @@
         } },
       { id: 'disc_peek_smile', group: 'disc', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.5, normal: 0.8, lebhaft: 0.7 },
         build: function () {
-          return [frontMove(1.25, false), ph({ contact: 'peek', side: 'R', dur: 3.2, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.35 }), ph({ emotion: 'freundlich', dur: 0.8 }), frontMove(1.15, true)];
+          return [frontMove(1.25, false), ph({ contact: 'peek', side: 'R', dur: 5.4, pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', fade: 0.35 }), ph({ emotion: 'freundlich', dur: 0.8 }), frontMove(1.15, true)];
         } },
       { id: 'stretch_sit_rest_stand', group: 'sit', levels: ['ruhig', 'normal'], weights: { ruhig: 0.9, normal: 0.9 },
         build: function () {
@@ -1972,6 +1977,7 @@
   };
   CylinderEngine.prototype._updateActivity = function (now, dt) {
     var a = this.activity;
+    if (this.manual && this.manual.returning) return;
     if (!this.modelReady || !this.clipMap || !Object.keys(this.clipMap).length || !this.catalog || !this.catalog.length) return;
     if (!this._activityConfigInit) this.setActivityConfig(this.activityConfig);
     if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
@@ -2025,12 +2031,579 @@
     this.contact.active = true; this.contact.kind = String(kind || 'place'); this.contact.side = side === 'L' ? 'L' : 'R';
     this.contact.start = now; this.contact.dur = Math.max(0.5, Number(dur) || 2.5); this.contact.weight = 0;
     this.contact.target = null;
+    this.contact.variant = Math.floor(Math.random() * 4);
+    this.contact._tapMask = 0; this.contact._peekPhase = Math.random() * 6.28;
     this.metrics.contactCount = (this.metrics.contactCount || 0) + 1;
     this.metrics.contactKind = this.contact.kind;
+    this.metrics.contactWipeVariant = this.contact.kind === 'wipe' ? this.contact.variant : null;
   };
   CylinderEngine.prototype._endContact = function () {
     this.contact.active = false; this.contact.kind = ''; this.contact.weight = 0; this.contactPeek = 0;
     this.metrics.contactActive = false; this.metrics.contactKind = '';
+    this.metrics.contactKnuckleGap = null; this.metrics.contactEyeClearance = null; this.metrics.contactEyesFree = null;
+    this._hideCloth();
+  };
+  // ====================================================================== v90 disc interaction helpers
+  CylinderEngine.prototype._hideCloth = function () {
+    if (this._clothGroup) this._clothGroup.visible = false;
+    this.metrics.contactClothVisible = false;
+    this.metrics.contactClothGap = null;
+    this.metrics.contactClothPenetration = null;
+  };
+  CylinderEngine.prototype._clothTexture = function (T3) {
+    if (this._clothTex) return this._clothTex;
+    var canvas = document.createElement('canvas');
+    canvas.width = 192; canvas.height = 176;
+    var g = canvas.getContext('2d');
+    var w = canvas.width, h = canvas.height, r = 14;
+    g.clearRect(0, 0, w, h);
+    // rounded cloth body (transparent cut corners via alphaTest)
+    g.beginPath();
+    g.moveTo(r, 1); g.lineTo(w - r, 1); g.quadraticCurveTo(w - 1, 1, w - 1, r);
+    g.lineTo(w - 1, h - r); g.quadraticCurveTo(w - 1, h - 1, w - r, h - 1);
+    g.lineTo(r, h - 1); g.quadraticCurveTo(1, h - 1, 1, h - r);
+    g.lineTo(1, r); g.quadraticCurveTo(1, 1, r, 1);
+    g.closePath();
+    var baseGrad = g.createLinearGradient(0, 0, w, h);
+    baseGrad.addColorStop(0, '#2b6088'); baseGrad.addColorStop(0.55, '#1f4f73'); baseGrad.addColorStop(1, '#173f5f');
+    g.fillStyle = baseGrad;
+    g.fill();
+    g.save(); g.clip();
+    // microfiber pile / weave: visible cross-hatching and soft terry texture
+    for (var i = 0; i < 520; i++) {
+      var x = Math.random() * w, y = Math.random() * h, l = 3 + Math.random() * 5;
+      g.strokeStyle = (i % 3 === 0) ? 'rgba(196,224,244,0.14)' : 'rgba(10,34,54,0.18)';
+      g.lineWidth = 1.1;
+      g.beginPath();
+      if (i % 2) { g.moveTo(x, y); g.lineTo(x + l, y + 0.8); }
+      else { g.moveTo(x, y); g.lineTo(x + 0.8, y + l); }
+      g.stroke();
+    }
+    // woven border seams
+    g.strokeStyle = 'rgba(190,218,236,0.55)'; g.lineWidth = 3;
+    g.strokeRect(8, 8, w - 16, h - 16);
+    g.strokeStyle = 'rgba(12,42,66,0.5)'; g.lineWidth = 1.4;
+    g.strokeRect(13, 13, w - 26, h - 26);
+    // diagonal fold shading + crease
+    var grd = g.createLinearGradient(0, 0, w, h);
+    grd.addColorStop(0, 'rgba(255,255,255,0.10)'); grd.addColorStop(0.5, 'rgba(0,0,0,0.0)'); grd.addColorStop(1, 'rgba(4,20,34,0.34)');
+    g.fillStyle = grd; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(8,28,46,0.35)'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(16, h - 20); g.lineTo(w - 26, 22); g.stroke();
+    g.strokeStyle = 'rgba(200,226,242,0.22)'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(19, h - 16); g.lineTo(w - 23, 26); g.stroke();
+    g.restore();
+    var tex = new T3.CanvasTexture(canvas);
+    tex.anisotropy = 4;
+    this._clothTex = tex;
+    return tex;
+  };
+  CylinderEngine.prototype._ensureCloth = function () {
+    if (this._clothGroup) return this._clothGroup;
+    var T3 = root.THREE;
+    if (!T3 || !this.scene) return null;
+    var grp = new T3.Group();
+    grp.visible = false;
+    grp.frustumCulled = false;
+    var self = this;
+    function layer(w, h, offZ, mat) {
+      var geo = new T3.PlaneGeometry(w, h, 12, 12);
+      var pos = geo.attributes.position;
+      for (var i = 0; i < pos.count; i++) {
+        var x = pos.getX(i), y = pos.getY(i);
+        var wave = 0.0034 * Math.sin(x * 34 + 1.1) + 0.0026 * Math.sin(y * 29 + 0.4) + 0.0030 * Math.cos(x * 17) * Math.cos(y * 13);
+        var crease = 0.0055 * Math.exp(-Math.pow((x * 0.7 + y * 0.55 - 0.012) / 0.026, 2));
+        var edge = 1 - 0.35 * Math.pow(Math.abs(x) / (w / 2), 6);
+        // conform softly to the cylinder curvature so the cloth lies on the curved pane
+        var curve = -0.68 * x * x;
+        pos.setZ(i, offZ + curve + wave * edge + crease * (offZ > -0.003 ? 1 : 0.4));
+        pos.setX(i, x * (1 + 0.012 * Math.cos(y * 26)));
+      }
+      geo.computeVertexNormals();
+      var m = new T3.Mesh(geo, mat);
+      m.frustumCulled = false;
+      return m;
+    }
+    var tex = this._clothTexture(T3);
+    var mainMat = new T3.MeshStandardMaterial({ map: tex, color: 0xa9c1d2, roughness: 0.98, metalness: 0.0, side: T3.DoubleSide, alphaTest: 0.35, transparent: false });
+    var backMat = new T3.MeshStandardMaterial({ map: tex, color: 0x6f8799, roughness: 0.99, metalness: 0.0, side: T3.DoubleSide, alphaTest: 0.35, transparent: false });
+    var hemMat = new T3.MeshStandardMaterial({ color: 0x173b57, roughness: 0.97, metalness: 0.0, side: T3.DoubleSide });
+    var main = layer(0.176, 0.164, 0.0, mainMat);
+    var back = layer(0.179, 0.167, -0.0042, backMat);
+    var hem = layer(0.168, 0.026, 0.0026, hemMat);
+    hem.position.set(0, 0.064, 0);
+    // small folded lower corner as visible second fabric layer
+    var fold = layer(0.088, 0.070, 0.0022, hemMat);
+    fold.position.set(0.040, -0.043, 0.001);
+    fold.rotation.z = 0.06;
+    grp.add(back); grp.add(main); grp.add(hem); grp.add(fold);
+    this.scene.add(grp);
+    this._clothGroup = grp;
+    this._clothMain = main;
+    return grp;
+  };
+  CylinderEngine.prototype._updateCloth = function (side, nRef, lift, scale, visible) {
+    var grp = this._ensureCloth();
+    if (!grp) return;
+    if (!visible) { this._hideCloth(); return; }
+    var T3 = root.THREE, b = this.bones;
+    var hand = b['b__' + side + '_Hand__'], mid = b['b__' + side + '_Mid0__'], idx = b['b__' + side + '_Index0__'], pink = b['b__' + side + '_Pinky0__'];
+    if (!hand || !mid || !idx || !pink) { this._hideCloth(); return; }
+    this.root.updateMatrixWorld(true);
+    var pW = new T3.Vector3(), pM = new T3.Vector3(), pI = new T3.Vector3(), pP = new T3.Vector3();
+    hand.getWorldPosition(pW); mid.getWorldPosition(pM); idx.getWorldPosition(pI); pink.getWorldPosition(pP);
+    var v = pM.clone().sub(pW); if (v.lengthSq() < 1e-8) return; v.normalize();
+    var u = pI.clone().sub(pP); u.sub(v.clone().multiplyScalar(u.dot(v)));
+    if (u.lengthSq() < 1e-8) u.set(1, 0, 0); u.normalize();
+    var n = new T3.Vector3().crossVectors(u, v).normalize();
+    if (nRef && n.dot(nRef) < 0) { n.negate(); u.crossVectors(v, n).normalize(); }
+    // cloth rests over palm and fingers, centered along the hand, just in front of the palm
+    var center = pW.clone().add(v.clone().multiplyScalar(0.074)).add(n.clone().multiplyScalar(0.033 + (lift || 0)));
+    grp.position.copy(center);
+    grp.quaternion.setFromRotationMatrix(new T3.Matrix4().makeBasis(u, v, n));
+    grp.scale.setScalar(scale || 1);
+    grp.visible = true;
+    grp.updateMatrixWorld(true);
+    this.metrics.contactClothVisible = true;
+    // gap / penetration of cloth outer surface against curved disc
+    var R = (this.contact.surfaceR || 0.72) * (scale || 1);
+    var maxOut = -Infinity;
+    var corners = [[-0.086, -0.080], [0.086, -0.080], [-0.086, 0.080], [0.086, 0.080], [0, 0], [0, 0.07], [0, -0.07], [0.05, 0], [-0.05, 0]];
+    for (var ci = 0; ci < corners.length; ci++) {
+      var cw = center.clone().add(u.clone().multiplyScalar(corners[ci][0])).add(v.clone().multiplyScalar(corners[ci][1])).add(n.clone().multiplyScalar(0.0085));
+      var sx = Math.min(R * 0.94, Math.abs(cw.x));
+      var surfZ = Math.sqrt(Math.max(0.02, R * R - sx * sx));
+      maxOut = Math.max(maxOut, cw.z - surfZ);
+    }
+    this.metrics.contactClothGap = Math.round((-maxOut) * 1000) / 1000;
+    this.metrics.contactClothPenetration = Math.round(maxOut * 1000) / 1000;
+  };
+  CylinderEngine.prototype._applyWorldDelta = function (bone, qDelta, weight) {
+    if (!bone || !bone.parent || !weight) return;
+    var T3 = root.THREE;
+    var pq = new T3.Quaternion(), qUse = new T3.Quaternion();
+    bone.parent.getWorldQuaternion(pq);
+    qUse.slerpQuaternions(new T3.Quaternion(), qDelta, weight);
+    var deltaLocal = pq.clone().invert().multiply(qUse).multiply(pq);
+    bone.quaternion.premultiply(deltaLocal);
+    bone.updateMatrixWorld(true);
+  };
+  CylinderEngine.prototype._rotateRestAxis = function (name, ax, ay, az, angle, weight) {
+    var b = this.bones && this.bones[name], T3 = root.THREE;
+    if (!b || !this.rest[name] || !angle || !weight) return;
+    var axis = this._restAxisInParent(name, new T3.Vector3(ax, ay, az));
+    if (!axis || axis.lengthSq() < 1e-8) return;
+    axis.normalize();
+    var q = new T3.Quaternion().setFromAxisAngle(axis, angle * weight);
+    b.quaternion.premultiply(q);
+  };
+  CylinderEngine.prototype._contactBody = function (lean, knee, headYaw, headPitch, bodyRoll, weight) {
+    if (!weight) return;
+    var l = (lean || 0) * weight, k = (knee || 0) * weight, hr = (headYaw || 0) * weight, hp = (headPitch || 0) * weight, roll = (bodyRoll || 0) * weight;
+    // slight forward torso lean distributed through the spine, head follows
+    this._rotateRestAxis('b__Spine0__', 1, 0, 0, l * 0.42, 1);
+    this._rotateRestAxis('b__Spine1__', 1, 0, 0, l * 0.48, 1);
+    this._rotateRestAxis('b__Spine2__', 1, 0, 0, l * 0.36, 1);
+    this._rotateRestAxis('b__Neck__', 1, 0, 0, -l * 0.22 + hp * 0.35, 1);
+    this._rotateRestAxis('b__Head__', 1, 0, 0, -l * 0.16 + hp * 0.65, 1);
+    // look left/right and weight shift
+    this._rotateRestAxis('b__Neck__', 0, 1, 0, hr * 0.34, 1);
+    this._rotateRestAxis('b__Head__', 0, 1, 0, hr * 0.66, 1);
+    this._rotateRestAxis('b__Pelvis__', 0, 0, 1, roll * 0.45, 1);
+    this._rotateRestAxis('b__Spine0__', 0, 0, 1, -roll * 0.25, 1);
+    this._rotateRestAxis('b__Spine2__', 0, 0, 1, -roll * 0.20, 1);
+    this._rotateRestAxis('b__Head__', 0, 0, 1, roll * 0.20, 1);
+    // lightly bent knees and ankles to keep feet flat (grounded below)
+    if (k) {
+      this._rotateRestAxis('b__L_Thigh__', 1, 0, 0, -k * 0.62, 1);
+      this._rotateRestAxis('b__R_Thigh__', 1, 0, 0, -k * 0.62, 1);
+      this._rotateRestAxis('b__L_Calf__', 1, 0, 0, k * 1.28, 1);
+      this._rotateRestAxis('b__R_Calf__', 1, 0, 0, k * 1.28, 1);
+      this._rotateRestAxis('b__L_Foot__', 1, 0, 0, -k * 0.66, 1);
+      this._rotateRestAxis('b__R_Foot__', 1, 0, 0, -k * 0.66, 1);
+    }
+    this.root.updateMatrixWorld(true);
+  };
+  CylinderEngine.prototype._solveArmToTarget = function (side, target, weight, poleVec) {
+    var T3 = root.THREE, b = this.bones;
+    var upper = b['b__' + side + '_UpperArm__'], fore = b['b__' + side + '_Forearm__'], hand = b['b__' + side + '_Hand__'];
+    if (!upper || !fore || !hand || weight <= 0.001) return;
+    this.root.updateMatrixWorld(true);
+    var upPos = new T3.Vector3(), foPos = new T3.Vector3(), haPos = new T3.Vector3();
+    upper.getWorldPosition(upPos); fore.getWorldPosition(foPos); hand.getWorldPosition(haPos);
+    var L1 = upPos.distanceTo(foPos), L2 = foPos.distanceTo(haPos);
+    var toT = target.clone().sub(upPos), dist = toT.length();
+    if (dist < 1e-4) return;
+    var dir = toT.clone().multiplyScalar(1 / dist);
+    var d = clamp(dist, Math.abs(L1 - L2) + 0.02, L1 + L2 - 0.012);
+    var d1 = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+    var h = Math.sqrt(Math.max(0, L1 * L1 - d1 * d1));
+    var pole = poleVec ? poleVec.clone() : new T3.Vector3((side === 'L' ? 1 : -1) * 0.45, -0.85, -0.25);
+    pole.sub(dir.clone().multiplyScalar(pole.dot(dir)));
+    if (pole.lengthSq() < 1e-5) pole.set((side === 'L' ? 1 : -1) * 0.4, -0.8, -0.2);
+    pole.normalize();
+    var elbow = upPos.clone().add(dir.clone().multiplyScalar(d1)).add(pole.multiplyScalar(h));
+    var curDir = foPos.clone().sub(upPos).normalize();
+    var desDir = elbow.clone().sub(upPos).normalize();
+    var q1 = new T3.Quaternion().setFromUnitVectors(curDir, desDir);
+    this._applyWorldDelta(upper, q1, weight);
+    this.root.updateMatrixWorld(true);
+    fore.getWorldPosition(foPos); hand.getWorldPosition(haPos);
+    var cur2 = haPos.clone().sub(foPos).normalize();
+    var des2 = target.clone().sub(foPos).normalize();
+    var q2 = new T3.Quaternion().setFromUnitVectors(cur2, des2);
+    this._applyWorldDelta(fore, q2, weight);
+    this.root.updateMatrixWorld(true);
+  };
+  CylinderEngine.prototype._orientHandBasis = function (side, vDes, nDes, weight) {
+    var T3 = root.THREE, b = this.bones;
+    var hand = b['b__' + side + '_Hand__'], hIdx = b['b__' + side + '_Index0__'], hPink = b['b__' + side + '_Pinky0__'], hMid = b['b__' + side + '_Mid0__'];
+    if (!hand || !hIdx || !hPink || !hMid || weight <= 0.001) return;
+    var sign = side === 'L' ? 1 : -1;
+    this.root.updateMatrixWorld(true);
+    var pW = new T3.Vector3(), pI = new T3.Vector3(), pP = new T3.Vector3(), pM = new T3.Vector3();
+    hand.getWorldPosition(pW); hIdx.getWorldPosition(pI); hPink.getWorldPosition(pP); hMid.getWorldPosition(pM);
+    var vCur = pM.clone().sub(pW); if (vCur.lengthSq() < 1e-8) return;
+    vCur.normalize();
+    var uRaw = pI.clone().sub(pP), uCur = uRaw.sub(vCur.clone().multiplyScalar(uRaw.dot(vCur)));
+    if (uCur.lengthSq() < 1e-8) return;
+    uCur.normalize();
+    var nCur = new T3.Vector3().crossVectors(uCur, vCur).normalize();
+    var medial = new T3.Vector3(-sign, 0, 0);
+    if (nCur.dot(medial) < 0) { nCur.negate(); uCur.crossVectors(vCur, nCur).normalize(); }
+    var vd = vDes.clone().normalize();
+    var nd = nDes.clone().addScaledVector(vd, -nDes.dot(vd));
+    if (nd.lengthSq() < 1e-8) nd.set(0, -1, 0); nd.normalize();
+    var ud = new T3.Vector3().crossVectors(vd, nd).normalize();
+    // keep handedness consistent with current hand (do not mirror the hand)
+    var qCur = new T3.Quaternion().setFromRotationMatrix(new T3.Matrix4().makeBasis(uCur, vCur, nCur));
+    var qDes = new T3.Quaternion().setFromRotationMatrix(new T3.Matrix4().makeBasis(ud, vd, nd));
+    var qHand = qDes.multiply(qCur.clone().invert());
+    this._applyWorldDelta(hand, qHand, weight);
+    this.root.updateMatrixWorld(true);
+  };
+  CylinderEngine.prototype._aimBoneDir = function (boneName, childName, desiredDir, weight) {
+    var T3 = root.THREE, b = this.bones;
+    var bone = b[boneName], child = b[childName];
+    if (!bone || !child || weight <= 0.001) return;
+    var p0 = new T3.Vector3(), p1 = new T3.Vector3();
+    bone.getWorldPosition(p0); child.getWorldPosition(p1);
+    var cur = p1.clone().sub(p0);
+    if (cur.lengthSq() < 1e-9) return;
+    cur.normalize();
+    var d = desiredDir.clone();
+    if (d.lengthSq() < 1e-9) return;
+    d.normalize();
+    var q = new T3.Quaternion().setFromUnitVectors(cur, d);
+    this._applyWorldDelta(bone, q, weight);
+  };
+  CylinderEngine.prototype._curlHand = function (side, vDes, nDes, curl, thumbCurl, weight) {
+    if (weight <= 0.001) return;
+    var T3 = root.THREE, b = this.bones;
+    var vd = vDes.clone().normalize();
+    var nd = nDes.clone().addScaledVector(vd, -nDes.dot(vd));
+    if (nd.lengthSq() < 1e-8) nd.set(0, -1, 0); nd.normalize();
+    var ud = new T3.Vector3().crossVectors(vd, nd).normalize();
+    var chains = [['Index', 1.0], ['Mid', 1.0], ['Ring', 1.0], ['Pinky', 0.95]];
+    for (var ci = 0; ci < chains.length; ci++) {
+      var fn = chains[ci][0], cf = chains[ci][1] * curl;
+      var a0 = 1.10 * cf, a1 = 2.02 * cf, a2 = 2.34 * cf;
+      var dirs = [
+        vd.clone().multiplyScalar(Math.cos(a0)).add(nd.clone().multiplyScalar(Math.sin(a0))),
+        vd.clone().multiplyScalar(Math.cos(a1)).add(nd.clone().multiplyScalar(Math.sin(a1))),
+        vd.clone().multiplyScalar(Math.cos(a2)).add(nd.clone().multiplyScalar(Math.sin(a2)))
+      ];
+      this._aimBoneDir('b__' + side + '_' + fn + '0__', 'b__' + side + '_' + fn + '1__', dirs[0], weight);
+      this._aimBoneDir('b__' + side + '_' + fn + '1__', 'b__' + side + '_' + fn + '2__', dirs[1], weight);
+      // distal orientation: use child2 direction via third bone or same as mid
+      var b2 = b['b__' + side + '_' + fn + '2__'], b1 = b['b__' + side + '_' + fn + '1__'];
+      if (b2 && b1) {
+        var p0 = new T3.Vector3(), p1 = new T3.Vector3();
+        b1.getWorldPosition(p1);
+        var tip = new T3.Vector3(); b2.getWorldPosition(tip);
+        // approximate distal direction using bone2 local length along its parent; aim bone2 via its own matrix? use helper with child2 impossible (no child); rotate around same axis via quaternion based on current transform orientation
+        // use small local rotation around palm normal axis for natural tip curl
+        var axisWorld = ud.clone();
+        var q = new T3.Quaternion().setFromAxisAngle(axisWorld, 0);
+        // rotate bone2 in world around axis roughly perpendicular to finger (u) by extra curl delta
+        var extra = Math.max(0, (2.34 - 2.02) * cf);
+        var segAxis = new T3.Vector3().crossVectors(vd, nd).normalize(); // ~u
+        var signCurl = 1;
+        // rotate around u axis toward palm normal
+        var qTip = new T3.Quaternion().setFromAxisAngle(segAxis, -extra * 1.0 * (side === 'L' ? -1 : 1) * 0 + 0); // fallback below
+      }
+    }
+    // Thumb: fold loosely across the curled fingers / palm
+    var tc = (thumbCurl === undefined ? curl * 0.75 : thumbCurl);
+    var tDirs = [
+      vd.clone().multiplyScalar(0.35).add(nd.clone().multiplyScalar(0.45 * tc)).add(ud.clone().multiplyScalar(-0.55 * tc)).normalize(),
+      vd.clone().multiplyScalar(0.15).add(nd.clone().multiplyScalar(0.65 * tc)).add(ud.clone().multiplyScalar(0.15 * tc)).normalize(),
+      vd.clone().multiplyScalar(0.05).add(nd.clone().multiplyScalar(0.72 * tc)).add(ud.clone().multiplyScalar(0.20 * tc)).normalize()
+    ];
+    this._aimBoneDir('b__' + side + '_Thumb0__', 'b__' + side + '_Thumb1__', tDirs[0], weight);
+    this._aimBoneDir('b__' + side + '_Thumb1__', 'b__' + side + '_Thumb2__', tDirs[1], weight * tc);
+  };
+
+  CylinderEngine.prototype._contactEnvelope = function (c, elapsed, dt, rampIn, rampOut) {
+    var rampI = rampIn || 0.45, rampO = rampOut || 0.55;
+    var t = c.active ? Math.min(clamp(elapsed / rampI, 0, 1), clamp((c.dur - elapsed) / rampO, 0, 1)) : 0;
+    c.weight += (t - c.weight) * (1 - Math.exp(-dt / 0.075));
+    return clamp(c.weight, 0, 1);
+  };
+  CylinderEngine.prototype._stepSmooth = function (x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+  CylinderEngine.prototype._applyDiscKnock = function (now, dt, c) {
+    var T3 = root.THREE, b = this.bones, side = c.side, sign = side === 'L' ? 1 : -1;
+    if (!b['b__R_UpperArm__']) return;
+    var scale = Number(this.calibration.avatar_scale) || 1;
+    var R = c.surfaceR * scale;
+    var elapsed = c.active ? clamp(now - c.start, 0, c.dur) : c.dur;
+    var dur = Math.max(4.5, c.dur || 7.2);
+    var w = this._contactEnvelope(c, elapsed, dt, 0.55, 0.8);
+    this.metrics.contactWeight = Math.round(w * 100) / 100;
+    this.metrics.contactPeek = 0;
+    this._hideCloth();
+    if (w <= 0.006) { if (!c.active) { c.kind = ''; this.metrics.contactActive = false; } return; }
+    var smooth = this._stepSmooth;
+    var raise = smooth(elapsed / 1.05);
+    var peekStart = 2.48, peekEnd = 4.15;
+    var peekOn = clamp((elapsed - peekStart) / 0.45, 0, 1) * clamp((peekEnd - elapsed) / 0.55, 0, 1);
+    peekOn = smooth(peekOn);
+    var lowerStart = 4.25;
+    var lower = smooth((elapsed - lowerStart) / Math.max(0.8, dur - lowerStart - 0.35));
+    var tap = 0, tapIndex = -1;
+    var knockStarts = [1.30, 1.72, 2.14], knockW = 0.17;
+    for (var ki = 0; ki < knockStarts.length; ki++) {
+      var dtk = elapsed - knockStarts[ki];
+      if (dtk >= 0 && !(c._tapMask & (1 << ki))) {
+        c._tapMask |= (1 << ki);
+        if (this.options && this.options.onKnock) { try { this.options.onKnock(ki); } catch (e) {} }
+      }
+      if (dtk >= 0 && dtk < knockW && tapIndex < 0) { tap = Math.sin(Math.PI * dtk / knockW); tapIndex = ki; }
+    }
+    // full-body participation: lean and look curiously after knocking
+    var lean = 0.055 + 0.13 * peekOn;
+    var knee = 0.045 + 0.075 * peekOn;
+    var headYaw = Math.sin((elapsed - peekStart) * 2.1 + (c._peekPhase || 0)) * 0.30 * peekOn;
+    var headPitch = 0.02 * peekOn;
+    var bodyRoll = Math.sin((elapsed - peekStart) * 1.5) * 0.025 * peekOn;
+    this._contactBody(lean * raise * (1 - lower), knee * raise * (1 - lower), headYaw, headPitch, bodyRoll, w);
+    this.root.updateMatrixWorld(true);
+    try { this._groundPose(); } catch (e) {}
+    this.root.updateMatrixWorld(true);
+    // resting wrist and knocking target on curved disc surface
+    var rest = new T3.Vector3(sign * 0.22, 1.04, 0.11);
+    var cx = sign * 0.135;
+    var cy = 1.36 + 0.010 * Math.sin(elapsed * 1.6) - 0.035 * peekOn;
+    var zSurf = Math.sqrt(Math.max(0.05, R * R - cx * cx));
+    var contactZ = zSurf - 0.126 + 0.030 * tap - 0.012 * peekOn;
+    var contact = new T3.Vector3(cx, cy, contactZ);
+    var target = rest.clone().lerp(contact, raise).lerp(rest, lower);
+    c.target = [Math.round(target.x * 1000) / 1000, Math.round(target.y * 1000) / 1000, Math.round(target.z * 1000) / 1000];
+    // solve arm toward disc; elbow down/out; hand turns into a loose fist pointing knuckles to disc (palm down)
+    this._solveArmToTarget(side, target, w, new T3.Vector3(sign * 0.55, -0.78, -0.30));
+    var curlAmt = (0.96 * raise * (1 - lower * 0.85)) + 0.12;
+    var vDes = new T3.Vector3(0, 0, 1); // wrist -> knuckles toward disc
+    var nDes = new T3.Vector3(0, -1, 0); // palm down
+    if (tap > 0) { vDes.add(new T3.Vector3(0, 0.03 * tap, 0)); }
+    this._orientHandBasis(side, vDes, nDes, w * 0.98);
+    this._curlHand(side, vDes, nDes, curlAmt, Math.min(1, curlAmt * 0.8), w);
+    this.root.updateMatrixWorld(true);
+    // penetration / knuckle contact diagnostics against curved surface
+    var maxZ = -Infinity, knuckleMax = -Infinity;
+    var names = ['b__' + side + '_Hand__', 'b__' + side + '_Index0__', 'b__' + side + '_Index1__', 'b__' + side + '_Index2__',
+      'b__' + side + '_Mid0__', 'b__' + side + '_Mid1__', 'b__' + side + '_Mid2__', 'b__' + side + '_Ring1__', 'b__' + side + '_Ring2__',
+      'b__' + side + '_Pinky1__', 'b__' + side + '_Thumb1__', 'b__' + side + '_Thumb2__'];
+    var v = new T3.Vector3();
+    for (var hi = 0; hi < names.length; hi++) {
+      var hb = b[names[hi]]; if (!hb) continue; hb.getWorldPosition(v);
+      var sx = Math.min(R * 0.94, Math.abs(v.x));
+      var surfZ = Math.sqrt(Math.max(0.02, R * R - sx * sx));
+      maxZ = Math.max(maxZ, v.z - surfZ);
+      if (names[hi].indexOf('1__') >= 0 || names[hi].indexOf('2__') >= 0) knuckleMax = Math.max(knuckleMax, v.z - surfZ);
+    }
+    this.metrics.contactPenetration = Math.round(maxZ * 1000) / 1000;
+    this.metrics.contactKnuckleGap = Math.round((-knuckleMax) * 1000) / 1000;
+    this.metrics.contactSurfaceR = Math.round(R * 1000) / 1000;
+    this.metrics.contactClothVisible = false;
+  };
+  CylinderEngine.prototype._applyDiscPeek = function (now, dt, c) {
+    var T3 = root.THREE, b = this.bones, side = c.side, sign = side === 'L' ? 1 : -1;
+    if (!b['b__R_UpperArm__']) return;
+    var scale = Number(this.calibration.avatar_scale) || 1;
+    var elapsed = c.active ? clamp(now - c.start, 0, c.dur) : c.dur;
+    var dur = Math.max(3.6, c.dur || 5.4);
+    var w = this._contactEnvelope(c, elapsed, dt, 0.65, 0.8);
+    this.metrics.contactWeight = Math.round(w * 100) / 100;
+    this._hideCloth();
+    if (w <= 0.006) { if (!c.active) { c.kind = ''; this.metrics.contactActive = false; this.contactPeek = 0; } return; }
+    var smooth = this._stepSmooth;
+    var raise = smooth(elapsed / 0.95);
+    var lower = smooth((elapsed - (dur - 1.15)) / 1.0);
+    var lookEnv = clamp((elapsed - 0.7) / 0.6, 0, 1) * clamp((dur - 0.8 - elapsed) / 0.7, 0, 1);
+    lookEnv = smooth(lookEnv);
+    var phase = c._peekPhase || 0;
+    var headYaw = Math.sin((elapsed - 0.7) * 1.75 + phase) * 0.34 * lookEnv;
+    var glance = Math.sin((elapsed - 0.7) * 3.4) * 0.06 * lookEnv;
+    var headPitch = 0.025 * lookEnv;
+    var bodyRoll = Math.sin((elapsed - 0.7) * 0.85) * 0.035 * lookEnv;
+    var leanAmt = 0.18;
+    var kneeAmt = 0.13;
+    var env = raise * (1 - lower);
+    this._contactBody(leanAmt * env, kneeAmt * env, headYaw, headPitch, bodyRoll, w);
+    // slight weight shift of whole body
+    if (bodyRoll) { try { this.root.position.x += bodyRoll * 0.16 * scale; } catch (e) {} }
+    this.root.updateMatrixWorld(true);
+    try { this._groundPose(); } catch (e) {}
+    if (bodyRoll) { try { this.root.position.x += bodyRoll * 0.12 * scale; } catch (e) {} }
+    this.root.updateMatrixWorld(true);
+    // compute hand target above the eyebrows based on actual eye/head world positions (after lean)
+    var eL = b['b__L_Eye__'], eR = b['b__R_Eye__'], hd = b['b__Head__'];
+    var eyeMid = new T3.Vector3();
+    if (eL && eR) { var vl = new T3.Vector3(), vr = new T3.Vector3(); eL.getWorldPosition(vl); eR.getWorldPosition(vr); eyeMid.copy(vl).add(vr).multiplyScalar(0.5); }
+    else if (hd) { hd.getWorldPosition(eyeMid); eyeMid.y += 0.07; }
+    // forehead shade: hand above brows, in front of forehead, fingers pointing inward across brow, palm down
+    var px = eyeMid.x + sign * 0.095;
+    var py = eyeMid.y + 0.090;
+    var pz = eyeMid.z + 0.045;
+    var rest = new T3.Vector3(sign * 0.22, 1.04, 0.11);
+    var shade = new T3.Vector3(px, py, pz);
+    var target = rest.clone().lerp(shade, env);
+    // lead the hand up/down along the side of the face until it clears the eye line,
+    // so raising/lowering never crosses in front of the eyes.
+    var sideNeed = clamp((eyeMid.y + 0.088 - target.y) / 0.07, 0, 1);
+    target.x += sign * 0.185 * sideNeed;
+    // subtle scanning movement of hand with head
+    target.x += headYaw * 0.025;
+    target.y += glance * 0.10;
+    c.target = [Math.round(target.x * 1000) / 1000, Math.round(target.y * 1000) / 1000, Math.round(target.z * 1000) / 1000];
+    this._solveArmToTarget(side, target, w, new T3.Vector3(sign * 0.95, -0.28, -0.42));
+    var vDes = new T3.Vector3(-sign * 0.92, 0.10, 0.32).normalize();
+    var nDes = new T3.Vector3(0, -1, 0); // palm down shading above the eyes
+    this._orientHandBasis(side, vDes, nDes, w * 0.96);
+    this._curlHand(side, vDes, nDes, 0.12, 0.16, w);
+    // natural look: add slight eye turn toward scan direction
+    try {
+      ['b__L_Eye__', 'b__R_Eye__'].forEach(function (en) {
+        var eb = b[en]; if (!eb) return;
+        var axis = new T3.Vector3(0, 1, 0);
+        var q = new T3.Quaternion().setFromAxisAngle(axis, (headYaw * 0.35 + glance) * 0.5);
+        eb.quaternion.premultiply(q);
+      });
+    } catch (e) {}
+    this.root.updateMatrixWorld(true);
+    // metrics: both eyes remain unobstructed by hand/fingers in front of the face;
+    // vertical clearance reports the shading hand position relative to the eye line.
+    var minClear = Infinity, eyeFree = true;
+    try {
+      var handP = new T3.Vector3(); b['b__' + side + '_Hand__'].getWorldPosition(handP);
+      if (eL && eR) {
+        var vl2 = new T3.Vector3(), vr2 = new T3.Vector3(); eL.getWorldPosition(vl2); eR.getWorldPosition(vr2);
+        var lowY = Math.min(vl2.y, vr2.y), highY = Math.max(vl2.y, vr2.y);
+        var midX = (vl2.x + vr2.x) * 0.5, midZ = (vl2.z + vr2.z) * 0.5;
+        minClear = handP.y - highY;
+        var checkNames = ['Hand', 'Index1', 'Index2', 'Mid1', 'Mid2', 'Ring1', 'Ring2', 'Pinky1', 'Pinky2', 'Thumb1', 'Thumb2'];
+        for (var ci2 = 0; ci2 < checkNames.length; ci2++) {
+          var fb = b['b__' + side + '_' + checkNames[ci2] + '__']; if (!fb) continue;
+          var fp = new T3.Vector3(); fb.getWorldPosition(fp);
+          if (fp.y > lowY - 0.018 && fp.y < highY + 0.025 &&
+              Math.abs(fp.x - midX) < 0.085 && fp.z > midZ - 0.010) eyeFree = false;
+        }
+      }
+    } catch (e) {}
+    this.metrics.contactPenetration = 0;
+    this.metrics.contactEyeClearance = Math.round((minClear === Infinity ? 0 : minClear) * 1000) / 1000;
+    this.metrics.contactEyesFree = !!eyeFree;
+    this.metrics.contactPeek = w;
+    this.contactPeek = w;
+    this.metrics.contactSurfaceR = Math.round((c.surfaceR || 0.72) * scale * 1000) / 1000;
+    this.metrics.contactClothVisible = false;
+  };
+  CylinderEngine.prototype._applyDiscWipe = function (now, dt, c) {
+    var T3 = root.THREE, b = this.bones, side = c.side, sign = side === 'L' ? 1 : -1;
+    if (!b['b__R_UpperArm__']) return;
+    var scale = Number(this.calibration.avatar_scale) || 1;
+    var R = c.surfaceR * scale;
+    var elapsed = c.active ? clamp(now - c.start, 0, c.dur) : c.dur;
+    var dur = Math.max(6.5, c.dur || 8.2);
+    var w = this._contactEnvelope(c, elapsed, dt, 0.55, 0.7);
+    this.metrics.contactWeight = Math.round(w * 100) / 100;
+    this.metrics.contactPeek = 0;
+    if (w <= 0.006) { this._hideCloth(); if (!c.active) { c.kind = ''; this.metrics.contactActive = false; } return; }
+    var smooth = this._stepSmooth;
+    var raise = smooth(elapsed / 1.05);
+    var lower = smooth((elapsed - (dur - 1.45)) / 1.35);
+    var wipeEnv = clamp((elapsed - 0.85) / 0.5, 0, 1) * clamp((5.30 - elapsed) / 0.45, 0, 1);
+    wipeEnv = smooth(wipeEnv);
+    var inspectEnv = smooth(clamp((elapsed - 5.35) / 0.35, 0, 1) * clamp((dur - 0.9 - elapsed) / 0.55, 0, 1));
+    var variant = (c.variant === undefined ? 0 : c.variant) % 4;
+    var phase = Math.min(elapsed, 5.30) - 0.85;
+    var px = sign * 0.14, py = 1.36;
+    if (variant === 0) { // horizontal strokes, slight arc
+      px = sign * (0.05 + 0.20 * Math.sin(phase * 2.35));
+      py = 1.33 + 0.048 * Math.sin(phase * 1.05);
+    } else if (variant === 1) { // vertical strokes
+      px = sign * (0.16 + 0.040 * Math.sin(phase * 1.25));
+      py = 1.36 + 0.165 * Math.sin(phase * 2.15);
+    } else if (variant === 2) { // circular polishing
+      px = sign * (0.16 + 0.110 * Math.cos(phase * 2.0));
+      py = 1.36 + 0.130 * Math.sin(phase * 2.0);
+    } else { // gentle zig-zag / diagonal
+      px = sign * (0.14 + 0.140 * Math.sin(phase * 2.65));
+      py = 1.35 + 0.090 * Math.sin(phase * 5.2 + 0.4);
+    }
+    // keep within calibrated cylinder width/height and comfortable arm reach
+    px = clamp(px, -0.34, 0.34);
+    py = clamp(py, 1.18, 1.54);
+    // body leans and shifts with wiping; looks at wiped area during inspection
+    var lean = 0.07 * wipeEnv + 0.11 * inspectEnv;
+    var knee = 0.055 * wipeEnv + 0.075 * inspectEnv;
+    var roll = (px / Math.max(0.1, R)) * 0.42 + Math.sin(phase * 1.1) * 0.03 * wipeEnv;
+    var lookX = px / Math.max(0.25, R);
+    var headYaw = (lookX * 0.42 + (variant === 2 ? Math.sin(phase * 1.0) * 0.10 : 0.04 * Math.sin(phase * 0.85))) * wipeEnv +
+      lookX * 0.62 * inspectEnv;
+    var headPitch = clamp((1.42 - py) * 0.9, -0.08, 0.22) * wipeEnv + 0.07 * inspectEnv;
+    var env = raise * (1 - lower);
+    this._contactBody(lean * env, knee * env, headYaw, headPitch, roll, w);
+    this.root.updateMatrixWorld(true);
+    try { this._groundPose(); } catch (e) {}
+    this.root.updateMatrixWorld(true);
+    // surface point and radial normal following the calibrated cylinder curvature
+    var zSurf = Math.sqrt(Math.max(0.05, R * R - px * px));
+    var nSurf = new T3.Vector3(px / Math.max(0.05, R), 0, zSurf / Math.max(0.05, R)).normalize();
+    var vDes = new T3.Vector3(0, 1, 0); // fingers upward, palm flat on cloth
+    var surfacePoint = new T3.Vector3(px, py, zSurf);
+    // wrist sits behind palm/cloth so cloth outer surface touches the disc without penetration
+    var wipeWrist = surfacePoint.clone().addScaledVector(vDes, -0.076).addScaledVector(nSurf, -0.046);
+    // inspect: pull hand slightly away and look at the cleaned area
+    wipeWrist.addScaledVector(nSurf, -0.105 * inspectEnv);
+    wipeWrist.y += 0.015 * inspectEnv;
+    var rest = new T3.Vector3(sign * 0.22, 1.04, 0.11);
+    var target = rest.clone().lerp(wipeWrist, raise).lerp(rest, lower);
+    c.target = [Math.round(target.x * 1000) / 1000, Math.round(target.y * 1000) / 1000, Math.round(target.z * 1000) / 1000];
+    this._solveArmToTarget(side, target, w, new T3.Vector3(sign * 0.58, -0.78, -0.28));
+    // orient palm flat to curved surface; fingers naturally up; cloth held under fingers/palm
+    this._orientHandBasis(side, vDes, nSurf, w);
+    this._curlHand(side, vDes, nSurf, 0.14, 0.18, w);
+    this.root.updateMatrixWorld(true);
+    // cloth visible only during this active wipe interaction; hidden when lowered/ended
+    var clothVisible = !!(c.active && w > 0.04 && elapsed > 0.35 && elapsed < dur - 0.12);
+    this._updateCloth(side, nSurf, 0.0, scale, clothVisible);
+    // penetration diagnostics: hand/finger bones and cloth against curved disc
+    var maxZ = -Infinity;
+    var names = ['b__' + side + '_Hand__', 'b__' + side + '_Index0__', 'b__' + side + '_Index1__', 'b__' + side + '_Index2__',
+      'b__' + side + '_Mid0__', 'b__' + side + '_Mid1__', 'b__' + side + '_Mid2__', 'b__' + side + '_Ring2__',
+      'b__' + side + '_Pinky2__', 'b__' + side + '_Thumb1__', 'b__' + side + '_Thumb2__'];
+    var v = new T3.Vector3();
+    for (var hi = 0; hi < names.length; hi++) {
+      var hb = b[names[hi]]; if (!hb) continue; hb.getWorldPosition(v);
+      var sx2 = Math.min(R * 0.94, Math.abs(v.x));
+      var sz = Math.sqrt(Math.max(0.02, R * R - sx2 * sx2));
+      maxZ = Math.max(maxZ, v.z - sz);
+    }
+    if (this.metrics.contactClothPenetration !== null && this.metrics.contactClothPenetration !== undefined) maxZ = Math.max(maxZ, this.metrics.contactClothPenetration);
+    this.metrics.contactPenetration = Math.round(maxZ * 1000) / 1000;
+    this.metrics.contactSurfaceR = Math.round(R * 1000) / 1000;
+    this.metrics.contactWipeVariant = variant;
   };
   CylinderEngine.prototype._applyContactIK = function (now, dt) {
     var c = this.contact, b = this.bones;
@@ -2038,11 +2611,16 @@
     this.metrics.contactKind = c.kind || '';
     if (!c.active && c.weight <= 0.02) {
       this.metrics.contactWeight = 0; this.metrics.contactPenetration = null;
+      this._hideCloth();
       if (this.contactPeek > 0.001) this.contactPeek = Math.max(0, this.contactPeek - dt * 2.5);
       return;
     }
     if (!b || !b['b__R_UpperArm__'] || !b['b__R_Forearm__'] || !b['b__R_Hand__']) return;
     if (this.manual && this.manual.paused && this.manual.pausedAt) now = this.manual.pausedAt;
+    if (c.kind === 'knock') return this._applyDiscKnock(now, dt, c);
+    if (c.kind === 'peek') return this._applyDiscPeek(now, dt, c);
+    if (c.kind === 'wipe') return this._applyDiscWipe(now, dt, c);
+    this._hideCloth();
     var T3 = root.THREE, side = c.side === 'L' ? 'L' : 'R', sign = side === 'L' ? 1 : -1;
     var upper = b['b__' + side + '_UpperArm__'], fore = b['b__' + side + '_Forearm__'], hand = b['b__' + side + '_Hand__'];
     if (!upper || !fore || !hand) return;
@@ -2203,12 +2781,12 @@
     // Keep the base clip alive in long rest phases without repeating the same posture clip.
     if (this.modelReady && this.clipMap && Object.keys(this.clipMap).length) {
       if (!this.nextBaseChangeAt) this.nextBaseChangeAt = now + 10 + Math.random() * 8;
-      if (now >= this.nextBaseChangeAt && (this.state === 'IDLE' || this.state === 'RESTING') && !this.activity.active && !this.override && !this.manual.active && this.operatingMode === 'live') {
+      if (now >= this.nextBaseChangeAt && (this.state === 'IDLE' || this.state === 'RESTING') && !this.activity.active && !this.override && !this.manual.active && !this.manual.returning && this.operatingMode === 'live') {
         this._changeBaseClip(now);
       }
     }
     // Optional rare spontaneous speech (not during manual mode).
-    if (c.enabled && c.speech && this.operatingMode === 'live' && this.modelReady && this.state === 'IDLE' && !this.override && this.options.onSpontaneousSpeech) {
+    if (c.enabled && c.speech && this.operatingMode === 'live' && this.modelReady && this.state === 'IDLE' && !this.override && !this.manual.returning && this.options.onSpontaneousSpeech) {
       if (!this.nextSpeechAt) this.nextSpeechAt = now + Math.min(c.speech_min_gap_s, 180) + Math.random() * 40;
       if (now >= this.nextSpeechAt) {
         this.nextSpeechAt = now + c.speech_min_gap_s * (0.85 + Math.random() * 0.45);
@@ -2833,6 +3411,7 @@
     this._endContact();
     this.contactPeek = 0;
     this.procOverlay = null;
+    this.manual.returning = null;
   };
   CylinderEngine.prototype._manualPlay = function (payload, now) {
     payload = payload || {};
@@ -2846,8 +3425,8 @@
     this.operatingMode = 'manual';
     this.manual.lastError = '';
     this._manualCancelLive(now);
-    this._ensureCalmBase(0.6);
-    this.posture = 'standing';
+    if (!this.baseAction) this._ensureCalmBase(0.6);
+    // Keep the current valid body posture as crossfade source (no forced standing reset).
     if (!this._manualReady()) {
       // Model/clips still loading: keep the explicit request pending and start as soon
       // as the clip map is ready. Never silently drop the command or report running.
@@ -2865,6 +3444,7 @@
       return false;
     }
     this.manual.active = true; this.manual.playing = true; this.manual.paused = false; this.manual.pausedByConv = false; this.manual.pausedAt = 0;
+    this.manual.returning = null;
     this.manual.transition = null;
     this._manualStartIndex(idx, now);
     this._updateManualMetrics(now);
@@ -2889,6 +3469,103 @@
     if (p === 'liegend') return 'lying';
     if (p === 'kniend') return 'kneeling';
     return 'standing';
+  };
+  CylinderEngine.prototype._manualFloor = function (p) { return p === 'sitting' || p === 'lying' || p === 'kneeling'; };
+  CylinderEngine.prototype._manualRisePhases = function (fromPosture) {
+    var phases = [];
+    if (fromPosture === 'lying') phases.push({ clip: 'a2_knien_02', offset: 0, dur: 1.5, fade: 1.0, posture: 'kneeling' });
+    phases.push({ clip: 'a2_knien_01', offset: 10.3, dur: 3.6, fade: 0.95, posture: 'kneeling' });
+    return phases;
+  };
+  CylinderEngine.prototype._manualTransitionPhases = function (cur, target) {
+    var floorP = this._manualFloor;
+    if (!this.clipMap || !this.clipMap.a2_knien_01) return [];
+    if (cur === 'standing' && floorP(target)) {
+      // Original archive clip: lower from standing to kneeling (pelvis -0.46 m at ~5.5 s).
+      return [{ clip: 'a2_knien_01', offset: 2.9, dur: 3.15, fade: 1.0, posture: 'kneeling' }];
+    }
+    if (floorP(cur) && target === 'standing') {
+      var phases = [];
+      if (cur === 'lying') phases.push({ clip: 'a2_knien_02', offset: 0, dur: 1.5, fade: 1.0, posture: 'kneeling' });
+      // Original archive clip: rise from kneeling back to standing (11.1 s -> 13.0 s).
+      phases.push({ clip: 'a2_knien_01', offset: 10.3, dur: 3.6, fade: 0.95, posture: 'kneeling' });
+      return phases;
+    }
+    // Sitting <-> lying: bridge over the reclining relaxation clip whose pose blends
+    // monotonically from floor-sitting into lying (no upward bump, floor contact kept).
+    if (this.clipMap.a2lie_aufwachen_05) {
+      if (cur === 'sitting' && target === 'lying') {
+        if (this.manual.currentClip === 'a2lie_aufwachen_05') return [];
+        return [{ clip: 'a2lie_aufwachen_05', offset: 0, dur: 1.35, fade: 1.35, posture: 'sitting' }];
+      }
+      if (cur === 'lying' && target === 'sitting') {
+        if (this.manual.currentClip === 'a2lie_aufwachen_05') return [];
+        return [{ clip: 'a2lie_aufwachen_05', offset: 0, dur: 0.9, fade: 1.0, posture: 'lying' }];
+      }
+    }
+    return [];
+  };
+  CylinderEngine.prototype._manualStartActivityEntry = function (entry, now) {
+    var m = this.manual, e = this._manualEntryInfo(entry);
+    if (!e) return false;
+    if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
+    var def = this._activityDefs.filter(function (d) { return d.id === e.id; })[0];
+    if (!def) { m.lastError = 'Aktivität nicht verfügbar: ' + e.id; return false; }
+    if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
+    this._endContact();
+    m.currentEntry = entry; m.transition = null; m.returning = null;
+    m.current = { type: 'activity', id: def.id, start: now, dur: Infinity };
+    m.currentClip = def.id; m.currentLabel = e.name || def.name || def.id; m.playing = true; m.paused = false; m.lastError = '';
+    this._startActivity(def, now);
+    this._updateManualMetrics(now);
+    return true;
+  };
+  CylinderEngine.prototype._manualBeginReturn = function (now, returnToLive) {
+    var m = this.manual, from = this.posture;
+    if (!this._manualFloor(from) || !this.clipMap || !this.clipMap.a2_knien_01) return false;
+    var phases = this._manualRisePhases(from);
+    if (!phases.length) return false;
+    m.returning = { phases: phases, phase: 0, phaseStart: now, returnToLive: !!returnToLive };
+    m.current = { type: 'return', clip: phases[0].clip, start: now, dur: phases[0].dur };
+    m.currentClip = phases[0].clip; m.currentLabel = 'Aufstehen'; m.currentEntry = null; m.transition = null;
+    this._playOverride(phases[0].clip, { layer: 'manual_transition', fadeIn: phases[0].fade || 0.95, max: phases[0].dur, loop: false, rootMotion: false, offset: phases[0].offset || 0 });
+    return true;
+  };
+  CylinderEngine.prototype._manualUpdateReturn = function (now) {
+    var m = this.manual, r = m.returning;
+    if (!r) return false;
+    var ph = r.phases[r.phase];
+    if (now - r.phaseStart >= ph.dur) {
+      r.phase++;
+      if (r.phase >= r.phases.length) return this._manualFinishReturn(now);
+      r.phaseStart = now;
+      var np = r.phases[r.phase];
+      this._setPosture(np.posture);
+      m.current = { type: 'return', clip: np.clip, start: now, dur: np.dur };
+      m.currentClip = np.clip; m.currentLabel = 'Aufstehen';
+      this._playOverride(np.clip, { layer: 'manual_transition', fadeIn: np.fade || 0.95, max: np.dur, loop: false, rootMotion: false, offset: np.offset || 0 });
+    }
+    return true;
+  };
+  CylinderEngine.prototype._manualFinishReturn = function (now) {
+    var m = this.manual, r = m.returning, toLive = !!(r && r.returnToLive);
+    m.returning = null;
+    if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' || this.override.layer === 'activity')) this._endOverride(0.75);
+    this._ensureCalmBase(0.55);
+    this.posture = 'standing';
+    if (Math.abs(this.stage.x) > 0.01 || Math.abs(this.stage.z) > 0.01 || Math.abs(this._normYaw(this.stage.yaw)) > 0.02) {
+      this._moveStage({ dx: 0, dz: 0, dur: 0.9, front: true });
+    }
+    m.current = null; m.currentClip = ''; m.currentLabel = ''; m.transition = null;
+    m.elapsed = 0; m.duration = 0; m.progress = 0;
+    if (toLive) {
+      this.activity.nextAt = now + 0.35 + Math.random() * 0.45;
+      this.nextBaseChangeAt = now + 8 + Math.random() * 6;
+      this.nextGestureAt = now + 6 + Math.random() * 6;
+      this._pendingBase = '';
+    }
+    this._updateManualMetrics(now);
+    return false;
   };
   CylinderEngine.prototype._manualStartIndex = function (index, now) {
     now = now || this.now();
@@ -2920,14 +3597,23 @@
         if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
         var def = this._activityDefs.filter(function (d) { return d.id === e.id; })[0];
         if (!def) { m.lastError = 'Aktivität nicht verfügbar: ' + e.id; idx++; continue; }
-        if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
-        this._endContact();
-        m.index = idx; m.currentEntry = entry; m.transition = null;
-        m.current = { type: 'activity', id: def.id, start: now, dur: Infinity };
-        m.currentClip = def.id; m.currentLabel = e.name || def.name || def.id; m.playing = true; m.paused = false; m.lastError = '';
-        this._startActivity(def, now);
-        this._updateManualMetrics(now);
-        return true;
+        m.index = idx;
+        if (this._manualFloor(this.posture) && def.group === 'disc') {
+          var risePhases = this._manualRisePhases(this.posture);
+          if (risePhases.length) {
+            if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
+            this._endContact();
+            m.returning = null; m.currentEntry = entry;
+            m.transition = { phases: risePhases, phase: 0, phaseStart: now, targetEntry: entry, targetPosture: 'standing', targetActivity: true };
+            m.current = { type: 'transition', clip: risePhases[0].clip, start: now, dur: risePhases[0].dur };
+            m.currentClip = risePhases[0].clip; m.currentLabel = 'Übergang'; m.playing = true; m.paused = false; m.lastError = '';
+            this._setPosture(risePhases[0].posture);
+            this._playOverride(risePhases[0].clip, { layer: 'manual_transition', fadeIn: risePhases[0].fade || 0.95, max: risePhases[0].dur, loop: false, rootMotion: false, offset: risePhases[0].offset || 0 });
+            this._updateManualMetrics(now);
+            return true;
+          }
+        }
+        return this._manualStartActivityEntry(entry, now);
       }
       var info = this.clipInfo && this.clipInfo[e.clip];
       if (!info || !this.clipMap || !this.clipMap[e.clip]) {
@@ -2942,15 +3628,26 @@
       var curPosture = this.posture;
       var needsTrans = false;
       if (curPosture !== targetPosture) {
-        var floorP = function (p) { return p === 'sitting' || p === 'lying' || p === 'kneeling'; };
-        if ((curPosture === 'standing' && (targetPosture === 'sitting' || targetPosture === 'lying' || targetPosture === 'kneeling')) ||
-            (floorP(curPosture) && targetPosture === 'standing')) needsTrans = true;
+        if ((curPosture === 'standing' && this._manualFloor(targetPosture)) ||
+            (this._manualFloor(curPosture) && targetPosture === 'standing')) needsTrans = true;
+        else if ((curPosture === 'sitting' && targetPosture === 'lying') ||
+                 (curPosture === 'lying' && targetPosture === 'sitting')) {
+          needsTrans = this._manualTransitionPhases(curPosture, targetPosture).length > 0;
+        }
       }
       if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
-      this._ensureCalmBase(0.5);
-      // Smooth posture-dependent crossfade between floor postures (sitting <-> lying).
-      this.manual.transitionFade = (!needsTrans && curPosture !== targetPosture)
-        ? ((targetPosture === 'lying' || curPosture === 'lying') ? 1.35 : 1.0) : 0;
+      // Preserve the last valid posture as crossfade source: no detour through the base pose.
+      // Standing->standing and sitting/lying->same posture crossfade directly without a
+      // transition clip or central return; sitting<->lying keep floor contact (no stand-up).
+      if (!needsTrans) {
+        if (curPosture === targetPosture) {
+          this.manual.transitionFade = targetPosture === 'lying' ? 1.0 : (targetPosture === 'sitting' || targetPosture === 'kneeling' ? 0.9 : 0.7);
+        } else {
+          this.manual.transitionFade = (targetPosture === 'lying' || curPosture === 'lying') ? 1.35 : 1.0;
+        }
+      } else {
+        this.manual.transitionFade = 0;
+      }
       if (needsTrans) this._manualBeginTransition(entry, targetPosture, now);
       else this._manualStartClip(entry, now);
       this._updateManualMetrics(now);
@@ -2983,28 +3680,20 @@
     return true;
   };
   CylinderEngine.prototype._manualBeginTransition = function (entry, targetPosture, now) {
-    var cur = this.posture, phases = [];
-    var floorP = function (p) { return p === 'sitting' || p === 'lying' || p === 'kneeling'; };
-    if (cur === 'standing' && (targetPosture === 'sitting' || targetPosture === 'lying')) {
-      phases = [{ clip: 'a2_knien_02', dur: 1.8, posture: 'kneeling' }];
-    } else if (cur === 'kneeling' && targetPosture === 'standing') {
-      phases = [{ clip: 'a2_knien_08', dur: 5.4, posture: 'standing' }];
-    } else if ((cur === 'sitting' || cur === 'lying') && targetPosture === 'standing') {
-      if (cur === 'lying') phases.push({ clip: 'a2_knien_02', dur: 1.8, posture: 'kneeling' });
-      phases.push({ clip: 'a2_knien_08', dur: 5.4, posture: 'standing' });
-    } else if (cur === 'standing' && targetPosture === 'kneeling') {
-      phases = [];
-    } else if (floorP(cur) && targetPosture === 'sitting' && cur === 'kneeling') {
-      phases = [];
+    var cur = this.posture;
+    var phases = this._manualTransitionPhases(cur, targetPosture);
+    if (!phases.length) {
+      this.manual.transitionFade = (targetPosture === 'lying' || cur === 'lying') ? 1.35 : 0.95;
+      this._manualStartClip(entry, now); return;
     }
-    if (!phases.length) { this._manualStartClip(entry, now); return; }
     this._endContact();
     if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
+    this.manual.returning = null;
     this.manual.transition = { phases: phases, phase: 0, phaseStart: now, targetEntry: entry, targetPosture: targetPosture };
     this.manual.current = { type: 'transition', clip: phases[0].clip, start: now, dur: phases[0].dur };
     this.manual.currentClip = phases[0].clip; this.manual.currentLabel = 'Übergang'; this.manual.playing = true; this.manual.paused = false;
     this._setPosture(phases[0].posture);
-    this._playOverride(phases[0].clip, { layer: 'manual_transition', fadeIn: 0.75, max: phases[0].dur, loop: false, rootMotion: false });
+    this._playOverride(phases[0].clip, { layer: 'manual_transition', fadeIn: phases[0].fade || 0.95, max: phases[0].dur, loop: false, rootMotion: false, offset: phases[0].offset || 0 });
   };
   CylinderEngine.prototype._manualAdvance = function (now) {
     now = now || this.now();
@@ -3026,11 +3715,17 @@
     if (prev < 0) prev = m.loopAll ? m.entries.length - 1 : 0;
     return this._manualStartIndex(prev, now);
   };
-  CylinderEngine.prototype._manualPause = function (fromConv, now) {
+  CylinderEngine.prototype._manualPause = function (fromConv, now, trigger) {
     now = now || this.now();
     var m = this.manual;
     if (!m.active || !m.playing || m.paused) return false;
+    var trig = trigger || (fromConv ? 'conversation' : 'user');
     m.paused = true; m.pausedAt = now;
+    m.lastPauseTrigger = trig; m.pauseCount = (m.pauseCount || 0) + 1;
+    if (!m.pauseLog) m.pauseLog = [];
+    m.pauseLog.push({ at: Math.round(now * 100) / 100, trigger: trig, state: this.state, clip: m.currentClip || '', index: m.index });
+    if (m.pauseLog.length > 20) m.pauseLog.shift();
+    this.metrics.manualPauseTrigger = trig;
     if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' || this.override.layer === 'activity')) {
       try { this.override.action.paused = true; } catch (e) {}
     }
@@ -3042,7 +3737,7 @@
     var m = this.manual;
     if (!m.active || !m.paused) return false;
     var dt = m.pausedAt ? Math.max(0, now - m.pausedAt) : 0;
-    m.paused = false; m.pausedAt = 0;
+    m.paused = false; m.pausedAt = 0; m.pausedByConv = false; m.pausedByConvAt = 0;
     if (this.override) {
       try { this.override.action.paused = false; } catch (e) {}
       if (this.activity.manualMode || m.transition || (m.current && m.current.type === 'activity')) {
@@ -3075,8 +3770,18 @@
     if (!m) return false;
     var wasActive = !!(m.active || m.pending);
     var wasManualActivity = this.activity.manualMode || this.activity.active;
+    var fromFloor = this._manualFloor(this.posture);
     if (wasManualActivity) this._manualCancelActivity(now, true);
     this._endContact(); this.contactPeek = 0;
+    if (fromFloor && this._manualBeginReturn(now, false)) {
+      // Playback stops immediately, but the body returns via the archive rise transition
+      // instead of snapping from floor posture to standing base.
+      m.active = false; m.playing = false; m.paused = false; m.pausedByConv = false; m.pausedAt = 0;
+      m.pending = false; m.pendingPayload = null; m.pendingSince = 0;
+      m.currentEntry = null; m.elapsed = 0; m.duration = 0; m.progress = 0;
+      this._updateManualMetrics(now);
+      return wasActive;
+    }
     this._ensureCalmBase(0.6);
     if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' || this.override.layer === 'activity')) this._endOverride(0.75);
     this.posture = 'standing';
@@ -3092,22 +3797,30 @@
   };
   CylinderEngine.prototype._manualReturnToLive = function () {
     var now = this.now();
-    var wasManual = this.operatingMode === 'manual' || this.manual.active;
+    var wasManual = this.operatingMode === 'manual' || this.manual.active || !!this.manual.returning;
+    var fromFloor = this._manualFloor(this.posture);
     if (this.activity.manualMode || this.activity.active) this._manualCancelActivity(now, true);
     this._endContact(); this.contactPeek = 0;
+    var m = this.manual;
+    m.active = false; m.playing = false; m.paused = false; m.pausedByConv = false; m.pausedAt = 0;
+    m.transition = null; m.current = null; m.currentEntry = null; m.currentClip = ''; m.currentLabel = '';
+    m.pending = false; m.pendingPayload = null; m.pendingSince = 0;
+    m.elapsed = 0; m.duration = 0; m.progress = 0; m.lastError = '';
+    m.pausedByConvAt = 0;
+    this.operatingMode = 'live';
+    this.activity.conversationPaused = false;
+    if (fromFloor && this._manualBeginReturn(now, true)) {
+      // Gentle archive rise transition before live activities resume; no snap to standing.
+      this.activity.nextAt = Infinity;
+      this._updateManualMetrics(now);
+      return wasManual;
+    }
     this._ensureCalmBase(0.6);
     if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' || this.override.layer === 'activity')) this._endOverride(0.75);
     this.posture = 'standing';
     if (Math.abs(this.stage.x) > 0.01 || Math.abs(this.stage.z) > 0.01 || Math.abs(this._normYaw(this.stage.yaw)) > 0.02) {
       this._moveStage({ dx: 0, dz: 0, dur: 0.9, front: true });
     }
-    var m = this.manual;
-    m.active = false; m.playing = false; m.paused = false; m.pausedByConv = false; m.pausedAt = 0;
-    m.transition = null; m.current = null; m.currentEntry = null; m.currentClip = ''; m.currentLabel = '';
-    m.pending = false; m.pendingPayload = null; m.pendingSince = 0;
-    m.elapsed = 0; m.duration = 0; m.progress = 0; m.lastError = '';
-    this.operatingMode = 'live';
-    this.activity.conversationPaused = false;
     // v89: resume automatic live activities immediately after returning to live.
     this.activity.nextAt = now + 0.35 + Math.random() * 0.45;
     this.nextBaseChangeAt = now + 8 + Math.random() * 6;
@@ -3137,6 +3850,7 @@
     m.transition = null; m.current = null; m.currentEntry = null; m.currentClip = ''; m.currentLabel = '';
     m.pending = false; m.pendingPayload = null; m.pendingSince = 0;
     m.elapsed = 0; m.duration = 0; m.progress = 0; m.lastError = '';
+    m.returning = null;
     this.operatingMode = 'manual';
     this.activity.nextAt = Infinity;
     this._updateManualMetrics(now);
@@ -3180,10 +3894,24 @@
     out.manualTransition = !!(m.transition);
     out.manualElapsed = m.elapsed; out.manualDuration = m.duration; out.manualProgress = m.progress;
     out.manualError = m.lastError || '';
+    out.manualPauseOnSpeech = !!m.pauseOnSpeech; out.manualPauseTrigger = m.lastPauseTrigger || '';
+    out.manualPauseCount = m.pauseCount || 0;
+  };
+  CylinderEngine.prototype._conversationBusy = function (now) {
+    if (this.state === 'ATTENTIVE' || this.state === 'LISTENING' || this.state === 'THINKING') return true;
+    if (this.state === 'SPEAKING') {
+      if (this.segments && this.segments.length) return true;
+      if (this.speaking && (!this.speechUntil || now < this.speechUntil + 0.6)) return true;
+      return false;
+    }
+    return false;
   };
   CylinderEngine.prototype._updateManual = function (now, dt) {
     var m = this.manual;
     if (!m) return;
+    if (m.returning) {
+      if (this._manualUpdateReturn(now)) { this._updateManualMetrics(now); return; }
+    }
     if (this.operatingMode !== 'manual') { this._updateManualMetrics(now); return; }
     if (m.pending) {
       // Never report running while waiting for clips/model; expire a stale pending start.
@@ -3194,29 +3922,47 @@
       this._updateManualMetrics(now); return;
     }
     if (!m.active) { this._updateManualMetrics(now); return; }
-    var busy = (this.state === 'ATTENTIVE' || this.state === 'LISTENING' || this.state === 'THINKING' || this.state === 'SPEAKING');
-    if (busy) {
-      if (!m.pausedByConv && m.playing) { this._manualPause(true, now); m.pausedByConv = true; }
+    var busy = this._conversationBusy(now);
+    if (busy && m.pauseOnSpeech) {
+      if (!m.pausedByConv && m.playing) {
+        this._manualPause(true, now, 'conversation');
+        m.pausedByConv = true; m.pausedByConvAt = now;
+        this._queueProc('nod', 0.12, 0.8);
+      }
       this._updateManualMetrics(now); return;
     }
-    if (m.pausedByConv) { m.pausedByConv = false; this._manualResume(true, now); }
+    if (m.pausedByConv) {
+      // spontaneous/listening state must never pause permanently: resume when chat is
+      // finished or after a bounded watchdog even if a stale conversation state lingers.
+      if (!busy || !m.pauseOnSpeech || (m.pausedByConvAt && now - m.pausedByConvAt > 45)) {
+        this._manualResume(true, now);
+      } else {
+        this._updateManualMetrics(now); return;
+      }
+    }
     if (m.paused) { this._updateManualMetrics(now); return; }
     if (m.transition) {
       var tr = m.transition, ph = tr.phases[tr.phase];
       if (now - tr.phaseStart >= ph.dur) {
         tr.phase++;
         if (tr.phase >= tr.phases.length) {
-          var te = tr.targetEntry, tgtPost = tr.targetPosture;
+          var te = tr.targetEntry, tgtPost = tr.targetPosture, wasActivityTarget = !!tr.targetActivity;
           m.transition = null;
-          m.transitionFade = (tgtPost === 'lying' ? 1.25 : 0.9);
-          this._manualStartClip(te, now);
+          if (wasActivityTarget && te && this._manualEntryInfo(te).type === 'activity') {
+            m.transitionFade = 0.85;
+            this._manualStartActivityEntry(te, now);
+          } else {
+            if (tgtPost === 'sitting' && this.posture === 'lying') m.transitionFade = 1.35;
+            else m.transitionFade = (tgtPost === 'lying' ? 1.2 : (tgtPost === 'sitting' ? 1.05 : 0.85));
+            this._manualStartClip(te, now);
+          }
         } else {
           tr.phaseStart = now;
           var np = tr.phases[tr.phase];
           this._setPosture(np.posture);
           m.current = { type: 'transition', clip: np.clip, start: now, dur: np.dur };
           m.currentClip = np.clip; m.currentLabel = 'Übergang';
-          this._playOverride(np.clip, { layer: 'manual_transition', fadeIn: 0.7, max: np.dur, loop: false, rootMotion: false });
+          this._playOverride(np.clip, { layer: 'manual_transition', fadeIn: np.fade || 0.95, max: np.dur, loop: false, rootMotion: false, offset: np.offset || 0 });
         }
       }
       this._updateManualMetrics(now); return;
@@ -3229,7 +3975,7 @@
     this._updateManualMetrics(now);
   };
   CylinderEngine.prototype.manualPlay = function (payload) { return this._manualPlay(payload || {}, this.now()); };
-  CylinderEngine.prototype.manualPause = function () { return this._manualPause(false, this.now()); };
+  CylinderEngine.prototype.manualPause = function () { return this._manualPause(false, this.now(), 'user'); };
   CylinderEngine.prototype.manualResume = function () { return this._manualResume(false, this.now()); };
   CylinderEngine.prototype.manualStop = function () { return this._manualStop(this.now(), { auto: false }); };
   CylinderEngine.prototype.manualNext = function () { if (this.operatingMode !== 'manual') return false; this._manualAdvance(this.now()); return true; };
@@ -3286,6 +4032,8 @@
       index: m.index, count: (m.entries || []).length, loopAll: !!m.loopAll, loopClip: !!m.loopClip,
       currentClip: m.currentClip || '', currentLabel: m.currentLabel || '', transition: !!m.transition,
       elapsed: m.elapsed || 0, duration: m.duration || 0, progress: m.progress || 0, error: m.lastError || '',
+      pauseOnSpeech: !!m.pauseOnSpeech, pausedByConv: !!m.pausedByConv, lastPauseTrigger: m.lastPauseTrigger || '',
+      pauseCount: m.pauseCount || 0, pauseLog: (m.pauseLog || []).slice(-8),
       entries: (m.entries || []).map(function (e) { return { type: e.type, clip: e.clip || '', id: e.id || '', name: e.name || '' }; }) };
   };
 

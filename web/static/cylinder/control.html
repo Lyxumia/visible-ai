@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0f0d0c">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="mateo-build" content="mateo-v89">
+  <meta name="mateo-build" content="mateo-v90">
   <link rel="stylesheet" href="/static/cylinder/control.css?v=9">
 </head>
 <body>
@@ -142,7 +142,9 @@
         <div class="row-buttons manual-loop-row">
           <label class="check"><input id="manualLoopAll" type="checkbox"> Gesamte Wiedergabeliste wiederholen</label>
           <label class="check"><input id="manualLoopClip" type="checkbox"> Aktuelle Animation wiederholen</label>
+          <label class="check"><input id="manualPauseOnSpeech" type="checkbox"> Wiedergabe bei Gesprächen unterbrechen</label>
         </div>
+        <p id="manualPauseDiag" class="hint">Pausenauslöser: noch keine Pause erfasst.</p>
       </article>
       <p class="hint">Aktivieren einer Animation fügt sie sofort zur Wiedergabeliste hinzu, Deaktivieren entfernt sie. Manuelle Wiedergabe hat Vorrang vor dem automatischen Live-Modus. Private Einträge sind nur mit Privatmodus + Outfit Nude verfügbar.</p>
     </section>
@@ -288,6 +290,6 @@
       </div>
     </section>
   </main>
-  <script src="/static/cylinder/control.js?v=9"></script>
+  <script src="/static/cylinder/control.js?v=10"></script>
 </body>
 </html>

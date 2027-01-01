@@ -55,6 +55,32 @@
     return aliases[raw] || 'neutral';
   }
 
+  /* ---------------------------- Knock sound (subtle, optional) ---------------------------- */
+  function playKnockSound(index) {
+    try {
+      var ctx = state.audioCtx;
+      if (!ctx || ctx.state !== 'running' || !state.unlocked) return;
+      var t0 = ctx.currentTime + 0.005 + (Number(index) || 0) * 0.0;
+      var out = ctx.createGain();
+      out.gain.setValueAtTime(0.0001, t0);
+      out.gain.exponentialRampToValueAtTime(0.075, t0 + 0.006);
+      out.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+      out.connect(ctx.destination);
+      // short filtered noise burst (knuckle on glass)
+      var len = Math.max(1, Math.floor(ctx.sampleRate * 0.09));
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+      var src = ctx.createBufferSource(); src.buffer = buf;
+      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(1250, t0); bp.Q.setValueAtTime(1.4, t0);
+      src.connect(bp); bp.connect(out); src.start(t0);
+      // soft low thump for body
+      var osc = ctx.createOscillator(); osc.type = 'sine'; osc.frequency.setValueAtTime(165, t0); osc.frequency.exponentialRampToValueAtTime(80, t0 + 0.09);
+      var og = ctx.createGain(); og.gain.setValueAtTime(0.045, t0); og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
+      osc.connect(og); og.connect(ctx.destination); osc.start(t0); osc.stop(t0 + 0.13);
+    } catch (e) {}
+  }
+
   /* ---------------------------- Engine ---------------------------- */
   function initEngine() {
     state.engine = new window.CylinderEngine(els.canvas, {
@@ -86,7 +112,8 @@
         if (!state.wsReady || state.livePaused || !state.config || !state.config.spontaneous || !state.config.spontaneous.speech) return;
         if (state.turn || state.recording) return;
         wsSend({ type: 'cylinder_spontaneous' });
-      }
+      },
+      onKnock: function (index) { playKnockSound(index); }
     });
     window.__cylinderEngine = state.engine;
   }
@@ -927,6 +954,14 @@
       manualStopped: !!(m.manual && m.manual.stopped), manualProgress: (m.manual && m.manual.progress) || 0,
       manualElapsed: (m.manual && m.manual.elapsed) || 0, manualDuration: (m.manual && m.manual.duration) || 0,
       manualError: (m.manual && m.manual.error) || '',
+      manualPauseOnSpeech: !!(m.manual && m.manual.pauseOnSpeech),
+      manualPausedByConv: !!(m.manual && m.manual.pausedByConv),
+      manualPauseTrigger: (m.manual && m.manual.lastPauseTrigger) || '',
+      manualPauseCount: (m.manual && m.manual.pauseCount) || 0,
+      contactClothVisible: !!m.contactClothVisible, contactClothGap: m.contactClothGap,
+      contactClothPenetration: m.contactClothPenetration,
+      contactKnuckleGap: m.contactKnuckleGap, contactEyeClearance: m.contactEyeClearance,
+      contactEyesFree: !!m.contactEyesFree, contactWipeVariant: m.contactWipeVariant,
       bargeInCount: state.bargeInCount || 0, audioUnderruns: state.audioUnderruns || 0,
       outputLevel: Math.round((state.outputLevel || 0) * 1000) / 1000,
       modelReady: !!m.modelReady, modelLoading: !!m.modelLoading, animationsReady: !!m.animationsReady,

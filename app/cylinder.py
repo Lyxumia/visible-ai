@@ -96,6 +96,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "outfits_by_avatar": {},
     "private_mode": False,
     "live": True,
+    "manual_pause_on_speech": False,
     "mic_enabled": True,
     "voice": "",
     "voice_es": "",
@@ -214,7 +215,7 @@ def _normalize(raw: Any) -> dict[str, Any]:
     if effective in PRIVATE_OUTFITS and not out["private_mode"]:
         effective = "alltag"
     out["outfit"] = effective
-    for key in ("live", "mic_enabled"):
+    for key in ("live", "mic_enabled", "manual_pause_on_speech"):
         if key in raw:
             out[key] = _bool(raw.get(key), out[key])
     for key in ("voice", "voice_es"):
@@ -342,7 +343,7 @@ def update(patch: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(patch, dict):
         return cur
     merged = copy.deepcopy(cur)
-    for key in ("avatar", "private_mode", "live", "mic_enabled", "voice", "voice_es"):
+    for key in ("avatar", "private_mode", "live", "mic_enabled", "manual_pause_on_speech", "voice", "voice_es"):
         if key in patch:
             merged[key] = patch[key]
     if isinstance(patch.get("outfits_by_avatar"), dict):
@@ -422,7 +423,7 @@ def set_runtime(payload: dict[str, Any]) -> dict[str, Any]:
         "manualIndex", "manualCount", "manualLoopAll", "manualLoopClip",
         "clientId", "sessionStart", "build", "lastAckId", "lastAckAction", "lastAckOk", "lastAckTs",
         "mode", "manualPending", "manualStopped", "manualProgress", "manualElapsed", "manualDuration",
-        "manualError", "hidden")}
+        "manualError", "manualPauseOnSpeech", "manualPausedByConv", "manualPauseTrigger", "manualPauseCount", "contactClothVisible", "contactClothGap", "contactClothPenetration", "contactKnuckleGap", "contactEyeClearance", "contactEyesFree", "contactWipeVariant", "hidden")}
     data["ts"] = time.time()
     cid = str(payload.get("clientId") or data.get("clientId") or "").strip()[:80] or "default"
     data["clientId"] = cid
