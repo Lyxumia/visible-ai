@@ -1,0 +1,117 @@
+{
+ "version": "v88",
+ "timestamp": "2027-01-01 16:23:24",
+ "host": "Spooky Windows 11 (Celeron N5105), install dir C:\\Program Files\\VisibleAI",
+ "commit": "15dbdf4",
+ "branch": "opencode/cylinder-edition",
+ "backup_before_rollout": "C:\\Temp\\backup-v87-before-v88 (app, web, data/config.json, data/secrets.json, data/cylinder.json); C:\\Temp\\backup-v84-before-v85 remains original data backup",
+ "update_zip": "C:\\Temp\\v88-update.zip (17 app/web files, 5.9 MB; v86 hair GLBs unchanged, 32 files hash-verified)",
+ "files_verified": {
+  "total": 49,
+  "ok": 49,
+  "bad": []
+ },
+ "health": {
+  "web_build": "mateo-v88",
+  "status": "ok",
+  "cylinder_route": 200,
+  "control_route": 200
+ },
+ "data_preservation": {
+  "config_json_sha256": "4F8460FAF3D8015EF7D4FBF45B633098799B6C1487671B3A96B67AD854A54CAC",
+  "secrets_json_sha256": "8029FB15930ED79828AD43F796678BF7FC76BEA7C8E5559F77790B47D7689A41",
+  "cylinder_json_sha256": "3E95D1A9FD491D3DF96DC1A5CE0E533839AD1A90BC8D69BB7B3AE3429BD36ED4",
+  "note": "Production data backed up and restored byte-identical after rollout and verification; config.json/secrets.json untouched; cylinder.json restored from backup after tests."
+ },
+ "production_verify": {
+  "report": "docs/cylinder_v88/production_verify.json",
+  "ok": true,
+  "checks_true": 66,
+  "checks_total": 66
+ },
+ "tailscale": {
+  "report": "docs/cylinder_v88/tailscale_access.json",
+  "ok": true,
+  "checks_true": 22,
+  "checks_total": 22,
+  "display": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/cylinder",
+  "control": "https://macbook-air-von-marco.tail3f381d.ts.net:8443/cylinder/control",
+  "wss": "wss://macbook-air-von-marco.tail3f381d.ts.net:8443/ws",
+  "existing_ports_preserved": [
+   8444,
+   8445,
+   8446
+  ],
+  "funnel": "none (tailnet only)"
+ },
+ "production_visual": {
+  "control": "docs/cylinder_v88/production_control.png"
+ },
+ "acceptance": {
+  "playlist": "18/18",
+  "duration_s": 125.6,
+  "video": "docs/cylinder_v88/videos/playlist_12_poses_categories.mp4",
+  "engine_frames": 7804,
+  "video_frames": 3163,
+  "ui_test": "44/44",
+  "sync_test": "12/12",
+  "outfit_live": "18/18",
+  "clip_frame_audit": {
+   "clips": 146,
+   "frames": 428,
+   "outside_safe_area": 0,
+   "nan": 0
+  }
+ },
+ "files": {
+  "app/config.py": "424D53C8D2EC5581654BBA563464025FA7547035756FC8D6FFBD54EA1B4450E8",
+  "app/cylinder.py": "2BE5BF34A3CF759CF1F0246E0F36D97491672CC24C115033A99176C19B8652E6",
+  "app/main.py": "43893F021A48085C7BCA0E42E0A0646897D44D581AD94ABB5BE68E6A63BEE148",
+  "app/orchestrator.py": "F99D1150FDB42CB3BA8029B958A5213B4CC395DFB59D7AD37B05CE3BAFAE73BA",
+  "web/sw.js": "57AEFCB230FBACF39A5436763848F8B39D6E390DED2676F7DD01AFAE3024F5F7",
+  "web/index.html": "485432D7E2BCBC7403544E1833C5A398B8467FE0547BF7E2146879A976D11666",
+  "web/static/index.html": "485432D7E2BCBC7403544E1833C5A398B8467FE0547BF7E2146879A976D11666",
+  "web/app.js": "5DA8CDD3FA2868ABED0D50F3001798F3CF620D0923BE596C1EA6F9494BCB653B",
+  "web/static/app.js": "5DA8CDD3FA2868ABED0D50F3001798F3CF620D0923BE596C1EA6F9494BCB653B",
+  "web/static/cylinder/cylinder.html": "6C84D20E66F0EB12D24A770679EAA5E2B160DAFC5B7F4B22E168E566A710482B",
+  "web/static/cylinder/cylinder.js": "1CD7FCE9BDBD5990D2ED800562378A2203729FAB6B5A3654A4411557350E4523",
+  "web/static/cylinder/cylinder_engine.js": "00B015A526A7C94B47A0F81232FD792CCC95E0614CF137972DA966E40111098F",
+  "web/static/cylinder/cylinder_animations.glb": "C5F49A4E96DBCAF5414D0E590B045E8125365210098F05BD6A54BAF30A90DE50",
+  "web/static/cylinder/cylinder_animations.json": "324045E6AFFFA7698A5DD69C1993AFE43E708595D5A664996C87AC14CC9DF28D",
+  "web/static/cylinder/control.html": "9B1279C67376FB65092590E5463F3A4D5B3142B575F023AEC436D4E9BCA7C665",
+  "web/static/cylinder/control.css": "6B8A0EBC0FC8E54DCAA0F51C4C0BB506C9F545FA046618FADD1E972E75E54CB4",
+  "web/static/cylinder/control.js": "953F98C5D62921951AF78F9053638B1B3AC6732CDFCE84D7D5FEEBD9BDFC8649",
+  "assets/avatar3d_v86/anton_drieger_alltag.glb": "44E5DE3573E12938E70A40EF829B464C19C56CCD4F85E2A36047C2C10ABD335C",
+  "assets/avatar3d_v86/anton_drieger_basis.glb": "9B0D17FBEA4462CB3446DBEA6D26D746877753EF2E1CE6F2498CEE3F37E1166D",
+  "assets/avatar3d_v86/anton_drieger_nude.glb": "F913969542C973C89D7D3579DFADC0AA03DB2703215FE3B70346E357F90DA354",
+  "assets/avatar3d_v86/anton_drieger_sport.glb": "2CADE7A4D6C4D685407210F4CF300B17A123F06C1F88C563F75D6F4246E39EF3",
+  "assets/avatar3d_v86/colten_derozen_alltag.glb": "512BCFD4247470C48AB157DCE0AAF80018B3760B5B669ACE02296BEE18C134E3",
+  "assets/avatar3d_v86/colten_derozen_basis.glb": "DF1F372D1713381E9A3B448C24E4EA8E5DA48D6AD4107BA1E9C9395AE08ADEC8",
+  "assets/avatar3d_v86/colten_derozen_nude.glb": "EA1F8C49612A15B0CBCA5B7970719045BF26610B7F92F3E3BF7E9708DCFD7324",
+  "assets/avatar3d_v86/colten_derozen_sport.glb": "E3E2A65E2DDE008086513305EAE2A2B76484935BD2AB8F9841866FA28138C908",
+  "assets/avatar3d_v86/ian_francis_alltag.glb": "9BBC2831AEE12D4FBF845FB000B2B0AA1B3DAA007EC15231310E64D0D7D4698C",
+  "assets/avatar3d_v86/ian_francis_basis.glb": "31980D59BD46456E518AA67952E66CFA83C0D6BDA4FD6CA3435BA3ED1E0F18D2",
+  "assets/avatar3d_v86/ian_francis_nude.glb": "EBA8FFBDA7B812F36E83FB19CCFA696382AE477F1B8D30CEBC4E5D25EEDEDBE2",
+  "assets/avatar3d_v86/ian_francis_sport.glb": "B5CB13BB0CD3F686C9B324A47865E86214CB43B771AE2763A3619C5A0288C633",
+  "assets/avatar3d_v86/jannik_schumann_alltag.glb": "81249C423DB2BF8C337A8405BCA7E88D92CFFD26833709D89BE3CB946E1A98C1",
+  "assets/avatar3d_v86/jannik_schumann_basis.glb": "B2B4602AFB0495EB8EC7728A21D8FC38E33C7BED1336475AC2D6495F685D1552",
+  "assets/avatar3d_v86/jannik_schumann_nude.glb": "F331B34C53B1AEAEF1882A9D2553316DB3FE683E45C479DF5BFDE50481DE1826",
+  "assets/avatar3d_v86/jannik_schumann_sport.glb": "F61364A7206338652F6C24512451CE5815A75688DFA548457CE43B165A425080",
+  "assets/avatar3d_v86/johnny_schwarz_alltag.glb": "48EBC9E4647C6E7BC71F7426EFBC41262A3AF6F753B822379EC499A6B760F1A5",
+  "assets/avatar3d_v86/johnny_schwarz_basis.glb": "DCD36CD64367C933C96577381D63B0B71ED4680BAC5F8C9D32E0725865D8C086",
+  "assets/avatar3d_v86/johnny_schwarz_nude.glb": "E8B72B42EE2FE1AAEB5D528DCB1C582D9652A605F4E8E0938FDC5490E01BF6E7",
+  "assets/avatar3d_v86/johnny_schwarz_sport.glb": "07EF1905A9C8930E8C6FAAFFDDBBD8ACC973B336500137E54ABDBF3FE4C51EA7",
+  "assets/avatar3d_v86/mark_phillips_alltag.glb": "EE8116A9B78A356D42306074578F003839CEB2D3BB05FA7A86652AE2B3A3FD7A",
+  "assets/avatar3d_v86/mark_phillips_basis.glb": "C47A1886E72D84EA8949285A158E9743C764C3B708E95E17E6ABA0489D5423F7",
+  "assets/avatar3d_v86/mark_phillips_nude.glb": "E537B908E5CF68E14FE03AB2D64A6085A2EEBA6FEB02AB4D56697A093142308C",
+  "assets/avatar3d_v86/mark_phillips_sport.glb": "2BA35A06D07E2C1E295BD5A6D973A17CC30DBAC80F09543F4BF9567CCD4A22F6",
+  "assets/avatar3d_v86/mateo_busch_alltag.glb": "B5136007E1092B1ED827D9565569DCE686A07AA802411945DA4A525F3D2B58B2",
+  "assets/avatar3d_v86/mateo_busch_basis.glb": "C813EF095F5CEAF0A5A0D13218B1B1458329335CFE527DE9F27A6BF43A15BADB",
+  "assets/avatar3d_v86/mateo_busch_nude.glb": "0DE0F89B8874BD3CCB29E77AA0BF5B6E95CE554533157F0A1679E0209B09C332",
+  "assets/avatar3d_v86/mateo_busch_sport.glb": "649C83D70A1E4BC9DBF9ADE87D1C5718365E4706025526FCF493570A533F45A1",
+  "assets/avatar3d_v86/matthias_schweighoefer_alltag.glb": "DCEE212353D3037567B0618D3868DD3079553CF2FCB8DCFEA54B3222FFE59D5C",
+  "assets/avatar3d_v86/matthias_schweighoefer_basis.glb": "06CDB45847942490321E62A7908058093DA0B785A5307418015F036580C1EEDF",
+  "assets/avatar3d_v86/matthias_schweighoefer_nude.glb": "766F17E492CEB0658ACA1C72F8C8FC20E21047A906705A44D5800A45FC018BF2",
+  "assets/avatar3d_v86/matthias_schweighoefer_sport.glb": "D9D92A80B84CDEE534DCF2D97731B5AAB261255701E71530E9728BB4D1E4EFBF"
+ }
+}

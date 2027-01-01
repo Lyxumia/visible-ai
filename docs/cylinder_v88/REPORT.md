@@ -98,7 +98,12 @@ Der **gesamte ursprüngliche Archivbestand** wurde über die vorhandene Inventar
 
 ## 9. Deployment Spooky (`mateo-v88`)
 
-_wird nach Rollout, Produktionsprüfung und Tailscale-Test ergänzt (`production_verify.json`, `tailscale_access.json`, `deployment_spooky.json`, `final_manifest.json`)._
+- **Dateien:** 17 geänderte App/Web-Dateien (`app/config.py`, `app/cylinder.py`, `app/main.py`, `app/orchestrator.py`, `web/sw.js`, `web/index.html`, `web/static/index.html`, `web/app.js`, `web/static/app.js`, `web/static/cylinder/{cylinder.html,cylinder.js,cylinder_engine.js,cylinder_animations.glb,cylinder_animations.json,control.html,control.css,control.js}`) per Update-Zip `C:\Temp\v88-update.zip` (5,9 MB) übertragen; die 32 unveränderten v86-Hair-GLBs in `assets/avatar3d_v86/` blieben unangetastet. **49/49 Dateien SHA-256-verifiziert** (17 neu + 32 bestehende Assets). Backup `C:\Temp\backup-v87-before-v88` (app, web, data/config.json, data/secrets.json, data/cylinder.json).
+- **Daten:** `config.json` `4F8460FA…`, `secrets.json` `8029FB15…`, `cylinder.json` `3E95D1A9…` byteidentisch erhalten (nach Produktions-/Tailscale-Tests aus Backup zurückgespielt und geprüft).
+- **Dienst:** `VisibleAI` Running, `/api/health` `status=ok`, `web_build=mateo-v88`, `/cylinder` und `/cylinder/control` 200; Produktions-Steuerungsbild `docs/cylinder_v88/production_control.png`.
+- **Produktionsprüfung:** `docs/cylinder_v88/production_verify.json` **66/66 Checks** (Build `mateo-v88`, Tabs/Statusleiste/ACK-Zeile, Checkbox-/Playlist-/Steuerungsfluss mit Engine-Bestätigung, Auswahländerung während Wiedergabe, Speichern/Laden/Abspielen/Löschen, Stopp-Ruhehaltung ohne Live, Rückkehr Live, Posen-Kategorie, Privat-Gating mit diverser Privatliste, Aktivitätslevel/Zeitplan, v86-Hair-Routing `hair=0` vs. v86, Hörproben DE/ES, Avatar-/Outfitwechsel, Wiederherstellung der Ausgangskonfiguration, keine Page-Fehler).
+- **Tailscale/HTTPS/WSS:** `docs/cylinder_v88/tailscale_access.json` **22/22 Checks** (HTTPS-Anzeige/Steuerung mit neuer Tab-/Checkbox-/Posen-UI und Katalog 146 Clips, Health `mateo-v88`, manuelle Wiedergabe/Pause/Resume/Stopp über HTTPS-Befehl gezielt mit `clientId` + ACK-ID synchron zur Anzeige über WSS, Stopp bleibt Manuell-Modus, `manual_auto` → Live, Settings-Sync, WSS-Turn mit deterministischer Zeitfrage + Audio über HTTPS, Secure Context; Serve-Port 8443 tailnet-only, Ports 8444–8446 erhalten, kein Funnel, keine Schlüssel).
+- **Abschlussmanifeste:** `docs/cylinder_v88/deployment_spooky.json`, `docs/cylinder_v88/final_manifest.json`; Git-Commit `15dbdf4` auf `opencode/cylinder-edition`.
 
 ## 10. Grenzen und offene Punkte
 

@@ -13,7 +13,7 @@
 | Outfit-Live | Posen für Sport/Basis/Nude mit fairer Rotation; private nur Nude; Level-Fit; keine Wiederholung auffällig; 18/18 Checks, 13.150 Live-Frames 0 schwarz/NaN | `outfit_activities.json`, `acceptance/live_sport_poses_presentation.png` |
 | 12-Clip-Abnahme | 12 Animationen/8 Kategorien, 125,6 s, Stehen↔Sitzen↔Liegen, Arme hinter Kopf, Yoga→Ballett, Gymnastik→Entspannung, Pause/Resume, Auswahländerung, Next/Prev, Loop-Wrap, Stopp-Ruhehaltung, Rückkehr Live + Live-Aktivität; **18/18**, 7.804 Engine-Frames + 3.163 Videoframes 0 schwarz/NaN | `acceptance_playlist.json`, `videos/playlist_12_poses_categories.mp4`, `acceptance/playlist_transition_sheet.jpg` |
 | Tests / lokal | `tests/test_cylinder.py` 54/54; Gesamtsuite 531 (528 bestanden, 3 vorbekannte datumsabhängige Altfehler); UI 44/44; Sync 12/12; lokale Produktionsprüfung 66/66 | `ui_test.json`, `sync_test.json` |
-| Deployment Spooky | _wird nach Rollout ergänzt_ | `production_verify.json`, `tailscale_access.json`, `deployment_spooky.json` |
+| Deployment Spooky | **49/49 Dateien SHA-256-verifiziert** (17 neu + 32 unveränderte v86-Haare), Dienst Running, Health `mateo-v88`, Backup `C:\Temp\backup-v87-before-v88`, Produktionsprüfung **66/66**, Tailscale/HTTPS/WSS **22/22**, `config.json`/`secrets.json`/`cylinder.json` byteidentisch erhalten | `production_verify.json`, `tailscale_access.json`, `deployment_spooky.json` |
 | Grenzen | Kein physisches Zylinderdisplay/iPhone; Headless-Edge/WebGL; private Basis-/Nude-Posen ohne versionierte Nackt-Screenshots geprüft; visuelle Endabnahme durch Eigentümer offen | `docs/cylinder_v88/REPORT.md` |
 
 ---
