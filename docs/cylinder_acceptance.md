@@ -1,6 +1,22 @@
-# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v85`, 31.12.2026)
+# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v86`, 01.01.2027)
 
-> **Aktueller Stand: v85.** Vollständiger v85-Bericht mit allen Nachweisen: **`docs/cylinder_v85/REPORT.md`**. v84-, v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+> **Aktueller Stand: v86.** Vollständiger v86-Bericht mit allen Nachweisen: **`docs/cylinder_v86/REPORT.md`**. Der v85-Bericht bleibt als historische Negativreferenz erhalten (v85-Körperbehaarung abgelehnt und entfernt). v84-, v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+
+## v86 – Kurzübersicht (Build `mateo-v86`)
+
+| Prüfung | Ergebnis | Nachweis |
+|---|---|---|
+| Sofort-Wiederherstellung | v85-Hair-Routing sofort entfernt, `assets/avatar3d_v85` aus Produktivpfad nach `C:\Temp\removed-v85-hair-assets`; Originalmodell wieder 8.416.600 Bytes | `deployment_spooky.json`, `app/main.py` |
+| Natürliche Behaarung v86 | 32 GLBs (8 Avatare × 4 Outfits) in `assets/avatar3d_v86/`, Originaltexturen erhalten; anatomische Dichtefelder/Wuchsrichtungen, 3.228–5.096 Strähnen (Nude), individuelle Farbe, Schultern/Oberarme sehr sparsam, Achseln ohne Texturbemalung (3D-Haare erhalten), Füße/Zehen dezent; 153 Vorher/Nachher-/Detailbilder | `docs/cylinder_v86/hair_visual/`, `hair_generation_stats.json`, `tools/enhance_avatar_hair_v86.py` |
+| Bewegungsanatomie | three.js-Konstant-Track-Verlust behoben (`_forceMixerWrite`), v85-Gelenkclamps/Auto-IK deaktiviert, Kontakt-IK-Seite/Handorientierung korrigiert, natürliche Grundhaltung für alle 8 Avatare, Idle ohne Geh-Clips; Vorher/Nachher unter identischen Bedingungen + Videos | `docs/cylinder_v86/movement_visual/`, `videos/`, `REPORT.md` |
+| Bibliotheksprüfung | alle 149 v85-Clips metrisch/visuell geprüft; 15 nicht geeignete entfernt (8 Ballett-Kontorsionen, 2 Tanz, 2 unsichtbare Stühle, 3 Gesten) → **134 Clips** (116 automatisch, 18 privat); Originalarchive unangetastet; Audit max. Penetration 0,028 m | `anatomy_audit.json`, `clip_decisions.json`, `clip_audit/` (23 Sheets) |
+| Tests | `tests/test_cylinder.py` **45/45 OK**; Gesamtsuite **522 Tests**, 519 bestanden, 3 vorbestehende datumsabhängige `test_v80_quality`-Fehler; lokaler Live-Integrationstest ok | `tests/test_cylinder.py`, `REPORT.md` |
+| Deployment Spooky | **48/48 Dateien SHA-256-verifiziert**, Dienst Running, `/api/health` `mateo-v86`, Produktions-UI **52/52 Checks**, Tailscale/HTTPS/WSS **19/19**; `config.json` `4F8460FA…`, `secrets.json` `8029FB15…`, `cylinder.json` `3E95D1A9…` byteidentisch erhalten | `production_verify.json`, `tailscale_access.json`, `deployment_spooky.json` |
+| Grenzen | Kein physisches Zylinderdisplay/iPhone; Headless-Edge/WebGL; Haarergänzung texturbasiert/subtil (plus bestehende 3D-Achselhaare); visuelle/auditive Endabnahme durch Eigentümer offen | `docs/cylinder_v86/REPORT.md` |
+
+---
+
+## v85 – Kurzübersicht (Build `mateo-v85`, 31.12.2026) – historisch, Hautdarstellung in v86 zurückgenommen
 
 ## v85 – Kurzübersicht (Build `mateo-v85`)
 

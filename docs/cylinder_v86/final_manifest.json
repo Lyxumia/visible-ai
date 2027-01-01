@@ -1,0 +1,28 @@
+{
+ "version": "v86",
+ "timestamp": "2027-01-01 12:06:15",
+ "commit": "badef4f",
+ "branch": "opencode/cylinder-edition",
+ "files_verified": 48,
+ "data_preserved": {
+  "config.json": "4F8460FAF3D8015EF7D4FBF45B633098799B6C1487671B3A96B67AD854A54CAC",
+  "secrets.json": "8029FB15930ED79828AD43F796678BF7FC76BEA7C8E5559F77790B47D7689A41",
+  "cylinder.json": "3E95D1A9FD491D3DF96DC1A5CE0E533839AD1A90BC8D69BB7B3AE3429BD36ED4"
+ },
+ "production_verify": {
+  "ok": true,
+  "checks": "52/52"
+ },
+ "tailscale": {
+  "ok": true,
+  "checks": "19/19"
+ },
+ "tests": {
+  "cylinder": "45/45",
+  "suite": "522 tests, 519 passed, 3 pre-existing date-dependent test_v80_quality failures"
+ },
+ "hair_assets": "32 GLBs in assets/avatar3d_v86 (icons/verification 48/48 server files)",
+ "removed_clips": 15,
+ "curated_clips": 134,
+ "auto_allowed": 116
+}

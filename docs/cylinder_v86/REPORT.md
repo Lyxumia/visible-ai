@@ -12,7 +12,7 @@ Branch: `opencode/cylinder-edition` · Basis: v85 (`4a47a4e`) · v84-Archiv: Tag
 
 ## 2. Natürliche Körperbehaarung v86
 
-- **Werkzeug:** `tools/enhance_avatar_hair_v86.py` (deterministische Seeds via `zlib.crc32`, 3-faches Supersampling, WebP-q94). Je Avatar × Outfit (8×4 = **32 GLBs** in `assets/avatar3d_v86/`, ~`du` 145 MB) wird das outfit-eigene Body-Mesh (UV, Positionen, Normals, Skin-Bones) verwendet.
+- **Werkzeug:** `tools/enhance_avatar_hair_v86.py` (deterministische Seeds via `zlib.crc32`, 3-faches Supersampling, WebP-q94). Je Avatar × Outfit (8×4 = **32 GLBs** in `assets/avatar3d_v86/`) wird das outfit-eigene Body-Mesh (UV, Positionen, Normals, Skin-Bones) verwendet.
 - **Prinzip:** Die Originaltextur bleibt vollständig erhalten; hinzugefügt werden ausschließlich wenige feine, gebogene, verjüngte Einzelhaare mit **anatomischen Dichtefeldern** und **Wuchsrichtungen** (3D→UV über Triangle-Jacobian). 90 % der Strähnen folgen vorhandenen Haarbereichen der Originaltextur (Distanzfeld, `0.32 + 0.68·exp(-d/2.2)`), nur ein kleiner weicher Anteil ergänzt saubere Haut in anatomischen Zonen. Haarfarbe kommt aus den avatar-eigenen Achselhaar-Materialien bzw. lokal gemessenen Original-Haarpixeln und wird auf sauberer Haut mit dem lokalen Hautton gemischt (keine harten dunklen Striche).
 - **Regionale Differenzierung:**
   - **Brust:** weiche, individuelle Pectoral-/Sternumzonen (Masken um ±0.068 m / Sternumband), Dichte aus vorhandener Brustbehaarung je Avatar.
@@ -73,12 +73,16 @@ Die visuelle Prüfung (Kontaktbögen + Vorher/Nachher unter identischen Bedingun
 
 - **Cylinder-Tests:** `tests/test_cylinder.py` **45/45 OK** (v86: Konstant-Track-Force-Write, natürliche Idle-Haltung, Anatomie-Defaults, Kontakt-IK-Signatur/Handorientierung, Katalog-/GLB-Kuratierung 134 Clips/15 entfernt, v86-Hair-Routing/Assets/Generator, Playlists/Private/Tailscale-Verträge).
 - **Lokaler Live-Integrationstest:** Idle-Basis nur `stand/relaxed` über 18 s (kein Geh-Clip), FPS 60, natürliche Idle-Gewichtung aktiv; 8 manuelle Clips (Yoga, Ballett 2/4, Gymnastik, Schneidersitz, Alltag, Gestik, Tanz) erreicht, Idle-Haltung blendet aus; Privat-Gating (blockiert/allowed/entzogen); 7 Aktivitäten inkl. 4 Disc-Interaktionen gestartet, Kontaktpenetration begrenzt, 0 Page-Fehler (`/tmp/v86_integration.json`, nicht versioniert).
-- **Gesamtsuite (isolierte `VISIBLE_DATA`):** _wird nach Abschluss eingetragen_.
+- **Gesamtsuite (isolierte `VISIBLE_DATA`):** **522 Tests**, 519 bestanden, nur die **3 vorbestehenden datumsabhängigen `test_v80_quality`-Fehler** (unverändert, unabhängig von v86). Build-/Cache-Tests auf `mateo-v86`/`app.js?v=86` aktualisiert; `web/app.js` und `web/static/app.js` synchron.
 - **Erhaltene Funktionen:** Animationsbibliothek/Warteschlange/Playlists, Aktivitätslevel/Tagesrhythmus, Outfit-/Privatmodus, Sprachkommunikation/Lippensynchronisation (unverändert aus v84/v85), Emotionen, Kalibrierung, Tailscale-Zugriff und bestehende Serverkonfiguration bleiben unangetastet; keine neuen Schlüssel/Anmeldemasken.
 
 ## 7. Deployment Spooky (`mateo-v86`)
 
-_wird nach Rollout/Produktionsprüfung ergänzt (`deployment_spooky.json`, `production_verify.json`, `tailscale_access.json`)._
+- **Dateien:** 48 Laufzeitdateien (16 App/Web + 32 v86-Hair-GLBs in `assets/avatar3d_v86/`), **48/48 SHA-256-verifiziert**, `C:\Temp\v86-update.zip` 104,6 MB; Backup `C:\Temp\backup-v85-before-v86` (app, web, data/config.json, data/secrets.json, data/cylinder.json). Details: `docs/cylinder_v86/deployment_spooky.json`, `final_manifest.json`.
+- **Daten/Originale:** `config.json` `4F8460FA…`, `secrets.json` `8029FB15…`, `cylinder.json` `3E95D1A9…` byteidentisch erhalten (nach Tests aus Backup zurückgespielt); alter v85-Hair-Ordner liegt außerhalb des Ladepfads in `C:\Temp\removed-v85-hair-assets`.
+- **Dienst:** `VisibleAI` Running, `/api/health` `status=ok`, `web_build=mateo-v86`, `/cylinder` und `/cylinder/control` 200; Produktionsbilder `production_display_idle.png` (natürliche Grundhaltung, `idleW=0.97`, 60 FPS, 134 Clips, 0 Fehler), `production_display_activity.png`, `production_control.png`.
+- **Produktionsprüfung:** `docs/cylinder_v86/production_verify.json` **52/52 Checks** (Build `mateo-v86`, Katalog 134 Clips/13 entfernte Problemclips/Private nie automatisch, v86-Hair-Routing vs. Original `hair=0`, Hörprobe DE/ES, Privatmodus/Outfits, Live-Outfit-/Avatarwechsel, Aktivität/Tagesrhythmus, manuelle Bibliothek/Queue/Playlist/Private-Gating, Idle-Basis ohne Geh-Clips, keine Page-Fehler, Originalzustand wiederhergestellt).
+- **Tailscale/HTTPS/WSS:** `docs/cylinder_v86/tailscale_access.json` **19/19 Checks** (HTTPS-Anzeige/Steuerung/Katalog mit gültigem Zertifikat ohne `-k`, manuelle Wiedergabe/Pause/Resume/Stopp über HTTPS-Befehl synchron mit Anzeige-Client über WSS, Settings-Sync, WSS-Turn mit deterministischer Zeitfrage + Audio über HTTPS, Secure Context; Port 8443 tailnet-only, Ports 8444–8446 erhalten, kein Funnel; keine Schlüssel/Passwörter).
 
 ## 8. Grenzen
 

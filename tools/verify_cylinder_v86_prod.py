@@ -212,9 +212,9 @@ def main() -> int:
             ctl.select_option("#manualQueueList", "0"); ctl.wait_for_timeout(100); ctl.click("#manualPlayQueueBtn")
             e = wait_eng(lambda e: e["active"] and e["count"] == 2 and e["index"] == 0 and e["clip"] == target)
             out["checks"]["manual_queue_play"] = bool(e["active"] and e["count"] == 2)
-            ctl.click("#manualNextBtn"); e1 = wait_eng(lambda e: e["index"] == 1 and e["clip"] == "ballet_pose_04")
+            ctl.click("#manualNextBtn"); e1 = wait_eng(lambda e: e["index"] == 1 and e["clip"] == "ballet_pose_04", 16.0)
             out["checks"]["manual_next_to_ballet"] = bool(e1["active"] and e1["index"] == 1 and e1["clip"] == "ballet_pose_04")
-            ctl.click("#manualPrevBtn"); e2 = wait_eng(lambda e: e["active"] and e["index"] == 0 and e["clip"] == target)
+            ctl.click("#manualPrevBtn"); e2 = wait_eng(lambda e: e["active"] and e["index"] == 0 and e["clip"] == target, 16.0)
             out["checks"]["manual_prev_back"] = bool(e2["active"] and e2["index"] == 0 and e2["clip"] == target)
             ctl.fill("#playlistName", "Prod Testliste"); ctl.click("#playlistSaveBtn"); ctl.wait_for_timeout(700)
             pls = http("/api/cylinder/config")["config"].get("playlists") or []

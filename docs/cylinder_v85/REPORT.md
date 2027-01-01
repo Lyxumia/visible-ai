@@ -1,5 +1,8 @@
 # Cylinder Edition v85 – Abschlussbericht (Build `mateo-v85`, 31.12.2026)
 
+> **Hinweis (v86, 01.01.2027):** Die in diesem Bericht beschriebene v85-Körperbehaarung wurde vom Eigentümer als künstlich/flächendeckend abgelehnt. Sie wurde vollständig aus dem Produktivpfad entfernt; die ursprünglichen Hautmaterialien sind wiederhergestellt, und v86 ersetzt sie durch ein deutlich subtileres, anatomisch geführtes Verfahren. Dieser v85-Bericht bleibt als historischer Nachweis erhalten.
+
+
 Branch: `opencode/cylinder-edition` · Code-Commit: `bbb0db1` · Basis: v84 (`v84-archive`, Commit `ecb73e6`) · v84-Archiv: `../Visible AI Archive/v84-cylinder-edition-backup/` (`v84-opencode-dev.bundle`, `v84-worktree-ecb73e6.tar.gz`), Spooky-Backups `C:\Temp\backup-v84-cylinder-edition-20261231` und `C:\Temp\backup-v84-before-v85`.
 
 Alle Nachweise entstanden mit echten Renderings (Headless Edge/WebGL), echten Videos und der realen Spooky-Produktion. **Ehrliche Grenze:** physisches Zylinderdisplay und iPhone 13 wurden nicht physisch geprüft; die visuelle und auditive Endabnahme durch den Eigentümer anhand der bereitgestellten Dateien bleibt offen.
