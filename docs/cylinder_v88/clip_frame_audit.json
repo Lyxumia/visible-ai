@@ -1,0 +1,10503 @@
+{
+ "version": "v88",
+ "summary": {
+  "clips": 146,
+  "frames": 428,
+  "outside_safe_area": 0,
+  "not_reached": 0,
+  "nan": 0,
+  "empty_or_dark": 0,
+  "safe_area": {
+   "width": 480,
+   "height": 768,
+   "min_margins_px": {
+    "left": 14,
+    "right": 14,
+    "top": 23,
+    "bottom": 30
+   }
+  },
+  "method": "Headless Edge/WebGL real renderings (480x768) of every catalog clip at 20/50/80% (or static frame); pixel bounding box vs calibrated safe area; head bone finiteness; visibility; no nude model used (private poses audited on clothed alltag model; private access tested separately)."
+ },
+ "clips": [
+  {
+   "clip": "stand",
+   "name": "Ruhig stehen",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      177,
+      149,
+      302,
+      647
+     ],
+     "margins": {
+      "left": 177,
+      "top": 149,
+      "right": 177,
+      "bottom": 120
+     },
+     "bright_px": 38948
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      176,
+      149,
+      302,
+      647
+     ],
+     "margins": {
+      "left": 176,
+      "top": 149,
+      "right": 177,
+      "bottom": 120
+     },
+     "bright_px": 38990
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      176,
+      149,
+      302,
+      647
+     ],
+     "margins": {
+      "left": 176,
+      "top": 149,
+      "right": 177,
+      "bottom": 120
+     },
+     "bright_px": 38926
+    }
+   ],
+   "min_margins": {
+    "left": 176,
+    "right": 177,
+    "top": 149,
+    "bottom": 120
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38926
+  },
+  {
+   "clip": "breath",
+   "name": "Ruhig atmen",
+   "posture": "stehend",
+   "category": "yoga",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      176,
+      149,
+      303,
+      647
+     ],
+     "margins": {
+      "left": 176,
+      "top": 149,
+      "right": 176,
+      "bottom": 120
+     },
+     "bright_px": 38926
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      176,
+      149,
+      303,
+      647
+     ],
+     "margins": {
+      "left": 176,
+      "top": 149,
+      "right": 176,
+      "bottom": 120
+     },
+     "bright_px": 38921
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      176,
+      149,
+      303,
+      647
+     ],
+     "margins": {
+      "left": 176,
+      "top": 149,
+      "right": 176,
+      "bottom": 120
+     },
+     "bright_px": 38955
+    }
+   ],
+   "min_margins": {
+    "left": 176,
+    "right": 176,
+    "top": 149,
+    "bottom": 120
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38921
+  },
+  {
+   "clip": "relaxed",
+   "name": "Locker stehen",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      178,
+      149,
+      306,
+      647
+     ],
+     "margins": {
+      "left": 178,
+      "top": 149,
+      "right": 173,
+      "bottom": 120
+     },
+     "bright_px": 38865
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      178,
+      149,
+      306,
+      647
+     ],
+     "margins": {
+      "left": 178,
+      "top": 149,
+      "right": 173,
+      "bottom": 120
+     },
+     "bright_px": 38887
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      178,
+      149,
+      306,
+      647
+     ],
+     "margins": {
+      "left": 178,
+      "top": 149,
+      "right": 173,
+      "bottom": 120
+     },
+     "bright_px": 38852
+    }
+   ],
+   "min_margins": {
+    "left": 178,
+    "right": 173,
+    "top": 149,
+    "bottom": 120
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38852
+  },
+  {
+   "clip": "weight_shift",
+   "name": "Gewicht verlagern",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      178,
+      149,
+      309,
+      647
+     ],
+     "margins": {
+      "left": 178,
+      "top": 149,
+      "right": 170,
+      "bottom": 120
+     },
+     "bright_px": 38754
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      178,
+      149,
+      305,
+      647
+     ],
+     "margins": {
+      "left": 178,
+      "top": 149,
+      "right": 174,
+      "bottom": 120
+     },
+     "bright_px": 38904
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      177,
+      149,
+      302,
+      647
+     ],
+     "margins": {
+      "left": 177,
+      "top": 149,
+      "right": 177,
+      "bottom": 120
+     },
+     "bright_px": 38881
+    }
+   ],
+   "min_margins": {
+    "left": 177,
+    "right": 170,
+    "top": 149,
+    "bottom": 120
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38754
+  },
+  {
+   "clip": "gaze",
+   "name": "Umherschauen",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      177,
+      149,
+      302,
+      647
+     ],
+     "margins": {
+      "left": 177,
+      "top": 149,
+      "right": 177,
+      "bottom": 120
+     },
+     "bright_px": 38896
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      177,
+      149,
+      302,
+      647
+     ],
+     "margins": {
+      "left": 177,
+      "top": 149,
+      "right": 177,
+      "bottom": 120
+     },
+     "bright_px": 38875
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      177,
+      149,
+      302,
+      647
+     ],
+     "margins": {
+      "left": 177,
+      "top": 149,
+      "right": 177,
+      "bottom": 120
+     },
+     "bright_px": 38834
+    }
+   ],
+   "min_margins": {
+    "left": 177,
+    "right": 177,
+    "top": 149,
+    "bottom": 120
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38834
+  },
+  {
+   "clip": "stormi_idle_01",
+   "name": "STORMI Ruhe 1",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      145,
+      293,
+      649
+     ],
+     "margins": {
+      "left": 166,
+      "top": 145,
+      "right": 186,
+      "bottom": 118
+     },
+     "bright_px": 39768
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      165,
+      145,
+      293,
+      649
+     ],
+     "margins": {
+      "left": 165,
+      "top": 145,
+      "right": 186,
+      "bottom": 118
+     },
+     "bright_px": 39796
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      145,
+      292,
+      649
+     ],
+     "margins": {
+      "left": 166,
+      "top": 145,
+      "right": 187,
+      "bottom": 118
+     },
+     "bright_px": 39767
+    }
+   ],
+   "min_margins": {
+    "left": 165,
+    "right": 186,
+    "top": 145,
+    "bottom": 118
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 39767
+  },
+  {
+   "clip": "crossleg",
+   "name": "crossleg",
+   "posture": "sitzend",
+   "category": "yoga",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      151,
+      300,
+      656
+     ],
+     "margins": {
+      "left": 163,
+      "top": 151,
+      "right": 179,
+      "bottom": 111
+     },
+     "bright_px": 39638
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      151,
+      300,
+      656
+     ],
+     "margins": {
+      "left": 163,
+      "top": 151,
+      "right": 179,
+      "bottom": 111
+     },
+     "bright_px": 39611
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      151,
+      300,
+      656
+     ],
+     "margins": {
+      "left": 163,
+      "top": 151,
+      "right": 179,
+      "bottom": 111
+     },
+     "bright_px": 39638
+    }
+   ],
+   "min_margins": {
+    "left": 163,
+    "right": 179,
+    "top": 151,
+    "bottom": 111
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 39611
+  },
+  {
+   "clip": "rascgal_sit_01",
+   "name": "Sitzsequenz 1 · ruhige sitzende Pose",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      161,
+      314,
+      659
+     ],
+     "margins": {
+      "left": 149,
+      "top": 161,
+      "right": 165,
+      "bottom": 108
+     },
+     "bright_px": 38862
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      161,
+      314,
+      659
+     ],
+     "margins": {
+      "left": 149,
+      "top": 161,
+      "right": 165,
+      "bottom": 108
+     },
+     "bright_px": 38853
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      148,
+      161,
+      314,
+      659
+     ],
+     "margins": {
+      "left": 148,
+      "top": 161,
+      "right": 165,
+      "bottom": 108
+     },
+     "bright_px": 38855
+    }
+   ],
+   "min_margins": {
+    "left": 148,
+    "right": 165,
+    "top": 161,
+    "bottom": 108
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38853
+  },
+  {
+   "clip": "rascgal_sit_10",
+   "name": "Schneidersitz",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      172,
+      314,
+      661
+     ],
+     "margins": {
+      "left": 156,
+      "top": 172,
+      "right": 165,
+      "bottom": 106
+     },
+     "bright_px": 38668
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      172,
+      314,
+      661
+     ],
+     "margins": {
+      "left": 156,
+      "top": 172,
+      "right": 165,
+      "bottom": 106
+     },
+     "bright_px": 38710
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      172,
+      314,
+      661
+     ],
+     "margins": {
+      "left": 156,
+      "top": 172,
+      "right": 165,
+      "bottom": 106
+     },
+     "bright_px": 38727
+    }
+   ],
+   "min_margins": {
+    "left": 156,
+    "right": 165,
+    "top": 172,
+    "bottom": 106
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38668
+  },
+  {
+   "clip": "rascgal_sit_12",
+   "name": "RASCGAL Sitzen 12",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      152,
+      190,
+      326,
+      666
+     ],
+     "margins": {
+      "left": 152,
+      "top": 190,
+      "right": 153,
+      "bottom": 101
+     },
+     "bright_px": 37943
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      152,
+      190,
+      327,
+      666
+     ],
+     "margins": {
+      "left": 152,
+      "top": 190,
+      "right": 152,
+      "bottom": 101
+     },
+     "bright_px": 37948
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      152,
+      190,
+      327,
+      666
+     ],
+     "margins": {
+      "left": 152,
+      "top": 190,
+      "right": 152,
+      "bottom": 101
+     },
+     "bright_px": 37972
+    }
+   ],
+   "min_margins": {
+    "left": 152,
+    "right": 152,
+    "top": 190,
+    "bottom": 101
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37943
+  },
+  {
+   "clip": "rascgal_sit_13",
+   "name": "RASCGAL Sitzen 13",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      150,
+      207,
+      333,
+      669
+     ],
+     "margins": {
+      "left": 150,
+      "top": 207,
+      "right": 146,
+      "bottom": 98
+     },
+     "bright_px": 37029
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      150,
+      207,
+      333,
+      669
+     ],
+     "margins": {
+      "left": 150,
+      "top": 207,
+      "right": 146,
+      "bottom": 98
+     },
+     "bright_px": 37048
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      150,
+      207,
+      334,
+      669
+     ],
+     "margins": {
+      "left": 150,
+      "top": 207,
+      "right": 145,
+      "bottom": 98
+     },
+     "bright_px": 37067
+    }
+   ],
+   "min_margins": {
+    "left": 150,
+    "right": 145,
+    "top": 207,
+    "bottom": 98
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37029
+  },
+  {
+   "clip": "ls_sit_floor_01",
+   "name": "Bodensitz · Gespräch 1 (traurig)",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      147,
+      224,
+      328,
+      674
+     ],
+     "margins": {
+      "left": 147,
+      "top": 224,
+      "right": 151,
+      "bottom": 93
+     },
+     "bright_px": 36480
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      147,
+      224,
+      327,
+      674
+     ],
+     "margins": {
+      "left": 147,
+      "top": 224,
+      "right": 152,
+      "bottom": 93
+     },
+     "bright_px": 36472
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      146,
+      224,
+      327,
+      674
+     ],
+     "margins": {
+      "left": 146,
+      "top": 224,
+      "right": 152,
+      "bottom": 93
+     },
+     "bright_px": 36461
+    }
+   ],
+   "min_margins": {
+    "left": 146,
+    "right": 151,
+    "top": 224,
+    "bottom": 93
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 36461
+  },
+  {
+   "clip": "ls_sit_floor_02",
+   "name": "Bodensitz · Zuhören 1 (traurig)",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      144,
+      240,
+      328,
+      679
+     ],
+     "margins": {
+      "left": 144,
+      "top": 240,
+      "right": 151,
+      "bottom": 88
+     },
+     "bright_px": 36013
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      144,
+      240,
+      327,
+      679
+     ],
+     "margins": {
+      "left": 144,
+      "top": 240,
+      "right": 152,
+      "bottom": 88
+     },
+     "bright_px": 35995
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      144,
+      240,
+      327,
+      679
+     ],
+     "margins": {
+      "left": 144,
+      "top": 240,
+      "right": 152,
+      "bottom": 88
+     },
+     "bright_px": 35979
+    }
+   ],
+   "min_margins": {
+    "left": 144,
+    "right": 151,
+    "top": 240,
+    "bottom": 88
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 35979
+  },
+  {
+   "clip": "ls_sit_floor_05",
+   "name": "Bodensitz · Gespräch 3 (Schneidersitz)",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      144,
+      252,
+      329,
+      674
+     ],
+     "margins": {
+      "left": 144,
+      "top": 252,
+      "right": 150,
+      "bottom": 93
+     },
+     "bright_px": 34745
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      144,
+      252,
+      329,
+      674
+     ],
+     "margins": {
+      "left": 144,
+      "top": 252,
+      "right": 150,
+      "bottom": 93
+     },
+     "bright_px": 34705
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      144,
+      252,
+      328,
+      674
+     ],
+     "margins": {
+      "left": 144,
+      "top": 252,
+      "right": 151,
+      "bottom": 93
+     },
+     "bright_px": 34699
+    }
+   ],
+   "min_margins": {
+    "left": 144,
+    "right": 150,
+    "top": 252,
+    "bottom": 93
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 34699
+  },
+  {
+   "clip": "ls_sit_floor_06",
+   "name": "Bodensitz · Zuhören 3 (Schneidersitz)",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      144,
+      262,
+      330,
+      673
+     ],
+     "margins": {
+      "left": 144,
+      "top": 262,
+      "right": 149,
+      "bottom": 94
+     },
+     "bright_px": 33860
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      144,
+      263,
+      330,
+      673
+     ],
+     "margins": {
+      "left": 144,
+      "top": 263,
+      "right": 149,
+      "bottom": 94
+     },
+     "bright_px": 33807
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      144,
+      263,
+      330,
+      673
+     ],
+     "margins": {
+      "left": 144,
+      "top": 263,
+      "right": 149,
+      "bottom": 94
+     },
+     "bright_px": 33792
+    }
+   ],
+   "min_margins": {
+    "left": 144,
+    "right": 149,
+    "top": 262,
+    "bottom": 94
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 33792
+  },
+  {
+   "clip": "ls_sit_floor_07",
+   "name": "Bodensitz · Gespräch 4 (kniend)",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      145,
+      254,
+      329,
+      671
+     ],
+     "margins": {
+      "left": 145,
+      "top": 254,
+      "right": 150,
+      "bottom": 96
+     },
+     "bright_px": 34199
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      145,
+      254,
+      329,
+      671
+     ],
+     "margins": {
+      "left": 145,
+      "top": 254,
+      "right": 150,
+      "bottom": 96
+     },
+     "bright_px": 34161
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      145,
+      254,
+      329,
+      671
+     ],
+     "margins": {
+      "left": 145,
+      "top": 254,
+      "right": 150,
+      "bottom": 96
+     },
+     "bright_px": 34155
+    }
+   ],
+   "min_margins": {
+    "left": 145,
+    "right": 150,
+    "top": 254,
+    "bottom": 96
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 34155
+  },
+  {
+   "clip": "ls_sit_floor_08",
+   "name": "Bodensitz · Zuhören 4 (kniend)",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      146,
+      247,
+      328,
+      669
+     ],
+     "margins": {
+      "left": 146,
+      "top": 247,
+      "right": 151,
+      "bottom": 98
+     },
+     "bright_px": 34340
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      145,
+      247,
+      328,
+      669
+     ],
+     "margins": {
+      "left": 145,
+      "top": 247,
+      "right": 151,
+      "bottom": 98
+     },
+     "bright_px": 34327
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      145,
+      247,
+      328,
+      669
+     ],
+     "margins": {
+      "left": 145,
+      "top": 247,
+      "right": 151,
+      "bottom": 98
+     },
+     "bright_px": 34320
+    }
+   ],
+   "min_margins": {
+    "left": 145,
+    "right": 151,
+    "top": 247,
+    "bottom": 98
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 34320
+  },
+  {
+   "clip": "a2lie_aufwachen_01",
+   "name": "Schlafschleife",
+   "posture": "liegend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      140,
+      257,
+      318,
+      674
+     ],
+     "margins": {
+      "left": 140,
+      "top": 257,
+      "right": 161,
+      "bottom": 93
+     },
+     "bright_px": 33822
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      140,
+      257,
+      318,
+      674
+     ],
+     "margins": {
+      "left": 140,
+      "top": 257,
+      "right": 161,
+      "bottom": 93
+     },
+     "bright_px": 33822
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      140,
+      257,
+      318,
+      674
+     ],
+     "margins": {
+      "left": 140,
+      "top": 257,
+      "right": 161,
+      "bottom": 93
+     },
+     "bright_px": 33811
+    }
+   ],
+   "min_margins": {
+    "left": 140,
+    "right": 161,
+    "top": 257,
+    "bottom": 93
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 33811
+  },
+  {
+   "clip": "a2lie_aufwachen_03",
+   "name": "Freie Schlafschleife",
+   "posture": "liegend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      141,
+      267,
+      323,
+      680
+     ],
+     "margins": {
+      "left": 141,
+      "top": 267,
+      "right": 156,
+      "bottom": 87
+     },
+     "bright_px": 33002
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      141,
+      267,
+      323,
+      680
+     ],
+     "margins": {
+      "left": 141,
+      "top": 267,
+      "right": 156,
+      "bottom": 87
+     },
+     "bright_px": 33017
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      141,
+      267,
+      323,
+      680
+     ],
+     "margins": {
+      "left": 141,
+      "top": 267,
+      "right": 156,
+      "bottom": 87
+     },
+     "bright_px": 33023
+    }
+   ],
+   "min_margins": {
+    "left": 141,
+    "right": 156,
+    "top": 267,
+    "bottom": 87
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 33002
+  },
+  {
+   "clip": "a2lie_aufwachen_04",
+   "name": "Aufwachen",
+   "posture": "liegend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      139,
+      274,
+      323,
+      684
+     ],
+     "margins": {
+      "left": 139,
+      "top": 274,
+      "right": 156,
+      "bottom": 83
+     },
+     "bright_px": 32057
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      139,
+      274,
+      325,
+      683
+     ],
+     "margins": {
+      "left": 139,
+      "top": 274,
+      "right": 154,
+      "bottom": 84
+     },
+     "bright_px": 32138
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      141,
+      274,
+      325,
+      684
+     ],
+     "margins": {
+      "left": 141,
+      "top": 274,
+      "right": 154,
+      "bottom": 83
+     },
+     "bright_px": 32240
+    }
+   ],
+   "min_margins": {
+    "left": 139,
+    "right": 154,
+    "top": 274,
+    "bottom": 83
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 32057
+  },
+  {
+   "clip": "a2_knien_02",
+   "name": "Knien ruhig 1",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      142,
+      267,
+      326,
+      682
+     ],
+     "margins": {
+      "left": 142,
+      "top": 267,
+      "right": 153,
+      "bottom": 85
+     },
+     "bright_px": 32414
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      142,
+      267,
+      326,
+      682
+     ],
+     "margins": {
+      "left": 142,
+      "top": 267,
+      "right": 153,
+      "bottom": 85
+     },
+     "bright_px": 32444
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      142,
+      267,
+      326,
+      682
+     ],
+     "margins": {
+      "left": 142,
+      "top": 267,
+      "right": 153,
+      "bottom": 85
+     },
+     "bright_px": 32457
+    }
+   ],
+   "min_margins": {
+    "left": 142,
+    "right": 153,
+    "top": 267,
+    "bottom": 85
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 32414
+  },
+  {
+   "clip": "a2_knien_03",
+   "name": "Knien und sprechen 1",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      142,
+      261,
+      328,
+      682
+     ],
+     "margins": {
+      "left": 142,
+      "top": 261,
+      "right": 151,
+      "bottom": 85
+     },
+     "bright_px": 32656
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      142,
+      261,
+      328,
+      682
+     ],
+     "margins": {
+      "left": 142,
+      "top": 261,
+      "right": 151,
+      "bottom": 85
+     },
+     "bright_px": 32685
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      142,
+      261,
+      328,
+      683
+     ],
+     "margins": {
+      "left": 142,
+      "top": 261,
+      "right": 151,
+      "bottom": 84
+     },
+     "bright_px": 32693
+    }
+   ],
+   "min_margins": {
+    "left": 142,
+    "right": 151,
+    "top": 261,
+    "bottom": 84
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 32656
+  },
+  {
+   "clip": "a2_knien_05",
+   "name": "Knien – Hand auf der Brust",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      143,
+      256,
+      329,
+      678
+     ],
+     "margins": {
+      "left": 143,
+      "top": 256,
+      "right": 150,
+      "bottom": 89
+     },
+     "bright_px": 32957
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      143,
+      256,
+      329,
+      678
+     ],
+     "margins": {
+      "left": 143,
+      "top": 256,
+      "right": 150,
+      "bottom": 89
+     },
+     "bright_px": 32962
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      143,
+      256,
+      329,
+      678
+     ],
+     "margins": {
+      "left": 143,
+      "top": 256,
+      "right": 150,
+      "bottom": 89
+     },
+     "bright_px": 32960
+    }
+   ],
+   "min_margins": {
+    "left": 143,
+    "right": 150,
+    "top": 256,
+    "bottom": 89
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 32957
+  },
+  {
+   "clip": "a2_knien_06",
+   "name": "Knien ruhig 2",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      144,
+      253,
+      330,
+      676
+     ],
+     "margins": {
+      "left": 144,
+      "top": 253,
+      "right": 149,
+      "bottom": 91
+     },
+     "bright_px": 33333
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      144,
+      253,
+      330,
+      676
+     ],
+     "margins": {
+      "left": 144,
+      "top": 253,
+      "right": 149,
+      "bottom": 91
+     },
+     "bright_px": 33355
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      144,
+      253,
+      330,
+      676
+     ],
+     "margins": {
+      "left": 144,
+      "top": 253,
+      "right": 149,
+      "bottom": 91
+     },
+     "bright_px": 33331
+    }
+   ],
+   "min_margins": {
+    "left": 144,
+    "right": 149,
+    "top": 253,
+    "bottom": 91
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 33331
+  },
+  {
+   "clip": "a2_knien_08",
+   "name": "Knien und Aufstehen 3",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      145,
+      250,
+      331,
+      675
+     ],
+     "margins": {
+      "left": 145,
+      "top": 250,
+      "right": 148,
+      "bottom": 92
+     },
+     "bright_px": 33534
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      145,
+      250,
+      331,
+      675
+     ],
+     "margins": {
+      "left": 145,
+      "top": 250,
+      "right": 148,
+      "bottom": 92
+     },
+     "bright_px": 33533
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      145,
+      250,
+      331,
+      675
+     ],
+     "margins": {
+      "left": 145,
+      "top": 250,
+      "right": 148,
+      "bottom": 92
+     },
+     "bright_px": 33546
+    }
+   ],
+   "min_margins": {
+    "left": 145,
+    "right": 148,
+    "top": 250,
+    "bottom": 92
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 33533
+  },
+  {
+   "clip": "a2_knien_09",
+   "name": "Knien – Hände gefaltet",
+   "posture": "sitzend",
+   "category": "relax",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      146,
+      248,
+      332,
+      673
+     ],
+     "margins": {
+      "left": 146,
+      "top": 248,
+      "right": 147,
+      "bottom": 94
+     },
+     "bright_px": 33612
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      147,
+      248,
+      332,
+      673
+     ],
+     "margins": {
+      "left": 147,
+      "top": 248,
+      "right": 147,
+      "bottom": 94
+     },
+     "bright_px": 33613
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      147,
+      248,
+      332,
+      673
+     ],
+     "margins": {
+      "left": 147,
+      "top": 248,
+      "right": 147,
+      "bottom": 94
+     },
+     "bright_px": 33596
+    }
+   ],
+   "min_margins": {
+    "left": 146,
+    "right": 147,
+    "top": 248,
+    "bottom": 94
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 33596
+  },
+  {
+   "clip": "eliza_squats",
+   "name": "Kniebeugen",
+   "posture": "sitzend",
+   "category": "gymnastics",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      148,
+      244,
+      330,
+      671
+     ],
+     "margins": {
+      "left": 148,
+      "top": 244,
+      "right": 149,
+      "bottom": 96
+     },
+     "bright_px": 33481
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      148,
+      246,
+      330,
+      671
+     ],
+     "margins": {
+      "left": 148,
+      "top": 246,
+      "right": 149,
+      "bottom": 96
+     },
+     "bright_px": 33336
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      148,
+      243,
+      330,
+      671
+     ],
+     "margins": {
+      "left": 148,
+      "top": 243,
+      "right": 149,
+      "bottom": 96
+     },
+     "bright_px": 33468
+    }
+   ],
+   "min_margins": {
+    "left": 148,
+    "right": 149,
+    "top": 243,
+    "bottom": 96
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 33336
+  },
+  {
+   "clip": "ls_looks_01",
+   "name": "Blicke 1 · Looking For",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      148,
+      240,
+      329,
+      671
+     ],
+     "margins": {
+      "left": 148,
+      "top": 240,
+      "right": 150,
+      "bottom": 96
+     },
+     "bright_px": 33663
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      148,
+      240,
+      329,
+      671
+     ],
+     "margins": {
+      "left": 148,
+      "top": 240,
+      "right": 150,
+      "bottom": 96
+     },
+     "bright_px": 33654
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      148,
+      240,
+      330,
+      671
+     ],
+     "margins": {
+      "left": 148,
+      "top": 240,
+      "right": 149,
+      "bottom": 96
+     },
+     "bright_px": 33659
+    }
+   ],
+   "min_margins": {
+    "left": 148,
+    "right": 149,
+    "top": 240,
+    "bottom": 96
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 33654
+  },
+  {
+   "clip": "ls_looks_03",
+   "name": "Blicke 3 · Look Back And Smile Wickedly",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      236,
+      330,
+      670
+     ],
+     "margins": {
+      "left": 149,
+      "top": 236,
+      "right": 149,
+      "bottom": 97
+     },
+     "bright_px": 33860
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      148,
+      236,
+      330,
+      670
+     ],
+     "margins": {
+      "left": 148,
+      "top": 236,
+      "right": 149,
+      "bottom": 97
+     },
+     "bright_px": 33896
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      148,
+      236,
+      330,
+      670
+     ],
+     "margins": {
+      "left": 148,
+      "top": 236,
+      "right": 149,
+      "bottom": 97
+     },
+     "bright_px": 33899
+    }
+   ],
+   "min_margins": {
+    "left": 148,
+    "right": 149,
+    "top": 236,
+    "bottom": 97
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 33860
+  },
+  {
+   "clip": "ls_looks_04",
+   "name": "Blicke 4 · Look To The left Sad",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      232,
+      329,
+      668
+     ],
+     "margins": {
+      "left": 149,
+      "top": 232,
+      "right": 150,
+      "bottom": 99
+     },
+     "bright_px": 34001
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      148,
+      232,
+      329,
+      668
+     ],
+     "margins": {
+      "left": 148,
+      "top": 232,
+      "right": 150,
+      "bottom": 99
+     },
+     "bright_px": 34040
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      232,
+      329,
+      668
+     ],
+     "margins": {
+      "left": 149,
+      "top": 232,
+      "right": 150,
+      "bottom": 99
+     },
+     "bright_px": 34001
+    }
+   ],
+   "min_margins": {
+    "left": 148,
+    "right": 150,
+    "top": 232,
+    "bottom": 99
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 34001
+  },
+  {
+   "clip": "ls_looks_06",
+   "name": "Blicke 6 · Look Up (Long Version)",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      230,
+      329,
+      667
+     ],
+     "margins": {
+      "left": 149,
+      "top": 230,
+      "right": 150,
+      "bottom": 100
+     },
+     "bright_px": 34183
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      150,
+      230,
+      328,
+      667
+     ],
+     "margins": {
+      "left": 150,
+      "top": 230,
+      "right": 151,
+      "bottom": 100
+     },
+     "bright_px": 34188
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      150,
+      230,
+      329,
+      667
+     ],
+     "margins": {
+      "left": 150,
+      "top": 230,
+      "right": 150,
+      "bottom": 100
+     },
+     "bright_px": 34206
+    }
+   ],
+   "min_margins": {
+    "left": 149,
+    "right": 150,
+    "top": 230,
+    "bottom": 100
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 34183
+  },
+  {
+   "clip": "ls_look_up_01",
+   "name": "Aufblicken · Sprechen",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      226,
+      328,
+      667
+     ],
+     "margins": {
+      "left": 149,
+      "top": 226,
+      "right": 151,
+      "bottom": 100
+     },
+     "bright_px": 34448
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      226,
+      328,
+      667
+     ],
+     "margins": {
+      "left": 149,
+      "top": 226,
+      "right": 151,
+      "bottom": 100
+     },
+     "bright_px": 34462
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      226,
+      328,
+      667
+     ],
+     "margins": {
+      "left": 149,
+      "top": 226,
+      "right": 151,
+      "bottom": 100
+     },
+     "bright_px": 34484
+    }
+   ],
+   "min_margins": {
+    "left": 149,
+    "right": 151,
+    "top": 226,
+    "bottom": 100
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 34448
+  },
+  {
+   "clip": "ls_look_up_02",
+   "name": "Aufblicken · Zuhören",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      222,
+      328,
+      667
+     ],
+     "margins": {
+      "left": 149,
+      "top": 222,
+      "right": 151,
+      "bottom": 100
+     },
+     "bright_px": 34680
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      222,
+      328,
+      667
+     ],
+     "margins": {
+      "left": 149,
+      "top": 222,
+      "right": 151,
+      "bottom": 100
+     },
+     "bright_px": 34708
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      222,
+      328,
+      667
+     ],
+     "margins": {
+      "left": 149,
+      "top": 222,
+      "right": 151,
+      "bottom": 100
+     },
+     "bright_px": 34744
+    }
+   ],
+   "min_margins": {
+    "left": 149,
+    "right": 151,
+    "top": 222,
+    "bottom": 100
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 34680
+  },
+  {
+   "clip": "ls_random_04",
+   "name": "Spontane Szene 4 · Look Behind",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      152,
+      218,
+      330,
+      669
+     ],
+     "margins": {
+      "left": 152,
+      "top": 218,
+      "right": 149,
+      "bottom": 98
+     },
+     "bright_px": 35105
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      219,
+      328,
+      667
+     ],
+     "margins": {
+      "left": 149,
+      "top": 219,
+      "right": 151,
+      "bottom": 100
+     },
+     "bright_px": 35036
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      149,
+      220,
+      327,
+      667
+     ],
+     "margins": {
+      "left": 149,
+      "top": 220,
+      "right": 152,
+      "bottom": 100
+     },
+     "bright_px": 35002
+    }
+   ],
+   "min_margins": {
+    "left": 149,
+    "right": 149,
+    "top": 218,
+    "bottom": 98
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 35002
+  },
+  {
+   "clip": "a2_gehdrehung_01",
+   "name": "Gehdrehung 1",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      216,
+      338,
+      666
+     ],
+     "margins": {
+      "left": 160,
+      "top": 216,
+      "right": 141,
+      "bottom": 101
+     },
+     "bright_px": 35278
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      220,
+      337,
+      667
+     ],
+     "margins": {
+      "left": 160,
+      "top": 220,
+      "right": 142,
+      "bottom": 100
+     },
+     "bright_px": 34943
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      221,
+      337,
+      667
+     ],
+     "margins": {
+      "left": 160,
+      "top": 221,
+      "right": 142,
+      "bottom": 100
+     },
+     "bright_px": 34977
+    }
+   ],
+   "min_margins": {
+    "left": 160,
+    "right": 141,
+    "top": 216,
+    "bottom": 100
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 34943
+  },
+  {
+   "clip": "a2_gehdrehung_02",
+   "name": "Gehdrehung 2",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      170,
+      218,
+      345,
+      666
+     ],
+     "margins": {
+      "left": 170,
+      "top": 218,
+      "right": 134,
+      "bottom": 101
+     },
+     "bright_px": 35256
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      170,
+      222,
+      345,
+      669
+     ],
+     "margins": {
+      "left": 170,
+      "top": 222,
+      "right": 134,
+      "bottom": 98
+     },
+     "bright_px": 34906
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      170,
+      223,
+      345,
+      669
+     ],
+     "margins": {
+      "left": 170,
+      "top": 223,
+      "right": 134,
+      "bottom": 98
+     },
+     "bright_px": 34913
+    }
+   ],
+   "min_margins": {
+    "left": 170,
+    "right": 134,
+    "top": 218,
+    "bottom": 98
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 34906
+  },
+  {
+   "clip": "a2_ausdrucksgeste_08",
+   "name": "Ausdrucksgeste 8",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      168,
+      218,
+      342,
+      668
+     ],
+     "margins": {
+      "left": 168,
+      "top": 218,
+      "right": 137,
+      "bottom": 99
+     },
+     "bright_px": 35066
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      168,
+      219,
+      342,
+      668
+     ],
+     "margins": {
+      "left": 168,
+      "top": 219,
+      "right": 137,
+      "bottom": 99
+     },
+     "bright_px": 35177
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      169,
+      218,
+      342,
+      667
+     ],
+     "margins": {
+      "left": 169,
+      "top": 218,
+      "right": 137,
+      "bottom": 100
+     },
+     "bright_px": 35118
+    }
+   ],
+   "min_margins": {
+    "left": 168,
+    "right": 137,
+    "top": 218,
+    "bottom": 99
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 35066
+  },
+  {
+   "clip": "a2_alltagsgespraech_03",
+   "name": "Gesprächs-Idle 3",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      167,
+      214,
+      339,
+      669
+     ],
+     "margins": {
+      "left": 167,
+      "top": 214,
+      "right": 140,
+      "bottom": 98
+     },
+     "bright_px": 35350
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      167,
+      213,
+      340,
+      668
+     ],
+     "margins": {
+      "left": 167,
+      "top": 213,
+      "right": 139,
+      "bottom": 99
+     },
+     "bright_px": 35344
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      167,
+      213,
+      339,
+      668
+     ],
+     "margins": {
+      "left": 167,
+      "top": 213,
+      "right": 140,
+      "bottom": 99
+     },
+     "bright_px": 35344
+    }
+   ],
+   "min_margins": {
+    "left": 167,
+    "right": 139,
+    "top": 213,
+    "bottom": 98
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 35344
+  },
+  {
+   "clip": "dance_step_touch",
+   "name": "Seitwärtsschritte",
+   "posture": "stehend",
+   "category": "dance",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      209,
+      339,
+      668
+     ],
+     "margins": {
+      "left": 166,
+      "top": 209,
+      "right": 140,
+      "bottom": 99
+     },
+     "bright_px": 35679
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      209,
+      338,
+      667
+     ],
+     "margins": {
+      "left": 166,
+      "top": 209,
+      "right": 141,
+      "bottom": 100
+     },
+     "bright_px": 35558
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      167,
+      210,
+      338,
+      668
+     ],
+     "margins": {
+      "left": 167,
+      "top": 210,
+      "right": 141,
+      "bottom": 99
+     },
+     "bright_px": 35477
+    }
+   ],
+   "min_margins": {
+    "left": 166,
+    "right": 140,
+    "top": 209,
+    "bottom": 99
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 35477
+  },
+  {
+   "clip": "a2_gespraech_winken_02",
+   "name": "Gespräch mit Winken 2",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      167,
+      207,
+      339,
+      668
+     ],
+     "margins": {
+      "left": 167,
+      "top": 207,
+      "right": 140,
+      "bottom": 99
+     },
+     "bright_px": 35816
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      167,
+      207,
+      339,
+      668
+     ],
+     "margins": {
+      "left": 167,
+      "top": 207,
+      "right": 140,
+      "bottom": 99
+     },
+     "bright_px": 35811
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      167,
+      208,
+      338,
+      668
+     ],
+     "margins": {
+      "left": 167,
+      "top": 208,
+      "right": 141,
+      "bottom": 99
+     },
+     "bright_px": 35728
+    }
+   ],
+   "min_margins": {
+    "left": 167,
+    "right": 140,
+    "top": 207,
+    "bottom": 99
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 35728
+  },
+  {
+   "clip": "a2_gespraech_winken_03",
+   "name": "Gespräch mit Winken 3",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      167,
+      205,
+      339,
+      666
+     ],
+     "margins": {
+      "left": 167,
+      "top": 205,
+      "right": 140,
+      "bottom": 101
+     },
+     "bright_px": 36079
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      167,
+      205,
+      338,
+      667
+     ],
+     "margins": {
+      "left": 167,
+      "top": 205,
+      "right": 141,
+      "bottom": 100
+     },
+     "bright_px": 36043
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      206,
+      338,
+      666
+     ],
+     "margins": {
+      "left": 166,
+      "top": 206,
+      "right": 141,
+      "bottom": 101
+     },
+     "bright_px": 36010
+    }
+   ],
+   "min_margins": {
+    "left": 166,
+    "right": 140,
+    "top": 205,
+    "bottom": 100
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 36010
+  },
+  {
+   "clip": "a2_gehstil_01",
+   "name": "Gehstil 1",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      201,
+      337,
+      667
+     ],
+     "margins": {
+      "left": 166,
+      "top": 201,
+      "right": 142,
+      "bottom": 100
+     },
+     "bright_px": 36226
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      202,
+      337,
+      667
+     ],
+     "margins": {
+      "left": 166,
+      "top": 202,
+      "right": 142,
+      "bottom": 100
+     },
+     "bright_px": 36273
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      203,
+      337,
+      668
+     ],
+     "margins": {
+      "left": 166,
+      "top": 203,
+      "right": 142,
+      "bottom": 99
+     },
+     "bright_px": 36271
+    }
+   ],
+   "min_margins": {
+    "left": 166,
+    "right": 142,
+    "top": 201,
+    "bottom": 99
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 36226
+  },
+  {
+   "clip": "a2_gehstil_02",
+   "name": "Gehstil 2",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      199,
+      337,
+      666
+     ],
+     "margins": {
+      "left": 166,
+      "top": 199,
+      "right": 142,
+      "bottom": 101
+     },
+     "bright_px": 36523
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      200,
+      337,
+      667
+     ],
+     "margins": {
+      "left": 166,
+      "top": 200,
+      "right": 142,
+      "bottom": 100
+     },
+     "bright_px": 36519
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      201,
+      337,
+      666
+     ],
+     "margins": {
+      "left": 166,
+      "top": 201,
+      "right": 142,
+      "bottom": 101
+     },
+     "bright_px": 36563
+    }
+   ],
+   "min_margins": {
+    "left": 166,
+    "right": 142,
+    "top": 199,
+    "bottom": 100
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 36519
+  },
+  {
+   "clip": "a2_knien_01",
+   "name": "Knien und Aufstehen 1",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      165,
+      199,
+      336,
+      667
+     ],
+     "margins": {
+      "left": 165,
+      "top": 199,
+      "right": 143,
+      "bottom": 100
+     },
+     "bright_px": 36737
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      200,
+      338,
+      664
+     ],
+     "margins": {
+      "left": 166,
+      "top": 200,
+      "right": 141,
+      "bottom": 103
+     },
+     "bright_px": 36716
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      165,
+      199,
+      336,
+      667
+     ],
+     "margins": {
+      "left": 165,
+      "top": 199,
+      "right": 143,
+      "bottom": 100
+     },
+     "bright_px": 36740
+    }
+   ],
+   "min_margins": {
+    "left": 165,
+    "right": 141,
+    "top": 199,
+    "bottom": 100
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 36716
+  },
+  {
+   "clip": "a2_knien_04",
+   "name": "Knien und Aufstehen 2",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      165,
+      197,
+      335,
+      667
+     ],
+     "margins": {
+      "left": 165,
+      "top": 197,
+      "right": 144,
+      "bottom": 100
+     },
+     "bright_px": 36881
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      198,
+      337,
+      665
+     ],
+     "margins": {
+      "left": 166,
+      "top": 198,
+      "right": 142,
+      "bottom": 102
+     },
+     "bright_px": 36844
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      165,
+      197,
+      335,
+      667
+     ],
+     "margins": {
+      "left": 165,
+      "top": 197,
+      "right": 144,
+      "bottom": 100
+     },
+     "bright_px": 36938
+    }
+   ],
+   "min_margins": {
+    "left": 165,
+    "right": 142,
+    "top": 197,
+    "bottom": 100
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 36844
+  },
+  {
+   "clip": "a2_knien_07",
+   "name": "Knien und sprechen 2",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      165,
+      196,
+      334,
+      666
+     ],
+     "margins": {
+      "left": 165,
+      "top": 196,
+      "right": 145,
+      "bottom": 101
+     },
+     "bright_px": 36987
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      166,
+      197,
+      337,
+      665
+     ],
+     "margins": {
+      "left": 166,
+      "top": 197,
+      "right": 142,
+      "bottom": 102
+     },
+     "bright_px": 36971
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      165,
+      196,
+      335,
+      666
+     ],
+     "margins": {
+      "left": 165,
+      "top": 196,
+      "right": 144,
+      "bottom": 101
+     },
+     "bright_px": 37026
+    }
+   ],
+   "min_margins": {
+    "left": 165,
+    "right": 142,
+    "top": 196,
+    "bottom": 101
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 36971
+  },
+  {
+   "clip": "stretch",
+   "name": "Strecken",
+   "posture": "stehend",
+   "category": "gymnastics",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      164,
+      193,
+      335,
+      665
+     ],
+     "margins": {
+      "left": 164,
+      "top": 193,
+      "right": 144,
+      "bottom": 102
+     },
+     "bright_px": 37281
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      193,
+      337,
+      665
+     ],
+     "margins": {
+      "left": 162,
+      "top": 193,
+      "right": 142,
+      "bottom": 102
+     },
+     "bright_px": 37343
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      165,
+      193,
+      334,
+      665
+     ],
+     "margins": {
+      "left": 165,
+      "top": 193,
+      "right": 145,
+      "bottom": 102
+     },
+     "bright_px": 37203
+    }
+   ],
+   "min_margins": {
+    "left": 162,
+    "right": 142,
+    "top": 193,
+    "bottom": 102
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37203
+  },
+  {
+   "clip": "stretch_flow",
+   "name": "Dehnung",
+   "posture": "stehend",
+   "category": "yoga",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      165,
+      191,
+      334,
+      665
+     ],
+     "margins": {
+      "left": 165,
+      "top": 191,
+      "right": 145,
+      "bottom": 102
+     },
+     "bright_px": 37353
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      164,
+      191,
+      337,
+      665
+     ],
+     "margins": {
+      "left": 164,
+      "top": 191,
+      "right": 142,
+      "bottom": 102
+     },
+     "bright_px": 37423
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      164,
+      192,
+      334,
+      664
+     ],
+     "margins": {
+      "left": 164,
+      "top": 192,
+      "right": 145,
+      "bottom": 103
+     },
+     "bright_px": 37308
+    }
+   ],
+   "min_margins": {
+    "left": 164,
+    "right": 142,
+    "top": 191,
+    "bottom": 102
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37308
+  },
+  {
+   "clip": "balance_flow",
+   "name": "Gleichgewicht",
+   "posture": "stehend",
+   "category": "yoga",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      161,
+      189,
+      336,
+      664
+     ],
+     "margins": {
+      "left": 161,
+      "top": 189,
+      "right": 143,
+      "bottom": 103
+     },
+     "bright_px": 37483
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      190,
+      334,
+      663
+     ],
+     "margins": {
+      "left": 163,
+      "top": 190,
+      "right": 145,
+      "bottom": 104
+     },
+     "bright_px": 37447
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      190,
+      338,
+      664
+     ],
+     "margins": {
+      "left": 160,
+      "top": 190,
+      "right": 141,
+      "bottom": 103
+     },
+     "bright_px": 37487
+    }
+   ],
+   "min_margins": {
+    "left": 160,
+    "right": 141,
+    "top": 189,
+    "bottom": 103
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37447
+  },
+  {
+   "clip": "calisthenics_flow",
+   "name": "Gymnastik",
+   "posture": "stehend",
+   "category": "gymnastics",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      189,
+      338,
+      664
+     ],
+     "margins": {
+      "left": 159,
+      "top": 189,
+      "right": 141,
+      "bottom": 103
+     },
+     "bright_px": 37478
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      189,
+      338,
+      664
+     ],
+     "margins": {
+      "left": 159,
+      "top": 189,
+      "right": 141,
+      "bottom": 103
+     },
+     "bright_px": 37474
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      188,
+      339,
+      664
+     ],
+     "margins": {
+      "left": 159,
+      "top": 188,
+      "right": 140,
+      "bottom": 103
+     },
+     "bright_px": 37518
+    }
+   ],
+   "min_margins": {
+    "left": 159,
+    "right": 140,
+    "top": 188,
+    "bottom": 103
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37474
+  },
+  {
+   "clip": "yoga_flow",
+   "name": "Yoga",
+   "posture": "stehend",
+   "category": "yoga",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      187,
+      342,
+      663
+     ],
+     "margins": {
+      "left": 156,
+      "top": 187,
+      "right": 137,
+      "bottom": 104
+     },
+     "bright_px": 37545
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      187,
+      345,
+      663
+     ],
+     "margins": {
+      "left": 155,
+      "top": 187,
+      "right": 134,
+      "bottom": 104
+     },
+     "bright_px": 37515
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      187,
+      340,
+      663
+     ],
+     "margins": {
+      "left": 158,
+      "top": 187,
+      "right": 139,
+      "bottom": 104
+     },
+     "bright_px": 37554
+    }
+   ],
+   "min_margins": {
+    "left": 155,
+    "right": 134,
+    "top": 187,
+    "bottom": 104
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37515
+  },
+  {
+   "clip": "ls_date_brushing_hair",
+   "name": "Haare pflegen",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      186,
+      342,
+      662
+     ],
+     "margins": {
+      "left": 154,
+      "top": 186,
+      "right": 137,
+      "bottom": 105
+     },
+     "bright_px": 37447
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      153,
+      186,
+      344,
+      662
+     ],
+     "margins": {
+      "left": 153,
+      "top": 186,
+      "right": 135,
+      "bottom": 105
+     },
+     "bright_px": 37410
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      186,
+      342,
+      662
+     ],
+     "margins": {
+      "left": 154,
+      "top": 186,
+      "right": 137,
+      "bottom": 105
+     },
+     "bright_px": 37456
+    }
+   ],
+   "min_margins": {
+    "left": 153,
+    "right": 135,
+    "top": 186,
+    "bottom": 105
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37410
+  },
+  {
+   "clip": "ls_date_mirror",
+   "name": "Im Spiegel prüfen",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      185,
+      343,
+      663
+     ],
+     "margins": {
+      "left": 154,
+      "top": 185,
+      "right": 136,
+      "bottom": 104
+     },
+     "bright_px": 37524
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      185,
+      344,
+      663
+     ],
+     "margins": {
+      "left": 154,
+      "top": 185,
+      "right": 135,
+      "bottom": 104
+     },
+     "bright_px": 37515
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      153,
+      185,
+      342,
+      663
+     ],
+     "margins": {
+      "left": 153,
+      "top": 185,
+      "right": 137,
+      "bottom": 104
+     },
+     "bright_px": 37598
+    }
+   ],
+   "min_margins": {
+    "left": 153,
+    "right": 135,
+    "top": 185,
+    "bottom": 104
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37515
+  },
+  {
+   "clip": "ls_date_choosing_clothes",
+   "name": "Kleidung aussuchen",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      184,
+      339,
+      662
+     ],
+     "margins": {
+      "left": 154,
+      "top": 184,
+      "right": 140,
+      "bottom": 105
+     },
+     "bright_px": 37649
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      184,
+      340,
+      662
+     ],
+     "margins": {
+      "left": 154,
+      "top": 184,
+      "right": 139,
+      "bottom": 105
+     },
+     "bright_px": 37674
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      184,
+      340,
+      662
+     ],
+     "margins": {
+      "left": 154,
+      "top": 184,
+      "right": 139,
+      "bottom": 105
+     },
+     "bright_px": 37728
+    }
+   ],
+   "min_margins": {
+    "left": 154,
+    "right": 139,
+    "top": 184,
+    "bottom": 105
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37649
+  },
+  {
+   "clip": "a2_verletzung_01",
+   "name": "Mund abwischen 1",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      183,
+      340,
+      662
+     ],
+     "margins": {
+      "left": 155,
+      "top": 183,
+      "right": 139,
+      "bottom": 105
+     },
+     "bright_px": 37680
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      183,
+      340,
+      661
+     ],
+     "margins": {
+      "left": 155,
+      "top": 183,
+      "right": 139,
+      "bottom": 106
+     },
+     "bright_px": 37709
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      183,
+      341,
+      661
+     ],
+     "margins": {
+      "left": 155,
+      "top": 183,
+      "right": 138,
+      "bottom": 106
+     },
+     "bright_px": 37769
+    }
+   ],
+   "min_margins": {
+    "left": 155,
+    "right": 138,
+    "top": 183,
+    "bottom": 105
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37680
+  },
+  {
+   "clip": "a2_verletzung_02",
+   "name": "Mund abwischen 2",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      182,
+      341,
+      661
+     ],
+     "margins": {
+      "left": 157,
+      "top": 182,
+      "right": 138,
+      "bottom": 106
+     },
+     "bright_px": 37783
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      182,
+      340,
+      662
+     ],
+     "margins": {
+      "left": 156,
+      "top": 182,
+      "right": 139,
+      "bottom": 105
+     },
+     "bright_px": 37806
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      182,
+      341,
+      662
+     ],
+     "margins": {
+      "left": 156,
+      "top": 182,
+      "right": 138,
+      "bottom": 105
+     },
+     "bright_px": 37831
+    }
+   ],
+   "min_margins": {
+    "left": 156,
+    "right": 138,
+    "top": 182,
+    "bottom": 105
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37783
+  },
+  {
+   "clip": "a2_verletzung_03",
+   "name": "Nase prüfen 1",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      182,
+      341,
+      661
+     ],
+     "margins": {
+      "left": 158,
+      "top": 182,
+      "right": 138,
+      "bottom": 106
+     },
+     "bright_px": 37785
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      182,
+      342,
+      661
+     ],
+     "margins": {
+      "left": 158,
+      "top": 182,
+      "right": 137,
+      "bottom": 106
+     },
+     "bright_px": 37811
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      182,
+      342,
+      661
+     ],
+     "margins": {
+      "left": 158,
+      "top": 182,
+      "right": 137,
+      "bottom": 106
+     },
+     "bright_px": 37861
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 137,
+    "top": 182,
+    "bottom": 106
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37785
+  },
+  {
+   "clip": "a2_verletzung_04",
+   "name": "Nase prüfen 2",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      181,
+      342,
+      661
+     ],
+     "margins": {
+      "left": 158,
+      "top": 181,
+      "right": 137,
+      "bottom": 106
+     },
+     "bright_px": 37819
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      181,
+      342,
+      661
+     ],
+     "margins": {
+      "left": 158,
+      "top": 181,
+      "right": 137,
+      "bottom": 106
+     },
+     "bright_px": 37871
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      181,
+      342,
+      661
+     ],
+     "margins": {
+      "left": 158,
+      "top": 181,
+      "right": 137,
+      "bottom": 106
+     },
+     "bright_px": 37856
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 137,
+    "top": 181,
+    "bottom": 106
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37819
+  },
+  {
+   "clip": "ls_emotions_02",
+   "name": "Emotionen 2 · FACE TAP",
+   "posture": "stehend",
+   "category": "everyday",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      181,
+      342,
+      660
+     ],
+     "margins": {
+      "left": 158,
+      "top": 181,
+      "right": 137,
+      "bottom": 107
+     },
+     "bright_px": 37918
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      181,
+      340,
+      660
+     ],
+     "margins": {
+      "left": 158,
+      "top": 181,
+      "right": 139,
+      "bottom": 107
+     },
+     "bright_px": 37867
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      181,
+      340,
+      660
+     ],
+     "margins": {
+      "left": 158,
+      "top": 181,
+      "right": 139,
+      "bottom": 107
+     },
+     "bright_px": 37844
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 137,
+    "top": 181,
+    "bottom": 107
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37844
+  },
+  {
+   "clip": "dance_groove",
+   "name": "Tanzen",
+   "posture": "stehend",
+   "category": "dance",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      180,
+      339,
+      660
+     ],
+     "margins": {
+      "left": 158,
+      "top": 180,
+      "right": 140,
+      "bottom": 107
+     },
+     "bright_px": 37914
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      180,
+      340,
+      660
+     ],
+     "margins": {
+      "left": 158,
+      "top": 180,
+      "right": 139,
+      "bottom": 107
+     },
+     "bright_px": 37837
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      180,
+      339,
+      660
+     ],
+     "margins": {
+      "left": 158,
+      "top": 180,
+      "right": 140,
+      "bottom": 107
+     },
+     "bright_px": 37868
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 139,
+    "top": 180,
+    "bottom": 107
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37837
+  },
+  {
+   "clip": "a2_tanzimprovisation_02",
+   "name": "Tanzimprovisation 2",
+   "posture": "stehend",
+   "category": "dance",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      179,
+      340,
+      660
+     ],
+     "margins": {
+      "left": 158,
+      "top": 179,
+      "right": 139,
+      "bottom": 107
+     },
+     "bright_px": 37879
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      179,
+      341,
+      660
+     ],
+     "margins": {
+      "left": 158,
+      "top": 179,
+      "right": 138,
+      "bottom": 107
+     },
+     "bright_px": 37844
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      179,
+      339,
+      660
+     ],
+     "margins": {
+      "left": 159,
+      "top": 179,
+      "right": 140,
+      "bottom": 107
+     },
+     "bright_px": 37947
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 138,
+    "top": 179,
+    "bottom": 107
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 37844
+  },
+  {
+   "clip": "eliza_deadlift",
+   "name": "Kreuzheben",
+   "posture": "stehend",
+   "category": "gymnastics",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      178,
+      338,
+      659
+     ],
+     "margins": {
+      "left": 158,
+      "top": 178,
+      "right": 141,
+      "bottom": 108
+     },
+     "bright_px": 38067
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      177,
+      337,
+      659
+     ],
+     "margins": {
+      "left": 158,
+      "top": 177,
+      "right": 142,
+      "bottom": 108
+     },
+     "bright_px": 38116
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      179,
+      338,
+      659
+     ],
+     "margins": {
+      "left": 158,
+      "top": 179,
+      "right": 141,
+      "bottom": 108
+     },
+     "bright_px": 38010
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 141,
+    "top": 177,
+    "bottom": 108
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38010
+  },
+  {
+   "clip": "hands_hips",
+   "name": "Hände an der Hüfte",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      178,
+      338,
+      659
+     ],
+     "margins": {
+      "left": 157,
+      "top": 178,
+      "right": 141,
+      "bottom": 108
+     },
+     "bright_px": 38113
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      178,
+      338,
+      659
+     ],
+     "margins": {
+      "left": 157,
+      "top": 178,
+      "right": 141,
+      "bottom": 108
+     },
+     "bright_px": 38105
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      178,
+      338,
+      659
+     ],
+     "margins": {
+      "left": 157,
+      "top": 178,
+      "right": 141,
+      "bottom": 108
+     },
+     "bright_px": 38104
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 141,
+    "top": 178,
+    "bottom": 108
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38104
+  },
+  {
+   "clip": "greet",
+   "name": "Winken",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      177,
+      338,
+      658
+     ],
+     "margins": {
+      "left": 156,
+      "top": 177,
+      "right": 141,
+      "bottom": 109
+     },
+     "bright_px": 38184
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      176,
+      338,
+      658
+     ],
+     "margins": {
+      "left": 156,
+      "top": 176,
+      "right": 141,
+      "bottom": 109
+     },
+     "bright_px": 38190
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      176,
+      338,
+      659
+     ],
+     "margins": {
+      "left": 157,
+      "top": 176,
+      "right": 141,
+      "bottom": 108
+     },
+     "bright_px": 38220
+    }
+   ],
+   "min_margins": {
+    "left": 156,
+    "right": 141,
+    "top": 176,
+    "bottom": 108
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38184
+  },
+  {
+   "clip": "farewell",
+   "name": "Verabschieden",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      175,
+      338,
+      659
+     ],
+     "margins": {
+      "left": 157,
+      "top": 175,
+      "right": 141,
+      "bottom": 108
+     },
+     "bright_px": 38285
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      175,
+      338,
+      659
+     ],
+     "margins": {
+      "left": 156,
+      "top": 175,
+      "right": 141,
+      "bottom": 108
+     },
+     "bright_px": 38298
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      175,
+      338,
+      659
+     ],
+     "margins": {
+      "left": 157,
+      "top": 175,
+      "right": 141,
+      "bottom": 108
+     },
+     "bright_px": 38343
+    }
+   ],
+   "min_margins": {
+    "left": 156,
+    "right": 141,
+    "top": 175,
+    "bottom": 108
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38285
+  },
+  {
+   "clip": "a2_begruessung_01",
+   "name": "Begrüßung 1",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      175,
+      337,
+      658
+     ],
+     "margins": {
+      "left": 157,
+      "top": 175,
+      "right": 142,
+      "bottom": 109
+     },
+     "bright_px": 38287
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      175,
+      337,
+      658
+     ],
+     "margins": {
+      "left": 156,
+      "top": 175,
+      "right": 142,
+      "bottom": 109
+     },
+     "bright_px": 38286
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      175,
+      338,
+      658
+     ],
+     "margins": {
+      "left": 157,
+      "top": 175,
+      "right": 141,
+      "bottom": 109
+     },
+     "bright_px": 38371
+    }
+   ],
+   "min_margins": {
+    "left": 156,
+    "right": 141,
+    "top": 175,
+    "bottom": 109
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38286
+  },
+  {
+   "clip": "a2_begruessung_02",
+   "name": "Begrüßung 2 · freundlich",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      174,
+      338,
+      658
+     ],
+     "margins": {
+      "left": 157,
+      "top": 174,
+      "right": 141,
+      "bottom": 109
+     },
+     "bright_px": 38454
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      174,
+      338,
+      658
+     ],
+     "margins": {
+      "left": 157,
+      "top": 174,
+      "right": 141,
+      "bottom": 109
+     },
+     "bright_px": 38433
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      174,
+      338,
+      658
+     ],
+     "margins": {
+      "left": 157,
+      "top": 174,
+      "right": 141,
+      "bottom": 109
+     },
+     "bright_px": 38480
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 141,
+    "top": 174,
+    "bottom": 109
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38433
+  },
+  {
+   "clip": "a2_begruessung_03",
+   "name": "Begrüßung 3 · kurz",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      173,
+      337,
+      658
+     ],
+     "margins": {
+      "left": 157,
+      "top": 173,
+      "right": 142,
+      "bottom": 109
+     },
+     "bright_px": 38486
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      173,
+      337,
+      658
+     ],
+     "margins": {
+      "left": 157,
+      "top": 173,
+      "right": 142,
+      "bottom": 109
+     },
+     "bright_px": 38494
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      173,
+      337,
+      658
+     ],
+     "margins": {
+      "left": 157,
+      "top": 173,
+      "right": 142,
+      "bottom": 109
+     },
+     "bright_px": 38505
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 142,
+    "top": 173,
+    "bottom": 109
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38486
+  },
+  {
+   "clip": "a2_begruessung_04",
+   "name": "Begrüßung 4 · herzlich",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      173,
+      336,
+      658
+     ],
+     "margins": {
+      "left": 157,
+      "top": 173,
+      "right": 143,
+      "bottom": 109
+     },
+     "bright_px": 38489
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      173,
+      336,
+      658
+     ],
+     "margins": {
+      "left": 157,
+      "top": 173,
+      "right": 143,
+      "bottom": 109
+     },
+     "bright_px": 38480
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      173,
+      336,
+      658
+     ],
+     "margins": {
+      "left": 157,
+      "top": 173,
+      "right": 143,
+      "bottom": 109
+     },
+     "bright_px": 38497
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 143,
+    "top": 173,
+    "bottom": 109
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38480
+  },
+  {
+   "clip": "a2_begruessung_06",
+   "name": "Begrüßung 6 · winkend",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      173,
+      336,
+      658
+     ],
+     "margins": {
+      "left": 158,
+      "top": 173,
+      "right": 143,
+      "bottom": 109
+     },
+     "bright_px": 38522
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      173,
+      336,
+      658
+     ],
+     "margins": {
+      "left": 158,
+      "top": 173,
+      "right": 143,
+      "bottom": 109
+     },
+     "bright_px": 38476
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      173,
+      336,
+      658
+     ],
+     "margins": {
+      "left": 158,
+      "top": 173,
+      "right": 143,
+      "bottom": 109
+     },
+     "bright_px": 38503
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 143,
+    "top": 173,
+    "bottom": 109
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38476
+  },
+  {
+   "clip": "a2_flirtgruss_01",
+   "name": "Flirtende Begrüßung",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      170,
+      335,
+      658
+     ],
+     "margins": {
+      "left": 158,
+      "top": 170,
+      "right": 144,
+      "bottom": 109
+     },
+     "bright_px": 38644
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      170,
+      335,
+      658
+     ],
+     "margins": {
+      "left": 158,
+      "top": 170,
+      "right": 144,
+      "bottom": 109
+     },
+     "bright_px": 38645
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      170,
+      335,
+      658
+     ],
+     "margins": {
+      "left": 158,
+      "top": 170,
+      "right": 144,
+      "bottom": 109
+     },
+     "bright_px": 38627
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 144,
+    "top": 170,
+    "bottom": 109
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38627
+  },
+  {
+   "clip": "a2_ausdrucksgeste_01",
+   "name": "Ausdrucksgeste 1",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      169,
+      334,
+      657
+     ],
+     "margins": {
+      "left": 158,
+      "top": 169,
+      "right": 145,
+      "bottom": 110
+     },
+     "bright_px": 38646
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      169,
+      334,
+      657
+     ],
+     "margins": {
+      "left": 158,
+      "top": 169,
+      "right": 145,
+      "bottom": 110
+     },
+     "bright_px": 38643
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      169,
+      334,
+      657
+     ],
+     "margins": {
+      "left": 158,
+      "top": 169,
+      "right": 145,
+      "bottom": 110
+     },
+     "bright_px": 38620
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 145,
+    "top": 169,
+    "bottom": 110
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38620
+  },
+  {
+   "clip": "a2_ausdrucksgeste_02",
+   "name": "Ausdrucksgeste 2",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      168,
+      333,
+      656
+     ],
+     "margins": {
+      "left": 158,
+      "top": 168,
+      "right": 146,
+      "bottom": 111
+     },
+     "bright_px": 38637
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      169,
+      333,
+      657
+     ],
+     "margins": {
+      "left": 158,
+      "top": 169,
+      "right": 146,
+      "bottom": 110
+     },
+     "bright_px": 38549
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      169,
+      333,
+      657
+     ],
+     "margins": {
+      "left": 158,
+      "top": 169,
+      "right": 146,
+      "bottom": 110
+     },
+     "bright_px": 38551
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 146,
+    "top": 168,
+    "bottom": 110
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38549
+  },
+  {
+   "clip": "a2_ausdrucksgeste_03",
+   "name": "Ausdrucksgeste 3",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      169,
+      332,
+      657
+     ],
+     "margins": {
+      "left": 158,
+      "top": 169,
+      "right": 147,
+      "bottom": 110
+     },
+     "bright_px": 38554
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      168,
+      332,
+      657
+     ],
+     "margins": {
+      "left": 156,
+      "top": 168,
+      "right": 147,
+      "bottom": 110
+     },
+     "bright_px": 38538
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      168,
+      332,
+      657
+     ],
+     "margins": {
+      "left": 157,
+      "top": 168,
+      "right": 147,
+      "bottom": 110
+     },
+     "bright_px": 38561
+    }
+   ],
+   "min_margins": {
+    "left": 156,
+    "right": 147,
+    "top": 168,
+    "bottom": 110
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38538
+  },
+  {
+   "clip": "a2_ausdrucksgeste_04",
+   "name": "Ausdrucksgeste 4",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      167,
+      332,
+      656
+     ],
+     "margins": {
+      "left": 157,
+      "top": 167,
+      "right": 147,
+      "bottom": 111
+     },
+     "bright_px": 38510
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      168,
+      331,
+      656
+     ],
+     "margins": {
+      "left": 157,
+      "top": 168,
+      "right": 148,
+      "bottom": 111
+     },
+     "bright_px": 38505
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      168,
+      331,
+      656
+     ],
+     "margins": {
+      "left": 157,
+      "top": 168,
+      "right": 148,
+      "bottom": 111
+     },
+     "bright_px": 38524
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 147,
+    "top": 167,
+    "bottom": 111
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38505
+  },
+  {
+   "clip": "a2_ausdrucksgeste_05",
+   "name": "Ausdrucksgeste 5",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      167,
+      331,
+      656
+     ],
+     "margins": {
+      "left": 157,
+      "top": 167,
+      "right": 148,
+      "bottom": 111
+     },
+     "bright_px": 38632
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      167,
+      331,
+      656
+     ],
+     "margins": {
+      "left": 157,
+      "top": 167,
+      "right": 148,
+      "bottom": 111
+     },
+     "bright_px": 38587
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      167,
+      331,
+      656
+     ],
+     "margins": {
+      "left": 157,
+      "top": 167,
+      "right": 148,
+      "bottom": 111
+     },
+     "bright_px": 38608
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 148,
+    "top": 167,
+    "bottom": 111
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38587
+  },
+  {
+   "clip": "a2_ausdrucksgeste_06",
+   "name": "Ausdrucksgeste 6",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      166,
+      331,
+      656
+     ],
+     "margins": {
+      "left": 157,
+      "top": 166,
+      "right": 148,
+      "bottom": 111
+     },
+     "bright_px": 38621
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      166,
+      330,
+      656
+     ],
+     "margins": {
+      "left": 157,
+      "top": 166,
+      "right": 149,
+      "bottom": 111
+     },
+     "bright_px": 38544
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      166,
+      330,
+      656
+     ],
+     "margins": {
+      "left": 157,
+      "top": 166,
+      "right": 149,
+      "bottom": 111
+     },
+     "bright_px": 38575
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 148,
+    "top": 166,
+    "bottom": 111
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38544
+  },
+  {
+   "clip": "a2_ausdrucksgeste_07",
+   "name": "Ausdrucksgeste 7",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      165,
+      330,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 165,
+      "right": 149,
+      "bottom": 112
+     },
+     "bright_px": 38638
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      165,
+      330,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 165,
+      "right": 149,
+      "bottom": 112
+     },
+     "bright_px": 38618
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      165,
+      330,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 165,
+      "right": 149,
+      "bottom": 112
+     },
+     "bright_px": 38641
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 149,
+    "top": 165,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38618
+  },
+  {
+   "clip": "a2_ausdrucksgeste_09",
+   "name": "Ausdrucksgeste 9",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      165,
+      330,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 165,
+      "right": 149,
+      "bottom": 112
+     },
+     "bright_px": 38698
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      165,
+      330,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 165,
+      "right": 149,
+      "bottom": 112
+     },
+     "bright_px": 38708
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      165,
+      330,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 165,
+      "right": 149,
+      "bottom": 112
+     },
+     "bright_px": 38708
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 149,
+    "top": 165,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38698
+  },
+  {
+   "clip": "a2_ausdrucksgeste_10",
+   "name": "Ausdrucksgeste 10",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      164,
+      329,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 164,
+      "right": 150,
+      "bottom": 112
+     },
+     "bright_px": 38756
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      164,
+      329,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 164,
+      "right": 150,
+      "bottom": 112
+     },
+     "bright_px": 38665
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      164,
+      329,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 164,
+      "right": 150,
+      "bottom": 112
+     },
+     "bright_px": 38661
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 150,
+    "top": 164,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38661
+  },
+  {
+   "clip": "a2_ausdrucksgeste_11",
+   "name": "Ausdrucksgeste 11",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      164,
+      329,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 164,
+      "right": 150,
+      "bottom": 112
+     },
+     "bright_px": 38702
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      164,
+      329,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 164,
+      "right": 150,
+      "bottom": 112
+     },
+     "bright_px": 38716
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      164,
+      329,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 164,
+      "right": 150,
+      "bottom": 112
+     },
+     "bright_px": 38720
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 150,
+    "top": 164,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38702
+  },
+  {
+   "clip": "a2_ausdrucksgeste_12",
+   "name": "Ausdrucksgeste 12",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      163,
+      328,
+      654
+     ],
+     "margins": {
+      "left": 157,
+      "top": 163,
+      "right": 151,
+      "bottom": 113
+     },
+     "bright_px": 38701
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      163,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 157,
+      "top": 163,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38634
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      163,
+      328,
+      654
+     ],
+     "margins": {
+      "left": 157,
+      "top": 163,
+      "right": 151,
+      "bottom": 113
+     },
+     "bright_px": 38606
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 150,
+    "top": 163,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38606
+  },
+  {
+   "clip": "ds_smirk_01",
+   "name": "Smirk 1 · Arme verschränken",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      163,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 163,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38629
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      163,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 163,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38663
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      163,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 163,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38625
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 150,
+    "top": 163,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38625
+  },
+  {
+   "clip": "ds_smirk_04",
+   "name": "Smirk 4 · Hände vorn",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      163,
+      330,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 163,
+      "right": 149,
+      "bottom": 113
+     },
+     "bright_px": 38675
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      162,
+      330,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 162,
+      "right": 149,
+      "bottom": 113
+     },
+     "bright_px": 38721
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      162,
+      330,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 162,
+      "right": 149,
+      "bottom": 113
+     },
+     "bright_px": 38703
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 149,
+    "top": 162,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38675
+  },
+  {
+   "clip": "ds_smirk_07",
+   "name": "Smirk 7 · Arme verschränken",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      162,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 162,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38616
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      162,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 162,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38606
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      162,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 162,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38641
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 150,
+    "top": 162,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38606
+  },
+  {
+   "clip": "ds_smirk_08",
+   "name": "Smirk 8 · Hände vorn",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      162,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 159,
+      "top": 162,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38668
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      161,
+      330,
+      654
+     ],
+     "margins": {
+      "left": 159,
+      "top": 161,
+      "right": 149,
+      "bottom": 113
+     },
+     "bright_px": 38647
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      162,
+      330,
+      654
+     ],
+     "margins": {
+      "left": 159,
+      "top": 162,
+      "right": 149,
+      "bottom": 113
+     },
+     "bright_px": 38625
+    }
+   ],
+   "min_margins": {
+    "left": 159,
+    "right": 149,
+    "top": 161,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38625
+  },
+  {
+   "clip": "laugh",
+   "name": "Lachen",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      162,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 159,
+      "top": 162,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38670
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      161,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 159,
+      "top": 161,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38664
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      161,
+      330,
+      654
+     ],
+     "margins": {
+      "left": 159,
+      "top": 161,
+      "right": 149,
+      "bottom": 113
+     },
+     "bright_px": 38697
+    }
+   ],
+   "min_margins": {
+    "left": 159,
+    "right": 149,
+    "top": 161,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38664
+  },
+  {
+   "clip": "a2_lachen_01",
+   "name": "Kichern",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      161,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 159,
+      "top": 161,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38748
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      161,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 159,
+      "top": 161,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38750
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      161,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 161,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38781
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 150,
+    "top": 161,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38748
+  },
+  {
+   "clip": "a2_lachen_02",
+   "name": "Laut lachen",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      161,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 161,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38755
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38758
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      161,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 159,
+      "top": 161,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38701
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 150,
+    "top": 160,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38701
+  },
+  {
+   "clip": "think",
+   "name": "Nachdenken",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38699
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38709
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38729
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 150,
+    "top": 160,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38699
+  },
+  {
+   "clip": "ls_confessing_14",
+   "name": "Vertraulichkeit · Er winkt lächelnd",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38787
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38789
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38792
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 150,
+    "top": 160,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38787
+  },
+  {
+   "clip": "ls_emotions_01",
+   "name": "Emotionen · Nein-Sagen (Zuhören)",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38842
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38817
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38820
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 150,
+    "top": 160,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38817
+  },
+  {
+   "clip": "ls_emotions_04",
+   "name": "Emotionen · Nein-Sagen (Sprechen)",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38863
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38838
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38826
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 150,
+    "top": 160,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38826
+  },
+  {
+   "clip": "a2_emotion_01",
+   "name": "Ärgerlich",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38763
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38731
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38720
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 150,
+    "top": 160,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38720
+  },
+  {
+   "clip": "a2_emotion_03",
+   "name": "Pfft",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38703
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38695
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38660
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 151,
+    "top": 160,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38660
+  },
+  {
+   "clip": "a2_emotion_04",
+   "name": "Urteilend",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      161,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 161,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38554
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      161,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 161,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38546
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38557
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 151,
+    "top": 160,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38546
+  },
+  {
+   "clip": "a2_emotion_05",
+   "name": "Verwirrt",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38494
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38489
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38504
+    }
+   ],
+   "min_margins": {
+    "left": 159,
+    "right": 151,
+    "top": 160,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38489
+  },
+  {
+   "clip": "a2_emotion_06",
+   "name": "Bedrückt",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38488
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38499
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38498
+    }
+   ],
+   "min_margins": {
+    "left": 159,
+    "right": 151,
+    "top": 160,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38488
+  },
+  {
+   "clip": "talk",
+   "name": "Sprechen",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38578
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38586
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38619
+    }
+   ],
+   "min_margins": {
+    "left": 159,
+    "right": 151,
+    "top": 160,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38578
+  },
+  {
+   "clip": "ls_talk2_02",
+   "name": "Stehgespräch · Normales Sprechen",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38665
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38693
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38710
+    }
+   ],
+   "min_margins": {
+    "left": 159,
+    "right": 151,
+    "top": 159,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38665
+  },
+  {
+   "clip": "ls_talk2_03",
+   "name": "Stehgespräch · Fröhliches Sprechen",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38772
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38780
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38803
+    }
+   ],
+   "min_margins": {
+    "left": 159,
+    "right": 151,
+    "top": 159,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38772
+  },
+  {
+   "clip": "ls_talk2_05",
+   "name": "Stehgespräch · Verärgertes Sprechen",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38806
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38809
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38819
+    }
+   ],
+   "min_margins": {
+    "left": 159,
+    "right": 151,
+    "top": 159,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38806
+  },
+  {
+   "clip": "ls_talk2_07",
+   "name": "Stehgespräch · Trauriges Sprechen",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      158,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 158,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38844
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      158,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 158,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38851
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      158,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 158,
+      "top": 158,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38848
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 151,
+    "top": 158,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38844
+  },
+  {
+   "clip": "a2_stehgespraech_01",
+   "name": "Stehgespräch 1",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      158,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 160,
+      "top": 158,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38842
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      158,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 160,
+      "top": 158,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38832
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      158,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 160,
+      "top": 158,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38830
+    }
+   ],
+   "min_margins": {
+    "left": 160,
+    "right": 151,
+    "top": 158,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38830
+  },
+  {
+   "clip": "a2_stehgespraech_03",
+   "name": "Stehgespräch 3",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      161,
+      158,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 161,
+      "top": 158,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38821
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      161,
+      158,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 161,
+      "top": 158,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38789
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      161,
+      158,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 161,
+      "top": 158,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38773
+    }
+   ],
+   "min_margins": {
+    "left": 161,
+    "right": 151,
+    "top": 158,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38773
+  },
+  {
+   "clip": "a2_gefuehlsgespraech_01",
+   "name": "Gefühlsgespräch 1",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      158,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 162,
+      "top": 158,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38685
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      158,
+      329,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 158,
+      "right": 150,
+      "bottom": 115
+     },
+     "bright_px": 38669
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      158,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 158,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38686
+    }
+   ],
+   "min_margins": {
+    "left": 162,
+    "right": 150,
+    "top": 158,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38669
+  },
+  {
+   "clip": "a2_alltagsgespraech_06",
+   "name": "Gespräch – Erklären",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      158,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 158,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38650
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      158,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 158,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38687
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      158,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 158,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38617
+    }
+   ],
+   "min_margins": {
+    "left": 162,
+    "right": 151,
+    "top": 158,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38617
+  },
+  {
+   "clip": "listen",
+   "name": "Zuhören",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38663
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38659
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38659
+    }
+   ],
+   "min_margins": {
+    "left": 162,
+    "right": 151,
+    "top": 157,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38659
+  },
+  {
+   "clip": "ls_talk2_01",
+   "name": "Stehgespräch · Ängstliches Zuhören",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38719
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38716
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38744
+    }
+   ],
+   "min_margins": {
+    "left": 162,
+    "right": 151,
+    "top": 157,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38716
+  },
+  {
+   "clip": "ls_talk2_04",
+   "name": "Stehgespräch · Normales Zuhören",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38742
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38759
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38798
+    }
+   ],
+   "min_margins": {
+    "left": 162,
+    "right": 151,
+    "top": 157,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38742
+  },
+  {
+   "clip": "ls_talk2_06",
+   "name": "Stehgespräch · Fröhliches Zuhören",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      327,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 152,
+      "bottom": 115
+     },
+     "bright_px": 38823
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38824
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38864
+    }
+   ],
+   "min_margins": {
+    "left": 162,
+    "right": 151,
+    "top": 157,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38823
+  },
+  {
+   "clip": "a2_stehgespraech_02",
+   "name": "Stehgespräch 2",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38866
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38888
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      157,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 157,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38899
+    }
+   ],
+   "min_margins": {
+    "left": 162,
+    "right": 151,
+    "top": 157,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38866
+  },
+  {
+   "clip": "a2_stehgespraech_04",
+   "name": "Stehgespräch 4",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      329,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 150,
+      "bottom": 115
+     },
+     "bright_px": 38984
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      329,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 150,
+      "bottom": 115
+     },
+     "bright_px": 38986
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      329,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 150,
+      "bottom": 115
+     },
+     "bright_px": 38995
+    }
+   ],
+   "min_margins": {
+    "left": 163,
+    "right": 150,
+    "top": 156,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38984
+  },
+  {
+   "clip": "a2_entschuldigung_02",
+   "name": "Zuhören 1",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38973
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38968
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38969
+    }
+   ],
+   "min_margins": {
+    "left": 163,
+    "right": 151,
+    "top": 156,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38968
+  },
+  {
+   "clip": "a2_entschuldigung_03",
+   "name": "Ratlos",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 39030
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 39017
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 39020
+    }
+   ],
+   "min_margins": {
+    "left": 163,
+    "right": 151,
+    "top": 156,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 39017
+  },
+  {
+   "clip": "a2_entschuldigung_04",
+   "name": "Zuhören 2",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38995
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38985
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 38950
+    }
+   ],
+   "min_margins": {
+    "left": 163,
+    "right": 151,
+    "top": 156,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38950
+  },
+  {
+   "clip": "a2_entschuldigung_06",
+   "name": "Zuhören 3",
+   "posture": "stehend",
+   "category": "gesture",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      327,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 152,
+      "bottom": 115
+     },
+     "bright_px": 38901
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      327,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 152,
+      "bottom": 115
+     },
+     "bright_px": 38889
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      156,
+      327,
+      652
+     ],
+     "margins": {
+      "left": 163,
+      "top": 156,
+      "right": 152,
+      "bottom": 115
+     },
+     "bright_px": 38871
+    }
+   ],
+   "min_margins": {
+    "left": 163,
+    "right": 152,
+    "top": 156,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38871
+  },
+  {
+   "clip": "arms_behind_head",
+   "name": "Arme hinter dem Kopf · Sitzen",
+   "posture": "sitzend",
+   "category": "poses",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      156,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 156,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 39049
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      156,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 156,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 39020
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      156,
+      328,
+      652
+     ],
+     "margins": {
+      "left": 162,
+      "top": 156,
+      "right": 151,
+      "bottom": 115
+     },
+     "bright_px": 39013
+    }
+   ],
+   "min_margins": {
+    "left": 162,
+    "right": 151,
+    "top": 156,
+    "bottom": 115
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 39013
+  },
+  {
+   "clip": "a2lie_aufwachen_05",
+   "name": "Liegen & entspannen",
+   "posture": "liegend",
+   "category": "poses",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      161,
+      158,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 161,
+      "top": 158,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38868
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      161,
+      158,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 161,
+      "top": 158,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38855
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      161,
+      158,
+      328,
+      653
+     ],
+     "margins": {
+      "left": 161,
+      "top": 158,
+      "right": 151,
+      "bottom": 114
+     },
+     "bright_px": 38862
+    }
+   ],
+   "min_margins": {
+    "left": 161,
+    "right": 150,
+    "top": 158,
+    "bottom": 114
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38855
+  },
+  {
+   "clip": "a2lie_unruhiger_schlaf_01",
+   "name": "Liegen & dehnen",
+   "posture": "liegend",
+   "category": "poses",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      159,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 162,
+      "top": 159,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38797
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      159,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 162,
+      "top": 159,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38787
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      159,
+      329,
+      653
+     ],
+     "margins": {
+      "left": 162,
+      "top": 159,
+      "right": 150,
+      "bottom": 114
+     },
+     "bright_px": 38858
+    }
+   ],
+   "min_margins": {
+    "left": 162,
+    "right": 150,
+    "top": 159,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38787
+  },
+  {
+   "clip": "a2sit_sofaruhe_01",
+   "name": "Entspannt sitzen",
+   "posture": "sitzend",
+   "category": "poses",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      160,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 163,
+      "top": 160,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38817
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      160,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 163,
+      "top": 160,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38825
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      163,
+      160,
+      329,
+      654
+     ],
+     "margins": {
+      "left": 163,
+      "top": 160,
+      "right": 150,
+      "bottom": 113
+     },
+     "bright_px": 38831
+    }
+   ],
+   "min_margins": {
+    "left": 163,
+    "right": 150,
+    "top": 160,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38817
+  },
+  {
+   "clip": "rascgal_sit_02",
+   "name": "Lässig sitzen · aufgestützt",
+   "posture": "sitzend",
+   "category": "poses",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      160,
+      330,
+      654
+     ],
+     "margins": {
+      "left": 162,
+      "top": 160,
+      "right": 149,
+      "bottom": 113
+     },
+     "bright_px": 38888
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      160,
+      330,
+      654
+     ],
+     "margins": {
+      "left": 162,
+      "top": 160,
+      "right": 149,
+      "bottom": 113
+     },
+     "bright_px": 38912
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      162,
+      160,
+      330,
+      654
+     ],
+     "margins": {
+      "left": 162,
+      "top": 160,
+      "right": 149,
+      "bottom": 113
+     },
+     "bright_px": 38925
+    }
+   ],
+   "min_margins": {
+    "left": 162,
+    "right": 149,
+    "top": 160,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38888
+  },
+  {
+   "clip": "flether_soft_tease_01",
+   "name": "Lässige Pose · Arm hinter dem Kopf",
+   "posture": "sitzend",
+   "category": "poses",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      161,
+      161,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 161,
+      "top": 161,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 38896
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      161,
+      161,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 161,
+      "top": 161,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 38906
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      161,
+      161,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 161,
+      "top": 161,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 38927
+    }
+   ],
+   "min_margins": {
+    "left": 161,
+    "right": 147,
+    "top": 161,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38896
+  },
+  {
+   "clip": "ls_seductive_03",
+   "name": "Selbstbewusste Pose · Hand an der Hüfte",
+   "posture": "stehend",
+   "category": "poses",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      161,
+      160,
+      333,
+      655
+     ],
+     "margins": {
+      "left": 161,
+      "top": 160,
+      "right": 146,
+      "bottom": 112
+     },
+     "bright_px": 39021
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      160,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 160,
+      "top": 160,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39019
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      160,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 160,
+      "top": 160,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39032
+    }
+   ],
+   "min_margins": {
+    "left": 160,
+    "right": 146,
+    "top": 160,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 39019
+  },
+  {
+   "clip": "ls_seductive_05",
+   "name": "Selbstbewusste Pose · Arme erhoben",
+   "posture": "stehend",
+   "category": "poses",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      160,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 160,
+      "top": 160,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39104
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      160,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 160,
+      "top": 160,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39102
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      160,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 160,
+      "top": 160,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39106
+    }
+   ],
+   "min_margins": {
+    "left": 160,
+    "right": 147,
+    "top": 160,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 39102
+  },
+  {
+   "clip": "ls_date_wink",
+   "name": "Spielerische Geste · Zwinkern",
+   "posture": "stehend",
+   "category": "poses",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      333,
+      655
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 146,
+      "bottom": 112
+     },
+     "bright_px": 39102
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39085
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      160,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 159,
+      "top": 160,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39087
+    }
+   ],
+   "min_margins": {
+    "left": 159,
+    "right": 146,
+    "top": 160,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 39085
+  },
+  {
+   "clip": "ds_smirk_02",
+   "name": "Lässige Pose · Hände seitlich",
+   "posture": "stehend",
+   "category": "poses",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39144
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39152
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39144
+    }
+   ],
+   "min_margins": {
+    "left": 159,
+    "right": 147,
+    "top": 159,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 39144
+  },
+  {
+   "clip": "ds_smirk_05",
+   "name": "Lässige Pose · Hand in der Tasche",
+   "posture": "stehend",
+   "category": "poses",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      159,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 160,
+      "top": 159,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39141
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      159,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 160,
+      "top": 159,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39093
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      159,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 160,
+      "top": 159,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39084
+    }
+   ],
+   "min_margins": {
+    "left": 160,
+    "right": 147,
+    "top": 159,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 39084
+  },
+  {
+   "clip": "a2_begruessung_05",
+   "name": "Lässige Begrüßung",
+   "posture": "stehend",
+   "category": "poses",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      159,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 160,
+      "top": 159,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39051
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      159,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 160,
+      "top": 159,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39030
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      160,
+      159,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 160,
+      "top": 159,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39038
+    }
+   ],
+   "min_margins": {
+    "left": 160,
+    "right": 147,
+    "top": 159,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 39030
+  },
+  {
+   "clip": "ballet_pose_02",
+   "name": "Ballett · Pose 2",
+   "posture": "sitzend",
+   "category": "ballet",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.0,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      159,
+      159,
+      332,
+      655
+     ],
+     "margins": {
+      "left": 159,
+      "top": 159,
+      "right": 147,
+      "bottom": 112
+     },
+     "bright_px": 39029
+    }
+   ],
+   "min_margins": {
+    "left": 159,
+    "right": 147,
+    "top": 159,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 39029
+  },
+  {
+   "clip": "ballet_pose_04",
+   "name": "Ballett · Pose 4",
+   "posture": "stehend",
+   "category": "ballet",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.0,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      158,
+      158,
+      333,
+      654
+     ],
+     "margins": {
+      "left": 158,
+      "top": 158,
+      "right": 146,
+      "bottom": 113
+     },
+     "bright_px": 39028
+    }
+   ],
+   "min_margins": {
+    "left": 158,
+    "right": 146,
+    "top": 158,
+    "bottom": 113
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 39028
+  },
+  {
+   "clip": "ballet_pose_01",
+   "name": "Ballett · Bodenstreckung",
+   "posture": "stehend",
+   "category": "ballet",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.0,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      159,
+      333,
+      655
+     ],
+     "margins": {
+      "left": 157,
+      "top": 159,
+      "right": 146,
+      "bottom": 112
+     },
+     "bright_px": 38793
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 146,
+    "top": 159,
+    "bottom": 112
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38793
+  },
+  {
+   "clip": "ballet_pose_03",
+   "name": "Ballett · Kniestreckung",
+   "posture": "sitzend",
+   "category": "ballet",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.0,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      157,
+      158,
+      333,
+      656
+     ],
+     "margins": {
+      "left": 157,
+      "top": 158,
+      "right": 146,
+      "bottom": 111
+     },
+     "bright_px": 38889
+    }
+   ],
+   "min_margins": {
+    "left": 157,
+    "right": 146,
+    "top": 158,
+    "bottom": 111
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38889
+  },
+  {
+   "clip": "ballet_pose_11",
+   "name": "Ballett · Arm über Kopf",
+   "posture": "stehend",
+   "category": "ballet",
+   "private": false,
+   "frames": [
+    {
+     "frac": 0.0,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      159,
+      334,
+      656
+     ],
+     "margins": {
+      "left": 156,
+      "top": 159,
+      "right": 145,
+      "bottom": 111
+     },
+     "bright_px": 38877
+    }
+   ],
+   "min_margins": {
+    "left": 156,
+    "right": 145,
+    "top": 159,
+    "bottom": 111
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38877
+  },
+  {
+   "clip": "private_14",
+   "name": "Ruhige Stehpose",
+   "posture": "stehend",
+   "category": "private",
+   "private": true,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      158,
+      332,
+      656
+     ],
+     "margins": {
+      "left": 155,
+      "top": 158,
+      "right": 147,
+      "bottom": 111
+     },
+     "bright_px": 38980
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      158,
+      332,
+      656
+     ],
+     "margins": {
+      "left": 155,
+      "top": 158,
+      "right": 147,
+      "bottom": 111
+     },
+     "bright_px": 38976
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      158,
+      332,
+      656
+     ],
+     "margins": {
+      "left": 155,
+      "top": 158,
+      "right": 147,
+      "bottom": 111
+     },
+     "bright_px": 38987
+    }
+   ],
+   "min_margins": {
+    "left": 155,
+    "right": 147,
+    "top": 158,
+    "bottom": 111
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38976
+  },
+  {
+   "clip": "private_27",
+   "name": "Stehende Pose · Hand hinter dem Kopf",
+   "posture": "stehend",
+   "category": "private",
+   "private": true,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      158,
+      334,
+      656
+     ],
+     "margins": {
+      "left": 155,
+      "top": 158,
+      "right": 145,
+      "bottom": 111
+     },
+     "bright_px": 38947
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      158,
+      334,
+      656
+     ],
+     "margins": {
+      "left": 155,
+      "top": 158,
+      "right": 145,
+      "bottom": 111
+     },
+     "bright_px": 38962
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      158,
+      334,
+      656
+     ],
+     "margins": {
+      "left": 155,
+      "top": 158,
+      "right": 145,
+      "bottom": 111
+     },
+     "bright_px": 38970
+    }
+   ],
+   "min_margins": {
+    "left": 155,
+    "right": 145,
+    "top": 158,
+    "bottom": 111
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38947
+  },
+  {
+   "clip": "private_71",
+   "name": "Sitzende Pose · Hand hinter dem Kopf",
+   "posture": "sitzend",
+   "category": "private",
+   "private": true,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      158,
+      334,
+      656
+     ],
+     "margins": {
+      "left": 155,
+      "top": 158,
+      "right": 145,
+      "bottom": 111
+     },
+     "bright_px": 38963
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      158,
+      334,
+      656
+     ],
+     "margins": {
+      "left": 155,
+      "top": 158,
+      "right": 145,
+      "bottom": 111
+     },
+     "bright_px": 38962
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      158,
+      334,
+      656
+     ],
+     "margins": {
+      "left": 155,
+      "top": 158,
+      "right": 145,
+      "bottom": 111
+     },
+     "bright_px": 38978
+    }
+   ],
+   "min_margins": {
+    "left": 155,
+    "right": 145,
+    "top": 158,
+    "bottom": 111
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38962
+  },
+  {
+   "clip": "private_87",
+   "name": "Sitzende Ruhepose · Hände am Körper",
+   "posture": "sitzend",
+   "category": "private",
+   "private": true,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      158,
+      334,
+      656
+     ],
+     "margins": {
+      "left": 156,
+      "top": 158,
+      "right": 145,
+      "bottom": 111
+     },
+     "bright_px": 38961
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      159,
+      335,
+      656
+     ],
+     "margins": {
+      "left": 156,
+      "top": 159,
+      "right": 144,
+      "bottom": 111
+     },
+     "bright_px": 38981
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      158,
+      335,
+      656
+     ],
+     "margins": {
+      "left": 156,
+      "top": 158,
+      "right": 144,
+      "bottom": 111
+     },
+     "bright_px": 39022
+    }
+   ],
+   "min_margins": {
+    "left": 156,
+    "right": 144,
+    "top": 158,
+    "bottom": 111
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38961
+  },
+  {
+   "clip": "private_02",
+   "name": "Liegende Ruhepose · entspannt",
+   "posture": "liegend",
+   "category": "private",
+   "private": true,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      160,
+      335,
+      656
+     ],
+     "margins": {
+      "left": 156,
+      "top": 160,
+      "right": 144,
+      "bottom": 111
+     },
+     "bright_px": 38909
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      160,
+      335,
+      656
+     ],
+     "margins": {
+      "left": 156,
+      "top": 160,
+      "right": 144,
+      "bottom": 111
+     },
+     "bright_px": 38928
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      160,
+      335,
+      656
+     ],
+     "margins": {
+      "left": 156,
+      "top": 160,
+      "right": 144,
+      "bottom": 111
+     },
+     "bright_px": 38924
+    }
+   ],
+   "min_margins": {
+    "left": 156,
+    "right": 144,
+    "top": 160,
+    "bottom": 111
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38909
+  },
+  {
+   "clip": "private_03",
+   "name": "Liegende Pose · Arme hinter dem Kopf",
+   "posture": "liegend",
+   "category": "private",
+   "private": true,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      161,
+      335,
+      657
+     ],
+     "margins": {
+      "left": 156,
+      "top": 161,
+      "right": 144,
+      "bottom": 110
+     },
+     "bright_px": 38820
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      161,
+      335,
+      657
+     ],
+     "margins": {
+      "left": 156,
+      "top": 161,
+      "right": 144,
+      "bottom": 110
+     },
+     "bright_px": 38824
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      156,
+      161,
+      335,
+      657
+     ],
+     "margins": {
+      "left": 156,
+      "top": 161,
+      "right": 144,
+      "bottom": 110
+     },
+     "bright_px": 38827
+    }
+   ],
+   "min_margins": {
+    "left": 156,
+    "right": 144,
+    "top": 161,
+    "bottom": 110
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38820
+  },
+  {
+   "clip": "private_48",
+   "name": "Seitliche Liegepose · aufgestützt",
+   "posture": "liegend",
+   "category": "private",
+   "private": true,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      160,
+      334,
+      656
+     ],
+     "margins": {
+      "left": 155,
+      "top": 160,
+      "right": 145,
+      "bottom": 111
+     },
+     "bright_px": 38990
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      160,
+      334,
+      656
+     ],
+     "margins": {
+      "left": 155,
+      "top": 160,
+      "right": 145,
+      "bottom": 111
+     },
+     "bright_px": 38981
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      160,
+      334,
+      656
+     ],
+     "margins": {
+      "left": 155,
+      "top": 160,
+      "right": 145,
+      "bottom": 111
+     },
+     "bright_px": 38971
+    }
+   ],
+   "min_margins": {
+    "left": 155,
+    "right": 145,
+    "top": 160,
+    "bottom": 111
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38971
+  },
+  {
+   "clip": "private_94",
+   "name": "Aufgestützte Ruhepose",
+   "posture": "liegend",
+   "category": "private",
+   "private": true,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      161,
+      334,
+      657
+     ],
+     "margins": {
+      "left": 154,
+      "top": 161,
+      "right": 145,
+      "bottom": 110
+     },
+     "bright_px": 38915
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      161,
+      334,
+      657
+     ],
+     "margins": {
+      "left": 154,
+      "top": 161,
+      "right": 145,
+      "bottom": 110
+     },
+     "bright_px": 38931
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      161,
+      334,
+      657
+     ],
+     "margins": {
+      "left": 154,
+      "top": 161,
+      "right": 145,
+      "bottom": 110
+     },
+     "bright_px": 38887
+    }
+   ],
+   "min_margins": {
+    "left": 154,
+    "right": 145,
+    "top": 161,
+    "bottom": 110
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38887
+  },
+  {
+   "clip": "private_105",
+   "name": "Liegende Pose · Arme hinter dem Kopf 2",
+   "posture": "liegend",
+   "category": "private",
+   "private": true,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      162,
+      333,
+      658
+     ],
+     "margins": {
+      "left": 154,
+      "top": 162,
+      "right": 146,
+      "bottom": 109
+     },
+     "bright_px": 38735
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      162,
+      333,
+      658
+     ],
+     "margins": {
+      "left": 154,
+      "top": 162,
+      "right": 146,
+      "bottom": 109
+     },
+     "bright_px": 38750
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      162,
+      333,
+      658
+     ],
+     "margins": {
+      "left": 154,
+      "top": 162,
+      "right": 146,
+      "bottom": 109
+     },
+     "bright_px": 38719
+    }
+   ],
+   "min_margins": {
+    "left": 154,
+    "right": 146,
+    "top": 162,
+    "bottom": 109
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38719
+  },
+  {
+   "clip": "private_108",
+   "name": "Entspannte Sitzpose auf dem Boden",
+   "posture": "liegend",
+   "category": "private",
+   "private": true,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      163,
+      333,
+      659
+     ],
+     "margins": {
+      "left": 154,
+      "top": 163,
+      "right": 146,
+      "bottom": 108
+     },
+     "bright_px": 38637
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      164,
+      333,
+      659
+     ],
+     "margins": {
+      "left": 154,
+      "top": 164,
+      "right": 146,
+      "bottom": 108
+     },
+     "bright_px": 38594
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      164,
+      333,
+      659
+     ],
+     "margins": {
+      "left": 154,
+      "top": 164,
+      "right": 146,
+      "bottom": 108
+     },
+     "bright_px": 38600
+    }
+   ],
+   "min_margins": {
+    "left": 154,
+    "right": 146,
+    "top": 163,
+    "bottom": 108
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38594
+  },
+  {
+   "clip": "private_116",
+   "name": "Seitliche Ruhepose · Hand am Kopf",
+   "posture": "liegend",
+   "category": "private",
+   "private": true,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      163,
+      332,
+      659
+     ],
+     "margins": {
+      "left": 154,
+      "top": 163,
+      "right": 147,
+      "bottom": 108
+     },
+     "bright_px": 38614
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      163,
+      332,
+      659
+     ],
+     "margins": {
+      "left": 154,
+      "top": 163,
+      "right": 147,
+      "bottom": 108
+     },
+     "bright_px": 38595
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      155,
+      163,
+      332,
+      659
+     ],
+     "margins": {
+      "left": 155,
+      "top": 163,
+      "right": 147,
+      "bottom": 108
+     },
+     "bright_px": 38588
+    }
+   ],
+   "min_margins": {
+    "left": 154,
+    "right": 147,
+    "top": 163,
+    "bottom": 108
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38588
+  },
+  {
+   "clip": "private_120",
+   "name": "Liegende Pose · einseitig Arm erhoben",
+   "posture": "liegend",
+   "category": "private",
+   "private": true,
+   "frames": [
+    {
+     "frac": 0.2,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      165,
+      332,
+      659
+     ],
+     "margins": {
+      "left": 154,
+      "top": 165,
+      "right": 147,
+      "bottom": 108
+     },
+     "bright_px": 38494
+    },
+    {
+     "frac": 0.5,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      165,
+      332,
+      659
+     ],
+     "margins": {
+      "left": 154,
+      "top": 165,
+      "right": 147,
+      "bottom": 108
+     },
+     "bright_px": 38481
+    },
+    {
+     "frac": 0.8,
+     "ok": true,
+     "headFinite": true,
+     "bbox": [
+      154,
+      165,
+      332,
+      659
+     ],
+     "margins": {
+      "left": 154,
+      "top": 165,
+      "right": 147,
+      "bottom": 108
+     },
+     "bright_px": 38466
+    }
+   ],
+   "min_margins": {
+    "left": 154,
+    "right": 147,
+    "top": 165,
+    "bottom": 108
+   },
+   "outside_safe": [],
+   "not_reached": false,
+   "nan": false,
+   "min_bright_px": 38466
+  }
+ ],
+ "page_errors": []
+}

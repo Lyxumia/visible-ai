@@ -8,12 +8,12 @@
  */
 'use strict';
 
-var VERSION = 'mateo-v87';
+var VERSION = 'mateo-v88';
 var CACHE_STATIC = 'mateo-static-' + VERSION;
 var CACHE_PAGES = 'mateo-pages-' + VERSION;
 
 var CORE = [
-  '/static/app.js?v=87',
+  '/static/app.js?v=88',
   '/static/jannik.js?v=16',
   '/static/vendor/three.min.js',
   '/static/vendor/GLTFLoader.js',
@@ -34,10 +34,12 @@ var CORE = [
   '/static/avatar/mateo.jpg',
   '/static/avatar/mateo-poster.jpg',
   '/static/cylinder/cylinder.css?v=1',
-  '/static/cylinder/cylinder_engine.js?v=8',
-  '/static/cylinder/cylinder.js?v=12',
-  '/static/cylinder/cylinder_animations.glb',
-  '/static/cylinder/cylinder_animations.json',
+  '/static/cylinder/cylinder_engine.js?v=9',
+  '/static/cylinder/cylinder.js?v=13',
+  '/static/cylinder/control.js?v=8',
+  '/static/cylinder/control.css?v=8',
+  '/static/cylinder/cylinder_animations.glb?v=mateo-v88',
+  '/static/cylinder/cylinder_animations.json?v=mateo-v88',
   '/static/cylinder/cylinder_rig.json',
   '/static/icons/apple-touch-icon-180.png',
   '/static/icons/icon-192.png',
@@ -198,6 +200,22 @@ self.addEventListener('fetch', function (event) {
   if (request.headers.has('range')) return;
   if (isNavigation(request, url)) {
     event.respondWith(handleNavigation(request));
+    return;
+  }
+  // v88: Cylinder-Skripte/Katalog/Animationspaket immer zuerst aus dem Netz holen
+  // (Server liefert no-cache/ETag); Cache nur als Offline-Rückfall.
+  if (url.pathname.indexOf('/static/cylinder/') === 0) {
+    event.respondWith(fetch(request, { cache: 'no-store' }).then(function (res) {
+      if (res && res.ok && res.type === 'basic') {
+        var copy = res.clone();
+        caches.open(CACHE_STATIC).then(function (cache) { cache.put(request, copy).catch(function () {}); }).catch(function () {});
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(request, { ignoreSearch: true }).then(function (alt) {
+        return alt || new Response('', { status: 504, statusText: 'Offline' });
+      });
+    }));
     return;
   }
   event.respondWith(handleAsset(request));

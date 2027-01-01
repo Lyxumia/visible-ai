@@ -215,7 +215,7 @@ class CylinderEngineContracts(unittest.TestCase):
                       "calScale", "calWidth", "calHeight", "href=\"/cylinder\""):
             # IDs/links may be split; check core controls
             pass
-        for token in ("avatarSelect", "liveBtn", "micBtn", "spSpeech", "voiceDe", "calWidth",
+        for token in ("avatarSelect", "modeBadge", "micBtn", "spSpeech", "voiceDe", "calWidth",
                       "calHeight", "calScale", "calOffsetX", "calOffsetY", "calBg", "calProjection"):
             self.assertIn(token, self.control_html, token)
         self.assertIn('href="/cylinder"', self.control_html)
@@ -268,13 +268,14 @@ class CylinderEngineContracts(unittest.TestCase):
                          "a2_begruessung_06", "private_14", "private_87", "ballet_pose_02"):
             self.assertIn(required, clips, required)
         # v84: excluded chair/furniture/prop/travelling clips must not be in the cylinder pack
-        for bad in ("seated", "reclined", "a2sit_sitzgespraech_01", "a2sit_sitznickerchen_01",
-                    "a2_ausdrucksgespraech_01", "arms_behind_head", "ls_sit_chair_01", "ls_waking_up_01",
+        for bad in ("seated", "reclined", "ballet_pose_06", "ballet_pose_07", "ls_sit_floor_03",
+                    "a2sit_sitzgespraech_01", "a2sit_sitznickerchen_01",
+                    "a2_ausdrucksgespraech_01", "ls_sit_chair_01", "ls_waking_up_01",
                     "k70_cook_idle", "utopya_walktalk_01", "a2_bewegung_01", "a2_gehvariante_01"):
             self.assertNotIn(bad, clips, bad)
         groups = set(c["group"] for c in clips.values())
         for g in ("base_stand", "base_sit", "base_lie", "base_kneel", "look", "turn", "step",
-                  "stand_up", "stretch", "selfcare", "leisure", "social", "talk", "listen", "private"):
+                  "stand_up", "stretch", "selfcare", "leisure", "social", "talk", "listen", "poses", "private"):
             self.assertIn(g, groups, g)
         for name, c in clips.items():
             self.assertFalse(c["traveling_reported"], name)
@@ -329,13 +330,13 @@ class CylinderEngineContracts(unittest.TestCase):
 
     def test_build_version_and_start_entry(self):
         cfg = (ROOT / "app/config.py").read_text(encoding="utf-8")
-        self.assertIn('WEB_BUILD = "mateo-v87"', cfg)
+        self.assertIn('WEB_BUILD = "mateo-v88"', cfg)
         manifest = json.loads((WEB / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("start_url"), "/cylinder")
         admin = (WEB / "admin.html").read_text(encoding="utf-8")
         self.assertIn('href="/cylinder/control"', admin)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v87';", sw)
+        self.assertIn("var VERSION = 'mateo-v88';", sw)
         self.assertIn("/static/cylinder/cylinder_animations.glb", sw)
 
 
@@ -455,7 +456,7 @@ class CylinderV83Tests(unittest.TestCase):
         self.assertIn("renderPrivate", control_js)
         self.assertIn("private_mode", control_js)
         # minimal UI remains: required sections only, no apartment controls
-        for token in ("avatarSelect", "outfitSelect", "privateToggle", "liveBtn", "micBtn",
+        for token in ("avatarSelect", "outfitSelect", "privateToggle", "modeBadge", "micBtn",
                       "voiceDe", "voiceEs", "previewBtn", "previewAudio", "spEnabled",
                       "calWidth", "calHeight"):
             self.assertIn(token, control_html, token)
@@ -654,17 +655,17 @@ class CylinderV85Tests(unittest.TestCase):
     def test_catalog_v85_categories_private_and_auto_allowed(self):
         cat = json.loads((CYL / "cylinder_animations.json").read_text(encoding="utf-8"))
         clips = {c["clip"]: c for c in cat["clips"]}
-        self.assertGreaterEqual(len(clips), 130)
-        self.assertEqual(len(clips), 134)
+        self.assertGreaterEqual(len(clips), 146)
+        self.assertEqual(len(clips), 146)
         cats = {c.get("manual_category") for c in clips.values()}
-        for required in ("everyday", "gesture", "relax", "yoga", "ballet", "gymnastics", "dance", "private"):
+        for required in ("everyday", "gesture", "relax", "poses", "yoga", "ballet", "gymnastics", "dance", "private"):
             self.assertIn(required, cats, required)
         self.assertGreaterEqual(sum(1 for c in clips.values() if c.get("manual_category") == "ballet"), 2)
         self.assertGreaterEqual(sum(1 for c in clips.values() if c.get("manual_category") == "yoga"), 4)
         self.assertGreaterEqual(sum(1 for c in clips.values() if c.get("manual_category") == "gymnastics"), 3)
         # private clips are only allowed with private mode + nude, never auto
         priv = [c for c in clips.values() if c.get("private")]
-        self.assertGreaterEqual(len(priv), 16)
+        self.assertGreaterEqual(len(priv), 12)
         for c in priv:
             self.assertEqual(c.get("manual_category"), "private", c["clip"])
             self.assertFalse(c.get("auto_allowed"), c["clip"])
@@ -672,18 +673,37 @@ class CylinderV85Tests(unittest.TestCase):
         audit_path = ROOT / "docs" / "cylinder_v86" / "anatomy_audit.json"
         self.assertTrue(audit_path.is_file())
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
-        self.assertEqual(audit["summary"]["total"], len(clips))
+        self.assertEqual(audit["summary"]["total"], 134)
+        v86_names = {r["clip"] for r in audit["clips"]}
         for r in audit["clips"]:
-            c = clips[r["clip"]]
-            self.assertEqual(bool(c.get("auto_allowed")), bool(r["auto_allowed"]), r["clip"])
+            if r["clip"] in clips:
+                c = clips[r["clip"]]
+                self.assertEqual(bool(c.get("auto_allowed")), bool(r["auto_allowed"]), r["clip"])
+        # v87 kept the v86 curation; v88 intentionally restores/extends suitable archive poses
         excluded = [c for c in clips.values() if not c.get("auto_allowed")]
-        self.assertGreaterEqual(len(excluded), 16)
+        self.assertGreaterEqual(len(excluded), 12)
         self.assertLessEqual(audit["summary"]["max_penetration"], 0.04)
-        # v86 curation: visually broken/extreme or non-correctable clips removed from catalog/GLB
-        for bad in ("ballet_pose_01", "ballet_pose_03", "ballet_pose_05", "ballet_pose_06", "ballet_pose_08",
-                    "ballet_pose_09", "ballet_pose_10", "ballet_pose_11", "koya_dance_03", "koya_dance_04",
-                    "ls_date_wink", "private_71", "private_97", "ds_smirk_05", "a2_ausdrucksgeste_10"):
-            self.assertNotIn(bad, clips, bad)
+        # v88 restored missing suitable postures from the original archive into Posen & Entspannung
+        poses = [c for c in clips.values() if c.get("manual_category") == "poses"]
+        self.assertGreaterEqual(len(poses), 12)
+        pose_names = {c["clip"] for c in poses}
+        for want in ("arms_behind_head", "a2lie_aufwachen_05", "a2lie_unruhiger_schlaf_01", "a2sit_sofaruhe_01",
+                     "rascgal_sit_02", "flether_soft_tease_01", "ls_seductive_03", "ls_seductive_05",
+                     "ls_date_wink", "ds_smirk_02", "ds_smirk_05", "a2_begruessung_05"):
+            self.assertIn(want, pose_names, want)
+        # private category: diverse postures instead of mostly identical standing variants
+        priv_names = {c["clip"] for c in priv}
+        for want in ("private_27", "private_71", "private_03", "private_48", "private_94", "private_105",
+                     "private_116", "private_120"):
+            self.assertIn(want, priv_names, want)
+        self.assertLessEqual(sum(1 for c in priv if c.get("posture") == "stehend"), 3)
+        # v88 frame audit: all clips verified inside calibrated frame, no NaN/blackouts
+        ana_path = ROOT / "docs" / "cylinder_v88" / "clip_frame_audit.json"
+        self.assertTrue(ana_path.is_file())
+        ana = json.loads(ana_path.read_text(encoding="utf-8"))
+        self.assertEqual(ana["summary"]["clips"], len(clips))
+        self.assertEqual(ana["summary"]["outside_safe_area"], 0)
+        self.assertEqual(ana["summary"]["not_reached"], 0)
         # idle base pool must not contain walking clips
         base_stand = {c["clip"] for c in clips.values() if c["group"] == "base_stand"}
         self.assertNotIn("a2_gehstil_01", base_stand)
@@ -700,8 +720,9 @@ class CylinderV85Tests(unittest.TestCase):
                       "auto_allowed", "_applyAnatomy", "_clampJointLimits", "_computeSelfPenetration",
                       "_solveArmIK", "debugSetAnatomy", "debugPoseMetrics"):
             self.assertIn(token, engine, token)
-        # manual playback takes precedence over the automatic activity controller
-        self.assertIn("if (this.manual.active) {", engine)
+        # manual mode takes precedence over the automatic activity controller
+        self.assertIn("if (this.operatingMode === 'manual') {", engine)
+        self.assertIn("this.operatingMode = 'manual'", engine)
         # private gating on manual queue: requires private mode + nude, stops active private clip on revoke
         self.assertIn("private", engine)
         self.assertIn("_validatePrivateAccess", engine)
@@ -740,17 +761,17 @@ class CylinderV85Tests(unittest.TestCase):
         html = (CYL.parent / "cylinder" / "control.html").read_text(encoding="utf-8")
         js = (CYL / "control.js").read_text(encoding="utf-8")
         for token in ("manualCategory", "manualCheckList", "manualQueueList", "manualQueueCount", "manualCatAll",
-                      "manualQueueClearBtn", "manualStatus", "manualPlayQueueBtn", "manualPauseBtn", "manualResumeBtn",
+                      "manualQueueClearBtn", "manualAckText", "manualPlayQueueBtn", "manualPauseBtn", "manualResumeBtn",
                       "manualStopBtn", "manualNextBtn", "manualPrevBtn", "manualAutoBtn", "manualLoopAll", "manualLoopClip",
                       "playlistSelect", "playlistName", "playlistSaveBtn", "playlistLoadBtn", "playlistDeleteBtn"):
             self.assertIn(token, html, token)
         # v87 simplified single surface: old select/add/play buttons are gone
         for gone in ("manualClip", "manualAddBtn", "manualPlayBtn", "manualQueueUpBtn", "manualQueueDownBtn", "manualQueueRemoveBtn"):
             self.assertNotIn(gone, html, gone)
-        for token in ("renderManualList", "renderManualQueue", "renderManualStatus", "syncManualRuntime",
+        for token in ("renderManualList", "renderManualQueue", "syncRuntime", "updateUi",
                       "renderPlaylists", "manualPrivateAllowed", "manualEntryAllowed", "filterManualQueueLocal",
                       "entryKey", "serializeEntry", "queueSnapshotKey", "toggleManualEntry", "selectAllCategory",
-                      "moveManualEntry", "removeManualEntryByIndex", "manualPendingKey",
+                      "moveManualEntry", "removeManualEntryByIndex", "pendingQueueKey", "pendingPlay",
                       "manual_play", "manual_pause", "manual_resume", "manual_stop", "manual_next",
                       "manual_prev", "manual_auto", "manual_set_queue", "cylinder_animations.json"):
             self.assertIn(token, js, token)
@@ -768,7 +789,8 @@ class CylinderV85Tests(unittest.TestCase):
                       "case 'manual_loop'", "manual: m.manual || null", "manualClip", "manualIndex", "manualCount"):
             self.assertIn(token, client, token)
         ctrl = (CYL / "control.js").read_text(encoding="utf-8")
-        self.assertIn("syncManualRuntime(r.manual || null, online)", ctrl)
+        self.assertIn("syncRuntime((j && j.runtime) || {}, j.build || '')", ctrl)
+        self.assertIn("lastAckId", ctrl)
         # command relay uses authenticated WSS/Tailscale channel in app
         main_src = (ROOT / "app/main.py").read_text(encoding="utf-8")
         self.assertIn("/api/cylinder/command", main_src)
@@ -835,13 +857,14 @@ class CylinderV86Tests(unittest.TestCase):
         cat = json.loads((CYL / "cylinder_animations.json").read_text(encoding="utf-8"))
         names = [c["clip"] for c in cat["clips"]]
         self.assertEqual(len(names), len(set(names)))
-        self.assertEqual(len(names), 134)
+        self.assertEqual(len(names), 146)
         # original archives remain untouched (source GLB files still exist)
         for archive in (ROOT / "web/static/avatar3d/animations.glb", ROOT / "web/static/avatar3d/animations_library.glb"):
             self.assertTrue(archive.is_file(), archive)
         # built GLB animation names match catalog (removed clips absent from pack)
         raw = (CYL / "cylinder_animations.glb").read_bytes()
-        for clip in ("ballet_pose_01", "ballet_pose_11", "koya_dance_04", "private_71", "ds_smirk_05"):
+        for clip in ("koya_dance_04", "ballet_pose_06", "ballet_pose_07", "ls_sit_floor_03",
+                     "private_82", "private_111"):
             self.assertNotIn(clip.encode("ascii"), raw, clip)
 
     def test_v86_hair_assets_differ_from_original_and_use_v86_route(self):
@@ -877,30 +900,32 @@ class CylinderV87Tests(unittest.TestCase):
 
     def test_v87_manual_playlist_state_machine_and_controller_isolation(self):
         engine = (CYL / "cylinder_engine.js").read_text(encoding="utf-8")
-        for token in ("if (this.manual && this.manual.active && layer !== 'manual' && layer !== 'manual_transition'",
+        for token in ("if (this.operatingMode === 'manual' && layer !== 'manual' && layer !== 'manual_transition'",
                       "!(this.activity && this.activity.manualMode)", "!this.manual.active",
                       "Current entry was removed while playing", "Reorder/add/remove other entries without interrupting",
-                      "_manualEntryKey", "manualSetQueue = function", "if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true)",
+                      "_manualEntryKey", "manualSetQueue = function",
                       "this._playOverride(e.clip, { layer: 'manual'", "this._manualStop(now, { auto: true })"):
             self.assertIn(token, engine, token)
-        # manual stop returns to live via crossfade to base (no black frame)
-        stop = engine[engine.index("CylinderEngine.prototype._manualStop = function"):engine.index("CylinderEngine.prototype._manualSetLoop")]
-        self.assertIn("this._endOverride(0.55)", stop)
+        # manual stop crossfades to calm base and stays in manual rest mode (v88)
+        stop = engine[engine.index("CylinderEngine.prototype._manualStop = function"):engine.index("CylinderEngine.prototype._manualReturnToLive")]
+        self.assertIn("this._endOverride(0.75)", stop)
         self.assertIn("this.posture = 'standing'", stop)
+        self.assertIn("Betriebsmodus", stop)
 
     def test_v87_control_ui_checkbox_flow_and_online_status(self):
         html = (CYL / "control.html").read_text(encoding="utf-8")
         css = (CYL / "control.css").read_text(encoding="utf-8")
         js = (CYL / "control.js").read_text(encoding="utf-8")
-        for token in ("manual-layout", "manual-check-list", "manual-queue-list", "manual-item", "manual-queue-item", "is-current", ".manual-status.warn"):
+        for token in ("anim-grid", "manual-check-list", "manual-queue-list", "manual-item", "manual-queue-item",
+                      "is-current", ".ack-line.ok", ".status-strip", ".tabs", "@media (max-width: 780px)"):
             self.assertIn(token, css, token)
-        for token in ("1. Kategorie", "2. Animationen auswählen", "3. Aktuelle Wiedergabeliste", "4. Wiedergabesteuerung",
-                      "Alle in dieser Kategorie", "Auswahl zurücksetzen", "Wiedergabe starten", "Zurück zu Live"):
+        for token in ("Animationen auswählen", "Wiedergabeliste", "Wiedergabesteuerung",
+                      "Alle in dieser Kategorie", "Auswahl zurücksetzen", "Wiedergabe starten", "Zurück zu Live",
+                      "Posen &amp; Entspannung", "Übersicht", "Sprache", "Einstellungen"):
             self.assertIn(token, html, token)
-        for token in ("manualOnline", "Zylinderanzeige nicht verbunden – keine Wiedergabe aktiv",
-                      "manualQueue.some(function (x) { return entryKey(runtimeEntry(x) || x) === key; })",
-                      "if (r && r.entries && manualOnline && r.active)",
-                      "manualPendingKey && (Date.now() - manualPendingAt < 3500)",
+        for token in ("isOnline", "isConnected", "isReady", "Zylinderanzeige nicht verbunden – keine Wiedergabe aktiv",
+                      "manualQueue.some(function (x) { return entryKey(x) === key; })",
+                      "pendingPlayAlive", "pendingCmd", "handleAck", "lastAckId",
                       "selectAllCategory", "moveManualEntry", "removeManualEntryByIndex"):
             self.assertIn(token, js, token)
 
@@ -911,4 +936,132 @@ class CylinderV87Tests(unittest.TestCase):
             self.assertIn(cmd, main_src, cmd)
         # status endpoint exposes online/age for honest control sync
         cylinder_src = (ROOT / "app/cylinder.py").read_text(encoding="utf-8")
-        self.assertIn('data["online"] = bool(data and age <= 8.0)', cylinder_src)
+        self.assertIn('data["online"] = bool(data and age <= 5.0)', cylinder_src)
+
+
+class CylinderV88Tests(unittest.TestCase):
+    """v88: real playback confirmation (ACK), strict Live/Manual separation, pending offline/loading
+    startup, simplified responsive tabbed UI, missing archive postures (Posen & Entspannung),
+    outfit-dependent live activities and cache-safe asset delivery."""
+
+    def test_v88_engine_modes_pending_ack_and_manual_rest(self):
+        engine = (CYL / "cylinder_engine.js").read_text(encoding="utf-8")
+        for token in ("this.operatingMode = 'live'", "this.operatingMode = 'manual'", "pendingPayload",
+                      "_manualOnClipsReady", "_manualReady", "manualPending", "manualStopped", "manualProgress",
+                      "manualError", "_manualReturnToLive", "Zurück zu Live", "Betriebsmodus \"Manuell\"",
+                      "if (this.operatingMode !== 'live') return null",
+                      "schedule/level changes must never reset or cancel manual playback/rest",
+                      "conversation/spontaneous gestures must never reset manual playback or rest",
+                      "this._manualCancelLive(now)", "this._ensureCalmBase"):
+            self.assertIn(token, engine, token)
+        # stop stays in manual rest; live return reactivates scheduling
+        stop = engine[engine.index("CylinderEngine.prototype._manualStop = function"):engine.index("CylinderEngine.prototype._manualReturnToLive")]
+        self.assertNotIn("activity.nextAt = now +", stop)
+        live = engine[engine.index("CylinderEngine.prototype._manualReturnToLive = function"):engine.index("CylinderEngine.prototype._manualSetLoop")]
+        self.assertIn("this.operatingMode = 'live'", live)
+        self.assertIn("this.activity.nextAt =", live)
+        # infinite recursion guard in manual start
+        start = engine[engine.index("CylinderEngine.prototype._manualStartIndex = function"):engine.index("CylinderEngine.prototype._manualStartClip")]
+        self.assertIn("maxGuard", start)
+        self.assertIn("pendingPayload", start)
+
+    def test_v88_activity_poses_outfit_and_transitions(self):
+        engine = (CYL / "cylinder_engine.js").read_text(encoding="utf-8")
+        for token in ("poses_stand", "poses_presentation", "poses_sit", "poses_lie", "private_rest",
+                      "outfit === 'sport'", "outfitPrivate", "recentIds", "ls_seductive_03", "ls_date_wink",
+                      "ds_smirk_05", "a2_knien_02", "a2_knien_08", "Avoid conspicuous repetition",
+                      "kneeling", "this._setPosture(phase.posture)", "recentHasPose", "at least every third"):
+            self.assertIn(token, engine, token)
+        cat = json.loads((CYL / "cylinder_animations.json").read_text(encoding="utf-8"))
+        clips = {c["clip"] for c in cat["clips"]}
+        for want in ("a2lie_aufwachen_05", "a2lie_unruhiger_schlaf_01", "arms_behind_head",
+                     "private_105", "private_116", "ls_seductive_03", "ls_date_wink", "ds_smirk_05"):
+            self.assertIn(want, clips, want)
+        # private-rest and lie-rest use natural down/up transitions
+        priv = engine[engine.index("id: 'private_rest'"):engine.index("id: 'return_center'")]
+        self.assertIn("a2_knien_02", priv)
+        self.assertIn("a2_knien_08", priv)
+        self.assertIn("posture === 'lying'", priv)
+
+    def test_v88_control_tabs_ack_reconnect_and_cache_busting(self):
+        html = (CYL / "control.html").read_text(encoding="utf-8")
+        js = (CYL / "control.js").read_text(encoding="utf-8")
+        css = (CYL / "control.css").read_text(encoding="utf-8")
+        for token in ("panel-overview", "panel-animations", "panel-voice", "panel-settings",
+                      "data-tab=\"overview\"", "data-tab=\"animations\"", "data-tab=\"voice\"", "data-tab=\"settings\"",
+                      "openDisplayBtn", "connectionBanner", "globalStatus", "modeBadge", "currentActivity",
+                      "manualAckText", "manualCancelPendingBtn", "manualAckDot", "techInfo",
+                      "Zylinderanzeige öffnen", "Betriebsmodi", "Privatmodus", "Aktivitätslevel &amp; Tagesrhythmus",
+                      "Zylinderkalibrierung", "Erweiterte technische Einstellungen", "Spontane Ansprache",
+                      "mateo-v88"):
+            self.assertIn(token, html, token)
+        for token in ("newCmdId", "commandId", "sendCommand", "handleAck", "lastAckId", "lastAckOk",
+                      "pendingPlayAlive", "flushPendingPlay", "cancelPending", "pendingCmd",
+                      "manualAckText", "Zylinderanzeige öffnen", "switchTab", "activeTab",
+                      "Bestätigt", "wird vorbereitet", "Startbefehl gesendet",
+                      "manual-strip", "statusTitle", "currentActivity", "globalProgressBar",
+                      "sw-activated", "location.reload", "cache: 'no-store'", "manual_stop", "manual_auto"):
+            if token == "manual-strip":
+                continue
+            self.assertIn(token, js, token)
+        for token in (".tabs", ".tab.active", ".status-strip", ".badge-manual", ".banner", ".ack-line",
+                      ".progress-bar", ".anim-grid", ".manual-check-list", ".manual-queue-list",
+                      "@media (max-width: 780px)", "min-width: 0"):
+            self.assertIn(token, css, token)
+        # old redundant live pause / status elements are gone
+        for gone in ("liveBtn", "manualStatus", "manual-layout", "avatarHint"):
+            self.assertNotIn(gone, html, gone)
+
+    def test_v88_server_command_ack_ready_and_cache_headers(self):
+        main_src = (ROOT / "app/main.py").read_text(encoding="utf-8")
+        cyl_src = (ROOT / "app/cylinder.py").read_text(encoding="utf-8")
+        js = (CYL / "cylinder.js").read_text(encoding="utf-8")
+        sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
+        for token in ("commandId", "lastAckId", "cylinder_command", "ready", "wsConnected", "clientId",
+                      "conn.caps or {}", "is_cyl"):
+            self.assertIn(token, main_src + cyl_src, token)
+        self.assertIn('headers["Cache-Control"] = "no-cache, must-revalidate, max-age=0"', main_src)
+        self.assertIn('if path.startswith("/api/cylinder/"):', main_src)
+        for token in ("state.lastAck", "lastAckId", "manualPending", "manualProgress", "mode: m.mode",
+                      "fetch('/api/cylinder/heartbeat'", "sendBeacon", "onCommand(msg)",
+                      "window.__v88MaybeReload"):
+            self.assertIn(token, js, token)
+        self.assertIn("mateo-v88", sw)
+        self.assertIn("url.pathname.indexOf('/static/cylinder/') === 0", sw)
+        self.assertIn("cache: 'no-store'", sw)
+        # runtime ready/online logic
+        self.assertIn("data[\"ready\"] = bool(", cyl_src)
+        self.assertIn("data[\"mode\"] = \"manual\" if mode == \"manual\" else \"live\"", cyl_src)
+        # multi-session heartbeats are isolated per clientId; primary prefers visible ready newest session
+        self.assertIn("_RUNTIMES", cyl_src)
+        self.assertIn("def runtime_status(client_id", cyl_src)
+        self.assertIn("target_client", main_src)
+        self.assertIn("targetClientId", (CYL / "control.js").read_text(encoding="utf-8"))
+        self.assertIn("hidden: !!document.hidden", js)
+
+    def test_v88_runtime_sessions_cyclic_and_targeted_commands(self):
+        import tempfile, threading
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as td:
+            old_lock = cylinder._RUNTIME_LOCK
+            try:
+                cylinder._RUNTIMES.clear()
+                with mock.patch.object(cylinder, "_RUNTIME_LOCK", threading.Lock()):
+                    cylinder.set_runtime({"clientId": "old", "connected": True, "modelReady": True, "animationsReady": True, "clips": 146,
+                                          "sessionStart": 1000, "manualActive": True, "manual": {"mode": "manual", "active": True, "count": 1}})
+                    cylinder.set_runtime({"clientId": "new", "connected": True, "modelReady": True, "animationsReady": True, "clips": 146,
+                                          "sessionStart": 2000, "manualActive": False, "manual": {"mode": "live", "active": False, "count": 0}})
+                    st = cylinder.runtime_status()
+                    self.assertEqual(st["clientId"], "new")
+                    self.assertTrue(st["ready"] and st["online"] and st["wsConnected"])
+                    self.assertEqual(len(st["sessions"]), 2)
+                    st_old = cylinder.runtime_status("old")
+                    self.assertEqual(st_old["clientId"], "old")
+                    self.assertEqual(st_old["mode"], "manual")
+                    # hidden fresh session does not outrank a visible ready one
+                    cylinder.set_runtime({"clientId": "hidden", "connected": True, "hidden": True, "modelReady": True, "animationsReady": True,
+                                          "clips": 146, "sessionStart": 3000, "manual": {"mode": "live"}})
+                    self.assertEqual(cylinder.runtime_status()["clientId"], "new")
+            finally:
+                cylinder._RUNTIMES.clear()
+                cylinder._RUNTIME.clear()

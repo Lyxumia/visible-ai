@@ -22,7 +22,9 @@
     pendingCommand: '', wakeTurnId: null, greetingSent: false,
     heartbeatTimer: 0, configTimer: 0,
     lastError: '', commandLog: [], serverPrivate: null, bargeOnsetAt: 0, bargeInCount: 0, audioUnderruns: 0, outputLevel: 0,
-    lastReplyText: '', lastSpeakerName: '', lastChunkCount: 0
+    lastReplyText: '', lastSpeakerName: '', lastChunkCount: 0,
+    clientId: 'cyl-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8),
+    sessionStart: Date.now(), lastAck: null, updatePending: false
   };
 
   var els = {};
@@ -58,9 +60,11 @@
       avatar: 'mateo_busch', outfit: 'alltag', autoLoad: false,
       onLoaded: function (avatar, outfit) {
         sr('Avatar geladen: ' + avatar);
+        sendHeartbeat();
       },
       onClipsReady: function (clips) {
         sr('Animationen bereit: ' + clips.length);
+        sendHeartbeat();
       },
       onError: function (e) {
         state.lastError = String((e && e.message) || e || '');
@@ -91,7 +95,10 @@
     if (!cfg || typeof cfg !== 'object') return;
     var prev = state.config || {};
     state.config = cfg;
-    state.livePaused = cfg.live === false;
+    // v88: Live/Manuell are explicit operating modes in the engine. The legacy
+    // "live" config flag no longer silently pauses microphone/greeting; manual
+    // mode itself pauses automatic activities.
+    state.livePaused = false;
     state.micDesired = cfg.mic_enabled !== false;
     if (state.engine) {
       state.engine.setConfig(cfg);
@@ -142,8 +149,8 @@
       if (state.ws !== sock) return;
       state.wsRetry = 0;
       state.lastMsgAt = Date.now();
-      wsSend({ type: 'auth', role: 'device', hello: {
-        name: 'Zylinder', platform: 'Cylinder Edition', mode: 'client',
+      wsSend({ type: 'auth', role: 'device', clientId: state.clientId, hello: {
+        name: 'Zylinder', platform: 'Cylinder Edition', mode: 'client', clientId: state.clientId,
         caps: { prefer_server: false, low_power: false, cylinder: true }
       }});
       startPing();
@@ -185,6 +192,7 @@
     // state falls back to a calm idle state.
     if (state.engine) state.engine.setConversationState('IDLE', { force: true });
     setCaption('');
+    sendHeartbeat();
   }
   function sendClientContext() {
     if (!state.wsReady || !state.config) return;
@@ -756,8 +764,11 @@
   /* ---------------------------- Commands / control surface ---------------------------- */
   function onCommand(msg) {
     var action = String(msg.action || '');
-    state.commandLog.push({ action: action, ts: Date.now() });
+    var cid = String(msg.commandId || '');
+    var applied = true;
+    state.commandLog.push({ action: action, commandId: cid, ts: Date.now() });
     if (state.commandLog.length > 30) state.commandLog.shift();
+    try {
     switch (action) {
       case 'live':
         var live = msg.value === undefined ? !state.livePaused : !!msg.value;
@@ -823,19 +834,25 @@
         sendClientContext();
         break;
       case 'manual_play':
-        if (state.engine) state.engine.manualPlay({ entries: msg.entries, index: msg.index, loopAll: msg.loopAll, loopClip: msg.loopClip, clip: msg.clip, activity: msg.activity, name: msg.name });
+        if (state.engine) applied = state.engine.manualPlay({ entries: msg.entries, index: msg.index, loopAll: msg.loopAll, loopClip: msg.loopClip, clip: msg.clip, activity: msg.activity, name: msg.name }) !== false;
+        else applied = false;
         break;
       case 'manual_set_queue':
-        if (state.engine) state.engine.manualSetQueue({ entries: msg.entries, index: msg.index, loopAll: msg.loopAll, loopClip: msg.loopClip });
+        if (state.engine) applied = state.engine.manualSetQueue({ entries: msg.entries, index: msg.index, loopAll: msg.loopAll, loopClip: msg.loopClip }) !== false;
+        else applied = false;
         break;
-      case 'manual_pause': if (state.engine) state.engine.manualPause(); break;
-      case 'manual_resume': if (state.engine) state.engine.manualResume(); break;
-      case 'manual_stop': if (state.engine) state.engine.manualStop(); break;
-      case 'manual_next': if (state.engine) state.engine.manualNext(); break;
-      case 'manual_prev': if (state.engine) state.engine.manualPrev(); break;
-      case 'manual_auto': if (state.engine) state.engine.manualAuto(); break;
-      case 'manual_loop': if (state.engine) state.engine.manualSetLoop({ loopAll: msg.loopAll, loopClip: msg.loopClip }); break;
+      case 'manual_pause': applied = !!(state.engine && state.engine.manualPause() !== false); break;
+      case 'manual_resume': applied = !!(state.engine && state.engine.manualResume() !== false); break;
+      case 'manual_stop': applied = !!(state.engine && state.engine.manualStop() !== false); break;
+      case 'manual_next': applied = !!(state.engine && state.engine.manualNext() !== false); break;
+      case 'manual_prev': applied = !!(state.engine && state.engine.manualPrev() !== false); break;
+      case 'manual_auto': applied = !!(state.engine && state.engine.manualAuto() !== false); break;
+      case 'manual_loop': if (state.engine) applied = state.engine.manualSetLoop({ loopAll: msg.loopAll, loopClip: msg.loopClip }) !== false; else applied = false; break;
       default: break;
+    }
+    } catch (e) { applied = false; state.lastError = String((e && e.message) || e); }
+    if (cid) {
+      state.lastAck = { id: cid, action: action, ok: !!applied, ts: Date.now() };
     }
     sendHeartbeat();
   }
@@ -851,7 +868,12 @@
     if (!state.engine) return;
     var m = state.engine.getMetrics();
     var payload = {
-      connected: !!state.wsReady,
+      connected: !!state.wsReady, hidden: !!document.hidden,
+      clientId: state.clientId, sessionStart: state.sessionStart,
+      build: (document.querySelector('meta[name="mateo-build"]') || {}).content || '',
+      lastAckId: state.lastAck ? state.lastAck.id : '', lastAckAction: state.lastAck ? state.lastAck.action : '',
+      lastAckOk: state.lastAck ? !!state.lastAck.ok : null, lastAckTs: state.lastAck ? state.lastAck.ts : 0,
+      mode: m.mode || (m.manual && m.manual.mode) || 'live',
       state: m.state, emotion: m.emotion, avatar: m.avatar, outfit: m.outfit,
       privateMode: !!(state.config && state.config.private_mode), baseClip: m.baseClip, overrideClip: m.overrideClip,
       fps: m.fps, frameMsAvg: m.frameMsAvg, frameMsP95: m.frameMsP95, clips: m.clips,
@@ -870,7 +892,10 @@
       manualPaused: !!(m.manual && m.manual.paused), manualClip: (m.manual && m.manual.currentClip) || '',
       manualLabel: (m.manual && m.manual.currentLabel) || '', manualIndex: (m.manual && m.manual.index) || 0,
       manualCount: (m.manual && m.manual.count) || 0, manualLoopAll: !!(m.manual && m.manual.loopAll),
-      manualLoopClip: !!(m.manual && m.manual.loopClip),
+      manualLoopClip: !!(m.manual && m.manual.loopClip), manualPending: !!(m.manual && m.manual.pending),
+      manualStopped: !!(m.manual && m.manual.stopped), manualProgress: (m.manual && m.manual.progress) || 0,
+      manualElapsed: (m.manual && m.manual.elapsed) || 0, manualDuration: (m.manual && m.manual.duration) || 0,
+      manualError: (m.manual && m.manual.error) || '',
       bargeInCount: state.bargeInCount || 0, audioUnderruns: state.audioUnderruns || 0,
       outputLevel: Math.round((state.outputLevel || 0) * 1000) / 1000,
       modelReady: !!m.modelReady, modelLoading: !!m.modelLoading, animationsReady: !!m.animationsReady,
@@ -879,12 +904,13 @@
     };
     var body = JSON.stringify(payload);
     try {
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon('/api/cylinder/heartbeat', new Blob([body], { type: 'application/json' }));
-      } else {
-        fetch('/api/cylinder/heartbeat', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
-      }
-    } catch (e) {}
+      // v88: normal same-origin fetch (no keepalive quota/poisoning issues in Chromium);
+      // sendBeacon only as fallback when fetch fails synchronously/network drop.
+      fetch('/api/cylinder/heartbeat', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: body })
+        .catch(function () { try { if (navigator.sendBeacon) navigator.sendBeacon('/api/cylinder/heartbeat', new Blob([body], { type: 'application/json' })); } catch (e2) {} });
+    } catch (e) {
+      try { if (navigator.sendBeacon) navigator.sendBeacon('/api/cylinder/heartbeat', new Blob([body], { type: 'application/json' })); } catch (e2) {}
+    }
   }
 
   /* ---------------------------- Boot ---------------------------- */
@@ -917,7 +943,7 @@
       if (document.hidden) return;
       loadConfig();
     }, 1500);
-    state.heartbeatTimer = setInterval(function () { if (!document.hidden) sendHeartbeat(); }, 2000);
+    state.heartbeatTimer = setInterval(function () { if (!document.hidden) sendHeartbeat(); }, 1000);
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) {
         if (state.audioCtx && state.audioCtx.state === 'suspended' && state.unlocked) { try { state.audioCtx.resume(); } catch (e) {} }
@@ -925,6 +951,25 @@
       }
     });
     window.addEventListener('error', function (e) { state.lastError = String((e && e.message) || e); });
+    try {
+      if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) {
+        if (!ev.data || ev.data.type !== 'sw-activated') return;
+        var cur = (document.querySelector('meta[name="mateo-build"]') || {}).content || '';
+        if (!ev.data.version || !cur || ev.data.version === cur) return;
+        state.updatePending = true;
+      });
+    } catch (e) {}
+    window.__v88MaybeReload = function () {
+      if (!state.updatePending) return false;
+      var m = state.engine && state.engine.getMetrics ? state.engine.getMetrics() : null;
+      var manual = m && m.manual;
+      if (state.turn || state.engine && (state.engine.speaking || state.engine.state === 'SPEAKING' || state.engine.state === 'THINKING' || state.engine.state === 'LISTENING')) return false;
+      if (manual && (manual.active || manual.pending)) return false;
+      state.updatePending = false;
+      try { location.reload(); } catch (e) {}
+      return true;
+    };
+    setInterval(function () { try { window.__v88MaybeReload(); } catch (e) {} }, 4000);
     // Network switch / reconnect: re-open the WSS session and resync settings immediately.
     window.addEventListener('online', function () {
       if (!state.wsReady) { state.wsRetry = 0; connectWs(); }

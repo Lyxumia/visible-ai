@@ -1,5 +1,5 @@
 {
- "version": "cylinder-edition-v84",
+ "version": "cylinder-edition-v88",
  "description": "Systematisch kuratierte Zylinder-Animationen (Stehen, Sitzen/Liegen/Knien, Drehen/Schritte, Zylinderinteraktion, Pflege, Freizeit, Soziales, Gespräch, private ruhige Posen nur bei Privatmodus + Nude). Keine Möbel-/Wohnungsanimationen.",
  "layers": [
   "base",
@@ -159,6 +159,16 @@
     "lebhaft"
    ]
   },
+  "poses": {
+   "layer": "activity",
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ]
+  },
   "ballet": {
    "layer": "activity",
    "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
@@ -246,9 +256,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "breath",
@@ -299,9 +307,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "relaxed",
@@ -352,9 +358,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "weight_shift",
@@ -405,9 +409,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "gaze",
@@ -458,9 +460,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "stormi_idle_01",
@@ -511,9 +511,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "crossleg",
@@ -564,9 +562,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.013
+   "private_compatible": true
   },
   {
    "clip": "rascgal_sit_01",
@@ -617,9 +613,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "rascgal_sit_10",
@@ -670,9 +664,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "rascgal_sit_12",
@@ -723,9 +715,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "rascgal_sit_13",
@@ -776,9 +766,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_sit_floor_01",
@@ -829,9 +817,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_sit_floor_02",
@@ -882,9 +868,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_sit_floor_05",
@@ -935,9 +919,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.027
+   "private_compatible": true
   },
   {
    "clip": "ls_sit_floor_06",
@@ -988,9 +970,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.027
+   "private_compatible": true
   },
   {
    "clip": "ls_sit_floor_07",
@@ -1041,9 +1021,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_sit_floor_08",
@@ -1094,9 +1072,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2lie_aufwachen_01",
@@ -1146,9 +1122,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2lie_aufwachen_03",
@@ -1198,9 +1172,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2lie_aufwachen_04",
@@ -1250,9 +1222,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.011
+   "private_compatible": true
   },
   {
    "clip": "a2_knien_02",
@@ -1302,9 +1272,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_knien_03",
@@ -1354,9 +1322,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_knien_05",
@@ -1406,9 +1372,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_knien_06",
@@ -1458,9 +1422,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_knien_08",
@@ -1510,9 +1472,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.002
+   "private_compatible": true
   },
   {
    "clip": "a2_knien_09",
@@ -1562,9 +1522,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.002
+   "private_compatible": true
   },
   {
    "clip": "eliza_squats",
@@ -1614,9 +1572,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_looks_01",
@@ -1666,9 +1622,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_looks_03",
@@ -1718,9 +1672,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_looks_04",
@@ -1770,9 +1722,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_looks_06",
@@ -1822,9 +1772,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_look_up_01",
@@ -1874,9 +1822,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_look_up_02",
@@ -1926,9 +1872,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_random_04",
@@ -1978,9 +1922,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_gehdrehung_01",
@@ -2133,9 +2075,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_gehdrehung_02",
@@ -2288,9 +2228,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_ausdrucksgeste_08",
@@ -2443,9 +2381,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_alltagsgespraech_03",
@@ -2598,9 +2534,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "dance_step_touch",
@@ -2752,9 +2686,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_gespraech_winken_02",
@@ -2906,9 +2838,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_gespraech_winken_03",
@@ -3060,9 +2990,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_gehstil_01",
@@ -3111,9 +3039,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_gehstil_02",
@@ -3162,9 +3088,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_knien_01",
@@ -3214,9 +3138,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_knien_04",
@@ -3266,9 +3188,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_knien_07",
@@ -3318,9 +3238,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.001
+   "private_compatible": true
   },
   {
    "clip": "stretch",
@@ -3372,9 +3290,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "stretch_flow",
@@ -3426,9 +3342,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "balance_flow",
@@ -3480,9 +3394,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "calisthenics_flow",
@@ -3534,9 +3446,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "yoga_flow",
@@ -3588,9 +3498,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_date_brushing_hair",
@@ -3640,9 +3548,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_date_mirror",
@@ -3692,9 +3598,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_date_choosing_clothes",
@@ -3744,9 +3648,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.012
+   "private_compatible": true
   },
   {
    "clip": "a2_verletzung_01",
@@ -3796,9 +3698,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_verletzung_02",
@@ -3848,9 +3748,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_verletzung_03",
@@ -3900,9 +3798,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_verletzung_04",
@@ -3952,9 +3848,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_emotions_02",
@@ -4004,9 +3898,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "dance_groove",
@@ -4160,9 +4052,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_tanzimprovisation_02",
@@ -4316,9 +4206,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "eliza_deadlift",
@@ -4472,9 +4360,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.012
+   "private_compatible": true
   },
   {
    "clip": "hands_hips",
@@ -4524,9 +4410,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "greet",
@@ -4679,9 +4563,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "farewell",
@@ -4834,9 +4716,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_begruessung_01",
@@ -4886,9 +4766,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_begruessung_02",
@@ -4938,9 +4816,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_begruessung_03",
@@ -4990,9 +4866,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_begruessung_04",
@@ -5042,9 +4916,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_begruessung_06",
@@ -5094,9 +4966,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_flirtgruss_01",
@@ -5146,9 +5016,160 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
+  },
+  {
+   "clip": "a2_ausdrucksgeste_01",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "social",
+   "tags": [
+    "social",
+    "gesture"
+   ],
+   "purpose": "Soziale Gesten",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ausdrucksgeste 1",
+   "duration": 6.033,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.013,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.03,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": {
+    "dx": [
+     0.0,
+     -0.002,
+     -0.0057,
+     -0.0114,
+     -0.0167,
+     -0.0206,
+     -0.0238,
+     -0.0263,
+     -0.0284,
+     -0.0292,
+     -0.0301,
+     -0.0281,
+     -0.0235,
+     -0.0168,
+     -0.01,
+     -0.0069,
+     -0.0067,
+     -0.0074,
+     -0.0082,
+     -0.0103,
+     -0.0124,
+     -0.0145,
+     -0.0166,
+     -0.0187,
+     -0.0205,
+     -0.021,
+     -0.0214,
+     -0.0182,
+     -0.0126,
+     -0.0064,
+     -0.0019,
+     0.0
+    ],
+    "dz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0001,
+     -0.0004,
+     -0.0005,
+     -0.0005,
+     -0.0005,
+     -0.0005,
+     -0.0005,
+     -0.0005,
+     -0.0004,
+     -0.0002,
+     -0.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0001,
+     -0.0002,
+     -0.0003,
+     -0.0004,
+     -0.0004,
+     -0.0005,
+     -0.0005,
+     -0.0005,
+     -0.0005,
+     -0.0003,
+     -0.0001,
+     0.0,
+     0.0
+    ],
+    "yaw": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": true,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": true,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
   },
   {
    "clip": "a2_ausdrucksgeste_02",
@@ -5301,9 +5322,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_ausdrucksgeste_03",
@@ -5456,9 +5475,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_ausdrucksgeste_04",
@@ -5611,9 +5628,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_ausdrucksgeste_05",
@@ -5766,9 +5781,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_ausdrucksgeste_06",
@@ -5921,9 +5934,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_ausdrucksgeste_07",
@@ -6076,9 +6087,313 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
+  },
+  {
+   "clip": "a2_ausdrucksgeste_09",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "social",
+   "tags": [
+    "social",
+    "gesture"
+   ],
+   "purpose": "Soziale Gesten",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ausdrucksgeste 9",
+   "duration": 3.7,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "moderat",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.04,
+   "root_travel_reported": 0.017,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.017,
+    "root_dz": 0.0,
+    "root_dist": 0.017,
+    "max_excursion": 0.023,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": {
+    "dx": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0019,
+     -0.0049,
+     -0.0078,
+     -0.0108,
+     -0.0138,
+     -0.0167,
+     -0.0188,
+     -0.0198,
+     -0.0209,
+     -0.022,
+     -0.0222,
+     -0.0204,
+     -0.0156,
+     -0.0092,
+     -0.0028,
+     0.0036,
+     0.007,
+     0.0105,
+     0.0135,
+     0.0149,
+     0.0164,
+     0.0172,
+     0.0172,
+     0.0172,
+     0.0172,
+     0.0172,
+     0.0172,
+     0.0172
+    ],
+    "dz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0001,
+     0.0002,
+     0.0003,
+     0.0004,
+     0.0005,
+     0.0005,
+     0.0003,
+     0.0,
+     -0.0002,
+     -0.0005,
+     -0.0003,
+     -0.0001,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "yaw": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": true,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": true,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "a2_ausdrucksgeste_10",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "social",
+   "tags": [
+    "social",
+    "gesture"
+   ],
+   "purpose": "Soziale Gesten",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ausdrucksgeste 10",
+   "duration": 4.367,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "moderat",
+   "arm": "Bauch",
+   "static_pose": false,
+   "mean_speed_reported": 0.044,
+   "root_travel_reported": 0.052,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": -0.033,
+    "root_dz": -0.041,
+    "root_dist": 0.052,
+    "max_excursion": 0.069,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": {
+    "dx": [
+     0.0,
+     0.0,
+     0.0,
+     -0.0006,
+     -0.0065,
+     -0.0152,
+     -0.0238,
+     -0.0315,
+     -0.0386,
+     -0.0456,
+     -0.0522,
+     -0.0567,
+     -0.0574,
+     -0.0533,
+     -0.0465,
+     -0.0372,
+     -0.0289,
+     -0.0232,
+     -0.0188,
+     -0.0154,
+     -0.0128,
+     -0.013,
+     -0.0135,
+     -0.0184,
+     -0.0249,
+     -0.0301,
+     -0.033,
+     -0.033,
+     -0.033,
+     -0.033,
+     -0.033,
+     -0.033
+    ],
+    "dz": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0001,
+     0.0003,
+     0.0005,
+     -0.0,
+     -0.0034,
+     -0.0125,
+     -0.0244,
+     -0.0345,
+     -0.0378,
+     -0.0388,
+     -0.0394,
+     -0.0396,
+     -0.04,
+     -0.0404,
+     -0.0407,
+     -0.041,
+     -0.0413,
+     -0.0415,
+     -0.0418,
+     -0.0415,
+     -0.0411,
+     -0.0408,
+     -0.0408,
+     -0.0408,
+     -0.0408,
+     -0.0408,
+     -0.0408,
+     -0.0408
+    ],
+    "yaw": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "manual_category": "gesture",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": true,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": true,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
   },
   {
    "clip": "a2_ausdrucksgeste_11",
@@ -6231,9 +6546,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_ausdrucksgeste_12",
@@ -6386,9 +6699,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ds_smirk_01",
@@ -6541,9 +6852,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ds_smirk_04",
@@ -6696,9 +7005,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ds_smirk_07",
@@ -6851,9 +7158,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.004
+   "private_compatible": true
   },
   {
    "clip": "ds_smirk_08",
@@ -7006,9 +7311,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "laugh",
@@ -7058,9 +7361,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_lachen_01",
@@ -7213,9 +7514,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_lachen_02",
@@ -7368,9 +7667,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.01
+   "private_compatible": true
   },
   {
    "clip": "think",
@@ -7420,9 +7717,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.025
+   "private_compatible": true
   },
   {
    "clip": "ls_confessing_14",
@@ -7472,9 +7767,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_emotions_01",
@@ -7524,9 +7817,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_emotions_04",
@@ -7576,9 +7867,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_emotion_01",
@@ -7628,9 +7917,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_emotion_03",
@@ -7680,9 +7967,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_emotion_04",
@@ -7732,9 +8017,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_emotion_05",
@@ -7784,9 +8067,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_emotion_06",
@@ -7836,9 +8117,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0.028
+   "private_compatible": true
   },
   {
    "clip": "talk",
@@ -7992,9 +8271,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_talk2_02",
@@ -8045,9 +8322,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_talk2_03",
@@ -8098,9 +8373,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_talk2_05",
@@ -8151,9 +8424,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_talk2_07",
@@ -8204,9 +8475,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_stehgespraech_01",
@@ -8257,9 +8526,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_stehgespraech_03",
@@ -8310,9 +8577,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_gefuehlsgespraech_01",
@@ -8466,9 +8731,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_alltagsgespraech_06",
@@ -8622,9 +8885,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "listen",
@@ -8675,9 +8936,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_talk2_01",
@@ -8728,9 +8987,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_talk2_04",
@@ -8781,9 +9038,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ls_talk2_06",
@@ -8834,9 +9089,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_stehgespraech_02",
@@ -8887,9 +9140,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_stehgespraech_04",
@@ -8940,9 +9191,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_entschuldigung_02",
@@ -8993,9 +9242,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_entschuldigung_03",
@@ -9046,9 +9293,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_entschuldigung_04",
@@ -9099,9 +9344,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "a2_entschuldigung_06",
@@ -9152,9 +9395,667 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
+  },
+  {
+   "clip": "arms_behind_head",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "poses",
+   "tags": [
+    "poses",
+    "relax",
+    "lying",
+    "stretch",
+    "confident",
+    "casual"
+   ],
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Arme hinter dem Kopf · Sitzen",
+   "duration": 10.0,
+   "loop": false,
+   "posture": "sitzend",
+   "intensity": "ruhig",
+   "arm": "Kopf",
+   "static_pose": false,
+   "mean_speed_reported": 0.001,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "poses",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "a2lie_aufwachen_05",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "poses",
+   "tags": [
+    "poses",
+    "relax",
+    "lying",
+    "stretch",
+    "confident",
+    "casual"
+   ],
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Liegen & entspannen",
+   "duration": 11.367,
+   "loop": false,
+   "posture": "liegend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": false,
+   "mean_speed_reported": 0.019,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "poses",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "a2lie_unruhiger_schlaf_01",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "poses",
+   "tags": [
+    "poses",
+    "relax",
+    "lying",
+    "stretch",
+    "confident",
+    "casual"
+   ],
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Liegen & dehnen",
+   "duration": 27.567,
+   "loop": false,
+   "posture": "liegend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": false,
+   "mean_speed_reported": 0.028,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.002,
+    "yaw_delta_deg": -0.0,
+    "yaw_range_deg": 1.0
+   },
+   "root_motion": null,
+   "manual_category": "poses",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "a2sit_sofaruhe_01",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "poses",
+   "tags": [
+    "poses",
+    "relax",
+    "lying",
+    "stretch",
+    "confident",
+    "casual"
+   ],
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Entspannt sitzen",
+   "duration": 18.067,
+   "loop": false,
+   "posture": "sitzend",
+   "intensity": "ruhig",
+   "arm": "Bauch",
+   "static_pose": false,
+   "mean_speed_reported": 0.001,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "poses",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "rascgal_sit_02",
+   "source": "animations_extra.glb",
+   "layer": "activity",
+   "group": "poses",
+   "tags": [
+    "poses",
+    "relax",
+    "lying",
+    "stretch",
+    "confident",
+    "casual"
+   ],
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Lässig sitzen · aufgestützt",
+   "duration": 3.792,
+   "loop": false,
+   "posture": "sitzend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.001,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "poses",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "flether_soft_tease_01",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "poses",
+   "tags": [
+    "poses",
+    "relax",
+    "lying",
+    "stretch",
+    "confident",
+    "casual"
+   ],
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Lässige Pose · Arm hinter dem Kopf",
+   "duration": 6.033,
+   "loop": false,
+   "posture": "sitzend",
+   "intensity": "ruhig",
+   "arm": "Kopf",
+   "static_pose": false,
+   "mean_speed_reported": 0.01,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "poses",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "ls_seductive_03",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "poses",
+   "tags": [
+    "poses",
+    "relax",
+    "lying",
+    "stretch",
+    "confident",
+    "casual"
+   ],
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Selbstbewusste Pose · Hand an der Hüfte",
+   "duration": 8.667,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.029,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "poses",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "ls_seductive_05",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "poses",
+   "tags": [
+    "poses",
+    "relax",
+    "lying",
+    "stretch",
+    "confident",
+    "casual"
+   ],
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Selbstbewusste Pose · Arme erhoben",
+   "duration": 10.033,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "Bauch",
+   "static_pose": false,
+   "mean_speed_reported": 0.012,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "poses",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "ls_date_wink",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "poses",
+   "tags": [
+    "poses",
+    "relax",
+    "lying",
+    "stretch",
+    "confident",
+    "casual"
+   ],
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Spielerische Geste · Zwinkern",
+   "duration": 7.533,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "moderat",
+   "arm": "Bauch",
+   "static_pose": false,
+   "mean_speed_reported": 0.063,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "poses",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "ds_smirk_02",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "poses",
+   "tags": [
+    "poses",
+    "relax",
+    "lying",
+    "stretch",
+    "confident",
+    "casual"
+   ],
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Lässige Pose · Hände seitlich",
+   "duration": 17.733,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.029,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.255,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 20.0
+   },
+   "root_motion": null,
+   "manual_category": "poses",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "ds_smirk_05",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "poses",
+   "tags": [
+    "poses",
+    "relax",
+    "lying",
+    "stretch",
+    "confident",
+    "casual"
+   ],
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Lässige Pose · Hand in der Tasche",
+   "duration": 17.733,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.03,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.255,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 20.0
+   },
+   "root_motion": null,
+   "manual_category": "poses",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "a2_begruessung_05",
+   "source": "animations_library.glb",
+   "layer": "activity",
+   "group": "poses",
+   "tags": [
+    "poses",
+    "relax",
+    "lying",
+    "stretch",
+    "confident",
+    "casual"
+   ],
+   "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Lässige Begrüßung",
+   "duration": 5.033,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "Bauch",
+   "static_pose": false,
+   "mean_speed_reported": 0.029,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "poses",
+   "hold_s": 0.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
   },
   {
    "clip": "ballet_pose_02",
@@ -9205,9 +10106,7 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "ballet_pose_04",
@@ -9258,9 +10157,160 @@
     "basis",
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
+  },
+  {
+   "clip": "ballet_pose_01",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Bodenstreckung",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "ballet_pose_03",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Kniestreckung",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "sitzend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "ballet_pose_11",
+   "source": "animations.glb",
+   "layer": "activity",
+   "group": "ballet",
+   "tags": [
+    "ballet",
+    "dance",
+    "fitness"
+   ],
+   "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance",
+   "activity_levels": [
+    "ruhig",
+    "normal",
+    "lebhaft"
+   ],
+   "name": "Ballett · Arm über Kopf",
+   "duration": 0.042,
+   "loop": false,
+   "posture": "stehend",
+   "intensity": "ruhig",
+   "arm": "Kopf",
+   "static_pose": true,
+   "mean_speed_reported": 0.0,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "ballet",
+   "hold_s": 3.0,
+   "auto_allowed": true,
+   "root_motion_allowed": false,
+   "private": false,
+   "required_outfit": "",
+   "nude_required": false,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "alltag",
+    "sport",
+    "basis",
+    "nude"
+   ],
+   "private_compatible": true
   },
   {
    "clip": "private_14",
@@ -9277,7 +10327,7 @@
     "ruhig",
     "normal"
    ],
-   "name": "Stehende ruhige Pose 1 · Arme tief",
+   "name": "Ruhige Stehpose",
    "duration": 10.042,
    "loop": true,
    "posture": "stehend",
@@ -9307,14 +10357,10 @@
    "outfit_compatible": [
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
-   "clip": "private_15",
+   "clip": "private_27",
    "source": "animations_private.glb",
    "layer": "private",
    "group": "private",
@@ -9328,218 +10374,14 @@
     "ruhig",
     "normal"
    ],
-   "name": "Stehende ruhige Pose 2 · Arme tief",
-   "duration": 10.042,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.004,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.0,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 0.0
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_16",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 3 · Arme tief",
-   "duration": 10.042,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.01,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.0,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 0.0
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_17",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 4 · Arme tief",
-   "duration": 10.042,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.017,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.0,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 0.0
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_73",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 13 · Arme tief",
-   "duration": 6.033,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.013,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.0,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 0.0
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_21",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 5 · Arme tief",
+   "name": "Stehende Pose · Hand hinter dem Kopf",
    "duration": 13.375,
    "loop": true,
    "posture": "stehend",
    "intensity": "ruhig",
-   "arm": "unten",
+   "arm": "Kopf",
    "static_pose": false,
-   "mean_speed_reported": 0.018,
+   "mean_speed_reported": 0.022,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
    "root_metrics": {
@@ -9562,14 +10404,10 @@
    "outfit_compatible": [
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
-   "clip": "private_23",
+   "clip": "private_71",
    "source": "animations_private.glb",
    "layer": "private",
    "group": "private",
@@ -9583,14 +10421,14 @@
     "ruhig",
     "normal"
    ],
-   "name": "Stehende ruhige Pose 6 · Arme tief",
-   "duration": 13.375,
+   "name": "Sitzende Pose · Hand hinter dem Kopf",
+   "duration": 5.367,
    "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
+   "posture": "sitzend",
+   "intensity": "moderat",
+   "arm": "Kopf",
    "static_pose": false,
-   "mean_speed_reported": 0.004,
+   "mean_speed_reported": 0.068,
    "root_travel_reported": 0.0,
    "traveling_reported": false,
    "root_metrics": {
@@ -9613,521 +10451,7 @@
    "outfit_compatible": [
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_24",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 7 · Arme tief",
-   "duration": 13.375,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.016,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.1,
-    "yaw_delta_deg": -0.0,
-    "yaw_range_deg": 3.7
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_26",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 8 · Arme tief",
-   "duration": 13.375,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.028,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.0,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 0.0
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_30",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 9 · Arme tief",
-   "duration": 15.042,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.021,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.1,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 3.7
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_40",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 10 · Arme tief",
-   "duration": 25.042,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.002,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.0,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 0.0
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_89",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 15 · Arme tief",
-   "duration": 14.967,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.027,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.0,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 0.0
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_104",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 18 · Arme tief",
-   "duration": 10.7,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.021,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.058,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 0.0
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_107",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 19 · Arme tief",
-   "duration": 11.367,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.014,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.035,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 0.0
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_109",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 20 · Arme tief",
-   "duration": 10.7,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.004,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.016,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 1.2
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0.002
-  },
-  {
-   "clip": "private_124",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 22 · Arme tief",
-   "duration": 14.967,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.027,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.0,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 0.0
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
-  },
-  {
-   "clip": "private_132",
-   "source": "animations_private.glb",
-   "layer": "private",
-   "group": "private",
-   "tags": [
-    "private",
-    "nude"
-   ],
-   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
-   "activity_levels": [
-    "nacht",
-    "ruhig",
-    "normal"
-   ],
-   "name": "Stehende ruhige Pose 26 · Arme tief",
-   "duration": 14.967,
-   "loop": true,
-   "posture": "stehend",
-   "intensity": "ruhig",
-   "arm": "unten",
-   "static_pose": false,
-   "mean_speed_reported": 0.009,
-   "root_travel_reported": 0.0,
-   "traveling_reported": false,
-   "root_metrics": {
-    "root_dx": 0.0,
-    "root_dz": 0.0,
-    "root_dist": 0.0,
-    "max_excursion": 0.0,
-    "yaw_delta_deg": 0.0,
-    "yaw_range_deg": 0.0
-   },
-   "root_motion": null,
-   "manual_category": "private",
-   "hold_s": 0.0,
-   "auto_allowed": false,
-   "root_motion_allowed": false,
-   "private": true,
-   "required_outfit": "nude",
-   "nude_required": true,
-   "conversation_safe": false,
-   "outfit_compatible": [
-    "nude"
-   ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
-   ],
-   "anatomy_max_penetration": 0
+   "private_compatible": true
   },
   {
    "clip": "private_87",
@@ -10144,7 +10468,7 @@
     "ruhig",
     "normal"
    ],
-   "name": "Sitzende ruhige Pose 8 · Hände am Körper",
+   "name": "Sitzende Ruhepose · Hände am Körper",
    "duration": 14.967,
    "loop": true,
    "posture": "sitzend",
@@ -10174,15 +10498,387 @@
    "outfit_compatible": [
     "nude"
    ],
-   "private_compatible": true,
-   "anatomy_flags": [
-    "private_only"
+   "private_compatible": true
+  },
+  {
+   "clip": "private_02",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
    ],
-   "anatomy_max_penetration": 0
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Liegende Ruhepose · entspannt",
+   "duration": 5.875,
+   "loop": true,
+   "posture": "liegend",
+   "intensity": "moderat",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.044,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "private_03",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Liegende Pose · Arme hinter dem Kopf",
+   "duration": 5.875,
+   "loop": true,
+   "posture": "liegend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": false,
+   "mean_speed_reported": 0.026,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "private_48",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Seitliche Liegepose · aufgestützt",
+   "duration": 13.367,
+   "loop": true,
+   "posture": "liegend",
+   "intensity": "ruhig",
+   "arm": "Kopf",
+   "static_pose": false,
+   "mean_speed_reported": 0.005,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "private_94",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Aufgestützte Ruhepose",
+   "duration": 16.7,
+   "loop": true,
+   "posture": "liegend",
+   "intensity": "ruhig",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.02,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.0,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "private_105",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Liegende Pose · Arme hinter dem Kopf 2",
+   "duration": 8.1,
+   "loop": true,
+   "posture": "liegend",
+   "intensity": "moderat",
+   "arm": "erhoben",
+   "static_pose": false,
+   "mean_speed_reported": 0.036,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.013,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "private_108",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Entspannte Sitzpose auf dem Boden",
+   "duration": 10.7,
+   "loop": true,
+   "posture": "liegend",
+   "intensity": "moderat",
+   "arm": "unten",
+   "static_pose": false,
+   "mean_speed_reported": 0.031,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.03,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "private_116",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Seitliche Ruhepose · Hand am Kopf",
+   "duration": 22.033,
+   "loop": true,
+   "posture": "liegend",
+   "intensity": "ruhig",
+   "arm": "Kopf",
+   "static_pose": false,
+   "mean_speed_reported": 0.008,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.023,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true
+  },
+  {
+   "clip": "private_120",
+   "source": "animations_private.glb",
+   "layer": "private",
+   "group": "private",
+   "tags": [
+    "private",
+    "nude"
+   ],
+   "purpose": "Private ruhige Pose (nur Privatmodus + Nude)",
+   "activity_levels": [
+    "nacht",
+    "ruhig",
+    "normal"
+   ],
+   "name": "Liegende Pose · einseitig Arm erhoben",
+   "duration": 10.7,
+   "loop": true,
+   "posture": "liegend",
+   "intensity": "ruhig",
+   "arm": "erhoben",
+   "static_pose": false,
+   "mean_speed_reported": 0.02,
+   "root_travel_reported": 0.0,
+   "traveling_reported": false,
+   "root_metrics": {
+    "root_dx": 0.0,
+    "root_dz": 0.0,
+    "root_dist": 0.0,
+    "max_excursion": 0.009,
+    "yaw_delta_deg": 0.0,
+    "yaw_range_deg": 0.0
+   },
+   "root_motion": null,
+   "manual_category": "private",
+   "hold_s": 0.0,
+   "auto_allowed": false,
+   "root_motion_allowed": false,
+   "private": true,
+   "required_outfit": "nude",
+   "nude_required": true,
+   "conversation_safe": false,
+   "outfit_compatible": [
+    "nude"
+   ],
+   "private_compatible": true
   }
  ],
  "stats": {
-  "total": 134,
+  "total": 146,
   "by_group": {
    "base_stand": 6,
    "base_sit": 11,
@@ -10195,23 +10891,23 @@
    "stretch": 5,
    "selfcare": 8,
    "leisure": 3,
-   "social": 33,
+   "social": 36,
    "talk": 9,
    "listen": 10,
-   "ballet": 2,
-   "private": 18
+   "poses": 12,
+   "ballet": 5,
+   "private": 12
   },
   "by_source": {
-   "animations.glb": 22,
-   "animations_extra.glb": 5,
-   "animations_library.glb": 89,
-   "animations_private.glb": 18
+   "animations.glb": 26,
+   "animations_extra.glb": 6,
+   "animations_library.glb": 102,
+   "animations_private.glb": 12
   },
-  "private": 18,
-  "with_root_motion": 29,
-  "auto_allowed": 116
+  "private": 12,
+  "with_root_motion": 32
  },
  "excluded": {
-  "reason": "Möbel-/Wohnungs-/Küchen-/Bad-/Arbeits-/Telefon-/Mehrpersonen-/Szenenclips und nicht passende Clips werden nicht übernommen (siehe docs/cylinder_v84/animation_inventory.json)."
+  "reason": "Möbel-/Wohnungs-/Küchen-/Bad-/Arbeits-/Telefon-/Mehrpersonen-/Szenenclips und nicht passende Clips werden nicht übernommen (siehe docs/cylinder_v88/animation_inventory.json)."
  }
 }

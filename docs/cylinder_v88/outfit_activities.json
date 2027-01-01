@@ -1,0 +1,260 @@
+{
+ "version": "v88",
+ "scenarios": {
+  "sport": {
+   "runtime": {
+    "clientId": "cyl-myd338jn-f91ac4",
+    "outfit": "sport",
+    "ready": true,
+    "clips": 146,
+    "activityLevel": "lebhaft",
+    "activityId": ""
+   },
+   "starts": [
+    {
+     "t_s": 2.8,
+     "id": "poses_stand",
+     "level": "lebhaft",
+     "outfit": "sport",
+     "mode": "live",
+     "posture": "standing"
+    },
+    {
+     "t_s": 19.5,
+     "id": "stretch_sequence",
+     "level": "lebhaft",
+     "outfit": "sport",
+     "mode": "live",
+     "posture": "standing"
+    },
+    {
+     "t_s": 35.6,
+     "id": "fitness_balance",
+     "level": "lebhaft",
+     "outfit": "sport",
+     "mode": "live",
+     "posture": "standing"
+    },
+    {
+     "t_s": 51.8,
+     "id": "yoga_sequence",
+     "level": "lebhaft",
+     "outfit": "sport",
+     "mode": "live",
+     "posture": "standing"
+    }
+   ],
+   "unique_activities": [
+    "fitness_balance",
+    "poses_stand",
+    "stretch_sequence",
+    "yoga_sequence"
+   ],
+   "activity_count": 4,
+   "trace": [
+    {
+     "t_s": 0.3,
+     "id": "",
+     "active": false,
+     "phase": 0,
+     "clip": null,
+     "posture": "standing",
+     "level": "lebhaft",
+     "mode": "live",
+     "motion": 0.0071
+    }
+   ],
+   "monitor": {
+    "frames": 4448,
+    "minBright": 463,
+    "nan": 0,
+    "bad": []
+   },
+   "shots": [
+    "docs/cylinder_v88/acceptance/live_sport_poses_stand.png"
+   ]
+  },
+  "basis": {
+   "runtime": {
+    "clientId": "cyl-myd338jn-f91ac4",
+    "outfit": "basis",
+    "ready": true,
+    "clips": 146,
+    "activityLevel": "lebhaft",
+    "activityId": ""
+   },
+   "starts": [
+    {
+     "t_s": 0.3,
+     "id": "poses_presentation",
+     "level": "lebhaft",
+     "outfit": "basis",
+     "mode": "live",
+     "posture": "standing"
+    },
+    {
+     "t_s": 15.4,
+     "id": "turn_90_look_back",
+     "level": "lebhaft",
+     "outfit": "basis",
+     "mode": "live",
+     "posture": "standing"
+    },
+    {
+     "t_s": 30.5,
+     "id": "look_around",
+     "level": "lebhaft",
+     "outfit": "basis",
+     "mode": "live",
+     "posture": "standing"
+    },
+    {
+     "t_s": 42.6,
+     "id": "dance_short",
+     "level": "lebhaft",
+     "outfit": "basis",
+     "mode": "live",
+     "posture": "standing"
+    },
+    {
+     "t_s": 58.9,
+     "id": "poses_sit",
+     "level": "lebhaft",
+     "outfit": "basis",
+     "mode": "live",
+     "posture": "kneeling"
+    }
+   ],
+   "unique_activities": [
+    "dance_short",
+    "look_around",
+    "poses_presentation",
+    "poses_sit",
+    "turn_90_look_back"
+   ],
+   "activity_count": 5,
+   "trace": [
+    {
+     "t_s": 0.3,
+     "id": "poses_presentation",
+     "active": true,
+     "phase": 0,
+     "clip": "ls_date_wink",
+     "posture": "standing",
+     "level": "lebhaft",
+     "mode": "live",
+     "motion": 0.0135
+    }
+   ],
+   "monitor": {
+    "frames": 8827,
+    "minBright": 391,
+    "nan": 0,
+    "bad": []
+   },
+   "shots": []
+  },
+  "nude": {
+   "runtime": {
+    "clientId": "cyl-myd338jn-f91ac4",
+    "outfit": "nude",
+    "ready": true,
+    "clips": 146,
+    "activityLevel": "lebhaft",
+    "activityId": "poses_sit"
+   },
+   "starts": [
+    {
+     "t_s": 0.3,
+     "id": "poses_stand",
+     "level": "lebhaft",
+     "outfit": "nude",
+     "mode": "live",
+     "posture": "standing"
+    },
+    {
+     "t_s": 19.4,
+     "id": "social_sequence",
+     "level": "lebhaft",
+     "outfit": "nude",
+     "mode": "live",
+     "posture": "standing"
+    },
+    {
+     "t_s": 32.1,
+     "id": "fitness_balance",
+     "level": "lebhaft",
+     "outfit": "nude",
+     "mode": "live",
+     "posture": "standing"
+    },
+    {
+     "t_s": 50.0,
+     "id": "step_explore",
+     "level": "lebhaft",
+     "outfit": "nude",
+     "mode": "live",
+     "posture": "standing"
+    },
+    {
+     "t_s": 64.4,
+     "id": "private_rest",
+     "level": "lebhaft",
+     "outfit": "nude",
+     "mode": "live",
+     "posture": "kneeling"
+    }
+   ],
+   "unique_activities": [
+    "fitness_balance",
+    "poses_stand",
+    "private_rest",
+    "social_sequence",
+    "step_explore"
+   ],
+   "activity_count": 5,
+   "trace": [
+    {
+     "t_s": 0.3,
+     "id": "poses_stand",
+     "active": true,
+     "phase": 0,
+     "clip": "ls_date_wink",
+     "posture": "standing",
+     "level": "lebhaft",
+     "mode": "live",
+     "motion": 0.0075
+    }
+   ],
+   "monitor": {
+    "frames": 13150,
+    "minBright": 391,
+    "nan": 0,
+    "bad": []
+   },
+   "shots": []
+  }
+ },
+ "checks": {
+  "outfit_sport_poses_in_live": true,
+  "outfit_sport_level_fit": true,
+  "outfit_sport_private_rules": true,
+  "outfit_sport_no_repetition": true,
+  "outfit_sport_no_blackouts": true,
+  "outfit_sport_presentation_or_pose": true,
+  "outfit_basis_poses_in_live": true,
+  "outfit_basis_level_fit": true,
+  "outfit_basis_private_rules": true,
+  "outfit_basis_no_repetition": true,
+  "outfit_basis_no_blackouts": true,
+  "outfit_basis_presentation_or_pose": true,
+  "outfit_nude_poses_in_live": true,
+  "outfit_nude_level_fit": true,
+  "outfit_nude_private_rules": true,
+  "outfit_nude_no_repetition": true,
+  "outfit_nude_no_blackouts": true,
+  "nude_private_rest_played": true
+ },
+ "page_errors": [],
+ "ok": true
+}

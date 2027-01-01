@@ -1,0 +1,179 @@
+{
+ "version": "v88",
+ "checks": {
+  "status_connected_ready": true,
+  "initial_live_mode": true,
+  "four_tabs": true,
+  "tab_overview": true,
+  "tab_voice": true,
+  "tab_settings": true,
+  "tab_animations": true,
+  "overview_controls": true,
+  "categories_complete": true,
+  "poses_category_12": true,
+  "poses_diverse_labels": true,
+  "checkbox_adds_queue_no_autostart": true,
+  "selection_persists_category": true,
+  "select_all_category_no_duplicates": true,
+  "deselect_all_category": true,
+  "playlist_11_built": true,
+  "reorder_works": true,
+  "reorder_back_works": true,
+  "remove_works": true,
+  "add_back_works": true,
+  "playlist_save": true,
+  "playlist_load": true,
+  "playlist_delete": true,
+  "play_confirmed_ui": true,
+  "current_marked_in_queue": true,
+  "progress_bar_visible": true,
+  "config_change_does_not_reset_manual": true,
+  "manual_still_running_after_config": true,
+  "gesture_does_not_override_manual": true,
+  "conversation_pauses_resumes_manual": true,
+  "pause_ui": true,
+  "resume_ui": true,
+  "next_ui": true,
+  "prev_ui": true,
+  "stop_manual_rest_no_live": true,
+  "auto_live_ui": true,
+  "private_category_diverse": true,
+  "private_not_mostly_standing_low": true,
+  "private_play_allowed": true,
+  "private_revoked_removed": true,
+  "offline_ui_no_running": true,
+  "offline_play_waits_ui": true,
+  "reopen_no_stale_play": true,
+  "mobile_no_horizontal_overflow": true
+ },
+ "events": [
+  {
+   "step": "ready",
+   "title": "Zylinderanzeige verbunden · bereit",
+   "ack": "Bereit · Zylinderanzeige verbunden · Live-Modus",
+   "badge": "Live"
+  },
+  {
+   "step": "play_started",
+   "engine": {
+    "mode": "manual",
+    "active": true,
+    "clip": "a2_knien_02",
+    "paused": false,
+    "index": 0,
+    "count": 3,
+    "tr": true
+   },
+   "ack": "Startbefehl gesendet – warte auf Bestätigung der Zylinderanzeige …"
+  },
+  {
+   "step": "conversation",
+   "paused": {
+    "mode": "manual",
+    "active": true,
+    "paused": true,
+    "clip": "crossleg"
+   },
+   "resumed": {
+    "mode": "manual",
+    "active": true,
+    "paused": false,
+    "clip": "crossleg"
+   }
+  },
+  {
+   "step": "nude_ready",
+   "runtime": {
+    "outfit": "nude",
+    "ready": true,
+    "clips": 146
+   }
+  },
+  {
+   "step": "private_play",
+   "state": {
+    "mode": "manual",
+    "active": true,
+    "clip": "private_105",
+    "tr": false
+   }
+  },
+  {
+   "step": "offline",
+   "title": "Zylinderanzeige nicht verbunden",
+   "ack": "Zylinderanzeige nicht verbunden – keine Wiedergabe aktiv",
+   "badge": "–",
+   "banner": "Zylinderanzeige nicht verbunden. Automatische Wiederverbindung läuft – öffne die Anzeige bei Bedarf."
+  }
+ ],
+ "tabs": [
+  {
+   "tab": "overview",
+   "text": "Übersicht",
+   "selected": "false"
+  },
+  {
+   "tab": "animations",
+   "text": "Animationen",
+   "selected": "true"
+  },
+  {
+   "tab": "voice",
+   "text": "Sprache",
+   "selected": "false"
+  },
+  {
+   "tab": "settings",
+   "text": "Einstellungen",
+   "selected": "false"
+  }
+ ],
+ "categories": [
+  "everyday",
+  "gesture",
+  "disc",
+  "relax",
+  "poses",
+  "yoga",
+  "ballet",
+  "gymnastics",
+  "dance",
+  "private"
+ ],
+ "pose_items": [
+  "Arme hinter dem Kopf · Sitzen",
+  "Entspannt sitzen",
+  "Lässig sitzen · aufgestützt",
+  "Lässige Begrüßung",
+  "Lässige Pose · Arm hinter dem Kopf",
+  "Lässige Pose · Hand in der Tasche",
+  "Lässige Pose · Hände seitlich",
+  "Liegen & dehnen",
+  "Liegen & entspannen",
+  "Selbstbewusste Pose · Arme erhoben",
+  "Selbstbewusste Pose · Hand an der Hüfte",
+  "Spielerische Geste · Zwinkern"
+ ],
+ "private_items": [
+  "Aufgestützte Ruhepose",
+  "Entspannte Sitzpose auf dem Boden",
+  "Liegende Pose · Arme hinter dem Kopf",
+  "Liegende Pose · Arme hinter dem Kopf 2",
+  "Liegende Pose · einseitig Arm erhoben",
+  "Liegende Ruhepose · entspannt",
+  "Ruhige Stehpose",
+  "Seitliche Liegepose · aufgestützt",
+  "Seitliche Ruhepose · Hand am Kopf",
+  "Sitzende Pose · Hand hinter dem Kopf",
+  "Sitzende Ruhepose · Hände am Körper",
+  "Stehende Pose · Hand hinter dem Kopf"
+ ],
+ "mobile": {
+  "sw": 390,
+  "iw": 390,
+  "tabs": 4,
+  "minBtn": 38
+ },
+ "page_errors": [],
+ "ok": true
+}

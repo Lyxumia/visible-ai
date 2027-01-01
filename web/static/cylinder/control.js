@@ -1,109 +1,75 @@
 (function () {
   'use strict';
-  var els = {};
-  var data = null;
-  var statusTimer = 0, configTimer = 0;
-
-  function $(id) { return document.getElementById(id); }
-  function setVal(id, v) { var e = $(id); if (e && v !== undefined && v !== null) e.value = v; }
-  function setCheck(id, v) { var e = $(id); if (e) e.checked = !!v; }
-  function getNum(id, def) { var e = $(id); var n = Number(e && e.value); return isFinite(n) ? n : def; }
-
-  function api(path, opts) {
-    return fetch(path, Object.assign({ credentials: 'same-origin', headers: { 'Content-Type': 'application/json' } }, opts || {}))
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
-  }
-  function saveConfig(patch) {
-    return api('/api/cylinder/config', { method: 'PUT', body: JSON.stringify(patch) })
-      .then(function (j) { if (j && j.config) { data.config = j.config; renderConfig(); } return j; })
-      .catch(function (e) { showHint('Speichern fehlgeschlagen: ' + e.message); });
-  }
-  function command(action, extra) {
-    return api('/api/cylinder/command', { method: 'POST', body: JSON.stringify(Object.assign({ action: action }, extra || {})) })
-      .catch(function (e) { showHint('Befehl fehlgeschlagen: ' + e.message); });
-  }
-  function showHint(text) {
-    var h = $('avatarHint'); if (h) h.textContent = text;
-  }
-
-  function fillSelect(id, items, current) {
-    var e = $(id); if (!e) return;
-    e.innerHTML = '';
-    (items || []).forEach(function (it) {
-      var o = document.createElement('option');
-      o.value = it.id; o.textContent = it.name || it.id;
-      e.appendChild(o);
-    });
-    if (current !== undefined && current !== null) {
-      var found = (items || []).some(function (it) { return it.id === current; });
-      if (!found && current) {
-        var extra = document.createElement('option'); extra.value = current; extra.textContent = current; e.appendChild(extra);
-      }
-      e.value = current;
-    }
-  }
-  var manualCatalog = [];
-  var manualCatalogReady = false;
-  var manualList = [];
-  var manualQueue = [];
-  var manualLoopAllState = false;
-  var manualLoopClipState = false;
-  var manualRuntime = null;
-  var manualOnline = false;
-  var manualLastRuntimeKey = '';
-  var manualLastViewKey = '';
-  var manualPendingKey = '';
-  var manualPendingAt = 0;
+  var BUILD = 'mateo-v88';
+  var statusTimer = 0, configTimer = 0, hintTimer = 0, queueSyncTimer = 0;
+  var data = null, runtime = null;
+  var manualCatalog = [], manualCatalogReady = false;
+  var manualQueue = [], manualLoopAllState = false, manualLoopClipState = false;
+  var manualLastViewKey = '', manualLastConfigSig = '';
+  var pendingCmd = null, pendingPlay = null;
+  var pendingQueueKey = '', pendingQueueAt = 0, queueDirty = false, lastLocalQueueEdit = 0;
+  var cmdSeq = 0, reloading = false, targetClientId = '';
+  var activeTab = 'animations';
   var DISC_ENTRIES = [
     { type: 'activity', id: 'disc_knock', name: 'An die Scheibe klopfen' },
     { type: 'activity', id: 'disc_wipe_full', name: 'Scheibe abwischen & hinausschauen' },
     { type: 'activity', id: 'disc_wave_place', name: 'Hand anlegen & winken' },
     { type: 'activity', id: 'disc_peek_smile', name: 'Durch die Scheibe schauen & lächeln' }
   ];
-  var MANUAL_CAT_LABELS = { everyday: 'Alltag', gesture: 'Gestik und Emotionen', disc: 'Zylinderinteraktionen', relax: 'Entspannung', yoga: 'Yoga', ballet: 'Ballett', gymnastics: 'Gymnastik', dance: 'Tanz', private: 'Privat' };
+  var ACTIVITY_LABELS = {
+    relax_breathe: 'Ruhig atmen', look_around: 'Umherschauen', turn_45_wave_back: 'Drehung & Winken',
+    turn_90_look_back: 'Blick zurück', turn_180_look: 'Drehung & Umsehen', turn_360_spin: 'Ganze Drehung',
+    step_explore: 'Schritte', disc_knock: 'An die Scheibe klopfen', disc_wipe_full: 'Scheibe abwischen',
+    disc_wave_place: 'Hand anlegen & winken', disc_peek_smile: 'Durch die Scheibe schauen',
+    stretch_sit_rest_stand: 'Strecken & Sitzen', sit_relax: 'Entspannt sitzen', sit_to_stand: 'Aufstehen',
+    lie_rest: 'Liegen & entspannen', kneel_sequence: 'Knien', crouch_squat: 'Kniebeugen',
+    stretch_sequence: 'Dehnen', selfcare: 'Pflegen', dance_short: 'Tanzen', fitness_balance: 'Gymnastik & Balance',
+    social_sequence: 'Geste', yoga_sequence: 'Yoga', yoga_meditation: 'Yoga-Meditation',
+    ballet_sequence: 'Ballett', gymnastics_sequence: 'Gymnastik', private_rest: 'Private Ruhepose',
+    poses_stand: 'Posen & Entspannung', poses_presentation: 'Präsentationspose', poses_sit: 'Sitzpose & Entspannung',
+    poses_lie: 'Liegepose & Entspannung', return_center: 'Zurück zur Mitte'
+  };
+  var MANUAL_CAT_LABELS = { everyday: 'Alltag', gesture: 'Gestik und Emotionen', disc: 'Zylinderinteraktionen', relax: 'Entspannung', poses: 'Posen & Entspannung', yoga: 'Yoga', ballet: 'Ballett', gymnastics: 'Gymnastik', dance: 'Tanz', private: 'Privat' };
 
-  function entryKey(en) {
-    if (!en) return '';
-    return en.type === 'activity' ? ('activity:' + (en.id || '')) : ('clip:' + (en.clip || ''));
+  function $(id) { return document.getElementById(id); }
+  function setVal(id, v) { var e = $(id); if (e && v !== undefined && v !== null) e.value = v; }
+  function setCheck(id, v) { var e = $(id); if (e) e.checked = !!v; }
+  function getNum(id, def) { var e = $(id); var n = Number(e && e.value); return isFinite(n) ? n : def; }
+  function showHint(text) {
+    var h = $('controlHint'); if (h) h.textContent = String(text || '');
+    if (hintTimer) clearTimeout(hintTimer);
+    if (text) hintTimer = setTimeout(function () { if (h && h.textContent === String(text)) h.textContent = ''; }, 7000);
   }
-  function serializeEntry(en) {
-    return en.type === 'activity'
-      ? { type: 'activity', id: en.id, name: en.name || manualEntryLabel(en) }
-      : { type: 'clip', clip: en.clip, name: en.name || manualEntryLabel(en) };
+  function api(path, opts) {
+    return fetch(path, Object.assign({ credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, cache: 'no-store' }, opts || {}))
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
-  function runtimeEntry(en) {
-    if (!en) return null;
-    if (en.type === 'activity' || en.id) return { type: 'activity', id: String(en.id || en.clip || ''), name: en.name || '' };
-    if (en.clip) return { type: 'clip', clip: String(en.clip), name: en.name || '' };
-    return null;
+  function saveConfig(patch) {
+    return api('/api/cylinder/config', { method: 'PUT', body: JSON.stringify(patch) })
+      .then(function (j) { if (j && j.config) { if (!data) data = {}; data.config = j.config; renderConfig(); } return j; })
+      .catch(function (e) { showHint('Speichern fehlgeschlagen: ' + e.message); });
   }
-  function queueSnapshotKey(entries, loopAll, loopClip) {
-    return JSON.stringify({ e: (entries || []).map(function (en) {
-      var e = runtimeEntry(en); return e ? (e.type === 'activity' ? 'a:' + e.id : 'c:' + e.clip) : '';
-    }).filter(Boolean), la: !!loopAll, lc: !!loopClip });
+
+  /* --------------------------- Runtime / status helpers --------------------------- */
+  function rt() { return runtime || {}; }
+  function manual() { return rt().manual || {}; }
+  function isOnline() { return !!rt().online; }
+  function isConnected() { return isOnline() && !!rt().wsConnected; }
+  function isReady() { return isOnline() && !!rt().ready; }
+  function currentMode() {
+    if (!isOnline()) return 'unknown';
+    var m = manual().mode || rt().mode;
+    return m === 'manual' ? 'manual' : 'live';
   }
-  function manualPrivateAllowed() {
-    var c = (data && data.config) || {};
-    return !!(c.private_mode && c.outfit === 'nude');
+  function isManualActive() { return isReady() && currentMode() === 'manual' && !!manual().active; }
+  function isManualStopped() { return currentMode() === 'manual' && !manual().active && !manual().pending; }
+  function activityLabel(id) {
+    if (!id) return '–';
+    if (ACTIVITY_LABELS[id]) return ACTIVITY_LABELS[id];
+    var c = manualCatalog.filter(function (x) { return x.clip === id; })[0];
+    return c ? (c.name || id) : id;
   }
-  function manualEntryAllowed(en) {
-    var e = runtimeEntry(en);
-    if (!e) return false;
-    if (e.type === 'activity') return DISC_ENTRIES.some(function (a) { return a.id === e.id; });
-    if (!e.clip) return false;
-    if (!manualCatalogReady) return true;
-    var c = manualCatalog.filter(function (x) { return x.clip === e.clip; })[0];
-    if (!c) return false;
-    if (c.private && !manualPrivateAllowed()) return false;
-    return true;
-  }
-  function manualEntryLabel(en) {
-    if (!en) return '';
-    if (en.name) return en.name;
-    if (en.type === 'activity') { var a = DISC_ENTRIES.filter(function (x) { return x.id === en.id; })[0]; return a ? a.name : (en.id || ''); }
-    var c = manualCatalog.filter(function (x) { return x.clip === en.clip; })[0];
-    return c ? (c.name || en.clip) : (en.clip || '');
-  }
+
   function entriesForCategory(cat) {
     if (cat === 'disc') return DISC_ENTRIES.map(function (e) { return Object.assign({}, e); });
     var out = [];
@@ -115,9 +81,54 @@
     out.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'de'); });
     return out;
   }
+  function manualPrivateAllowed() {
+    var c = (data && data.config) || {};
+    return !!(c.private_mode && c.outfit === 'nude');
+  }
+  function runtimeEntry(en) {
+    if (!en) return null;
+    if (en.type === 'activity' || en.id) return { type: 'activity', id: String(en.id || en.clip || ''), name: en.name || '' };
+    if (en.clip) return { type: 'clip', clip: String(en.clip), name: en.name || '' };
+    return null;
+  }
+  function entryKey(en) {
+    var e = runtimeEntry(en); if (!e) return '';
+    return e.type === 'activity' ? ('activity:' + (e.id || '')) : ('clip:' + (e.clip || ''));
+  }
+  function serializeEntry(en) {
+    var e = runtimeEntry(en) || {};
+    return e.type === 'activity'
+      ? { type: 'activity', id: e.id, name: en.name || manualEntryLabel(e) }
+      : { type: 'clip', clip: e.clip, name: en.name || manualEntryLabel(e) };
+  }
+  function manualEntryLabel(en) {
+    var e = runtimeEntry(en); if (!e) return '';
+    if (en.name) return en.name;
+    if (e.type === 'activity') {
+      var a = DISC_ENTRIES.filter(function (x) { return x.id === e.id; })[0];
+      return a ? a.name : activityLabel(e.id);
+    }
+    var c = manualCatalog.filter(function (x) { return x.clip === e.clip; })[0];
+    return c ? (c.name || e.clip) : (e.clip || '');
+  }
+  function manualEntryAllowed(en) {
+    var e = runtimeEntry(en); if (!e) return false;
+    if (e.type === 'activity') return DISC_ENTRIES.some(function (a) { return a.id === e.id; });
+    if (!e.clip) return false;
+    if (!manualCatalogReady) return true;
+    var c = manualCatalog.filter(function (x) { return x.clip === e.clip; })[0];
+    if (!c) return false;
+    if (c.private && !manualPrivateAllowed()) return false;
+    return true;
+  }
+  function queueSnapshotKey(entries, loopAll, loopClip) {
+    return JSON.stringify({ e: (entries || []).map(function (en) {
+      var e = runtimeEntry(en); return e ? (e.type === 'activity' ? 'a:' + e.id : 'c:' + e.clip) : '';
+    }).filter(Boolean), la: !!loopAll, lc: !!loopClip });
+  }
   function queueKeys() {
     var m = {};
-    manualQueue.forEach(function (en) { var k = entryKey(runtimeEntry(en) || en); if (k) m[k] = 1; });
+    manualQueue.forEach(function (en) { var k = entryKey(en); if (k) m[k] = 1; });
     return m;
   }
   function filterManualQueueLocal() {
@@ -133,60 +144,178 @@
     if (changed) manualQueue = kept;
     return changed;
   }
-  function currentManualState() {
-    if (!manualRuntime || !manualOnline || !manualRuntime.active) {
-      return { active: false, online: manualOnline, key: '', label: '', paused: false, transition: false, index: 0, count: manualQueue.length, loopAll: manualLoopAllState, loopClip: manualLoopClipState };
-    }
-    var entries = manualRuntime.entries || [];
-    var idx = Number(manualRuntime.index);
-    if (!isFinite(idx) || idx < 0 || idx >= entries.length) idx = 0;
-    var cur = runtimeEntry(entries[idx]);
-    var label = manualRuntime.currentLabel || (cur ? (cur.name || manualEntryLabel(cur)) : '') || '–';
-    return { active: true, online: true, key: entryKey(cur), label: label, paused: !!manualRuntime.paused,
-      transition: !!manualRuntime.transition, index: idx, count: entries.length || manualQueue.length,
-      loopAll: !!manualRuntime.loopAll, loopClip: !!manualRuntime.loopClip };
-  }
-  function sendManual(action, extra) {
-    return command(action, extra).then(function () {
-      setTimeout(pollStatus, 120); setTimeout(pollStatus, 420); setTimeout(pollStatus, 1100);
+  function serializeQueue() { return manualQueue.map(serializeEntry); }
+
+  /* --------------------------- Command delivery + ACK --------------------------- */
+  function newCmdId() { cmdSeq++; return 'cmd-' + Date.now().toString(36) + '-' + cmdSeq.toString(36); }
+  function sendCommand(action, extra, opts) {
+    opts = opts || {};
+    var id = newCmdId();
+    var payload = Object.assign({ action: action, commandId: id }, extra || {});
+    if (targetClientId) payload.clientId = targetClientId;
+    var rec = { id: id, action: action, sentAt: Date.now(), delivered: 0, acked: false, isPlay: action === 'manual_play' };
+    pendingCmd = rec;
+    return api('/api/cylinder/command', { method: 'POST', body: JSON.stringify(payload) }).then(function (j) {
+      rec.delivered = Number((j && j.delivered) || 0);
+      rec.response = j || {};
+      if (rec.delivered > 0) {
+        setTimeout(pollStatus, 120); setTimeout(pollStatus, 360); setTimeout(pollStatus, 800);
+      }
+      if (rec.delivered === 0) {
+        if (rec.isPlay) {
+          pendingPlay = { at: opts.pendingAt || Date.now() };
+          showHint('Zylinderanzeige nicht verbunden – Wiedergabe wartet kurz auf Verbindung.');
+        } else {
+          showHint('Zylinderanzeige nicht verbunden – Befehl wurde nicht zugestellt.');
+        }
+        if (pendingCmd === rec) pendingCmd = null;
+        updateUi();
+      }
+      return j;
+    }).catch(function (e) {
+      if (pendingCmd === rec) pendingCmd = null;
+      if (rec.isPlay) pendingPlay = null;
+      showHint('Befehl fehlgeschlagen: ' + e.message);
+      updateUi();
     });
   }
-  function markManualPending() {
-    manualPendingKey = queueSnapshotKey(manualQueue, manualLoopAllState, manualLoopClipState);
-    manualPendingAt = Date.now();
+  function markQueuePending() {
+    pendingQueueKey = queueSnapshotKey(manualQueue, manualLoopAllState, manualLoopClipState);
+    pendingQueueAt = Date.now();
   }
-  function manualQueueChanged(play, index) {
+  function scheduleQueueSync() {
+    if (queueSyncTimer) { clearTimeout(queueSyncTimer); queueSyncTimer = 0; }
+    if (!isConnected()) { queueDirty = true; return; }
+    queueSyncTimer = setTimeout(function () {
+      queueSyncTimer = 0;
+      if (!isConnected() || pendingCmd || pendingPlay) { queueDirty = true; return; }
+      if (currentMode() !== 'manual') { queueDirty = false; return; }
+      queueDirty = false;
+      markQueuePending();
+      sendCommand('manual_set_queue', { entries: serializeQueue(), index: 0, loopAll: manualLoopAllState, loopClip: manualLoopClipState }, {});
+      updateUi();
+    }, 220);
+  }
+  function sendPlayNow(ttlAt) {
+    pendingPlay = null;
+    if (queueSyncTimer) { clearTimeout(queueSyncTimer); queueSyncTimer = 0; }
+    queueDirty = false;
+    markQueuePending();
+    sendCommand('manual_play', { entries: serializeQueue(), index: 0, loopAll: manualLoopAllState, loopClip: manualLoopClipState }, { pendingAt: ttlAt, isPlay: true });
+    updateUi();
+  }
+  function requestPlay() {
     filterManualQueueLocal();
-    var payload = {
-      entries: manualQueue.map(serializeEntry),
-      index: (index === undefined ? 0 : index),
-      loopAll: manualLoopAllState, loopClip: manualLoopClipState
-    };
-    markManualPending();
-    renderManualList();
-    sendManual(play ? 'manual_play' : 'manual_set_queue', payload);
-  }
-  function renderManualStatus() {
-    var el = $('manualStatus'); if (!el) return;
-    var cur = currentManualState();
-    if (cur.active) {
-      var st = cur.paused ? 'pausiert' : (cur.transition ? 'Übergang' : 'läuft');
-      el.textContent = 'Aktuell: ' + cur.label + ' · ' + st + ' · ' + ((cur.index || 0) + 1) + '/' + Math.max(1, cur.count) + (cur.loopAll ? ' · Liste wiederholt' : '') + (cur.loopClip ? ' · Einzelwiederholung' : '');
-      el.className = 'manual-status active' + (cur.paused ? ' paused' : '');
-    } else if (!cur.online) {
-      el.textContent = 'Zylinderanzeige nicht verbunden – keine Wiedergabe aktiv';
-      el.className = 'manual-status warn';
-    } else {
-      el.textContent = 'Automatischer Live-Modus';
-      el.className = 'manual-status';
+    if (!manualQueue.length) { showHint('Bitte zuerst mindestens eine Animation auswählen.'); renderManualList(); return; }
+    if (pendingCmd || pendingPlay) return;
+    if (isConnected()) { sendPlayNow(null); }
+    else {
+      pendingPlay = { at: Date.now() };
+      showHint('Zylinderanzeige nicht verbunden – Wiedergabe wartet bis 15 s auf Verbindung.');
+      updateUi();
     }
+  }
+  function pendingPlayAlive() {
+    if (!pendingPlay) return false;
+    var age = Date.now() - pendingPlay.at;
+    // A freshly opened display may need time to load model/clips (especially on Spooky);
+    // as long as a display session is actually connected we keep the explicit start
+    // pending (visible + cancellable) for up to 90 s. Without any display 25 s max.
+    if (isOnline() && rt().wsConnected) return age <= 90000;
+    return age <= 25000;
+  }
+  function flushPendingPlay() {
+    if (!pendingPlay) return;
+    if (!pendingPlayAlive()) {
+      pendingPlay = null;
+      showHint('Zylinderanzeige nicht verbunden – Wiedergabe wurde nicht gestartet. Bitte Zylinderanzeige öffnen.');
+      updateUi(); return;
+    }
+    if (!isConnected() || !isReady() || pendingCmd) return;
+    if (!manualQueue.length) { pendingPlay = null; updateUi(); return; }
+    var at = pendingPlay.at;
+    sendPlayNow(at);
+  }
+  function cancelPending() {
+    if (!pendingPlay) return;
+    pendingPlay = null;
+    showHint('Warten auf Verbindung abgebrochen.');
+    updateUi();
+  }
+  function manualAction(action) {
+    if (pendingCmd) return;
+    if (!isConnected()) { showHint('Zylinderanzeige nicht verbunden – Aktion wurde nicht gesendet.'); updateUi(); return; }
+    sendCommand(action, {}, {});
+    updateUi();
+  }
+  function handleAck(r) {
+    if (!pendingCmd) return;
+    var c = pendingCmd, m = r.manual || {};
+    var ackMatch = !!c.id && r.lastAckId === c.id;
+    var elapsed = Date.now() - c.sentAt;
+    if (ackMatch) {
+      c.acked = true;
+      if (r.lastAckOk === false) {
+        pendingCmd = null;
+        showHint('Anzeige hat den Befehl abgelehnt (' + c.action + ').');
+        updateUi(); return;
+      }
+    }
+    if (c.isPlay) {
+      if (ackMatch && m.error && !m.pending && !m.active && m.mode === 'manual') {
+        pendingCmd = null;
+        showHint('Wiedergabe nicht gestartet: ' + m.error);
+        updateUi(); return;
+      }
+      if (r.ready && m.mode === 'manual' && m.active && !m.pending && m.currentClip) {
+        pendingCmd = null;
+        updateUi(); return;
+      }
+      var waitLimit = (ackMatch && (m.pending || !r.ready || r.modelLoading)) ? 30000 : 6500;
+      if (elapsed > waitLimit) {
+        pendingCmd = null;
+        showHint('Anzeige hat den Start nicht bestätigt. Bitte Wiedergabe erneut starten.');
+        updateUi();
+      }
+      return;
+    }
+    if (ackMatch) {
+      var okState = true;
+      if (c.action === 'manual_pause') okState = (m.mode === 'manual' && (m.paused || !m.active));
+      else if (c.action === 'manual_resume') okState = (m.mode === 'manual' && m.active && !m.paused);
+      else if (c.action === 'manual_stop') okState = (m.mode === 'manual' && !m.active);
+      else if (c.action === 'manual_auto') okState = (m.mode !== 'manual' && !m.active);
+      else if (c.action === 'manual_loop' || c.action === 'manual_set_queue' || c.action === 'manual_next' || c.action === 'manual_prev') okState = true;
+      if (okState || elapsed > 1400) { pendingCmd = null; }
+      else if (elapsed > 4500) { pendingCmd = null; showHint('Anzeige hat den Befehl nicht bestätigt.'); }
+      updateUi(); return;
+    }
+    if (elapsed > 5000) {
+      pendingCmd = null;
+      showHint('Anzeige hat den Befehl nicht bestätigt. Bitte erneut versuchen.');
+      updateUi();
+    }
+  }
+
+  /* --------------------------- Manual list / queue rendering --------------------------- */
+  function visibleCurrentKey() {
+    if (!isConnected() || !isReady() || currentMode() !== 'manual') return '';
+    var m = manual();
+    if (!m.active) return '';
+    var entries = m.entries || [];
+    var idx = Number(m.index);
+    if (!isFinite(idx) || idx < 0 || idx >= entries.length) idx = 0;
+    var cur = runtimeEntry(entries[idx]);
+    if (cur) return entryKey(cur);
+    var local = manualQueue[idx] ? entryKey(manualQueue[idx]) : '';
+    return local || (m.currentClip ? 'clip:' + m.currentClip : '');
   }
   function renderManualList() {
     var box = $('manualCheckList'); if (!box) return;
     var cat = ($('manualCategory') && $('manualCategory').value) || 'everyday';
     var entries = entriesForCategory(cat);
-    manualList = entries;
-    var cur = currentManualState();
+    var curKey = visibleCurrentKey();
+    var m = manual();
     var keys = queueKeys();
     box.innerHTML = '';
     var hint = $('manualListHint');
@@ -199,7 +328,7 @@
     } else {
       entries.forEach(function (en) {
         var key = entryKey(en);
-        var isCur = cur.active && cur.key === key;
+        var isCur = !!curKey && curKey === key;
         var row = document.createElement('label');
         row.className = 'manual-item' + (isCur ? ' is-current' : '');
         row.setAttribute('data-key', key);
@@ -212,7 +341,7 @@
         if (isCur) {
           var badge = document.createElement('span');
           badge.className = 'manual-item-badge';
-          badge.textContent = cur.paused ? '⏸ pausiert' : (cur.transition ? '↔ Übergang' : '▶ läuft');
+          badge.textContent = m.paused ? '⏸ pausiert' : (m.transition ? '↔ Übergang' : '▶ läuft');
           row.appendChild(badge);
         }
         box.appendChild(row);
@@ -231,14 +360,15 @@
   }
   function renderManualQueue() {
     var box = $('manualQueueList'); if (!box) return;
-    var cur = currentManualState();
+    var curKey = visibleCurrentKey();
+    var m = manual();
     box.innerHTML = '';
     if (!manualQueue.length) {
       var ph = document.createElement('p'); ph.className = 'hint'; ph.textContent = 'Noch keine Animationen ausgewählt.'; box.appendChild(ph);
     } else {
       manualQueue.forEach(function (en, i) {
-        var key = entryKey(runtimeEntry(en) || en);
-        var isCur = cur.active && cur.key === key;
+        var key = entryKey(en);
+        var isCur = !!curKey && curKey === key;
         var row = document.createElement('div');
         row.className = 'manual-queue-item' + (isCur ? ' is-current' : '');
         row.setAttribute('data-key', key);
@@ -247,7 +377,7 @@
         row.appendChild(num); row.appendChild(lab);
         if (isCur) {
           var badge = document.createElement('span'); badge.className = 'q-badge';
-          badge.textContent = cur.paused ? '⏸ pausiert' : (cur.transition ? '↔ Übergang' : '▶ läuft');
+          badge.textContent = m.paused ? '⏸ pausiert' : (m.transition ? '↔ Übergang' : '▶ läuft');
           row.appendChild(badge);
         }
         var actions = document.createElement('span'); actions.className = 'q-actions';
@@ -256,9 +386,9 @@
           bt.textContent = txt; bt.title = title; bt.setAttribute('aria-label', title); bt.disabled = !!disabled;
           bt.addEventListener('click', fn); return bt;
         }
-        actions.appendChild(mkBtn('↑', 'Nach oben', i === 0, function () { moveManualEntry(i, -1); }));
-        actions.appendChild(mkBtn('↓', 'Nach unten', i === manualQueue.length - 1, function () { moveManualEntry(i, 1); }));
-        actions.appendChild(mkBtn('✕', 'Entfernen', false, function () { removeManualEntryByIndex(i); }));
+        actions.appendChild(mkBtn('↑', 'Nach oben', i === 0 || !!pendingCmd, function () { moveManualEntry(i, -1); }));
+        actions.appendChild(mkBtn('↓', 'Nach unten', i === manualQueue.length - 1 || !!pendingCmd, function () { moveManualEntry(i, 1); }));
+        actions.appendChild(mkBtn('✕', 'Entfernen', !!pendingCmd, function () { removeManualEntryByIndex(i); }));
         row.appendChild(actions);
         box.appendChild(row);
       });
@@ -268,29 +398,39 @@
     setCheck('manualLoopAll', manualLoopAllState);
     setCheck('manualLoopClip', manualLoopClipState);
   }
+  function queueEdited(sync) {
+    filterManualQueueLocal();
+    lastLocalQueueEdit = Date.now();
+    if (sync !== false) {
+      markQueuePending();
+      if (isConnected() && currentMode() === 'manual') scheduleQueueSync();
+    }
+    renderManualList();
+    updateUi();
+  }
   function toggleManualEntry(en, checked) {
     var e = runtimeEntry(en); if (!e) return;
     var key = entryKey(e);
     if (checked) {
       if (!manualEntryAllowed(e)) { showHint('Diese Animation ist im aktuellen Modus nicht verfügbar.'); renderManualList(); return; }
-      if (!manualQueue.some(function (x) { return entryKey(runtimeEntry(x) || x) === key; })) {
+      if (!manualQueue.some(function (x) { return entryKey(x) === key; })) {
         manualQueue.push({ type: e.type, clip: e.clip, id: e.id, name: en.name || manualEntryLabel(e) });
       }
     } else {
-      manualQueue = manualQueue.filter(function (x) { return entryKey(runtimeEntry(x) || x) !== key; });
+      manualQueue = manualQueue.filter(function (x) { return entryKey(x) !== key; });
     }
-    manualQueueChanged(false);
+    queueEdited(true);
   }
   function removeManualEntryByIndex(i) {
     if (i < 0 || i >= manualQueue.length) return;
     manualQueue.splice(i, 1);
-    manualQueueChanged(false);
+    queueEdited(true);
   }
   function moveManualEntry(i, dir) {
     var j = i + dir;
     if (i < 0 || j < 0 || i >= manualQueue.length || j >= manualQueue.length) return;
     var tmp = manualQueue[i]; manualQueue[i] = manualQueue[j]; manualQueue[j] = tmp;
-    manualQueueChanged(false);
+    queueEdited(true);
   }
   function selectAllCategory(checked) {
     var cat = ($('manualCategory') && $('manualCategory').value) || 'everyday';
@@ -300,68 +440,214 @@
       entries.forEach(function (en) {
         var e = runtimeEntry(en); if (!e || !manualEntryAllowed(e)) return;
         var key = entryKey(e);
-        if (!manualQueue.some(function (x) { return entryKey(runtimeEntry(x) || x) === key; })) {
+        if (!manualQueue.some(function (x) { return entryKey(x) === key; })) {
           manualQueue.push({ type: e.type, clip: e.clip, id: e.id, name: en.name || manualEntryLabel(e) });
         }
       });
     } else {
-      var remove = {}; entries.forEach(function (en) { remove[entryKey(runtimeEntry(en) || en)] = 1; });
-      manualQueue = manualQueue.filter(function (x) { return !remove[entryKey(runtimeEntry(x) || x)]; });
+      var remove = {}; entries.forEach(function (en) { remove[entryKey(en)] = 1; });
+      manualQueue = manualQueue.filter(function (x) { return !remove[entryKey(x)]; });
     }
-    manualQueueChanged(false);
+    queueEdited(true);
   }
-  function syncManualRuntime(r, online) {
-    manualRuntime = r || null;
-    manualOnline = !!online;
-    if (r && r.entries && manualOnline && r.active) {
+
+  /* --------------------------- Status + UI sync --------------------------- */
+  function syncRuntime(r, build) {
+    runtime = r || {};
+    if (runtime.clientId) targetClientId = runtime.clientId;
+    handleAck(runtime);
+    var m = runtime.manual || {};
+    var mode = currentMode();
+    // Queue synchronization with the actual display playlist in manual mode.
+    if (isConnected() && mode === 'manual') {
       var rtEntries = [];
-      (r.entries || []).forEach(function (en) { var e = runtimeEntry(en); if (e) rtEntries.push(e); });
-      var rtKey = queueSnapshotKey(rtEntries, r.loopAll, r.loopClip);
+      (m.entries || []).forEach(function (en) { var e = runtimeEntry(en); if (e) rtEntries.push({ type: e.type, clip: e.clip, id: e.id, name: e.name || '' }); });
+      var rtKey = queueSnapshotKey(rtEntries, m.loopAll, m.loopClip);
       var localKey = queueSnapshotKey(manualQueue, manualLoopAllState, manualLoopClipState);
-      var pending = manualPendingKey && (Date.now() - manualPendingAt < 3500);
-      if (pending && rtKey === manualPendingKey) {
-        manualPendingKey = ''; manualPendingAt = 0; pending = false;
-      }
-      if (!pending && rtKey !== localKey) {
-        manualQueue = rtEntries.map(function (e) { return { type: e.type, clip: e.clip, id: e.id, name: e.name || '' }; });
-        manualLoopAllState = !!r.loopAll; manualLoopClipState = !!r.loopClip;
+      var pendingQ = pendingQueueKey && (Date.now() - pendingQueueAt < 4000);
+      if (pendingQ && rtKey === pendingQueueKey) { pendingQueueKey = ''; pendingQueueAt = 0; pendingQ = false; }
+      if (!pendingQ && pendingQueueKey && Date.now() - pendingQueueAt >= 4000) { pendingQueueKey = ''; pendingQueueAt = 0; }
+      if (!pendingQ && !pendingCmd && !pendingPlay && rtEntries.length && rtKey && rtKey !== localKey && (Date.now() - lastLocalQueueEdit > 1200)) {
+        manualQueue = rtEntries;
+        manualLoopAllState = !!m.loopAll; manualLoopClipState = !!m.loopClip;
         filterManualQueueLocal();
-        manualLastRuntimeKey = '';
+      } else if (!pendingQ && !pendingCmd && !pendingPlay && !rtEntries.length && !m.active && (Date.now() - lastLocalQueueEdit > 1200) && m.mode === 'manual') {
+        // display has an empty manual queue -> reflect empty selection on fresh control pages
+        if (manualQueue.length) { manualQueue = []; }
       }
-    } else if (!manualOnline && manualPendingKey && Date.now() - manualPendingAt > 3500) {
-      manualPendingKey = ''; manualPendingAt = 0;
     }
-    var cur = currentManualState();
-    var viewKey = JSON.stringify({ a: cur.active, o: cur.online, k: cur.key, p: cur.paused, t: cur.transition, i: cur.index, n: cur.count, la: cur.loopAll, lc: cur.loopClip, q: queueSnapshotKey(manualQueue, manualLoopAllState, manualLoopClipState) });
-    renderManualStatus();
+    if (queueDirty && isConnected() && !pendingCmd && !pendingPlay && mode === 'manual') scheduleQueueSync();
+    flushPendingPlay();
+    var cur = visibleCurrentKey();
+    var viewKey = JSON.stringify({
+      a: isOnline(), c: isConnected(), r: isReady(), mode: mode,
+      active: !!m.active, paused: !!m.paused, tr: !!m.transition, pending: !!m.pending,
+      key: cur, q: queueSnapshotKey(manualQueue, manualLoopAllState, manualLoopClipState),
+      cat: ($('manualCategory') && $('manualCategory').value) || 'everyday',
+      priv: manualPrivateAllowed(), cr: manualCatalogReady
+    });
     if (viewKey !== manualLastViewKey) {
       manualLastViewKey = viewKey;
       renderManualList();
     }
-  }
-  function renderPlaylists() {
-    var sel = $('playlistSelect'); if (!sel) return;
-    var pls = (data && data.config && data.config.playlists) || [];
-    sel.innerHTML = '';
-    if (!pls.length) {
-      var o = document.createElement('option'); o.value = ''; o.textContent = 'Keine gespeicherten Listen'; o.disabled = true; sel.appendChild(o);
-      return;
+    updateUi();
+    if (build && build !== BUILD && !reloading) {
+      reloading = true;
+      var h = $('controlHint'); if (h) h.textContent = 'Neue Version verfügbar – Seite wird neu geladen …';
+      setTimeout(function () { try { location.reload(); } catch (e) {} }, 900);
     }
-    pls.forEach(function (pl) { var o = document.createElement('option'); o.value = pl.id; o.textContent = pl.name || pl.id; sel.appendChild(o); });
   }
-  function savePlaylists(pls) {
-    return saveConfig({ playlists: pls }).then(function () { if (data && data.config) { data.config.playlists = pls; renderPlaylists(); } });
+  function setDot(id, cls) { var e = $(id); if (e) e.className = 'dot ' + cls; }
+  function setAck(cls, text, showCancel) {
+    var line = $('manualAckText'); var dot = $('manualAckDot'); var cancel = $('manualCancelPendingBtn');
+    if (line) line.textContent = text;
+    if (dot) dot.className = 'dot ' + (cls === 'ok' ? 'on' : (cls === 'bad' ? 'bad' : 'warn'));
+    var wrap = line && line.parentElement;
+    if (wrap) wrap.className = 'ack-line ' + cls;
+    if (cancel) cancel.hidden = !showCancel;
   }
-  function loadManualCatalog() {
-    return fetch('/static/cylinder/cylinder_animations.json', { credentials: 'same-origin', cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        manualCatalog = (j && j.clips) || [];
-        manualCatalogReady = true;
-        if (filterManualQueueLocal()) manualQueueChanged(false);
-        renderManualList();
-      })
-      .catch(function () {});
+  function updateUi() {
+    var online = isOnline(), conn = isConnected(), ready = isReady();
+    var m = manual(), mode = currentMode();
+    var dot = $('statusDot'), title = $('statusTitle'), meta = $('statusMeta');
+    if (!online) {
+      if (dot) dot.className = 'dot bad';
+      if (title) title.textContent = 'Zylinderanzeige nicht verbunden';
+      if (meta) meta.textContent = 'Automatische Wiederverbindung läuft …';
+    } else if (!conn) {
+      if (dot) dot.className = 'dot bad';
+      if (title) title.textContent = 'Zylinderanzeige getrennt – Verbindung wird wiederhergestellt';
+      if (meta) meta.textContent = 'Befehle können gerade nicht zugestellt werden.';
+    } else if (!ready) {
+      if (dot) dot.className = 'dot warn';
+      if (title) title.textContent = 'Zylinderanzeige verbunden · lädt noch';
+      if (meta) meta.textContent = (rt().modelLoading ? 'Modell wird geladen' : 'Anzeige wird vorbereitet') + ' · ' + (rt().clips || 0) + ' Animationen';
+    } else {
+      if (dot) dot.className = 'dot on';
+      if (title) title.textContent = 'Zylinderanzeige verbunden · bereit';
+      if (meta) meta.textContent = (rt().avatar || '–') + ' · ' + (rt().outfit || '–') + ' · ' + (rt().fps || 0) + ' FPS' + (rt().privateMode ? ' · privat' : '');
+    }
+    var badge = $('modeBadge');
+    if (badge) {
+      if (!online) { badge.textContent = '–'; badge.className = 'badge'; }
+      else if (mode === 'manual') { badge.textContent = 'Manuell'; badge.className = 'badge badge-manual'; }
+      else { badge.textContent = 'Live'; badge.className = 'badge badge-live'; }
+    }
+    var actEl = $('currentActivity');
+    var progressWrap = $('globalProgressWrap'), progressBar = $('globalProgressBar');
+    var showProgress = false, progressPct = 0;
+    if (actEl) {
+      if (!online) actEl.textContent = 'Aktuelle Aktivität: nicht verbunden';
+      else if (!conn) actEl.textContent = 'Aktuelle Aktivität: Verbindung unterbrochen';
+      else if (!ready) actEl.textContent = 'Aktuelle Aktivität: Anzeige lädt …';
+      else if (mode === 'manual') {
+        if (m.pending || (pendingCmd && pendingCmd.isPlay && pendingCmd.acked && !m.active)) actEl.textContent = 'Aktuelle Animation: wird vorbereitet …';
+        else if (m.active) {
+          var lab = m.currentLabel || '–';
+          var st = m.paused ? 'pausiert' : (m.transition ? 'Übergang' : 'läuft');
+          var idx = (Number(m.index) || 0) + 1 + '/' + Math.max(1, Number(m.count) || manualQueue.length);
+          var dur = Number(m.duration) || 0;
+          var head = (m.transition && (lab === 'Übergang' || !lab)) ? 'Aktueller Übergang' : ('Aktuelle Animation: ' + lab + ' · ' + st);
+          if (dur > 0) {
+            showProgress = true; progressPct = Math.round((Number(m.progress) || 0) * 100);
+            actEl.textContent = head + ' · ' + idx + ' · ' + progressPct + '% (' + (Number(m.elapsed) || 0).toFixed(1) + ' / ' + dur.toFixed(1) + ' s)';
+          } else {
+            actEl.textContent = head + ' · ' + idx;
+          }
+        } else if (isManualStopped()) {
+          actEl.textContent = 'Manuell · natürliche Ruhehaltung (bis „Zurück zu Live“)';
+        } else {
+          actEl.textContent = 'Manuell';
+        }
+      } else {
+        var liveId = rt().activityId || rt().overrideClip || rt().baseClip || '';
+        actEl.textContent = 'Aktuelle Aktivität: Live · ' + activityLabel(liveId);
+      }
+    }
+    if (progressWrap && progressBar) {
+      progressWrap.hidden = !showProgress;
+      progressBar.style.width = progressPct + '%';
+    }
+    var banner = $('connectionBanner'), bannerText = $('connectionBannerText');
+    if (banner && bannerText) {
+      if (!online) { bannerText.textContent = 'Zylinderanzeige nicht verbunden. Automatische Wiederverbindung läuft – öffne die Anzeige bei Bedarf.'; banner.classList.remove('hidden'); }
+      else if (!conn) { bannerText.textContent = 'Verbindung zur Zylinderanzeige unterbrochen – Wiederverbindung läuft.'; banner.classList.remove('hidden'); }
+      else if (!ready) { bannerText.textContent = 'Zylinderanzeige verbunden, lädt noch – Wiedergabe wird vorbereitet.'; banner.classList.remove('hidden'); }
+      else banner.classList.add('hidden');
+    }
+    // Honest status directly next to the start controls (only confirmed playback is reported as running).
+    if (pendingPlay) {
+      if (online && conn && !ready) setAck('warn', 'Anzeige lädt – Wiedergabe wird vorbereitet …', true);
+      else setAck('warn', 'Wartet auf Verbindung – Start wird nach Verbinden ausgeführt …', true);
+    } else if (pendingCmd && pendingCmd.isPlay) {
+      if (pendingCmd.acked && (m.pending || !ready || rt().modelLoading)) setAck('warn', 'Anzeige lädt – Wiedergabe wird vorbereitet …', false);
+      else setAck('warn', 'Startbefehl gesendet – warte auf Bestätigung der Zylinderanzeige …', false);
+    } else if (pendingCmd) {
+      setAck('warn', 'Befehl gesendet – warte auf Bestätigung der Zylinderanzeige …', false);
+    } else if (!online) {
+      setAck('bad', 'Zylinderanzeige nicht verbunden – keine Wiedergabe aktiv', false);
+    } else if (!conn) {
+      setAck('bad', 'Anzeige-Sitzung getrennt – Verbindung wird wiederhergestellt …', false);
+    } else if (!ready) {
+      setAck('warn', 'Anzeige lädt noch – Wiedergabe wird vorbereitet, sobald bereit', false);
+    } else if (m.error && mode === 'manual' && !m.active) {
+      setAck('bad', 'Fehler: ' + m.error, false);
+    } else if (isManualStopped()) {
+      setAck('ok', 'Bestätigt · Manueller Modus · Ruhehaltung', false);
+    } else if (isManualActive()) {
+      if (m.transition) setAck('ok', 'Bestätigt · Übergang', false);
+      else setAck('ok', 'Bestätigt · ' + (m.paused ? 'pausiert' : 'läuft') + ' · ' + (m.currentLabel || 'Animation'), false);
+    } else {
+      setAck('ok', 'Bereit · Zylinderanzeige verbunden · Live-Modus', false);
+    }
+    // Buttons reflect actual confirmed state.
+    var playBtn = $('manualPlayQueueBtn'), pauseBtn = $('manualPauseBtn'), resumeBtn = $('manualResumeBtn');
+    var stopBtn = $('manualStopBtn'), prevBtn = $('manualPrevBtn'), nextBtn = $('manualNextBtn'), autoBtn = $('manualAutoBtn');
+    var running = isManualActive();
+    var paused = !!m.paused;
+    if (playBtn) { playBtn.disabled = !manualQueue.length || !!pendingPlay || !!(pendingCmd && pendingCmd.isPlay); playBtn.setAttribute('aria-busy', (pendingPlay || (pendingCmd && pendingCmd.isPlay)) ? 'true' : 'false'); }
+    if (pauseBtn) pauseBtn.disabled = !running || paused || !!pendingCmd;
+    if (resumeBtn) resumeBtn.disabled = !(running && paused) || !!pendingCmd;
+    if (stopBtn) stopBtn.disabled = !(running || !!pendingPlay) || !!(pendingCmd && !pendingPlay);
+    if (prevBtn) prevBtn.disabled = !running || !!pendingCmd;
+    if (nextBtn) nextBtn.disabled = !running || !!pendingCmd;
+    if (autoBtn) autoBtn.disabled = !(mode === 'manual' || !!pendingPlay) || !!(pendingCmd && !pendingPlay);
+    var tech = $('techInfo');
+    if (tech) tech.textContent = 'Build ' + BUILD + ' · Modus ' + (mode === 'unknown' ? '–' : mode) +
+      ' · Sitzungen ' + ((rt().sessions || []).length || (rt().clientId ? 1 : 0)) +
+      ' · online ' + (online ? 'ja' : 'nein') + ' · WS ' + (conn ? 'verbunden' : 'getrennt') + ' · bereit ' + (ready ? 'ja' : 'nein') +
+      ' · Modell ' + (rt().modelReady ? 'geladen' : (rt().modelLoading ? 'lädt' : '–')) + ' · Clips ' + (rt().clips || 0) +
+      ' · FPS ' + (rt().fps || 0) + (rt().lastError ? ' · Fehler: ' + rt().lastError : '');
+    setVal('techBuild', BUILD);
+    setVal('techSession', rt().clientId || '–');
+    setVal('techAck', pendingCmd ? pendingCmd.id : (rt().lastAckId || '–'));
+  }
+  function pollStatus() {
+    api('/api/cylinder/status').then(function (j) {
+      if (!j) return;
+      syncRuntime((j && j.runtime) || {}, j.build || '');
+    }).catch(function () {
+      // Treat transport errors as stale/offline; never show a running state without a fresh heartbeat.
+      syncRuntime({ online: false }, '');
+    });
+  }
+
+  /* --------------------------- Config --------------------------- */
+  function fillSelect(id, items, current) {
+    var e = $(id); if (!e) return;
+    e.innerHTML = '';
+    (items || []).forEach(function (it) {
+      var o = document.createElement('option');
+      o.value = it.id; o.textContent = it.name || it.id;
+      e.appendChild(o);
+    });
+    if (current !== undefined && current !== null) {
+      var found = (items || []).some(function (it) { return it.id === current; });
+      if (!found && current) {
+        var extra = document.createElement('option'); extra.value = current; extra.textContent = current; e.appendChild(extra);
+      }
+      e.value = current;
+    }
   }
   function renderOutfits(c) {
     var sel = $('outfitSelect'); if (!sel) return;
@@ -395,14 +681,35 @@
       st.className = 'private-status ' + (on ? 'on' : 'off');
     }
   }
+  function renderActivity(a) {
+    setVal('activityLevel', a.level || 'normal');
+    setCheck('activityScheduleEnabled', !!a.schedule_enabled);
+    var sch = a.schedule || [];
+    for (var i = 0; i < 4; i++) {
+      var s = sch[i] || { start: ['07:00','09:00','18:00','22:00'][i], end: ['09:00','18:00','22:00','07:00'][i], level: 'normal' };
+      setVal('schStart' + i, s.start || '00:00'); setVal('schEnd' + i, s.end || '23:59'); setVal('schLevel' + i, s.level || 'normal');
+    }
+    var hint = $('activityHint');
+    if (hint) hint.textContent = a.schedule_enabled ? 'Tagesrhythmus aktiv – manuelle Auswahl gilt sofort bis zum nächsten geplanten Wechsel. Der manuelle Betriebsmodus bleibt unverändert.' : 'Manuelle Auswahl wird sofort übernommen und gespeichert.';
+  }
+  function renderPlaylists() {
+    var sel = $('playlistSelect'); if (!sel) return;
+    var pls = (data && data.config && data.config.playlists) || [];
+    sel.innerHTML = '';
+    if (!pls.length) {
+      var o = document.createElement('option'); o.value = ''; o.textContent = 'Keine gespeicherten Listen'; o.disabled = true; sel.appendChild(o);
+      return;
+    }
+    pls.forEach(function (pl) { var o = document.createElement('option'); o.value = pl.id; o.textContent = pl.name || pl.id; sel.appendChild(o); });
+  }
   function renderConfig() {
     var c = (data && data.config) || {};
+    manualLastConfigSig = JSON.stringify(c);
     fillSelect('avatarSelect', data.avatars || [], c.avatar);
     renderOutfits(c);
     renderPrivate(c);
-    if (filterManualQueueLocal()) manualQueueChanged(false);
+    if (filterManualQueueLocal()) { markQueuePending(); if (isConnected() && currentMode() === 'manual') scheduleQueueSync(); }
     renderManualList();
-    renderManualStatus();
     renderPlaylists();
     var voices = data.voices || {};
     fillSelect('voiceDe', voices.de || [], c.voice || '');
@@ -415,33 +722,25 @@
     setVal('spGap', sp.speech_min_gap_s || 420);
     setVal('spRest', sp.rest_after_s || 300);
     var cal = c.calibration || {};
-    setVal('calWidth', cal.width || 800);
-    setVal('calHeight', cal.height || 1280);
-    setVal('calScale', cal.avatar_scale || 1);
-    setVal('calOffsetX', cal.offset_x || 0);
-    setVal('calOffsetY', cal.offset_y || 0);
-    setVal('calFov', cal.camera_fov || 30);
-    setVal('calCamH', cal.camera_height || 1);
-    setVal('calCamD', cal.camera_distance || 1);
-    setVal('calWrap', cal.wrap_zoom || 1);
-    setVal('calSafeTop', Math.round((Number(cal.safe_top) || 0) * 1000) / 10);
-    setVal('calSafeBottom', Math.round((Number(cal.safe_bottom) || 0) * 1000) / 10);
-    setVal('calBg', cal.background || '#000000');
-    setVal('calProjection', cal.projection || 'cylinder');
-    renderActivity(c.activity || {});
-    var liveBtn = $('liveBtn'); if (liveBtn) liveBtn.textContent = c.live === false ? 'Live-Modus aktivieren' : 'Live-Modus pausieren';
-    var micBtn = $('micBtn'); if (micBtn) micBtn.textContent = c.mic_enabled === false ? 'Mikrofon einschalten' : 'Mikrofon ausschalten';
-  }
-  function renderActivity(a) {
-    setVal('activityLevel', a.level || 'normal');
-    setCheck('activityScheduleEnabled', !!a.schedule_enabled);
-    var sch = a.schedule || [];
-    for (var i = 0; i < 4; i++) {
-      var s = sch[i] || { start: ['07:00','09:00','18:00','22:00'][i], end: ['09:00','18:00','22:00','07:00'][i], level: 'normal' };
-      setVal('schStart' + i, s.start || '00:00'); setVal('schEnd' + i, s.end || '23:59'); setVal('schLevel' + i, s.level || 'normal');
+    var ae = document.activeElement;
+    if (!ae || !ae.closest || !ae.closest('.cal-grid')) {
+      setVal('calWidth', cal.width || 800);
+      setVal('calHeight', cal.height || 1280);
+      setVal('calScale', cal.avatar_scale || 1);
+      setVal('calOffsetX', cal.offset_x || 0);
+      setVal('calOffsetY', cal.offset_y || 0);
+      setVal('calFov', cal.camera_fov || 30);
+      setVal('calCamH', cal.camera_height || 1);
+      setVal('calCamD', cal.camera_distance || 1);
+      setVal('calWrap', cal.wrap_zoom || 1);
+      setVal('calSafeTop', Math.round((Number(cal.safe_top) || 0) * 1000) / 10);
+      setVal('calSafeBottom', Math.round((Number(cal.safe_bottom) || 0) * 1000) / 10);
+      setVal('calBg', cal.background || '#000000');
+      setVal('calProjection', cal.projection || 'cylinder');
     }
-    var hint = $('activityHint');
-    if (hint) hint.textContent = a.schedule_enabled ? 'Tagesrhythmus aktiv – manuelle Auswahl gilt sofort bis zum nächsten geplanten Wechsel.' : 'Manuelle Auswahl wird sofort übernommen und gespeichert.';
+    renderActivity(c.activity || {});
+    var micBtn = $('micBtn'); if (micBtn) micBtn.textContent = c.mic_enabled === false ? 'Mikrofon einschalten' : 'Mikrofon ausschalten';
+    updateUi();
   }
   function readActivity() {
     var sch = [];
@@ -455,52 +754,33 @@
   }
   function saveActivity() {
     saveConfig({ activity: readActivity() }).then(applyImmediate);
-    showHint('Aktivität gespeichert – die Zylinderanzeige übernimmt sie sofort.');
+    showHint('Aktivität gespeichert – die Zylinderanzeige übernimmt sie sofort. Der manuelle Betriebsmodus bleibt unverändert.');
   }
-  function loadConfig() {
+  function loadConfig(initial) {
     return api('/api/cylinder/config').then(function (j) {
       data = j;
       if (j && j.config) {
-        // keep current unsaved calibration edits on background refresh
-        if (!document.activeElement || !document.activeElement.closest || !document.activeElement.closest('.cal-grid')) {
-          renderConfig();
-        } else {
-          var c = j.config;
-          fillSelect('avatarSelect', j.avatars || [], c.avatar);
-          renderOutfits(c);
-          renderPrivate(c);
-          if (filterManualQueueLocal()) manualQueueChanged(false);
-          renderManualList(); renderManualStatus(); renderPlaylists();
+        if (j.config.live === false) { saveConfig({ live: true }).then(applyImmediate); }
+        var sig = JSON.stringify(j.config);
+        if (initial || sig !== manualLastConfigSig) {
+          var ae = document.activeElement;
+          if (!ae || !ae.closest || !ae.closest('.cal-grid')) renderConfig();
+          else {
+            manualLastConfigSig = sig;
+            fillSelect('avatarSelect', j.avatars || [], j.config.avatar);
+            renderOutfits(j.config);
+            renderPrivate(j.config);
+            renderPlaylists();
+            updateUi();
+          }
         }
+        syncRuntime((j.runtime) || {}, j.build || '');
       }
     }).catch(function () {});
   }
-  function status() {
-    if (!data) return;
-    var c = data.config || {};
-    var liveBtn = $('liveBtn'), micBtn = $('micBtn');
-    if (liveBtn) liveBtn.textContent = c.live === false ? 'Live-Modus aktivieren' : 'Live-Modus pausieren';
-    if (micBtn) micBtn.textContent = c.mic_enabled === false ? 'Mikrofon einschalten' : 'Mikrofon ausschalten';
-  }
-  function pollStatus() {
-    api('/api/cylinder/status').then(function (j) {
-      var r = (j && j.runtime) || {};
-      var online = !!r.online;
-      syncManualRuntime(r.manual || null, online);
-      var dot = $('statusDot'), title = $('statusTitle'), meta = $('statusMeta'), detail = $('statusDetail');
-      if (dot) dot.className = 'dot ' + (online ? 'on' : 'warn');
-      if (title) title.textContent = online ? ('Zylinder aktiv · ' + (r.state || 'IDLE')) : 'Zylinderanzeige nicht verbunden';
-      if (meta) meta.textContent = online ? ((r.avatar || '–') + ' · ' + (r.outfit || '–') + ' · ' + (r.emotion || '–') + ' · ' + (r.fps || 0) + ' FPS' + (r.privateMode ? ' · privat' : '')) : '';
-      if (detail) {
-        if (!online) detail.textContent = 'Öffne die Zylinderansicht auf dem Anzeigegerät oder im Browser (/cylinder).';
-        else detail.textContent = 'Clip: ' + (r.overrideClip || r.baseClip || '–') + ' · Aktivität: ' + (r.activityLevel || '–') + (r.activityId ? ' / ' + r.activityId : '') + ' · Haltung: ' + (r.posture || '–') + ' · Bewegung: ' + (r.motionPerSec || 0) + ' m/s · Füße/Kontakt: ' + (r.feetGrounded ? 'ja' : 'nein') + ' (' + (r.footY || 0) + ' m) · Standort: ' + (r.stageX || 0) + '/' + (r.stageZ || 0) + ' m, ' + (r.stageYawDeg || 0) + '°' + (r.contactActive ? ' · Scheibenkontakt: ' + (r.contactKind || 'an') : '') + ' · Mikrofon: ' + (r.micEnabled ? 'an' : 'aus') + (r.lastError ? ' · Fehler: ' + r.lastError : '');
-      }
-    }).catch(function () {});
-  }
+  function applyImmediate() { sendCommand('sync', {}, {}); }
 
-  function applyImmediate() {
-    command('sync');
-  }
+  /* --------------------------- Voice preview --------------------------- */
   function previewVoice(useText) {
     var c = (data && data.config) || {};
     var sample = ($('voiceSample') && $('voiceSample').value) || 'greeting';
@@ -530,69 +810,125 @@
       if (info) info.textContent = 'Hörprobe fehlgeschlagen: ' + e.message;
     }).then(function () { if (btn) btn.disabled = false; });
   }
+  function saveSpontaneous() {
+    saveConfig({ spontaneous: {
+      enabled: $('spEnabled') ? $('spEnabled').checked : true, gestures: $('spGestures').checked,
+      greeting: $('spGreeting').checked, speech: $('spSpeech').checked,
+      speech_min_gap_s: getNum('spGap', 420), rest_after_s: getNum('spRest', 300)
+    }});
+  }
+  function readCalibration() {
+    return {
+      width: getNum('calWidth', 800), height: getNum('calHeight', 1280),
+      avatar_scale: getNum('calScale', 1), offset_x: getNum('calOffsetX', 0), offset_y: getNum('calOffsetY', 0),
+      camera_fov: getNum('calFov', 30), camera_height: getNum('calCamH', 1), camera_distance: getNum('calCamD', 1),
+      wrap_zoom: getNum('calWrap', 1), safe_top: getNum('calSafeTop', 3) / 100, safe_bottom: getNum('calSafeBottom', 4) / 100,
+      background: ($('calBg') && $('calBg').value) || '#000000', projection: ($('calProjection') && $('calProjection').value) || 'cylinder',
+      fullscreen: true
+    };
+  }
+
+  /* --------------------------- Tabs / navigation --------------------------- */
+  function switchTab(name) {
+    if (!name || ['overview', 'animations', 'voice', 'settings'].indexOf(name) < 0) name = 'animations';
+    activeTab = name;
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === name;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var panels = document.querySelectorAll('.panel');
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].hidden = panels[j].getAttribute('data-panel') !== name;
+    }
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+  }
+  function openDisplay() {
+    var w = null;
+    try { w = window.open('/cylinder', '_blank'); } catch (e) {}
+    if (!w) showHint('Bitte /cylinder in einem neuen Tab öffnen (Popup wurde blockiert).');
+  }
+  function savePlaylists(pls) {
+    return saveConfig({ playlists: pls }).then(function () { if (data && data.config) { data.config.playlists = pls; renderPlaylists(); } });
+  }
+  function loadManualCatalog() {
+    return fetch('/static/cylinder/cylinder_animations.json?v=' + encodeURIComponent(BUILD), { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        manualCatalog = (j && j.clips) || [];
+        manualCatalogReady = true;
+        if (filterManualQueueLocal()) { markQueuePending(); if (isConnected() && currentMode() === 'manual') scheduleQueueSync(); }
+        manualLastViewKey = '';
+        renderManualList();
+        updateUi();
+      })
+      .catch(function () {});
+  }
+
+  /* --------------------------- Bindings --------------------------- */
   function bind() {
-    $('avatarSelect').addEventListener('change', function (e) {
-      saveConfig({ avatar: e.target.value }).then(applyImmediate);
-    });
-    $('outfitSelect').addEventListener('change', function (e) {
-      saveConfig({ outfit: e.target.value }).then(applyImmediate);
-    });
-    $('privateToggle').addEventListener('change', function (e) {
-      saveConfig({ private_mode: !!e.target.checked }).then(applyImmediate);
-    });
+    var tabs = document.querySelectorAll('.tab');
+    for (var ti = 0; ti < tabs.length; ti++) {
+      (function (btn) { btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); }); })(tabs[ti]);
+    }
+    $('overviewToAnimations').addEventListener('click', function () { switchTab('animations'); });
+    $('openDisplayBtn').addEventListener('click', openDisplay);
+    $('connectionOpenBtn').addEventListener('click', openDisplay);
+    $('avatarSelect').addEventListener('change', function (e) { saveConfig({ avatar: e.target.value }).then(applyImmediate); });
+    $('outfitSelect').addEventListener('change', function (e) { saveConfig({ outfit: e.target.value }).then(applyImmediate); });
+    $('privateToggle').addEventListener('change', function (e) { saveConfig({ private_mode: !!e.target.checked }).then(applyImmediate); });
     $('voiceDe').addEventListener('change', function (e) { saveConfig({ voice: e.target.value }).then(applyImmediate); });
     $('voiceEs').addEventListener('change', function (e) { saveConfig({ voice_es: e.target.value }).then(applyImmediate); });
     $('previewBtn').addEventListener('click', function () { previewVoice(false); });
-    $('previewStopBtn').addEventListener('click', function () {
-      var a = $('previewAudio'); if (a) { try { a.pause(); } catch (e) {} }
-    });
+    $('previewStopBtn').addEventListener('click', function () { var a = $('previewAudio'); if (a) { try { a.pause(); } catch (e) {} } });
     $('sayText').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); previewVoice(true); }
     });
-    ['spEnabled', 'spGestures', 'spGreeting', 'spSpeech'].forEach(function (id) {
-      $(id).addEventListener('change', saveSpontaneous);
-    });
-    $('spGap').addEventListener('change', saveSpontaneous);
-    $('spRest').addEventListener('change', saveSpontaneous);
-    $('liveBtn').addEventListener('click', function () {
-      var c = (data && data.config) || {};
-      var live = c.live === false;
-      saveConfig({ live: live }).then(function () { command('live', { value: live }); });
+    ['spEnabled', 'spGestures', 'spGreeting', 'spSpeech', 'spGap', 'spRest'].forEach(function (id) {
+      var el = $(id); if (el) el.addEventListener('change', saveSpontaneous);
     });
     $('micBtn').addEventListener('click', function () {
       var c = (data && data.config) || {};
       var on = c.mic_enabled === false;
-      saveConfig({ mic_enabled: on }).then(function () { command('mic', { value: on }); });
+      saveConfig({ mic_enabled: on }).then(function () { sendCommand('mic', { value: on }, {}); });
     });
-    $('listenBtn').addEventListener('click', function () { command('listen_once'); });
-    $('interruptBtn').addEventListener('click', function () { command('interrupt'); });
-    $('greetBtn').addEventListener('click', function () { command('greet'); });
+    $('listenBtn').addEventListener('click', function () { sendCommand('listen_once', {}, {}); });
+    $('interruptBtn').addEventListener('click', function () { sendCommand('interrupt', {}, {}); });
+    $('greetBtn').addEventListener('click', function () { sendCommand('greet', {}, {}); });
     $('sayBtn').addEventListener('click', function () {
       var t = ($('sayText') && $('sayText').value || '').trim();
-      if (t) command('say', { text: t });
+      if (t) sendCommand('say', { text: t }, {});
     });
-    $('manualCategory').addEventListener('change', function () { renderManualList(); });
+    $('manualCategory').addEventListener('change', function () { manualLastViewKey = ''; renderManualList(); });
     $('manualCatAll').addEventListener('change', function () { selectAllCategory(!!this.checked); });
-    $('manualQueueClearBtn').addEventListener('click', function () { manualQueue = []; manualQueueChanged(false); showHint('Animationsauswahl zurückgesetzt.'); });
-    $('manualPlayQueueBtn').addEventListener('click', function () {
-      filterManualQueueLocal();
-      if (!manualQueue.length) { showHint('Bitte zuerst mindestens eine Animation auswählen.'); renderManualList(); return; }
-      manualQueueChanged(true, 0);
+    $('manualQueueClearBtn').addEventListener('click', function () {
+      if (pendingCmd) return;
+      manualQueue = []; queueEdited(true); showHint('Animationsauswahl zurückgesetzt.');
     });
-    $('manualPauseBtn').addEventListener('click', function () { sendManual('manual_pause'); });
-    $('manualResumeBtn').addEventListener('click', function () { sendManual('manual_resume'); });
-    $('manualStopBtn').addEventListener('click', function () { sendManual('manual_stop'); });
-    $('manualPrevBtn').addEventListener('click', function () { sendManual('manual_prev'); });
-    $('manualNextBtn').addEventListener('click', function () { sendManual('manual_next'); });
-    $('manualAutoBtn').addEventListener('click', function () { sendManual('manual_auto'); });
+    $('manualPlayQueueBtn').addEventListener('click', requestPlay);
+    $('manualPauseBtn').addEventListener('click', function () { manualAction('manual_pause'); });
+    $('manualResumeBtn').addEventListener('click', function () { manualAction('manual_resume'); });
+    $('manualStopBtn').addEventListener('click', function () {
+      if (pendingPlay) { cancelPending(); if (!isConnected()) return; }
+      manualAction('manual_stop');
+    });
+    $('manualPrevBtn').addEventListener('click', function () { manualAction('manual_prev'); });
+    $('manualNextBtn').addEventListener('click', function () { manualAction('manual_next'); });
+    $('manualAutoBtn').addEventListener('click', function () {
+      if (pendingPlay) { pendingPlay = null; updateUi(); }
+      if (!isConnected()) { updateUi(); return; }
+      manualAction('manual_auto');
+    });
+    $('manualCancelPendingBtn').addEventListener('click', cancelPending);
     function onLoopChange() {
       manualLoopAllState = !!($('manualLoopAll') && $('manualLoopAll').checked);
       manualLoopClipState = !!($('manualLoopClip') && $('manualLoopClip').checked);
-      if (manualRuntime && manualRuntime.active && manualOnline) {
-        markManualPending();
-        sendManual('manual_loop', { loopAll: manualLoopAllState, loopClip: manualLoopClipState });
-      }
-      renderManualList();
+      lastLocalQueueEdit = Date.now();
+      markQueuePending();
+      if (isConnected() && !pendingCmd && currentMode() === 'manual') scheduleQueueSync();
+      renderManualQueue();
+      updateUi();
     }
     $('manualLoopAll').addEventListener('change', onLoopChange);
     $('manualLoopClip').addEventListener('change', onLoopChange);
@@ -602,7 +938,7 @@
       var name = ($('playlistName') && $('playlistName').value || '').trim() || ('Wiedergabeliste ' + (((data && data.config && data.config.playlists) || []).length + 1));
       var pls = ((data && data.config && data.config.playlists) || []).slice();
       var existing = pls.filter(function (p) { return p.name === name; })[0];
-      var entry = { id: existing ? existing.id : ('pl' + Date.now().toString(36)), name: name, loop_all: manualLoopAllState, entries: manualQueue.map(serializeEntry) };
+      var entry = { id: existing ? existing.id : ('pl' + Date.now().toString(36)), name: name, loop_all: manualLoopAllState, entries: synchronizeSerialize() };
       if (existing) { pls[pls.indexOf(existing)] = entry; } else { pls.push(entry); }
       savePlaylists(pls).then(function () { showHint('Wiedergabeliste „' + name + '“ gespeichert.'); });
     });
@@ -613,7 +949,7 @@
       manualQueue = (pl.entries || []).map(runtimeEntry).filter(Boolean).map(function (e) { return { type: e.type, clip: e.clip, id: e.id, name: e.name || '' }; });
       manualLoopAllState = !!pl.loop_all;
       manualLoopClipState = false;
-      manualQueueChanged(false);
+      queueEdited(true);
       if ($('playlistName')) $('playlistName').value = pl.name || '';
       showHint('Wiedergabeliste „' + (pl.name || pl.id) + '“ geladen (' + manualQueue.length + ' Einträge) – mit „Wiedergabe starten“ abspielen.');
     });
@@ -636,40 +972,35 @@
     $('calGuideBtn').addEventListener('click', function () {
       var on = !window.__guideOn;
       window.__guideOn = on;
-      command('calibrate', { value: on });
+      sendCommand('calibrate', { value: on }, {});
       this.classList.toggle('active', on);
     });
     $('fullscreenBtn').addEventListener('click', function () {
       var w = window.open('/cylinder', '_blank');
       if (w) return;
-      command('fullscreen');
+      sendCommand('fullscreen', {}, {});
     });
   }
-  function saveSpontaneous() {
-    saveConfig({ spontaneous: {
-      enabled: $('spEnabled').checked, gestures: $('spGestures').checked,
-      greeting: $('spGreeting').checked, speech: $('spSpeech').checked,
-      speech_min_gap_s: getNum('spGap', 420), rest_after_s: getNum('spRest', 300)
-    }});
-  }
-  function readCalibration() {
-    return {
-      width: getNum('calWidth', 800), height: getNum('calHeight', 1280),
-      avatar_scale: getNum('calScale', 1), offset_x: getNum('calOffsetX', 0), offset_y: getNum('calOffsetY', 0),
-      camera_fov: getNum('calFov', 30), camera_height: getNum('calCamH', 1), camera_distance: getNum('calCamD', 1),
-      wrap_zoom: getNum('calWrap', 1), safe_top: getNum('calSafeTop', 3) / 100, safe_bottom: getNum('calSafeBottom', 4) / 100,
-      background: ($('calBg') && $('calBg').value) || '#000000', projection: ($('calProjection') && $('calProjection').value) || 'cylinder',
-      fullscreen: true
-    };
-  }
+  function synchronizeSerialize() { return manualQueue.map(serializeEntry); }
   function init() {
-    els = {};
     bind();
-    loadConfig();
+    var hash = (location.hash || '').replace('#', '');
+    switchTab(['overview', 'animations', 'voice', 'settings'].indexOf(hash) >= 0 ? hash : 'animations');
+    loadConfig(true);
     loadManualCatalog();
     pollStatus();
-    statusTimer = setInterval(pollStatus, 1500);
-    configTimer = setInterval(loadConfig, 3000);
+    statusTimer = setInterval(pollStatus, 1000);
+    configTimer = setInterval(function () { if (!document.hidden) loadConfig(false); }, 5000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) pollStatus(); });
+    window.addEventListener('online', function () { pollStatus(); });
+    try {
+      if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) {
+        if (!ev.data || ev.data.type !== 'sw-activated') return;
+        var cur = (document.querySelector('meta[name="mateo-build"]') || {}).content || BUILD;
+        if (!ev.data.version || !cur || ev.data.version === cur) return;
+        if (!reloading) { reloading = true; setTimeout(function () { try { location.reload(); } catch (e) {} }, 700); }
+      });
+    } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

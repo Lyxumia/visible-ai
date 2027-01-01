@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the compact, independent Cylinder-Edition animation pack (v84).
+"""Build the compact, independent Cylinder-Edition animation pack (v88).
 
-v84 expands the v83 pack with systematically audited clips from the complete existing
+v88 expands the v83 pack with systematically audited clips from the complete existing
 archive: core, library, extra and private packs.  Every clip is classified with
 posture/intensity/root-motion metrics and stored in the catalog JSON; the GLB keeps
 only the skeleton animation tracks.  Root-motion trajectories are extracted into the
@@ -43,6 +43,7 @@ GROUPS: dict[str, dict] = {
     "talk": {"layer": "speech", "tags": ["talk", "conversation"], "purpose": "Sprechen / Gesprächshaltung", "levels": ["nacht", "ruhig", "normal", "lebhaft"]},
     "listen": {"layer": "speech", "tags": ["listen", "conversation"], "purpose": "Zuhören / Gesprächshaltung", "levels": ["nacht", "ruhig", "normal", "lebhaft"]},
     "emotion": {"layer": "emotion", "tags": ["emotion", "expression"], "purpose": "Emotionaler Ausdruck", "levels": ["ruhig", "normal", "lebhaft"]},
+    "poses": {"layer": "activity", "tags": ["poses", "relax", "lying", "stretch", "confident", "casual"], "purpose": "Posen & Entspannung: Liegen, Sitzen, Arme hinter dem Kopf, Dehnen, selbstbewusste und lässige Präsentationsposen", "levels": ["nacht", "ruhig", "normal", "lebhaft"]},
     "ballet": {"layer": "activity", "tags": ["ballet", "dance", "fitness"], "purpose": "Ballett: Grundpositionen, Plié/Relevé/Port de bras/Arabesque/Drehungen/Balance", "levels": ["ruhig", "normal", "lebhaft"]},
     "yoga": {"layer": "activity", "tags": ["yoga", "balance", "breathing", "stretch"], "purpose": "Yoga: stehende/sitzende Haltungen, Balance, Atem/Meditation, Dehnung", "levels": ["ruhig", "normal", "lebhaft"]},
     "gymnastics": {"layer": "activity", "tags": ["gymnastics", "warmup", "squat", "stretch", "balance"], "purpose": "Gymnastik: Aufwärmen, Ganzkörperstreckung, Kniebeugen, Lockerung, Balance, Beweglichkeit", "levels": ["ruhig", "normal", "lebhaft"]},
@@ -70,8 +71,8 @@ SELECTION_GROUPS: dict[str, list[str]] = {
     "leisure": ["dance_groove", "a2_tanzimprovisation_02", "eliza_deadlift"],
     "social": ["hands_hips", "greet", "farewell", "a2_begruessung_01", "a2_begruessung_02", "a2_begruessung_03",
                "a2_begruessung_04", "a2_begruessung_06", "a2_flirtgruss_01",
-               "a2_ausdrucksgeste_02", "a2_ausdrucksgeste_03", "a2_ausdrucksgeste_04", "a2_ausdrucksgeste_05",
-               "a2_ausdrucksgeste_06", "a2_ausdrucksgeste_07", "a2_ausdrucksgeste_11",
+               "a2_ausdrucksgeste_01", "a2_ausdrucksgeste_02", "a2_ausdrucksgeste_03", "a2_ausdrucksgeste_04", "a2_ausdrucksgeste_05",
+               "a2_ausdrucksgeste_06", "a2_ausdrucksgeste_07", "a2_ausdrucksgeste_09", "a2_ausdrucksgeste_10", "a2_ausdrucksgeste_11",
                "a2_ausdrucksgeste_12", "ds_smirk_01", "ds_smirk_04", "ds_smirk_07", "ds_smirk_08",
                "laugh", "a2_lachen_01", "a2_lachen_02", "think", "ls_confessing_14", "ls_emotions_01", "ls_emotions_04",
                "a2_emotion_01", "a2_emotion_03", "a2_emotion_04", "a2_emotion_05", "a2_emotion_06"],
@@ -80,14 +81,21 @@ SELECTION_GROUPS: dict[str, list[str]] = {
              "a2_alltagsgespraech_06"],
     "listen": ["listen", "ls_talk2_01", "ls_talk2_04", "ls_talk2_06", "a2_stehgespraech_02", "a2_stehgespraech_04",
                "a2_entschuldigung_02", "a2_entschuldigung_03", "a2_entschuldigung_04", "a2_entschuldigung_06"],
-    "ballet": ["ballet_pose_02", "ballet_pose_04"],
+    "poses": [
+        "arms_behind_head",
+        "a2lie_aufwachen_05", "a2lie_unruhiger_schlaf_01",
+        "a2sit_sofaruhe_01", "rascgal_sit_02",
+        "flether_soft_tease_01",
+        "ls_seductive_03", "ls_seductive_05", "ls_date_wink",
+        "ds_smirk_02", "ds_smirk_05", "a2_begruessung_05",
+    ],
+    "ballet": ["ballet_pose_02", "ballet_pose_04", "ballet_pose_01", "ballet_pose_03", "ballet_pose_11"],
     "yoga": ["yoga_flow", "stretch_flow", "balance_flow", "breath", "crossleg"],
     "gymnastics": ["calisthenics_flow", "stretch", "eliza_squats", "eliza_deadlift"],
     "private": [
-        "private_14", "private_15", "private_16", "private_17", "private_73",
-        "private_21", "private_23", "private_24", "private_26", "private_30", "private_40",
-        "private_89", "private_104", "private_107", "private_109", "private_124", "private_132",
-        "private_87",
+        "private_14", "private_27", "private_71", "private_87",
+        "private_02", "private_03", "private_48", "private_94", "private_105",
+        "private_108", "private_116", "private_120",
     ],
 }
 
@@ -96,6 +104,35 @@ LEGACY_EXTRA = [
     ("animations.glb", "stretch", "activity"), ("animations_library.glb", "a2_stehgespraech_02", "speech"),
 ]
 
+NAME_OVERRIDES = {
+    "arms_behind_head": "Arme hinter dem Kopf · Sitzen",
+    "a2lie_aufwachen_05": "Liegen & entspannen",
+    "a2lie_unruhiger_schlaf_01": "Liegen & dehnen",
+    "a2sit_sofaruhe_01": "Entspannt sitzen",
+    "rascgal_sit_02": "Lässig sitzen · aufgestützt",
+    "flether_soft_tease_01": "Lässige Pose · Arm hinter dem Kopf",
+    "ls_seductive_03": "Selbstbewusste Pose · Hand an der Hüfte",
+    "ls_seductive_05": "Selbstbewusste Pose · Arme erhoben",
+    "ls_date_wink": "Spielerische Geste · Zwinkern",
+    "ds_smirk_02": "Lässige Pose · Hände seitlich",
+    "ds_smirk_05": "Lässige Pose · Hand in der Tasche",
+    "a2_begruessung_05": "Lässige Begrüßung",
+    "ballet_pose_01": "Ballett · Bodenstreckung",
+    "ballet_pose_03": "Ballett · Kniestreckung",
+    "ballet_pose_11": "Ballett · Arm über Kopf",
+    "private_14": "Ruhige Stehpose",
+    "private_27": "Stehende Pose · Hand hinter dem Kopf",
+    "private_71": "Sitzende Pose · Hand hinter dem Kopf",
+    "private_87": "Sitzende Ruhepose · Hände am Körper",
+    "private_02": "Liegende Ruhepose · entspannt",
+    "private_03": "Liegende Pose · Arme hinter dem Kopf",
+    "private_48": "Seitliche Liegepose · aufgestützt",
+    "private_94": "Aufgestützte Ruhepose",
+    "private_105": "Liegende Pose · Arme hinter dem Kopf 2",
+    "private_108": "Entspannte Sitzpose auf dem Boden",
+    "private_116": "Seitliche Ruhepose · Hand am Kopf",
+    "private_120": "Liegende Pose · einseitig Arm erhoben",
+}
 COMP = {5120: ("b", 1), 5121: ("B", 1), 5122: ("h", 2), 5123: ("H", 2), 5125: ("I", 4), 5126: ("f", 4)}
 NCOMP = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
@@ -382,6 +419,7 @@ def main() -> int:
         hold_s = 3.0 if is_static_pose else 0.0
         def manual_cat(clip, grp):
             if clip.startswith("private_"): return "private"
+            if grp == "poses": return "poses"
             if grp == "ballet": return "ballet"
             if grp == "yoga" or clip in ("yoga_flow", "stretch_flow", "balance_flow", "crossleg", "breath"): return "yoga"
             if grp == "gymnastics" or clip in ("calisthenics_flow", "stretch", "eliza_squats", "eliza_deadlift"): return "gymnastics"
@@ -392,7 +430,7 @@ def main() -> int:
         catalog.append({
             "clip": clip_name, "source": src_name, "layer": g["layer"], "group": group,
             "tags": list(g["tags"]), "purpose": g["purpose"], "activity_levels": list(g["levels"]),
-            "name": meta.get("name") or clip_name, "duration": dur,
+            "name": NAME_OVERRIDES.get(clip_name) or meta.get("name") or clip_name, "duration": dur,
             "loop": group in ("base_stand", "base_sit", "base_lie", "base_kneel", "private") or clip_name in ("ds_smirk_01", "ds_smirk_04", "ds_smirk_07", "ds_smirk_08"),
             "posture": (("sitzend" if clip_name in ("ballet_pose_02", "ballet_pose_03", "ballet_pose_07") else "stehend") if group == "ballet" else (motion.get("posture") or ("liegend" if group == "base_lie" else "sitzend" if group in ("base_sit", "base_kneel") else "stehend"))),
             "intensity": motion.get("intensity") or "ruhig",
@@ -406,7 +444,7 @@ def main() -> int:
             "manual_category": manual_cat(clip_name, group),
             "static_pose": is_static_pose,
             "hold_s": hold_s,
-            "auto_allowed": True,
+            "auto_allowed": (not is_private),
             "root_motion_allowed": root_allowed,
             "private": is_private,
             "required_outfit": "nude" if is_private else "",
@@ -417,7 +455,7 @@ def main() -> int:
         })
     # write GLB
     doc_out = {
-        "asset": {"version": "2.0", "generator": "MATEO VIEW Cylinder Edition asset builder v84"},
+        "asset": {"version": "2.0", "generator": "MATEO VIEW Cylinder Edition asset builder v88"},
         "scene": 0, "scenes": [{"nodes": [0]}], "nodes": out_nodes,
         "animations": new_anims, "accessors": new_accessors, "bufferViews": new_views,
         "buffers": [{"byteLength": len(new_bin)}],
@@ -426,7 +464,7 @@ def main() -> int:
     write_glb(out_path, doc_out, bytes(new_bin))
     from collections import Counter
     manifest = {
-        "version": "cylinder-edition-v84",
+        "version": "cylinder-edition-v88",
         "description": "Systematisch kuratierte Zylinder-Animationen (Stehen, Sitzen/Liegen/Knien, Drehen/Schritte, Zylinderinteraktion, Pflege, Freizeit, Soziales, Gespräch, private ruhige Posen nur bei Privatmodus + Nude). Keine Möbel-/Wohnungsanimationen.",
         "layers": ["base", "micro", "emotion", "gesture", "speech", "activity", "private"],
         "groups": {k: {"layer": v["layer"], "purpose": v["purpose"], "levels": v["levels"]} for k, v in GROUPS.items()},
@@ -435,7 +473,7 @@ def main() -> int:
                   "by_source": dict(Counter(c["source"] for c in catalog)),
                   "private": sum(1 for c in catalog if c["private"]),
                   "with_root_motion": sum(1 for c in catalog if c["root_motion_allowed"])},
-        "excluded": {"reason": "Möbel-/Wohnungs-/Küchen-/Bad-/Arbeits-/Telefon-/Mehrpersonen-/Szenenclips und nicht passende Clips werden nicht übernommen (siehe docs/cylinder_v84/animation_inventory.json)."},
+        "excluded": {"reason": "Möbel-/Wohnungs-/Küchen-/Bad-/Arbeits-/Telefon-/Mehrpersonen-/Szenenclips und nicht passende Clips werden nicht übernommen (siehe docs/cylinder_v88/animation_inventory.json)."},
     }
     (OUT_DIR / "cylinder_animations.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ROOT / "docs/cylinder_animation_catalog.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

@@ -1,6 +1,24 @@
-# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v87`, 01.01.2027)
+# Cylinder Edition – Abnahmeprotokoll (Build `mateo-v88`, 01.01.2027)
 
-> **Aktueller Stand: v87.** Vollständiger v87-Bericht: **`docs/cylinder_v87/REPORT.md`**. v86-Bericht: `docs/cylinder_v86/REPORT.md`; v85-Bericht bleibt historische Negativreferenz. v84-, v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+> **Aktueller Stand: v88.** Vollständiger v88-Bericht: **`docs/cylinder_v88/REPORT.md`**. v87-Bericht: `docs/cylinder_v87/REPORT.md`; v86-Bericht: `docs/cylinder_v86/REPORT.md`; v85-Bericht bleibt historische Negativreferenz. v84-, v83- und v82-Detailprotokolle bleiben darunter als historische Nachweise erhalten.
+
+## v88 – Kurzübersicht (Build `mateo-v88`)
+
+| Prüfung | Ergebnis | Nachweis |
+|---|---|---|
+| Tatsächliche Wiedergabe / Ursachen | Offline-/Ladefall-Befehl wurde still verworfen, `fetch keepalive`-Heartbeat fiel in Chromium reproduzierbar aus (Status/ACK veraltet, Buttons gesperrt), globale Einzel-Runtime vermischte Anzeige-Sitzungen; behoben durch Pending+ACK, normales Heartbeat-Fetch + Beacon-Fallback, Session-Runtime pro `clientId` + Zielsteuerung, Cache-/SW-Busting | `docs/cylinder_v88/REPORT.md`, `sync_test.json` 12/12 |
+| Betriebsmodi | Live/Manuell strikt getrennt; Start pausiert Live automatisch, Engine-Bestätigung vor „läuft“; Stopp bleibt Manuell-Ruhehaltung bis „Zurück zu Live“; Gespräch pausiert/fortsetzt; Level/Rhythmus/Gesten ohne Reset | `ui_test.json` 44/44, `acceptance_playlist.json` 18/18 |
+| Oberfläche | Vier Tabs (Übersicht, Animationen, Sprache, Einstellungen), eine Statusleiste + ACK-Zeile, „Zylinderanzeige öffnen“, Checkbox-/Playlist-/Steuerungsfluss, Fortschritt, mobil 390×844 ohne Überlauf | `control_ui_desktop.png`, `control_ui_mobile.png`, `overview_mobile.png` |
+| Bibliothek | 146 Clips (+12 Posen, +3 Ballett, +3 Gestik, Privat 18→12 vielfältig); neue Kategorie Posen & Entspannung mit Liegen, Armen hinter dem Kopf, Kopf-/Seitlagen, lässigen/selbstbewussten Präsentations- und spielerischen Gesten | `clip_frame_audit.json`: 146 Clips/428 Renderings, 0 außerhalb Rahmen, 0 NaN, 0 dunkel; `visual_audit/` |
+| Outfit-Live | Posen für Sport/Basis/Nude mit fairer Rotation; private nur Nude; Level-Fit; keine Wiederholung auffällig; 18/18 Checks, 13.150 Live-Frames 0 schwarz/NaN | `outfit_activities.json`, `acceptance/live_sport_poses_presentation.png` |
+| 12-Clip-Abnahme | 12 Animationen/8 Kategorien, 125,6 s, Stehen↔Sitzen↔Liegen, Arme hinter Kopf, Yoga→Ballett, Gymnastik→Entspannung, Pause/Resume, Auswahländerung, Next/Prev, Loop-Wrap, Stopp-Ruhehaltung, Rückkehr Live + Live-Aktivität; **18/18**, 7.804 Engine-Frames + 3.163 Videoframes 0 schwarz/NaN | `acceptance_playlist.json`, `videos/playlist_12_poses_categories.mp4`, `acceptance/playlist_transition_sheet.jpg` |
+| Tests / lokal | `tests/test_cylinder.py` 54/54; Gesamtsuite 531 (528 bestanden, 3 vorbekannte datumsabhängige Altfehler); UI 44/44; Sync 12/12; lokale Produktionsprüfung 66/66 | `ui_test.json`, `sync_test.json` |
+| Deployment Spooky | _wird nach Rollout ergänzt_ | `production_verify.json`, `tailscale_access.json`, `deployment_spooky.json` |
+| Grenzen | Kein physisches Zylinderdisplay/iPhone; Headless-Edge/WebGL; private Basis-/Nude-Posen ohne versionierte Nackt-Screenshots geprüft; visuelle Endabnahme durch Eigentümer offen | `docs/cylinder_v88/REPORT.md` |
+
+---
+
+## v87 – Kurzübersicht (Build `mateo-v87`, 01.01.2027)
 
 ## v87 – Kurzübersicht (Build `mateo-v87`)
 

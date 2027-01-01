@@ -661,6 +661,7 @@ class Connection:
         self.perspective = "face"
         self.connected_at = time.time()
         self.session: "Session | None" = None
+        self.client_id = ""
 
     def effective_mode(self) -> str:
         if self.mode in ("client", "server"):

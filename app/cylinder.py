@@ -19,6 +19,7 @@ from . import config
 CYLINDER_PATH = config.DATA_DIR / "cylinder.json"
 _RUNTIME_LOCK = threading.Lock()
 _RUNTIME: dict[str, Any] = {}
+_RUNTIMES: dict[str, dict[str, Any]] = {}
 
 AVATAR_LABELS = {
     "mateo_busch": "Mateo Busch",
@@ -355,7 +356,7 @@ def public_state() -> dict[str, Any]:
 
 
 def set_runtime(payload: dict[str, Any]) -> dict[str, Any]:
-    """Store the latest display heartbeat in memory (never persisted, no secrets)."""
+    """Store the latest display heartbeat per display session in memory (never persisted, no secrets)."""
     data = {k: payload.get(k) for k in (
         "connected", "state", "emotion", "avatar", "outfit", "privateMode", "baseClip", "overrideClip", "fps",
         "frameMsAvg", "frameMsP95", "clips", "footY", "rootDrift", "feetGrounded",
@@ -368,19 +369,78 @@ def set_runtime(payload: dict[str, Any]) -> dict[str, Any]:
         "contactActive", "contactKind", "contactWeight", "contactPenetration", "privateBlocked",
         "bargeInCount", "audioUnderruns", "outputLevel",
         "manual", "manualActive", "manualPlaying", "manualPaused", "manualClip", "manualLabel",
-        "manualIndex", "manualCount", "manualLoopAll", "manualLoopClip")}
+        "manualIndex", "manualCount", "manualLoopAll", "manualLoopClip",
+        "clientId", "sessionStart", "build", "lastAckId", "lastAckAction", "lastAckOk", "lastAckTs",
+        "mode", "manualPending", "manualStopped", "manualProgress", "manualElapsed", "manualDuration",
+        "manualError", "hidden")}
     data["ts"] = time.time()
+    cid = str(payload.get("clientId") or data.get("clientId") or "").strip()[:80] or "default"
+    data["clientId"] = cid
     with _RUNTIME_LOCK:
+        _RUNTIMES[cid] = data
+        # prune stale sessions (> 10 minutes without heartbeat)
+        cutoff = time.time() - 600.0
+        for key in [k for k, v in _RUNTIMES.items() if float(v.get("ts") or 0.0) < cutoff]:
+            _RUNTIMES.pop(key, None)
         _RUNTIME.clear()
         _RUNTIME.update(data)
     return dict(data)
 
 
-def runtime_status() -> dict[str, Any]:
-    with _RUNTIME_LOCK:
-        data = dict(_RUNTIME)
+def _decorate_runtime(raw: dict[str, Any]) -> dict[str, Any]:
+    data = dict(raw or {})
     age = (time.time() - float(data.get("ts") or 0.0)) if data else 1e9
     data["age_s"] = round(age, 2)
-    data["online"] = bool(data and age <= 8.0)
+    data["online"] = bool(data and age <= 5.0)
+    connected = bool(data.get("online") and data.get("connected"))
+    data["wsConnected"] = connected
+    try:
+        clips_n = int(data.get("clips") or 0)
+    except (TypeError, ValueError):
+        clips_n = 0
+    data["ready"] = bool(connected and data.get("modelReady") and data.get("animationsReady") and clips_n >= 100)
+    manual = data.get("manual") if isinstance(data.get("manual"), dict) else {}
+    mode = data.get("mode") or manual.get("mode") or ("manual" if data.get("manualActive") else "live")
+    data["mode"] = "manual" if mode == "manual" else "live"
+    data["hidden"] = bool(data.get("hidden"))
     data.pop("ts", None)
     return data
+
+
+def runtime_status(client_id: str | None = None) -> dict[str, Any]:
+    """Return the primary display session plus a compact session list.
+
+    Multiple display tabs/devices can run at once. Heartbeats are stored per
+    clientId; the primary session prefers a visible, connected, ready display and
+    then the newest session, so stale hidden tabs cannot overwrite the active
+    control state. Commands can be targeted to the chosen clientId.
+    """
+    with _RUNTIME_LOCK:
+        snaps = [dict(v) for v in _RUNTIMES.values()]
+    decorated = [_decorate_runtime(v) for v in snaps]
+    # fall back to legacy single runtime if populated directly
+    if not decorated and _RUNTIME:
+        decorated = [_decorate_runtime(dict(_RUNTIME))]
+    def rank(d: dict[str, Any]):
+        # Prefer a visible, online display; among visible online displays the newest
+        # session wins (so a freshly opened/loading display becomes the target and
+        # the control honestly shows "lädt noch" instead of targeting an old tab).
+        visible = 0 if d.get("hidden") else 1
+        online_flag = 1 if d.get("online") else 0
+        ready_flag = 1 if d.get("ready") else 0
+        try: ss = float(d.get("sessionStart") or 0.0)
+        except (TypeError, ValueError): ss = 0.0
+        try: ts = float(d.get("ts") or 0.0)
+        except (TypeError, ValueError): ts = 0.0
+        return (visible, online_flag, ss if online_flag else 0.0, ready_flag, ts)
+    decorated.sort(key=rank, reverse=True)
+    chosen = None
+    if client_id:
+        chosen = next((d for d in decorated if d.get("clientId") == client_id), None)
+    if chosen is None:
+        chosen = decorated[0] if decorated else {}
+    summary = [{k: d.get(k) for k in ("clientId", "online", "wsConnected", "ready", "mode", "manualActive",
+                                       "manualClip", "hidden", "age_s", "sessionStart")} for d in decorated[:8]]
+    out = dict(chosen)
+    out["sessions"] = summary
+    return out

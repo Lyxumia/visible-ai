@@ -7,125 +7,107 @@
   <meta name="theme-color" content="#0f0d0c">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="/static/cylinder/control.css?v=6">
+  <meta name="mateo-build" content="mateo-v88">
+  <link rel="stylesheet" href="/static/cylinder/control.css?v=8">
 </head>
 <body>
   <main class="ctl-wrap">
     <header class="ctl-head">
-      <div>
+      <div class="brand">
         <p class="eyebrow">MATEO VIEW · CYLINDER EDITION</p>
         <h1>Zylinder-Steuerung</h1>
-        <p class="sub">Ein Avatar, ruhige Kamera, schwarzer Hintergrund. Die Darstellung läuft getrennt von dieser Bedienoberfläche.</p>
       </div>
       <div class="head-actions">
-        <a class="btn btn-primary" href="/cylinder" target="_blank" rel="noopener">Zylinder starten</a>
-        <button id="fullscreenBtn" class="btn" type="button">Vollbild</button>
+        <button id="openDisplayBtn" class="btn btn-primary" type="button">Zylinderanzeige öffnen</button>
       </div>
     </header>
 
-    <div id="statusCard" class="card status-card" aria-live="polite">
-      <div class="status-row">
-        <span id="statusDot" class="dot"></span>
-        <strong id="statusTitle">Nicht verbunden</strong>
-        <span id="statusMeta" class="muted"></span>
+    <section id="globalStatus" class="status-strip" aria-live="polite">
+      <div class="status-main">
+        <span id="statusDot" class="dot warn"></span>
+        <div class="status-text">
+          <strong id="statusTitle">Zylinderanzeige wird gesucht …</strong>
+          <span id="statusMeta" class="muted"></span>
+        </div>
       </div>
-      <p id="statusDetail" class="muted small">Zylinderanzeige wird gesucht …</p>
+      <div class="status-right">
+        <span id="modeBadge" class="badge badge-live">Live</span>
+        <span id="currentActivity" class="muted">Aktuelle Aktivität: –</span>
+      </div>
+      <div id="globalProgressWrap" class="progress-wrap" hidden>
+        <div id="globalProgressBar" class="progress-bar" style="width:0%"></div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Hauptbereiche">
+      <button class="tab" type="button" role="tab" data-tab="overview" aria-selected="false">Übersicht</button>
+      <button class="tab active" type="button" role="tab" data-tab="animations" aria-selected="true">Animationen</button>
+      <button class="tab" type="button" role="tab" data-tab="voice" aria-selected="false">Sprache</button>
+      <button class="tab" type="button" role="tab" data-tab="settings" aria-selected="false">Einstellungen</button>
+    </nav>
+
+    <div id="connectionBanner" class="banner hidden" role="status">
+      <span id="connectionBannerText">Zylinderanzeige nicht verbunden.</span>
+      <button id="connectionOpenBtn" class="btn btn-primary btn-small" type="button">Zylinderanzeige öffnen</button>
     </div>
 
-    <div class="grid">
-      <section class="card" aria-labelledby="avatarTitle">
-        <h2 id="avatarTitle">Avatar &amp; Live-Modus</h2>
-        <label for="avatarSelect">Avatar</label>
-        <select id="avatarSelect" class="input"></select>
-        <label for="outfitSelect">Outfit</label>
-        <select id="outfitSelect" class="input"></select>
-        <p id="outfitHint" class="hint">Basis und Nude sind nur im Privatmodus verfügbar.</p>
-        <div class="row-buttons">
-          <button id="liveBtn" class="btn" type="button">Live-Modus pausieren</button>
-          <button id="micBtn" class="btn" type="button">Mikrofon einschalten</button>
-        </div>
-        <button id="listenBtn" class="btn btn-ghost" type="button">Jetzt sprechen (einmalig)</button>
-        <button id="interruptBtn" class="btn btn-ghost" type="button">Unterbrechen</button>
-        <p id="avatarHint" class="hint">Der Avatar bleibt auch bei pausiertem Live-Modus ruhig in Bewegung.</p>
-      </section>
+    <p id="controlHint" class="hint control-hint" role="status"></p>
 
-      <section class="card" aria-labelledby="privateTitle">
-        <h2 id="privateTitle">Privatmodus</h2>
-        <label class="check"><input id="privateToggle" type="checkbox"> Privatmodus aktiv</label>
-        <p id="privateStatus" class="private-status off">Aus · Basis und Nude sind gesperrt.</p>
-        <p class="hint">Gilt für die Gesprächssitzung und die Outfit-Auswahl. Die Einstellung wird gespeichert und beim Avatarwechsel beibehalten.</p>
-      </section>
+    <!-- ============================ Übersicht ============================ -->
+    <section id="panel-overview" class="panel" data-panel="overview" hidden>
+      <div class="grid2">
+        <article class="card">
+          <h2>Avatar &amp; Outfit</h2>
+          <label for="avatarSelect">Aktiver Avatar</label>
+          <select id="avatarSelect" class="input"></select>
+          <label for="outfitSelect">Outfit</label>
+          <select id="outfitSelect" class="input"></select>
+          <p id="outfitHint" class="hint">Basis und Nude sind nur im Privatmodus verfügbar.</p>
+        </article>
+        <article class="card">
+          <h2>Betriebsmodi</h2>
+          <p class="mode-explain"><strong>Live:</strong> Automatische Aktivitäten entsprechend Aktivitätslevel und Tagesrhythmus.</p>
+          <p class="mode-explain"><strong>Manuell:</strong> Einzelanimationen und Wiedergabelisten. Beim Start pausiert die Live-Aktivitätsplanung automatisch. Nach „Stopp“ bleibt der Avatar in natürlicher Ruhehaltung; erst „Zurück zu Live“ aktiviert die Automatik wieder.</p>
+          <p class="hint">Sprachkommunikation bleibt in beiden Modi möglich. Verbindungsstatus, Betriebsmodus und aktuelle Aktivität stehen immer oben in der Statusleiste.</p>
+          <button id="overviewToAnimations" class="btn" type="button">Animationen &amp; Wiedergabe öffnen</button>
+        </article>
+      </div>
+    </section>
 
-      <section class="card" aria-labelledby="spontTitle">
-        <h2 id="spontTitle">Spontane Ansprache</h2>
-        <label class="check"><input id="spEnabled" type="checkbox"> Spontanes Verhalten aktiv</label>
-        <label class="check"><input id="spGestures" type="checkbox"> Gelegentliche Gesten &amp; Haltungswechsel</label>
-        <label class="check"><input id="spGreeting" type="checkbox"> Begrüßung bei Sitzungsbeginn</label>
-        <label class="check"><input id="spSpeech" type="checkbox"> Seltene spontane Ansprache</label>
-        <label for="spGap">Mindestabstand Ansprache (Sekunden)</label>
-        <input id="spGap" class="input" type="number" min="60" max="3600" step="30">
-        <label for="spRest">Ruhemodus nach Inaktivität (Sekunden)</label>
-        <input id="spRest" class="input" type="number" min="45" max="3600" step="15">
-        <p class="hint">Keine Dauerbeschäftigung: Gesten wechseln zeitlich variabel, Ansprache bleibt selten und abschaltbar.</p>
-      </section>
-
-      <section class="card" aria-labelledby="voiceTitle">
-        <h2 id="voiceTitle">Stimme</h2>
-        <label for="voiceDe">Deutsch</label>
-        <select id="voiceDe" class="input"></select>
-        <label for="voiceEs">Spanisch</label>
-        <select id="voiceEs" class="input"></select>
-        <p class="hint">Lokale, kostenlose Stimmen. Die Auswahl gilt für den aktiven Avatar.</p>
-        <label for="voiceSample">Hörprobe</label>
-        <select id="voiceSample" class="input">
-          <option value="greeting">Freundliche Begrüßung</option>
-          <option value="chat">Normales Gespräch</option>
-          <option value="emotional">Emotionale Antwort</option>
-          <option value="long">Längerer deutscher Text</option>
-          <option value="spanish">Spanischer Satz</option>
-        </select>
-        <div class="row-buttons">
-          <button id="previewBtn" class="btn btn-primary" type="button">Hörprobe abspielen</button>
-          <button id="previewStopBtn" class="btn btn-ghost" type="button">Stopp</button>
-        </div>
-        <audio id="previewAudio" class="preview-audio" controls preload="none"></audio>
-        <p id="previewInfo" class="hint">Direkte lokale Sprachsynthese zur Kontrolle von Stimme, Tempo und Aussprache.</p>
-        <div class="row-buttons">
-          <button id="greetBtn" class="btn btn-ghost" type="button">Begrüßen</button>
-          <button id="sayBtn" class="btn btn-ghost" type="button">Im Gespräch sprechen</button>
-        </div>
-        <input id="sayText" class="input" type="text" maxlength="200" placeholder="Kurzer Testtext …" value="Hallo, ich bin da.">
-      </section>
-
-      <section class="card span-2" aria-labelledby="manualTitle">
-        <h2 id="manualTitle">Animationen &amp; Wiedergabe</h2>
-        <div class="manual-layout">
-          <div class="manual-panel manual-library">
-            <label for="manualCategory">1. Kategorie</label>
-            <select id="manualCategory" class="input">
-              <option value="everyday">Alltag</option>
-              <option value="gesture">Gestik und Emotionen</option>
-              <option value="disc">Zylinderinteraktionen</option>
-              <option value="relax">Entspannung</option>
-              <option value="yoga">Yoga</option>
-              <option value="ballet">Ballett</option>
-              <option value="gymnastics">Gymnastik</option>
-              <option value="dance">Tanz</option>
-              <option value="private">Privat (nur Privatmodus + Nude)</option>
-            </select>
-            <div class="manual-list-head">
-              <span class="manual-step">2. Animationen auswählen</span>
-              <label class="check manual-cat-all"><input id="manualCatAll" type="checkbox"> Alle in dieser Kategorie</label>
-            </div>
-            <div id="manualCheckList" class="manual-check-list" role="group" aria-label="Animationen"></div>
-            <p id="manualListHint" class="hint"></p>
+    <!-- ============================ Animationen ============================ -->
+    <section id="panel-animations" class="panel" data-panel="animations">
+      <div class="anim-grid">
+        <article class="card anim-library">
+          <h2>Animationen</h2>
+          <label for="manualCategory">Kategorie</label>
+          <select id="manualCategory" class="input">
+            <option value="everyday">Alltag</option>
+            <option value="gesture">Gestik und Emotionen</option>
+            <option value="disc">Zylinderinteraktionen</option>
+            <option value="relax">Entspannung</option>
+            <option value="poses">Posen &amp; Entspannung</option>
+            <option value="yoga">Yoga</option>
+            <option value="ballet">Ballett</option>
+            <option value="gymnastics">Gymnastik</option>
+            <option value="dance">Tanz</option>
+            <option value="private">Privat (nur Privatmodus + Nude)</option>
+          </select>
+          <div class="manual-list-head">
+            <span class="manual-step">Animationen auswählen</span>
+            <label class="check manual-cat-all"><input id="manualCatAll" type="checkbox"> Alle in dieser Kategorie</label>
           </div>
-          <div class="manual-panel manual-playlist">
-            <div class="manual-list-head">
-              <span class="manual-step">3. Aktuelle Wiedergabeliste <span id="manualQueueCount" class="muted"></span></span>
-              <button id="manualQueueClearBtn" class="btn btn-ghost btn-small" type="button">Auswahl zurücksetzen</button>
-            </div>
-            <div id="manualQueueList" class="manual-queue-list" aria-label="Aktuelle Wiedergabeliste"></div>
+          <div id="manualCheckList" class="manual-check-list" role="group" aria-label="Animationen"></div>
+          <p id="manualListHint" class="hint"></p>
+        </article>
+
+        <article class="card anim-playlist">
+          <div class="manual-list-head">
+            <h2>Wiedergabeliste <span id="manualQueueCount" class="muted"></span></h2>
+            <button id="manualQueueClearBtn" class="btn btn-ghost btn-small" type="button">Auswahl zurücksetzen</button>
+          </div>
+          <div id="manualQueueList" class="manual-queue-list" aria-label="Aktuelle Wiedergabeliste"></div>
+          <details class="playlist-save">
+            <summary>Gespeicherte Wiedergabelisten</summary>
             <div class="playlist-row">
               <div><label for="playlistName">Name der Wiedergabeliste</label><input id="playlistName" class="input" type="text" maxlength="80" placeholder="z. B. Morgen-Yoga"></div>
               <div><label for="playlistSelect">Gespeicherte Wiedergabelisten</label><select id="playlistSelect" class="input"></select></div>
@@ -135,92 +117,177 @@
                 <button id="playlistDeleteBtn" class="btn btn-ghost" type="button">Löschen</button>
               </div>
             </div>
-          </div>
+          </details>
+        </article>
+      </div>
+
+      <article class="card manual-controls">
+        <h2>Wiedergabesteuerung</h2>
+        <div class="row-buttons control-primary">
+          <button id="manualPlayQueueBtn" class="btn btn-primary" type="button">▶ Wiedergabe starten</button>
+          <button id="manualStopBtn" class="btn" type="button">⏹ Stopp</button>
+          <button id="manualAutoBtn" class="btn btn-ghost" type="button">Zurück zu Live</button>
         </div>
-        <div class="manual-controls">
-          <span class="manual-step">4. Wiedergabesteuerung</span>
-          <p id="manualStatus" class="manual-status">Automatischer Live-Modus</p>
+        <div class="row-buttons control-secondary">
+          <button id="manualPauseBtn" class="btn" type="button">⏸ Pause</button>
+          <button id="manualResumeBtn" class="btn" type="button">▶ Fortsetzen</button>
+          <button id="manualPrevBtn" class="btn" type="button">⏮ Vorherige</button>
+          <button id="manualNextBtn" class="btn" type="button">⏭ Nächste</button>
+        </div>
+        <div class="ack-line" aria-live="polite">
+          <span id="manualAckDot" class="dot warn"></span>
+          <span id="manualAckText">Anzeige wird gesucht …</span>
+          <button id="manualCancelPendingBtn" class="btn btn-ghost btn-small" type="button" hidden>Abbrechen</button>
+        </div>
+        <div class="row-buttons manual-loop-row">
+          <label class="check"><input id="manualLoopAll" type="checkbox"> Gesamte Wiedergabeliste wiederholen</label>
+          <label class="check"><input id="manualLoopClip" type="checkbox"> Aktuelle Animation wiederholen</label>
+        </div>
+      </article>
+      <p class="hint">Aktivieren einer Animation fügt sie sofort zur Wiedergabeliste hinzu, Deaktivieren entfernt sie. Manuelle Wiedergabe hat Vorrang vor dem automatischen Live-Modus. Private Einträge sind nur mit Privatmodus + Outfit Nude verfügbar.</p>
+    </section>
+
+    <!-- ============================ Sprache ============================ -->
+    <section id="panel-voice" class="panel" data-panel="voice" hidden>
+      <div class="grid2">
+        <article class="card">
+          <h2>Mikrofon &amp; Gespräch</h2>
           <div class="row-buttons">
-            <button id="manualPlayQueueBtn" class="btn btn-primary" type="button">▶ Wiedergabe starten</button>
-            <button id="manualPauseBtn" class="btn" type="button">⏸ Pause</button>
-            <button id="manualResumeBtn" class="btn" type="button">▶ Fortsetzen</button>
-            <button id="manualStopBtn" class="btn" type="button">⏹ Stopp</button>
-            <button id="manualPrevBtn" class="btn" type="button">⏮ Vorherige</button>
-            <button id="manualNextBtn" class="btn" type="button">⏭ Nächste</button>
-            <button id="manualAutoBtn" class="btn btn-ghost" type="button">Zurück zu Live</button>
+            <button id="micBtn" class="btn" type="button">Mikrofon einschalten</button>
+            <button id="listenBtn" class="btn btn-ghost" type="button">Jetzt sprechen (einmalig)</button>
+            <button id="interruptBtn" class="btn btn-ghost" type="button">Unterbrechen</button>
           </div>
-          <div class="row-buttons manual-loop-row">
-            <label class="check"><input id="manualLoopAll" type="checkbox"> Gesamte Wiedergabeliste wiederholen</label>
-            <label class="check"><input id="manualLoopClip" type="checkbox"> Aktuelle Animation wiederholen</label>
+          <p class="hint">Mikrofon und Sprachkommunikation bleiben in beiden Betriebsmodi verfügbar. Während einer manuellen Wiedergabe pausiert die Animation bei Ansprache und läuft danach weiter.</p>
+        </article>
+        <article class="card">
+          <h2>Stimme &amp; Hörproben</h2>
+          <label for="voiceDe">Deutsch</label>
+          <select id="voiceDe" class="input"></select>
+          <label for="voiceEs">Spanisch</label>
+          <select id="voiceEs" class="input"></select>
+          <label for="voiceSample">Hörprobe</label>
+          <select id="voiceSample" class="input">
+            <option value="greeting">Freundliche Begrüßung</option>
+            <option value="chat">Normales Gespräch</option>
+            <option value="emotional">Emotionale Antwort</option>
+            <option value="long">Längerer deutscher Text</option>
+            <option value="spanish">Spanischer Satz</option>
+          </select>
+          <div class="row-buttons">
+            <button id="previewBtn" class="btn btn-primary" type="button">Hörprobe abspielen</button>
+            <button id="previewStopBtn" class="btn btn-ghost" type="button">Stopp</button>
           </div>
-        </div>
-        <p class="hint">Aktivieren einer Animation fügt sie sofort zur Wiedergabeliste hinzu, Deaktivieren entfernt sie. Die laufende Animation ist mit ▶ markiert. Manuelle Wiedergabe hat Vorrang vor dem automatischen Live-Modus; bei Ansprache pausiert sie und läuft danach weiter. Private Einträge sind nur mit Privatmodus + Outfit Nude verfügbar und werden sonst automatisch entfernt.</p>
-      </section>
+          <audio id="previewAudio" class="preview-audio" controls preload="none"></audio>
+          <p id="previewInfo" class="hint">Direkte lokale Sprachsynthese zur Kontrolle von Stimme, Tempo und Aussprache.</p>
+        </article>
+        <article class="card">
+          <h2>Im Gespräch sprechen</h2>
+          <label for="sayText">Kurzer Testtext</label>
+          <input id="sayText" class="input" type="text" maxlength="200" placeholder="Kurzer Testtext …" value="Hallo, ich bin da.">
+          <div class="row-buttons">
+            <button id="sayBtn" class="btn" type="button">Im Gespräch sprechen</button>
+            <button id="greetBtn" class="btn btn-ghost" type="button">Begrüßen</button>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Spontane Ansprache</h2>
+          <label class="check"><input id="spEnabled" type="checkbox"> Spontanes Verhalten aktiv</label>
+          <label class="check"><input id="spGestures" type="checkbox"> Gelegentliche Gesten &amp; Haltungswechsel</label>
+          <label class="check"><input id="spGreeting" type="checkbox"> Begrüßung bei Sitzungsbeginn</label>
+          <label class="check"><input id="spSpeech" type="checkbox"> Seltene spontane Ansprache</label>
+          <div class="two-col">
+            <div><label for="spGap">Mindestabstand Ansprache (s)</label><input id="spGap" class="input" type="number" min="60" max="3600" step="30"></div>
+            <div><label for="spRest">Ruhemodus nach Inaktivität (s)</label><input id="spRest" class="input" type="number" min="45" max="3600" step="15"></div>
+          </div>
+          <p class="hint">Keine Dauerbeschäftigung: Gesten wechseln zeitlich variabel, Ansprache bleibt selten und abschaltbar.</p>
+        </article>
+      </div>
+    </section>
 
-      <section class="card span-2" aria-labelledby="activityTitle">
-        <h2 id="activityTitle">Aktivität &amp; Tagesrhythmus</h2>
-        <div class="act-grid">
-          <div>
-            <label for="activityLevel">Aktivitätslevel</label>
-            <select id="activityLevel" class="input">
-              <option value="nacht">Nacht · sehr ruhig, Sitzen/Entspannen</option>
-              <option value="ruhig">Ruhig · entspannt, gelegentliche Bewegung</option>
-              <option value="normal">Normal · ausgewogene Mischung</option>
-              <option value="lebhaft">Lebhaft · mehr Gesten und Bewegung</option>
-            </select>
-          </div>
-          <div>
-            <label class="check act-check"><input id="activityScheduleEnabled" type="checkbox"> Tagesrhythmus automatisch</label>
-            <p id="activityHint" class="hint">Manuelle Auswahl wird sofort übernommen und gespeichert.</p>
-          </div>
-        </div>
-        <div id="scheduleRows" class="schedule-grid">
-          <div><label for="schStart0">Von 1</label><input id="schStart0" class="input" type="time" value="07:00"></div>
-          <div><label for="schEnd0">Bis 1</label><input id="schEnd0" class="input" type="time" value="09:00"></div>
-          <div><label for="schLevel0">Level 1</label><select id="schLevel0" class="input"><option value="nacht">Nacht</option><option value="ruhig">Ruhig</option><option value="normal">Normal</option><option value="lebhaft">Lebhaft</option></select></div>
-          <div><label for="schStart1">Von 2</label><input id="schStart1" class="input" type="time" value="09:00"></div>
-          <div><label for="schEnd1">Bis 2</label><input id="schEnd1" class="input" type="time" value="18:00"></div>
-          <div><label for="schLevel1">Level 2</label><select id="schLevel1" class="input"><option value="nacht">Nacht</option><option value="ruhig">Ruhig</option><option value="normal">Normal</option><option value="lebhaft">Lebhaft</option></select></div>
-          <div><label for="schStart2">Von 3</label><input id="schStart2" class="input" type="time" value="18:00"></div>
-          <div><label for="schEnd2">Bis 3</label><input id="schEnd2" class="input" type="time" value="22:00"></div>
-          <div><label for="schLevel2">Level 3</label><select id="schLevel2" class="input"><option value="nacht">Nacht</option><option value="ruhig">Ruhig</option><option value="normal">Normal</option><option value="lebhaft">Lebhaft</option></select></div>
-          <div><label for="schStart3">Von 4</label><input id="schStart3" class="input" type="time" value="22:00"></div>
-          <div><label for="schEnd3">Bis 4</label><input id="schEnd3" class="input" type="time" value="07:00"></div>
-          <div><label for="schLevel3">Level 4</label><select id="schLevel3" class="input"><option value="nacht">Nacht</option><option value="ruhig">Ruhig</option><option value="normal">Normal</option><option value="lebhaft">Lebhaft</option></select></div>
-        </div>
-        <div class="row-buttons">
-          <button id="activitySaveBtn" class="btn btn-primary" type="button">Aktivität &amp; Rhythmus speichern</button>
-        </div>
-        <p class="hint">Das Level steuert Aktivitätsauswahl, Häufigkeit und Intensität – nicht die Animationsgeschwindigkeit. Privatmodus-Aktivitäten laufen nur bei aktivem Privatmodus und Outfit Nude.</p>
-      </section>
+    <!-- ============================ Einstellungen ============================ -->
+    <section id="panel-settings" class="panel" data-panel="settings" hidden>
+      <div class="grid2">
+        <article class="card">
+          <h2>Privatmodus</h2>
+          <label class="check"><input id="privateToggle" type="checkbox"> Privatmodus aktiv</label>
+          <p id="privateStatus" class="private-status off">Aus · Basis und Nude sind gesperrt.</p>
+          <p class="hint">Gilt für die Gesprächssitzung und die Outfit-Auswahl. Die Einstellung wird gespeichert und beim Avatarwechsel beibehalten.</p>
+        </article>
 
-      <section class="card span-2" aria-labelledby="calTitle">
-        <h2 id="calTitle">Zylinderdarstellung kalibrieren</h2>
-        <div class="cal-grid">
-          <div><label for="calWidth">Breite (px)</label><input id="calWidth" class="input" type="number" min="240" max="2400" step="1"></div>
-          <div><label for="calHeight">Höhe (px)</label><input id="calHeight" class="input" type="number" min="240" max="3840" step="1"></div>
-          <div><label for="calScale">Avatargröße</label><input id="calScale" class="input" type="number" min="0.5" max="1.8" step="0.01"></div>
-          <div><label for="calOffsetX">Position X (− links / + rechts)</label><input id="calOffsetX" class="input" type="number" min="-1" max="1" step="0.01"></div>
-          <div><label for="calOffsetY">Position Y (− unten / + oben)</label><input id="calOffsetY" class="input" type="number" min="-1" max="1" step="0.01"></div>
-          <div><label for="calFov">Kamera-Blickwinkel (°)</label><input id="calFov" class="input" type="number" min="12" max="60" step="0.5"></div>
-          <div><label for="calCamH">Kamerahöhe-Faktor</label><input id="calCamH" class="input" type="number" min="0.4" max="1.6" step="0.01"></div>
-          <div><label for="calCamD">Kameraabstand-Faktor</label><input id="calCamD" class="input" type="number" min="0.6" max="2" step="0.01"></div>
-          <div><label for="calWrap">Zylinder-Zoomfaktor</label><input id="calWrap" class="input" type="number" min="0.75" max="1.35" step="0.01"></div>
-          <div><label for="calSafeTop">Sicherheitsrand oben (%)</label><input id="calSafeTop" class="input" type="number" min="0" max="25" step="0.5"></div>
-          <div><label for="calSafeBottom">Sicherheitsrand unten (%)</label><input id="calSafeBottom" class="input" type="number" min="0" max="25" step="0.5"></div>
-          <div><label for="calBg">Hintergrund</label><input id="calBg" class="input" type="color" value="#000000"></div>
-          <div><label for="calProjection">Projektion</label><select id="calProjection" class="input"><option value="cylinder">Zylinderprojektion (800×1280)</option><option value="flat">Flach / neutral</option></select></div>
-        </div>
-        <div class="row-buttons">
-          <button id="calSaveBtn" class="btn btn-primary" type="button">Kalibrierung speichern</button>
-          <button id="calGuideBtn" class="btn" type="button">Sicherheitsrahmen anzeigen</button>
-          <button id="calResetBtn" class="btn btn-ghost" type="button">Zurücksetzen</button>
-        </div>
-        <p class="hint">Die Anzeige übernimmt Änderungen automatisch. Der Avatar bleibt dabei immer vollständig inklusive Füßen im Bild und steht fest am Boden.</p>
-      </section>
-    </div>
-    <p class="footer-links"><a href="/admin">Administration</a> · <a href="/cylinder" target="_blank" rel="noopener">Zylinderansicht öffnen</a></p>
+        <article class="card">
+          <h2>Aktivitätslevel &amp; Tagesrhythmus</h2>
+          <label for="activityLevel">Aktivitätslevel</label>
+          <select id="activityLevel" class="input">
+            <option value="nacht">Nacht · sehr ruhig, Sitzen/Entspannen</option>
+            <option value="ruhig">Ruhig · entspannt, gelegentliche Bewegung</option>
+            <option value="normal">Normal · ausgewogene Mischung</option>
+            <option value="lebhaft">Lebhaft · mehr Gesten und Bewegung</option>
+          </select>
+          <label class="check act-check"><input id="activityScheduleEnabled" type="checkbox"> Tagesrhythmus automatisch</label>
+          <p id="activityHint" class="hint">Manuelle Auswahl wird sofort übernommen und gespeichert.</p>
+          <details class="schedule-details">
+            <summary>Zeitplan bearbeiten</summary>
+            <div id="scheduleRows" class="schedule-grid">
+              <div><label for="schStart0">Von 1</label><input id="schStart0" class="input" type="time" value="07:00"></div>
+              <div><label for="schEnd0">Bis 1</label><input id="schEnd0" class="input" type="time" value="09:00"></div>
+              <div><label for="schLevel0">Level 1</label><select id="schLevel0" class="input"><option value="nacht">Nacht</option><option value="ruhig">Ruhig</option><option value="normal">Normal</option><option value="lebhaft">Lebhaft</option></select></div>
+              <div><label for="schStart1">Von 2</label><input id="schStart1" class="input" type="time" value="09:00"></div>
+              <div><label for="schEnd1">Bis 2</label><input id="schEnd1" class="input" type="time" value="18:00"></div>
+              <div><label for="schLevel1">Level 2</label><select id="schLevel1" class="input"><option value="nacht">Nacht</option><option value="ruhig">Ruhig</option><option value="normal">Normal</option><option value="lebhaft">Lebhaft</option></select></div>
+              <div><label for="schStart2">Von 3</label><input id="schStart2" class="input" type="time" value="18:00"></div>
+              <div><label for="schEnd2">Bis 3</label><input id="schEnd2" class="input" type="time" value="22:00"></div>
+              <div><label for="schLevel2">Level 3</label><select id="schLevel2" class="input"><option value="nacht">Nacht</option><option value="ruhig">Ruhig</option><option value="normal">Normal</option><option value="lebhaft">Lebhaft</option></select></div>
+              <div><label for="schStart3">Von 4</label><input id="schStart3" class="input" type="time" value="22:00"></div>
+              <div><label for="schEnd3">Bis 4</label><input id="schEnd3" class="input" type="time" value="07:00"></div>
+              <div><label for="schLevel3">Level 4</label><select id="schLevel3" class="input"><option value="nacht">Nacht</option><option value="ruhig">Ruhig</option><option value="normal">Normal</option><option value="lebhaft">Lebhaft</option></select></div>
+            </div>
+          </details>
+          <div class="row-buttons">
+            <button id="activitySaveBtn" class="btn btn-primary" type="button">Aktivität &amp; Rhythmus speichern</button>
+          </div>
+          <p class="hint">Das Level steuert Aktivitätsauswahl, Häufigkeit und Intensität – nicht die Animationsgeschwindigkeit. Privatmodus-Aktivitäten laufen nur bei aktivem Privatmodus und Outfit Nude. Tagesrhythmus- und Leveländerungen setzen den manuellen Betriebsmodus nicht zurück.</p>
+        </article>
+
+        <article class="card span-2">
+          <h2>Zylinderkalibrierung</h2>
+          <details class="cal-details">
+            <summary>Kalibrierwerte anzeigen</summary>
+            <div class="cal-grid">
+              <div><label for="calWidth">Breite (px)</label><input id="calWidth" class="input" type="number" min="240" max="2400" step="1"></div>
+              <div><label for="calHeight">Höhe (px)</label><input id="calHeight" class="input" type="number" min="240" max="3840" step="1"></div>
+              <div><label for="calScale">Avatargröße</label><input id="calScale" class="input" type="number" min="0.5" max="1.8" step="0.01"></div>
+              <div><label for="calOffsetX">Position X (− links / + rechts)</label><input id="calOffsetX" class="input" type="number" min="-1" max="1" step="0.01"></div>
+              <div><label for="calOffsetY">Position Y (− unten / + oben)</label><input id="calOffsetY" class="input" type="number" min="-1" max="1" step="0.01"></div>
+              <div><label for="calFov">Kamera-Blickwinkel (°)</label><input id="calFov" class="input" type="number" min="12" max="60" step="0.5"></div>
+              <div><label for="calCamH">Kamerahöhe-Faktor</label><input id="calCamH" class="input" type="number" min="0.4" max="1.6" step="0.01"></div>
+              <div><label for="calCamD">Kameraabstand-Faktor</label><input id="calCamD" class="input" type="number" min="0.6" max="2" step="0.01"></div>
+              <div><label for="calWrap">Zylinder-Zoomfaktor</label><input id="calWrap" class="input" type="number" min="0.75" max="1.35" step="0.01"></div>
+              <div><label for="calSafeTop">Sicherheitsrand oben (%)</label><input id="calSafeTop" class="input" type="number" min="0" max="25" step="0.5"></div>
+              <div><label for="calSafeBottom">Sicherheitsrand unten (%)</label><input id="calSafeBottom" class="input" type="number" min="0" max="25" step="0.5"></div>
+              <div><label for="calBg">Hintergrund</label><input id="calBg" class="input" type="color" value="#000000"></div>
+              <div><label for="calProjection">Projektion</label><select id="calProjection" class="input"><option value="cylinder">Zylinderprojektion (800×1280)</option><option value="flat">Flach / neutral</option></select></div>
+            </div>
+            <div class="row-buttons">
+              <button id="calSaveBtn" class="btn btn-primary" type="button">Kalibrierung speichern</button>
+              <button id="calGuideBtn" class="btn" type="button">Sicherheitsrahmen anzeigen</button>
+              <button id="calResetBtn" class="btn btn-ghost" type="button">Zurücksetzen</button>
+              <button id="fullscreenBtn" class="btn btn-ghost" type="button">Vollbild</button>
+            </div>
+          </details>
+          <p class="hint">Die Anzeige übernimmt Änderungen automatisch. Der Avatar bleibt dabei immer vollständig inklusive Füßen im Bild und steht fest am Boden.</p>
+        </article>
+
+        <article class="card span-2">
+          <details class="advanced">
+            <summary>Erweiterte technische Einstellungen</summary>
+            <div id="techInfo" class="tech-info">–</div>
+            <p class="hint">Build <span id="techBuild">–</span> · Anzeige-Sitzung <span id="techSession">–</span> · Letzte Bestätigung <span id="techAck">–</span></p>
+            <p class="footer-links"><a href="/admin">Administration</a> · <a href="/cylinder" target="_blank" rel="noopener">Zylinderansicht öffnen</a></p>
+          </details>
+        </article>
+      </div>
+    </section>
   </main>
-  <script src="/static/cylinder/control.js?v=7"></script>
+  <script src="/static/cylinder/control.js?v=8"></script>
 </body>
 </html>

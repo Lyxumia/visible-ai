@@ -215,6 +215,12 @@ async def security_headers(request: Request, call_next):
         headers["Cache-Control"] = "no-cache"
     elif path.startswith("/static/") and path == "/static/index.html":
         headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    elif path.startswith("/static/cylinder/"):
+        # v88: Cylinder-Skripte, Katalog und Animationspaket dürfen nie veraltet aus
+        # HTTP-/Service-Worker-Caches bedient werden; ETag-Revalidierung erlaubt 304.
+        headers["Cache-Control"] = "no-cache, must-revalidate, max-age=0"
+    if path.startswith("/api/cylinder/"):
+        headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
     return response
 
 
@@ -761,6 +767,7 @@ def _save_profile_activity_overrides(pid: str, overrides: dict) -> None:
 async def api_cylinder_config(auth: dict = Depends(require_device_or_admin)):
     st = cylinder.public_state()
     st["runtime"] = cylinder.runtime_status()
+    st["build"] = config.WEB_BUILD
     return st
 
 
@@ -771,7 +778,7 @@ async def api_cylinder_config_save(payload: dict, auth: dict = Depends(require_d
     saved = cylinder.update(payload)
     db.log_event("cylinder_config_updated", {"by": auth.get("role", "device"), "avatar": saved.get("avatar"),
                                              "live": saved.get("live"), "calibration": saved.get("calibration")})
-    return {"ok": True, "config": saved, **{k: v for k, v in cylinder.public_state().items() if k != "config"}}
+    return {"ok": True, "build": config.WEB_BUILD, "config": saved, **{k: v for k, v in cylinder.public_state().items() if k != "config"}}
 
 
 @app.post("/api/cylinder/command")
@@ -784,19 +791,39 @@ async def api_cylinder_command(payload: dict, auth: dict = Depends(require_devic
                       "manual_play", "manual_pause", "manual_resume", "manual_stop", "manual_next", "manual_prev",
                       "manual_auto", "manual_loop", "manual_set_queue"):
         raise HTTPException(status_code=422, detail="Unbekannter Zylinder-Befehl")
-    out = {"type": "cylinder_command", "action": action}
+    command_id = str(payload.get("commandId") or "")[:80]
+    target_client = str(payload.get("clientId") or "").strip()[:80]
+    out = {"type": "cylinder_command", "action": action, "commandId": command_id}
     for key in ("value", "name", "gesture", "text", "entries", "index", "loopAll", "loopClip", "clip", "activity"):
         if key in payload:
             out[key] = payload[key]
     delivered = 0
+    targets = []
     for ws, conn in list(manager.connections.items()):
         if conn.role in ("device", "admin_test") and conn.session is not None:
-            try:
-                await ws.send_text(json.dumps(out, ensure_ascii=False))
-                delivered += 1
-            except Exception:
-                pass
-    return {"ok": True, "delivered": delivered, "action": action}
+            is_cyl = bool((conn.caps or {}).get("cylinder"))
+            targets.append((ws, conn, is_cyl))
+    # Prefer active Cylinder display connections; fall back to all device sessions
+    # for older clients/tests that do not advertise the cylinder capability.
+    cyl_targets = [t for t in targets if t[2]]
+    use = cyl_targets if cyl_targets else targets
+    if target_client and target_client != "default":
+        matched = [t for t in use if getattr(t[1], "client_id", "") == target_client]
+        if matched:
+            use = matched
+        else:
+            # Legacy/no-clientId display connections are only addressed when no
+            # explicit clientId is known by both sides.
+            legacy = [t for t in use if not getattr(t[1], "client_id", "")]
+            use = legacy if len(legacy) == 1 and len(use) == 1 else []
+    for ws, conn, _ in use:
+        try:
+            await ws.send_text(json.dumps(out, ensure_ascii=False))
+            delivered += 1
+        except Exception:
+            pass
+    return {"ok": True, "delivered": delivered, "action": action, "commandId": command_id,
+            "clients": [getattr(conn, "device_id", "") for _, conn, _ in use][:8]}
 
 
 @app.post("/api/cylinder/heartbeat")
@@ -807,8 +834,8 @@ async def api_cylinder_heartbeat(payload: dict, auth: dict = Depends(require_dev
 
 
 @app.get("/api/cylinder/status")
-async def api_cylinder_status(auth: dict = Depends(require_device_or_admin)):
-    return {"ok": True, "runtime": cylinder.runtime_status()}
+async def api_cylinder_status(client: str | None = None, auth: dict = Depends(require_device_or_admin)):
+    return {"ok": True, "build": config.WEB_BUILD, "runtime": cylinder.runtime_status(client)}
 
 
 VOICE_PREVIEW_SAMPLES = {
@@ -2348,6 +2375,10 @@ async def websocket_endpoint(ws: WebSocket):
             await _ws_send(ws, {"type": "auth_error", "message": "Zugriff verweigert"})
             await ws.close(code=4403)
             return
+        try:
+            conn.client_id = str(first.get("clientId") or (first.get("hello") or {}).get("clientId") or "")[:80]
+        except Exception:
+            conn.client_id = ""
         await manager.register(conn)
         if conn.role == "admin":
             await _ws_send(ws, {"type": "admin_ready", "devices": manager.device_list()})

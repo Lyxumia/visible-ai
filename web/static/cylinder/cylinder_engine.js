@@ -260,8 +260,10 @@
       conversationPaused: false, lastContactAt: 0, lastPrivateAt: 0, lastTurnAt: 0, lastDiscAt: 0, seqCount: 0 };
     this._debugActivityMinutes = null;
     this.anatomy = { enabled: false, limits: false, debugNoCorrect: false, corrections: 0 };
+    this.operatingMode = 'live';
     this.manual = { active: false, playing: false, paused: false, pausedByConv: false, entries: [], index: -1, loopAll: false, loopClip: false,
-      current: null, currentEntry: null, currentClip: '', currentLabel: '', transition: null, pausedAt: 0, autoReturnAt: 0 };
+      current: null, currentEntry: null, currentClip: '', currentLabel: '', transition: null, pausedAt: 0, autoReturnAt: 0,
+      pending: false, pendingPayload: null, pendingSince: 0, lastError: '', elapsed: 0, duration: 0, progress: 0 };
     this.nextGestureAt = 0;
     this.nextBaseChangeAt = 0;
     this.nextSpeechAt = 0;
@@ -324,11 +326,14 @@
   };
   CylinderEngine.prototype._loadAssets = function () {
     var self = this, T3 = root.THREE;
-    this._rigPromise = fetch('/static/cylinder/cylinder_rig.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (j) { self.rig = j; return j; }).catch(function (e) { self._err(e); });
-    this._catalogPromise = fetch('/static/cylinder/cylinder_animations.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (j) { self.catalog = (j && j.clips) || []; self.clipInfo = {}; self.catalog.forEach(function (c) { self.clipInfo[c.clip] = c; }); return j; }).catch(function (e) { self._err(e); });
+    this._rigPromise = fetch('/static/cylinder/cylinder_rig.json' + (this._assetVer || ''), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { self.rig = j; return j; }).catch(function (e) { self._err(e); });
+    var assetVer = '';
+    try { var mb = document.querySelector('meta[name="mateo-build"]'); if (mb) assetVer = '?v=' + encodeURIComponent(mb.content || ''); } catch (e) {}
+    this._assetVer = assetVer;
+    this._catalogPromise = fetch('/static/cylinder/cylinder_animations.json' + assetVer, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { self.catalog = (j && j.clips) || []; self.clipInfo = {}; self.catalog.forEach(function (c) { self.clipInfo[c.clip] = c; }); return j; }).catch(function (e) { self._err(e); });
     this.animationsLoading = true;
     this._animPromise = Promise.all([this._rigPromise, this._catalogPromise]).then(function () {
-      return fetch('/static/cylinder/cylinder_animations.glb', { cache: 'force-cache' });
+      return fetch('/static/cylinder/cylinder_animations.glb' + (self._assetVer || ''), { cache: 'no-store' });
     }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }).then(function (buf) {
       return new Promise(function (resolve, reject) { self.loader.parse(buf, '', function (gltf) { resolve(gltf); }, reject); });
     }).then(function (gltf) {
@@ -532,6 +537,8 @@
   CylinderEngine.prototype.playGesture = function (type, opts) {
     var now = this.now();
     opts = opts || {};
+    // v88: conversation/spontaneous gestures must never reset manual playback or rest.
+    if (this.operatingMode === 'manual') return false;
     if (!this.modelReady && false) return false;
     var name = String(type || '').trim();
     // Accept direct clip names from the curated catalog as well.
@@ -600,10 +607,11 @@
     var T3 = root.THREE;
     opts = opts || {};
     var layer = opts.layer || 'gesture';
-    // v87: only manual playback (or phases of a manual playlist activity) may take
-    // over while manual mode is active. Activity Controller / spontaneous / speech
-    // overrides must never overwrite a running manual playlist.
-    if (this.manual && this.manual.active && layer !== 'manual' && layer !== 'manual_transition' &&
+    // v88: manual mode is a distinct operating mode. Only manual playback (or the
+    // phases of a manual playlist activity) may take over while manual mode is active;
+    // Activity Controller, spontaneous gestures, state/speech gestures must never
+    // overwrite or reset manual playback/rest. Lip sync stays procedural and works.
+    if (this.operatingMode === 'manual' && layer !== 'manual' && layer !== 'manual_transition' &&
         !(this.activity && this.activity.manualMode)) return false;
     var now = this.now();
     var clip = this.clipMap[clipName];
@@ -747,6 +755,9 @@
     }
     if (start) this._playBase(start, 0);
     this._resetClipsChanged = false;
+    if (this.operatingMode === 'manual') {
+      try { this._manualOnClipsReady(); } catch (e) { this._err(e); }
+    }
     if (this.options.onClipsReady) { try { this.options.onClipsReady(Object.keys(map)); } catch (e) {} }
   };
   CylinderEngine.prototype._captureRootFrames = function () {
@@ -1423,10 +1434,17 @@
       this.metrics.privateBlocked = (this.metrics.privateBlocked || 0) + 1;
     }
     if (this.manual) {
-      var curPriv = this._manualEntryIsPrivate(this.manual.currentEntry);
+      var mNow = this.now();
+      var curEntry = this.manual.currentEntry, curPriv = this._manualEntryIsPrivate(curEntry);
+      var wasActive = !!(this.manual.active || this.manual.pending);
       var filtered = this._filterManualQueue();
-      if (filtered && this.manual.active && (curPriv || !this.manual.entries.length)) {
-        this._manualStop(this.now(), { private: true });
+      if (this.manual.pending && this.manual.pendingPayload) {
+        this.manual.pendingPayload.entries = this.manual.entries.slice();
+        this.manual.pendingPayload.index = Math.max(0, Math.min(Math.max(0, this.manual.entries.length - 1), this.manual.index));
+      }
+      if (filtered && wasActive && (curPriv || !curEntry || !this.manual.entries.length)) {
+        if (this.manual.entries.length) this._manualStartIndex(Math.max(0, Math.min(this.manual.entries.length - 1, this.manual.index)), mNow);
+        else this._manualStop(mNow, { private: true });
       }
     }
   };
@@ -1463,7 +1481,8 @@
     if (['nacht', 'ruhig', 'normal', 'lebhaft'].indexOf(eff) < 0) eff = 'normal';
     if (eff !== this.activity.effectiveLevel) {
       this.activity.effectiveLevel = eff;
-      if (this.activity.active) this._cancelActivity(now, { reason: 'level' });
+      // v88: schedule/level changes must never reset or cancel manual playback/rest.
+      if (this.activity.active && this.operatingMode !== 'manual') this._cancelActivity(now, { reason: 'level' });
     }
     this.metrics.activityLevel = eff;
     this.metrics.activityScheduled = !!(a.schedule_enabled && slot);
@@ -1625,16 +1644,20 @@
         } },
       { id: 'stretch_sit_rest_stand', group: 'sit', levels: ['ruhig', 'normal'], weights: { ruhig: 0.9, normal: 0.9 },
         build: function () {
-          return [ph({ pickGroup: 'stretch', dur: 4.6, loop: false, fade: 0.5 }),
-            ph({ pickGroup: 'base_sit', base: true, posture: 'sitting', dur: 8.0 + Math.random() * 5.0, fade: 1.1 }),
-            ph({ pickGroup: 'base_kneel', base: true, posture: 'kneeling', dur: 2.6, fade: 0.9 }),
-            ph({ clip: 'a2_knien_08', dur: 5.8, loop: false, fade: 0.7, posture: 'standing' }),
-            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.5, fade: 1.0 })];
+          var seq = [ph({ pickGroup: 'stretch', dur: 4.6, loop: false, fade: 0.5 })];
+          if (self.posture === 'standing') seq.push(ph({ clip: 'a2_knien_02', dur: 1.8, loop: false, fade: 0.65, posture: 'kneeling' }));
+          seq.push(ph({ pickGroup: 'base_sit', base: true, posture: 'sitting', dur: 8.0 + Math.random() * 5.0, fade: 1.0 }));
+          seq.push(ph({ clip: 'a2_knien_08', dur: 5.8, loop: false, fade: 0.7, posture: 'standing' }));
+          seq.push(ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.5, fade: 1.0 }));
+          return seq;
         } },
       { id: 'sit_relax', group: 'sit', levels: ['nacht', 'ruhig', 'normal', 'lebhaft'], weights: { nacht: 3.2, ruhig: 1.6, normal: 1.0, lebhaft: 0.7 },
         build: function () {
-          return [ph({ pickGroup: 'base_sit', base: true, posture: 'sitting', dur: 14 + Math.random() * 10, fade: 1.2 }),
-            ph({ proc: 'nod', dur: 0.9, amp: 0.1 })];
+          var seq = [];
+          if (self.posture === 'standing') seq.push(ph({ clip: 'a2_knien_02', dur: 1.8, loop: false, fade: 0.65, posture: 'kneeling' }));
+          seq.push(ph({ pickGroup: 'base_sit', base: true, posture: 'sitting', dur: 14 + Math.random() * 10, fade: 1.1 }));
+          seq.push(ph({ proc: 'nod', dur: 0.9, amp: 0.1 }));
+          return seq;
         } },
       { id: 'sit_to_stand', group: 'sit', levels: ['nacht', 'ruhig', 'normal', 'lebhaft'], weights: { nacht: 1.6, ruhig: 1.2, normal: 1.0, lebhaft: 0.8 },
         build: function () {
@@ -1645,8 +1668,9 @@
         } },
       { id: 'lie_rest', group: 'lie', levels: ['nacht', 'ruhig', 'normal'], weights: { nacht: 2.8, ruhig: 1.0, normal: 0.5 },
         build: function () {
-          return [ph({ pickGroup: 'base_lie', base: true, posture: 'lying', dur: 18 + Math.random() * 12, fade: 1.3 }),
-            ph({ pickGroup: 'base_kneel', base: true, posture: 'kneeling', dur: 2.4, fade: 1.0 }),
+          return [ph({ clip: 'a2_knien_02', dur: 1.8, loop: false, fade: 0.7, posture: 'kneeling' }),
+            ph({ pickGroup: 'base_lie', posture: 'lying', dur: 18 + Math.random() * 12, loop: true, fade: 1.25 }),
+            ph({ clip: 'a2_knien_02', dur: 1.8, loop: false, fade: 0.95, posture: 'kneeling' }),
             ph({ clip: 'a2_knien_08', dur: 5.8, loop: false, fade: 0.7, posture: 'standing' }),
             ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.2, fade: 1.0 })];
         } },
@@ -1699,7 +1723,9 @@
         } },
       { id: 'ballet_sequence', group: 'ballet', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.5, normal: 1.0, lebhaft: 1.2 },
         build: function () {
-          return [ph({ pickClips: ['ballet_pose_04'], dur: 5.5 + Math.random() * 2.0, loop: true, fade: 0.7, posture: 'standing' }),
+          var clip = self._pickActivityClip('ballet', { posture: 'standing' });
+          if (!clip) clip = 'ballet_pose_04';
+          return [ph({ clip: clip, dur: 5.5 + Math.random() * 2.5, loop: true, fade: 0.7, posture: 'standing' }),
             ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.2, fade: 1.0 })];
         } },
       { id: 'gymnastics_sequence', group: 'gymnastics', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.7, normal: 1.0, lebhaft: 1.1 },
@@ -1707,13 +1733,46 @@
           return [ph({ pickClips: ['calisthenics_flow', 'stretch', 'eliza_deadlift', 'balance_flow'], dur: 5.0 + Math.random() * 2.5, loop: true, fade: 0.55, posture: 'standing' }),
             ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.2, fade: 1.0 })];
         } },
-      { id: 'private_rest', group: 'private', private: true, levels: ['nacht', 'ruhig', 'normal'], weights: { nacht: 3.0, ruhig: 1.6, normal: 0.9 },
+      { id: 'private_rest', group: 'private', private: true, levels: ['nacht', 'ruhig', 'normal', 'lebhaft'], weights: { nacht: 3.0, ruhig: 1.6, normal: 0.9, lebhaft: 0.45 },
         build: function () {
           var clip = self._pickActivityClip('private', {});
           var info = self.clipInfo && self.clipInfo[clip];
           var posture = info ? info.posture : 'standing';
           if (posture === 'sitzend') posture = 'sitting'; else if (posture === 'liegend') posture = 'lying'; else if (posture === 'stehend') posture = 'standing'; else posture = 'kneeling';
-          return [ph({ clip: clip, base: true, posture: posture, dur: 14 + Math.random() * 12, fade: 1.2 }), ph({ proc: 'nod', dur: 0.9, amp: 0.08 })];
+          var floor = (posture === 'lying' || posture === 'sitting' || posture === 'kneeling');
+          var seq = [];
+          if (floor) seq.push(ph({ clip: 'a2_knien_02', dur: 1.8, loop: false, fade: 0.7, posture: 'kneeling' }));
+          seq.push(ph({ clip: clip, posture: posture, dur: 14 + Math.random() * 12, loop: true, fade: posture === 'lying' ? 1.25 : 0.95 }));
+          if (posture === 'lying') seq.push(ph({ clip: 'a2_knien_02', dur: 1.8, loop: false, fade: 0.95, posture: 'kneeling' }));
+          if (floor) seq.push(ph({ clip: 'a2_knien_08', dur: 5.8, loop: false, fade: 0.7, posture: 'standing' }));
+          seq.push(ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.0, fade: 1.0 }));
+          return seq;
+        } },
+      { id: 'poses_stand', group: 'poses', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.7, normal: 0.8, lebhaft: 0.9 },
+        build: function () {
+          return [ph({ pickGroup: 'poses', posture: 'standing', dur: 6.5 + Math.random() * 4.0, loop: true, fade: 0.75 }),
+            ph({ proc: 'nod', dur: 0.8, amp: 0.10 }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.0, fade: 1.0 })];
+        } },
+      { id: 'poses_presentation', group: 'poses', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 0.45, normal: 0.55, lebhaft: 0.65 },
+        build: function () {
+          return [ph({ pickGroup: 'poses', posture: 'standing', prefer: ['ls_seductive_03', 'ls_seductive_05', 'ls_date_wink', 'ds_smirk_02', 'ds_smirk_05', 'a2_begruessung_05'], dur: 5.5 + Math.random() * 3.5, loop: true, fade: 0.75 }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.0, fade: 1.0 })];
+        } },
+      { id: 'poses_sit', group: 'poses', levels: ['nacht', 'ruhig', 'normal', 'lebhaft'], weights: { nacht: 1.5, ruhig: 0.9, normal: 0.75, lebhaft: 0.5 },
+        build: function () {
+          return [ph({ clip: 'a2_knien_02', dur: 1.8, loop: false, fade: 0.65, posture: 'kneeling' }),
+            ph({ pickGroup: 'poses', posture: 'sitting', dur: 8.0 + Math.random() * 5.0, loop: true, fade: 1.0 }),
+            ph({ clip: 'a2_knien_08', dur: 5.8, loop: false, fade: 0.7, posture: 'standing' }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.0, fade: 1.0 })];
+        } },
+      { id: 'poses_lie', group: 'poses', levels: ['nacht', 'ruhig', 'normal'], weights: { nacht: 2.4, ruhig: 0.85, normal: 0.45 },
+        build: function () {
+          return [ph({ clip: 'a2_knien_02', dur: 1.8, loop: false, fade: 0.75, posture: 'kneeling' }),
+            ph({ pickGroup: 'poses', posture: 'lying', dur: 12.0 + Math.random() * 8.0, loop: true, fade: 1.25 }),
+            ph({ clip: 'a2_knien_02', dur: 1.8, loop: false, fade: 0.95, posture: 'kneeling' }),
+            ph({ clip: 'a2_knien_08', dur: 5.8, loop: false, fade: 0.7, posture: 'standing' }),
+            ph({ pickGroup: 'base_stand', prefer: ['breath', 'relaxed', 'stand'], base: true, posture: 'standing', dur: 2.0, fade: 1.0 })];
         } },
       { id: 'return_center', group: 'center', levels: ['ruhig', 'normal', 'lebhaft'], weights: { ruhig: 1.0, normal: 1.0, lebhaft: 1.0 },
         build: function () {
@@ -1788,7 +1847,7 @@
     a.nextAt = now + this._activityInterval();
     this.metrics.activityId = ''; this.metrics.activityGroup = ''; this.metrics.activityPhase = 0;
     this.activity.seqCount = (this.activity.seqCount || 0) + 1;
-    if (wasManual && this.manual.active) this._manualAdvance(now);
+    if (wasManual && this.operatingMode === 'manual' && this.manual.active) this._manualAdvance(now);
   };
   CylinderEngine.prototype._activityInterval = function () {
     var lvl = this.activity.effectiveLevel || 'normal';
@@ -1833,8 +1892,11 @@
   };
   CylinderEngine.prototype._chooseActivity = function (now) {
     var a = this.activity, lvl = a.effectiveLevel || 'normal';
+    if (this.operatingMode !== 'live') return null;
     if (!this._activityDefs || !this._activityDefs.length) this._activityDefs = this._makeActivityDefs();
     var privateOk = !!(this.privateMode && this.loadedOutfit === 'nude');
+    var outfit = this.loadedOutfit || 'alltag';
+    var outfitPrivate = !!(this.privateMode && (outfit === 'basis' || outfit === 'nude'));
     var candidates = [];
     var self = this;
     var needsStand = this.posture !== 'standing';
@@ -1850,9 +1912,18 @@
         if (def.id === 'sit_relax' && self.posture === 'sitting') { /* allow staying seated */ }
       }
       var w = (def.weights && def.weights[lvl] !== undefined) ? def.weights[lvl] : 1.0;
-      if (def.private) w *= 1.0;
-      if (a.recentIds && a.recentIds.indexOf(def.id) >= 0) w *= 0.12;
-      if (a.lastGroup === def.group && def.group !== 'relax') w *= (def.group === 'disc' ? 0.18 : 0.55);
+      // v88: outfit-dependent emphasis on expressive, confident and natural poses
+      // (existing private/outfit access rules unchanged).
+      if (outfit === 'sport') {
+        if (['poses_stand', 'poses_presentation', 'poses_sit', 'poses_lie', 'stretch_sequence', 'fitness_balance', 'ballet_sequence', 'gymnastics_sequence', 'yoga_sequence', 'dance_short'].indexOf(def.id) >= 0) w *= 1.8;
+      } else if (outfitPrivate) {
+        if (['poses_stand', 'poses_presentation', 'poses_sit', 'poses_lie'].indexOf(def.id) >= 0) w *= 1.9;
+        if (def.private) w *= 1.6;
+        if (['yoga_sequence', 'stretch_sequence', 'ballet_sequence'].indexOf(def.id) >= 0) w *= 1.25;
+      }
+      // Avoid conspicuous repetition: suppress recently used activities strongly.
+      if (a.recentIds && a.recentIds.indexOf(def.id) >= 0) w *= 0.04;
+      if (a.lastGroup === def.group && def.group !== 'relax') w *= (def.group === 'disc' ? 0.18 : 0.42);
       if (def.group === 'disc' && a.lastDiscAt && now - a.lastDiscAt < 45) w *= 0.15;
       if (def.private && a.lastPrivateAt && now - a.lastPrivateAt < 40) w *= 0.4;
       if (a.resumeId && def.id === a.resumeId) w *= 2.2;
@@ -1860,10 +1931,39 @@
       if (lvl === 'nacht') {
         if (def.group === 'disc' || def.group === 'turn' || def.group === 'step' || def.group === 'leisure' || def.group === 'social' || def.group === 'look' || def.group === 'stretch' || def.group === 'selfcare' || def.group === 'yoga' || def.group === 'ballet' || def.group === 'gymnastics') return;
       }
-      if (self.state === 'RESTING' && ['relax', 'sit', 'lie', 'private', 'kneel'].indexOf(def.group) < 0) return;
+      if (self.state === 'RESTING' && ['relax', 'sit', 'lie', 'private', 'kneel', 'poses'].indexOf(def.group) < 0) return;
       if (lvl === 'ruhig' && def.group === 'leisure') return;
+      if (lvl === 'lebhaft' && def.id === 'poses_lie') return;
       if (w > 0.001) candidates.push({ def: def, w: w });
     });
+    // v88: for sport, basis and nude (private mode) integrate expressive, confident and
+    // natural poses into the automatic live selection reliably: at least every third
+    // activity is a pose / private rest pose unless one of the last three already was.
+    if (outfit === 'sport' || outfitPrivate) {
+      var rid = a.recentIds || [];
+      var poseDefs = candidates.filter(function (c) {
+        return c.def.group === 'poses' || (outfit === 'nude' && privateOk && c.def.private);
+      });
+      if (poseDefs.length) {
+        var recentHasPose = false;
+        for (var rp = Math.max(0, rid.length - 3); rp < rid.length; rp++) {
+          if (poseDefs.some(function (c) { return c.def.id === rid[rp]; })) { recentHasPose = true; break; }
+        }
+        if (!recentHasPose) {
+          var pref = poseDefs;
+          if (outfit === 'nude' && privateOk) {
+            var privDefs = poseDefs.filter(function (c) { return c.def.private; });
+            if (privDefs.length) pref = privDefs;
+          }
+          candidates = pref;
+        }
+      }
+    }
+    if (candidates.length > 1) {
+      var rid2 = a.recentIds || [];
+      var fresh = candidates.filter(function (c) { return rid2.slice(-3).indexOf(c.def.id) < 0; });
+      if (fresh.length) candidates = fresh;
+    }
     if (!candidates.length) return null;
     var total = 0; candidates.forEach(function (c) { total += c.w; });
     var r = Math.random() * total;
@@ -1876,7 +1976,7 @@
     if (!this._activityConfigInit) this.setActivityConfig(this.activityConfig);
     if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
     this._validatePrivateAccess();
-    if (this.manual.active) {
+    if (this.operatingMode === 'manual') {
       if (!a.manualMode) return;
       if (this.manual.paused) return;
       if (!a.active || !a.seq || !a.seq.length) return;
@@ -2103,12 +2203,12 @@
     // Keep the base clip alive in long rest phases without repeating the same posture clip.
     if (this.modelReady && this.clipMap && Object.keys(this.clipMap).length) {
       if (!this.nextBaseChangeAt) this.nextBaseChangeAt = now + 10 + Math.random() * 8;
-      if (now >= this.nextBaseChangeAt && (this.state === 'IDLE' || this.state === 'RESTING') && !this.activity.active && !this.override && !this.manual.active) {
+      if (now >= this.nextBaseChangeAt && (this.state === 'IDLE' || this.state === 'RESTING') && !this.activity.active && !this.override && !this.manual.active && this.operatingMode === 'live') {
         this._changeBaseClip(now);
       }
     }
-    // Optional rare spontaneous speech.
-    if (c.enabled && c.speech && this.modelReady && this.state === 'IDLE' && !this.override && this.options.onSpontaneousSpeech) {
+    // Optional rare spontaneous speech (not during manual mode).
+    if (c.enabled && c.speech && this.operatingMode === 'live' && this.modelReady && this.state === 'IDLE' && !this.override && this.options.onSpontaneousSpeech) {
       if (!this.nextSpeechAt) this.nextSpeechAt = now + Math.min(c.speech_min_gap_s, 180) + Math.random() * 40;
       if (now >= this.nextSpeechAt) {
         this.nextSpeechAt = now + c.speech_min_gap_s * (0.85 + Math.random() * 0.45);
@@ -2615,6 +2715,7 @@
     out.calibration = JSON.parse(JSON.stringify(this.calibration));
     out.spontaneous = JSON.parse(JSON.stringify(this.spontaneous));
     out.speechActive = !!(this.speaking || this.state === "SPEAKING");
+    out.mode = this.operatingMode || 'live';
     out.manual = this.getManualState();
     out.disposedBitmaps = this._disposedBitmaps || 0;
     out.segments = this.segments.length;
@@ -2637,12 +2738,17 @@
     }
     return out;
   };
-  // ====================================================================== v85 manual playback + playlists
+  // ====================================================================== v88 operating modes: Live vs Manual + playlists
   CylinderEngine.prototype._manualEntryInfo = function (entry) {
     if (!entry) return null;
     if (typeof entry === 'string') return { type: 'clip', clip: entry };
     if (entry.type === 'activity' || entry.id) return { type: 'activity', id: String(entry.id || entry.activity || ''), name: entry.name || '' };
     return { type: 'clip', clip: String(entry.clip || ''), name: entry.name || '' };
+  };
+  CylinderEngine.prototype._manualClipIsPrivate = function (clip) {
+    var info = this.clipInfo && this.clipInfo[clip];
+    if (info) return !!info.private;
+    return /^private_/.test(String(clip || ''));
   };
   CylinderEngine.prototype._manualEntryIsPrivate = function (entry) {
     var e = this._manualEntryInfo(entry); if (!e) return false;
@@ -2651,8 +2757,7 @@
       var def = this._activityDefs.filter(function (d) { return d.id === e.id; })[0];
       return !!(def && def.private);
     }
-    var info = this.clipInfo && this.clipInfo[e.clip];
-    return !!(info && info.private);
+    return this._manualClipIsPrivate(e.clip);
   };
   CylinderEngine.prototype._manualEntryAllowed = function (entry) {
     var e = this._manualEntryInfo(entry); if (!e) return false;
@@ -2664,14 +2769,23 @@
       if (def.private && !allowed) return false;
       return true;
     }
-    var info = this.clipInfo && this.clipInfo[e.clip];
-    if (!info || !this.clipMap || !this.clipMap[e.clip]) return false;
-    if (info.private && !allowed) return false;
+    if (!e.clip) return false;
+    // Private/outfit permissions are valid even while the model/clips are still loading.
+    // Whether a clip really exists is verified when playback starts (or when the catalog is ready).
+    if (this._manualClipIsPrivate(e.clip) && !allowed) return false;
+    if (this.clipInfo && Object.keys(this.clipInfo).length) {
+      var info = this.clipInfo[e.clip];
+      if (!info) return false;
+    }
     return true;
   };
   CylinderEngine.prototype._manualEntryKey = function (entry) {
     var e = this._manualEntryInfo(entry); if (!e) return '';
     return e.type === 'activity' ? ('activity:' + e.id) : ('clip:' + e.clip);
+  };
+  CylinderEngine.prototype._manualReady = function () {
+    return !!(this.modelReady && this.clipInfo && Object.keys(this.clipInfo).length &&
+      this.clipMap && Object.keys(this.clipMap).length && this.mixer);
   };
   CylinderEngine.prototype._manualNormalizeEntries = function (entries) {
     var out = [], seen = {}, self = this;
@@ -2690,8 +2804,7 @@
   CylinderEngine.prototype._filterManualQueue = function () {
     var self = this, changed = false;
     var cur = this.manual.currentEntry;
-    var filtered = [];
-    var newIndex = -1;
+    var filtered = [], newIndex = -1;
     (this.manual.entries || []).forEach(function (en, i) {
       if (self._manualEntryAllowed(en)) {
         if (i === self.manual.index) newIndex = filtered.length;
@@ -2702,28 +2815,71 @@
       this.manual.entries = filtered;
       if (newIndex >= 0) this.manual.index = newIndex;
       else if (this.manual.index >= filtered.length) this.manual.index = filtered.length - 1;
-      if (cur && !this._manualEntryAllowed(cur)) { this.manual.index = Math.max(-1, newIndex - 1); }
+      if (cur && !this._manualEntryAllowed(cur)) this.manual.index = Math.max(-1, newIndex - 1);
     }
     return changed;
+  };
+  CylinderEngine.prototype._ensureCalmBase = function (fade) {
+    if (!this.mixer || !this.clipMap || !Object.keys(this.clipMap).length) return;
+    var info = this.clipInfo && this.clipInfo[this.baseClip];
+    if (this.baseAction && info && info.group === 'base_stand') return;
+    var name = this.clipMap.breath ? 'breath' : (this.clipMap.relaxed ? 'relaxed' : (this.clipMap.stand ? 'stand' : ''));
+    if (name) this._playBase(name, fade === undefined ? 0.75 : fade);
+  };
+  CylinderEngine.prototype._manualCancelLive = function (now) {
+    if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
+    this.activity.active = false; this.activity.seq = []; this.activity.phase = 0; this.activity.manualMode = false; this.activity.privateActive = false; this.activity.def = null;
+    this.activity.nextAt = Infinity;
+    this._endContact();
+    this.contactPeek = 0;
+    this.procOverlay = null;
   };
   CylinderEngine.prototype._manualPlay = function (payload, now) {
     payload = payload || {};
     now = now || this.now();
     var entries = payload.entries !== undefined ? payload.entries : (payload.clip ? [{ type: 'clip', clip: payload.clip, name: payload.name }] : (payload.activity ? [{ type: 'activity', id: payload.activity, name: payload.name }] : null));
-    if (entries !== null) {
-      this.manual.entries = this._manualNormalizeEntries(entries);
-      this.manual.index = Number.isFinite(Number(payload.index)) ? Math.max(0, Math.min(this.manual.entries.length - 1, Number(payload.index))) : 0;
-    }
+    if (entries !== null) this.manual.entries = this._manualNormalizeEntries(entries);
     if (payload.loopAll !== undefined) this.manual.loopAll = !!payload.loopAll;
     if (payload.loopClip !== undefined) this.manual.loopClip = !!payload.loopClip;
-    if (!this.manual.entries.length) return false;
+    var idx = Number.isFinite(Number(payload.index)) ? Math.max(0, Math.min(Math.max(0, this.manual.entries.length - 1), Math.floor(Number(payload.index)))) : 0;
+    this.manual.index = idx;
+    this.operatingMode = 'manual';
+    this.manual.lastError = '';
+    this._manualCancelLive(now);
+    this._ensureCalmBase(0.6);
+    this.posture = 'standing';
+    if (!this._manualReady()) {
+      // Model/clips still loading: keep the explicit request pending and start as soon
+      // as the clip map is ready. Never silently drop the command or report running.
+      this.manual.pendingPayload = { entries: this.manual.entries.slice(), index: idx, loopAll: this.manual.loopAll, loopClip: this.manual.loopClip };
+      this.manual.pending = true; this.manual.pendingSince = now;
+      this.manual.active = false; this.manual.playing = false; this.manual.paused = false; this.manual.pausedByConv = false; this.manual.pausedAt = 0;
+      this.manual.transition = null; this.manual.current = null; this.manual.currentEntry = null; this.manual.currentClip = ''; this.manual.currentLabel = '';
+      this._updateManualMetrics(now);
+      return true;
+    }
+    this.manual.pending = false; this.manual.pendingPayload = null;
+    if (!this.manual.entries.length) {
+      this.manual.active = false; this.manual.playing = false; this.manual.paused = false;
+      this._updateManualMetrics(now);
+      return false;
+    }
     this.manual.active = true; this.manual.playing = true; this.manual.paused = false; this.manual.pausedByConv = false; this.manual.pausedAt = 0;
     this.manual.transition = null;
-    if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
-    this.activity.active = false; this.activity.seq = []; this.activity.phase = 0; this.activity.manualMode = false; this.activity.privateActive = false;
-    this._endContact();
-    this._manualStartIndex(this.manual.index, now);
+    this._manualStartIndex(idx, now);
+    this._updateManualMetrics(now);
     return true;
+  };
+  CylinderEngine.prototype._manualOnClipsReady = function () {
+    if (this.operatingMode !== 'manual') return;
+    var now = this.now();
+    if (this.manual.pendingPayload) {
+      var p = this.manual.pendingPayload;
+      this.manual.pendingPayload = null; this.manual.pending = false;
+      this._manualPlay(p, now);
+      return;
+    }
+    if (this.manual.active && this.manual.currentEntry) this._manualStartIndex(this.manual.index, now);
   };
   CylinderEngine.prototype._manualPostureOfClip = function (clip) {
     var info = this.clipInfo && this.clipInfo[clip];
@@ -2737,53 +2893,77 @@
   CylinderEngine.prototype._manualStartIndex = function (index, now) {
     now = now || this.now();
     var m = this.manual;
-    if (!m.active) return false;
+    if (this.operatingMode !== 'manual') return false;
+    if (!this._manualReady()) {
+      m.index = Number.isFinite(Number(index)) ? Math.max(0, Math.floor(Number(index))) : 0;
+      m.pendingPayload = { entries: m.entries.slice(), index: m.index, loopAll: m.loopAll, loopClip: m.loopClip };
+      m.pending = true; m.pendingSince = now; m.active = false; m.playing = false; m.paused = false;
+      this._updateManualMetrics(now); return true;
+    }
     if (!m.entries.length) { this._manualStop(now, { auto: true }); return false; }
-    if (!Number.isFinite(index)) index = 0;
-    if (index < 0 || index >= m.entries.length) {
-      if (m.loopAll) index = ((index % m.entries.length) + m.entries.length) % m.entries.length;
-      else { this._manualStop(now, { auto: true }); return false; }
-    }
-    var entry = m.entries[index];
-    if (!this._manualEntryAllowed(entry)) {
-      this._filterManualQueue();
-      if (!m.entries.length) { this._manualStop(now, { auto: true }); return false; }
-      return this._manualStartIndex(Math.max(0, Math.min(m.entries.length - 1, index)), now);
-    }
-    m.index = index; m.currentEntry = entry; m.transition = null;
-    var e = this._manualEntryInfo(entry);
-    if (e.type === 'activity') {
-      if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
-      var def = this._activityDefs.filter(function (d) { return d.id === e.id; })[0];
-      if (!def) return this._manualAdvance(now);
+    var idx = Number.isFinite(Number(index)) ? Math.floor(Number(index)) : 0;
+    var guard = 0, maxGuard = Math.max(4, m.entries.length * 2 + 2);
+    while (guard++ < maxGuard) {
+      if (idx < 0 || idx >= m.entries.length) {
+        if (m.loopAll) idx = ((idx % m.entries.length) + m.entries.length) % m.entries.length;
+        else { this._manualStop(now, { auto: true }); return false; }
+      }
+      var entry = m.entries[idx];
+      if (!this._manualEntryAllowed(entry)) {
+        this._filterManualQueue();
+        if (!m.entries.length) { this._manualStop(now, { auto: true }); return false; }
+        idx = Math.max(0, Math.min(m.entries.length - 1, idx));
+        continue;
+      }
+      var e = this._manualEntryInfo(entry);
+      if (e.type === 'activity') {
+        if (!this._activityDefs) this._activityDefs = this._makeActivityDefs();
+        var def = this._activityDefs.filter(function (d) { return d.id === e.id; })[0];
+        if (!def) { m.lastError = 'Aktivität nicht verfügbar: ' + e.id; idx++; continue; }
+        if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
+        this._endContact();
+        m.index = idx; m.currentEntry = entry; m.transition = null;
+        m.current = { type: 'activity', id: def.id, start: now, dur: Infinity };
+        m.currentClip = def.id; m.currentLabel = e.name || def.name || def.id; m.playing = true; m.paused = false; m.lastError = '';
+        this._startActivity(def, now);
+        this._updateManualMetrics(now);
+        return true;
+      }
+      var info = this.clipInfo && this.clipInfo[e.clip];
+      if (!info || !this.clipMap || !this.clipMap[e.clip]) {
+        m.lastError = 'Clip nicht verfügbar: ' + e.clip;
+        if (m.entries.length <= 1) { this._manualStop(now, { auto: true }); return false; }
+        idx++;
+        if (idx >= m.entries.length) { if (m.loopAll) idx = 0; else { this._manualStop(now, { auto: true }); return false; } }
+        continue;
+      }
+      m.index = idx; m.currentEntry = entry; m.transition = null; m.lastError = '';
+      var targetPosture = this._manualPostureOfClip(e.clip);
+      var curPosture = this.posture;
+      var needsTrans = false;
+      if (curPosture !== targetPosture) {
+        var floorP = function (p) { return p === 'sitting' || p === 'lying' || p === 'kneeling'; };
+        if ((curPosture === 'standing' && (targetPosture === 'sitting' || targetPosture === 'lying' || targetPosture === 'kneeling')) ||
+            (floorP(curPosture) && targetPosture === 'standing')) needsTrans = true;
+      }
       if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
-      this._endContact();
-      m.current = { type: 'activity', id: def.id, start: now, dur: Infinity };
-      m.currentClip = def.id; m.currentLabel = e.name || def.id; m.playing = true; m.paused = false;
-      this._startActivity(def, now);
-      this._updateManualMetrics();
+      this._ensureCalmBase(0.5);
+      // Smooth posture-dependent crossfade between floor postures (sitting <-> lying).
+      this.manual.transitionFade = (!needsTrans && curPosture !== targetPosture)
+        ? ((targetPosture === 'lying' || curPosture === 'lying') ? 1.35 : 1.0) : 0;
+      if (needsTrans) this._manualBeginTransition(entry, targetPosture, now);
+      else this._manualStartClip(entry, now);
+      this._updateManualMetrics(now);
       return true;
     }
-    var info = this.clipInfo && this.clipInfo[e.clip];
-    if (!info) return this._manualAdvance(now);
-    var targetPosture = this._manualPostureOfClip(e.clip);
-    var curPosture = this.posture;
-    var needsTrans = false;
-    if (curPosture !== targetPosture) {
-      var floorP = function (p) { return p === 'sitting' || p === 'lying' || p === 'kneeling'; };
-      if ((curPosture === 'standing' && (targetPosture === 'sitting' || targetPosture === 'lying' || targetPosture === 'kneeling')) ||
-          (floorP(curPosture) && targetPosture === 'standing')) needsTrans = true;
-    }
-    if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
-    if (needsTrans) this._manualBeginTransition(entry, targetPosture, now);
-    else this._manualStartClip(entry, now);
-    this._updateManualMetrics();
-    return true;
+    this.manual.lastError = 'Keine gültige Animation in der Wiedergabeliste.';
+    this._manualStop(now, { auto: true });
+    return false;
   };
   CylinderEngine.prototype._manualStartClip = function (entry, now) {
-    var e = this._manualEntryInfo(entry); if (!e || !e.clip) return this._manualAdvance(now);
+    var e = this._manualEntryInfo(entry); if (!e || !e.clip) { this._manualStop(now, { auto: true }); return false; }
     var info = this.clipInfo && this.clipInfo[e.clip];
-    if (!info || !this.clipMap || !this.clipMap[e.clip]) return this._manualAdvance(now);
+    if (!info || !this.clipMap || !this.clipMap[e.clip]) { this.manual.lastError = 'Clip nicht verfügbar: ' + e.clip; this._manualStop(now, { auto: true }); return false; }
     this._setPosture(this._manualPostureOfClip(e.clip));
     var isStatic = !!info.static_pose || (Number(info.duration) || 0) < 0.5;
     var hold = Number(info.hold_s) || (isStatic ? 3.0 : 0);
@@ -2792,13 +2972,15 @@
     var loop = repeat || isStatic;
     this._endContact();
     if (this.activity.active || this.activity.manualMode) this._manualCancelActivity(now, true);
-    this._playOverride(e.clip, { layer: 'manual', fadeIn: 0.85, max: repeat ? 1e9 : Math.max(0.4, dur), loop: loop, rootMotion: false });
+    this._playOverride(e.clip, { layer: 'manual', fadeIn: this.manual.transitionFade || 0.85, max: repeat ? 1e9 : Math.max(0.4, dur), loop: loop, rootMotion: false });
+    this.manual.transitionFade = 0;
     this.manual.transition = null;
     this.manual.current = { type: 'clip', clip: e.clip, start: now, dur: dur, hold: hold, isStatic: isStatic, loop: loop };
     this.manual.currentClip = e.clip; this.manual.currentLabel = info.name || e.clip;
     this.manual.playing = true; this.manual.paused = false; this.manual.pausedAt = 0;
     this._pushRecentClip(e.clip);
-    this._updateManualMetrics();
+    this._updateManualMetrics(now);
+    return true;
   };
   CylinderEngine.prototype._manualBeginTransition = function (entry, targetPosture, now) {
     var cur = this.posture, phases = [];
@@ -2828,6 +3010,7 @@
     now = now || this.now();
     var m = this.manual;
     if (!m.active) return false;
+    if (m.loopClip && m.entries.length) return this._manualStartIndex(m.index, now);
     var next = m.index + 1;
     if (next >= m.entries.length) {
       if (m.loopAll) next = 0;
@@ -2851,7 +3034,7 @@
     if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' || this.override.layer === 'activity')) {
       try { this.override.action.paused = true; } catch (e) {}
     }
-    this._updateManualMetrics();
+    this._updateManualMetrics(now);
     return true;
   };
   CylinderEngine.prototype._manualResume = function (fromConv, now) {
@@ -2863,17 +3046,18 @@
     if (this.override) {
       try { this.override.action.paused = false; } catch (e) {}
       if (this.activity.manualMode || m.transition || (m.current && m.current.type === 'activity')) {
-        this.override.start += dt; this.override.until += dt; this.override.grace += dt;
+        if (isFinite(this.override.start)) this.override.start += dt;
+        if (isFinite(this.override.until)) this.override.until += dt;
+        if (isFinite(this.override.grace)) this.override.grace += dt;
       }
     }
     if (this.activity.manualMode) {
-      this.activity.phaseStart += dt;
-      if (this.contact.active) this.contact.start += dt;
+      if (isFinite(this.activity.phaseStart)) this.activity.phaseStart += dt;
+      if (this.contact && this.contact.active && isFinite(this.contact.start)) this.contact.start += dt;
     }
     if (m.transition) m.transition.phaseStart += dt;
-    else if (m.current && m.current.type === 'clip') m.current.start += dt;
-    else if (m.current && m.current.type === 'activity') m.current.start += dt;
-    this._updateManualMetrics();
+    else if (m.current && (m.current.type === 'clip' || m.current.type === 'activity')) m.current.start += dt;
+    this._updateManualMetrics(now);
     return true;
   };
   CylinderEngine.prototype._manualCancelActivity = function (now, keepOverride) {
@@ -2884,56 +3068,118 @@
     this.metrics.activityId = ''; this.metrics.activityGroup = ''; this.metrics.activityPhase = 0;
   };
   CylinderEngine.prototype._manualStop = function (now, opts) {
+    // Stopp beendet die Wiedergabe, bleibt aber im Betriebsmodus "Manuell" mit
+    // natürlicher Ruhehaltung. Erst "Zurück zu Live" aktiviert die Automatik wieder.
     now = now || this.now(); opts = opts || {};
     var m = this.manual;
     if (!m) return false;
-    var wasActive = m.active;
-    m.active = false; m.playing = false; m.paused = false; m.pausedByConv = false; m.pausedAt = 0; m.transition = null; m.current = null; m.currentEntry = null; m.currentClip = ''; m.currentLabel = '';
+    var wasActive = !!(m.active || m.pending);
     var wasManualActivity = this.activity.manualMode || this.activity.active;
     if (wasManualActivity) this._manualCancelActivity(now, true);
-    if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' || this.override.layer === 'activity')) this._endOverride(0.55);
+    this._endContact(); this.contactPeek = 0;
+    this._ensureCalmBase(0.6);
+    if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' || this.override.layer === 'activity')) this._endOverride(0.75);
     this.posture = 'standing';
-    var baseStand = this.baseClip === 'stand' || this.baseClip === 'breath' || this.baseClip === 'relaxed' || this.baseClip === 'weight_shift' || this.baseClip === 'gaze' || this.baseClip === 'stormi_idle_01';
-    if (!this.override) {
-      if (!this.baseAction) this._playBase(this.clipMap && this.clipMap.breath ? 'breath' : 'stand', 0.6);
-      else if (!baseStand) this._pendingBase = this.clipMap && this.clipMap.breath ? 'breath' : 'stand';
+    if (opts.returnToCenter || Math.abs(this.stage.x) > 0.01 || Math.abs(this.stage.z) > 0.01 || Math.abs(this._normYaw(this.stage.yaw)) > 0.02) {
+      this._moveStage({ dx: 0, dz: 0, dur: 0.9, front: true });
     }
-    this.activity.nextAt = now + (opts.auto ? 2.6 : 2.0);
-    this._updateManualMetrics();
+    m.active = false; m.playing = false; m.paused = false; m.pausedByConv = false; m.pausedAt = 0;
+    m.transition = null; m.current = null; m.currentEntry = null; m.currentClip = ''; m.currentLabel = '';
+    m.pending = false; m.pendingPayload = null; m.pendingSince = 0;
+    m.elapsed = 0; m.duration = 0; m.progress = 0;
+    this._updateManualMetrics(now);
     return wasActive;
+  };
+  CylinderEngine.prototype._manualReturnToLive = function () {
+    var now = this.now();
+    var wasManual = this.operatingMode === 'manual' || this.manual.active;
+    if (this.activity.manualMode || this.activity.active) this._manualCancelActivity(now, true);
+    this._endContact(); this.contactPeek = 0;
+    this._ensureCalmBase(0.6);
+    if (this.override && (this.override.layer === 'manual' || this.override.layer === 'manual_transition' || this.override.layer === 'activity')) this._endOverride(0.75);
+    this.posture = 'standing';
+    if (Math.abs(this.stage.x) > 0.01 || Math.abs(this.stage.z) > 0.01 || Math.abs(this._normYaw(this.stage.yaw)) > 0.02) {
+      this._moveStage({ dx: 0, dz: 0, dur: 0.9, front: true });
+    }
+    var m = this.manual;
+    m.active = false; m.playing = false; m.paused = false; m.pausedByConv = false; m.pausedAt = 0;
+    m.transition = null; m.current = null; m.currentEntry = null; m.currentClip = ''; m.currentLabel = '';
+    m.pending = false; m.pendingPayload = null; m.pendingSince = 0;
+    m.elapsed = 0; m.duration = 0; m.progress = 0; m.lastError = '';
+    this.operatingMode = 'live';
+    this.activity.conversationPaused = false;
+    this.activity.nextAt = now + 2.2 + Math.random() * 1.6;
+    this.nextGestureAt = now + 6 + Math.random() * 6;
+    this._updateManualMetrics(now);
+    return wasManual;
   };
   CylinderEngine.prototype._manualSetLoop = function (payload) {
     payload = payload || {};
     if (payload.loopAll !== undefined) this.manual.loopAll = !!payload.loopAll;
     if (payload.loopClip !== undefined) this.manual.loopClip = !!payload.loopClip;
-    this._updateManualMetrics();
+    if (this.manual.pendingPayload) { this.manual.pendingPayload.loopAll = this.manual.loopAll; this.manual.pendingPayload.loopClip = this.manual.loopClip; }
+    this._updateManualMetrics(this.now());
     return true;
   };
-  CylinderEngine.prototype._updateManualMetrics = function () {
+  CylinderEngine.prototype._updateManualMetrics = function (now) {
     var m = this.manual, out = this.metrics;
+    if (now === undefined) now = this.now();
+    var elapsed = 0, duration = 0, progress = 0;
+    if (m.active && m.current) {
+      var tn = m.paused && m.pausedAt ? m.pausedAt : now;
+      if (m.transition) {
+        var tr = m.transition, ph = tr.phases[tr.phase];
+        elapsed = Math.max(0, tn - tr.phaseStart); duration = ph ? ph.dur : 0;
+        progress = duration > 0 ? clamp(elapsed / duration, 0, 1) : 0;
+      } else if (m.current.type === 'clip') {
+        elapsed = Math.max(0, tn - m.current.start);
+        duration = m.current.dur === Infinity ? 0 : Math.max(0, m.current.dur || 0);
+        progress = duration > 0 ? clamp(elapsed / duration, 0, 1) : 0;
+      } else if (m.current.type === 'activity' || m.current.type === 'transition') {
+        elapsed = Math.max(0, tn - m.current.start);
+        duration = m.current.dur === Infinity ? 0 : Math.max(0, m.current.dur || 0);
+      }
+    }
+    m.elapsed = Math.round(elapsed * 100) / 100; m.duration = Math.round(duration * 100) / 100; m.progress = Math.round(progress * 1000) / 1000;
+    out.mode = this.operatingMode;
     out.manualActive = !!m.active; out.manualPlaying = !!m.playing; out.manualPaused = !!m.paused;
+    out.manualPending = !!m.pending; out.manualStopped = (this.operatingMode === 'manual' && !m.active && !m.pending);
     out.manualIndex = m.index; out.manualCount = (m.entries || []).length;
     out.manualClip = m.currentClip || ''; out.manualLabel = m.currentLabel || '';
     out.manualLoopAll = !!m.loopAll; out.manualLoopClip = !!m.loopClip;
     out.manualTransition = !!(m.transition);
+    out.manualElapsed = m.elapsed; out.manualDuration = m.duration; out.manualProgress = m.progress;
+    out.manualError = m.lastError || '';
   };
   CylinderEngine.prototype._updateManual = function (now, dt) {
     var m = this.manual;
     if (!m) return;
-    if (!m.active) { this._updateManualMetrics(); return; }
+    if (this.operatingMode !== 'manual') { this._updateManualMetrics(now); return; }
+    if (m.pending) {
+      // Never report running while waiting for clips/model; expire a stale pending start.
+      if (m.pendingSince && now - m.pendingSince > 45) {
+        m.lastError = 'Anzeige konnte die Animation nicht rechtzeitig laden.';
+        this._manualStop(now, { auto: true });
+      }
+      this._updateManualMetrics(now); return;
+    }
+    if (!m.active) { this._updateManualMetrics(now); return; }
     var busy = (this.state === 'ATTENTIVE' || this.state === 'LISTENING' || this.state === 'THINKING' || this.state === 'SPEAKING');
     if (busy) {
       if (!m.pausedByConv && m.playing) { this._manualPause(true, now); m.pausedByConv = true; }
-      this._updateManualMetrics(); return;
+      this._updateManualMetrics(now); return;
     }
     if (m.pausedByConv) { m.pausedByConv = false; this._manualResume(true, now); }
-    if (m.paused) { this._updateManualMetrics(); return; }
+    if (m.paused) { this._updateManualMetrics(now); return; }
     if (m.transition) {
       var tr = m.transition, ph = tr.phases[tr.phase];
       if (now - tr.phaseStart >= ph.dur) {
         tr.phase++;
         if (tr.phase >= tr.phases.length) {
-          var te = tr.targetEntry; m.transition = null; this._manualStartClip(te, now);
+          var te = tr.targetEntry, tgtPost = tr.targetPosture;
+          m.transition = null;
+          m.transitionFade = (tgtPost === 'lying' ? 1.25 : 0.9);
+          this._manualStartClip(te, now);
         } else {
           tr.phaseStart = now;
           var np = tr.phases[tr.phase];
@@ -2943,22 +3189,22 @@
           this._playOverride(np.clip, { layer: 'manual_transition', fadeIn: 0.7, max: np.dur, loop: false, rootMotion: false });
         }
       }
-      this._updateManualMetrics(); return;
+      this._updateManualMetrics(now); return;
     }
-    if (this.activity.manualMode) { this._updateManualMetrics(); return; }
+    if (this.activity.manualMode) { this._updateManualMetrics(now); return; }
     var cur = m.current;
-    if (cur && cur.type === 'clip') {
-      if (cur.dur !== Infinity && now - cur.start >= cur.dur) { this._manualAdvance(now); }
+    if (cur && cur.type === 'clip' && cur.dur !== Infinity && now - cur.start >= cur.dur) {
+      this._manualAdvance(now);
     }
-    this._updateManualMetrics();
+    this._updateManualMetrics(now);
   };
   CylinderEngine.prototype.manualPlay = function (payload) { return this._manualPlay(payload || {}, this.now()); };
   CylinderEngine.prototype.manualPause = function () { return this._manualPause(false, this.now()); };
   CylinderEngine.prototype.manualResume = function () { return this._manualResume(false, this.now()); };
   CylinderEngine.prototype.manualStop = function () { return this._manualStop(this.now(), { auto: false }); };
-  CylinderEngine.prototype.manualNext = function () { return this._manualAdvance(this.now()); };
-  CylinderEngine.prototype.manualPrev = function () { return this._manualPrev(this.now()); };
-  CylinderEngine.prototype.manualAuto = function () { return this._manualStop(this.now(), { auto: true }); };
+  CylinderEngine.prototype.manualNext = function () { if (this.operatingMode !== 'manual') return false; this._manualAdvance(this.now()); return true; };
+  CylinderEngine.prototype.manualPrev = function () { if (this.operatingMode !== 'manual') return false; this._manualPrev(this.now()); return true; };
+  CylinderEngine.prototype.manualAuto = function () { this._manualReturnToLive(); return true; };
   CylinderEngine.prototype.manualSetLoop = function (payload) { return this._manualSetLoop(payload || {}); };
   CylinderEngine.prototype.manualSetQueue = function (payload) {
     payload = payload || {};
@@ -2969,12 +3215,18 @@
     if (payload.loopAll !== undefined) m.loopAll = !!payload.loopAll;
     if (payload.loopClip !== undefined) m.loopClip = !!payload.loopClip;
     this._filterManualQueue();
-    if (!m.active) {
+    if (m.pending && m.pendingPayload) {
+      m.pendingPayload.entries = m.entries.slice();
+      m.pendingPayload.loopAll = m.loopAll; m.pendingPayload.loopClip = m.loopClip;
+      m.pendingPayload.index = Math.max(0, Math.min(Math.max(0, m.entries.length - 1), Number.isFinite(Number(payload.index)) ? Number(payload.index) : m.index));
+      m.index = m.pendingPayload.index;
+      this._updateManualMetrics(now); return true;
+    }
+    if (this.operatingMode !== 'manual' || !m.active) {
       var idx = Number.isFinite(Number(payload.index)) ? Number(payload.index) : 0;
-      m.index = Math.max(0, Math.min(Math.max(0, m.entries.length - 1), idx));
-      m.currentEntry = null; m.currentClip = ''; m.currentLabel = '';
-      this._updateManualMetrics();
-      return true;
+      m.index = Math.max(0, Math.min(Math.max(0, m.entries.length - 1), Math.floor(idx)));
+      if (!m.active) { m.currentEntry = null; m.currentClip = ''; m.currentLabel = ''; }
+      this._updateManualMetrics(now); return true;
     }
     if (oldKey) {
       var found = -1;
@@ -2982,15 +3234,11 @@
       if (found >= 0) {
         // Reorder/add/remove other entries without interrupting the current playback.
         m.index = found; m.currentEntry = m.entries[found];
-        this._updateManualMetrics();
-        return true;
+        this._updateManualMetrics(now); return true;
       }
       // Current entry was removed while playing: switch cleanly to the next remaining
-      // entry (or stop to Live if the playlist became empty).
-      if (!m.entries.length) {
-        this._manualStop(now, { auto: true });
-        return true;
-      }
+      // entry (or stop to manual rest if the playlist became empty).
+      if (!m.entries.length) { this._manualStop(now, { auto: true }); return true; }
       var target = Math.max(0, Math.min(m.entries.length - 1, oldIndex));
       return this._manualStartIndex(target, now);
     }
@@ -2998,14 +3246,16 @@
     if (!m.current) { this._manualStartIndex(m.index, now); return true; }
     var idx2 = Number.isFinite(Number(payload.index)) ? Number(payload.index) : 0;
     m.index = Math.max(0, Math.min(m.entries.length - 1, idx2));
-    this._updateManualMetrics();
+    this._updateManualMetrics(now);
     return true;
   };
   CylinderEngine.prototype.getManualState = function () {
     var m = this.manual;
-    return { active: !!m.active, playing: !!m.playing, paused: !!m.paused, pausedByConv: !!m.pausedByConv,
+    return { mode: this.operatingMode || 'live', active: !!m.active, playing: !!m.playing, paused: !!m.paused, pausedByConv: !!m.pausedByConv,
+      pending: !!m.pending, stopped: (this.operatingMode === 'manual' && !m.active && !m.pending),
       index: m.index, count: (m.entries || []).length, loopAll: !!m.loopAll, loopClip: !!m.loopClip,
       currentClip: m.currentClip || '', currentLabel: m.currentLabel || '', transition: !!m.transition,
+      elapsed: m.elapsed || 0, duration: m.duration || 0, progress: m.progress || 0, error: m.lastError || '',
       entries: (m.entries || []).map(function (e) { return { type: e.type, clip: e.clip || '', id: e.id || '', name: e.name || '' }; }) };
   };
 

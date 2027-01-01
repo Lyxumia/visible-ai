@@ -1,0 +1,106 @@
+{
+ "version": "v88",
+ "checks": {
+  "offline_play_waits_visible": true,
+  "offline_pending_starts_on_reconnect": true,
+  "offline_status_honest": true,
+  "second_offline_pending_visible": true,
+  "cancelled_pending_no_stale_start": true,
+  "two_sessions_listed": true,
+  "command_targets_primary_session_B": true,
+  "after_close_fallback_honest": true,
+  "fallback_control_works": true,
+  "loading_start_honest_pending": true,
+  "loading_pending_starts_confirmed": true,
+  "no_page_errors": true
+ },
+ "steps": [
+  {
+   "offline_after_play": {
+    "ack": "Wartet auf Verbindung – Start wird nach Verbinden ausgeführt …",
+    "cancel_visible": true
+   }
+  },
+  {
+   "offline_then_ready": {
+    "ack": "Bestätigt · läuft · Spielerische Geste · Zwinkern",
+    "engine": {
+     "mode": "manual",
+     "active": true,
+     "clip": "ls_date_wink",
+     "tr": false
+    }
+   }
+  },
+  {
+   "cancel_then_reopen": {
+    "ack": "Bereit · Zylinderanzeige verbunden · Live-Modus",
+    "engine": {
+     "mode": "live",
+     "active": false,
+     "clip": ""
+    }
+   }
+  },
+  {
+   "two_sessions": {
+    "primary": "cyl-myd3vxz8-g6px3s",
+    "A": "cyl-myd3vtmg-hyh0vh",
+    "B": "cyl-myd3vxz8-g6px3s",
+    "count": 8
+   }
+  },
+  {
+   "session_target": {
+    "A": {
+     "mode": "manual",
+     "active": true,
+     "clip": "stand"
+    },
+    "B": {
+     "mode": "manual",
+     "active": true,
+     "clip": "ls_date_wink"
+    },
+    "ack": "Bestätigt · läuft · Spielerische Geste · Zwinkern"
+   }
+  },
+  {
+   "after_B_close": {
+    "primary": "cyl-myd3vtmg-hyh0vh",
+    "A": "cyl-myd3vtmg-hyh0vh",
+    "title": "Zylinderanzeige verbunden · bereit",
+    "activity": "Aktuelle Animation: Ruhig stehen · läuft · 1/1",
+    "ack": "Bestätigt · läuft · Ruhig stehen"
+   }
+  },
+  {
+   "loading_seen": "Zylinderanzeige verbunden · lädt noch",
+   "during_load": {
+    "ack": "Anzeige lädt – Wiedergabe wird vorbereitet …",
+    "title": "Zylinderanzeige verbunden · lädt noch",
+    "activity": "Aktuelle Aktivität: Anzeige lädt …",
+    "engine": {
+     "mode": "manual",
+     "active": false,
+     "pending": true,
+     "clip": ""
+    }
+   }
+  },
+  {
+   "after_load": {
+    "ack": "Bestätigt · Übergang",
+    "engine": {
+     "mode": "manual",
+     "active": true,
+     "pending": false,
+     "clip": "a2_knien_02",
+     "tr": true
+    }
+   }
+  }
+ ],
+ "page_errors": [],
+ "ok": true
+}
