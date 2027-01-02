@@ -84,7 +84,7 @@
   /* ---------------------------- Engine ---------------------------- */
   function initEngine() {
     state.engine = new window.CylinderEngine(els.canvas, {
-      avatar: 'mateo_busch', outfit: 'alltag', autoLoad: false,
+      avatar: 'mateo_mateo', outfit: 'alltag', autoLoad: false,
       onLoaded: function (avatar, outfit) {
         sr('Avatar geladen: ' + avatar);
         sendHeartbeat();
@@ -1004,7 +1004,7 @@
     });
     tryUnlockAudio();
     loadConfig().then(function (j) {
-      if (!j) { state.engine.setConfig({ avatar: 'mateo_busch', outfit: 'alltag' }); }
+      if (!j) { state.engine.setConfig({ avatar: 'mateo_mateo', outfit: 'alltag' }); }
     });
     connectWs();
     state.configTimer = setInterval(function () { loadConfig(); }, 1500);

@@ -1,0 +1,210 @@
+{
+ "version": "v83-v91",
+ "avatar": "lorenz_walter",
+ "timestamp": "2027-01-02 12:49:11",
+ "method": "Real server TTS preview WAV + viseme timeline played in real Cylinder page (headless Edge/WebGL); canvas + same audio recorded via MediaRecorder, converted with ffmpeg. Visual inspection via extracted contact sheets.",
+ "limits": [
+  "Headless desktop browser; no physical cylinder/iPhone/microphone."
+ ],
+ "samples": [
+  {
+   "id": "de_greeting",
+   "title": "Deutsch · Begrüßung",
+   "avatar": "lorenz_walter",
+   "text": "Hallo, ich bin Lorenz Walter. Schön, dass du da bist!",
+   "emotion": "freundlich",
+   "preview_tts_ms": 199,
+   "audio_duration": 3.878,
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": null,
+   "video": "docs/cylinder_v91/lipsync/lorenz_walter/de_greeting.mp4",
+   "webm": "docs/cylinder_v91/lipsync/lorenz_walter/de_greeting.webm",
+   "wav": "docs/cylinder_v91/lipsync/lorenz_walter/de_greeting.wav",
+   "contact_sheet": "docs/cylinder_v91/lipsync/lorenz_walter/de_greeting_contact.jpg",
+   "video_info": {
+    "duration": 5.12,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 120,
+    "max_jaw_deg": 4.7,
+    "max_lip_closure": 0.81,
+    "open_frames": 89,
+    "close_frames": 3,
+    "width_frames": 39,
+    "round_frames": 30,
+    "expressions_seen": [
+     "freundlich"
+    ]
+   },
+   "recording_bytes": 1331527
+  },
+  {
+   "id": "de_emotional",
+   "title": "Deutsch · emotionale Antwort",
+   "avatar": "lorenz_walter",
+   "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel!",
+   "emotion": "fröhlich",
+   "preview_tts_ms": 162,
+   "audio_duration": 3.614,
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": null,
+   "video": "docs/cylinder_v91/lipsync/lorenz_walter/de_emotional.mp4",
+   "webm": "docs/cylinder_v91/lipsync/lorenz_walter/de_emotional.webm",
+   "wav": "docs/cylinder_v91/lipsync/lorenz_walter/de_emotional.wav",
+   "contact_sheet": "docs/cylinder_v91/lipsync/lorenz_walter/de_emotional_contact.jpg",
+   "video_info": {
+    "duration": 4.87,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 113,
+    "max_jaw_deg": 4.6,
+    "max_lip_closure": 0.74,
+    "open_frames": 86,
+    "close_frames": 3,
+    "width_frames": 55,
+    "round_frames": 11,
+    "expressions_seen": [
+     "froehlich"
+    ]
+   },
+   "recording_bytes": 1038152
+  },
+  {
+   "id": "de_long",
+   "title": "Deutsch · längerer Text",
+   "avatar": "lorenz_walter",
+   "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+   "emotion": "freundlich",
+   "preview_tts_ms": 385,
+   "audio_duration": 11.9,
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": null,
+   "video": "docs/cylinder_v91/lipsync/lorenz_walter/de_long.mp4",
+   "webm": "docs/cylinder_v91/lipsync/lorenz_walter/de_long.webm",
+   "wav": "docs/cylinder_v91/lipsync/lorenz_walter/de_long.wav",
+   "contact_sheet": "docs/cylinder_v91/lipsync/lorenz_walter/de_long_contact.jpg",
+   "video_info": {
+    "duration": 13.15,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 320,
+    "max_jaw_deg": 4.6,
+    "max_lip_closure": 0.99,
+    "open_frames": 283,
+    "close_frames": 16,
+    "width_frames": 177,
+    "round_frames": 44,
+    "expressions_seen": [
+     "freundlich"
+    ]
+   },
+   "recording_bytes": 3427683
+  },
+  {
+   "id": "es_sentence",
+   "title": "Spanisch · Satz",
+   "avatar": "lorenz_walter",
+   "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+   "emotion": "fröhlich",
+   "preview_tts_ms": 192,
+   "audio_duration": 5.582,
+   "voice": "piper:es_ES-sharvard-medium",
+   "voice_es": "piper:es_ES-sharvard-medium",
+   "video": "docs/cylinder_v91/lipsync/lorenz_walter/es_sentence.mp4",
+   "webm": "docs/cylinder_v91/lipsync/lorenz_walter/es_sentence.webm",
+   "wav": "docs/cylinder_v91/lipsync/lorenz_walter/es_sentence.wav",
+   "contact_sheet": "docs/cylinder_v91/lipsync/lorenz_walter/es_sentence_contact.jpg",
+   "video_info": {
+    "duration": 6.87,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 162,
+    "max_jaw_deg": 5.1,
+    "max_lip_closure": 0.88,
+    "open_frames": 136,
+    "close_frames": 16,
+    "width_frames": 60,
+    "round_frames": 42,
+    "expressions_seen": [
+     "froehlich"
+    ]
+   },
+   "recording_bytes": 1749218
+  }
+ ],
+ "checks": {
+  "all_videos_recorded": true,
+  "all_videos_have_audio": true,
+  "max_jaw_deg": 5.1,
+  "jaw_within_limit": true,
+  "lip_closure_observed": true,
+  "width_and_round_shapes_observed": true,
+  "expressions_visible_while_speaking": true,
+  "page_errors": []
+ },
+ "page_errors": []
+}

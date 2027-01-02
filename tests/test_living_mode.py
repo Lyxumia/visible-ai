@@ -16,11 +16,12 @@ from app import config, db, jannik, living
 
 ROOT = Path(__file__).resolve().parent.parent
 AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-           "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+           "ian_francis", "johnny_schwarz", "matthias_schweighoefer",
+           "sun_jian_qi", "lorenz_walter", "mateo_mateo")
 
 
 class LivingCatalogTests(unittest.TestCase):
-    def test_all_eight_avatars_have_individual_profiles_and_full_day_plans(self):
+    def test_all_ten_avatars_have_individual_profiles_and_full_day_plans(self):
         cfg = config.load_config()
         profiles = {}
         for aid in AVATARS:

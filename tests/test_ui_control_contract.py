@@ -114,7 +114,8 @@ class UiControlContractTests(unittest.TestCase):
     def test_avatar_wake_words_follow_selected_avatar(self):
         cfg = dict(config.DEFAULT_CONFIG)
         for aid, name in (("mark_phillips", "Mark"), ("matthias_schweighoefer", "Matthias"),
-                          ("mateo_busch", "Mateo Busch"), ("mateo", "Mateo")):
+                          ("sun_jian_qi", "Sun Jian Qi"), ("lorenz_walter", "Lorenz Walter"),
+                          ("mateo_mateo", "Mateo Mateo"), ("mateo", "Mateo")):
             c = json.loads(json.dumps(cfg))
             c["active_avatar"] = aid
             c["personality"].update(c["avatar_personas"][aid])
@@ -134,7 +135,8 @@ class WakeNameAndChatTests(unittest.TestCase):
         cfg = json.loads(json.dumps(config.DEFAULT_CONFIG))
         for aid, name in (("mark_phillips", "Mark"), ("colten_derozen", "Colten"),
                           ("jannik_schumann", "Jannik"), ("ian_francis", "Ian"),
-                          ("matthias_schweighoefer", "Matthias"), ("mateo_busch", "Mateo Busch")):
+                          ("matthias_schweighoefer", "Matthias"), ("sun_jian_qi", "Sun Jian Qi"),
+                          ("lorenz_walter", "Lorenz Walter"), ("mateo_mateo", "Mateo Mateo")):
             c = json.loads(json.dumps(cfg))
             c["active_avatar"] = aid
             c["personality"].update(c["avatar_personas"][aid])
@@ -147,7 +149,9 @@ class WakeNameAndChatTests(unittest.TestCase):
 
 class SceneAndAtlasGeneralizationTests(unittest.TestCase):
     AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-               "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+               "ian_francis", "johnny_schwarz", "matthias_schweighoefer",
+               "sun_jian_qi", "lorenz_walter", "mateo_mateo")
+    NEW_AVATARS = {"sun_jian_qi": "SunJianQi", "lorenz_walter": "LorenzWalter", "mateo_mateo": "MateoMateo"}
 
     @staticmethod
     def _glb(doc_path):
@@ -184,14 +188,12 @@ class SceneAndAtlasGeneralizationTests(unittest.TestCase):
         for aid in self.AVATARS:
             basis = self._base_color_bytes(ROOT / f"assets/avatar3d/{aid}_basis.glb")
             nude = self._base_color_bytes(ROOT / f"assets/avatar3d/{aid}_nude.glb")
-            if aid == "matthias_schweighoefer":
-                # v62: Matthias' original base atlas carries painted black shorts; his
-                # Basis body uses the cleaned Nude body atlas (penis material stays separate).
+            if aid in ("matthias_schweighoefer", "lorenz_walter"):
+                # Matthias' original base atlas carries painted black shorts; Lorenz'
+                # source Basis/Nude diffuse are byte-identical.
                 self.assertEqual(basis, nude, aid)
             else:
                 self.assertNotEqual(basis, nude, aid)
-            # Basis must keep the base body's own first-version atlas; the Nude atlas
-            # has a different penile UV layout and deformed the Basis penis in v51-v60.
             bdoc, _ = self._glb(ROOT / f"assets/avatar3d/{aid}_basis.glb")
             ndoc, _ = self._glb(ROOT / f"assets/avatar3d/{aid}_nude.glb")
             def diffuse_name(doc):
@@ -202,9 +204,14 @@ class SceneAndAtlasGeneralizationTests(unittest.TestCase):
                         continue
                     return doc["images"][doc["textures"][tex["index"]]["source"]].get("name", "")
                 return ""
-            if aid != "matthias_schweighoefer":
-                self.assertNotIn("nude", diffuse_name(bdoc).lower(), aid)
-            self.assertIn("nude", diffuse_name(ndoc).lower(), aid)
+            if aid in self.NEW_AVATARS:
+                stem = self.NEW_AVATARS[aid]
+                self.assertIn(stem, diffuse_name(bdoc), aid)
+                self.assertIn(stem, diffuse_name(ndoc), aid)
+            else:
+                if aid != "matthias_schweighoefer":
+                    self.assertNotIn("nude", diffuse_name(bdoc).lower(), aid)
+                self.assertIn("nude", diffuse_name(ndoc).lower(), aid)
         exporter = (ROOT / "Avatare/Skripte/export_avatar3d_glb.py").read_text(encoding="utf-8")
         self.assertIn("keep the base body's own base atlas", exporter)
         self.assertNotIn("use it on the base body's non-penile material slots", exporter)

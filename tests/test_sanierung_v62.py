@@ -9,7 +9,8 @@ from app import config, jannik, living
 
 ROOT = Path(__file__).resolve().parent.parent
 AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-           "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+           "ian_francis", "johnny_schwarz", "matthias_schweighoefer",
+           "sun_jian_qi", "lorenz_walter", "mateo_mateo")
 
 
 class CuratedOfferingTests(unittest.TestCase):
@@ -116,7 +117,7 @@ class CuratedOfferingTests(unittest.TestCase):
         self.assertIn("var angles = [-28 * Math.PI / 180, 28 * Math.PI / 180];", js)
         self.assertIn("b__L_UpperArm__", js)
 
-    def test_all_eight_avatar_models_remain_present_and_protected(self):
+    def test_all_ten_avatar_models_remain_present_and_protected(self):
         for av in AVATARS:
             for outfit in ("alltag", "sport", "nude", "basis"):
                 self.assertTrue((ROOT / f"assets/avatar3d/{av}_{outfit}.glb").is_file(), (av, outfit))
@@ -160,7 +161,7 @@ class UiAndLiveStabilityTests(unittest.TestCase):
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
         self.assertNotIn("client.navigate", sw)
         self.assertIn("sw-activated", sw)
-        self.assertIn("VERSION = 'mateo-v90'", sw)
+        self.assertIn("VERSION = 'mateo-v91'", sw)
 
 
 if __name__ == "__main__":

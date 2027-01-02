@@ -12,7 +12,8 @@ from app import config, jannik, living
 
 ROOT = Path(__file__).resolve().parent.parent
 AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-           "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+           "ian_francis", "johnny_schwarz", "matthias_schweighoefer",
+           "sun_jian_qi", "lorenz_walter", "mateo_mateo")
 
 
 class PairCatalogTests(unittest.TestCase):
@@ -75,13 +76,13 @@ class DualLivingTests(unittest.TestCase):
         ctrl.set_avatar(primary)
         return ctrl
 
-    def test_all_eight_avatars_and_28_pairings_produce_valid_companion_actions(self):
+    def test_all_ten_avatars_and_45_pairings_produce_valid_companion_actions(self):
         ts = datetime(2026, 12, 20, 15, 0).timestamp()
         pairs_done = set()
         for i, a in enumerate(AVATARS):
             for b in AVATARS[i + 1:]:
                 pairs_done.add(tuple(sorted((a, b))))
-        self.assertEqual(len(pairs_done), 28)
+        self.assertEqual(len(pairs_done), 45)
         # Exercise every unordered pairing once (primary a, companion b).
         checked = 0
         for a, b in sorted(pairs_done):
@@ -104,7 +105,7 @@ class DualLivingTests(unittest.TestCase):
             self.assertNotEqual(act["outfit"], "nude")
             self.assertNotEqual(comp["outfit"], "nude")
             checked += 1
-        self.assertEqual(checked, 28)
+        self.assertEqual(checked, 45)
 
     def test_shared_and_parallel_modes_and_sleep_offset(self):
         ts = datetime(2026, 12, 20, 15, 0).timestamp()

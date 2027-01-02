@@ -22,7 +22,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 EDGE = "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"
-OUT = ROOT / "docs" / "cylinder_v90"
+OUT = Path(os.environ.get("MATEO_VISUAL_OUT") or (ROOT / "docs" / "cylinder_v90"))
 ACC = OUT / "acceptance"
 VID = OUT / "videos"
 TMP = Path("/tmp/v90_visual")
@@ -247,7 +247,7 @@ def disc_acceptance(pw, res):
                 sheet.paste(im, ((i % cols) * 240, (i // cols) * 384))
             sheet.save(ACC / "disc_contact_sheet.jpg", quality=88)
         res["disc"] = {"checks": checks, "monitor": mon, "variants_seen": sorted(variants_seen), "variant_tries": variant_tries,
-                       "video": {"file": "docs/cylinder_v90/videos/disc_interactions.mp4", **vstats},
+                       "video": {"file": str(vid_dst.relative_to(ROOT)), **vstats},
                        "play_command": play, "shots": shots}
     finally:
         try:
@@ -393,7 +393,7 @@ def transitions_acceptance(pw, res):
             for i, im in enumerate(imgs):
                 sheet.paste(im, ((i % cols) * 240, (i // cols) * 384))
             sheet.save(ACC / "transitions_contact_sheet.jpg", quality=88)
-        res["transitions"] = {"checks": checks, "steps": steps, "video": {"file": "docs/cylinder_v90/videos/transitions.mp4", **vstats},
+        res["transitions"] = {"checks": checks, "steps": steps, "video": {"file": str(vid_dst.relative_to(ROOT)), **vstats},
                               "stats": {"maxPelDelta": round(mon.get("maxPelDelta", 9), 4), "maxHeadDelta": round(mon.get("maxHeadDelta", 9), 4),
                                         "footMin": mon.get("footMin"), "footMax": mon.get("footMax"), "layerGaps": mon.get("layerGaps"),
                                         "sitPelMax": round(sit_pel_max, 3), "liePelMax": round(lie_pel_max, 3),
@@ -411,7 +411,7 @@ def transitions_acceptance(pw, res):
 
 def main() -> int:
     ACC.mkdir(parents=True, exist_ok=True); VID.mkdir(parents=True, exist_ok=True)
-    res = {"version": "v90", "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"), "base": BASE}
+    res = {"version": os.environ.get("MATEO_VISUAL_VERSION") or "v90", "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"), "base": BASE}
     try:
         with sync_playwright() as pw:
             disc_acceptance(pw, res)

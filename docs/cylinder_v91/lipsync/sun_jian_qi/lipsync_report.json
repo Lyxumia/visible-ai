@@ -1,0 +1,210 @@
+{
+ "version": "v83-v91",
+ "avatar": "sun_jian_qi",
+ "timestamp": "2027-01-02 12:48:33",
+ "method": "Real server TTS preview WAV + viseme timeline played in real Cylinder page (headless Edge/WebGL); canvas + same audio recorded via MediaRecorder, converted with ffmpeg. Visual inspection via extracted contact sheets.",
+ "limits": [
+  "Headless desktop browser; no physical cylinder/iPhone/microphone."
+ ],
+ "samples": [
+  {
+   "id": "de_greeting",
+   "title": "Deutsch · Begrüßung",
+   "avatar": "sun_jian_qi",
+   "text": "Hallo, ich bin Sun Jian Qi. Schön, dass du da bist!",
+   "emotion": "freundlich",
+   "preview_tts_ms": 260,
+   "audio_duration": 3.724,
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": null,
+   "video": "docs/cylinder_v91/lipsync/sun_jian_qi/de_greeting.mp4",
+   "webm": "docs/cylinder_v91/lipsync/sun_jian_qi/de_greeting.webm",
+   "wav": "docs/cylinder_v91/lipsync/sun_jian_qi/de_greeting.wav",
+   "contact_sheet": "docs/cylinder_v91/lipsync/sun_jian_qi/de_greeting_contact.jpg",
+   "video_info": {
+    "duration": 4.98,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 116,
+    "max_jaw_deg": 4.6,
+    "max_lip_closure": 0.71,
+    "open_frames": 80,
+    "close_frames": 2,
+    "width_frames": 40,
+    "round_frames": 26,
+    "expressions_seen": [
+     "freundlich"
+    ]
+   },
+   "recording_bytes": 1254707
+  },
+  {
+   "id": "de_emotional",
+   "title": "Deutsch · emotionale Antwort",
+   "avatar": "sun_jian_qi",
+   "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel!",
+   "emotion": "fröhlich",
+   "preview_tts_ms": 150,
+   "audio_duration": 3.47,
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": null,
+   "video": "docs/cylinder_v91/lipsync/sun_jian_qi/de_emotional.mp4",
+   "webm": "docs/cylinder_v91/lipsync/sun_jian_qi/de_emotional.webm",
+   "wav": "docs/cylinder_v91/lipsync/sun_jian_qi/de_emotional.wav",
+   "contact_sheet": "docs/cylinder_v91/lipsync/sun_jian_qi/de_emotional_contact.jpg",
+   "video_info": {
+    "duration": 4.7,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 110,
+    "max_jaw_deg": 5,
+    "max_lip_closure": 0.64,
+    "open_frames": 82,
+    "close_frames": 4,
+    "width_frames": 46,
+    "round_frames": 13,
+    "expressions_seen": [
+     "froehlich"
+    ]
+   },
+   "recording_bytes": 1199697
+  },
+  {
+   "id": "de_long",
+   "title": "Deutsch · längerer Text",
+   "avatar": "sun_jian_qi",
+   "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+   "emotion": "freundlich",
+   "preview_tts_ms": 369,
+   "audio_duration": 11.274,
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": null,
+   "video": "docs/cylinder_v91/lipsync/sun_jian_qi/de_long.mp4",
+   "webm": "docs/cylinder_v91/lipsync/sun_jian_qi/de_long.webm",
+   "wav": "docs/cylinder_v91/lipsync/sun_jian_qi/de_long.wav",
+   "contact_sheet": "docs/cylinder_v91/lipsync/sun_jian_qi/de_long_contact.jpg",
+   "video_info": {
+    "duration": 12.53,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 305,
+    "max_jaw_deg": 4.7,
+    "max_lip_closure": 0.88,
+    "open_frames": 264,
+    "close_frames": 14,
+    "width_frames": 170,
+    "round_frames": 41,
+    "expressions_seen": [
+     "freundlich"
+    ]
+   },
+   "recording_bytes": 3479692
+  },
+  {
+   "id": "es_sentence",
+   "title": "Spanisch · Satz",
+   "avatar": "sun_jian_qi",
+   "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+   "emotion": "fröhlich",
+   "preview_tts_ms": 181,
+   "audio_duration": 5.132,
+   "voice": "piper:es_ES-sharvard-medium",
+   "voice_es": "piper:es_ES-sharvard-medium",
+   "video": "docs/cylinder_v91/lipsync/sun_jian_qi/es_sentence.mp4",
+   "webm": "docs/cylinder_v91/lipsync/sun_jian_qi/es_sentence.webm",
+   "wav": "docs/cylinder_v91/lipsync/sun_jian_qi/es_sentence.wav",
+   "contact_sheet": "docs/cylinder_v91/lipsync/sun_jian_qi/es_sentence_contact.jpg",
+   "video_info": {
+    "duration": 6.35,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 151,
+    "max_jaw_deg": 5.1,
+    "max_lip_closure": 0.86,
+    "open_frames": 128,
+    "close_frames": 14,
+    "width_frames": 59,
+    "round_frames": 41,
+    "expressions_seen": [
+     "froehlich"
+    ]
+   },
+   "recording_bytes": 1678342
+  }
+ ],
+ "checks": {
+  "all_videos_recorded": true,
+  "all_videos_have_audio": true,
+  "max_jaw_deg": 5.1,
+  "jaw_within_limit": true,
+  "lip_closure_observed": true,
+  "width_and_round_shapes_observed": true,
+  "expressions_visible_while_speaking": true,
+  "page_errors": []
+ },
+ "page_errors": []
+}

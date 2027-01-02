@@ -60,7 +60,6 @@ PROFILES = {
     "jannik_schumann": {"rgb": (62, 43, 28), "locks": 600, "length": 1.00, "curl": 1.06, "radius": 1.00, "lift": 1.00, "out": 0.44},
     "ian_francis": {"rgb": (34, 26, 20), "locks": 620, "length": 0.98, "curl": 1.00, "radius": 1.00, "lift": 1.00, "out": 0.42},
     "johnny_schwarz": {"rgb": (102, 72, 43), "locks": 520, "length": 1.02, "curl": 1.08, "radius": 0.98, "lift": 1.03, "out": 0.46},
-    "mateo_busch": {"rgb": (58, 40, 27), "locks": 580, "length": 1.00, "curl": 1.03, "radius": 1.00, "lift": 1.00, "out": 0.44},
     "matthias_schweighoefer": {"rgb": (70, 49, 31), "locks": 520, "length": 0.98, "curl": 1.03, "radius": 0.96, "lift": 1.00, "out": 0.44},
 }
 OUTFITS = SLOTS

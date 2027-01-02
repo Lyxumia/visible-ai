@@ -35,7 +35,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 AVATARS = (
-    "mateo_busch",
     "matthias_schweighoefer",
     "johnny_schwarz",
     "ian_francis",
@@ -45,7 +44,6 @@ AVATARS = (
     "anton_drieger",
 )
 RESTORE_AVATARS = (
-    "mateo_busch",
     "matthias_schweighoefer",
     "johnny_schwarz",
     "ian_francis",
@@ -53,7 +51,6 @@ RESTORE_AVATARS = (
     "colten_derozen",
 )
 ISLAND_CLEAN_AVATARS = (
-    "mateo_busch",
     "johnny_schwarz",
     "ian_francis",
     "jannik_schumann",
@@ -67,19 +64,16 @@ HAIR_TRIM_AVATARS = (
     "matthias_schweighoefer",
     "colten_derozen",
     "johnny_schwarz",
-    "mateo_busch",
 )
 # Penile UV island shared by the Sims-4 nude atlases (x0, y0, x1, y1).
 ISLAND_ROI = (1015, 3195, 1530, 3720)
 # Groin shadow bands painted into the diffuse atlas (x0, y0, x1, y1).
 SHADOW_ROI = {
-    "mateo_busch": (212, 3030, 314, 3345),
     "colten_derozen": (212, 3015, 314, 3345),
 }
 # Alltag/Sport atlases of the same two avatars also carry the painted crotch
 # shadow below the clothing hem; start below the hem so clothes stay untouched.
 SHADOW_EXTRA_ROI = {
-    "mateo_busch": {"alltag": (212, 3065, 314, 3345), "sport": (212, 3015, 314, 3345)},
     "colten_derozen": {"alltag": (212, 3112, 314, 3345), "sport": (212, 3015, 314, 3345)},
 }
 # Matthias' separate penile/root material: the 156 root polygons use the left
@@ -114,7 +108,6 @@ def _canonical_master_path(avatar: str) -> Path:
 
 def _safe_image_name(avatar: str) -> str:
     return {
-        "mateo_busch": "MateoBusch",
         "matthias_schweighoefer": "MatthiasSchweighofer",
         "johnny_schwarz": "JohnnySchwarz",
         "ian_francis": "IanFrancis",
@@ -490,34 +483,6 @@ def _clean_base_atlases(work_dir: Path):
         out = out_dir / "johnny_schwarz_base_v61.png"
         Image.fromarray(jb, "RGBA").save(out)
         report["johnny_schwarz"] = str(out)
-    # Mateo: remove the small painted hair scribble on the old-layout base penile island
-    # and the painted groin shadow (first-version base atlas, body region unchanged).
-    mb_path = base_dir / "mateo_busch_base.png"
-    if mb_path.is_file():
-        mb = np.asarray(Image.open(mb_path).convert("RGBA")).copy()
-        mb[..., :3] = _remove_groin_shadow(mb[..., :3], SHADOW_ROI["mateo_busch"])
-        rgb = mb[..., :3].copy()
-        x0, y0, x1, y1 = 1330, 3320, 1520, 3530
-        roi = rgb[y0:y1, x0:x1].copy()
-        skin = roi.max(2) > 20
-        gray = cv2.cvtColor(roi, cv2.COLOR_RGB2GRAY).astype(np.float32)
-        med = cv2.medianBlur(gray.astype(np.uint8), 15).astype(np.float32)
-        mask = (skin & ((med - gray) > 5.0)).astype(np.uint8)
-        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
-        mask = cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
-        mask &= skin.astype(np.uint8)
-        inp = cv2.inpaint(roi, mask * 255, 4, cv2.INPAINT_TELEA)
-        rng = np.random.RandomState(9)
-        grain = cv2.GaussianBlur(rng.normal(0, 1.8, roi.shape[:2]).astype(np.float32), (0, 0), 0.7)
-        m = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 1.0)[..., None]
-        res = np.clip(inp.astype(np.float32) + grain[..., None] * m, 0, 255)
-        res = np.clip(roi.astype(np.float32) * (1 - m) + res * m, 0, 255).astype(np.uint8)
-        res[~skin] = roi[~skin]
-        rgb[y0:y1, x0:x1] = res
-        mb[..., :3] = rgb
-        out = out_dir / "mateo_busch_base_v61.png"
-        Image.fromarray(mb, "RGBA").save(out)
-        report["mateo_busch"] = str(out)
     # Colten: same painted groin shadow on the first-version base atlas.
     cb_path = base_dir / "colten_derozen_base.png"
     if cb_path.is_file():
@@ -557,8 +522,6 @@ def texture(work_dir: Path):
                 new[y0:y1, x0:x1] = cur[y0:y1, x0:x1]
             if av in SHADOW_ROI:
                 new[..., :3] = _remove_groin_shadow(new[..., :3], SHADOW_ROI[av])
-            if av == "mateo_busch":
-                new[..., :3] = _clean_mateo_glans(new[..., :3])
             hand_alpha = foot_alpha = None
             if av == "jannik_schumann":
                 polys_path = work_dir / JANNIK_DORSAL_POLYS

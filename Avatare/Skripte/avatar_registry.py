@@ -14,8 +14,10 @@ if _REMOTE_DIR:
         "jannik_schumann": ("Jannik Schumann", _BASE / "jannik_schumann.blend"),
         "ian_francis": ("Ian Francis", _BASE / "ian_francis.blend"),
         "johnny_schwarz": ("Johnny Schwarz", _BASE / "johnny_schwarz.blend"),
-        "mateo_busch": ("Mateo Busch", _BASE / "mateo_busch.blend"),
         "matthias_schweighoefer": ("Matthias Schweighöfer", _BASE / "matthias_schweighoefer.blend"),
+        "sun_jian_qi": ("Sun Jian Qi", _BASE / "sun_jian_qi.blend"),
+        "lorenz_walter": ("Lorenz Walter", _BASE / "lorenz_walter.blend"),
+        "mateo_mateo": ("Mateo Mateo", _BASE / "mateo_mateo.blend"),
     }
 else:
     AVATARS = {
@@ -25,6 +27,8 @@ else:
         "jannik_schumann": ("Jannik Schumann", _SIMS / "Jannik Schümann/JannikSchumann_basis.blend"),
         "ian_francis": ("Ian Francis", _SIMS / "Ian Francis/IanFrancis_basis.blend"),
         "johnny_schwarz": ("Johnny Schwarz", _SIMS / "Johnny Schwarz/JohnnySchwarz_basis.blend"),
-        "mateo_busch": ("Mateo Busch", _SIMS / "Mateo Busch/MateoBusch_basis.blend"),
         "matthias_schweighoefer": ("Matthias Schweighöfer", _SIMS / "Matthias Schweighöfer/MatthiasSchweighofer_basis.blend"),
+        "sun_jian_qi": ("Sun Jian Qi", _REPO / "Avatare/Master/sun_jian_qi.blend"),
+        "lorenz_walter": ("Lorenz Walter", _REPO / "Avatare/Master/lorenz_walter.blend"),
+        "mateo_mateo": ("Mateo Mateo", _REPO / "Avatare/Master/mateo_mateo.blend"),
     }

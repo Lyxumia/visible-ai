@@ -128,16 +128,17 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="http://127.0.0.1:19460")
     ap.add_argument("--out", default="docs/cylinder_v83/lipsync")
+    ap.add_argument("--avatar", default="mateo_mateo")
     args = ap.parse_args()
     base = args.base.rstrip("/")
     outdir = ROOT / args.out
     outdir.mkdir(parents=True, exist_ok=True)
-    report = {"version": "v83", "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
+    report = {"version": "v83-v91", "avatar": args.avatar, "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
               "method": "Real server TTS preview WAV + viseme timeline played in real Cylinder page (headless Edge/WebGL); canvas + same audio recorded via MediaRecorder, converted with ffmpeg. Visual inspection via extracted contact sheets.",
               "limits": ["Headless desktop browser; no physical cylinder/iPhone/microphone."],
               "samples": [], "checks": {}}
     original = http(base, "/api/cylinder/config").get("config") or {}
-    http(base, "/api/cylinder/config", {"avatar": "mateo_busch", "outfit": "alltag", "private_mode": False,
+    http(base, "/api/cylinder/config", {"avatar": args.avatar, "outfit": "alltag", "private_mode": False,
                                         "live": True, "mic_enabled": False,
                                         "spontaneous": {"enabled": False, "gestures": False, "speech": False, "greeting": False}}, "PUT")
     try:
@@ -157,8 +158,13 @@ def main() -> int:
                     break
             page.wait_for_timeout(900)
             for s in SAMPLES:
-                prev = http(base, "/api/cylinder/voice/preview", {"sample": s["sample"], "lang": s["lang"],
-                                                                  "avatar": "mateo_busch", "emotion": s["emotion"]})
+                preview_text = s["text"]
+                if args.avatar != "mateo_mateo":
+                    names = {"sun_jian_qi": "Sun Jian Qi", "lorenz_walter": "Lorenz Walter", "mateo_mateo": "Mateo Mateo"}
+                    preview_text = preview_text.replace("Mateo", names.get(args.avatar, args.avatar))
+                prev = http(base, "/api/cylinder/voice/preview", {"sample": "lipsync_custom", "text": preview_text,
+                                                                  "lang": s["lang"], "avatar": args.avatar,
+                                                                  "emotion": s["emotion"]})
                 res = page.evaluate(RECORD_JS, {"url": prev["url"], "timeline": prev.get("timeline"), "emotion": s["emotion"]})
                 webm = outdir / f"{s['id']}.webm"
                 webm.write_bytes(base64.b64decode(res["b64"]))
@@ -198,7 +204,7 @@ def main() -> int:
                 for fp in outdir.glob(f"_f_{s['id']}_*.png"):
                     fp.unlink(missing_ok=True)
                 info = probe(mp4)
-                row = {"id": s["id"], "title": s["title"], "text": s["text"], "emotion": s["emotion"],
+                row = {"id": s["id"], "title": s["title"], "avatar": args.avatar, "text": preview_text, "emotion": s["emotion"],
                        "preview_tts_ms": prev.get("tts_ms"), "audio_duration": prev.get("duration"),
                        "voice": prev.get("voice"), "voice_es": prev.get("voice_es"),
                        "video": str(mp4.relative_to(ROOT)), "webm": str(webm.relative_to(ROOT)),

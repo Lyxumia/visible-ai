@@ -2,7 +2,7 @@
 """Visual/functional verification of the Cylinder Edition against a running server.
 
 Captures real browser renderings (headless Edge/WebGL, 800x1280) of the
-default view, all 8 avatars (including repeated switches), all 13 emotions,
+default view, all 10 avatars (including repeated switches), all 13 emotions,
 all main gestures and the separated control surface, and writes a JSON report.
 
 Usage:
@@ -49,7 +49,7 @@ def main() -> int:
            "limits": ["Headless desktop browser; no physical cylinder/iPhone."],
            "screenshots": [], "avatars": [], "checks": {}, "page_errors": []}
     original = http(base, "/api/cylinder/config").get("config") or {}
-    test_cfg = {"avatar": "mateo_busch", "outfit": "alltag", "live": True, "mic_enabled": False,
+    test_cfg = {"avatar": "mateo_mateo", "outfit": "alltag", "live": True, "mic_enabled": False,
                 "spontaneous": {"enabled": False, "gestures": False, "speech": False, "greeting": False,
                                 "rest_after_s": 300, "speech_min_gap_s": 420}}
     try:
@@ -79,7 +79,7 @@ def main() -> int:
             page.screenshot(path=str(shots / "01_default.png")); out["screenshots"].append(f"{args.shots}/01_default.png")
             page.evaluate('()=>{const e=window.__cylinder.engine; e.setSpontaneous({enabled:false,gestures:false,speech:false,greeting:false}); e.setConversationState("IDLE",{force:true}); e.clearSpeech(); e.blink.next=999; e.blink.t=0; e.debugPlayPose("stand",0.2);}')
             avs = [a["id"] for a in http(base, "/api/cylinder/config")["avatars"]]
-            for av in avs + ["mateo_busch", "mark_phillips"]:
+            for av in avs + avs[:2]:
                 t1 = time.time(); http(base, "/api/cylinder/config", {"avatar": av}, "PUT")
                 ok = False
                 for _ in range(120):
@@ -95,10 +95,10 @@ def main() -> int:
             out["checks"]["all_avatar_switches_ok"] = all(x["ok"] for x in out["avatars"])
             out["checks"]["all_feet_grounded"] = all(x.get("grounded") for x in out["avatars"])
             out["checks"]["all_no_drift"] = all(abs(x.get("drift") or 0) < 0.005 for x in out["avatars"])
-            http(base, "/api/cylinder/config", {"avatar": "mateo_busch"}, "PUT")
+            http(base, "/api/cylinder/config", {"avatar": "mateo_mateo"}, "PUT")
             for _ in range(100):
                 page.wait_for_timeout(150)
-                if page.evaluate('()=>{const e=window.__cylinder.engine;return e.getMetrics().avatar==="mateo_busch"&&!e.modelLoading}'):
+                if page.evaluate('()=>{const e=window.__cylinder.engine;return e.getMetrics().avatar==="mateo_mateo"&&!e.modelLoading}'):
                     break
             page.evaluate('()=>{const e=window.__cylinder.engine; e.debugPlayPose("stand",0.2); e.blink.next=999; e.blink.t=0;}')
             for key in ["neutral", "freundlich", "froehlich", "interessiert", "aufmerksam", "nachdenklich", "ueberrascht", "verlegen", "traurig", "genervt", "veraergert", "muede", "zuneigung"]:

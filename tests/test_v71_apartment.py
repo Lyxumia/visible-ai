@@ -24,7 +24,8 @@ from app import apartment, config, jannik, living
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-           "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+           "ian_francis", "johnny_schwarz", "matthias_schweighoefer",
+           "sun_jian_qi", "lorenz_walter", "mateo_mateo")
 
 
 class ApartmentLayoutTests(unittest.TestCase):
@@ -254,7 +255,7 @@ class ApartmentWorldTests(unittest.TestCase):
                   "companion": {"id": pair["roles"]["b"]["activity"], "clip": pair["roles"]["b"]["clip"],
                                 "scene": "sauna", "outfit": "basis", "required_outfit": "basis",
                                 "shared": True, "pair_id": pair["id"]}}
-        world = apartment.apply_action(action, "mateo_busch", "matthias_schweighoefer", now=now)
+        world = apartment.apply_action(action, "mateo_mateo", "matthias_schweighoefer", now=now)
         self.assertTrue(world["shared"])
         self.assertEqual(world["primary"]["to_room"], "sauna")
         self.assertEqual(world["companion"]["to_room"], "sauna")
@@ -381,9 +382,9 @@ class ApartmentClientContractTests(unittest.TestCase):
         self.assertEqual(self.app, self.app_static)
         self.assertEqual(self.html, (WEB / "static/index.html").read_text(encoding="utf-8"))
         self.assertEqual(self.css, (WEB / "static/styles.css").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v90"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v90';", self.app)
-        self.assertIn("var VERSION = 'mateo-v90';", self.sw)
+        self.assertIn('content="mateo-v91"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v91';", self.app)
+        self.assertIn("var VERSION = 'mateo-v91';", self.sw)
         for tok in ("/static/app.js?v=89", "/static/avatar3d.js?v=50", "/static/avatar3d_layout.js?v=7",
                     "/static/avatar3d_apartment.js?v=12", "/static/avatar3d_companion.js?v=20",
                     "/static/avatar3d_props.js?v=8", "/static/styles.css?v=55", "/static/avatar3d/apartment.json"):

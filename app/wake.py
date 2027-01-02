@@ -135,6 +135,39 @@ def _looks_like_mateo(token: str) -> bool:
     return False
 
 
+def _match_configured_phrase(text: str, words: list[str], max_start: int = 3) -> str | None:
+    """Fuzzy token-sequence match of configured wake phrases near the utterance start.
+
+    Unlike the broad ``match_wake`` name-only fallback this never maps an arbitrary
+    configured word to a near-sounding "Mateo" token; it only compares against the
+    actual configured phrase tokens.
+    """
+    toks = _norm(text).split()
+    if not toks:
+        return None
+    greetings = {"hey", "hallo", "hola", "hei", "hay"}
+    candidates = [w for w in (words or []) if _norm(w) and (
+        _norm(w).split()[-1] not in NAME_VARIANTS or len(_norm(w).split()) > 1)]
+    for w in sorted(candidates, key=lambda x: -len(_norm(x))):
+        wt = _norm(w).split()
+        if not wt:
+            continue
+        last_start = min(max_start, len(toks) - len(wt))
+        for i in range(0, last_start + 1):
+            ok = True
+            for j, part in enumerate(wt):
+                if j == 0 and part in greetings:
+                    if toks[i] != part:
+                        ok = False
+                        break
+                elif not _fuzzy_token(toks[i + j], part):
+                    ok = False
+                    break
+            if ok:
+                return w
+    return None
+
+
 def match_spoken_wake(text: str, words: list[str] | None = None) -> str | None:
     """Robust verification of a Whisper transcript for wake-word recognition (used after Vosk candidate trigger)."""
     norm = _norm(text)
@@ -142,12 +175,11 @@ def match_spoken_wake(text: str, words: list[str] | None = None) -> str | None:
         return None
     toks = norm.split()
     configured_words = list(words or DEFAULT_WORDS)
-    # custom (non-Mateo) wake words configured by the user: fuzzy phrase match only
-    custom = [w for w in configured_words if _norm(w) and _norm(w).split()[-1] not in NAME_VARIANTS]
-    if custom:
-        m = match_wake(text, custom)
-        if m:
-            return m
+    # Configured full phrases (including multi-word names such as "Mateo Mateo"
+    # or "Sun Jian Qi") match fuzzily near the start, without the broad name-only fallback.
+    matched = _match_configured_phrase(text, configured_words, max_start=3)
+    if matched:
+        return matched
     has_name_words = any(_norm(w) and _norm(w).split()[-1] in NAME_VARIANTS for w in configured_words)
     if not has_name_words:
         return None
@@ -190,8 +222,10 @@ def extract_command_after_wake(text: str, words: list[str] | None = None) -> str
     toks = [n for _, n in pairs]
     configured = list(words or DEFAULT_WORDS)
     end_norm_idx = None
-    # non-Mateo custom wake phrases first
-    custom = [w for w in configured if _norm(w) and _norm(w).split()[-1] not in NAME_VARIANTS]
+    # Full wake phrases and non-Mateo names first (longest match wins, including "Hey Mateo Mateo").
+    custom = sorted([w for w in configured if _norm(w) and (
+        len(_norm(w).split()) > 1 or _norm(w).split()[-1] not in NAME_VARIANTS)],
+        key=lambda w: -len(_norm(w).split()))
     for w in custom:
         wt = _norm(w).split()
         if not wt:

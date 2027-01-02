@@ -269,11 +269,14 @@ def exercise(base, armature, variants):
     bpy.context.view_layer.update()
 
 
-def process(avatar, write):
+def process(avatar, write, source_dir=None):
     name, master = AVATARS[avatar]
     bpy.ops.wm.open_mainfile(filepath=str(master), load_ui=False, use_scripts=False)
     base, armature = rest_pair(bpy.context.scene)
-    directory = _SIMS / "Mark Phillips" if avatar == "mark_phillips" else master.parent
+    if source_dir:
+        directory = Path(source_dir)
+    else:
+        directory = _SIMS / "Mark Phillips" if avatar == "mark_phillips" else master.parent
     variants = [o for o in armature.children if o.get(VARIANT)]
     installed = {o[VARIANT]: o for o in variants}
     require(len(installed) == len(variants), f"Duplicate outfit slot: {avatar}")
@@ -316,7 +319,9 @@ def process(avatar, write):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--avatar", choices=AVATARS, action="append")
+    parser.add_argument("--source-dir", type=Path,
+                        help="Quellordner mit Alltag/Sport/Nude (Standard: neben dem Master)")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     for key in args.avatar or AVATARS:
-        process(key, args.write)
+        process(key, args.write, args.source_dir)

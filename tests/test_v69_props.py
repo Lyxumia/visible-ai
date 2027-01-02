@@ -298,15 +298,15 @@ class LivingV69Tests(unittest.TestCase):
 
 class BuildV69Tests(unittest.TestCase):
     def test_build_versions_assets_and_copy_sync(self):
-        self.assertEqual(config.WEB_BUILD, "mateo-v90")
+        self.assertEqual(config.WEB_BUILD, "mateo-v91")
         html = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (WEB / "static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v90"', html)
+        self.assertIn('content="mateo-v91"', html)
         app = (WEB / "app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (WEB / "static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v90';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v91';", app)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v90';", sw)
+        self.assertIn("var VERSION = 'mateo-v91';", sw)
         for tok in ("/static/app.js?v=89", "/static/jannik.js?v=16", "/static/avatar3d.js?v=50",
                     "/static/avatar3d_props.js?v=8", "/static/avatar3d_companion.js?v=20",
                     "/static/styles.css?v=55", "/static/avatar3d/prop_bindings.json"):

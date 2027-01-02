@@ -132,7 +132,7 @@
   var SETTINGS_KEY = 'visible_settings_v1';
   var PROFILE_KEY = 'visible_profile';
   var CLIENT_VERSION = '1.0.0';
-  var CLIENT_BUILD = 'mateo-v90';
+  var CLIENT_BUILD = 'mateo-v91';
   var SW_STATE = { reg: null, hadController: false, lastUpdateAt: 0, reloading: false };
 
   var OUTPUT_MODES = ['auto', 'client', 'server'];
@@ -156,7 +156,7 @@
     micEnabled: true, cameraEnabled: false,
     outputMode: 'auto', displayMode: 'auto', autoPerspective: true,
     wakeLock: true, wakeAuto: true, workMode: false,
-    scene: 'living', timeMood: 'auto', outfit: '', visualAvatar: 'mateo_busch',
+    scene: 'living', timeMood: 'auto', outfit: '', visualAvatar: 'mateo',
     avatarOutfit: 'alltag', avatarView: 'full', outfitsByAvatar: {}, livingOutfits: {}, avatar3dMigrated: false, scene3dAuto: false,
     apartmentWorld: true, cameraMode: 'auto', ambientSound: true,
     presentationMode: false, presentationBackground: 'black',
@@ -4126,7 +4126,7 @@
     if (avatars.indexOf(settings.visualAvatar) < 0) {
       var srv = cfg && cfg.active_avatar;
       if (srv && avatars.indexOf(srv) >= 0) settings.visualAvatar = srv;
-      else if (avatars.indexOf('mateo_busch') >= 0) settings.visualAvatar = 'mateo_busch';
+      else if (avatars.indexOf('mateo_mateo') >= 0) settings.visualAvatar = 'mateo_mateo';
       else settings.visualAvatar = avatars[0];
       if (settings.avatarOutfit === 'nude' || settings.avatarOutfit === 'privat' || settings.avatarOutfit === 'basis') settings.avatarOutfit = 'alltag';
       settings.avatarView = 'full';

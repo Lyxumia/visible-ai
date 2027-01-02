@@ -43,7 +43,7 @@ from avatar_rig import rest_pair
 from avatar_axilla_hair3d import _erode3, mesh_arrays, vertex_weight_table
 
 AVATARS_LEG = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-               "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+               "ian_francis", "johnny_schwarz", "matthias_schweighoefer")
 OUTFITS = ("basis", "alltag", "sport", "nude")
 RINGS = 4
 SIDES = 3
@@ -58,7 +58,6 @@ PROFILES = {
     "jannik_schumann": {"rgb": (70, 49, 32), "density": 9600.0, "length": 1.22, "curl": 1.20, "radius": 1.12},
     "ian_francis": {"rgb": (92, 68, 48), "density": 4000.0, "length": 1.08, "curl": 1.08, "radius": 0.94},
     "johnny_schwarz": {"rgb": (102, 72, 43), "density": 8600.0, "length": 1.15, "curl": 1.10, "radius": 1.06},
-    "mateo_busch": {"rgb": (58, 40, 27), "density": 8700.0, "length": 1.18, "curl": 1.14, "radius": 1.08},
     "matthias_schweighoefer": {"rgb": (88, 62, 38), "density": 9900.0, "length": 1.20, "curl": 1.12, "radius": 1.11},
 }
 

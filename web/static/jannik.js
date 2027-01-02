@@ -132,7 +132,10 @@
           (m[1] === 'jannik' && a.id === 'jannik_schumann') ||
           (m[1] === 'jannik schuemann' && a.id === 'jannik_schumann') ||
           (m[1] === 'colten de rozen' && a.id === 'colten_derozen') ||
-          ((m[1] === 'matthias schweighofer' || m[1] === 'matthias schwaighofer') && a.id === 'matthias_schweighoefer');
+          ((m[1] === 'matthias schweighofer' || m[1] === 'matthias schwaighofer') && a.id === 'matthias_schweighoefer') ||
+          ((m[1] === 'sun' || m[1] === 'jian qi' || m[1] === 'jianqi' || m[1] === 'sun jianqi') && a.id === 'sun_jian_qi') ||
+          ((m[1] === 'lorenz' || m[1] === 'walter') && a.id === 'lorenz_walter') ||
+          (m[1] === 'mateo mateo' && a.id === 'mateo_mateo');
       });
       return { key: 'avatar', value: found ? found.id : '' };
     }

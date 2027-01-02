@@ -217,14 +217,6 @@ DEFAULT_LIVING_PROFILES: dict[str, dict[str, Any]] = {
         "habits": ["coffee_talk", "music_break"], "favorite_activity": "talk",
         "music_bpm": 108, "music_energy": 0.72,
     },
-    "mateo_busch": {
-        "chronotype": "balanced", "energy": 0.72, "sociability": 0.86,
-        "traits": ["warm", "music", "sea", "cooking"],
-        "category_bias": {"gespraech": 1.45, "sitzen": 1.3, "tanz": 1.25, "unterwegs": 1.2, "telefon": 1.0, "kueche": 1.3, "buero": 1.05},
-        "phase_bias": {"breakfast": 1.25, "lunch": 1.2, "dinner": 1.2, "household": 1.15, "relaxation": 1.2, "leisure": 1.15},
-        "habits": ["sunset_walk", "evening_music"], "favorite_activity": "seated",
-        "music_bpm": 100, "music_energy": 0.65,
-    },
     "matthias_schweighoefer": {
         "chronotype": "balanced", "energy": 0.62, "sociability": 0.82,
         "traits": ["charismatic", "cinema", "coffee", "talk"],
@@ -232,6 +224,30 @@ DEFAULT_LIVING_PROFILES: dict[str, dict[str, Any]] = {
         "phase_bias": {"dinner": 1.35, "lunch": 1.2, "breakfast": 1.2, "work": 1.1, "relaxation": 1.25},
         "habits": ["coffee_talk", "evening_talk"], "favorite_activity": "relaxed",
         "music_bpm": 96, "music_energy": 0.55,
+    },
+    "sun_jian_qi": {
+        "chronotype": "early", "energy": 0.76, "sociability": 0.64,
+        "traits": ["calm", "disciplined", "warm", "fitness", "tea"],
+        "category_bias": {"fitness": 1.6, "gespraech": 1.35, "sitzen": 1.25, "tanz": 0.85, "telefon": 0.95, "kueche": 1.15, "buero": 1.15},
+        "phase_bias": {"sport": 1.45, "relaxation": 1.25, "work": 1.15, "breakfast": 1.15},
+        "habits": ["morning_stretch", "coffee_talk"], "favorite_activity": "yoga_flow",
+        "music_bpm": 90, "music_energy": 0.44,
+    },
+    "lorenz_walter": {
+        "chronotype": "balanced", "energy": 0.64, "sociability": 0.78,
+        "traits": ["grounded", "warm", "cooking", "nature", "talk"],
+        "category_bias": {"gespraech": 1.42, "sitzen": 1.25, "kueche": 1.4, "tanz": 0.95, "fitness": 1.0, "telefon": 1.05, "buero": 1.0},
+        "phase_bias": {"breakfast": 1.3, "dinner": 1.35, "relaxation": 1.2, "leisure": 1.15, "work": 1.0},
+        "habits": ["coffee_talk", "evening_talk"], "favorite_activity": "relaxed",
+        "music_bpm": 94, "music_energy": 0.55,
+    },
+    "mateo_mateo": {
+        "chronotype": "late", "energy": 0.84, "sociability": 0.92,
+        "traits": ["warm", "lively", "music", "cooking", "dance"],
+        "category_bias": {"tanz": 1.45, "gespraech": 1.5, "kueche": 1.4, "unterwegs": 1.2, "sitzen": 1.1, "telefon": 1.1, "fitness": 0.95},
+        "phase_bias": {"leisure": 1.3, "dinner": 1.3, "breakfast": 1.2, "relaxation": 1.2, "work": 0.95},
+        "habits": ["sunset_walk", "evening_music"], "favorite_activity": "dance_groove",
+        "music_bpm": 104, "music_energy": 0.72,
     },
 }
 DEFAULT_LIVING_PROFILES["jannik_schumann"] = dict(DEFAULT_LIVING_PROFILES["jannik"])
@@ -1021,6 +1037,9 @@ DEFAULT_ROOM_BIAS: dict[str, dict[str, float]] = {
     "ian_francis": {"fitness": 1.75, "living": 1.20, "kitchen": 0.95, "study": 0.80, "sauna": 1.00, "bathroom": 0.78, "bedroom": 0.68},
     "johnny_schwarz": {"kitchen": 1.35, "living": 1.40, "study": 0.85, "fitness": 0.82, "sauna": 0.92, "bathroom": 0.72, "bedroom": 0.65},
     "matthias_schweighoefer": {"study": 1.25, "kitchen": 1.22, "living": 1.32, "sauna": 1.08, "bathroom": 0.80, "bedroom": 0.75, "fitness": 0.82},
+    "sun_jian_qi": {"fitness": 1.55, "study": 1.30, "living": 1.20, "kitchen": 1.08, "sauna": 1.15, "bathroom": 0.82, "bedroom": 0.74},
+    "lorenz_walter": {"kitchen": 1.45, "living": 1.32, "study": 1.12, "sauna": 1.05, "bathroom": 0.78, "bedroom": 0.72, "fitness": 0.85},
+    "mateo_mateo": {"living": 1.45, "kitchen": 1.35, "fitness": 0.92, "study": 0.92, "sauna": 1.0, "bathroom": 0.78, "bedroom": 0.72},
 }
 PHASE_ROOMS: dict[str, tuple[str, ...]] = {
     "wakeup": ("bedroom", "living"),

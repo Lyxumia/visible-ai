@@ -15,7 +15,7 @@ from ipaddress import ip_address, ip_network
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB_BUILD = "mateo-v90"
+WEB_BUILD = "mateo-v91"
 DATA_DIR = Path(os.environ.get("VISIBLE_DATA", ROOT / "data")).resolve()
 CERT_DIR = DATA_DIR / "certs"
 MEDIA_DIR = DATA_DIR / "media"
@@ -210,7 +210,7 @@ DEFAULT_CONFIG: dict = {
 
 DEFAULT_CONFIG["active_avatar"] = "mateo"
 
-# Acht eigenständige Avatar-Persönlichkeiten (plus 2D-Mateo/Jannik-Alias).
+# Zehn eigenständige 3D-Avatar-Persönlichkeiten (plus 2D-Mateo/Jannik-Alias).
 # Die Klangfarbe wird zusätzlich zur Piper-Basisstimme über echte Audio-DSP-Parameter
 # in app/tts.py erzeugt (Tonhöhe/Formant, EQ, Flüstern/Lachen/Betonung).
 DEFAULT_CONFIG["avatar_personas"] = {
@@ -284,16 +284,6 @@ DEFAULT_CONFIG["avatar_personas"] = {
         "voice": "piper:de_DE-karlsson-low", "voice_es": "piper:es_ES-sharvard-medium",
         "tts_tempo": 1.52, "rate": 0.49, "flirt_intensity": 55,
     },
-    "mateo_busch": {
-        "name": "Mateo Busch", "traits": "lieb, verspielt, warm, charmant, temperamentvoll",
-        "speech_style": "warm, verspielt und lebendig, mit spanischem Charme",
-        "likes": "Meer, Kochen, Musik, Spaziergänge, Sonnenuntergänge",
-        "dislikes": "Einsamkeit, schlechtes Wetter",
-        "flirt_style": "warm, verspielt und charmant, mit kleinen Komplimenten",
-        "favorite_activity": "seated", "greeting": "Hola! Schön, dass du da bist. Wie geht es dir?",
-        "voice": "piper:de_DE-thorsten-medium", "voice_es": "piper:es_ES-sharvard-medium",
-        "tts_tempo": 1.46, "rate": 0.48, "flirt_intensity": 42,
-    },
     "matthias_schweighoefer": {
         "name": "Matthias", "traits": "charismatisch, humorvoll, warm, selbstbewusst, bodenständig",
         "speech_style": "locker, warm und pointiert, mit trockenem Humor und natürlicher Ruhe",
@@ -303,6 +293,36 @@ DEFAULT_CONFIG["avatar_personas"] = {
         "favorite_activity": "relaxed", "greeting": "Hallo! Schön, dass du da bist. Wie war dein Tag?",
         "voice": "piper:de_DE-thorsten-medium", "voice_es": "piper:es_ES-davefx-medium",
         "tts_tempo": 1.42, "rate": 0.47, "flirt_intensity": 38,
+    },
+    "sun_jian_qi": {
+        "name": "Sun Jian Qi", "traits": "ruhig, diszipliniert, warmherzig, aufmerksam, humorvoll",
+        "speech_style": "gelassen, klar und herzlich, mit leisem Lächeln und ruhiger Ausstrahlung",
+        "likes": "Yoga, Gymnastik, Tee, Musik, ruhige Gespräche und gute Bücher",
+        "dislikes": "Unruhe, Hektik, Respektlosigkeit",
+        "flirt_style": "zurückhaltend-charmant, mit aufrichtigen Komplimenten und ruhiger Nähe",
+        "favorite_activity": "yoga_flow", "greeting": "Hallo, schön dich zu sehen. Wie fühlst du dich heute?",
+        "voice": "piper:de_DE-thorsten-medium", "voice_es": "piper:es_ES-sharvard-medium",
+        "tts_tempo": 1.30, "rate": 0.44, "flirt_intensity": 28,
+    },
+    "lorenz_walter": {
+        "name": "Lorenz Walter", "traits": "gelassen, bodenständig, warm, humorvoll, neugierig",
+        "speech_style": "ruhig, warm und unaufgeregt, mit trockenem Humor",
+        "likes": "Kochen, Natur, Musik, Kaffee und lange Gespräche",
+        "dislikes": "Oberflächlichkeit, unnötige Eile, schlechte Laune",
+        "flirt_style": "warm und bodenständig, mit kleinem Augenzwinkern",
+        "favorite_activity": "relaxed", "greeting": "Hallo! Schön, dass du da bist. Lass uns einen ruhigen Moment teilen.",
+        "voice": "piper:de_DE-karlsson-low", "voice_es": "piper:es_ES-davefx-medium",
+        "tts_tempo": 1.36, "rate": 0.46, "flirt_intensity": 34,
+    },
+    "mateo_mateo": {
+        "name": "Mateo Mateo", "traits": "herzlich, lebensfroh, charmant, temperamentvoll, humorvoll",
+        "speech_style": "warm, lebendig und melodisch, mit spanischem Charme",
+        "likes": "Kochen, Musik, Meer, Tanz und gesellige Abende",
+        "dislikes": "Einsamkeit, Hektik, schlechtes Wetter",
+        "flirt_style": "charmant, sinnlich und zugewandt, mit kleinen Komplimenten",
+        "favorite_activity": "dance_groove", "greeting": "Hola! Da bist du ja. Ich freu mich, dich zu sehen!",
+        "voice": "piper:de_DE-thorsten-medium", "voice_es": "piper:es_ES-sharvard-medium",
+        "tts_tempo": 1.55, "rate": 0.50, "flirt_intensity": 48,
     },
 }
 # Alias für das bisherige Porträt-Profil.
@@ -375,15 +395,6 @@ PERSONA_EXTENSIONS = {
         "favorite_activities": ["talk", "dance_groove", "k70_mix_talk", "a2_spaziergang_01"],
         "emotional_reactions": {"joy": "macht Witze und lacht viel", "stress": "flüchtet kurz in Humor", "tease": "neckt ausgelassen", "conflict": "bleibt locker, wird aber ehrlich", "comfort": "muntert mit kleinem Scherz auf"},
     },
-    "mateo_busch": {
-        "humor": "verspielt, warm und sonnig",
-        "hobbies": "Meer, Kochen, Sonnenuntergänge, Gitarre, Spaziergänge",
-        "interests": "Küste, Musik, gutes Essen, warme Abende",
-        "social_habits": "warm, ausdrucksstark und gesellig, sucht Nähe und teilt Stimmungen offen",
-        "daily_rhythm": {"chronotype": "balanced", "peak": "09-12 & 17-22", "morning_energy": 0.68, "evening_energy": 0.80, "social_peak": "evening"},
-        "favorite_activities": ["seated", "k70_cook_idle", "a2_spaziergang_01", "relaxed"],
-        "emotional_reactions": {"joy": "strahlt und wird sehr gesprächig", "stress": "wird nachdenklich und sucht Nähe", "tease": "lacht verspielt und neckt zurück", "conflict": "spricht warm und sucht Harmonie", "comfort": "tröstet herzlich mit viel Nähe"},
-    },
     "matthias_schweighoefer": {
         "humor": "trocken, pointiert und warmherzig",
         "hobbies": "Kino, Kaffee, Musik, gute Gespräche, Zeit mit Freunden",
@@ -392,6 +403,33 @@ PERSONA_EXTENSIONS = {
         "daily_rhythm": {"chronotype": "balanced", "peak": "10-14 & 19-22", "morning_energy": 0.60, "evening_energy": 0.74, "social_peak": "evening"},
         "favorite_activities": ["relaxed", "ls_talk2_03", "k70_laptop_desk", "seated"],
         "emotional_reactions": {"joy": "erzählt pointiert und lacht warm", "stress": "wird ruhig und reflektiert", "tease": "kontert trocken und charmant", "conflict": "bleibt gelassen und sachlich", "comfort": "hört aufmerksam zu und findet die richtigen Worte"},
+    },
+    "sun_jian_qi": {
+        "humor": "leise, warm und feinsinnig",
+        "hobbies": "Yoga, Gymnastik, Tee, Bücher, ruhige Spaziergänge",
+        "interests": "Achtsamkeit, Bewegung, fernöstliche Küche, Musik, gute Gespräche",
+        "social_habits": "ruhig und aufmerksam, öffnet sich langsam und bleibt dann verlässlich",
+        "daily_rhythm": {"chronotype": "early", "peak": "06-10 & 17-20", "morning_energy": 0.82, "evening_energy": 0.52, "social_peak": "morning"},
+        "favorite_activities": ["yoga_flow", "stretch_flow", "calisthenics_flow", "ls_talk2_03"],
+        "emotional_reactions": {"joy": "lächelt warm und wird gelassen gesprächig", "stress": "atmet durch und sucht Ruhe", "tease": "kontert mit leisem Humor", "conflict": "bleibt ruhig und sucht Verständigung", "comfort": "ist aufmerksam da und hört geduldig zu"},
+    },
+    "lorenz_walter": {
+        "humor": "trocken, warm und bodenständig",
+        "hobbies": "Kochen, Kaffee, Natur, Musik, lange Gespräche",
+        "interests": "gute Küche, Natur, Musik, Alltag, entspannte Abende",
+        "social_habits": "gelassen und verlässlich, redet gern und braucht regelmäßig ruhige Zeit",
+        "daily_rhythm": {"chronotype": "balanced", "peak": "09-13 & 18-21", "morning_energy": 0.66, "evening_energy": 0.70, "social_peak": "evening"},
+        "favorite_activities": ["relaxed", "k70_cook_idle", "k70_mix_talk", "seated"],
+        "emotional_reactions": {"joy": "lacht warm und teilt gern", "stress": "kocht etwas und wird ruhiger", "tease": "kontert trocken und freundlich", "conflict": "bleibt sachlich und sucht Ausgleich", "comfort": "hört zu und gibt praktischen Halt"},
+    },
+    "mateo_mateo": {
+        "humor": "lebendig, warm und neckisch",
+        "hobbies": "Kochen, Tanzen, Musik, Meer, Sonnenuntergänge",
+        "interests": "spanische Küche, Tanz, Musik, Meeresbrise, gesellige Abende",
+        "social_habits": "herzlich, ausdrucksstark und gesellig, sucht Nähe und teilt Stimmungen offen",
+        "daily_rhythm": {"chronotype": "late", "peak": "10-14 & 19-23", "morning_energy": 0.58, "evening_energy": 0.88, "social_peak": "evening"},
+        "favorite_activities": ["dance_groove", "k70_cook_idle", "k70_mix_talk", "a2_spaziergang_01"],
+        "emotional_reactions": {"joy": "strahlt und wird sehr gesprächig", "stress": "wird nachdenklich und sucht Nähe", "tease": "lacht verspielt und neckt zurück", "conflict": "spricht warm und sucht Harmonie", "comfort": "tröstet herzlich mit viel Nähe"},
     },
 }
 for _aid, _ext in PERSONA_EXTENSIONS.items():
@@ -557,6 +595,8 @@ def load_config() -> dict:
         _merge_wardrobe_and_avatar_defaults(cfg)
         if not isinstance(cfg.get("avatar_personas"), dict):
             cfg["avatar_personas"] = {}
+        # Entfernte Avatar-Identität (früherer 3D-Mateo) wird nicht mehr geführt.
+        cfg["avatar_personas"].pop("mateo_busch", None)
         for aid, preset in DEFAULT_CONFIG["avatar_personas"].items():
             current = cfg["avatar_personas"].get(aid)
             if not isinstance(current, dict):
@@ -568,6 +608,8 @@ def load_config() -> dict:
         if not isinstance(cfg.get("proactive"), dict):
             cfg["proactive"] = copy.deepcopy(DEFAULT_CONFIG["proactive"])
         if not str(cfg.get("active_avatar") or "").strip():
+            cfg["active_avatar"] = "mateo"
+        if str(cfg.get("active_avatar") or "") == "mateo_busch":
             cfg["active_avatar"] = "mateo"
         active = str(cfg.get("active_avatar") or "mateo")
         preset = (cfg.get("avatar_personas") or {}).get(active)

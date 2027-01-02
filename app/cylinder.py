@@ -69,7 +69,6 @@ def set_desired_mode(mode: str) -> dict[str, Any]:
         return dict(st)
 
 AVATAR_LABELS = {
-    "mateo_busch": "Mateo Busch",
     "mark_phillips": "Mark Phillips",
     "colten_derozen": "Colten DeRozen",
     "anton_drieger": "Anton Drieger",
@@ -77,6 +76,9 @@ AVATAR_LABELS = {
     "ian_francis": "Ian Francis",
     "johnny_schwarz": "Johnny Schwarz",
     "matthias_schweighoefer": "Matthias Schweighöfer",
+    "sun_jian_qi": "Sun Jian Qi",
+    "lorenz_walter": "Lorenz Walter",
+    "mateo_mateo": "Mateo Mateo",
 }
 
 OUTFITS: list[dict[str, Any]] = [
@@ -91,7 +93,7 @@ PUBLIC_OUTFITS = OUTFIT_IDS - PRIVATE_OUTFITS
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "version": 2,
-    "avatar": "mateo_busch",
+    "avatar": "mateo_mateo",
     "outfit": "alltag",
     "outfits_by_avatar": {},
     "private_mode": False,
@@ -313,8 +315,8 @@ def load() -> dict[str, Any]:
     ids = {a["id"] for a in available_avatars()}
     if active in ids:
         out["avatar"] = active
-    elif "mateo_busch" in ids:
-        out["avatar"] = "mateo_busch"
+    elif "mateo_mateo" in ids:
+        out["avatar"] = "mateo_mateo"
     elif ids:
         out["avatar"] = sorted(ids)[0]
     p = cfg.get("personality") or {}

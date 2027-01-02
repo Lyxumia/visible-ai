@@ -20,7 +20,9 @@ _SEAT_PROFILE = {
     "JannikSchumann_Body": (.000, .000, .35),
     "IanFrancis_Body": (.000, .009, .31),
     "JohnnySchwarz_Body": (.019, .011, .56),
-    "MateoBusch_Body": (.022, .004, .31),
+    "SunJianQi_Body": (.000, .003, .30),
+    "LorenzWalter_Body": (.004, .003, .32),
+    "MateoMateo_Body": (.004, .003, .32),
 }
 
 

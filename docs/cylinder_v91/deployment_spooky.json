@@ -1,0 +1,54 @@
+{
+ "version": "v91",
+ "timestamp": "2027-01-02 13:13:20",
+ "host": "Spooky Windows 11 (Celeron N5105), install dir C:\\Program Files\\VisibleAI",
+ "branch": "opencode/cylinder-edition",
+ "base_commit": "f6a5825",
+ "backup_before_rollout": "C:\\Temp\\backup-v90-before-v91 (app, web, data/config.json+secrets.json+cylinder.json+cylinder_mode.json, Avatare/Master, Avatare/Skripte, 13 mateo_busch-Dateien; 724 Dateien, 456.414.588 Bytes)",
+ "update_zip": "C:\\Temp\\v91-update.zip (51 Dateien, 221.921.121 Bytes) -> C:\\Temp\\v91-stage -> C:\\Program Files\\VisibleAI",
+ "files_verified": {
+  "total": 51,
+  "ok": 51,
+  "bad": [],
+  "removed": 13,
+  "removed_leftover": 0
+ },
+ "health": {
+  "web_build": "mateo-v91",
+  "status": "ok",
+  "service": "Running",
+  "cylinder_route": 200,
+  "control_route": 200
+ },
+ "data_preservation": {
+  "config_json_sha256": "6A7E6A7B3C6BE2679F0423415B2142D9D663A711CE7B7E59A32B836C83C65E56",
+  "secrets_json_sha256": "B5530B37F0C293EDA1A5290056A5259CDC7BF4B1C27AF6B801C71301C4A3D073",
+  "cylinder_json_sha256": "DCD2287CC2D12EEA7BEF88F9A83A90EF0B8369F4657403992C1CC400A908EF8E",
+  "cylinder_mode_json_sha256": "133DB696A0A2CB4FF1CC6EC88937FE523B4922AA41A094655B913090166D657E",
+  "note": "Vor und nach Rollout byteidentisch; Testgespräch-Nachrichten (IDs 515-517) aus der Produktions-DB entfernt; visible.db übrige Daten unverändert."
+ },
+ "production_verification": {
+  "report": "docs/cylinder_v91/avatars_verify_production.json",
+  "ok": true,
+  "checks_true": 22,
+  "checks_total": 22,
+  "visual_acceptance_local": "docs/cylinder_v91/visual_acceptance/visual_acceptance.json (35/35, Standardavatar Mateo Mateo)",
+  "lipsync": "docs/cylinder_v91/lipsync/{sun_jian_qi,lorenz_walter,mateo_mateo}/lipsync_report.json (4/4 real audio/video samples each)",
+  "tailscale": "docs/cylinder_v91/tailscale_access.json (7/7 checks; HTTPS trusted, WSS ready, ports 8444-8446 preserved)"
+ },
+ "new_masters": [
+  "sun_jian_qi.blend",
+  "lorenz_walter.blend",
+  "mateo_mateo.blend"
+ ],
+ "removed_assets": [
+  "assets/avatar3d/mateo_busch_{alltag,sport,basis,nude}.glb",
+  "assets/avatar3d_v86/mateo_busch_{alltag,sport,basis,nude}.glb",
+  "Avatare/Master/mateo_busch.blend"
+ ],
+ "limits": [
+  "Keine physische Abnahme an Zylinderdisplay/iPhone 13.",
+  "Neue Avatare nutzen bewusst unveränderte Originaltexturen ohne v86-Feinhaar-Overlay."
+ ],
+ "commit": "opencode/cylinder-edition HEAD (siehe git log -1; Basis f6a5825)"
+}

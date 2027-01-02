@@ -21,7 +21,8 @@ from app import config, db, duo, homeassistant, living, memory, orchestrator, pe
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 AVATARS = ("mateo", "jannik_schumann", "mark_phillips", "colten_derozen",
-           "anton_drieger", "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+           "anton_drieger", "ian_francis", "johnny_schwarz", "matthias_schweighoefer",
+           "sun_jian_qi", "lorenz_walter", "mateo_mateo")
 
 
 class PersonaTests(unittest.TestCase):
@@ -359,9 +360,9 @@ class PresentationAndVoiceContractsTests(unittest.TestCase):
         self.assertIn("setApartmentMode", app)
         self.assertIn("presentationMode: !!settings.presentationMode", app)
         # v72 build / cache tokens
-        self.assertIn('content="mateo-v90"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
+        self.assertIn('content="mateo-v91"', (ROOT / "web/index.html").read_text(encoding="utf-8"))
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v90';", sw)
+        self.assertIn("var VERSION = 'mateo-v91';", sw)
         self.assertIn("/static/app.js?v=89", sw)
         self.assertIn("/static/styles.css?v=55", sw)
         self.assertIn("/static/avatar3d_apartment.js?v=12", sw)

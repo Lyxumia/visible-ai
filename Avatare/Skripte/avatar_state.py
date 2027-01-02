@@ -1,4 +1,4 @@
-"""Gemeinsamer Zustand der sieben 3D-Avatare, ohne Blender/Mateo-View-Abhängigkeit.
+"""Gemeinsamer Zustand der zehn 3D-Avatare, ohne Blender/Mateo-View-Abhängigkeit.
 
 Adapter übernehmen den zurückgegebenen Zustand und wenden dessen Präsentations-
 entscheidung an. Sie behalten die Kontrolle über Meshes, Outfit-Zuordnung und
@@ -18,7 +18,7 @@ from pathlib import Path
 from types import MappingProxyType
 
 
-# Reihenfolge definiert die stabilen Schnellwahltasten 1–7.
+# Reihenfolge definiert die stabilen Schnellwahltasten 1–10.
 AVATARS = MappingProxyType({
     "mark_phillips": "Mark Phillips",
     "colten_derozen": "Colten DeRozen",
@@ -26,8 +26,10 @@ AVATARS = MappingProxyType({
     "jannik_schumann": "Jannik Schumann",
     "ian_francis": "Ian Francis",
     "johnny_schwarz": "Johnny Schwarz",
-    "mateo_busch": "Mateo Busch",
     "matthias_schweighoefer": "Matthias Schweighöfer",
+    "sun_jian_qi": "Sun Jian Qi",
+    "lorenz_walter": "Lorenz Walter",
+    "mateo_mateo": "Mateo Mateo",
 })
 
 # Nur semantische Tags für spätere Zuordnungen je Avatar, keine Kleidung/Assets.
@@ -72,18 +74,18 @@ _AVATAR_NAMES.update({
     "matthias schwaighofer": "matthias_schweighoefer",
 })
 _SLOT_KEYS = tuple(AVATARS)
-_SPOKEN_SLOTS = dict(zip(("eins", "zwei", "drei", "vier", "funf", "sechs", "sieben", "acht"), _SLOT_KEYS))
+_SPOKEN_SLOTS = dict(zip(("eins", "zwei", "drei", "vier", "funf", "sechs", "sieben", "acht", "neun", "zehn"), _SLOT_KEYS))
 
 
 def quick_switch(state: AvatarState, selection: str | int) -> AvatarState:
-    """Wechsle nur die Avatar-ID per stabiler ID, vollständigem Namen oder Taste 1–7."""
+    """Wechsle nur die Avatar-ID per stabiler ID, vollständigem Namen oder Taste 1–10."""
     selector = _words(str(selection))
-    if len(selector) == 1 and selector in "12345678":
+    if len(selector) == 1 and selector in "123456789" or selector == "10":
         avatar_id = _SLOT_KEYS[int(selector) - 1]
     else:
         avatar_id = selector if selector in AVATARS else _AVATAR_NAMES.get(selector)
     if avatar_id is None:
-        raise CommandError("Unbekannter Avatar; vollständigen Namen oder Taste 1–8 verwenden.")
+        raise CommandError("Unbekannter Avatar; vollständigen Namen oder Taste 1–10 verwenden.")
     return replace(state, avatar_id=avatar_id)
 
 
@@ -208,7 +210,7 @@ def _interactive(state: AvatarState) -> int:
         if not command:
             continue
         try:
-            if len(command) == 1 and command in "1234567":
+            if command.isdigit() and 1 <= int(command) <= len(_SLOT_KEYS):
                 state = quick_switch(state, command)
             else:
                 state = apply_transcript(state, command)
@@ -222,10 +224,10 @@ def main(argv: list[str] | None = None) -> int:
         description="Lokale Avatar-Schnellwahl ohne Szenenänderung; Zustand nur für diesen Aufruf.",
     )
     commands = parser.add_mutually_exclusive_group()
-    commands.add_argument("--switch", metavar="AVATAR", help="Name, ID oder Nummer 1–7")
+    commands.add_argument("--switch", metavar="AVATAR", help="Name, ID oder Nummer 1–10")
     commands.add_argument("--command", metavar="TEXT", help="Deutscher Befehl als fertiges Transkript")
     commands.add_argument("--audio", type=Path, help="Audiodatei lokal mit whisper-cli erkennen")
-    commands.add_argument("--interactive", action="store_true", help="Sitzung mit Tasten 1–7 + Enter")
+    commands.add_argument("--interactive", action="store_true", help="Sitzung mit Tasten 1–10 + Enter")
     parser.add_argument("--model", type=Path, help="Vorhandenes mehrsprachiges whisper.cpp-Modell für --audio")
     args = parser.parse_args(argv)
     if (args.audio is None) != (args.model is None):

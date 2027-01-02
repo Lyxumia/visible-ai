@@ -85,8 +85,8 @@ class SofaAndFurnitureGroundingTests(unittest.TestCase):
         self.assertEqual(s["violations_over_25mm"], 0)
         self.assertEqual(s["primary_variants"], 16)
         self.assertEqual(s["companion_violations_over_25mm"], 0)
-        for key in ("mateo_busch/alltag", "jannik_schumann/alltag", "matthias_schweighoefer/alltag",
-                    "mateo_busch/sport", "jannik_schumann/sport", "matthias_schweighoefer/sport"):
+        for key in ("mark_phillips/alltag", "jannik_schumann/alltag", "matthias_schweighoefer/alltag",
+                    "mark_phillips/sport", "jannik_schumann/sport", "matthias_schweighoefer/sport"):
             self.assertEqual(s["details"][key]["bad_over_25mm"], 0, key)
             self.assertEqual(s["details"][key]["clips"], 117)
 

@@ -1,0 +1,96 @@
+{
+ "version": "v91",
+ "timestamp": "2027-01-02 13:12:37",
+ "base": "https://macbook-air-von-marco.tail3f381d.ts.net:8443",
+ "checks": {
+  "https_trusted_health_200_v91": true,
+  "display_200_build_v91": true,
+  "control_200_build_v91": true,
+  "catalog_10_avatars_no_busch": true,
+  "new_avatars_four_outfits": true,
+  "wss_ready": true,
+  "existing_ports_8444_8445_8446_preserved": true
+ },
+ "https": {
+  "/api/health": {
+   "status": 200,
+   "web_build": "mateo-v91",
+   "status_field": "ok",
+   "tailscale_serve_url": "https://macbook-air-von-marco.tail3f381d.ts.net:8443"
+  },
+  "/cylinder": {
+   "status": 200,
+   "bytes": 1830,
+   "has_build_v91": true
+  },
+  "/cylinder/control": {
+   "status": 200,
+   "bytes": 19919,
+   "has_build_v91": true
+  },
+  "/api/cylinder/config": {
+   "status": 200,
+   "avatars": [
+    "mark_phillips",
+    "colten_derozen",
+    "anton_drieger",
+    "jannik_schumann",
+    "ian_francis",
+    "johnny_schwarz",
+    "matthias_schweighoefer",
+    "sun_jian_qi",
+    "lorenz_walter",
+    "mateo_mateo"
+   ],
+   "avatar": "johnny_schwarz",
+   "outfit": "alltag"
+  },
+  "/api/avatar/3d/catalog": {
+   "status": 200,
+   "avatars": [
+    "mark_phillips",
+    "colten_derozen",
+    "anton_drieger",
+    "jannik_schumann",
+    "ian_francis",
+    "johnny_schwarz",
+    "matthias_schweighoefer",
+    "sun_jian_qi",
+    "lorenz_walter",
+    "mateo_mateo"
+   ],
+   "new_outfits": {
+    "sun_jian_qi": [
+     "alltag",
+     "sport",
+     "nude",
+     "basis"
+    ],
+    "lorenz_walter": [
+     "alltag",
+     "sport",
+     "nude",
+     "basis"
+    ],
+    "mateo_mateo": [
+     "alltag",
+     "sport",
+     "nude",
+     "basis"
+    ]
+   }
+  },
+  "/static/cylinder/cylinder_animations.json": {
+   "status": 200,
+   "clips": 146
+  }
+ },
+ "limits": [
+  "Headless Mac against real Spooky HTTPS/WSS; no physical iPhone."
+ ],
+ "wss": {
+  "ready": true,
+  "ws_url": "wss://macbook-air-von-marco.tail3f381d.ts.net:8443/ws"
+ },
+ "ok": true
+}

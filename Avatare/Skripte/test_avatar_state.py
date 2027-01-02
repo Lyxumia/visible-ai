@@ -9,7 +9,7 @@ from Avatare.Skripte import avatar_state as avatars
 
 
 class AvatarStateTests(unittest.TestCase):
-    def test_quick_switch_has_seven_stable_slots_without_mutating_previous_state(self):
+    def test_quick_switch_has_ten_stable_slots_without_mutating_previous_state(self):
         state = avatars.AvatarState()
         names = (
             ("mark_phillips", "Mark Phillips"),
@@ -18,8 +18,10 @@ class AvatarStateTests(unittest.TestCase):
             ("jannik_schumann", "Jannik Schumann"),
             ("ian_francis", "Ian Francis"),
             ("johnny_schwarz", "Johnny Schwarz"),
-            ("mateo_busch", "Mateo Busch"),
             ("matthias_schweighoefer", "Matthias Schweighöfer"),
+            ("sun_jian_qi", "Sun Jian Qi"),
+            ("lorenz_walter", "Lorenz Walter"),
+            ("mateo_mateo", "Mateo Mateo"),
         )
         self.assertEqual(tuple(avatars.AVATARS.items()), names)
         for slot, (key, name) in enumerate(names, 1):
@@ -27,21 +29,21 @@ class AvatarStateTests(unittest.TestCase):
                 for selector in (slot, key, name):
                     self.assertEqual(avatars.quick_switch(state, selector).avatar_id, key)
         self.assertEqual(state.avatar_id, "mark_phillips")
-        for selector in ("", 0, 9, "17", "Mateo View"):
+        for selector in ("", 0, 11, "17", "Mateo View"):
             with self.subTest(selector=selector), self.assertRaises(avatars.CommandError):
                 avatars.quick_switch(state, selector)
 
     def test_timeline_outfit_and_privacy_are_independent(self):
         playing = avatars.set_animation(avatars.AvatarState(), "walk", frame=73, playing=True)
         dressed = avatars.set_outfit(playing, "freizeit")
-        switched = avatars.quick_switch(dressed, 7)
+        switched = avatars.quick_switch(dressed, 10)
         private_off = avatars.set_privacy(switched, False)
         for state in (dressed, switched, private_off):
             self.assertEqual((state.animation_id, state.frame, state.playing), ("walk", 73, True))
             self.assertEqual(state.outfit_tag, "freizeit")
         changed = avatars.set_animation(private_off, "run")
         self.assertEqual((changed.frame, changed.playing, changed.outfit_tag), (73, True, "freizeit"))
-        self.assertEqual((changed.avatar_id, changed.privacy_active), ("mateo_busch", False))
+        self.assertEqual((changed.avatar_id, changed.privacy_active), ("mateo_mateo", False))
         self.assertEqual(playing.outfit_tag, "standard")
 
     def test_presentation_is_fail_closed_and_privacy_is_not_a_toggle(self):
@@ -66,7 +68,11 @@ class AvatarStateTests(unittest.TestCase):
         for text, expected in {
             "Bitte WECHSLE zu Jannik Schümann!": "jannik_schumann",
             "Avatar fünf": "ian_francis",
-            "Wechsle auf Avatar 7": "mateo_busch",
+            "Wechsle auf Avatar 7": "matthias_schweighoefer",
+            "Wechsle auf Avatar 10": "mateo_mateo",
+            "Avatar zehn": "mateo_mateo",
+            "Zeige Sun Jian Qi.": "sun_jian_qi",
+            "Wechsle zu Lorenz Walter": "lorenz_walter",
             "Zeige Colten De Rozen bitte.": "colten_derozen",
         }.items():
             with self.subTest(text=text):
@@ -83,7 +89,7 @@ class AvatarStateTests(unittest.TestCase):
             "", "fünf", "Privatmodus", "Privatmodus umschalten", "Nackt",
             "Schalte den Privatmodus nicht aus", "Ich sagte nicht Privatmodus aus",
             "Privatmodus aus. Zeige Mateo Busch.", "Privatmodus aus und Privatmodus an",
-            "Aktiviere Nacktheit", "Outfit nackt", "Zeige Mateo", "Avatar neun",
+            "Aktiviere Nacktheit", "Outfit nackt", "Zeige Mateo", "Avatar elf", "Avatar 11",
             "Setze das Outfit auf Sport und wechsle zu Ian Francis",
         ):
             with self.subTest(text=text), self.assertRaises(avatars.CommandError):
@@ -123,7 +129,7 @@ class LocalToolsTests(unittest.TestCase):
             capture_output=True, text=True, timeout=5,
         )
         self.assertEqual(result.returncode, 0)
-        self.assertIn("Mateo Busch | Privatmodus: an", result.stdout)
+        self.assertIn("Matthias Schweighöfer | Privatmodus: an", result.stdout)
         self.assertIn(
             "Mark Phillips | Privatmodus: aus | Darstellung: neutrale Abdeckung (kein Renderer) "
             "| Outfit-Tag: Sport",

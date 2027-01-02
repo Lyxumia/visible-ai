@@ -27,7 +27,6 @@ PROFILES = {
     'jannik_schumann': (.97, 1.02, .92, .96),
     'johnny_schwarz': (1.05, 1.04, .98, 1.07),
     'mark_phillips': (.85, .90, .80, .84),
-    'mateo_busch': (.95, .92, .99, .94),
     'matthias_schweighoefer': (.93, .88, .94, .89),
 }
 

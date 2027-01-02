@@ -182,7 +182,7 @@
     this.canvas = canvas;
     this.options = options || {};
     this.config = {};
-    this.requestedAvatar = String(this.options.avatar || 'mateo_busch');
+    this.requestedAvatar = String(this.options.avatar || 'mateo_mateo');
     this.requestedOutfit = String(this.options.outfit || 'alltag');
     this.avatar = '';
     this.outfit = '';
@@ -403,7 +403,7 @@
     if (cfg.activity) this.setActivityConfig(cfg.activity);
     if (cfg.private_mode !== undefined) this.privateMode = !!cfg.private_mode;
     if (cfg.avatar || cfg.outfit) {
-      var av = String(cfg.avatar || this.requestedAvatar || 'mateo_busch');
+      var av = String(cfg.avatar || this.requestedAvatar || 'mateo_mateo');
       var of = String(cfg.outfit || this.requestedOutfit || 'alltag');
       if (of !== 'alltag' && of !== 'sport' && of !== 'basis' && of !== 'nude') of = 'alltag';
       this.requestedAvatar = av; this.requestedOutfit = of;

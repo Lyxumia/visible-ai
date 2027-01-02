@@ -12,10 +12,10 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-RESTORED = ("mateo_busch", "matthias_schweighoefer", "johnny_schwarz",
+RESTORED = ("matthias_schweighoefer", "johnny_schwarz",
             "ian_francis", "jannik_schumann", "colten_derozen")
 HAIR_TRIMMED = ("jannik_schumann", "ian_francis", "matthias_schweighoefer",
-                "colten_derozen", "johnny_schwarz", "mateo_busch")
+                "colten_derozen", "johnny_schwarz")
 ALL_AVATARS = RESTORED + ("mark_phillips", "anton_drieger")
 
 EXPECTED_NUDE_ATLAS_PIXEL_SHA256 = {
@@ -25,7 +25,6 @@ EXPECTED_NUDE_ATLAS_PIXEL_SHA256 = {
     "jannik_schumann": "5b61b267ab0a69b06405292ad56dd1af3fa58251841b3f9f22aadfb12c663ce1",
     "ian_francis": "57f1821c5e6926b0e380f408a3b1d28d03d87598eb813bf76cb295dac732030f",
     "johnny_schwarz": "df0ca0bc1f8099625cf7d0b6c563da811cb4159a739b62a1712cf4c0fe846872",
-    "mateo_busch": "ea214bb15af9c45ebf6224323e549e59005cf596a8d617f14ac22b1ca77e346f",
     "matthias_schweighoefer": "ef614457213bd10d21bcf5ef06e4578abc4441199930672a1e7eade4007ff1ce",
 }
 EXPECTED_BASIS_ATLAS_PIXEL_SHA256 = {
@@ -35,7 +34,6 @@ EXPECTED_BASIS_ATLAS_PIXEL_SHA256 = {
     "jannik_schumann": "553c9af3ebb34213bf5ea1aed6d589f7694079e71fd542fb678e43705af63743",
     "ian_francis": "f25654edd16ee76d864836056d788602e22251e1152eb230283301132cf5faee",
     "johnny_schwarz": "18c42bee12fa3695f36535e1b6ff6075f2f3d7ab3b0450993629532704ca1eab",
-    "mateo_busch": "7f7af3fa13eeb1817a09030cf36cd97b8753f07b335b9c725faa23205d3afbc9",
     "matthias_schweighoefer": "ef614457213bd10d21bcf5ef06e4578abc4441199930672a1e7eade4007ff1ce",
 }
 EXPECTED_PUBIC_REGION_SHA256 = {
@@ -45,7 +43,6 @@ EXPECTED_PUBIC_REGION_SHA256 = {
     "jannik_schumann": "88325470a5491cf59356a04291dd48e6e83ebdf0100646b884283606d5d4bb8a",
     "ian_francis": "15eb972139214b3bfb7f496c7c2c3c7a7d8287c030f5ee5f6281e84448639324",
     "johnny_schwarz": "ec795bf4ba534754f19209647f2678488740d5e180ba1dbe95400f1416058f78",
-    "mateo_busch": "844ae3eba53486396bbdda4db71960366374712925942f3635077a1ea8fecb6b",
     "matthias_schweighoefer": "302235a6bd85e7953e63a14b0cf663eb7649aed2a05269fefb246a655759372d",
 }
 EXPECTED_MATTHIAS_PENIS_SHA256 = "0ad0a4d859fefad8b841a9be71a5fb5bfa651c0fd39da5572668f39f0cba0a25"
@@ -128,8 +125,8 @@ class TextureV60Tests(unittest.TestCase):
             digest = hashlib.sha256(region.tobytes()).hexdigest()
             self.assertEqual(digest, EXPECTED_PUBIC_REGION_SHA256[av], av)
 
-    def test_mateo_and_colten_groin_shadow_is_removed(self):
-        for av in ("mateo_busch", "colten_derozen"):
+    def test_colten_groin_shadow_is_removed(self):
+        for av in ("colten_derozen",):
             for slot in ("basis", "nude"):
                 doc, imgs = _glb_images(ROOT / f"assets/avatar3d/{av}_{slot}.glb")
                 _name, raw = _body_diffuse(imgs)
@@ -141,7 +138,6 @@ class TextureV60Tests(unittest.TestCase):
                 self.assertGreaterEqual(float(band.mean()), float(side) * 0.95, (av, slot))
         # Alltag/Sport atlases also carry the painted crotch shadow below the clothing hem.
         extra_y0 = {
-            ("mateo_busch", "alltag"): 3065, ("mateo_busch", "sport"): 3015,
             ("colten_derozen", "alltag"): 3112, ("colten_derozen", "sport"): 3015,
         }
         for (av, slot), y0 in extra_y0.items():
@@ -253,15 +249,15 @@ class TextureV60Tests(unittest.TestCase):
 
     def test_build_versions_v60(self):
         from app import config
-        self.assertEqual(config.WEB_BUILD, "mateo-v90")
+        self.assertEqual(config.WEB_BUILD, "mateo-v91")
         app = (ROOT / "web/app.js").read_text(encoding="utf-8")
         self.assertEqual(app, (ROOT / "web/static/app.js").read_text(encoding="utf-8"))
-        self.assertIn("var CLIENT_BUILD = 'mateo-v90';", app)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v91';", app)
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertEqual(html, (ROOT / "web/static/index.html").read_text(encoding="utf-8"))
-        self.assertIn('content="mateo-v90"', html)
+        self.assertIn('content="mateo-v91"', html)
         sw = (ROOT / "web/sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v90';", sw)
+        self.assertIn("var VERSION = 'mateo-v91';", sw)
         for tok in ("/static/app.js?v=89", "/static/avatar3d.js?v=50",
                     "/static/avatar3d_companion.js?v=20", "/static/styles.css?v=55"):
             self.assertIn(tok, html)

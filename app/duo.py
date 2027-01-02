@@ -1092,13 +1092,16 @@ def _address_names(cfg: dict, avatar: str) -> list[str]:
     names = []
     for raw in (persona.get("name"), avatar, avatar.replace("_", " "), avatar.split("_")[0]):
         s = str(raw or "").strip().lower()
-        if s and s not in names and s not in ("mateo",) or (s == "mateo" and avatar in ("mateo", "mateo_busch")):
+        if s and s not in names and s not in ("mateo",) or (s == "mateo" and avatar == "mateo"):
             if s and s not in names:
                 names.append(s)
     # common short names / aliases
     aliases = {"mark_phillips": ["mark"], "colten_derozen": ["colten"], "anton_drieger": ["anton"],
                "jannik_schumann": ["jannik"], "ian_francis": ["ian"], "johnny_schwarz": ["johnny"],
-               "mateo_busch": ["mateo busch", "busch"], "matthias_schweighoefer": ["matthias", "matze"]}
+               "matthias_schweighoefer": ["matthias", "matze"],
+               "sun_jian_qi": ["sun", "jian qi", "jianqi", "sun jianqi"],
+               "lorenz_walter": ["lorenz", "walter"],
+               "mateo_mateo": ["mateo mateo"]}
     for a in aliases.get(avatar, []):
         if a not in names:
             names.append(a)

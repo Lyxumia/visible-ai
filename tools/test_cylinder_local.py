@@ -45,7 +45,7 @@ def main() -> int:
            "transitions": [], "states_observed": [], "checks": {}, "limits": ["Fake audio device; no physical microphone/cylinder."]}
     original = http(base, "/api/cylinder/config").get("config") or {}
     test_cfg = {
-        "avatar": "mateo_busch", "outfit": "alltag", "live": True, "mic_enabled": True,
+        "avatar": "mateo_mateo", "outfit": "alltag", "live": True, "mic_enabled": True,
         "voice": "piper:de_DE-thorsten-medium", "voice_es": "piper:es_ES-sharvard-medium",
         "spontaneous": {"enabled": True, "gestures": True, "speech": False, "greeting": True,
                         "rest_after_s": args.rest_after, "speech_min_gap_s": 420},

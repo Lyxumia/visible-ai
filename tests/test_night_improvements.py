@@ -102,7 +102,7 @@ class NightImprovementTests(unittest.TestCase):
         skin_src = (ROOT / "Avatare/Skripte/avatar_matthias_skin.py").read_text(encoding="utf-8")
         groom_src = (ROOT / "Avatare/Skripte/avatar_hair_v66.py").read_text(encoding="utf-8")
         avatars = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-                   "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+                   "ian_francis", "johnny_schwarz", "matthias_schweighoefer")
         hair_rgb = {m[0]: m[1:] for m in re.findall(r'"([a-z_]+)": \((\d+), (\d+), (\d+)\)', body_hair)}
         self.assertEqual(set(hair_rgb), set(avatars))
         skin_cfg = {m[0]: m[1:] for m in re.findall(
@@ -151,8 +151,10 @@ class NightImprovementTests(unittest.TestCase):
         cfg = copy.deepcopy(config.DEFAULT_CONFIG)
         cfg["llm"]["prompt_compact"] = True
         cfg["emotions"] = {"enabled": False}
-        for aid in ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-                    "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer"):
+        avatars = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
+                   "ian_francis", "johnny_schwarz", "matthias_schweighoefer",
+                   "sun_jian_qi", "lorenz_walter", "mateo_mateo")
+        for aid in avatars:
             c = copy.deepcopy(cfg)
             c["active_avatar"] = aid
             c["personality"] = {**copy.deepcopy(cfg["personality"]), **{k: v for k, v in c["avatar_personas"][aid].items() if v not in (None, "")}}
@@ -161,7 +163,7 @@ class NightImprovementTests(unittest.TestCase):
             self.assertIn(name, prompt)
             self.assertLess(len(prompt), 1700, aid)
             self.assertIn(c["avatar_personas"][aid]["traits"].split(",")[0], prompt)
-            if aid != "mateo_busch":
+            if not name.startswith("Mateo"):
                 self.assertNotIn("Du bist Mateo", prompt, aid)
             words = config.persona_wake_words(c)
             self.assertEqual(words[0], name, aid)

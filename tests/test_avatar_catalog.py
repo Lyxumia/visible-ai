@@ -153,12 +153,15 @@ class ActivityCatalogTests(unittest.TestCase):
         # German number words normalize to the same activation key as digits.
         self.assertEqual(jannik.phrase_key("Koya Tanz zwei"), jannik.phrase_key("Koya Tanz 2"))
 
-    def test_gallery_config_includes_eighth_avatar_and_all_three_looks(self):
+    def test_gallery_config_includes_all_ten_avatars_and_all_four_looks(self):
         with patch.dict(os.environ, {"VISIBLE_AVATARS_3D": "1"}):
             cfg = jannik.gallery_config()
         ids = [a["id"] for a in cfg["avatars"]]
         self.assertIn("matthias_schweighoefer", ids)
-        self.assertEqual(len(ids), 8)
+        for aid in ("sun_jian_qi", "lorenz_walter", "mateo_mateo"):
+            self.assertIn(aid, ids)
+        self.assertNotIn("mateo_busch", ids)
+        self.assertEqual(len(ids), 10)
         for av in ids:
             looks = cfg["outfits_by_avatar"][av]
             self.assertEqual([o["id"] for o in looks], ["alltag", "sport", "nude", "basis"], av)
@@ -277,7 +280,7 @@ class ActivityCatalogTests(unittest.TestCase):
             self.assertNotIn(cid, private_ids)
             self.assertEqual((public[cid].get("scene"), public[cid].get("effect")), (scene, effect))
             self.assertGreaterEqual(public[cid]["duration"], 2.3, cid)
-            frame = jannik.frame_request({"avatar": "mateo_busch", "outfit": "alltag", "view": "full",
+            frame = jannik.frame_request({"avatar": "mateo_mateo", "outfit": "alltag", "view": "full",
                                           "clip": public[cid]["clip"], "time": 0.5, "clock": 1,
                                           "mouth": [0, 0, 0]}, gallery=True)
             self.assertEqual(frame["clip"], public[cid]["clip"])
@@ -367,14 +370,20 @@ class ActivityCatalogTests(unittest.TestCase):
             self.assertIn(token, script)
         self.assertNotIn("if False", script)
 
-    def test_matthias_registry_persona_voice_and_outfit_sources(self):
+    def test_matthias_registry_persona_voice_and_new_avatar_sources(self):
         from Avatare.Skripte import avatar_state
-        self.assertEqual(len(avatar_state.AVATARS), 8)
-        self.assertEqual(avatar_state.quick_switch(avatar_state.AvatarState(), 8).avatar_id, "matthias_schweighoefer")
+        self.assertEqual(len(avatar_state.AVATARS), 10)
+        self.assertEqual(avatar_state.quick_switch(avatar_state.AvatarState(), 7).avatar_id, "matthias_schweighoefer")
         self.assertEqual(avatar_state.quick_switch(avatar_state.AvatarState(), "Matthias Schweighofer").avatar_id,
                          "matthias_schweighoefer")
+        self.assertEqual(avatar_state.quick_switch(avatar_state.AvatarState(), 10).avatar_id, "mateo_mateo")
         self.assertIn("matthias_schweighoefer", config.load_config()["avatar_personas"])
         self.assertIn("matthias_schweighoefer", tts._VOICE_DSP)
+        for aid, name in (("sun_jian_qi", "Sun Jian Qi"), ("lorenz_walter", "Lorenz Walter"),
+                          ("mateo_mateo", "Mateo Mateo")):
+            self.assertIn(aid, config.load_config()["avatar_personas"])
+            self.assertIn(aid, tts._VOICE_DSP)
+            self.assertEqual(avatar_state.quick_switch(avatar_state.AvatarState(), name).avatar_id, aid)
         sims = Path.home() / "Documents/Electronic Arts/Die Sims 4/Avatare/Matthias Schweighöfer"
         if sims.is_dir():
             for slot, slug in (("Alltag", "alltag"), ("Sport", "sport"), ("Nude", "nude")):
@@ -397,7 +406,8 @@ class ActivityCatalogTests(unittest.TestCase):
 
     def test_all_avatar_glbs_use_matte_skin_without_legacy_roughness_atlas(self):
         avatars = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-                   "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+                   "ian_francis", "johnny_schwarz", "matthias_schweighoefer",
+                   "sun_jian_qi", "lorenz_walter", "mateo_mateo")
         for avatar in avatars:
             for outfit in ("alltag", "sport", "nude", "basis"):
                 path = ROOT / f"assets/avatar3d/{avatar}_{outfit}.glb"
@@ -446,15 +456,15 @@ class ActivityCatalogTests(unittest.TestCase):
         import inspect
         self.assertIs(inspect.signature(module.paint_texture).parameters['include_axilla'].default, False)
 
-    def test_all_avatars_have_skinned_3d_axilla_hair_in_glbs(self):
+    def test_existing_avatars_have_skinned_3d_axilla_hair_in_glbs(self):
         avatars = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-                   "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+                   "ian_francis", "johnny_schwarz", "matthias_schweighoefer")
         # Fold profiles: compact hollow-fitted curl profiles, 6 rings x 4 sides = 24 vertices / 40 triangles per lock.
         expected = {
             "mark_phillips": (1240, 29760, 49600), "colten_derozen": (1160, 27840, 46400),
             "anton_drieger": (1080, 25920, 43200), "jannik_schumann": (1200, 28800, 48000),
             "ian_francis": (1240, 29760, 49600), "johnny_schwarz": (1040, 24960, 41600),
-            "mateo_busch": (1160, 27840, 46400), "matthias_schweighoefer": (1040, 24960, 41600),
+            "matthias_schweighoefer": (1040, 24960, 41600),
         }
         with_hair = 0
         for avatar in avatars:
@@ -541,7 +551,7 @@ class ActivityCatalogTests(unittest.TestCase):
                 self.assertLess(float(positions[:, 1].max()), 1.500, path)  # below shoulder joint (1.523)
                 self.assertLess(float(np.abs(positions[:, 0]).max()), 0.225, path)
             self.assertEqual(avatar_outfits_with_hair, 4 if avatar != "matthias_schweighoefer" else 3, avatar)
-        self.assertEqual(with_hair, 31)
+        self.assertEqual(with_hair, 27)
 
     def test_bilateral_hollow_leg_geometry_basis_penis(self):
         # Growth surface is derived from the individual torso wall + shoulder joint;
@@ -568,9 +578,9 @@ class ActivityCatalogTests(unittest.TestCase):
         block = re.search(r"PROFILES = (\{.*?\n\})", groom, re.S).group(1)
         leg_profiles = ast.literal_eval(block)
         avatars = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-                   "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+                   "ian_francis", "johnny_schwarz", "matthias_schweighoefer")
         self.assertEqual(set(leg_profiles), set(avatars))
-        self.assertEqual(len({(v["leg_density"], v["arm_density"], v["rgb"]) for v in leg_profiles.values()}), 8)
+        self.assertEqual(len({(v["leg_density"], v["arm_density"], v["rgb"]) for v in leg_profiles.values()}), 7)
         self.assertLess(leg_profiles["ian_francis"]["leg_density"], 70000.0)
         self.assertGreater(leg_profiles["matthias_schweighoefer"]["leg_density"], 120000.0)
         for avatar in avatars:

@@ -50,7 +50,7 @@ except ImportError:  # pragma: no cover - only the Blender apply stage takes thi
 
 AVATARS = (
     "mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-    "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer",
+    "ian_francis", "johnny_schwarz", "matthias_schweighoefer",
 )
 SLOTS = ("basis", "alltag", "sport", "nude")
 ORIG_BASIS = {
@@ -60,7 +60,6 @@ ORIG_BASIS = {
     "jannik_schumann": "Jannik Schümann/JannikSchumann_diffuse.png",
     "ian_francis": "Ian Francis/IanFrancis_diffuse.png",
     "johnny_schwarz": "Johnny Schwarz/JohnnySchwarz_diffuse.png",
-    "mateo_busch": "Mateo Busch/MateoBusch_diffuse.png",
     "matthias_schweighoefer": "Matthias Schweighöfer/MatthiasSchweighofer_diffuse.png",
 }
 SIMS_BASE = Path.home() / "Documents/Electronic Arts/Die Sims 4/Avatare"
@@ -72,11 +71,10 @@ ISLAND_ROI = (1015, 3195, 1530, 3720)
 GLANS_BOX = {
     "jannik_schumann": (1050, 3385, 1134, 3520),
     "colten_derozen": (1051, 3395, 1146, 3520),
-    "mateo_busch": (1051, 3395, 1146, 3515),
 }
 MATEO_BASIS_PENIS = (1330, 3320, 1520, 3530)
 ANTON_NUDE_ELLIPSES = ((1468, 3282, 70, 58), (1076, 3524, 70, 62))
-ISLAND_CLEAN = ("mateo_busch", "colten_derozen", "johnny_schwarz", "ian_francis", "jannik_schumann")
+ISLAND_CLEAN = ("colten_derozen", "johnny_schwarz", "ian_francis", "jannik_schumann")
 MARK_WAISTBAND_ROI = (0, 2580, 1024, 2895)
 
 # Individual hair profiles.  Density is the number of accepted strands per m²
@@ -106,21 +104,17 @@ PROFILES = {
                        "chest_density": 12000.0, "dorsal_density": 19000.0,
                        "glute_density": 62000.0, "hand_density": 38000.0, "foot_density": 52000.0,
                        "length": 1.04, "width": 0.98, "opacity": 0.96, "curl": 1.02},
-    "mateo_busch": {"rgb": (58, 41, 28), "leg_density": 118000.0, "arm_density": 80000.0,
-                    "chest_density": 11000.0, "dorsal_density": 16000.0,
-                    "glute_density": 59000.0, "hand_density": 35000.0, "foot_density": 49000.0,
-                    "length": 1.02, "width": 0.96, "opacity": 0.95, "curl": 1.02},
     "matthias_schweighoefer": {"rgb": (88, 63, 40), "leg_density": 145000.0, "arm_density": 96000.0,
                                "chest_density": 16500.0, "dorsal_density": 17000.0,
                                "glute_density": 76000.0, "hand_density": 45000.0, "foot_density": 63000.0,
                                "length": 1.08, "width": 1.00, "opacity": 1.00, "curl": 1.04},
 }
 DORSAL_AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-                  "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+                  "ian_francis", "johnny_schwarz", "matthias_schweighoefer")
 DORSAL_HAND_DENSITY = 19000.0
 DORSAL_FOOT_DENSITY = 22000.0
 GLUTE_AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-                 "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+                 "ian_francis", "johnny_schwarz", "matthias_schweighoefer")
 TONE_FACTORS = (0.78, 1.00, 1.24)
 TONE_WEIGHTS = (0.30, 0.48, 0.22)
 SS = 2  # supersampling factor for hair strokes
@@ -200,8 +194,6 @@ def _clean_boxes(avatar: str, slot: str):
     """
     boxes = []
     if slot == "basis":
-        if avatar == "mateo_busch":
-            boxes.append(MATEO_BASIS_PENIS)
         if avatar == "johnny_schwarz":
             boxes.append(ISLAND_ROI)
     elif slot == "nude":

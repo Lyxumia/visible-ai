@@ -16,7 +16,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-           "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+           "ian_francis", "johnny_schwarz", "matthias_schweighoefer")
 SLOTS = ("basis", "alltag", "sport", "nude")
 
 
@@ -65,9 +65,9 @@ class V66BodyHairTests(unittest.TestCase):
         block = re.search(r"PROFILES = (\{.*?\n\})", src, re.S).group(1)
         profiles = ast.literal_eval(block)
         self.assertEqual(set(profiles), set(AVATARS))
-        self.assertEqual(len({p["rgb"] for p in profiles.values()}), 8)
-        self.assertEqual(len({(p["leg_density"], p["arm_density"], p["rgb"]) for p in profiles.values()}), 8)
-        self.assertEqual(len({(p["length"], p["width"], p["opacity"], p["curl"]) for p in profiles.values()}), 8)
+        self.assertEqual(len({p["rgb"] for p in profiles.values()}), 7)
+        self.assertEqual(len({(p["leg_density"], p["arm_density"], p["rgb"]) for p in profiles.values()}), 7)
+        self.assertEqual(len({(p["length"], p["width"], p["opacity"], p["curl"]) for p in profiles.values()}), 7)
         # Hair remains clearly present on every avatar; Ian stays the deliberate light profile.
         self.assertEqual(min(p["leg_density"] for p in profiles.values()), profiles["ian_francis"]["leg_density"])
         self.assertGreaterEqual(min(p["leg_density"] for p in profiles.values()), 50000.0)
@@ -102,7 +102,7 @@ class V66BodyHairTests(unittest.TestCase):
                 self.assertLess(frac15, 0.130, (av, slot))
                 self.assertLess(frac25, 0.050, (av, slot))
         # Individual atlases; only Matthias Basis intentionally reuses his cleaned Nude body atlas.
-        self.assertGreaterEqual(len(digests), 31)
+        self.assertGreaterEqual(len(digests), 27)
 
     def test_geometry_budget_and_axilla_materials_after_removing_leg_tubes(self):
         total_meshes = total_verts = total_tris = total_bytes = 0
@@ -134,14 +134,14 @@ class V66BodyHairTests(unittest.TestCase):
                     self.assertAlmostEqual(pbr.get("roughnessFactor"), 0.8, places=4, msg=str(path))
                     if "Achselhaar 3D" in name:
                         self.assertFalse(bool(mat.get("doubleSided", False)), path)
-        self.assertEqual(axilla_with_hair, 31)
-        self.assertEqual(total_meshes, 63)
+        self.assertEqual(axilla_with_hair, 27)
+        self.assertEqual(total_meshes, 55)
         # +5 exported seam vertices after the natural glute/cloth reshape
         # (triangles unchanged); total size +0.37 % for the additional
         # glute/hand/foot hair detail on all eight avatars (v77: stronger dorsal foot coat).
-        self.assertEqual(total_verts, 1618651)
-        self.assertEqual(total_tris, 2708509)
-        self.assertLessEqual(total_bytes, 327000000)
+        self.assertEqual(total_verts, 1411810)
+        self.assertEqual(total_tris, 2369239)
+        self.assertLessEqual(total_bytes, 288000000)
 
 
 if __name__ == "__main__":

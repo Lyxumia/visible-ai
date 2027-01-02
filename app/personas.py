@@ -208,6 +208,9 @@ def fallback_line(cfg: dict | None, avatar: str | None, goal: str, recent: list[
             "ian_francis": ["Bist du bereit für die Challenge?", "Machst du mit?"],
             "johnny_schwarz": ["Kommst du auch dazu, Partner?", "Na, Lust auf ein bisschen Quatsch?"],
             "matthias_schweighoefer": ["Was sagst du dazu?", "Bist du dabei?"],
+            "sun_jian_qi": ["Magst du dich dazusetzen?", "Komm gern dazu, wenn du möchtest."],
+            "lorenz_walter": ["Setz dich zu uns, magst du?", "Komm, ein Platz ist noch frei."],
+            "mateo_mateo": ["Kommst du mit uns feiern?", "Na, Lust auf einen schönen Abend zusammen?"],
         }
         pool = pools.get(b["avatar"], ["Was meinst du dazu?", "Kommst du auch dazu?"])
     elif goal in ("joke", "tease"):
@@ -220,6 +223,9 @@ def fallback_line(cfg: dict | None, avatar: str | None, goal: str, recent: list[
             "ian_francis": ["Mutig, mal sehen ob du mithältst.", "Das war knapp, Sportsfreund."],
             "johnny_schwarz": ["Haha, guter Versuch!", "Du bist heute ja richtig frech."],
             "matthias_schweighoefer": ["Trockener Witz, gefällt mir.", "Na, du kleiner Charmeur."],
+            "sun_jian_qi": ["Das war ziemlich mutig – und ziemlich sympathisch.", "Du bringst mich zum Lächeln."],
+            "lorenz_walter": ["Trockener Humor, das gefällt mir.", "Na, du bist heute aber schlagfertig."],
+            "mateo_mateo": ["Ha, du bist mir einer!", "Na warte, das zahle ich dir zurück."],
         }
         pool = pools.get(b["avatar"], ["Du bist heute aber frech.", "Das war ein guter Spruch."])
     elif goal in ("comfort", "reconcile"):
@@ -232,6 +238,9 @@ def fallback_line(cfg: dict | None, avatar: str | None, goal: str, recent: list[
             "ian_francis": ["Ich hör dir zu, ohne Urteil.", "Das war stark, dass du es sagst."],
             "johnny_schwarz": ["Ich bin da, auch wenn ich sonst Quatsch mache.", "Lass uns kurz durchatmen, ich bleib da."],
             "matthias_schweighoefer": ["Ich nehme das ernst – erzähl mir mehr.", "Wir finden einen ruhigen Weg."],
+            "sun_jian_qi": ["Atme erst einmal tief durch – ich bleibe bei dir.", "Du musst das nicht allein tragen, erzähl mir in Ruhe."],
+            "lorenz_walter": ["Ich bin da, wir gehen das Schritt für Schritt an.", "Erzähl mir, was dich gerade belastet."],
+            "mateo_mateo": ["Komm her, ich hör dir zu.", "Wir stehen das gemeinsam durch, versprochen."],
         }
         pool = pools.get(b["avatar"], ["Ich bin da und höre zu.", "Lass uns ruhig reden."])
     elif goal in ("flirt",):
@@ -244,6 +253,9 @@ def fallback_line(cfg: dict | None, avatar: str | None, goal: str, recent: list[
             "ian_francis": ["Du hast mich gerade abgelenkt.", "Das war ein schöner Moment."],
             "johnny_schwarz": ["Schöne Augen hast du heute.", "Du bringst mich zum Grinsen."],
             "matthias_schweighoefer": ["Das war jetzt charmant.", "Ich mag diesen Moment mit dir."],
+            "sun_jian_qi": ["Deine Ruhe tut mir unglaublich gut.", "Ich mag es, wie nahe du gerade bist."],
+            "lorenz_walter": ["Du machst diesen Moment besonders.", "Bleib noch ein bisschen, ja?"],
+            "mateo_mateo": ["Du bringst mein Herz zum Tanzen.", "Mit dir fühlt sich der Abend wie Sommer an."],
         }
         pool = pools.get(b["avatar"], ["Das war schön.", "Bleib gern noch ein bisschen."])
     else:
@@ -257,6 +269,9 @@ def fallback_line(cfg: dict | None, avatar: str | None, goal: str, recent: list[
             "ian_francis": ["Klingt nach einer kleinen Herausforderung.", "Ich bin gespannt, wohin dich das führt.", "Was denkst du, wie weit willst du gehen?"],
             "johnny_schwarz": ["Lass mich raten: Wir brauchen jetzt dringend einen kleinen Spaß.", "Kaffee, Musik und ein guter Witz wären perfekt.", "Ich hab schon wieder eine spontane Idee."],
             "matthias_schweighoefer": ["Das hätte eine schöne Szene in einem Film sein können.", "Manchmal liegt die Pointe einfach im Moment.", "Erzähl weiter, ich hör dir gern zu."],
+            "sun_jian_qi": ["Ein ruhiger Moment mit dir ist gerade genau das Richtige.", "Ich hab eine schöne Melodie im Kopf – magst du zuhören?", "Erzähl mir, was dir heute durch den Kopf geht."],
+            "lorenz_walter": ["Ein guter Kaffee und ein ehrliches Gespräch – mehr braucht es oft nicht.", "Ich könnte jetzt etwas Schönes kochen. Was magst du?", "Lass uns den Moment einfach genießen."],
+            "mateo_mateo": ["Ich hätte Lust auf Musik und ein bisschen Schwung!", "Weißt du, was ein perfekter Abend braucht? Gute Gesellschaft.", "Erzähl mir etwas Schönes – ich bin ganz Ohr."],
         }
         pool = pools.get(b["avatar"], ["Erzähl mir mehr."])
         # Keep existing mood-based goal lines available for richness

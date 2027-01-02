@@ -24,15 +24,14 @@ SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 
 AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-           "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
-GLANS_AVATARS = ("jannik_schumann", "colten_derozen", "mateo_busch", "matthias_schweighoefer")
+           "ian_francis", "johnny_schwarz", "matthias_schweighoefer")
+GLANS_AVATARS = ("jannik_schumann", "colten_derozen", "matthias_schweighoefer")
 DORSAL_AVATARS = ("jannik_schumann", "johnny_schwarz")
 
 # Basis glans UV pixel boxes (from the actual penile tip UV mapping).
 GLANS_BOX = {
     "jannik_schumann": (1050, 3385, 1134, 3520),
     "colten_derozen": (1051, 3395, 1146, 3520),
-    "mateo_busch": (1051, 3395, 1146, 3515),
     "matthias_schweighoefer": (845, 558, 928, 692),
 }
 DORSAL_ROIS = {"hand": (1040, 2860, 2048, 3190), "foot": (0, 3750, 1024, 4096)}
@@ -45,7 +44,6 @@ DORSAL_SOURCE = {
 IMAGES = {
     "jannik_schumann": {"basis": "JannikSchumann_diffuse", "sport": "JannikSchumann_sport_diffuse.png"},
     "colten_derozen": {"basis": "ColtenDeRozen_diffuse"},
-    "mateo_busch": {"basis": "baseqa_Mateo_diffuse_fixed.png"},
     "matthias_schweighoefer": {"basis": "MatthiasSchweighofer_penis_diffuse.png"},
     "johnny_schwarz": {"basis": "JohnnySchwarz_diffuse", "sport": "JohnnySchwarz_sport_diffuse.png",
                        "nude": "JohnnySchwarz_nude_diffuse.png"},

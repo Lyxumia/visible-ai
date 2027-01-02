@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 AVATARS = (
-    "mateo_busch", "matthias_schweighoefer", "johnny_schwarz", "ian_francis",
+    "matthias_schweighoefer", "johnny_schwarz", "ian_francis",
     "jannik_schumann", "colten_derozen", "mark_phillips", "anton_drieger",
 )
 NEAR_THRESHOLD = 0.010  # metres: cards within 1 cm of penile/glans geometry are removed
@@ -46,7 +46,7 @@ def _master_path(avatar: str) -> Path:
 
 def _safe_name(avatar: str) -> str:
     return {
-        "mateo_busch": "MateoBusch", "matthias_schweighoefer": "MatthiasSchweighofer",
+        "matthias_schweighoefer": "MatthiasSchweighofer",
         "johnny_schwarz": "JohnnySchwarz", "ian_francis": "IanFrancis",
         "jannik_schumann": "JannikSchumann", "colten_derozen": "ColtenDeRozen",
         "mark_phillips": "MarkPhillips", "anton_drieger": "AntonDrieger",

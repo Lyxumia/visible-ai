@@ -20,7 +20,7 @@ class WorldStateTruthTests(unittest.TestCase):
             "avatar_personas": {
                 "jannik_schumann": {"name": "Jannik"},
                 "johnny_schwarz": {"name": "Johnny"},
-                "mateo_busch": {"name": "Mateo"},
+                "mateo_mateo": {"name": "Mateo"},
             },
             "living": {"companion": "johnny_schwarz" if companion else "", "shared": True},
         }

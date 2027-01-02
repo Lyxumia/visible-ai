@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v86 anatomically plausible body-hair enhancement for all 8 avatars x 4 outfits.
+"""v86 anatomically plausible body-hair enhancement for the existing 7 avatars x 4 outfits.
 
 Starts from the original v84 textures (never from the rejected v85 overlay):
 - Samples the outfit's own body mesh (bind-pose positions, UVs, skin weights, smooth
@@ -37,7 +37,7 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets" / "avatar3d"
 OUT = ROOT / "assets" / "avatar3d_v86"
-AVATARS = ["mateo_busch", "mark_phillips", "colten_derozen", "anton_drieger",
+AVATARS = ["mark_phillips", "colten_derozen", "anton_drieger",
            "jannik_schumann", "ian_francis", "johnny_schwarz", "matthias_schweighoefer"]
 OUTFITS = ["alltag", "sport", "basis", "nude"]
 COMP = {5120: ("b", 1), 5121: ("B", 1), 5122: ("h", 2), 5123: ("H", 2), 5125: ("I", 4), 5126: ("f", 4)}

@@ -16,11 +16,10 @@ from test_v60_textures import _body_diffuse, _glb_images
 
 ROOT = Path(__file__).resolve().parent.parent
 AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-           "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+           "ian_francis", "johnny_schwarz", "matthias_schweighoefer")
 GLANS_BOX = {
     "jannik_schumann": (1050, 3385, 1134, 3520),
     "colten_derozen": (1051, 3395, 1146, 3520),
-    "mateo_busch": (1051, 3395, 1146, 3515),
     "matthias_schweighoefer": (845, 558, 928, 692),
 }
 ROIS = {"hand": (1040, 2860, 2048, 3190), "foot": (0, 3750, 1024, 4096)}
@@ -87,7 +86,7 @@ def _hair_pixels(arr, roi) -> int:
 
 
 class V65BasisFinishTests(unittest.TestCase):
-    def test_axilla_hair_in_basis_and_nude_matches_sport_for_all_eight(self):
+    def test_axilla_hair_in_basis_and_nude_matches_sport_for_existing_avatars(self):
         for av in AVATARS:
             sport = _axilla_signature(ROOT / f"assets/avatar3d/{av}_sport.glb")
             self.assertEqual(_axilla_signature(ROOT / f"assets/avatar3d/{av}_basis.glb"), sport, (av, "basis"))
@@ -100,7 +99,6 @@ class V65BasisFinishTests(unittest.TestCase):
         expected = {
             "jannik_schumann": "553c9af3ebb34213bf5ea1aed6d589f7694079e71fd542fb678e43705af63743",
             "colten_derozen": "e8aa5822d70e4132fa535a5dd69d353c013e5e7475a0be1c319c06920edb8c3e",
-            "mateo_busch": "7f7af3fa13eeb1817a09030cf36cd97b8753f07b335b9c725faa23205d3afbc9",
             "johnny_schwarz": "18c42bee12fa3695f36535e1b6ff6075f2f3d7ab3b0450993629532704ca1eab",
         }
         for av, digest in expected.items():
@@ -118,7 +116,6 @@ class V65BasisFinishTests(unittest.TestCase):
         nude_hashes = {
             "jannik_schumann": "5b61b267ab0a69b06405292ad56dd1af3fa58251841b3f9f22aadfb12c663ce1",
             "colten_derozen": "25299cbff8f3edfc08b284e8dd57b6e1edbc175b9ec7388b262c657ae3628a05",
-            "mateo_busch": "ea214bb15af9c45ebf6224323e549e59005cf596a8d617f14ac22b1ca77e346f",
         }
         for av, digest in nude_hashes.items():
             doc, imgs = _glb_images(ROOT / f"assets/avatar3d/{av}_nude.glb")

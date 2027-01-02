@@ -5,7 +5,7 @@ Avatar wird **nicht** aus Mateo oder anderen Avataren umgebaut. Die Quell-Dateie
 unverändert; es werden keine redundanten Modell- oder Texturkopien angelegt. Avatar-Ordner liegen
 standardmäßig unter `Avatare/<Name>/`; ein Avatar kann stattdessen auch direkt in einem bereits
 bestehenden Quellordner registriert werden (siehe Colten DeRozen, Anton Drieger, Jannik Schumann,
-Ian Francis, Johnny Schwarz und Mateo Busch).
+Ian Francis und Johnny Schwarz).
 
 ## Konvention pro Avatar
 
@@ -73,19 +73,7 @@ Avatare/<Name>/
     `JohnnySchwarz_normalmap.png`, `JohnnySchwarz_specular.png`
   - Die beim Erstimport sichtbare kantige Schattierung am äußeren Augenwinkel wurde im Master
     lokal entschärft (siehe Bereinigungsstand).
-- **Mateo Busch** – siebter eigenständiger Sims-4-Basisavatar mit
-  46.122 Vertices, 81.841 Dreiecken, 185 Skelettknochen und 98 Skin-Joints in der ursprünglichen A-Pose.
-  Registrierter Speicherort ist der bestehende Quellordner
-  `Dokumente/Electronic Arts/Die Sims 4/Avatare/Mateo Busch/` (keine Kopie in `Avatare/`):
-  - Basismodell: `MateoBusch_basis.blend` (korrigierte Diffuse-Textur sowie unveränderte
-    Normal- und Specular-Texturen gepackt)
-  - Vorschauen: `MateoBusch_portrait.png` (1400 × 1600) und
-    `MateoBusch_fullbody.png` (1200 × 1800), Cycles 112 Samples
-  - Unveränderte Quellen: `MateoBusch.dae`, `MateoBusch_diffuse.png`,
-    `MateoBusch_normalmap.png`, `MateoBusch_specular.png`
-  - Sichtprüfung: Beide Vorschauen geprüft, ohne Retusche. Kein Bildvergleich mit dem Spiel.
-
-- **Matthias Schweighöfer** – achter eigenständiger 3D-Avatar, Quellordner
+- **Matthias Schweighöfer** – bestehender 3D-Avatar, Quellordner
   `Dokumente/Electronic Arts/Die Sims 4/Avatare/Matthias Schweighöfer/` (keine Kopie in `Avatare/`):
   6.016 Vertices, 9.268 Dreiecke, 165 Skelett-Joints, 98 Skin-Joints, ursprüngliche A-Pose;
   Basismodell `MatthiasSchweighofer_basis.blend` mit gepackten Originaltexturen. Drei
@@ -96,7 +84,18 @@ Avatare/<Name>/
   Grenzen: [`Matthias_Schweighoefer/README.md`](Matthias_Schweighoefer/README.md).
   GLBs: `assets/avatar3d/matthias_schweighoefer_{alltag,sport,nude}.glb`.
 
-## Bereinigungsstand der sieben Basismodelle
+- **Sun Jian Qi, Lorenz Walter, Mateo Mateo (v91)** – drei zusätzliche eigenständige Sims-4-Avatare aus den
+  unveränderten Quellordnern `Dokumente/Electronic Arts/Die Sims 4/Avatare/{Sun Jian Qi,Lorenz Walter,Mateo Mateo}/`.
+  Jeder besitzt einen eigenen geriggten Master `Avatare/Master/<id>.blend` (185 Skelettknochen, 98–109 Skin-Joints,
+  gepackte Originaltexturen) mit den vier Outfits `Alltag`, `Sport`, `Basis` und `Nude`. Die GLBs unter
+  `assets/avatar3d/` betten die ursprünglichen Diffuse-Texturen byteidentisch ein (inklusive originaler Körperbehaarung);
+  es wurden bewusst keine künstlichen flächigen Haar-Overlays und keine v86-Feinhaar-Zusatzschicht erzeugt.
+  Import: [`Skripte/import_sims_avatar.py`](Skripte/import_sims_avatar.py) und
+  [`Skripte/avatar_import_outfits.py`](Skripte/avatar_import_outfits.py) (mit `--source-dir`), Export:
+  [`Skripte/export_avatar3d_glb.py`](Skripte/export_avatar3d_glb.py). Details/Nachweise: `docs/cylinder_v91/REPORT.md`.
+  **Mateo Busch** wurde mit v91 aus MATEO VIEW entfernt; die Originalquelle im Sims-Ordner blieb unangetastet.
+
+## Bereinigungsstand der bestehenden 3D-Avatare
 
 | Avatar | Korrektur im Blender-Master |
 |---|---|
@@ -106,13 +105,11 @@ Avatare/<Name>/
 | Jannik Schumann | Kantige Schattierung am inneren und äußeren Augenwinkel sowie am Halsansatz lokal geglättet; harte Haarreflexe reduziert. |
 | Ian Francis | Dunkle Striche am Halsansatz durch Erhöhung der Cycles-Transparenzdurchgänge von 8 auf 24 entfernt; Normale an Augenwinkel und Wange lokal korrigiert. |
 | Johnny Schwarz | Kantiges Shading am äußeren Augenwinkel lokal geglättet und harte Haarreflexe reduziert. |
-| Mateo Busch | Dunkle Punkte und Streifen an der Peniswurzel in der eingebetteten Diffuse-Textur mit weichem Übergang an die umgebende Haut angeglichen; angrenzende Behaarung und Textur-Alpha unverändert. Kantiges Shading am äußeren Augenwinkel lokal geglättet. |
 
 Jeweils eine Masterdatei und zwei neu gerenderte Vorschauen an den bestehenden Speicherorten.
 Vorher/Nachher in Blender 5.3 geprüft: Vertexpositionen, Topologie, beide UV-Sätze, A-Pose,
 Rig-Hierarchie und Skin-Gewichte stimmen überein; alle 28 Quelldateien blieben jeweils byteidentisch.
-Die Sichtprüfung umfasst Porträt und Ganzkörper sowie bei Mateo einen zusätzlichen schrägen
-Detailvergleich. Andere Beleuchtungen, das Spiel und Animationen wurden nicht abgenommen.
+Die Sichtprüfung umfasste Porträt und Ganzkörper. Andere Beleuchtungen, das Spiel und Animationen wurden nicht abgenommen.
 Die separate 2D-Mateo-Installation blieb unverändert.
 
 ## Phase 2: gemeinsame Posen- und Animationsbibliothek

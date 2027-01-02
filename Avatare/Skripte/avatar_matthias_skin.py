@@ -50,7 +50,6 @@ AVATAR_CONFIG = {
     "ian_francis": {"tone": False, "warm": 1.00, "chest": 0.0, "legs": 46000.0,
                     "leg_lift": 1.24, "leg_rgb": (88, 64, 46), "leg_alpha": 0.55},
     "johnny_schwarz": {"tone": False, "warm": 0.58, "chest": 0.0, "legs": 80000.0},
-    "mateo_busch": {"tone": False, "warm": 0.68, "chest": 0.0, "legs": 80000.0},
     "matthias_schweighoefer": {"tone": True, "warm": 0.66, "chest": 14500.0, "legs": 90000.0},
 }
 

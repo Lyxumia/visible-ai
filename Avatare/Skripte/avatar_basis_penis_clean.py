@@ -38,13 +38,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-AVATARS_CLEAN = ("mateo_busch", "matthias_schweighoefer", "johnny_schwarz",
+AVATARS_CLEAN = ("matthias_schweighoefer", "johnny_schwarz",
                  "ian_francis", "jannik_schumann", "colten_derozen")
 
 # Ellipse(s) around the penile root in the 2048x4096 nude atlas (x, y, rx, ry; top-left origin).
 # Johnny's master uses two UV layouts for the groin area, so both regions are cleaned.
 RING = {
-    "mateo_busch": (290, 2960, 106, 106),
     "colten_derozen": (298, 2950, 100, 92),
     "jannik_schumann": (292, 2945, 100, 90),
     "ian_francis": (292, 2940, 102, 94),
@@ -52,7 +51,7 @@ RING = {
     "matthias_schweighoefer": (292, 2945, 100, 94),
 }
 # Painted shadow to the left of the penis on the body atlas (x0, y0, x1, y1).
-SHADOW = {"mateo_busch": (212, 3025, 290, 3245), "colten_derozen": (216, 3020, 292, 3240)}
+SHADOW = {"colten_derozen": (216, 3020, 292, 3240)}
 ISLAND_ROI = (1015, 3195, 1530, 3720)
 # Matthias uses a separate penile mesh/texture; its shared atlas has no penile island.
 NO_ISLAND = {"matthias_schweighoefer"}
@@ -62,7 +61,6 @@ def _nude_image_name(avatar: str) -> str:
     from avatar_registry import AVATARS
     # Canonical names in the masters; resolved dynamically in Blender below.
     return {
-        "mateo_busch": "MateoBusch_nude_diffuse.png",
         "matthias_schweighoefer": "MatthiasSchweighofer_nude_diffuse.png",
         "johnny_schwarz": "JohnnySchwarz_nude_diffuse.png",
         "ian_francis": "IanFrancis_nude_diffuse.png",

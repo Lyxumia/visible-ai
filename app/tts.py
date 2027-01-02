@@ -1353,7 +1353,9 @@ _VOICE_DSP = {
     "anton_drieger": {"base": "de_DE-karlsson-low", "pitch": 1.100, "eq": "equalizer=f=150:t=q:w=1:g=1.2,equalizer=f=3000:t=q:w=1:g=0.7"},
     "ian_francis": {"base": "de_DE-thorsten-medium", "pitch": 0.860, "eq": "equalizer=f=140:t=q:w=1:g=1.8,equalizer=f=2600:t=q:w=1:g=0.4,equalizer=f=4200:t=q:w=1:g=-1.5"},
     "johnny_schwarz": {"base": "de_DE-karlsson-low", "pitch": 1.190, "eq": "equalizer=f=200:t=q:w=1:g=-0.8,equalizer=f=3800:t=q:w=1:g=1.2"},
-    "mateo_busch": {"base": "de_DE-thorsten-medium", "pitch": 1.020, "eq": "equalizer=f=180:t=q:w=1:g=1.2,equalizer=f=3400:t=q:w=1:g=0.9"},
+    "mateo_mateo": {"base": "de_DE-thorsten-medium", "pitch": 1.010, "eq": "equalizer=f=190:t=q:w=1:g=1.4,equalizer=f=3300:t=q:w=1:g=0.7"},
+    "sun_jian_qi": {"base": "de_DE-thorsten-medium", "pitch": 0.980, "eq": "equalizer=f=170:t=q:w=1:g=0.8,equalizer=f=3600:t=q:w=1:g=0.7"},
+    "lorenz_walter": {"base": "de_DE-karlsson-low", "pitch": 0.950, "eq": "equalizer=f=130:t=q:w=1:g=1.4,equalizer=f=3100:t=q:w=1:g=0.8"},
     "matthias_schweighoefer": {"base": "de_DE-thorsten-medium", "pitch": 1.040, "eq": "equalizer=f=200:t=q:w=1:g=0.8,equalizer=f=3600:t=q:w=1:g=0.6"},
 }
 

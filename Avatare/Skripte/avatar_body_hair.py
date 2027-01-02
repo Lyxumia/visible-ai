@@ -40,7 +40,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 AVATARS = (
     "mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-    "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer",
+    "ian_francis", "johnny_schwarz", "matthias_schweighoefer",
 )
 OUTFITS = ("alltag", "sport", "nude")
 
@@ -52,7 +52,6 @@ HAIR_RGB = {
     "jannik_schumann": (70, 49, 32),
     "ian_francis": (34, 26, 20),
     "johnny_schwarz": (102, 72, 43),
-    "mateo_busch": (58, 40, 27),
     "matthias_schweighoefer": (88, 62, 38),
 }
 
@@ -67,7 +66,7 @@ SOURCE_DIRS = {
     "mark_phillips": "Mark Phillips", "colten_derozen": "ColtenDeRozen",
     "anton_drieger": "Anton Drieger", "jannik_schumann": "Jannik Schümann",
     "ian_francis": "Ian Francis", "johnny_schwarz": "Johnny Schwarz",
-    "mateo_busch": "Mateo Busch", "matthias_schweighoefer": "Matthias Schweighöfer",
+    "matthias_schweighoefer": "Matthias Schweighöfer",
 }
 SLOT_DIRS = {"alltag": "Alltag", "sport": "Sport", "nude": "Nude"}
 

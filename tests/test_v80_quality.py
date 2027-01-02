@@ -26,7 +26,7 @@ class V80DurationsAndMultiResidentTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.data = Path(self.tmp.name)
         self.cfg = copy.deepcopy(config.DEFAULT_CONFIG)
-        self.cfg["active_avatar"] = "mateo_busch"
+        self.cfg["active_avatar"] = "mateo_mateo"
         self.cfg["living"].update({
             "mode": "living", "companion": "colten_derozen",
             "companions": ["colten_derozen", "mark_phillips", "matthias_schweighoefer"],
@@ -73,7 +73,7 @@ class V80DurationsAndMultiResidentTests(unittest.TestCase):
     def test_more_than_two_residents_persist_independent_state_and_rooms(self):
         ctrl = living.LivingController("dev-v80")
         ctrl.sync_from_config()
-        ctrl.avatar = "mateo_busch"
+        ctrl.avatar = "mateo_mateo"
         now = datetime(2026, 12, 23, 10, 30).timestamp()
         action = ctrl.tick(now=now, force=True)
         self.assertIsNotNone(action)
@@ -104,13 +104,13 @@ class V80DurationsAndMultiResidentTests(unittest.TestCase):
     def test_world_state_and_prompt_include_all_residents(self):
         ctrl = living.LivingController("dev-v80-w")
         ctrl.sync_from_config()
-        ctrl.avatar = "mateo_busch"
+        ctrl.avatar = "mateo_mateo"
         now = datetime(2026, 12, 23, 11, 0).timestamp()
         ctrl.tick(now=now, force=True)
         fake = type("S", (), {})()
         fake.living = ctrl
         fake.client_context = {}
-        fake.response_avatar_id = "mateo_busch"
+        fake.response_avatar_id = "mateo_mateo"
         world = world_state.build_world_state(fake, config.load_config(), now=now)
         names = {a["name"] for a in world["actors"]}
         self.assertIn("Mark", names)
@@ -124,9 +124,9 @@ class V80DurationsAndMultiResidentTests(unittest.TestCase):
         fake = type("S", (), {})()
         fake.living = living.LivingController("dev-v80-ans")
         fake.living.sync_from_config()
-        fake.living.avatar = "mateo_busch"
+        fake.living.avatar = "mateo_mateo"
         fake.client_context = {}
-        fake.response_avatar_id = "mateo_busch"
+        fake.response_avatar_id = "mateo_mateo"
         now = datetime(2026, 12, 23, 12, 0).timestamp()
         fake.living.tick(now=now, force=True)
         world = world_state.build_world_state(fake, config.load_config(), now=now)
@@ -145,9 +145,9 @@ class V80DurationsAndMultiResidentTests(unittest.TestCase):
         fake = type("S", (), {})()
         fake.living = living.LivingController("dev-v80-normal")
         fake.living.sync_from_config()
-        fake.living.avatar = "mateo_busch"
+        fake.living.avatar = "mateo_mateo"
         fake.client_context = {}
-        fake.response_avatar_id = "mateo_busch"
+        fake.response_avatar_id = "mateo_mateo"
         now = datetime(2026, 12, 23, 12, 0).timestamp()
         fake.living.tick(now=now, force=True)
         world = world_state.build_world_state(fake, config.load_config(), now=now)

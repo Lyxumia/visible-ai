@@ -28,7 +28,7 @@ from app import config, jannik, living, main
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 AVATARS = ("mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-           "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer")
+           "ian_francis", "johnny_schwarz", "mateo_mateo", "matthias_schweighoefer")
 
 
 def _glb_names(path: Path) -> list[str]:
@@ -381,18 +381,18 @@ class V70SaunaModelGateTests(unittest.TestCase):
         with mock.patch.object(main, "_device_auth", return_value=admin):
             for outfit in ("alltag", "sport", "nude"):
                 with self.assertRaises(HTTPException) as cm:
-                    asyncio.run(main.api_avatar_3d_model("mateo_busch", outfit, req))
+                    asyncio.run(main.api_avatar_3d_model("mateo_mateo", outfit, req))
                 self.assertEqual(cm.exception.status_code, 403, outfit)
             # Basis is allowed in sauna without private mode (scene-level base-only exception).
-            resp = asyncio.run(main.api_avatar_3d_model("mateo_busch", "basis", req))
-            self.assertEqual(Path(resp.path).name, "mateo_busch_basis.glb")
+            resp = asyncio.run(main.api_avatar_3d_model("mateo_mateo", "basis", req))
+            self.assertEqual(Path(resp.path).name, "mateo_mateo_basis.glb")
 
     def test_model_endpoint_keeps_existing_studio_privacy_gate(self):
         req = _FakeRequest({"scene": "studio"})
         device = {"role": "device", "device_id": "dev-test"}
         with mock.patch.object(main, "_device_auth", return_value=device):
             with self.assertRaises(HTTPException) as cm:
-                asyncio.run(main.api_avatar_3d_model("mateo_busch", "basis", req))
+                asyncio.run(main.api_avatar_3d_model("mateo_mateo", "basis", req))
             self.assertEqual(cm.exception.status_code, 403)
             # Non-sauna basis is available with private mode via the existing path;
             # in sauna context it is available regardless of private mode (verified above).
@@ -475,9 +475,9 @@ class V70ClientContractTests(unittest.TestCase):
         self.assertIn('data-control-tab="environment"', self.html)
         self.assertIn("iconSauna", self.app) if "iconSauna" in self.app else None
         self.assertIn("sauna", self.app)
-        self.assertIn('content="mateo-v90"', self.html)
-        self.assertIn("var CLIENT_BUILD = 'mateo-v90';", self.app)
-        self.assertIn("var VERSION = 'mateo-v90';", self.sw)
+        self.assertIn('content="mateo-v91"', self.html)
+        self.assertIn("var CLIENT_BUILD = 'mateo-v91';", self.app)
+        self.assertIn("var VERSION = 'mateo-v91';", self.sw)
         for tok in ("/static/app.js?v=89", "/static/jannik.js?v=16", "/static/avatar3d.js?v=50",
                     "/static/avatar3d_props.js?v=8", "/static/avatar3d_companion.js?v=20",
                     "/static/styles.css?v=55"):

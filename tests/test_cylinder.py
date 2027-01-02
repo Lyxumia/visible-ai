@@ -28,9 +28,10 @@ class CylinderConfigTests(unittest.TestCase):
     def test_available_avatars_are_full_glb_models(self):
         avatars = cylinder.available_avatars()
         ids = {a["id"] for a in avatars}
-        self.assertEqual(len(ids), 8)
-        for aid in ("mateo_busch", "mark_phillips", "colten_derozen", "anton_drieger",
-                    "jannik_schumann", "ian_francis", "johnny_schwarz", "matthias_schweighoefer"):
+        self.assertEqual(len(ids), 10)
+        for aid in ("mark_phillips", "colten_derozen", "anton_drieger",
+                    "jannik_schumann", "ian_francis", "johnny_schwarz", "matthias_schweighoefer",
+                    "sun_jian_qi", "lorenz_walter", "mateo_mateo"):
             self.assertIn(aid, ids)
             self.assertTrue((ROOT / "assets/avatar3d" / f"{aid}_alltag.glb").is_file())
 
@@ -90,7 +91,7 @@ class CylinderConfigTests(unittest.TestCase):
 
     def test_runtime_heartbeat_status(self):
         cylinder.set_runtime({"state": "SPEAKING", "emotion": "froehlich", "fps": 60,
-                              "footY": 0.0, "feetGrounded": True, "avatar": "mateo_busch",
+                              "footY": 0.0, "feetGrounded": True, "avatar": "mateo_mateo",
                               "secret": "must-not-leak"})
         st = cylinder.runtime_status()
         self.assertTrue(st["online"])
@@ -330,13 +331,13 @@ class CylinderEngineContracts(unittest.TestCase):
 
     def test_build_version_and_start_entry(self):
         cfg = (ROOT / "app/config.py").read_text(encoding="utf-8")
-        self.assertIn('WEB_BUILD = "mateo-v90"', cfg)
+        self.assertIn('WEB_BUILD = "mateo-v91"', cfg)
         manifest = json.loads((WEB / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("start_url"), "/cylinder")
         admin = (WEB / "admin.html").read_text(encoding="utf-8")
         self.assertIn('href="/cylinder/control"', admin)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v90';", sw)
+        self.assertIn("var VERSION = 'mateo-v91';", sw)
         self.assertIn("/static/cylinder/cylinder_animations.glb", sw)
 
 
@@ -371,22 +372,22 @@ class CylinderV83Tests(unittest.TestCase):
         # turning private off falls back to a public outfit but keeps the stored selection
         saved = cylinder.update({"private_mode": False})
         self.assertEqual(saved["outfit"], "alltag")
-        self.assertEqual(saved["outfits_by_avatar"]["mateo_busch"], "nude")
+        self.assertEqual(saved["outfits_by_avatar"]["mateo_mateo"], "nude")
         # reload preserves private flag + stored map
         again = cylinder.load()
         self.assertFalse(again["private_mode"])
         self.assertEqual(again["outfit"], "alltag")
-        self.assertEqual(again["outfits_by_avatar"]["mateo_busch"], "nude")
+        self.assertEqual(again["outfits_by_avatar"]["mateo_mateo"], "nude")
         # private on restores the stored private selection
         saved = cylinder.update({"private_mode": True})
         self.assertEqual(saved["outfit"], "nude")
 
     def test_outfits_persist_per_avatar_and_switch_consistently(self):
-        cylinder.update({"avatar": "mateo_busch", "private_mode": True, "outfit": "nude"})
+        cylinder.update({"avatar": "mateo_mateo", "private_mode": True, "outfit": "nude"})
         saved = cylinder.update({"avatar": "mark_phillips", "outfit": "sport"})
         self.assertEqual(saved["outfit"], "sport")
-        self.assertEqual(saved["outfits_by_avatar"], {"mateo_busch": "nude", "mark_phillips": "sport"})
-        saved = cylinder.update({"avatar": "mateo_busch"})
+        self.assertEqual(saved["outfits_by_avatar"], {"mateo_mateo": "nude", "mark_phillips": "sport"})
+        saved = cylinder.update({"avatar": "mateo_mateo"})
         self.assertEqual(saved["outfit"], "nude")
         saved = cylinder.update({"avatar": "colten_derozen"})
         self.assertEqual(saved["outfit"], "alltag")
@@ -395,7 +396,7 @@ class CylinderV83Tests(unittest.TestCase):
         # private off: no avatar may show a private outfit
         saved = cylinder.update({"private_mode": False})
         self.assertEqual(saved["outfit"], "sport")
-        saved = cylinder.update({"avatar": "mateo_busch"})
+        saved = cylinder.update({"avatar": "mateo_mateo"})
         self.assertEqual(saved["outfit"], "alltag")
 
     def test_public_state_lists_all_outfits_with_private_flags(self):
@@ -406,7 +407,7 @@ class CylinderV83Tests(unittest.TestCase):
         self.assertFalse(outfits["sport"]["private"])
         self.assertTrue(outfits["basis"]["private"])
         self.assertTrue(outfits["nude"]["private"])
-        self.assertEqual(set(st["outfits_by_avatar"]["mateo_busch"]), {"alltag", "sport", "basis", "nude"})
+        self.assertEqual(set(st["outfits_by_avatar"]["mateo_mateo"]), {"alltag", "sport", "basis", "nude"})
         self.assertIn("private_mode", st["config"])
         self.assertIn("outfits_by_avatar", st["config"])
 
@@ -799,7 +800,7 @@ class CylinderV85Tests(unittest.TestCase):
         stats_path = ROOT / "docs" / "cylinder_v86" / "hair_generation_stats.json"
         self.assertTrue(stats_path.is_file())
         stats = json.loads(stats_path.read_text(encoding="utf-8"))
-        avatars = ["mateo_busch", "mark_phillips", "colten_derozen", "anton_drieger",
+        avatars = ["mark_phillips", "colten_derozen", "anton_drieger",
                    "jannik_schumann", "ian_francis", "johnny_schwarz", "matthias_schweighoefer"]
         self.assertEqual(sorted(stats.keys()), sorted(avatars))
         colors = set()
@@ -818,8 +819,8 @@ class CylinderV85Tests(unittest.TestCase):
         # individual hair colour per avatar (at least 7 distinct tones)
         self.assertGreaterEqual(len(colors), 7)
         # originals untouched: no webp mime in original GLBs, enhanced use webp
-        orig = (ROOT / "assets" / "avatar3d" / "mateo_busch_nude.glb").read_bytes()
-        enh = (ROOT / "assets" / "avatar3d_v86" / "mateo_busch_nude.glb").read_bytes()
+        orig = (ROOT / "assets" / "avatar3d" / "mark_phillips_nude.glb").read_bytes()
+        enh = (ROOT / "assets" / "avatar3d_v86" / "mark_phillips_nude.glb").read_bytes()
         self.assertNotIn(b"image/webp", orig)
         self.assertIn(b"image/webp", enh)
 
@@ -872,8 +873,8 @@ class CylinderV86Tests(unittest.TestCase):
         self.assertIn("avatar3d_v86", main_src)
         self.assertNotIn("avatar3d_v85", main_src)
         self.assertIn("hair != \"0\"", main_src)
-        orig = (ROOT / "assets/avatar3d/mateo_busch_nude.glb").read_bytes()
-        enh = (ROOT / "assets/avatar3d_v86/mateo_busch_nude.glb").read_bytes()
+        orig = (ROOT / "assets/avatar3d/mark_phillips_nude.glb").read_bytes()
+        enh = (ROOT / "assets/avatar3d_v86/mark_phillips_nude.glb").read_bytes()
         self.assertNotEqual(orig, enh)
         self.assertIn(b"image/webp", enh)
         self.assertNotIn(b"image/webp", orig)
@@ -993,7 +994,7 @@ class CylinderV88Tests(unittest.TestCase):
                       "manualAckText", "manualCancelPendingBtn", "manualAckDot", "techInfo",
                       "Zylinderanzeige öffnen", "Betriebsmodi", "Privatmodus", "Aktivitätslevel &amp; Tagesrhythmus",
                       "Zylinderkalibrierung", "Erweiterte technische Einstellungen", "Spontane Ansprache",
-                      "mateo-v90"):
+                      "mateo-v91"):
             self.assertIn(token, html, token)
         for token in ("newCmdId", "commandId", "sendCommand", "handleAck", "lastAckId", "lastAckOk",
                       "pendingPlayAlive", "flushPendingPlay", "cancelPending", "pendingCmd",
@@ -1026,7 +1027,7 @@ class CylinderV88Tests(unittest.TestCase):
                       "fetch('/api/cylinder/heartbeat'", "sendBeacon", "onCommand(msg)",
                       "window.__v88MaybeReload"):
             self.assertIn(token, js, token)
-        self.assertIn("mateo-v90", sw)
+        self.assertIn("mateo-v91", sw)
         self.assertIn("url.pathname.indexOf('/static/cylinder/') === 0", sw)
         self.assertIn("cache: 'no-store'", sw)
         # runtime ready/online logic

@@ -1,0 +1,210 @@
+{
+ "version": "v83-v91",
+ "avatar": "mateo_mateo",
+ "timestamp": "2027-01-02 12:49:51",
+ "method": "Real server TTS preview WAV + viseme timeline played in real Cylinder page (headless Edge/WebGL); canvas + same audio recorded via MediaRecorder, converted with ffmpeg. Visual inspection via extracted contact sheets.",
+ "limits": [
+  "Headless desktop browser; no physical cylinder/iPhone/microphone."
+ ],
+ "samples": [
+  {
+   "id": "de_greeting",
+   "title": "Deutsch · Begrüßung",
+   "avatar": "mateo_mateo",
+   "text": "Hallo, ich bin Mateo. Schön, dass du da bist!",
+   "emotion": "freundlich",
+   "preview_tts_ms": 202,
+   "audio_duration": 3.369,
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": null,
+   "video": "docs/cylinder_v91/lipsync/mateo_mateo/de_greeting.mp4",
+   "webm": "docs/cylinder_v91/lipsync/mateo_mateo/de_greeting.webm",
+   "wav": "docs/cylinder_v91/lipsync/mateo_mateo/de_greeting.wav",
+   "contact_sheet": "docs/cylinder_v91/lipsync/mateo_mateo/de_greeting_contact.jpg",
+   "video_info": {
+    "duration": 4.62,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 107,
+    "max_jaw_deg": 4.7,
+    "max_lip_closure": 0.86,
+    "open_frames": 77,
+    "close_frames": 7,
+    "width_frames": 32,
+    "round_frames": 24,
+    "expressions_seen": [
+     "freundlich"
+    ]
+   },
+   "recording_bytes": 1170159
+  },
+  {
+   "id": "de_emotional",
+   "title": "Deutsch · emotionale Antwort",
+   "avatar": "mateo_mateo",
+   "text": "Ich freue mich wirklich, dass du da bist. Das bedeutet mir viel!",
+   "emotion": "fröhlich",
+   "preview_tts_ms": 173,
+   "audio_duration": 4.069,
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": null,
+   "video": "docs/cylinder_v91/lipsync/mateo_mateo/de_emotional.mp4",
+   "webm": "docs/cylinder_v91/lipsync/mateo_mateo/de_emotional.webm",
+   "wav": "docs/cylinder_v91/lipsync/mateo_mateo/de_emotional.wav",
+   "contact_sheet": "docs/cylinder_v91/lipsync/mateo_mateo/de_emotional_contact.jpg",
+   "video_info": {
+    "duration": 5.33,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 124,
+    "max_jaw_deg": 4.8,
+    "max_lip_closure": 0.7,
+    "open_frames": 93,
+    "close_frames": 4,
+    "width_frames": 59,
+    "round_frames": 14,
+    "expressions_seen": [
+     "froehlich"
+    ]
+   },
+   "recording_bytes": 1108556
+  },
+  {
+   "id": "de_long",
+   "title": "Deutsch · längerer Text",
+   "avatar": "mateo_mateo",
+   "text": "Guten Abend! Ich habe heute viel nachgedacht und möchte dir eine kleine Geschichte erzählen: Von einem Spaziergang am Meer, einem warmen Kaffee und dem Gefühl, dass alles genau so sein darf, wie es ist.",
+   "emotion": "freundlich",
+   "preview_tts_ms": 392,
+   "audio_duration": 12.37,
+   "voice": "piper:de_DE-thorsten-medium",
+   "voice_es": null,
+   "video": "docs/cylinder_v91/lipsync/mateo_mateo/de_long.mp4",
+   "webm": "docs/cylinder_v91/lipsync/mateo_mateo/de_long.webm",
+   "wav": "docs/cylinder_v91/lipsync/mateo_mateo/de_long.wav",
+   "contact_sheet": "docs/cylinder_v91/lipsync/mateo_mateo/de_long_contact.jpg",
+   "video_info": {
+    "duration": 13.63,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 332,
+    "max_jaw_deg": 4.7,
+    "max_lip_closure": 0.95,
+    "open_frames": 293,
+    "close_frames": 16,
+    "width_frames": 189,
+    "round_frames": 46,
+    "expressions_seen": [
+     "freundlich"
+    ]
+   },
+   "recording_bytes": 3259935
+  },
+  {
+   "id": "es_sentence",
+   "title": "Spanisch · Satz",
+   "avatar": "mateo_mateo",
+   "text": "¡Hola! ¿Cómo estás? Me alegra mucho verte. Vamos a hablar un poco en español.",
+   "emotion": "fröhlich",
+   "preview_tts_ms": 200,
+   "audio_duration": 5.958,
+   "voice": "piper:es_ES-sharvard-medium",
+   "voice_es": "piper:es_ES-sharvard-medium",
+   "video": "docs/cylinder_v91/lipsync/mateo_mateo/es_sentence.mp4",
+   "webm": "docs/cylinder_v91/lipsync/mateo_mateo/es_sentence.webm",
+   "wav": "docs/cylinder_v91/lipsync/mateo_mateo/es_sentence.wav",
+   "contact_sheet": "docs/cylinder_v91/lipsync/mateo_mateo/es_sentence_contact.jpg",
+   "video_info": {
+    "duration": 7.2,
+    "video": true,
+    "audio": true,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 800,
+      "height": 1280
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2
+     }
+    ]
+   },
+   "metrics": {
+    "speaking_frames": 172,
+    "max_jaw_deg": 5.1,
+    "max_lip_closure": 0.93,
+    "open_frames": 137,
+    "close_frames": 16,
+    "width_frames": 60,
+    "round_frames": 47,
+    "expressions_seen": [
+     "froehlich"
+    ]
+   },
+   "recording_bytes": 1877067
+  }
+ ],
+ "checks": {
+  "all_videos_recorded": true,
+  "all_videos_have_audio": true,
+  "max_jaw_deg": 5.1,
+  "jaw_within_limit": true,
+  "lip_closure_observed": true,
+  "width_and_round_shapes_observed": true,
+  "expressions_visible_while_speaking": true,
+  "page_errors": []
+ },
+ "page_errors": []
+}

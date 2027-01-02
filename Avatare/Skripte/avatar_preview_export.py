@@ -30,7 +30,6 @@ REELS = {
     "anton_drieger": ("crossleg", "reclined"),
     "ian_francis": ("arms_behind_head", "dance_groove"),
     "johnny_schwarz": ("talk", "laugh"),
-    "mateo_busch": ("gaze", "blink", "breath", "farewell", "relaxed"),
     "matthias_schweighoefer": ("stand", "greet", "relaxed"),
 }
 

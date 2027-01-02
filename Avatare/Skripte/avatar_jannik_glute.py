@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 FIX_VERSION = "v2_natural"
 AVATARS = (
     "mark_phillips", "colten_derozen", "anton_drieger", "jannik_schumann",
-    "ian_francis", "johnny_schwarz", "mateo_busch", "matthias_schweighoefer",
+    "ian_francis", "johnny_schwarz", "matthias_schweighoefer",
 )
 OUTFITS = ("nude", "alltag", "sport")
 LEG_BONES = ("b__L_Thigh__", "b__R_Thigh__", "b__L_ThighTwist__", "b__R_ThighTwist__")
