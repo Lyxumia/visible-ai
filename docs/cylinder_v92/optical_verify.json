@@ -1,0 +1,457 @@
+{
+ "version": "v92",
+ "timestamp": "2027-01-02 14:04:03",
+ "base": "http://127.0.0.1:19460",
+ "method": "Real running server, headless Edge/WebGL 800x1280 full-body cylinder view; no physical cylinder/iPhone.",
+ "checks": {
+  "avatars_unchanged_ten": true,
+  "delivered_glbs_v92_toned_and_hair": true,
+  "all_12_outfits_fullbody_cylinder": true,
+  "grounded_no_drift": true,
+  "stretch_peak_captured_all_three": true,
+  "no_page_errors": true
+ },
+ "models": {
+  "sun_jian_qi": {
+   "alltag": {
+    "bytes": 5958936,
+    "meshes": 1,
+    "diffuse_sha16": "429bbaead7699f8f",
+    "hair_verts": 0,
+    "hair_materials": [],
+    "ok": true
+   },
+   "sport": {
+    "bytes": 8612912,
+    "meshes": 2,
+    "diffuse_sha16": "81dd5887a5657688",
+    "hair_verts": 21648,
+    "hair_materials": [
+     "sun_jian_qi – Achselhaar 3D dunkel",
+     "sun_jian_qi – Achselhaar 3D mittel",
+     "sun_jian_qi – Achselhaar 3D hell"
+    ],
+    "ok": true
+   },
+   "basis": {
+    "bytes": 8703192,
+    "meshes": 2,
+    "diffuse_sha16": "692e9f54b1103f99",
+    "hair_verts": 21840,
+    "hair_materials": [
+     "sun_jian_qi – Achselhaar 3D dunkel",
+     "sun_jian_qi – Achselhaar 3D mittel",
+     "sun_jian_qi – Achselhaar 3D hell"
+    ],
+    "ok": true
+   },
+   "nude": {
+    "bytes": 9191180,
+    "meshes": 2,
+    "diffuse_sha16": "1f9803c4bca00fb3",
+    "hair_verts": 21792,
+    "hair_materials": [
+     "sun_jian_qi – Achselhaar 3D dunkel",
+     "sun_jian_qi – Achselhaar 3D mittel",
+     "sun_jian_qi – Achselhaar 3D hell"
+    ],
+    "ok": true
+   }
+  },
+  "lorenz_walter": {
+   "alltag": {
+    "bytes": 10814956,
+    "meshes": 1,
+    "diffuse_sha16": "f82457e48940f094",
+    "hair_verts": 0,
+    "hair_materials": [],
+    "ok": true
+   },
+   "sport": {
+    "bytes": 13896716,
+    "meshes": 2,
+    "diffuse_sha16": "83701ead74f80d2a",
+    "hair_verts": 28320,
+    "hair_materials": [
+     "lorenz_walter – Achselhaar 3D dunkel",
+     "lorenz_walter – Achselhaar 3D mittel",
+     "lorenz_walter – Achselhaar 3D hell"
+    ],
+    "ok": true
+   },
+   "basis": {
+    "bytes": 13741848,
+    "meshes": 2,
+    "diffuse_sha16": "edfc44b0abbf4036",
+    "hair_verts": 28320,
+    "hair_materials": [
+     "lorenz_walter – Achselhaar 3D dunkel",
+     "lorenz_walter – Achselhaar 3D mittel",
+     "lorenz_walter – Achselhaar 3D hell"
+    ],
+    "ok": true
+   },
+   "nude": {
+    "bytes": 13748064,
+    "meshes": 2,
+    "diffuse_sha16": "9035eb0535307653",
+    "hair_verts": 28320,
+    "hair_materials": [
+     "lorenz_walter – Achselhaar 3D dunkel",
+     "lorenz_walter – Achselhaar 3D mittel",
+     "lorenz_walter – Achselhaar 3D hell"
+    ],
+    "ok": true
+   }
+  },
+  "mateo_mateo": {
+   "alltag": {
+    "bytes": 11697204,
+    "meshes": 1,
+    "diffuse_sha16": "d653d40103d0dad9",
+    "hair_verts": 0,
+    "hair_materials": [],
+    "ok": true
+   },
+   "sport": {
+    "bytes": 12021772,
+    "meshes": 2,
+    "diffuse_sha16": "39f83837a689f638",
+    "hair_verts": 29280,
+    "hair_materials": [
+     "mateo_mateo – Achselhaar 3D dunkel",
+     "mateo_mateo – Achselhaar 3D mittel",
+     "mateo_mateo – Achselhaar 3D hell"
+    ],
+    "ok": true
+   },
+   "basis": {
+    "bytes": 12400220,
+    "meshes": 2,
+    "diffuse_sha16": "ee64a96b212bd1f3",
+    "hair_verts": 29280,
+    "hair_materials": [
+     "mateo_mateo – Achselhaar 3D dunkel",
+     "mateo_mateo – Achselhaar 3D mittel",
+     "mateo_mateo – Achselhaar 3D hell"
+    ],
+    "ok": true
+   },
+   "nude": {
+    "bytes": 12410820,
+    "meshes": 2,
+    "diffuse_sha16": "36b783957837510a",
+    "hair_verts": 29280,
+    "hair_materials": [
+     "mateo_mateo – Achselhaar 3D dunkel",
+     "mateo_mateo – Achselhaar 3D mittel",
+     "mateo_mateo – Achselhaar 3D hell"
+    ],
+    "ok": true
+   }
+  }
+ },
+ "webgl": {
+  "sun_jian_qi": {
+   "outfits": {
+    "alltag": {
+     "avatar": "sun_jian_qi",
+     "outfit": "alltag",
+     "modelReady": true,
+     "modelLoading": false,
+     "triangles": 10088,
+     "drawCalls": 1,
+     "footY": -0.0,
+     "rootDrift": 0,
+     "feetGrounded": true,
+     "fps": 62,
+     "bbox": [
+      288,
+      247,
+      507,
+      1081
+     ],
+     "shot": "docs/cylinder_v92/webgl/sun_jian_qi_alltag_fullbody.png",
+     "ok": true
+    },
+    "sport": {
+     "avatar": "sun_jian_qi",
+     "outfit": "sport",
+     "modelReady": true,
+     "modelLoading": false,
+     "triangles": 54846,
+     "drawCalls": 4,
+     "footY": -0.0,
+     "rootDrift": 0,
+     "feetGrounded": true,
+     "fps": 60,
+     "bbox": [
+      291,
+      236,
+      504,
+      1081
+     ],
+     "shot": "docs/cylinder_v92/webgl/sun_jian_qi_sport_fullbody.png",
+     "ok": true
+    },
+    "basis": {
+     "avatar": "sun_jian_qi",
+     "outfit": "basis",
+     "modelReady": true,
+     "modelLoading": false,
+     "triangles": 51632,
+     "drawCalls": 4,
+     "footY": 0,
+     "rootDrift": 0,
+     "feetGrounded": true,
+     "fps": 60,
+     "bbox": [
+      291,
+      235,
+      504,
+      1081
+     ],
+     "shot": "docs/cylinder_v92/webgl/sun_jian_qi_basis_fullbody.png",
+     "ok": true
+    },
+    "nude": {
+     "avatar": "sun_jian_qi",
+     "outfit": "nude",
+     "modelReady": true,
+     "modelLoading": false,
+     "triangles": 63264,
+     "drawCalls": 4,
+     "footY": 0,
+     "rootDrift": 0,
+     "feetGrounded": true,
+     "fps": 60,
+     "bbox": [
+      292,
+      235,
+      505,
+      1082
+     ],
+     "shot": "docs/cylinder_v92/webgl/sun_jian_qi_nude_fullbody.png",
+     "ok": true
+    }
+   },
+   "stretch": {
+    "clip": "stretch",
+    "elapsed": 1.96,
+    "active": true,
+    "fps": 60,
+    "footY": 0,
+    "captured_peak": true,
+    "shot": "docs/cylinder_v92/webgl/sun_jian_qi_sport_stretch_fullbody.png"
+   }
+  },
+  "lorenz_walter": {
+   "outfits": {
+    "alltag": {
+     "avatar": "lorenz_walter",
+     "outfit": "alltag",
+     "modelReady": true,
+     "modelLoading": false,
+     "triangles": 88174,
+     "drawCalls": 1,
+     "footY": 0,
+     "rootDrift": 0,
+     "feetGrounded": true,
+     "fps": 60,
+     "bbox": [
+      279,
+      248,
+      519,
+      1082
+     ],
+     "shot": "docs/cylinder_v92/webgl/lorenz_walter_alltag_fullbody.png",
+     "ok": true
+    },
+    "sport": {
+     "avatar": "lorenz_walter",
+     "outfit": "sport",
+     "modelReady": true,
+     "modelLoading": false,
+     "triangles": 88174,
+     "drawCalls": 1,
+     "footY": -0.0,
+     "rootDrift": 0,
+     "feetGrounded": true,
+     "fps": 60,
+     "bbox": [
+      289,
+      249,
+      509,
+      1080
+     ],
+     "shot": "docs/cylinder_v92/webgl/lorenz_walter_sport_fullbody.png",
+     "ok": true
+    },
+    "basis": {
+     "avatar": "lorenz_walter",
+     "outfit": "basis",
+     "modelReady": true,
+     "modelLoading": false,
+     "triangles": 151788,
+     "drawCalls": 4,
+     "footY": -0.0,
+     "rootDrift": 0,
+     "feetGrounded": true,
+     "fps": 60,
+     "bbox": [
+      290,
+      249,
+      509,
+      1080
+     ],
+     "shot": "docs/cylinder_v92/webgl/lorenz_walter_basis_fullbody.png",
+     "ok": true
+    },
+    "nude": {
+     "avatar": "lorenz_walter",
+     "outfit": "nude",
+     "modelReady": true,
+     "modelLoading": false,
+     "triangles": 151788,
+     "drawCalls": 4,
+     "footY": -0.0,
+     "rootDrift": 0,
+     "feetGrounded": true,
+     "fps": 60,
+     "bbox": [
+      290,
+      249,
+      509,
+      1080
+     ],
+     "shot": "docs/cylinder_v92/webgl/lorenz_walter_nude_fullbody.png",
+     "ok": true
+    }
+   },
+   "stretch": {
+    "clip": "stretch",
+    "elapsed": 1.96,
+    "active": true,
+    "fps": 60,
+    "footY": -0.0,
+    "captured_peak": true,
+    "shot": "docs/cylinder_v92/webgl/lorenz_walter_sport_stretch_fullbody.png"
+   }
+  },
+  "mateo_mateo": {
+   "outfits": {
+    "alltag": {
+     "avatar": "mateo_mateo",
+     "outfit": "alltag",
+     "modelReady": true,
+     "modelLoading": false,
+     "triangles": 63571,
+     "drawCalls": 1,
+     "footY": 0,
+     "rootDrift": 0,
+     "feetGrounded": true,
+     "fps": 60,
+     "bbox": [
+      296,
+      243,
+      504,
+      1080
+     ],
+     "shot": "docs/cylinder_v92/webgl/mateo_mateo_alltag_fullbody.png",
+     "ok": true
+    },
+    "sport": {
+     "avatar": "mateo_mateo",
+     "outfit": "sport",
+     "modelReady": true,
+     "modelLoading": false,
+     "triangles": 105773,
+     "drawCalls": 4,
+     "footY": -0.0,
+     "rootDrift": 0,
+     "feetGrounded": true,
+     "fps": 60,
+     "bbox": [
+      297,
+      241,
+      497,
+      1079
+     ],
+     "shot": "docs/cylinder_v92/webgl/mateo_mateo_sport_fullbody.png",
+     "ok": true
+    },
+    "basis": {
+     "avatar": "mateo_mateo",
+     "outfit": "basis",
+     "modelReady": true,
+     "modelLoading": false,
+     "triangles": 110259,
+     "drawCalls": 4,
+     "footY": -0.0,
+     "rootDrift": 0,
+     "feetGrounded": true,
+     "fps": 60,
+     "bbox": [
+      297,
+      240,
+      499,
+      1079
+     ],
+     "shot": "docs/cylinder_v92/webgl/mateo_mateo_basis_fullbody.png",
+     "ok": true
+    },
+    "nude": {
+     "avatar": "mateo_mateo",
+     "outfit": "nude",
+     "modelReady": true,
+     "modelLoading": false,
+     "triangles": 110423,
+     "drawCalls": 4,
+     "footY": 0,
+     "rootDrift": 0,
+     "feetGrounded": true,
+     "fps": 60,
+     "bbox": [
+      297,
+      241,
+      497,
+      1079
+     ],
+     "shot": "docs/cylinder_v92/webgl/mateo_mateo_nude_fullbody.png",
+     "ok": true
+    }
+   },
+   "stretch": {
+    "clip": "stretch",
+    "elapsed": 1.91,
+    "active": true,
+    "fps": 60,
+    "footY": 0,
+    "captured_peak": true,
+    "shot": "docs/cylinder_v92/webgl/mateo_mateo_sport_stretch_fullbody.png"
+   }
+  }
+ },
+ "screenshots": [
+  "docs/cylinder_v92/webgl/sun_jian_qi_alltag_fullbody.png",
+  "docs/cylinder_v92/webgl/sun_jian_qi_sport_fullbody.png",
+  "docs/cylinder_v92/webgl/sun_jian_qi_basis_fullbody.png",
+  "docs/cylinder_v92/webgl/sun_jian_qi_nude_fullbody.png",
+  "docs/cylinder_v92/webgl/sun_jian_qi_sport_stretch_fullbody.png",
+  "docs/cylinder_v92/webgl/lorenz_walter_alltag_fullbody.png",
+  "docs/cylinder_v92/webgl/lorenz_walter_sport_fullbody.png",
+  "docs/cylinder_v92/webgl/lorenz_walter_basis_fullbody.png",
+  "docs/cylinder_v92/webgl/lorenz_walter_nude_fullbody.png",
+  "docs/cylinder_v92/webgl/lorenz_walter_sport_stretch_fullbody.png",
+  "docs/cylinder_v92/webgl/mateo_mateo_alltag_fullbody.png",
+  "docs/cylinder_v92/webgl/mateo_mateo_sport_fullbody.png",
+  "docs/cylinder_v92/webgl/mateo_mateo_basis_fullbody.png",
+  "docs/cylinder_v92/webgl/mateo_mateo_nude_fullbody.png",
+  "docs/cylinder_v92/webgl/mateo_mateo_sport_stretch_fullbody.png"
+ ],
+ "page_errors": [],
+ "limits": [
+  "Headless desktop browser; physical cylinder/iPhone not tested."
+ ],
+ "ok": true
+}

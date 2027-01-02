@@ -88,11 +88,16 @@ Avatare/<Name>/
   unveränderten Quellordnern `Dokumente/Electronic Arts/Die Sims 4/Avatare/{Sun Jian Qi,Lorenz Walter,Mateo Mateo}/`.
   Jeder besitzt einen eigenen geriggten Master `Avatare/Master/<id>.blend` (185 Skelettknochen, 98–109 Skin-Joints,
   gepackte Originaltexturen) mit den vier Outfits `Alltag`, `Sport`, `Basis` und `Nude`. Die GLBs unter
-  `assets/avatar3d/` betten die ursprünglichen Diffuse-Texturen byteidentisch ein (inklusive originaler Körperbehaarung);
-  es wurden bewusst keine künstlichen flächigen Haar-Overlays und keine v86-Feinhaar-Zusatzschicht erzeugt.
+  `assets/avatar3d/` enthalten die Originalgeometrie und die ursprünglichen Texturen als Basis (Gesicht, Frisur, originale
+  Körperbehaarung und Details bleiben erhalten). Mit **v92** wurden ausschließlich diese drei Avatare optisch nachbearbeitet:
+  moderater, wärmerer Hautton nur auf den Hauttexeln aller vier Outfits (Kleidung/Augen/Lippen unverändert, 0 geänderte Pixel
+  außerhalb der Hautmaske) sowie echte, geskinnte **3D-Achselhaare** mit individuellen Profilen (je Achsel 3D-Locken, keine
+  flächigen Haartexturen, keine v86-Overlays; Alltag bedeckt die Achseln → 0 Haare, Sport/Basis/Nude sichtbar).
   Import: [`Skripte/import_sims_avatar.py`](Skripte/import_sims_avatar.py) und
-  [`Skripte/avatar_import_outfits.py`](Skripte/avatar_import_outfits.py) (mit `--source-dir`), Export:
-  [`Skripte/export_avatar3d_glb.py`](Skripte/export_avatar3d_glb.py). Details/Nachweise: `docs/cylinder_v91/REPORT.md`.
+  [`Skripte/avatar_import_outfits.py`](Skripte/avatar_import_outfits.py) (mit `--source-dir`), Ton/Haare:
+  [`Skripte/avatar_new_skin_v92.py`](Skripte/avatar_new_skin_v92.py), [`Skripte/avatar_new_finish_v92.py`](Skripte/avatar_new_finish_v92.py),
+  [`Skripte/avatar_axilla_hair3d.py`](Skripte/avatar_axilla_hair3d.py), Export:
+  [`Skripte/export_avatar3d_glb.py`](Skripte/export_avatar3d_glb.py). Details/Nachweise: `docs/cylinder_v92/REPORT.md` (v91: `docs/cylinder_v91/REPORT.md`).
   **Mateo Busch** wurde mit v91 aus MATEO VIEW entfernt; die Originalquelle im Sims-Ordner blieb unangetastet.
 
 ## Bereinigungsstand der bestehenden 3D-Avatare

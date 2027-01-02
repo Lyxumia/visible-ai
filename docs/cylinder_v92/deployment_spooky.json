@@ -1,0 +1,42 @@
+{
+ "version": "v92",
+ "timestamp": "2027-01-02 14:15:59",
+ "host": "Spooky Windows 11 (Celeron N5105), install dir C:\\Program Files\\VisibleAI",
+ "branch": "opencode/cylinder-edition",
+ "base_commit": "dde131b",
+ "backup_before_rollout": "C:\\Temp\\backup-v91-before-v92 (721 Dateien, 362.255.010 Bytes: app, web, data-Kerndateien, Avatare/Skripte, 3 v91-Master, 12 v91-Neue-GLBs)",
+ "update_zip": "C:\\Temp\\v92-update.zip (27 Dateien, 205,2 MB) -> C:\\Temp\\v92-stage -> C:\\Program Files\\VisibleAI",
+ "files_verified": {
+  "total": 27,
+  "ok": 27,
+  "bad": []
+ },
+ "health": {
+  "web_build": "mateo-v92",
+  "status": "ok",
+  "service": "Running",
+  "cylinder_route": 200,
+  "control_route": 200
+ },
+ "data_preservation": {
+  "config_json_sha256": "CB93CBA6D6DEE63FE934C63DE8D6FDEAD1CB349322EE3D1461CCD2C5E2574CB2",
+  "secrets_json_sha256": "B5530B37F0C293EDA1A5290056A5259CDC7BF4B1C27AF6B801C71301C4A3D073",
+  "cylinder_json_sha256": "D256652AFE2D56557628F4F34AA77D830F4B699468A21B88913554B5AE6D6D9E",
+  "cylinder_mode_json_sha256": "133DB696A0A2CB4FF1CC6EC88937FE523B4922AA41A094655B913090166D657E",
+  "note": "Vor Rollout, nach Verifikation und nach Backup-Restore byteidentisch; bestehende 28 GLBs der sieben bisherigen Avatare vor/nach Rollout SHA-256-identisch."
+ },
+ "verification": {
+  "local_optical_webgl": "docs/cylinder_v92/optical_verify.json (6/6 Checks)",
+  "production_optical_webgl": "docs/cylinder_v92/optical_verify_production.json (6/6 Checks)",
+  "local_regression_v91": "docs/cylinder_v92/v91_regression_local.json (22/22 Checks)",
+  "global_webgl_all_avatars": "docs/cylinder_v92/webgl_verify.json (10/10 Avatare, 60 FPS, 0 Page-Errors)",
+  "visual_before_after": "docs/cylinder_v92/{before,after}/ und docs/cylinder_v92/<avatar>_before_after.jpg",
+  "skin_grade_report": "docs/cylinder_v92/skin_grade_report.json",
+  "tailscale": "docs/cylinder_v92/tailscale_access.json (6/6 Checks; HTTPS trusted, WSS ready, Ports 8444-8446 erhalten)"
+ },
+ "limits": [
+  "Keine physische Abnahme an Zylinderdisplay/iPhone 13.",
+  "Alltag: Hemden bedecken die Achseln vollständig -> 0 Haare (keine Durchdringung von Kleidung).",
+  "3 vorbestehende test_v80_quality-Fehler unverändert."
+ ]
+}

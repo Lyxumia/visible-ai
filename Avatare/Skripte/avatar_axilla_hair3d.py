@@ -61,6 +61,10 @@ PROFILES = {
     "ian_francis": {"rgb": (34, 26, 20), "locks": 620, "length": 0.98, "curl": 1.00, "radius": 1.00, "lift": 1.00, "out": 0.42},
     "johnny_schwarz": {"rgb": (102, 72, 43), "locks": 520, "length": 1.02, "curl": 1.08, "radius": 0.98, "lift": 1.03, "out": 0.46},
     "matthias_schweighoefer": {"rgb": (70, 49, 31), "locks": 520, "length": 0.98, "curl": 1.03, "radius": 0.96, "lift": 1.00, "out": 0.44},
+    # v92: three new avatars, individual dark hair tones matched to their heads/body hair.
+    "sun_jian_qi": {"rgb": (38, 29, 23), "locks": 620, "length": 1.04, "curl": 1.05, "radius": 1.02, "lift": 1.03, "out": 0.45},
+    "lorenz_walter": {"rgb": (55, 40, 29), "locks": 590, "length": 0.99, "curl": 1.07, "radius": 1.00, "lift": 1.01, "out": 0.44},
+    "mateo_mateo": {"rgb": (46, 33, 24), "locks": 610, "length": 1.02, "curl": 1.09, "radius": 1.02, "lift": 1.02, "out": 0.45},
 }
 OUTFITS = SLOTS
 SLOT_INDEX = {slot: i for i, slot in enumerate(SLOTS)}
@@ -660,8 +664,9 @@ def finish_avatar(avatar, textures_dir, masks_dir, locks_per_side, write):
         src_obj = body if slot == "basis" else variants.get(slot)
         if src_obj is None:
             continue
-        mask_slot = "nude" if slot == "basis" else slot
-        mask_path = masks_dir / f"{avatar}_{mask_slot}.npy"
+        mask_path = masks_dir / f"{avatar}_{slot}.npy"
+        if not mask_path.is_file() and slot == "basis":
+            mask_path = masks_dir / f"{avatar}_nude.npy"
         if not mask_path.is_file():
             raise FileNotFoundError(f"Textur/Maske fehlt: {avatar}/{slot}")
         # Body skin material is the single non-penile material; the Nude

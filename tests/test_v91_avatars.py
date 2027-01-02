@@ -30,14 +30,22 @@ EXPECTED_TRIS = {
     ("mateo_mateo", "alltag"): 63571, ("mateo_mateo", "sport"): 56973,
     ("mateo_mateo", "basis"): 61459, ("mateo_mateo", "nude"): 61623,
 }
-# SHA-256 prefixes of the original source diffuse PNGs; the GLB embeds them byte-identically.
-EXPECTED_DIFFUSE_SHA = {
+# v91 source diffuse hashes (before the v92 skin tone pass) and the final v92 graded hashes.
+ORIGINAL_SOURCE_DIFFUSE_SHA = {
     ("sun_jian_qi", "alltag"): "25b489eac275e5b7", ("sun_jian_qi", "sport"): "15fa317be274c2a1",
     ("sun_jian_qi", "basis"): "36ad92421d1fdd7a", ("sun_jian_qi", "nude"): "84992d7e12e38d27",
     ("lorenz_walter", "alltag"): "d8c12c1e1e444f94", ("lorenz_walter", "sport"): "db63644a4cdb8ba5",
     ("lorenz_walter", "basis"): "1941b9c530b9718e", ("lorenz_walter", "nude"): "1941b9c530b9718e",
     ("mateo_mateo", "alltag"): "f63c87d0396894d7", ("mateo_mateo", "sport"): "fa0842573e8eb336",
     ("mateo_mateo", "basis"): "9d9502894277028f", ("mateo_mateo", "nude"): "a141761706498ef8",
+}
+EXPECTED_DIFFUSE_SHA = {
+    ("sun_jian_qi", "alltag"): "429bbaead7699f8f", ("sun_jian_qi", "sport"): "81dd5887a5657688",
+    ("sun_jian_qi", "basis"): "692e9f54b1103f99", ("sun_jian_qi", "nude"): "1f9803c4bca00fb3",
+    ("lorenz_walter", "alltag"): "f82457e48940f094", ("lorenz_walter", "sport"): "83701ead74f80d2a",
+    ("lorenz_walter", "basis"): "edfc44b0abbf4036", ("lorenz_walter", "nude"): "9035eb0535307653",
+    ("mateo_mateo", "alltag"): "d653d40103d0dad9", ("mateo_mateo", "sport"): "39f83837a689f638",
+    ("mateo_mateo", "basis"): "ee64a96b212bd1f3", ("mateo_mateo", "nude"): "36b783957837510a",
 }
 
 
@@ -145,32 +153,39 @@ class NewAvatarCatalogTests(unittest.TestCase):
             for slot in OUTFITS:
                 doc, binc = load_glb(ROOT / f"assets/avatar3d/{aid}_{slot}.glb")
                 key = (aid, slot)
-                # One body mesh, no added hair meshes/materials.
-                self.assertEqual(len(doc.get("meshes", [])), 1, key)
-                self.assertEqual(len(doc["meshes"][0]["primitives"]), 1, key)
-                self.assertFalse(any("Achselhaar" in m.get("name", "") or "Beinhaar" in m.get("name", "")
-                                     for m in doc.get("materials", [])), key)
-                self.assertFalse(any("AxillaHair" in m.get("name", "") for m in doc.get("meshes", [])), key)
+                # One body mesh; v92 adds real 3D axilla hair for bare-arm outfits
+                # (Alltag shirts cover the axilla completely and carry no hair).
+                body_meshes = [m for m in doc.get("meshes", []) if "AxillaHair" not in m.get("name", "")]
+                hair_meshes = [m for m in doc.get("meshes", []) if "AxillaHair" in m.get("name", "")]
+                self.assertEqual(len(body_meshes), 1, key)
+                self.assertEqual(len(body_meshes[0]["primitives"]), 1, key)
+                self.assertEqual(len(hair_meshes), 0 if slot == "alltag" else 1, key)
                 tris = sum(doc["accessors"][p["indices"]]["count"] // 3
-                           for m in doc["meshes"] for p in m["primitives"])
+                           for m in body_meshes for p in m["primitives"])
                 self.assertEqual(tris, EXPECTED_TRIS[key])
-                # Original 185-joint skeleton and skinned geometry.
+                # Original 185-joint skeleton and skinned body geometry.
                 self.assertEqual(len(doc.get("skins", [{}])[0].get("joints", [])), 185, key)
-                prim = doc["meshes"][0]["primitives"][0]
+                prim = body_meshes[0]["primitives"][0]
                 for attr in ("POSITION", "NORMAL", "TEXCOORD_0", "JOINTS_0", "WEIGHTS_0"):
                     self.assertIn(attr, prim["attributes"], (key, attr))
-                # Matte, non-metallic material without legacy roughness atlas.
+                # Matte, non-metallic materials without legacy roughness atlas.
                 for mat in doc["materials"]:
                     pbr = mat["pbrMetallicRoughness"]
                     self.assertNotIn("metallicRoughnessTexture", pbr, key)
                     self.assertEqual(pbr.get("metallicFactor"), 0, key)
                     self.assertAlmostEqual(pbr.get("roughnessFactor"), 0.8, places=4, msg=str(key))
-                    self.assertIn("baseColorTexture", pbr, key)
-                # Diffuse bytes are byte-identical to the original Sims-4 source texture.
-                diffuse = next(im for im in doc["images"] if "diffuse" in im.get("name", "").lower())
+                    if "Achselhaar 3D" not in mat.get("name", ""):
+                        self.assertIn("baseColorTexture", pbr, key)
+                # v92 skin grade changed the skin pixels; original source atlas hash differs.
+                mat = doc["materials"][prim["material"]]
+                tex_index = mat["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+                image_index = doc["textures"][tex_index]["source"]
+                diffuse = doc["images"][image_index]
                 view = doc["bufferViews"][diffuse["bufferView"]]
                 data = binc[view.get("byteOffset", 0):view.get("byteOffset", 0) + view["byteLength"]]
-                self.assertEqual(hashlib.sha256(data).hexdigest()[:16], EXPECTED_DIFFUSE_SHA[key], key)
+                digest = hashlib.sha256(data).hexdigest()[:16]
+                self.assertEqual(digest, EXPECTED_DIFFUSE_SHA[key], key)
+                self.assertNotEqual(digest, ORIGINAL_SOURCE_DIFFUSE_SHA[key], key)
         # Existing seven avatars remain present in assets (4 outfits each).
         for aid in OLD:
             for slot in OUTFITS:

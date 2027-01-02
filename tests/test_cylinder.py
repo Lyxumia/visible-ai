@@ -331,13 +331,13 @@ class CylinderEngineContracts(unittest.TestCase):
 
     def test_build_version_and_start_entry(self):
         cfg = (ROOT / "app/config.py").read_text(encoding="utf-8")
-        self.assertIn('WEB_BUILD = "mateo-v91"', cfg)
+        self.assertIn('WEB_BUILD = "mateo-v92"', cfg)
         manifest = json.loads((WEB / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("start_url"), "/cylinder")
         admin = (WEB / "admin.html").read_text(encoding="utf-8")
         self.assertIn('href="/cylinder/control"', admin)
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("var VERSION = 'mateo-v91';", sw)
+        self.assertIn("var VERSION = 'mateo-v92';", sw)
         self.assertIn("/static/cylinder/cylinder_animations.glb", sw)
 
 
@@ -994,7 +994,7 @@ class CylinderV88Tests(unittest.TestCase):
                       "manualAckText", "manualCancelPendingBtn", "manualAckDot", "techInfo",
                       "Zylinderanzeige öffnen", "Betriebsmodi", "Privatmodus", "Aktivitätslevel &amp; Tagesrhythmus",
                       "Zylinderkalibrierung", "Erweiterte technische Einstellungen", "Spontane Ansprache",
-                      "mateo-v91"):
+                      "mateo-v92"):
             self.assertIn(token, html, token)
         for token in ("newCmdId", "commandId", "sendCommand", "handleAck", "lastAckId", "lastAckOk",
                       "pendingPlayAlive", "flushPendingPlay", "cancelPending", "pendingCmd",
@@ -1027,7 +1027,7 @@ class CylinderV88Tests(unittest.TestCase):
                       "fetch('/api/cylinder/heartbeat'", "sendBeacon", "onCommand(msg)",
                       "window.__v88MaybeReload"):
             self.assertIn(token, js, token)
-        self.assertIn("mateo-v91", sw)
+        self.assertIn("mateo-v92", sw)
         self.assertIn("url.pathname.indexOf('/static/cylinder/') === 0", sw)
         self.assertIn("cache: 'no-store'", sw)
         # runtime ready/online logic

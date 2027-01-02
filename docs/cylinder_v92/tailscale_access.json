@@ -1,0 +1,72 @@
+{
+ "version": "v92",
+ "timestamp": "2027-01-02 14:15:05",
+ "base": "https://macbook-air-von-marco.tail3f381d.ts.net:8443",
+ "checks": {
+  "https_trusted_health_v92": true,
+  "display_200_v92": true,
+  "control_200_v92": true,
+  "ten_avatars_no_busch": true,
+  "wss_ready": true,
+  "ports_8444_8445_8446_preserved": true
+ },
+ "https": {
+  "/api/health": {
+   "status": 200,
+   "bytes": 741,
+   "web_build": "mateo-v92",
+   "status_field": "ok"
+  },
+  "/cylinder": {
+   "status": 200,
+   "bytes": 1830,
+   "has_build_v92": true
+  },
+  "/cylinder/control": {
+   "status": 200,
+   "bytes": 19919,
+   "has_build_v92": true
+  },
+  "/api/cylinder/config": {
+   "status": 200,
+   "bytes": 2975,
+   "avatars": [
+    "mark_phillips",
+    "colten_derozen",
+    "anton_drieger",
+    "jannik_schumann",
+    "ian_francis",
+    "johnny_schwarz",
+    "matthias_schweighoefer",
+    "sun_jian_qi",
+    "lorenz_walter",
+    "mateo_mateo"
+   ],
+   "avatar": "sun_jian_qi",
+   "outfit": "sport"
+  },
+  "/api/avatar/3d/catalog": {
+   "status": 200,
+   "bytes": 737061,
+   "avatars": [
+    "mark_phillips",
+    "colten_derozen",
+    "anton_drieger",
+    "jannik_schumann",
+    "ian_francis",
+    "johnny_schwarz",
+    "matthias_schweighoefer",
+    "sun_jian_qi",
+    "lorenz_walter",
+    "mateo_mateo"
+   ]
+  }
+ },
+ "limits": [
+  "Headless Mac against real Spooky HTTPS/WSS; no physical iPhone."
+ ],
+ "wss": {
+  "ready": true
+ },
+ "ok": true
+}

@@ -1,0 +1,212 @@
+{
+ "sun_jian_qi": {
+  "alltag": {
+   "skin_components": 13,
+   "skin_pixels": 1684546,
+   "mask_pixels": 7333027,
+   "before_mean": [
+    222.3,
+    145.7,
+    113.7
+   ],
+   "after_mean": [
+    207.9,
+    128.3,
+    94.7
+   ],
+   "before_lum": 164.9,
+   "after_lum": 148.3
+  },
+  "sport": {
+   "skin_components": 29,
+   "skin_pixels": 3368240,
+   "mask_pixels": 7340506,
+   "before_mean": [
+    219.2,
+    144.7,
+    115.5
+   ],
+   "after_mean": [
+    204.9,
+    127.4,
+    96.3
+   ],
+   "before_lum": 163.6,
+   "after_lum": 147.0
+  },
+  "basis": {
+   "skin_components": 28,
+   "skin_pixels": 3973267,
+   "mask_pixels": 7340506,
+   "before_mean": [
+    213.6,
+    140.4,
+    112.0
+   ],
+   "after_mean": [
+    199.4,
+    123.6,
+    93.3
+   ],
+   "before_lum": 159.1,
+   "after_lum": 142.8
+  },
+  "nude": {
+   "skin_components": 27,
+   "skin_pixels": 4052319,
+   "mask_pixels": 7340506,
+   "before_mean": [
+    213.8,
+    140.7,
+    112.2
+   ],
+   "after_mean": [
+    199.7,
+    123.8,
+    93.5
+   ],
+   "before_lum": 159.3,
+   "after_lum": 143.0
+  }
+ },
+ "lorenz_walter": {
+  "alltag": {
+   "skin_components": 11,
+   "skin_pixels": 2234836,
+   "mask_pixels": 6810089,
+   "before_mean": [
+    194.8,
+    146.9,
+    121.1
+   ],
+   "after_mean": [
+    181.4,
+    130.1,
+    102.2
+   ],
+   "before_lum": 158.3,
+   "after_lum": 142.2
+  },
+  "sport": {
+   "skin_components": 21,
+   "skin_pixels": 3365121,
+   "mask_pixels": 6885708,
+   "before_mean": [
+    202.6,
+    154.8,
+    128.9
+   ],
+   "after_mean": [
+    188.9,
+    137.3,
+    109.0
+   ],
+   "before_lum": 166.1,
+   "after_lum": 149.5
+  },
+  "basis": {
+   "skin_components": 18,
+   "skin_pixels": 3762348,
+   "mask_pixels": 6810089,
+   "before_mean": [
+    202.7,
+    154.2,
+    127.4
+   ],
+   "after_mean": [
+    189.0,
+    136.7,
+    107.7
+   ],
+   "before_lum": 165.6,
+   "after_lum": 149.0
+  },
+  "nude": {
+   "skin_components": 18,
+   "skin_pixels": 3762346,
+   "mask_pixels": 6810089,
+   "before_mean": [
+    202.7,
+    154.2,
+    127.4
+   ],
+   "after_mean": [
+    189.0,
+    136.7,
+    107.7
+   ],
+   "before_lum": 165.6,
+   "after_lum": 149.0
+  }
+ },
+ "mateo_mateo": {
+  "alltag": {
+   "skin_components": 22,
+   "skin_pixels": 1862276,
+   "mask_pixels": 7004838,
+   "before_mean": [
+    160.5,
+    112.7,
+    79.8
+   ],
+   "after_mean": [
+    149.3,
+    100.0,
+    67.5
+   ],
+   "before_lum": 123.2,
+   "after_lum": 111.1
+  },
+  "sport": {
+   "skin_components": 25,
+   "skin_pixels": 2330870,
+   "mask_pixels": 7004838,
+   "before_mean": [
+    179.5,
+    127.7,
+    91.0
+   ],
+   "after_mean": [
+    167.4,
+    113.7,
+    77.3
+   ],
+   "before_lum": 139.0,
+   "after_lum": 125.6
+  },
+  "basis": {
+   "skin_components": 18,
+   "skin_pixels": 3433425,
+   "mask_pixels": 7004838,
+   "before_mean": [
+    173.2,
+    122.6,
+    87.8
+   ],
+   "after_mean": [
+    161.3,
+    109.0,
+    74.4
+   ],
+   "before_lum": 133.7,
+   "after_lum": 120.7
+  },
+  "nude": {
+   "skin_components": 19,
+   "skin_pixels": 3428268,
+   "mask_pixels": 7004838,
+   "before_mean": [
+    173.1,
+    122.6,
+    87.8
+   ],
+   "after_mean": [
+    161.3,
+    109.0,
+    74.4
+   ],
+   "before_lum": 133.7,
+   "after_lum": 120.7
+  }
+ }
+}
